@@ -33,8 +33,8 @@ mismatch and does not synchronize them. Requirements: [REQUIREMENTS.md](REQUIREM
 | TASK-016 | PHASE-005 | Assemble the M1 acceptance table and evidence set | REQ-006, REQ-020, REQ-026, REQ-042, REQ-043 | TASK-013, TASK-014, TASK-015 | done |
 | TASK-017 | PHASE-005 | Run the M1 candidate checks and classify failures | REQ-046, REQ-047, REQ-052 | TASK-016 | done |
 | TASK-018 | PHASE-005 | Review the M1 candidate independently | REQ-048 | TASK-017 | done |
-| TASK-019 | PHASE-005 | Integrate M1 and verify the resulting main | REQ-026, REQ-049 | TASK-018 | not done |
-| TASK-020 | PHASE-005 | Close the M1 task and report to the owner | REQ-004, REQ-050, REQ-051 | TASK-019 | not done |
+| TASK-019 | PHASE-005 | Integrate M1 and verify the resulting main | REQ-026, REQ-049 | TASK-018 | done |
+| TASK-020 | PHASE-005 | Close the M1 task and report to the owner | REQ-004, REQ-050, REQ-051 | TASK-019 | done |
 
 Phase gates: each phase follows the one before it. The contract documents (TASK-007) exist
 before any commit that migrates catalog data, and the readers and validators (TASK-008)

@@ -1,0 +1,75 @@
+{
+  "schema": "ontokin.development-memory.integration/1",
+  "task": "MEMORY-M1-20261128",
+  "lease": {
+    "owner": "memory-m1-8c221f286adc",
+    "procedure": "git ls-remote observed main at the expected head; a commit whose only parent is that head was pushed without force; the remote was read back.",
+    "expected_head": "816a668bd0288b0f841c903c3e62ec3592dad562",
+    "acquisition_commit": "47da069808cfa84f01a0697b5c148040779e7fa2",
+    "acquired_at": "2026-11-28T20:11:11Z",
+    "expires_at": "2026-11-28T20:41:11Z",
+    "released": "with the closing commit that carries this record, see STATUS.md"
+  },
+  "merge": {
+    "pull_request": "https://github.com/Omegapy/OntoKin/pull/286",
+    "method": "gh pr ready, then gh pr merge --merge --match-head-commit",
+    "matched_head": "05642d3292b24edc5a8e6c806803309376be2cb4",
+    "merged_at": "2026-11-28T20:11:29Z",
+    "merge_commit": "1c9fab46b2490882ee9c5e4bf1168ee3a7ce1c9a",
+    "parents": [
+      "47da069808cfa84f01a0697b5c148040779e7fa2",
+      "05642d3292b24edc5a8e6c806803309376be2cb4"
+    ],
+    "tree": "25d7ce2e266c56c052509fc833ecae9a34c79909",
+    "expected_tree_from_local_merge": "25d7ce2e266c56c052509fc833ecae9a34c79909",
+    "equals_expected": true,
+    "difference_from_reviewed_candidate": "STATUS.md only, the lease lines",
+    "force_update": false
+  },
+  "review": {
+    "first": "a048bb3e: changes required (M1 to M6), review/REVIEW.md",
+    "second": "5c5b2144: changes required (R2-M1, R2-M2), review/REVIEW-2.md",
+    "third": "407fef2a: R2-M1 resolved, CHECKS.json outstanding, review/REVIEW-3.md",
+    "acceptance": "455589d5: accepted, review/CONFIRMATION.md",
+    "after_acceptance": "05642d32: the confirmation, its two optional record points and the passed review check; records only",
+    "reviewer": "a separate subagent with fresh context; the application injected the owner's private memory index into it, so the review is not described as free of private memory"
+  },
+  "resulting_main_checks": {
+    "commit": "1c9fab46b2490882ee9c5e4bf1168ee3a7ce1c9a",
+    "where": "a clean detached worktree with its own environment, removed afterwards",
+    "doctor": "core and python-verification ready",
+    "workflow_check": "passed (15 tasks)",
+    "helper_tests": "119 tests OK",
+    "memory_tests": "53 tests OK",
+    "documentation_verifier": "passed",
+    "memory_audit_at_the_commit": "snapshot_kind commit, catalog schema 2; 13 supported, 12 reviewed_current, 27 legacy_unverified",
+    "logs": "<OntoKin-local>/memory-m1/main-1c9fab46/",
+    "log_sha256": {
+      "REVISION": "f3c1cc02197d17951268e5eff1a9de3688662900b797ae4f529ae563647f81fe",
+      "audit.json": "64c154ed33bc2b7bf972aafd39042f594a16c1101ca8a898b1fe6174eddf3780",
+      "check.json": "9439e7c17f5aadfb54abb46768d167b222442dacc9e9c5ad648a5e73fd9c57fc",
+      "doctor.txt": "99dab6f10fdb4cc9767828091d23c010291a9f126fb49df737accc7d9065f561",
+      "test_chat_workflow.log": "d0ad7d9dbdfa4bce8bbf72cea5d366db9014db47122c3322b1852686438f5a1e",
+      "test_workflow_memory.log": "22660e074c04ffc5deca4cce4c78dd6bf51744d5a8de3442080a16418cd47f3f",
+      "verify.json": "a62051c60283768637bf26ed7fa5d1172a5ddeda84e391a376d5e2fc94ad060e"
+    },
+    "routine_driver": "not rerun: git diff 407fef2a..1c9fab46 is empty for ontokin/, tools/, tests/, examples/ and pyproject.toml, so the run at 407fef2a (one known baseline unit-test failure equal to main's recorded run at 8e847c15) applies by exact identity (DEC-010, PROTOCOL section 5)",
+    "new_or_worsened_failures": []
+  },
+  "branch_and_worktrees": {
+    "remote_branch": "work/memory-m1-evidence-foundation deleted automatically by GitHub after the merge; absent from git ls-remote; its head 05642d32 is an ancestor of main",
+    "local_branch": "deleted with git branch -d after the main checkout reached 1c9fab46",
+    "stale_remote_tracking_ref": "pruned",
+    "worktrees": [
+      "../OntoKin-worktrees/memory-m1 (clean, head 05642d32 in main) removed",
+      "../OntoKin-worktrees/memory-m1-lease (clean, 47da0698 in main) removed",
+      "../OntoKin-worktrees/memory-m1-main (clean, 1c9fab46) removed"
+    ],
+    "working_evidence": "retained beside the clone in OntoKin-local/memory-m1 (migration, review, checks, driver runs)"
+  },
+  "main_checkout": {
+    "fast_forward": "816a668b to 1c9fab46",
+    "preserved": "the untracked copy of TRD-20261128-54FA8D46 equalled the committed blob byte for byte and was moved aside to OntoKin-local/memory-m1/preserved/ first; every other uncommitted file, the plan tracker included, kept its SHA-256"
+  },
+  "statement": "Integration is neither release acceptance nor product qualification."
+}

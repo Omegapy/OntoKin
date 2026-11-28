@@ -3,7 +3,7 @@
   "id": "MEMORY-M1-20261128",
   "title": "Development memory M1: evidence foundation",
   "intent": "Give the memory and knowledge catalogs a version-2 contract with source bindings, one shared computed assessment of historical support, current applicability and retention with diagnostics, a read-only audit command, a conservative migration that keeps every existing record, a review of the priority records and a corrected guide, as the first of the two tasks of the development-memory first release.",
-  "status": "in_progress",
+  "status": "done",
   "execution_mode": "local",
   "owner": "memory-m1-8c221f286adc",
   "branch": "work/memory-m1-evidence-foundation",
@@ -42,281 +42,383 @@
       "id": "REQ-001",
       "description": "Work starts in local mode from the reconciled actual state",
       "acceptance": "The 3 acceptance criteria of REQ-001 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-001, TASK-002, TASK-004 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-021).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/START-STATE.json",
+        "docs/workflow/tasks/MEMORY-M1-20261128/SESSION.md"
+      ]
     },
     {
       "id": "REQ-002",
       "description": "The scope gets its own task record only after the owner selects it",
       "acceptance": "The 3 acceptance criteria of REQ-002 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-003, TASK-004, TASK-005 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-021).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/workflow/tasks/MEMORY-M1-20261128/task.json",
+        "docs/workflow/tasks/MEMORY-M1-20261128/REQUIREMENTS.md"
+      ]
     },
     {
       "id": "REQ-003",
       "description": "MB's recommendations stay the design input, and each departure is recorded",
       "acceptance": "The 3 acceptance criteria of REQ-003 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-004, TASK-007 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/workflow/MEMORY-SCHEMA-MAPPING.md"
+      ]
     },
     {
       "id": "REQ-004",
       "description": "The work proceeds as M1, then M2, and stops at the first release",
       "acceptance": "The 3 acceptance criteria of REQ-004 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-004, TASK-020 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-021, TASK-033, TASK-037).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/workflow/tasks/MEMORY-M1-20261128/REQUIREMENTS.md",
+        "docs/engineering/development-memory-20261128/m1/REPORT.md"
+      ]
     },
     {
       "id": "REQ-005",
       "description": "Memory stays subordinate to current instructions and direct evidence",
       "acceptance": "The 4 acceptance criteria of REQ-005 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-007, TASK-011 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-023, TASK-026, TASK-027, TASK-031).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/workflow/MEMORY-POLICY.md",
+        "docs/engineering/development-memory-20261128/m1/review/CONFIRMATION.md"
+      ]
     },
     {
       "id": "REQ-006",
       "description": "The existing store is extended, and no second store, service or ledger is added",
       "acceptance": "The 3 acceptance criteria of REQ-006 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-007, TASK-016 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-033).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/ACCEPTANCE.md"
+      ]
     },
     {
       "id": "REQ-007",
       "description": "The version-2 contract is finalized and written down once, before the migration",
       "acceptance": "The 3 acceptance criteria of REQ-007 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-007 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-031).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/workflow/MEMORY-POLICY.md",
+        "docs/workflow/MEMORY-SCHEMA-MAPPING.md"
+      ]
     },
     {
       "id": "REQ-008",
       "description": "Memory and knowledge move to schema version 2, and version 1 stays readable",
       "acceptance": "The 4 acceptance criteria of REQ-008 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-008 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "tests/test_workflow_memory.py",
+        "tests/test_chat_workflow.py"
+      ]
     },
     {
       "id": "REQ-009",
       "description": "Existing records keep their identifiers, fields and substantive claims",
       "acceptance": "The 3 acceptance criteria of REQ-009 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-006, TASK-012, TASK-013 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/COMPARISON.json",
+        "docs/engineering/development-memory-20261128/m1/BASELINE-INVENTORY.json"
+      ]
     },
     {
       "id": "REQ-010",
       "description": "A version-2 record separates the kind of claim, its endorsement, its limits and its review",
       "acceptance": "The 7 acceptance criteria of REQ-010 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-007, TASK-008, TASK-010, TASK-014 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "tools/workflow_memory.py",
+        "tests/test_workflow_memory.py"
+      ]
     },
     {
       "id": "REQ-011",
       "description": "Source bindings tie citations to exact bytes and never contradict the citation list",
       "acceptance": "The 4 acceptance criteria of REQ-011 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-007, TASK-008, TASK-009, TASK-014 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "tools/workflow_memory.py",
+        "tests/test_workflow_memory.py"
+      ]
     },
     {
       "id": "REQ-012",
       "description": "Version 2 allows partial coverage and explicit unknowns, and it reports the gaps",
       "acceptance": "The 3 acceptance criteria of REQ-012 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-007, TASK-008, TASK-009 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "tests/test_workflow_memory.py"
+      ]
     },
     {
       "id": "REQ-013",
       "description": "Knowledge entries carry the same evidence semantics through one shared assessment",
       "acceptance": "The 3 acceptance criteria of REQ-013 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-007, TASK-008, TASK-010 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "tests/test_workflow_memory.py"
+      ]
     },
     {
       "id": "REQ-014",
       "description": "Support, applicability, retention and diagnostics are separate computed assessments",
       "acceptance": "The 4 acceptance criteria of REQ-014 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-010 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "tools/workflow_memory.py",
+        "docs/workflow/MEMORY-POLICY.md"
+      ]
     },
     {
       "id": "REQ-015",
       "description": "\"Supported\" and \"reviewed current\" rest on a recorded review, not on matching bytes alone",
       "acceptance": "The 4 acceptance criteria of REQ-015 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-007, TASK-010, TASK-014 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "tests/test_workflow_memory.py"
+      ]
     },
     {
       "id": "REQ-016",
       "description": "A change affects only the records that depend on it, with a precise diagnostic",
       "acceptance": "The 4 acceptance criteria of REQ-016 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-007, TASK-010 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "tests/test_workflow_memory.py"
+      ]
     },
     {
       "id": "REQ-017",
       "description": "Missing, unavailable and altered sources are told apart",
       "acceptance": "The 3 acceptance criteria of REQ-017 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-007, TASK-010 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "tests/test_workflow_memory.py"
+      ]
     },
     {
       "id": "REQ-018",
       "description": "Tested code, published evidence and the memory commit are kept apart, with a named byte basis",
       "acceptance": "The 4 acceptance criteria of REQ-018 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-007, TASK-009 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/workflow/MEMORY-SCHEMA-MAPPING.md",
+        "tests/test_workflow_memory.py"
+      ]
     },
     {
       "id": "REQ-019",
       "description": "A claim of executed verification needs a receipt, and none is manufactured",
       "acceptance": "The 4 acceptance criteria of REQ-019 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-010, TASK-014 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "tests/test_workflow_memory.py"
+      ]
     },
     {
       "id": "REQ-020",
       "description": "Evidence is retained by exact immutable identity, without copying the project",
       "acceptance": "The 4 acceptance criteria of REQ-020 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-009, TASK-016 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-033).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/MANIFEST.json",
+        "docs/workflow/MEMORY-POLICY.md"
+      ]
     },
     {
       "id": "REQ-021",
       "description": "An audit command reports the assessments and changes nothing",
       "acceptance": "The 3 acceptance criteria of REQ-021 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-011 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "tools/chat_workflow.py",
+        "tests/test_workflow_memory.py"
+      ]
     },
     {
       "id": "REQ-022",
       "description": "Lifecycle values and supersession keep their present form and gain computed navigation",
       "acceptance": "The 4 acceptance criteria of REQ-022 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-007, TASK-008 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-024, TASK-031).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/workflow/MEMORY-POLICY.md",
+        "tests/test_workflow_memory.py"
+      ]
     },
     {
       "id": "REQ-023",
       "description": "The baseline is recorded and the readers exist before any data is migrated",
       "acceptance": "The 3 acceptance criteria of REQ-023 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-006, TASK-008 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/BASELINE-INVENTORY.json",
+        "tests/fixtures/workflow_memory/memory-v1.json"
+      ]
     },
     {
       "id": "REQ-024",
       "description": "The migration is explicit, conservative and idempotent, and it yields a mapping report",
       "acceptance": "The 5 acceptance criteria of REQ-024 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-012, TASK-013 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/MAPPING-REPORT.json",
+        "docs/engineering/development-memory-20261128/m1/MIGRATION-SEQUENCE.json"
+      ]
     },
     {
       "id": "REQ-025",
       "description": "The most useful records are reviewed first, and the old records are not all requalified",
       "acceptance": "The 3 acceptance criteria of REQ-025 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-014 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/RECORD-REVIEW.md"
+      ]
     },
     {
       "id": "REQ-026",
       "description": "Schema, readers and migrated records reach main coherently, and a rollback stays possible",
       "acceptance": "The 3 acceptance criteria of REQ-026 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-008, TASK-013, TASK-016, TASK-019 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/INTEGRATION.json",
+        "docs/workflow/MEMORY-SCHEMA-MAPPING.md"
+      ]
     },
     {
       "id": "REQ-027",
       "description": "The guide's stale hinge guidance is corrected within its limits",
       "acceptance": "The 3 acceptance criteria of REQ-027 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-015 of PLAN-20261128-C8D6C4DD address them.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/GUIDE-CORRECTION.md",
+        "docs/workflow/KNOWLEDGE.md"
+      ]
     },
     {
       "id": "REQ-031",
       "description": "A reader takes both catalogs from one snapshot and says which one",
       "acceptance": "The 4 acceptance criteria of REQ-031 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-011 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-025).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "tests/test_workflow_memory.py"
+      ]
     },
     {
       "id": "REQ-033",
       "description": "Read commands stay read-only and offline",
       "acceptance": "The 4 acceptance criteria of REQ-033 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-009, TASK-011 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-025).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "tests/test_workflow_memory.py"
+      ]
     },
     {
       "id": "REQ-034",
       "description": "The first release searches the curated records only",
       "acceptance": "The 3 acceptance criteria of REQ-034 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-009 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-023).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "tools/workflow_memory.py"
+      ]
     },
     {
       "id": "REQ-040",
       "description": "Catalog updates follow a sequence that detects stale inputs, under the existing ownership",
       "acceptance": "The 4 acceptance criteria of REQ-040 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-012, TASK-013 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-030, TASK-031).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/MIGRATION-SEQUENCE.json",
+        "docs/workflow/MEMORY-POLICY.md"
+      ]
     },
     {
       "id": "REQ-042",
       "description": "Changes stay within the named files and the repository's constraints",
       "acceptance": "The 4 acceptance criteria of REQ-042 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-007, TASK-016 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-027, TASK-033).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/ACCEPTANCE.md"
+      ]
     },
     {
       "id": "REQ-043",
       "description": "The first-release acceptance cases are exercised on real sources and artifacts",
       "acceptance": "The 4 acceptance criteria of REQ-043 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-016 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-033).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/ACCEPTANCE.md"
+      ]
     },
     {
       "id": "REQ-046",
       "description": "The checks that the changed scope requires are run on the prepared environment",
       "acceptance": "The 4 acceptance criteria of REQ-046 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-003, TASK-017 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-034).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/CHECKS.json"
+      ]
     },
     {
       "id": "REQ-047",
       "description": "A failing required check is compared with main on the same host",
       "acceptance": "The 4 acceptance criteria of REQ-047 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-017 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-034).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/CHECKS.json"
+      ]
     },
     {
       "id": "REQ-048",
       "description": "An independent reviewer accepts the exact candidate",
       "acceptance": "The 4 acceptance criteria of REQ-048 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-018 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-035).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/review/REVIEW.md",
+        "docs/engineering/development-memory-20261128/m1/review/CONFIRMATION.md"
+      ]
     },
     {
       "id": "REQ-049",
       "description": "The reviewed work is integrated, the resulting main is verified and the branch is resolved",
       "acceptance": "The 4 acceptance criteria of REQ-049 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-019 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-036).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/INTEGRATION.json"
+      ]
     },
     {
       "id": "REQ-050",
       "description": "The scope closes with records that say exactly what shipped",
       "acceptance": "The 5 acceptance criteria of REQ-050 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-020 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-037).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/REPORT.md",
+        "docs/workflow/tasks/MEMORY-M1-20261128/SESSION.md"
+      ]
     },
     {
       "id": "REQ-051",
       "description": "Results are described within their limits",
       "acceptance": "The 3 acceptance criteria of REQ-051 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-020 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-037).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/REPORT.md"
+      ]
     },
     {
       "id": "REQ-052",
       "description": "The effort stays in proportion, and the scope does not grow",
       "acceptance": "The 3 acceptance criteria of REQ-052 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M1 steps TASK-017 of PLAN-20261128-C8D6C4DD address them. MEMORY-M2-20261128 carries the remainder (TASK-034, TASK-037).",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/REPORT.md",
+        "docs/engineering/development-memory-20261128/m1/CHECKS.json"
+      ]
     }
   ],
   "plan": [
@@ -756,7 +858,7 @@
       "depends_on": [
         "TASK-018"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/development-memory-20261128/m1/INTEGRATION.json",
         "STATUS.md"
@@ -778,7 +880,7 @@
       "depends_on": [
         "TASK-019"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/development-memory-20261128/m1/REPORT.md",
         "docs/workflow/tasks/MEMORY-M1-20261128/task.json",
@@ -871,20 +973,26 @@
     },
     {
       "name": "resulting-main checks",
-      "command": "check, helper and memory tests, documentation verifier at the merge commit (TASK-019)",
-      "result": "not_run",
+      "command": "doctor, check, helper and memory tests, documentation verifier and memory-audit --ref at 1c9fab46 in a clean worktree",
+      "result": "passed",
       "required": true,
-      "evidence": []
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/INTEGRATION.json"
+      ]
     }
   ],
   "completion": {
-    "implementation_commit": null,
-    "merge_commit": null,
-    "pull_request": null,
-    "branch_disposition": "active",
-    "evidence": []
+    "implementation_commit": "05642d3292b24edc5a8e6c806803309376be2cb4",
+    "merge_commit": "1c9fab46b2490882ee9c5e4bf1168ee3a7ce1c9a",
+    "pull_request": "https://github.com/Omegapy/OntoKin/pull/286",
+    "branch_disposition": "deleted",
+    "evidence": [
+      "docs/engineering/development-memory-20261128/m1/INTEGRATION.json",
+      "docs/engineering/development-memory-20261128/m1/REPORT.md",
+      "docs/engineering/development-memory-20261128/m1/review/CONFIRMATION.md"
+    ]
   },
-  "next_action": "Integrate under the lease (TASK-019): acquire it against the observed main, merge PR 286 with an expected-head match, verify the resulting main; then close (TASK-020).",
+  "next_action": "None for this task: MEMORY-M1-20261128 is complete, merged into main at 1c9fab46 with PR286. The next step of the selected first release is MEMORY-M2-20261128 (PLAN-20261128-C8D6C4DD PHASE-006 to PHASE-008); the owner can stop or redirect it.",
   "blockers": [],
   "owner_waivers": []
 }

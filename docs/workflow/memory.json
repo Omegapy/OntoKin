@@ -881,6 +881,93 @@
         "task": "C272",
         "work_ref": "docs/workflow/tasks/C272/task.json"
       }
+    },
+    {
+      "id": "memory-subagent-private-memory",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "In the Claude desktop application a subagent started with fresh context still receives the owner's private memory index of the project. A review by such a subagent is fresh in conversation history but not free of private memory; its assignment records that, and the review is not called a clean or repository-only test.",
+      "sources": [
+        "docs/engineering/development-memory-20261128/m1/review/ASSIGNMENT.md",
+        "docs/engineering/development-memory-20261128/m1/review/REVIEW.md",
+        "docs/workflow/templates/WORKER.md"
+      ],
+      "scope": "Independent reviews and other worker assignments made from Claude Code sessions of this project; observed once, in MEMORY-M1-20261128's review.",
+      "recorded_at": "2026-11-28",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "Observed once, with one application version, from the subagent's own account of its context",
+        "Says nothing about what the memory held or whether it influenced the review"
+      ],
+      "tags": [
+        "workflow",
+        "verification",
+        "local-environment"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "assignment",
+          "source_ref": "docs/engineering/development-memory-20261128/m1/review/ASSIGNMENT.md",
+          "role": "artifact",
+          "path": "docs/engineering/development-memory-20261128/m1/review/ASSIGNMENT.md",
+          "revision": "1c9fab46b2490882ee9c5e4bf1168ee3a7ce1c9a",
+          "sha256": "ade597318c44146bd3d0d6170d307261ffc07ac35f1283e3e7e88a84b9627f2d",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "review",
+          "source_ref": "docs/engineering/development-memory-20261128/m1/review/REVIEW.md",
+          "role": "artifact",
+          "path": "docs/engineering/development-memory-20261128/m1/review/REVIEW.md",
+          "revision": "1c9fab46b2490882ee9c5e4bf1168ee3a7ce1c9a",
+          "sha256": "d323fd39c5725ff1fd8b046fc8e0d0f845b3f72a460b1a4f9c157590018b3041",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "worker",
+          "source_ref": "docs/workflow/templates/WORKER.md",
+          "role": "specification",
+          "path": "docs/workflow/templates/WORKER.md",
+          "revision": "1c9fab46b2490882ee9c5e4bf1168ee3a7ce1c9a",
+          "sha256": "47068e4ca8372629ead0c0e1d25ea6de009e027f4497f3765711c391779debc8",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "Workers launched from a Claude Code session of this project"
+        ],
+        "execution_modes": [
+          "local"
+        ],
+        "environments": [
+          "Claude desktop application, Code tab"
+        ],
+        "check_bindings": [
+          "worker"
+        ]
+      },
+      "review": {
+        "reviewed_at": "2026-11-28T20:15:06Z",
+        "reviewer": "MEMORY-M1-20261128 Director (Claude Code session); a self-review of sources",
+        "inspected_revision": "1c9fab46b2490882ee9c5e4bf1168ee3a7ce1c9a",
+        "record_sha256": "a0c07a970f4f043cf45f5048ea96a7043b308d7c6868f8ce39e04a3514808bb3",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "REVIEW.md states that the reviewer's context held the owner's private auto-memory index of the application; ASSIGNMENT.md records the launch with fresh context and the independence observed; WORKER.md asks each assignment to record its context mode and actual independence."
+      },
+      "origin": {
+        "task": "MEMORY-M1-20261128",
+        "work_ref": "docs/workflow/tasks/MEMORY-M1-20261128/task.json"
+      }
     }
   ]
 }
