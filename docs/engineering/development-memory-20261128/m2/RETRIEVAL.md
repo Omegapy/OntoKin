@@ -138,6 +138,11 @@ clean tree whose code equals `3b723bd4`
   most 1.80 s, and `memory-audit` 4.2 s and 2.0 s. These times are higher than above because the
   routine driver ran in another worktree at the same time.
 
+After the owner-approved edit of `GOAL.md` and the re-review of the four entries bound to changed
+sources, both modes ran once more at the final corpus `3bec31dc7b4ba37fa44f304afef673dae233e9c8`,
+from a clean worktree ([RETRIEVAL-RESULTS-3bec31dc.json](RETRIEVAL-RESULTS-3bec31dc.json), SHA-256
+`0ee2a3ad49a80c66cb1bdaef6e867c1421311e63e261255e4de88b2e2096c94e`): every row of both modes equals the measurement at `f4a88cf6`.
+
 ## Effort of capture and reconciliation, as observed
 
 - The scope's reconciliation of `localized-repair-qualification` after C272 changed two files
