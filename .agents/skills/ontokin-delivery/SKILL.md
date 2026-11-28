@@ -28,7 +28,8 @@ release acceptance and unresolved gates.
 
 ## Close and hand off
 
-Apply [ontokin-learning](../ontokin-learning/SKILL.md); record capture/skip rationale.
+Apply [ontokin-learning](../ontokin-learning/SKILL.md), including its closeout reconciliation;
+record its disposition.
 Verify published checkpoint and branch/ownership disposition.
 
 - **Local:** close under [HANDOFF's local section](../../../docs/workflow/HANDOFF.md#local-sessions):

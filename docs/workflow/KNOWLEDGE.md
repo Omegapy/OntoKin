@@ -33,12 +33,17 @@ For a local checkout with an execution tool:
 ```sh
 python3 tools/chat_workflow.py lookup hinge
 python3 tools/chat_workflow.py lookup integration
+python3 tools/chat_workflow.py lookup "Is historical hinge admission implemented?" --mode ranked
 python3 tools/chat_workflow.py brief
 ```
 
-The helper is a deterministic lookup and summary tool. Open the referenced
-source before relying on a claim. Without an execution tool, fetch the JSON
-files and relevant sources directly through GitHub.
+The helper is a deterministic lookup and summary tool. The literal default needs
+every word of the query. `--mode ranked` matches any informative word, returns at
+most five entries by default with their warnings and computed assessments, and
+leaves superseded and historical records out unless asked; the
+[memory policy](MEMORY-POLICY.md) states its rules. Open the referenced source
+before relying on a claim. Without an execution tool, fetch the JSON files and
+relevant sources directly through GitHub.
 
 Memory records distinguish `current`, `historical`, `proposed`, `unresolved`,
 and `superseded`. A superseding record identifies the old record; history is
@@ -58,6 +63,28 @@ model-trial validity, and neither C267 nor C268 establishes general physical
 behavior, authentic accepted revisions, full qualification or a comparative
 authoring advantage.
 
+## Capability summary
+
+The table below is generated from [knowledge.json](knowledge.json); the catalog's
+sources govern each entry. `python3 tools/chat_workflow.py knowledge-summary --check`
+reports drift between the two without writing.
+
+<!-- BEGIN GENERATED SECTION: capability summary. Written by `python3 tools/chat_workflow.py knowledge-summary --write` from docs/workflow/knowledge.json; do not edit by hand. -->
+
+| Capability | Status | Limits |
+| --- | --- | --- |
+| `source-authoring`: Versioned source authoring and repair | `documented` | Support is profile-specific. This map is navigation and does not rerun or extend any release evidence. |
+| `raw-hinge-observation`: Raw GLB hinge observation | `partial` | Untrusted artifact interface only; no source agreement, accepted revision, complete C260 H group, or execution authority. |
+| `source-hinge-observation`: Independent source hinge observation | `partial` | Source-only finite profile, including explicit unsupported bare-CR line comments; no artifact agreement, historical admission, site-pose evaluation, full source validity or accepted-revision authority. |
+| `hinge-source-artifact-comparison`: Hinge source/artifact comparison | `partial` | Finite declaration agreement only. Historical admission, site poses/world behavior, full validity, accepted revisions, execution and comparative claims remain unqualified; omitted top-level metadata stays unobserved. |
+| `hinge-historical-admission`: Historical hinge input admission | `partial` | Exact historical byte identity only; supported changed raw inputs remain separate. No authentic accepted revision, full H-group qualification, site/world behavior, edit atomicity, rebuild, native/model or comparative claim. |
+| `localized-repair-qualification`: Localized-repair evaluator qualification | `partial` | Complete semantic, source/rebuild, native/model trial and comparative-benefit claims are not established by component results. |
+| `local-validation`: Local development validation | `documented` | Requires actual execution tools. Missing compatibility, external roles and unrun visual checks remain unverified; no automatic or paid hosted jobs. |
+| `planar-reach`: Reusable planar reach actions | `deferred` | Incomplete reference profile; further work requires a selected semantic-authoring or interoperability need. |
+| `hinge-input-binding`: Source/program/object input binding | `partial` | Input association only; no hinge-field/set/endpoint comparison, historical admission, omitted module/scene/collection metadata or broader validity claim. |
+
+<!-- END GENERATED SECTION: capability summary -->
+
 ## Maintain useful knowledge
 
 Follow [ontokin-learning](../../.agents/skills/ontokin-learning/SKILL.md).
@@ -65,7 +92,9 @@ Capture only useful supported findings under the current owner's write scope.
 Check for duplicates, cite the real source, state applicability, and preserve
 earlier records when conclusions change. Honor the user's capture opt-out.
 
-Run `python3 tools/chat_workflow.py check` after authorized record edits when
+At closeout, follow its reconciliation steps; after a capability record changes,
+run `python3 tools/chat_workflow.py knowledge-summary --write`. Run
+`python3 tools/chat_workflow.py check` after authorized record edits when
 execution is available. This checks structure and references; a human or agent
 still has to assess whether cited evidence supports each conclusion. Update
 capability status only after the corresponding source and verification record

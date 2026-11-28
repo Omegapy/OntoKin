@@ -80,6 +80,9 @@ make no network calls:
 python3 tools/chat_workflow.py check
 python3 tools/chat_workflow.py brief --json
 python3 tools/chat_workflow.py lookup "hinge"
+python3 tools/chat_workflow.py lookup "historical hinge admission" --mode ranked --execution-mode local
+python3 tools/chat_workflow.py memory-audit --capability hinge-historical-admission
+python3 tools/chat_workflow.py knowledge-summary --check
 python3 tools/chat_workflow.py new-task C265 --title "Selected scope" --intent "Owner's request"
 python3 tools/chat_workflow.py new-task C265 --title "Selected scope" --intent "Owner's request" --base OBSERVED_COMMIT --mode local
 ```
@@ -90,7 +93,11 @@ In a local session run them with `.venv/bin/python`, together with
 `check` checks record structure, references and completion fields. It cannot
 prove that evidence is scientifically correct or that a branch was merged.
 `brief` summarizes the saved checkpoint and local checkout. `lookup` finds
-actual memory/knowledge entries with their sources and status. `new-task`
+actual memory/knowledge entries with their sources and status: by default the literal search,
+whose output is unchanged; `--mode ranked` returns a bounded, ranked recall with warnings and
+computed assessments ([memory policy](MEMORY-POLICY.md)). `memory-audit` reports the source
+assessments, and `knowledge-summary --check` reports drift of the guide's generated section.
+These commands write nothing. `new-task`
 creates local draft task, requirements and plan files and refuses to overwrite an existing task. Its base is
 the local head of the checkout, or the commit given with `--base`; it never takes the recorded
 `CURRENT.observed_main`, which can be older than the actual head. `--mode` records the
