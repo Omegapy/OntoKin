@@ -28,7 +28,8 @@ execution. Apply [ROLE](../../../ROLE.md) and PROTOCOL's worker/verification/int
 ## Recall what bears on the task
 
 After the mode's required reads and the selected task's records, and never before them, run
-explicit recall: `python3 tools/chat_workflow.py lookup "QUERY" --mode ranked --execution-mode MODE`,
+explicit recall: `python3 tools/chat_workflow.py lookup "QUERY" --mode ranked --execution-mode MODE`
+(locally with `.venv/bin/python`),
 with a short query from the task's title and affected capabilities (`--capability ID` narrows it).
 Read the bound sources and limitations of the records that bear on the work, then record the query,
 the selected IDs and each unresolved applicability issue in the session checkpoint. Recalled

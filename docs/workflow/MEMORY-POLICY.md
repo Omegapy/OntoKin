@@ -130,8 +130,9 @@ capability absent from the knowledge catalog, are refused with the prefix
 records that the reverse map names for that path, capability or task; a record belongs to a task
 through its `origin`.
 
-The output has the schema `ontokin.memory-audit/1`, in the form that revision 2 of this document
-describes; the schema had not been released when its shape changed, so its version stayed. For
+The output has the schema `ontokin.memory-audit/1`. Fields added without a change of meaning keep
+the version: revision 2 settled the shape before the schema was released, and revision 3 adds
+`origin`, `reverse_map.tasks` and `filter.tasks`; a changed or removed field needs a new version. For
 each memory record, term and capability it gives the entry's `sources` (for a term, its
 `authority` list), its `source_bindings`, its `review` and its `origin` exactly as the
 catalog records them, so that a reader sees, for example, that a `supported` verdict rests on a
@@ -281,17 +282,19 @@ mode is chosen explicitly with `--mode ranked`, and the session and learning ski
 
 The ranked mode reads only the two catalogs of one snapshot. It searches the IDs, summaries,
 scope, terms and definitions, capability names, descriptions and limits, limitations, tags,
-capability links and the paths of citations and bindings; it reads no other file as search text
+capability links and the paths of citations and bindings, but not `origin`, which `memory-audit
+--task` selects by; it reads no other file as search text
 and stores no index. Case and ordinary punctuation are normalized, identifiers and technical
 tokens such as `MEM-005` or `docs/workflow/PROTOCOL.md` stay whole, and word forms are normalized
-by the first step of Porter's stemmer and its final-e rule: plurals and the endings -ed and -ing.
+by the first step of Porter's stemmer and its final-e rule: plurals, the endings -ed and -ing,
+and a final y after a vowel-bearing stem, which becomes i.
 No other equivalence is inferred, and no alias table exists at this revision; an alias table
 would be a reviewed file of the repository whose version the output shows and whose every
 contributing alias is named among a match's reasons.
 
 Each query term counts once, by its best field and its rarity among the entries; several distinct
 terms, a phrase of adjacent query terms and an exact ID weigh more. An exact ID is the whole query;
-inside a longer query only an identifier-like ID, with a digit, hyphen, underscore or dot, counts as
+inside a longer query only an identifier-like ID, with a digit, hyphen or underscore, counts as
 named. Relevance decides the order. Only entries of equal relevance are ordered by their computed
 applicability and evidence, and the record ID breaks the remaining ties, so an identical query on
 the same snapshot gives the same output.
@@ -308,7 +311,15 @@ memory record, its predecessor and successors. The output has the schema
 | `historical` | Not returned; counted among the excluded statuses | Returned, marked, with `--include-history`, with `--status historical`, or when the query names its ID |
 | `superseded` | Not returned; counted among the excluded statuses | Returned, marked with its successor, in the same three ways |
 | `proposed` | Not returned; counted among the excluded statuses | Returned, marked, in the same three ways |
-| A capability's status | Returned, with the status shown | `--status` narrows to the named values |
+| A capability's status | Returned, with a note on what the status means | `--status` narrows to the named values |
+
+Two states that the status does not show are treated as their status counterparts. A memory record
+that a successor names in `supersedes` is left out by default and counted as
+`excluded_with_successor`, whatever its own status says; asked for, it carries the warning
+`successor_exists`, which names the successor. A current record or a capability whose own usable
+review says `historical_only` or `not_applicable` is left out by default and counted as
+`excluded_by_review`; asked for, it carries `review_historical_only` or `review_not_applicable`. A
+support of `context_only` carries the warning `support_context_only`.
 
 With `--execution-mode`, the applicability of each entry is assessed for that mode, and a record
 declared only for another mode is left out and counted, unless `--include-history` is given or the
@@ -321,13 +332,15 @@ Default recall returns five entries and never more than twenty; a larger `--limi
 twenty with a notice. Each returned entry counts against a budget of characters, measured as the
 entry's compact JSON, not as model tokens. The brief's starting value was 12,000 characters; the
 check against the real entries ([LIMITS-CHECK](../engineering/development-memory-20261128/m2/LIMITS-CHECK.json))
-found one full entry between 1,018 and 4,125 characters and the five largest together at 19,411,
-so the default is 20,000 and `--budget-chars` sets another. An entry that does not fit is returned
-as a compact reference, which keeps its status, warnings, diagnostics, limitations, applicability,
-sources and bindings, or, if that does not fit either, is omitted and listed with its reason. Every
-result counts the candidates, the returned entries, the compact references, the excluded statuses,
-the entries left out by a filter or by the mode, those after the limit, which are not assessed,
-the budget omissions and the returned entries with diagnostics. A query without a match returns
+found one full entry between 1,019 and 4,124 characters and the five largest together at 19,702,
+so the default is 20,000 and `--budget-chars` sets another. The budget counts each entry as compact
+JSON; the printed output is indented and larger. An entry that does not fit is returned as a compact
+reference, which keeps its status, warnings, diagnostics, limitations, scope, claim class, review,
+applicability, sources and bindings, or, if that does not fit either, is omitted and listed with its
+reason. Every result counts the candidates, the returned entries, the compact references, the
+excluded statuses, the entries left out because of a successor or their own review, by a filter or
+by the mode, those after the limit, which are not assessed, the budget omissions and the returned
+entries with diagnostics. A query without a match returns
 an empty result, and nothing is generated to fill it.
 
 With `--ref` and a full commit SHA, the ranked lookup reads both catalogs and the current inputs
@@ -400,7 +413,9 @@ under [PROTOCOL section 8](PROTOCOL.md#8-recovery-and-stopping):
 2. Inspect the actual state: the digests of both catalogs, `git status`, the local commits and,
    when the publication may have begun, the remote branch and pull request.
 3. Readers of a commit are unaffected: `--ref` reads the committed pair. The working-tree reader
-   refuses a mixed pair with `catalog_inconsistent`.
+   refuses a mixed pair with `catalog_inconsistent` only when the two files contradict each other,
+   for example a memory record linked to a capability that the other file lacks; otherwise it reads
+   them as a provisional, dirty snapshot, and only step 2's digests show the half-applied update.
 4. If the intended change already exists, whole or for one file, reuse it: running the same
    `memory-apply` again with the same expected digests reports the written file as
    `already_applied` and replaces only the other.
@@ -425,4 +440,4 @@ limitation and still returns what it can read directly from the curated records.
 | --- | --- | --- |
 | 1 | 2026-11-28 | First version, written with schema version 2 and before any catalog data was migrated. Before the migration (commit `5ffcb342`) its byte-basis paragraph was refined once (`de2f81d5`) to state the comparison rule as implemented; no revision entry was made then |
 | 2 | 2026-11-28 | After the independent review of `a048bb3e` (findings M1 to M5, O1 to O6): support needs a usable review bound to the unchanged record; an LFS pointer is no evidence and no receipt; a receipt pins the commit that publishes it; `missing_at_target` covers evidence-only bindings; `reviewed_current` needs established support; the audit carries each entry's recorded sources, bindings and review; review metadata, index flags and shallow or partial object stores are checked and reported; retention and the receipt's outcome are described as they are. After the re-review of `5c5b2144` (findings R2-M1 and R2-O1 to R2-O4): an altered LFS pointer is a mismatch again; an unusable review gives `needs_review` whatever its verdict; the text says that support needs an evidence binding, that the receipt's listed outputs are not checked, which form of the audit schema applies and what a term's `sources` holds. The data contract's fields and vocabularies are unchanged; the one new validation rule is in [MEMORY-SCHEMA-MAPPING](MEMORY-SCHEMA-MAPPING.md) revision 2. Revision 2 was first committed in `f882e14f` and extended in `ac378007` before integration; the form that reaches main governs |
-| 3 | 2026-11-28 | MEMORY-M2: adds the rules of recall (the literal default kept, the ranked mode, its normalization, ordering, statuses, execution modes, limits and budget, snapshots), recall at session start, reconciliation at closeout with its four dispositions, the generated capability summary, `memory-apply` as the digest-guarded write path and the recovery after an interrupted write. After the closeout exercise of TASK-029 it also states where a candidate is prepared and how it is validated, that the summary is rendered after the catalogs and committed with them, that a changed reviewed record needs a new review, how a closeout's outcomes map to statuses and dispositions, and the audit's `--task` selection and `origin` field. The default budget departs from the brief's starting value after a measured check. The catalogs' fields, vocabularies and validation rules are unchanged; the new output schemas `ontokin.memory-lookup/1`, `ontokin.knowledge-summary/1` and `ontokin.memory-apply/1` describe command output only |
+| 3 | 2026-11-28 | MEMORY-M2: adds the rules of recall (the literal default kept, the ranked mode, its normalization, ordering, statuses, execution modes, limits and budget, snapshots), recall at session start, reconciliation at closeout with its four dispositions, the generated capability summary, `memory-apply` as the digest-guarded write path and the recovery after an interrupted write. After the closeout exercise of TASK-029 it also states where a candidate is prepared and how it is validated, that the summary is rendered after the catalogs and committed with them, that a changed reviewed record needs a new review, how a closeout's outcomes map to statuses and dispositions, and the audit's `--task` selection and `origin` field. After the first independent review (findings M-1 to M-3, observations O-1, O-2, O-5 and O-7) it also treats a record with a successor or with an earlier-context review like its status counterpart, keeps scope, claim class and review in a compact reference, notes context-only support and capability statuses, states how far the working-tree reader detects a half-applied update, and states the audit schema's versioning. The default budget departs from the brief's starting value after a measured check. The catalogs' fields, vocabularies and validation rules are unchanged; the new output schemas `ontokin.memory-lookup/1`, `ontokin.knowledge-summary/1` and `ontokin.memory-apply/1` describe command output only |
