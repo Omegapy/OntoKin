@@ -25,8 +25,8 @@ ledger. Requirements: [REQUIREMENTS.md](REQUIREMENTS.md).
 | TASK-031 | PHASE-007 | Revise the policy document for retrieval, capture and publication | REQ-005, REQ-007, REQ-022, REQ-030, REQ-040, REQ-041 | TASK-027, TASK-030 | done |
 | TASK-032 | PHASE-008 | Measure the upgraded retrieval and publish the comparison | REQ-044, REQ-045 | TASK-029, TASK-031 | done |
 | TASK-033 | PHASE-008 | Assemble the first-release acceptance table and evidence set | REQ-004, REQ-006, REQ-020, REQ-042, REQ-043 | TASK-026, TASK-032 | done |
-| TASK-034 | PHASE-008 | Run the M2 candidate checks and classify failures | REQ-046, REQ-047, REQ-052 | TASK-033 | not done |
-| TASK-035 | PHASE-008 | Review the M2 candidate independently | REQ-048 | TASK-034 | not done |
+| TASK-034 | PHASE-008 | Run the M2 candidate checks and classify failures | REQ-046, REQ-047, REQ-052 | TASK-033 | done |
+| TASK-035 | PHASE-008 | Review the M2 candidate independently | REQ-048 | TASK-034 | in progress |
 | TASK-036 | PHASE-008 | Integrate M2 and verify the resulting main | REQ-049 | TASK-035 | not done |
 | TASK-037 | PHASE-008 | Close the first release | REQ-004, REQ-036, REQ-039, REQ-050, REQ-051, REQ-052 | TASK-036 | not done |
 

@@ -118,6 +118,26 @@ unchanged, the same SHA-256 for both files, both modes ran again on the same fix
 - **Size and time, ranked:** 505,636 output characters in all, the largest 26,967; lookups 30.1 s
   in all, the slowest 1.50 s; `memory-audit` 3.8 s on the working tree and 1.6 s with `--ref`.
 
+## Measured again after the first independent review
+
+The review of `e0a982f1` led to changes of the ranked lookup (`eb35a9dc`): a record with a
+successor or with an earlier-context review is now left out by default like its status
+counterpart, a compact reference keeps more fields, and new warnings note context-only support and
+capability statuses; one record was re-reviewed (`b1466959`). The ranking therefore differs from
+the frozen one, and since the held-back entries had been opened at 21:26Z, this measurement does
+not present them as unseen. Both modes ran again at `f4a88cf67f48293ec299b1625218bda4f7828f0b`, a
+clean tree whose code equals `3b723bd4`
+([RETRIEVAL-RESULTS-f4a88cf6.json](RETRIEVAL-RESULTS-f4a88cf6.json), SHA-256
+`7e7b2467e3f3f4785f2d5093fb6f93df3b1d18760ae8ca7f27e0364900a4b164`):
+
+- Every class has the same numerator and denominator as at `d7d12f47` in both modes: ranked core
+  12/12, keyword 4/4, paraphrase 5/6, no-match 1/2, held-back 6/6, no misleading result; literal
+  unchanged. Two ranked rows, PP-01 and HB-01, order two non-primary entries differently, because
+  the re-reviewed record now wins its ties.
+- Ranked output: 510,226 characters in all, the largest 26,588. Lookups took 33.2 s in all and at
+  most 1.80 s, and `memory-audit` 4.2 s and 2.0 s. These times are higher than above because the
+  routine driver ran in another worktree at the same time.
+
 ## Effort of capture and reconciliation, as observed
 
 - The scope's reconciliation of `localized-repair-qualification` after C272 changed two files
@@ -145,3 +165,8 @@ accuracy is reported.
 - The expected IDs are the fixture writers' relevance judgments.
 - A no-match question holds only for the catalogs against which it was checked; as the corpus
   grows, a word of it can appear in a new record, as NM-01 shows.
+- The misleading-result rules catch the stale states they name. Their third rule compares the
+  ranked lookup's assessment with the audit's, which is the same computation on the same snapshot,
+  so it cannot fail in the ranked mode; and none of the rules would have caught a record with a
+  successor or with an earlier-context review returned as current, which the first independent
+  review found by counterexample and `eb35a9dc` corrected.

@@ -583,7 +583,7 @@
       "depends_on": [
         "TASK-033"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/development-memory-20261128/m2/CHECKS.json"
       ],
@@ -602,7 +602,7 @@
       "depends_on": [
         "TASK-034"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/development-memory-20261128/m2/review/REVIEW.md",
         "docs/engineering/development-memory-20261128/m2/review/ASSIGNMENT.md"
@@ -668,7 +668,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-034: classify the routine driver's run at 4bfd28ab against main's recorded run and write CHECKS.json.",
+  "next_action": "TASK-035: record the checks of the final candidate (driver at 3b723bd4, focused checks at the candidate), then ask the reviewer to re-review the changes since e0a982f1.",
   "blockers": [],
   "owner_waivers": [],
   "evaluation": {
@@ -773,6 +773,13 @@
         "PP-01: vocabulary, no alias table",
         "NM-01: its premise no longer holds, since the new record contains 'driver'; a fixture version 2 should replace it"
       ]
+    },
+    "results_after_first_review": {
+      "record": "docs/engineering/development-memory-20261128/m2/RETRIEVAL-RESULTS-f4a88cf6.json",
+      "sha256": "7e7b2467e3f3f4785f2d5093fb6f93df3b1d18760ae8ca7f27e0364900a4b164",
+      "corpus_revision": "f4a88cf67f48293ec299b1625218bda4f7828f0b",
+      "held_back_unseen": false,
+      "result": "equal to the measurement at d7d12f47 in every class of both modes"
     }
   },
   "lookup_callers": [
@@ -830,5 +837,14 @@
         "docs/engineering/development-memory-20261128/m2/CLOSEOUT-EXERCISES.md"
       ]
     }
-  ]
+  ],
+  "review": {
+    "first": {
+      "reviewed": "e0a982f10654355c30abedb59a9406bd8172bd9c",
+      "verdict": "changes required",
+      "findings": "M-1 to M-4 mandatory, O-1 to O-12 optional",
+      "record": "docs/engineering/development-memory-20261128/m2/review/REVIEW.md",
+      "response": "docs/engineering/development-memory-20261128/m2/review/RESPONSE.md"
+    }
+  }
 }

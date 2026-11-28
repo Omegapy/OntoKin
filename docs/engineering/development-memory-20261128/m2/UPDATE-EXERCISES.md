@@ -43,7 +43,13 @@ the helper's command line on a fixture repository outside the checkout, and its 
 
 ## What these exercises do not show
 
-They exercise one helper on one fixture with one simulated interruption. They show neither a
+They exercise one helper on one fixture with one simulated interruption. The interrupted update
+used a candidate whose two halves refer to each other, so the working-tree reader could detect the
+mixed pair; when the halves do not refer to each other, `check`, the audit and the ranked lookup
+accept the half-applied working tree and only its dirty state and the expected digests show it,
+as the first independent review showed (finding M-3). Both writers of MEM-AC-14 applied to one
+working tree; writers in two worktrees would each pass `memory-apply` and meet only when the second
+publication meets the first at the conditional Git or pull-request step. They show neither a
 crash at another point of the write, nor concurrent processes on two machines, nor the
 publication through GitHub, which the integration of this task exercises separately. No lease,
 lock shared across worktrees, journal or automatic replay was added: recovery is the writer's
