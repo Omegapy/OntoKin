@@ -7,14 +7,17 @@ runs the helper's own reader, as MEMORY-POLICY.md and the requirements document 
 from contextlib import redirect_stdout
 from copy import deepcopy
 import hashlib
+import inspect
 import io
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
+import socket
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from tools import chat_workflow, workflow_memory
 from tools.chat_workflow import Project, main
@@ -420,6 +423,469 @@ class SchemaTwoTests(ProjectFixture):
         self.assertTrue(json.loads(done.stdout)["passed"])
         self.assertIs(chat_workflow.Invalid, workflow_memory.Invalid)
         self.assertTrue(Project(self.root).validate()["passed"])
+
+
+
+class GitFixture(ProjectFixture):
+    """The fixture project as a real Git repository; bindings pin its actual commits and blobs."""
+
+    def setUp(self):
+        super().setUp()
+        self.git("init", "--quiet", "--template=", "-b", "main")
+        self.first = self.commit("Fixture project")
+
+    def git(self, *args, root=None, extra=None):
+        environment = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+        environment.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", **(extra or {}))
+        done = subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false",
+                               "-C", str(root or self.root), *args], env=environment, capture_output=True)
+        if done.returncode != 0:
+            raise AssertionError(f"git {' '.join(args)} failed: {done.stderr.decode()}")
+        return done.stdout.decode("utf-8", "replace").strip()
+
+    def commit(self, message, root=None):
+        self.save()
+        self.git("add", "-A", root=root)
+        self.git("commit", "--quiet", "--no-verify", "--allow-empty", "-m", message, root=root)
+        return self.git("rev-parse", "HEAD", root=root)
+
+    def blob_digest(self, revision, path, root=None):
+        environment = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+        data = subprocess.run(["git", "-C", str(root or self.root), "cat-file", "blob", f"{revision}:{path}"], env=environment,
+                              capture_output=True, check=True).stdout
+        return digest(data)
+
+    def audit(self, *args, root=None, expect=0):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            code = main(["--root", str(root or self.root), "memory-audit", *args])
+        result = json.loads(output.getvalue())
+        self.assertEqual(code, expect, result)
+        return result
+
+    @staticmethod
+    def entry(result, key):
+        return next(r for r in result["records"] if r["key"] == key)
+
+    @staticmethod
+    def codes(entry):
+        return sorted({d["code"] for d in entry["diagnostics"]})
+
+    def full_snapshot(self, root=None):
+        base = root or self.root
+        return {p.relative_to(base).as_posix(): digest(p.read_bytes()) for p in base.rglob("*") if p.is_file() and not p.is_symlink()}
+
+    def reviewed(self, record, revision, support="supported", applicability="current", modes=(), conditions=("Fixture profile",)):
+        """Give a record a review of its bindings as they are now; inputs are the bindings whose use is input or both."""
+        inputs = [b["id"] for b in record["source_bindings"] if b["use"] in {"input", "both"}]
+        record["applicability"] = {"conditions": list(conditions), "execution_modes": list(modes), "environments": [],
+                                   "check_bindings": inputs}
+        record["review"] = None
+        record["review"] = {"reviewed_at": "2026-11-28T12:00:00Z", "reviewer": "fixture reviewer", "inspected_revision": revision,
+                            "record_sha256": workflow_memory.record_digest(record), "support": support,
+                            "applicability": applicability, "rationale": "Inspected the bound versions."}
+        return record
+
+    def bind_feature(self, revision):
+        """M02, an implementation observation bound to its implementation, its test and its retained result."""
+        record = self.record("M02")
+        record["claim_class"] = "implementation_observation"
+        record["limitations"] = ["Fixture feature only"]
+        record["sources"] = ["src/feature.py", "tests/test_feature.py", "evidence/result.json"]
+        record["source_bindings"] = [
+            self.binding("impl", "src/feature.py", role="implementation", use="both", revision=revision,
+                         sha256=self.blob_digest(revision, "src/feature.py"), basis="git_blob"),
+            self.binding("test", "tests/test_feature.py", role="test", use="both", revision=revision,
+                         sha256=self.blob_digest(revision, "tests/test_feature.py"), basis="git_blob"),
+            self.binding("result", "evidence/result.json", role="artifact", use="evidence", revision=revision,
+                         sha256=self.blob_digest(revision, "evidence/result.json"), basis="git_blob")]
+        return self.reviewed(record, revision)
+
+
+class ByteCheckTests(GitFixture):
+    """TASK-009: digests with a named byte basis, pinned revisions without fetching, external and oversized sources."""
+
+    def test_digest_is_compared_only_with_bytes_of_its_basis(self):
+        # A real line-ending conversion: the blob holds LF, the checkout writes CRLF.
+        self.write(".gitattributes", "src/feature.py text eol=crlf\n")
+        base = self.commit("Convert line endings in checkouts")
+        (self.root / "src/feature.py").unlink()
+        self.git("checkout", "--", "src/feature.py")
+        self.assertEqual((self.root / "src/feature.py").read_bytes(), b"VALUE = 1\r\n")
+        self.assertEqual(self.git("status", "--porcelain"), "", "The conversion is no change to Git.")
+        record = self.record("M02")
+        record["source_bindings"] = [self.binding("impl", "src/feature.py", role="implementation", use="input", revision=base,
+                                                  sha256=self.blob_digest(base, "src/feature.py"), basis="git_blob")]
+        self.reviewed(record, base)
+        head = self.commit("Bind the implementation")
+        (self.root / "src/feature.py").unlink()
+        self.git("checkout", "--", "src/feature.py")
+        # The git_blob digest is compared with git_blob bytes, through HEAD, and matches.
+        working = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(working["bindings"][0]["input"], "matches")
+        self.assertIn("blob at HEAD", working["bindings"][0]["compared"])
+        self.assertEqual(working["current_applicability"], "reviewed_current")
+        # A working-tree digest of the converted bytes cannot be compared with blob bytes: a basis difference, no change.
+        record["source_bindings"][0].update(revision=None, sha256=digest(b"VALUE = 1\r\n"), byte_basis="working_tree")
+        self.reviewed(record, head)
+        recorded = self.commit("Bind the working-tree bytes")
+        (self.root / "src/feature.py").unlink()
+        self.git("checkout", "--", "src/feature.py")
+        self.assertEqual(self.entry(self.audit(), "memory:M02")["bindings"][0]["input"], "matches")
+        committed = self.entry(self.audit("--ref", recorded), "memory:M02")
+        self.assertEqual(committed["bindings"][0]["input"], "unknown")
+        self.assertIn("basis_differs", self.codes(committed))
+        self.assertNotIn("source_changed", self.codes(committed), "A basis difference is not a changed source.")
+        # A real change is a change on either basis.
+        self.write("src/feature.py", b"VALUE = 2\r\n")
+        self.assertIn("source_changed", self.codes(self.entry(self.audit(), "memory:M02")))
+        record["source_bindings"][0].update(revision=head, sha256=self.blob_digest(head, "src/feature.py"), byte_basis="git_blob")
+        self.reviewed(record, head)
+        self.save()
+        self.assertIn("source_changed", self.codes(self.entry(self.audit(), "memory:M02")))
+
+    def test_pinned_revision_is_read_locally_without_the_callers_git_variables(self):
+        revision = self.first
+        self.bind_feature(revision)
+        self.commit("Bind")
+        other = self.base / "other"
+        other.mkdir()
+        self.git("init", "--quiet", "--template=", root=other)
+        calls = []
+        real = subprocess.run
+
+        def record(argv, *arguments, **options):
+            calls.append((list(argv), dict(options.get("env") or {})))
+            return real(argv, *arguments, **options)
+
+        with patch.dict(os.environ, {"GIT_DIR": str(other / ".git"), "GIT_WORK_TREE": str(other), "GIT_NO_LAZY_FETCH": "0"}), \
+                patch.object(workflow_memory.subprocess, "run", record):
+            entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(entry["historical_support"], "supported")
+        self.assertTrue(calls)
+        for argv, environment in calls:
+            self.assertEqual(argv[0], "git")
+            self.assertIn("protocol.allow=never", argv)
+            self.assertEqual(environment.get("GIT_NO_LAZY_FETCH"), "1")
+            self.assertNotIn("GIT_DIR", environment)
+            self.assertNotIn("GIT_WORK_TREE", environment)
+            self.assertIn(argv[argv.index("-C") + 2], {"cat-file", "ls-tree", "rev-parse", "status", "symbolic-ref"})
+
+    def test_external_and_lfs_sources_are_never_reported_as_retained(self):
+        pointer = b"version https://git-lfs.github.com/spec/v1\noid sha256:" + b"a" * 64 + b"\nsize 1048576\n"
+        self.write("evidence/model.glb", pointer)
+        revision = self.commit("Add an LFS pointer")
+        record = self.record("M01")
+        url = "https://example.invalid/report"
+        record["sources"] = ["docs/decision.md", url, "evidence/model.glb"]
+        record["source_bindings"] = [self.binding("ext", url, path=None, role="context"),
+                                     self.binding("glb", "evidence/model.glb", role="artifact", revision=revision,
+                                                  sha256=digest(pointer), basis="git_blob")]
+        self.reviewed(record, revision)
+        self.commit("Bind")
+        with patch.object(socket.socket, "connect", side_effect=AssertionError("network")), \
+                patch.object(socket, "create_connection", side_effect=AssertionError("network")):
+            entry = self.entry(self.audit(), "memory:M01")
+        self.assertIn("external_uninspected", self.codes(entry))
+        self.assertIn("lfs_pointer_only", self.codes(entry))
+        self.assertEqual(entry["retention"], "unconfirmed")
+        self.assertEqual(next(b for b in entry["bindings"] if b["id"] == "ext")["evidence"], "uninspected")
+
+    def test_coverage_counts_and_unrecorded_or_oversized_bytes(self):
+        self.write("evidence/large.bin", b"0" * (workflow_memory.LIMIT + 1))
+        revision = self.commit("Add a large artifact")
+        record = self.record("M02")
+        record["sources"] = ["src/feature.py", "tests/test_feature.py", "evidence/large.bin", "evidence/result.json"]
+        record["source_bindings"] = [
+            self.binding("impl", "src/feature.py", role="implementation", use="evidence", revision=revision,
+                         sha256=self.blob_digest(revision, "src/feature.py"), basis="git_blob"),
+            self.binding("nodigest", "tests/test_feature.py", role="test", use="both"),
+            self.binding("large", "evidence/large.bin", role="artifact", use="both", revision=revision, sha256="0" * 64, basis="git_blob")]
+        self.commit("Bind")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(entry["coverage"], {"citations": 4, "bound_citations": 3, "bindings": 3, "verified_bindings": 1,
+                                             "unbound_citations": ["evidence/result.json"]})
+        self.assertIn("digest_unrecorded", self.codes(entry))
+        self.assertIn("input_too_large", self.codes(entry))
+        nodigest = next(b for b in entry["bindings"] if b["id"] == "nodigest")
+        self.assertEqual((nodigest["evidence"], nodigest["input"]), ("unverified", "unknown"), "No digest is never a byte match.")
+
+
+class AssessmentTests(GitFixture):
+    """TASK-010: one shared assessment for memory and knowledge; MEM-AC-04 to MEM-AC-09 on real bytes."""
+
+    def test_changed_bound_input_marks_only_its_dependents(self):
+        self.bind_feature(self.first)
+        capability = self.knowledge["capabilities"][0]
+        capability["source_bindings"] = [self.binding("impl", "src/feature.py", role="implementation", use="input",
+                                                      revision=self.first, sha256=self.blob_digest(self.first, "src/feature.py"),
+                                                      basis="git_blob")]
+        self.reviewed(capability, self.first)
+        self.commit("Bind and review")
+        before = self.audit()
+        self.assertEqual(self.entry(before, "memory:M02")["current_applicability"], "reviewed_current")
+        catalogs = {name: (self.root / f"docs/workflow/{name}.json").read_bytes() for name in ("memory", "knowledge")}
+        for path, changed in (("src/feature.py", "VALUE = 2\n"), ("tests/test_feature.py", "assert 1 == 1\n")):
+            with self.subTest(path=path):
+                self.write(path, changed)
+                after = self.audit()
+                entry = self.entry(after, "memory:M02")
+                changed_binding = next(b for b in entry["bindings"] if b["path"] == path)
+                self.assertEqual(changed_binding["input"], "changed")
+                self.assertIn("source_changed", self.codes(entry))
+                self.assertEqual(entry["current_applicability"], "needs_review")
+                self.assertEqual(entry["historical_support"], "supported", "The recorded evidence keeps its pinned bytes.")
+                self.assertEqual(self.entry(after, "memory:M01"), self.entry(before, "memory:M01"))
+                self.git("checkout", "--", path)
+        self.write("src/feature.py", "VALUE = 2\n")
+        knowledge = self.entry(self.audit(), "capability:feature")
+        self.assertIn("source_changed", self.codes(knowledge), "Knowledge entries use the same assessment and codes.")
+        for name, data in catalogs.items():
+            self.assertEqual((self.root / f"docs/workflow/{name}.json").read_bytes(), data, "An assessment was written.")
+
+    def test_unrelated_change_and_a_new_head_change_no_assessment(self):
+        self.bind_feature(self.first)
+        self.commit("Bind and review")
+        before = self.audit()
+        self.write("docs/unrelated.md", "Unrelated work.\n")
+        self.commit("Unrelated commit")
+        after = self.audit()
+        self.assertNotEqual(before["snapshot"]["head"], after["snapshot"]["head"])
+        def assessments(result):
+            # The target revision and the note on the HEAD comparison name the new head; nothing else may change.
+            return [dict({k: v for k, v in r.items() if k not in {"applicability_target", "bindings"}},
+                         bindings=[{k: v for k, v in b.items() if k != "compared"} for b in r["bindings"]]) for r in result["records"]]
+        self.assertEqual(assessments(before), assessments(after))
+        self.assertEqual(self.entry(after, "memory:M02")["current_applicability"], "reviewed_current")
+
+    def test_deleted_path_keeps_historical_support(self):
+        self.bind_feature(self.first)
+        capability = self.knowledge["capabilities"][0]
+        capability["source_bindings"] = [self.binding("impl", "src/feature.py", role="implementation", use="evidence",
+                                                      revision=self.first, sha256=self.blob_digest(self.first, "src/feature.py"),
+                                                      basis="git_blob")]
+        self.commit("Bind and review")
+        (self.root / "src/feature.py").unlink()
+        head = self.commit("Remove the implementation")
+        self.assertTrue(Project(self.root).validate()["passed"], "A pinned citation stays valid when its path is gone.")
+        for result in (self.audit(), self.audit("--ref", head)):
+            entry = self.entry(result, "memory:M02")
+            self.assertEqual(entry["historical_support"], "supported")
+            self.assertIn("missing_at_target", self.codes(entry))
+            self.assertEqual(entry["current_applicability"], "needs_review")
+
+    def test_pinned_object_unavailable_in_shallow_and_partial_clones(self):
+        self.bind_feature(self.first)
+        self.write("src/feature.py", "VALUE = 2\n")
+        record = self.record("M02")
+        record["source_bindings"][0]["use"] = "evidence"
+        self.reviewed(record, self.first)
+        self.commit("Change the implementation after the pinned version")
+        self.git("config", "uploadpack.allowfilter", "true")
+        missing_blob = self.git("rev-parse", f"{self.first}:src/feature.py")
+        source = "file://" + str(self.root)
+        for name, options in (("shallow", ["--depth", "1"]), ("partial", ["--filter=blob:none"])):
+            with self.subTest(clone=name):
+                clone = self.base / name
+                self.git("clone", "--quiet", *options, source, str(clone), root=self.base)
+                probe = ["cat-file", "-e", missing_blob]
+                with self.assertRaises(AssertionError, msg="The pinned blob must be absent before the audit."):
+                    self.git(*probe, root=clone, extra={"GIT_NO_LAZY_FETCH": "1"})
+                before = self.full_snapshot(clone)
+                entry = self.entry(self.audit(root=clone), "memory:M02")
+                self.assertEqual(entry["historical_support"], "unavailable")
+                self.assertNotEqual(entry["historical_support"], "mismatch", "Unavailable evidence is no disproved claim.")
+                explanation = " ".join(d["explanation"] for d in entry["diagnostics"] if d["code"] == "pinned_source_unavailable")
+                self.assertIn(self.first if name == "shallow" else missing_blob, explanation)
+                self.assertIn("nothing was fetched", explanation)
+                with self.assertRaises(AssertionError, msg="The audit fetched the pinned blob."):
+                    self.git(*probe, root=clone, extra={"GIT_NO_LAZY_FETCH": "1"})
+                self.assertEqual(self.full_snapshot(clone), before)
+
+    def test_altered_or_lost_evidence_is_reported_although_the_report_matches(self):
+        self.write(".gitignore", "*.log\n")
+        self.write("evidence/check.log", "checks passed\n")
+        revision = self.commit("Ignore logs")
+        self.assertNotIn("evidence/check.log", self.git("ls-files"), "The log is ignored and never committed.")
+        record = self.record("M02")
+        record["claim_class"] = "failure_observation"
+        record["sources"] = ["src/feature.py", "evidence/result.json", "evidence/run.log", "evidence/check.log"]
+        record["source_bindings"] = [
+            self.binding("report", "evidence/result.json", role="artifact", revision=revision,
+                         sha256=self.blob_digest(revision, "evidence/result.json"), basis="git_blob"),
+            self.binding("runlog", "evidence/run.log", role="artifact", sha256=digest(b"run log\n"), basis="working_tree"),
+            self.binding("checklog", "evidence/check.log", role="artifact", revision=revision,
+                         sha256=digest(b"checks passed\n"), basis="git_blob")]
+        self.reviewed(record, revision)
+        self.commit("Bind the evidence")
+        entry = self.entry(self.audit(), "memory:M02")
+        report = next(b for b in entry["bindings"] if b["id"] == "report")
+        self.assertEqual(report["evidence"], "verified", "The narrative report still matches its own digest.")
+        lost = next(b for b in entry["bindings"] if b["id"] == "checklog")
+        self.assertEqual(lost["evidence"], "mismatch", "The pinned revision never held the ignored log.")
+        self.assertEqual(entry["historical_support"], "mismatch")
+        self.write("evidence/run.log", "run log, edited later\n")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(next(b for b in entry["bindings"] if b["id"] == "runlog")["evidence"], "mismatch")
+        self.assertIn("evidence_mismatch", self.codes(entry))
+        self.assertEqual(entry["retention"], "unconfirmed")
+
+    def test_test_source_without_a_passing_receipt_is_no_observed_result(self):
+        record = self.record("M02")
+        record["claim_class"] = "execution_result"
+        record["sources"] = ["src/feature.py", "tests/test_feature.py", "evidence/result.json"]
+        record["source_bindings"] = [self.binding("test", "tests/test_feature.py", role="test", use="evidence", revision=self.first,
+                                                  sha256=self.blob_digest(self.first, "tests/test_feature.py"), basis="git_blob")]
+        self.reviewed(record, self.first)
+        self.commit("Bind the test only")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(entry["identity_check"], "passed")
+        self.assertEqual(entry["historical_support"], "unverified")
+        self.assertIn("receipt_required", self.codes(entry))
+        self.assertIsNone(entry["execution"]["observed"])
+        receipt = {"command": "python -m unittest tests/test_feature.py", "observed_at": "2026-11-28T11:00:00Z",
+                   "tested_revision": self.first, "tested_base": None, "tested_dirty": False, "tested_patch_sha256": None,
+                   "environment": "CPython 3.12.13, macOS arm64", "outcome": "passed",
+                   "outputs": [{"path": "evidence/run.log", "sha256": digest(b"run log\n")}], "scope": None,
+                   "known_baseline_failures": []}
+        record["source_bindings"].append(dict(self.binding("receipt", "evidence/result.json", role="receipt", revision=self.first,
+                                                           sha256=self.blob_digest(self.first, "evidence/result.json"),
+                                                           basis="git_blob"), receipt=receipt))
+        self.reviewed(record, self.first)
+        self.commit("Bind an incomplete receipt")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(entry["historical_support"], "unverified")
+        self.assertIn("scope", next(d["explanation"] for d in entry["diagnostics"] if d["code"] == "receipt_required"))
+        receipt["scope"] = "One fixture test; no baseline failure"
+        self.reviewed(record, self.first)
+        self.commit("Complete the receipt")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(entry["historical_support"], "supported")
+        self.assertEqual(entry["execution"]["observed"]["passing"], True)
+        self.assertEqual(entry["execution"]["observed"]["tested_revision"], self.first)
+        receipt["outcome"] = "failed"
+        self.reviewed(record, self.first)
+        self.commit("A failed run")
+        self.assertFalse(self.entry(self.audit(), "memory:M02")["execution"]["observed"]["passing"])
+
+    def test_matching_bytes_without_review_are_unverified(self):
+        self.bind_feature(self.first)
+        self.record("M02")["review"] = None
+        self.commit("Bindings without a review")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual((entry["identity_check"], entry["historical_support"], entry["current_applicability"]),
+                         ("passed", "unverified", "unknown"))
+        self.assertIn("review_required", self.codes(entry))
+        self.assertEqual(entry["retention"], "retained")
+
+    def test_reviewed_current_is_withdrawn_when_record_or_supersession_changes(self):
+        self.bind_feature(self.first)
+        self.commit("Review")
+        self.record("M02")["summary"] = "The feature value is two."
+        self.commit("Edit the claim without a new review")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(entry["current_applicability"], "needs_review")
+        self.assertIn("the record changed after its review", " ".join(d["explanation"] for d in entry["diagnostics"]))
+        self.setUp()
+        self.bind_feature(self.first)
+        self.memory["records"].append(dict(deepcopy(self.record("M01")), id="M03", supersedes="M02",
+                                           summary="The feature value is decided elsewhere."))
+        self.memory["records"][-1].update(deepcopy(V2_MEMORY_DEFAULTS))
+        self.commit("Supersede M02 without marking it")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(entry["navigation"]["successors"], ["M03"])
+        self.assertEqual(entry["current_applicability"], "needs_review")
+        self.record("M02")["status"] = "superseded"
+        self.commit("Mark it superseded")
+        self.assertEqual(self.entry(self.audit(), "memory:M02")["current_applicability"], "historical_only")
+
+    def test_reverse_map_is_computed_from_the_catalogs(self):
+        self.bind_feature(self.first)
+        self.record("M01")["related_capabilities"] = ["feature"]
+        self.commit("Link")
+        result = self.audit()
+        self.assertEqual(result["reverse_map"]["paths"]["src/feature.py"], ["capability:feature", "memory:M02"])
+        self.assertEqual(result["reverse_map"]["capabilities"]["feature"], ["capability:feature", "memory:M01"])
+        affected = self.audit("--path", "src/feature.py")
+        self.assertEqual([r["key"] for r in affected["records"]], ["memory:M02", "capability:feature"])
+        self.assertEqual(self.audit("--capability", "feature")["filter"]["matched"], 2)
+
+
+class AuditCommandTests(GitFixture):
+    """TASK-011: the audit's output, one snapshot for both catalogs, and the read-only, offline rule."""
+
+    def test_output_schema_totals_and_notice(self):
+        result = self.audit()
+        self.assertEqual(result["output_schema"], "ontokin.memory-audit/1")
+        self.assertEqual(result["totals"]["entries"], {"capability": 1, "memory": 2, "term": 1})
+        self.assertEqual(result["totals"]["diagnostics"], {"legacy_unverified": 4})
+        self.assertEqual(result["totals"]["relationships_not_assessed"], 1)
+        for entry in result["records"]:
+            for key in ("coverage", "historical_support", "current_applicability", "retention", "diagnostics"):
+                self.assertIn(key, entry)
+        self.assertIn("Local structural check only", result["notice"])
+        self.assertTrue(Project(self.root).validate()["passed"], "Unverified records do not make check fail.")
+
+    def test_ref_reads_both_catalogs_from_the_named_commit(self):
+        committed = self.first
+        self.memory["records"].append(dict(deepcopy(self.record("M01")), id="M09", summary="Only in the working tree."))
+        self.save()
+        working = self.audit()
+        self.assertEqual(working["snapshot"]["snapshot_kind"], "working_tree")
+        self.assertTrue(working["snapshot"]["provisional"])
+        self.assertTrue(working["snapshot"]["dirty"])
+        self.assertIn("memory:M09", [r["key"] for r in working["records"]])
+        at_commit = self.audit("--ref", committed)
+        self.assertEqual(at_commit["snapshot"], {"snapshot_kind": "commit", "provisional": False, "revision": committed,
+                                                 "note": at_commit["snapshot"]["note"]})
+        self.assertNotIn("memory:M09", [r["key"] for r in at_commit["records"]])
+        self.assertEqual(at_commit["catalogs"]["memory"]["sha256"], self.blob_digest(committed, "docs/workflow/memory.json"))
+
+    def test_unavailable_commit_and_inconsistent_working_tree(self):
+        result = self.audit("--ref", "9" * 40, expect=1)
+        self.assertIn("9" * 40, result["errors"][0])
+        self.assertIn("nothing was fetched", result["errors"][0])
+        self.record("M01")["related_capabilities"] = ["planned-capability"]
+        self.save()
+        working = self.audit(expect=1)
+        self.assertIn("catalog_inconsistent", " ".join(working["errors"]))
+        self.assertEqual(self.audit("--ref", self.first)["snapshot"]["revision"], self.first)
+
+    def test_recorded_observed_main_never_selects_the_snapshot(self):
+        self.write("docs/later.md", "Later.\n")
+        later = self.commit("Later")
+        self.current["observed_main"] = self.first
+        self.save()
+        result = self.audit()
+        self.assertEqual(result["snapshot"]["head"], later)
+        for code in (inspect.getsource(workflow_memory), inspect.getsource(Project.memory_audit),
+                     inspect.getsource(Project.validate_catalogs), inspect.getsource(chat_workflow.main)):
+            self.assertNotIn("observed_main", code)
+
+    def test_audit_writes_nothing_contacts_nothing_and_runs_no_record_text(self):
+        self.bind_feature(self.first)
+        canary = self.base / "canary"
+        self.record("M01")["summary"] = f"$(touch {canary}); rm -rf {self.root}"
+        self.record("M02")["source_bindings"][0]["locator"] = f"`touch {canary}`"
+        self.reviewed(self.record("M02"), self.first)
+        head = self.commit("Hostile text")
+        before = self.full_snapshot()
+        calls = []
+        real = subprocess.run
+
+        def record(argv, *arguments, **options):
+            calls.append(list(argv))
+            return real(argv, *arguments, **options)
+
+        with patch.object(socket.socket, "connect", side_effect=AssertionError("network")), \
+                patch.object(socket, "create_connection", side_effect=AssertionError("network")), \
+                patch.object(workflow_memory.subprocess, "run", record):
+            for args in ((), ("--ref", head), ("--path", "src/feature.py")):
+                self.audit(*args)
+        self.assertEqual(self.full_snapshot(), before, "The audit changed a file, the index or a ref.")
+        self.assertFalse(canary.exists())
+        self.assertTrue(all(argv[0] == "git" and "-c" in argv for argv in calls))
+        self.assertTrue(all(argv[argv.index("-C") + 2] in {"cat-file", "ls-tree", "rev-parse", "status", "symbolic-ref"} for argv in calls))
 
 
 if __name__ == "__main__":

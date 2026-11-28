@@ -21,7 +21,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
@@ -64,8 +63,11 @@ NOTICE = "Local structural check only; live GitHub state and the truth of cited 
 
 
 class Project:
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, snapshot: Any = None):
+        """``snapshot`` is None for the working tree of ``root``, or a workflow_memory.CommitSnapshot."""
         self.root = root.resolve()
+        self.snapshot = snapshot
+        self.digests: dict[str, str] = {}
         self.errors: list[str] = []
         self.registry: dict = {}
         self.current: dict = {}
@@ -77,6 +79,12 @@ class Project:
     def path(self, value: Any, label: str, exists: bool = True, directory: bool = False) -> Path:
         raw = workflow_memory.safe_relative(value, label)
         target = self.root.joinpath(*PurePosixPath(raw).parts)
+        if self.snapshot is not None:
+            # A commit's tree has no link to follow: a symbolic link is no regular file.
+            if exists:
+                require(self.snapshot.is_dir(raw) if directory else self.snapshot.is_file(raw),
+                        f"{label}: missing {'directory' if directory else 'file'} {raw} at {self.snapshot.revision}")
+            return target
         require(target.resolve().is_relative_to(self.root), f"{label}: path escapes repository")
         if exists:
             require(target.is_dir() if directory else target.is_file(), f"{label}: missing {'directory' if directory else 'file'} {raw}")
@@ -101,7 +109,12 @@ class Project:
 
     def load(self, relative: str, versions: tuple[int, ...] = (1,)) -> dict:
         file = self.path(relative, relative)
-        require(file.stat().st_size <= LIMIT, f"{relative}: exceeds {LIMIT}-byte input limit")
+        if self.snapshot is not None:
+            raw = self.snapshot.read_bytes(relative, relative)
+        else:
+            require(file.stat().st_size <= LIMIT, f"{relative}: exceeds {LIMIT}-byte input limit")
+            raw = file.read_bytes()
+        self.digests[relative] = hashlib.sha256(raw).hexdigest()
         def unique_object(pairs: list[tuple[str, Any]]) -> dict:
             result = {}
             for key, value in pairs:
@@ -109,7 +122,7 @@ class Project:
                 result[key] = value
             return result
         try:
-            data = mapping(json.loads(file.read_text(encoding="utf-8"), object_pairs_hook=unique_object), relative)
+            data = mapping(json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object), relative)
         except (UnicodeError, json.JSONDecodeError) as exc:
             raise Invalid(f"{relative}: invalid UTF-8 JSON: {exc}") from exc
         require(type(data.get("schema_version")) is int and data["schema_version"] in versions,
@@ -444,22 +457,34 @@ class Project:
                 self.errors.append(str(exc))
         return self.report()
 
+    def validate_catalogs(self) -> dict:
+        """Only the two catalogs and the registry that names them, from the selected snapshot (memory-audit --ref)."""
+        try:
+            self.registry = self.load(REGISTRY, (1, 2))
+            for key in ("memory", "knowledge"):
+                self.path(self.registry.get(key), f"registry.{key}")
+        except (Invalid, OSError, UnicodeError, RuntimeError) as exc:
+            self.errors.append(str(exc))
+            return self.report()
+        for procedure in (self.validate_memory, self.validate_knowledge, self.validate_catalog_links):
+            try:
+                procedure()
+            except (Invalid, OSError, UnicodeError, RuntimeError) as exc:
+                self.errors.append(str(exc))
+        return self.report()
+
     def report(self) -> dict:
         return {"passed": not self.errors, "errors": self.errors, "tasks_checked": len(self.tasks), "notice": NOTICE}
 
+    def memory_audit(self, snapshot: Any, paths: tuple = (), capabilities: tuple = ()) -> dict:
+        catalogs = {name: {"path": self.registry[name], "sha256": self.digests[self.registry[name]]} for name in ("memory", "knowledge")}
+        return workflow_memory.audit(self.memory, self.knowledge, snapshot, catalogs, paths, capabilities, NOTICE)
+
     def local_git(self, top_only: bool = False) -> dict:
         # Another repository named in the caller's environment is not this checkout, and nothing is fetched.
-        environment = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-        environment["GIT_NO_LAZY_FETCH"] = "1"
-
         def run(*args: str) -> str | None:
-            try:
-                output = subprocess.run(["git", "--no-optional-locks", "-c", "core.fsmonitor=false",
-                                         "-C", str(self.root), *args], capture_output=True,
-                                        text=True, timeout=5, check=True, env=environment)
-                return output.stdout.strip()
-            except (OSError, subprocess.SubprocessError):
-                return None
+            done = workflow_memory.run_git(self.root, *args, timeout=5)
+            return done.stdout.decode("utf-8", "replace").strip() if done is not None and done.returncode == 0 else None
         head = run("rev-parse", "HEAD")
         if top_only and head and Path(run("rev-parse", "--show-toplevel") or "/").resolve() != self.root:
             head = None  # A surrounding repository is not this checkout.
@@ -575,11 +600,15 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1], help="repository checkout root")
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("check", "brief", "lookup", "new-task"):
+    for name in ("check", "brief", "lookup", "new-task", "memory-audit"):
         command = commands.add_parser(name)
         command.add_argument("--json", action="store_true", help="emit machine-readable JSON")
         if name == "lookup":
             command.add_argument("query")
+        if name == "memory-audit":
+            command.add_argument("--ref", help="full commit SHA: read both catalogs and the current inputs from this commit")
+            command.add_argument("--path", action="append", default=[], help="report only the entries that this path affects")
+            command.add_argument("--capability", action="append", default=[], help="report only the entries that this capability affects")
         if name == "new-task":
             command.add_argument("id")
             command.add_argument("--title", required=True)
@@ -588,7 +617,17 @@ def main(argv: list[str] | None = None) -> int:
             command.add_argument("--mode", help="execution mode to record, local or browser; required before the task is selected")
     args = parser.parse_args(argv)
     project = Project(args.root)
-    result = project.validate()
+    snapshot = None
+    if args.command == "memory-audit" and args.ref is not None:
+        # One commit for both catalogs; the working tree, valid or not, is not read.
+        try:
+            snapshot = workflow_memory.CommitSnapshot(project.root, args.ref)
+            project = Project(args.root, snapshot)
+            result = project.validate_catalogs()
+        except (Invalid, OSError, RuntimeError) as exc:
+            result = {"passed": False, "errors": [str(exc)], "notice": NOTICE}
+    else:
+        result = project.validate()
     if result["passed"]:
         try:
             if args.command == "brief":
@@ -597,10 +636,13 @@ def main(argv: list[str] | None = None) -> int:
                 result = project.lookup(args.query)
             elif args.command == "new-task":
                 result = project.new_task(args.id, args.title, args.intent, args.base, args.mode)
+            elif args.command == "memory-audit":
+                result = project.memory_audit(snapshot or workflow_memory.WorkingTree(project.root),
+                                              tuple(args.path), tuple(args.capability))
         except (Invalid, OSError, RuntimeError) as exc:
             result = {"passed": False, "errors": [str(exc)], "notice": NOTICE}
     failed = result.get("passed") is False
-    if args.json or args.command in {"brief", "lookup"}:
+    if args.json or args.command in {"brief", "lookup", "memory-audit"}:
         print(json.dumps(result, indent=2, ensure_ascii=False))
     elif failed:
         print("Workflow check failed:")

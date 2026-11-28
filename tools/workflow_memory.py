@@ -8,12 +8,15 @@ remote, executes text from a record or writes a file unless a caller asks for a 
 
 from __future__ import annotations
 
+from collections import Counter
 from datetime import datetime
 import hashlib
 import ipaddress
 import json
-from pathlib import PurePosixPath
+import os
+from pathlib import Path, PurePosixPath
 import re
+import subprocess
 from typing import Any, Callable
 from urllib.parse import urlsplit
 
@@ -342,3 +345,510 @@ def validate_links(memory: dict, knowledge: dict) -> None:
         for name in record.get("related_capabilities", []):
             require(name in capabilities,
                     f"catalog_inconsistent: memory {record.get('id')}.related_capabilities names unknown capability {name}")
+
+
+# --- Git and snapshots -------------------------------------------------------------------------
+
+AUDIT_SCHEMA = "ontokin.memory-audit/1"
+AUDIT_NOTICE = ("Assessments are computed from the named snapshot and written nowhere. A matching digest identifies bytes and "
+                "proves no claim; a review is checked for presence and binding, not for correct reasoning.")
+REGULAR_MODES = {"100644", "100755"}
+LFS_POINTER = b"version https://git-lfs.github.com/spec/v1"
+
+
+def git_environment() -> dict[str, str]:
+    """The caller's GIT_ variables name other repositories or objects; a missing object is never fetched."""
+    environment = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    environment.update(GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
+    return environment
+
+
+def run_git(root: Path, *args: str, timeout: int = 30) -> subprocess.CompletedProcess | None:
+    """The one entry point for Git: local reads only, no optional locks, no transport protocol, no lazy fetch."""
+    try:
+        return subprocess.run(["git", "--no-optional-locks", "-c", "core.fsmonitor=false", "-c", "protocol.allow=never",
+                               "-C", str(root), *args], capture_output=True, timeout=timeout, env=git_environment())
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+class GitObjects:
+    """Read-only access to the local object store of one checkout; a missing object is reported, not fetched."""
+
+    def __init__(self, root: Path):
+        self.root = root
+        self.trees: dict[str, dict[str, tuple[str, str]] | None] = {}
+
+    def commit_available(self, revision: str) -> bool:
+        done = run_git(self.root, "cat-file", "-e", f"{revision}^{{commit}}")
+        return done is not None and done.returncode == 0
+
+    def tree(self, revision: str) -> dict[str, tuple[str, str]] | None:
+        """Path to (mode, object) for one commit, or None when the commit or a tree is not held locally."""
+        if revision not in self.trees:
+            listing = None
+            if self.commit_available(revision):
+                done = run_git(self.root, "ls-tree", "-r", "-z", "--full-tree", revision)
+                if done is not None and done.returncode == 0:
+                    listing = {}
+                    for item in done.stdout.split(b"\0"):
+                        if item:
+                            meta, path = item.split(b"\t", 1)
+                            mode, _, oid = meta.decode("ascii").split(" ")
+                            listing[path.decode("utf-8", "surrogateescape")] = (mode, oid)
+            self.trees[revision] = listing
+        return self.trees[revision]
+
+    def read(self, revision: str, path: str) -> tuple[str, bytes | None, str | None]:
+        """("ok", bytes, None) or a status absent, not_regular, too_large or unavailable with its explanation."""
+        tree = self.tree(revision)
+        if tree is None:
+            return "unavailable", None, f"commit {revision} is not in the local object store; nothing was fetched"
+        entry = tree.get(path)
+        if entry is None:
+            return "absent", None, f"{path} does not exist at {revision}"
+        mode, oid = entry
+        if mode not in REGULAR_MODES:
+            return "not_regular", None, f"{path} at {revision} is not a regular file (mode {mode})"
+        size = run_git(self.root, "cat-file", "-s", oid)
+        if size is None or size.returncode != 0:
+            return "unavailable", None, f"object {oid} of {path} at {revision} is not in the local object store; nothing was fetched"
+        if int(size.stdout.strip() or 0) > LIMIT:
+            return "too_large", None, f"{path} at {revision} exceeds the {LIMIT}-byte input limit and was not read"
+        blob = run_git(self.root, "cat-file", "blob", oid)
+        if blob is None or blob.returncode != 0:
+            return "unavailable", None, f"object {oid} of {path} at {revision} is not in the local object store; nothing was fetched"
+        return "ok", blob.stdout, None
+
+
+class WorkingTree:
+    """The checkout's files as they are: a provisional snapshot."""
+
+    kind, basis, immutable = "working_tree", "working_tree", False
+
+    def __init__(self, root: Path, objects: GitObjects | None = None):
+        self.root = root.resolve()
+        self.objects = objects or GitObjects(self.root)
+
+    def locate(self, raw: str, label: str) -> Path:
+        target = self.root.joinpath(*PurePosixPath(safe_relative(raw, label)).parts)
+        require(target.resolve().is_relative_to(self.root), f"{label}: path escapes repository")
+        return target
+
+    def read(self, raw: str, label: str = "path") -> tuple[str, bytes | None, str | None]:
+        target = self.locate(raw, label)
+        if not target.is_file():
+            return "absent", None, f"{raw} is absent from the working tree"
+        if target.stat().st_size > LIMIT:
+            return "too_large", None, f"{raw} exceeds the {LIMIT}-byte input limit and was not read"
+        return "ok", target.read_bytes(), None
+
+    def head(self) -> str | None:
+        if not hasattr(self, "_head"):
+            done = run_git(self.root, "rev-parse", "--verify", "--quiet", "HEAD^{commit}", timeout=10)
+            self._head = done.stdout.decode("ascii", "replace").strip() if done is not None and done.returncode == 0 else None
+        return self._head
+
+    def unmodified(self, raw: str) -> bool:
+        """Git reports no change for this path: it is tracked, and its file equals HEAD's blob after conversion."""
+        done = run_git(self.root, "status", "--porcelain=v1", "-z", "--untracked-files=all", "--", raw, timeout=10)
+        return done is not None and done.returncode == 0 and not done.stdout
+
+    def current(self, raw: str, basis: str) -> tuple[str, bytes | None, str | None, str | None]:
+        """Current bytes of a path on the recorded basis: (status, bytes, basis of those bytes, note).
+
+        For a git_blob digest an unmodified tracked file is compared through its blob at HEAD, so that a line-ending
+        or filter conversion of the checkout is not reported as a change. A file that Git reports as changed or
+        untracked is compared as it is."""
+        status, data, explanation = self.read(raw)
+        if status != "ok" or basis != "git_blob":
+            return status, data, "working_tree", explanation
+        head = self.head()
+        if head is not None and self.unmodified(raw):
+            entry = (self.objects.tree(head) or {}).get(raw)
+            if entry is not None and entry[0] in REGULAR_MODES:
+                blob_status, blob, blob_explanation = self.objects.read(head, raw)
+                if blob_status == "ok":
+                    return "ok", blob, "git_blob", f"compared with the blob at HEAD {head}, which Git reports unchanged in the working tree"
+        if head is not None:
+            return "ok", data, "git_blob", "Git reports the working-tree file as changed or untracked, so its bytes are compared as they are"
+        return "ok", data, "working_tree", explanation
+
+    def describe(self) -> dict:
+        def output(*args: str) -> str | None:
+            done = run_git(self.root, *args, timeout=10)
+            return done.stdout.decode("utf-8", "replace").strip() if done is not None and done.returncode == 0 else None
+        head = output("rev-parse", "HEAD")
+        status = output("status", "--porcelain", "--untracked-files=normal") if head else None
+        return {"snapshot_kind": "working_tree", "provisional": True, "head": head,
+                "branch": output("symbolic-ref", "--quiet", "--short", "HEAD") if head else None,
+                "dirty": bool(status) if status is not None else None,
+                "note": "Provisional: the files of the working tree, committed or not."}
+
+
+class CommitSnapshot:
+    """One locally available commit, read from Git objects only."""
+
+    kind, basis, immutable = "commit", "git_blob", True
+
+    def __init__(self, root: Path, revision: Any, objects: GitObjects | None = None):
+        sha(revision, "--ref")
+        self.root = root.resolve()
+        self.revision = revision
+        self.objects = objects or GitObjects(self.root)
+        require(self.objects.tree(revision) is not None,
+                f"--ref {revision}: the commit is not available in the local object store; nothing was fetched")
+
+    def entry(self, raw: str) -> tuple[str, str] | None:
+        return self.objects.tree(self.revision).get(raw)
+
+    def is_file(self, raw: str) -> bool:
+        entry = self.entry(raw)
+        return entry is not None and entry[0] in REGULAR_MODES
+
+    def is_dir(self, raw: str) -> bool:
+        return any(path.startswith(raw + "/") for path in self.objects.tree(self.revision))
+
+    def read(self, raw: str, label: str = "path") -> tuple[str, bytes | None, str | None]:
+        return self.objects.read(self.revision, safe_relative(raw, label))
+
+    def current(self, raw: str, basis: str) -> tuple[str, bytes | None, str | None, str | None]:
+        status, data, explanation = self.read(raw)
+        return status, data, "git_blob", explanation
+
+    def read_bytes(self, raw: str, label: str) -> bytes:
+        status, data, explanation = self.read(raw, label)
+        require(status == "ok", f"{label}: {explanation}")
+        return data
+
+    def describe(self) -> dict:
+        return {"snapshot_kind": "commit", "provisional": False, "revision": self.revision,
+                "note": "Both catalogs and every current-applicability input were read from this commit's Git objects."}
+
+
+# --- Source bindings: byte checks ---------------------------------------------------------------
+
+def diagnostic(code: str, source: str | None, explanation: str) -> dict:
+    return {"code": code, "source": source, "explanation": explanation}
+
+
+def compare(binding: dict, data: bytes, data_basis: str) -> str:
+    """match, differs (same basis) or basis_differs. A digest is compared only with bytes of its own basis."""
+    if hashlib.sha256(data).hexdigest() == binding["sha256"]:
+        return "match"
+    return "differs" if binding["byte_basis"] == data_basis else "basis_differs"
+
+
+def check_binding(binding: dict, snapshot) -> dict:
+    """Identity checks of one binding at the snapshot; the evidence and input states it supports."""
+    label = f"{binding['id']} ({binding['path'] or binding['source_ref']})"
+    result = {"id": binding["id"], "source_ref": binding["source_ref"], "role": binding["role"], "use": binding["use"],
+              "path": binding["path"], "revision": binding["revision"], "byte_basis": binding["byte_basis"],
+              "evidence": None, "input": None, "immutable": None, "lfs_pointer": False, "compared": None, "diagnostics": []}
+    wants_evidence = binding["use"] in {"evidence", "both"}
+    wants_input = binding["use"] in {"input", "both"}
+    issues = result["diagnostics"]
+    if binding["path"] is None:
+        issues.append(diagnostic("external_uninspected", label, "External citation without local bytes; the offline checker "
+                                 "does not inspect it and never fetches it."))
+        result["evidence"] = "uninspected" if wants_evidence else None
+        result["input"] = "uninspected" if wants_input else None
+        return result
+    if binding["sha256"] is None:
+        issues.append(diagnostic("digest_unrecorded", label, "No digest with a byte basis is recorded, so no byte match can be reported."))
+        result["evidence"] = "unverified" if wants_evidence else None
+        result["input"] = "unknown" if wants_input else None
+        return result
+    if wants_evidence:
+        if binding["revision"] is not None:
+            status, data, explanation = snapshot.objects.read(binding["revision"], binding["path"])
+            basis, immutable = "git_blob", True
+        else:
+            status, data, basis, explanation = snapshot.current(binding["path"], binding["byte_basis"])
+            immutable = snapshot.immutable
+        if status == "unavailable":
+            issues.append(diagnostic("pinned_source_unavailable", label, f"{explanation}. The claim is not disproved."))
+            result["evidence"] = "unavailable"
+        elif status in {"absent", "not_regular"} and binding["revision"] is not None:
+            issues.append(diagnostic("evidence_mismatch", label, f"The pinned revision holds no regular file at this path: {explanation}."))
+            result["evidence"] = "mismatch"
+        elif status in {"absent", "not_regular"}:
+            issues.append(diagnostic("missing_at_target", label, f"{explanation}; no revision is pinned for this evidence."))
+            result["evidence"] = "unavailable"
+        elif status == "too_large":
+            issues.append(diagnostic("input_too_large", label, explanation))
+            result["evidence"] = "unverified"
+        else:
+            outcome = compare(binding, data, basis)
+            result["lfs_pointer"] = data.startswith(LFS_POINTER)
+            if result["lfs_pointer"]:
+                issues.append(diagnostic("lfs_pointer_only", label, "The bound bytes are a Git LFS pointer; its payload is not verified."))
+            if outcome == "match":
+                result["evidence"], result["immutable"] = "verified", immutable
+            elif outcome == "differs":
+                issues.append(diagnostic("evidence_mismatch", label, f"The retained {basis} bytes do not match the recorded SHA-256."))
+                result["evidence"] = "mismatch"
+            else:
+                issues.append(diagnostic("basis_differs", label, f"The recorded digest is of {binding['byte_basis']} bytes and the "
+                                         f"available {basis} bytes differ; a conversion can cause this, so neither a match nor a change is reported."))
+                result["evidence"] = "unverified"
+    if wants_input:
+        status, data, basis, explanation = snapshot.current(binding["path"], binding["byte_basis"])
+        if status == "ok" and explanation:
+            result["compared"] = explanation
+        if status in {"absent", "not_regular"}:
+            issues.append(diagnostic("missing_at_target", label, f"{explanation}."))
+            result["input"] = "missing"
+        elif status == "too_large":
+            issues.append(diagnostic("input_too_large", label, explanation))
+            result["input"] = "unknown"
+        elif status == "unavailable":
+            issues.append(diagnostic("pinned_source_unavailable", label, f"{explanation}."))
+            result["input"] = "unknown"
+        else:
+            outcome = compare(binding, data, basis)
+            if outcome == "match":
+                result["input"] = "matches"
+            elif outcome == "differs":
+                issues.append(diagnostic("source_changed", label, f"The current bytes ({basis} basis) differ from the reviewed version."))
+                result["input"] = "changed"
+            else:
+                issues.append(diagnostic("basis_differs", label, f"The recorded digest is of {binding['byte_basis']} bytes and the "
+                                         f"snapshot gives {basis} bytes that differ; a conversion can cause this, so neither a match "
+                                         "nor a change is reported."))
+                result["input"] = "unknown"
+    return result
+
+
+def coverage(citations: list, bindings: list, checks: list[dict]) -> dict:
+    bound = {b["source_ref"] for b in bindings}
+    verified = sum(1 for c in checks if c["path"] is not None and c["evidence"] in {None, "verified"} and c["input"] in {None, "matches"}
+                   and (c["evidence"] is not None or c["input"] is not None))
+    return {"citations": len(citations), "bound_citations": len(bound & set(citations)), "bindings": len(bindings),
+            "verified_bindings": verified, "unbound_citations": [c for c in citations if c not in bound]}
+
+
+# --- Computed assessments -----------------------------------------------------------------------
+
+RECEIPT_REQUIRED = ("command", "observed_at", "environment", "outcome", "scope")
+
+
+def receipt_gaps(receipt: Any) -> list[str]:
+    """The contents that an execution claim needs and this receipt does not give."""
+    if not isinstance(receipt, dict):
+        return ["receipt"]
+    gaps = [key for key in RECEIPT_REQUIRED if not receipt.get(key)]
+    clean = receipt.get("tested_revision") is not None and not receipt.get("tested_dirty")
+    dirty = (receipt.get("tested_dirty") is True and receipt.get("tested_base") is not None
+             and receipt.get("tested_patch_sha256") is not None)
+    if not (clean or dirty):
+        gaps.append("tested code identity")
+    if not receipt.get("outputs"):
+        gaps.append("outputs")
+    if not isinstance(receipt.get("known_baseline_failures"), list):
+        gaps.append("known_baseline_failures")
+    return gaps
+
+
+def entries(memory: dict, knowledge: dict):
+    """Every assessed entry as (kind, record, citations); relationships carry no bindings and are not assessed."""
+    for record in memory["records"]:
+        yield "memory", record, record["sources"]
+    for term in knowledge["terms"]:
+        yield "term", term, term["authority"]
+    for capability in knowledge["capabilities"]:
+        yield "capability", capability, capability["sources"]
+
+
+def successors(memory: dict) -> dict[str, list[str]]:
+    """The computed reverse of supersedes; no catalog stores it."""
+    result: dict[str, list[str]] = {}
+    for record in memory["records"]:
+        if record.get("supersedes"):
+            result.setdefault(record["supersedes"], []).append(record["id"])
+    return {key: sorted(value) for key, value in result.items()}
+
+
+def reverse_map(memory: dict, knowledge: dict) -> dict:
+    """Which entries a path or a capability ID affects, computed from the catalogs on each run."""
+    paths: dict[str, set[str]] = {}
+    capabilities: dict[str, set[str]] = {}
+    for kind, record, citations in entries(memory, knowledge):
+        key = f"{kind}:{record['id']}"
+        for citation in citations:
+            path = citation_path(citation)
+            if path:
+                paths.setdefault(path, set()).add(key)
+        for binding in record.get("source_bindings") or []:
+            if binding["path"]:
+                paths.setdefault(binding["path"], set()).add(key)
+        for name in record.get("related_capabilities") or []:
+            capabilities.setdefault(name, set()).add(key)
+        if kind == "capability":
+            capabilities.setdefault(record["id"], set()).add(key)
+    return {"paths": {k: sorted(v) for k, v in sorted(paths.items())},
+            "capabilities": {k: sorted(v) for k, v in sorted(capabilities.items())}}
+
+
+def assess_entry(kind: str, record: dict, citations: list, snapshot, later: dict[str, list[str]], mode: str | None = None) -> dict:
+    """Historical support, current applicability, retention and diagnostics of one entry at one snapshot."""
+    key = record["id"]
+    bindings = record.get("source_bindings") or []
+    checks = [check_binding(binding, snapshot) for binding in bindings]
+    review = record.get("review")
+    applicability = record.get("applicability")
+    status = record.get("status")
+    claim_class = record.get("claim_class") if kind == "memory" else None
+    issues = [item for check in checks for item in check["diagnostics"]]
+    evidence = [check for check in checks if check["evidence"] is not None]
+    digested = [check for binding, check in zip(bindings, checks) if binding["path"] is not None and binding["sha256"] is not None]
+
+    if not digested:
+        identity = "not_performed"
+    elif any(c["evidence"] == "mismatch" or c["input"] == "changed" for c in digested):
+        identity = "failed"
+    elif all(c["evidence"] in {None, "verified"} and c["input"] in {None, "matches"} for c in digested):
+        identity = "passed"
+    else:
+        identity = "partial"
+
+    receipt = None
+    if claim_class == "execution_result":
+        for binding, check in zip(bindings, checks):
+            if (binding["role"] == "receipt" and check["evidence"] == "verified" and check["immutable"]
+                    and not receipt_gaps(binding.get("receipt"))):
+                receipt = binding
+                break
+        if receipt is None:
+            gaps = sorted({gap for b in bindings if b["role"] == "receipt" for gap in receipt_gaps(b.get("receipt"))})
+            issues.append(diagnostic("receipt_required", key, "An execution_result claim needs a receipt binding whose bytes match at "
+                                     "an immutable identity and that gives every required content"
+                                     + (f"; missing: {', '.join(gaps)}" if gaps else "; none is bound") + "."))
+
+    if not digested:
+        support = "unverified"
+        issues.append(diagnostic("legacy_unverified", key, "No binding ties a citation to identified bytes, so neither support nor "
+                                 "applicability is established; the record is endorsed only as far as its status says."))
+    elif any(c["evidence"] == "mismatch" for c in evidence):
+        support = "mismatch"
+    elif any(c["evidence"] == "unavailable" for c in evidence):
+        support = "unavailable"
+    else:
+        verified = bool(evidence) and all(c["evidence"] == "verified" for c in evidence)
+        if review is None:
+            support = "unverified"
+            issues.append(diagnostic("review_required", key, "Bindings exist, but no recorded review judges whether the bound "
+                                     "evidence supports the claim; matching bytes alone are no support."))
+        elif claim_class == "legacy_unclassified":
+            support = "unverified"
+            issues.append(diagnostic("review_required", key, "The claim has no reviewed classification."))
+        elif claim_class == "execution_result" and receipt is None:
+            support = "unverified"
+        elif review["support"] == "supported" and verified:
+            support = "supported"
+        elif review["support"] == "context_only" and verified:
+            support = "context_only"
+        else:
+            support = "unverified"
+            if review["support"] != "insufficient":
+                issues.append(diagnostic("review_required", key, "The review's verdict rests on evidence bindings that are not all "
+                                         "verified at this snapshot, or on none."))
+
+    later_records = later.get(key, []) if kind == "memory" else []
+    target = None
+    lifecycle = kind != "capability"
+    if lifecycle and status in {"historical", "superseded"}:
+        current = "historical_only"
+    elif lifecycle and status in {"proposed", "unresolved"}:
+        current = "unknown"
+    elif review is None:
+        current = "unknown"
+    elif review["applicability"] in {"historical_only", "not_applicable"}:
+        current = review["applicability"]
+    elif review["applicability"] == "needs_review":
+        current = "needs_review"
+        issues.append(diagnostic("review_required", key, "The recorded review leaves current applicability open."))
+    else:
+        problems = []
+        if record_digest(record) != review["record_sha256"]:
+            problems.append("the record changed after its review")
+        if later_records:
+            problems.append(f"it is superseded by {', '.join(later_records)}")
+        if support == "mismatch":
+            problems.append("its retained evidence no longer matches")
+        declared = set((applicability or {}).get("check_bindings") or [])
+        inputs = [check for check in checks if check["id"] in declared]
+        if not inputs:
+            problems.append("it declares no input whose current version can be checked")
+        changed = [check["id"] for check in inputs if check["input"] != "matches"]
+        modes = (applicability or {}).get("execution_modes") or []
+        if mode is not None and modes and mode not in modes:
+            current = "not_applicable"
+        elif problems or changed:
+            current = "needs_review"
+            explanation = "; ".join(problems + ([f"inputs {', '.join(changed)} do not match the reviewed version"] if changed else []))
+            issues.append(diagnostic("review_required", key, f"The review's current verdict no longer applies: {explanation}."))
+        else:
+            current = "reviewed_current"
+            description = snapshot.describe()
+            target = {"snapshot_kind": description["snapshot_kind"],
+                      "revision": description.get("revision") or description.get("head"),
+                      "provisional": description["provisional"], "reviewed_at": review["reviewed_at"],
+                      "inspected_revision": review["inspected_revision"],
+                      "conditions": applicability["conditions"], "execution_modes": modes,
+                      "environments": applicability["environments"], "checked_bindings": sorted(declared)}
+
+    if not evidence or any(c["evidence"] != "verified" or c["lfs_pointer"] for c in evidence):
+        retention = "unconfirmed"
+    elif all(c["immutable"] for c in evidence):
+        retention = "retained"
+    else:
+        retention = "local_only"
+
+    execution = None
+    if claim_class == "execution_result":
+        execution = {"receipt_binding": receipt["id"] if receipt else None, "observed": None}
+        if receipt is not None and support == "supported":
+            body = receipt["receipt"]
+            execution["observed"] = {"outcome": body["outcome"], "passing": body["outcome"] == "passed",
+                                     "observed_at": body["observed_at"], "tested_revision": body["tested_revision"],
+                                     "tested_base": body["tested_base"], "tested_dirty": body["tested_dirty"],
+                                     "evidence_revision": receipt["revision"], "evidence_path": receipt["path"]}
+
+    return {"key": f"{kind}:{key}", "kind": kind, "id": key, "status": status, "claim_class": claim_class,
+            "coverage": coverage(citations, bindings, checks), "historical_support": support, "identity_check": identity,
+            "current_applicability": current, "applicability_target": target, "retention": retention, "execution": execution,
+            "navigation": {"predecessor": record.get("supersedes"), "successors": later_records} if kind == "memory" else None,
+            "bindings": [{k: v for k, v in check.items() if k != "diagnostics"} for check in checks], "diagnostics": issues}
+
+
+def assess(memory: dict, knowledge: dict, snapshot, mode: str | None = None) -> list[dict]:
+    later = successors(memory)
+    return [assess_entry(kind, record, citations, snapshot, later, mode) for kind, record, citations in entries(memory, knowledge)]
+
+
+def audit(memory: dict, knowledge: dict, snapshot, catalogs: dict, paths: tuple = (), capabilities: tuple = (),
+          notice: str = "") -> dict:
+    """The memory-audit report. It reads the snapshot and writes nothing."""
+    for i, path in enumerate(paths):
+        safe_relative(path, f"memory-audit.path[{i}]")
+    for i, name in enumerate(capabilities):
+        identifier(name, f"memory-audit.capability[{i}]")
+    results = assess(memory, knowledge, snapshot)
+    links = reverse_map(memory, knowledge)
+    selection = None
+    if paths or capabilities:
+        keys = {key for path in paths for key in links["paths"].get(path, [])}
+        keys |= {key for name in capabilities for key in links["capabilities"].get(name, [])}
+        results = [result for result in results if result["key"] in keys]
+        selection = {"paths": list(paths), "capabilities": list(capabilities), "matched": len(results)}
+    counts = {name: dict(sorted(Counter(r[name] for r in results).items()))
+              for name in ("historical_support", "current_applicability", "retention", "identity_check")}
+    return {"output_schema": AUDIT_SCHEMA, "snapshot": snapshot.describe(), "catalog_schema_version": memory["schema_version"],
+            "catalogs": catalogs, "filter": selection, "records": results,
+            "totals": {"entries": dict(sorted(Counter(r["kind"] for r in results).items())),
+                       "relationships_not_assessed": len(knowledge["relationships"]),
+                       **counts,
+                       "diagnostics": dict(sorted(Counter(d["code"] for r in results for d in r["diagnostics"]).items())),
+                       "entries_with_diagnostics": sum(1 for r in results if r["diagnostics"])},
+            "reverse_map": links, "notice": " ".join(part for part in (notice, AUDIT_NOTICE) if part)}

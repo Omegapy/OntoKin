@@ -86,9 +86,12 @@ bindings for some citations, and with an unknown revision, digest, byte basis or
 `null`.
 
 - **Byte basis.** For committed inputs prefer the raw Git blob (`git_blob`). The helper
-  compares a digest only with bytes of the same basis. When the only bytes available have the
-  other basis and differ, it reports `basis_differs`, not a changed source, because a
-  line-ending or filter conversion can produce that difference.
+  compares a digest only with bytes of the same basis. In the working tree, a `git_blob`
+  digest of a file that Git reports unchanged is compared with that file's blob at HEAD, so a
+  line-ending or filter conversion of the checkout is no change; a file that Git reports as
+  changed or untracked is compared as it is. When only bytes of the other basis are available
+  and they differ, for example a `working_tree` digest at a commit, the helper reports
+  `basis_differs`, not a changed source.
 - **Pinned revision.** When a claim depends on a historical version, the binding pins its
   commit. The helper reads it from the local object store with Git's lazy fetch disabled and
   never fetches it. A blob URL of this repository at a commit may be bound to that path and
