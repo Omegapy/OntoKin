@@ -14,6 +14,13 @@ MEM-AC-18 to MEM-AC-21 to the later increments M3 and M4.
 39 tests, all `ok`, in 13.6 s. `tests/test_chat_workflow.py`: 119 tests, all `ok`. Logs are
 kept beside the clone in `OntoKin-local/memory-m1/checks-focused/`.
 
+**After the independent review** the module and its tests changed ([response](review/RESPONSE.md)):
+the memory tests are 51, among them the class `ReviewFindingTests`, whose negative cases extend
+MEM-AC-04 (a broadened claim or a replaced binding after its review), MEM-AC-06 (a deleted
+evidence-only citation), MEM-AC-07 (an absent commit in a complete clone), MEM-AC-08 (an LFS
+pointer as evidence) and MEM-AC-09 (a pointer, an unpinned receipt and a receipt with two tested
+identities). Their revision and outcome are in [CHECKS.json](CHECKS.json).
+
 Every evidence test below builds a fixture project, mostly a real Git repository (with shallow
 and partial clones made from local `file://` remotes, so that no test contacts a network),
 changes real bytes of a file or of the Git object store, and then runs the helper's own reader:

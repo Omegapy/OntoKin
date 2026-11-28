@@ -77,6 +77,17 @@ other records.
 
 - `memory:memory-local-state-in-checkpoint`: FRESH-SESSION-ACCEPTANCE.md records that the first run does not count because a private agent note saved at 18:32Z reached the session; FRESH-SESSION-1.md section 2 describes the memory index that the application put into the session; PROTOCOL.md section 3 says that no agent memory owns current status. Modes: local. Limitations: Observed once, with one version of the Claude desktop application; Concerns sessions of an application that loads private persistent memory; other applications may differ.
 
+## Changes after the independent review
+
+The independent review of `a048bb3e` (finding O11) noted that the summary of
+`memory:memory-c272-sign-equivalence-control` says that C272's reader "shipped" the defect, while main never
+held the defective reader. Git history confirms it: the C272 merge `30e27479` contains the fix `3c206ac7`, and no
+first-parent main commit holds the defective revision without it. The summary is a version-1 field and stays;
+the record gained the limitation "'Shipped' refers to C272's review candidate: the independent review found the
+defect and C272 merged with the fix, so main never held the defective reader", and its review was recorded again
+at 2026-11-28T19:22:19Z with the same verdicts. Every other review keeps the observed time 2026-11-28T18:14:11Z
+(an earlier stamp of 18:30:00Z was corrected in `494beb2c`).
+
 ## Gaps that remain
 
 - `memory:memory-c272-ignored-evidence-files` keeps current applicability `needs_review`: its claim is about
