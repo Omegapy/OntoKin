@@ -1,4 +1,5 @@
-"""Controls for development memory: catalog schema 2, source assessment, the audit and the migration.
+"""Controls for development memory: catalog schema 2, source assessment, the audit, the migration,
+ranked recall, the generated capability summary and the digest-guarded catalog update.
 
 Each evidence test builds a fixture project, changes real bytes of a file or a Git object and
 runs the helper's own reader, as MEMORY-POLICY.md and the requirements document ask.
@@ -1229,3 +1230,652 @@ class ReviewFindingTests(GitFixture):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# --- M2: ranked recall, the generated summary and the catalog update sequence -----------------------
+
+REPOSITORY = HERE.parent
+RANKED_KEYS = {"output_schema", "query", "mode", "method", "terms", "alias_table", "snapshot", "limits", "lifecycle", "filters",
+               "counts", "matches", "omitted", "notices", "notice", "catalogs"}
+
+
+def literal_reference(memory, knowledge, query):
+    """The literal search as it was before M2, restated independently: every word in the listed fields."""
+    words = query.casefold().split()
+    found = []
+    for kind, records in (("memory", memory["records"]), ("term", knowledge["terms"]), ("capability", knowledge["capabilities"])):
+        for record in records:
+            corpus = " ".join(str(record.get(k, "")) for k in
+                              ("id", "summary", "scope", "term", "definition", "name", "description", "limits")).casefold()
+            if all(word in corpus for word in words):
+                found.append({"kind": kind, "record": record})
+    return found
+
+
+class RankedFixture(GitFixture):
+    """A fixture project with a superseded pair, a browser-scoped record, a capability link and a reviewed record."""
+
+    def setUp(self):
+        super().setUp()
+        self.memory["records"] += [
+            dict({"id": "M03", "kind": "open_question", "status": "superseded", "supersedes": None,
+                  "summary": "Historical hinge admission remains unfinished.", "scope": "Queued hinge work",
+                  "sources": ["docs/decision.md"], "recorded_at": "2026-11-18"}, **deepcopy(V2_MEMORY_DEFAULTS)),
+            dict({"id": "M04", "kind": "lesson", "status": "current", "supersedes": "M03",
+                  "summary": "Historical hinge admission is implemented within finite limits.", "scope": "Hinge work",
+                  "sources": ["docs/decision.md"], "recorded_at": "2026-11-20"}, **deepcopy(V2_MEMORY_DEFAULTS)),
+            dict({"id": "M05", "kind": "decision", "status": "current", "supersedes": None,
+                  "summary": "Browser sessions require a saved handoff ZIP.", "scope": "Browser workflow",
+                  "sources": ["docs/workflow/HANDOFF.md"], "recorded_at": "2026-11-18"}, **deepcopy(V2_MEMORY_DEFAULTS))]
+        self.record("M04")["related_capabilities"] = ["admission"]
+        self.record("M04")["limitations"] = ["Finite profile only"]
+        self.record("M05")["tags"] = ["browser-handoff"]
+        self.record("M05")["applicability"] = {"conditions": ["Browser threads"], "execution_modes": ["browser"],
+                                               "environments": [], "check_bindings": []}
+        self.knowledge["capabilities"].append(dict({"id": "admission", "name": "Historical hinge admission",
+                                                    "description": "Admits exact original bytes", "status": "partial",
+                                                    "sources": ["docs/decision.md"], "limits": "Finite profile only"},
+                                                   **deepcopy(V2_KNOWLEDGE_DEFAULTS)))
+        self.base_commit = self.commit("Ranked fixture")
+
+    def ranked(self, query, *options, expect=0, root=None):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            code = main(["--root", str(root or self.root), "lookup", query, "--mode", "ranked", "--json", *options])
+        result = json.loads(output.getvalue())
+        self.assertEqual(code, expect, result)
+        return result
+
+    @staticmethod
+    def ids(result):
+        return [m["id"] for m in result["matches"]]
+
+
+class LiteralCompatibilityTests(LegacyMixin, RankedFixture):
+    """MEM-AC-22: lookup without a mode keeps its keys, records and semantics for both catalog versions."""
+
+    QUERIES = ("hinge admission", "accepted source", "Browser", "feature", "nothing-like-this")
+
+    def check_literal(self):
+        project = Project(self.root)
+        self.assertTrue(project.validate()["passed"])
+        for query in self.QUERIES:
+            with self.subTest(query=query):
+                code, default = self.run_cli("lookup", query)
+                self.assertEqual(code, 0, default)
+                _, explicit = self.run_cli("lookup", query, "--mode", "literal")
+                _, json_flag = self.run_cli("lookup", query, "--json")
+                self.assertEqual(default, explicit)
+                self.assertEqual(default, json_flag)
+                result = json.loads(default)
+                self.assertEqual(set(result), {"query", "matches", "method", "notice"})
+                self.assertEqual(result["method"], "literal case-insensitive AND search; no inference")
+                self.assertEqual(result["matches"], literal_reference(project.memory, project.knowledge, query))
+
+    def test_version_two_catalogs(self):
+        self.check_literal()
+
+    def test_version_one_catalogs(self):
+        self.install_legacy()
+        self.check_literal()
+
+    def test_ranked_options_are_refused_without_the_ranked_mode(self):
+        for option in (("--limit", "3"), ("--include-history",), ("--ref", self.base_commit), ("--tag", "workflow")):
+            with self.subTest(option=option), redirect_stdout(io.StringIO()), patch("sys.stderr", io.StringIO()):
+                with self.assertRaises(SystemExit) as raised:
+                    main(["--root", str(self.root), "lookup", "hinge", *option])
+                self.assertEqual(raised.exception.code, 2)
+
+
+class RankingTests(RankedFixture):
+    """REQ-029 and MEM-AC-12: a deterministic keyword ranking over the curated entries."""
+
+    def test_output_carries_schema_records_bindings_reasons_and_notice(self):
+        self.bind_feature(self.base_commit)
+        self.commit("Bind M02")
+        result = self.ranked("feature value")
+        self.assertEqual(set(result), RANKED_KEYS)
+        self.assertEqual(result["output_schema"], "ontokin.memory-lookup/1")
+        self.assertIn(chat_workflow.NOTICE, result["notice"])
+        first = result["matches"][0]
+        self.assertEqual(first["id"], "M02")
+        self.assertEqual(first["record"], self.record("M02"), "The original record must be returned unchanged.")
+        self.assertEqual(first["record"]["source_bindings"], self.record("M02")["source_bindings"])
+        self.assertEqual(first["limitations"], ["Fixture feature only"])
+        self.assertTrue(first["reasons"])
+        self.assertEqual(first["assessment"]["historical_support"], "supported")
+        self.assertIn("diagnostics", first)
+
+    def test_any_informative_term_matches_and_strong_signals_weigh_more(self):
+        # One informative word is enough, unlike the literal AND search.
+        self.assertIn("M04", self.ids(self.ranked("Is admission finished yet?")))
+        self.assertEqual(sorted(self.ids(self.ranked("Can I find the admission rules, please?"))), ["M04", "admission"])
+        # An exact ID outranks every text match.
+        self.assertEqual(self.ids(self.ranked("M05"))[0], "M05")
+        # Case and punctuation do not matter; the technical token stays whole.
+        self.assertEqual(self.ids(self.ranked("HISTORICAL, hinge; admission!")), self.ids(self.ranked("historical hinge admission")))
+        tokens = workflow_memory.query_terms("Read docs/workflow/HANDOFF.md and sign-equivalence")
+        self.assertIn("docs/workflow/handoff.md", tokens)
+        self.assertIn("sign-equivalence", tokens)
+        # Tags, limitations and source paths are searched.
+        self.assertEqual(self.ids(self.ranked("browser-handoff"))[0], "M05")
+        self.assertIn("M04", self.ids(self.ranked("finite profile")))
+        self.assertIn("M05", self.ids(self.ranked("docs/workflow/HANDOFF.md")))
+        # Word forms are normalized, not words replaced by other words.
+        self.assertEqual(workflow_memory.stem("committed"), workflow_memory.stem("commit"))
+        self.assertEqual(workflow_memory.stem("logs"), workflow_memory.stem("log"))
+        self.assertNotEqual(workflow_memory.stem("timeout"), workflow_memory.stem("timed"))
+
+    def test_several_terms_and_a_phrase_outrank_one_term(self):
+        result = self.ranked("saved handoff ZIP browser")
+        self.assertEqual(result["matches"][0]["id"], "M05")
+        scores = {m["id"]: m["score"] for m in result["matches"]}
+        self.assertTrue(all(scores["M05"] > score for key, score in scores.items() if key != "M05"))
+        self.assertTrue(any(reason.startswith("phrase") for reason in result["matches"][0]["reasons"]))
+
+    def test_evidence_breaks_ties_only_and_ids_break_the_rest(self):
+        twin = dict(deepcopy(self.record("M02")), id="M00")
+        self.memory["records"].append(twin)
+        self.bind_feature(self.base_commit)
+        self.commit("A reviewed record and an unreviewed twin with the same text")
+        result = self.ranked("feature value")
+        self.assertEqual(self.ids(result)[:2], ["M02", "M00"], "Equal relevance: the reviewed record first.")
+        self.assertEqual(result["matches"][0]["score"], result["matches"][1]["score"])
+        # A reviewed record that is less relevant never rises above a more relevant one.
+        self.assertEqual(self.ids(self.ranked("accepted source object meaning value"))[0], "M01")
+        # Without any difference the record ID decides.
+        self.record("M02")["review"] = None
+        self.record("M02")["applicability"] = None
+        self.save()
+        self.assertEqual(self.ids(self.ranked("feature value"))[:2], ["M00", "M02"])
+
+    def test_identical_query_gives_identical_bytes(self):
+        outputs = set()
+        for _ in range(3):
+            code, output = self.run_cli("lookup", "hinge admission source", "--mode", "ranked", "--json")
+            self.assertEqual(code, 0)
+            outputs.add(output)
+        self.assertEqual(len(outputs), 1)
+
+    def test_filters_restrict_as_named(self):
+        self.assertEqual(self.ids(self.ranked("hinge admission", "--kind", "capability")), ["admission"])
+        self.assertEqual(self.ids(self.ranked("hinge admission", "--kind", "lesson")), ["M04"])
+        self.assertEqual(self.ids(self.ranked("hinge admission", "--capability", "admission")), ["M04", "admission"])
+        self.assertEqual(self.ids(self.ranked("browser", "--tag", "browser-handoff")), ["M05"])
+        self.assertEqual(self.ids(self.ranked("hinge admission", "--status", "superseded")), ["M03"])
+        self.assertIn("unknown-capability", " ".join(self.ranked("hinge", "--capability", "unknown-capability", expect=1)["errors"]))
+        self.assertIn("lookup --tag", " ".join(self.ranked("hinge", "--tag", "not-a-tag", expect=1)["errors"]))
+
+    def test_search_text_comes_from_the_catalogs_only(self):
+        self.write("docs/decision.md", "The accepted decision mentions zebra.\n")
+        self.commit("A cited file with a word that no catalog holds")
+        result = self.ranked("zebra")
+        self.assertEqual(result["matches"], [])
+        self.assertEqual(result["counts"]["candidates"], 0)
+        for code in (inspect.getsource(workflow_memory.search_fields), inspect.getsource(workflow_memory.ranked_lookup)):
+            self.assertNotIn("read_bytes", code)
+            self.assertNotIn("open(", code)
+
+
+class RecallBoundsTests(RankedFixture):
+    """REQ-030, REQ-032 and MEM-AC-11/12: bounded default recall, warnings, counts and exact-ID navigation."""
+
+    def test_default_returns_current_guidance_and_counts_the_predecessor(self):
+        result = self.ranked("historical hinge admission")
+        self.assertIn("M04", self.ids(result))
+        self.assertNotIn("M03", self.ids(result))
+        self.assertEqual(result["counts"]["excluded_statuses"], {"superseded": 1})
+        history = self.ranked("historical hinge admission", "--include-history")
+        old = next(m for m in history["matches"] if m["id"] == "M03")
+        self.assertEqual(old["status"], "superseded")
+        self.assertEqual(old["warnings"][0]["code"], "status_superseded")
+        self.assertIn("M04", old["warnings"][0]["message"])
+        self.assertEqual(old["navigation"]["successors"], ["M04"])
+
+    def test_exact_id_shows_status_and_both_directions(self):
+        result = self.ranked("M03")
+        self.assertEqual(self.ids(result)[0], "M03")
+        self.assertEqual(result["matches"][0]["status"], "superseded")
+        self.assertEqual(result["matches"][0]["navigation"]["successor_chain"], ["M04"])
+        newer = self.ranked("M04")["matches"][0]
+        self.assertEqual(newer["navigation"]["predecessor_chain"], ["M03"])
+
+    def test_real_catalogs_navigate_the_mem_005_chain(self):
+        # The repository's own catalogs, read directly: a copy of the source made for a check run need not
+        # hold every file that the task records cite, and this case concerns the catalogs only.
+        memory, knowledge = (workflow_memory.parse_json((REPOSITORY / f"docs/workflow/{name}.json").read_bytes(), name)
+                             for name in ("memory", "knowledge"))
+        snapshot = workflow_memory.WorkingTree(REPOSITORY)
+        first = workflow_memory.ranked_lookup(memory, knowledge, snapshot, "MEM-005")["matches"][0]
+        self.assertEqual((first["id"], first["status"]), ("MEM-005", "superseded"))
+        self.assertEqual(first["navigation"]["successors"], ["memory-c265-next-interface"])
+        self.assertEqual(first["navigation"]["successor_chain"], ["memory-c265-next-interface", "memory-c266-input-binding"])
+        words = workflow_memory.ranked_lookup(memory, knowledge, snapshot, "independent source hinge observation unfinished")
+        self.assertNotIn("MEM-005", [m["id"] for m in words["matches"]], "Free text must not return superseded guidance by default.")
+        self.assertEqual(words["counts"]["excluded_statuses"].get("superseded"), 2)
+
+    def test_limit_budget_and_counts(self):
+        for index in range(30):
+            self.memory["records"].append(dict(deepcopy(self.record("M01")), id=f"N{index:02d}",
+                                               summary=f"Accepted source note {index} on object meaning."))
+        self.save()
+        default = self.ranked("accepted source")
+        self.assertEqual(len(default["matches"]), 5)
+        self.assertEqual(default["limits"]["limit"], 5)
+        self.assertEqual(default["limits"]["budget_chars"], 20_000)
+        self.assertIn("characters", default["limits"]["unit"])
+        self.assertGreater(default["counts"]["beyond_limit"], 0)
+        reduced = self.ranked("accepted source", "--limit", "50", "--budget-chars", "200000")
+        self.assertEqual(len(reduced["matches"]), 20)
+        self.assertIn("reduced to the maximum of 20", " ".join(reduced["notices"]))
+        self.assertIn("--limit", " ".join(self.ranked("accepted source", "--limit", "0", expect=1)["errors"]))
+        for key in ("candidates", "returned", "excluded_statuses", "with_diagnostics", "budget_omitted"):
+            self.assertIn(key, default["counts"])
+        tight = self.ranked("accepted source", "--budget-chars", "2500")
+        self.assertLessEqual(tight["limits"]["used_chars"], 2500)
+        self.assertTrue(tight["counts"]["compact_references"] + tight["counts"]["budget_omitted"] > 0)
+        for match in tight["matches"]:
+            self.assertIn("limitations", match)
+            self.assertIn("warnings", match)
+            self.assertIn("sources", match["record"])
+            self.assertIn("source_bindings", match["record"])
+        none = self.ranked("accepted source", "--budget-chars", "10")
+        self.assertEqual(none["matches"], [])
+        self.assertEqual(none["counts"]["budget_omitted"], len(none["omitted"]))
+        self.assertTrue(all("budget" in item["reason"] for item in none["omitted"]))
+
+    def test_review_warning_and_strict_mode(self):
+        self.bind_feature(self.base_commit)
+        self.commit("Bind M02")
+        self.assertEqual(self.ids(self.ranked("feature value", "--applicable-only")), ["M02"])
+        self.write("src/feature.py", "VALUE = 2\n")
+        result = self.ranked("feature value")
+        entry = next(m for m in result["matches"] if m["id"] == "M02")
+        self.assertEqual(entry["assessment"]["current_applicability"], "needs_review")
+        warning = next(w for w in entry["warnings"] if w["code"] == "needs_review")
+        self.assertIn("impl", warning["message"])
+        strict = self.ranked("feature value", "--applicable-only")
+        self.assertEqual(strict["matches"], [])
+        self.assertGreater(strict["counts"]["excluded_not_applicable"], 0)
+
+    def test_no_match_is_an_empty_result(self):
+        result = self.ranked("zebra quartz")
+        self.assertEqual(result["matches"], [])
+        self.assertEqual(result["counts"]["candidates"], 0)
+        self.assertIn("nothing was generated", " ".join(result["notices"]))
+
+    def test_execution_mode_scope_is_shown_and_never_a_local_rule(self):
+        default = next(m for m in self.ranked("Do local sessions require the old browser ZIP?")["matches"] if m["id"] == "M05")
+        self.assertEqual(default["record"]["applicability"]["execution_modes"], ["browser"])
+        self.assertIn("execution_mode_scope", [w["code"] for w in default["warnings"]])
+        local = self.ranked("browser handoff ZIP", "--execution-mode", "local")
+        self.assertNotIn("M05", self.ids(local))
+        self.assertEqual(local["counts"]["excluded_execution_mode"], 1)
+        marked = next(m for m in self.ranked("browser handoff ZIP", "--execution-mode", "local", "--include-history")["matches"]
+                      if m["id"] == "M05")
+        self.assertIn("other_execution_mode", [w["code"] for w in marked["warnings"]])
+        self.assertNotEqual(marked["assessment"]["current_applicability"], "reviewed_current")
+
+
+class RankedSnapshotTests(RankedFixture):
+    """REQ-031 and REQ-033 for the ranked lookup: one snapshot, read-only, offline."""
+
+    def test_ref_reads_both_catalogs_from_one_commit(self):
+        self.memory["records"].append(dict(deepcopy(self.record("M01")), id="M09", summary="Only in the working tree, zebra."))
+        self.save()
+        working = self.ranked("zebra")
+        self.assertEqual({k: working["snapshot"][k] for k in ("snapshot_kind", "provisional", "dirty")},
+                         {"snapshot_kind": "working_tree", "provisional": True, "dirty": True})
+        self.assertEqual(self.ids(working), ["M09"])
+        committed = self.ranked("zebra", "--ref", self.base_commit)
+        self.assertEqual({k: committed["snapshot"][k] for k in ("snapshot_kind", "provisional", "revision")},
+                         {"snapshot_kind": "commit", "provisional": False, "revision": self.base_commit})
+        self.assertEqual(committed["matches"], [])
+        self.assertEqual(committed["catalogs"]["memory"]["sha256"], self.blob_digest(self.base_commit, "docs/workflow/memory.json"))
+        missing = self.ranked("zebra", "--ref", "9" * 40, expect=1)
+        self.assertIn("nothing was fetched", missing["errors"][0])
+        self.record("M01")["related_capabilities"] = ["planned-capability"]
+        self.save()
+        self.assertIn("catalog_inconsistent", " ".join(self.ranked("zebra", expect=1)["errors"]))
+        self.assertEqual(self.ranked("zebra", "--ref", self.base_commit)["snapshot"]["revision"], self.base_commit)
+
+    def test_read_commands_write_nothing_contact_nothing_and_run_no_record_text(self):
+        """MEM-AC-13 across check, brief, both lookup modes, the summary check and the audit, with and without --ref."""
+        self.bind_feature(self.base_commit)
+        canary = self.base / "canary"
+        self.record("M01")["summary"] = f"Accepted $(touch {canary}) source; `rm -rf {self.root}`"
+        self.write("docs/workflow/KNOWLEDGE.md", f"# Guide\n\n{workflow_memory.render_summary(self.knowledge)}\n")
+        head = self.commit("Hostile text and a guide")
+        before = self.full_snapshot()
+        calls = []
+        real = subprocess.run
+
+        def record(argv, *arguments, **options):
+            calls.append((list(argv), dict(options.get("env") or {})))
+            return real(argv, *arguments, **options)
+
+        commands = [("check",), ("brief",), ("lookup", "accepted source"), ("lookup", "accepted source", "--mode", "ranked"),
+                    ("lookup", "accepted source", "--mode", "ranked", "--ref", head), ("memory-audit",), ("memory-audit", "--ref", head),
+                    ("knowledge-summary", "--check")]
+        with patch.object(socket.socket, "connect", side_effect=AssertionError("network")), \
+                patch.object(socket, "create_connection", side_effect=AssertionError("network")), \
+                patch.object(workflow_memory.subprocess, "run", record), \
+                patch.dict(os.environ, {"GIT_DIR": str(self.base / "elsewhere"), "GIT_WORK_TREE": str(self.base)}):
+            for args in commands:
+                with self.subTest(args=args):
+                    code, output = self.run_cli(*args)
+                    self.assertEqual(code, 0, output)
+        self.assertEqual(self.full_snapshot(), before, "A read command changed a file, the index or a ref.")
+        self.assertFalse(canary.exists())
+        self.assertTrue(calls)
+        for argv, environment in calls:
+            self.assertEqual(argv[0], "git")
+            self.assertEqual(environment.get("GIT_NO_LAZY_FETCH"), "1")
+            self.assertFalse({"GIT_DIR", "GIT_WORK_TREE"} & set(environment))
+
+    def test_unavailable_object_is_reported_and_the_scan_still_returns(self):
+        self.bind_feature(self.base_commit)
+        record = self.record("M02")
+        record["source_bindings"][0]["use"] = "evidence"
+        self.reviewed(record, self.base_commit)
+        self.write("src/feature.py", "VALUE = 2\n")
+        self.commit("Change the implementation after the pinned version")
+        self.git("config", "uploadpack.allowfilter", "true")
+        clone = self.base / "partial"
+        self.git("clone", "--quiet", "--filter=blob:none", "file://" + str(self.root), str(clone), root=self.base)
+        before = self.full_snapshot(clone)
+        result = self.ranked("feature value", root=clone)
+        entry = next(m for m in result["matches"] if m["id"] == "M02")
+        self.assertEqual(entry["assessment"]["historical_support"], "unavailable")
+        self.assertIn("support_unavailable", [w["code"] for w in entry["warnings"]])
+        self.assertEqual(self.full_snapshot(clone), before)
+
+
+class KnowledgeSummaryTests(GitFixture):
+    """REQ-038 and MEM-AC-17: the generated section, its markers and its drift check."""
+
+    def setUp(self):
+        super().setUp()
+        self.guide = self.root / "docs/workflow/KNOWLEDGE.md"
+        self.head = "# Guide\n\nHand-written introduction.\n\n"
+        self.tail = "\n\n## Maintain\n\nHand-written closing text.\n"
+        self.write("docs/workflow/KNOWLEDGE.md", f"{self.head}{workflow_memory.SUMMARY_BEGIN}\nstale\n{workflow_memory.SUMMARY_END}{self.tail}")
+
+    def summary(self, flag, expect=0):
+        code, output = self.run_cli("knowledge-summary", flag)
+        self.assertEqual(code, expect, output)
+        return json.loads(output)
+
+    def test_write_renders_only_between_the_markers_and_is_stable(self):
+        self.assertTrue(self.summary("--check", expect=1)["drift"])
+        result = self.summary("--write")
+        self.assertTrue(result["written"])
+        text = self.guide.read_text()
+        self.assertTrue(text.startswith(self.head) and text.endswith(self.tail))
+        self.assertIn("| `feature`: Feature | `partial` | Finite |", text)
+        self.assertIn("do not edit by hand", text)
+        first = self.guide.read_bytes()
+        self.assertFalse(self.summary("--write")["written"])
+        self.assertEqual(self.guide.read_bytes(), first)
+        self.assertFalse(self.summary("--check")["drift"])
+
+    def test_altered_capability_is_reported_and_the_check_writes_nothing(self):
+        self.summary("--write")
+        self.knowledge["capabilities"][0]["limits"] = "Finite | now wider"
+        self.save()
+        before = self.full_snapshot()
+        result = self.summary("--check", expect=1)
+        self.assertTrue(result["drift"])
+        self.assertTrue(any("Finite \\| now wider" in line for line in result["diff"]))
+        self.assertEqual(self.full_snapshot(), before)
+        for args in (("check",), ("brief",), ("lookup", "feature"), ("lookup", "feature", "--mode", "ranked"), ("memory-audit",)):
+            self.run_cli(*args)
+        self.assertEqual(self.full_snapshot(), before, "A read command rendered the summary.")
+
+    def test_markers_are_required(self):
+        self.write("docs/workflow/KNOWLEDGE.md", "# Guide without markers\n")
+        result = self.summary("--check", expect=1)
+        self.assertIn("begin marker", " ".join(result["errors"]))
+
+
+class UpdateSequenceTests(GitFixture):
+    """REQ-040, REQ-041, MEM-AC-14 and MEM-AC-15: digest-guarded catalog updates and an interrupted one."""
+
+    def setUp(self):
+        super().setUp()
+        self.paths = {"memory": "docs/workflow/memory.json", "knowledge": "docs/workflow/knowledge.json"}
+        self.base_digests = {name: digest((self.root / path).read_bytes()) for name, path in self.paths.items()}
+
+    def candidate(self, name, memory=None, knowledge=None):
+        directory = self.base / name
+        directory.mkdir()
+        for key, document in (("memory", memory or self.memory), ("knowledge", knowledge or self.knowledge)):
+            (directory / f"{key}.json").write_text(json.dumps(document, indent=2) + "\n")
+        return directory
+
+    def apply(self, directory, digests, *flags, expect=0):
+        code, output = self.run_cli("memory-apply", "--candidate-dir", str(directory), "--expect-memory-sha256", digests["memory"],
+                                    "--expect-knowledge-sha256", digests["knowledge"], *flags)
+        result = json.loads(output)
+        self.assertEqual(code, expect, result)
+        return result
+
+    def with_record(self, key, summary):
+        memory = deepcopy(self.memory)
+        memory["records"].append(dict(deepcopy(memory["records"][0]), id=key, summary=summary))
+        return memory
+
+    def test_second_candidate_from_the_same_base_is_refused_and_both_survive(self):
+        first = self.candidate("writer-a", self.with_record("M10", "Writer A's lesson."))
+        second = self.candidate("writer-b", self.with_record("M11", "Writer B's lesson."))
+        second_bytes = {p.name: p.read_bytes() for p in second.iterdir()}
+        planned = self.apply(first, self.base_digests)
+        self.assertEqual([step["action"] for step in planned["plan"]], ["replace", "already_applied"])
+        self.assertEqual(planned["written"], [])
+        self.assertEqual(self.apply(first, self.base_digests, "--write")["written"], ["docs/workflow/memory.json"])
+        after_first = (self.root / self.paths["memory"]).read_bytes()
+        refused = self.apply(second, self.base_digests, "--write", expect=1)
+        self.assertIn("another writer changed it", " ".join(refused["errors"]))
+        self.assertEqual((self.root / self.paths["memory"]).read_bytes(), after_first, "Writer A's change was overwritten.")
+        self.assertEqual({p.name: p.read_bytes() for p in second.iterdir()}, second_bytes, "Writer B's proposal was lost.")
+        merged = json.loads(after_first)
+        merged["records"].append(json.loads(second_bytes["memory.json"])["records"][-1])
+        reconciled = self.candidate("reconciled", merged)
+        now = {name: digest((self.root / path).read_bytes()) for name, path in self.paths.items()}
+        self.apply(reconciled, now, "--write")
+        self.assertEqual([r["id"] for r in json.loads((self.root / self.paths["memory"]).read_text())["records"]][-2:], ["M10", "M11"])
+
+    def test_interrupted_coordinated_update_and_its_recovery(self):
+        knowledge = deepcopy(self.knowledge)
+        knowledge["capabilities"].append(dict(deepcopy(knowledge["capabilities"][0]), id="later", name="Later capability"))
+        memory = deepcopy(self.memory)
+        memory["records"][0]["related_capabilities"] = ["later"]
+        directory = self.candidate("linked", memory, knowledge)
+        committed = self.first
+        real = workflow_memory.replace_file
+
+        def fail_on_knowledge(target, data):
+            if target.name == "knowledge.json":
+                raise OSError("simulated interruption")
+            real(target, data)
+
+        with patch.object(workflow_memory, "replace_file", fail_on_knowledge):
+            interrupted = self.apply(directory, self.base_digests, "--write", expect=1)
+        self.assertIn("already replaced: docs/workflow/memory.json", " ".join(interrupted["errors"]))
+        # The working tree now holds a mixed pair; the reader diagnoses it.
+        code, output = self.run_cli("memory-audit")
+        self.assertEqual(code, 1)
+        self.assertIn("catalog_inconsistent", output)
+        # A reader of the last commit gets the committed pair.
+        audit = self.audit("--ref", committed)
+        self.assertEqual(audit["catalogs"]["memory"]["sha256"], self.blob_digest(committed, self.paths["memory"]))
+        self.assertEqual(audit["catalogs"]["knowledge"]["sha256"], self.blob_digest(committed, self.paths["knowledge"]))
+        self.assertEqual(self.git("rev-parse", "HEAD"), committed, "Recovery must keep the committed state.")
+        # Recovery inspects the actual files: the written file is reused, the other is replaced.
+        retried = self.apply(directory, self.base_digests, "--write")
+        self.assertEqual([step["action"] for step in retried["plan"]], ["already_applied", "replace"])
+        self.assertEqual(retried["written"], ["docs/workflow/knowledge.json"])
+        self.assertEqual(self.run_cli("check")[0], 0)
+
+    def test_apply_needs_digests_an_outside_directory_and_a_valid_candidate(self):
+        inside = self.root / "candidate"
+        inside.mkdir()
+        for name in ("memory", "knowledge"):
+            (inside / f"{name}.json").write_bytes((self.root / self.paths[name]).read_bytes())
+        self.assertIn("outside the checkout", " ".join(self.apply(inside, self.base_digests, expect=1)["errors"]))
+        broken = deepcopy(self.memory)
+        broken["records"][0]["status"] = "endorsed"
+        before = self.full_snapshot()
+        refused = self.apply(self.candidate("broken", broken), self.base_digests, "--write", expect=1)
+        self.assertIn("does not validate", " ".join(refused["errors"]))
+        self.assertEqual(self.full_snapshot(), before)
+        code, output = self.run_cli("memory-apply", "--candidate-dir", str(self.base / "broken"), "--write")
+        self.assertEqual(code, 1)
+        self.assertIn("--expect-memory-sha256", output)
+
+
+class CloseoutToolTests(GitFixture):
+    """The tool parts of MEM-AC-10 and MEM-AC-16: the reverse map finds the affected capability, the
+    summary check reports the needed update, and a repeated or empty closeout adds nothing."""
+
+    def test_later_milestone_is_found_through_the_reverse_map_and_the_old_report_stays(self):
+        self.write("evidence/report-old.md", "Milestone one: finite feature.\n")
+        capability = self.knowledge["capabilities"][0]
+        capability["sources"] = ["src/feature.py", "evidence/report-old.md"]
+        self.write("docs/workflow/KNOWLEDGE.md", f"# Guide\n\n{workflow_memory.render_summary(self.knowledge)}\n")
+        first = self.commit("Milestone one")
+        old_report = (self.root / "evidence/report-old.md").read_bytes()
+        self.write("src/feature.py", "VALUE = 1\nWIDER = True\n")
+        self.write("evidence/report-two.md", "Milestone two: a wider feature.\n")
+        self.commit("Milestone two")
+        affected = self.audit("--path", "src/feature.py")
+        self.assertIn("capability:feature", [r["key"] for r in affected["records"]])
+        self.assertIn("capability:feature", [r["key"] for r in self.audit("--capability", "feature")["records"]])
+        capability["sources"].append("evidence/report-two.md")
+        capability["limits"] = "Finite; milestone two widens it"
+        self.save()
+        code, output = self.run_cli("knowledge-summary", "--check")
+        self.assertEqual(code, 1)
+        self.assertTrue(json.loads(output)["drift"])
+        self.assertEqual(self.run_cli("knowledge-summary", "--write")[0], 0)
+        self.assertEqual((self.root / "evidence/report-old.md").read_bytes(), old_report)
+        self.assertEqual(self.blob_digest(first, "evidence/report-old.md"), digest(old_report))
+
+    def test_empty_and_repeated_closeouts_add_no_record(self):
+        before = {name: (self.root / f"docs/workflow/{name}.json").read_bytes() for name in ("memory", "knowledge")}
+        digests = {name: digest(data) for name, data in before.items()}
+        directory = self.base / "no-change"
+        directory.mkdir()
+        for name, data in before.items():
+            (directory / f"{name}.json").write_bytes(data)
+        for _ in range(2):
+            code, output = self.run_cli("memory-apply", "--candidate-dir", str(directory), "--expect-memory-sha256", digests["memory"],
+                                        "--expect-knowledge-sha256", digests["knowledge"], "--write")
+            self.assertEqual(code, 0, output)
+            result = json.loads(output)
+            self.assertEqual([step["action"] for step in result["plan"]], ["already_applied", "already_applied"])
+            self.assertEqual(result["written"], [])
+        self.assertEqual({name: (self.root / f"docs/workflow/{name}.json").read_bytes() for name in before}, before)
+        duplicate = deepcopy(self.memory)
+        duplicate["records"].append(deepcopy(duplicate["records"][0]))
+        self.memory = duplicate
+        self.assertIn("duplicate id M01", "\n".join(self.check()["errors"]))
+
+
+class WorkIdentityTests(GitFixture):
+    """REQ-037: a repeated closeout searches by the identity of the work; the audit finds the records
+    whose origin names the task and shows each record's origin."""
+
+    def test_audit_selects_by_origin_task_and_carries_the_origin(self):
+        self.record("M02")["origin"] = {"task": "T1", "work_ref": "evidence/result.json"}
+        self.commit("M02 comes from T1")
+        result = self.audit("--task", "T1")
+        self.assertEqual([r["key"] for r in result["records"]], ["memory:M02"])
+        self.assertEqual(result["filter"]["tasks"], ["T1"])
+        self.assertEqual(result["records"][0]["origin"], {"task": "T1", "work_ref": "evidence/result.json"})
+        self.assertEqual(result["reverse_map"]["tasks"], {"T1": ["memory:M02"]})
+        self.assertEqual(self.audit("--task", "T9")["records"], [])
+        self.assertIn("memory-audit.task", " ".join(self.audit("--task", "../T1", expect=1)["errors"]))
+
+    def test_apply_names_the_summary_and_the_disposition_in_its_next_step(self):
+        digests = {name: digest((self.root / f"docs/workflow/{name}.json").read_bytes()) for name in ("memory", "knowledge")}
+        directory = self.base / "same"
+        directory.mkdir()
+        for name in ("memory", "knowledge"):
+            (directory / f"{name}.json").write_bytes((self.root / f"docs/workflow/{name}.json").read_bytes())
+        code, output = self.run_cli("memory-apply", "--candidate-dir", str(directory), "--expect-memory-sha256", digests["memory"],
+                                    "--expect-knowledge-sha256", digests["knowledge"], "--write")
+        self.assertEqual(code, 0, output)
+        self.assertIn("knowledge-summary --write", json.loads(output)["next"])
+        self.assertIn("disposition", json.loads(output)["next"])
+
+
+class ReviewOneFindingTests(RankedFixture):
+    """Findings M-1 and M-2 and observations O-1, O-2 and O-12 of the independent review of e0a982f1."""
+
+    def test_review_verdicts_of_an_earlier_context_are_excluded_and_marked(self):
+        """M-1 (a): a current record whose usable review says historical_only or not_applicable."""
+        self.bind_feature(self.base_commit)
+        for verdict in ("historical_only", "not_applicable"):
+            with self.subTest(verdict=verdict):
+                self.reviewed(self.record("M02"), self.base_commit, applicability=verdict)
+                self.commit(f"M02 reviewed as {verdict}")
+                default = self.ranked("feature value")
+                self.assertNotIn("M02", self.ids(default))
+                self.assertEqual(default["counts"]["excluded_by_review"], 1)
+                marked = next(m for m in self.ranked("feature value", "--include-history")["matches"] if m["id"] == "M02")
+                self.assertEqual(marked["assessment"]["current_applicability"], verdict)
+                self.assertIn(f"review_{verdict}", [w["code"] for w in marked["warnings"]])
+                named = self.ranked("M02")["matches"][0]
+                self.assertIn(f"review_{verdict}", [w["code"] for w in named["warnings"]])
+
+    def test_a_record_with_a_successor_is_excluded_and_marked_whatever_its_status(self):
+        """M-1 (b): the predecessor's status was left current after its successor named it."""
+        self.memory["records"].append(dict(deepcopy(self.record("M02")), id="M06", supersedes="M02",
+                                           summary="The feature value is two now.", recorded_at="2026-11-28"))
+        self.commit("A successor of M02 while M02 stays current")
+        self.assertEqual(self.record("M02")["status"], "current")
+        default = self.ranked("feature value")
+        self.assertNotIn("M02", self.ids(default))
+        self.assertIn("M06", self.ids(default))
+        self.assertEqual(default["counts"]["excluded_with_successor"], 1)
+        marked = next(m for m in self.ranked("feature value", "--include-history")["matches"] if m["id"] == "M02")
+        warning = next(w for w in marked["warnings"] if w["code"] == "successor_exists")
+        self.assertIn("M06", warning["message"])
+
+    def test_compact_reference_keeps_scope_claim_class_and_review(self):
+        """M-2: what the compact form keeps is what its output says it keeps."""
+        self.bind_feature(self.base_commit)
+        self.commit("Bind M02")
+        full = self.ranked("feature value", "--budget-chars", "200000")["matches"][0]
+        result = self.ranked("feature value", "--budget-chars", str(workflow_memory._size(full) - 1))
+        compact = [m for m in result["matches"] if m.get("compact")]
+        self.assertEqual(result["matches"][0]["id"], full["id"])
+        self.assertTrue(compact, result["counts"])
+        for match in compact:
+            for field in ("scope", "claim_class", "review", "applicability", "limitations", "sources", "source_bindings"):
+                if field in self.record_of(match):
+                    self.assertIn(field, match["record"], field)
+        self.assertIn("scope, claim class, review", result["limits"]["compact_reference"])
+
+    def record_of(self, match):
+        documents = (self.memory["records"], self.knowledge["terms"], self.knowledge["capabilities"])
+        return next(r for group in documents for r in group if r["id"] == match["id"])
+
+    def test_context_only_support_and_capability_statuses_are_noted(self):
+        """O-1 and O-2."""
+        self.bind_feature(self.base_commit)
+        self.reviewed(self.record("M02"), self.base_commit, support="context_only")
+        self.commit("M02 reviewed as context only")
+        entry = next(m for m in self.ranked("feature value")["matches"] if m["id"] == "M02")
+        self.assertIn("support_context_only", [w["code"] for w in entry["warnings"]])
+        capability = next(m for m in self.ranked("Historical hinge admission")["matches"] if m["id"] == "admission")
+        self.assertIn("capability_partial", [w["code"] for w in capability["warnings"]])
+
+    def test_zero_valued_ranked_options_are_refused_in_the_literal_mode(self):
+        """O-12."""
+        for option in (("--limit", "0"), ("--budget-chars", "0")):
+            with self.subTest(option=option), redirect_stdout(io.StringIO()), patch("sys.stderr", io.StringIO()):
+                with self.assertRaises(SystemExit) as raised:
+                    main(["--root", str(self.root), "lookup", "hinge", *option])
+                self.assertEqual(raised.exception.code, 2)

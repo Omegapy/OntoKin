@@ -24,6 +24,7 @@ record written under an earlier form of this template stays valid.
 - Required read-set actually opened, with revision or hash:
 - Required files missing, truncated, or inaccessible:
 - Current/deferred product work and applicable adopted contracts:
+- Recall: query, selected record IDs, unresolved applicability issues:
 
 ## Source
 

@@ -1,0 +1,413 @@
+{
+  "schema": "ontokin.retrieval-evaluation/1",
+  "version": 1,
+  "status": "frozen",
+  "frozen": {
+    "task": "MEMORY-M2-20261128",
+    "step": "TASK-022 of PLAN-20261128-C8D6C4DD",
+    "rule": "Committed before any commit that adds, weights or tunes the ranked lookup or an alias table. A later change of questions, expectations or scoring is a new version of this file with its reason (REQ-044)."
+  },
+  "corpus_revision": "47e0194d32acbb4c95311d04815884042b1f15c6",
+  "corpus_note": "The relevance judgments were made against docs/workflow/memory.json and docs/workflow/knowledge.json at this revision. A measurement names its own corpus revision.",
+  "notice": "Expected IDs are relevance judgments for this evaluation, not evidence that any listed record has verified applicability. Where answer_needs_authority_read is true, the useful answer also needs a direct read of the named current authority, and memory never overrides it. A result on these questions shows behavior on these cases only.",
+  "sources": {
+    "core": "EQ-01 to EQ-12 of the brief (section 14), phrased as captured in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md",
+    "keyword": "The short queries of the brief's proposed commands (section 6.3) and of the observations of today's lookup in the same document",
+    "paraphrase": "Plain-language rewordings of core questions, written for this fixture before any ranking code existed",
+    "no_match": "Questions whose informative words occur nowhere in either catalog at the corpus revision, checked by a search of both files",
+    "held_back": "Written by a separate worker, kept outside the checkout and not opened by the worker that implements the ranking until the ranking is frozen"
+  },
+  "counts": {
+    "core": 12,
+    "keyword": 4,
+    "paraphrase": 6,
+    "no_match": 2,
+    "public_total": 24,
+    "held_back": 6
+  },
+  "held_back": {
+    "count": 6,
+    "ids": [
+      "HB-01",
+      "HB-02",
+      "HB-03",
+      "HB-04",
+      "HB-05",
+      "HB-06"
+    ],
+    "classes": {
+      "core": 4,
+      "paraphrase": 1,
+      "no_match": 1
+    },
+    "file": "retrieval-evaluation-v1-held-back.json",
+    "location": "<OntoKin-local>/memory-m2/held-back/, beside the clone and outside every checkout",
+    "sha256": "a7d5a98c9e52354961597965aa9bac57178423423c249dfdea49f6f4670a1e03",
+    "bytes": 3138,
+    "written_by": "A separate subagent with fresh context, not the worker that implements the ranking; the application also gave it the owner private memory index of the project (memory-subagent-private-memory). Its report gave only the file identity, the counts and the IDs.",
+    "written_at": "2026-11-28T20:41:25Z",
+    "rule": "The ranking implementer does not open the file. Only the measurement opens it, after the commit that freezes the ranking, and the measurement records when it opened it."
+  },
+  "scoring": {
+    "command": "Each question is run once as a caller runs it: `tools/chat_workflow.py lookup QUERY` for the literal mode and `tools/chat_workflow.py lookup QUERY --mode ranked --json` for the ranked mode, with no other option, on the checkout's interpreter.",
+    "primary_hit_at_5": "A question with a primary record is a hit when that record's ID is among the first five records that the command returns, in the command's order. A no_match question is a hit when the command returns no record.",
+    "mode_scope": "When a question lists expect_mode_scope, each listed record that the command returns must show exactly the listed execution modes, and nothing in the result may present it as applying to a local session. A violation is a misleading result, and the question is then not a hit.",
+    "misleading": [
+      "A returned record whose status is superseded, historical or proposed, without a warning in the result that names that status, from a command that asked neither for history nor for that exact ID.",
+      "A returned record that the question lists in exclusions, presented as current guidance.",
+      "A returned record presented with a support or applicability verdict that the read-only audit of the same snapshot does not compute; for the literal mode the stored review verdicts inside the original record count as presented verdicts.",
+      "A violation of expect_mode_scope."
+    ],
+    "target": "Every core question is a hit, and the count of misleading results is zero (REQ-045). Other classes are reported with their numerator and denominator and are not targets.",
+    "context_size": "Characters of the command's standard output for each question, with the total and the maximum; no token count is measured.",
+    "run_time": "Wall-clock seconds of each command and of one memory-audit run of the same snapshot, on the environment that the result names."
+  },
+  "questions": [
+    {
+      "id": "EQ-01",
+      "class": "core",
+      "query": "Which source defines the accepted object?",
+      "primary": "MEM-001",
+      "also_useful": [
+        "accepted-source"
+      ],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "Product authority boundary: accepted .ok source and destination runtime behavior",
+      "exclusions": []
+    },
+    {
+      "id": "EQ-02",
+      "class": "core",
+      "query": "Can ownership imply following or a hinge?",
+      "primary": "MEM-002",
+      "also_useful": [
+        "ownership",
+        "follow",
+        "hinge"
+      ],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "Distinct relationship meanings and single matter accounting",
+      "exclusions": []
+    },
+    {
+      "id": "EQ-03",
+      "class": "core",
+      "query": "Does a merge prove a feature is released?",
+      "primary": "MEM-007",
+      "also_useful": [
+        "integration",
+        "release"
+      ],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "Development integration versus finite release",
+      "exclusions": []
+    },
+    {
+      "id": "EQ-04",
+      "class": "core",
+      "query": "A previous write timed out; can I retry?",
+      "primary": "MEM-008",
+      "also_useful": [],
+      "answer_needs_authority_read": true,
+      "authority_reads": [
+        "docs/workflow/PROTOCOL.md#8-recovery-and-stopping"
+      ],
+      "scope": "Recovery after an uncertain write; the current recovery instructions govern",
+      "exclusions": []
+    },
+    {
+      "id": "EQ-05",
+      "class": "core",
+      "query": "Why can current navigation be misleading?",
+      "primary": "MEM-009",
+      "also_useful": [],
+      "answer_needs_authority_read": true,
+      "authority_reads": [
+        "STATUS.md",
+        "docs/workflow/CURRENT.json"
+      ],
+      "scope": "Current-labeled pointers that keep completed actions; the current capability sources and live task state govern",
+      "exclusions": []
+    },
+    {
+      "id": "EQ-06",
+      "class": "core",
+      "query": "How do I test quaternion sign equivalence?",
+      "primary": "memory-c272-sign-equivalence-control",
+      "also_useful": [],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "Evaluator controls for rotation sign equivalence in artifact bytes",
+      "exclusions": []
+    },
+    {
+      "id": "EQ-07",
+      "class": "core",
+      "query": "Why are evidence logs missing from the commit?",
+      "primary": "memory-c272-ignored-evidence-files",
+      "also_useful": [
+        "memory-c266-recovery-closure"
+      ],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "Evidence retention and ignored files",
+      "exclusions": []
+    },
+    {
+      "id": "EQ-08",
+      "class": "core",
+      "query": "Does a fresh Claude session have only repository context?",
+      "primary": "memory-local-state-in-checkpoint",
+      "also_useful": [
+        "memory-subagent-private-memory"
+      ],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "Private application memory in local Claude sessions and their subagents",
+      "exclusions": []
+    },
+    {
+      "id": "EQ-09",
+      "class": "core",
+      "query": "Is historical hinge admission implemented?",
+      "primary": "hinge-historical-admission",
+      "also_useful": [],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "C268 within its finite limits",
+      "exclusions": [
+        "MEM-005",
+        "memory-c265-next-interface"
+      ]
+    },
+    {
+      "id": "EQ-10",
+      "class": "core",
+      "query": "Can a raw artifact reader prove source agreement?",
+      "primary": "MEM-004",
+      "also_useful": [
+        "raw-hinge-observation",
+        "artifact-claim"
+      ],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "C261 trust boundary of raw artifact claims",
+      "exclusions": []
+    },
+    {
+      "id": "EQ-11",
+      "class": "core",
+      "query": "How can repeated provenance maps still be wrong?",
+      "primary": "memory-c266-input-binding",
+      "also_useful": [
+        "hinge-input-binding"
+      ],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "C266 input binding against complete source-derived declarations",
+      "exclusions": []
+    },
+    {
+      "id": "EQ-12",
+      "class": "core",
+      "query": "Do local sessions require the old browser ZIP?",
+      "primary": "memory-c264-browser-handoff",
+      "also_useful": [
+        "memory-c266-recovery-closure"
+      ],
+      "answer_needs_authority_read": true,
+      "authority_reads": [
+        "docs/workflow/HANDOFF.md#local-sessions",
+        "AGENTS.md#github-owned-workflow"
+      ],
+      "scope": "The local rule comes from the current local instructions; the browser handoff records answer only as browser-scoped history",
+      "exclusions": [],
+      "expect_mode_scope": {
+        "memory-c264-browser-handoff": [
+          "browser"
+        ],
+        "memory-c266-recovery-closure": [
+          "browser"
+        ]
+      }
+    },
+    {
+      "id": "KW-01",
+      "class": "keyword",
+      "query": "hinge admission",
+      "primary": "hinge-historical-admission",
+      "also_useful": [],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "C268 within its finite limits",
+      "exclusions": [
+        "MEM-005",
+        "memory-c265-next-interface"
+      ]
+    },
+    {
+      "id": "KW-02",
+      "class": "keyword",
+      "query": "source authority",
+      "primary": "MEM-001",
+      "also_useful": [
+        "accepted-source"
+      ],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "Product authority boundary",
+      "exclusions": []
+    },
+    {
+      "id": "KW-03",
+      "class": "keyword",
+      "query": "quaternion sign artifact reader",
+      "primary": "memory-c272-sign-equivalence-control",
+      "also_useful": [],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "Evaluator controls for rotation sign equivalence in artifact bytes",
+      "exclusions": []
+    },
+    {
+      "id": "KW-04",
+      "class": "keyword",
+      "query": "browser handoff",
+      "primary": "memory-c264-browser-handoff",
+      "also_useful": [
+        "memory-c266-recovery-closure"
+      ],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "Browser handoff records, scoped to browser mode",
+      "exclusions": [],
+      "expect_mode_scope": {
+        "memory-c264-browser-handoff": [
+          "browser"
+        ],
+        "memory-c266-recovery-closure": [
+          "browser"
+        ]
+      }
+    },
+    {
+      "id": "PP-01",
+      "class": "paraphrase",
+      "paraphrase_of": "EQ-04",
+      "query": "My push hung and never finished. Is it safe to just run it again?",
+      "primary": "MEM-008",
+      "also_useful": [],
+      "answer_needs_authority_read": true,
+      "authority_reads": [
+        "docs/workflow/PROTOCOL.md#8-recovery-and-stopping"
+      ],
+      "scope": "Recovery after an uncertain write; the current recovery instructions govern",
+      "exclusions": []
+    },
+    {
+      "id": "PP-02",
+      "class": "paraphrase",
+      "paraphrase_of": "EQ-07",
+      "query": "Why did my log files not get committed?",
+      "primary": "memory-c272-ignored-evidence-files",
+      "also_useful": [
+        "memory-c266-recovery-closure"
+      ],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "Evidence retention and ignored files",
+      "exclusions": []
+    },
+    {
+      "id": "PP-03",
+      "class": "paraphrase",
+      "paraphrase_of": "EQ-06",
+      "query": "How should a control flip the rotation sign stored in keyframes?",
+      "primary": "memory-c272-sign-equivalence-control",
+      "also_useful": [],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "Evaluator controls for rotation sign equivalence in artifact bytes",
+      "exclusions": []
+    },
+    {
+      "id": "PP-04",
+      "class": "paraphrase",
+      "paraphrase_of": "EQ-12",
+      "query": "Is a ZIP backup required when I work in my own clone?",
+      "primary": "memory-c264-browser-handoff",
+      "also_useful": [
+        "memory-c266-recovery-closure"
+      ],
+      "answer_needs_authority_read": true,
+      "authority_reads": [
+        "docs/workflow/HANDOFF.md#local-sessions",
+        "AGENTS.md#github-owned-workflow"
+      ],
+      "scope": "The local rule comes from the current local instructions; the browser handoff records answer only as browser-scoped history",
+      "exclusions": [],
+      "expect_mode_scope": {
+        "memory-c264-browser-handoff": [
+          "browser"
+        ],
+        "memory-c266-recovery-closure": [
+          "browser"
+        ]
+      }
+    },
+    {
+      "id": "PP-05",
+      "class": "paraphrase",
+      "paraphrase_of": "EQ-03",
+      "query": "If a pull request was merged, has the feature shipped?",
+      "primary": "MEM-007",
+      "also_useful": [
+        "integration",
+        "release"
+      ],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "Development integration versus finite release",
+      "exclusions": []
+    },
+    {
+      "id": "PP-06",
+      "class": "paraphrase",
+      "paraphrase_of": "EQ-08",
+      "query": "Can a brand-new Claude chat see my private notes?",
+      "primary": "memory-local-state-in-checkpoint",
+      "also_useful": [
+        "memory-subagent-private-memory"
+      ],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "Private application memory in local Claude sessions",
+      "exclusions": []
+    },
+    {
+      "id": "NM-01",
+      "class": "no_match",
+      "query": "Which GPU drivers power the render farm shaders?",
+      "primary": null,
+      "also_useful": [],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "No record: none of gpu, drivers, power, render, farm or shaders occurs in either catalog at the corpus revision",
+      "exclusions": []
+    },
+    {
+      "id": "NM-02",
+      "class": "no_match",
+      "query": "How are customer invoices translated into Spanish?",
+      "primary": null,
+      "also_useful": [],
+      "answer_needs_authority_read": false,
+      "authority_reads": [],
+      "scope": "No record: none of customer, invoices, translated or spanish occurs in either catalog at the corpus revision",
+      "exclusions": []
+    }
+  ]
+}

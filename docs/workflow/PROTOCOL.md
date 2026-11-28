@@ -192,8 +192,9 @@ support, commit existence, live integration nor broad product capability.
 [Memory](memory.json)/[knowledge](KNOWLEDGE.md): explicit source-backed recall;
 no semantics/authority change or automatic memory/training/background service.
 Recheck current sources before use. Before closing substantive verified work:
-apply [ontokin-learning](../../.agents/skills/ontokin-learning/SKILL.md); record useful
-supported finding or skip rationale; respect opt-outs/ownership.
+apply [ontokin-learning](../../.agents/skills/ontokin-learning/SKILL.md), including its closeout
+reconciliation of affected records, capabilities and summary; record its disposition; respect
+opt-outs/ownership.
 
 ## 7. Integration and branch lifecycle
 

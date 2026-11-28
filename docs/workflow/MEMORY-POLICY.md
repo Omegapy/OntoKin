@@ -1,7 +1,8 @@
 # Development memory policy
 
-**Revision 2, 2026-11-28.** Task
-[MEMORY-M1-20261128](tasks/MEMORY-M1-20261128/REQUIREMENTS.md), from
+**Revision 3, 2026-11-28.** Tasks
+[MEMORY-M1-20261128](tasks/MEMORY-M1-20261128/REQUIREMENTS.md) and
+[MEMORY-M2-20261128](tasks/MEMORY-M2-20261128/REQUIREMENTS.md), from
 [TRD-20261128-54FA8D46](../../TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md).
 The exact fields, vocabularies, null rules and the mapping from version 1 are in
 [MEMORY-SCHEMA-MAPPING](MEMORY-SCHEMA-MAPPING.md).
@@ -114,6 +115,7 @@ bindings for some citations, and with an unknown revision, digest, byte basis or
 .venv/bin/python tools/chat_workflow.py memory-audit
 .venv/bin/python tools/chat_workflow.py memory-audit --ref FULL_COMMIT_SHA
 .venv/bin/python tools/chat_workflow.py memory-audit --path PATH --capability ID
+.venv/bin/python tools/chat_workflow.py memory-audit --task TASK_ID
 ```
 
 The audit reads both catalogs and every input of current applicability from one snapshot.
@@ -124,18 +126,20 @@ reported as `snapshot_kind: working_tree`, provisional, with the actual dirty st
 recorded head never stands in for the snapshot, and a binding's pinned revision keeps its own
 identity. Catalogs that do not fit each other, for example a memory record that names a
 capability absent from the knowledge catalog, are refused with the prefix
-`catalog_inconsistent:`. With `--path` or `--capability` the audit reports only the records
-that the reverse map names for that path or capability.
+`catalog_inconsistent:`. With `--path`, `--capability` or `--task` the audit reports only the
+records that the reverse map names for that path, capability or task; a record belongs to a task
+through its `origin`.
 
-The output has the schema `ontokin.memory-audit/1`, in the form that revision 2 of this document
-describes; the schema had not been released when its shape changed, so its version stayed. For
+The output has the schema `ontokin.memory-audit/1`. Fields added without a change of meaning keep
+the version: revision 2 settled the shape before the schema was released, and revision 3 adds
+`origin`, `reverse_map.tasks` and `filter.tasks`; a changed or removed field needs a new version. For
 each memory record, term and capability it gives the entry's `sources` (for a term, its
-`authority` list), its `source_bindings` and its `review` exactly as the
+`authority` list), its `source_bindings`, its `review` and its `origin` exactly as the
 catalog records them, so that a reader sees, for example, that a `supported` verdict rests on a
 self-review; then the coverage (citations, citations with a binding, bindings, bindings with a
 verified byte match, unbound citations), the computed check of each binding, the four
 assessments, the computed predecessor and successor, and the diagnostics; in total it counts every assessment value and every diagnostic
-code, and it returns the reverse map from paths and capability IDs to records. Relationships
+code, and it returns the reverse map from paths, capability IDs and tasks to records. Relationships
 carry one source and no bindings and are counted, not assessed. A record that is unverified or
 unbound is reported as such and does not make `check` fail. The audit writes nothing.
 
@@ -212,6 +216,12 @@ the review's reasoning is correct, or that its reviewer and time are true: that 
 reviewer's responsibility, and a later reader inspects the evidence before a consequential
 change. A review records observed times only.
 
+Any change to a reviewed record, its status included, withdraws the review, because its
+`record_sha256` no longer matches: the writer reviews the record again or leaves it unreviewed.
+A new review names its actual reviewer and says when it is a self-review; its
+`inspected_revision` is the snapshot at which the reviewer read the bound sources, whatever
+revisions the bindings pin; the replaced review stays in the Git history.
+
 ## Execution claims and receipts
 
 A record is an observed execution result only when it has the class `execution_result`, a
@@ -249,6 +259,118 @@ no `retracted` status at this revision.
 | The effect of new work is uncertain | Record applicability as `needs_review`; never declare current support silently |
 | No durable new knowledge exists | Record a brief no-change disposition in the task's existing closeout |
 
+At a closeout each affected claim gets one outcome, which sets the record and the disposition
+that [ontokin-learning](../../.agents/skills/ontokin-learning/SKILL.md) records:
+
+| Outcome for a claim | The record | Disposition |
+| --- | --- | --- |
+| Stays applicable | Unchanged, or a reviewed binding or observation added | `no durable change`, or `updated` when something was added |
+| Needs a narrower scope | Limitations or applicability narrowed, or the status `historical` | `updated` |
+| Is replaced | A successor whose `supersedes` names it; the record becomes `superseded` | `superseded` |
+| Its effect is uncertain | Applicability `needs_review` in a new review, or the open question named in the disposition | `review required` |
+
+A record that becomes `historical` keeps its bindings and its original evidence. The diagnostics
+of its changed inputs stay visible and ask for no action, since its current applicability is
+`historical_only`.
+
+## Recall
+
+`lookup QUERY` without `--mode` stays the literal search: every word of the query must occur in
+the listed fields, and its output keeps the keys `query`, `matches`, `method` and `notice` with
+the original records. Changing that default needs a recorded decision with its tests. The ranked
+mode is chosen explicitly with `--mode ranked`, and the session and learning skills choose it.
+
+The ranked mode reads only the two catalogs of one snapshot. It searches the IDs, summaries,
+scope, terms and definitions, capability names, descriptions and limits, limitations, tags,
+capability links and the paths of citations and bindings, but not `origin`, which `memory-audit
+--task` selects by; it reads no other file as search text
+and stores no index. Case and ordinary punctuation are normalized, identifiers and technical
+tokens such as `MEM-005` or `docs/workflow/PROTOCOL.md` stay whole, and word forms are normalized
+by the first step of Porter's stemmer and its final-e rule: plurals, the endings -ed and -ing,
+and a final y after a vowel-bearing stem, which becomes i.
+No other equivalence is inferred, and no alias table exists at this revision; an alias table
+would be a reviewed file of the repository whose version the output shows and whose every
+contributing alias is named among a match's reasons.
+
+Each query term counts once, by its best field and its rarity among the entries; several distinct
+terms, a phrase of adjacent query terms and an exact ID weigh more. An exact ID is the whole query;
+inside a longer query only an identifier-like ID, with a digit, hyphen or underscore, counts as
+named. Relevance decides the order. Only entries of equal relevance are ordered by their computed
+applicability and evidence, and the record ID breaks the remaining ties, so an identical query on
+the same snapshot gives the same output.
+
+Each result carries the original record unchanged, with its `sources` and `source_bindings`, the
+reasons for the match, warnings, the computed assessment, diagnostics, limitations and, for a
+memory record, its predecessor and successors. The output has the schema
+`ontokin.memory-lookup/1` and keeps the helper's notice.
+
+| Status | Default recall | Otherwise |
+| --- | --- | --- |
+| `current` | Returned | |
+| `unresolved` | Returned, with a warning that it is an open question | |
+| `historical` | Not returned; counted among the excluded statuses | Returned, marked, with `--include-history`, with `--status historical`, or when the query names its ID |
+| `superseded` | Not returned; counted among the excluded statuses | Returned, marked with its successor, in the same three ways |
+| `proposed` | Not returned; counted among the excluded statuses | Returned, marked, in the same three ways |
+| A capability's status | Returned, with a note on what the status means | `--status` narrows to the named values |
+
+Two states that the status does not show are treated as their status counterparts. A memory record
+that a successor names in `supersedes` is left out by default and counted as
+`excluded_with_successor`, whatever its own status says; asked for, it carries the warning
+`successor_exists`, which names the successor. A current record or a capability whose own usable
+review says `historical_only` or `not_applicable` is left out by default and counted as
+`excluded_by_review`; asked for, it carries `review_historical_only` or `review_not_applicable`. A
+support of `context_only` carries the warning `support_context_only`.
+
+With `--execution-mode`, the applicability of each entry is assessed for that mode, and a record
+declared only for another mode is left out and counted, unless `--include-history` is given or the
+query names its ID; it then carries a warning that it does not apply to the selected mode. Without the
+option, a record declared for one mode carries a warning that it is no rule for the other.
+`--applicable-only` returns only entries whose current applicability is `reviewed_current`.
+`--kind`, `--tag`, `--capability` and `--status` restrict the result as named.
+
+Default recall returns five entries and never more than twenty; a larger `--limit` is reduced to
+twenty with a notice. Each returned entry counts against a budget of characters, measured as the
+entry's compact JSON, not as model tokens. The brief's starting value was 12,000 characters; the
+check against the real entries ([LIMITS-CHECK](../engineering/development-memory-20261128/m2/LIMITS-CHECK.json))
+found one full entry between 1,019 and 4,124 characters and the five largest together at 19,702,
+so the default is 20,000 and `--budget-chars` sets another. The budget counts each entry as compact
+JSON; the printed output is indented and larger. An entry that does not fit is returned as a compact
+reference, which keeps its status, warnings, diagnostics, limitations, scope, claim class, review,
+applicability, sources and bindings, or, if that does not fit either, is omitted and listed with its
+reason. Every result counts the candidates, the returned entries, the compact references, the
+excluded statuses, the entries left out because of a successor or their own review, by a filter or
+by the mode, those after the limit, which are not assessed, the budget omissions and the returned
+entries with diagnostics. A query without a match returns
+an empty result, and nothing is generated to fill it.
+
+With `--ref` and a full commit SHA, the ranked lookup reads both catalogs and the current inputs
+from that locally available commit and reports `snapshot_kind: commit`; without it, it reads the
+working tree and reports `snapshot_kind: working_tree`, provisional, with the dirty state. A
+working tree whose two catalogs do not fit each other is refused with `catalog_inconsistent`.
+CURRENT's recorded head never selects the snapshot.
+
+## Recall at session start and reconciliation at closeout
+
+A session recalls explicitly, after the mode's required reads and the selected task's records:
+it runs the ranked lookup with a short query from the task, reads the bound sources and
+limitations of the records that bear on the work, and records the query, the selected IDs and the
+unresolved applicability issues in its session checkpoint ([ontokin-session](../../.agents/skills/ontokin-session/SKILL.md)).
+Nothing is learned automatically, and a later session finds a record only through that step.
+
+Capture stays at the close of substantive verified work. There
+[ontokin-learning](../../.agents/skills/ontokin-learning/SKILL.md) reconciles the affected
+records, capabilities and summary in eight steps and records one disposition: `updated`,
+`superseded`, `review required` or `no durable change`, with a short reason, in the task's
+existing closeout evidence and the session checkpoint. A repeated closeout or a retried
+publication searches by the identity of the work and of its evidence in the committed state
+first and adds no duplicate. An opt-out keeps working as the user states it; current user
+direction overrides any recorded preference, and no persistent preference is defined.
+
+The guide's capability summary lies between two markers in [KNOWLEDGE.md](KNOWLEDGE.md) and is
+derived from the knowledge catalog alone. `knowledge-summary --write` rewrites only that section;
+`knowledge-summary --check` reports drift, with a nonzero result and a diff, and writes nothing.
+No read command renders it, and no other document is generated.
+
 ## Changing the catalogs
 
 Only the canonical writer that the scope's Director assigns edits the catalogs; other workers
@@ -257,23 +379,55 @@ follows this sequence:
 
 1. Read memory and knowledge from one identified baseline.
 2. Record their expected SHA-256 digests before editing.
-3. Prepare the candidate in the assigned worktree.
-4. Validate the complete candidate with `check` and the audit, and inspect its evidence.
+3. Prepare the candidate for the assigned worktree. With `memory-apply` its two files lie
+   outside the checkout until step 5 applies them there.
+4. Validate the complete candidate and inspect its evidence: `memory-apply` without `--write`
+   validates it over the working tree; after it is applied, `check` and the audit run on the
+   worktree before the commit.
 5. Recheck the expected digests immediately before applying the change.
 6. If another writer changed the inputs, keep both proposals and reconcile; never overwrite.
 7. Publish through the existing conditional Git and pull-request procedure.
 8. Read the publication back and run the applicable resulting-main checks.
 
-Every write path of the helper takes the expected digests of its inputs and refuses to write
-when they differ. Replacing one file can be atomic; replacing two files is not one transaction,
+Every write path of the helper that writes a catalog takes the expected digests of its inputs
+and refuses to write when they differ. For a prepared change that path is `memory-apply`: the candidate's two files
+lie outside the checkout, the whole candidate is validated over the working tree, and with
+`--write` each catalog is replaced only if it still has its expected digest, rechecked immediately
+before its own replacement. A catalog that already holds the candidate's bytes is reused, not
+written again, and a catalog that holds neither is refused before anything is written, so that
+both proposals survive. When a capability changed, `knowledge-summary --write` runs after the
+catalogs are applied; it writes only the guide's generated section, takes no digest because it
+writes no catalog, and refuses when the guide changed while it ran. The catalogs, the guide and
+the task's disposition are committed together. Replacing one file can be atomic; replacing two files is not one transaction,
 and no document claims that it is. The validated commit that holds both catalogs is the
 publication boundary. No lease, lock or journal of its own is added for memory: a process-local
 lock is no coordination across worktrees, and the expiry of a lease does not show that its
 holder stopped.
 
+## After an interrupted write
+
+A write that stopped, timed out or ended without a clear result is reconciled before any retry,
+under [PROTOCOL section 8](PROTOCOL.md#8-recovery-and-stopping):
+
+1. Retry nothing yet. Keep the intended baseline, expected digests and candidate.
+2. Inspect the actual state: the digests of both catalogs, `git status`, the local commits and,
+   when the publication may have begun, the remote branch and pull request.
+3. Readers of a commit are unaffected: `--ref` reads the committed pair. The working-tree reader
+   refuses a mixed pair with `catalog_inconsistent` only when the two files contradict each other,
+   for example a memory record linked to a capability that the other file lacks; otherwise it reads
+   them as a provisional, dirty snapshot, and only step 2's digests show the half-applied update.
+4. If the intended change already exists, whole or for one file, reuse it: running the same
+   `memory-apply` again with the same expected digests reports the written file as
+   `already_applied` and replaces only the other.
+5. A file that holds neither the expected base nor the candidate holds someone's unknown or
+   unpublished work. Keep it, keep the candidate, and reconcile both into a new candidate.
+6. Validate and commit both catalogs together, then publish and read back as above.
+
+No journal, second ledger or automatic replay is added for this.
+
 ## What the read commands never do
 
-`check`, `brief`, `lookup` and `memory-audit` rewrite no record, refresh no hash, change no
+`check`, `brief`, `lookup` in both modes, `memory-audit` and `knowledge-summary --check` rewrite no record, refresh no hash, change no
 capture preference or task state, build or repair no index, contact no remote service, fetch no
 Git object, download no model, install no package and execute no command found in a record or a
 bound source. Every Git read runs without the caller's `GIT_` variables and with
@@ -286,3 +440,4 @@ limitation and still returns what it can read directly from the curated records.
 | --- | --- | --- |
 | 1 | 2026-11-28 | First version, written with schema version 2 and before any catalog data was migrated. Before the migration (commit `5ffcb342`) its byte-basis paragraph was refined once (`de2f81d5`) to state the comparison rule as implemented; no revision entry was made then |
 | 2 | 2026-11-28 | After the independent review of `a048bb3e` (findings M1 to M5, O1 to O6): support needs a usable review bound to the unchanged record; an LFS pointer is no evidence and no receipt; a receipt pins the commit that publishes it; `missing_at_target` covers evidence-only bindings; `reviewed_current` needs established support; the audit carries each entry's recorded sources, bindings and review; review metadata, index flags and shallow or partial object stores are checked and reported; retention and the receipt's outcome are described as they are. After the re-review of `5c5b2144` (findings R2-M1 and R2-O1 to R2-O4): an altered LFS pointer is a mismatch again; an unusable review gives `needs_review` whatever its verdict; the text says that support needs an evidence binding, that the receipt's listed outputs are not checked, which form of the audit schema applies and what a term's `sources` holds. The data contract's fields and vocabularies are unchanged; the one new validation rule is in [MEMORY-SCHEMA-MAPPING](MEMORY-SCHEMA-MAPPING.md) revision 2. Revision 2 was first committed in `f882e14f` and extended in `ac378007` before integration; the form that reaches main governs |
+| 3 | 2026-11-28 | MEMORY-M2: adds the rules of recall (the literal default kept, the ranked mode, its normalization, ordering, statuses, execution modes, limits and budget, snapshots), recall at session start, reconciliation at closeout with its four dispositions, the generated capability summary, `memory-apply` as the digest-guarded write path and the recovery after an interrupted write. After the closeout exercise of TASK-029 it also states where a candidate is prepared and how it is validated, that the summary is rendered after the catalogs and committed with them, that a changed reviewed record needs a new review, how a closeout's outcomes map to statuses and dispositions, and the audit's `--task` selection and `origin` field. After the first independent review (findings M-1 to M-3, observations O-1, O-2, O-5 and O-7) it also treats a record with a successor or with an earlier-context review like its status counterpart, keeps scope, claim class and review in a compact reference, notes context-only support and capability statuses, states how far the working-tree reader detects a half-applied update, and states the audit schema's versioning. The default budget departs from the brief's starting value after a measured check. The catalogs' fields, vocabularies and validation rules are unchanged; the new output schemas `ontokin.memory-lookup/1`, `ontokin.knowledge-summary/1` and `ontokin.memory-apply/1` describe command output only |

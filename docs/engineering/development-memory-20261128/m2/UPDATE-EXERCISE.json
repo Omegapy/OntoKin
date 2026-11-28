@@ -1,0 +1,288 @@
+{
+  "schema": "ontokin.development-memory.update-exercise/1",
+  "fixture": "<OntoKin-local>/memory-m2/update-run/repo",
+  "helper_revision": "ee70eae355ffb073c7548b6ecd5fff3f3c095965",
+  "steps": [
+    {
+      "step": "A0 both writers read one baseline",
+      "baseline": "8c07ad0fed2e03dd7651dd13ccf3b9034139763e",
+      "expected": {
+        "memory": "826968c0c08eb38a7807e673ffd95c2d3671b1614d172e2329ceb3e7d52d7bfe",
+        "knowledge": "00bd93b9f492aa246a0778009da8458823303d2a6c1500ec46b7484dd8ce2aec"
+      },
+      "at": "2026-11-28T21:05:36Z"
+    },
+    {
+      "step": "A1 writer A checks its candidate",
+      "command": [
+        "chat_workflow.py",
+        "memory-apply",
+        "--candidate-dir",
+        "/Volumes/P-SSD/Omegapy/OntoKin-local/memory-m2/update-run/candidates/writer-a",
+        "--expect-memory-sha256",
+        "826968c0c08eb38a7807e673ffd95c2d3671b1614d172e2329ceb3e7d52d7bfe",
+        "--expect-knowledge-sha256",
+        "00bd93b9f492aa246a0778009da8458823303d2a6c1500ec46b7484dd8ce2aec"
+      ],
+      "returncode": 0,
+      "at": "2026-11-28T21:05:36Z",
+      "result": {
+        "passed": true,
+        "plan": [
+          [
+            "memory",
+            "replace"
+          ],
+          [
+            "knowledge",
+            "already_applied"
+          ]
+        ],
+        "written": []
+      }
+    },
+    {
+      "step": "A2 writer A applies",
+      "command": [
+        "chat_workflow.py",
+        "memory-apply",
+        "--candidate-dir",
+        "/Volumes/P-SSD/Omegapy/OntoKin-local/memory-m2/update-run/candidates/writer-a",
+        "--expect-memory-sha256",
+        "826968c0c08eb38a7807e673ffd95c2d3671b1614d172e2329ceb3e7d52d7bfe",
+        "--expect-knowledge-sha256",
+        "00bd93b9f492aa246a0778009da8458823303d2a6c1500ec46b7484dd8ce2aec",
+        "--write"
+      ],
+      "returncode": 0,
+      "at": "2026-11-28T21:05:37Z",
+      "result": {
+        "passed": true,
+        "plan": [
+          [
+            "memory",
+            "replace"
+          ],
+          [
+            "knowledge",
+            "already_applied"
+          ]
+        ],
+        "written": [
+          "docs/workflow/memory.json"
+        ]
+      }
+    },
+    {
+      "step": "A3 writer B applies against the same base",
+      "command": [
+        "chat_workflow.py",
+        "memory-apply",
+        "--candidate-dir",
+        "/Volumes/P-SSD/Omegapy/OntoKin-local/memory-m2/update-run/candidates/writer-b",
+        "--expect-memory-sha256",
+        "826968c0c08eb38a7807e673ffd95c2d3671b1614d172e2329ceb3e7d52d7bfe",
+        "--expect-knowledge-sha256",
+        "00bd93b9f492aa246a0778009da8458823303d2a6c1500ec46b7484dd8ce2aec",
+        "--write"
+      ],
+      "returncode": 1,
+      "at": "2026-11-28T21:05:37Z",
+      "result": {
+        "passed": false,
+        "errors": [
+          "memory-apply: docs/workflow/memory.json has SHA-256 28c090280ea0ffd42f30a048f203784eb2e62c65351b605391654b3ecce35d10, which is neither the expected base 826968c0c08eb38a7807e673ffd95c2d3671b1614d172e2329ceb3e7d52d7bfe nor the candidate: another writer changed it after the candidate was prepared. Nothing was written; keep both proposals and reconcile them into a new candidate."
+        ]
+      }
+    },
+    {
+      "step": "A4 state after the refusal",
+      "memory_sha256_unchanged_since_A2": true,
+      "writer_b_candidate_unchanged": true,
+      "at": "2026-11-28T21:05:37Z"
+    },
+    {
+      "step": "A5 the reconciled candidate is applied against the new base",
+      "command": [
+        "chat_workflow.py",
+        "memory-apply",
+        "--candidate-dir",
+        "/Volumes/P-SSD/Omegapy/OntoKin-local/memory-m2/update-run/candidates/reconciled",
+        "--expect-memory-sha256",
+        "28c090280ea0ffd42f30a048f203784eb2e62c65351b605391654b3ecce35d10",
+        "--expect-knowledge-sha256",
+        "00bd93b9f492aa246a0778009da8458823303d2a6c1500ec46b7484dd8ce2aec",
+        "--write"
+      ],
+      "returncode": 0,
+      "at": "2026-11-28T21:05:37Z",
+      "result": {
+        "passed": true,
+        "plan": [
+          [
+            "memory",
+            "replace"
+          ],
+          [
+            "knowledge",
+            "already_applied"
+          ]
+        ],
+        "written": [
+          "docs/workflow/memory.json"
+        ]
+      }
+    },
+    {
+      "step": "A6 check",
+      "command": [
+        "chat_workflow.py",
+        "check"
+      ],
+      "returncode": 0,
+      "at": "2026-11-28T21:05:37Z",
+      "result": {
+        "text": "Workflow structure passed (3 tasks).\nLocal structural check only; live GitHub state and the truth of cited evidence require separate verification."
+      }
+    },
+    {
+      "step": "A7 committed",
+      "commit": "e03c14b448a6ff2549c7df76ba18e90b0f0ea03f",
+      "has_M10_and_M11": true,
+      "at": "2026-11-28T21:05:37Z"
+    },
+    {
+      "step": "B1 coordinated update, interrupted after memory.json",
+      "returncode": 1,
+      "result": {
+        "passed": false,
+        "errors": [
+          "memory-apply: replacing docs/workflow/knowledge.json failed (simulated interruption after the first file); already replaced: docs/workflow/memory.json. Inspect both catalogs and Git before any retry."
+        ]
+      },
+      "files": {
+        "memory_is_candidate": true,
+        "knowledge_is_base": true
+      },
+      "at": "2026-11-28T21:05:37Z"
+    },
+    {
+      "step": "B2 working-tree reader",
+      "command": [
+        "chat_workflow.py",
+        "memory-audit"
+      ],
+      "returncode": 1,
+      "at": "2026-11-28T21:05:37Z",
+      "result": {
+        "passed": false,
+        "errors": [
+          "catalog_inconsistent: memory M12.related_capabilities names unknown capability later"
+        ]
+      }
+    },
+    {
+      "step": "B3 committed-snapshot reader",
+      "command": [
+        "chat_workflow.py",
+        "memory-audit",
+        "--ref",
+        "e03c14b448a6ff2549c7df76ba18e90b0f0ea03f"
+      ],
+      "returncode": 0,
+      "at": "2026-11-28T21:05:37Z",
+      "result": {
+        "snapshot_kind": "commit",
+        "revision": "e03c14b448a6ff2549c7df76ba18e90b0f0ea03f",
+        "catalogs": {
+          "memory": {
+            "path": "docs/workflow/memory.json",
+            "sha256": "e6254d221c7b6c558a4a3a05b310055e9620fbed3b32dcc7e23aba7a21536ab0"
+          },
+          "knowledge": {
+            "path": "docs/workflow/knowledge.json",
+            "sha256": "00bd93b9f492aa246a0778009da8458823303d2a6c1500ec46b7484dd8ce2aec"
+          }
+        },
+        "entries": 6
+      }
+    },
+    {
+      "step": "B4 committed-snapshot ranked lookup",
+      "command": [
+        "chat_workflow.py",
+        "lookup",
+        "later capability lesson",
+        "--mode",
+        "ranked",
+        "--ref",
+        "e03c14b448a6ff2549c7df76ba18e90b0f0ea03f"
+      ],
+      "returncode": 0,
+      "at": "2026-11-28T21:05:37Z",
+      "result": {
+        "snapshot_kind": "commit",
+        "ids": [
+          "M10",
+          "M11"
+        ]
+      }
+    },
+    {
+      "step": "B5 committed state",
+      "head": "e03c14b448a6ff2549c7df76ba18e90b0f0ea03f",
+      "head_unchanged": true,
+      "git_status": "M docs/workflow/memory.json",
+      "at": "2026-11-28T21:05:37Z"
+    },
+    {
+      "step": "B6 recovery: the same apply again after inspecting the files",
+      "command": [
+        "chat_workflow.py",
+        "memory-apply",
+        "--candidate-dir",
+        "/Volumes/P-SSD/Omegapy/OntoKin-local/memory-m2/update-run/candidates/linked",
+        "--expect-memory-sha256",
+        "e6254d221c7b6c558a4a3a05b310055e9620fbed3b32dcc7e23aba7a21536ab0",
+        "--expect-knowledge-sha256",
+        "00bd93b9f492aa246a0778009da8458823303d2a6c1500ec46b7484dd8ce2aec",
+        "--write"
+      ],
+      "returncode": 0,
+      "at": "2026-11-28T21:05:38Z",
+      "result": {
+        "passed": true,
+        "plan": [
+          [
+            "memory",
+            "already_applied"
+          ],
+          [
+            "knowledge",
+            "replace"
+          ]
+        ],
+        "written": [
+          "docs/workflow/knowledge.json"
+        ]
+      }
+    },
+    {
+      "step": "B7 check",
+      "command": [
+        "chat_workflow.py",
+        "check"
+      ],
+      "returncode": 0,
+      "at": "2026-11-28T21:05:38Z",
+      "result": {
+        "text": "Workflow structure passed (3 tasks).\nLocal structural check only; live GitHub state and the truth of cited evidence require separate verification."
+      }
+    },
+    {
+      "step": "B8 committed",
+      "commit": "a33a2fe4d85ac2192301ece1919b2d3bd2909fb7",
+      "at": "2026-11-28T21:05:38Z"
+    }
+  ]
+}

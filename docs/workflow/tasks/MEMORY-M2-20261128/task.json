@@ -1,0 +1,860 @@
+{
+  "schema_version": 1,
+  "id": "MEMORY-M2-20261128",
+  "title": "Development memory M2: recall and maintenance",
+  "intent": "Add ranked, bounded, offline recall beside the unchanged literal lookup, recorded recall at session start, closeout reconciliation of affected records, capabilities and summaries, a generated capability summary with a drift check, the exercises of stale and interrupted catalog updates, and a measured comparison on a frozen question set, as the second and last task of the development-memory first release.",
+  "status": "in_progress",
+  "execution_mode": "local",
+  "owner": "memory-m2-f77915067a9f",
+  "branch": "work/memory-m2-recall-and-maintenance",
+  "base_sha": "47e0194d32acbb4c95311d04815884042b1f15c6",
+  "base_observation": "Observed with git ls-remote --heads origin during the startup reconciliation of M2 on 2026-11-28: the only remote head, main, equal to the local main and origin/main; it holds the M1 merge 1c9fab46 and M1's closing commit.",
+  "scope_issue": "https://github.com/Omegapy/OntoKin/issues/287",
+  "sources": {
+    "requirements": {
+      "id": "TRD-20261128-54FA8D46",
+      "revision": 3,
+      "path": "TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md",
+      "sha256": "139f1b6e87331754a197aa375e75226742011f3853e78778aeb3a21946957ba1"
+    },
+    "plan": {
+      "id": "PLAN-20261128-C8D6C4DD",
+      "approved_revision": 3,
+      "canonical_sha256": "341ed350d06e0b34bf3902503fd13744857f591cba9521242e1642b5c598ae6e",
+      "location": "Plan tracker in the owner's main checkout, operated there because a plan is bound to the root under which it was created; not committed until the plan completes (DEC-004). This record is the acceptance ledger."
+    },
+    "brief": {
+      "name": "MB, OntoKin memory system: implementation recommendations for local AI agents",
+      "reviewed_revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+      "text_sha256": "d544ca54c41e484a8ba48f09ce8922d6191be708a8be498c1ce445fefd9e70ec"
+    },
+    "authority": "Owner instruction of 2026-11-28 in this local session to execute PLAN-20261128-C8D6C4DD; under DEC-003 it selected M1 then M2, and M2 starts as the next step of that selection after M1's close, which the owner did not stop or redirect.",
+    "decisions_after_base": [
+      "2026-11-28: MEMORY-M1-20261128 merged with PR286 at 1c9fab46 and closed at 47e0194d (docs/engineering/development-memory-20261128/m1/REPORT.md).",
+      "2026-11-28: MEMORY-POLICY.md and MEMORY-SCHEMA-MAPPING.md are at revision 2 after M1's independent review.",
+      "2026-11-28: the owner approved in this session the proposed wording for GOAL.md's phrase on historical input admission; that sets aside DEC-012's choice to change nothing in GOAL.md for this phrase. Applied in 74c7ff93; the three entries bound to GOAL.md were re-reviewed in the following commit."
+    ],
+    "carried_from_m1": [
+      "O7 of M1's review: the literal lookup returns stored review verdicts; M2's ranked mode returns the computed assessment beside each record."
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "description": "Work starts in local mode from the reconciled actual state",
+      "acceptance": "The 3 acceptance criteria of REQ-001 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-021 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-001, TASK-002, TASK-004), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-002",
+      "description": "The scope gets its own task record only after the owner selects it",
+      "acceptance": "The 3 acceptance criteria of REQ-002 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-021 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-003, TASK-004, TASK-005), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-004",
+      "description": "The work proceeds as M1, then M2, and stops at the first release",
+      "acceptance": "The 3 acceptance criteria of REQ-004 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-021, TASK-033, TASK-037 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-004, TASK-020), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-005",
+      "description": "Memory stays subordinate to current instructions and direct evidence",
+      "acceptance": "The 4 acceptance criteria of REQ-005 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-023, TASK-026, TASK-027, TASK-031 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-007, TASK-011), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-006",
+      "description": "The existing store is extended, and no second store, service or ledger is added",
+      "acceptance": "The 3 acceptance criteria of REQ-006 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-033 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-007, TASK-016), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-007",
+      "description": "The version-2 contract is finalized and written down once, before the migration",
+      "acceptance": "The 3 acceptance criteria of REQ-007 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-031 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-007), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-020",
+      "description": "Evidence is retained by exact immutable identity, without copying the project",
+      "acceptance": "The 4 acceptance criteria of REQ-020 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-033 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-009, TASK-016), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-022",
+      "description": "Lifecycle values and supersession keep their present form and gain computed navigation",
+      "acceptance": "The 4 acceptance criteria of REQ-022 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-024, TASK-031 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-007, TASK-008), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-028",
+      "description": "A ranked mode is added beside the literal lookup, and existing callers keep working",
+      "acceptance": "The 4 acceptance criteria of REQ-028 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-023, TASK-026 of PLAN-20261128-C8D6C4DD address them.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-029",
+      "description": "Ranking is a deterministic keyword ranking over the curated records",
+      "acceptance": "The 6 acceptance criteria of REQ-029 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-023 of PLAN-20261128-C8D6C4DD address them.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-030",
+      "description": "Default recall is bounded, shows current guidance and says what it left out",
+      "acceptance": "The 5 acceptance criteria of REQ-030 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-024, TASK-031 of PLAN-20261128-C8D6C4DD address them.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-031",
+      "description": "A reader takes both catalogs from one snapshot and says which one",
+      "acceptance": "The 4 acceptance criteria of REQ-031 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-025 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-011), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-032",
+      "description": "An exact ID always shows the record, its status and its replacement",
+      "acceptance": "The 2 acceptance criteria of REQ-032 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-024 of PLAN-20261128-C8D6C4DD address them.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-033",
+      "description": "Read commands stay read-only and offline",
+      "acceptance": "The 4 acceptance criteria of REQ-033 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-025 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-009, TASK-011), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-034",
+      "description": "The first release searches the curated records only",
+      "acceptance": "The 3 acceptance criteria of REQ-034 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-023 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-009), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-035",
+      "description": "A session starts with a bounded, recorded recall",
+      "acceptance": "The 4 acceptance criteria of REQ-035 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-026 of PLAN-20261128-C8D6C4DD address them.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-036",
+      "description": "Closing substantive work reconciles the affected memory, capabilities and summaries",
+      "acceptance": "The 5 acceptance criteria of REQ-036 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-027, TASK-029, TASK-037 of PLAN-20261128-C8D6C4DD address them.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-037",
+      "description": "A closeout that finds nothing, or that is repeated, leaves a short disposition and no duplicate",
+      "acceptance": "The 3 acceptance criteria of REQ-037 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-027, TASK-029 of PLAN-20261128-C8D6C4DD address them.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-038",
+      "description": "The guide's capability summary is generated from the knowledge catalog and checked for drift",
+      "acceptance": "The 4 acceptance criteria of REQ-038 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-028 of PLAN-20261128-C8D6C4DD address them.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-039",
+      "description": "Capture opt-outs are preserved",
+      "acceptance": "The 2 acceptance criteria of REQ-039 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-027, TASK-037 of PLAN-20261128-C8D6C4DD address them.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-040",
+      "description": "Catalog updates follow a sequence that detects stale inputs, under the existing ownership",
+      "acceptance": "The 4 acceptance criteria of REQ-040 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-030, TASK-031 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-012, TASK-013), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-041",
+      "description": "An interrupted catalog update never gives committed readers a mixed state",
+      "acceptance": "The 2 acceptance criteria of REQ-041 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-030, TASK-031 of PLAN-20261128-C8D6C4DD address them.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-042",
+      "description": "Changes stay within the named files and the repository's constraints",
+      "acceptance": "The 4 acceptance criteria of REQ-042 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-027, TASK-033 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-007, TASK-016), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-043",
+      "description": "The first-release acceptance cases are exercised on real sources and artifacts",
+      "acceptance": "The 4 acceptance criteria of REQ-043 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-033 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-016), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-044",
+      "description": "A retrieval evaluation set is frozen before the ranking is tuned",
+      "acceptance": "The 4 acceptance criteria of REQ-044 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-022, TASK-032 of PLAN-20261128-C8D6C4DD address them.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-045",
+      "description": "Usefulness is measured on the frozen set and reported without overstatement",
+      "acceptance": "The 5 acceptance criteria of REQ-045 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-022, TASK-032 of PLAN-20261128-C8D6C4DD address them.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-046",
+      "description": "The checks that the changed scope requires are run on the prepared environment",
+      "acceptance": "The 4 acceptance criteria of REQ-046 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-034 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-003, TASK-017), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-047",
+      "description": "A failing required check is compared with main on the same host",
+      "acceptance": "The 4 acceptance criteria of REQ-047 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-034 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-017), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-048",
+      "description": "An independent reviewer accepts the exact candidate",
+      "acceptance": "The 4 acceptance criteria of REQ-048 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-035 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-018), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-049",
+      "description": "The reviewed work is integrated, the resulting main is verified and the branch is resolved",
+      "acceptance": "The 4 acceptance criteria of REQ-049 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-036 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-019), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-050",
+      "description": "The scope closes with records that say exactly what shipped",
+      "acceptance": "The 5 acceptance criteria of REQ-050 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-037 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-020), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-051",
+      "description": "Results are described within their limits",
+      "acceptance": "The 3 acceptance criteria of REQ-051 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-037 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-020), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-052",
+      "description": "The effort stays in proportion, and the scope does not grow",
+      "acceptance": "The 3 acceptance criteria of REQ-052 in TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md (revision 3), which states the requirement in full, as far as the M2 steps TASK-034, TASK-037 of PLAN-20261128-C8D6C4DD address them. MEMORY-M1-20261128 carried the M1 share (TASK-017), integrated at 1c9fab46.",
+      "status": "not_done",
+      "evidence": []
+    }
+  ],
+  "plan": [
+    {
+      "id": "TASK-021",
+      "phase": "PHASE-006",
+      "title": "Start the M2 task from the main that holds M1",
+      "requirements": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-004"
+      ],
+      "depends_on": [
+        "TASK-020"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/MEMORY-M2-20261128/task.json",
+        "docs/workflow/tasks/MEMORY-M2-20261128/REQUIREMENTS.md",
+        "docs/workflow/tasks/MEMORY-M2-20261128/PLAN.md",
+        "docs/workflow/tasks/MEMORY-M2-20261128/SESSION.md",
+        "docs/engineering/development-memory-20261128/m2/START-STATE.json",
+        "docs/workflow/CURRENT.json"
+      ],
+      "verification": [
+        "Run git ls-remote for the branch and gh pr view for the pull request.",
+        "Run the doctor, check and the tests in the new worktree at the base."
+      ]
+    },
+    {
+      "id": "TASK-022",
+      "phase": "PHASE-006",
+      "title": "Freeze the retrieval evaluation set and measure the literal baseline",
+      "requirements": [
+        "REQ-044",
+        "REQ-045"
+      ],
+      "depends_on": [
+        "TASK-021"
+      ],
+      "status": "done",
+      "artifacts": [
+        "tests/fixtures/workflow_memory/retrieval-evaluation-v1.json",
+        "docs/engineering/development-memory-20261128/m2/measure_retrieval.py",
+        "docs/engineering/development-memory-20261128/m2/RETRIEVAL-BASELINE.json"
+      ],
+      "verification": [
+        "Read git log: the fixture's commit precedes the first ranking commit.",
+        "Recompute the held-back file's digest and run the baseline measurement again."
+      ]
+    },
+    {
+      "id": "TASK-023",
+      "phase": "PHASE-006",
+      "title": "Add the ranked mode beside the literal lookup",
+      "requirements": [
+        "REQ-005",
+        "REQ-028",
+        "REQ-029",
+        "REQ-034"
+      ],
+      "depends_on": [
+        "TASK-022"
+      ],
+      "status": "done",
+      "artifacts": [
+        "tools/workflow_memory.py",
+        "tools/chat_workflow.py",
+        "tests/test_workflow_memory.py"
+      ],
+      "verification": [
+        "Run the existing lookup tests and the new ranking tests.",
+        "Run each query of the fixture twice and compare the outputs byte for byte."
+      ]
+    },
+    {
+      "id": "TASK-024",
+      "phase": "PHASE-006",
+      "title": "Bound the default recall and add navigation by exact ID",
+      "requirements": [
+        "REQ-022",
+        "REQ-030",
+        "REQ-032"
+      ],
+      "depends_on": [
+        "TASK-023"
+      ],
+      "status": "done",
+      "artifacts": [
+        "tools/workflow_memory.py",
+        "tests/test_workflow_memory.py"
+      ],
+      "verification": [
+        "Run the tests for MEM-AC-11 and MEM-AC-12.",
+        "Run a broad query against the real catalogs and read the counts."
+      ]
+    },
+    {
+      "id": "TASK-025",
+      "phase": "PHASE-006",
+      "title": "Extend snapshot selection and the read-only guarantee to every read command",
+      "requirements": [
+        "REQ-031",
+        "REQ-033"
+      ],
+      "depends_on": [
+        "TASK-024"
+      ],
+      "status": "done",
+      "artifacts": [
+        "tools/workflow_memory.py",
+        "tools/chat_workflow.py",
+        "tests/test_workflow_memory.py"
+      ],
+      "verification": [
+        "Run the read-only and offline tests.",
+        "Run the commands in a partial-clone fixture with a missing object."
+      ]
+    },
+    {
+      "id": "TASK-026",
+      "phase": "PHASE-007",
+      "title": "Add the recorded recall at session start",
+      "requirements": [
+        "REQ-005",
+        "REQ-028",
+        "REQ-035"
+      ],
+      "depends_on": [
+        "TASK-024"
+      ],
+      "status": "done",
+      "artifacts": [
+        ".agents/skills/ontokin-session/SKILL.md",
+        "docs/workflow/templates/SESSION.md",
+        "docs/workflow/README.md"
+      ],
+      "verification": [
+        "Run tools/chat_workflow.py check, which validates the registered skills.",
+        "Search the current instructions for lookup calls and compare the result with the list."
+      ]
+    },
+    {
+      "id": "TASK-027",
+      "phase": "PHASE-007",
+      "title": "Extend the closeout procedure in the skills and the protocol",
+      "requirements": [
+        "REQ-005",
+        "REQ-036",
+        "REQ-037",
+        "REQ-039",
+        "REQ-042"
+      ],
+      "depends_on": [
+        "TASK-025"
+      ],
+      "status": "done",
+      "artifacts": [
+        ".agents/skills/ontokin-learning/SKILL.md",
+        ".agents/skills/ontokin-delivery/SKILL.md",
+        "docs/workflow/PROTOCOL.md"
+      ],
+      "verification": [
+        "Run tools/chat_workflow.py check and the documentation verifier.",
+        "Compare the skill's steps with the eight steps in the requirements document."
+      ]
+    },
+    {
+      "id": "TASK-028",
+      "phase": "PHASE-007",
+      "title": "Generate the guide's capability summary with a drift check",
+      "requirements": [
+        "REQ-038"
+      ],
+      "depends_on": [
+        "TASK-021"
+      ],
+      "status": "done",
+      "artifacts": [
+        "tools/workflow_memory.py",
+        "docs/workflow/KNOWLEDGE.md",
+        "tests/test_workflow_memory.py"
+      ],
+      "verification": [
+        "Run the generator tests for MEM-AC-17.",
+        "Run the check mode on the branch; it reports no drift."
+      ]
+    },
+    {
+      "id": "TASK-029",
+      "phase": "PHASE-007",
+      "title": "Exercise reconciliation, no-change and repeated closeout",
+      "requirements": [
+        "REQ-036",
+        "REQ-037"
+      ],
+      "depends_on": [
+        "TASK-027",
+        "TASK-028"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/development-memory-20261128/m2/CLOSEOUT-EXERCISES.md",
+        "tests/test_workflow_memory.py"
+      ],
+      "verification": [
+        "Run the tests of the tool parts of MEM-AC-10 and MEM-AC-16.",
+        "Read the exercise record against the two acceptance cases.",
+        "Confirm that git diff of GOAL.md against the base is empty."
+      ]
+    },
+    {
+      "id": "TASK-030",
+      "phase": "PHASE-007",
+      "title": "Exercise stale-input detection and an interrupted update",
+      "requirements": [
+        "REQ-040",
+        "REQ-041"
+      ],
+      "depends_on": [
+        "TASK-025"
+      ],
+      "status": "done",
+      "artifacts": [
+        "tests/test_workflow_memory.py",
+        "docs/engineering/development-memory-20261128/m2/UPDATE-EXERCISES.md"
+      ],
+      "verification": [
+        "Run the tests for MEM-AC-14 and MEM-AC-15 on fixture repositories."
+      ]
+    },
+    {
+      "id": "TASK-031",
+      "phase": "PHASE-007",
+      "title": "Revise the policy document for retrieval, capture and publication",
+      "requirements": [
+        "REQ-005",
+        "REQ-007",
+        "REQ-022",
+        "REQ-030",
+        "REQ-040",
+        "REQ-041"
+      ],
+      "depends_on": [
+        "TASK-027",
+        "TASK-030"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/MEMORY-POLICY.md"
+      ],
+      "verification": [
+        "Check each policy statement that the requirements name against the document.",
+        "Run the documentation verifier."
+      ]
+    },
+    {
+      "id": "TASK-032",
+      "phase": "PHASE-008",
+      "title": "Measure the upgraded retrieval and publish the comparison",
+      "requirements": [
+        "REQ-044",
+        "REQ-045"
+      ],
+      "depends_on": [
+        "TASK-029",
+        "TASK-031"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/development-memory-20261128/m2/RETRIEVAL-RESULTS.json",
+        "docs/engineering/development-memory-20261128/m2/RETRIEVAL.md"
+      ],
+      "verification": [
+        "Run the measurement script again at the candidate revision and compare with the published numbers.",
+        "Compare the digest of the ranking code at measurement with the frozen commit."
+      ]
+    },
+    {
+      "id": "TASK-033",
+      "phase": "PHASE-008",
+      "title": "Assemble the first-release acceptance table and evidence set",
+      "requirements": [
+        "REQ-004",
+        "REQ-006",
+        "REQ-020",
+        "REQ-042",
+        "REQ-043"
+      ],
+      "depends_on": [
+        "TASK-026",
+        "TASK-032"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/development-memory-20261128/m2/ACCEPTANCE.md",
+        "docs/engineering/development-memory-20261128/m2/MANIFEST.json"
+      ],
+      "verification": [
+        "Run each listed command at the candidate revision.",
+        "Run git diff --name-only against the M2 base and the checks of .gitignore, CLAUDE.md and the skill links."
+      ]
+    },
+    {
+      "id": "TASK-034",
+      "phase": "PHASE-008",
+      "title": "Run the M2 candidate checks and classify failures",
+      "requirements": [
+        "REQ-046",
+        "REQ-047",
+        "REQ-052"
+      ],
+      "depends_on": [
+        "TASK-033"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/development-memory-20261128/m2/CHECKS.json"
+      ],
+      "verification": [
+        "Read the driver's summary and unit log, and compare the failing test IDs and reasons with main's run.",
+        "Confirm that the checked revision equals the candidate head."
+      ]
+    },
+    {
+      "id": "TASK-035",
+      "phase": "PHASE-008",
+      "title": "Review the M2 candidate independently",
+      "requirements": [
+        "REQ-048"
+      ],
+      "depends_on": [
+        "TASK-034"
+      ],
+      "status": "in_progress",
+      "artifacts": [
+        "docs/engineering/development-memory-20261128/m2/review/REVIEW.md",
+        "docs/engineering/development-memory-20261128/m2/review/ASSIGNMENT.md"
+      ],
+      "verification": [
+        "Check that the reviewed commit equals the candidate head or that later commits change records only.",
+        "Check each mandatory finding against the commit that resolves it."
+      ]
+    },
+    {
+      "id": "TASK-036",
+      "phase": "PHASE-008",
+      "title": "Integrate M2 and verify the resulting main",
+      "requirements": [
+        "REQ-049"
+      ],
+      "depends_on": [
+        "TASK-035"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/development-memory-20261128/m2/INTEGRATION.json",
+        "STATUS.md"
+      ],
+      "verification": [
+        "Run git ls-remote for main and for the branch after the merge.",
+        "Run the resulting-main checks in a clean worktree at the merge commit."
+      ]
+    },
+    {
+      "id": "TASK-037",
+      "phase": "PHASE-008",
+      "title": "Close the first release",
+      "requirements": [
+        "REQ-004",
+        "REQ-036",
+        "REQ-039",
+        "REQ-050",
+        "REQ-051",
+        "REQ-052"
+      ],
+      "depends_on": [
+        "TASK-036"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/development-memory-20261128/m2/REPORT.md",
+        "docs/workflow/tasks/MEMORY-M2-20261128/task.json",
+        "STATUS.md",
+        "docs/workflow/CURRENT.json"
+      ],
+      "verification": [
+        "Run tools/chat_workflow.py check on main after the closing commit.",
+        "Read the push state from the remote."
+      ]
+    }
+  ],
+  "checks": [],
+  "completion": {
+    "implementation_commit": null,
+    "merge_commit": null,
+    "pull_request": null,
+    "branch_disposition": "active",
+    "evidence": []
+  },
+  "next_action": "TASK-036: acquire the main-integration lease, merge PR288 at its expected head, verify the resulting main and resolve the branch.",
+  "blockers": [],
+  "owner_waivers": [],
+  "evaluation": {
+    "fixture": {
+      "path": "tests/fixtures/workflow_memory/retrieval-evaluation-v1.json",
+      "version": 1,
+      "frozen_by_commit": "7c59a1f3e9a52eda937c02bec0f53536375fd962",
+      "rule": "Committed before any commit that adds or tunes ranking; a later change is a new version with its reason."
+    },
+    "held_back": {
+      "file": "<OntoKin-local>/memory-m2/held-back/retrieval-evaluation-v1-held-back.json",
+      "sha256": "a7d5a98c9e52354961597965aa9bac57178423423c249dfdea49f6f4670a1e03",
+      "bytes": 3138,
+      "entries": 6,
+      "classes": {
+        "core": 4,
+        "paraphrase": 1,
+        "no_match": 1
+      },
+      "written_by": "A separate subagent with fresh context, not the ranking implementer, started by the Director on 2026-11-28; the application also gave it the owner's private memory index. Its report gave only the file identity, counts and IDs; the Director recomputed the digest and did not open the file.",
+      "written_at": "2026-11-28T20:41:25Z",
+      "opened": {
+        "by": "measure_retrieval.py, after the freeze commit 6878352f",
+        "literal_run": "2026-11-28T21:26:17Z",
+        "ranked_run": "2026-11-28T21:26:25Z"
+      }
+    },
+    "baseline": {
+      "result": "docs/engineering/development-memory-20261128/m2/RETRIEVAL-BASELINE.json",
+      "mode": "literal",
+      "corpus_revision": "7c59a1f3e9a52eda937c02bec0f53536375fd962",
+      "measured_at": "2026-11-28T20:43:42Z",
+      "primary_hit_at_5": {
+        "core": "0/12",
+        "keyword": "2/4",
+        "paraphrase": "0/6",
+        "no_match": "2/2"
+      },
+      "misleading_results": 2,
+      "repeated": "a second run gave identical rows apart from run times"
+    },
+    "closeout_exercise_worker": {
+      "who": "a separate subagent with fresh context; the application also gave it the owner's private memory index",
+      "given": "ontokin-learning SKILL.md at 02b5b021, MEMORY-POLICY.md revision 2, the fixture <OntoKin-local>/memory-m2/closeout-run/repo",
+      "observed_effort": "65 tool calls, about 16 minutes (969 s), 239,127 subagent tokens",
+      "record": "docs/engineering/development-memory-20261128/m2/closeout/EXERCISE-RECORD.md",
+      "record_sha256": "df8205fdfb68e7cbfc1da0a073d2a4e03ab5ea9f1a06dd458d2f44b4bc0f24d8"
+    },
+    "ranking_freeze": {
+      "frozen_at": "2026-11-28T21:26:06Z",
+      "code_revision": "85f4d89ffb2b19c99a6283d5aa24aad7cf164870",
+      "sha256": {
+        "tools/workflow_memory.py": "de79b9afbe2e9c0d71d855969c72ca6c3937b9ad8f25e16dcf97cbc76b3177ba",
+        "tools/chat_workflow.py": "2ab9c67674788b19f967ebdba85e87951ea96bdb41612a00ae3d92717f8c42d0"
+      },
+      "alias_table": null,
+      "code_commits_since_base": [
+        "d995929e6c583ac116043179144069286b9b93ea MEMORY-M2: act on the closeout exercise's procedure feedback",
+        "d8365a6000ef77adae44a3aaa6a88bfc138791b0 MEMORY-M2: record the check of the recall limits against the real entries",
+        "b62912c87dcf69ca11f5e9f2fbb87907704b2524 MEMORY-M2: add ranked bounded recall, the summary generator and guarded catalog writes"
+      ],
+      "rule": "No commit after this record changes the ranked lookup before the measurement; the held-back entries are opened only by the measurement that follows this commit. A later change of the ranking would need a new measurement, which could no longer present the held-back result as unseen."
+    },
+    "results": {
+      "record": "docs/engineering/development-memory-20261128/m2/RETRIEVAL-RESULTS.json",
+      "sha256": "b714b3baf95f7bcfe0600914d3df8aed89c2d7dd27b64093d28971e28d458eef",
+      "report": "docs/engineering/development-memory-20261128/m2/RETRIEVAL.md",
+      "corpus_revision": "6878352f69ff49d8c6a99d1ee50eea2ed3fb743d",
+      "literal": {
+        "core": "0/12",
+        "keyword": "2/4",
+        "paraphrase": "0/6",
+        "no_match": "2/2",
+        "held_back": "1/6",
+        "misleading": 2
+      },
+      "ranked": {
+        "core": "12/12",
+        "keyword": "4/4",
+        "paraphrase": "5/6",
+        "no_match": "2/2",
+        "held_back": "6/6",
+        "misleading": 0
+      },
+      "open_miss": "PP-01 (ranked): vocabulary; no alias table exists"
+    },
+    "results_at_candidate_corpus": {
+      "record": "docs/engineering/development-memory-20261128/m2/RETRIEVAL-RESULTS-d7d12f47.json",
+      "sha256": "fdab7c83001b6f1d9b11f561da963a86b40d89b2fd36ed6da8a65f5b1f447758",
+      "corpus_revision": "d7d12f4719fb089492dc692fca06aa9fd979db1f",
+      "why": "the scope's closeout added memory-routine-driver-partial-copy after the first measurement",
+      "literal": "unchanged in every row",
+      "ranked": {
+        "core": "12/12",
+        "keyword": "4/4",
+        "paraphrase": "5/6",
+        "no_match": "1/2",
+        "held_back": "6/6",
+        "misleading": 0
+      },
+      "open_misses": [
+        "PP-01: vocabulary, no alias table",
+        "NM-01: its premise no longer holds, since the new record contains 'driver'; a fixture version 2 should replace it"
+      ]
+    },
+    "results_after_first_review": {
+      "record": "docs/engineering/development-memory-20261128/m2/RETRIEVAL-RESULTS-f4a88cf6.json",
+      "sha256": "7e7b2467e3f3f4785f2d5093fb6f93df3b1d18760ae8ca7f27e0364900a4b164",
+      "corpus_revision": "f4a88cf67f48293ec299b1625218bda4f7828f0b",
+      "held_back_unseen": false,
+      "result": "equal to the measurement at d7d12f47 in every class of both modes"
+    }
+  },
+  "lookup_callers": [
+    {
+      "caller": ".agents/skills/ontokin-session/SKILL.md",
+      "mode": "ranked, explicit --mode ranked (new recall step)"
+    },
+    {
+      "caller": ".agents/skills/ontokin-learning/SKILL.md",
+      "mode": "ranked, explicit --mode ranked (was the literal default)"
+    },
+    {
+      "caller": "docs/workflow/KNOWLEDGE.md",
+      "mode": "literal examples kept; one ranked example added"
+    },
+    {
+      "caller": "docs/workflow/README.md",
+      "mode": "literal example kept; one ranked example added"
+    },
+    {
+      "caller": "CHATGPT-START-HERE.md",
+      "mode": "literal, unchanged (optional navigation in browser threads)"
+    },
+    {
+      "caller": "tests/test_chat_workflow.py",
+      "mode": "literal, unchanged"
+    },
+    {
+      "caller": "tests/test_workflow_memory.py",
+      "mode": "both, explicit"
+    },
+    {
+      "caller": "docs/engineering/development-memory-20261128/m2/measure_retrieval.py",
+      "mode": "both, explicit"
+    }
+  ],
+  "default_lookup_mode": "literal, unchanged; no decision changes it (REQ-028)",
+  "capture_preference": "No persistent capture preference was added. An opt-out works as the user states it, and current user direction overrides any recorded preference (REQ-039).",
+  "closeout_dispositions_on_found_state": [
+    {
+      "subject": "capability localized-repair-qualification, in the light of C272",
+      "disposition": "updated",
+      "reason": "C272's report qualifies the C253 edit, animation-pose and clean-rebuild route on the three frozen cases of one public family with a scripted client and no model; the limits now say so and what stays unestablished, and the report joined the sources. Status partial; the record stays unreviewed.",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m2/CLOSEOUT-EXERCISES.md"
+      ],
+      "commit": "ee70eae355ffb073c7548b6ecd5fff3f3c095965"
+    },
+    {
+      "subject": "GOAL.md: 'historical input admission: separate queued interface'",
+      "disposition": "updated",
+      "reason": "Out of date since C268. The closeout proposed a wording; the owner approved it in this session on 2026-11-28, which sets aside DEC-012's no-edit choice for this phrase, and it was applied in 74c7ff93 as a reviewed edit by the scope's writer; the earlier disposition was review required.",
+      "proposed_wording": "[C260](…) unchanged; historical input admission: the separate C268 interface, exact historical bytes only.",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m2/CLOSEOUT-EXERCISES.md"
+      ],
+      "commit": "74c7ff93850dee6b27552a7c8ed6d24ef0b53498"
+    }
+  ],
+  "review": {
+    "first": {
+      "reviewed": "e0a982f10654355c30abedb59a9406bd8172bd9c",
+      "verdict": "changes required",
+      "findings": "M-1 to M-4 mandatory, O-1 to O-12 optional",
+      "record": "docs/engineering/development-memory-20261128/m2/review/REVIEW.md",
+      "response": "docs/engineering/development-memory-20261128/m2/review/RESPONSE.md"
+    },
+    "second": {
+      "reviewed": "c593ce4ff49141aa9701fc64ed95146ddfd8a48c",
+      "verdict": "accept",
+      "mandatory_findings": 0,
+      "optional_observations": "R2-O1 to R2-O7",
+      "record": "docs/engineering/development-memory-20261128/m2/review/REVIEW-2.md",
+      "reviewer": "the same separate subagent as review 1, continued with its context; not a fresh-context review"
+    }
+  }
+}

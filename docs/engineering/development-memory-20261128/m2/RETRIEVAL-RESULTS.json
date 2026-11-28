@@ -1,0 +1,1163 @@
+{
+  "schema": "ontokin.development-memory.retrieval-results/1",
+  "task": "MEMORY-M2-20261128",
+  "step": "TASK-032",
+  "fixture": {
+    "file": "retrieval-evaluation-v1.json",
+    "schema": "ontokin.retrieval-evaluation/1",
+    "version": 1,
+    "sha256": "9818c2144b90b0b799b823d3eb26c3a03bea1fcf5edced55cf01f67560fe8375"
+  },
+  "corpus": {
+    "revision": "6878352f69ff49d8c6a99d1ee50eea2ed3fb743d",
+    "branch": "work/memory-m2-recall-and-maintenance",
+    "dirty": false,
+    "catalogs_sha256": {
+      "docs/workflow/memory.json": "1f5ce216b07ec5cc9dd8a5bfb09b910a40ba861b6702430c5bca20f8abb2183c",
+      "docs/workflow/knowledge.json": "3bbde34b56cece9e74a9a5d4a10e0889ca10bcd95e9578d919cb07de1984b2cb"
+    },
+    "catalogs_equal_head": true
+  },
+  "environment": {
+    "interpreter": "CPython 3.12.13",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "ranking_freeze": {
+    "freeze_record_commit": "6878352f69ff49d8c6a99d1ee50eea2ed3fb743d",
+    "code_revision": "85f4d89ffb2b19c99a6283d5aa24aad7cf164870",
+    "frozen_at": "2026-11-28T21:26:06Z",
+    "sha256_at_freeze": {
+      "tools/workflow_memory.py": "de79b9afbe2e9c0d71d855969c72ca6c3937b9ad8f25e16dcf97cbc76b3177ba",
+      "tools/chat_workflow.py": "2ab9c67674788b19f967ebdba85e87951ea96bdb41612a00ae3d92717f8c42d0"
+    },
+    "alias_table": null,
+    "sha256_at_measurement": {
+      "tools/workflow_memory.py": "de79b9afbe2e9c0d71d855969c72ca6c3937b9ad8f25e16dcf97cbc76b3177ba",
+      "tools/chat_workflow.py": "2ab9c67674788b19f967ebdba85e87951ea96bdb41612a00ae3d92717f8c42d0"
+    },
+    "equal": true,
+    "held_back_sha256": "a7d5a98c9e52354961597965aa9bac57178423423c249dfdea49f6f4670a1e03"
+  },
+  "held_back": {
+    "sha256": "a7d5a98c9e52354961597965aa9bac57178423423c249dfdea49f6f4670a1e03",
+    "count": 6,
+    "opened_at_by_the_literal_run": "2026-11-28T21:26:17Z",
+    "opened_at_by_the_ranked_run": "2026-11-28T21:26:25Z"
+  },
+  "runs": {
+    "literal": {
+      "measured_at": "2026-11-28T21:26:25Z",
+      "command": [
+        "<interpreter>",
+        "-I",
+        "-B",
+        "tools/chat_workflow.py",
+        "--root",
+        "<checkout>",
+        "lookup",
+        "QUERY"
+      ],
+      "primary_hit_at_5": {
+        "core": {
+          "numerator": 0,
+          "denominator": 12,
+          "misses": [
+            "EQ-01",
+            "EQ-02",
+            "EQ-03",
+            "EQ-04",
+            "EQ-05",
+            "EQ-06",
+            "EQ-07",
+            "EQ-08",
+            "EQ-09",
+            "EQ-10",
+            "EQ-11",
+            "EQ-12"
+          ]
+        },
+        "held_back/core": {
+          "numerator": 0,
+          "denominator": 4,
+          "misses": [
+            "HB-01",
+            "HB-03",
+            "HB-05",
+            "HB-06"
+          ]
+        },
+        "held_back/no_match": {
+          "numerator": 1,
+          "denominator": 1,
+          "misses": []
+        },
+        "held_back/paraphrase": {
+          "numerator": 0,
+          "denominator": 1,
+          "misses": [
+            "HB-02"
+          ]
+        },
+        "keyword": {
+          "numerator": 2,
+          "denominator": 4,
+          "misses": [
+            "KW-01",
+            "KW-02"
+          ]
+        },
+        "no_match": {
+          "numerator": 2,
+          "denominator": 2,
+          "misses": []
+        },
+        "paraphrase": {
+          "numerator": 0,
+          "denominator": 6,
+          "misses": [
+            "PP-01",
+            "PP-02",
+            "PP-03",
+            "PP-04",
+            "PP-05",
+            "PP-06"
+          ]
+        }
+      },
+      "misleading_results": {
+        "count": 2,
+        "items": [
+          {
+            "question": "KW-01",
+            "record": "MEM-005",
+            "reasons": [
+              "status superseded returned without a warning that names it",
+              "listed in the question's exclusions and presented as current guidance"
+            ]
+          },
+          {
+            "question": "KW-01",
+            "record": "memory-c265-next-interface",
+            "reasons": [
+              "status superseded returned without a warning that names it",
+              "listed in the question's exclusions and presented as current guidance"
+            ]
+          }
+        ]
+      },
+      "context_chars": {
+        "total": 33361,
+        "max": 13170,
+        "unit": "characters of standard output; no token count measured"
+      },
+      "seconds": {
+        "lookup_total": 3.029,
+        "lookup_max": 0.1081,
+        "audit_working_tree": 3.537,
+        "audit_ref_head": 1.555,
+        "unit": "wall-clock seconds of the whole command, interpreter start included"
+      },
+      "core_target_met": false
+    },
+    "ranked": {
+      "measured_at": "2026-11-28T21:27:00Z",
+      "command": [
+        "<interpreter>",
+        "-I",
+        "-B",
+        "tools/chat_workflow.py",
+        "--root",
+        "<checkout>",
+        "lookup",
+        "QUERY",
+        "--mode",
+        "ranked",
+        "--json"
+      ],
+      "primary_hit_at_5": {
+        "core": {
+          "numerator": 12,
+          "denominator": 12,
+          "misses": []
+        },
+        "held_back/core": {
+          "numerator": 4,
+          "denominator": 4,
+          "misses": []
+        },
+        "held_back/no_match": {
+          "numerator": 1,
+          "denominator": 1,
+          "misses": []
+        },
+        "held_back/paraphrase": {
+          "numerator": 1,
+          "denominator": 1,
+          "misses": []
+        },
+        "keyword": {
+          "numerator": 4,
+          "denominator": 4,
+          "misses": []
+        },
+        "no_match": {
+          "numerator": 2,
+          "denominator": 2,
+          "misses": []
+        },
+        "paraphrase": {
+          "numerator": 5,
+          "denominator": 6,
+          "misses": [
+            "PP-01"
+          ]
+        }
+      },
+      "misleading_results": {
+        "count": 0,
+        "items": []
+      },
+      "context_chars": {
+        "total": 484304,
+        "max": 25361,
+        "unit": "characters of standard output; no token count measured"
+      },
+      "seconds": {
+        "lookup_total": 29.221,
+        "lookup_max": 1.5474,
+        "audit_working_tree": 3.612,
+        "audit_ref_head": 1.547,
+        "unit": "wall-clock seconds of the whole command, interpreter start included"
+      },
+      "core_target_met": true
+    }
+  },
+  "rows": [
+    {
+      "id": "EQ-01",
+      "class": "core",
+      "held_back": false,
+      "query": "Which source defines the accepted object?",
+      "primary": "MEM-001",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 266,
+        "seconds": 0.1017
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 5,
+        "first_five": [
+          "accepted-source",
+          "semantic-ir",
+          "hinge-input-binding",
+          "memory-c266-input-binding",
+          "MEM-001"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 15365,
+        "seconds": 1.0133
+      }
+    },
+    {
+      "id": "EQ-02",
+      "class": "core",
+      "held_back": false,
+      "query": "Can ownership imply following or a hinge?",
+      "primary": "MEM-002",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 266,
+        "seconds": 0.1007
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "MEM-002",
+          "ownership",
+          "follow",
+          "MEM-008",
+          "checkpoint"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 13150,
+        "seconds": 0.8674
+      }
+    },
+    {
+      "id": "EQ-03",
+      "class": "core",
+      "held_back": false,
+      "query": "Does a merge prove a feature is released?",
+      "primary": "MEM-007",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 266,
+        "seconds": 0.0999
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "MEM-007",
+          "release",
+          "planar-reach",
+          "memory-c272-sign-equivalence-control",
+          "source-authoring"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 15126,
+        "seconds": 0.79
+      }
+    },
+    {
+      "id": "EQ-04",
+      "class": "core",
+      "held_back": false,
+      "query": "A previous write timed out; can I retry?",
+      "primary": "MEM-008",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 265,
+        "seconds": 0.1018
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "MEM-008"
+        ],
+        "returned": 1,
+        "misleading": {},
+        "output_chars": 4672,
+        "seconds": 0.4283
+      }
+    },
+    {
+      "id": "EQ-05",
+      "class": "core",
+      "held_back": false,
+      "query": "Why can current navigation be misleading?",
+      "primary": "MEM-009",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 266,
+        "seconds": 0.1018
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "MEM-009",
+          "memory-local-state-in-checkpoint",
+          "MEM-007",
+          "source-authoring",
+          "memory-c272-ignored-evidence-files"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 18867,
+        "seconds": 0.7038
+      }
+    },
+    {
+      "id": "EQ-06",
+      "class": "core",
+      "held_back": false,
+      "query": "How do I test quaternion sign equivalence?",
+      "primary": "memory-c272-sign-equivalence-control",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 267,
+        "seconds": 0.1017
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "memory-c272-sign-equivalence-control",
+          "hinge",
+          "memory-subagent-private-memory",
+          "checkpoint",
+          "localized-repair-qualification"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 18941,
+        "seconds": 1.1071
+      }
+    },
+    {
+      "id": "EQ-07",
+      "class": "core",
+      "held_back": false,
+      "query": "Why are evidence logs missing from the commit?",
+      "primary": "memory-c272-ignored-evidence-files",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 271,
+        "seconds": 0.1058
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "memory-c272-ignored-evidence-files",
+          "memory-c266-recovery-closure",
+          "local-validation",
+          "MEM-006",
+          "MEM-003"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 21541,
+        "seconds": 1.2624
+      }
+    },
+    {
+      "id": "EQ-08",
+      "class": "core",
+      "held_back": false,
+      "query": "Does a fresh Claude session have only repository context?",
+      "primary": "memory-local-state-in-checkpoint",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 282,
+        "seconds": 0.1034
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 2,
+        "first_five": [
+          "memory-subagent-private-memory",
+          "memory-local-state-in-checkpoint",
+          "MEM-006",
+          "memory-c272-ignored-evidence-files",
+          "MEM-009"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 24658,
+        "seconds": 1.2756
+      }
+    },
+    {
+      "id": "EQ-09",
+      "class": "core",
+      "held_back": false,
+      "query": "Is historical hinge admission implemented?",
+      "primary": "hinge-historical-admission",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 267,
+        "seconds": 0.1012
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "hinge-historical-admission",
+          "hinge-source-artifact-comparison",
+          "memory-c266-input-binding",
+          "source-hinge-observation",
+          "hinge-input-binding"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 18946,
+        "seconds": 1.1034
+      }
+    },
+    {
+      "id": "EQ-10",
+      "class": "core",
+      "held_back": false,
+      "query": "Can a raw artifact reader prove source agreement?",
+      "primary": "MEM-004",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 274,
+        "seconds": 0.1016
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "MEM-004",
+          "raw-hinge-observation",
+          "memory-c266-input-binding",
+          "memory-c267-site-authority",
+          "memory-c272-sign-equivalence-control"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 17055,
+        "seconds": 0.7588
+      }
+    },
+    {
+      "id": "EQ-11",
+      "class": "core",
+      "held_back": false,
+      "query": "How can repeated provenance maps still be wrong?",
+      "primary": "memory-c266-input-binding",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 273,
+        "seconds": 0.1022
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "memory-c266-input-binding",
+          "hinge-input-binding",
+          "memory-subagent-private-memory",
+          "memory-c266-recovery-closure",
+          "MEM-004"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 19145,
+        "seconds": 1.0684
+      }
+    },
+    {
+      "id": "EQ-12",
+      "class": "core",
+      "held_back": false,
+      "query": "Do local sessions require the old browser ZIP?",
+      "primary": "memory-c264-browser-handoff",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 271,
+        "seconds": 0.1003
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "memory-c264-browser-handoff",
+          "memory-c266-recovery-closure",
+          "MEM-006",
+          "memory-local-state-in-checkpoint",
+          "local-validation"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 25361,
+        "seconds": 1.5328
+      }
+    },
+    {
+      "id": "KW-01",
+      "class": "keyword",
+      "held_back": false,
+      "query": "hinge admission",
+      "primary": "hinge-historical-admission",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [
+          "MEM-005",
+          "memory-c265-next-interface",
+          "memory-c266-input-binding",
+          "source-hinge-observation",
+          "hinge-source-artifact-comparison"
+        ],
+        "returned": 7,
+        "misleading": {
+          "MEM-005": [
+            "status superseded returned without a warning that names it",
+            "listed in the question's exclusions and presented as current guidance"
+          ],
+          "memory-c265-next-interface": [
+            "status superseded returned without a warning that names it",
+            "listed in the question's exclusions and presented as current guidance"
+          ]
+        },
+        "output_chars": 13170,
+        "seconds": 0.0992
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "hinge-historical-admission",
+          "hinge-source-artifact-comparison",
+          "memory-c266-input-binding",
+          "source-hinge-observation",
+          "hinge-input-binding"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 18643,
+        "seconds": 1.0905
+      }
+    },
+    {
+      "id": "KW-02",
+      "class": "keyword",
+      "held_back": false,
+      "query": "source authority",
+      "primary": "MEM-001",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [
+          "MEM-004",
+          "memory-c267-site-authority",
+          "raw-hinge-observation",
+          "source-hinge-observation"
+        ],
+        "returned": 4,
+        "misleading": {},
+        "output_chars": 3981,
+        "seconds": 0.1013
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 2,
+        "first_five": [
+          "MEM-004",
+          "MEM-001",
+          "memory-c267-site-authority",
+          "source-hinge-observation",
+          "MEM-002"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 16962,
+        "seconds": 1.0564
+      }
+    },
+    {
+      "id": "KW-03",
+      "class": "keyword",
+      "held_back": false,
+      "query": "quaternion sign artifact reader",
+      "primary": "memory-c272-sign-equivalence-control",
+      "literal": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "memory-c272-sign-equivalence-control"
+        ],
+        "returned": 1,
+        "misleading": {},
+        "output_chars": 4662,
+        "seconds": 0.0984
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "memory-c272-sign-equivalence-control",
+          "MEM-004",
+          "hinge",
+          "hinge-source-artifact-comparison",
+          "artifact-claim"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 17443,
+        "seconds": 1.1258
+      }
+    },
+    {
+      "id": "KW-04",
+      "class": "keyword",
+      "held_back": false,
+      "query": "browser handoff",
+      "primary": "memory-c264-browser-handoff",
+      "literal": {
+        "hit": true,
+        "rank_of_primary": 2,
+        "first_five": [
+          "MEM-009",
+          "memory-c264-browser-handoff"
+        ],
+        "returned": 2,
+        "misleading": {},
+        "output_chars": 4294,
+        "seconds": 0.099
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "memory-c264-browser-handoff",
+          "MEM-009",
+          "memory-c266-recovery-closure",
+          "MEM-006"
+        ],
+        "returned": 4,
+        "misleading": {},
+        "output_chars": 17751,
+        "seconds": 1.248
+      }
+    },
+    {
+      "id": "PP-01",
+      "class": "paraphrase",
+      "held_back": false,
+      "query": "My push hung and never finished. Is it safe to just run it again?",
+      "primary": "MEM-008",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 290,
+        "seconds": 0.1023
+      },
+      "ranked": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [
+          "memory-c272-sign-equivalence-control",
+          "memory-c272-homebrew-shared-dependency",
+          "memory-local-state-in-checkpoint"
+        ],
+        "returned": 3,
+        "misleading": {},
+        "output_chars": 17633,
+        "seconds": 1.1089
+      }
+    },
+    {
+      "id": "PP-02",
+      "class": "paraphrase",
+      "held_back": false,
+      "query": "Why did my log files not get committed?",
+      "primary": "memory-c272-ignored-evidence-files",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 264,
+        "seconds": 0.1081
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "memory-c272-ignored-evidence-files",
+          "memory-c266-recovery-closure",
+          "MEM-008"
+        ],
+        "returned": 3,
+        "misleading": {},
+        "output_chars": 13980,
+        "seconds": 0.8805
+      }
+    },
+    {
+      "id": "PP-03",
+      "class": "paraphrase",
+      "held_back": false,
+      "query": "How should a control flip the rotation sign stored in keyframes?",
+      "primary": "memory-c272-sign-equivalence-control",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 289,
+        "seconds": 0.1045
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "memory-c272-sign-equivalence-control",
+          "hinge",
+          "hinge-source-artifact-comparison",
+          "localized-repair-qualification",
+          "memory-c267-site-authority"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 19140,
+        "seconds": 1.0675
+      }
+    },
+    {
+      "id": "PP-04",
+      "class": "paraphrase",
+      "held_back": false,
+      "query": "Is a ZIP backup required when I work in my own clone?",
+      "primary": "memory-c264-browser-handoff",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 278,
+        "seconds": 0.1006
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "memory-c264-browser-handoff",
+          "memory-c266-recovery-closure",
+          "planar-reach",
+          "checkpoint",
+          "local-validation"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 18323,
+        "seconds": 1.2602
+      }
+    },
+    {
+      "id": "PP-05",
+      "class": "paraphrase",
+      "held_back": false,
+      "query": "If a pull request was merged, has the feature shipped?",
+      "primary": "MEM-007",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 279,
+        "seconds": 0.1009
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 2,
+        "first_five": [
+          "memory-c272-sign-equivalence-control",
+          "MEM-007",
+          "release"
+        ],
+        "returned": 3,
+        "misleading": {},
+        "output_chars": 11602,
+        "seconds": 0.7566
+      }
+    },
+    {
+      "id": "PP-06",
+      "class": "paraphrase",
+      "held_back": false,
+      "query": "Can a brand-new Claude chat see my private notes?",
+      "primary": "memory-local-state-in-checkpoint",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 274,
+        "seconds": 0.1035
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "memory-local-state-in-checkpoint",
+          "memory-subagent-private-memory",
+          "MEM-009"
+        ],
+        "returned": 3,
+        "misleading": {},
+        "output_chars": 15920,
+        "seconds": 0.9371
+      }
+    },
+    {
+      "id": "NM-01",
+      "class": "no_match",
+      "held_back": false,
+      "query": "Which GPU drivers power the render farm shaders?",
+      "primary": null,
+      "literal": {
+        "hit": true,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 273,
+        "seconds": 0.1002
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 2886,
+        "seconds": 0.3847
+      }
+    },
+    {
+      "id": "NM-02",
+      "class": "no_match",
+      "held_back": false,
+      "query": "How are customer invoices translated into Spanish?",
+      "primary": null,
+      "literal": {
+        "hit": true,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 275,
+        "seconds": 0.098
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 2871,
+        "seconds": 0.3924
+      }
+    },
+    {
+      "id": "HB-01",
+      "class": "core",
+      "held_back": true,
+      "query": "Could installing another Node version with Homebrew break the one I already have?",
+      "primary": "memory-c272-homebrew-shared-dependency",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 306,
+        "seconds": 0.0996
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "memory-c272-homebrew-shared-dependency",
+          "memory-c272-sign-equivalence-control",
+          "memory-subagent-private-memory",
+          "memory-local-state-in-checkpoint",
+          "source-authoring"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 24763,
+        "seconds": 1.4091
+      }
+    },
+    {
+      "id": "HB-02",
+      "class": "paraphrase",
+      "held_back": true,
+      "query": "Can we take in the original files from an old hinge edit yet?",
+      "primary": "hinge-historical-admission",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 286,
+        "seconds": 0.1011
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "hinge-historical-admission",
+          "memory-c272-ignored-evidence-files",
+          "MEM-008",
+          "localized-repair-qualification",
+          "hinge-source-artifact-comparison"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 21264,
+        "seconds": 1.3702
+      }
+    },
+    {
+      "id": "HB-03",
+      "class": "core",
+      "held_back": true,
+      "query": "Do I have to wait for CI to pass before I merge, or is running the checks myself enough?",
+      "primary": "MEM-006",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 313,
+        "seconds": 0.0973
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "MEM-006",
+          "memory-c272-sign-equivalence-control",
+          "local-validation",
+          "MEM-004",
+          "memory-c272-homebrew-shared-dependency"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 21150,
+        "seconds": 1.5474
+      }
+    },
+    {
+      "id": "HB-04",
+      "class": "no_match",
+      "held_back": true,
+      "query": "Which Kubernetes namespace is the newsletter microservice deployed to?",
+      "primary": null,
+      "literal": {
+        "hit": true,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 295,
+        "seconds": 0.0978
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 2913,
+        "seconds": 0.4453
+      }
+    },
+    {
+      "id": "HB-05",
+      "class": "core",
+      "held_back": true,
+      "query": "All the public test cases pass now. Can we claim OntoKin makes authoring better?",
+      "primary": "MEM-003",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 305,
+        "seconds": 0.0979
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 1,
+        "first_five": [
+          "MEM-003",
+          "localized-repair-qualification",
+          "memory-c270-unsupported-form-classification",
+          "memory-c267-site-authority",
+          "MEM-004"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 14650,
+        "seconds": 0.4301
+      }
+    },
+    {
+      "id": "HB-06",
+      "class": "core",
+      "held_back": true,
+      "query": "When I declare a hinge between two parts, what do I have to specify?",
+      "primary": "hinge",
+      "literal": {
+        "hit": false,
+        "rank_of_primary": null,
+        "first_five": [],
+        "returned": 0,
+        "misleading": {},
+        "output_chars": 293,
+        "seconds": 0.0968
+      },
+      "ranked": {
+        "hit": true,
+        "rank_of_primary": 3,
+        "first_five": [
+          "semantic-ir",
+          "memory-c266-input-binding",
+          "hinge",
+          "planar-reach",
+          "MEM-001"
+        ],
+        "returned": 5,
+        "misleading": {},
+        "output_chars": 13583,
+        "seconds": 0.7991
+      }
+    }
+  ],
+  "notice": "These numbers describe these questions on this corpus revision and environment. They show no productivity, token or agent benefit, and the expected IDs are relevance judgments, not evidence of verified applicability."
+}
