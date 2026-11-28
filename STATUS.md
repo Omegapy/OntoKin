@@ -48,7 +48,9 @@ C264 starting inventory: only main/no open PRs; after PR255, `work/c264-required
 
 ## Main integration lease
 
-State: released. Previous owner: `c272-4d816b3c0468`. Acquired at UTC `2026-11-28T06:56:46Z` by the commit that carries this line, whose only parent is the observed main `38ee8d18a6cd67245acf8b21d755e979b84153c1`, expiry `2026-11-28T07:26:46Z`, for the integration of C272 ([PR283](https://github.com/Omegapy/OntoKin/pull/283), [scope282](https://github.com/Omegapy/OntoKin/issues/282), [record](docs/engineering/localized-repair-c272/INTEGRATION.json)); released with the closing commit, after the resulting-main checks and the branch and worktree disposition. No write is unknown.
+State: held. Owner: `records-5089810838ab`. Acquired at UTC `2026-11-28T15:16:31Z` by the commit that carries this line, whose only parent is the observed main `d1c1900dd119e44a8820b3a087a10940df97ca9a`, expiry `2026-11-28T15:46:31Z`, for the records-only merge of [PR284](https://github.com/Omegapy/OntoKin/pull/284).
+
+Previous lease: released. Previous owner: `c272-4d816b3c0468`. Acquired at UTC `2026-11-28T06:56:46Z` by the commit that carries this line, whose only parent is the observed main `38ee8d18a6cd67245acf8b21d755e979b84153c1`, expiry `2026-11-28T07:26:46Z`, for the integration of C272 ([PR283](https://github.com/Omegapy/OntoKin/pull/283), [scope282](https://github.com/Omegapy/OntoKin/issues/282), [record](docs/engineering/localized-repair-c272/INTEGRATION.json)); released with the closing commit, after the resulting-main checks and the branch and worktree disposition. No write is unknown.
 
 Previous lease: released. Previous owner: `local-migration-f58a0f3c1d5a`. Acquired at UTC `2026-11-25T21:09:13Z` by `6991745bd15e06e2dd7a6ab54518fcf2f9158b23`, expiry `2026-11-25T21:54:13Z`, for the integration of LOCAL-MIGRATION-20261124 ([record](docs/engineering/local-migration-20261124/INTEGRATION.json)); released at UTC `2026-11-25T21:33:52Z` with the closing commit, after the resulting-main checks and the branch disposition. No write is unknown.
 
