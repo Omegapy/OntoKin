@@ -12,8 +12,8 @@ ledger. Requirements: [REQUIREMENTS.md](REQUIREMENTS.md).
 
 | Step | Phase | Title | Requirements | Depends on | State |
 | --- | --- | --- | --- | --- | --- |
-| TASK-021 | PHASE-006 | Start the M2 task from the main that holds M1 | REQ-001, REQ-002, REQ-004 | TASK-020 | not done |
-| TASK-022 | PHASE-006 | Freeze the retrieval evaluation set and measure the literal baseline | REQ-044, REQ-045 | TASK-021 | not done |
+| TASK-021 | PHASE-006 | Start the M2 task from the main that holds M1 | REQ-001, REQ-002, REQ-004 | TASK-020 | done |
+| TASK-022 | PHASE-006 | Freeze the retrieval evaluation set and measure the literal baseline | REQ-044, REQ-045 | TASK-021 | done |
 | TASK-023 | PHASE-006 | Add the ranked mode beside the literal lookup | REQ-005, REQ-028, REQ-029, REQ-034 | TASK-022 | not done |
 | TASK-024 | PHASE-006 | Bound the default recall and add navigation by exact ID | REQ-022, REQ-030, REQ-032 | TASK-023 | not done |
 | TASK-025 | PHASE-006 | Extend snapshot selection and the read-only guarantee to every read command | REQ-031, REQ-033 | TASK-024 | not done |

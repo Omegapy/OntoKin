@@ -283,7 +283,7 @@
       "depends_on": [
         "TASK-020"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/MEMORY-M2-20261128/task.json",
         "docs/workflow/tasks/MEMORY-M2-20261128/REQUIREMENTS.md",
@@ -308,7 +308,7 @@
       "depends_on": [
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tests/fixtures/workflow_memory/retrieval-evaluation-v1.json",
         "docs/engineering/development-memory-20261128/m2/measure_retrieval.py",
@@ -668,7 +668,43 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "Publish the declaration checkpoint (TASK-021), then freeze the evaluation set and measure the literal baseline before any ranking code (TASK-022).",
+  "next_action": "TASK-023: add the ranked mode beside the unchanged literal lookup; the evaluation set is frozen at 7c59a1f3.",
   "blockers": [],
-  "owner_waivers": []
+  "owner_waivers": [],
+  "evaluation": {
+    "fixture": {
+      "path": "tests/fixtures/workflow_memory/retrieval-evaluation-v1.json",
+      "version": 1,
+      "frozen_by_commit": "7c59a1f3e9a52eda937c02bec0f53536375fd962",
+      "rule": "Committed before any commit that adds or tunes ranking; a later change is a new version with its reason."
+    },
+    "held_back": {
+      "file": "<OntoKin-local>/memory-m2/held-back/retrieval-evaluation-v1-held-back.json",
+      "sha256": "a7d5a98c9e52354961597965aa9bac57178423423c249dfdea49f6f4670a1e03",
+      "bytes": 3138,
+      "entries": 6,
+      "classes": {
+        "core": 4,
+        "paraphrase": 1,
+        "no_match": 1
+      },
+      "written_by": "A separate subagent with fresh context, not the ranking implementer, started by the Director on 2026-11-28; the application also gave it the owner's private memory index. Its report gave only the file identity, counts and IDs; the Director recomputed the digest and did not open the file.",
+      "written_at": "2026-11-28T20:41:25Z",
+      "opened": null
+    },
+    "baseline": {
+      "result": "docs/engineering/development-memory-20261128/m2/RETRIEVAL-BASELINE.json",
+      "mode": "literal",
+      "corpus_revision": "7c59a1f3e9a52eda937c02bec0f53536375fd962",
+      "measured_at": "2026-11-28T20:43:42Z",
+      "primary_hit_at_5": {
+        "core": "0/12",
+        "keyword": "2/4",
+        "paraphrase": "0/6",
+        "no_match": "2/2"
+      },
+      "misleading_results": 2,
+      "repeated": "a second run gave identical rows apart from run times"
+    }
+  }
 }
