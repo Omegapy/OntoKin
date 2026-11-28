@@ -14,14 +14,14 @@ ledger. Requirements: [REQUIREMENTS.md](REQUIREMENTS.md).
 | --- | --- | --- | --- | --- | --- |
 | TASK-021 | PHASE-006 | Start the M2 task from the main that holds M1 | REQ-001, REQ-002, REQ-004 | TASK-020 | done |
 | TASK-022 | PHASE-006 | Freeze the retrieval evaluation set and measure the literal baseline | REQ-044, REQ-045 | TASK-021 | done |
-| TASK-023 | PHASE-006 | Add the ranked mode beside the literal lookup | REQ-005, REQ-028, REQ-029, REQ-034 | TASK-022 | not done |
-| TASK-024 | PHASE-006 | Bound the default recall and add navigation by exact ID | REQ-022, REQ-030, REQ-032 | TASK-023 | not done |
-| TASK-025 | PHASE-006 | Extend snapshot selection and the read-only guarantee to every read command | REQ-031, REQ-033 | TASK-024 | not done |
-| TASK-026 | PHASE-007 | Add the recorded recall at session start | REQ-005, REQ-028, REQ-035 | TASK-024 | not done |
-| TASK-027 | PHASE-007 | Extend the closeout procedure in the skills and the protocol | REQ-005, REQ-036, REQ-037, REQ-039, REQ-042 | TASK-025 | not done |
-| TASK-028 | PHASE-007 | Generate the guide's capability summary with a drift check | REQ-038 | TASK-021 | not done |
+| TASK-023 | PHASE-006 | Add the ranked mode beside the literal lookup | REQ-005, REQ-028, REQ-029, REQ-034 | TASK-022 | done |
+| TASK-024 | PHASE-006 | Bound the default recall and add navigation by exact ID | REQ-022, REQ-030, REQ-032 | TASK-023 | done |
+| TASK-025 | PHASE-006 | Extend snapshot selection and the read-only guarantee to every read command | REQ-031, REQ-033 | TASK-024 | done |
+| TASK-026 | PHASE-007 | Add the recorded recall at session start | REQ-005, REQ-028, REQ-035 | TASK-024 | done |
+| TASK-027 | PHASE-007 | Extend the closeout procedure in the skills and the protocol | REQ-005, REQ-036, REQ-037, REQ-039, REQ-042 | TASK-025 | done |
+| TASK-028 | PHASE-007 | Generate the guide's capability summary with a drift check | REQ-038 | TASK-021 | done |
 | TASK-029 | PHASE-007 | Exercise reconciliation, no-change and repeated closeout | REQ-036, REQ-037 | TASK-027, TASK-028 | not done |
-| TASK-030 | PHASE-007 | Exercise stale-input detection and an interrupted update | REQ-040, REQ-041 | TASK-025 | not done |
+| TASK-030 | PHASE-007 | Exercise stale-input detection and an interrupted update | REQ-040, REQ-041 | TASK-025 | done |
 | TASK-031 | PHASE-007 | Revise the policy document for retrieval, capture and publication | REQ-005, REQ-007, REQ-022, REQ-030, REQ-040, REQ-041 | TASK-027, TASK-030 | not done |
 | TASK-032 | PHASE-008 | Measure the upgraded retrieval and publish the comparison | REQ-044, REQ-045 | TASK-029, TASK-031 | not done |
 | TASK-033 | PHASE-008 | Assemble the first-release acceptance table and evidence set | REQ-004, REQ-006, REQ-020, REQ-042, REQ-043 | TASK-026, TASK-032 | not done |

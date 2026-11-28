@@ -332,7 +332,7 @@
       "depends_on": [
         "TASK-022"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tools/workflow_memory.py",
         "tools/chat_workflow.py",
@@ -355,7 +355,7 @@
       "depends_on": [
         "TASK-023"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tools/workflow_memory.py",
         "tests/test_workflow_memory.py"
@@ -376,7 +376,7 @@
       "depends_on": [
         "TASK-024"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tools/workflow_memory.py",
         "tools/chat_workflow.py",
@@ -399,7 +399,7 @@
       "depends_on": [
         "TASK-024"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         ".agents/skills/ontokin-session/SKILL.md",
         "docs/workflow/templates/SESSION.md",
@@ -424,7 +424,7 @@
       "depends_on": [
         "TASK-025"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         ".agents/skills/ontokin-learning/SKILL.md",
         ".agents/skills/ontokin-delivery/SKILL.md",
@@ -445,7 +445,7 @@
       "depends_on": [
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tools/workflow_memory.py",
         "docs/workflow/KNOWLEDGE.md",
@@ -490,7 +490,7 @@
       "depends_on": [
         "TASK-025"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tests/test_workflow_memory.py",
         "docs/engineering/development-memory-20261128/m2/UPDATE-EXERCISES.md"
@@ -668,7 +668,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-023: add the ranked mode beside the unchanged literal lookup; the evaluation set is frozen at 7c59a1f3.",
+  "next_action": "TASK-029: record the closeout exercises of the worker and the two real-state dispositions; then TASK-031, the policy's revision 3.",
   "blockers": [],
   "owner_waivers": [],
   "evaluation": {
@@ -706,5 +706,41 @@
       "misleading_results": 2,
       "repeated": "a second run gave identical rows apart from run times"
     }
-  }
+  },
+  "lookup_callers": [
+    {
+      "caller": ".agents/skills/ontokin-session/SKILL.md",
+      "mode": "ranked, explicit --mode ranked (new recall step)"
+    },
+    {
+      "caller": ".agents/skills/ontokin-learning/SKILL.md",
+      "mode": "ranked, explicit --mode ranked (was the literal default)"
+    },
+    {
+      "caller": "docs/workflow/KNOWLEDGE.md",
+      "mode": "literal examples kept; one ranked example added"
+    },
+    {
+      "caller": "docs/workflow/README.md",
+      "mode": "literal example kept; one ranked example added"
+    },
+    {
+      "caller": "CHATGPT-START-HERE.md",
+      "mode": "literal, unchanged (optional navigation in browser threads)"
+    },
+    {
+      "caller": "tests/test_chat_workflow.py",
+      "mode": "literal, unchanged"
+    },
+    {
+      "caller": "tests/test_workflow_memory.py",
+      "mode": "both, explicit"
+    },
+    {
+      "caller": "docs/engineering/development-memory-20261128/m2/measure_retrieval.py",
+      "mode": "both, explicit"
+    }
+  ],
+  "default_lookup_mode": "literal, unchanged; no decision changes it (REQ-028)",
+  "capture_preference": "No persistent capture preference was added. An opt-out works as the user states it, and current user direction overrides any recorded preference (REQ-039)."
 }
