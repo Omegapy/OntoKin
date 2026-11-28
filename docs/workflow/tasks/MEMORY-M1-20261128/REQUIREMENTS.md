@@ -23,7 +23,7 @@ for the requirements of the step it carries out.
 ## Base and later decisions
 
 MB names main `816a668bd0288b0f841c903c3e62ec3592dad562` as its reviewed revision. The branch starts there; that head was
-read from the remote with `git ls-remote --heads origin` at 2026-11-28T17:19Z and 17:21:45Z.
+read from the remote with `git ls-remote --heads origin` during the startup reconciliation and again at 2026-11-28T17:21:45Z.
 The files that MB names are therefore identical at the base and at MB's revision, and no part
 of MB's proposal existed ([start state](../../../engineering/development-memory-20261128/m1/START-STATE.json)).
 The decisions made after that revision on which this task relies are the three above.

@@ -20,7 +20,7 @@
 
 - Starting revision and current code checkpoint: `816a668bd0288b0f841c903c3e62ec3592dad562`; the declaration commit carries this checkpoint.
 - Dirty and untracked state: the worktree's changes are this declaration; the main checkout keeps its 14 uncommitted files (two indexes, the requirements document and the plan tracker) with digests recorded outside the checkout.
-- Actual remote observation, with command and time, or offline and stale: `git ls-remote --heads origin` at 2026-11-28T17:19Z and 17:21:45Z: only `main` at `816a668b`.
+- Actual remote observation, with command and time, or offline and stale: `git ls-remote --heads origin` during the startup reconciliation and again at 2026-11-28T17:21:45Z: only `main` at `816a668b`.
 - Repository, actual main SHA/tree, and observation time: Omegapy/OntoKin, `816a668bd0288b0f841c903c3e62ec3592dad562`, 2026-11-28T17:21:45Z.
 - Active branch/head, open PR, and scope issue: `work/memory-m1-evidence-foundation` (not yet pushed at this record); no PR yet; [issue 285](https://github.com/Omegapy/OntoKin/issues/285).
 - Local checkout identity and unpublished changes, if a workspace exists: main checkout at `816a668b`, unchanged; the worktree holds the declaration until it is pushed.
