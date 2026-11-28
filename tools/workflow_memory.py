@@ -1008,6 +1008,10 @@ which while who whom why will with would you your yours""".split())
 TOKEN = re.compile(r"[0-9a-z]+(?:[._/-][0-9a-z]+)*")
 APPLICABILITY_ORDER = {"reviewed_current": 0, "needs_review": 1, "unknown": 2, "not_applicable": 3, "historical_only": 4}
 SUPPORT_ORDER = {"supported": 0, "context_only": 1, "unverified": 2, "unavailable": 3, "mismatch": 4}
+CAPABILITY_NOTES = {"documented": "Documented: a governing procedure or contract exists; that does not show it was executed.",
+                    "partial": "Partial: a bounded implementation whose broader obligations remain open.",
+                    "deferred": "Deferred: not pursued at present.",
+                    "unimplemented": "Unimplemented: no implementation exists."}
 STATUS_WARNINGS = {"superseded": "Superseded: not current guidance; read its successor.",
                    "historical": "Historical: true only for its earlier context, not current guidance.",
                    "proposed": "Proposed: not adopted, not current guidance.",
@@ -1181,6 +1185,18 @@ def _warnings(kind: str, record: dict, assessment: dict, mode: str | None, later
         if status == "superseded" and later:
             message = f"Superseded by {', '.join(later)}: not current guidance; read its successor."
         found.append({"code": f"status_{status}", "message": message})
+    if kind == "memory" and later and status != "superseded":
+        found.append({"code": "successor_exists",
+                      "message": (f"{', '.join(later)} names this record in supersedes, although its status is still {status}: "
+                                  "read the successor; this record's status is not current guidance.")})
+    if kind == "capability" and status in CAPABILITY_NOTES:
+        found.append({"code": f"capability_{status}", "message": CAPABILITY_NOTES[status]})
+    reviewed = (record.get("review") or {}).get("applicability")
+    computed = assessment["current_applicability"]
+    if computed in {"historical_only", "not_applicable"} and reviewed == computed and (kind == "capability" or status in LIFECYCLE_DEFAULT):
+        found.append({"code": f"review_{computed}",
+                      "message": ("Its recorded review limits it to its earlier context: not current guidance." if computed == "historical_only"
+                                  else "Its recorded review finds it not applicable at this snapshot: not current guidance.")})
     modes = sorted((record.get("applicability") or {}).get("execution_modes") or [])
     if modes and set(modes) != EXECUTION_MODES:
         if mode is not None and mode not in modes:
@@ -1201,18 +1217,29 @@ def _warnings(kind: str, record: dict, assessment: dict, mode: str | None, later
     elif support == "unverified":
         found.append({"code": "support_unverified",
                       "message": "No reviewed binding supports this entry at this snapshot; it is endorsed only by its status."})
+    elif support == "context_only":
+        found.append({"code": "support_context_only",
+                      "message": "Its recorded review finds that the bound sources give context for the claim, not support."})
     return found
 
 
 def _compact(result: dict) -> dict:
-    """A reference entry that keeps status, warnings, diagnostics, limitations, scope, sources and bindings."""
+    """A reference entry that keeps status, warnings, diagnostics, limitations, scope, claim class, review,
+    applicability, sources and bindings."""
     body = result["record"]
-    keep = ("id", "kind", "status", "summary", "term", "name", "definition", "description", "limits", "limitations",
-            "applicability", "sources", "authority", "source_bindings", "supersedes")
+    keep = ("id", "kind", "status", "summary", "term", "name", "definition", "description", "scope", "claim_class", "limits",
+            "limitations", "applicability", "review", "sources", "authority", "source_bindings", "supersedes")
     reference = {key: value for key, value in result.items() if key != "record"}
     reference["record"] = {key: body[key] for key in keep if key in body}
     reference["compact"] = True
     return reference
+
+
+def _named(query: str, identifier: str) -> bool:
+    """The whole query is the ID, or, inside a longer query, an identifier-like ID (with a digit, hyphen or
+    underscore) appears as a token; a plain word such as "hinge" is not named by being used."""
+    key = identifier.casefold()
+    return query.strip().casefold() == key or (key in set(TOKEN.findall(query.casefold())) and re.search(r"[0-9_-]", key) is not None)
 
 
 def _size(value: dict) -> int:
@@ -1251,11 +1278,11 @@ def ranked_lookup(memory: dict, knowledge: dict, snapshot, query: str, *, limit:
     frequency = Counter(term for entry in corpus for term in entry.all)
     idf = {term: math.log((len(corpus) + 1) / (frequency.get(term, 0) + 0.5)) for term in terms}
     whole = query.strip().casefold()
-    tokens = set(TOKEN.findall(query.casefold()))
     later = successors(memory)
     earlier = {record["id"]: [record["supersedes"]] if record.get("supersedes") else [] for record in memory["records"]}
 
     counts = {"candidates": 0, "returned": 0, "compact_references": 0, "excluded_statuses": Counter(),
+              "excluded_with_successor": 0, "excluded_by_review": 0,
               "excluded_filters": 0, "excluded_execution_mode": 0, "excluded_not_applicable": 0,
               "beyond_limit": 0, "budget_omitted": 0, "with_diagnostics": 0}
     ranked = []
@@ -1263,10 +1290,8 @@ def ranked_lookup(memory: dict, knowledge: dict, snapshot, query: str, *, limit:
         record, kind = entry.record, entry.kind
         score, reasons = relevance(terms, entry, idf)
         key = record["id"].casefold()
-        # The whole query names an ID exactly; inside a longer query only an identifier-like ID
-        # (with a digit, hyphen, underscore or dot) counts as named, not a plain word such as "hinge".
         exact = whole == key
-        named = exact or (key in tokens and re.search(r"[0-9._-]", key) is not None)
+        named = _named(query, record["id"])
         if named:
             score += 1000.0 if exact else 100.0
             reasons.insert(0, "exact ID" if exact else "ID named in the query")
@@ -1280,6 +1305,10 @@ def ranked_lookup(memory: dict, knowledge: dict, snapshot, query: str, *, limit:
                 continue
         elif kind != "capability" and status not in LIFECYCLE_DEFAULT and not (include_history or named):
             counts["excluded_statuses"][status] += 1
+            continue
+        if kind == "memory" and later.get(record["id"]) and status != "superseded" and not (include_history or named):
+            # A successor names it in supersedes: obsolete guidance whatever its own status says.
+            counts["excluded_with_successor"] += 1
             continue
         if ((kinds and kind not in kinds and record.get("kind") not in kinds)
                 or (tags and not set(tags) & set(record.get("tags") or []))
@@ -1305,6 +1334,12 @@ def ranked_lookup(memory: dict, knowledge: dict, snapshot, query: str, *, limit:
         members = []
         for _, entry, reasons in group:
             assessment = assess_entry(entry.kind, entry.record, entry.citations, snapshot, later, execution_mode)
+            computed = assessment["current_applicability"]
+            if (computed in {"historical_only", "not_applicable"} and not include_history and not _named(query, entry.record["id"])
+                    and (entry.kind == "capability" or entry.record.get("status") in LIFECYCLE_DEFAULT)):
+                # Its own review limits it to an earlier context or finds it not applicable: treated as its status counterpart.
+                counts["excluded_by_review"] += 1
+                continue
             if applicable_only and assessment["current_applicability"] != "reviewed_current":
                 counts["excluded_not_applicable"] += 1
                 continue
@@ -1356,8 +1391,9 @@ def ranked_lookup(memory: dict, knowledge: dict, snapshot, query: str, *, limit:
             "limits": {"limit": limit, "max_limit": MAX_LIMIT, "budget_chars": budget, "used_chars": used,
                        "unit": "characters of each returned entry as compact JSON; not model tokens",
                        "compact_reference": ("An entry marked compact leaves out the record's other fields to stay within the "
-                                             "budget and keeps its status, warnings, diagnostics, limitations, scope, sources and "
-                                             "source bindings; looking up its exact ID returns it in full.")},
+                                             "budget and keeps its status, warnings, diagnostics, limitations, scope, claim class, "
+                                             "review, applicability, sources and source bindings; looking up its exact ID returns it "
+                                             "in full.")},
             "lifecycle": {"returned_by_default": list(LIFECYCLE_DEFAULT),
                           "on_request": f"{', '.join(LIFECYCLE_ON_REQUEST)}: with --include-history, --status, or by exact ID",
                           "capabilities": "every capability status, shown with the entry"},

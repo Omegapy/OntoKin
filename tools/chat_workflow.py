@@ -802,7 +802,8 @@ def main(argv: list[str] | None = None) -> int:
         given = [flag for flag, value in (("--limit", args.limit), ("--budget-chars", args.budget_chars), ("--kind", args.kind),
                                           ("--tag", args.tag), ("--capability", args.capability), ("--status", args.status),
                                           ("--execution-mode", args.execution_mode), ("--include-history", args.include_history),
-                                          ("--applicable-only", args.applicable_only), ("--ref", args.ref)) if value]
+                                          ("--applicable-only", args.applicable_only), ("--ref", args.ref))
+                 if value is not None and value is not False and value != []]
         if given:
             parser.error(f"lookup: {', '.join(given)} apply only to --mode ranked; the literal search takes no option")
     project = Project(args.root)

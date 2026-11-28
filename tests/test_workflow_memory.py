@@ -1808,3 +1808,74 @@ class WorkIdentityTests(GitFixture):
         self.assertEqual(code, 0, output)
         self.assertIn("knowledge-summary --write", json.loads(output)["next"])
         self.assertIn("disposition", json.loads(output)["next"])
+
+
+class ReviewOneFindingTests(RankedFixture):
+    """Findings M-1 and M-2 and observations O-1, O-2 and O-12 of the independent review of e0a982f1."""
+
+    def test_review_verdicts_of_an_earlier_context_are_excluded_and_marked(self):
+        """M-1 (a): a current record whose usable review says historical_only or not_applicable."""
+        self.bind_feature(self.base_commit)
+        for verdict in ("historical_only", "not_applicable"):
+            with self.subTest(verdict=verdict):
+                self.reviewed(self.record("M02"), self.base_commit, applicability=verdict)
+                self.commit(f"M02 reviewed as {verdict}")
+                default = self.ranked("feature value")
+                self.assertNotIn("M02", self.ids(default))
+                self.assertEqual(default["counts"]["excluded_by_review"], 1)
+                marked = next(m for m in self.ranked("feature value", "--include-history")["matches"] if m["id"] == "M02")
+                self.assertEqual(marked["assessment"]["current_applicability"], verdict)
+                self.assertIn(f"review_{verdict}", [w["code"] for w in marked["warnings"]])
+                named = self.ranked("M02")["matches"][0]
+                self.assertIn(f"review_{verdict}", [w["code"] for w in named["warnings"]])
+
+    def test_a_record_with_a_successor_is_excluded_and_marked_whatever_its_status(self):
+        """M-1 (b): the predecessor's status was left current after its successor named it."""
+        self.memory["records"].append(dict(deepcopy(self.record("M02")), id="M06", supersedes="M02",
+                                           summary="The feature value is two now.", recorded_at="2026-11-28"))
+        self.commit("A successor of M02 while M02 stays current")
+        self.assertEqual(self.record("M02")["status"], "current")
+        default = self.ranked("feature value")
+        self.assertNotIn("M02", self.ids(default))
+        self.assertIn("M06", self.ids(default))
+        self.assertEqual(default["counts"]["excluded_with_successor"], 1)
+        marked = next(m for m in self.ranked("feature value", "--include-history")["matches"] if m["id"] == "M02")
+        warning = next(w for w in marked["warnings"] if w["code"] == "successor_exists")
+        self.assertIn("M06", warning["message"])
+
+    def test_compact_reference_keeps_scope_claim_class_and_review(self):
+        """M-2: what the compact form keeps is what its output says it keeps."""
+        self.bind_feature(self.base_commit)
+        self.commit("Bind M02")
+        full = self.ranked("feature value", "--budget-chars", "200000")["matches"][0]
+        result = self.ranked("feature value", "--budget-chars", str(workflow_memory._size(full) - 1))
+        compact = [m for m in result["matches"] if m.get("compact")]
+        self.assertEqual(result["matches"][0]["id"], full["id"])
+        self.assertTrue(compact, result["counts"])
+        for match in compact:
+            for field in ("scope", "claim_class", "review", "applicability", "limitations", "sources", "source_bindings"):
+                if field in self.record_of(match):
+                    self.assertIn(field, match["record"], field)
+        self.assertIn("scope, claim class, review", result["limits"]["compact_reference"])
+
+    def record_of(self, match):
+        documents = (self.memory["records"], self.knowledge["terms"], self.knowledge["capabilities"])
+        return next(r for group in documents for r in group if r["id"] == match["id"])
+
+    def test_context_only_support_and_capability_statuses_are_noted(self):
+        """O-1 and O-2."""
+        self.bind_feature(self.base_commit)
+        self.reviewed(self.record("M02"), self.base_commit, support="context_only")
+        self.commit("M02 reviewed as context only")
+        entry = next(m for m in self.ranked("feature value")["matches"] if m["id"] == "M02")
+        self.assertIn("support_context_only", [w["code"] for w in entry["warnings"]])
+        capability = next(m for m in self.ranked("Historical hinge admission")["matches"] if m["id"] == "admission")
+        self.assertIn("capability_partial", [w["code"] for w in capability["warnings"]])
+
+    def test_zero_valued_ranked_options_are_refused_in_the_literal_mode(self):
+        """O-12."""
+        for option in (("--limit", "0"), ("--budget-chars", "0")):
+            with self.subTest(option=option), redirect_stdout(io.StringIO()), patch("sys.stderr", io.StringIO()):
+                with self.assertRaises(SystemExit) as raised:
+                    main(["--root", str(self.root), "lookup", "hinge", *option])
+                self.assertEqual(raised.exception.code, 2)
