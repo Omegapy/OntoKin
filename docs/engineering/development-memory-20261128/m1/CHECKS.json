@@ -70,7 +70,8 @@
       "log_sha256": {
         "test_chat_workflow.log": "468ab9de81d5b6c9ad5c785dfa03f2f52970e59cdfbd23eb8c433851846532c0",
         "test_doctor_local.log": "fa0b6add0b0525984eca6c6731c5687494abd62f75b8bc4fa79f68c81d095bbb",
-        "test_workflow_memory.log": "9bcc499b5bc2f1695270ca9225b53874918ded356aed61f4a6441413d7edaa2e"
+        "test_workflow_memory.log": "9bcc499b5bc2f1695270ca9225b53874918ded356aed61f4a6441413d7edaa2e",
+        "check.json": "9439e7c17f5aadfb54abb46768d167b222442dacc9e9c5ad648a5e73fd9c57fc"
       }
     },
     {
@@ -79,7 +80,10 @@
       "reason": "New and changed documents under docs/",
       "command": ".venv/bin/python -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
       "revision": "407fef2ac25c718c84224dfdda37bcada4e76c95",
-      "outcome": "passed, no failure"
+      "outcome": "passed, no failure",
+      "log_sha256": {
+        "verify.json": "d9b51abe587a524f703d77655268165fccdc5aec0d47b63acc83b5a6e89998e2"
+      }
     },
     {
       "row": "Runtime/semantics",
@@ -160,7 +164,8 @@
         "test_static_tray_readback_v01.ReadbackCPUControls.test_q01_actual_synthetic_meshes_load_in_both_libraries",
         "test_static_tray_readback_v01.ReadbackCPUControls.test_q03_actual_synthetic_rotations_load_in_both_libraries",
         "test_static_tray_readback_v01.ReadbackCPUControls.test_three_rejects_changed_synthetic_reference"
-      ]
+      ],
+      "failure_reason": "AssertionError: b'{\\n[144269 chars]039565\\n          ],\\n          \"position_m\": [414692 chars]n}\\n' != b'{\\n[144269 chars]039564\\n          ],\\n          \"position_m\": [414692 chars]n}\\n' : acceptance.json"
     },
     "summary_sha256": "096545438150e64092d8b608c6f0d727eb7ef9c585ac5e6efc503c6cba1eec8e",
     "unit_log_sha256": "6501305fdd123e4453ed60ac716d6fabd0b74cf52bb19b1d97225794ae306e25",
@@ -195,7 +200,8 @@
     ],
     "new_or_worsened": [],
     "new_skips": [],
-    "repair_of_baseline": "none; repairing main's known failure is separate work"
+    "repair_of_baseline": "none; repairing main's known failure is separate work",
+    "main_failure_reason": "AssertionError: b'{\\n[144269 chars]039565\\n          ],\\n          \"position_m\": [414692 chars]n}\\n' != b'{\\n[144269 chars]039564\\n          ],\\n          \"position_m\": [414692 chars]n}\\n' : acceptance.json"
   },
   "earlier_runs": [
     {
