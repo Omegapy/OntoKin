@@ -104,7 +104,7 @@ canonical writer, by the changed closeout procedure. They are recorded here and 
   `legacy_unverified`, with the report among its unbound citations. A reviewed binding is open
   work for a later closeout.
 
-### The phrase in `GOAL.md`: `review required`
+### The phrase in `GOAL.md`: `review required`, then `updated` with the owner's approval
 
 - **Found:** `GOAL.md` line 29 reads `[C260](docs/engineering/localized-repair-c260/README.md)
   unchanged; historical input admission: separate queued interface`. Since C268, historical hinge
@@ -115,3 +115,8 @@ canonical writer, by the changed closeout procedure. They are recorded here and 
   (DEC-012). It stays unchanged: `git diff 47e0194d -- GOAL.md` is empty.
 - **Proposed wording, for the owner's decision in the closing report:** `[C260](…) unchanged;
   historical input admission: the separate C268 interface, exact historical bytes only.`
+- **Afterwards:** the owner approved this wording in the session on 2026-11-28. That sets aside,
+  for this phrase, DEC-012's choice to change nothing in `GOAL.md`. The scope's writer applied it in
+  `74c7ff93` as a reviewed edit; the entries `MEM-001`, `MEM-002` and `accepted-source`, which bind
+  `GOAL.md` as a current input, then needed review, and their re-reviews pin the new version, since
+  the statements they cite did not change.

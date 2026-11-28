@@ -48,5 +48,8 @@ the paths assigned to them. The reviewer inspects and reports and changes nothin
   `tools/workflow_memory.py`, `tools/chat_workflow.py` and `tests/test_workflow_memory.py`. Each step
   keeps its own acceptance evidence; the rendered summary, the exercises and the records follow in
   their own commits.
+- GOAL.md is edited in one phrase, against DEC-012's choice to change nothing in it: the owner approved the
+  proposed wording in this session on 2026-11-28 (commit `74c7ff93`), and the three entries bound to GOAL.md
+  were re-reviewed. The independent re-review covers the edit.
 - The default context budget is 20,000 characters, not the brief's starting value of 12,000, after
   the check against the real entries recorded in `LIMITS-CHECK.json` (REQ-003, REQ-030).
