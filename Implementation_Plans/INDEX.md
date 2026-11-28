@@ -7,3 +7,4 @@
 | `PLAN-20261125-CB551B16` | OntoKin local development migration | `completed` | 319 | 2026-11-25T22:55:19.086872Z | `Plan_ontokin-local-development-migration_2026-11-25_CB551B16` | 6 | 36 | `pass` |
 | `PLAN-20261126-F3122BB2` | C271 P29 exact publication in local mode | `completed` | 328 | 2026-11-26T02:55:00.114900Z | `Plan_c271-p29-exact-publication-in-local-mode_2026-11-26_F3122BB2` | 5 | 23 | `pass` |
 | `PLAN-20261128-AC17E7E0` | C253 fresh edit, animation and clean-rebuild qualification | `completed` | 148 | 2026-11-28T14:54:01.622087Z | `Plan_c253-fresh-edit-animation-and-clean-rebuild-qualification_2026-11-28_AC17E7E0` | 7 | 35 | `pass` |
+| `PLAN-20261128-C8D6C4DD` | Development memory first release: evidence and ranked recall | `completed` | 280 | 2026-11-28T23:36:25.049461Z | `Plan_development-memory-first-release-evidence-and-ranked-recall_2026-11-28_C8D6C4DD` | 8 | 37 | `pass` |
