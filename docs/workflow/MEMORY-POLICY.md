@@ -127,8 +127,10 @@ capability absent from the knowledge catalog, are refused with the prefix
 `catalog_inconsistent:`. With `--path` or `--capability` the audit reports only the records
 that the reverse map names for that path or capability.
 
-The output has the schema `ontokin.memory-audit/1`. For each memory record, term and
-capability it gives the entry's `sources`, its `source_bindings` and its `review` exactly as the
+The output has the schema `ontokin.memory-audit/1`, in the form that revision 2 of this document
+describes; the schema had not been released when its shape changed, so its version stayed. For
+each memory record, term and capability it gives the entry's `sources` (for a term, its
+`authority` list), its `source_bindings` and its `review` exactly as the
 catalog records them, so that a reader sees, for example, that a `supported` verdict rests on a
 self-review; then the coverage (citations, citations with a binding, bindings, bindings with a
 verified byte match, unbound citations), the computed check of each binding, the four
@@ -149,11 +151,11 @@ the original bounded claim?
 
 | Value | When |
 | --- | --- |
-| `mismatch` | Retained bytes of an `evidence` or `both` binding differ from their recorded digest on the same basis, or the pinned revision has no file at the bound path |
+| `mismatch` | Retained bytes of an `evidence` or `both` binding, an LFS pointer included, differ from their recorded digest on the same basis, or the pinned revision has no file at the bound path |
 | `unavailable` | Bound evidence cannot be read locally: the pinned commit or object is absent, or an unpinned evidence path is missing from the snapshot. This is never a disproved claim |
 | `supported` | Every evidence binding was read and matches, at least one exists and none is an LFS pointer, the class is not `legacy_unclassified`, an execution claim has a sufficient receipt, and a usable review says `supported`: one bound to the unchanged record (`record_sha256`), dated no later than the assessment, whose inspected revision is in the local object store |
 | `context_only` | The same identity checks pass and the recorded review says that the sources give context, not support |
-| `unverified` | Anything else, among them: no binding; matching bytes without a review, reported with a separate successful identity check; a record changed after its review; an unclassified record |
+| `unverified` | Anything else, among them: no binding; bindings that are all inputs, since support needs at least one evidence binding; matching bytes without a review, reported with a separate successful identity check; a record changed after its review; an unclassified record |
 
 **Current applicability:** does an explicit review support applying the claim to the selected
 target under its declared conditions?
@@ -163,7 +165,7 @@ target under its declared conditions?
 | `historical_only` | The record is `historical` or `superseded`, or its review says so |
 | `not_applicable` | The review says so, or a selected execution mode is outside the record's declared modes |
 | `reviewed_current` | A usable review says `current`, the record's historical support is `supported` or `context_only`, no successor supersedes it, it declares at least one input, and every declared input matches at the target. The result names the target revision and the conditions |
-| `needs_review` | The review says so, or a condition of `reviewed_current` fails; the diagnostics say which |
+| `needs_review` | The review says so, the recorded review is unusable whatever its verdict, or a condition of `reviewed_current` fails; the diagnostics say which. A record with only input bindings therefore never reaches `reviewed_current` |
 | `unknown` | No review is recorded, or the record is `proposed` or `unresolved` |
 
 A `reviewed_current` verdict is a reviewed applicability claim at a target, not a proof against
@@ -224,7 +226,8 @@ intended design; neither establishes that a command ran. Existing task and check
 reused where they hold this information; the receipt object inside the binding is the adapter
 that names the receipt it completes, and frozen historical results are not altered. The helper
 verifies the receipt file's bytes at the pinned commit; the outcome it reports comes from the
-receipt object that the catalog records, and its output says so. No receipt,
+receipt object that the catalog records, the outputs and digests that the receipt lists are not
+checked, and its output says both. No receipt,
 execution date or re-execution is invented for a legacy record, and a commit date is not an
 execution date. A merge commit is not described as tested when the test ran on another
 revision, and no record names the commit that contains itself.
@@ -282,4 +285,4 @@ limitation and still returns what it can read directly from the curated records.
 | Revision | Date | Change |
 | --- | --- | --- |
 | 1 | 2026-11-28 | First version, written with schema version 2 and before any catalog data was migrated. Before the migration (commit `5ffcb342`) its byte-basis paragraph was refined once (`de2f81d5`) to state the comparison rule as implemented; no revision entry was made then |
-| 2 | 2026-11-28 | After the independent review of `a048bb3e` (findings M1 to M5, O1 to O6): support needs a usable review bound to the unchanged record; an LFS pointer is no evidence and no receipt; a receipt pins the commit that publishes it; `missing_at_target` covers evidence-only bindings; `reviewed_current` needs established support; the audit carries each entry's recorded sources, bindings and review; review metadata, index flags and shallow or partial object stores are checked and reported; retention and the receipt's outcome are described as they are. The data contract's fields and vocabularies are unchanged; the one new validation rule is in [MEMORY-SCHEMA-MAPPING](MEMORY-SCHEMA-MAPPING.md) revision 2 |
+| 2 | 2026-11-28 | After the independent review of `a048bb3e` (findings M1 to M5, O1 to O6): support needs a usable review bound to the unchanged record; an LFS pointer is no evidence and no receipt; a receipt pins the commit that publishes it; `missing_at_target` covers evidence-only bindings; `reviewed_current` needs established support; the audit carries each entry's recorded sources, bindings and review; review metadata, index flags and shallow or partial object stores are checked and reported; retention and the receipt's outcome are described as they are. After the re-review of `5c5b2144` (findings R2-M1 and R2-O1 to R2-O4): an altered LFS pointer is a mismatch again; an unusable review gives `needs_review` whatever its verdict; the text says that support needs an evidence binding, that the receipt's listed outputs are not checked, which form of the audit schema applies and what a term's `sources` holds. The data contract's fields and vocabularies are unchanged; the one new validation rule is in [MEMORY-SCHEMA-MAPPING](MEMORY-SCHEMA-MAPPING.md) revision 2 |

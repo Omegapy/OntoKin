@@ -673,6 +673,7 @@ def check_binding(binding: dict, snapshot) -> dict:
                 issues.append(diagnostic("lfs_pointer_only", label, "The bound bytes are a Git LFS pointer, not its payload; the payload "
                                          "is not verified, so this binding supports no claim and is no receipt."))
                 result["pointer_matches"] = outcome == "match"
+            if result["lfs_pointer"] and outcome == "match":
                 result["evidence"] = "unverified"
             elif outcome == "match":
                 result["evidence"], result["immutable"] = "verified", immutable
@@ -875,6 +876,9 @@ def assess_entry(kind: str, record: dict, citations: list, snapshot, later: dict
         current = "unknown"
     elif review is None:
         current = "unknown"
+    elif review_problem is not None:
+        current = "needs_review"
+        issues.append(diagnostic("review_required", key, f"The recorded applicability verdict cannot be used: {review_problem}."))
     elif review["applicability"] in {"historical_only", "not_applicable"}:
         current = review["applicability"]
     elif review["applicability"] == "needs_review":
@@ -882,9 +886,7 @@ def assess_entry(kind: str, record: dict, citations: list, snapshot, later: dict
         issues.append(diagnostic("review_required", key, "The recorded review leaves current applicability open."))
     else:
         problems = []
-        if review_problem is not None:
-            problems.append(review_problem)
-        elif support not in {"supported", "context_only"}:
+        if support not in {"supported", "context_only"}:
             problems.append(f"its historical support is {support}, so no applicability rests on it")
         if later_records:
             problems.append(f"it is superseded by {', '.join(later_records)}")
@@ -925,7 +927,8 @@ def assess_entry(kind: str, record: dict, citations: list, snapshot, later: dict
         if receipt is not None and support == "supported":
             body = receipt["receipt"]
             execution["observed"] = {"outcome_source": "the receipt object recorded in the catalog; the helper verified only the "
-                                                       "receipt file's bytes at its pinned commit, not the outcome inside it",
+                                                       "receipt file's bytes at its pinned commit, not the outcome inside it and not "
+                                                       "the outputs or digests that the receipt lists",
                                      "outcome": body["outcome"], "passing": body["outcome"] == "passed",
                                      "observed_at": body["observed_at"], "tested_revision": body["tested_revision"],
                                      "tested_base": body["tested_base"], "tested_dirty": body["tested_dirty"],

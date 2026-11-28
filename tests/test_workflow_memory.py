@@ -1090,6 +1090,40 @@ class ReviewFindingTests(GitFixture):
         self.assertIsNone(entry["execution"]["observed"])
         self.assertIn("receipt_required", self.codes(entry))
 
+    def test_altered_lfs_pointer_is_a_mismatch(self):
+        pointer = b"version https://git-lfs.github.com/spec/v1\noid sha256:" + b"b" * 64 + b"\nsize 2048\n"
+        other = b"version https://git-lfs.github.com/spec/v1\noid sha256:" + b"c" * 64 + b"\nsize 4096\n"
+        self.write("evidence/archive.zip", pointer)
+        revision = self.commit("An LFS pointer")
+        record = self.record("M02")
+        record["claim_class"] = "implementation_observation"
+        record["sources"] = ["src/feature.py", "evidence/archive.zip"]
+        for key, pinned, recorded in (("unpinned", None, pointer), ("pinned", revision, other)):
+            with self.subTest(binding=key):
+                record["source_bindings"] = [self.binding("archive", "evidence/archive.zip", role="artifact", revision=pinned,
+                                                          sha256=digest(recorded), basis="git_blob" if pinned else "working_tree")]
+                self.reviewed(record, revision)
+                self.commit(f"Bind the pointer ({key})")
+                if pinned is None:
+                    self.write("evidence/archive.zip", other)
+                entry = self.entry(self.audit(), "memory:M02")
+                self.assertEqual((entry["binding_checks"][0]["evidence"], entry["historical_support"], entry["identity_check"]),
+                                 ("mismatch", "mismatch", "failed"))
+                self.assertEqual(entry["binding_checks"][0]["pointer_matches"], False)
+                self.assertIn("evidence_mismatch", self.codes(entry))
+                self.git("checkout", "--", "evidence/archive.zip")
+
+    def test_unusable_review_gives_no_applicability_verdict(self):
+        self.bind_feature(self.first)
+        self.reviewed(self.record("M02"), self.first, applicability="not_applicable")
+        self.commit("A not-applicable verdict")
+        self.assertEqual(self.entry(self.audit(), "memory:M02")["current_applicability"], "not_applicable")
+        self.record("M02")["summary"] = "The feature value is three."
+        self.commit("Change the record after its review")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(entry["current_applicability"], "needs_review")
+        self.assertIn("cannot be used", " ".join(d["explanation"] for d in entry["diagnostics"]))
+
     def test_receipt_needs_its_pinned_commit_also_at_a_commit(self):
         record = self.record("M02")
         record["claim_class"] = "execution_result"
