@@ -36,10 +36,40 @@ in `tests/test_workflow_memory.py`, class `ReviewFindingTests` unless stated.
 | O11: record review wording | Resolved: `memory-c272-sign-equivalence-control` gained the limitation that main never held the defective reader (Git history checked) and a new review; the audit now carries `local-validation`'s review with its "no claim of execution" |
 | O12: hygiene | Resolved: the `subprocess` import stays with a comment, because the helper's tests patch `chat_workflow.subprocess.run`; a malformed or duplicate candidate entry is refused with an error (`MigrationTests.test_malformed_candidate_is_refused_without_a_traceback`) |
 
-## Checks after the changes
+## Test expectations adjusted for the new rules
 
-The changes are in commit `f882e14f5acff86ca0726d77806588e97ee22452`.
+The changes made four existing expectations of `tests/test_workflow_memory.py` follow the new
+rules; none is weakened (finding R2-O1):
 
-The memory tests (51), the helper's tests (119), the doctor's tests, the workflow check, the
-documentation verifier and the routine driver were run again on the changed candidate; the results
-are in [CHECKS.json](../CHECKS.json). The changed lines are reviewed again by the same reviewer.
+- `ByteCheckTests.test_digest_is_compared_only_with_bytes_of_its_basis` binds the implementation as
+  `both` instead of `input` and gives the record a class, because support now needs an evidence
+  binding and a classified claim, and `reviewed_current` needs support;
+- `SchemaTwoTests.test_review_receipt_and_origin_shapes` pins its receipt, and refuses one without a pin;
+- `AuditCommandTests.test_ref_reads_both_catalogs_from_the_named_commit` compares the snapshot's
+  named fields, since the snapshot now also reports the object store;
+- the computed checks are read from `binding_checks` instead of `bindings`.
+
+## Second round: the re-review of `5c5b2144`
+
+The same reviewer, continued in its own context, reviewed the changed lines
+([review 2](REVIEW-2.md)). It confirmed M1 to M6 and the optional dispositions, accepted keeping O7
+for M1, and found two new mandatory problems:
+
+| Finding | Change and test |
+| --- | --- |
+| R2-M1: an altered LFS pointer was no longer reported as a mismatch | A pointer that differs from its recorded digest on the same basis is an `evidence_mismatch` again; only a matching pointer stays `unverified` (`test_altered_lfs_pointer_is_a_mismatch`) |
+| R2-M2: three records stated checks and a re-review that had not happened | This file, ACCEPTANCE.md and PLAN.md now state only what happened; the results are recorded in CHECKS.json after the runs |
+| R2-O1: the adjusted expectations and the input-only rule were not stated | Listed above; the policy says that support needs an evidence binding |
+| R2-O2: an unusable review's negative verdict still applied | An unusable review gives `needs_review` whatever its verdict (`test_unusable_review_gives_no_applicability_verdict`) |
+| R2-O3: the receipt label did not cover its outputs | `outcome_source` and the policy say that the listed outputs and digests are not checked |
+| R2-O4: the audit schema kept its version while its shape changed | The policy says which form of `ontokin.memory-audit/1` applies and what a term's `sources` holds |
+| O7 for M2 | To be carried into M2's task record when it is created |
+
+## Checks
+
+Before committing `f882e14f` the Director ran the memory tests (51), the helper's tests (119), the
+doctor's tests, the workflow check and the documentation verifier, and all passed; those runs kept
+no log. The routine driver started on `5c5b2144` was stopped by the Director, unfinished, when the
+re-review found R2-M1, because its result could not cover the code that would merge. The checks
+of the candidate that carries the second round's changes are recorded in [CHECKS.json](../CHECKS.json)
+once they have run.

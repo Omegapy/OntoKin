@@ -51,7 +51,8 @@ Director. The independent reviewer inspects and reports and changes nothing (DEC
 
 ## Deviations from the approved plan
 
-None in the order or content of the steps. The independent review of `a048bb3e` required changes;
-under TASK-018 they were made, the affected checks were run again and the changed lines were
-reviewed again ([response](../../../engineering/development-memory-20261128/m1/review/RESPONSE.md)). A deviation is recorded here with the step, what the plan says, what was done
+None in the order or content of the steps. The independent review of `a048bb3e` required changes,
+and so did the re-review of `5c5b2144`; under TASK-018 the changes were made. The checks of the
+changed candidate and the further re-review are recorded as they happen
+([response](../../../engineering/development-memory-20261128/m1/review/RESPONSE.md)). A deviation is recorded here with the step, what the plan says, what was done
 and the reason.

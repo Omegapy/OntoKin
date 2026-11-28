@@ -19,7 +19,9 @@ the memory tests are 51, among them the class `ReviewFindingTests`, whose negati
 MEM-AC-04 (a broadened claim or a replaced binding after its review), MEM-AC-06 (a deleted
 evidence-only citation), MEM-AC-07 (an absent commit in a complete clone), MEM-AC-08 (an LFS
 pointer as evidence) and MEM-AC-09 (a pointer, an unpinned receipt and a receipt with two tested
-identities). Their revision and outcome are in [CHECKS.json](CHECKS.json).
+identities), and after the re-review two more: an altered LFS pointer and an unusable review's
+verdict. Their run on the final candidate is recorded in [CHECKS.json](CHECKS.json) once it has
+taken place.
 
 Every evidence test below builds a fixture project, mostly a real Git repository (with shallow
 and partial clones made from local `file://` remotes, so that no test contacts a network),
