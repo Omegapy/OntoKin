@@ -43,4 +43,10 @@ the paths assigned to them. The reviewer inspects and reports and changes nothin
 
 ## Deviations from the approved plan
 
-None so far.
+- The code of TASK-023 to TASK-025 and the tool parts of TASK-028 (the summary generator) and TASK-030
+  (the digest-guarded `memory-apply`) landed in one commit, `b62912c8`, because they share
+  `tools/workflow_memory.py`, `tools/chat_workflow.py` and `tests/test_workflow_memory.py`. Each step
+  keeps its own acceptance evidence; the rendered summary, the exercises and the records follow in
+  their own commits.
+- The default context budget is 20,000 characters, not the brief's starting value of 12,000, after
+  the check against the real entries recorded in `LIMITS-CHECK.json` (REQ-003, REQ-030).

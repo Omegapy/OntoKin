@@ -981,9 +981,10 @@ def audit(memory: dict, knowledge: dict, snapshot, catalogs: dict, paths: tuple 
 # The search text comes from the two catalogs of one snapshot. Nothing is indexed, stored or fetched.
 
 LOOKUP_SCHEMA = "ontokin.memory-lookup/1"
-# The brief's starting budget was 12,000 characters. Checked against the 41 entries of the catalogs at
-# 57367a49, one full result entry takes 1,018 to 4,334 characters (median 1,660) and the five largest
-# take 19,978 together, so the default is 20,000: five relevant entries fit in full.
+# The brief's starting budget was 12,000 characters. Checked against the 41 entries of the catalogs
+# (docs/engineering/development-memory-20261128/m2/LIMITS-CHECK.json), one full result entry takes 1,018
+# to 4,125 characters (median 1,546) and the five largest take 19,411 together, so the default is 20,000:
+# five relevant entries fit in full. The limit of five and the maximum of twenty are the brief's.
 DEFAULT_LIMIT, MAX_LIMIT, DEFAULT_BUDGET, MAX_BUDGET = 5, 20, 20_000, 1_000_000
 # Lifecycle of memory records and terms in recall. Capabilities carry their own status and are always eligible.
 LIFECYCLE_DEFAULT = ("current", "unresolved")
