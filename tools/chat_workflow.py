@@ -3,7 +3,9 @@
 
 This offline helper checks recorded structure and local references. It does not
 authenticate evidence, contact GitHub, establish merge state, or grant authority.
-Only ``new-task`` writes files; it creates an unselected local draft.
+Only ``new-task``, ``memory-migrate --write``, ``memory-apply --write`` and ``knowledge-summary --write``
+write files; ``new-task`` creates an unselected local draft. ``lookup`` stays the literal search unless
+``--mode ranked`` selects the ranked recall of workflow_memory.py.
 
 The registry and CURRENT have two schemas. Schema 1 has one browser entry point and embedded
 handoff receipts; it stays valid for earlier records. Schema 2 names an entry point and read
@@ -464,6 +466,13 @@ class Project:
                 self.errors.append(str(exc))
         return self.report()
 
+    def validate_registry_only(self) -> dict:
+        try:
+            self.validate_registry()
+        except (Invalid, OSError, UnicodeError, RuntimeError) as exc:
+            self.errors.append(str(exc))
+        return self.report()
+
     def report(self) -> dict:
         return {"passed": not self.errors, "errors": self.errors, "tasks_checked": len(self.tasks), "notice": NOTICE}
 
@@ -545,6 +554,76 @@ class Project:
         return {"output_schema": workflow_memory.COMPARISON_SCHEMA, "baseline": {"revision": revision, **identity},
                 "compared": compared, **result,
                 "notice": "Read-only comparison; the baseline bytes come from Git objects of the named commit. " + NOTICE}
+
+    def ranked_lookup(self, snapshot: Any, query: str, options: dict) -> dict:
+        result = workflow_memory.ranked_lookup(self.memory, self.knowledge, snapshot, query, notice=NOTICE, **options)
+        result["catalogs"] = {name: {"path": self.registry[name], "sha256": self.digests[self.registry[name]]}
+                              for name in ("memory", "knowledge")}
+        return result
+
+    def memory_apply(self, candidate_dir: Path | None, write: bool, expected: dict[str, str | None]) -> dict:
+        """Validate a complete catalog candidate over this working tree and, with --write, replace the catalogs
+        whose current bytes still have the expected digests. Each file is replaced on its own; the pair is no
+        atomic transaction, and a validated Git commit remains the publication boundary."""
+        require(candidate_dir is not None, "memory-apply: give --candidate-dir with memory.json and knowledge.json")
+        source = candidate_dir.resolve()
+        require(not source.is_relative_to(self.root), "memory-apply: the candidate directory must be outside the checkout")
+        paths = {name: self.registry[name] for name in ("memory", "knowledge")}
+        for name in paths:
+            workflow_memory.sha256_value(expected.get(name), f"memory-apply --expect-{name}-sha256")
+        candidate = {}
+        for name in paths:
+            file = source / f"{name}.json"
+            require(file.is_file() and not file.is_symlink(), f"memory-apply: missing regular file {name}.json in the candidate directory")
+            require(file.stat().st_size <= LIMIT, f"memory-apply: {name}.json exceeds the {LIMIT}-byte input limit")
+            candidate[name] = file.read_bytes()
+        overlay = Project(self.root, workflow_memory.CandidateOverlay(self.root, {paths[n]: candidate[n] for n in paths}))
+        checked = overlay.validate_catalogs()
+        require(checked["passed"], "memory-apply: the candidate does not validate; nothing was written: " + "; ".join(checked["errors"]))
+        current = {name: (self.root / paths[name]).read_bytes() for name in paths}
+        plan = workflow_memory.apply_plan(paths, {n: expected[n] for n in paths}, candidate, current)
+        written = []
+        if write:
+            for step in plan:
+                if step["action"] != "replace":
+                    continue
+                file = self.root / step["path"]
+                # Each file is rechecked immediately before its own replacement.
+                now = hashlib.sha256(file.read_bytes()).hexdigest()
+                require(now == expected[step["catalog"]],
+                        f"memory-apply: {step['path']} changed before it was replaced; written so far: {', '.join(written) or 'nothing'}. "
+                        "Inspect both catalogs and Git before any retry.")
+                try:
+                    workflow_memory.replace_file(file, candidate[step["catalog"]])
+                except OSError as exc:
+                    raise Invalid(f"memory-apply: replacing {step['path']} failed ({exc}); already replaced: "
+                                  f"{', '.join(written) or 'nothing'}. Inspect both catalogs and Git before any retry.") from exc
+                written.append(step["path"])
+        return {"output_schema": workflow_memory.APPLY_SCHEMA, "passed": True, "mode": "write" if write else "check",
+                "candidate": {name: {"file": f"{name}.json", "sha256": hashlib.sha256(candidate[name]).hexdigest()} for name in paths},
+                "expected": {name: expected[name] for name in paths}, "plan": plan, "written": written,
+                "next": ("Validate the checkout, commit both catalogs together and publish through the conditional Git and pull-request "
+                         "procedure; read the publication back." if write else "Run again with --write to apply this plan."),
+                "notice": "Two file replacements are not one atomic transaction; a validated Git commit is the publication boundary. " + NOTICE}
+
+    def knowledge_summary(self, write: bool) -> dict:
+        """Compare the guide's generated section with the knowledge catalog; with --write, rewrite that section only."""
+        guide = self.path(workflow_memory.SUMMARY_GUIDE, "knowledge-summary.guide")
+        require(guide.stat().st_size <= LIMIT, f"{workflow_memory.SUMMARY_GUIDE}: exceeds the {LIMIT}-byte input limit")
+        raw = guide.read_bytes()
+        state = workflow_memory.summary_state(raw.decode("utf-8"), self.knowledge)
+        written = False
+        if write and state["drift"]:
+            require(guide.read_bytes() == raw, f"knowledge-summary: {workflow_memory.SUMMARY_GUIDE} changed while the helper ran; nothing was written")
+            workflow_memory.replace_file(guide, state["updated"].encode("utf-8"))
+            written = True
+        catalog = self.registry["knowledge"]
+        return {"output_schema": workflow_memory.SUMMARY_SCHEMA, "passed": not state["drift"] or written,
+                "mode": "write" if write else "check", "guide": workflow_memory.SUMMARY_GUIDE,
+                "catalog": {"path": catalog, "sha256": self.digests[catalog]}, "drift": state["drift"], "written": written,
+                "current_sha256": state["current_sha256"], "expected_sha256": state["expected_sha256"],
+                "diff": [] if not state["drift"] else state["diff"],
+                "notice": "The section is derived from the knowledge catalog alone; the catalog's sources govern it. " + NOTICE}
 
     def memory_audit(self, snapshot: Any, paths: tuple = (), capabilities: tuple = ()) -> dict:
         catalogs = {name: {"path": self.registry[name], "sha256": self.digests[self.registry[name]]} for name in ("memory", "knowledge")}
@@ -670,11 +749,35 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1], help="repository checkout root")
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("check", "brief", "lookup", "new-task", "memory-audit", "memory-migrate"):
+    for name in ("check", "brief", "lookup", "new-task", "memory-audit", "memory-migrate", "memory-apply", "knowledge-summary"):
         command = commands.add_parser(name)
         command.add_argument("--json", action="store_true", help="emit machine-readable JSON")
         if name == "lookup":
             command.add_argument("query")
+            command.add_argument("--mode", choices=("literal", "ranked"), default="literal",
+                                 help="literal: the unchanged AND search (default); ranked: bounded ranked recall")
+            ranked = command.add_argument_group("ranked mode only")
+            ranked.add_argument("--limit", type=int, help=f"results to return (default {workflow_memory.DEFAULT_LIMIT}, "
+                                f"at most {workflow_memory.MAX_LIMIT})")
+            ranked.add_argument("--budget-chars", type=int, help=f"context budget in characters (default {workflow_memory.DEFAULT_BUDGET})")
+            ranked.add_argument("--kind", action="append", default=[], help="entry kind (memory, term, capability) or record kind")
+            ranked.add_argument("--tag", action="append", default=[], help="controlled tag")
+            ranked.add_argument("--capability", action="append", default=[], help="capability ID: entries linked to it")
+            ranked.add_argument("--status", action="append", default=[], help="lifecycle or capability status; names it explicitly")
+            ranked.add_argument("--execution-mode", choices=sorted(MODES), help="assess applicability for this execution mode")
+            ranked.add_argument("--include-history", action="store_true",
+                                help="also return historical, superseded and proposed records and records of other execution modes, marked")
+            ranked.add_argument("--applicable-only", action="store_true", help="only entries whose reviewed applicability is current")
+            ranked.add_argument("--ref", help="full commit SHA: read both catalogs and the current inputs from this commit")
+        if name == "memory-apply":
+            command.add_argument("--candidate-dir", type=Path, help="directory outside the checkout with memory.json and knowledge.json")
+            command.add_argument("--expect-memory-sha256", help="SHA-256 that the memory catalog had when the candidate was prepared")
+            command.add_argument("--expect-knowledge-sha256", help="SHA-256 that the knowledge catalog had when the candidate was prepared")
+            command.add_argument("--write", action="store_true", help="replace the catalogs; without it the plan is only checked")
+        if name == "knowledge-summary":
+            action = command.add_mutually_exclusive_group(required=True)
+            action.add_argument("--check", action="store_true", help="report drift of the generated section; write nothing")
+            action.add_argument("--write", action="store_true", help="rewrite the generated section of the guide")
         if name == "memory-audit":
             command.add_argument("--ref", help="full commit SHA: read both catalogs and the current inputs from this commit")
             command.add_argument("--path", action="append", default=[], help="report only the entries that this path affects")
@@ -693,9 +796,16 @@ def main(argv: list[str] | None = None) -> int:
             command.add_argument("--base", help="observed starting commit; default: the local head of this checkout")
             command.add_argument("--mode", help="execution mode to record, local or browser; required before the task is selected")
     args = parser.parse_args(argv)
+    if args.command == "lookup" and args.mode == "literal":
+        given = [flag for flag, value in (("--limit", args.limit), ("--budget-chars", args.budget_chars), ("--kind", args.kind),
+                                          ("--tag", args.tag), ("--capability", args.capability), ("--status", args.status),
+                                          ("--execution-mode", args.execution_mode), ("--include-history", args.include_history),
+                                          ("--applicable-only", args.applicable_only), ("--ref", args.ref)) if value]
+        if given:
+            parser.error(f"lookup: {', '.join(given)} apply only to --mode ranked; the literal search takes no option")
     project = Project(args.root)
     snapshot = None
-    if args.command == "memory-audit" and args.ref is not None:
+    if args.command in {"memory-audit", "lookup"} and getattr(args, "ref", None) is not None:
         # One commit for both catalogs; the working tree, valid or not, is not read.
         try:
             snapshot = workflow_memory.CommitSnapshot(project.root, args.ref)
@@ -703,14 +813,23 @@ def main(argv: list[str] | None = None) -> int:
             result = project.validate_catalogs()
         except (Invalid, OSError, RuntimeError) as exc:
             result = {"passed": False, "errors": [str(exc)], "notice": NOTICE}
+    elif args.command == "memory-apply":
+        # The working tree may hold the mixed pair of an interrupted update; the candidate is validated instead.
+        result = project.validate_registry_only()
     else:
         result = project.validate()
     if result["passed"]:
         try:
             if args.command == "brief":
                 result = project.brief()
-            elif args.command == "lookup":
+            elif args.command == "lookup" and args.mode == "literal":
                 result = project.lookup(args.query)
+            elif args.command == "lookup":
+                options = {"limit": args.limit, "budget_chars": args.budget_chars, "kinds": tuple(args.kind),
+                           "tags": tuple(args.tag), "capabilities": tuple(args.capability), "statuses": tuple(args.status),
+                           "execution_mode": args.execution_mode, "include_history": args.include_history,
+                           "applicable_only": args.applicable_only}
+                result = project.ranked_lookup(snapshot or workflow_memory.WorkingTree(project.root), args.query, options)
             elif args.command == "new-task":
                 result = project.new_task(args.id, args.title, args.intent, args.base, args.mode)
             elif args.command == "memory-audit":
@@ -720,10 +839,15 @@ def main(argv: list[str] | None = None) -> int:
                 result = project.memory_migrate(args.output_dir, args.write,
                                                 {"memory": args.expect_memory_sha256, "knowledge": args.expect_knowledge_sha256},
                                                 args.compare_to, args.candidate_dir)
+            elif args.command == "memory-apply":
+                result = project.memory_apply(args.candidate_dir, args.write,
+                                              {"memory": args.expect_memory_sha256, "knowledge": args.expect_knowledge_sha256})
+            elif args.command == "knowledge-summary":
+                result = project.knowledge_summary(args.write)
         except (Invalid, OSError, RuntimeError) as exc:
             result = {"passed": False, "errors": [str(exc)], "notice": NOTICE}
     failed = result.get("passed") is False
-    if args.json or args.command in {"brief", "lookup", "memory-audit", "memory-migrate"}:
+    if args.json or args.command in {"brief", "lookup", "memory-audit", "memory-migrate", "memory-apply", "knowledge-summary"}:
         print(json.dumps(result, indent=2, ensure_ascii=False))
     elif failed:
         print("Workflow check failed:")
