@@ -20,9 +20,9 @@ ledger. Requirements: [REQUIREMENTS.md](REQUIREMENTS.md).
 | TASK-026 | PHASE-007 | Add the recorded recall at session start | REQ-005, REQ-028, REQ-035 | TASK-024 | done |
 | TASK-027 | PHASE-007 | Extend the closeout procedure in the skills and the protocol | REQ-005, REQ-036, REQ-037, REQ-039, REQ-042 | TASK-025 | done |
 | TASK-028 | PHASE-007 | Generate the guide's capability summary with a drift check | REQ-038 | TASK-021 | done |
-| TASK-029 | PHASE-007 | Exercise reconciliation, no-change and repeated closeout | REQ-036, REQ-037 | TASK-027, TASK-028 | not done |
+| TASK-029 | PHASE-007 | Exercise reconciliation, no-change and repeated closeout | REQ-036, REQ-037 | TASK-027, TASK-028 | in progress |
 | TASK-030 | PHASE-007 | Exercise stale-input detection and an interrupted update | REQ-040, REQ-041 | TASK-025 | done |
-| TASK-031 | PHASE-007 | Revise the policy document for retrieval, capture and publication | REQ-005, REQ-007, REQ-022, REQ-030, REQ-040, REQ-041 | TASK-027, TASK-030 | not done |
+| TASK-031 | PHASE-007 | Revise the policy document for retrieval, capture and publication | REQ-005, REQ-007, REQ-022, REQ-030, REQ-040, REQ-041 | TASK-027, TASK-030 | done |
 | TASK-032 | PHASE-008 | Measure the upgraded retrieval and publish the comparison | REQ-044, REQ-045 | TASK-029, TASK-031 | not done |
 | TASK-033 | PHASE-008 | Assemble the first-release acceptance table and evidence set | REQ-004, REQ-006, REQ-020, REQ-042, REQ-043 | TASK-026, TASK-032 | not done |
 | TASK-034 | PHASE-008 | Run the M2 candidate checks and classify failures | REQ-046, REQ-047, REQ-052 | TASK-033 | not done |
