@@ -74,8 +74,9 @@ At the candidate against the base `47e0194d`, the changed paths are the three sk
 `tools/chat_workflow.py`, `tools/workflow_memory.py`, `tests/test_workflow_memory.py`, the
 evaluation fixture under `tests/fixtures/workflow_memory/`, and this evidence directory. Each is
 within the files that REQ-042 names. `memory.json` gained the lesson
-`memory-routine-driver-partial-copy` (`d7d12f47`) and the re-review of
-`memory-local-state-in-checkpoint` (`b1466959`); `MEMORY-SCHEMA-MAPPING.md` is unchanged, and
+`memory-routine-driver-partial-copy` (`d7d12f47`), the re-review of
+`memory-local-state-in-checkpoint` (`b1466959`) and the re-reviews of `MEM-001` and `MEM-002`
+(`09b37fd1`), which also re-reviewed the term `accepted-source` in `knowledge.json`; `MEMORY-SCHEMA-MAPPING.md` is unchanged, and
 `docs/workflow/templates/WORKER.md` needed no entry.
 
 - `GOAL.md` changed in one phrase, on historical input admission, with the owner's approval in the

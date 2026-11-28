@@ -33,3 +33,20 @@ for each and where.
 The ranked lookup changed after the ranking was frozen. The held-back entries had already been
 opened, so the measurement after these changes, at `f4a88cf6`, does not present them as unseen;
 its results equal those at `d7d12f47` in every class ([RETRIEVAL.md](../RETRIEVAL.md)).
+
+## The re-review
+
+The re-review of `c593ce4f` ([REVIEW-2.md](REVIEW-2.md)) accepted the candidate with no mandatory
+finding and confirmed the Director's correction of O-7. Its seven optional observations:
+
+| Observation | Disposition |
+| --- | --- |
+| R2-O1: the comment above `DEFAULT_BUDGET` says 41 entries; there are 42 | Left for the next change of the module: correcting a comment in `tools/` would make the routine driver's run no longer apply by identity, and a new 23-minute run for a comment is out of proportion (REQ-052). Named in the closing report |
+| R2-O2: ACCEPTANCE.md omits `09b37fd1` among the catalog changes | Added in the records commit after the re-review |
+| R2-O3: "every row equals" at `3bec31dc` holds for the scored fields, not for output sizes | RETRIEVAL.md now says so, with the reasons for the size differences |
+| R2-O4: next actions still name the checks record | CURRENT, task.json and SESSION.md now name integration |
+| R2-O5: a compact reference saves little | A trade-off of keeping scope, claim class and review, named in the closing report |
+| R2-O6: the output's `lifecycle` block does not name the two new exclusions | Left with R2-O1, for the same reason; the counts and the policy name them. Named in the closing report |
+| R2-O7: CHECKS.json's `candidate` label | CHECKS.json gains a `labels` field that says which revision each part names |
+
+The commit that records these changes changes records only; it is the one integrated.
