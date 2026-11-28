@@ -668,7 +668,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-032: freeze the ranking, open the held-back entries and measure both modes at the candidate's corpus revision.",
+  "next_action": "TASK-032: measure the literal and ranked modes with the held-back entries at the commit that carries this freeze record.",
   "blockers": [],
   "owner_waivers": [],
   "evaluation": {
@@ -712,6 +712,21 @@
       "observed_effort": "65 tool calls, about 16 minutes (969 s), 239,127 subagent tokens",
       "record": "docs/engineering/development-memory-20261128/m2/closeout/EXERCISE-RECORD.md",
       "record_sha256": "df8205fdfb68e7cbfc1da0a073d2a4e03ab5ea9f1a06dd458d2f44b4bc0f24d8"
+    },
+    "ranking_freeze": {
+      "frozen_at": "2026-11-28T21:26:06Z",
+      "code_revision": "85f4d89ffb2b19c99a6283d5aa24aad7cf164870",
+      "sha256": {
+        "tools/workflow_memory.py": "de79b9afbe2e9c0d71d855969c72ca6c3937b9ad8f25e16dcf97cbc76b3177ba",
+        "tools/chat_workflow.py": "2ab9c67674788b19f967ebdba85e87951ea96bdb41612a00ae3d92717f8c42d0"
+      },
+      "alias_table": null,
+      "code_commits_since_base": [
+        "d995929e6c583ac116043179144069286b9b93ea MEMORY-M2: act on the closeout exercise's procedure feedback",
+        "d8365a6000ef77adae44a3aaa6a88bfc138791b0 MEMORY-M2: record the check of the recall limits against the real entries",
+        "b62912c87dcf69ca11f5e9f2fbb87907704b2524 MEMORY-M2: add ranked bounded recall, the summary generator and guarded catalog writes"
+      ],
+      "rule": "No commit after this record changes the ranked lookup before the measurement; the held-back entries are opened only by the measurement that follows this commit. A later change of the ranking would need a new measurement, which could no longer present the held-back result as unseen."
     }
   },
   "lookup_callers": [
