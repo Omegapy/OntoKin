@@ -1,0 +1,80 @@
+{
+  "schema": "ontokin.development-memory.integration/1",
+  "task": "MEMORY-M2-20261128",
+  "lease": {
+    "owner": "memory-m2-f77915067a9f",
+    "procedure": "git ls-remote observed main at the expected head; a commit whose only parent is that head was pushed without force; the remote was read back.",
+    "expected_head": "47e0194d32acbb4c95311d04815884042b1f15c6",
+    "acquisition_commit": "ae92dcf032246bd61294fbd1e78cb00e03e2ca0a",
+    "acquired_at": "2026-11-28T23:20:22Z",
+    "expires_at": "2026-11-28T23:50:22Z",
+    "released": "with the closing commit that carries this record, see STATUS.md"
+  },
+  "merge": {
+    "pull_request": "https://github.com/Omegapy/OntoKin/pull/288",
+    "method": "gh pr ready, then gh pr merge --merge --match-head-commit",
+    "matched_head": "b472e691931054e104bd7a97ec161fb2360f2a19",
+    "merged_at": "2026-11-28T23:20:43Z",
+    "merge_commit": "ad7298a05f4a7d5e0dd61ccb9ec580be2f13df47",
+    "parents": [
+      "ae92dcf032246bd61294fbd1e78cb00e03e2ca0a",
+      "b472e691931054e104bd7a97ec161fb2360f2a19"
+    ],
+    "tree": "6aea72ccafeccc3a704e29fecc1d5b08214d8922",
+    "expected_tree_from_local_merge": "6aea72ccafeccc3a704e29fecc1d5b08214d8922",
+    "equals_expected": true,
+    "difference_from_reviewed_candidate": "STATUS.md only, the lease lines",
+    "force_update": false
+  },
+  "review": {
+    "first": "e0a982f1: changes required (M-1 to M-4, O-1 to O-12), review/REVIEW.md",
+    "response": "review/RESPONSE.md: eb35a9dc, b1466959, 3b723bd4, f4a88cf6, 1c67b05f, c593ce4f",
+    "second": "c593ce4f: accepted, no mandatory finding, review/REVIEW-2.md",
+    "after_acceptance": "b472e691: records only (R2-O2, R2-O3, R2-O4, R2-O7)",
+    "owner_decision_reviewed": "the owner-approved GOAL.md phrase (74c7ff93) and the three re-reviews that followed it (09b37fd1)",
+    "reviewer": "a separate subagent with fresh context for review 1, continued with its context for the re-review; the application injected the owner's private memory index into it, so the review is not described as free of private memory"
+  },
+  "resulting_main_checks": {
+    "commit": "ad7298a05f4a7d5e0dd61ccb9ec580be2f13df47",
+    "where": "a clean detached worktree with its own environment, removed afterwards",
+    "doctor": "core and python-verification ready",
+    "workflow_check": "passed (16 tasks)",
+    "helper_tests": "119 tests OK",
+    "memory_tests": "88 tests OK",
+    "documentation_verifier": "passed",
+    "knowledge_summary_check": "no drift",
+    "memory_audit_at_the_commit": "snapshot_kind commit at ad7298a0, catalog schema 2; 42 entries, 15 supported, 14 reviewed_current, 27 unverified",
+    "ranked_lookup_at_the_commit": "lookup 'Is historical hinge admission implemented?' --mode ranked --ref ad7298a0: snapshot_kind commit, first entry hinge-historical-admission",
+    "logs": "<OntoKin-local>/memory-m2/main-ad7298a0/",
+    "log_sha256": {
+      "bootstrap.log": "5db8bea5d9e0dbb4eeac56a64fb859a4dd9411dc4e26bafae00ba7b26224db67",
+      "check.json": "1eb5633280e074d496bb1ac1b4a17db88a287e8f0f810f10af1de770d3dd9dc4",
+      "doctor.log": "035b0c6e6850bd5ec0238d463be3f06f5eb6141acfb7872f05b9742ad65ff0da",
+      "knowledge-summary-check.json": "5fcfa2a08106be899140e8c57e253ffcb537b314dc4fe89143055b9c2a7d3253",
+      "memory-audit-ref.json": "7bc1ed83bef18caf3abe5a8b7d9aab3ec73336fd66472b24e4013ffe52db56b0",
+      "ranked-ref.json": "3d1d7e38b3a3c44a92c6e9ec4c566039c5c0297341b783296453b57a96a674f4",
+      "test_chat_workflow.log": "3937d32b5077306169757788178484a9b523add278d88b55bfa08c37a14cd65c",
+      "test_workflow_memory.log": "0bcafd60cb59d00d0eebaad58d3903f488e90fc77def30ae61a9559207fee1ef",
+      "verify.json": "ce9e6c94a65aa85d2a1e1a20a489868589469224a38a8bc16e0e31be8e8430ff"
+    },
+    "routine_driver": "not rerun: git diff 3b723bd4..ad7298a0 is empty for ontokin/, tools/, tests/, examples/ and pyproject.toml, so the run at 3b723bd4 (only main's known baseline unit test, the same ID and reason as main's run at 407fef2a) applies by identity (DEC-010)",
+    "new_or_worsened_failures": []
+  },
+  "branch_and_worktrees": {
+    "remote_branch": "work/memory-m2-recall-and-maintenance deleted automatically by GitHub after the merge; absent from git ls-remote; its head b472e691 is an ancestor of main",
+    "local_branch": "deleted with git branch -d after the main checkout reached ad7298a0",
+    "stale_remote_tracking_ref": "pruned",
+    "worktrees": [
+      "../OntoKin-worktrees/memory-m2 (clean, head b472e691 in main) removed",
+      "../OntoKin-worktrees/memory-m2-checks (clean, 3b723bd4 in main) removed",
+      "../OntoKin-worktrees/memory-m2-lease (clean, ae92dcf0 in main) removed",
+      "../OntoKin-worktrees/memory-m2-main (clean, ad7298a0) removed"
+    ],
+    "working_evidence": "retained beside the clone in OntoKin-local/memory-m2 (measurements, held-back file, exercises, reviews, driver runs, checks)"
+  },
+  "main_checkout": {
+    "fast_forward": "47e0194d to ad7298a0",
+    "preserved": "the plan tracker's directory and the two regenerated indexes kept their SHA-256 (PRESERVATION-before-ff.txt and PRESERVATION-after-ff.txt beside the clone)"
+  },
+  "statement": "Integration is neither release acceptance nor product qualification."
+}
