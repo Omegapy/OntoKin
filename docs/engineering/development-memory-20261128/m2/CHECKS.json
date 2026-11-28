@@ -1,17 +1,25 @@
 {
   "schema": "ontokin.development-memory.checks/1",
   "task": "MEMORY-M2-20261128",
-  "candidate": "4bfd28abd9003b596ad941d210c8e13538d21fef",
-  "recorded_at_head": "e09c2b3316ac503cb65beb45b57ce2a668a2da8c",
+  "candidate": "3b723bd4f5cc7bc6aa9bc4ef6428f1cc59a2da47",
+  "recorded_at_head": "ee0f7c9219cc3a48cc12e853852ee8ad45e5ad74",
   "changed_files_against_base": {
     "base": "47e0194d32acbb4c95311d04815884042b1f15c6",
+    "head": "ee0f7c9219cc3a48cc12e853852ee8ad45e5ad74",
     "files": [
       ".agents/skills/ontokin-delivery/SKILL.md",
       ".agents/skills/ontokin-learning/SKILL.md",
       ".agents/skills/ontokin-session/SKILL.md",
+      "GOAL.md",
+      "docs/engineering/development-memory-20261128/m2/ACCEPTANCE.md",
+      "docs/engineering/development-memory-20261128/m2/CHECKS.json",
       "docs/engineering/development-memory-20261128/m2/CLOSEOUT-EXERCISES.md",
       "docs/engineering/development-memory-20261128/m2/LIMITS-CHECK.json",
+      "docs/engineering/development-memory-20261128/m2/MANIFEST.json",
       "docs/engineering/development-memory-20261128/m2/RETRIEVAL-BASELINE.json",
+      "docs/engineering/development-memory-20261128/m2/RETRIEVAL-RESULTS-3bec31dc.json",
+      "docs/engineering/development-memory-20261128/m2/RETRIEVAL-RESULTS-d7d12f47.json",
+      "docs/engineering/development-memory-20261128/m2/RETRIEVAL-RESULTS-f4a88cf6.json",
       "docs/engineering/development-memory-20261128/m2/RETRIEVAL-RESULTS.json",
       "docs/engineering/development-memory-20261128/m2/RETRIEVAL.md",
       "docs/engineering/development-memory-20261128/m2/START-STATE.json",
@@ -19,12 +27,16 @@
       "docs/engineering/development-memory-20261128/m2/UPDATE-EXERCISES.md",
       "docs/engineering/development-memory-20261128/m2/closeout/EXERCISE-RECORD.md",
       "docs/engineering/development-memory-20261128/m2/measure_retrieval.py",
+      "docs/engineering/development-memory-20261128/m2/review/ASSIGNMENT.md",
+      "docs/engineering/development-memory-20261128/m2/review/RESPONSE.md",
+      "docs/engineering/development-memory-20261128/m2/review/REVIEW.md",
       "docs/workflow/CURRENT.json",
       "docs/workflow/KNOWLEDGE.md",
       "docs/workflow/MEMORY-POLICY.md",
       "docs/workflow/PROTOCOL.md",
       "docs/workflow/README.md",
       "docs/workflow/knowledge.json",
+      "docs/workflow/memory.json",
       "docs/workflow/tasks/MEMORY-M2-20261128/PLAN.md",
       "docs/workflow/tasks/MEMORY-M2-20261128/REQUIREMENTS.md",
       "docs/workflow/tasks/MEMORY-M2-20261128/SESSION.md",
@@ -36,13 +48,20 @@
       "tools/workflow_memory.py"
     ]
   },
+  "code_identity": {
+    "driver_revision": "3b723bd4f5cc7bc6aa9bc4ef6428f1cc59a2da47",
+    "head": "ee0f7c9219cc3a48cc12e853852ee8ad45e5ad74",
+    "ontokin_tools_tests_examples_pyproject_changed": false,
+    "rule": "DEC-010: the driver's run applies to the head because these paths are identical"
+  },
+  "focused_run_tracked_status": "M docs/engineering/development-memory-20261128/m2/ACCEPTANCE.md",
   "check_table_rows": [
     {
       "row": "Routine development, except documentation-only",
       "applies": true,
       "reason": "Helper, module and tests changed",
-      "command": "TMPDIR=<resolved>/ .venv/bin/python tools/check_local.py --timeout 14400 --output-dir <OntoKin-local>/memory-m2/checks/driver-4bfd28ab",
-      "revision": "4bfd28abd9003b596ad941d210c8e13538d21fef",
+      "command": "TMPDIR=<resolved>/ .venv/bin/python tools/check_local.py --timeout 14400 --output-dir <OntoKin-local>/memory-m2/checks/driver-3b723bd4",
+      "revision": "3b723bd4f5cc7bc6aa9bc4ef6428f1cc59a2da47",
       "executor": "a clean detached worktree <parent>/OntoKin-worktrees/memory-m2-checks with its own .venv",
       "outcome": "failed only by main's known baseline; see routine_driver and classification_against_main"
     },
@@ -57,25 +76,25 @@
         ".venv/bin/python -B -m unittest discover -s tests -p test_doctor_local.py",
         ".venv/bin/python -B tools/chat_workflow.py knowledge-summary --check"
       ],
-      "revision": "4bfd28abd9003b596ad941d210c8e13538d21fef",
+      "revision": "ee0f7c9219cc3a48cc12e853852ee8ad45e5ad74",
       "executor": "the M2 worktree's own .venv",
       "outcome": {
         "check": "passed",
-        "helper_tests": "Ran 119 tests in 2.124s; OK",
-        "memory_tests": "Ran 83 tests in 35.981s; OK",
-        "doctor_tests": "Ran 71 tests in 38.946s; OK",
+        "helper_tests": "Ran 119 tests in 2.094s; OK",
+        "memory_tests": "Ran 88 tests in 45.313s; OK",
+        "doctor_tests": "Ran 71 tests in 44.977s; OK",
         "knowledge_summary_check": "no drift"
       },
-      "logs": "<OntoKin-local>/memory-m2/checks-focused-4bfd28ab/",
+      "logs": "<OntoKin-local>/memory-m2/checks-focused-3b723bd4/",
       "log_sha256": {
-        "REVISION": "018085ef10a3b9a71b67ed26c74a798032ebd201811f1d3a494a7456cf8cfb94",
-        "STATUS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "REVISION": "fc5a2c29c98d81853fcdd8fbe23dbf3c802b0b50035ec55149edb5010c53d9d7",
+        "STATUS": "87b071cb87f97782c18a0787477cb5b88687259f64187d852d2ea88ee2007aa0",
         "check.json": "1eb5633280e074d496bb1ac1b4a17db88a287e8f0f810f10af1de770d3dd9dc4",
-        "knowledge-summary-check.json": "2ff311ead223e7d348c95312cb9dcd4d25d8489917b9c3e122c5802de5ec089c",
-        "test_chat_workflow.log": "6a806cef4de12f340a4688a3f705f3f17bcf594c719d02907f38bcbd3d340819",
-        "test_doctor_local.log": "70175f0b7f96bdebf10bd6a4b03945f5e7067a07b4bcf765c392f43c90d6a8e7",
-        "test_workflow_memory.log": "42489cbab4ad48442a86f3823058a499cb7d6b765a9607d8e29a0ee4a4ef9549",
-        "verify.json": "baa20197559ba1af5d8d86b04fdd87698d7565c22867a531c89002d9eb11499c"
+        "knowledge-summary-check.json": "5fcfa2a08106be899140e8c57e253ffcb537b314dc4fe89143055b9c2a7d3253",
+        "test_chat_workflow.log": "5f20c790d57264cd5e6854b03f86737f5c69315e4d0e1dc3aeb1e38f166fb575",
+        "test_doctor_local.log": "3762cab0f52213c72afdf6e1e04b65b04c43bdc494af66798a4106095f2e8d82",
+        "test_workflow_memory.log": "28870712a7d2fa142802d6390c5761cc0b2bd3eca944f0359e9f76d6384f3699",
+        "verify.json": "5f504d1a1e6c5b89dd8621627e3be59625f6b4391d9e902faa81900017aa0819"
       }
     },
     {
@@ -83,7 +102,7 @@
       "applies": true,
       "reason": "New and changed documents under docs/ and the skills",
       "command": ".venv/bin/python -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
-      "revision": "4bfd28abd9003b596ad941d210c8e13538d21fef",
+      "revision": "ee0f7c9219cc3a48cc12e853852ee8ad45e5ad74",
       "outcome": "passed, no failure",
       "note": "Run again on each later commit that changed documents; every run passed."
     },
@@ -114,14 +133,14 @@
     }
   ],
   "routine_driver": {
-    "revision": "4bfd28abd9003b596ad941d210c8e13538d21fef",
-    "tree": "380ec469c4797a1625244225141327703a20d269",
+    "revision": "3b723bd4f5cc7bc6aa9bc4ef6428f1cc59a2da47",
+    "tree": "1e15562c9bc3c4eb1e3d7a5d95d261e252c476ad",
     "tracked_status_at_start": "clean",
     "executor": "macOS-26.6.2-arm64-arm-64bit, CPython 3.12.13, the checks worktree's own .venv",
     "temporary_directory": "resolved (TMPDIR set to the real path of the macOS temporary directory)",
-    "started_at": "2026-11-28T21:34:26.400377+00:00",
-    "finished_at": "2026-11-28T21:54:27.963625+00:00",
-    "duration_seconds": 1201.366,
+    "started_at": "2026-11-28T22:40:42.032351+00:00",
+    "finished_at": "2026-11-28T23:03:01.631019+00:00",
+    "duration_seconds": 1339.442,
     "status": "failed",
     "exit_code": 1,
     "source_unchanged": true,
@@ -156,9 +175,9 @@
       }
     ],
     "unit_tests": {
-      "ran": 5072,
+      "ran": 5077,
       "status": "FAILED failures=1, skipped=3",
-      "seconds": 1105.901,
+      "seconds": 1233.144,
       "failing": [
         "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical"
       ],
@@ -168,8 +187,8 @@
         "test_static_tray_readback_v01.ReadbackCPUControls.test_three_rejects_changed_synthetic_reference"
       ]
     },
-    "summary_sha256": "c9c61d0c0cf7fb946d133dcc4947aaac2c0fe7d1ee8fb55be2553bf8314606b1",
-    "unit_log_sha256": "dda8f920cd62a916cbdc85801b3915def292f42d8ff67a731a75c936ab9e4110",
+    "summary_sha256": "47eadcb9cd6edfba1a8dff1b7235a91b5cc1937db75a36614c6099c3cad404e7",
+    "unit_log_sha256": "b00d5ede9302712c289128a566ff9a335c84f154609771b535b6b8d7582a7351",
     "pending_external_cases": 16,
     "release_certified": false,
     "remote_checks_executed": false,
@@ -177,7 +196,7 @@
       "--full visual job (DEC-010: no exporter or viewer change)",
       "--force-agent Agent/0.5 job (DEC-010)"
     ],
-    "location": "<OntoKin-local>/memory-m2/checks/driver-4bfd28ab (summary.json, logs/)"
+    "location": "<OntoKin-local>/memory-m2/checks/driver-3b723bd4 (summary.json, logs/)"
   },
   "classification_against_main": {
     "rule": "AGENTS, owner direction of 2026-11-28, OK-ENG-009 amendment; DEC-010",
@@ -194,7 +213,7 @@
     "comparison": {
       "same_failing_test_ids_and_reasons": true,
       "same_skip_set": true,
-      "test_count": "5072 = 5042 at main + 30 new memory tests"
+      "test_count": "5077 = 5042 at main + 35 new memory tests"
     },
     "known_baseline": [
       "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical"
@@ -211,6 +230,14 @@
       "resolution": "4bfd28ab: the test reads the two catalogs directly; the run at 4bfd28ab covers the change",
       "location": "<OntoKin-local>/memory-m2/checks/driver-b249dbca",
       "unit_log_sha256": "fc4764e0901dd6418e2608654e861ec18a66331c06254e026148d99166aba31c"
+    },
+    {
+      "revision": "4bfd28abd9003b596ad941d210c8e13538d21fef",
+      "use": "the code-final candidate before the first independent review",
+      "result": "5072 unit tests, FAILED failures=1, skipped=3: only main's known baseline, with the same test ID and reason; the same skips; every other step passed; source unchanged",
+      "status_now": "superseded: eb35a9dc and 3b723bd4 changed tools/ and tests/ after the review, so this run does not cover the final candidate",
+      "location": "<OntoKin-local>/memory-m2/checks/driver-4bfd28ab",
+      "unit_log_sha256": "dda8f920cd62a916cbdc85801b3915def292f42d8ff67a731a75c936ab9e4110"
     }
   ],
   "hosted_ci": "None requested or awaited; no workflow file of hosted execution changed",
