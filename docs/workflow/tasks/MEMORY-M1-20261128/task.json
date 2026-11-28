@@ -389,7 +389,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/MEMORY-M1-20261128/task.json",
         "docs/workflow/tasks/MEMORY-M1-20261128/REQUIREMENTS.md",
@@ -414,7 +414,7 @@
       "depends_on": [
         "TASK-004"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/MEMORY-M1-20261128/SESSION.md"
       ],
@@ -434,7 +434,7 @@
       "depends_on": [
         "TASK-005"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/development-memory-20261128/m1/BASELINE-INVENTORY.json"
       ],
@@ -466,7 +466,7 @@
       "depends_on": [
         "TASK-006"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/MEMORY-POLICY.md",
         "docs/workflow/MEMORY-SCHEMA-MAPPING.md"
@@ -493,7 +493,7 @@
       "depends_on": [
         "TASK-007"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tools/chat_workflow.py",
         "tools/workflow_memory.py",
@@ -523,7 +523,7 @@
       "depends_on": [
         "TASK-008"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tools/workflow_memory.py",
         "tests/test_workflow_memory.py"
@@ -549,7 +549,7 @@
       "depends_on": [
         "TASK-009"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tools/workflow_memory.py",
         "tests/test_workflow_memory.py"
@@ -572,7 +572,7 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tools/chat_workflow.py",
         "tools/workflow_memory.py",
@@ -596,7 +596,7 @@
         "TASK-006",
         "TASK-009"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tools/workflow_memory.py",
         "tools/chat_workflow.py",
@@ -621,7 +621,7 @@
         "TASK-011",
         "TASK-012"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/memory.json",
         "docs/workflow/knowledge.json",
@@ -647,7 +647,7 @@
       "depends_on": [
         "TASK-013"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/memory.json",
         "docs/workflow/knowledge.json",
@@ -668,7 +668,7 @@
       "depends_on": [
         "TASK-005"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/KNOWLEDGE.md",
         "docs/engineering/development-memory-20261128/m1/GUIDE-CORRECTION.md"
@@ -694,7 +694,7 @@
         "TASK-014",
         "TASK-015"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/development-memory-20261128/m1/ACCEPTANCE.md",
         "docs/engineering/development-memory-20261128/m1/MANIFEST.json"
@@ -716,7 +716,7 @@
       "depends_on": [
         "TASK-016"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/development-memory-20261128/m1/CHECKS.json"
       ],
@@ -791,7 +791,78 @@
       ]
     }
   ],
-  "checks": [],
+  "checks": [
+    {
+      "name": "workflow check at 494beb2c",
+      "command": ".venv/bin/python -B tools/chat_workflow.py check --json",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/CHECKS.json"
+      ]
+    },
+    {
+      "name": "helper tests at 494beb2c",
+      "command": ".venv/bin/python -B -m unittest discover -s tests -p test_chat_workflow.py (119 tests)",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/CHECKS.json"
+      ]
+    },
+    {
+      "name": "memory tests at 494beb2c",
+      "command": ".venv/bin/python -B -m unittest discover -s tests -p test_workflow_memory.py (39 tests)",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/CHECKS.json",
+        "docs/engineering/development-memory-20261128/m1/ACCEPTANCE.md"
+      ]
+    },
+    {
+      "name": "documentation verifier at 494beb2c",
+      "command": ".venv/bin/python -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/CHECKS.json"
+      ]
+    },
+    {
+      "name": "routine driver at e134d1d2 (resolved TMPDIR)",
+      "command": "TMPDIR=<resolved>/ .venv/bin/python tools/check_local.py --timeout 14400 --output-dir <OntoKin-local>/memory-m1/checks/driver-e134d1d2",
+      "result": "failed",
+      "required": false,
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/CHECKS.json"
+      ]
+    },
+    {
+      "name": "comparison of the routine driver with main's recorded macOS baseline",
+      "command": "failing test IDs, reasons and skips of the run at e134d1d2 compared with main's resolved-TMPDIR run at 8e847c15",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/CHECKS.json",
+        "docs/engineering/local-migration-20261124/INTEGRATION.json"
+      ]
+    },
+    {
+      "name": "independent review",
+      "command": "a separate worker with fresh context reviews the exact candidate (TASK-018)",
+      "result": "not_run",
+      "required": true,
+      "evidence": []
+    },
+    {
+      "name": "resulting-main checks",
+      "command": "check, helper and memory tests, documentation verifier at the merge commit (TASK-019)",
+      "result": "not_run",
+      "required": true,
+      "evidence": []
+    }
+  ],
   "completion": {
     "implementation_commit": null,
     "merge_commit": null,
@@ -799,7 +870,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "Publish the declaration checkpoint (TASK-005): push the branch, read the remote head back and open the draft pull request; then PHASE-002, the baseline inventory and the version-2 contract.",
+  "next_action": "Obtain the independent review of the exact candidate (TASK-018); then integrate under the lease (TASK-019) and close (TASK-020).",
   "blockers": [],
   "owner_waivers": []
 }
