@@ -23,7 +23,7 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
-import subprocess
+import subprocess  # noqa: F401 -- the helper's tests patch chat_workflow.subprocess.run; every Git call goes through workflow_memory.run_git
 import sys
 from typing import Any
 
@@ -512,7 +512,11 @@ class Project:
                 require(hashlib.sha256(file.read_bytes()).hexdigest() == expected[name],
                         f"memory-migrate: {self.registry[name]} changed before it was replaced; written so far: {written or 'nothing'}")
                 if file.read_bytes() != data:
-                    workflow_memory.replace_file(file, data)
+                    try:
+                        workflow_memory.replace_file(file, data)
+                    except OSError as exc:
+                        raise Invalid(f"memory-migrate: replacing {self.registry[name]} failed ({exc}); already replaced: "
+                                      f"{', '.join(written) or 'nothing'}. Inspect both catalogs and Git before any retry.") from exc
                     written.append(self.registry[name])
         return {"passed": True, "mode": "write" if write else "candidate", "output_dir": location, "written": written,
                 "report": report, "notice": NOTICE}

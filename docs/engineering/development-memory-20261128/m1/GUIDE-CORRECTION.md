@@ -9,8 +9,15 @@ that C261 and C265 are distinguished "from the unfinished source/artifact compar
 admission interfaces". It now says that C267 supports finite declaration comparison after C266's input
 binding and C268 exact historical input admission, which supplies the original recorded bytes to that
 comparison, and that neither establishes general physical behavior, authentic accepted revisions, full
-qualification or a comparative authoring advantage. The sentences on unevaluated site poses and on
-native-engine and model-trial validity stay. No other part of the guide changed.
+qualification or a comparative authoring advantage. The earlier non-claims stay for every component:
+site poses remain unevaluated, and no component establishes physical, native-engine or model-trial
+validity. No other part of the guide changed.
+
+The first form of this correction (commit `c495094e`) kept the physical-validity non-claim only for
+C267 and C268 and so dropped it for C261 and C265, although their own sources state it (the C261
+README: no call verifies physical validity; the C265 README: it evaluates no site poses or physics).
+The independent review of `a048bb3e` found this (finding M6), and the sentence was restored for
+every component.
 
 ## Sources read and confirmed before the edit
 

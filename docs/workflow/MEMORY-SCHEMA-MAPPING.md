@@ -1,6 +1,6 @@
 # Memory and knowledge catalogs: schema version 2 and its mapping
 
-**Revision 1, 2026-11-28.** Task
+**Revision 2, 2026-11-28.** Task
 [MEMORY-M1-20261128](tasks/MEMORY-M1-20261128/REQUIREMENTS.md), requirements REQ-007 to
 REQ-013, REQ-017, REQ-018, REQ-022 to REQ-024 and REQ-026 of
 [TRD-20261128-54FA8D46](../../TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md).
@@ -69,7 +69,7 @@ none.
 | `byte_basis` | `null`, `git_blob` (the raw bytes of the Git blob) or `working_tree` (the bytes of the file as a checkout held them). `sha256` and `byte_basis` are both `null` or both given; `git_blob` needs a `revision` |
 | `locator` | `null` or a text: section, symbol, line range or JSON pointer |
 | `use` | `input` (its current version matters when the claim is applied), `evidence` (retained historical evidence) or `both` |
-| `receipt` | Only with role `receipt`: `null` or a receipt object (below). Absent for every other role |
+| `receipt` | Only with role `receipt`: `null` or a receipt object (below). Absent for every other role. A binding with a receipt object names `path` and `revision`: the commit that publishes the receipt |
 
 A binding of a URL that is not an OntoKin blob URL has `path`, `revision`, `sha256` and
 `byte_basis` all `null`; its evidence is reported as uninspected and nothing is fetched.
@@ -145,7 +145,7 @@ its status with its `limits`, and a term's claim is its definition.
 | Cited repository path | Must exist as a regular file in the snapshot, under path confinement | The same, except that a path absent from the snapshot is valid when the record has a binding for that citation with a pinned `revision`; the audit then reports `missing_at_target` |
 | Supersession | One existing other record or `null`; no cycle | Unchanged |
 | Vocabularies | `kind` and memory `status` | Also `claim_class`, binding `role`, `byte_basis`, `use`, review verdicts, receipt `outcome`, tags, capability and term `status` |
-| Bindings and citations | None | Each `source_ref` is a citation of its record, and each binding identifies the source that its citation names |
+| Bindings and citations | None | Each `source_ref` is a citation of its record, and each binding identifies the source that its citation names; a binding with a receipt object pins its revision |
 | Cross-catalog | Relationships resolve to term and capability IDs | Also: both catalogs have the same schema version, and `related_capabilities` name existing capabilities. A violation is refused with the prefix `catalog_inconsistent:` |
 
 Validation is structural. It reads no Git object and compares no digest; the
@@ -227,9 +227,12 @@ with `--ref`, and the proposed file names are kept. The choices and departures a
 | Audit filters | None | `memory-audit --path PATH` and `--capability ID` | The reverse map of REQ-016 answers a question about one path or capability |
 | Knowledge fields | "evidence and applicability metadata" | `source_bindings`, `applicability`, `review`, `origin`, without `claim_class`, `limitations` or `tags` | A capability already states its claim in `status` and `limits` |
 | Relationship IDs | "Keep the existing ... relationship IDs" | Relationships keep their subject, relation, object and source | They have no identifier (the requirements document, D02) |
+| Names that MB does not give | None | The applicability fields `conditions`, `execution_modes`, `environments`, `check_bindings`; the origin fields `task`, `work_ref`; the receipt fields of the table above, with the outcome `partial` beside MB's failed, cancelled and not-run; the review's `record_sha256`; the audit's `identity_check` and `binding_checks` | Names were needed for MB's contents; `partial` keeps a run that only partly completed apart from a pass |
+| Receipt adapter | "a small adapter or companion" file that names the receipt it completes | An object inside the receipt binding | It is validated with the record and changes no frozen receipt file; a separate companion file is not needed for the contents listed |
 
 ## Revisions
 
 | Revision | Date | Change |
 | --- | --- | --- |
-| 1 | 2026-11-28 | First version of the version-2 contract, written before any catalog data was migrated |
+| 1 | 2026-11-28 | First version of the version-2 contract, written before any catalog data was migrated. Before the migration (commit `5ffcb342`) the sentence on the shape of the migration diff was corrected once (`7ed02adf`); the migration's report cites that final text (SHA-256 `f5572afe…`); no revision entry was made then |
+| 2 | 2026-11-28 | After the independent review of `a048bb3e`: a binding with a receipt object must pin the commit that publishes the receipt (finding M3); a receipt gives exactly one tested-code identity; the departures table names the field names that MB does not give and the embedded receipt adapter (finding O9). No field, vocabulary or migrated value changes; the catalogs stay valid |

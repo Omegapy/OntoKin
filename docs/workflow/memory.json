@@ -685,7 +685,8 @@
       "supersedes": null,
       "claim_class": "failure_observation",
       "limitations": [
-        "Observed once, in C272's hinge-angle reader; the rule for controls generalizes that one defect"
+        "Observed once, in C272's hinge-angle reader; the rule for controls generalizes that one defect",
+        "'Shipped' refers to C272's review candidate: the independent review found the defect and C272 merged with the fix, so main never held the defective reader"
       ],
       "tags": [
         "verification",
@@ -740,13 +741,13 @@
         ]
       },
       "review": {
-        "reviewed_at": "2026-11-28T18:14:11Z",
+        "reviewed_at": "2026-11-28T19:22:19Z",
         "reviewer": "MEMORY-M1-20261128 Director (Claude Code session); a self-review of sources, not the independent review of the task",
         "inspected_revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
-        "record_sha256": "93c6568a92275935522574fb22eebcb1662cfe5b7b384046fe0b49c76921e335",
+        "record_sha256": "3a1e95ad468c0f745d0acbc169fad1e2f42a287386c27dffdd50a037a475cc37",
         "support": "supported",
         "applicability": "current",
-        "rationale": "Review 1, finding M2, records that stored rotation keyframes negated in the actual V1 GLB were rejected and that P03 negated pose records only after G3 had run; review 2 confirms the fix and the end-to-end sign variants; CONTROLS.md records that negating all 18 nodes cancels the sign inside each relative rotation."
+        "rationale": "Review 1, finding M2, records that stored rotation keyframes negated in the actual V1 GLB were rejected and that P03 negated pose records only after G3 had run; review 2 confirms the fix and the end-to-end sign variants; CONTROLS.md records that negating all 18 nodes cancels the sign inside each relative rotation. Git history shows that the C272 merge 30e27479 contains the fix 3c206ac7 and that no first-parent main commit held the defective reader without it."
       },
       "origin": {
         "task": "C272",

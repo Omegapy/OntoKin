@@ -9,7 +9,7 @@ remote, executes text from a record or writes a file unless a caller asks for a 
 from __future__ import annotations
 
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timezone
 import hashlib
 import ipaddress
 import json
@@ -276,6 +276,8 @@ def validate_bindings(value: Any, citations: list, label: str) -> dict[str, dict
             require(binding["role"] == "receipt", f"{where}.receipt: only a binding with role receipt has one")
             if binding["receipt"] is not None:
                 validate_receipt(binding["receipt"], f"{where}.receipt")
+                require(binding["revision"] is not None and binding["path"] is not None,
+                        f"{where}.revision: a receipt names the commit that publishes it (its evidence location)")
         bindings[key] = binding
     return bindings
 
@@ -408,6 +410,25 @@ class GitObjects:
     def __init__(self, root: Path):
         self.root = root
         self.trees: dict[str, dict[str, tuple[str, str]] | None] = {}
+        self.blobs: dict[tuple[str, str], tuple[str, bytes | None, str | None]] = {}
+        self._store: dict | None = None
+
+    def store(self) -> dict:
+        """Whether the local object store is shallow or partial, so that an absent commit can be read correctly."""
+        if self._store is None:
+            def output(*args: str) -> str:
+                done = run_git(self.root, *args, timeout=10)
+                return done.stdout.decode("utf-8", "replace").strip() if done is not None and done.returncode == 0 else ""
+            promisors = [line for line in output("config", "--get-regexp", r"^remote\..*\.promisor$").splitlines() if line.endswith(" true")]
+            self._store = {"shallow": output("rev-parse", "--is-shallow-repository") == "true",
+                           "partial": bool(promisors or output("config", "--get", "extensions.partialclone"))}
+        return self._store
+
+    def explain_missing(self) -> str:
+        store = self.store()
+        if store["shallow"] or store["partial"]:
+            return "the local repository is " + " and ".join(name for name in ("shallow", "partial") if store[name])
+        return "the local repository is neither shallow nor partial, so the pinned object may never have existed here"
 
     def commit_available(self, revision: str) -> bool:
         done = run_git(self.root, "cat-file", "-e", f"{revision}^{{commit}}")
@@ -431,9 +452,14 @@ class GitObjects:
 
     def read(self, revision: str, path: str) -> tuple[str, bytes | None, str | None]:
         """("ok", bytes, None) or a status absent, not_regular, too_large or unavailable with its explanation."""
+        if (revision, path) not in self.blobs:
+            self.blobs[(revision, path)] = self._read(revision, path)
+        return self.blobs[(revision, path)]
+
+    def _read(self, revision: str, path: str) -> tuple[str, bytes | None, str | None]:
         tree = self.tree(revision)
         if tree is None:
-            return "unavailable", None, f"commit {revision} is not in the local object store; nothing was fetched"
+            return "unavailable", None, f"commit {revision} is not in the local object store ({self.explain_missing()}); nothing was fetched"
         entry = tree.get(path)
         if entry is None:
             return "absent", None, f"{path} does not exist at {revision}"
@@ -479,10 +505,36 @@ class WorkingTree:
             self._head = done.stdout.decode("ascii", "replace").strip() if done is not None and done.returncode == 0 else None
         return self._head
 
+    def exists(self, raw: str) -> bool:
+        return self.locate(raw, raw).is_file()
+
+    def git_state(self) -> tuple[set[str], set[str]] | None:
+        """Paths that Git reports as changed or untracked, and paths whose index flags hide changes from Git."""
+        if not hasattr(self, "_state"):
+            status = run_git(self.root, "status", "--porcelain=v1", "-z", "--untracked-files=all", timeout=30)
+            flags = run_git(self.root, "ls-files", "-v", "-z", timeout=30)
+            if status is None or status.returncode != 0 or flags is None or flags.returncode != 0:
+                self._state = None
+            else:
+                changed, items = set(), status.stdout.split(b"\0")
+                index = 0
+                while index < len(items):
+                    item = items[index]
+                    if len(item) > 3:
+                        changed.add(item[3:].decode("utf-8", "surrogateescape"))
+                        if item[:1] in {b"R", b"C"} and index + 1 < len(items):
+                            index += 1
+                            changed.add(items[index].decode("utf-8", "surrogateescape"))
+                    index += 1
+                hidden = {item[2:].decode("utf-8", "surrogateescape") for item in flags.stdout.split(b"\0")
+                          if len(item) > 2 and (item[:1].islower() or item[:1] == b"S")}
+                self._state = (changed, hidden)
+        return self._state
+
     def unmodified(self, raw: str) -> bool:
-        """Git reports no change for this path: it is tracked, and its file equals HEAD's blob after conversion."""
-        done = run_git(self.root, "status", "--porcelain=v1", "-z", "--untracked-files=all", "--", raw, timeout=10)
-        return done is not None and done.returncode == 0 and not done.stdout
+        """Git reports no change for this tracked path and no index flag (assume-unchanged, skip-worktree) hides one."""
+        state = self.git_state()
+        return state is not None and raw not in state[0] and raw not in state[1]
 
     def current(self, raw: str, basis: str) -> tuple[str, bytes | None, str | None, str | None]:
         """Current bytes of a path on the recorded basis: (status, bytes, basis of those bytes, note).
@@ -510,9 +562,12 @@ class WorkingTree:
             return done.stdout.decode("utf-8", "replace").strip() if done is not None and done.returncode == 0 else None
         head = output("rev-parse", "HEAD")
         status = output("status", "--porcelain", "--untracked-files=normal") if head else None
+        state = self.git_state() if head else None
         return {"snapshot_kind": "working_tree", "provisional": True, "head": head,
                 "branch": output("symbolic-ref", "--quiet", "--short", "HEAD") if head else None,
                 "dirty": bool(status) if status is not None else None,
+                "paths_with_hiding_index_flags": sorted(state[1]) if state else [],
+                "object_store": self.objects.store() if head else None,
                 "note": "Provisional: the files of the working tree, committed or not."}
 
 
@@ -536,6 +591,9 @@ class CommitSnapshot:
         entry = self.entry(raw)
         return entry is not None and entry[0] in REGULAR_MODES
 
+    def exists(self, raw: str) -> bool:
+        return self.is_file(raw)
+
     def is_dir(self, raw: str) -> bool:
         return any(path.startswith(raw + "/") for path in self.objects.tree(self.revision))
 
@@ -552,7 +610,7 @@ class CommitSnapshot:
         return data
 
     def describe(self) -> dict:
-        return {"snapshot_kind": "commit", "provisional": False, "revision": self.revision,
+        return {"snapshot_kind": "commit", "provisional": False, "revision": self.revision, "object_store": self.objects.store(),
                 "note": "Both catalogs and every current-applicability input were read from this commit's Git objects."}
 
 
@@ -612,8 +670,11 @@ def check_binding(binding: dict, snapshot) -> dict:
             outcome = compare_bytes(binding, data, basis)
             result["lfs_pointer"] = data.startswith(LFS_POINTER)
             if result["lfs_pointer"]:
-                issues.append(diagnostic("lfs_pointer_only", label, "The bound bytes are a Git LFS pointer; its payload is not verified."))
-            if outcome == "match":
+                issues.append(diagnostic("lfs_pointer_only", label, "The bound bytes are a Git LFS pointer, not its payload; the payload "
+                                         "is not verified, so this binding supports no claim and is no receipt."))
+                result["pointer_matches"] = outcome == "match"
+                result["evidence"] = "unverified"
+            elif outcome == "match":
                 result["evidence"], result["immutable"] = "verified", immutable
             elif outcome == "differs":
                 issues.append(diagnostic("evidence_mismatch", label, f"The retained {basis} bytes do not match the recorded SHA-256."))
@@ -622,10 +683,16 @@ def check_binding(binding: dict, snapshot) -> dict:
                 issues.append(diagnostic("basis_differs", label, f"The recorded digest is of {binding['byte_basis']} bytes and the "
                                          f"available {basis} bytes differ; a conversion can cause this, so neither a match nor a change is reported."))
                 result["evidence"] = "unverified"
+    if not wants_input and not snapshot.exists(binding["path"]) and not any(d["code"] == "missing_at_target" for d in issues):
+        issues.append(diagnostic("missing_at_target", label, f"{binding['path']} is absent at the target"
+                                 + (f"; its pinned bytes at {binding['revision']} remain the evidence" if binding["revision"] else "") + "."))
     if wants_input:
         status, data, basis, explanation = snapshot.current(binding["path"], binding["byte_basis"])
         if status == "ok" and explanation:
             result["compared"] = explanation
+        if status == "ok" and data.startswith(LFS_POINTER) and not result["lfs_pointer"]:
+            result["lfs_pointer"] = True
+            issues.append(diagnostic("lfs_pointer_only", label, "The current bytes are a Git LFS pointer; only the pointer is compared."))
         if status in {"absent", "not_regular"}:
             issues.append(diagnostic("missing_at_target", label, f"{explanation}."))
             result["input"] = "missing"
@@ -673,6 +740,8 @@ def receipt_gaps(receipt: Any) -> list[str]:
              and receipt.get("tested_patch_sha256") is not None)
     if not (clean or dirty):
         gaps.append("tested code identity")
+    elif receipt.get("tested_revision") is not None and (receipt.get("tested_base") is not None or receipt.get("tested_patch_sha256") is not None):
+        gaps.append("one tested code identity (a commit, or a base with its patch, not both)")
     if not receipt.get("outputs"):
         gaps.append("outputs")
     if not isinstance(receipt.get("known_baseline_failures"), list):
@@ -742,17 +811,27 @@ def assess_entry(kind: str, record: dict, citations: list, snapshot, later: dict
     else:
         identity = "partial"
 
+    review_problem = None
+    if review is not None:
+        if record_digest(record) != review["record_sha256"]:
+            review_problem = "the record changed after its review, so the recorded judgment no longer covers it"
+        elif datetime.fromisoformat(review["reviewed_at"].replace("Z", "+00:00")) > datetime.now(timezone.utc):
+            review_problem = f"the review is dated {review['reviewed_at']}, after the time of this assessment"
+        elif not snapshot.objects.commit_available(review["inspected_revision"]):
+            review_problem = (f"the review's inspected revision {review['inspected_revision']} is not in the local object store "
+                              f"({snapshot.objects.explain_missing()})")
+
     receipt = None
     if claim_class == "execution_result":
         for binding, check in zip(bindings, checks):
-            if (binding["role"] == "receipt" and check["evidence"] == "verified" and check["immutable"]
-                    and not receipt_gaps(binding.get("receipt"))):
+            if (binding["role"] == "receipt" and binding["revision"] is not None and check["evidence"] == "verified"
+                    and check["immutable"] and not check["lfs_pointer"] and not receipt_gaps(binding.get("receipt"))):
                 receipt = binding
                 break
         if receipt is None:
             gaps = sorted({gap for b in bindings if b["role"] == "receipt" for gap in receipt_gaps(b.get("receipt"))})
-            issues.append(diagnostic("receipt_required", key, "An execution_result claim needs a receipt binding whose bytes match at "
-                                     "an immutable identity and that gives every required content"
+            issues.append(diagnostic("receipt_required", key, "An execution_result claim needs a receipt binding pinned to the commit "
+                                     "that publishes it, whose bytes (not an LFS pointer) match there and that gives every required content"
                                      + (f"; missing: {', '.join(gaps)}" if gaps else "; none is bound") + "."))
 
     if not digested:
@@ -769,6 +848,9 @@ def assess_entry(kind: str, record: dict, citations: list, snapshot, later: dict
             support = "unverified"
             issues.append(diagnostic("review_required", key, "Bindings exist, but no recorded review judges whether the bound "
                                      "evidence supports the claim; matching bytes alone are no support."))
+        elif review_problem is not None:
+            support = "unverified"
+            issues.append(diagnostic("review_required", key, f"The recorded review cannot be used: {review_problem}."))
         elif claim_class == "legacy_unclassified":
             support = "unverified"
             issues.append(diagnostic("review_required", key, "The claim has no reviewed classification."))
@@ -800,8 +882,10 @@ def assess_entry(kind: str, record: dict, citations: list, snapshot, later: dict
         issues.append(diagnostic("review_required", key, "The recorded review leaves current applicability open."))
     else:
         problems = []
-        if record_digest(record) != review["record_sha256"]:
-            problems.append("the record changed after its review")
+        if review_problem is not None:
+            problems.append(review_problem)
+        elif support not in {"supported", "context_only"}:
+            problems.append(f"its historical support is {support}, so no applicability rests on it")
         if later_records:
             problems.append(f"it is superseded by {', '.join(later_records)}")
         if support == "mismatch":
@@ -840,7 +924,9 @@ def assess_entry(kind: str, record: dict, citations: list, snapshot, later: dict
         execution = {"receipt_binding": receipt["id"] if receipt else None, "observed": None}
         if receipt is not None and support == "supported":
             body = receipt["receipt"]
-            execution["observed"] = {"outcome": body["outcome"], "passing": body["outcome"] == "passed",
+            execution["observed"] = {"outcome_source": "the receipt object recorded in the catalog; the helper verified only the "
+                                                       "receipt file's bytes at its pinned commit, not the outcome inside it",
+                                     "outcome": body["outcome"], "passing": body["outcome"] == "passed",
                                      "observed_at": body["observed_at"], "tested_revision": body["tested_revision"],
                                      "tested_base": body["tested_base"], "tested_dirty": body["tested_dirty"],
                                      "evidence_revision": receipt["revision"], "evidence_path": receipt["path"]}
@@ -849,7 +935,9 @@ def assess_entry(kind: str, record: dict, citations: list, snapshot, later: dict
             "coverage": coverage(citations, bindings, checks), "historical_support": support, "identity_check": identity,
             "current_applicability": current, "applicability_target": target, "retention": retention, "execution": execution,
             "navigation": {"predecessor": record.get("supersedes"), "successors": later_records} if kind == "memory" else None,
-            "bindings": [{k: v for k, v in check.items() if k != "diagnostics"} for check in checks], "diagnostics": issues}
+            "sources": list(citations), "source_bindings": json.loads(json.dumps(bindings)),
+            "review": json.loads(json.dumps(review)),
+            "binding_checks": [{k: v for k, v in check.items() if k != "diagnostics"} for check in checks], "diagnostics": issues}
 
 
 def assess(memory: dict, knowledge: dict, snapshot, mode: str | None = None) -> list[dict]:
@@ -969,7 +1057,12 @@ def compare_catalogs(old_memory: dict, old_knowledge: dict, new_memory: dict, ne
     differences = []
 
     def entries_of(document: dict, group: str) -> dict:
-        return {item["id"]: item for item in document.get(group, [])}
+        result = {}
+        for i, item in enumerate(sequence(document.get(group, []), f"{group}")):
+            key = identifier(mapping(item, f"{group}[{i}]").get("id"), f"{group}[{i}].id")
+            require(key not in result, f"{group}: duplicate id {key}")
+            result[key] = item
+        return result
 
     sections = {}
     for name, old_doc, new_doc, group, fields in (
@@ -992,7 +1085,9 @@ def compare_catalogs(old_memory: dict, old_knowledge: dict, new_memory: dict, ne
             differences.append({"section": name, "id": None, "field": None, "difference": "the order of entries changed"})
         sections[name] = {"baseline": len(old_items), "unchanged": unchanged, "added": sorted(set(new_items) - set(old_items)),
                           "order_kept": order, "compared_fields": list(fields)}
-    relation = lambda r: (r["subject"], r["relation"], r["object"], r["source"])
+    def relation(r: Any) -> tuple:
+        r = mapping(r, "relationships[]")
+        return tuple(text(r.get(field), f"relationship.{field}") for field in ("subject", "relation", "object", "source"))
     old_relations = [relation(r) for r in old_knowledge.get("relationships", [])]
     new_relations = [relation(r) for r in new_knowledge.get("relationships", [])]
     if old_relations != new_relations:

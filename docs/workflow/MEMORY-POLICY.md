@@ -1,6 +1,6 @@
 # Development memory policy
 
-**Revision 1, 2026-11-28.** Task
+**Revision 2, 2026-11-28.** Task
 [MEMORY-M1-20261128](tasks/MEMORY-M1-20261128/REQUIREMENTS.md), from
 [TRD-20261128-54FA8D46](../../TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md).
 The exact fields, vocabularies, null rules and the mapping from version 1 are in
@@ -89,17 +89,20 @@ bindings for some citations, and with an unknown revision, digest, byte basis or
   compares a digest only with bytes of the same basis. In the working tree, a `git_blob`
   digest of a file that Git reports unchanged is compared with that file's blob at HEAD, so a
   line-ending or filter conversion of the checkout is no change; a file that Git reports as
-  changed or untracked is compared as it is. When only bytes of the other basis are available
-  and they differ, for example a `working_tree` digest at a commit, the helper reports
-  `basis_differs`, not a changed source.
+  changed or untracked, or whose index flags (assume-unchanged, skip-worktree) can hide a change
+  from Git, is compared as it is; the snapshot lists such flagged paths. When only bytes of the
+  other basis are available and they differ, for example a `working_tree` digest at a commit, the
+  helper reports `basis_differs`, not a changed source.
 - **Pinned revision.** When a claim depends on a historical version, the binding pins its
   commit. The helper reads it from the local object store with Git's lazy fetch disabled and
-  never fetches it. A blob URL of this repository at a commit may be bound to that path and
+  never fetches it. Each snapshot reports whether that object store is shallow or partial, and an
+  absent pinned commit is explained accordingly: in a complete clone it may never have existed. A blob URL of this repository at a commit may be bound to that path and
   commit; any other URL keeps its text, is reported as uninspected and is never fetched.
 - **Limits.** Paths are repository-relative and confined: absolute paths, parent steps,
   backslashes and symbolic links that leave the snapshot are refused. A bound file above the
   helper's 2,000,000-byte input limit is reported and not read. A Git LFS pointer is not its
-  payload.
+  payload: matching pointer bytes are reported, but the binding counts as no verified evidence,
+  no receipt and no retained bytes.
 - **Execution claims.** The reviewer of an execution claim binds the implementation, the test,
   the fixture, the dependency or profile configuration and the result on which the claim
   depends; hashing only a narrative report is not enough when the code behind it changes. The
@@ -125,9 +128,11 @@ capability absent from the knowledge catalog, are refused with the prefix
 that the reverse map names for that path or capability.
 
 The output has the schema `ontokin.memory-audit/1`. For each memory record, term and
-capability it gives the coverage (citations, citations with a binding, bindings, bindings with
-a verified byte match, unbound citations), the four assessments, the computed predecessor and
-successor, and the diagnostics; in total it counts every assessment value and every diagnostic
+capability it gives the entry's `sources`, its `source_bindings` and its `review` exactly as the
+catalog records them, so that a reader sees, for example, that a `supported` verdict rests on a
+self-review; then the coverage (citations, citations with a binding, bindings, bindings with a
+verified byte match, unbound citations), the computed check of each binding, the four
+assessments, the computed predecessor and successor, and the diagnostics; in total it counts every assessment value and every diagnostic
 code, and it returns the reverse map from paths and capability IDs to records. Relationships
 carry one source and no bindings and are counted, not assessed. A record that is unverified or
 unbound is reported as such and does not make `check` fail. The audit writes nothing.
@@ -146,9 +151,9 @@ the original bounded claim?
 | --- | --- |
 | `mismatch` | Retained bytes of an `evidence` or `both` binding differ from their recorded digest on the same basis, or the pinned revision has no file at the bound path |
 | `unavailable` | Bound evidence cannot be read locally: the pinned commit or object is absent, or an unpinned evidence path is missing from the snapshot. This is never a disproved claim |
-| `supported` | Every evidence binding was read and matches, at least one exists, the class is not `legacy_unclassified`, an execution claim has a sufficient receipt, and the recorded review says `supported` |
+| `supported` | Every evidence binding was read and matches, at least one exists and none is an LFS pointer, the class is not `legacy_unclassified`, an execution claim has a sufficient receipt, and a usable review says `supported`: one bound to the unchanged record (`record_sha256`), dated no later than the assessment, whose inspected revision is in the local object store |
 | `context_only` | The same identity checks pass and the recorded review says that the sources give context, not support |
-| `unverified` | Anything else, among them: no binding; matching bytes without a review, reported with a separate successful identity check; an unclassified record |
+| `unverified` | Anything else, among them: no binding; matching bytes without a review, reported with a separate successful identity check; a record changed after its review; an unclassified record |
 
 **Current applicability:** does an explicit review support applying the claim to the selected
 target under its declared conditions?
@@ -157,7 +162,7 @@ target under its declared conditions?
 | --- | --- |
 | `historical_only` | The record is `historical` or `superseded`, or its review says so |
 | `not_applicable` | The review says so, or a selected execution mode is outside the record's declared modes |
-| `reviewed_current` | The review says `current`, the record is unchanged since the review (`record_sha256`), no successor supersedes it, its historical support is not `mismatch`, it declares at least one input, and every declared input matches at the target. The result names the target revision and the conditions |
+| `reviewed_current` | A usable review says `current`, the record's historical support is `supported` or `context_only`, no successor supersedes it, it declares at least one input, and every declared input matches at the target. The result names the target revision and the conditions |
 | `needs_review` | The review says so, or a condition of `reviewed_current` fails; the diagnostics say which |
 | `unknown` | No review is recorded, or the record is `proposed` or `unresolved` |
 
@@ -169,7 +174,7 @@ outranks an adopted specification.
 
 | Value | When |
 | --- | --- |
-| `retained` | Every evidence binding was read and verified at an immutable Git identity: its pinned commit, or the commit of a commit snapshot. This is local object-store retention; the helper observes no remote |
+| `retained` | Every evidence binding was read and verified at an immutable Git identity: its pinned commit, or the commit of a commit snapshot. This is presence in the local object store: the helper observes no remote and does not check that a ref still reaches the commit, so an unreachable object can later disappear through garbage collection |
 | `local_only` | Every evidence binding was verified, at least one only from working-tree bytes |
 | `unconfirmed` | No evidence binding with a digest, or one that was not verified, or an LFS pointer whose payload was not verified. A temporary path, a branch name or a hash-shaped string never counts as retained |
 
@@ -178,15 +183,15 @@ outranks an adopted specification.
 | Code | Meaning |
 | --- | --- |
 | `source_changed` | The current bytes of an input differ from the reviewed version on the same basis |
-| `missing_at_target` | The bound or cited path is absent at the target |
+| `missing_at_target` | The bound or cited path is absent at the target, for an input and for an evidence-only binding alike; for a pinned evidence binding the pinned bytes stay the evidence |
 | `pinned_source_unavailable` | The pinned commit or its object is not in the local object store; the missing revision is named and nothing is fetched |
 | `evidence_mismatch` | Retained bytes do not match their recorded digest, or the pinned revision has no file at the path |
-| `review_required` | A review is needed: none is recorded although bindings exist, or the recorded one no longer applies |
+| `review_required` | A review is needed: none is recorded although bindings exist, the recorded one is unusable (record changed, dated after the assessment, inspected revision absent), or it no longer applies |
 | `legacy_unverified` | No adequate binding or execution evidence has been established |
 | `basis_differs` | The recorded digest and the available bytes have different bases and differ |
 | `digest_unrecorded` | The binding has no digest or no byte basis, so no byte match can be reported |
 | `external_uninspected` | An external citation without local bytes; it is not fetched |
-| `lfs_pointer_only` | The bound bytes are a Git LFS pointer, not the payload |
+| `lfs_pointer_only` | The bound bytes are a Git LFS pointer, not the payload; the binding supports no claim and is no receipt |
 | `input_too_large` | The bound file exceeds the input limit and was not read |
 | `receipt_required` | An `execution_result` claim has no sufficient, verified receipt |
 
@@ -199,22 +204,27 @@ record is invalidated only because the repository head moved.
 A review records when it happened, who reviewed when that is known, the revision at which the
 sources were inspected, the identity of the record at that time (`record_sha256`), separate
 verdicts for support and applicability, and a short rationale. The helper checks that a review
-is present, well formed and still bound to the unchanged record and inputs. It cannot check
-that the review's reasoning is correct: that stays the reviewer's responsibility, and a later
-reader inspects the evidence before a consequential change.
+is present, well formed and still bound to the unchanged record and inputs, that it is dated no
+later than the assessment and that its inspected revision exists locally. It cannot check that
+the review's reasoning is correct, or that its reviewer and time are true: that stays the
+reviewer's responsibility, and a later reader inspects the evidence before a consequential
+change. A review records observed times only.
 
 ## Execution claims and receipts
 
 A record is an observed execution result only when it has the class `execution_result`, a
-binding with role `receipt` whose bytes match at their pinned evidence location, and a receipt
-object that gives the command with its observed time, the identity of the tested code (a commit,
-or a base, the dirty state and a retained patch), the interpreter, platform and relevant
+binding with role `receipt` that pins the commit publishing the receipt and whose bytes, not an
+LFS pointer, match there, and a receipt object that gives the command with its observed time,
+exactly one identity of the tested code (a commit, or a base, the dirty state and a retained
+patch), the interpreter, platform and relevant
 dependency or profile identity, the outcome with `failed`, `cancelled` and `not_run` kept apart,
 the references and digests of results, logs and artifacts, and the scope, limitations and
 known baseline failures. A test source establishes that a test exists and a design document an
 intended design; neither establishes that a command ran. Existing task and check receipts are
-reused where they hold this information; a companion that adds missing metadata is a new file
-that names the receipt it completes, and frozen historical results are not altered. No receipt,
+reused where they hold this information; the receipt object inside the binding is the adapter
+that names the receipt it completes, and frozen historical results are not altered. The helper
+verifies the receipt file's bytes at the pinned commit; the outcome it reports comes from the
+receipt object that the catalog records, and its output says so. No receipt,
 execution date or re-execution is invented for a legacy record, and a commit date is not an
 execution date. A merge commit is not described as tested when the test ran on another
 revision, and no record names the commit that contains itself.
@@ -271,4 +281,5 @@ limitation and still returns what it can read directly from the curated records.
 
 | Revision | Date | Change |
 | --- | --- | --- |
-| 1 | 2026-11-28 | First version, written with schema version 2 and before any catalog data was migrated |
+| 1 | 2026-11-28 | First version, written with schema version 2 and before any catalog data was migrated. Before the migration (commit `5ffcb342`) its byte-basis paragraph was refined once (`de2f81d5`) to state the comparison rule as implemented; no revision entry was made then |
+| 2 | 2026-11-28 | After the independent review of `a048bb3e` (findings M1 to M5, O1 to O6): support needs a usable review bound to the unchanged record; an LFS pointer is no evidence and no receipt; a receipt pins the commit that publishes it; `missing_at_target` covers evidence-only bindings; `reviewed_current` needs established support; the audit carries each entry's recorded sources, bindings and review; review metadata, index flags and shallow or partial object stores are checked and reported; retention and the receipt's outcome are described as they are. The data contract's fields and vocabularies are unchanged; the one new validation rule is in [MEMORY-SCHEMA-MAPPING](MEMORY-SCHEMA-MAPPING.md) revision 2 |

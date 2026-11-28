@@ -53,10 +53,10 @@ observation, [C267](../engineering/localized-repair-c267/README.md) finite
 declaration comparison after C266's input binding, and
 [C268](../engineering/localized-repair-c268/README.md) exact historical input
 admission, which supplies the original recorded bytes to that comparison. Site
-poses remain unevaluated. Neither C267 nor C268 establishes general physical
+poses remain unevaluated. No component establishes physical, native-engine or
+model-trial validity, and neither C267 nor C268 establishes general physical
 behavior, authentic accepted revisions, full qualification or a comparative
-authoring advantage, and no component establishes native-engine or model-trial
-validity.
+authoring advantage.
 
 ## Maintain useful knowledge
 
