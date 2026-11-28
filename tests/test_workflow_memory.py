@@ -1778,3 +1778,31 @@ class CloseoutToolTests(GitFixture):
         duplicate["records"].append(deepcopy(duplicate["records"][0]))
         self.memory = duplicate
         self.assertIn("duplicate id M01", "\n".join(self.check()["errors"]))
+
+
+class WorkIdentityTests(GitFixture):
+    """REQ-037: a repeated closeout searches by the identity of the work; the audit finds the records
+    whose origin names the task and shows each record's origin."""
+
+    def test_audit_selects_by_origin_task_and_carries_the_origin(self):
+        self.record("M02")["origin"] = {"task": "T1", "work_ref": "evidence/result.json"}
+        self.commit("M02 comes from T1")
+        result = self.audit("--task", "T1")
+        self.assertEqual([r["key"] for r in result["records"]], ["memory:M02"])
+        self.assertEqual(result["filter"]["tasks"], ["T1"])
+        self.assertEqual(result["records"][0]["origin"], {"task": "T1", "work_ref": "evidence/result.json"})
+        self.assertEqual(result["reverse_map"]["tasks"], {"T1": ["memory:M02"]})
+        self.assertEqual(self.audit("--task", "T9")["records"], [])
+        self.assertIn("memory-audit.task", " ".join(self.audit("--task", "../T1", expect=1)["errors"]))
+
+    def test_apply_names_the_summary_and_the_disposition_in_its_next_step(self):
+        digests = {name: digest((self.root / f"docs/workflow/{name}.json").read_bytes()) for name in ("memory", "knowledge")}
+        directory = self.base / "same"
+        directory.mkdir()
+        for name in ("memory", "knowledge"):
+            (directory / f"{name}.json").write_bytes((self.root / f"docs/workflow/{name}.json").read_bytes())
+        code, output = self.run_cli("memory-apply", "--candidate-dir", str(directory), "--expect-memory-sha256", digests["memory"],
+                                    "--expect-knowledge-sha256", digests["knowledge"], "--write")
+        self.assertEqual(code, 0, output)
+        self.assertIn("knowledge-summary --write", json.loads(output)["next"])
+        self.assertIn("disposition", json.loads(output)["next"])

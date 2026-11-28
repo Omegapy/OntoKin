@@ -772,11 +772,14 @@ def successors(memory: dict) -> dict[str, list[str]]:
 
 
 def reverse_map(memory: dict, knowledge: dict) -> dict:
-    """Which entries a path or a capability ID affects, computed from the catalogs on each run."""
+    """Which entries a path, a capability ID or a task affects, computed from the catalogs on each run."""
     paths: dict[str, set[str]] = {}
     capabilities: dict[str, set[str]] = {}
+    tasks: dict[str, set[str]] = {}
     for kind, record, citations in entries(memory, knowledge):
         key = f"{kind}:{record['id']}"
+        if (record.get("origin") or {}).get("task"):
+            tasks.setdefault(record["origin"]["task"], set()).add(key)
         for citation in citations:
             path = citation_path(citation)
             if path:
@@ -789,7 +792,8 @@ def reverse_map(memory: dict, knowledge: dict) -> dict:
         if kind == "capability":
             capabilities.setdefault(record["id"], set()).add(key)
     return {"paths": {k: sorted(v) for k, v in sorted(paths.items())},
-            "capabilities": {k: sorted(v) for k, v in sorted(capabilities.items())}}
+            "capabilities": {k: sorted(v) for k, v in sorted(capabilities.items())},
+            "tasks": {k: sorted(v) for k, v in sorted(tasks.items())}}
 
 
 def assess_entry(kind: str, record: dict, citations: list, snapshot, later: dict[str, list[str]], mode: str | None = None) -> dict:
@@ -941,7 +945,7 @@ def assess_entry(kind: str, record: dict, citations: list, snapshot, later: dict
             "current_applicability": current, "applicability_target": target, "retention": retention, "execution": execution,
             "navigation": {"predecessor": record.get("supersedes"), "successors": later_records} if kind == "memory" else None,
             "sources": list(citations), "source_bindings": json.loads(json.dumps(bindings)),
-            "review": json.loads(json.dumps(review)),
+            "review": json.loads(json.dumps(review)), "origin": json.loads(json.dumps(record.get("origin"))),
             "binding_checks": [{k: v for k, v in check.items() if k != "diagnostics"} for check in checks], "diagnostics": issues}
 
 
@@ -951,20 +955,23 @@ def assess(memory: dict, knowledge: dict, snapshot, mode: str | None = None) -> 
 
 
 def audit(memory: dict, knowledge: dict, snapshot, catalogs: dict, paths: tuple = (), capabilities: tuple = (),
-          notice: str = "") -> dict:
+          notice: str = "", tasks: tuple = ()) -> dict:
     """The memory-audit report. It reads the snapshot and writes nothing."""
     for i, path in enumerate(paths):
         safe_relative(path, f"memory-audit.path[{i}]")
     for i, name in enumerate(capabilities):
         identifier(name, f"memory-audit.capability[{i}]")
+    for i, name in enumerate(tasks):
+        identifier(name, f"memory-audit.task[{i}]")
     results = assess(memory, knowledge, snapshot)
     links = reverse_map(memory, knowledge)
     selection = None
-    if paths or capabilities:
+    if paths or capabilities or tasks:
         keys = {key for path in paths for key in links["paths"].get(path, [])}
         keys |= {key for name in capabilities for key in links["capabilities"].get(name, [])}
+        keys |= {key for name in tasks for key in links["tasks"].get(name, [])}
         results = [result for result in results if result["key"] in keys]
-        selection = {"paths": list(paths), "capabilities": list(capabilities), "matched": len(results)}
+        selection = {"paths": list(paths), "capabilities": list(capabilities), "tasks": list(tasks), "matched": len(results)}
     counts = {name: dict(sorted(Counter(r[name] for r in results).items()))
               for name in ("historical_support", "current_applicability", "retention", "identity_check")}
     return {"output_schema": AUDIT_SCHEMA, "snapshot": snapshot.describe(), "catalog_schema_version": memory["schema_version"],

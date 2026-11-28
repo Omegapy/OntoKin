@@ -115,6 +115,7 @@ bindings for some citations, and with an unknown revision, digest, byte basis or
 .venv/bin/python tools/chat_workflow.py memory-audit
 .venv/bin/python tools/chat_workflow.py memory-audit --ref FULL_COMMIT_SHA
 .venv/bin/python tools/chat_workflow.py memory-audit --path PATH --capability ID
+.venv/bin/python tools/chat_workflow.py memory-audit --task TASK_ID
 ```
 
 The audit reads both catalogs and every input of current applicability from one snapshot.
@@ -125,18 +126,19 @@ reported as `snapshot_kind: working_tree`, provisional, with the actual dirty st
 recorded head never stands in for the snapshot, and a binding's pinned revision keeps its own
 identity. Catalogs that do not fit each other, for example a memory record that names a
 capability absent from the knowledge catalog, are refused with the prefix
-`catalog_inconsistent:`. With `--path` or `--capability` the audit reports only the records
-that the reverse map names for that path or capability.
+`catalog_inconsistent:`. With `--path`, `--capability` or `--task` the audit reports only the
+records that the reverse map names for that path, capability or task; a record belongs to a task
+through its `origin`.
 
 The output has the schema `ontokin.memory-audit/1`, in the form that revision 2 of this document
 describes; the schema had not been released when its shape changed, so its version stayed. For
 each memory record, term and capability it gives the entry's `sources` (for a term, its
-`authority` list), its `source_bindings` and its `review` exactly as the
+`authority` list), its `source_bindings`, its `review` and its `origin` exactly as the
 catalog records them, so that a reader sees, for example, that a `supported` verdict rests on a
 self-review; then the coverage (citations, citations with a binding, bindings, bindings with a
 verified byte match, unbound citations), the computed check of each binding, the four
 assessments, the computed predecessor and successor, and the diagnostics; in total it counts every assessment value and every diagnostic
-code, and it returns the reverse map from paths and capability IDs to records. Relationships
+code, and it returns the reverse map from paths, capability IDs and tasks to records. Relationships
 carry one source and no bindings and are counted, not assessed. A record that is unverified or
 unbound is reported as such and does not make `check` fail. The audit writes nothing.
 
@@ -213,6 +215,12 @@ the review's reasoning is correct, or that its reviewer and time are true: that 
 reviewer's responsibility, and a later reader inspects the evidence before a consequential
 change. A review records observed times only.
 
+Any change to a reviewed record, its status included, withdraws the review, because its
+`record_sha256` no longer matches: the writer reviews the record again or leaves it unreviewed.
+A new review names its actual reviewer and says when it is a self-review; its
+`inspected_revision` is the snapshot at which the reviewer read the bound sources, whatever
+revisions the bindings pin; the replaced review stays in the Git history.
+
 ## Execution claims and receipts
 
 A record is an observed execution result only when it has the class `execution_result`, a
@@ -249,6 +257,20 @@ no `retracted` status at this revision.
 | Evidence contradicts the earlier claim | Keep the record, record the correction and its reason with a link to the corrective evidence in a successor or a reviewed change; a `retracted` status needs a revision of this contract |
 | The effect of new work is uncertain | Record applicability as `needs_review`; never declare current support silently |
 | No durable new knowledge exists | Record a brief no-change disposition in the task's existing closeout |
+
+At a closeout each affected claim gets one outcome, which sets the record and the disposition
+that [ontokin-learning](../../.agents/skills/ontokin-learning/SKILL.md) records:
+
+| Outcome for a claim | The record | Disposition |
+| --- | --- | --- |
+| Stays applicable | Unchanged, or a reviewed binding or observation added | `no durable change`, or `updated` when something was added |
+| Needs a narrower scope | Limitations or applicability narrowed, or the status `historical` | `updated` |
+| Is replaced | A successor whose `supersedes` names it; the record becomes `superseded` | `superseded` |
+| Its effect is uncertain | Applicability `needs_review` in a new review, or the open question named in the disposition | `review required` |
+
+A record that becomes `historical` keeps its bindings and its original evidence. The diagnostics
+of its changed inputs stay visible and ask for no action, since its current applicability is
+`historical_only`.
 
 ## Recall
 
@@ -344,20 +366,26 @@ follows this sequence:
 
 1. Read memory and knowledge from one identified baseline.
 2. Record their expected SHA-256 digests before editing.
-3. Prepare the candidate in the assigned worktree.
-4. Validate the complete candidate with `check` and the audit, and inspect its evidence.
+3. Prepare the candidate for the assigned worktree. With `memory-apply` its two files lie
+   outside the checkout until step 5 applies them there.
+4. Validate the complete candidate and inspect its evidence: `memory-apply` without `--write`
+   validates it over the working tree; after it is applied, `check` and the audit run on the
+   worktree before the commit.
 5. Recheck the expected digests immediately before applying the change.
 6. If another writer changed the inputs, keep both proposals and reconcile; never overwrite.
 7. Publish through the existing conditional Git and pull-request procedure.
 8. Read the publication back and run the applicable resulting-main checks.
 
-Every write path of the helper takes the expected digests of its inputs and refuses to write
-when they differ. For a prepared change that path is `memory-apply`: the candidate's two files
+Every write path of the helper that writes a catalog takes the expected digests of its inputs
+and refuses to write when they differ. For a prepared change that path is `memory-apply`: the candidate's two files
 lie outside the checkout, the whole candidate is validated over the working tree, and with
 `--write` each catalog is replaced only if it still has its expected digest, rechecked immediately
 before its own replacement. A catalog that already holds the candidate's bytes is reused, not
 written again, and a catalog that holds neither is refused before anything is written, so that
-both proposals survive. Replacing one file can be atomic; replacing two files is not one transaction,
+both proposals survive. When a capability changed, `knowledge-summary --write` runs after the
+catalogs are applied; it writes only the guide's generated section, takes no digest because it
+writes no catalog, and refuses when the guide changed while it ran. The catalogs, the guide and
+the task's disposition are committed together. Replacing one file can be atomic; replacing two files is not one transaction,
 and no document claims that it is. The validated commit that holds both catalogs is the
 publication boundary. No lease, lock or journal of its own is added for memory: a process-local
 lock is no coordination across worktrees, and the expiry of a lease does not show that its
@@ -397,4 +425,4 @@ limitation and still returns what it can read directly from the curated records.
 | --- | --- | --- |
 | 1 | 2026-11-28 | First version, written with schema version 2 and before any catalog data was migrated. Before the migration (commit `5ffcb342`) its byte-basis paragraph was refined once (`de2f81d5`) to state the comparison rule as implemented; no revision entry was made then |
 | 2 | 2026-11-28 | After the independent review of `a048bb3e` (findings M1 to M5, O1 to O6): support needs a usable review bound to the unchanged record; an LFS pointer is no evidence and no receipt; a receipt pins the commit that publishes it; `missing_at_target` covers evidence-only bindings; `reviewed_current` needs established support; the audit carries each entry's recorded sources, bindings and review; review metadata, index flags and shallow or partial object stores are checked and reported; retention and the receipt's outcome are described as they are. After the re-review of `5c5b2144` (findings R2-M1 and R2-O1 to R2-O4): an altered LFS pointer is a mismatch again; an unusable review gives `needs_review` whatever its verdict; the text says that support needs an evidence binding, that the receipt's listed outputs are not checked, which form of the audit schema applies and what a term's `sources` holds. The data contract's fields and vocabularies are unchanged; the one new validation rule is in [MEMORY-SCHEMA-MAPPING](MEMORY-SCHEMA-MAPPING.md) revision 2. Revision 2 was first committed in `f882e14f` and extended in `ac378007` before integration; the form that reaches main governs |
-| 3 | 2026-11-28 | MEMORY-M2: adds the rules of recall (the literal default kept, the ranked mode, its normalization, ordering, statuses, execution modes, limits and budget, snapshots), recall at session start, reconciliation at closeout with its four dispositions, the generated capability summary, `memory-apply` as the digest-guarded write path and the recovery after an interrupted write. The default budget departs from the brief's starting value after a measured check. The catalogs' fields, vocabularies and validation rules are unchanged; the new output schemas `ontokin.memory-lookup/1`, `ontokin.knowledge-summary/1` and `ontokin.memory-apply/1` describe command output only |
+| 3 | 2026-11-28 | MEMORY-M2: adds the rules of recall (the literal default kept, the ranked mode, its normalization, ordering, statuses, execution modes, limits and budget, snapshots), recall at session start, reconciliation at closeout with its four dispositions, the generated capability summary, `memory-apply` as the digest-guarded write path and the recovery after an interrupted write. After the closeout exercise of TASK-029 it also states where a candidate is prepared and how it is validated, that the summary is rendered after the catalogs and committed with them, that a changed reviewed record needs a new review, how a closeout's outcomes map to statuses and dispositions, and the audit's `--task` selection and `origin` field. The default budget departs from the brief's starting value after a measured check. The catalogs' fields, vocabularies and validation rules are unchanged; the new output schemas `ontokin.memory-lookup/1`, `ontokin.knowledge-summary/1` and `ontokin.memory-apply/1` describe command output only |

@@ -602,8 +602,9 @@ class Project:
         return {"output_schema": workflow_memory.APPLY_SCHEMA, "passed": True, "mode": "write" if write else "check",
                 "candidate": {name: {"file": f"{name}.json", "sha256": hashlib.sha256(candidate[name]).hexdigest()} for name in paths},
                 "expected": {name: expected[name] for name in paths}, "plan": plan, "written": written,
-                "next": ("Validate the checkout, commit both catalogs together and publish through the conditional Git and pull-request "
-                         "procedure; read the publication back." if write else "Run again with --write to apply this plan."),
+                "next": ("Run check and memory-audit on the checkout; when a capability changed, run knowledge-summary --write; commit "
+                         "both catalogs, the guide and the task's disposition together, publish through the conditional Git and "
+                         "pull-request procedure and read the publication back." if write else "Run again with --write to apply this plan."),
                 "notice": "Two file replacements are not one atomic transaction; a validated Git commit is the publication boundary. " + NOTICE}
 
     def knowledge_summary(self, write: bool) -> dict:
@@ -625,9 +626,9 @@ class Project:
                 "diff": [] if not state["drift"] else state["diff"],
                 "notice": "The section is derived from the knowledge catalog alone; the catalog's sources govern it. " + NOTICE}
 
-    def memory_audit(self, snapshot: Any, paths: tuple = (), capabilities: tuple = ()) -> dict:
+    def memory_audit(self, snapshot: Any, paths: tuple = (), capabilities: tuple = (), tasks: tuple = ()) -> dict:
         catalogs = {name: {"path": self.registry[name], "sha256": self.digests[self.registry[name]]} for name in ("memory", "knowledge")}
-        return workflow_memory.audit(self.memory, self.knowledge, snapshot, catalogs, paths, capabilities, NOTICE)
+        return workflow_memory.audit(self.memory, self.knowledge, snapshot, catalogs, paths, capabilities, NOTICE, tasks)
 
     def local_git(self, top_only: bool = False) -> dict:
         # Another repository named in the caller's environment is not this checkout, and nothing is fetched.
@@ -782,6 +783,7 @@ def main(argv: list[str] | None = None) -> int:
             command.add_argument("--ref", help="full commit SHA: read both catalogs and the current inputs from this commit")
             command.add_argument("--path", action="append", default=[], help="report only the entries that this path affects")
             command.add_argument("--capability", action="append", default=[], help="report only the entries that this capability affects")
+            command.add_argument("--task", action="append", default=[], help="report only the entries whose origin names this task")
         if name == "memory-migrate":
             command.add_argument("--output-dir", type=Path, help="new or empty directory outside the checkout for the candidate and its report")
             command.add_argument("--write", action="store_true", help="replace both catalogs in the checkout; needs both expected digests")
@@ -834,7 +836,7 @@ def main(argv: list[str] | None = None) -> int:
                 result = project.new_task(args.id, args.title, args.intent, args.base, args.mode)
             elif args.command == "memory-audit":
                 result = project.memory_audit(snapshot or workflow_memory.WorkingTree(project.root),
-                                              tuple(args.path), tuple(args.capability))
+                                              tuple(args.path), tuple(args.capability), tuple(args.task))
             elif args.command == "memory-migrate":
                 result = project.memory_migrate(args.output_dir, args.write,
                                                 {"memory": args.expect_memory_sha256, "knowledge": args.expect_knowledge_sha256},

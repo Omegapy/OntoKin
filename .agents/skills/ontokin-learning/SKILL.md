@@ -26,22 +26,27 @@ current decisions, historical observations, proposals and unresolved questions.
 
 At the close of substantive verified work, the only capture point:
 
-1. Identify the changed files, the affected capability IDs and the evidence actually produced.
-2. Find the related records and summaries: `memory-audit --path PATH` and `--capability ID`
-   through bindings, citations and capability links, plus a bounded ranked lookup.
+1. Identify the changed files, the affected capability IDs and the evidence actually produced;
+   the closeout reruns no check, and an unreceipted statement supports no verified claim.
+2. Find the related records and summaries: `memory-audit --path PATH`, `--capability ID` and
+   `--task ID` through bindings, citations, capability links and origins, plus a bounded ranked
+   lookup with `--include-history`; a lookup shows matches and proves no absence.
 3. Decide for each affected claim whether it stays applicable, needs a narrower scope, is
-   superseded or needs review.
+   superseded or needs review; the policy maps each outcome to a status and a disposition.
 4. Select any durable new lesson, decision, failure or open question; a suspected cause stays
    an interpretation or an open question, never an observation.
 5. Check for duplicates by the identity of the work and of its evidence, in the committed state
    first, also on a repeated closeout or retried publication; reuse the same record and evidence
    when that is the truthful representation.
-6. Update the capability record when the evidence justifies it, then
-   `knowledge-summary --write`; no helper writes `GOAL.md` or another document.
+6. Prepare the change of the capability record when the evidence justifies it; a changed
+   reviewed record needs a new review, marked when it is a self-review. No helper writes
+   `GOAL.md` or another document.
 7. The assigned canonical writer validates and applies the change by the update sequence of
-   [MEMORY-POLICY](../../../docs/workflow/MEMORY-POLICY.md).
+   [MEMORY-POLICY](../../../docs/workflow/MEMORY-POLICY.md), then runs `knowledge-summary --write`
+   and commits the catalogs, the guide and the disposition together.
 8. Record one disposition, `updated`, `superseded`, `review required` or `no durable change`,
-   with a short reason, in the task's existing closeout evidence and session checkpoint.
+   with a short reason, in the task's existing closeout evidence and session checkpoint, and
+   update the task's next action.
 
 ## Capture under current ownership
 
