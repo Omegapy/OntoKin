@@ -9,14 +9,17 @@ The registry and CURRENT have two schemas. Schema 1 has one browser entry point 
 handoff receipts; it stays valid for earlier records. Schema 2 names an entry point and read
 set for each execution mode and links retained history instead of embedding it. The mapping is
 in docs/engineering/local-migration-20261124/SCHEMA-MAPPING.md.
+
+The memory and knowledge catalogs have two schemas as well. Schema 2 adds source bindings,
+applicability, review and origin, which the module workflow_memory.py beside this file
+validates. Both catalogs of one snapshot use the same schema. The mapping is in
+docs/workflow/MEMORY-SCHEMA-MAPPING.md.
 """
 
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
 import hashlib
-import ipaddress
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -24,14 +27,28 @@ import re
 import subprocess
 import sys
 from typing import Any
-from urllib.parse import urlsplit
 
 
+def _memory_module():
+    """The sibling module, also when the helper runs as a script under python -I, which omits its directory."""
+    if __package__:
+        from . import workflow_memory
+        return workflow_memory
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("workflow_memory", Path(__file__).resolve().with_name("workflow_memory.py"))
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+workflow_memory = _memory_module()
+Invalid, require, mapping, sequence, text, choice, identifier, sha, timestamp, https = (
+    workflow_memory.Invalid, workflow_memory.require, workflow_memory.mapping, workflow_memory.sequence,
+    workflow_memory.text, workflow_memory.choice, workflow_memory.identifier, workflow_memory.sha,
+    workflow_memory.timestamp, workflow_memory.https)
+LIMIT, IDENTIFIER, SHA, SHA256 = workflow_memory.LIMIT, workflow_memory.IDENTIFIER, workflow_memory.SHA, workflow_memory.SHA256
 REGISTRY = "docs/workflow/registry.json"
-LIMIT = 2_000_000
-IDENTIFIER = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,63}\Z")
-SHA = re.compile(r"[0-9a-f]{40}\Z")
-SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 TASK_STATES = {"draft", "ready", "in_progress", "blocked", "review", "done", "retired", "cancelled"}
 CLOSED_STATES = {"done", "retired", "cancelled"}
 MODES = {"local", "browser"}
@@ -46,81 +63,6 @@ POINTER_FIELDS = {"next_action": {"status", "summary", "suggested_task", "source
 NOTICE = "Local structural check only; live GitHub state and the truth of cited evidence require separate verification."
 
 
-class Invalid(ValueError):
-    """An actionable workflow-data diagnostic."""
-
-
-def require(condition: bool, message: str) -> None:
-    if not condition:
-        raise Invalid(message)
-
-
-def mapping(value: Any, label: str) -> dict:
-    require(isinstance(value, dict), f"{label}: expected an object")
-    return value
-
-
-def sequence(value: Any, label: str, nonempty: bool = False) -> list:
-    require(isinstance(value, list), f"{label}: expected an array")
-    require(not nonempty or bool(value), f"{label}: must not be empty")
-    return value
-
-
-def text(value: Any, label: str) -> str:
-    require(isinstance(value, str) and bool(value.strip()), f"{label}: expected nonempty text")
-    return value
-
-
-def choice(value: Any, values: set[str], label: str) -> str:
-    require(isinstance(value, str) and value in values, f"{label}: expected one of {', '.join(sorted(values))}")
-    return value
-
-
-def identifier(value: Any, label: str) -> str:
-    require(isinstance(value, str) and bool(IDENTIFIER.fullmatch(value)), f"{label}: invalid identifier")
-    return value
-
-
-def sha(value: Any, label: str, optional: bool = False) -> None:
-    require((optional and value is None) or (isinstance(value, str) and bool(SHA.fullmatch(value))),
-            f"{label}: expected {'null or ' if optional else ''}40 lowercase hexadecimal characters")
-
-
-def timestamp(value: Any, label: str) -> None:
-    raw = text(value, label)
-    try:
-        parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
-    except ValueError as exc:
-        raise Invalid(f"{label}: invalid ISO timestamp") from exc
-    require(parsed.utcoffset() is not None and parsed.utcoffset().total_seconds() == 0,
-            f"{label}: expected an explicit UTC timestamp")
-
-
-def https(value: Any, label: str) -> str:
-    raw = text(value, label)
-    require(not any(c.isspace() or ord(c) < 32 for c in raw) and "\\" not in raw,
-            f"{label}: invalid URL characters")
-    try:
-        parsed = urlsplit(raw)
-        parsed.port
-    except ValueError as exc:
-        raise Invalid(f"{label}: malformed URL") from exc
-    require(parsed.scheme == "https" and bool(parsed.hostname) and parsed.username is None
-            and parsed.password is None, f"{label}: expected an HTTPS URL without credentials")
-    host = parsed.hostname
-    try:
-        ipaddress.ip_address(host)
-    except ValueError:
-        try:
-            hostname = host.encode("idna").decode("ascii")
-        except UnicodeError as exc:
-            raise Invalid(f"{label}: invalid hostname") from exc
-        require(len(hostname) <= 253 and all(re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?", part)
-                                            for part in hostname.rstrip(".").split(".")),
-                f"{label}: invalid hostname")
-    return raw
-
-
 class Project:
     def __init__(self, root: Path):
         self.root = root.resolve()
@@ -133,14 +75,8 @@ class Project:
         self.tasks: dict[str, dict] = {}
 
     def path(self, value: Any, label: str, exists: bool = True, directory: bool = False) -> Path:
-        raw = text(value, label)
-        require("\\" not in raw and "\x00" not in raw and "?" not in raw and "#" not in raw,
-                f"{label}: expected a repository-relative path")
-        parts = PurePosixPath(raw)
-        require(not parts.is_absolute() and not any(p in {".", ".."} for p in raw.split("/"))
-                and "" not in raw.split("/") and ":" not in raw,
-                f"{label}: unsafe repository-relative path")
-        target = self.root.joinpath(*parts.parts)
+        raw = workflow_memory.safe_relative(value, label)
+        target = self.root.joinpath(*PurePosixPath(raw).parts)
         require(target.resolve().is_relative_to(self.root), f"{label}: path escapes repository")
         if exists:
             require(target.is_dir() if directory else target.is_file(), f"{label}: missing {'directory' if directory else 'file'} {raw}")
@@ -153,10 +89,14 @@ class Project:
         else:
             self.path(raw.split("#", 1)[0], label)
 
-    def sources(self, value: Any, label: str, nonempty: bool = True) -> list:
+    def sources(self, value: Any, label: str, nonempty: bool = True, pinned: frozenset | set = frozenset()) -> list:
+        """Citations. Under catalog schema 2 a repository path whose bytes a binding pins may be absent."""
         items = sequence(value, label, nonempty)
         for i, item in enumerate(items):
-            self.source(item, f"{label}[{i}]")
+            if isinstance(item, str) and item in pinned and not item.startswith("https://"):
+                self.path(item.split("#", 1)[0], f"{label}[{i}]", exists=False)
+            else:
+                self.source(item, f"{label}[{i}]")
         return items
 
     def load(self, relative: str, versions: tuple[int, ...] = (1,)) -> dict:
@@ -421,14 +361,18 @@ class Project:
             require(known is None or known["status"] not in CLOSED_STATES, f"current.unfinished: {item.get('task') if isinstance(item, dict) else item} is closed in its own record")
 
     def validate_memory(self) -> None:
-        self.memory = self.load(self.registry["memory"])
-        records = self.group(self.memory.get("records"), "memory.records")
+        self.memory = {}
+        memory = self.load(self.registry["memory"], workflow_memory.CATALOG_VERSIONS)
+        version = memory["schema_version"]
+        records = self.group(memory.get("records"), "memory.records")
         for key, record in records.items():
-            choice(record.get("kind"), {"decision", "lesson", "constraint", "open_question"}, f"memory {key}.kind")
-            choice(record.get("status"), {"current", "historical", "proposed", "unresolved", "superseded"}, f"memory {key}.status")
+            choice(record.get("kind"), workflow_memory.KINDS, f"memory {key}.kind")
+            choice(record.get("status"), workflow_memory.STATUSES, f"memory {key}.status")
             for field in ("summary", "scope", "recorded_at"):
                 text(record.get(field), f"memory {key}.{field}")
-            self.sources(record.get("sources"), f"memory {key}.sources")
+            require("superseded_by" not in record, f"memory {key}.superseded_by: not stored; the successor is computed from supersedes")
+            bindings = workflow_memory.validate_memory_v2(record, f"memory {key}") if version == 2 else {}
+            self.sources(record.get("sources"), f"memory {key}.sources", pinned=workflow_memory.pinned_citations(bindings))
             previous = record.get("supersedes")
             require(previous is None or (isinstance(previous, str) and previous in records and previous != key),
                     f"memory {key}.supersedes: must name another existing record or null")
@@ -439,24 +383,38 @@ class Project:
                 require(cursor not in seen, f"memory {key}: supersedes cycle")
                 seen.add(cursor)
                 cursor = records[cursor].get("supersedes")
+        self.memory = memory
 
     def validate_knowledge(self) -> None:
-        self.knowledge = self.load(self.registry["knowledge"])
-        terms = self.group(self.knowledge.get("terms"), "knowledge.terms")
-        capabilities = self.group(self.knowledge.get("capabilities"), "knowledge.capabilities")
+        self.knowledge = {}
+        knowledge = self.load(self.registry["knowledge"], workflow_memory.CATALOG_VERSIONS)
+        version = knowledge["schema_version"]
+        terms = self.group(knowledge.get("terms"), "knowledge.terms")
+        capabilities = self.group(knowledge.get("capabilities"), "knowledge.capabilities")
         require(not set(terms) & set(capabilities), "knowledge: term and capability IDs must be distinct")
         for key, term in terms.items():
             for field in ("term", "definition", "status"):
                 text(term.get(field), f"term {key}.{field}")
-            self.sources(term.get("authority"), f"term {key}.authority")
+            bindings = {}
+            if version == 2:
+                choice(term["status"], workflow_memory.STATUSES, f"term {key}.status")
+                bindings = workflow_memory.validate_knowledge_v2(term, f"term {key}", "authority", workflow_memory.TERM_V1_FIELDS)
+            self.sources(term.get("authority"), f"term {key}.authority", pinned=workflow_memory.pinned_citations(bindings))
         for key, capability in capabilities.items():
             for field in ("name", "description", "status", "limits"):
                 text(capability.get(field), f"capability {key}.{field}")
-            self.sources(capability.get("sources"), f"capability {key}.sources")
+            bindings = {}
+            if version == 2:
+                choice(capability["status"], workflow_memory.CAPABILITY_STATUSES, f"capability {key}.status")
+                bindings = workflow_memory.validate_knowledge_v2(capability, f"capability {key}", "sources",
+                                                                 workflow_memory.CAPABILITY_V1_FIELDS)
+            self.sources(capability.get("sources"), f"capability {key}.sources", pinned=workflow_memory.pinned_citations(bindings))
         ids = set(terms) | set(capabilities)
         seen = set()
-        for relation in sequence(self.knowledge.get("relationships"), "knowledge.relationships"):
+        for relation in sequence(knowledge.get("relationships"), "knowledge.relationships"):
             relation = mapping(relation, "knowledge.relationships")
+            if version == 2:
+                workflow_memory.closed(relation, {"subject", "relation", "object", "source"}, "knowledge.relationships")
             for field in ("subject", "object"):
                 key = identifier(relation.get(field), f"relationship.{field}")
                 require(key in ids, f"relationship.{field}: unknown knowledge ID {key}")
@@ -465,6 +423,12 @@ class Project:
             key = (relation["subject"], relation["relation"], relation["object"])
             require(key not in seen, "knowledge.relationships: duplicate relationship")
             seen.add(key)
+        self.knowledge = knowledge
+
+    def validate_catalog_links(self) -> None:
+        # Only two catalogs that each validated are compared; a broken one already has its diagnostic.
+        if self.memory and self.knowledge:
+            workflow_memory.validate_links(self.memory, self.knowledge)
 
     def validate(self) -> dict:
         try:
@@ -472,7 +436,8 @@ class Project:
         except (Invalid, OSError, UnicodeError, RuntimeError) as exc:
             self.errors.append(str(exc))
             return self.report()
-        for procedure in (self.validate_current, self.validate_tasks, self.validate_memory, self.validate_knowledge):
+        for procedure in (self.validate_current, self.validate_tasks, self.validate_memory, self.validate_knowledge,
+                          self.validate_catalog_links):
             try:
                 procedure()
             except (Invalid, OSError, UnicodeError, RuntimeError) as exc:
