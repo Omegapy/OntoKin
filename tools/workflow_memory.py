@@ -931,7 +931,8 @@ def migrate(memory: dict, knowledge: dict) -> tuple[dict, dict, list[dict]]:
                 for item in value:
                     fields, v1 = groups[key]
                     migrated, added = migrate_entry(item, fields)
-                    report.append({"catalog": key, "id": item["id"], "carried_over": [f for f in item if f in v1],
+                    report.append({"catalog": "memory" if key == "records" else "knowledge", "group": key, "id": item["id"],
+                                   "carried_over": [f for f in item if f in v1],
                                    "other_fields_kept": [f for f in item if f not in v1], "added": added})
                     items.append(migrated)
                 result[key] = items
