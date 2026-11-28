@@ -1441,16 +1441,18 @@ class RecallBoundsTests(RankedFixture):
         self.assertEqual(newer["navigation"]["predecessor_chain"], ["M03"])
 
     def test_real_catalogs_navigate_the_mem_005_chain(self):
-        result = json.loads(subprocess.run([sys.executable, "-I", "-B", str(HELPER), "--root", str(REPOSITORY), "lookup", "MEM-005",
-                                            "--mode", "ranked", "--json"], capture_output=True, check=True).stdout)
-        first = result["matches"][0]
+        # The repository's own catalogs, read directly: a copy of the source made for a check run need not
+        # hold every file that the task records cite, and this case concerns the catalogs only.
+        memory, knowledge = (workflow_memory.parse_json((REPOSITORY / f"docs/workflow/{name}.json").read_bytes(), name)
+                             for name in ("memory", "knowledge"))
+        snapshot = workflow_memory.WorkingTree(REPOSITORY)
+        first = workflow_memory.ranked_lookup(memory, knowledge, snapshot, "MEM-005")["matches"][0]
         self.assertEqual((first["id"], first["status"]), ("MEM-005", "superseded"))
         self.assertEqual(first["navigation"]["successors"], ["memory-c265-next-interface"])
         self.assertEqual(first["navigation"]["successor_chain"], ["memory-c265-next-interface", "memory-c266-input-binding"])
-        words = json.loads(subprocess.run([sys.executable, "-I", "-B", str(HELPER), "--root", str(REPOSITORY), "lookup",
-                                           "independent source hinge observation unfinished", "--mode", "ranked", "--json"],
-                                          capture_output=True, check=True).stdout)
+        words = workflow_memory.ranked_lookup(memory, knowledge, snapshot, "independent source hinge observation unfinished")
         self.assertNotIn("MEM-005", [m["id"] for m in words["matches"]], "Free text must not return superseded guidance by default.")
+        self.assertEqual(words["counts"]["excluded_statuses"].get("superseded"), 2)
 
     def test_limit_budget_and_counts(self):
         for index in range(30):
