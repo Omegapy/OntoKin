@@ -1,0 +1,218 @@
+{
+  "schema": "ontokin.development-memory.checks/1",
+  "task": "MEMORY-M2-20261128",
+  "candidate": "4bfd28abd9003b596ad941d210c8e13538d21fef",
+  "recorded_at_head": "e09c2b3316ac503cb65beb45b57ce2a668a2da8c",
+  "changed_files_against_base": {
+    "base": "47e0194d32acbb4c95311d04815884042b1f15c6",
+    "files": [
+      ".agents/skills/ontokin-delivery/SKILL.md",
+      ".agents/skills/ontokin-learning/SKILL.md",
+      ".agents/skills/ontokin-session/SKILL.md",
+      "docs/engineering/development-memory-20261128/m2/CLOSEOUT-EXERCISES.md",
+      "docs/engineering/development-memory-20261128/m2/LIMITS-CHECK.json",
+      "docs/engineering/development-memory-20261128/m2/RETRIEVAL-BASELINE.json",
+      "docs/engineering/development-memory-20261128/m2/RETRIEVAL-RESULTS.json",
+      "docs/engineering/development-memory-20261128/m2/RETRIEVAL.md",
+      "docs/engineering/development-memory-20261128/m2/START-STATE.json",
+      "docs/engineering/development-memory-20261128/m2/UPDATE-EXERCISE.json",
+      "docs/engineering/development-memory-20261128/m2/UPDATE-EXERCISES.md",
+      "docs/engineering/development-memory-20261128/m2/closeout/EXERCISE-RECORD.md",
+      "docs/engineering/development-memory-20261128/m2/measure_retrieval.py",
+      "docs/workflow/CURRENT.json",
+      "docs/workflow/KNOWLEDGE.md",
+      "docs/workflow/MEMORY-POLICY.md",
+      "docs/workflow/PROTOCOL.md",
+      "docs/workflow/README.md",
+      "docs/workflow/knowledge.json",
+      "docs/workflow/tasks/MEMORY-M2-20261128/PLAN.md",
+      "docs/workflow/tasks/MEMORY-M2-20261128/REQUIREMENTS.md",
+      "docs/workflow/tasks/MEMORY-M2-20261128/SESSION.md",
+      "docs/workflow/tasks/MEMORY-M2-20261128/task.json",
+      "docs/workflow/templates/SESSION.md",
+      "tests/fixtures/workflow_memory/retrieval-evaluation-v1.json",
+      "tests/test_workflow_memory.py",
+      "tools/chat_workflow.py",
+      "tools/workflow_memory.py"
+    ]
+  },
+  "check_table_rows": [
+    {
+      "row": "Routine development, except documentation-only",
+      "applies": true,
+      "reason": "Helper, module and tests changed",
+      "command": "TMPDIR=<resolved>/ .venv/bin/python tools/check_local.py --timeout 14400 --output-dir <OntoKin-local>/memory-m2/checks/driver-4bfd28ab",
+      "revision": "4bfd28abd9003b596ad941d210c8e13538d21fef",
+      "executor": "a clean detached worktree <parent>/OntoKin-worktrees/memory-m2-checks with its own .venv",
+      "outcome": "failed only by main's known baseline; see routine_driver and classification_against_main"
+    },
+    {
+      "row": "Workflow records/tools",
+      "applies": true,
+      "reason": "tools/chat_workflow.py, tools/workflow_memory.py, the knowledge catalog, the skills, the task record",
+      "commands": [
+        ".venv/bin/python -B tools/chat_workflow.py check --json",
+        ".venv/bin/python -B -m unittest discover -s tests -p test_chat_workflow.py",
+        ".venv/bin/python -B -m unittest discover -s tests -p test_workflow_memory.py -v",
+        ".venv/bin/python -B -m unittest discover -s tests -p test_doctor_local.py",
+        ".venv/bin/python -B tools/chat_workflow.py knowledge-summary --check"
+      ],
+      "revision": "4bfd28abd9003b596ad941d210c8e13538d21fef",
+      "executor": "the M2 worktree's own .venv",
+      "outcome": {
+        "check": "passed",
+        "helper_tests": "Ran 119 tests in 2.124s; OK",
+        "memory_tests": "Ran 83 tests in 35.981s; OK",
+        "doctor_tests": "Ran 71 tests in 38.946s; OK",
+        "knowledge_summary_check": "no drift"
+      },
+      "logs": "<OntoKin-local>/memory-m2/checks-focused-4bfd28ab/",
+      "log_sha256": {
+        "REVISION": "018085ef10a3b9a71b67ed26c74a798032ebd201811f1d3a494a7456cf8cfb94",
+        "STATUS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check.json": "1eb5633280e074d496bb1ac1b4a17db88a287e8f0f810f10af1de770d3dd9dc4",
+        "knowledge-summary-check.json": "2ff311ead223e7d348c95312cb9dcd4d25d8489917b9c3e122c5802de5ec089c",
+        "test_chat_workflow.log": "6a806cef4de12f340a4688a3f705f3f17bcf594c719d02907f38bcbd3d340819",
+        "test_doctor_local.log": "70175f0b7f96bdebf10bd6a4b03945f5e7067a07b4bcf765c392f43c90d6a8e7",
+        "test_workflow_memory.log": "42489cbab4ad48442a86f3823058a499cb7d6b765a9607d8e29a0ee4a4ef9549",
+        "verify.json": "baa20197559ba1af5d8d86b04fdd87698d7565c22867a531c89002d9eb11499c"
+      }
+    },
+    {
+      "row": "Documentation/navigation",
+      "applies": true,
+      "reason": "New and changed documents under docs/ and the skills",
+      "command": ".venv/bin/python -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+      "revision": "4bfd28abd9003b596ad941d210c8e13538d21fef",
+      "outcome": "passed, no failure",
+      "note": "Run again on each later commit that changed documents; every run passed."
+    },
+    {
+      "row": "Runtime/semantics",
+      "applies": false,
+      "reason": "Nothing under ontokin/ changed; no language semantics changed"
+    },
+    {
+      "row": "Local environment specification, locks or setup tools",
+      "applies": false,
+      "reason": "tools/local-environment.json, the locks and the setup tools are unchanged"
+    },
+    {
+      "row": "Agent/0.5",
+      "applies": false,
+      "reason": "No Agent/0.5 code changed; --force-agent not used (DEC-010)"
+    },
+    {
+      "row": "Exporter/viewer",
+      "applies": false,
+      "reason": "No exporter or viewer code changed; --full not used (DEC-010)"
+    },
+    {
+      "row": "Agent interface",
+      "applies": false,
+      "reason": "No Agent protocol changed"
+    }
+  ],
+  "routine_driver": {
+    "revision": "4bfd28abd9003b596ad941d210c8e13538d21fef",
+    "tree": "380ec469c4797a1625244225141327703a20d269",
+    "tracked_status_at_start": "clean",
+    "executor": "macOS-26.6.2-arm64-arm-64bit, CPython 3.12.13, the checks worktree's own .venv",
+    "temporary_directory": "resolved (TMPDIR set to the real path of the macOS temporary directory)",
+    "started_at": "2026-11-28T21:34:26.400377+00:00",
+    "finished_at": "2026-11-28T21:54:27.963625+00:00",
+    "duration_seconds": 1201.366,
+    "status": "failed",
+    "exit_code": 1,
+    "source_unchanged": true,
+    "steps": [
+      {
+        "id": "unit-tests",
+        "status": "failed"
+      },
+      {
+        "id": "source",
+        "status": "passed"
+      },
+      {
+        "id": "agent",
+        "status": "passed"
+      },
+      {
+        "id": "construction",
+        "status": "passed"
+      },
+      {
+        "id": "surface",
+        "status": "passed"
+      },
+      {
+        "id": "impulse",
+        "status": "passed"
+      },
+      {
+        "id": "documents",
+        "status": "passed"
+      }
+    ],
+    "unit_tests": {
+      "ran": 5072,
+      "status": "FAILED failures=1, skipped=3",
+      "seconds": 1105.901,
+      "failing": [
+        "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical"
+      ],
+      "skipped": [
+        "test_static_tray_readback_v01.ReadbackCPUControls.test_q01_actual_synthetic_meshes_load_in_both_libraries",
+        "test_static_tray_readback_v01.ReadbackCPUControls.test_q03_actual_synthetic_rotations_load_in_both_libraries",
+        "test_static_tray_readback_v01.ReadbackCPUControls.test_three_rejects_changed_synthetic_reference"
+      ]
+    },
+    "summary_sha256": "c9c61d0c0cf7fb946d133dcc4947aaac2c0fe7d1ee8fb55be2553bf8314606b1",
+    "unit_log_sha256": "dda8f920cd62a916cbdc85801b3915def292f42d8ff67a731a75c936ab9e4110",
+    "pending_external_cases": 16,
+    "release_certified": false,
+    "remote_checks_executed": false,
+    "not_run": [
+      "--full visual job (DEC-010: no exporter or viewer change)",
+      "--force-agent Agent/0.5 job (DEC-010)"
+    ],
+    "location": "<OntoKin-local>/memory-m2/checks/driver-4bfd28ab (summary.json, logs/)"
+  },
+  "classification_against_main": {
+    "rule": "AGENTS, owner direction of 2026-11-28, OK-ENG-009 amendment; DEC-010",
+    "main_run": {
+      "commit": "407fef2ac25c718c84224dfdda37bcada4e76c95",
+      "record": "docs/engineering/development-memory-20261128/m1/CHECKS.json (routine_driver), retained at <OntoKin-local>/memory-m1/checks/driver-407fef2a",
+      "unit_log_sha256": "6501305fdd123e4453ed60ac716d6fabd0b74cf52bb19b1d97225794ae306e25",
+      "host": "the same Mac, macOS 26.6.2 arm64, CPython 3.12.13",
+      "temporary_directory": "resolved",
+      "ran": 5042,
+      "status": "FAILED failures=1, skipped=3"
+    },
+    "identity_condition": "git diff 407fef2a..47e0194d is empty for ontokin/, tools/, tests/, examples/ and pyproject.toml, so the run at 407fef2a is main's recorded run for this task's base (DEC-010)",
+    "comparison": {
+      "same_failing_test_ids_and_reasons": true,
+      "same_skip_set": true,
+      "test_count": "5072 = 5042 at main + 30 new memory tests"
+    },
+    "known_baseline": [
+      "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical"
+    ],
+    "new_or_worsened": [],
+    "new_skips": [],
+    "repair_of_baseline": "none; repairing main's known failure is separate work"
+  },
+  "earlier_runs": [
+    {
+      "revision": "b249dbcad3ab9a37e20a1a42022a9ca0e91fa645",
+      "use": "an early run in a clean worktree while the closeout exercises ran",
+      "result": "5070 unit tests, FAILED failures=1, errors=1, skipped=3: main's known baseline and one new error, test_workflow_memory.RecallBoundsTests.test_real_catalogs_navigate_the_mem_005_chain, because the driver's isolated copy of the source omits .claude/.gitignore, which a task record cites, so the whole-project validation that the test's subprocess ran failed there; every other step passed and the source was unchanged",
+      "resolution": "4bfd28ab: the test reads the two catalogs directly; the run at 4bfd28ab covers the change",
+      "location": "<OntoKin-local>/memory-m2/checks/driver-b249dbca",
+      "unit_log_sha256": "fc4764e0901dd6418e2608654e861ec18a66331c06254e026148d99166aba31c"
+    }
+  ],
+  "hosted_ci": "None requested or awaited; no workflow file of hosted execution changed",
+  "statement": "Checks cover the executed commands on this Mac only; they certify no release, and the number of tests is no evidence of correctness."
+}

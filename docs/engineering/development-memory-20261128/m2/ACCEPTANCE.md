@@ -13,7 +13,7 @@ worktree with the worktree's own `.venv` (CPython 3.12.13, macOS 26.6.2 arm64). 
 **Commands:** `.venv/bin/python -B -m unittest discover -s tests -p test_workflow_memory.py -v`: 83
 tests, all `ok`, in 36.0 s; `tests/test_chat_workflow.py`: 119 tests, all `ok`;
 `tests/test_doctor_local.py`: 71 tests, all `ok`. Logs are kept beside the clone in
-`OntoKin-local/memory-m2/checks-focused-4bfd28ab/`; their digests are in `CHECKS.json` of TASK-034.
+`OntoKin-local/memory-m2/checks-focused-4bfd28ab/`; their digests are in [CHECKS.json](CHECKS.json).
 The routine driver's run of the whole suite at the same revision is classified there too.
 
 Every evidence test builds a fixture project, mostly a real Git repository (shallow and partial
