@@ -115,16 +115,7 @@ class Project:
             require(file.stat().st_size <= LIMIT, f"{relative}: exceeds {LIMIT}-byte input limit")
             raw = file.read_bytes()
         self.digests[relative] = hashlib.sha256(raw).hexdigest()
-        def unique_object(pairs: list[tuple[str, Any]]) -> dict:
-            result = {}
-            for key, value in pairs:
-                require(key not in result, f"{relative}: duplicate JSON key {key}")
-                result[key] = value
-            return result
-        try:
-            data = mapping(json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object), relative)
-        except (UnicodeError, json.JSONDecodeError) as exc:
-            raise Invalid(f"{relative}: invalid UTF-8 JSON: {exc}") from exc
+        data = workflow_memory.parse_json(raw, relative)
         require(type(data.get("schema_version")) is int and data["schema_version"] in versions,
                 f"{relative}: unsupported schema_version; expected {' or '.join(map(str, versions))}")
         return data
@@ -476,6 +467,81 @@ class Project:
     def report(self) -> dict:
         return {"passed": not self.errors, "errors": self.errors, "tasks_checked": len(self.tasks), "notice": NOTICE}
 
+    def catalog_bytes(self, name: str) -> bytes:
+        """The catalog's bytes now, refused when they differ from the bytes that were validated."""
+        relative = self.registry[name]
+        raw = (self.root / relative).read_bytes()
+        require(hashlib.sha256(raw).hexdigest() == self.digests[relative], f"{relative}: changed while the helper ran; nothing was written")
+        return raw
+
+    def memory_migrate(self, output_dir: Path | None, write: bool, expected: dict[str, str | None],
+                       compare_to: str | None, candidate_dir: Path | None) -> dict:
+        """The explicit migration: a candidate outside the checkout, a digest-guarded write, or a comparison with a commit."""
+        if compare_to is not None:
+            return self.migration_comparison(compare_to, candidate_dir)
+        require(output_dir is not None or write, "memory-migrate: give --output-dir for a candidate, or --write with the expected digests")
+        inputs = {name: {"path": self.registry[name], "sha256": self.digests[self.registry[name]],
+                         "schema_version": document["schema_version"], "bytes_read": self.catalog_bytes(name)}
+                  for name, document in (("memory", self.memory), ("knowledge", self.knowledge))}
+        contract_file = self.path(workflow_memory.MAPPING_DOCUMENT, "memory-migrate.contract")
+        contract_text = contract_file.read_bytes()
+        revision = re.search(rb"\*\*Revision (\d+),", contract_text)
+        contract = {"path": workflow_memory.MAPPING_DOCUMENT, "revision": int(revision.group(1)) if revision else None,
+                    "sha256": hashlib.sha256(contract_text).hexdigest()}
+        memory_bytes, knowledge_bytes, report = workflow_memory.mapping_report(inputs, self.memory, self.knowledge, contract)
+        written, location = [], None
+        if output_dir is not None:
+            target = output_dir.resolve()
+            require(not target.is_relative_to(self.root), "memory-migrate: the output directory must be outside the checkout")
+            require(not target.exists() or (target.is_dir() and not any(target.iterdir())),
+                    "memory-migrate: the output directory must be new or empty")
+            target.mkdir(parents=True, exist_ok=True)
+            for name, data in (("memory.json", memory_bytes), ("knowledge.json", knowledge_bytes),
+                               ("MAPPING-REPORT.json", workflow_memory.serialize(report))):
+                with (target / name).open("xb") as stream:
+                    stream.write(data)
+            location = str(target)
+        if write:
+            for name in ("memory", "knowledge"):
+                workflow_memory.sha256_value(expected.get(name), f"memory-migrate --expect-{name}-sha256")
+                require(inputs[name]["sha256"] == expected[name],
+                        f"memory-migrate: {self.registry[name]} differs from the expected SHA-256; nothing was written")
+            for name, data in (("memory", memory_bytes), ("knowledge", knowledge_bytes)):
+                file = self.root / self.registry[name]
+                # Each file is rechecked immediately before its own replacement.
+                require(hashlib.sha256(file.read_bytes()).hexdigest() == expected[name],
+                        f"memory-migrate: {self.registry[name]} changed before it was replaced; written so far: {written or 'nothing'}")
+                if file.read_bytes() != data:
+                    workflow_memory.replace_file(file, data)
+                    written.append(self.registry[name])
+        return {"passed": True, "mode": "write" if write else "candidate", "output_dir": location, "written": written,
+                "report": report, "notice": NOTICE}
+
+    def migration_comparison(self, revision: str, candidate_dir: Path | None) -> dict:
+        baseline = Project(self.root, workflow_memory.CommitSnapshot(self.root, revision))
+        checked = baseline.validate_catalogs()
+        require(checked["passed"], "memory-migrate --compare-to: the baseline catalogs do not validate: " + "; ".join(checked["errors"]))
+        if candidate_dir is None:
+            memory, knowledge = self.memory, self.knowledge
+            compared = {name: {"path": self.registry[name], "sha256": self.digests[self.registry[name]], "source": "working tree"}
+                        for name in ("memory", "knowledge")}
+        else:
+            documents, compared = {}, {}
+            for name in ("memory", "knowledge"):
+                raw = (candidate_dir / f"{name}.json").read_bytes()
+                documents[name] = workflow_memory.parse_json(raw, f"{name}.json")
+                compared[name] = {"path": f"{name}.json", "sha256": hashlib.sha256(raw).hexdigest(), "source": "candidate directory"}
+            memory, knowledge = documents["memory"], documents["knowledge"]
+        result = workflow_memory.compare_catalogs(baseline.memory, baseline.knowledge, memory, knowledge)
+        identity = {name: {"path": baseline.registry[name], "git_blob": baseline.snapshot.entry(baseline.registry[name])[1],
+                           "sha256": baseline.digests[baseline.registry[name]], "schema_version": document["schema_version"]}
+                    for name, document in (("memory", baseline.memory), ("knowledge", baseline.knowledge))}
+        for name, document in (("memory", memory), ("knowledge", knowledge)):
+            compared[name]["schema_version"] = document.get("schema_version")
+        return {"output_schema": workflow_memory.COMPARISON_SCHEMA, "baseline": {"revision": revision, **identity},
+                "compared": compared, **result,
+                "notice": "Read-only comparison; the baseline bytes come from Git objects of the named commit. " + NOTICE}
+
     def memory_audit(self, snapshot: Any, paths: tuple = (), capabilities: tuple = ()) -> dict:
         catalogs = {name: {"path": self.registry[name], "sha256": self.digests[self.registry[name]]} for name in ("memory", "knowledge")}
         return workflow_memory.audit(self.memory, self.knowledge, snapshot, catalogs, paths, capabilities, NOTICE)
@@ -600,7 +666,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1], help="repository checkout root")
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("check", "brief", "lookup", "new-task", "memory-audit"):
+    for name in ("check", "brief", "lookup", "new-task", "memory-audit", "memory-migrate"):
         command = commands.add_parser(name)
         command.add_argument("--json", action="store_true", help="emit machine-readable JSON")
         if name == "lookup":
@@ -609,6 +675,13 @@ def main(argv: list[str] | None = None) -> int:
             command.add_argument("--ref", help="full commit SHA: read both catalogs and the current inputs from this commit")
             command.add_argument("--path", action="append", default=[], help="report only the entries that this path affects")
             command.add_argument("--capability", action="append", default=[], help="report only the entries that this capability affects")
+        if name == "memory-migrate":
+            command.add_argument("--output-dir", type=Path, help="new or empty directory outside the checkout for the candidate and its report")
+            command.add_argument("--write", action="store_true", help="replace both catalogs in the checkout; needs both expected digests")
+            command.add_argument("--expect-memory-sha256", help="SHA-256 that the memory catalog must have before it is replaced")
+            command.add_argument("--expect-knowledge-sha256", help="SHA-256 that the knowledge catalog must have before it is replaced")
+            command.add_argument("--compare-to", help="full commit SHA: compare with the catalogs of this commit and write nothing")
+            command.add_argument("--candidate-dir", type=Path, help="with --compare-to: compare this candidate instead of the working tree")
         if name == "new-task":
             command.add_argument("id")
             command.add_argument("--title", required=True)
@@ -639,10 +712,14 @@ def main(argv: list[str] | None = None) -> int:
             elif args.command == "memory-audit":
                 result = project.memory_audit(snapshot or workflow_memory.WorkingTree(project.root),
                                               tuple(args.path), tuple(args.capability))
+            elif args.command == "memory-migrate":
+                result = project.memory_migrate(args.output_dir, args.write,
+                                                {"memory": args.expect_memory_sha256, "knowledge": args.expect_knowledge_sha256},
+                                                args.compare_to, args.candidate_dir)
         except (Invalid, OSError, RuntimeError) as exc:
             result = {"passed": False, "errors": [str(exc)], "notice": NOTICE}
     failed = result.get("passed") is False
-    if args.json or args.command in {"brief", "lookup", "memory-audit"}:
+    if args.json or args.command in {"brief", "lookup", "memory-audit", "memory-migrate"}:
         print(json.dumps(result, indent=2, ensure_ascii=False))
     elif failed:
         print("Workflow check failed:")

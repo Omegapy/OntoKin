@@ -138,8 +138,8 @@ class ProjectFixture(unittest.TestCase):
                 "revision": revision, "sha256": sha256, "byte_basis": basis, "locator": locator, "use": use}
 
 
-class LegacyCatalogTests(ProjectFixture):
-    """MEM-AC-02: version-1 catalogs, exact copies of the pre-migration bytes, stay readable."""
+class LegacyMixin:
+    """Installs exact copies of the pre-migration catalogs, with a placeholder at every path they cite."""
 
     def install_legacy(self):
         # The legacy catalogs cite files in earlier task directories; the fixture keeps its own task elsewhere.
@@ -163,6 +163,10 @@ class LegacyCatalogTests(ProjectFixture):
             if not citation.startswith("https://") and not (self.root / citation.split("#", 1)[0]).exists():
                 self.write(citation.split("#", 1)[0], "Cited file of the legacy fixture.\n")
         return memory, knowledge
+
+
+class LegacyCatalogTests(LegacyMixin, ProjectFixture):
+    """MEM-AC-02: version-1 catalogs, exact copies of the pre-migration bytes, stay readable."""
 
     def test_legacy_fixtures_load_validate_and_are_not_rewritten(self):
         memory, knowledge = self.install_legacy()
@@ -886,6 +890,118 @@ class AuditCommandTests(GitFixture):
         self.assertFalse(canary.exists())
         self.assertTrue(all(argv[0] == "git" and "-c" in argv for argv in calls))
         self.assertTrue(all(argv[argv.index("-C") + 2] in {"cat-file", "ls-tree", "rev-parse", "status", "symbolic-ref"} for argv in calls))
+
+
+
+class MigrationTests(LegacyMixin, GitFixture):
+    """TASK-012: the explicit migration, its conservative defaults, its guarded write and MEM-AC-01."""
+
+    def setUp(self):
+        super().setUp()
+        self.legacy_memory, self.legacy_knowledge = self.install_legacy()
+        # The migration names the revision of its contract, so the project holds the contract document.
+        self.write("docs/workflow/MEMORY-SCHEMA-MAPPING.md", (HERE.parent / "docs/workflow/MEMORY-SCHEMA-MAPPING.md").read_bytes())
+        self.baseline = self.git_commit_files("Pre-migration catalogs")
+
+    def git_commit_files(self, message):
+        self.git("add", "-A")
+        self.git("commit", "--quiet", "--no-verify", "-m", message)
+        return self.git("rev-parse", "HEAD")
+
+    def migrate(self, *args, expect=0):
+        code, output = self.run_cli("memory-migrate", *args)
+        result = json.loads(output)
+        self.assertEqual(code, expect, result)
+        return result
+
+    def test_candidate_is_written_only_outside_the_checkout(self):
+        before = self.full_snapshot()
+        result = self.migrate("--output-dir", str(self.base / "candidate"))
+        self.assertEqual((result["mode"], result["written"]), ("candidate", []))
+        self.assertEqual(sorted(p.name for p in (self.base / "candidate").iterdir()), ["MAPPING-REPORT.json", "knowledge.json", "memory.json"])
+        self.assertEqual(self.full_snapshot(), before, "A candidate run changed the checkout.")
+        for target, fragment in ((self.root / "build" / "candidate", "must be outside the checkout"),
+                                 (self.base / "candidate", "must be new or empty")):
+            refused = self.migrate("--output-dir", str(target), expect=1)
+            self.assertIn(fragment, refused["errors"][0])
+        self.assertIn("give --output-dir for a candidate", self.migrate(expect=1)["errors"][0])
+        self.assertEqual(self.full_snapshot(), before)
+
+    def test_every_field_is_kept_and_only_conservative_defaults_are_added(self):
+        self.migrate("--output-dir", str(self.base / "candidate"))
+        memory = json.loads((self.base / "candidate/memory.json").read_text())
+        knowledge = json.loads((self.base / "candidate/knowledge.json").read_text())
+        self.assertEqual((memory["schema_version"], knowledge["schema_version"]), (2, 2))
+        for old, new in zip(self.legacy_memory["records"], memory["records"], strict=True):
+            self.assertEqual(list(new)[:len(old)], list(old), "The order of the version-1 fields changed.")
+            self.assertEqual({k: new[k] for k in old}, old)
+            self.assertEqual({k: new[k] for k in new if k not in old}, V2_MEMORY_DEFAULTS)
+        for group in ("terms", "capabilities"):
+            for old, new in zip(self.legacy_knowledge[group], knowledge[group], strict=True):
+                self.assertEqual({k: new[k] for k in old}, old)
+                self.assertEqual({k: new[k] for k in new if k not in old}, V2_KNOWLEDGE_DEFAULTS)
+        self.assertEqual(knowledge["relationships"], self.legacy_knowledge["relationships"])
+        report = json.loads((self.base / "candidate/MAPPING-REPORT.json").read_text())
+        self.assertEqual(report["contract"]["path"], "docs/workflow/MEMORY-SCHEMA-MAPPING.md")
+        self.assertEqual(len(report["entries"]), 19 + 12 + 9)
+        first = report["entries"][0]
+        self.assertEqual(first["carried_over"], list(self.legacy_memory["records"][0]))
+        self.assertEqual({a["field"]: a["value"] for a in first["added"]}, V2_MEMORY_DEFAULTS)
+        self.assertTrue(all(a["reason"] for entry in report["entries"] for a in entry["added"]))
+        # The diff is the new fields, a comma after each former last field and the schema line; nothing is reformatted.
+        for name in ("memory", "knowledge"):
+            old_lines = (FIXTURES / f"{name}-v1.json").read_text().splitlines()
+            new_lines = (self.base / f"candidate/{name}.json").read_text().splitlines()
+            import difflib
+            for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, old_lines, new_lines, autojunk=False).get_opcodes():
+                self.assertNotEqual(tag, "delete", name)
+                if tag == "replace":
+                    for a, b in zip(old_lines[i1:i2], new_lines[j1:j1 + i2 - i1]):
+                        self.assertTrue(b == a + "," or ('"schema_version": 1' in a and '"schema_version": 2' in b), (a, b))
+
+    def test_write_needs_the_expected_digests_and_a_second_run_changes_nothing(self):
+        memory_file, knowledge_file = (self.root / "docs/workflow/memory.json"), (self.root / "docs/workflow/knowledge.json")
+        digests = {name: digest(f.read_bytes()) for name, f in (("memory", memory_file), ("knowledge", knowledge_file))}
+        before = self.full_snapshot()
+        stale = self.migrate("--write", "--expect-memory-sha256", "0" * 64, "--expect-knowledge-sha256", digests["knowledge"], expect=1)
+        self.assertIn("differs from the expected SHA-256; nothing was written", stale["errors"][0])
+        self.assertEqual(self.full_snapshot(), before)
+        result = self.migrate("--write", "--expect-memory-sha256", digests["memory"], "--expect-knowledge-sha256", digests["knowledge"])
+        self.assertEqual(result["written"], ["docs/workflow/memory.json", "docs/workflow/knowledge.json"])
+        self.assertTrue(Project(self.root).validate()["passed"], "The migrated catalogs validate as schema 2.")
+        migrated = {name: f.read_bytes() for name, f in (("memory", memory_file), ("knowledge", knowledge_file))}
+        again = self.migrate("--write", "--expect-memory-sha256", digest(migrated["memory"]),
+                             "--expect-knowledge-sha256", digest(migrated["knowledge"]))
+        self.assertEqual(again["written"], [])
+        self.assertFalse(again["report"]["changed"])
+        self.assertTrue(all(not entry["added"] for entry in again["report"]["entries"]))
+        self.assertEqual({name: f.read_bytes() for name, f in (("memory", memory_file), ("knowledge", knowledge_file))}, migrated)
+
+    def test_comparison_reads_the_pre_migration_bytes_from_git_history(self):
+        files = {name: self.root / f"docs/workflow/{name}.json" for name in ("memory", "knowledge")}
+        self.migrate("--write", "--expect-memory-sha256", digest(files["memory"].read_bytes()),
+                     "--expect-knowledge-sha256", digest(files["knowledge"].read_bytes()))
+        result = self.migrate("--compare-to", self.baseline)
+        self.assertTrue(result["passed"], result["differences"])
+        self.assertEqual(result["baseline"]["memory"]["sha256"], PRE_MIGRATION_SHA256["memory-v1.json"])
+        self.assertEqual(result["baseline"]["memory"]["git_blob"], "826f3980917f5b23a3b4cfbdb711370e8eeb4f8f")
+        self.assertEqual((result["sections"]["memory"]["unchanged"], result["sections"]["terms"]["unchanged"],
+                          result["sections"]["capabilities"]["unchanged"], result["sections"]["relationships"]["unchanged"]),
+                         (19, 12, 9, 9))
+        migrated = json.loads(files["memory"].read_text())
+        migrated["records"][4]["summary"] += " Reworded."
+        migrated["records"][10]["supersedes"] = None
+        files["memory"].write_bytes(workflow_memory.serialize(migrated))
+        changed = self.migrate("--compare-to", self.baseline, expect=1)
+        self.assertEqual({(d["id"], d["field"]) for d in changed["differences"]},
+                         {("MEM-005", "summary"), ("memory-c265-next-interface", "supersedes")})
+
+    def test_no_read_command_calls_the_migration(self):
+        with patch.object(workflow_memory, "migrate", side_effect=AssertionError("migration called")), \
+                patch.object(workflow_memory, "replace_file", side_effect=AssertionError("write called")):
+            for args in (("check", "--json"), ("brief", "--json"), ("lookup", "hinge", "--json"), ("memory-audit",)):
+                code, output = self.run_cli(*args)
+                self.assertEqual(code, 0, output)
 
 
 if __name__ == "__main__":

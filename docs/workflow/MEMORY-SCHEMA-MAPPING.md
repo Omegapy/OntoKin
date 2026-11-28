@@ -179,8 +179,9 @@ with the catalogs of a commit read from Git objects, and writes nothing.
 | `applicability`, `review`, `origin` | `null` | Unknown; nothing is invented |
 
 The migration keeps the order of records and keys and writes JSON with two-space
-indentation and a final newline, which reproduces the version-1 files byte for byte, so the
-diff of the migration shows additions only. On a version-2 catalog the migration changes
+indentation and a final newline, which reproduces the version-1 files byte for byte. Its
+diff therefore consists of the new fields, a comma after each entry's former last field and
+the changed `schema_version`, and nothing else. On a version-2 catalog the migration changes
 nothing. Real bindings, classes, limitations and reviews are added later, by a writer who
 inspected the bound versions, and never by the migration.
 

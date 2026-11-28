@@ -149,6 +149,36 @@ def safe_relative(value: Any, label: str) -> str:
     return raw
 
 
+def parse_json(raw: bytes, label: str) -> dict:
+    """UTF-8 JSON object with duplicate keys refused, as every workflow record is read."""
+    def unique_object(pairs: list[tuple[str, Any]]) -> dict:
+        result = {}
+        for key, value in pairs:
+            require(key not in result, f"{label}: duplicate JSON key {key}")
+            result[key] = value
+        return result
+    try:
+        return mapping(json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object), label)
+    except (UnicodeError, json.JSONDecodeError) as exc:
+        raise Invalid(f"{label}: invalid UTF-8 JSON: {exc}") from exc
+
+
+def replace_file(target: Path, data: bytes) -> None:
+    """Atomic replacement of one file. Two replacements are two operations, never one transaction."""
+    import tempfile
+    handle, temporary = tempfile.mkstemp(dir=target.parent, prefix=f".{target.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(handle, "wb") as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, target)
+    except BaseException:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+        raise
+
+
 def closed(value: Any, fields: set[str], label: str) -> dict:
     for key in sorted(set(mapping(value, label)) - fields):
         raise Invalid(f"{label}.{key}: not a field of schema 2")
@@ -532,7 +562,7 @@ def diagnostic(code: str, source: str | None, explanation: str) -> dict:
     return {"code": code, "source": source, "explanation": explanation}
 
 
-def compare(binding: dict, data: bytes, data_basis: str) -> str:
+def compare_bytes(binding: dict, data: bytes, data_basis: str) -> str:
     """match, differs (same basis) or basis_differs. A digest is compared only with bytes of its own basis."""
     if hashlib.sha256(data).hexdigest() == binding["sha256"]:
         return "match"
@@ -579,7 +609,7 @@ def check_binding(binding: dict, snapshot) -> dict:
             issues.append(diagnostic("input_too_large", label, explanation))
             result["evidence"] = "unverified"
         else:
-            outcome = compare(binding, data, basis)
+            outcome = compare_bytes(binding, data, basis)
             result["lfs_pointer"] = data.startswith(LFS_POINTER)
             if result["lfs_pointer"]:
                 issues.append(diagnostic("lfs_pointer_only", label, "The bound bytes are a Git LFS pointer; its payload is not verified."))
@@ -606,7 +636,7 @@ def check_binding(binding: dict, snapshot) -> dict:
             issues.append(diagnostic("pinned_source_unavailable", label, f"{explanation}."))
             result["input"] = "unknown"
         else:
-            outcome = compare(binding, data, basis)
+            outcome = compare_bytes(binding, data, basis)
             if outcome == "match":
                 result["input"] = "matches"
             elif outcome == "differs":
@@ -852,3 +882,120 @@ def audit(memory: dict, knowledge: dict, snapshot, catalogs: dict, paths: tuple 
                        "diagnostics": dict(sorted(Counter(d["code"] for r in results for d in r["diagnostics"]).items())),
                        "entries_with_diagnostics": sum(1 for r in results if r["diagnostics"])},
             "reverse_map": links, "notice": " ".join(part for part in (notice, AUDIT_NOTICE) if part)}
+
+
+# --- Migration: an explicit write command; no read command calls it -------------------------------
+
+MIGRATION_SCHEMA = "ontokin.memory-migration/1"
+COMPARISON_SCHEMA = "ontokin.memory-migration-comparison/1"
+MAPPING_DOCUMENT = "docs/workflow/MEMORY-SCHEMA-MAPPING.md"
+DEFAULT_REASONS = {
+    "claim_class": ("legacy_unclassified", "No classification was reviewed."),
+    "limitations": (None, "Not assessed; an empty list would claim a review that did not take place."),
+    "tags": ([], "No tag was assigned."),
+    "related_capabilities": ([], "No capability link was reviewed."),
+    "source_bindings": ([], "No binding was added; a binding is added only after its bound version is inspected."),
+    "applicability": (None, "Unknown; nothing is invented."),
+    "review": (None, "No review took place."),
+    "origin": (None, "The actual task and work reference were not established; nothing is invented."),
+}
+
+
+def serialize(document: dict) -> bytes:
+    """The catalogs' own format: two-space indentation and a final newline; key and record order are kept."""
+    return (json.dumps(document, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def migrate_entry(entry: dict, fields: tuple) -> tuple[dict, list[dict]]:
+    migrated = dict(entry)
+    added = []
+    for field in fields:
+        if field not in migrated:
+            value, reason = DEFAULT_REASONS[field]
+            migrated[field] = json.loads(json.dumps(value))
+            added.append({"field": field, "value": value, "reason": reason})
+    return migrated, added
+
+
+def migrate(memory: dict, knowledge: dict) -> tuple[dict, dict, list[dict]]:
+    """Version-2 candidates of both catalogs and, for each entry, what was carried over and what was added."""
+    report = []
+
+    def catalog(document: dict, groups: dict[str, tuple]) -> dict:
+        result = {}
+        for key, value in document.items():
+            if key == "schema_version":
+                result[key] = 2
+            elif key in groups:
+                items = []
+                for item in value:
+                    fields, v1 = groups[key]
+                    migrated, added = migrate_entry(item, fields)
+                    report.append({"catalog": key, "id": item["id"], "carried_over": [f for f in item if f in v1],
+                                   "other_fields_kept": [f for f in item if f not in v1], "added": added})
+                    items.append(migrated)
+                result[key] = items
+            else:
+                result[key] = json.loads(json.dumps(value))
+        return result
+
+    new_memory = catalog(memory, {"records": (MEMORY_V2_FIELDS, MEMORY_V1_FIELDS)})
+    new_knowledge = catalog(knowledge, {"terms": (KNOWLEDGE_V2_FIELDS, TERM_V1_FIELDS),
+                                        "capabilities": (KNOWLEDGE_V2_FIELDS, CAPABILITY_V1_FIELDS)})
+    return new_memory, new_knowledge, report
+
+
+def mapping_report(inputs: dict, memory: dict, knowledge: dict, contract: dict) -> tuple[bytes, bytes, dict]:
+    new_memory, new_knowledge, entries_report = migrate(memory, knowledge)
+    outputs = {"memory": serialize(new_memory), "knowledge": serialize(new_knowledge)}
+    report = {"output_schema": MIGRATION_SCHEMA, "contract": contract, "inputs": inputs,
+              "outputs": {name: {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data), "schema_version": 2}
+                          for name, data in outputs.items()},
+              "changed": any(outputs[name] != inputs[name]["bytes_read"] for name in outputs),
+              "entries": entries_report,
+              "relationships": {"count": len(knowledge.get("relationships", [])),
+                                "carried_over": ["subject", "relation", "object", "source"], "added": []},
+              "notice": ("Candidate only until it is written with the expected input digests. The migration keeps every "
+                         "version-1 field and value in its order, adds only the conservative defaults of the contract, and "
+                         "verifies, classifies, binds or reviews nothing.")}
+    for name in ("memory", "knowledge"):
+        report["inputs"][name] = {k: v for k, v in inputs[name].items() if k != "bytes_read"}
+    return outputs["memory"], outputs["knowledge"], report
+
+
+def compare_catalogs(old_memory: dict, old_knowledge: dict, new_memory: dict, new_knowledge: dict) -> dict:
+    """Identity and substantive content of the baseline catalogs, entry by entry, in the compared catalogs."""
+    differences = []
+
+    def entries_of(document: dict, group: str) -> dict:
+        return {item["id"]: item for item in document.get(group, [])}
+
+    sections = {}
+    for name, old_doc, new_doc, group, fields in (
+            ("memory", old_memory, new_memory, "records", MEMORY_V1_FIELDS),
+            ("terms", old_knowledge, new_knowledge, "terms", TERM_V1_FIELDS),
+            ("capabilities", old_knowledge, new_knowledge, "capabilities", CAPABILITY_V1_FIELDS)):
+        old_items, new_items = entries_of(old_doc, group), entries_of(new_doc, group)
+        unchanged = 0
+        for key, item in old_items.items():
+            if key not in new_items:
+                differences.append({"section": name, "id": key, "field": None, "difference": "missing in the compared catalog"})
+                continue
+            changed = [field for field in fields if item.get(field) != new_items[key].get(field)]
+            for field in changed:
+                differences.append({"section": name, "id": key, "field": field, "baseline": item.get(field),
+                                    "compared": new_items[key].get(field)})
+            unchanged += not changed
+        order = [key for key in new_items if key in old_items] == list(old_items)
+        if not order:
+            differences.append({"section": name, "id": None, "field": None, "difference": "the order of entries changed"})
+        sections[name] = {"baseline": len(old_items), "unchanged": unchanged, "added": sorted(set(new_items) - set(old_items)),
+                          "order_kept": order, "compared_fields": list(fields)}
+    relation = lambda r: (r["subject"], r["relation"], r["object"], r["source"])
+    old_relations = [relation(r) for r in old_knowledge.get("relationships", [])]
+    new_relations = [relation(r) for r in new_knowledge.get("relationships", [])]
+    if old_relations != new_relations:
+        differences.append({"section": "relationships", "id": None, "field": None,
+                            "difference": "the relationships differ", "baseline": old_relations, "compared": new_relations})
+    sections["relationships"] = {"baseline": len(old_relations), "unchanged": len(set(old_relations) & set(new_relations))}
+    return {"sections": sections, "differences": differences, "passed": not differences}
