@@ -2,12 +2,15 @@
 
 # Task Requirement Documents
 
-Canonical snapshot: 2026-11-24T23:06:00-07:00.
+Canonical snapshot: 2026-11-27T21:02:18-07:00.
 
-draft: 0 | trd_done: 1 | retired: 0
+draft: 0 | trd_done: 4 | retired: 0
 
 | TRD ID | Name | State | Schema compatibility | Created | Updated | Revision |
 | --- | --- | --- | --- | --- | --- | --- |
+| TRD-20261127-7B80B30A | [C253 fresh edit, animation and clean-rebuild qualification](trd_c253-fresh-edit-animation-and-clean-rebuild-qualification_2026-11-27.md) | trd_done | current | 2026-11-27T20:49:56-07:00 | 2026-11-27T21:02:18-07:00 | 3 |
+| TRD-20261125-09FE8692 | [C271 route C: macOS contract adoption to closure](trd_c271-route-c-macos-contract-adoption-to-closure_2026-11-25.md) | trd_done | current | 2026-11-25T22:37:15-07:00 | 2026-11-26T07:22:37-07:00 | 3 |
+| TRD-20261125-CE424ADD | [C271 P29 exact publication in local mode](trd_c271-p29-exact-publication-in-local-mode_2026-11-25.md) | trd_done | current | 2026-11-25T16:51:10-07:00 | 2026-11-25T17:12:52-07:00 | 2 |
 | TRD-20261124-E65C6113 | [OntoKin local development migration](trd_ontokin-local-development-migration_2026-11-24.md) | trd_done | current | 2026-11-24T23:01:50-07:00 | 2026-11-24T23:06:00-07:00 | 3 |
 
 `draft`: document content needs review. `trd_done`: the exact requirements document is complete and approved.
