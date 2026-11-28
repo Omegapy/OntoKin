@@ -47,10 +47,16 @@ means a governing procedure or contract exists, not that this session has
 executed it. `partial` identifies a bounded implementation whose broader
 obligations remain open. `unimplemented` and `deferred` remain visible.
 
-Current hinge records distinguish C261 raw artifact observation and C265
-independent source observation from the unfinished source/artifact comparison
-and historical admission interfaces. Site poses remain unevaluated. Neither
-component establishes physical, native-engine or model-trial validity.
+Current hinge records distinguish four finite components under the unchanged
+C260 contract: C261 raw artifact observation, C265 independent source
+observation, [C267](../engineering/localized-repair-c267/README.md) finite
+declaration comparison after C266's input binding, and
+[C268](../engineering/localized-repair-c268/README.md) exact historical input
+admission, which supplies the original recorded bytes to that comparison. Site
+poses remain unevaluated. Neither C267 nor C268 establishes general physical
+behavior, authentic accepted revisions, full qualification or a comparative
+authoring advantage, and no component establishes native-engine or model-trial
+validity.
 
 ## Maintain useful knowledge
 
