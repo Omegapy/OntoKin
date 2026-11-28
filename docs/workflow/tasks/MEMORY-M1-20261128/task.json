@@ -793,7 +793,7 @@
   ],
   "checks": [
     {
-      "name": "workflow check at 494beb2c",
+      "name": "workflow check at 407fef2a",
       "command": ".venv/bin/python -B tools/chat_workflow.py check --json",
       "result": "passed",
       "required": true,
@@ -802,7 +802,7 @@
       ]
     },
     {
-      "name": "helper tests at 494beb2c",
+      "name": "helper tests at 407fef2a",
       "command": ".venv/bin/python -B -m unittest discover -s tests -p test_chat_workflow.py (119 tests)",
       "result": "passed",
       "required": true,
@@ -811,17 +811,25 @@
       ]
     },
     {
-      "name": "memory tests at 494beb2c",
-      "command": ".venv/bin/python -B -m unittest discover -s tests -p test_workflow_memory.py (39 tests)",
+      "name": "memory tests at 407fef2a",
+      "command": ".venv/bin/python -B -m unittest discover -s tests -p test_workflow_memory.py -v (53 tests)",
       "result": "passed",
       "required": true,
       "evidence": [
-        "docs/engineering/development-memory-20261128/m1/CHECKS.json",
-        "docs/engineering/development-memory-20261128/m1/ACCEPTANCE.md"
+        "docs/engineering/development-memory-20261128/m1/CHECKS.json"
       ]
     },
     {
-      "name": "documentation verifier at 494beb2c",
+      "name": "doctor tests at 407fef2a",
+      "command": ".venv/bin/python -B -m unittest discover -s tests -p test_doctor_local.py (71 tests)",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m1/CHECKS.json"
+      ]
+    },
+    {
+      "name": "documentation verifier at 407fef2a",
       "command": ".venv/bin/python -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
       "result": "passed",
       "required": true,
@@ -830,8 +838,8 @@
       ]
     },
     {
-      "name": "routine driver at e134d1d2 (resolved TMPDIR)",
-      "command": "TMPDIR=<resolved>/ .venv/bin/python tools/check_local.py --timeout 14400 --output-dir <OntoKin-local>/memory-m1/checks/driver-e134d1d2",
+      "name": "routine driver at 407fef2a (resolved TMPDIR)",
+      "command": "TMPDIR=<resolved>/ .venv/bin/python tools/check_local.py --timeout 14400 --output-dir <OntoKin-local>/memory-m1/checks/driver-407fef2a",
       "result": "failed",
       "required": false,
       "evidence": [
@@ -840,7 +848,7 @@
     },
     {
       "name": "comparison of the routine driver with main's recorded macOS baseline",
-      "command": "failing test IDs, reasons and skips of the run at e134d1d2 compared with main's resolved-TMPDIR run at 8e847c15",
+      "command": "failing test IDs, reasons and skips of the run at 407fef2a compared with main's resolved-TMPDIR run at 8e847c15",
       "result": "passed",
       "required": true,
       "evidence": [

@@ -70,6 +70,12 @@ for M1, and found two new mandatory problems:
 Before committing `f882e14f` the Director ran the memory tests (51), the helper's tests (119), the
 doctor's tests, the workflow check and the documentation verifier, and all passed; those runs kept
 no log. The routine driver started on `5c5b2144` was stopped by the Director, unfinished, when the
-re-review found R2-M1, because its result could not cover the code that would merge. The checks
-of the candidate that carries the second round's changes are recorded in [CHECKS.json](../CHECKS.json)
-once they have run.
+re-review found R2-M1, because its result could not cover the code that would merge.
+
+On the candidate `407fef2a`, which carries the second round's changes, the focused checks ran with
+logs kept beside the clone (53 memory tests, 119 helper tests and 71 doctor tests, all OK; the
+workflow check and the documentation verifier passed), and the routine driver ran with the resolved
+temporary directory: 5,042 unit tests with one failure and three skips, equal by test ID and reason to
+main's recorded run at `8e847c15`, and every other step passed. Only the logged runs count as
+evidence; [CHECKS.json](../CHECKS.json) records them with their digests. The third round of review,
+[REVIEW-3](REVIEW-3.md), confirmed R2-M1 and the three corrected documents.
