@@ -968,6 +968,77 @@
         "task": "MEMORY-M1-20261128",
         "work_ref": "docs/workflow/tasks/MEMORY-M1-20261128/task.json"
       }
+    },
+    {
+      "id": "memory-routine-driver-partial-copy",
+      "kind": "lesson",
+      "summary": "The routine driver runs the unit tests in an isolated copy that holds only its listed source directories and root files, not .claude/. A test that runs the helper's whole-project validation against the real checkout therefore fails there, because a task record cites .claude/.gitignore; such a test reads the catalogs directly.",
+      "status": "current",
+      "sources": [
+        "tools/check_local.py",
+        "docs/engineering/development-memory-20261128/m2/CHECKS.json"
+      ],
+      "scope": "Tests that tools/check_local.py runs",
+      "recorded_at": "2026-11-28",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "Observed with the driver as of 86ae8270; a change of its SOURCE_DIRS or ROOT_FILES, or of the task record that cites .claude/.gitignore, ends it"
+      ],
+      "tags": [
+        "verification",
+        "local-environment"
+      ],
+      "related_capabilities": [
+        "local-validation"
+      ],
+      "source_bindings": [
+        {
+          "id": "driver",
+          "source_ref": "tools/check_local.py",
+          "role": "implementation",
+          "path": "tools/check_local.py",
+          "revision": "86ae82700e3e5c637aad367d5910982b953a0855",
+          "sha256": "40d1f9fd376ce652de2612f49114f9ac4b555b1b7de9f43f7aa81ccee5ae3b57",
+          "byte_basis": "git_blob",
+          "locator": "SOURCE_DIRS, ROOT_FILES and prepare_workspace",
+          "use": "both"
+        },
+        {
+          "id": "checks",
+          "source_ref": "docs/engineering/development-memory-20261128/m2/CHECKS.json",
+          "role": "artifact",
+          "path": "docs/engineering/development-memory-20261128/m2/CHECKS.json",
+          "revision": "86ae82700e3e5c637aad367d5910982b953a0855",
+          "sha256": "7a9bfa44259091ea05de083b19a4f2c0a7f5d85f6ae95dc8930bc8d9328e4715",
+          "byte_basis": "git_blob",
+          "locator": "earlier_runs[0]",
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "The routine driver copies only its listed source directories and root files"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": [
+          "driver"
+        ]
+      },
+      "review": {
+        "reviewed_at": "2026-11-28T21:55:53Z",
+        "reviewer": "MEMORY-M2-20261128 Director (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "86ae82700e3e5c637aad367d5910982b953a0855",
+        "record_sha256": "0bde441e1df11d597fb98e1d9b537c5f9a1f81b9a2756c58aab590177e862141",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "tools/check_local.py copies only SOURCE_DIRS and ROOT_FILES into its workspace and neither names .claude; CHECKS.json records the run at b249dbca in which the test's whole-project validation of the copy failed on the missing .claude/.gitignore, and the change in 4bfd28ab after which the run passed."
+      },
+      "origin": {
+        "task": "MEMORY-M2-20261128",
+        "work_ref": "docs/engineering/development-memory-20261128/m2/CHECKS.json"
+      }
     }
   ]
 }
