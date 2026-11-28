@@ -23,9 +23,50 @@
         "docs/language-design/OK-LANG-002-pinned-modules-and-keyed-assembly-construction.md"
       ],
       "status": "current",
-      "source_bindings": [],
-      "applicability": null,
-      "review": null,
+      "source_bindings": [
+        {
+          "id": "goal",
+          "source_ref": "GOAL.md",
+          "role": "decision",
+          "path": "GOAL.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "0a978bd65d03b76a6fb0009b95fbd04557b73cd8f800ca5ef2ec58d92c3d6b65",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        },
+        {
+          "id": "lang2",
+          "source_ref": "docs/language-design/OK-LANG-002-pinned-modules-and-keyed-assembly-construction.md",
+          "role": "specification",
+          "path": "docs/language-design/OK-LANG-002-pinned-modules-and-keyed-assembly-construction.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "7a3700b2b72924582184e49829b5678a8c53e4d419b79d3fa5bd55c5c76b940e",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "Supported language profiles"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": [
+          "goal",
+          "lang2"
+        ]
+      },
+      "review": {
+        "reviewed_at": "2026-11-28T18:30:00Z",
+        "reviewer": "MEMORY-M1-20261128 Director (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+        "record_sha256": "1dee441a8bed876fdbda01b0cd2b8c3eb65fa682b129b3450db32e25eb1c7cdc",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "GOAL.md names accepted .ok as the authority and requires pinned dependencies and provenance; OK-LANG-002 keeps the editable source bundle authoritative and gives the complete immutable program a content identity."
+      },
       "origin": null
     },
     {
@@ -276,9 +317,61 @@
         "docs/engineering/localized-repair-c260/CONTRACT.md"
       ],
       "limits": "Finite declaration agreement only. Historical admission, site poses/world behavior, full validity, accepted revisions, execution and comparative claims remain unqualified; omitted top-level metadata stays unobserved.",
-      "source_bindings": [],
-      "applicability": null,
-      "review": null,
+      "source_bindings": [
+        {
+          "id": "readme",
+          "source_ref": "docs/engineering/localized-repair-c267/README.md",
+          "role": "implementation",
+          "path": "docs/engineering/localized-repair-c267/README.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "e79b94a2e41578be86c76f5416489b59a4dfc913e05fa43d03ac245604e06c9e",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        },
+        {
+          "id": "coverage",
+          "source_ref": "docs/engineering/localized-repair-c267/CONTROL-COVERAGE.md",
+          "role": "test",
+          "path": "docs/engineering/localized-repair-c267/CONTROL-COVERAGE.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "cbd858047e31970eb5b891e622f362ac18586b0aded5a1f19a54175dc4ad47bf",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "contract",
+          "source_ref": "docs/engineering/localized-repair-c260/CONTRACT.md",
+          "role": "specification",
+          "path": "docs/engineering/localized-repair-c260/CONTRACT.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "39bf90c51256cb392b0b639c36f3325c76f8919bbea4e3e572937e9834f8cd6c",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "The finite C260 hinge declaration profile, after the pinned C266 input binding"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": [
+          "readme",
+          "contract"
+        ]
+      },
+      "review": {
+        "reviewed_at": "2026-11-28T18:30:00Z",
+        "reviewer": "MEMORY-M1-20261128 Director (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+        "record_sha256": "33e5a89fb04fb2d38168b5d7080c884ddef0c2999257dd57325cd7e38451b839",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "The C267 README states the comparison (one-to-one hinge occurrence and display-path set, fields, ordered endpoints, after the pinned C266 binding) and its limits (no world alignment, physical validity, complete validity or accepted revisions; C266's top-level metadata unobserved). The limit on historical admission is C267's own; admission is the separate partial capability hinge-historical-admission (C268). Status partial is unchanged."
+      },
       "origin": null
     },
     {
@@ -293,9 +386,72 @@
         "docs/engineering/localized-repair-c260/CONTRACT.md"
       ],
       "limits": "Exact historical byte identity only; supported changed raw inputs remain separate. No authentic accepted revision, full H-group qualification, site/world behavior, edit atomicity, rebuild, native/model or comparative claim.",
-      "source_bindings": [],
-      "applicability": null,
-      "review": null,
+      "source_bindings": [
+        {
+          "id": "readme",
+          "source_ref": "docs/engineering/localized-repair-c268/README.md",
+          "role": "implementation",
+          "path": "docs/engineering/localized-repair-c268/README.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "8a9f4a0c780d0d4f19de5621544bdbfdf6b4e51f0ebbca5e810969d2ffcdc9c9",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        },
+        {
+          "id": "results",
+          "source_ref": "docs/engineering/localized-repair-c268/RESULTS.md",
+          "role": "artifact",
+          "path": "docs/engineering/localized-repair-c268/RESULTS.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "1fcdb1168d984e524b8ff1c5b99105696eeafb9d0a6bba86e0e898dbc75aae35",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "integration",
+          "source_ref": "docs/engineering/localized-repair-c268/INTEGRATION.json",
+          "role": "artifact",
+          "path": "docs/engineering/localized-repair-c268/INTEGRATION.json",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "fbf9c5c858e3ad6f56c905b0857ab88ea51f666ccd3210af516f4768ec4bafe8",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "contract",
+          "source_ref": "docs/engineering/localized-repair-c260/CONTRACT.md",
+          "role": "specification",
+          "path": "docs/engineering/localized-repair-c260/CONTRACT.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "39bf90c51256cb392b0b639c36f3325c76f8919bbea4e3e572937e9834f8cd6c",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "The exact original before and after source and GLB byte tuples under the unchanged C260 boundary"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": [
+          "readme",
+          "contract"
+        ]
+      },
+      "review": {
+        "reviewed_at": "2026-11-28T18:30:00Z",
+        "reviewer": "MEMORY-M1-20261128 Director (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+        "record_sha256": "77c4a7274231562cd1efbb6dbd9f623aa3465969a75262b94ac382befe2a8e49",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "The C268 README states that the reader admits the exact original sizes and hashes and supplies the captured bytes to the pinned C267 comparator, and that historical admission means only that; accepted revisions, edit atomicity, clean rebuilds, site poses and world behavior, full validity, native or model trials and comparative benefit remain unqualified. RESULTS.md and INTEGRATION.json record the candidate and integration checks. Status partial is unchanged."
+      },
       "origin": null
     },
     {
@@ -324,9 +480,50 @@
         "docs/engineering/OK-ENG-006-local-validation-and-hosted-ci-policy.md"
       ],
       "limits": "Requires actual execution tools. Missing compatibility, external roles and unrun visual checks remain unverified; no automatic or paid hosted jobs.",
-      "source_bindings": [],
-      "applicability": null,
-      "review": null,
+      "source_bindings": [
+        {
+          "id": "agents",
+          "source_ref": "AGENTS.md",
+          "role": "decision",
+          "path": "AGENTS.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "7bdfe22e0d7705a7cfd556cad6fa192bd7f266199ed0596de1d629304d8c18a8",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        },
+        {
+          "id": "policy",
+          "source_ref": "docs/engineering/OK-ENG-006-local-validation-and-hosted-ci-policy.md",
+          "role": "decision",
+          "path": "docs/engineering/OK-ENG-006-local-validation-and-hosted-ci-policy.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "f0ef22f3d63ac9ee4748f9fabadffcda98377ceb1dfacc734e41d2d90740eca8",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "'documented' means the procedure exists; it says nothing about any particular run"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": [
+          "agents",
+          "policy"
+        ]
+      },
+      "review": {
+        "reviewed_at": "2026-11-28T18:30:00Z",
+        "reviewer": "MEMORY-M1-20261128 Director (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+        "record_sha256": "f30ad5a9ea0ee7cc8384d971ed0134c973acfc531d19fce335cb3de6e1e9466e",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "AGENTS.md gives the check table and the executor of each mode; OK-ENG-006 makes fresh local checks the normal requirement and keeps hosted jobs manual-only. Status documented is unchanged and is no claim of execution."
+      },
       "origin": null
     },
     {
