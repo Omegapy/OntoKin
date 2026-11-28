@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "records": [
     {
       "id": "MEM-001",
@@ -12,7 +12,63 @@
       ],
       "scope": "Product direction and semantic-authoring boundary",
       "recorded_at": "2026-11-18",
-      "supersedes": null
+      "supersedes": null,
+      "claim_class": "accepted_decision",
+      "limitations": [
+        "States the authority boundary only; it establishes no implemented destination support"
+      ],
+      "tags": [
+        "authority",
+        "semantics"
+      ],
+      "related_capabilities": [
+        "source-authoring"
+      ],
+      "source_bindings": [
+        {
+          "id": "goal",
+          "source_ref": "GOAL.md",
+          "role": "decision",
+          "path": "GOAL.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "0a978bd65d03b76a6fb0009b95fbd04557b73cd8f800ca5ef2ec58d92c3d6b65",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        },
+        {
+          "id": "c210",
+          "source_ref": "docs/engineering/semantic-export-c210/DECISION.md",
+          "role": "decision",
+          "path": "docs/engineering/semantic-export-c210/DECISION.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "58634fff46ec66b372809ecd7051e6532b111ef1449da01db978f7a238885949",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "Holds until an explicit versioned decision changes the product goal or the C210 boundary"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": [
+          "goal",
+          "c210"
+        ]
+      },
+      "review": {
+        "reviewed_at": "2026-11-28T18:14:11Z",
+        "reviewer": "MEMORY-M1-20261128 Director (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+        "record_sha256": "d687ed06ee08e14461ee5e98b5bf76283ba05ffa52f8524976930e4b258fbf44",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "GOAL.md states 'Authority: accepted .ok' and that destinations own runtime behavior; the C210 decision states 'Accepted .ok source remains authoritative' and that the destination owns runtime behavior."
+      },
+      "origin": null
     },
     {
       "id": "MEM-002",
@@ -26,7 +82,73 @@
       ],
       "scope": "Language and semantic preservation",
       "recorded_at": "2026-11-18",
-      "supersedes": null
+      "supersedes": null,
+      "claim_class": "accepted_decision",
+      "limitations": [
+        "Restates adopted rules; the adopted specifications govern every detail"
+      ],
+      "tags": [
+        "semantics",
+        "authority"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "goal",
+          "source_ref": "GOAL.md",
+          "role": "decision",
+          "path": "GOAL.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "0a978bd65d03b76a6fb0009b95fbd04557b73cd8f800ca5ef2ec58d92c3d6b65",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        },
+        {
+          "id": "agents",
+          "source_ref": "AGENTS.md",
+          "role": "decision",
+          "path": "AGENTS.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "7bdfe22e0d7705a7cfd556cad6fa192bd7f266199ed0596de1d629304d8c18a8",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        },
+        {
+          "id": "lang",
+          "source_ref": "docs/language-design/OK-LANG-001-core-language-specification.md",
+          "role": "specification",
+          "path": "docs/language-design/OK-LANG-001-core-language-specification.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "d19d117cf26a281fc0fd2fa06b07c1075aa1d346ad4c8f13d12ec8e1de98fced",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "Until an explicit versioned language decision changes the adopted meanings"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": [
+          "goal",
+          "agents",
+          "lang"
+        ]
+      },
+      "review": {
+        "reviewed_at": "2026-11-28T18:14:11Z",
+        "reviewer": "MEMORY-M1-20261128 Director (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+        "record_sha256": "a7323d76be142406f559283eddd85c5288dbabb39811c8717723dad572b5dcee",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "GOAL.md requires separate ownership, placement, following, connection and motion authority and counting matter once; OK-LANG-001 section 2 says composition, following and physical connection cannot be substituted for one another, and SEM-15 counts sphere mass once; AGENTS.md keeps adopted meanings unless a versioned decision changes them."
+      },
+      "origin": null
     },
     {
       "id": "MEM-003",
@@ -39,7 +161,15 @@
       ],
       "scope": "Current investment priority and comparative claims",
       "recorded_at": "2026-11-18",
-      "supersedes": null
+      "supersedes": null,
+      "claim_class": "legacy_unclassified",
+      "limitations": null,
+      "tags": [],
+      "related_capabilities": [],
+      "source_bindings": [],
+      "applicability": null,
+      "review": null,
+      "origin": null
     },
     {
       "id": "MEM-004",
@@ -52,7 +182,15 @@
       ],
       "scope": "Finite hinge observation trust boundary",
       "recorded_at": "2026-11-18",
-      "supersedes": null
+      "supersedes": null,
+      "claim_class": "legacy_unclassified",
+      "limitations": null,
+      "tags": [],
+      "related_capabilities": [],
+      "source_bindings": [],
+      "applicability": null,
+      "review": null,
+      "origin": null
     },
     {
       "id": "MEM-005",
@@ -66,7 +204,15 @@
       ],
       "scope": "Queued product work; no new scientific completion claim",
       "recorded_at": "2026-11-18",
-      "supersedes": null
+      "supersedes": null,
+      "claim_class": "legacy_unclassified",
+      "limitations": null,
+      "tags": [],
+      "related_capabilities": [],
+      "source_bindings": [],
+      "applicability": null,
+      "review": null,
+      "origin": null
     },
     {
       "id": "MEM-006",
@@ -79,7 +225,63 @@
       ],
       "scope": "Verification and execution-provider policy",
       "recorded_at": "2026-11-18",
-      "supersedes": null
+      "supersedes": null,
+      "claim_class": "accepted_decision",
+      "limitations": [
+        "'Local checks' means checks on the session's explicitly selected executor: the owner's prepared environment in local mode, the assistant's hosted workspace in browser mode (OK-ENG-006 amendment of 2026-11-24); the record predates that amendment"
+      ],
+      "tags": [
+        "verification",
+        "local-environment"
+      ],
+      "related_capabilities": [
+        "local-validation"
+      ],
+      "source_bindings": [
+        {
+          "id": "agents",
+          "source_ref": "AGENTS.md",
+          "role": "decision",
+          "path": "AGENTS.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "7bdfe22e0d7705a7cfd556cad6fa192bd7f266199ed0596de1d629304d8c18a8",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        },
+        {
+          "id": "policy",
+          "source_ref": "docs/engineering/OK-ENG-006-local-validation-and-hosted-ci-policy.md",
+          "role": "decision",
+          "path": "docs/engineering/OK-ENG-006-local-validation-and-hosted-ci-policy.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "f0ef22f3d63ac9ee4748f9fabadffcda98377ceb1dfacc734e41d2d90740eca8",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "Every check of a development scope"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": [
+          "agents",
+          "policy"
+        ]
+      },
+      "review": {
+        "reviewed_at": "2026-11-28T18:14:11Z",
+        "reviewer": "MEMORY-M1-20261128 Director (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+        "record_sha256": "12e86f242ab85131d5dad71592970b048d3291216eca61e44a8c9ef3dbbba1b0",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "OK-ENG-006 makes fresh, relevant, identified checks the normal requirement and keeps hosted jobs manual-only and default-false; it does not turn a failed, blocked, skipped or unexecuted job into a pass. AGENTS.md repeats the executor of each mode and forbids waiting for hosted CI or enabling paid execution."
+      },
+      "origin": null
     },
     {
       "id": "MEM-007",
@@ -92,7 +294,15 @@
       ],
       "scope": "Integration, release claims and branch lifecycle",
       "recorded_at": "2026-11-18",
-      "supersedes": null
+      "supersedes": null,
+      "claim_class": "legacy_unclassified",
+      "limitations": null,
+      "tags": [],
+      "related_capabilities": [],
+      "source_bindings": [],
+      "applicability": null,
+      "review": null,
+      "origin": null
     },
     {
       "id": "MEM-008",
@@ -104,7 +314,15 @@
       ],
       "scope": "Recovery and concurrent work",
       "recorded_at": "2026-11-18",
-      "supersedes": null
+      "supersedes": null,
+      "claim_class": "legacy_unclassified",
+      "limitations": null,
+      "tags": [],
+      "related_capabilities": [],
+      "source_bindings": [],
+      "applicability": null,
+      "review": null,
+      "origin": null
     },
     {
       "id": "MEM-009",
@@ -116,7 +334,15 @@
       ],
       "scope": "Browser-chat recovery and current documentation navigation; does not invalidate historical observations.",
       "recorded_at": "2026-11-18",
-      "supersedes": null
+      "supersedes": null,
+      "claim_class": "legacy_unclassified",
+      "limitations": null,
+      "tags": [],
+      "related_capabilities": [],
+      "source_bindings": [],
+      "applicability": null,
+      "review": null,
+      "origin": null
     },
     {
       "id": "memory-c264-browser-handoff",
@@ -129,7 +355,64 @@
       ],
       "scope": "Browser workflow and online session handoffs; C262 remains the separate unchanged historical archive, not replaced by a full offline restoration claim.",
       "recorded_at": "2026-11-18",
-      "supersedes": null
+      "supersedes": null,
+      "claim_class": "accepted_decision",
+      "limitations": [
+        "Browser mode only: under the owner's November 24, 2026 direction a local session closes on its local state and needs a ZIP only when its task requires one (HANDOFF, local sessions)"
+      ],
+      "tags": [
+        "browser-handoff",
+        "workflow",
+        "recovery"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "c264",
+          "source_ref": "docs/engineering/browser-handoff-c264/DECISION.md",
+          "role": "decision",
+          "path": "docs/engineering/browser-handoff-c264/DECISION.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "c13afd308457c4ccefeed273c03f683500bf50ac74473ab136066bee61925a7f",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        },
+        {
+          "id": "handoff",
+          "source_ref": "docs/workflow/HANDOFF.md",
+          "role": "specification",
+          "path": "docs/workflow/HANDOFF.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "699a67e52970b564ccc8680e36c8dd7bdd4536ef5deadf276bf64cba77d65dad",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "Browser threads and their recovery"
+        ],
+        "execution_modes": [
+          "browser"
+        ],
+        "environments": [],
+        "check_bindings": [
+          "c264",
+          "handoff"
+        ]
+      },
+      "review": {
+        "reviewed_at": "2026-11-28T18:14:11Z",
+        "reviewer": "MEMORY-M1-20261128 Director (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+        "record_sha256": "896b57f55f055a2f0210592676612c702ec339c08208b87cab46ce3243f25ad5",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "The C264 decision requires a verified handoff ZIP saved in the OntoKin Library folder for browser development and recovery; HANDOFF.md keeps that for browser sessions, and its local section makes the ZIP optional for local sessions."
+      },
+      "origin": null
     },
     {
       "id": "memory-c265-next-interface",
@@ -143,7 +426,15 @@
       ],
       "scope": "Finite hinge observation progress and remaining qualification; no broader source, physical, destination or comparative claim.",
       "recorded_at": "2026-11-18",
-      "supersedes": "MEM-005"
+      "supersedes": "MEM-005",
+      "claim_class": "legacy_unclassified",
+      "limitations": null,
+      "tags": [],
+      "related_capabilities": [],
+      "source_bindings": [],
+      "applicability": null,
+      "review": null,
+      "origin": null
     },
     {
       "id": "memory-c266-input-binding",
@@ -157,7 +448,15 @@
       ],
       "scope": "Finite C266 input-association prerequisite; excludes omitted module/scene/collection fields, historical admission, site poses and wider qualification.",
       "recorded_at": "2026-11-18",
-      "supersedes": "memory-c265-next-interface"
+      "supersedes": "memory-c265-next-interface",
+      "claim_class": "legacy_unclassified",
+      "limitations": null,
+      "tags": [],
+      "related_capabilities": [],
+      "source_bindings": [],
+      "applicability": null,
+      "review": null,
+      "origin": null
     },
     {
       "id": "memory-c266-recovery-closure",
@@ -171,7 +470,74 @@
       ],
       "scope": "Browser recovery efficiency and evidence retention; no guaranteed host limit prevention or reduced verification obligations.",
       "recorded_at": "2026-11-18",
-      "supersedes": null
+      "supersedes": null,
+      "claim_class": "interpretation",
+      "limitations": [
+        "Browser recovery practice drawn from one recovery; it guarantees no prevention of host limits and reduces no verification obligation"
+      ],
+      "tags": [
+        "recovery",
+        "browser-handoff",
+        "evidence-retention"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "closure",
+          "source_ref": "docs/workflow/tasks/C266/RECOVERY-CLOSURE.md",
+          "role": "artifact",
+          "path": "docs/workflow/tasks/C266/RECOVERY-CLOSURE.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "b3e5407f4dd9d1216041aa282ce2309a3f1b16030a28a9d910719e99b1fdaec2",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "handoff",
+          "source_ref": "docs/workflow/HANDOFF.md",
+          "role": "specification",
+          "path": "docs/workflow/HANDOFF.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "699a67e52970b564ccc8680e36c8dd7bdd4536ef5deadf276bf64cba77d65dad",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        },
+        {
+          "id": "checks",
+          "source_ref": "docs/engineering/localized-repair-c266/evidence/candidate/CHECKS.json",
+          "role": "artifact",
+          "path": "docs/engineering/localized-repair-c266/evidence/candidate/CHECKS.json",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "53d7dd26fa5f99d9179d477dee5a6913f6b03ead0223cca47e6d39ef0f6a238f",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "Repeated recovery of a browser scope"
+        ],
+        "execution_modes": [
+          "browser"
+        ],
+        "environments": [],
+        "check_bindings": [
+          "handoff"
+        ]
+      },
+      "review": {
+        "reviewed_at": "2026-11-28T18:14:11Z",
+        "reviewer": "MEMORY-M1-20261128 Director (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+        "record_sha256": "8e1903d10f5ce92fdb974fd13b58cc750b139d097c999ad10d9cd30c2a7102a9",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "RECOVERY-CLOSURE.md reconciles the gates from preserved evidence, records that ten candidate logs were omitted by *.log rules and staged explicitly, reuses the candidate receipt after an identity audit and freezes one final ZIP; HANDOFF.md requires the verified saved session ZIP for browser sessions."
+      },
+      "origin": null
     },
     {
       "id": "memory-c267-site-authority",
@@ -185,7 +551,15 @@
       ],
       "scope": "C260/C267 finite declaration comparison; no blanket provenance, historical admission, pose, validity or execution claim.",
       "recorded_at": "2026-11-18",
-      "supersedes": null
+      "supersedes": null,
+      "claim_class": "legacy_unclassified",
+      "limitations": null,
+      "tags": [],
+      "related_capabilities": [],
+      "source_bindings": [],
+      "applicability": null,
+      "review": null,
+      "origin": null
     },
     {
       "id": "memory-c270-unsupported-form-classification",
@@ -199,7 +573,15 @@
       ],
       "scope": "C270 finite classification correction and exact tested refusal propagation only; no added successful support, initializer validation or broader qualification",
       "recorded_at": "2026-11-20",
-      "supersedes": null
+      "supersedes": null,
+      "claim_class": "legacy_unclassified",
+      "limitations": null,
+      "tags": [],
+      "related_capabilities": [],
+      "source_bindings": [],
+      "applicability": null,
+      "review": null,
+      "origin": null
     },
     {
       "id": "memory-local-state-in-checkpoint",
@@ -213,7 +595,80 @@
       ],
       "scope": "Local Claude sessions and demonstrations of resumption from the repository; observed once, with one application version.",
       "recorded_at": "2026-11-25",
-      "supersedes": null
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "Observed once, with one version of the Claude desktop application",
+        "Concerns sessions of an application that loads private persistent memory; other applications may differ"
+      ],
+      "tags": [
+        "workflow",
+        "local-environment",
+        "recovery"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "acceptance",
+          "source_ref": "docs/engineering/local-migration-20261124/FRESH-SESSION-ACCEPTANCE.md",
+          "role": "artifact",
+          "path": "docs/engineering/local-migration-20261124/FRESH-SESSION-ACCEPTANCE.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "48d102cb4c783e8dfe9ea8b7f0e2d5a4881bae9c0545717b0db81d4e7bb4d1d7",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "account",
+          "source_ref": "docs/engineering/local-migration-20261124/FRESH-SESSION-1.md",
+          "role": "artifact",
+          "path": "docs/engineering/local-migration-20261124/FRESH-SESSION-1.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "f397891ce7439918fb69d1ace91506b915930d6ae8ffe4cb189f8ad044abe691",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "protocol",
+          "source_ref": "docs/workflow/PROTOCOL.md",
+          "role": "specification",
+          "path": "docs/workflow/PROTOCOL.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "57e5e46ca86242292a8d9955d854ae66b1c3caf542698c90fcb1fe9828c4d6fb",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "Local sessions of an application that loads private persistent memory into the session"
+        ],
+        "execution_modes": [
+          "local"
+        ],
+        "environments": [
+          "Claude desktop application, Code tab"
+        ],
+        "check_bindings": [
+          "protocol"
+        ]
+      },
+      "review": {
+        "reviewed_at": "2026-11-28T18:14:11Z",
+        "reviewer": "MEMORY-M1-20261128 Director (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+        "record_sha256": "899b0c83b00fdee2de5ba9ef73d8c1d19d65438f7b384344e0226526486b2d1a",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "FRESH-SESSION-ACCEPTANCE.md records that the first run does not count because a private agent note saved at 18:32Z reached the session; FRESH-SESSION-1.md section 2 describes the memory index that the application put into the session; PROTOCOL.md section 3 says that no agent memory owns current status."
+      },
+      "origin": {
+        "task": "LOCAL-MIGRATION-20261124",
+        "work_ref": "docs/workflow/tasks/LOCAL-MIGRATION-20261124/task.json"
+      }
     },
     {
       "id": "memory-c272-sign-equivalence-control",
@@ -227,7 +682,77 @@
       ],
       "scope": "Evaluator controls that compare rotations; observed once in C272.",
       "recorded_at": "2026-11-28",
-      "supersedes": null
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "Observed once, in C272's hinge-angle reader; the rule for controls generalizes that one defect",
+        "'Shipped' refers to C272's review candidate: the independent review found the defect and C272 merged with the fix, so main never held the defective reader"
+      ],
+      "tags": [
+        "verification",
+        "animation"
+      ],
+      "related_capabilities": [
+        "localized-repair-qualification"
+      ],
+      "source_bindings": [
+        {
+          "id": "review1",
+          "source_ref": "docs/engineering/localized-repair-c272/evidence/review-1/REVIEW.md",
+          "role": "artifact",
+          "path": "docs/engineering/localized-repair-c272/evidence/review-1/REVIEW.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "1b2af1cb028596e416acf2bab2c9b704728650d3536952a04606a04369dc2b04",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "review2",
+          "source_ref": "docs/engineering/localized-repair-c272/evidence/review-2/REVIEW.md",
+          "role": "artifact",
+          "path": "docs/engineering/localized-repair-c272/evidence/review-2/REVIEW.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "67227aff7f37dcd451a3930a6a4bf3db1b8ebc686c207a47b0ef6d55e756137f",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "controls",
+          "source_ref": "docs/engineering/localized-repair-c272/CONTROLS.md",
+          "role": "artifact",
+          "path": "docs/engineering/localized-repair-c272/CONTROLS.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "50c2523555a8e04840b225ed647903f1e47a12ba783409a56f8079f13795b7c5",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "Evaluator controls that compare rotations"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": [
+          "controls"
+        ]
+      },
+      "review": {
+        "reviewed_at": "2026-11-28T19:22:19Z",
+        "reviewer": "MEMORY-M1-20261128 Director (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+        "record_sha256": "3a1e95ad468c0f745d0acbc169fad1e2f42a287386c27dffdd50a037a475cc37",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "Review 1, finding M2, records that stored rotation keyframes negated in the actual V1 GLB were rejected and that P03 negated pose records only after G3 had run; review 2 confirms the fix and the end-to-end sign variants; CONTROLS.md records that negating all 18 nodes cancels the sign inside each relative rotation. Git history shows that the C272 merge 30e27479 contains the fix 3c206ac7 and that no first-parent main commit held the defective reader without it."
+      },
+      "origin": {
+        "task": "C272",
+        "work_ref": "docs/workflow/tasks/C272/task.json"
+      }
     },
     {
       "id": "memory-c272-ignored-evidence-files",
@@ -240,7 +765,62 @@
       ],
       "scope": "Committed evidence sets; observed once in C272.",
       "recorded_at": "2026-11-28",
-      "supersedes": null
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "Observed once, in C272's evidence set",
+        "The record cites no current source for the ignore rule: .gitignore is not among its citations"
+      ],
+      "tags": [
+        "evidence-retention",
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "review1",
+          "source_ref": "docs/engineering/localized-repair-c272/evidence/review-1/REVIEW.md",
+          "role": "artifact",
+          "path": "docs/engineering/localized-repair-c272/evidence/review-1/REVIEW.md",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "1b2af1cb028596e416acf2bab2c9b704728650d3536952a04606a04369dc2b04",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "manifest",
+          "source_ref": "docs/engineering/localized-repair-c272/evidence/MANIFEST.json",
+          "role": "artifact",
+          "path": "docs/engineering/localized-repair-c272/evidence/MANIFEST.json",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "9d32b89746a5058e764c0a9f17e30c32784b7e472939bb76af3ebe52fe25207e",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "Committed evidence sets in a checkout whose .gitignore excludes *.log"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "review": {
+        "reviewed_at": "2026-11-28T18:14:11Z",
+        "reviewer": "MEMORY-M1-20261128 Director (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+        "record_sha256": "97df7fc9a7184bf5b2345786be30e3fbe47cfe964e1c0bf6ff01c9df8a56534c",
+        "support": "supported",
+        "applicability": "needs_review",
+        "rationale": "Review 1 records that the .gitignore rule *.log (line 318) excluded two logs that MANIFEST.json lists, which existed only as ignored files. The ignore rule is a current repository fact that the record does not cite; .gitignore at 816a668b excludes *.log at lines 74 and 318, but no binding can watch it, so current applicability stays open."
+      },
+      "origin": {
+        "task": "C272",
+        "work_ref": "docs/workflow/tasks/C272/task.json"
+      }
     },
     {
       "id": "memory-c272-homebrew-shared-dependency",
@@ -252,7 +832,55 @@
       ],
       "scope": "Local installations on the owner's macOS host with Homebrew; observed once on 2026-11-28.",
       "recorded_at": "2026-11-28",
-      "supersedes": null
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "Observed once, on 2026-11-28, on the owner's Mac with Homebrew and the formula node@22"
+      ],
+      "tags": [
+        "local-environment"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "profile",
+          "source_ref": "docs/engineering/localized-repair-c272/evidence/VISUAL-PROFILE.json",
+          "role": "artifact",
+          "path": "docs/engineering/localized-repair-c272/evidence/VISUAL-PROFILE.json",
+          "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+          "sha256": "69ea557320077dfdd93d80fde1f5a8d4aded8cb27506c461a9fd802f0c525b5c",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "Installing a tool with Homebrew on the owner's machine"
+        ],
+        "execution_modes": [
+          "local"
+        ],
+        "environments": [
+          "The owner's macOS arm64 host with Homebrew"
+        ],
+        "check_bindings": [
+          "profile"
+        ]
+      },
+      "review": {
+        "reviewed_at": "2026-11-28T18:14:11Z",
+        "reviewer": "MEMORY-M1-20261128 Director (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+        "record_sha256": "3d89927a8a261b07b8131ffffebae1cddc6fe2f5e90004672808415ace0c1cff",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "VISUAL-PROFILE.json records that brew install node@22 upgraded simdjson as a dependency and that the existing default Node.js 25.9.0 then stopped starting."
+      },
+      "origin": {
+        "task": "C272",
+        "work_ref": "docs/workflow/tasks/C272/task.json"
+      }
     }
   ]
 }

@@ -9,29 +9,45 @@ The registry and CURRENT have two schemas. Schema 1 has one browser entry point 
 handoff receipts; it stays valid for earlier records. Schema 2 names an entry point and read
 set for each execution mode and links retained history instead of embedding it. The mapping is
 in docs/engineering/local-migration-20261124/SCHEMA-MAPPING.md.
+
+The memory and knowledge catalogs have two schemas as well. Schema 2 adds source bindings,
+applicability, review and origin, which the module workflow_memory.py beside this file
+validates. Both catalogs of one snapshot use the same schema. The mapping is in
+docs/workflow/MEMORY-SCHEMA-MAPPING.md.
 """
 
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
 import hashlib
-import ipaddress
 import json
-import os
 from pathlib import Path, PurePosixPath
 import re
-import subprocess
+import subprocess  # noqa: F401 -- the helper's tests patch chat_workflow.subprocess.run; every Git call goes through workflow_memory.run_git
 import sys
 from typing import Any
-from urllib.parse import urlsplit
 
 
+def _memory_module():
+    """The sibling module, also when the helper runs as a script under python -I, which omits its directory."""
+    if __package__:
+        from . import workflow_memory
+        return workflow_memory
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("workflow_memory", Path(__file__).resolve().with_name("workflow_memory.py"))
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+workflow_memory = _memory_module()
+Invalid, require, mapping, sequence, text, choice, identifier, sha, timestamp, https = (
+    workflow_memory.Invalid, workflow_memory.require, workflow_memory.mapping, workflow_memory.sequence,
+    workflow_memory.text, workflow_memory.choice, workflow_memory.identifier, workflow_memory.sha,
+    workflow_memory.timestamp, workflow_memory.https)
+LIMIT, IDENTIFIER, SHA, SHA256 = workflow_memory.LIMIT, workflow_memory.IDENTIFIER, workflow_memory.SHA, workflow_memory.SHA256
 REGISTRY = "docs/workflow/registry.json"
-LIMIT = 2_000_000
-IDENTIFIER = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,63}\Z")
-SHA = re.compile(r"[0-9a-f]{40}\Z")
-SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 TASK_STATES = {"draft", "ready", "in_progress", "blocked", "review", "done", "retired", "cancelled"}
 CLOSED_STATES = {"done", "retired", "cancelled"}
 MODES = {"local", "browser"}
@@ -46,84 +62,12 @@ POINTER_FIELDS = {"next_action": {"status", "summary", "suggested_task", "source
 NOTICE = "Local structural check only; live GitHub state and the truth of cited evidence require separate verification."
 
 
-class Invalid(ValueError):
-    """An actionable workflow-data diagnostic."""
-
-
-def require(condition: bool, message: str) -> None:
-    if not condition:
-        raise Invalid(message)
-
-
-def mapping(value: Any, label: str) -> dict:
-    require(isinstance(value, dict), f"{label}: expected an object")
-    return value
-
-
-def sequence(value: Any, label: str, nonempty: bool = False) -> list:
-    require(isinstance(value, list), f"{label}: expected an array")
-    require(not nonempty or bool(value), f"{label}: must not be empty")
-    return value
-
-
-def text(value: Any, label: str) -> str:
-    require(isinstance(value, str) and bool(value.strip()), f"{label}: expected nonempty text")
-    return value
-
-
-def choice(value: Any, values: set[str], label: str) -> str:
-    require(isinstance(value, str) and value in values, f"{label}: expected one of {', '.join(sorted(values))}")
-    return value
-
-
-def identifier(value: Any, label: str) -> str:
-    require(isinstance(value, str) and bool(IDENTIFIER.fullmatch(value)), f"{label}: invalid identifier")
-    return value
-
-
-def sha(value: Any, label: str, optional: bool = False) -> None:
-    require((optional and value is None) or (isinstance(value, str) and bool(SHA.fullmatch(value))),
-            f"{label}: expected {'null or ' if optional else ''}40 lowercase hexadecimal characters")
-
-
-def timestamp(value: Any, label: str) -> None:
-    raw = text(value, label)
-    try:
-        parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
-    except ValueError as exc:
-        raise Invalid(f"{label}: invalid ISO timestamp") from exc
-    require(parsed.utcoffset() is not None and parsed.utcoffset().total_seconds() == 0,
-            f"{label}: expected an explicit UTC timestamp")
-
-
-def https(value: Any, label: str) -> str:
-    raw = text(value, label)
-    require(not any(c.isspace() or ord(c) < 32 for c in raw) and "\\" not in raw,
-            f"{label}: invalid URL characters")
-    try:
-        parsed = urlsplit(raw)
-        parsed.port
-    except ValueError as exc:
-        raise Invalid(f"{label}: malformed URL") from exc
-    require(parsed.scheme == "https" and bool(parsed.hostname) and parsed.username is None
-            and parsed.password is None, f"{label}: expected an HTTPS URL without credentials")
-    host = parsed.hostname
-    try:
-        ipaddress.ip_address(host)
-    except ValueError:
-        try:
-            hostname = host.encode("idna").decode("ascii")
-        except UnicodeError as exc:
-            raise Invalid(f"{label}: invalid hostname") from exc
-        require(len(hostname) <= 253 and all(re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?", part)
-                                            for part in hostname.rstrip(".").split(".")),
-                f"{label}: invalid hostname")
-    return raw
-
-
 class Project:
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, snapshot: Any = None):
+        """``snapshot`` is None for the working tree of ``root``, or a workflow_memory.CommitSnapshot."""
         self.root = root.resolve()
+        self.snapshot = snapshot
+        self.digests: dict[str, str] = {}
         self.errors: list[str] = []
         self.registry: dict = {}
         self.current: dict = {}
@@ -133,14 +77,14 @@ class Project:
         self.tasks: dict[str, dict] = {}
 
     def path(self, value: Any, label: str, exists: bool = True, directory: bool = False) -> Path:
-        raw = text(value, label)
-        require("\\" not in raw and "\x00" not in raw and "?" not in raw and "#" not in raw,
-                f"{label}: expected a repository-relative path")
-        parts = PurePosixPath(raw)
-        require(not parts.is_absolute() and not any(p in {".", ".."} for p in raw.split("/"))
-                and "" not in raw.split("/") and ":" not in raw,
-                f"{label}: unsafe repository-relative path")
-        target = self.root.joinpath(*parts.parts)
+        raw = workflow_memory.safe_relative(value, label)
+        target = self.root.joinpath(*PurePosixPath(raw).parts)
+        if self.snapshot is not None:
+            # A commit's tree has no link to follow: a symbolic link is no regular file.
+            if exists:
+                require(self.snapshot.is_dir(raw) if directory else self.snapshot.is_file(raw),
+                        f"{label}: missing {'directory' if directory else 'file'} {raw} at {self.snapshot.revision}")
+            return target
         require(target.resolve().is_relative_to(self.root), f"{label}: path escapes repository")
         if exists:
             require(target.is_dir() if directory else target.is_file(), f"{label}: missing {'directory' if directory else 'file'} {raw}")
@@ -153,25 +97,25 @@ class Project:
         else:
             self.path(raw.split("#", 1)[0], label)
 
-    def sources(self, value: Any, label: str, nonempty: bool = True) -> list:
+    def sources(self, value: Any, label: str, nonempty: bool = True, pinned: frozenset | set = frozenset()) -> list:
+        """Citations. Under catalog schema 2 a repository path whose bytes a binding pins may be absent."""
         items = sequence(value, label, nonempty)
         for i, item in enumerate(items):
-            self.source(item, f"{label}[{i}]")
+            if isinstance(item, str) and item in pinned and not item.startswith("https://"):
+                self.path(item.split("#", 1)[0], f"{label}[{i}]", exists=False)
+            else:
+                self.source(item, f"{label}[{i}]")
         return items
 
     def load(self, relative: str, versions: tuple[int, ...] = (1,)) -> dict:
         file = self.path(relative, relative)
-        require(file.stat().st_size <= LIMIT, f"{relative}: exceeds {LIMIT}-byte input limit")
-        def unique_object(pairs: list[tuple[str, Any]]) -> dict:
-            result = {}
-            for key, value in pairs:
-                require(key not in result, f"{relative}: duplicate JSON key {key}")
-                result[key] = value
-            return result
-        try:
-            data = mapping(json.loads(file.read_text(encoding="utf-8"), object_pairs_hook=unique_object), relative)
-        except (UnicodeError, json.JSONDecodeError) as exc:
-            raise Invalid(f"{relative}: invalid UTF-8 JSON: {exc}") from exc
+        if self.snapshot is not None:
+            raw = self.snapshot.read_bytes(relative, relative)
+        else:
+            require(file.stat().st_size <= LIMIT, f"{relative}: exceeds {LIMIT}-byte input limit")
+            raw = file.read_bytes()
+        self.digests[relative] = hashlib.sha256(raw).hexdigest()
+        data = workflow_memory.parse_json(raw, relative)
         require(type(data.get("schema_version")) is int and data["schema_version"] in versions,
                 f"{relative}: unsupported schema_version; expected {' or '.join(map(str, versions))}")
         return data
@@ -421,14 +365,18 @@ class Project:
             require(known is None or known["status"] not in CLOSED_STATES, f"current.unfinished: {item.get('task') if isinstance(item, dict) else item} is closed in its own record")
 
     def validate_memory(self) -> None:
-        self.memory = self.load(self.registry["memory"])
-        records = self.group(self.memory.get("records"), "memory.records")
+        self.memory = {}
+        memory = self.load(self.registry["memory"], workflow_memory.CATALOG_VERSIONS)
+        version = memory["schema_version"]
+        records = self.group(memory.get("records"), "memory.records")
         for key, record in records.items():
-            choice(record.get("kind"), {"decision", "lesson", "constraint", "open_question"}, f"memory {key}.kind")
-            choice(record.get("status"), {"current", "historical", "proposed", "unresolved", "superseded"}, f"memory {key}.status")
+            choice(record.get("kind"), workflow_memory.KINDS, f"memory {key}.kind")
+            choice(record.get("status"), workflow_memory.STATUSES, f"memory {key}.status")
             for field in ("summary", "scope", "recorded_at"):
                 text(record.get(field), f"memory {key}.{field}")
-            self.sources(record.get("sources"), f"memory {key}.sources")
+            require("superseded_by" not in record, f"memory {key}.superseded_by: not stored; the successor is computed from supersedes")
+            bindings = workflow_memory.validate_memory_v2(record, f"memory {key}") if version == 2 else {}
+            self.sources(record.get("sources"), f"memory {key}.sources", pinned=workflow_memory.pinned_citations(bindings))
             previous = record.get("supersedes")
             require(previous is None or (isinstance(previous, str) and previous in records and previous != key),
                     f"memory {key}.supersedes: must name another existing record or null")
@@ -439,24 +387,38 @@ class Project:
                 require(cursor not in seen, f"memory {key}: supersedes cycle")
                 seen.add(cursor)
                 cursor = records[cursor].get("supersedes")
+        self.memory = memory
 
     def validate_knowledge(self) -> None:
-        self.knowledge = self.load(self.registry["knowledge"])
-        terms = self.group(self.knowledge.get("terms"), "knowledge.terms")
-        capabilities = self.group(self.knowledge.get("capabilities"), "knowledge.capabilities")
+        self.knowledge = {}
+        knowledge = self.load(self.registry["knowledge"], workflow_memory.CATALOG_VERSIONS)
+        version = knowledge["schema_version"]
+        terms = self.group(knowledge.get("terms"), "knowledge.terms")
+        capabilities = self.group(knowledge.get("capabilities"), "knowledge.capabilities")
         require(not set(terms) & set(capabilities), "knowledge: term and capability IDs must be distinct")
         for key, term in terms.items():
             for field in ("term", "definition", "status"):
                 text(term.get(field), f"term {key}.{field}")
-            self.sources(term.get("authority"), f"term {key}.authority")
+            bindings = {}
+            if version == 2:
+                choice(term["status"], workflow_memory.STATUSES, f"term {key}.status")
+                bindings = workflow_memory.validate_knowledge_v2(term, f"term {key}", "authority", workflow_memory.TERM_V1_FIELDS)
+            self.sources(term.get("authority"), f"term {key}.authority", pinned=workflow_memory.pinned_citations(bindings))
         for key, capability in capabilities.items():
             for field in ("name", "description", "status", "limits"):
                 text(capability.get(field), f"capability {key}.{field}")
-            self.sources(capability.get("sources"), f"capability {key}.sources")
+            bindings = {}
+            if version == 2:
+                choice(capability["status"], workflow_memory.CAPABILITY_STATUSES, f"capability {key}.status")
+                bindings = workflow_memory.validate_knowledge_v2(capability, f"capability {key}", "sources",
+                                                                 workflow_memory.CAPABILITY_V1_FIELDS)
+            self.sources(capability.get("sources"), f"capability {key}.sources", pinned=workflow_memory.pinned_citations(bindings))
         ids = set(terms) | set(capabilities)
         seen = set()
-        for relation in sequence(self.knowledge.get("relationships"), "knowledge.relationships"):
+        for relation in sequence(knowledge.get("relationships"), "knowledge.relationships"):
             relation = mapping(relation, "knowledge.relationships")
+            if version == 2:
+                workflow_memory.closed(relation, {"subject", "relation", "object", "source"}, "knowledge.relationships")
             for field in ("subject", "object"):
                 key = identifier(relation.get(field), f"relationship.{field}")
                 require(key in ids, f"relationship.{field}: unknown knowledge ID {key}")
@@ -465,6 +427,12 @@ class Project:
             key = (relation["subject"], relation["relation"], relation["object"])
             require(key not in seen, "knowledge.relationships: duplicate relationship")
             seen.add(key)
+        self.knowledge = knowledge
+
+    def validate_catalog_links(self) -> None:
+        # Only two catalogs that each validated are compared; a broken one already has its diagnostic.
+        if self.memory and self.knowledge:
+            workflow_memory.validate_links(self.memory, self.knowledge)
 
     def validate(self) -> dict:
         try:
@@ -472,7 +440,24 @@ class Project:
         except (Invalid, OSError, UnicodeError, RuntimeError) as exc:
             self.errors.append(str(exc))
             return self.report()
-        for procedure in (self.validate_current, self.validate_tasks, self.validate_memory, self.validate_knowledge):
+        for procedure in (self.validate_current, self.validate_tasks, self.validate_memory, self.validate_knowledge,
+                          self.validate_catalog_links):
+            try:
+                procedure()
+            except (Invalid, OSError, UnicodeError, RuntimeError) as exc:
+                self.errors.append(str(exc))
+        return self.report()
+
+    def validate_catalogs(self) -> dict:
+        """Only the two catalogs and the registry that names them, from the selected snapshot (memory-audit --ref)."""
+        try:
+            self.registry = self.load(REGISTRY, (1, 2))
+            for key in ("memory", "knowledge"):
+                self.path(self.registry.get(key), f"registry.{key}")
+        except (Invalid, OSError, UnicodeError, RuntimeError) as exc:
+            self.errors.append(str(exc))
+            return self.report()
+        for procedure in (self.validate_memory, self.validate_knowledge, self.validate_catalog_links):
             try:
                 procedure()
             except (Invalid, OSError, UnicodeError, RuntimeError) as exc:
@@ -482,19 +467,94 @@ class Project:
     def report(self) -> dict:
         return {"passed": not self.errors, "errors": self.errors, "tasks_checked": len(self.tasks), "notice": NOTICE}
 
+    def catalog_bytes(self, name: str) -> bytes:
+        """The catalog's bytes now, refused when they differ from the bytes that were validated."""
+        relative = self.registry[name]
+        raw = (self.root / relative).read_bytes()
+        require(hashlib.sha256(raw).hexdigest() == self.digests[relative], f"{relative}: changed while the helper ran; nothing was written")
+        return raw
+
+    def memory_migrate(self, output_dir: Path | None, write: bool, expected: dict[str, str | None],
+                       compare_to: str | None, candidate_dir: Path | None) -> dict:
+        """The explicit migration: a candidate outside the checkout, a digest-guarded write, or a comparison with a commit."""
+        if compare_to is not None:
+            return self.migration_comparison(compare_to, candidate_dir)
+        require(output_dir is not None or write, "memory-migrate: give --output-dir for a candidate, or --write with the expected digests")
+        inputs = {name: {"path": self.registry[name], "sha256": self.digests[self.registry[name]],
+                         "schema_version": document["schema_version"], "bytes_read": self.catalog_bytes(name)}
+                  for name, document in (("memory", self.memory), ("knowledge", self.knowledge))}
+        contract_file = self.path(workflow_memory.MAPPING_DOCUMENT, "memory-migrate.contract")
+        contract_text = contract_file.read_bytes()
+        revision = re.search(rb"\*\*Revision (\d+),", contract_text)
+        contract = {"path": workflow_memory.MAPPING_DOCUMENT, "revision": int(revision.group(1)) if revision else None,
+                    "sha256": hashlib.sha256(contract_text).hexdigest()}
+        memory_bytes, knowledge_bytes, report = workflow_memory.mapping_report(inputs, self.memory, self.knowledge, contract)
+        written, location = [], None
+        if output_dir is not None:
+            target = output_dir.resolve()
+            require(not target.is_relative_to(self.root), "memory-migrate: the output directory must be outside the checkout")
+            require(not target.exists() or (target.is_dir() and not any(target.iterdir())),
+                    "memory-migrate: the output directory must be new or empty")
+            target.mkdir(parents=True, exist_ok=True)
+            for name, data in (("memory.json", memory_bytes), ("knowledge.json", knowledge_bytes),
+                               ("MAPPING-REPORT.json", workflow_memory.serialize(report))):
+                with (target / name).open("xb") as stream:
+                    stream.write(data)
+            location = str(target)
+        if write:
+            for name in ("memory", "knowledge"):
+                workflow_memory.sha256_value(expected.get(name), f"memory-migrate --expect-{name}-sha256")
+                require(inputs[name]["sha256"] == expected[name],
+                        f"memory-migrate: {self.registry[name]} differs from the expected SHA-256; nothing was written")
+            for name, data in (("memory", memory_bytes), ("knowledge", knowledge_bytes)):
+                file = self.root / self.registry[name]
+                # Each file is rechecked immediately before its own replacement.
+                require(hashlib.sha256(file.read_bytes()).hexdigest() == expected[name],
+                        f"memory-migrate: {self.registry[name]} changed before it was replaced; written so far: {written or 'nothing'}")
+                if file.read_bytes() != data:
+                    try:
+                        workflow_memory.replace_file(file, data)
+                    except OSError as exc:
+                        raise Invalid(f"memory-migrate: replacing {self.registry[name]} failed ({exc}); already replaced: "
+                                      f"{', '.join(written) or 'nothing'}. Inspect both catalogs and Git before any retry.") from exc
+                    written.append(self.registry[name])
+        return {"passed": True, "mode": "write" if write else "candidate", "output_dir": location, "written": written,
+                "report": report, "notice": NOTICE}
+
+    def migration_comparison(self, revision: str, candidate_dir: Path | None) -> dict:
+        baseline = Project(self.root, workflow_memory.CommitSnapshot(self.root, revision))
+        checked = baseline.validate_catalogs()
+        require(checked["passed"], "memory-migrate --compare-to: the baseline catalogs do not validate: " + "; ".join(checked["errors"]))
+        if candidate_dir is None:
+            memory, knowledge = self.memory, self.knowledge
+            compared = {name: {"path": self.registry[name], "sha256": self.digests[self.registry[name]], "source": "working tree"}
+                        for name in ("memory", "knowledge")}
+        else:
+            documents, compared = {}, {}
+            for name in ("memory", "knowledge"):
+                raw = (candidate_dir / f"{name}.json").read_bytes()
+                documents[name] = workflow_memory.parse_json(raw, f"{name}.json")
+                compared[name] = {"path": f"{name}.json", "sha256": hashlib.sha256(raw).hexdigest(), "source": "candidate directory"}
+            memory, knowledge = documents["memory"], documents["knowledge"]
+        result = workflow_memory.compare_catalogs(baseline.memory, baseline.knowledge, memory, knowledge)
+        identity = {name: {"path": baseline.registry[name], "git_blob": baseline.snapshot.entry(baseline.registry[name])[1],
+                           "sha256": baseline.digests[baseline.registry[name]], "schema_version": document["schema_version"]}
+                    for name, document in (("memory", baseline.memory), ("knowledge", baseline.knowledge))}
+        for name, document in (("memory", memory), ("knowledge", knowledge)):
+            compared[name]["schema_version"] = document.get("schema_version")
+        return {"output_schema": workflow_memory.COMPARISON_SCHEMA, "baseline": {"revision": revision, **identity},
+                "compared": compared, **result,
+                "notice": "Read-only comparison; the baseline bytes come from Git objects of the named commit. " + NOTICE}
+
+    def memory_audit(self, snapshot: Any, paths: tuple = (), capabilities: tuple = ()) -> dict:
+        catalogs = {name: {"path": self.registry[name], "sha256": self.digests[self.registry[name]]} for name in ("memory", "knowledge")}
+        return workflow_memory.audit(self.memory, self.knowledge, snapshot, catalogs, paths, capabilities, NOTICE)
+
     def local_git(self, top_only: bool = False) -> dict:
         # Another repository named in the caller's environment is not this checkout, and nothing is fetched.
-        environment = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-        environment["GIT_NO_LAZY_FETCH"] = "1"
-
         def run(*args: str) -> str | None:
-            try:
-                output = subprocess.run(["git", "--no-optional-locks", "-c", "core.fsmonitor=false",
-                                         "-C", str(self.root), *args], capture_output=True,
-                                        text=True, timeout=5, check=True, env=environment)
-                return output.stdout.strip()
-            except (OSError, subprocess.SubprocessError):
-                return None
+            done = workflow_memory.run_git(self.root, *args, timeout=5)
+            return done.stdout.decode("utf-8", "replace").strip() if done is not None and done.returncode == 0 else None
         head = run("rev-parse", "HEAD")
         if top_only and head and Path(run("rev-parse", "--show-toplevel") or "/").resolve() != self.root:
             head = None  # A surrounding repository is not this checkout.
@@ -610,11 +670,22 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1], help="repository checkout root")
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("check", "brief", "lookup", "new-task"):
+    for name in ("check", "brief", "lookup", "new-task", "memory-audit", "memory-migrate"):
         command = commands.add_parser(name)
         command.add_argument("--json", action="store_true", help="emit machine-readable JSON")
         if name == "lookup":
             command.add_argument("query")
+        if name == "memory-audit":
+            command.add_argument("--ref", help="full commit SHA: read both catalogs and the current inputs from this commit")
+            command.add_argument("--path", action="append", default=[], help="report only the entries that this path affects")
+            command.add_argument("--capability", action="append", default=[], help="report only the entries that this capability affects")
+        if name == "memory-migrate":
+            command.add_argument("--output-dir", type=Path, help="new or empty directory outside the checkout for the candidate and its report")
+            command.add_argument("--write", action="store_true", help="replace both catalogs in the checkout; needs both expected digests")
+            command.add_argument("--expect-memory-sha256", help="SHA-256 that the memory catalog must have before it is replaced")
+            command.add_argument("--expect-knowledge-sha256", help="SHA-256 that the knowledge catalog must have before it is replaced")
+            command.add_argument("--compare-to", help="full commit SHA: compare with the catalogs of this commit and write nothing")
+            command.add_argument("--candidate-dir", type=Path, help="with --compare-to: compare this candidate instead of the working tree")
         if name == "new-task":
             command.add_argument("id")
             command.add_argument("--title", required=True)
@@ -623,7 +694,17 @@ def main(argv: list[str] | None = None) -> int:
             command.add_argument("--mode", help="execution mode to record, local or browser; required before the task is selected")
     args = parser.parse_args(argv)
     project = Project(args.root)
-    result = project.validate()
+    snapshot = None
+    if args.command == "memory-audit" and args.ref is not None:
+        # One commit for both catalogs; the working tree, valid or not, is not read.
+        try:
+            snapshot = workflow_memory.CommitSnapshot(project.root, args.ref)
+            project = Project(args.root, snapshot)
+            result = project.validate_catalogs()
+        except (Invalid, OSError, RuntimeError) as exc:
+            result = {"passed": False, "errors": [str(exc)], "notice": NOTICE}
+    else:
+        result = project.validate()
     if result["passed"]:
         try:
             if args.command == "brief":
@@ -632,10 +713,17 @@ def main(argv: list[str] | None = None) -> int:
                 result = project.lookup(args.query)
             elif args.command == "new-task":
                 result = project.new_task(args.id, args.title, args.intent, args.base, args.mode)
+            elif args.command == "memory-audit":
+                result = project.memory_audit(snapshot or workflow_memory.WorkingTree(project.root),
+                                              tuple(args.path), tuple(args.capability))
+            elif args.command == "memory-migrate":
+                result = project.memory_migrate(args.output_dir, args.write,
+                                                {"memory": args.expect_memory_sha256, "knowledge": args.expect_knowledge_sha256},
+                                                args.compare_to, args.candidate_dir)
         except (Invalid, OSError, RuntimeError) as exc:
             result = {"passed": False, "errors": [str(exc)], "notice": NOTICE}
     failed = result.get("passed") is False
-    if args.json or args.command in {"brief", "lookup"}:
+    if args.json or args.command in {"brief", "lookup", "memory-audit", "memory-migrate"}:
         print(json.dumps(result, indent=2, ensure_ascii=False))
     elif failed:
         print("Workflow check failed:")

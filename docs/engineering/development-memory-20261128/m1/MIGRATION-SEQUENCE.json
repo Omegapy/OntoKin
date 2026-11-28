@@ -1,0 +1,91 @@
+{
+  "schema": "ontokin.development-memory.update-sequence/1",
+  "task": "MEMORY-M1-20261128",
+  "change": "Mechanical migration of docs/workflow/memory.json and docs/workflow/knowledge.json to schema_version 2",
+  "contract": {
+    "path": "docs/workflow/MEMORY-SCHEMA-MAPPING.md",
+    "revision": 1,
+    "sha256": "f5572afeae80a44d34096d42d52d39ba5b5068b36974ef2fcabdb1ad480207cb"
+  },
+  "canonical_writer": "The task's Director (owner token in docs/workflow/tasks/MEMORY-M1-20261128/task.json); no other writer was assigned",
+  "steps": [
+    {
+      "step": 1,
+      "rule": "Read memory and knowledge from one identified baseline",
+      "observed": "step 1-2 baseline commit 34e0b2aa66dfbbe8f51d064400ad4d0290d8f3c0 observed 2026-11-28T18:07:35Z",
+      "detail": [
+        "memory blob 826f3980917f5b23a3b4cfbdb711370e8eeb4f8f sha256 6cd249d5b5f922f7b67cd8ef16b11309e6d4a57360fdd086f075f746e1088e47 worktree 6cd249d5b5f922f7b67cd8ef16b11309e6d4a57360fdd086f075f746e1088e47",
+        "knowledge blob cc3f073f880fa842a16fae0a44ccf030248f9cd8 sha256 b785e168ccafcf5887b5eb83e0b6a92f701151f2ec39b41ce3cd3835a807c2bf worktree b785e168ccafcf5887b5eb83e0b6a92f701151f2ec39b41ce3cd3835a807c2bf"
+      ]
+    },
+    {
+      "step": 2,
+      "rule": "Record expected content digests before editing",
+      "expected_sha256": {
+        "memory": "6cd249d5b5f922f7b67cd8ef16b11309e6d4a57360fdd086f075f746e1088e47",
+        "knowledge": "b785e168ccafcf5887b5eb83e0b6a92f701151f2ec39b41ce3cd3835a807c2bf"
+      },
+      "observed": "Taken from the Git objects of the baseline commit and equal to the working-tree bytes"
+    },
+    {
+      "step": 3,
+      "rule": "Prepare a candidate in the assigned worktree",
+      "command": ".venv/bin/python tools/chat_workflow.py memory-migrate --output-dir <OntoKin-local>/memory-m1/migration/candidate",
+      "observed": "Candidate written outside the checkout; outputs {'memory': {'sha256': 'a0fd1a5956fb778dda5134ec9793620c69e7ea429c23a1328c759fa1caa6f839', 'bytes': 17586, 'schema_version': 2}, 'knowledge': {'sha256': '68c2234e54d9ec3ff766edb12f82dd111cb9645be38f52f4b41f9a20bf8ce30a', 'bytes': 13724, 'schema_version': 2}}"
+    },
+    {
+      "step": 4,
+      "rule": "Validate the complete candidate and inspect its evidence",
+      "observed": {
+        "comparison_with_baseline": true,
+        "differences": [],
+        "check_on_an_exported_copy_with_the_candidate": true,
+        "tasks_checked": 15,
+        "audit_on_that_copy": {
+          "legacy_unverified": 40
+        },
+        "mapping_report_entries": 40,
+        "note": "The copy was made with git archive of the baseline commit into <OntoKin-local>/memory-m1/migration/validate-tree"
+      }
+    },
+    {
+      "step": 5,
+      "rule": "Recheck the expected input versions before applying the change",
+      "command": ".venv/bin/python tools/chat_workflow.py memory-migrate --write --expect-memory-sha256 6cd249d5... --expect-knowledge-sha256 b785e168... --output-dir <OntoKin-local>/memory-m1/migration/write",
+      "observed": "The command compared both current digests with the expected ones, and each file again immediately before its own atomic replacement; both matched and both files were written",
+      "written": [
+        "docs/workflow/memory.json",
+        "docs/workflow/knowledge.json"
+      ]
+    },
+    {
+      "step": 6,
+      "rule": "If another writer changed the inputs, preserve both proposals and reconcile",
+      "observed": "step 5-6 recheck at 2026-11-28T18:07:52Z: remote branch head de2f81d506e67892521d38ad24544b90f99d7086; local HEAD 34e0b2aa66dfbbe8f51d064400ad4d0290d8f3c0; status: 0 changed paths. No other writer: the branch is owned by this task and no other worktree edits it."
+    },
+    {
+      "step": 7,
+      "rule": "Publish through the existing conditional Git and pull-request procedure",
+      "observed": "Committed on work/memory-m1-evidence-foundation and pushed; main is written only at integration under the lease (TASK-019). Git reveals this commit; no record names it."
+    },
+    {
+      "step": 8,
+      "rule": "Read the publication back and run the applicable checks",
+      "observed": "Recorded with the task's evidence after the push: the remote branch head, check at every commit since the base and the audit at the commit."
+    }
+  ],
+  "written_bytes": {
+    "memory": {
+      "sha256": "a0fd1a5956fb778dda5134ec9793620c69e7ea429c23a1328c759fa1caa6f839",
+      "bytes": 17586,
+      "schema_version": 2
+    },
+    "knowledge": {
+      "sha256": "68c2234e54d9ec3ff766edb12f82dd111cb9645be38f52f4b41f9a20bf8ce30a",
+      "bytes": 13724,
+      "schema_version": 2
+    },
+    "equal_to_reviewed_candidate": true
+  },
+  "two_files": "Each catalog was replaced atomically by its own operation; the two replacements are not one transaction. The commit that holds both files is the publication boundary."
+}

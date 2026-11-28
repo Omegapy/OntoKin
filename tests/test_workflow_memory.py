@@ -1,0 +1,1231 @@
+"""Controls for development memory: catalog schema 2, source assessment, the audit and the migration.
+
+Each evidence test builds a fixture project, changes real bytes of a file or a Git object and
+runs the helper's own reader, as MEMORY-POLICY.md and the requirements document ask.
+"""
+
+from contextlib import redirect_stdout
+from copy import deepcopy
+import hashlib
+import inspect
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import socket
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from tools import chat_workflow, workflow_memory
+from tools.chat_workflow import Project, main
+
+HERE = Path(__file__).resolve().parent
+FIXTURES = HERE / "fixtures" / "workflow_memory"
+HELPER = HERE.parent / "tools" / "chat_workflow.py"
+PRE_MIGRATION_SHA256 = {"memory-v1.json": "6cd249d5b5f922f7b67cd8ef16b11309e6d4a57360fdd086f075f746e1088e47",
+                        "knowledge-v1.json": "b785e168ccafcf5887b5eb83e0b6a92f701151f2ec39b41ce3cd3835a807c2bf"}
+V2_MEMORY_DEFAULTS = {"claim_class": "legacy_unclassified", "limitations": None, "tags": [], "related_capabilities": [],
+                      "source_bindings": [], "applicability": None, "review": None, "origin": None}
+V2_KNOWLEDGE_DEFAULTS = {"source_bindings": [], "applicability": None, "review": None, "origin": None}
+
+
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+class ProjectFixture(unittest.TestCase):
+    """A valid schema-2 workflow project in a temporary directory, with small version-2 catalogs."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name).resolve()
+        self.root = self.base / "repo"
+        self.root.mkdir()
+        for path, content in (("LOCAL-START-HERE.md", "Local entry.\n"), ("CHATGPT-START-HERE.md", "Browser entry.\n"),
+                              ("AGENTS.md", "Preserve evidence.\n"), ("docs/workflow/HANDOFF.md", "# Handoff\n"),
+                              ("docs/decision.md", "The accepted decision.\n"), ("src/feature.py", "VALUE = 1\n"),
+                              ("tests/test_feature.py", "assert True\n"), ("evidence/result.json", '{"outcome": "passed"}\n'),
+                              ("evidence/run.log", "run log\n"),
+                              (".agents/skills/continue-project/SKILL.md",
+                               "---\nname: continue-project\ndescription: Continue one bounded task.\n---\nRead.\n")):
+            self.write(path, content)
+        self.write("evidence/CURRENT-before.json", json.dumps({"historical_handoff": {"scope": "old"}}))
+        retained = (self.root / "evidence/CURRENT-before.json").read_bytes()
+        self.registry = {"schema_version": 2, "repository": "Omegapy/OntoKin",
+                         "modes": {"local": {"entrypoint": "LOCAL-START-HERE.md", "required_reads": ["LOCAL-START-HERE.md", "AGENTS.md"],
+                                             "declared_by": "Entry document"},
+                                   "browser": {"entrypoint": "CHATGPT-START-HERE.md", "required_reads": ["CHATGPT-START-HERE.md", "AGENTS.md"],
+                                               "declared_by": "Entry document"}},
+                         "skills": [{"id": "continue-project", "path": ".agents/skills/continue-project/SKILL.md", "when": "Resume"}],
+                         "task_root": "docs/workflow/tasks", "memory": "docs/workflow/memory.json",
+                         "knowledge": "docs/workflow/knowledge.json", "current": "docs/workflow/CURRENT.json"}
+        self.current = {"schema_version": 2, "project": "Omegapy/OntoKin", "latest_task": "T1", "active_task": None,
+                        "execution_mode": None, "observed_main": "1" * 40, "snapshot_date": "2026-11-28T00:00:00Z",
+                        "next_action": {"status": "awaiting_user_direction", "summary": "Await direction",
+                                        "suggested_task": "None", "sources": ["AGENTS.md"]},
+                        "checkpoint": {"record": None, "session": None}, "unfinished": [], "boundaries": ["Test project"],
+                        "delivery_policy": {"local": {"contract": "docs/workflow/HANDOFF.md", "zip_required": False, "completion_gate": "Records"},
+                                            "browser": {"kind": "browser-session", "required": True, "contract": "docs/workflow/HANDOFF.md",
+                                                        "folder": "OntoKin", "completion_gate": "Saved ZIP"}},
+                        "history": [{"path": "evidence/CURRENT-before.json", "sha256": digest(retained), "bytes": len(retained),
+                                     "source_commit": "2" * 40, "holds": ["historical_handoff"], "purpose": "Earlier record"}]}
+        self.task = {"schema_version": 1, "id": "T1", "title": "Task", "intent": "Intent", "status": "draft", "owner": "unassigned",
+                     "branch": "unassigned", "base_sha": "1" * 40, "requirements": [], "plan": [], "checks": [],
+                     "completion": {"implementation_commit": None, "merge_commit": None, "pull_request": None,
+                                    "branch_disposition": "active", "evidence": []}, "next_action": "Plan it"}
+        self.memory = {"schema_version": 2, "records": [
+            dict({"id": "M01", "kind": "decision", "summary": "Accepted source is authoritative for object meaning.", "status": "current",
+                  "sources": ["docs/decision.md", "AGENTS.md#preservation"], "scope": "Product direction",
+                  "recorded_at": "2026-11-18", "supersedes": None}, **deepcopy(V2_MEMORY_DEFAULTS)),
+            dict({"id": "M02", "kind": "lesson", "summary": "The feature value is one.", "status": "current",
+                  "sources": ["src/feature.py", "tests/test_feature.py"], "scope": "Feature checks",
+                  "recorded_at": "2026-11-20", "supersedes": None}, **deepcopy(V2_MEMORY_DEFAULTS))]}
+        self.knowledge = {"schema_version": 2,
+                          "terms": [dict({"id": "source", "term": "Accepted source", "definition": "Source owns meaning",
+                                          "authority": ["docs/decision.md"], "status": "current"}, **deepcopy(V2_KNOWLEDGE_DEFAULTS))],
+                          "relationships": [{"subject": "feature", "relation": "uses", "object": "source", "source": "AGENTS.md"}],
+                          "capabilities": [dict({"id": "feature", "name": "Feature", "description": "A finite feature",
+                                                 "status": "partial", "sources": ["src/feature.py"], "limits": "Finite"},
+                                                **deepcopy(V2_KNOWLEDGE_DEFAULTS))]}
+        self.save()
+
+    def write(self, path, content):
+        target = self.root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if isinstance(content, bytes):
+            target.write_bytes(content)
+        else:
+            target.write_text(content, encoding="utf-8")
+
+    def save(self):
+        for path, value in (("docs/workflow/registry.json", self.registry), ("docs/workflow/CURRENT.json", self.current),
+                            (f"{self.registry['task_root']}/T1/task.json", self.task), ("docs/workflow/memory.json", self.memory),
+                            ("docs/workflow/knowledge.json", self.knowledge)):
+            self.write(path, json.dumps(value, indent=2) + "\n")
+
+    def check(self):
+        self.save()
+        return Project(self.root).validate()
+
+    def rejected(self, *fragments):
+        report = self.check()
+        self.assertFalse(report["passed"], report)
+        joined = "\n".join(report["errors"])
+        for fragment in fragments:
+            self.assertIn(fragment, joined)
+        return joined
+
+    def run_cli(self, *args):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            code = main(["--root", str(self.root), *args])
+        return code, output.getvalue()
+
+    def snapshot(self):
+        return {p.relative_to(self.root).as_posix(): digest(p.read_bytes())
+                for p in self.root.rglob("*") if p.is_file() and ".git" not in p.relative_to(self.root).parts}
+
+    def record(self, key):
+        return next(r for r in self.memory["records"] if r["id"] == key)
+
+    @staticmethod
+    def binding(key, source_ref, path=..., *, role="context", use="evidence", revision=None, sha256=None, basis=None, locator=None):
+        return {"id": key, "source_ref": source_ref, "role": role, "path": source_ref.split("#", 1)[0] if path is ... else path,
+                "revision": revision, "sha256": sha256, "byte_basis": basis, "locator": locator, "use": use}
+
+
+class LegacyMixin:
+    """Installs exact copies of the pre-migration catalogs, with a placeholder at every path they cite."""
+
+    def install_legacy(self):
+        # The legacy catalogs cite files in earlier task directories; the fixture keeps its own task elsewhere.
+        self.registry["task_root"] = "records/tasks"
+        self.save()
+        for name in ("memory", "knowledge"):
+            data = (FIXTURES / f"{name}-v1.json").read_bytes()
+            self.assertEqual(digest(data), PRE_MIGRATION_SHA256[f"{name}-v1.json"], "The fixture is no longer the pre-migration copy.")
+            self.write(f"docs/workflow/{name}.json", data)
+        cited = set()
+        memory = json.loads((FIXTURES / "memory-v1.json").read_text())
+        knowledge = json.loads((FIXTURES / "knowledge-v1.json").read_text())
+        for record in memory["records"]:
+            cited.update(record["sources"])
+        for term in knowledge["terms"]:
+            cited.update(term["authority"])
+        for capability in knowledge["capabilities"]:
+            cited.update(capability["sources"])
+        cited.update(relation["source"] for relation in knowledge["relationships"])
+        for citation in cited:
+            if not citation.startswith("https://") and not (self.root / citation.split("#", 1)[0]).exists():
+                self.write(citation.split("#", 1)[0], "Cited file of the legacy fixture.\n")
+        return memory, knowledge
+
+
+class LegacyCatalogTests(LegacyMixin, ProjectFixture):
+    """MEM-AC-02: version-1 catalogs, exact copies of the pre-migration bytes, stay readable."""
+
+    def test_legacy_fixtures_load_validate_and_are_not_rewritten(self):
+        memory, knowledge = self.install_legacy()
+        before = self.snapshot()
+        report = Project(self.root).validate()
+        self.assertTrue(report["passed"], report)
+        for args in (("check", "--json"), ("brief", "--json"), ("lookup", "hinge", "--json")):
+            with self.subTest(args=args):
+                code, output = self.run_cli(*args)
+                self.assertEqual(code, 0, output)
+                self.assertEqual(self.snapshot(), before, "Reading version-1 data wrote a file.")
+        project = Project(self.root)
+        project.validate()
+        self.assertEqual(project.memory, memory)
+        self.assertEqual(project.knowledge, knowledge)
+        self.assertNotIn("claim_class", json.dumps(project.memory), "Reading invented version-2 evidence.")
+
+    def test_legacy_lookup_keeps_its_four_keys(self):
+        self.install_legacy()
+        code, output = self.run_cli("lookup", "hinge admission", "--json")
+        self.assertEqual(code, 0, output)
+        result = json.loads(output)
+        self.assertEqual(set(result), {"query", "matches", "method", "notice"})
+        # Observed with the helper of the pre-migration revision 816a668b on the real catalogs.
+        self.assertEqual([m["record"]["id"] for m in result["matches"]],
+                         ["MEM-005", "memory-c265-next-interface", "memory-c266-input-binding", "source-hinge-observation",
+                          "hinge-source-artifact-comparison", "hinge-historical-admission", "hinge-input-binding"])
+
+
+class RejectionTests(ProjectFixture):
+    """MEM-AC-03 in both schemas: each rejection names the offending field or record."""
+
+    def as_version_1(self):
+        self.memory["schema_version"] = self.knowledge["schema_version"] = 1
+        for record in self.memory["records"]:
+            for key in V2_MEMORY_DEFAULTS:
+                record.pop(key)
+        for entry in self.knowledge["terms"] + self.knowledge["capabilities"]:
+            for key in V2_KNOWLEDGE_DEFAULTS:
+                entry.pop(key)
+
+    def each_version(self):
+        for version in (1, 2):
+            with self.subTest(version=version):
+                self.setUp()
+                if version == 1:
+                    self.as_version_1()
+                self.assertTrue(self.check()["passed"])
+                yield version
+
+    def test_malformed_schema_and_unknown_version(self):
+        for version in self.each_version():
+            for value, fragment in (("{bad", "invalid UTF-8 JSON"), ("[]", "expected an object"),
+                                    ('{"records": []}', "unsupported schema_version")):
+                self.write("docs/workflow/memory.json", value)
+                report = Project(self.root).validate()
+                self.assertFalse(report["passed"])
+                self.assertIn(fragment, "\n".join(report["errors"]))
+                self.assertIn("docs/workflow/memory.json", "\n".join(report["errors"]))
+            for value in (0, 3, "2", True, None):
+                self.memory["schema_version"] = value
+                self.rejected("docs/workflow/memory.json: unsupported schema_version; expected 1 or 2")
+            self.memory["schema_version"] = version
+
+    def test_duplicate_keys_and_ids(self):
+        for version in self.each_version():
+            self.save()
+            raw = (self.root / "docs/workflow/knowledge.json").read_text()
+            self.write("docs/workflow/knowledge.json", raw.replace('"terms":', '"schema_version": 1, "terms":', 1))
+            report = Project(self.root).validate()
+            self.assertIn("docs/workflow/knowledge.json: duplicate JSON key schema_version", "\n".join(report["errors"]))
+            self.memory["records"].append(deepcopy(self.memory["records"][0]))
+            self.rejected("memory.records: duplicate id M01")
+            self.memory["records"].pop()
+
+    def test_unsafe_paths(self):
+        for version in self.each_version():
+            for value in ("../outside.md", "/etc/passwd", "docs/../AGENTS.md", "docs\\AGENTS.md", "docs//decision.md"):
+                self.record("M02")["sources"] = [value]
+                self.rejected("memory M02.sources[0]")
+            outside = self.base / "outside.md"
+            outside.write_text("outside")
+            link = self.root / "escape.md"
+            if not link.is_symlink():
+                link.symlink_to(outside)
+            self.record("M02")["sources"] = ["escape.md"]
+            self.rejected("memory M02.sources[0]: path escapes repository")
+            self.record("M02")["sources"] = ["src/missing.py"]
+            self.rejected("memory M02.sources[0]: missing file src/missing.py")
+
+    def test_replacement_links(self):
+        for version in self.each_version():
+            self.record("M02")["supersedes"] = "M02"
+            self.rejected("memory M02.supersedes: must name another existing record or null")
+            self.record("M02")["supersedes"] = "M99"
+            self.rejected("memory M02.supersedes: must name another existing record or null")
+            self.record("M02")["supersedes"] = "M01"
+            self.record("M01")["supersedes"] = "M02"
+            self.rejected("supersedes cycle")
+            self.record("M01")["supersedes"] = None
+            self.record("M02")["supersedes"] = None
+            self.record("M02")["superseded_by"] = "M01"
+            self.rejected("memory M02.superseded_by: not stored; the successor is computed from supersedes")
+
+
+class SchemaTwoTests(ProjectFixture):
+    """The version-2 contract: vocabularies, null rules, bindings and the links between the catalogs."""
+
+    def test_claim_classes_and_null_rules(self):
+        for value in sorted(workflow_memory.CLAIM_CLASSES):
+            self.record("M01")["claim_class"] = value
+            self.assertTrue(self.check()["passed"], value)
+        for value in ("high_confidence", None, 3):
+            self.record("M01")["claim_class"] = value
+            self.rejected("memory M01.claim_class: expected one of")
+        self.record("M01")["claim_class"] = "accepted_decision"
+        for value in (None, [], ["Finite profile only"]):
+            self.record("M01")["limitations"] = value
+            self.assertTrue(self.check()["passed"], value)
+        for value in ("Finite", [""], [3]):
+            self.record("M01")["limitations"] = value
+            self.rejected("memory M01.limitations")
+        self.record("M01")["limitations"] = None
+        del self.record("M01")["origin"]
+        self.rejected("memory M01.origin: required in schema 2, null or empty when unknown")
+
+    def test_tags_and_capabilities(self):
+        self.record("M01")["tags"] = ["authority", "semantics"]
+        self.record("M01")["related_capabilities"] = ["feature"]
+        self.assertTrue(self.check()["passed"])
+        self.record("M01")["tags"] = ["authority", "authority"]
+        self.rejected("memory M01.tags: repeated value")
+        self.record("M01")["tags"] = ["confidence"]
+        self.rejected("memory M01.tags[0]: expected one of")
+        self.record("M01")["tags"] = []
+        self.record("M01")["related_capabilities"] = ["missing-capability"]
+        self.rejected("catalog_inconsistent: memory M01.related_capabilities names unknown capability missing-capability")
+
+    def test_bindings_correspond_to_citations(self):
+        record = self.record("M01")
+        record["source_bindings"] = [self.binding("b1", "docs/decision.md", role="decision", use="both", revision="a" * 40,
+                                                  sha256="b" * 64, basis="git_blob"),
+                                     self.binding("b2", "AGENTS.md#preservation", role="context", locator="#preservation")]
+        record["applicability"] = {"conditions": [], "execution_modes": ["local"], "environments": [], "check_bindings": ["b1"]}
+        self.assertTrue(self.check()["passed"])
+        for change, fragment in (
+                (lambda b: b.update(source_ref="docs/other.md"), "memory M01 binding b1.source_ref: matches no citation of the record"),
+                (lambda b: b.update(path="src/feature.py"), "memory M01 binding b1.path: identifies another source than its citation names"),
+                (lambda b: b.update(byte_basis=None), "memory M01 binding b1: a digest needs its byte basis"),
+                (lambda b: b.update(revision=None), "memory M01 binding b1: a git_blob digest needs the revision of its blob"),
+                (lambda b: b.update(role="proof"), "memory M01 binding b1.role: expected one of"),
+                (lambda b: b.update(use="always"), "memory M01 binding b1.use: expected one of"),
+                (lambda b: b.update(sha256="B" * 64), "memory M01 binding b1.sha256"),
+                (lambda b: b.update(receipt=None), "memory M01 binding b1.receipt: only a binding with role receipt has one"),
+                (lambda b: b.update(extra=True), "memory M01.source_bindings[0].extra: not a field of schema 2"),
+                (lambda b: b.pop("locator"), "memory M01.source_bindings[0].locator: required, null when unknown")):
+            with self.subTest(fragment=fragment):
+                kept = deepcopy(record["source_bindings"][0])
+                change(record["source_bindings"][0])
+                report = self.check()
+                record["source_bindings"][0] = kept
+                self.assertFalse(report["passed"])
+                self.assertIn(fragment, "\n".join(report["errors"]))
+        record["source_bindings"].append(deepcopy(record["source_bindings"][1]))
+        self.rejected("memory M01.source_bindings: duplicate binding id b2")
+
+    def test_partial_coverage_and_unknown_values_are_valid(self):
+        record = self.record("M02")
+        record["source_bindings"] = [self.binding("impl", "src/feature.py", role="implementation", use="input")]
+        record["applicability"] = {"conditions": ["Feature profile"], "execution_modes": [], "environments": [], "check_bindings": ["impl"]}
+        self.assertTrue(self.check()["passed"], "One unbound citation and an unknown digest are allowed.")
+        record["applicability"]["check_bindings"] = []
+        self.rejected("check_bindings: must list exactly the bindings whose use is input or both")
+        record["applicability"]["check_bindings"] = ["impl", "nothing"]
+        self.rejected("check_bindings: unknown binding nothing")
+
+    def test_external_citations_are_never_given_invented_bytes(self):
+        record = self.record("M02")
+        url = "https://example.invalid/report"
+        pinned = "https://github.com/Omegapy/OntoKin/blob/" + "c" * 40 + "/src/feature.py"
+        record["sources"] = ["src/feature.py", url, pinned]
+        record["source_bindings"] = [self.binding("ext", url, path=None), self.binding("pin", pinned, path="src/feature.py",
+                                                                                      revision="c" * 40, sha256="d" * 64, basis="git_blob")]
+        self.assertTrue(self.check()["passed"])
+        record["source_bindings"][0]["path"] = None
+        record["source_bindings"][0]["sha256"], record["source_bindings"][0]["byte_basis"] = "e" * 64, "working_tree"
+        self.rejected("memory M02 binding ext: an external citation without local bytes carries no revision or digest")
+        record["source_bindings"][0].update(sha256=None, byte_basis=None)
+        record["source_bindings"][1]["revision"] = "f" * 40
+        self.rejected("memory M02 binding pin.path: identifies another source than its citation names")
+
+    def test_missing_cited_path_needs_a_pinned_binding(self):
+        record = self.record("M02")
+        record["sources"] = ["src/feature.py", "src/removed.py"]
+        self.rejected("memory M02.sources[1]: missing file src/removed.py")
+        record["source_bindings"] = [self.binding("gone", "src/removed.py", role="implementation", use="evidence",
+                                                  revision="a" * 40, sha256="b" * 64, basis="git_blob")]
+        self.assertTrue(self.check()["passed"], "A pinned historical version keeps the citation valid; the audit reports it.")
+        record["source_bindings"][0]["revision"] = None
+        record["source_bindings"][0].update(sha256=None, byte_basis=None)
+        self.rejected("memory M02.sources[1]: missing file src/removed.py")
+
+    def test_review_receipt_and_origin_shapes(self):
+        record = self.record("M02")
+        record["review"] = {"reviewed_at": "2026-11-28T12:00:00Z", "reviewer": None, "inspected_revision": "a" * 40,
+                            "record_sha256": workflow_memory.record_digest(record), "support": "supported",
+                            "applicability": "current", "rationale": "Checked against the source."}
+        record["origin"] = {"task": "T1", "work_ref": None}
+        record["sources"] = ["src/feature.py", "evidence/result.json"]
+        record["source_bindings"] = [dict(self.binding("receipt", "evidence/result.json", role="receipt", revision="a" * 40),
+                                          receipt={"command": "run", "observed_at": "2026-11-28T11:00:00Z", "tested_revision": "a" * 40,
+                                                   "tested_base": None, "tested_dirty": False, "tested_patch_sha256": None,
+                                                   "environment": "CPython 3.12", "outcome": "passed",
+                                                   "outputs": [{"path": "evidence/run.log", "sha256": "1" * 64}],
+                                                   "scope": "One test", "known_baseline_failures": []})]
+        self.assertTrue(self.check()["passed"])
+        for change, fragment in ((lambda: record["review"].update(support="likely"), "memory M02.review.support"),
+                                 (lambda: record["review"].update(reviewed_at="2026-11-28"), "memory M02.review.reviewed_at"),
+                                 (lambda: record["review"].pop("rationale"), "memory M02.review.rationale: required"),
+                                 (lambda: record["origin"].update(task=None), "memory M02.origin: use null when both are unknown"),
+                                 (lambda: record["source_bindings"][0]["receipt"].update(outcome="green"), "receipt.outcome"),
+                                 (lambda: record["source_bindings"][0]["receipt"].update(tested_dirty="no"), "receipt.tested_dirty"),
+                                 (lambda: record["source_bindings"][0].update(revision=None),
+                                  "binding receipt.revision: a receipt names the commit that publishes it")):
+            with self.subTest(fragment=fragment):
+                kept = deepcopy(record)
+                change()
+                report = self.check()
+                self.memory["records"][1] = record = kept
+                self.assertFalse(report["passed"])
+                self.assertIn(fragment, "\n".join(report["errors"]))
+
+    def test_knowledge_entries_and_closed_schema(self):
+        self.knowledge["capabilities"][0]["status"] = "verified"
+        self.rejected("capability feature.status: expected one of deferred, documented, partial, unimplemented")
+        self.knowledge["capabilities"][0]["status"] = "documented"
+        self.knowledge["terms"][0]["source_bindings"] = [self.binding("auth", "docs/decision.md", role="decision")]
+        self.assertTrue(self.check()["passed"])
+        self.knowledge["terms"][0]["source_bindings"][0]["source_ref"] = "AGENTS.md"
+        self.rejected("term source binding auth.source_ref: matches no citation of the record")
+        self.knowledge["terms"][0]["source_bindings"] = []
+        self.knowledge["relationships"][0]["id"] = "R1"
+        self.rejected("knowledge.relationships.id: not a field of schema 2")
+        del self.knowledge["relationships"][0]["id"]
+        self.record("M01")["confidence"] = 0.9
+        self.rejected("memory M01.confidence: not a field of schema 2")
+
+    def test_both_catalogs_use_one_schema(self):
+        self.knowledge["schema_version"] = 1
+        for entry in self.knowledge["terms"] + self.knowledge["capabilities"]:
+            for key in V2_KNOWLEDGE_DEFAULTS:
+                entry.pop(key)
+        self.rejected("catalog_inconsistent: memory has schema_version 2 and knowledge 1")
+
+    def test_helper_runs_as_a_script_in_isolated_mode_and_as_a_module(self):
+        self.save()
+        done = subprocess.run([sys.executable, "-I", "-B", str(HELPER), "--root", str(self.root), "check", "--json"],
+                              capture_output=True, text=True, timeout=60)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertTrue(json.loads(done.stdout)["passed"])
+        self.assertIs(chat_workflow.Invalid, workflow_memory.Invalid)
+        self.assertTrue(Project(self.root).validate()["passed"])
+
+
+
+class GitFixture(ProjectFixture):
+    """The fixture project as a real Git repository; bindings pin its actual commits and blobs."""
+
+    def setUp(self):
+        super().setUp()
+        self.git("init", "--quiet", "--template=", "-b", "main")
+        self.first = self.commit("Fixture project")
+
+    def git(self, *args, root=None, extra=None):
+        environment = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+        environment.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", **(extra or {}))
+        done = subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false",
+                               "-C", str(root or self.root), *args], env=environment, capture_output=True)
+        if done.returncode != 0:
+            raise AssertionError(f"git {' '.join(args)} failed: {done.stderr.decode()}")
+        return done.stdout.decode("utf-8", "replace").strip()
+
+    def commit(self, message, root=None):
+        self.save()
+        self.git("add", "-A", root=root)
+        self.git("commit", "--quiet", "--no-verify", "--allow-empty", "-m", message, root=root)
+        return self.git("rev-parse", "HEAD", root=root)
+
+    def blob_digest(self, revision, path, root=None):
+        environment = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+        data = subprocess.run(["git", "-C", str(root or self.root), "cat-file", "blob", f"{revision}:{path}"], env=environment,
+                              capture_output=True, check=True).stdout
+        return digest(data)
+
+    def audit(self, *args, root=None, expect=0):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            code = main(["--root", str(root or self.root), "memory-audit", *args])
+        result = json.loads(output.getvalue())
+        self.assertEqual(code, expect, result)
+        return result
+
+    @staticmethod
+    def entry(result, key):
+        return next(r for r in result["records"] if r["key"] == key)
+
+    @staticmethod
+    def codes(entry):
+        return sorted({d["code"] for d in entry["diagnostics"]})
+
+    def full_snapshot(self, root=None):
+        base = root or self.root
+        return {p.relative_to(base).as_posix(): digest(p.read_bytes()) for p in base.rglob("*") if p.is_file() and not p.is_symlink()}
+
+    def reviewed(self, record, revision, support="supported", applicability="current", modes=(), conditions=("Fixture profile",)):
+        """Give a record a review of its bindings as they are now; inputs are the bindings whose use is input or both."""
+        inputs = [b["id"] for b in record["source_bindings"] if b["use"] in {"input", "both"}]
+        record["applicability"] = {"conditions": list(conditions), "execution_modes": list(modes), "environments": [],
+                                   "check_bindings": inputs}
+        record["review"] = None
+        record["review"] = {"reviewed_at": "2026-11-28T12:00:00Z", "reviewer": "fixture reviewer", "inspected_revision": revision,
+                            "record_sha256": workflow_memory.record_digest(record), "support": support,
+                            "applicability": applicability, "rationale": "Inspected the bound versions."}
+        return record
+
+    def bind_feature(self, revision):
+        """M02, an implementation observation bound to its implementation, its test and its retained result."""
+        record = self.record("M02")
+        record["claim_class"] = "implementation_observation"
+        record["limitations"] = ["Fixture feature only"]
+        record["sources"] = ["src/feature.py", "tests/test_feature.py", "evidence/result.json"]
+        record["source_bindings"] = [
+            self.binding("impl", "src/feature.py", role="implementation", use="both", revision=revision,
+                         sha256=self.blob_digest(revision, "src/feature.py"), basis="git_blob"),
+            self.binding("test", "tests/test_feature.py", role="test", use="both", revision=revision,
+                         sha256=self.blob_digest(revision, "tests/test_feature.py"), basis="git_blob"),
+            self.binding("result", "evidence/result.json", role="artifact", use="evidence", revision=revision,
+                         sha256=self.blob_digest(revision, "evidence/result.json"), basis="git_blob")]
+        return self.reviewed(record, revision)
+
+
+class ByteCheckTests(GitFixture):
+    """TASK-009: digests with a named byte basis, pinned revisions without fetching, external and oversized sources."""
+
+    def test_digest_is_compared_only_with_bytes_of_its_basis(self):
+        # A real line-ending conversion: the blob holds LF, the checkout writes CRLF.
+        self.write(".gitattributes", "src/feature.py text eol=crlf\n")
+        base = self.commit("Convert line endings in checkouts")
+        (self.root / "src/feature.py").unlink()
+        self.git("checkout", "--", "src/feature.py")
+        self.assertEqual((self.root / "src/feature.py").read_bytes(), b"VALUE = 1\r\n")
+        self.assertEqual(self.git("status", "--porcelain"), "", "The conversion is no change to Git.")
+        record = self.record("M02")
+        record["claim_class"] = "implementation_observation"
+        record["source_bindings"] = [self.binding("impl", "src/feature.py", role="implementation", use="both", revision=base,
+                                                  sha256=self.blob_digest(base, "src/feature.py"), basis="git_blob")]
+        self.reviewed(record, base)
+        head = self.commit("Bind the implementation")
+        (self.root / "src/feature.py").unlink()
+        self.git("checkout", "--", "src/feature.py")
+        # The git_blob digest is compared with git_blob bytes, through HEAD, and matches.
+        working = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(working["binding_checks"][0]["input"], "matches")
+        self.assertIn("blob at HEAD", working["binding_checks"][0]["compared"])
+        self.assertEqual(working["current_applicability"], "reviewed_current")
+        # A working-tree digest of the converted bytes cannot be compared with blob bytes: a basis difference, no change.
+        record["source_bindings"][0].update(revision=None, sha256=digest(b"VALUE = 1\r\n"), byte_basis="working_tree")
+        self.reviewed(record, head)
+        recorded = self.commit("Bind the working-tree bytes")
+        (self.root / "src/feature.py").unlink()
+        self.git("checkout", "--", "src/feature.py")
+        self.assertEqual(self.entry(self.audit(), "memory:M02")["binding_checks"][0]["input"], "matches")
+        committed = self.entry(self.audit("--ref", recorded), "memory:M02")
+        self.assertEqual(committed["binding_checks"][0]["input"], "unknown")
+        self.assertIn("basis_differs", self.codes(committed))
+        self.assertNotIn("source_changed", self.codes(committed), "A basis difference is not a changed source.")
+        # A real change is a change on either basis.
+        self.write("src/feature.py", b"VALUE = 2\r\n")
+        self.assertIn("source_changed", self.codes(self.entry(self.audit(), "memory:M02")))
+        record["source_bindings"][0].update(revision=head, sha256=self.blob_digest(head, "src/feature.py"), byte_basis="git_blob")
+        self.reviewed(record, head)
+        self.save()
+        self.assertIn("source_changed", self.codes(self.entry(self.audit(), "memory:M02")))
+
+    def test_pinned_revision_is_read_locally_without_the_callers_git_variables(self):
+        revision = self.first
+        self.bind_feature(revision)
+        self.commit("Bind")
+        other = self.base / "other"
+        other.mkdir()
+        self.git("init", "--quiet", "--template=", root=other)
+        calls = []
+        real = subprocess.run
+
+        def record(argv, *arguments, **options):
+            calls.append((list(argv), dict(options.get("env") or {})))
+            return real(argv, *arguments, **options)
+
+        with patch.dict(os.environ, {"GIT_DIR": str(other / ".git"), "GIT_WORK_TREE": str(other), "GIT_NO_LAZY_FETCH": "0"}), \
+                patch.object(workflow_memory.subprocess, "run", record):
+            entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(entry["historical_support"], "supported")
+        self.assertTrue(calls)
+        for argv, environment in calls:
+            self.assertEqual(argv[0], "git")
+            self.assertIn("protocol.allow=never", argv)
+            self.assertEqual(environment.get("GIT_NO_LAZY_FETCH"), "1")
+            self.assertNotIn("GIT_DIR", environment)
+            self.assertNotIn("GIT_WORK_TREE", environment)
+            self.assertIn(argv[argv.index("-C") + 2], {"cat-file", "config", "ls-files", "ls-tree", "rev-parse", "status", "symbolic-ref"})
+
+    def test_external_and_lfs_sources_are_never_reported_as_retained(self):
+        pointer = b"version https://git-lfs.github.com/spec/v1\noid sha256:" + b"a" * 64 + b"\nsize 1048576\n"
+        self.write("evidence/model.glb", pointer)
+        revision = self.commit("Add an LFS pointer")
+        record = self.record("M01")
+        url = "https://example.invalid/report"
+        record["sources"] = ["docs/decision.md", url, "evidence/model.glb"]
+        record["source_bindings"] = [self.binding("ext", url, path=None, role="context"),
+                                     self.binding("glb", "evidence/model.glb", role="artifact", revision=revision,
+                                                  sha256=digest(pointer), basis="git_blob")]
+        self.reviewed(record, revision)
+        self.commit("Bind")
+        with patch.object(socket.socket, "connect", side_effect=AssertionError("network")), \
+                patch.object(socket, "create_connection", side_effect=AssertionError("network")):
+            entry = self.entry(self.audit(), "memory:M01")
+        self.assertIn("external_uninspected", self.codes(entry))
+        self.assertIn("lfs_pointer_only", self.codes(entry))
+        self.assertEqual(entry["retention"], "unconfirmed")
+        self.assertEqual(next(b for b in entry["binding_checks"] if b["id"] == "ext")["evidence"], "uninspected")
+
+    def test_coverage_counts_and_unrecorded_or_oversized_bytes(self):
+        self.write("evidence/large.bin", b"0" * (workflow_memory.LIMIT + 1))
+        revision = self.commit("Add a large artifact")
+        record = self.record("M02")
+        record["sources"] = ["src/feature.py", "tests/test_feature.py", "evidence/large.bin", "evidence/result.json"]
+        record["source_bindings"] = [
+            self.binding("impl", "src/feature.py", role="implementation", use="evidence", revision=revision,
+                         sha256=self.blob_digest(revision, "src/feature.py"), basis="git_blob"),
+            self.binding("nodigest", "tests/test_feature.py", role="test", use="both"),
+            self.binding("large", "evidence/large.bin", role="artifact", use="both", revision=revision, sha256="0" * 64, basis="git_blob")]
+        self.commit("Bind")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(entry["coverage"], {"citations": 4, "bound_citations": 3, "bindings": 3, "verified_bindings": 1,
+                                             "unbound_citations": ["evidence/result.json"]})
+        self.assertIn("digest_unrecorded", self.codes(entry))
+        self.assertIn("input_too_large", self.codes(entry))
+        nodigest = next(b for b in entry["binding_checks"] if b["id"] == "nodigest")
+        self.assertEqual((nodigest["evidence"], nodigest["input"]), ("unverified", "unknown"), "No digest is never a byte match.")
+
+
+class AssessmentTests(GitFixture):
+    """TASK-010: one shared assessment for memory and knowledge; MEM-AC-04 to MEM-AC-09 on real bytes."""
+
+    def test_changed_bound_input_marks_only_its_dependents(self):
+        self.bind_feature(self.first)
+        capability = self.knowledge["capabilities"][0]
+        capability["source_bindings"] = [self.binding("impl", "src/feature.py", role="implementation", use="input",
+                                                      revision=self.first, sha256=self.blob_digest(self.first, "src/feature.py"),
+                                                      basis="git_blob")]
+        self.reviewed(capability, self.first)
+        self.commit("Bind and review")
+        before = self.audit()
+        self.assertEqual(self.entry(before, "memory:M02")["current_applicability"], "reviewed_current")
+        catalogs = {name: (self.root / f"docs/workflow/{name}.json").read_bytes() for name in ("memory", "knowledge")}
+        for path, changed in (("src/feature.py", "VALUE = 2\n"), ("tests/test_feature.py", "assert 1 == 1\n")):
+            with self.subTest(path=path):
+                self.write(path, changed)
+                after = self.audit()
+                entry = self.entry(after, "memory:M02")
+                changed_binding = next(b for b in entry["binding_checks"] if b["path"] == path)
+                self.assertEqual(changed_binding["input"], "changed")
+                self.assertIn("source_changed", self.codes(entry))
+                self.assertEqual(entry["current_applicability"], "needs_review")
+                self.assertEqual(entry["historical_support"], "supported", "The recorded evidence keeps its pinned bytes.")
+                self.assertEqual(self.entry(after, "memory:M01"), self.entry(before, "memory:M01"))
+                self.git("checkout", "--", path)
+        self.write("src/feature.py", "VALUE = 2\n")
+        knowledge = self.entry(self.audit(), "capability:feature")
+        self.assertIn("source_changed", self.codes(knowledge), "Knowledge entries use the same assessment and codes.")
+        for name, data in catalogs.items():
+            self.assertEqual((self.root / f"docs/workflow/{name}.json").read_bytes(), data, "An assessment was written.")
+
+    def test_unrelated_change_and_a_new_head_change_no_assessment(self):
+        self.bind_feature(self.first)
+        self.commit("Bind and review")
+        before = self.audit()
+        self.write("docs/unrelated.md", "Unrelated work.\n")
+        self.commit("Unrelated commit")
+        after = self.audit()
+        self.assertNotEqual(before["snapshot"]["head"], after["snapshot"]["head"])
+        def assessments(result):
+            # The target revision and the note on the HEAD comparison name the new head; nothing else may change.
+            return [dict({k: v for k, v in r.items() if k not in {"applicability_target", "binding_checks"}},
+                         binding_checks=[{k: v for k, v in b.items() if k != "compared"} for b in r["binding_checks"]])
+                    for r in result["records"]]
+        self.assertEqual(assessments(before), assessments(after))
+        self.assertEqual(self.entry(after, "memory:M02")["current_applicability"], "reviewed_current")
+
+    def test_deleted_path_keeps_historical_support(self):
+        self.bind_feature(self.first)
+        capability = self.knowledge["capabilities"][0]
+        capability["source_bindings"] = [self.binding("impl", "src/feature.py", role="implementation", use="evidence",
+                                                      revision=self.first, sha256=self.blob_digest(self.first, "src/feature.py"),
+                                                      basis="git_blob")]
+        self.commit("Bind and review")
+        (self.root / "src/feature.py").unlink()
+        head = self.commit("Remove the implementation")
+        self.assertTrue(Project(self.root).validate()["passed"], "A pinned citation stays valid when its path is gone.")
+        for result in (self.audit(), self.audit("--ref", head)):
+            entry = self.entry(result, "memory:M02")
+            self.assertEqual(entry["historical_support"], "supported")
+            self.assertIn("missing_at_target", self.codes(entry))
+            self.assertEqual(entry["current_applicability"], "needs_review")
+
+    def test_pinned_object_unavailable_in_shallow_and_partial_clones(self):
+        self.bind_feature(self.first)
+        self.write("src/feature.py", "VALUE = 2\n")
+        record = self.record("M02")
+        record["source_bindings"][0]["use"] = "evidence"
+        self.reviewed(record, self.first)
+        self.commit("Change the implementation after the pinned version")
+        self.git("config", "uploadpack.allowfilter", "true")
+        missing_blob = self.git("rev-parse", f"{self.first}:src/feature.py")
+        source = "file://" + str(self.root)
+        for name, options in (("shallow", ["--depth", "1"]), ("partial", ["--filter=blob:none"])):
+            with self.subTest(clone=name):
+                clone = self.base / name
+                self.git("clone", "--quiet", *options, source, str(clone), root=self.base)
+                probe = ["cat-file", "-e", missing_blob]
+                with self.assertRaises(AssertionError, msg="The pinned blob must be absent before the audit."):
+                    self.git(*probe, root=clone, extra={"GIT_NO_LAZY_FETCH": "1"})
+                before = self.full_snapshot(clone)
+                entry = self.entry(self.audit(root=clone), "memory:M02")
+                self.assertEqual(entry["historical_support"], "unavailable")
+                self.assertNotEqual(entry["historical_support"], "mismatch", "Unavailable evidence is no disproved claim.")
+                explanation = " ".join(d["explanation"] for d in entry["diagnostics"] if d["code"] == "pinned_source_unavailable")
+                self.assertIn(self.first if name == "shallow" else missing_blob, explanation)
+                self.assertIn("nothing was fetched", explanation)
+                with self.assertRaises(AssertionError, msg="The audit fetched the pinned blob."):
+                    self.git(*probe, root=clone, extra={"GIT_NO_LAZY_FETCH": "1"})
+                self.assertEqual(self.full_snapshot(clone), before)
+
+    def test_altered_or_lost_evidence_is_reported_although_the_report_matches(self):
+        self.write(".gitignore", "*.log\n")
+        self.write("evidence/check.log", "checks passed\n")
+        revision = self.commit("Ignore logs")
+        self.assertNotIn("evidence/check.log", self.git("ls-files"), "The log is ignored and never committed.")
+        record = self.record("M02")
+        record["claim_class"] = "failure_observation"
+        record["sources"] = ["src/feature.py", "evidence/result.json", "evidence/run.log", "evidence/check.log"]
+        record["source_bindings"] = [
+            self.binding("report", "evidence/result.json", role="artifact", revision=revision,
+                         sha256=self.blob_digest(revision, "evidence/result.json"), basis="git_blob"),
+            self.binding("runlog", "evidence/run.log", role="artifact", sha256=digest(b"run log\n"), basis="working_tree"),
+            self.binding("checklog", "evidence/check.log", role="artifact", revision=revision,
+                         sha256=digest(b"checks passed\n"), basis="git_blob")]
+        self.reviewed(record, revision)
+        self.commit("Bind the evidence")
+        entry = self.entry(self.audit(), "memory:M02")
+        report = next(b for b in entry["binding_checks"] if b["id"] == "report")
+        self.assertEqual(report["evidence"], "verified", "The narrative report still matches its own digest.")
+        lost = next(b for b in entry["binding_checks"] if b["id"] == "checklog")
+        self.assertEqual(lost["evidence"], "mismatch", "The pinned revision never held the ignored log.")
+        self.assertEqual(entry["historical_support"], "mismatch")
+        self.write("evidence/run.log", "run log, edited later\n")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(next(b for b in entry["binding_checks"] if b["id"] == "runlog")["evidence"], "mismatch")
+        self.assertIn("evidence_mismatch", self.codes(entry))
+        self.assertEqual(entry["retention"], "unconfirmed")
+
+    def test_test_source_without_a_passing_receipt_is_no_observed_result(self):
+        record = self.record("M02")
+        record["claim_class"] = "execution_result"
+        record["sources"] = ["src/feature.py", "tests/test_feature.py", "evidence/result.json"]
+        record["source_bindings"] = [self.binding("test", "tests/test_feature.py", role="test", use="evidence", revision=self.first,
+                                                  sha256=self.blob_digest(self.first, "tests/test_feature.py"), basis="git_blob")]
+        self.reviewed(record, self.first)
+        self.commit("Bind the test only")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(entry["identity_check"], "passed")
+        self.assertEqual(entry["historical_support"], "unverified")
+        self.assertIn("receipt_required", self.codes(entry))
+        self.assertIsNone(entry["execution"]["observed"])
+        receipt = {"command": "python -m unittest tests/test_feature.py", "observed_at": "2026-11-28T11:00:00Z",
+                   "tested_revision": self.first, "tested_base": None, "tested_dirty": False, "tested_patch_sha256": None,
+                   "environment": "CPython 3.12.13, macOS arm64", "outcome": "passed",
+                   "outputs": [{"path": "evidence/run.log", "sha256": digest(b"run log\n")}], "scope": None,
+                   "known_baseline_failures": []}
+        record["source_bindings"].append(dict(self.binding("receipt", "evidence/result.json", role="receipt", revision=self.first,
+                                                           sha256=self.blob_digest(self.first, "evidence/result.json"),
+                                                           basis="git_blob"), receipt=receipt))
+        self.reviewed(record, self.first)
+        self.commit("Bind an incomplete receipt")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(entry["historical_support"], "unverified")
+        self.assertIn("scope", next(d["explanation"] for d in entry["diagnostics"] if d["code"] == "receipt_required"))
+        receipt["scope"] = "One fixture test; no baseline failure"
+        self.reviewed(record, self.first)
+        self.commit("Complete the receipt")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(entry["historical_support"], "supported")
+        self.assertEqual(entry["execution"]["observed"]["passing"], True)
+        self.assertEqual(entry["execution"]["observed"]["tested_revision"], self.first)
+        receipt["outcome"] = "failed"
+        self.reviewed(record, self.first)
+        self.commit("A failed run")
+        self.assertFalse(self.entry(self.audit(), "memory:M02")["execution"]["observed"]["passing"])
+
+    def test_matching_bytes_without_review_are_unverified(self):
+        self.bind_feature(self.first)
+        self.record("M02")["review"] = None
+        self.commit("Bindings without a review")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual((entry["identity_check"], entry["historical_support"], entry["current_applicability"]),
+                         ("passed", "unverified", "unknown"))
+        self.assertIn("review_required", self.codes(entry))
+        self.assertEqual(entry["retention"], "retained")
+
+    def test_reviewed_current_is_withdrawn_when_record_or_supersession_changes(self):
+        self.bind_feature(self.first)
+        self.commit("Review")
+        self.record("M02")["summary"] = "The feature value is two."
+        self.commit("Edit the claim without a new review")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(entry["current_applicability"], "needs_review")
+        self.assertIn("the record changed after its review", " ".join(d["explanation"] for d in entry["diagnostics"]))
+        self.setUp()
+        self.bind_feature(self.first)
+        self.memory["records"].append(dict(deepcopy(self.record("M01")), id="M03", supersedes="M02",
+                                           summary="The feature value is decided elsewhere."))
+        self.memory["records"][-1].update(deepcopy(V2_MEMORY_DEFAULTS))
+        self.commit("Supersede M02 without marking it")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(entry["navigation"]["successors"], ["M03"])
+        self.assertEqual(entry["current_applicability"], "needs_review")
+        self.record("M02")["status"] = "superseded"
+        self.commit("Mark it superseded")
+        self.assertEqual(self.entry(self.audit(), "memory:M02")["current_applicability"], "historical_only")
+
+    def test_reverse_map_is_computed_from_the_catalogs(self):
+        self.bind_feature(self.first)
+        self.record("M01")["related_capabilities"] = ["feature"]
+        self.commit("Link")
+        result = self.audit()
+        self.assertEqual(result["reverse_map"]["paths"]["src/feature.py"], ["capability:feature", "memory:M02"])
+        self.assertEqual(result["reverse_map"]["capabilities"]["feature"], ["capability:feature", "memory:M01"])
+        affected = self.audit("--path", "src/feature.py")
+        self.assertEqual([r["key"] for r in affected["records"]], ["memory:M02", "capability:feature"])
+        self.assertEqual(self.audit("--capability", "feature")["filter"]["matched"], 2)
+
+
+class AuditCommandTests(GitFixture):
+    """TASK-011: the audit's output, one snapshot for both catalogs, and the read-only, offline rule."""
+
+    def test_output_schema_totals_and_notice(self):
+        result = self.audit()
+        self.assertEqual(result["output_schema"], "ontokin.memory-audit/1")
+        self.assertEqual(result["totals"]["entries"], {"capability": 1, "memory": 2, "term": 1})
+        self.assertEqual(result["totals"]["diagnostics"], {"legacy_unverified": 4})
+        self.assertEqual(result["totals"]["relationships_not_assessed"], 1)
+        for entry in result["records"]:
+            for key in ("coverage", "historical_support", "current_applicability", "retention", "diagnostics"):
+                self.assertIn(key, entry)
+        self.assertIn("Local structural check only", result["notice"])
+        self.assertTrue(Project(self.root).validate()["passed"], "Unverified records do not make check fail.")
+
+    def test_ref_reads_both_catalogs_from_the_named_commit(self):
+        committed = self.first
+        self.memory["records"].append(dict(deepcopy(self.record("M01")), id="M09", summary="Only in the working tree."))
+        self.save()
+        working = self.audit()
+        self.assertEqual(working["snapshot"]["snapshot_kind"], "working_tree")
+        self.assertTrue(working["snapshot"]["provisional"])
+        self.assertTrue(working["snapshot"]["dirty"])
+        self.assertIn("memory:M09", [r["key"] for r in working["records"]])
+        at_commit = self.audit("--ref", committed)
+        self.assertEqual({k: at_commit["snapshot"][k] for k in ("snapshot_kind", "provisional", "revision")},
+                         {"snapshot_kind": "commit", "provisional": False, "revision": committed})
+        self.assertEqual(at_commit["snapshot"]["object_store"], {"shallow": False, "partial": False})
+        self.assertNotIn("memory:M09", [r["key"] for r in at_commit["records"]])
+        self.assertEqual(at_commit["catalogs"]["memory"]["sha256"], self.blob_digest(committed, "docs/workflow/memory.json"))
+
+    def test_unavailable_commit_and_inconsistent_working_tree(self):
+        result = self.audit("--ref", "9" * 40, expect=1)
+        self.assertIn("9" * 40, result["errors"][0])
+        self.assertIn("nothing was fetched", result["errors"][0])
+        self.record("M01")["related_capabilities"] = ["planned-capability"]
+        self.save()
+        working = self.audit(expect=1)
+        self.assertIn("catalog_inconsistent", " ".join(working["errors"]))
+        self.assertEqual(self.audit("--ref", self.first)["snapshot"]["revision"], self.first)
+
+    def test_recorded_observed_main_never_selects_the_snapshot(self):
+        self.write("docs/later.md", "Later.\n")
+        later = self.commit("Later")
+        self.current["observed_main"] = self.first
+        self.save()
+        result = self.audit()
+        self.assertEqual(result["snapshot"]["head"], later)
+        for code in (inspect.getsource(workflow_memory), inspect.getsource(Project.memory_audit),
+                     inspect.getsource(Project.validate_catalogs), inspect.getsource(chat_workflow.main)):
+            self.assertNotIn("observed_main", code)
+
+    def test_audit_writes_nothing_contacts_nothing_and_runs_no_record_text(self):
+        self.bind_feature(self.first)
+        canary = self.base / "canary"
+        self.record("M01")["summary"] = f"$(touch {canary}); rm -rf {self.root}"
+        self.record("M02")["source_bindings"][0]["locator"] = f"`touch {canary}`"
+        self.reviewed(self.record("M02"), self.first)
+        head = self.commit("Hostile text")
+        before = self.full_snapshot()
+        calls = []
+        real = subprocess.run
+
+        def record(argv, *arguments, **options):
+            calls.append(list(argv))
+            return real(argv, *arguments, **options)
+
+        with patch.object(socket.socket, "connect", side_effect=AssertionError("network")), \
+                patch.object(socket, "create_connection", side_effect=AssertionError("network")), \
+                patch.object(workflow_memory.subprocess, "run", record):
+            for args in ((), ("--ref", head), ("--path", "src/feature.py")):
+                self.audit(*args)
+        self.assertEqual(self.full_snapshot(), before, "The audit changed a file, the index or a ref.")
+        self.assertFalse(canary.exists())
+        self.assertTrue(all(argv[0] == "git" and "-c" in argv for argv in calls))
+        self.assertTrue(all(argv[argv.index("-C") + 2] in {"cat-file", "config", "ls-files", "ls-tree", "rev-parse", "status", "symbolic-ref"} for argv in calls))
+
+
+
+class MigrationTests(LegacyMixin, GitFixture):
+    """TASK-012: the explicit migration, its conservative defaults, its guarded write and MEM-AC-01."""
+
+    def setUp(self):
+        super().setUp()
+        self.legacy_memory, self.legacy_knowledge = self.install_legacy()
+        # The migration names the revision of its contract, so the project holds the contract document.
+        self.write("docs/workflow/MEMORY-SCHEMA-MAPPING.md", (HERE.parent / "docs/workflow/MEMORY-SCHEMA-MAPPING.md").read_bytes())
+        self.baseline = self.git_commit_files("Pre-migration catalogs")
+
+    def git_commit_files(self, message):
+        self.git("add", "-A")
+        self.git("commit", "--quiet", "--no-verify", "-m", message)
+        return self.git("rev-parse", "HEAD")
+
+    def migrate(self, *args, expect=0):
+        code, output = self.run_cli("memory-migrate", *args)
+        result = json.loads(output)
+        self.assertEqual(code, expect, result)
+        return result
+
+    def test_candidate_is_written_only_outside_the_checkout(self):
+        before = self.full_snapshot()
+        result = self.migrate("--output-dir", str(self.base / "candidate"))
+        self.assertEqual((result["mode"], result["written"]), ("candidate", []))
+        self.assertEqual(sorted(p.name for p in (self.base / "candidate").iterdir()), ["MAPPING-REPORT.json", "knowledge.json", "memory.json"])
+        self.assertEqual(self.full_snapshot(), before, "A candidate run changed the checkout.")
+        for target, fragment in ((self.root / "build" / "candidate", "must be outside the checkout"),
+                                 (self.base / "candidate", "must be new or empty")):
+            refused = self.migrate("--output-dir", str(target), expect=1)
+            self.assertIn(fragment, refused["errors"][0])
+        self.assertIn("give --output-dir for a candidate", self.migrate(expect=1)["errors"][0])
+        self.assertEqual(self.full_snapshot(), before)
+
+    def test_every_field_is_kept_and_only_conservative_defaults_are_added(self):
+        self.migrate("--output-dir", str(self.base / "candidate"))
+        memory = json.loads((self.base / "candidate/memory.json").read_text())
+        knowledge = json.loads((self.base / "candidate/knowledge.json").read_text())
+        self.assertEqual((memory["schema_version"], knowledge["schema_version"]), (2, 2))
+        for old, new in zip(self.legacy_memory["records"], memory["records"], strict=True):
+            self.assertEqual(list(new)[:len(old)], list(old), "The order of the version-1 fields changed.")
+            self.assertEqual({k: new[k] for k in old}, old)
+            self.assertEqual({k: new[k] for k in new if k not in old}, V2_MEMORY_DEFAULTS)
+        for group in ("terms", "capabilities"):
+            for old, new in zip(self.legacy_knowledge[group], knowledge[group], strict=True):
+                self.assertEqual({k: new[k] for k in old}, old)
+                self.assertEqual({k: new[k] for k in new if k not in old}, V2_KNOWLEDGE_DEFAULTS)
+        self.assertEqual(knowledge["relationships"], self.legacy_knowledge["relationships"])
+        report = json.loads((self.base / "candidate/MAPPING-REPORT.json").read_text())
+        self.assertEqual(report["contract"]["path"], "docs/workflow/MEMORY-SCHEMA-MAPPING.md")
+        self.assertEqual(len(report["entries"]), 19 + 12 + 9)
+        first = report["entries"][0]
+        self.assertEqual(first["carried_over"], list(self.legacy_memory["records"][0]))
+        self.assertEqual({a["field"]: a["value"] for a in first["added"]}, V2_MEMORY_DEFAULTS)
+        self.assertTrue(all(a["reason"] for entry in report["entries"] for a in entry["added"]))
+        # The diff is the new fields, a comma after each former last field and the schema line; nothing is reformatted.
+        for name in ("memory", "knowledge"):
+            old_lines = (FIXTURES / f"{name}-v1.json").read_text().splitlines()
+            new_lines = (self.base / f"candidate/{name}.json").read_text().splitlines()
+            import difflib
+            for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, old_lines, new_lines, autojunk=False).get_opcodes():
+                self.assertNotEqual(tag, "delete", name)
+                if tag == "replace":
+                    for a, b in zip(old_lines[i1:i2], new_lines[j1:j1 + i2 - i1]):
+                        self.assertTrue(b == a + "," or ('"schema_version": 1' in a and '"schema_version": 2' in b), (a, b))
+
+    def test_write_needs_the_expected_digests_and_a_second_run_changes_nothing(self):
+        memory_file, knowledge_file = (self.root / "docs/workflow/memory.json"), (self.root / "docs/workflow/knowledge.json")
+        digests = {name: digest(f.read_bytes()) for name, f in (("memory", memory_file), ("knowledge", knowledge_file))}
+        before = self.full_snapshot()
+        stale = self.migrate("--write", "--expect-memory-sha256", "0" * 64, "--expect-knowledge-sha256", digests["knowledge"], expect=1)
+        self.assertIn("differs from the expected SHA-256; nothing was written", stale["errors"][0])
+        self.assertEqual(self.full_snapshot(), before)
+        result = self.migrate("--write", "--expect-memory-sha256", digests["memory"], "--expect-knowledge-sha256", digests["knowledge"])
+        self.assertEqual(result["written"], ["docs/workflow/memory.json", "docs/workflow/knowledge.json"])
+        self.assertTrue(Project(self.root).validate()["passed"], "The migrated catalogs validate as schema 2.")
+        migrated = {name: f.read_bytes() for name, f in (("memory", memory_file), ("knowledge", knowledge_file))}
+        again = self.migrate("--write", "--expect-memory-sha256", digest(migrated["memory"]),
+                             "--expect-knowledge-sha256", digest(migrated["knowledge"]))
+        self.assertEqual(again["written"], [])
+        self.assertFalse(again["report"]["changed"])
+        self.assertTrue(all(not entry["added"] for entry in again["report"]["entries"]))
+        self.assertEqual({name: f.read_bytes() for name, f in (("memory", memory_file), ("knowledge", knowledge_file))}, migrated)
+
+    def test_comparison_reads_the_pre_migration_bytes_from_git_history(self):
+        files = {name: self.root / f"docs/workflow/{name}.json" for name in ("memory", "knowledge")}
+        self.migrate("--write", "--expect-memory-sha256", digest(files["memory"].read_bytes()),
+                     "--expect-knowledge-sha256", digest(files["knowledge"].read_bytes()))
+        result = self.migrate("--compare-to", self.baseline)
+        self.assertTrue(result["passed"], result["differences"])
+        self.assertEqual(result["baseline"]["memory"]["sha256"], PRE_MIGRATION_SHA256["memory-v1.json"])
+        self.assertEqual(result["baseline"]["memory"]["git_blob"], "826f3980917f5b23a3b4cfbdb711370e8eeb4f8f")
+        self.assertEqual((result["sections"]["memory"]["unchanged"], result["sections"]["terms"]["unchanged"],
+                          result["sections"]["capabilities"]["unchanged"], result["sections"]["relationships"]["unchanged"]),
+                         (19, 12, 9, 9))
+        migrated = json.loads(files["memory"].read_text())
+        migrated["records"][4]["summary"] += " Reworded."
+        migrated["records"][10]["supersedes"] = None
+        files["memory"].write_bytes(workflow_memory.serialize(migrated))
+        changed = self.migrate("--compare-to", self.baseline, expect=1)
+        self.assertEqual({(d["id"], d["field"]) for d in changed["differences"]},
+                         {("MEM-005", "summary"), ("memory-c265-next-interface", "supersedes")})
+
+    def test_interrupted_write_names_what_was_replaced(self):
+        files = {name: self.root / f"docs/workflow/{name}.json" for name in ("memory", "knowledge")}
+        digests = {name: digest(f.read_bytes()) for name, f in files.items()}
+        real = workflow_memory.replace_file
+
+        def fail_on_knowledge(target, data):
+            if target.name == "knowledge.json":
+                raise OSError("disk full")
+            real(target, data)
+
+        with patch.object(workflow_memory, "replace_file", fail_on_knowledge):
+            result = self.migrate("--write", "--expect-memory-sha256", digests["memory"], "--expect-knowledge-sha256", digests["knowledge"],
+                                  expect=1)
+        self.assertIn("already replaced: docs/workflow/memory.json", result["errors"][0])
+        self.assertIn("catalog_inconsistent", " ".join(Project(self.root).validate()["errors"]), "The reader reports the mixed state.")
+
+    def test_malformed_candidate_is_refused_without_a_traceback(self):
+        self.migrate("--output-dir", str(self.base / "candidate"))
+        candidate = json.loads((self.base / "candidate/memory.json").read_text())
+        candidate["records"].append(deepcopy(candidate["records"][0]))
+        (self.base / "candidate/memory.json").write_text(json.dumps(candidate))
+        result = self.migrate("--compare-to", self.baseline, "--candidate-dir", str(self.base / "candidate"), expect=1)
+        self.assertIn("records: duplicate id MEM-001", result["errors"][0])
+
+    def test_no_read_command_calls_the_migration(self):
+        with patch.object(workflow_memory, "migrate", side_effect=AssertionError("migration called")), \
+                patch.object(workflow_memory, "replace_file", side_effect=AssertionError("write called")):
+            for args in (("check", "--json"), ("brief", "--json"), ("lookup", "hinge", "--json"), ("memory-audit",)):
+                code, output = self.run_cli(*args)
+                self.assertEqual(code, 0, output)
+
+
+
+class ReviewFindingTests(GitFixture):
+    """Negative cases from the independent review of a048bb3e (M1 to M5, O1, O3 to O6), on real bytes."""
+
+    RECEIPT = {"command": "python -m unittest tests/test_feature.py", "observed_at": "2026-11-28T11:00:00Z",
+               "tested_revision": None, "tested_base": None, "tested_dirty": False, "tested_patch_sha256": None,
+               "environment": "CPython 3.12.13, macOS arm64", "outcome": "passed",
+               "outputs": [{"path": "evidence/run.log", "sha256": "1" * 64}], "scope": "One fixture test", "known_baseline_failures": []}
+
+    def test_support_needs_the_unchanged_reviewed_record(self):
+        self.bind_feature(self.first)
+        self.commit("Review")
+        self.assertEqual(self.entry(self.audit(), "memory:M02")["historical_support"], "supported")
+        record = self.record("M02")
+        record["summary"] = "The feature value is one on every platform and in every release."
+        record["limitations"] = []
+        self.commit("Broaden the claim after its review")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual((entry["identity_check"], entry["historical_support"], entry["current_applicability"]),
+                         ("passed", "unverified", "needs_review"))
+        self.assertIn("changed after its review", " ".join(d["explanation"] for d in entry["diagnostics"]))
+        self.setUp()
+        self.bind_feature(self.first)
+        self.write("evidence/other.json", '{"outcome": "unrelated"}\n')
+        revision = self.commit("Another file")
+        record = self.record("M02")
+        record["sources"][2] = "evidence/other.json"
+        record["source_bindings"][2] = self.binding("result", "evidence/other.json", role="artifact", revision=revision,
+                                                    sha256=self.blob_digest(revision, "evidence/other.json"), basis="git_blob")
+        self.commit("Replace the reviewed evidence without a review")
+        self.assertEqual(self.entry(self.audit(), "memory:M02")["historical_support"], "unverified")
+
+    def test_lfs_pointer_is_no_evidence_and_no_receipt(self):
+        pointer = b"version https://git-lfs.github.com/spec/v1\noid sha256:" + b"b" * 64 + b"\nsize 2048\n"
+        self.write("evidence/archive.zip", pointer)
+        revision = self.commit("An LFS pointer")
+        record = self.record("M02")
+        record["claim_class"] = "implementation_observation"
+        record["sources"] = ["src/feature.py", "evidence/archive.zip"]
+        record["source_bindings"] = [self.binding("archive", "evidence/archive.zip", role="artifact", revision=revision,
+                                                  sha256=digest(pointer), basis="git_blob")]
+        self.reviewed(record, revision)
+        self.commit("Pointer as the only evidence")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(entry["historical_support"], "unverified")
+        self.assertEqual((entry["binding_checks"][0]["evidence"], entry["binding_checks"][0]["pointer_matches"]), ("unverified", True))
+        self.assertIn("lfs_pointer_only", self.codes(entry))
+        record["claim_class"] = "execution_result"
+        record["source_bindings"] = [dict(self.binding("receipt", "evidence/archive.zip", role="receipt", revision=revision,
+                                                       sha256=digest(pointer), basis="git_blob"),
+                                          receipt=dict(self.RECEIPT, tested_revision=revision))]
+        self.reviewed(record, revision)
+        self.commit("Pointer as the receipt")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertIsNone(entry["execution"]["observed"])
+        self.assertIn("receipt_required", self.codes(entry))
+
+    def test_altered_lfs_pointer_is_a_mismatch(self):
+        pointer = b"version https://git-lfs.github.com/spec/v1\noid sha256:" + b"b" * 64 + b"\nsize 2048\n"
+        other = b"version https://git-lfs.github.com/spec/v1\noid sha256:" + b"c" * 64 + b"\nsize 4096\n"
+        self.write("evidence/archive.zip", pointer)
+        revision = self.commit("An LFS pointer")
+        record = self.record("M02")
+        record["claim_class"] = "implementation_observation"
+        record["sources"] = ["src/feature.py", "evidence/archive.zip"]
+        for key, pinned, recorded in (("unpinned", None, pointer), ("pinned", revision, other)):
+            with self.subTest(binding=key):
+                record["source_bindings"] = [self.binding("archive", "evidence/archive.zip", role="artifact", revision=pinned,
+                                                          sha256=digest(recorded), basis="git_blob" if pinned else "working_tree")]
+                self.reviewed(record, revision)
+                self.commit(f"Bind the pointer ({key})")
+                if pinned is None:
+                    self.write("evidence/archive.zip", other)
+                entry = self.entry(self.audit(), "memory:M02")
+                self.assertEqual((entry["binding_checks"][0]["evidence"], entry["historical_support"], entry["identity_check"]),
+                                 ("mismatch", "mismatch", "failed"))
+                self.assertEqual(entry["binding_checks"][0]["pointer_matches"], False)
+                self.assertIn("evidence_mismatch", self.codes(entry))
+                self.git("checkout", "--", "evidence/archive.zip")
+
+    def test_unusable_review_gives_no_applicability_verdict(self):
+        self.bind_feature(self.first)
+        self.reviewed(self.record("M02"), self.first, applicability="not_applicable")
+        self.commit("A not-applicable verdict")
+        self.assertEqual(self.entry(self.audit(), "memory:M02")["current_applicability"], "not_applicable")
+        self.record("M02")["summary"] = "The feature value is three."
+        self.commit("Change the record after its review")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(entry["current_applicability"], "needs_review")
+        self.assertIn("cannot be used", " ".join(d["explanation"] for d in entry["diagnostics"]))
+
+    def test_receipt_needs_its_pinned_commit_also_at_a_commit(self):
+        record = self.record("M02")
+        record["claim_class"] = "execution_result"
+        record["sources"] = ["src/feature.py", "evidence/result.json"]
+        record["source_bindings"] = [dict(self.binding("receipt", "evidence/result.json", role="receipt",
+                                                       sha256=digest(b'{"outcome": "passed"}\n'), basis="working_tree"),
+                                          receipt=dict(self.RECEIPT, tested_revision=self.first))]
+        self.reviewed(record, self.first)
+        head = self.commit("An unpinned receipt, committed without check")
+        fragment = "a receipt names the commit that publishes it"
+        self.assertIn(fragment, " ".join(self.audit("--ref", head, expect=1)["errors"]))
+        self.assertIn(fragment, " ".join(self.audit(expect=1)["errors"]))
+
+    def test_audit_entries_carry_the_recorded_sources_bindings_and_review(self):
+        self.bind_feature(self.first)
+        self.record("M02")["source_bindings"][0]["locator"] = "VALUE"
+        self.reviewed(self.record("M02"), self.first)
+        self.commit("Review")
+        entry = self.entry(self.audit(), "memory:M02")
+        record = self.record("M02")
+        self.assertEqual(entry["sources"], record["sources"])
+        self.assertEqual(entry["source_bindings"], record["source_bindings"])
+        self.assertEqual(entry["review"], record["review"])
+        self.assertEqual(entry["review"]["reviewer"], "fixture reviewer")
+
+    def test_deleted_evidence_only_citation_is_reported(self):
+        self.bind_feature(self.first)
+        self.commit("Review")
+        (self.root / "evidence/result.json").unlink()
+        head = self.commit("Delete the retained result")
+        self.assertTrue(Project(self.root).validate()["passed"])
+        for result in (self.audit(), self.audit("--ref", head)):
+            entry = self.entry(result, "memory:M02")
+            missing = [d for d in entry["diagnostics"] if d["code"] == "missing_at_target"]
+            self.assertTrue(missing and "evidence/result.json" in missing[0]["source"], entry["diagnostics"])
+            self.assertEqual(entry["historical_support"], "supported", "The pinned bytes remain the evidence.")
+
+    def test_reviewed_current_needs_established_support(self):
+        self.bind_feature(self.first)
+        record = self.record("M02")
+        record["claim_class"] = "legacy_unclassified"
+        self.reviewed(record, self.first)
+        self.commit("A review of an unclassified record")
+        self.assertEqual(self.entry(self.audit(), "memory:M02")["current_applicability"], "needs_review")
+        record["claim_class"] = "implementation_observation"
+        self.reviewed(record, self.first, support="insufficient")
+        self.commit("A current verdict on insufficient support")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertEqual(entry["current_applicability"], "needs_review")
+        self.assertIn("historical support is unverified", " ".join(d["explanation"] for d in entry["diagnostics"]))
+
+    def test_index_flags_do_not_hide_a_changed_input(self):
+        self.bind_feature(self.first)
+        self.commit("Review")
+        self.git("update-index", "--assume-unchanged", "src/feature.py")
+        self.write("src/feature.py", "VALUE = 2\n")
+        self.assertEqual(self.git("status", "--porcelain"), "", "Git itself no longer sees the change.")
+        result = self.audit()
+        entry = self.entry(result, "memory:M02")
+        self.assertIn("source_changed", self.codes(entry))
+        self.assertEqual(entry["current_applicability"], "needs_review")
+        self.assertEqual(result["snapshot"]["paths_with_hiding_index_flags"], ["src/feature.py"])
+
+    def test_absent_commit_is_explained_by_the_object_store(self):
+        record = self.record("M02")
+        record["claim_class"] = "implementation_observation"
+        record["sources"] = ["src/feature.py", "src/never.py"]
+        record["source_bindings"] = [self.binding("never", "src/never.py", role="implementation", revision="7" * 40,
+                                                  sha256="8" * 64, basis="git_blob")]
+        self.commit("A pin to a commit that never existed here")
+        result = self.audit()
+        self.assertEqual(result["snapshot"]["object_store"], {"shallow": False, "partial": False})
+        entry = self.entry(result, "memory:M02")
+        self.assertEqual(entry["historical_support"], "unavailable")
+        self.assertIn("neither shallow nor partial", " ".join(d["explanation"] for d in entry["diagnostics"]))
+
+    def test_review_metadata_is_checked(self):
+        for change, fragment in ((lambda review: review.update(reviewed_at="2099-01-01T00:00:00Z"), "after the time of this assessment"),
+                                 (lambda review: review.update(inspected_revision="6" * 40), "not in the local object store")):
+            with self.subTest(fragment=fragment):
+                self.setUp()
+                self.bind_feature(self.first)
+                change(self.record("M02")["review"])
+                self.commit("Questionable review metadata")
+                entry = self.entry(self.audit(), "memory:M02")
+                self.assertEqual((entry["historical_support"], entry["current_applicability"]), ("unverified", "needs_review"))
+                self.assertIn(fragment, " ".join(d["explanation"] for d in entry["diagnostics"]))
+
+    def test_receipt_with_two_tested_identities_is_insufficient(self):
+        record = self.record("M02")
+        record["claim_class"] = "execution_result"
+        record["sources"] = ["src/feature.py", "evidence/result.json"]
+        record["source_bindings"] = [dict(self.binding("receipt", "evidence/result.json", role="receipt", revision=self.first,
+                                                       sha256=self.blob_digest(self.first, "evidence/result.json"), basis="git_blob"),
+                                          receipt=dict(self.RECEIPT, tested_revision=self.first, tested_base=self.first,
+                                                       tested_patch_sha256="9" * 64))]
+        self.reviewed(record, self.first)
+        self.commit("Two identities")
+        entry = self.entry(self.audit(), "memory:M02")
+        self.assertIsNone(entry["execution"]["observed"])
+        self.assertIn("one tested code identity", " ".join(d["explanation"] for d in entry["diagnostics"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

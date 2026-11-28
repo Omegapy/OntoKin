@@ -372,18 +372,25 @@ class ChatWorkflowTests(unittest.TestCase):
                                                                     "required_reads": ["CHATGPT-START-HERE.md", "AGENTS.md"]}})
         self.assertEqual(json.loads(output)["required_reads"], ["CHATGPT-START-HERE.md", "AGENTS.md"])
 
-    def test_only_the_registry_and_current_have_a_second_schema(self):
-        for record in (self.task, self.memory, self.knowledge):
-            with self.subTest(record=sorted(record)[:3]):
-                record["schema_version"] = 2
-                self.rejected("unsupported schema_version; expected 1")
-                record["schema_version"] = 1
-        for record in (self.registry, self.current):
+    def test_schema_versions_accepted_by_each_record(self):
+        # Changed deliberately with catalog schema 2 (docs/workflow/MEMORY-SCHEMA-MAPPING.md): task records keep
+        # one schema; the registry, CURRENT, and the memory and knowledge catalogs accept 1 or 2.
+        self.task["schema_version"] = 2
+        self.rejected("unsupported schema_version; expected 1")
+        self.task["schema_version"] = 1
+        for record in (self.registry, self.current, self.memory, self.knowledge):
             for version in (0, 3, "2", 2.0, True, None):
-                with self.subTest(version=version):
+                with self.subTest(record=sorted(record)[:3], version=version):
                     record["schema_version"] = version
                     self.rejected("unsupported schema_version; expected 1 or 2")
             record["schema_version"] = 1
+        self.memory["schema_version"] = self.knowledge["schema_version"] = 2
+        for record in self.memory["records"]:
+            record.update(claim_class="legacy_unclassified", limitations=None, tags=[], related_capabilities=[],
+                          source_bindings=[], applicability=None, review=None, origin=None)
+        for entry in self.knowledge["terms"] + self.knowledge["capabilities"]:
+            entry.update(source_bindings=[], applicability=None, review=None, origin=None)
+        self.assertTrue(self.check()["passed"])
 
 
 class ExecutionModeSchemaTests(ChatWorkflowTests):
@@ -447,9 +454,14 @@ class ExecutionModeSchemaTests(ChatWorkflowTests):
         self.save()
         self.assertIsNone(json.loads(self.run_cli("brief", "--json")[1])["required_reads"], "Without a recorded mode none is guessed.")
 
-    def test_only_the_registry_and_current_have_a_second_schema(self):
+    def test_schema_versions_accepted_by_each_record(self):
         self.task["schema_version"] = 2
         self.rejected("unsupported schema_version; expected 1")
+        self.task["schema_version"] = 1
+        for record in (self.memory, self.knowledge):
+            record["schema_version"] = 3
+            self.rejected("unsupported schema_version; expected 1 or 2")
+            record["schema_version"] = 1
 
     def test_unknown_schema_and_duplicate_json_keys(self):
         self.registry["schema_version"] = 3

@@ -1,0 +1,226 @@
+{
+  "schema": "ontokin.development-memory.checks/1",
+  "task": "MEMORY-M1-20261128",
+  "candidate": "407fef2ac25c718c84224dfdda37bcada4e76c95",
+  "recorded_at_head": "407fef2ac25c718c84224dfdda37bcada4e76c95",
+  "changed_files_against_base": {
+    "base": "816a668bd0288b0f841c903c3e62ec3592dad562",
+    "files": [
+      "TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md",
+      "docs/engineering/development-memory-20261128/m1/ACCEPTANCE.md",
+      "docs/engineering/development-memory-20261128/m1/BASELINE-INVENTORY.json",
+      "docs/engineering/development-memory-20261128/m1/CHECKS.json",
+      "docs/engineering/development-memory-20261128/m1/COMPARISON.json",
+      "docs/engineering/development-memory-20261128/m1/GUIDE-CORRECTION.md",
+      "docs/engineering/development-memory-20261128/m1/MANIFEST.json",
+      "docs/engineering/development-memory-20261128/m1/MAPPING-REPORT.json",
+      "docs/engineering/development-memory-20261128/m1/MIGRATION-SEQUENCE.json",
+      "docs/engineering/development-memory-20261128/m1/RECORD-REVIEW.md",
+      "docs/engineering/development-memory-20261128/m1/START-STATE.json",
+      "docs/engineering/development-memory-20261128/m1/review/ASSIGNMENT.md",
+      "docs/engineering/development-memory-20261128/m1/review/RESPONSE.md",
+      "docs/engineering/development-memory-20261128/m1/review/REVIEW-2.md",
+      "docs/engineering/development-memory-20261128/m1/review/REVIEW.md",
+      "docs/workflow/CURRENT.json",
+      "docs/workflow/KNOWLEDGE.md",
+      "docs/workflow/MEMORY-POLICY.md",
+      "docs/workflow/MEMORY-SCHEMA-MAPPING.md",
+      "docs/workflow/README.md",
+      "docs/workflow/knowledge.json",
+      "docs/workflow/memory.json",
+      "docs/workflow/tasks/MEMORY-M1-20261128/PLAN.md",
+      "docs/workflow/tasks/MEMORY-M1-20261128/REQUIREMENTS.md",
+      "docs/workflow/tasks/MEMORY-M1-20261128/SESSION.md",
+      "docs/workflow/tasks/MEMORY-M1-20261128/task.json",
+      "tests/fixtures/workflow_memory/knowledge-v1.json",
+      "tests/fixtures/workflow_memory/memory-v1.json",
+      "tests/test_chat_workflow.py",
+      "tests/test_workflow_memory.py",
+      "tools/chat_workflow.py",
+      "tools/workflow_memory.py"
+    ]
+  },
+  "check_table_rows": [
+    {
+      "row": "Routine development, except documentation-only",
+      "applies": true,
+      "reason": "New Python module and tests, and helper changes",
+      "command": "TMPDIR=<resolved>/ .venv/bin/python tools/check_local.py --timeout 14400 --output-dir <OntoKin-local>/memory-m1/checks/driver-407fef2a",
+      "revision": "407fef2ac25c718c84224dfdda37bcada4e76c95",
+      "outcome": "failed only by main's known baseline; see routine_driver and classification_against_main"
+    },
+    {
+      "row": "Workflow records/tools",
+      "applies": true,
+      "reason": "tools/chat_workflow.py, tools/workflow_memory.py, both catalogs, the task record",
+      "commands": [
+        ".venv/bin/python -B tools/chat_workflow.py check --json",
+        ".venv/bin/python -B -m unittest discover -s tests -p test_chat_workflow.py",
+        ".venv/bin/python -B -m unittest discover -s tests -p test_workflow_memory.py -v",
+        ".venv/bin/python -B -m unittest discover -s tests -p test_doctor_local.py"
+      ],
+      "revision": "407fef2ac25c718c84224dfdda37bcada4e76c95",
+      "outcome": {
+        "check": "passed, 15 tasks",
+        "helper_tests": "Ran 119 tests in 2.392s; OK",
+        "memory_tests": "Ran 53 tests in 27.376s; OK",
+        "doctor_tests": "Ran 71 tests in 48.387s; OK"
+      },
+      "logs": "<OntoKin-local>/memory-m1/checks-focused-407fef2a/",
+      "log_sha256": {
+        "test_chat_workflow.log": "468ab9de81d5b6c9ad5c785dfa03f2f52970e59cdfbd23eb8c433851846532c0",
+        "test_doctor_local.log": "fa0b6add0b0525984eca6c6731c5687494abd62f75b8bc4fa79f68c81d095bbb",
+        "test_workflow_memory.log": "9bcc499b5bc2f1695270ca9225b53874918ded356aed61f4a6441413d7edaa2e",
+        "check.json": "9439e7c17f5aadfb54abb46768d167b222442dacc9e9c5ad648a5e73fd9c57fc"
+      }
+    },
+    {
+      "row": "Documentation/navigation",
+      "applies": true,
+      "reason": "New and changed documents under docs/",
+      "command": ".venv/bin/python -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+      "revision": "407fef2ac25c718c84224dfdda37bcada4e76c95",
+      "outcome": "passed, no failure",
+      "log_sha256": {
+        "verify.json": "d9b51abe587a524f703d77655268165fccdc5aec0d47b63acc83b5a6e89998e2"
+      }
+    },
+    {
+      "row": "Runtime/semantics",
+      "applies": false,
+      "reason": "Nothing under ontokin/ changed; no language semantics changed"
+    },
+    {
+      "row": "Local environment specification, locks or setup tools",
+      "applies": false,
+      "reason": "tools/local-environment.json, the locks and the setup tools are unchanged"
+    },
+    {
+      "row": "Agent/0.5",
+      "applies": false,
+      "reason": "No Agent/0.5 code changed; --force-agent not used (DEC-010)"
+    },
+    {
+      "row": "Exporter/viewer",
+      "applies": false,
+      "reason": "No exporter or viewer code changed; --full not used (DEC-010)"
+    },
+    {
+      "row": "Agent interface",
+      "applies": false,
+      "reason": "No Agent protocol changed"
+    }
+  ],
+  "routine_driver": {
+    "revision": "407fef2ac25c718c84224dfdda37bcada4e76c95",
+    "tree": "d07bd2735ccb7c214ec8ae922595f5041020ebb1",
+    "tracked_status_at_start": "clean",
+    "executor": "macOS-26.6.2-arm64-arm-64bit, CPython 3.12.13, the worktree's own .venv",
+    "temporary_directory": "resolved (TMPDIR set to the real path of the macOS temporary directory)",
+    "started_at": "2026-11-28T19:42:52.545597+00:00",
+    "finished_at": "2026-11-28T20:06:14.855085+00:00",
+    "duration_seconds": 1402.057,
+    "status": "failed",
+    "exit_code": 1,
+    "source_unchanged": true,
+    "steps": [
+      {
+        "id": "unit-tests",
+        "status": "failed"
+      },
+      {
+        "id": "source",
+        "status": "passed"
+      },
+      {
+        "id": "agent",
+        "status": "passed"
+      },
+      {
+        "id": "construction",
+        "status": "passed"
+      },
+      {
+        "id": "surface",
+        "status": "passed"
+      },
+      {
+        "id": "impulse",
+        "status": "passed"
+      },
+      {
+        "id": "documents",
+        "status": "passed"
+      }
+    ],
+    "unit_tests": {
+      "ran": 5042,
+      "status": "FAILED failures=1, skipped=3",
+      "seconds": 1285.166,
+      "failing": [
+        "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical"
+      ],
+      "skipped": [
+        "test_static_tray_readback_v01.ReadbackCPUControls.test_q01_actual_synthetic_meshes_load_in_both_libraries",
+        "test_static_tray_readback_v01.ReadbackCPUControls.test_q03_actual_synthetic_rotations_load_in_both_libraries",
+        "test_static_tray_readback_v01.ReadbackCPUControls.test_three_rejects_changed_synthetic_reference"
+      ],
+      "failure_reason": "AssertionError: b'{\\n[144269 chars]039565\\n          ],\\n          \"position_m\": [414692 chars]n}\\n' != b'{\\n[144269 chars]039564\\n          ],\\n          \"position_m\": [414692 chars]n}\\n' : acceptance.json"
+    },
+    "summary_sha256": "096545438150e64092d8b608c6f0d727eb7ef9c585ac5e6efc503c6cba1eec8e",
+    "unit_log_sha256": "6501305fdd123e4453ed60ac716d6fabd0b74cf52bb19b1d97225794ae306e25",
+    "pending_external_cases": 16,
+    "release_certified": false,
+    "remote_checks_executed": false,
+    "not_run": [
+      "--full visual job (DEC-010: no exporter or viewer change)",
+      "--force-agent Agent/0.5 job (DEC-010)"
+    ],
+    "location": "<OntoKin-local>/memory-m1/checks/driver-407fef2a (summary.json, logs/)"
+  },
+  "classification_against_main": {
+    "rule": "AGENTS, owner direction of 2026-11-28, OK-ENG-009 amendment; DEC-010",
+    "main_run": {
+      "commit": "8e847c15e41c7e5970581993c465690526cd43d2",
+      "record": "docs/engineering/local-migration-20261124/INTEGRATION.json (resulting_main_checks.routine_driver, run resolved-tmpdir)",
+      "unit_log_sha256": "85e372a1074d968fe6a4034067247bf09287445ba0d6e8107797170051cae5f8",
+      "host": "the same Mac, macOS 26.6.2 arm64, CPython 3.12.13",
+      "temporary_directory": "resolved",
+      "ran": 4989,
+      "status": "FAILED failures=1, skipped=3"
+    },
+    "identity_condition": "git diff 8e847c15..816a668b is empty for ontokin/, tools/, tests/, examples/ and pyproject.toml, so main's recorded run applies to the task's base (DEC-010)",
+    "comparison": {
+      "same_failing_test_ids_and_reasons": true,
+      "same_skip_set": true,
+      "test_count": "5042 = 4989 at main + 53 new memory tests"
+    },
+    "known_baseline": [
+      "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical"
+    ],
+    "new_or_worsened": [],
+    "new_skips": [],
+    "repair_of_baseline": "none; repairing main's known failure is separate work",
+    "main_failure_reason": "AssertionError: b'{\\n[144269 chars]039565\\n          ],\\n          \"position_m\": [414692 chars]n}\\n' != b'{\\n[144269 chars]039564\\n          ],\\n          \"position_m\": [414692 chars]n}\\n' : acceptance.json"
+  },
+  "earlier_runs": [
+    {
+      "revision": "e134d1d2570d816483ed92c4d8c4d9cd1fe4e772",
+      "use": "the candidate before the independent review",
+      "result": "5,028 unit tests, the same one known-baseline failure and three skips; every other step passed; source unchanged",
+      "location": "<OntoKin-local>/memory-m1/checks/driver-e134d1d2",
+      "status_now": "superseded: f882e14f and ac378007 changed tools/ and tests/, so this run does not cover the final candidate"
+    },
+    {
+      "revision": "5c5b2144834cce49b14e4b5a11dc3e3d871b9dc2",
+      "use": "the candidate after the first review",
+      "result": "stopped by the Director during its unit-test step, unfinished, when the re-review found R2-M1; no outcome is claimed",
+      "location": "<OntoKin-local>/memory-m1/checks/driver-5c5b2144"
+    }
+  ],
+  "hosted_ci": "None requested or awaited; no workflow file of hosted execution changed",
+  "statement": "A listing with --list was not used as a check. Checks cover the executed commands on this Mac only; they certify no release, and the number of tests is no evidence of correctness.",
+  "later_commits": {
+    "rule": "Commits after 407fef2a change records only: git diff 407fef2a..<head> is empty for ontokin/, tools/, tests/, examples/ and pyproject.toml; the reviewer confirms this against the head it reviews."
+  }
+}

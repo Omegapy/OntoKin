@@ -1,0 +1,84 @@
+{
+  "output_schema": "ontokin.memory-migration-comparison/1",
+  "baseline": {
+    "revision": "816a668bd0288b0f841c903c3e62ec3592dad562",
+    "memory": {
+      "path": "docs/workflow/memory.json",
+      "git_blob": "826f3980917f5b23a3b4cfbdb711370e8eeb4f8f",
+      "sha256": "6cd249d5b5f922f7b67cd8ef16b11309e6d4a57360fdd086f075f746e1088e47",
+      "schema_version": 1
+    },
+    "knowledge": {
+      "path": "docs/workflow/knowledge.json",
+      "git_blob": "cc3f073f880fa842a16fae0a44ccf030248f9cd8",
+      "sha256": "b785e168ccafcf5887b5eb83e0b6a92f701151f2ec39b41ce3cd3835a807c2bf",
+      "schema_version": 1
+    }
+  },
+  "compared": {
+    "memory": {
+      "path": "docs/workflow/memory.json",
+      "sha256": "a0fd1a5956fb778dda5134ec9793620c69e7ea429c23a1328c759fa1caa6f839",
+      "source": "working tree",
+      "schema_version": 2
+    },
+    "knowledge": {
+      "path": "docs/workflow/knowledge.json",
+      "sha256": "68c2234e54d9ec3ff766edb12f82dd111cb9645be38f52f4b41f9a20bf8ce30a",
+      "source": "working tree",
+      "schema_version": 2
+    }
+  },
+  "sections": {
+    "memory": {
+      "baseline": 19,
+      "unchanged": 19,
+      "added": [],
+      "order_kept": true,
+      "compared_fields": [
+        "id",
+        "kind",
+        "status",
+        "summary",
+        "scope",
+        "recorded_at",
+        "sources",
+        "supersedes"
+      ]
+    },
+    "terms": {
+      "baseline": 12,
+      "unchanged": 12,
+      "added": [],
+      "order_kept": true,
+      "compared_fields": [
+        "id",
+        "term",
+        "definition",
+        "authority",
+        "status"
+      ]
+    },
+    "capabilities": {
+      "baseline": 9,
+      "unchanged": 9,
+      "added": [],
+      "order_kept": true,
+      "compared_fields": [
+        "id",
+        "name",
+        "description",
+        "status",
+        "sources",
+        "limits"
+      ]
+    },
+    "relationships": {
+      "baseline": 9,
+      "unchanged": 9
+    }
+  },
+  "differences": [],
+  "passed": true,
+  "notice": "Read-only comparison; the baseline bytes come from Git objects of the named commit. Local structural check only; live GitHub state and the truth of cited evidence require separate verification."
+}
