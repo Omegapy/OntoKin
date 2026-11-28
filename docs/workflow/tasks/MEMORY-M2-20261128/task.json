@@ -536,7 +536,7 @@
         "TASK-029",
         "TASK-031"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/development-memory-20261128/m2/RETRIEVAL-RESULTS.json",
         "docs/engineering/development-memory-20261128/m2/RETRIEVAL.md"
@@ -668,7 +668,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-032: measure the literal and ranked modes with the held-back entries at the commit that carries this freeze record.",
+  "next_action": "TASK-033: assemble the acceptance table and the evidence manifest at the candidate.",
   "blockers": [],
   "owner_waivers": [],
   "evaluation": {
@@ -690,7 +690,11 @@
       },
       "written_by": "A separate subagent with fresh context, not the ranking implementer, started by the Director on 2026-11-28; the application also gave it the owner's private memory index. Its report gave only the file identity, counts and IDs; the Director recomputed the digest and did not open the file.",
       "written_at": "2026-11-28T20:41:25Z",
-      "opened": null
+      "opened": {
+        "by": "measure_retrieval.py, after the freeze commit 6878352f",
+        "literal_run": "2026-11-28T21:26:17Z",
+        "ranked_run": "2026-11-28T21:26:25Z"
+      }
     },
     "baseline": {
       "result": "docs/engineering/development-memory-20261128/m2/RETRIEVAL-BASELINE.json",
@@ -727,6 +731,29 @@
         "b62912c87dcf69ca11f5e9f2fbb87907704b2524 MEMORY-M2: add ranked bounded recall, the summary generator and guarded catalog writes"
       ],
       "rule": "No commit after this record changes the ranked lookup before the measurement; the held-back entries are opened only by the measurement that follows this commit. A later change of the ranking would need a new measurement, which could no longer present the held-back result as unseen."
+    },
+    "results": {
+      "record": "docs/engineering/development-memory-20261128/m2/RETRIEVAL-RESULTS.json",
+      "sha256": "b714b3baf95f7bcfe0600914d3df8aed89c2d7dd27b64093d28971e28d458eef",
+      "report": "docs/engineering/development-memory-20261128/m2/RETRIEVAL.md",
+      "corpus_revision": "6878352f69ff49d8c6a99d1ee50eea2ed3fb743d",
+      "literal": {
+        "core": "0/12",
+        "keyword": "2/4",
+        "paraphrase": "0/6",
+        "no_match": "2/2",
+        "held_back": "1/6",
+        "misleading": 2
+      },
+      "ranked": {
+        "core": "12/12",
+        "keyword": "4/4",
+        "paraphrase": "5/6",
+        "no_match": "2/2",
+        "held_back": "6/6",
+        "misleading": 0
+      },
+      "open_miss": "PP-01 (ranked): vocabulary; no alias table exists"
     }
   },
   "lookup_callers": [
