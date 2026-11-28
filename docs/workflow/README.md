@@ -45,6 +45,8 @@ checks the actual state before repeating it.
 | [Local prompts](LOCAL-PROMPTS.md) | Copyable start, continue, recover and checkpoint instructions for local sessions. |
 | [Memory](memory.json) | Source-backed decisions, constraints and lessons; current instructions retain authority. |
 | [Knowledge guide](KNOWLEDGE.md) | Project vocabulary, relationships and documented capability boundaries. |
+| [Memory policy](MEMORY-POLICY.md) | Authority boundaries, record semantics, source checks, assessments and lifecycle of development memory. |
+| [Memory schema mapping](MEMORY-SCHEMA-MAPPING.md) | Exact version-2 fields of the memory and knowledge catalogs, the mapping from version 1, unknowns and rollback. |
 
 The task's `task.json` is the status/acceptance record. Its requirements and plan
 Markdown explain the work. STATUS summarizes the project and lease; CURRENT
