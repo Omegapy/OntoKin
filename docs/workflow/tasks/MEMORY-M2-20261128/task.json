@@ -468,7 +468,7 @@
         "TASK-027",
         "TASK-028"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/development-memory-20261128/m2/CLOSEOUT-EXERCISES.md",
         "tests/test_workflow_memory.py"
@@ -668,7 +668,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-029: record the closeout exercises once the worker reports; then TASK-032: freeze the ranking, open the held-back entries and measure both modes at the candidate.",
+  "next_action": "TASK-032: freeze the ranking, open the held-back entries and measure both modes at the candidate's corpus revision.",
   "blockers": [],
   "owner_waivers": [],
   "evaluation": {
@@ -705,6 +705,13 @@
       },
       "misleading_results": 2,
       "repeated": "a second run gave identical rows apart from run times"
+    },
+    "closeout_exercise_worker": {
+      "who": "a separate subagent with fresh context; the application also gave it the owner's private memory index",
+      "given": "ontokin-learning SKILL.md at 02b5b021, MEMORY-POLICY.md revision 2, the fixture <OntoKin-local>/memory-m2/closeout-run/repo",
+      "observed_effort": "65 tool calls, about 16 minutes (969 s), 239,127 subagent tokens",
+      "record": "docs/engineering/development-memory-20261128/m2/closeout/EXERCISE-RECORD.md",
+      "record_sha256": "df8205fdfb68e7cbfc1da0a073d2a4e03ab5ea9f1a06dd458d2f44b4bc0f24d8"
     }
   },
   "lookup_callers": [
@@ -742,5 +749,25 @@
     }
   ],
   "default_lookup_mode": "literal, unchanged; no decision changes it (REQ-028)",
-  "capture_preference": "No persistent capture preference was added. An opt-out works as the user states it, and current user direction overrides any recorded preference (REQ-039)."
+  "capture_preference": "No persistent capture preference was added. An opt-out works as the user states it, and current user direction overrides any recorded preference (REQ-039).",
+  "closeout_dispositions_on_found_state": [
+    {
+      "subject": "capability localized-repair-qualification, in the light of C272",
+      "disposition": "updated",
+      "reason": "C272's report qualifies the C253 edit, animation-pose and clean-rebuild route on the three frozen cases of one public family with a scripted client and no model; the limits now say so and what stays unestablished, and the report joined the sources. Status partial; the record stays unreviewed.",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m2/CLOSEOUT-EXERCISES.md"
+      ],
+      "commit": "ee70eae355ffb073c7548b6ecd5fff3f3c095965"
+    },
+    {
+      "subject": "GOAL.md: 'historical input admission: separate queued interface'",
+      "disposition": "review required",
+      "reason": "Out of date since C268, but GOAL.md delegates exact component states to STATUS and CURRENT and is outside this scope's writes (DEC-012); GOAL.md is unchanged and a proposed wording goes to the closing report.",
+      "proposed_wording": "[C260](…) unchanged; historical input admission: the separate C268 interface, exact historical bytes only.",
+      "evidence": [
+        "docs/engineering/development-memory-20261128/m2/CLOSEOUT-EXERCISES.md"
+      ]
+    }
+  ]
 }
