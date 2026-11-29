@@ -27,6 +27,7 @@ from fake_provider import FakeProvider  # noqa: E402
 
 
 def producer(out: Path, collector, parity):
+    (out / "service-material").mkdir(parents=True, exist_ok=True)
     default = parity.default_produce(out / "service-material")
 
     def produce(variant: dict, attempt_dir: Path):
