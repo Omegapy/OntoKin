@@ -6,16 +6,13 @@ TRD-20261128-8B357632's 32 requirements against the evidence files themselves.
 - **Not the independent review.** That review is REQ-027, which follows in TASK-034. Where a
   requirement depends on the review, on integration or on closing, the audit says so and
   leaves it open.
+- **Review 1 and its fixes.** Review 1 inspected `0a0dbf49` and found four mandatory findings
+  ([REVIEW.md](evidence/review-1/REVIEW.md)). Their fixes are listed in
+  [RESPONSE.md](evidence/review-1/RESPONSE.md): the checking worker's `205c09c0`, merged at
+  `1343526b`, and the Director's `3c59e828`. This audit was revised for that candidate.
 - **Code identity.** The package's code, and everything it runs, is the code of its runs at
-  `2533f581`. Since then only records were changed, plus two tools that `package.py` does not
-  import:
-  - `harness/admission.py`, which writes the admission record;
-  - `harness/publish_evidence.py`, which gained the OntoKin route's deliveries and a
-    completion mode.
-
-  `git diff --stat 2533f581 HEAD` over `harness/`, `blender_route/`, `checks/`, `ontokin/`,
-  `tools/`, `tests/`, `examples/`, `pyproject.toml` and the C253, C255 and C272 directories
-  lists only those two files.
+  `3c59e828`. The commit that adds this audit changes records only.
+  [ADMISSION.json](ADMISSION.json) states the comparison over every input the package executes.
 
 ## Changed files and their requirements
 
@@ -28,7 +25,7 @@ TRD-20261128-8B357632's 32 requirements against the evidence files themselves.
 | `docs/workflow/knowledge.json` | 1 | REQ-025: the review of `localized-repair-qualification` (TASK-005) |
 | `docs/workflow/tasks/C273/` | 6 | REQ-001, REQ-005, REQ-025, REQ-026 |
 | `docs/engineering/localized-repair-c273/blender_route/` | 14 | REQ-008, REQ-009, REQ-011, REQ-012: the design worker's files only |
-| `docs/engineering/localized-repair-c273/checks/` | 30 | REQ-014, REQ-015, REQ-016, REQ-017: the checking worker's files only |
+| `docs/engineering/localized-repair-c273/checks/` | 32 | REQ-014, REQ-015, REQ-016, REQ-017: the checking worker's files only |
 | `docs/engineering/localized-repair-c273/harness/` | 19 | REQ-007, REQ-013, REQ-017, REQ-018, REQ-020 to REQ-023 |
 | `docs/engineering/localized-repair-c273/*.md`, `*.json` | 12 | REQ-003 to REQ-006, REQ-017, REQ-020 to REQ-024, REQ-029, REQ-031 |
 | `docs/engineering/localized-repair-c273/evidence/` | the rest | REQ-007, REQ-009 to REQ-020, REQ-026, REQ-031: listed with SHA-256 in each run's RECEIPT.json |
@@ -69,10 +66,11 @@ TRD-20261128-8B357632's 32 requirements against the evidence files themselves.
 ## Changed files and the workers' owned paths
 
 - **Design worker:** its commit `25b68154` changes 14 files, all under `blender_route/`.
-- **Checking worker:** its commit `cdba46f2` adds 30 files, all under `checks/`.
+- **Checking worker:** its commit `cdba46f2` adds 30 files, all under `checks/`. Its fixes for
+  review 1, `205c09c0`, change 17 files, all under `checks/`, and add 2 of them.
 - **Both:** each branch was merged into the scope branch by a merge commit (`cb0251e5`,
-  `a7db3505`). No commit by the Director changes `blender_route/` or `checks/`: `git log` on
-  both paths lists only `25b68154`, `cdba46f2` and the merge `a7db3505`.
+  `a7db3505`, `1343526b`). No commit by the Director changes `blender_route/` or `checks/`:
+  `git log` on both paths lists only `25b68154`, `cdba46f2`, `205c09c0` and the merges.
 - **Director:** wrote every other file.
 
 ## Requirements
@@ -91,23 +89,23 @@ TRD-20261128-8B357632's 32 requirements against the evidence files themselves.
 | REQ-010 Recorded animation and meaning delivered | met | The GLB generator is "Khronos glTF Blender I/O v4.3.47" (VALIDATION.json), run by `route/build.py`. The 18 keys are found once each, the seven times are within 1e-6 s, and `extras.assembly` is checked under REQ-016 (judgment rows). Playback without Blender is in [PLAYBACK.md](evidence/visual/PLAYBACK.md). REPORT.md states the different exporters. |
 | REQ-011 V1 and V2 change only the occurrence | met | V1 and V2 judgments: closures differ only in `assembly.py` within the manifest's patch, token locality, definitions unchanged, the locality gate with 16 of 16 unrelated objects unchanged, and a fresh baseline delivery per case. |
 | REQ-012 N1 refused by the route | met | N1's decision: `script_unit_validator`, and the route's own `C273-REFUSAL` line kept beside the record's form. Retained bytes equal the start's; no other accepted state is ever recorded (exchanges.jsonl). E09 shows a harness-only refusal earns no credit. |
-| REQ-013 One staging and promotion rule | met | `harness/staging.py`; the accepted-state and decision records, the decision's `decided_by` naming the route's part and the harness's part; the stale-parent refusal; the protocol exercise's failed build and retry; `notApplicable` for model fields; `exchanges.jsonl` per case. |
-| REQ-014 Independent reader | met | `checks/glb_reader.py`: SHA-256 and a pointer on every field, the stated frame rule, raw and decomposed transforms. The corruption controls C01 to C10 and P01 ran on actual V1 bytes. P03 is the single-node sign control end to end. C256 is unchanged. |
-| REQ-015 Separately reviewed extension | partly met | `checks/route_extension.py` with `EXTENSION-CONTRACT.md`. It performs the checks this requirement lists and takes no tolerance from a caller. X01 to X18 cover the six named rejections, and C255 is unchanged and passing (31 tests). **Open:** the independent review's separate item (TASK-034). |
-| REQ-016 Same expectations and properties | met | Per case, a 252-row per-property table with origin and derivation, 126 poses within 0.001 m and 0.001 rad, and C255's sign-invariant quaternion comparison. Box and sphere come from decoded data, and V1 and V2 locality from the gate. Relationship meanings are producer claims cross-checked against decoded motion. Differences from C255 were recorded in EXTENSION-CONTRACT.md before the actual deliveries were judged. No property is incomplete. |
-| REQ-017 Wrong outputs detected | met | [CONTROLS.md](CONTROLS.md): every kind listed (E01 to E08b), the harness-only N1 control (E09), the positives P01 to P04 with clean twins, and per-fault coverage on both routes with the open items named. All are labelled evaluator controls. |
+| REQ-013 One staging and promotion rule | met | `harness/staging.py`; the accepted-state and decision records, the decision's `decided_by` naming the route's part and the harness's part; the stale-parent refusal; the protocol exercise's failed build and retry; `notApplicable` for model fields; `exchanges.jsonl` per case. The tool identity in the records is the one each run measured before its cases and found equal to BLENDER-DEPENDENCY.json (RESULTS.json `blenderIdentity`; review 1, M3). |
+| REQ-014 Independent reader | met | `checks/glb_reader.py`: SHA-256 and a pointer on every field, the stated frame rule, raw and decomposed transforms. The corruption controls C01 to C18 and P01 ran on actual V1 bytes, each asserting its intended fault code; C11 to C15 present extra, removed, re-keyed and added objects (review 1, M2). P03 is the single-node sign control end to end. C256 is unchanged. |
+| REQ-015 Separately reviewed extension | met | `checks/route_extension.py` with `EXTENSION-CONTRACT.md`. It performs the checks this requirement lists and takes no tolerance from a caller. X01 to X18 cover the six named rejections, and C255 is unchanged and passing (31 tests). Review 1 reported on the extension as a separate item and accepted it (item 4); the fixes for review 1 left `route_extension.py`, `extension_controls.py` and `EXTENSION-CONTRACT.md` unchanged. |
+| REQ-016 Same expectations and properties | met | Per case, a 257-row per-property table with origin and derivation, 126 poses within 0.001 m and 0.001 rad, and C255's sign-invariant quaternion comparison. Box and sphere come from decoded data, and V1 and V2 locality from the gate. Contract 3.4's node set is judged: `NODE_COUNT`, `NODE_UNKEYED` and `SCENE_ROOTS` (review 1, M1, fixed in `205c09c0`), so an extra object fails as it does on the OntoKin route. Relationship meanings are producer claims cross-checked against decoded motion. Differences from C255 were recorded in EXTENSION-CONTRACT.md before the actual deliveries were judged. No property is incomplete. |
+| REQ-017 Wrong outputs detected | met | [CONTROLS.md](CONTROLS.md): every kind listed (E01 to E08b), the harness-only N1 control (E09), extra and omitted objects (E15 to E17), and the positives P01 to P04, each fault control with its clean twin. Each fault control asserts its intended fault code (review 1, O3). The per-fault coverage on both routes credits only executed controls and names the open items (review 1, M2). All are labelled evaluator controls. |
 | REQ-018 Rebuild from declared inputs | met | Byte identity declared in contract 3.6 before the first comparison. Each rebuild record holds a listing of the empty workspace, the invocation and the tools, and the raw bytes are retained. The OntoKin route keeps C272's byte identity, and the two routes' bytes are never compared. |
-| REQ-019 Validation and one playback | met | [VALIDATION.json](evidence/visual/VALIDATION.json), [PLAYBACK.md](evidence/visual/PLAYBACK.md), [ENVIRONMENT.json](evidence/visual/ENVIRONMENT.json) |
-| REQ-020 The comparison package | met | `harness/package.py` and [README.md](README.md). [RESULTS.json](evidence/package-run/2533f581/RESULTS.json) holds both routes at `2533f581` on one host. C272's runs are cited as history. The published evidence includes both routes' delivered files, failures and receipts. C272's machinery is unchanged and its tests pass. |
-| REQ-021 Admission record | partly met | [ADMISSION.json](ADMISSION.json): both routes admitted from the package run, with the scope statement, the open null bindings and RUN-PLAN.json unchanged (`f0338df8…`). **Open:** the record is "reviewed" only once TASK-034 has reviewed it. |
-| REQ-022 Remaining trial requirements | met | [REMAINING-TRIAL-REQUIREMENTS.md](REMAINING-TRIAL-REQUIREMENTS.md), derived from the files at `2533f581`. RUN-PLAN.json and C272's report are unchanged since, so the derivation holds at the candidate. |
+| REQ-019 Validation and one playback | met | [VALIDATION.json](evidence/visual/VALIDATION.json), [PLAYBACK.md](evidence/visual/PLAYBACK.md), [ENVIRONMENT.json](evidence/visual/ENVIRONMENT.json). The run at `3c59e828` delivered the same two GLB files byte for byte, so both results apply to it. |
+| REQ-020 The comparison package | met | `harness/package.py` and [README.md](README.md). [RESULTS.json](evidence/package-run/3c59e828/RESULTS.json) holds both routes at `3c59e828` on one host, and a second run compares equal. C272's runs are cited as history. The published evidence includes both routes' delivered files, the superseded and failed runs and their receipts. C272's machinery is unchanged and its tests pass. |
+| REQ-021 Admission record | partly met | [ADMISSION.json](ADMISSION.json) from the run at `3c59e828`: both routes admitted, the Blender identity as the run measured it (M3), the comparison of every executed input with the commit it was written at (M4), the scope statement, the open null bindings and RUN-PLAN.json unchanged (`f0338df8…`). **Open:** `reviewedRevision` is completed once review 2 has inspected the candidate. |
+| REQ-022 Remaining trial requirements | met | [REMAINING-TRIAL-REQUIREMENTS.md](REMAINING-TRIAL-REQUIREMENTS.md), derived from the files at `3c59e828`, with T13 for an author's own refusal (review 1, O6). RUN-PLAN.json and C272's report are unchanged since, so the derivation holds at the candidate. |
 | REQ-023 Trial-facing material apart | met | [EXPOSURE-MANIFEST.json](EXPOSURE-MANIFEST.json): per route and case, trial files and forbidden material. The empty-directory build check. Each case's trial files hold only its own start. V2's start equals V1's endpoint by C253's design, so V1's forbidden list includes `start-075`, V2's includes `start-065`, and the endpoints and candidate are forbidden in every case. REPORT.md states the public-repository limit. |
 | REQ-024 Setup effort recorded | met | [SETUP-EFFORT.md](SETUP-EFFORT.md): entries to TASK-027 with measured spans and reported worker usage; C272's estimates named as estimates. Its closing entries are added at TASK-032 and at closing. |
 | REQ-025 Released memory used | partly met | Recall at the start and at four later moments, recorded in SESSION.md. `localized-repair-qualification` was reviewed in TASK-005, and no retrieval change was made. **Open:** the closeout reconciliation at TASK-037. |
-| REQ-026 Checks run and classified | met | [CHECKS.json](evidence/CHECKS.json): the driver at `0152fc8f` with the resolved temporary directory (5077 tests; the one failure and three skips equal main's recorded run at `3b723bd4` by test ID and reason, so they are its known baseline). The focused tests of every new component, and C255's and C272's tests, passed. The selection, with the reason for each check left out, is in the record, and so is each check not run. |
+| REQ-026 Checks run and classified | met | [CHECKS.json](evidence/CHECKS.json): the driver at the code-final revision `3c59e828` with the resolved temporary directory (5077 tests; the one failure and three skips equal main's recorded run at `3b723bd4` by test ID and reason, so they are its known baseline). The focused tests of every new component, and C255's and C272's tests, passed at the same revision. The selection, with the reason for each check left out, is in the record, and so is each check not run. |
 | REQ-027 Independent review | not met yet | TASK-034 |
 | REQ-028 Integration and closing | not met yet | TASK-035 to TASK-037 |
 | REQ-029 Results within their limits | met | [REPORT.md](REPORT.md#limits-that-go-with-every-result): no model, one public family, seven times, no agent verdict, a direct authoring route, nothing claimed about Blender receiving OntoKin's output, no A1, C260, product or advantage claims, producer claims. PLAYBACK.md and ADMISSION.json keep the same limits. |
 | REQ-030 No trial, nothing expanded | met | The client is scripted and no model is called (RESULTS.json `client`). Nothing under `ontokin/` changed. The code serves this assembly only, with no converter or adapter between the routes. |
-| REQ-031 Failures stay visible | met | [FAILED-RUN.json](evidence/package-run/failed-c75c71e4/FAILED-RUN.json), the failed launch, [SUPERSEDED.json](evidence/package-run/028e6e4e/SUPERSEDED.json) and the run index [RESULTS.json](evidence/package-run/RESULTS.json), named in REPORT.md beside the runs that replaced them. The defect at `c75c71e4` was in the harness, not a shared check; both routes were run again in full. |
+| REQ-031 Failures stay visible | met | [FAILED-RUN.json](evidence/package-run/failed-c75c71e4/FAILED-RUN.json), the failed launch, the superseded runs ([028e6e4e](evidence/package-run/028e6e4e/SUPERSEDED.json), [2533f581](evidence/package-run/2533f581/SUPERSEDED.json)) and the run index [RESULTS.json](evidence/package-run/RESULTS.json), named in REPORT.md beside the runs that replaced them. The defect at `c75c71e4` was in the harness, not a shared check. The defect that review 1 found in a shared check (M1) is recorded, the results it affected are marked, and both routes were judged again in full at `3c59e828`. |
 | REQ-032 Effort in proportion | met | No component beyond those the TRD names was built. The driver's cost was stated to the owner before it ran (CHECKS.json). The working package, not documentation alone, meets the requirements. |

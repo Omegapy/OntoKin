@@ -13,8 +13,9 @@ routes on C253's three frozen cases of the keyed-rack family, at one revision:
 - **The cases:** V1 changes the first rack's middle finger from 0.65 m to 0.75 m, V2 changes it
   back, and N1 offers 0.75 kg as a length, which must be refused.
 
-At revision `2533f581` both routes passed all three cases, and every control of both routes
-passed. A second run at the same revision gave equal results. Every rebuild reproduced its
+At revision `3c59e828`, after the fixes that the independent review required, both routes passed
+all three cases, and every control of both routes passed. A second run at the same revision gave
+equal results. Every rebuild reproduced its
 delivery byte for byte. A separate [admission record](ADMISSION.json) admits both routes for
 the scripted qualification of these cases on this host. The frozen run plan is not edited.
 
@@ -39,8 +40,10 @@ the tool identities.
 
 ## Results side by side
 
-Both routes come from the same package run, at `2533f581` on the owner's Mac:
-[RESULTS.json](evidence/package-run/2533f581/RESULTS.json). C272's earlier results for the
+Both routes come from the same package run, at `3c59e828` on the owner's Mac:
+[RESULTS.json](evidence/package-run/3c59e828/RESULTS.json). Before its cases, the run measured the
+Blender executable, its bundle and its exporter, and found them equal to
+[BLENDER-DEPENDENCY.json](evidence/BLENDER-DEPENDENCY.json). C272's earlier results for the
 OntoKin route (its run at `3c206ac7`) are history, cited in [C272's
 report](../localized-repair-c272/REPORT.md). They are not this package's run.
 
@@ -72,7 +75,8 @@ rotation angle. Both routes are more than three orders of magnitude inside them.
 - *Blender route:* the case judgment passed. That judgment has 25 rows: record form,
   manifest binding, recomputed source revisions, source locality, the rebuild rule, tools,
   the physics source scan, scoring and provenance join of each delivery, and the locality
-  gate. A per-property table of 252 rows, all passed, goes with it.
+  gate. A per-property table of 257 rows, all passed, goes with it, among them contract 3.4's
+  node set: exactly 18 nodes, each with its key, and the two racks as the scene's roots.
 
 **Locality.**
 
@@ -81,7 +85,7 @@ rotation angle. Both routes are more than three orders of magnitude inside them.
   rack among them) stayed unchanged.
 - *Blender route:* under contract section 4.5, the start and candidate closures differ only in
   `assembly.py`, within the manifest's patch. Nothing semantic changed outside the edit. The
-  16 unrelated objects and the selected finger's own node are unchanged.
+  16 unrelated objects, the selected finger's own node and the set of nodes are unchanged.
 
 **N1.**
 
@@ -100,12 +104,12 @@ rotation angle. Both routes are more than three orders of magnitude inside them.
 
 - **OntoKin route:** C272's 24 controls, all passed in this run.
 - **Blender route,** listed in [CONTROLS.md](CONTROLS.md):
-  - The reader's 11 corruption controls (C01 to C10 and the positive P01) on the actual V1
-    delivery, all passed.
-  - 22 end-to-end controls, all passed. Each of the 18 fault controls (E01 to E14 with their
-    variants) altered actual bytes, records or the build, and was rejected for its intended
-    reason. The four positives (P01 to P04, among them a quaternion sign negation on a single
-    node) were accepted.
+  - The reader's 19 corruption controls (C01 to C18 and the positive P01) on the actual V1
+    delivery, all passed. Each asserts its intended fault code.
+  - 25 end-to-end controls, all passed. Each of the 21 fault controls (E01 to E17 with their
+    variants) altered actual bytes, records or the build. Each was rejected with its intended
+    fault code, which the control asserts. The four positives (P01 to P04, among them a
+    quaternion sign negation on a single node) were accepted.
   - The protocol exercise: a stale-parent submission was refused, and a failing build was
     refused with the accepted state unchanged. The retry was then accepted.
   - The extension's own controls (X01 to X18) run in the checks' tests.
@@ -119,14 +123,15 @@ rotation angle. Both routes are more than three orders of magnitude inside them.
 
   On the OntoKin route several identity and geometry faults are covered at test level only.
 
-**Replay.** The second run at `2533f581` compares equal in every compared field
-([REPLAY.json](evidence/package-run/2533f581/REPLAY.json)): outcomes, checks, decisions, the
+**Replay.** The second run at `3c59e828` compares equal in every compared field
+([REPLAY.json](evidence/package-run/3c59e828/REPLAY.json)): outcomes, checks, decisions, the
 start, retained and rebuilt GLB digests, every per-property row and the controls.
 
 **Format and playback.** Both distinct GLB files that the Blender route delivered pass the
 Khronos validator with no error or warning, and a truncated copy is refused. One playback of
 the edited V1 file was inspected in the offline viewer
-([PLAYBACK.md](evidence/visual/PLAYBACK.md)).
+([PLAYBACK.md](evidence/visual/PLAYBACK.md)). The run at `3c59e828` delivered the same two files
+byte for byte, so both results apply to its deliveries.
 
 ## How the two routes differ
 
@@ -161,10 +166,21 @@ OntoKin's output.
 | launch at `c75c71e4` | never started: its log directory did not exist | the run at `c75c71e4` | [FAILED-RUN.json](evidence/package-run/failed-c75c71e4/FAILED-RUN.json) |
 | `c75c71e4` | failed at the reader's corruption controls. The harness's `glb_edit.py` shadowed the checks' module of the same name in one process. No `RESULTS.json` was written. | `028e6e4e`, after the rename to `glb_bytes.py` and a test against the collision | [FAILED-RUN.json](evidence/package-run/failed-c75c71e4/FAILED-RUN.json); output kept beside the clone |
 | `028e6e4e` | passed twice, equal | `2533f581`, which adds controls E10 to E14 and changes nothing else | [SUPERSEDED.json](evidence/package-run/028e6e4e/SUPERSEDED.json); its evidence is kept |
+| `2533f581` | passed twice, equal; superseded after review 1. Its judgment lacked contract 3.4's node-set rows (M1), and its records named the Blender identity without measuring it (M3) | `3c59e828`, after the fixes | [SUPERSEDED.json](evidence/package-run/2533f581/SUPERSEDED.json); its evidence is kept |
 
 The defect at `c75c71e4` was in the Director's harness, not in a shared check. It affected
 only that run, which produced no results, and both routes were run again in full afterwards.
-No defect was found in a shared check during the package runs.
+
+The independent review found a defect in a shared check: the Blender route's judgment did not
+judge contract 3.4's node set, so an extra object without extras would have passed (review 1,
+M1).
+- **Affected results:** the Blender route's judgments in the runs at `028e6e4e` and `2533f581`,
+  marked superseded. Those runs passed, and their deliveries have exactly 18 nodes, but the check
+  that would have shown it was missing.
+- **The fix:** the checking worker added the node-set rows (`205c09c0`).
+- **Judged again:** both routes, in full, at `3c59e828`.
+- **The OntoKin route:** its rule was not affected, because C256's reader refuses anything but
+  its 18 object nodes.
 
 ## Workers and exposure
 
@@ -186,23 +202,50 @@ No defect was found in a shared check during the package runs.
 
   The checking worker also saw one line each of the TRD and the session checkpoint, through a
   search for a memory record. Neither worker is described as isolated or repository-only.
-  The checking worker reports that it never read the design branch or `blender_route/`.
+  The checking worker reports that it never read the design branch or `blender_route/`, also in
+  its third round, which fixed review 1's findings in the checks.
+
+  The independent reviewer received its assignment, the same instruction files and the same
+  private memory index, and used nothing from the index.
 - **Who prepared solutions, expected outputs or scoring for these cases.**
   - The sessions that produced C253 (the corpus and its endpoints), C255 (the expected values
     and the checker) and C272 (the OntoKin route's runner, scoring and controls).
   - In C273: the Director, the design worker (the Blender starts, endpoints and candidate)
     and the checking worker (the reader, scoring, judgment, extension and controls).
+  - The independent reviewer, who read the solutions, the scoring and the evidence in full.
 
   A later trial keeps its agents apart from all of them. It also keeps the paths that
   [EXPOSURE-MANIFEST.json](EXPOSURE-MANIFEST.json) lists out of every trial workspace. That
   separation limits direct leakage only; the family is public.
 
+## Independent review
+
+**Review 1.** A fresh subagent that built none of the candidate wrote
+[review 1](evidence/review-1/REVIEW.md) of `0a0dbf49`.
+- **Accepted:** the contract, the applicability record, the extension as a separate item, the
+  fairness of the Blender design and its unit check, and the checks of the candidate. Its own
+  package run and its own decoder of the GLB files reproduced the results.
+- **Mandatory findings:** four.
+  - M1: the node set was not judged.
+  - M2: the controls table credited controls that did not present the listed faults.
+  - M3: the Blender identity was copied, not measured.
+  - M4: the admission records were bound to `2533f581`, with a placeholder for the reviewed
+    revision.
+- **Optional observations:** eight.
+
+**The response.** [RESPONSE.md](evidence/review-1/RESPONSE.md) fixes the four findings and
+adopts six of the observations. It records O6 as a remaining trial requirement and gives the
+reason for not adopting O4.
+
+**Review 2.** The same reviewer inspects the corrected candidate, the commit that adds this text,
+and writes `evidence/review-1/REVIEW-2.md`. Until that record accepts the candidate, REQ-027 is not met.
+
 ## Checks of the candidate
 
-Fresh checks ran on the owner's Mac at the candidate's code revision `0152fc8f`; [CHECKS.json](evidence/CHECKS.json) keeps their commands, executors, outcomes and log digests.
+Fresh checks ran on the owner's Mac at the code-final revision `3c59e828`, after review 1's fixes. [CHECKS.json](evidence/CHECKS.json) keeps their commands, executors, outcomes and log digests.
 
-- **The routine driver.** It ran in a clean detached worktree with its own `.venv` and the resolved temporary directory, and took 1249 s (about 21 minutes); the owner was told its cost before it started. Its unit-test step ran 5077 tests with 1 failure and 3 skips. The failure is `test_original_corpus_and_author_remain_byte_identical` (test_force_contract). Main's recorded run on this host, at `3b723bd4`, has the same product, tools and tests as this scope's base, and it shows the same failure with the same reason and the same skips. So the failure is main's known baseline, and nothing is new or worse. The driver's other 6 steps passed.
-- **The focused checks.** All passed: the checks (68 tests), the harness (13), the design (16), C255's unchanged tests (31), and C272's observer regression with its own tests (13 groups, 309 methods). So did the documentation verifier, the workflow check and the knowledge summary's drift check.
+- **The routine driver.** It ran in a clean detached worktree with its own `.venv` and the resolved temporary directory, and took 1287 s; the owner was told its cost before it started. Its unit-test step ran 5077 tests, with 1 failure and 3 skips. The failure is `test_original_corpus_and_author_remain_byte_identical` (test_force_contract). Main's recorded run on this host, at `3b723bd4`, has the same product, tools and tests as this scope's base. It shows the same failure with the same reason and the same skips, so this is main's known baseline. Nothing is new or worse, and the driver's other six steps passed. The driver's earlier run at `0152fc8f`, before review 1, had the same outcome.
+- **The focused checks.** All passed: the checks (83 tests), the harness (16), the design (16), C255's unchanged tests (31), and C272's observer regression with its own tests (13 groups, 309 methods). So did the documentation verifier, the workflow check and the knowledge summary's drift check.
 - **Not run, with the reasons in CHECKS.json:** the driver's `--full` visual job and its `--force-agent` job (no exporter, viewer or Agent change; DEC-011), a separate conformance run, and hosted CI.
 
 ## Setup effort

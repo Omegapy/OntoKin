@@ -45,6 +45,13 @@ The script also gave the validator a copy of `assembly-2570fd5d755a.glb` cut to 
 that the validator reads the bytes it is given. Exit status 0 means both delivered files had
 no error and the truncated copy was refused.
 
+## The run at `3c59e828`
+
+After review 1, the package ran again at `3c59e828`. Its Blender route delivered the same two
+files byte for byte, `2570fd5d…` and `98aa6d82…` (the run's RESULTS.json and
+[deliveries](../package-run/3c59e828/blender/deliveries/)). The validation and the playback
+below therefore apply to that run's deliveries, which were not validated or played again.
+
 ## What was played
 
 V1's edited delivery, the 0.75 m state: `assembly-98aa6d82e04b.glb`, SHA-256

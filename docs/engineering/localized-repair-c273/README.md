@@ -58,7 +58,7 @@ C272's machinery, so the write stays. It is ignored by Git and is not part of an
 
 - [REPORT.md](REPORT.md) sets the two routes' results side by side, with their limits.
 - [evidence/package-run/RESULTS.json](evidence/package-run/RESULTS.json) indexes the published
-  runs: the current run, `2533f581`, with its second run's comparison, the superseded run and
+  runs: the current run, `3c59e828`, with its second run's comparison, the superseded runs and
   the failed run. The current run's directory holds its path-free results, the Blender route's
   records and the delivered files of both routes byte for byte, with a receipt of SHA-256
   digests. Those files are the Blender route's two GLB files and the OntoKin route's two GLB

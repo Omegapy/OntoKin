@@ -3,8 +3,8 @@
 This record serves TASK-029 (REQ-022). It lists what remains before actual agents can be run
 through both routes, each with its state after C273, its evidence or missing piece, its source,
 and whether it blocks a **qualification run** of the frozen run plan on this one family or only a
-later **advantage study**. It is derived from the files at revision `2533f581` (the package run that
-the [admission record](ADMISSION.json) cites): C253's
+later **advantage study**. It is derived from the files at revision `3c59e828` (the package run that
+the [admission record](ADMISSION.json) cites; review 1 superseded the run at `2533f581`): C253's
 [RUN-PLAN.json](../localized-repair-c253/RUN-PLAN.json) (`executionAdmission.blockingRequirements`
 and the null fields of `model` and `routeInputs`), the readiness table of
 [C272's report](../localized-repair-c272/REPORT.md#readiness), and REQ-022's list in
@@ -16,7 +16,7 @@ routes for the scripted qualification on this family and this host, and no more.
 
 | # | Requirement (RUN-PLAN) | State after C273 | Evidence or missing piece | Blocks |
 | --- | --- | --- | --- | --- |
-| B1 | Qualified offline oracle with positive, boundary and adversarial controls | partly met | Positive and adversarial controls run end to end on both routes in every package run ([CONTROLS.md](CONTROLS.md)); boundary controls exist at record level in C255 only; the independent review of C273's extension and scoring step is REQ-027's | qualification run |
+| B1 | Qualified offline oracle with positive, boundary and adversarial controls | partly met | Positive and adversarial controls run end to end on both routes in every package run ([CONTROLS.md](CONTROLS.md)); boundary controls exist at record level in C255 only; the independent review of C273's extension and scoring step (REQ-027) is recorded in [evidence/review-1/](evidence/review-1/REVIEW.md) | qualification run |
 | B2 | Qualified native artifact readers and minimal trial runner | partly met | A reader for each route is qualified on this family (C256 with C272's observers; C273's `checks/glb_reader.py` with its corruption controls); the shared staging, revision and promotion rule and the exchange record exist (`harness/staging.py`); **no model-facing trial runner with enforced budgets exists** | qualification run |
 | B3 | Exact model snapshot, settings and usage semantics | unmet | Every null field of the run plan's `model` section stays null (below) | qualification run |
 | B4 | Qualified Blender starting seed and complete runtime dependency bindings | met for this family and this host | The route manifest binds both starting entries, the endpoints, the candidate and the route source by SHA-256; [BLENDER-DEPENDENCY.json](evidence/BLENDER-DEPENDENCY.json) identifies Blender 4.3.2's executable, bundle and exporter; [ADMISSION.json](ADMISSION.json) admits the route. Another host needs its own identity record | — (another host: qualification run) |
@@ -51,10 +51,11 @@ routes for the scripted qualification on this family and this host, and no more.
 | T10 | End-to-end boundary controls (inclusive tolerances, just-outside values) | partly met | C255's record-level boundary tests only, on both routes | qualification run |
 | T11 | End-to-end controls of the OntoKin route for a changed global or shared default and a missing dependency pin | partly met | Covered at record level in C255; the Blender route has them end to end (E03a, E03b) | qualification run, for parity |
 | T12 | A clean unseen multi-assembly corpus | unmet | As B6 | advantage study only |
+| T13 | A record form for an author's own refusal of N1 | unmet | The extension credits only `script_unit_validator`, and the harness has no record form for an author's own refusal. In a trial, an agent that refuses N1 itself, a mechanism SCORING admits, would fail with `N1_ROUTE_REJECTION` (review 1, O6). The contract's next version would add that record form and its predicate | qualification run |
 
 ## Limits
 
-The states above hold for revision `2533f581` on the owner's Mac (macOS 26.6.2 arm64, CPython
+The states above hold for revision `3c59e828` on the owner's Mac (macOS 26.6.2 arm64, CPython
 3.12.13, Blender 4.3.2). The two admitted routes say nothing about which route an agent uses better;
 the later stages of the recommendation (unfamiliar editing and creation tasks, and the choice of the
 next improvement from observed failures) are outside C273 and need their own selection.

@@ -2,11 +2,11 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-11-29T06:23Z; Director `c273-619c8efe6a1c` (Claude Code, desktop application, Code tab).
+- Checkpoint time and author identity: CHECKPOINT_TIME; Director `c273-619c8efe6a1c` (Claude Code, desktop application, Code tab).
 - Task, session, and agent or tool identity: C273; one Director session, whose context was summarized once by the application at about 05:50Z. Work continued from the actual worktree, refs and files, not from the summary alone. Two workers were started at 2026-11-29T04:11Z as actual subagents of this session (Agent tool, general-purpose type, fresh context). The design worker (`work/c273-design`, final commit `25b68154`) and the checking worker (`work/c273-checks`, final commit `cdba46f2`) have both returned; neither is active.
 - Execution mode, and the entry document or record that declared it: `local`, declared by [LOCAL-START-HERE](../../../../LOCAL-START-HERE.md) in the owner's persistent clone (CLAUDE.md names it for persistent local development).
 - Worktree and branch: `../OntoKin-worktrees/c273`, `work/c273-blender-python-route`.
-- Current user objective and bounded milestone: execute PLAN-20261129-53596DA6, the direct Blender/Python route of the C253 comparison and the comparison package. TASK-001 to TASK-033 are done; TASK-034 (the independent review) and PHASE-009 (TASK-035 to TASK-037) remain.
+- Current user objective and bounded milestone: execute PLAN-20261129-53596DA6, the direct Blender/Python route of the C253 comparison and the comparison package. TASK-001 to TASK-033 are done. TASK-034 is in progress: review 1 required changes, they are made, and review 2 inspects the corrected candidate. PHASE-009 (TASK-035 to TASK-037) remains.
 - Task, requirements, and plan paths: [task.json](task.json), [REQUIREMENTS.md](REQUIREMENTS.md), [PLAN.md](PLAN.md); TRD at `TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md`.
 
 ## Context loaded
@@ -25,6 +25,7 @@
   - Before creating the checks worktree (05:59Z), "detached checks worktree own venv routine driver resolved temporary directory". It returned `memory-routine-driver-partial-copy` (reviewed). No C273 record cites `.claude/`, so its failure mode does not arise.
   - Before committing the OntoKin route's published deliveries (06:22Z), the evidence query again returned `memory-c272-ignored-evidence-files`. Every file of the run's receipt is checked against `git ls-files` after staging.
   - No recall was run when the package run at `c75c71e4` failed. Its cause was read from the traceback (see Verification).
+  - Before continuing the checking worker for review 1's findings (06:52Z), "extra node without identity key passes judgment node count reader control coverage". It returned `memory-c272-sign-equivalence-control`, whose lesson (controls on actual bytes, judged end to end) was passed to the worker. Before creating the run worktree (07:11Z), "rerun package worktree venv routine driver after review fix" returned `memory-routine-driver-partial-copy`, whose failure mode still does not arise.
 - Review (TASK-005): `localized-repair-qualification` was reviewed through `memory-apply` at 2026-11-29T03:42:35Z by the Director. It was a self-review of the record's four bound sources at `3a250c18` (support `supported`, applicability `current`), and its computed assessment reads `reviewed_current`. Unresolved applicability: none for the relied-on records.
 
 ## Source
@@ -79,17 +80,23 @@
     - The routine driver ran at `0152fc8f` in the detached worktree `c273-driver`, with the resolved temporary directory, in 1,249 s, with the source unchanged. Its unit-test step ran 5,077 tests. The one failure (`test_force_contract…test_original_corpus_and_author_remain_byte_identical`) and the three skips equal main's recorded run at `3b723bd4` by test ID and reason: main's known baseline, nothing new or worse. Its six other steps passed.
     - The focused checks at `0152fc8f` all passed: the checks (68 tests), the harness (13), the design (16), C255 (31), and C272's observer regression with its tests (13 groups, 309 methods). The documentation verifier, the workflow check (17 tasks) and the knowledge-summary check passed too.
   - The harness's tests passed again after `harness/publish_evidence.py` changed.
+  - Review 1 (TASK-034) of `0a0dbf49` required changes: four mandatory findings, M1 to M4 ([REVIEW.md](../../../engineering/localized-repair-c273/evidence/review-1/REVIEW.md)). The checking worker fixed M1 and M2's controls (`205c09c0`, merged at `1343526b`), and the Director fixed M2's table, M3 and M4 (`3c59e828`); see [RESPONSE.md](../../../engineering/localized-repair-c273/evidence/review-1/RESPONSE.md).
+  - At the code-final revision `3c59e828`:
+    - The package passed twice and the runs compare equal: both routes, every case, 24 OntoKin controls, 19 reader and 25 end-to-end controls, and the measured Blender identity equal to its record.
+    - The focused checks passed: checks 83, harness 16, design 16, C255 31, and C272's observer regression with 13 groups and 309 methods. So did the documentation, workflow and knowledge-summary checks.
+    - The routine driver ran again ([CHECKS.json](../../../engineering/localized-repair-c273/evidence/CHECKS.json)).
   - The package entry passed twice at `2533f581`, and the two runs compare equal ([REPLAY.json](../../../engineering/localized-repair-c273/evidence/package-run/2533f581/REPLAY.json)). It passed twice at `028e6e4e` too, now superseded.
   - The focused tests and C255's tests passed on the merged tree at TASK-021.
   - The format validation and the playback capture passed (TASK-027), and so did the visual doctor.
 - Failures:
+  - Review 1 found a defect in a shared check (M1): an extra object without extras passed the Blender route's judgment. The judgments of the runs at `028e6e4e` and `2533f581` are marked superseded, and both routes were judged again at `3c59e828`.
   - The package run at `c75c71e4` stopped with a ValueError at the reader's corruption controls: the harness's `glb_edit.py` shadowed the checks' module of the same name. It is recorded in [FAILED-RUN.json](../../../engineering/localized-repair-c273/evidence/package-run/failed-c75c71e4/FAILED-RUN.json), and the fix renamed the harness's module (`028e6e4e`).
   - An earlier launch failed before it started, because its log directory did not exist.
-- Pending and not-run checks: the independent review (TASK-034); the checks of the resulting main after integration. Not run, with reasons in CHECKS.json: the driver's `--full` and `--force-agent` jobs, a separate conformance run and hosted CI.
+- Pending and not-run checks: review 2 of the corrected candidate (TASK-034); the checks of the resulting main after integration. Not run, with reasons in CHECKS.json: the driver's `--full` and `--force-agent` jobs, a separate conformance run and hosted CI.
 - Durable logs, review findings, and evidence links: working output in `../OntoKin-local/c273/`; published evidence under `docs/engineering/localized-repair-c273/evidence/`.
 - Evidence locations and hashes: each run's RECEIPT.json lists its published files with SHA-256; START-STATE.json lists the inventory and read-set.
 - Relevant validation/CI results and source revisions: no hosted CI requested.
-- Current review eligibility and any changes since review: the candidate is the commit of this checkpoint; no review yet.
+- Current review eligibility and any changes since review: review 1 inspected `0a0dbf49`. The candidate for review 2 is the commit of this checkpoint, which adds the response and the evidence of the runs at `3c59e828`.
 
 ## Recovery
 
@@ -104,7 +111,7 @@
 
 ## Coordination
 
-- Active workers and reserved files: none active. The design (`blender_route/`) and the checks (`checks/`) are merged into the scope branch. Their worktrees `../OntoKin-worktrees/c273-design` and `c273-checks` remain until TASK-036, beside the detached `c273-driver` (the driver's checkout at `0152fc8f`) and `c273-review` (prepared for the reviewer).
+- Active workers and reserved files: none active. The checking worker's third round returned at 07:07Z (`205c09c0`), and the reviewer's review 1 at 06:49Z; review 2 is next. The design (`blender_route/`) and the checks (`checks/`) are merged into the scope branch. Their worktrees `../OntoKin-worktrees/c273-design` and `c273-checks` remain until TASK-036, beside the detached `c273-driver` (the driver's checkout at `0152fc8f`) and `c273-review` (prepared for the reviewer).
 - Actual subagents, assigned scopes, and unresolved worker activity: none unresolved. [WORKER-DESIGN.md](WORKER-DESIGN.md) and [WORKER-CHECKS.md](WORKER-CHECKS.md) record the assignments and returns. The application's internal agent identifiers are not published.
 - Integration owner, expiry, and latest verified ownership record: no lease held; STATUS at `9b8a7427` records it released.
 - Lease status: released.
@@ -113,10 +120,10 @@
 ## Continuation
 
 - One exact next action, inputs, acceptance gate, and stopping condition:
-  - TASK-034: commit the review assignment naming this checkpoint's commit as the candidate, move `c273-review` to it, and start one fresh subagent as the reviewer.
-  - The review covers the contract, the applicability record, the reader with its controls, the extension as a separate item, the fairness of the design, the harness and controls, the admission record, CHECKS.json and the evidence for every requirement. It is written outside the checkout and copied into `evidence/review-1/`.
-  - Resolve each mandatory finding and have the affected change reviewed again before TASK-035.
-- The condition that makes that action safe and useful to execute: the candidate is committed and pushed, and the reviewer built none of it.
+  - TASK-034, review 2: move `c273-review` to this checkpoint's commit and send the same reviewer the corrected candidate. Its review is written outside the checkout and copied into `evidence/review-1/REVIEW-2.md`.
+  - On acceptance, complete ADMISSION.json's `reviewedRevision` with that commit (`admission.py --reviewed-revision`) in a records-only commit, and have the reviewer confirm only that change. Then TASK-035 to TASK-037.
+  - A new mandatory finding is resolved and reviewed again first.
+- The condition that makes that action safe and useful to execute: the candidate is committed and pushed; the reviewer built none of it.
 
 ## Delivery
 
