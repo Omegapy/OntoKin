@@ -63,12 +63,23 @@ def reconcile_unfinished(attempt_dir: Path, detail: str = "the runner stopped be
     submissions = [e for e in entries if e["kind"] == "tool-call" and e["body"]["kind"] == "submission" and e["body"]["executed"]]
     decided = {e["body"]["toolCallId"] for e in entries if e["kind"] == "candidate"}
     open_call = submissions[-1] if submissions and submissions[-1]["body"]["toolCallId"] not in decided else None
+    moved_files = {}
+    if found != last_accepted and found is not None:
+        if route == "blender_python":
+            moved_files = c273_harness("staging").AcceptedStore.retrieve.__get__(_StoreView(attempt_dir))(found)[0]
+        else:
+            from tools_ontokin import OntoKinTools
+
+            class _Quiet0:
+                known: set = set()
+            moved_files = OntoKinTools(attempt_dir, _Quiet0(), f"c274-{start['opaqueId']}").program_files(found)
     if open_call is not None:
         derived = [e["seq"] for e in entries if e["kind"] == "tool-call" and e["body"]["name"] == "edit_file"
                    and e["body"]["executed"]] + [open_call["seq"]] if route == "blender_python" else [open_call["seq"]]
         record.append("candidate", {"toolCallId": open_call["body"]["toolCallId"], "submissionNumber": open_call["body"]["submissionNumber"],
                                     "candidateId": None if found == last_accepted else found,
-                                    "parentAcceptedRevision": last_accepted, "files": {}, "derivedFrom": derived,
+                                    "parentAcceptedRevision": last_accepted, "files": record.put_files(moved_files),
+                                    "derivedFrom": derived,
                                     "decision": {"status": "unknown" if found == last_accepted else "accepted",
                                                  "reason": "outcome-unknown", "acceptedRevisionAfter": found,
                                                  "routeDiagnostic": None, "diagnostic": None,
