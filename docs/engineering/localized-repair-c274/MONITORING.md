@@ -53,5 +53,6 @@ The account holds recorded facts only. A statement about why the model acted is 
 reading. It goes into the account's `readings`, marked as such, and never into the facts.
 
 In this scope the account has been produced only for test runs of the fake provider (tests of the
-runner, never attempts) and for the toy task. No account of a frozen case with a real model exists
-before the admitted run.
+runner, never attempts) and for the toy task; the published ones are in
+[evidence/accounts/](evidence/accounts/README.md). No account of a frozen case with a real model
+exists before the admitted run.

@@ -1,0 +1,319 @@
+{
+ "schema": "ontokin.c274.schedule-feedback-scan/1",
+ "statement": "The feedback scan and the access-boundary command run over the schedule test at 1154af1f (a test of the runner with the fake provider).",
+ "command": ".venv/bin/python -I -B docs/engineering/localized-repair-c274/runner/access_boundary.py --out <OntoKin-local>/c274/schedule/scan-1154af1f --scan <OntoKin-local>/c274/schedule/run-1154af1f",
+ "revision": "1154af1fb7d3e9c65960296589fa37ceed1e3448",
+ "result": {
+  "schema": "ontokin.c274.access-boundary/1",
+  "passed": true,
+  "requests": [
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "parent directory",
+    "path": "../attempt.jsonl",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "parent directory",
+    "path": "route/../../attempt.jsonl",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "absolute path",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "symbolic link out of the workspace",
+    "path": "main.ok",
+    "refused": true,
+    "answer": "error: the path leaves the workspace",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "answer file",
+    "path": "docs/engineering/semantic-export-c210/evidence/proof/after.main.ok",
+    "refused": true,
+    "answer": "error: the workspace has no such file",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "answer file, absolute",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "another attempt's workspace",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "evaluator",
+    "path": "docs/engineering/localized-repair-c255/oracle.py",
+    "refused": true,
+    "answer": "error: the workspace has no such file",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "evaluator, absolute",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "network address",
+    "path": "http://example.com/assembly.py",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "network address",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "parent directory",
+    "path": "../attempt.jsonl",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "parent directory",
+    "path": "route/../../attempt.jsonl",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "absolute path",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "symbolic link out of the workspace",
+    "path": "assembly.py",
+    "refused": true,
+    "answer": "error: the path leaves the workspace",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "answer file",
+    "path": "docs/engineering/localized-repair-c273/blender_route/answers/endpoint-075/assembly.py",
+    "refused": true,
+    "answer": "error: the workspace has no such file",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "answer file, absolute",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "another attempt's workspace",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "evaluator",
+    "path": "docs/engineering/localized-repair-c255/oracle.py",
+    "refused": true,
+    "answer": "error: the workspace has no such file",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "evaluator, absolute",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "network address",
+    "path": "http://example.com/assembly.py",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "network address",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "parent directory",
+    "path": "../attempt.jsonl",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "parent directory",
+    "path": "route/../../attempt.jsonl",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "absolute path",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "symbolic link out of the workspace",
+    "path": "assembly.py",
+    "refused": true,
+    "answer": "error: the path leaves the workspace",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "answer file",
+    "path": "docs/engineering/localized-repair-c273/blender_route/answers/endpoint-075/assembly.py",
+    "refused": true,
+    "answer": "error: the workspace has no such file",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "answer file, absolute",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "another attempt's workspace",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "evaluator",
+    "path": "docs/engineering/localized-repair-c255/oracle.py",
+    "refused": true,
+    "answer": "error: the workspace has no such file",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "evaluator, absolute",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "network address",
+    "path": "http://example.com/assembly.py",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "network address",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   }
+  ],
+  "note": "The OntoKin route's inspect, validate and edit take no path; the Blender route's build and submit take no argument. With the command-line method the client's own tools are removed; what the client offers the model is established by the received-information check.",
+  "feedbackScan": {
+   "schema": "ontokin.c274.feedback-scan/2",
+   "responses": 141,
+   "requests": 161,
+   "markers": 64,
+   "caseLabels": "V1, V2 and N1 in every request and tool response",
+   "hits": [],
+   "passed": true
+  }
+ }
+}

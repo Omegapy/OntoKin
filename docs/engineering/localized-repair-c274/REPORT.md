@@ -18,7 +18,8 @@ fake provider are tests of the runner and of the checks, never attempts or resul
 | Checking path, version 2 | `checks/` ([CHECKS-CONTRACT.md](checks/CHECKS-CONTRACT.md)) | Record checks, refusal predicate, outcome judgment, usage and limits, boundary and parity controls; 79 focused tests; built by the checking worker |
 | Workload and the plan | [WORKLOAD.md](WORKLOAD.md), [PLAN-DECISION.md](PLAN-DECISION.md), [RUN-PLAN-AMENDMENT-1.json](RUN-PLAN-AMENDMENT-1.json) | The frozen 32,000-token limit does not fit the shortest OntoKin thread on this method; the owner amended it to 128,000 for both routes |
 | Controls | [CONTROLS.md](CONTROLS.md), `evidence/controls/` | 54 runner controls, 6 parity, 6 boundary, the access boundary: all passed at `1154af1f`, with one finding (B-O3) |
-| Schedule test | `evidence/schedule-run/` | The launch command ran the 36 attempts with the fake provider in RP's order, one configuration, every attempt judged as its scripted author makes it |
+| Schedule test | `evidence/schedule-run/` (with [FEEDBACK-SCAN.json](evidence/schedule-run/FEEDBACK-SCAN.json)) | The launch command ran the 36 attempts with the fake provider in RP's order, one configuration, every attempt judged as its scripted author makes it |
+| Accounts of use | [evidence/accounts/](evidence/accounts/README.md) | The toy task's account and four accounts of fake-provider attempts, two per route |
 | Admission | [TRIAL-ADMISSION.json](TRIAL-ADMISSION.json) | Admitted for the two-route qualification on this family and this host, subject to the independent review; admission starts no attempt |
 | Remaining requirements | [REMAINING-REQUIREMENTS.md](REMAINING-REQUIREMENTS.md) | Every entry of C273's list with its state after this scope |
 | Checks | `evidence/CHECKS.json` | The routine driver failed only by main's known baseline; every focused check passed |

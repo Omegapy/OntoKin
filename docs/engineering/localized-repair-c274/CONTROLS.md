@@ -92,7 +92,10 @@ kept file after a correct attempt; the checks quarantine it and score nothing.
 ## OntoKin end-to-end controls for a changed default and a missing pin (REQ-026)
 
 `checks/ontokin_parity_controls.py`, taken through the runner by `runner/parity_through_runner.py`,
-on the real Agent/0.2 service ([PARITY-THROUGH-RUNNER.json](evidence/controls/PARITY-THROUGH-RUNNER.json)):
+on the real Agent/0.2 service ([PARITY-THROUGH-RUNNER.json](evidence/controls/PARITY-THROUGH-RUNNER.json),
+run at `1154af1f` like everything in this record). Each control there is one fake-provider attempt
+of the integrated runner, as the file's `producer` says; the per-control `label` is the checks'
+own label for their constructed records, which the runner's producer reuses.
 
 | Control | What it changes | Judged | Result |
 | --- | --- | --- | --- |
