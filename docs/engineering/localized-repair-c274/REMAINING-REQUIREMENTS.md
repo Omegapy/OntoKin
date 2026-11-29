@@ -9,29 +9,34 @@ the toy task and the eight neutral counting calls, and neither touched a case.
 
 ## The run plan's blocking requirements
 
+Each state is met, partly met or unmet; the evidence column narrows it.
+
 | # | Requirement | State after C274 | Evidence or missing piece |
 | --- | --- | --- | --- |
-| B1 | Qualified offline oracle with positive, boundary and adversarial controls | met for this family and host | Positive and adversarial controls of C272 and C273 pass again in C273's package at this scope's revision (`evidence/c273-package/`). The end-to-end tolerance boundary controls pass on both routes (`checks/results/boundary-controls.json`). The controls table is [CONTROLS.md](CONTROLS.md) |
-| B2 | Qualified native artifact readers and minimal trial runner | met for this family and host | The readers are unchanged (C256 with C272's observers; C273's reader). The trial runner (`runner/`) enforces every admitted limit and passes its focused tests and the controls with the fake provider. Its adapter is exercised against the local recorder and in the toy task. It has run no measured attempt |
-| B3 | Exact model snapshot, settings and usage semantics | met beside the plan, with limits | `claude-opus-5-5` through Claude Code on the owner's subscription, effort `medium` ([EXECUTION-CONTRACT.md](EXECUTION-CONTRACT.md)). Per-call usage is exact (toy task). `temperature` and `topP` are not settable, and `seed` and the serving fingerprint are null with their reasons ([RUN-PLAN-AMENDMENT-1.json](RUN-PLAN-AMENDMENT-1.json)) |
-| B4 | Qualified Blender starting seed and complete runtime dependency bindings | met for this family and host | Unchanged from C273. The executable's SHA-256 is measured again by the launch command's preflight against `BLENDER-DEPENDENCY.json` |
-| B5 | Frozen route roster, equivalent task and reference-pack bindings, starting-state checks | met beside the plan | [TRIAL-ADMISSION.json](TRIAL-ADMISSION.json): two routes, the task sheet's and both packs' SHA-256, the starting designs. The equivalence of the packs is judged by the independent review |
+| B1 | Qualified offline oracle with positive, boundary and adversarial controls | met | For this family and host. Positive and adversarial controls of C272 and C273 pass again in C273's package at this scope's revision (`evidence/c273-package/`). The end-to-end tolerance boundary controls pass on both routes (`checks/results/boundary-controls.json`). The controls table is [CONTROLS.md](CONTROLS.md) |
+| B2 | Qualified native artifact readers and minimal trial runner | met | For this family and host. The readers are unchanged (C256 with C272's observers; C273's reader). The trial runner (`runner/`) enforces every admitted limit and passes its focused tests and the controls with the fake provider. Its adapter is exercised against the local recorder and in the toy task. It has run no measured attempt |
+| B3 | Exact model snapshot, settings and usage semantics | met | Beside the plan, under the amendment, with the limits of TRIAL-ADMISSION.json. `claude-opus-5-5` through Claude Code on the owner's subscription, effort `medium` ([EXECUTION-CONTRACT.md](EXECUTION-CONTRACT.md)). Per-call usage is exact (toy task). `temperature` and `topP` are not settable, and `seed` and the serving fingerprint are null with their reasons ([RUN-PLAN-AMENDMENT-1.json](RUN-PLAN-AMENDMENT-1.json)) |
+| B4 | Qualified Blender starting seed and complete runtime dependency bindings | met | For this family and host. Unchanged from C273. The executable's SHA-256 is measured again by the launch command's preflight against `BLENDER-DEPENDENCY.json` |
+| B5 | Frozen route roster, equivalent task and reference-pack bindings, starting-state checks | met | Beside the plan. [TRIAL-ADMISSION.json](TRIAL-ADMISSION.json): two routes, the task sheet's and both packs' SHA-256, the starting designs. The equivalence of the packs is judged by the independent review |
 | B6 | A clean unseen multi-assembly corpus and a prospective precision justification | unmet | Out of scope; blocks an advantage study only |
 
 ## The null fields of the run plan
 
-| Field | State after C274 | Where |
-| --- | --- | --- |
-| `model.provider` | Anthropic, reached through Claude Code on the owner's subscription | TRIAL-ADMISSION.json |
-| `model.immutableSnapshotId` | `claude-opus-5-5` (a pinned snapshot ID, as documented) | TRIAL-ADMISSION.json |
-| `model.servingFingerprint` | null: not returned on this method | TRIAL-ADMISSION.json, the amendment |
-| `model.reasoningSetting` | effort `medium`, adaptive thinking (cannot be turned off on this model) | TRIAL-ADMISSION.json |
-| `model.seed` | null: unsupported | TRIAL-ADMISSION.json, the amendment |
-| `model.temperature`, `model.topP` (frozen at 0 and 1) | not settable on any candidate method; amended to "not settable" | RUN-PLAN-AMENDMENT-1.json |
-| `routeInputs.neutralTaskSheetSha256` | `baeb2aa2…` | `inputs/INPUTS.json`, TRIAL-ADMISSION.json |
-| `routeInputs.syntaxReferencePackSha256.ontokin`, `.blender_python` | `38f6231c…`, `a91b3d50…` | as above |
-| `routeInputs.equivalentStartingSourceSha256`, `toolsAndDependencyClosure`, `artifactReaderIdentity` | met beside the plan (C273), measured again | TRIAL-ADMISSION.json |
-| The `openusd_native` fields | null: the route is unavailable and unqualified | TRIAL-ADMISSION.json |
+A null field is met when it holds a real value, or when it stays null with the recorded reason
+for having none (REQ-006).
+
+| Field | State after C274 | Value or reason | Where |
+| --- | --- | --- | --- |
+| `model.provider` | met | Anthropic, reached through Claude Code on the owner's subscription | TRIAL-ADMISSION.json |
+| `model.immutableSnapshotId` | met | `claude-opus-5-5` (a pinned snapshot ID, as documented) | TRIAL-ADMISSION.json |
+| `model.servingFingerprint` | met | null: not returned on this method | TRIAL-ADMISSION.json, the amendment |
+| `model.reasoningSetting` | met | effort `medium`, adaptive thinking (cannot be turned off on this model) | TRIAL-ADMISSION.json |
+| `model.seed` | met | null: unsupported | TRIAL-ADMISSION.json, the amendment |
+| `model.temperature`, `model.topP` (frozen at 0 and 1) | met | not settable on any candidate method; amended to "not settable" | RUN-PLAN-AMENDMENT-1.json |
+| `routeInputs.neutralTaskSheetSha256` | met | `baeb2aa2…` | `inputs/INPUTS.json`, TRIAL-ADMISSION.json |
+| `routeInputs.syntaxReferencePackSha256.ontokin`, `.blender_python` | met | `38f6231c…`, `a91b3d50…` | as above |
+| `routeInputs.equivalentStartingSourceSha256`, `toolsAndDependencyClosure`, `artifactReaderIdentity` | met | as C273 recorded them beside the plan, measured again | TRIAL-ADMISSION.json |
+| The `openusd_native` fields | unmet | null: the route is unavailable and unqualified | TRIAL-ADMISSION.json |
 
 ## What else a trial needs (C273's T1 to T13)
 
@@ -40,13 +45,13 @@ the toy task and the eight neutral counting calls, and neither touched a case.
 | T1 | A model-facing trial runner with enforced budgets | met | `runner/`, its 25 focused tests, the limit controls on both routes |
 | T2 | The neutral task sheet | met | `inputs/TASK-SHEET.md`; its neutrality is a separate item of the independent review |
 | T3 | Matched reference packs with their hashes | met | `inputs/packs/`, `inputs/PACK-COMPARISON.md`; equivalence judged by the review |
-| T4 | The exact model snapshot with settings and usage semantics | met, with limits | As B3 |
+| T4 | The exact model snapshot with settings and usage semantics | met | As B3, with its limits |
 | T5 | The fixed context of each route | met | The task sheet, the pack, the tool definitions and the starting design, each bound by SHA-256; no memory record is part of any of them; the limits of the plan in force are enforced |
-| T6 | A check of the information that trial agents actually receive | met, with a named limit | [evidence/received-information/](evidence/received-information/RECEIVED.json). Everything the runner composes reaches the model unchanged, with only the trial's tools. The client adds two system lines and an environment message, and in subscription mode **the account's email address**. Isolation from the project's files, memory and other attempts is established as far as the capture shows; isolation from the account identity is not |
+| T6 | A check of the information that trial agents actually receive | met | With a named limit. [evidence/received-information/](evidence/received-information/RECEIVED.json). Everything the runner composes reaches the model unchanged, with only the trial's tools. The client adds two system lines and an environment message, and in subscription mode **the account's email address**. Isolation from the project's files, memory and other attempts is established as far as the capture shows; isolation from the account identity is not |
 | T7 | The decision to use the frozen run plan or to amend it | met | [PLAN-DECISION.md](PLAN-DECISION.md): amended, the token limit 32,000 → 128,000 for both routes |
-| T8 | The OpenUSD-native assessment | unmet; the inventory is corrected | The owner's Mac provides seven OpenUSD command-line tools with macOS 26.6.2, Apple USD Tools 0.25.2 ([OPENUSD-INVENTORY.json](OPENUSD-INVENTORY.json)). C253's "no OpenUSD command" came from a Linux host. The assessment stays open, and the roster stays at two routes |
-| T9 | Timeout and infrastructure-incident handling | met end to end | Limit and incident controls on both routes through the runner and the checks (CONTROLS.md) |
-| T10 | End-to-end boundary controls | met, with one finding | `checks/boundary_controls.py`. On the OntoKin route the 1e-6 s time limit never applies to stored times, because the reader samples at the requested times |
+| T8 | The OpenUSD-native assessment | unmet | The inventory is corrected. The owner's Mac provides seven OpenUSD command-line tools with macOS 26.6.2, Apple USD Tools 0.25.2 ([OPENUSD-INVENTORY.json](OPENUSD-INVENTORY.json)). C253's "no OpenUSD command" came from a Linux host. The assessment stays open, and the roster stays at two routes |
+| T9 | Timeout and infrastructure-incident handling | met | End to end. Limit and incident controls on both routes through the runner and the checks (CONTROLS.md) |
+| T10 | End-to-end boundary controls | met | With one finding. `checks/boundary_controls.py`. On the OntoKin route the 1e-6 s time limit never applies to stored times, because the reader samples at the requested times |
 | T11 | OntoKin end-to-end controls for a changed default and a missing pin | met | `checks/ontokin_parity_controls.py`, taken through the runner by `runner/parity_through_runner.py`. A missing pin is refused at the acceptance boundary by the grammar (`OKL-E-SYNTAX`) |
 | T12 | A clean unseen multi-assembly corpus | unmet | As B6 |
 | T13 | A record form for an author's own refusal of N1 | met | `checks/refusal.py` and its controls on both routes; the frozen lexical rule is in `TRIAL-CONTRACT.md` section 10 |

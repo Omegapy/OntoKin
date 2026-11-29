@@ -51,6 +51,13 @@ class Interruptions(unittest.TestCase):
         revisions = sorted(p.name for p in (adir / "store" / "revisions").iterdir() if not p.name.startswith("."))
         self.assertIn(final, revisions)
         self.assertTrue(record.verify_chain(adir)["ok"])
+        terminal = kinds(entries, "terminal")[0]
+        self.assertIsInstance(terminal["elapsedS"], float)
+        self.assertGreaterEqual(terminal["elapsedS"], 0.0)
+        self.assertEqual(terminal["counters"]["elapsedS"], terminal["elapsedS"])
+        candidates = kinds(entries, "candidate")
+        self.assertEqual(terminal["firstSubmission"], None if not candidates else
+                         {"candidateId": candidates[0]["candidateId"], "status": candidates[0]["decision"]["status"]})
         self.assertFalse(reconcile.reconcile_unfinished(adir)["reconciled"])
 
     def test_before_a_submission(self):

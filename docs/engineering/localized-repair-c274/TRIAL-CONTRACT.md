@@ -388,6 +388,13 @@ actual state before anything is done again, at these points:
 | After the decision, before the thread received it | The decision is read from the store; the attempt ends as `interrupted`; the thread is not told |
 | During the collector's rebuild | The rebuild is run again in a new workspace, and the record keeps both with the cause |
 
+The terminal entry of an interrupted attempt gives as `elapsedS` the time from the `attempt-start`
+entry to the last entry written before the interruption, by their `time_utc`, and never less than
+the last elapsed time a counter recorded; the reconciliation's own later time is not counted. Its
+`firstSubmission` and `repairs` include a candidate that the reconciliation records. No `tool-result`
+is written for a call that the interruption cut off, because nothing was sent back (clarification of
+2026-11-29, found by the I4 controls; it changes no record format).
+
 Each reconciliation is a `reconciliation` entry with what it found and what it concluded. An
 interrupted attempt is not resumed: it ends with the terminal cause `interrupted`, stays in its
 denominator and keeps its record. Any repeated operation appears in the record with its

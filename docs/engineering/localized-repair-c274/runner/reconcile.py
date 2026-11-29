@@ -8,6 +8,7 @@ repeated before it, and a rerun has its own identifier (contract section 11).
 """
 from __future__ import annotations
 
+import datetime
 import json
 from pathlib import Path
 
@@ -100,20 +101,53 @@ def reconcile_unfinished(attempt_dir: Path, detail: str = "the runner stopped be
     counters = {"tokens": None, "outputTokens": None,
                 "toolCalls": sum(1 for e in entries if e["kind"] == "tool-call"),
                 "submissions": sum(1 for e in entries if e["kind"] == "tool-call" and e["body"]["kind"] == "submission"),
-                "elapsedS": None}
+                "elapsedS": _elapsed_before_interruption(entries)}
     responses = [e["body"] for e in entries if e["kind"] == "model-response"]
     if responses:
         counters["tokens"], counters["outputTokens"] = responses[-1]["counters"]["tokens"], responses[-1]["counters"]["outputTokens"]
-    candidates = [e["body"] for e in entries if e["kind"] == "candidate"]
+    # The candidate written by this reconciliation counts: read the record again.
+    now = read_entries(attempt_dir)
+    candidates = [e["body"] for e in now if e["kind"] == "candidate"]
     record.append("terminal", {"cause": "interrupted", "limit": None, "incidentKind": None,
                                "startAcceptedRevision": start["start"]["acceptedRevision"], "finalAcceptedRevision": found,
-                               "counters": counters, "elapsedS": None,
+                               "counters": counters, "elapsedS": counters["elapsedS"],
                                "firstSubmission": ({"candidateId": candidates[0]["candidateId"],
                                                     "status": candidates[0]["decision"]["status"]} if candidates else None),
-                               "submissions": counters["submissions"], "repairs": 0})
+                               "submissions": counters["submissions"], "repairs": _repairs(now)})
     lines = (attempt_dir / "attempt.jsonl").read_bytes().splitlines()
     record.append("finalization", {"step": "chain-head", "headSha256": sha256(lines[-1]), "lines": len(lines)})
     return {"reconciled": True, "point": point, "found": found, "concluded": concluded}
+
+
+def _utc(text: str) -> datetime.datetime:
+    return datetime.datetime.strptime(text, "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=datetime.timezone.utc)
+
+
+def _elapsed_before_interruption(entries: list[dict]) -> float:
+    """The attempt's elapsed time up to its last entry before the interruption (contract section 11).
+
+    The runner's own clock died with it, so the time is taken from the record: from the
+    attempt-start entry to the last entry written before the interruption, by their `time_utc`,
+    and never less than the last elapsed time that a counter recorded. The reconciliation's own
+    time, which can be much later, is not counted.
+    """
+    start = next(e for e in entries if e["kind"] == "attempt-start")
+    by_clock = (_utc(entries[-1]["time_utc"]) - _utc(start["time_utc"])).total_seconds()
+    recorded = [e["body"]["counters"]["elapsedS"] for e in entries
+                if e["kind"] == "model-response" and isinstance(e["body"].get("counters", {}).get("elapsedS"), (int, float))]
+    return round(max([by_clock, *recorded]), 6)
+
+
+def _repairs(entries: list[dict]) -> int:
+    """Submissions that follow a rejected candidate, executed or not: the rule of the attempt's hooks."""
+    by_call = {e["body"]["toolCallId"]: e["body"] for e in entries if e["kind"] == "candidate"}
+    repairs, previous = 0, None
+    for e in entries:
+        if e["kind"] == "tool-call" and e["body"]["kind"] == "submission":
+            if previous is not None and previous["decision"]["status"] == "rejected":
+                repairs += 1
+            previous = by_call.get(e["body"]["toolCallId"])
+    return repairs
 
 
 class _StoreView:
