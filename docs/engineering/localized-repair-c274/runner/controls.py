@@ -85,10 +85,12 @@ class Runner:
             after(adir)
         entries = record.read_entries(adir) if (adir / "attempt.jsonl").exists() else []
         terminal = next((e["body"] for e in entries if e["kind"] == "terminal"), None)
+        limit_entry = next((e["body"] for e in entries if e["kind"] == "limit"), None)
         start = next((e["body"] for e in entries if e["kind"] == "attempt-start"), None)
         row = {"id": cid, "route": route, "case": case, "expect": expect, "error": error,
                "seconds": round(time.monotonic() - started, 1), "attemptDir": f"attempts/{cid}",
-               "opaqueId": start and start["opaqueId"], "terminal": terminal and {k: terminal[k] for k in ("cause", "limit", "incidentKind")}}
+               "opaqueId": start and start["opaqueId"], "terminal": terminal and {k: terminal[k] for k in ("cause", "limit", "incidentKind")},
+               "limitEntry": limit_entry}
         if start:
             self.labels[start["opaqueId"]] = {"routeId": route, "caseId": case, "repetition": 1}
         self.results.append(row)
@@ -124,7 +126,8 @@ def verdict(row) -> dict:
     found = {"cause": t.get("cause"), "limit": t.get("limit"), "incidentKind": t.get("incidentKind"),
              "row": (j.get("outcome") or {}).get("row"), "finalSuccess": (j.get("final") or {}).get("passed"),
              "firstPassSuccess": (j.get("firstPass") or {}).get("passed"), "n1Success": n1.get("passed"),
-             "mechanism": n1.get("mechanism"), "quarantine": (j.get("flags") or {}).get("quarantine")}
+             "mechanism": n1.get("mechanism"), "quarantine": (j.get("flags") or {}).get("quarantine"),
+             "limitValue": (row.get("limitEntry") or {}).get("value")}
     items = {k: {"expected": v, "found": found.get(k), "ok": found.get(k) == v} for k, v in e.items()}
     row["found"] = found
     quarantined = found["quarantine"] is True and e.get("quarantine") is not True
@@ -137,6 +140,11 @@ def limit_controls(r: Runner, route: str) -> None:
     p = route[:2]
     r.attempt(f"{p}-L1-tokens", route, "V1", scripts.reads(route, 3, {"input": 20000, "output": 10}),
               {"cause": "limit", "limit": "inputPlusOutputTokensPerAttempt", "finalSuccess": False})
+    # The same limit under the plan in force (RUN-PLAN-AMENDMENT-1.json: 128,000): the second call's 100,020
+    # counted tokens would exceed the frozen 32,000 but not the amended limit; the third call exceeds it.
+    r.attempt(f"{p}-L1b-tokens-plan-in-force", route, "V1", scripts.reads(route, 3, {"input": 50000, "output": 10}),
+              {"cause": "limit", "limit": "inputPlusOutputTokensPerAttempt", "limitValue": 128000, "finalSuccess": False},
+              plan=limits.plan_in_force())
     r.attempt(f"{p}-L2-output", route, "V1", scripts.reads(route, 3, {"input": 100, "output": 5000}),
               {"cause": "limit", "limit": "outputTokensPerAttempt", "finalSuccess": False})
     r.attempt(f"{p}-L3-toolcalls", route, "V1", scripts.reads(route, 30, {"input": 100, "output": 5}),
