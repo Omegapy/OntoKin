@@ -26,8 +26,8 @@
 
 ## Separate items to report
 
-1. The versioned additions of REQ-002: the trial contract's versions 1 to 3, the checks' new record forms (`CHECKS-CONTRACT.md`), and that no file of C253, C255, C272 or C273 changed.
-2. The neutrality of the task sheet (REQ-009), on the frozen file and on a recorded first request of each case (`evidence/received-information/` and the schedule run's records).
+1. The versioned additions of REQ-002: the trial contract's versions 1 to 4, the checks' versions 1 and 2 (`CHECKS-CONTRACT.md`, readings 1 to 15), the inputs' versions 1 and 2 (`inputs/INPUTS.json`), and that no file of C253, C255, C272 or C273 changed.
+2. The neutrality of the task sheet (REQ-009), on the frozen file and on a recorded first request of each case (`evidence/received-information/` and the schedule run's records). REQ-009's third line, read literally, forbids the words "valid" and "invalid" in anything a thread sees; the OntoKin tool is named `validate` and the service's own feedback says `"outcome": "valid"`. Trial contract version 4, section 7, reads these as permitted native feedback about a program, not a mark of the expected outcome. State whether you accept that reading. Also confirm that no case label (V1, V2, N1) reaches a thread: the Blender tools name revisions without it since `0106fe20`, and the feedback scan searches every request and tool response.
 3. The equivalence of the two packs and the absence of worked solutions (REQ-010), `inputs/PACK-COMPARISON.md` against both packs.
 4. The comparability of the two tool interfaces (REQ-018), `TRIAL-CONTRACT.md` section 3.1, with its stated asymmetry (Blender can build before submitting; OntoKin's edit is its submission).
 5. The predicate for an agent's own refusal (REQ-021): its frozen lexical rule and its controls.
@@ -38,8 +38,10 @@
 From a new detached worktree of the candidate revision with its own environment (`git worktree add --detach ../OntoKin-worktrees/c274-review REVISION`, then `python3.12 tools/bootstrap_local.py` there), with output only under `../OntoKin-local/c274/review/`:
 
 - the focused tests: `.venv/bin/python -m unittest discover -s docs/engineering/localized-repair-c274/runner -p 'test_*.py'` and the same for `checks`;
-- the launch command with the fake provider: `qualify_trial.py draft-admission --out ../../OntoKin-local/c274/review/draft.json`, then `qualify_trial.py run --admission ../../OntoKin-local/c274/review/draft.json --provider fake --out ../../OntoKin-local/c274/review/schedule` (about 25 minutes; you may run a part and say so);
-- `runner/access_boundary.py --out ...` and, if time allows, `runner/controls.py --out ... --group outcomes`.
+- the launch command with the fake provider: `qualify_trial.py draft-admission --out ../../OntoKin-local/c274/review/draft.json`, then `qualify_trial.py run --admission ../../OntoKin-local/c274/review/draft.json --provider fake --out ../../OntoKin-local/c274/review/schedule` (about 10 minutes on this Mac);
+- `runner/access_boundary.py --out ... --scan ../../OntoKin-local/c274/review/schedule` and, if time allows, `runner/controls.py --out ... --group outcomes` (about 8 minutes) or the full controls (about 16 minutes).
+
+Every command needs `TMPDIR` set to its resolved path (`export TMPDIR="$(cd "${TMPDIR:-/tmp}" && pwd -P)"`) and runs with `.venv/bin/python -I -B` from the review worktree's top.
 
 State what you could not run and why.
 
