@@ -2,6 +2,8 @@
 
 **A typed semantic language for AI agents to construct, inspect, repair and transport physically meaningful 3D objects.**
 
+> **Note: this project does not train an AI model.** OntoKin is a tool that AI can use to create 3D shapes and animations. An agent writes and edits `.ok` source; OntoKin checks the change, keeps the accepted design and delivers the result. When the project runs an AI model, as in the planned agent trials of the C253 comparison, it tests how well an existing model uses the tool. It trains nothing.
+
 OntoKin (pronounced **ON-toh-kin**) gives an agent editable `.ok` source that names parts, records dimensions and units, declares physical properties and preserves source identity. Its intermediate representation is the structured object description between that source and specialist tools. The accepted source revision remains authoritative; a delivered mesh is one checked result of it.
 
 For example, an agent can change one component in a reusable assembly, reject a value with the wrong unit, preserve an unchanged sibling and retrieve an artifact tied to the accepted source. Engines and specialist tools provide rendering, general simulation and gameplay.
