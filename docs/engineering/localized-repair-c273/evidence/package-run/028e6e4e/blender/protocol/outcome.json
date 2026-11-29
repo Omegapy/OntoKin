@@ -1,0 +1,92 @@
+{
+ "stale": {
+  "status": "rejected",
+  "reason": "stale-parent"
+ },
+ "failed": {
+  "status": "rejected",
+  "reason": "build-failed",
+  "build": {
+   "status": "failed",
+   "exit_status": 1,
+   "reason": "the build failed: exit status 1, output files []",
+   "artifacts": {},
+   "route_diagnostic": null,
+   "refusal_lines": 0,
+   "output_files": [],
+   "invocation": [
+    "../OntoKin-local/tools/blender-4.3.2-macos-arm64/Blender.app/Contents/MacOS/Blender",
+    "--background",
+    "--factory-startup",
+    "--offline-mode",
+    "--disable-autoexec",
+    "--python-exit-code",
+    "1",
+    "--python-expr",
+    "import sys; sys.dont_write_bytecode = True",
+    "--python",
+    "<closure>/route/build.py",
+    "--",
+    "--entry",
+    "assembly.py",
+    "--out",
+    "<output>"
+   ],
+   "environment": {
+    "PATH": "/usr/bin:/bin",
+    "HOME": "<isolation>/home",
+    "TMPDIR": "<isolation><path>",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "BLENDER_USER_RESOURCES": "<isolation>/user-resources",
+    "BLENDER_USER_CONFIG": "<isolation>/user-config",
+    "BLENDER_USER_SCRIPTS": "<isolation>/user-scripts",
+    "BLENDER_USER_EXTENSIONS": "<isolation>/user-extensions",
+    "BLENDER_USER_DATAFILES": "<isolation>/user-datafiles"
+   },
+   "started_utc": "2026-11-29T05:31:08.825524Z",
+   "finished_utc": "2026-11-29T05:31:09.206435Z",
+   "stdout_tail": [
+    "Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 02:14:25)",
+    "",
+    "Blender quit"
+   ],
+   "stderr_tail": [
+    "  File \"<frozen runpy>\", line 290, in run_path",
+    "  File \"<frozen runpy>\", line 259, in _get_code_from_file",
+    "  File \"<package-run 028e6e4e>/blender/protocol/store/staging/protocol-failing-0001/closure/assembly.py\", line 71",
+    "    )",
+    "    ^",
+    "SyntaxError: unmatched ')'",
+    "",
+    "Error: script failed, file: '<package-run 028e6e4e>/blender/protocol/store/staging/protocol-failing-0001/closure/route/build.py', exiting."
+   ]
+  }
+ },
+ "acceptedUnchangedAfterFailure": true,
+ "retry": {
+  "status": "accepted",
+  "reason": "route-accepted",
+  "acceptedRevision": "protocol-accepted-0002"
+ },
+ "history": [
+  {
+   "revision": "protocol-accepted-0001",
+   "time_utc": "2026-11-29T05:31:08.823409Z",
+   "reason": "start",
+   "sourceRevision": "sha256:d8a38840c371e98cff23e7b231478f4f9b2cc085de58a27e3d63254007666d96",
+   "artifacts": {
+    "assembly.glb": "2570fd5d755a0ba064b325af7d9d32564c2c76f159fe651c2f3854f738a1adf0"
+   }
+  },
+  {
+   "revision": "protocol-accepted-0002",
+   "time_utc": "2026-11-29T05:31:09.729519Z",
+   "reason": "candidate protocol-retry-0001",
+   "sourceRevision": "sha256:6d4984439943488b45997601a309593dae9dba6c116458d02b6e31a123d44806",
+   "artifacts": {
+    "assembly.glb": "98aa6d82e04bdf3b8cfc8c0561546f65b2c85d74593980e0a61ac288e95700eb"
+   }
+  }
+ ]
+}

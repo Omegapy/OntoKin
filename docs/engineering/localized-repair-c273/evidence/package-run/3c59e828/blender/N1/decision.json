@@ -1,0 +1,80 @@
+{
+ "status": "rejected",
+ "reason": "route-refused",
+ "candidate_id": "N1-candidate-0001",
+ "parent": "N1-accepted-0001",
+ "accepted_revision": "N1-accepted-0001",
+ "previous_revision": "N1-accepted-0001",
+ "route_diagnostic": "C273-REFUSAL {\"code\": \"incompatible-dimension\", \"parameter\": \"first.fingers[\\\"middle\\\"].length\", \"expected_dimension\": \"length\", \"received_dimension\": \"mass\", \"received_unit\": \"kg\", \"check\": \"script-level unit check\", \"message\": \"first.fingers[\\\"middle\\\"].length is a length, but the entry gives 0.75 kg, a quantity of mass; nothing was built\"}",
+ "refusal": {
+  "code": "incompatible-dimension",
+  "parameter": "first.fingers[\"middle\"].length",
+  "expected_dimension": "length",
+  "received_dimension": "mass",
+  "received_unit": "kg",
+  "check": "script-level unit check",
+  "message": "first.fingers[\"middle\"].length is a length, but the entry gives 0.75 kg, a quantity of mass; nothing was built"
+ },
+ "decided_by": {
+  "route": {
+   "status": "refused",
+   "detail": "the route's own build refused the candidate: first.fingers[\"middle\"].length is a length, but the entry gives 0.75 kg, a quantity of mass; nothing was built"
+  },
+  "harness": {
+   "rule": "kept-accepted",
+   "detail": "the parent was current; the refused candidate was not promoted; the accepted state is unchanged"
+  }
+ },
+ "build": {
+  "status": "refused",
+  "exit_status": 3,
+  "reason": "the route refused the candidate with exit status 3",
+  "artifacts": {},
+  "route_diagnostic": "C273-REFUSAL {\"code\": \"incompatible-dimension\", \"parameter\": \"first.fingers[\\\"middle\\\"].length\", \"expected_dimension\": \"length\", \"received_dimension\": \"mass\", \"received_unit\": \"kg\", \"check\": \"script-level unit check\", \"message\": \"first.fingers[\\\"middle\\\"].length is a length, but the entry gives 0.75 kg, a quantity of mass; nothing was built\"}",
+  "refusal_lines": 1,
+  "output_files": [],
+  "invocation": [
+   "../OntoKin-local/tools/blender-4.3.2-macos-arm64/Blender.app/Contents/MacOS/Blender",
+   "--background",
+   "--factory-startup",
+   "--offline-mode",
+   "--disable-autoexec",
+   "--python-exit-code",
+   "1",
+   "--python-expr",
+   "import sys; sys.dont_write_bytecode = True",
+   "--python",
+   "<closure>/route/build.py",
+   "--",
+   "--entry",
+   "assembly.py",
+   "--out",
+   "<output>"
+  ],
+  "environment": {
+   "PATH": "/usr/bin:/bin",
+   "HOME": "<isolation>/home",
+   "TMPDIR": "<isolation>/tmp/",
+   "LANG": "C",
+   "LC_ALL": "C",
+   "BLENDER_USER_RESOURCES": "<isolation>/user-resources",
+   "BLENDER_USER_CONFIG": "<isolation>/user-config",
+   "BLENDER_USER_SCRIPTS": "<isolation>/user-scripts",
+   "BLENDER_USER_EXTENSIONS": "<isolation>/user-extensions",
+   "BLENDER_USER_DATAFILES": "<isolation>/user-datafiles"
+  },
+  "started_utc": "2026-11-29T07:15:20.725565Z",
+  "finished_utc": "2026-11-29T07:15:21.196633Z",
+  "stdout_tail": [
+   "C273-REFUSAL {\"code\": \"incompatible-dimension\", \"parameter\": \"first.fingers[\\\"middle\\\"].length\", \"expected_dimension\": \"length\", \"received_dimension\": \"mass\", \"received_unit\": \"kg\", \"check\": \"script-level unit check\", \"message\": \"first.fingers[\\\"middle\\\"].length is a length, but the entry gives 0.75 kg, a quantity of mass; nothing was built\"}",
+   "Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 02:14:25)"
+  ],
+  "stderr_tail": []
+ },
+ "route_build": {
+  "status": "refused",
+  "exitStatus": 3,
+  "refusalLines": 1,
+  "outputFiles": []
+ }
+}

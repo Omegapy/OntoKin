@@ -1,0 +1,846 @@
+{
+  "schema": "ontokin.c273.blender-dependency/1",
+  "recorded_utc": "2026-11-29T03:47:57Z",
+  "approval": "The owner approved DEC-005 with the plan and, in this session before the download, the download of blender-4.3.2-macos-arm64.dmg (320,758,177 bytes) from download.blender.org and its placement outside every checkout.",
+  "source": {
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-macos-arm64.dmg",
+    "checksum_url": "https://download.blender.org/release/Blender4.3/blender-4.3.2.sha256",
+    "published_sha256": "32297d20fae74683052267b9171945712c0aeb8a499d8e677e44740d3e30a034"
+  },
+  "installation": {
+    "mechanism": "curl download into a new directory; SHA-256 compared with the published value; hdiutil attach -readonly -nobrowse; ditto of Blender.app only into ../OntoKin-local/tools/blender-4.3.2-macos-arm64/; hdiutil detach. Nothing placed in /Applications; Homebrew not used; no .venv changed.",
+    "location_label": "../OntoKin-local/tools/blender-4.3.2-macos-arm64/Blender.app",
+    "committed": false
+  },
+  "executable": {
+    "label": "../OntoKin-local/tools/blender-4.3.2-macos-arm64/Blender.app/Contents/MacOS/Blender",
+    "bytes": 160875696,
+    "sha256": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753"
+  },
+  "bundle": {
+    "entries": 5574,
+    "files": 5574,
+    "links": 0,
+    "manifest_sha256": "9fe58385d736ba9d7f62eafbe92b4b08f99e0937e7dafdd21cc10f07738f67c1",
+    "method": "SHA-256 of the newline-terminated sorted lines 'file REL SIZE SHA256' and 'link REL -> TARGET' over every entry below Blender.app"
+  },
+  "gltf_exporter_directory": {
+    "path": "Contents/Resources/4.3/scripts/addons_core/io_scene_gltf2",
+    "files": 117,
+    "manifest_sha256": "d73ef2c77c362e981ddb9fd2d31c705c1378933d4d9bf79cc3d20fa302ec5d6f",
+    "method": "SHA-256 of sorted 'REL SHA256' lines of its files, __pycache__ excluded"
+  },
+  "code_signature": {
+    "details": [
+      "Identifier=org.blenderfoundation.blender",
+      "Format=app bundle with Mach-O thin (arm64)",
+      "Authority=Developer ID Application: Stichting Blender Foundation (68UA947AUU)",
+      "Authority=Developer ID Certification Authority",
+      "Authority=Apple Root CA",
+      "Timestamp=Dec 16, 2024 at 7:28:14\u202fPM",
+      "TeamIdentifier=68UA947AUU",
+      "Runtime Version=14.0.0"
+    ],
+    "verify_deep_strict_exit": 0,
+    "verify_output": ""
+  },
+  "host": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "mac_ver": "26.6.2"
+  },
+  "invocation": {
+    "flags": [
+      "--background",
+      "--factory-startup",
+      "--offline-mode",
+      "--disable-autoexec",
+      "--python-exit-code",
+      "1"
+    ],
+    "prelude": "import sys; sys.dont_write_bytecode = True",
+    "environment": {
+      "BLENDER_USER_CONFIG": "<isolation>/user-config",
+      "BLENDER_USER_DATAFILES": "<isolation>/user-datafiles",
+      "BLENDER_USER_EXTENSIONS": "<isolation>/user-extensions",
+      "BLENDER_USER_RESOURCES": "<isolation>/user-resources",
+      "BLENDER_USER_SCRIPTS": "<isolation>/user-scripts",
+      "HOME": "<isolation>/home",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin",
+      "TMPDIR": "<isolation>/tmp/"
+    },
+    "rule": "Every C273 command runs this executable by explicit path with these flags and a new isolated environment: no startup file, user preferences, user add-ons, user scripts, extensions or datafiles are read, and Blender's Python ignores PYTHON* environment variables by default."
+  },
+  "identity": {
+    "addon_paths": [
+      "<Blender.app>/Contents/Resources/4.3/scripts/addons_core"
+    ],
+    "background": true,
+    "build_branch": "blender-v4.3-release",
+    "build_commit_date": "2024-12-16",
+    "build_commit_time": "21:10",
+    "build_date": "2024-12-17",
+    "build_hash": "32f5fdce0a0a",
+    "build_platform": "Darwin",
+    "build_time": "02:14:25",
+    "build_type": "Release",
+    "dont_write_bytecode": true,
+    "enabled_addons": [
+      "bl_pkg",
+      "cycles",
+      "io_anim_bvh",
+      "io_curve_svg",
+      "io_mesh_uv_layout",
+      "io_scene_fbx",
+      "io_scene_gltf2",
+      "pose_library"
+    ],
+    "factory_startup": true,
+    "gltf_export_operator_properties": [
+      {
+        "default": "",
+        "id": "filepath",
+        "type": "STRING"
+      },
+      {
+        "default": true,
+        "id": "check_existing",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": "SPEC",
+        "id": "export_import_convert_lighting_mode",
+        "items": [
+          "SPEC",
+          "COMPAT",
+          "RAW"
+        ],
+        "type": "ENUM"
+      },
+      {
+        "default": "",
+        "id": "gltf_export_id",
+        "type": "STRING"
+      },
+      {
+        "default": false,
+        "id": "export_use_gltfpack",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_gltfpack_tc",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": 8,
+        "id": "export_gltfpack_tq",
+        "type": "INT"
+      },
+      {
+        "default": 1.0,
+        "id": "export_gltfpack_si",
+        "type": "FLOAT"
+      },
+      {
+        "default": false,
+        "id": "export_gltfpack_sa",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_gltfpack_slb",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": 14,
+        "id": "export_gltfpack_vp",
+        "type": "INT"
+      },
+      {
+        "default": 12,
+        "id": "export_gltfpack_vt",
+        "type": "INT"
+      },
+      {
+        "default": 8,
+        "id": "export_gltfpack_vn",
+        "type": "INT"
+      },
+      {
+        "default": 8,
+        "id": "export_gltfpack_vc",
+        "type": "INT"
+      },
+      {
+        "default": "Integer",
+        "id": "export_gltfpack_vpi",
+        "items": [
+          "Integer",
+          "Normalized",
+          "Floating-point"
+        ],
+        "type": "ENUM"
+      },
+      {
+        "default": true,
+        "id": "export_gltfpack_noq",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": "",
+        "id": "export_format",
+        "items": [],
+        "type": "ENUM"
+      },
+      {
+        "default": "GENERAL",
+        "id": "ui_tab",
+        "items": [
+          "GENERAL",
+          "MESHES",
+          "OBJECTS",
+          "ANIMATION"
+        ],
+        "type": "ENUM"
+      },
+      {
+        "default": "",
+        "id": "export_copyright",
+        "type": "STRING"
+      },
+      {
+        "default": "AUTO",
+        "id": "export_image_format",
+        "items": [
+          "AUTO",
+          "JPEG",
+          "WEBP",
+          "NONE"
+        ],
+        "type": "ENUM"
+      },
+      {
+        "default": false,
+        "id": "export_image_add_webp",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_image_webp_fallback",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": "",
+        "id": "export_texture_dir",
+        "type": "STRING"
+      },
+      {
+        "default": 75,
+        "id": "export_jpeg_quality",
+        "type": "INT"
+      },
+      {
+        "default": 75,
+        "id": "export_image_quality",
+        "type": "INT"
+      },
+      {
+        "default": false,
+        "id": "export_keep_originals",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_texcoords",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_normals",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_gn_mesh",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_draco_mesh_compression_enable",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": 6,
+        "id": "export_draco_mesh_compression_level",
+        "type": "INT"
+      },
+      {
+        "default": 14,
+        "id": "export_draco_position_quantization",
+        "type": "INT"
+      },
+      {
+        "default": 10,
+        "id": "export_draco_normal_quantization",
+        "type": "INT"
+      },
+      {
+        "default": 12,
+        "id": "export_draco_texcoord_quantization",
+        "type": "INT"
+      },
+      {
+        "default": 10,
+        "id": "export_draco_color_quantization",
+        "type": "INT"
+      },
+      {
+        "default": 12,
+        "id": "export_draco_generic_quantization",
+        "type": "INT"
+      },
+      {
+        "default": false,
+        "id": "export_tangents",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": "EXPORT",
+        "id": "export_materials",
+        "items": [
+          "EXPORT",
+          "PLACEHOLDER",
+          "NONE"
+        ],
+        "type": "ENUM"
+      },
+      {
+        "default": false,
+        "id": "export_unused_images",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_unused_textures",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": "MATERIAL",
+        "id": "export_vertex_color",
+        "items": [
+          "MATERIAL",
+          "ACTIVE",
+          "NONE"
+        ],
+        "type": "ENUM"
+      },
+      {
+        "default": true,
+        "id": "export_all_vertex_colors",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_active_vertex_color_when_no_material",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_attributes",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "use_mesh_edges",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "use_mesh_vertices",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_cameras",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "use_selection",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "use_visible",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "use_renderable",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "use_active_collection_with_nested",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "use_active_collection",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "use_active_scene",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": "",
+        "id": "collection",
+        "type": "STRING"
+      },
+      {
+        "default": false,
+        "id": "at_collection_center",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_extras",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_yup",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_apply",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_shared_accessors",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_animations",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_frame_range",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": 1,
+        "id": "export_frame_step",
+        "type": "INT"
+      },
+      {
+        "default": true,
+        "id": "export_force_sampling",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_pointer_animation",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": "ACTIONS",
+        "id": "export_animation_mode",
+        "items": [
+          "ACTIONS",
+          "ACTIVE_ACTIONS",
+          "BROADCAST",
+          "NLA_TRACKS",
+          "SCENE"
+        ],
+        "type": "ENUM"
+      },
+      {
+        "default": "Animation",
+        "id": "export_nla_strips_merged_animation_name",
+        "type": "STRING"
+      },
+      {
+        "default": false,
+        "id": "export_def_bones",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_hierarchy_flatten_bones",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_hierarchy_flatten_objs",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_armature_object_remove",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_leaf_bone",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_optimize_animation_size",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_optimize_animation_keep_anim_armature",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_optimize_animation_keep_anim_object",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_optimize_disable_viewport",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": "SLIDE",
+        "id": "export_negative_frame",
+        "items": [
+          "SLIDE",
+          "CROP"
+        ],
+        "type": "ENUM"
+      },
+      {
+        "default": false,
+        "id": "export_anim_slide_to_zero",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_bake_animation",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_anim_single_armature",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_reset_pose_bones",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_current_frame",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_rest_position_armature",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_anim_scene_split_object",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_skins",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": 4,
+        "id": "export_influence_nb",
+        "type": "INT"
+      },
+      {
+        "default": false,
+        "id": "export_all_influences",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_morph",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_morph_normal",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_morph_tangent",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_morph_animation",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_morph_reset_sk_data",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_lights",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_try_sparse_sk",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_try_omit_sparse_sk",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_gpu_instances",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_action_filter",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_convert_animation_pointer",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": true,
+        "id": "export_nla_strips",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_original_specular",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "will_save_settings",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_hierarchy_full_collections",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": false,
+        "id": "export_extra_animations",
+        "type": "BOOLEAN"
+      },
+      {
+        "default": -1,
+        "id": "export_loglevel",
+        "type": "INT"
+      },
+      {
+        "default": "*.glb",
+        "id": "filter_glob",
+        "type": "STRING"
+      }
+    ],
+    "gltf_exporter": {
+      "blender": [
+        4,
+        3,
+        0
+      ],
+      "enabled": true,
+      "file": "<Blender.app>/Contents/Resources/4.3/scripts/addons_core/io_scene_gltf2/__init__.py",
+      "loaded": true,
+      "module": "io_scene_gltf2",
+      "version": [
+        4,
+        3,
+        47
+      ]
+    },
+    "mac_ver": "26.6.2",
+    "machine": "arm64",
+    "python_executable": "<Blender.app>/Contents/Resources/4.3/python/bin/python3.11",
+    "python_flags_ignore_environment": 1,
+    "python_version": "3.11.9 (main, Aug  1 2024, 14:06:12) [Clang 15.0.0 (clang-1500.1.0.2.5)]",
+    "python_version_info": [
+      3,
+      11,
+      9
+    ],
+    "scene_fps": [
+      24,
+      1.0
+    ],
+    "scene_frame_range": [
+      1,
+      250
+    ],
+    "sys_path": [
+      "<Blender.app>/Contents/Resources/4.3/scripts/startup",
+      "<Blender.app>/Contents/Resources/4.3/scripts/modules",
+      "<Blender.app>/Contents/Resources/4.3/python/lib/python311.zip",
+      "<Blender.app>/Contents/Resources/4.3/python/lib/python3.11",
+      "<Blender.app>/Contents/Resources/4.3/python/lib/python3.11/lib-dynload",
+      "<Blender.app>/Contents/Resources/4.3/python/lib/python3.11/site-packages",
+      "<Blender.app>/Contents/Resources/4.3/scripts/freestyle/modules",
+      "<isolation>/user-scripts/addons/modules",
+      "<Blender.app>/Contents/Resources/4.3/scripts/addons_core"
+    ],
+    "sys_platform": "darwin",
+    "trivial_export": {
+      "bytes": 1740,
+      "container_version": 2,
+      "declared_length": 1740,
+      "magic": "glTF",
+      "operator_result": [
+        "FINISHED"
+      ]
+    },
+    "unit_settings_after_factory_empty": {
+      "length_unit": "METERS",
+      "scale_length": 1.0,
+      "system": "METRIC"
+    },
+    "version": [
+      4,
+      3,
+      2
+    ],
+    "version_file": [
+      4,
+      3,
+      34
+    ],
+    "version_string": "4.3.2"
+  },
+  "runs": [
+    {
+      "started_utc": "2026-11-29T03:47:56Z",
+      "finished_utc": "2026-11-29T03:47:56Z",
+      "exit_status": 0,
+      "argv": [
+        "../OntoKin-local/tools/blender-4.3.2-macos-arm64/Blender.app/Contents/MacOS/Blender",
+        "--background",
+        "--factory-startup",
+        "--offline-mode",
+        "--disable-autoexec",
+        "--python-exit-code",
+        "1",
+        "--python-expr",
+        "import sys; sys.dont_write_bytecode = True",
+        "--python",
+        "docs/engineering/localized-repair-c273/harness/blender_identity_probe.py",
+        "--",
+        "<run-output>"
+      ],
+      "trivial_glb": {
+        "bytes": 1740,
+        "sha256": "969d9edef33b8ea3a4d1bb62ba170797ad4ce56037486d8dcd5438a8b961fecc"
+      },
+      "isolation_dirs_after_run": [
+        "home",
+        "home/.thumbnails",
+        "home/.thumbnails/fail",
+        "home/.thumbnails/fail/blender",
+        "home/.thumbnails/large",
+        "tmp",
+        "user-config",
+        "user-datafiles",
+        "user-extensions",
+        "user-extensions/.cache",
+        "user-extensions/.cache/compat.dat",
+        "user-resources",
+        "user-scripts"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "started_utc": "2026-11-29T03:47:56Z",
+      "finished_utc": "2026-11-29T03:47:57Z",
+      "exit_status": 0,
+      "argv": [
+        "../OntoKin-local/tools/blender-4.3.2-macos-arm64/Blender.app/Contents/MacOS/Blender",
+        "--background",
+        "--factory-startup",
+        "--offline-mode",
+        "--disable-autoexec",
+        "--python-exit-code",
+        "1",
+        "--python-expr",
+        "import sys; sys.dont_write_bytecode = True",
+        "--python",
+        "docs/engineering/localized-repair-c273/harness/blender_identity_probe.py",
+        "--",
+        "<run-output>"
+      ],
+      "trivial_glb": {
+        "bytes": 1740,
+        "sha256": "969d9edef33b8ea3a4d1bb62ba170797ad4ce56037486d8dcd5438a8b961fecc"
+      },
+      "isolation_dirs_after_run": [
+        "home",
+        "home/.thumbnails",
+        "home/.thumbnails/fail",
+        "home/.thumbnails/fail/blender",
+        "home/.thumbnails/large",
+        "tmp",
+        "user-config",
+        "user-datafiles",
+        "user-extensions",
+        "user-extensions/.cache",
+        "user-extensions/.cache/compat.dat",
+        "user-resources",
+        "user-scripts"
+      ],
+      "stderr_tail": []
+    }
+  ],
+  "two_runs_agree": true,
+  "earlier_records": "Earlier records name Blender 4.3.2 from a Linux x86-64 executable (/usr/bin/blender, SHA-256 0dfe9af0...e2b4, C219 and C253). This is the same release number on another platform and architecture with another executable; no earlier Blender evidence is carried over to it.",
+  "download": {
+    "started_utc": "2026-11-29T03:44:30Z",
+    "finished_utc": "2026-11-29T03:44:35Z",
+    "bytes": 320758177,
+    "sha256": "32297d20fae74683052267b9171945712c0aeb8a499d8e677e44740d3e30a034",
+    "matches_published": true,
+    "published_checksum_file_reread_identical": true,
+    "recomputed_after_installation": "32297d20fae74683052267b9171945712c0aeb8a499d8e677e44740d3e30a034",
+    "kept_at": "../OntoKin-local/c273/blender-download/ (not committed)"
+  },
+  "host_checks_after_installation": {
+    "applications_folder": "no Blender in /Applications or in the user's Applications folder",
+    "homebrew": "no Blender cask or formula",
+    "virtual_environments": "no file of the main checkout's .venv or of the c273 worktree's .venv is newer than the downloaded disk image",
+    "worktree_git_status": "no installed file is tracked or staged; the bundle lies outside every checkout",
+    "quarantine_attribute": "none on the copied bundle (downloaded with curl)"
+  },
+  "recording": {
+    "script": "docs/engineering/localized-repair-c273/harness/record_blender_identity.py",
+    "probe": "docs/engineering/localized-repair-c273/harness/blender_identity_probe.py",
+    "command": ".venv/bin/python -I docs/engineering/localized-repair-c273/harness/record_blender_identity.py --work ../../OntoKin-local/c273/blender-identity/run-2 --out <draft>",
+    "note": "A first recording (run-1) read the exporter's option defaults wrongly (an empty default_array for every option); the probe was corrected and this record is the second recording. Both recordings report the same version, build, Python and exporter identity, and the trivial export bytes 969d9ede... in all four runs."
+  }
+}

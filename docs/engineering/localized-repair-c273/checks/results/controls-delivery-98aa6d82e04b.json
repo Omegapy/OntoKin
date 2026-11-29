@@ -1,0 +1,1299 @@
+{
+ "schema": "ontokin.c273.corruption-controls/1",
+ "contractVersion": 3,
+ "caseId": "V1",
+ "phase": "final",
+ "artifact": {
+  "bytes": 131428,
+  "sha256": "98aa6d82e04bdf3b8cfc8c0561546f65b2c85d74593980e0a61ac288e95700eb"
+ },
+ "baseline": {
+  "pass": true,
+  "readerFault": null,
+  "failingRows": 0,
+  "faultCodes": []
+ },
+ "controls": [
+  {
+   "id": "C01",
+   "kind": "fault",
+   "description": "one translation keyframe of node 2 at 0.5 s moved by 0.01 m in x",
+   "expected": "C255 pose_check fails (TOLERANCE) on that node's pose row",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "TOLERANCE"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 3,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "TOLERANCE"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "frame (derived)",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/first/fingers/middle/flex - hinge sites coincide in the decoded motion",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/first/fingers/middle/blade]",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C02",
+   "kind": "fault",
+   "description": "vertex 0 of node 0's mesh moved by 0.01 m in x",
+   "expected": "C255 geometry_check fails (MESH_CLOSURE or BOX_CORNER) on a geometry row",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "BOX_CORNER",
+     "MESH_CLOSURE"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 2,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "MESH_CLOSURE"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "geometry"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "geometry[keyed-rack/demo/first/fingers/lower/blade]",
+     "failed",
+     "MESH_CLOSURE"
+    ],
+    [
+     "sites[keyed-rack/demo/first/fingers/lower/blade/@system/origin] (derived)",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C03",
+   "kind": "fault",
+   "description": "node 17's display name changed (its key unchanged)",
+   "expected": "C255 semantic_check fails (SEMANTIC, objects/path) on that object's row",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "SEMANTIC"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 1,
+    "faultCodes": [
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "nodes"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "semantic.objects[keyed-rack/demo/second]",
+     "failed",
+     "SEMANTIC"
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C04",
+   "kind": "fault",
+   "description": "node 0 duplicated (same key, same parent)",
+   "expected": "C255 semantic_check fails (DUPLICATE_IDENTITY); the 18-node profile row fails (NODE_COUNT)",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "DUPLICATE_IDENTITY"
+    ],
+    [
+     "NODE_COUNT"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 13,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "DUPLICATE_IDENTITY",
+     "NODE_COUNT",
+     "POSE_COVERAGE"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "geometry",
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "frame (derived)",
+     "failed",
+     null
+    ],
+    [
+     "geometry[keyed-rack/demo/first/fingers/lower/blade]",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/first/fingers/lower/flex - decoded angle at 0 s equals the declared initial angle",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/first/fingers/lower/flex - decoded angles stay within the declared limits",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/first/fingers/lower/flex - decoded relative rotation is about the declared axis",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/first/fingers/lower/flex - hinge sites coincide in the decoded motion",
+     "failed",
+     null
+    ],
+    [
+     "objects/keyed-rack/demo/first/fingers/lower/parameters/length - length parameter equals its blade's decoded extent along X",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/first/fingers/lower/blade]",
+     "failed",
+     null
+    ],
+    [
+     "profile (contract 3.4) - exactly 18 nodes, one for each object, and no other node",
+     "failed",
+     null
+    ],
+    [
+     "semantic.objects[keyed-rack/demo/first/fingers/lower/blade]",
+     "failed",
+     null
+    ],
+    [
+     "semantic.sites[keyed-rack/demo/first/fingers/lower/blade/@system/origin]",
+     "failed",
+     null
+    ],
+    [
+     "semantic.sites[keyed-rack/demo/first/fingers/lower/blade/base]",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C05",
+   "kind": "fault",
+   "description": "the keyframe at 0.5 s removed from one sampler (new accessors appended)",
+   "expected": "the pose at 0.5 s goes missing: C255 pose_check fails (POSE_COVERAGE)",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "POSE_COVERAGE"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 7,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "POSE_COVERAGE"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "missingPoses",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "actions/keyed-rack/demo/flex - tween target reached from its duration on, initial angle at 0 s",
+     "failed",
+     null
+    ],
+    [
+     "frame (derived)",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/first/fingers/middle/flex - decoded angle at 0 s equals the declared initial angle",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/first/fingers/middle/flex - decoded angles stay within the declared limits",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/first/fingers/middle/flex - decoded relative rotation is about the declared axis",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/first/fingers/middle/flex - hinge sites coincide in the decoded motion",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/first/fingers/middle/blade]",
+     "incomplete",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C06",
+   "kind": "fault",
+   "description": "one stored vertex coordinate set to NaN",
+   "expected": "the reader refuses (NONFINITE)",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "NONFINITE"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": {
+     "part": "reader",
+     "code": "NONFINITE",
+     "detail": "/accessors/0 element 0"
+    },
+    "failingRows": 1,
+    "faultCodes": [
+     "NONFINITE"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "detected": true,
+   "detectedBy": "reader refusal",
+   "readerPartsChanged": [],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "every property",
+     "incomplete",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C07",
+   "kind": "fault",
+   "description": "node 17 given the stored scale [1.01, 1, 1]",
+   "expected": "C255 pose_check fails (SEMANTIC, pose/scale) on its chain's pose rows",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "SEMANTIC"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 17,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [
+    "nodes"
+   ],
+   "newFailures": [
+    [
+     "frame (derived)",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/second/fingers/bottom/flex - hinge sites coincide in the decoded motion",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/second/fingers/lower/flex - hinge sites coincide in the decoded motion",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/second/fingers/middle/flex - hinge sites coincide in the decoded motion",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/second/fingers/top/flex - hinge sites coincide in the decoded motion",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/second/fingers/upper/flex - hinge sites coincide in the decoded motion",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/bottom/blade]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/bottom]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/lower/blade]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/lower]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/middle/blade]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/middle]",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C08",
+   "kind": "fault",
+   "description": "node 17 given the reflecting stored scale [-1, 1, 1]",
+   "expected": "C255 pose_check fails on its chain's pose rows: TOLERANCE first where a mirrored child moves (the second rack's blades), RAW_REFLECTION where no position moves; C18 isolates RAW_REFLECTION",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "RAW_REFLECTION",
+     "TOLERANCE"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 17,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "TOLERANCE"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [
+    "nodes"
+   ],
+   "newFailures": [
+    [
+     "frame (derived)",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/second/fingers/bottom/flex - hinge sites coincide in the decoded motion",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/second/fingers/lower/flex - hinge sites coincide in the decoded motion",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/second/fingers/middle/flex - hinge sites coincide in the decoded motion",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/second/fingers/top/flex - hinge sites coincide in the decoded motion",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/second/fingers/upper/flex - hinge sites coincide in the decoded motion",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/bottom/blade]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/bottom]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/lower/blade]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/lower]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/middle/blade]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/middle]",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C18",
+   "kind": "fault",
+   "description": "node 17 given the reflecting stored scale [1, 1, -1], which moves no observed position",
+   "expected": "C255 pose_check fails (RAW_REFLECTION)",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "RAW_REFLECTION"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 12,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "RAW_REFLECTION"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [
+    "nodes"
+   ],
+   "newFailures": [
+    [
+     "frame (derived)",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/bottom/blade]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/bottom]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/lower/blade]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/lower]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/middle/blade]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/middle]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/top/blade]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/top]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/upper/blade]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/upper]",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second]",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C10",
+   "kind": "fault",
+   "description": "every stored rotation keyframe of node 2 turned by 0.002 rad",
+   "expected": "C255 pose_check fails (POSE_ROTATION) on that node's pose row",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "POSE_ROTATION"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 3,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "POSE_ROTATION"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "frame (derived)",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/first/fingers/middle/flex - decoded relative rotation is about the declared axis",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/first/fingers/middle/blade]",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C11",
+   "kind": "fault",
+   "description": "an extra object with a mesh and no extras, as a child of node 17",
+   "expected": "profile rows fail: NODE_COUNT (exactly 18 nodes) and NODE_UNKEYED (every node carries its object record key)",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "NODE_COUNT"
+    ],
+    [
+     "NODE_UNKEYED"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 2,
+    "faultCodes": [
+     "NODE_COUNT",
+     "NODE_UNKEYED"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "geometry",
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "profile (contract 3.4) - every node carries its object record with a key in extras.assembly",
+     "failed",
+     null
+    ],
+    [
+     "profile (contract 3.4) - exactly 18 nodes, one for each object, and no other node",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C12",
+   "kind": "fault",
+   "description": "an extra object with a mesh and no extras, as a further root of scene 0",
+   "expected": "profile rows fail: NODE_COUNT, NODE_UNKEYED and SCENE_ROOTS (scene 0's roots are exactly the two racks)",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "NODE_COUNT"
+    ],
+    [
+     "NODE_UNKEYED"
+    ],
+    [
+     "SCENE_ROOTS"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 3,
+    "faultCodes": [
+     "NODE_COUNT",
+     "NODE_UNKEYED",
+     "SCENE_ROOTS"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "geometry",
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "profile (contract 3.4) - every node carries its object record with a key in extras.assembly",
+     "failed",
+     null
+    ],
+    [
+     "profile (contract 3.4) - exactly 18 nodes, one for each object, and no other node",
+     "failed",
+     null
+    ],
+    [
+     "profile (contract 3.4) - scene 0's root nodes are exactly the two racks",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C13",
+   "kind": "fault",
+   "description": "an unrelated leaf, node 13, removed with every node index re-mapped",
+   "expected": "the 18-node profile row fails (NODE_COUNT); C255 semantic_check fails (IDENTITY_SET): the object is not observed",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "IDENTITY_SET"
+    ],
+    [
+     "NODE_COUNT"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 13,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "IDENTITY_SET",
+     "NODE_COUNT",
+     "POSE_COVERAGE"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "geometry",
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "frame (derived)",
+     "failed",
+     null
+    ],
+    [
+     "geometry[keyed-rack/demo/second/fingers/top/blade]",
+     "incomplete",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/second/fingers/top/flex - decoded angle at 0 s equals the declared initial angle",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/second/fingers/top/flex - decoded angles stay within the declared limits",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/second/fingers/top/flex - decoded relative rotation is about the declared axis",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/second/fingers/top/flex - hinge sites coincide in the decoded motion",
+     "failed",
+     null
+    ],
+    [
+     "objects/keyed-rack/demo/second/fingers/top/parameters/length - length parameter equals its blade's decoded extent along X",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/top/blade]",
+     "incomplete",
+     null
+    ],
+    [
+     "profile (contract 3.4) - exactly 18 nodes, one for each object, and no other node",
+     "failed",
+     null
+    ],
+    [
+     "semantic.objects[keyed-rack/demo/second/fingers/top/blade]",
+     "incomplete",
+     null
+    ],
+    [
+     "semantic.sites[keyed-rack/demo/second/fingers/top/blade/@system/origin]",
+     "incomplete",
+     null
+    ],
+    [
+     "semantic.sites[keyed-rack/demo/second/fingers/top/blade/base]",
+     "incomplete",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C14",
+   "kind": "fault",
+   "description": "node 13's identity key changed to a key outside the 18",
+   "expected": "C255 semantic_check fails (IDENTITY_SET): one admitted object missing, one identity not admitted",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "IDENTITY_SET"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 11,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "IDENTITY_SET",
+     "POSE_IDENTITY"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "nodes"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "frame (derived)",
+     "failed",
+     null
+    ],
+    [
+     "geometry (extra identities)",
+     "failed",
+     null
+    ],
+    [
+     "geometry[keyed-rack/demo/second/fingers/top/blade]",
+     "incomplete",
+     null
+    ],
+    [
+     "poses (extra identities)",
+     "failed",
+     null
+    ],
+    [
+     "poses[keyed-rack/demo/second/fingers/top/blade]",
+     "incomplete",
+     null
+    ],
+    [
+     "semantic.objects[keyed-rack/demo/second/fingers/top/blade]",
+     "incomplete",
+     null
+    ],
+    [
+     "semantic.objects[keyed-rack/demo/second/fingers/top/plate]",
+     "failed",
+     null
+    ],
+    [
+     "semantic.sites[keyed-rack/demo/second/fingers/top/blade/@system/origin]",
+     "incomplete",
+     null
+    ],
+    [
+     "semantic.sites[keyed-rack/demo/second/fingers/top/blade/base]",
+     "failed",
+     "SEMANTIC"
+    ],
+    [
+     "semantic.sites[keyed-rack/demo/second/fingers/top/plate/@system/origin]",
+     "failed",
+     null
+    ],
+    [
+     "sites[keyed-rack/demo/second/fingers/top/blade/@system/origin] (derived)",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C15",
+   "kind": "fault",
+   "description": "a 19th object with a new key, a copy of an unrelated leaf beside it",
+   "expected": "the 18-node profile row fails (NODE_COUNT); C255 semantic_check fails (IDENTITY_SET): an identity not admitted",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "IDENTITY_SET"
+    ],
+    [
+     "NODE_COUNT"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 12,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "IDENTITY_SET",
+     "NODE_COUNT",
+     "POSE_COVERAGE"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "geometry",
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "frame (derived)",
+     "failed",
+     null
+    ],
+    [
+     "geometry (extra identities)",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/second/fingers/top/flex - decoded angle at 0 s equals the declared initial angle",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/second/fingers/top/flex - decoded angles stay within the declared limits",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/second/fingers/top/flex - decoded relative rotation is about the declared axis",
+     "failed",
+     null
+    ],
+    [
+     "hinges/keyed-rack/demo/second/fingers/top/flex - hinge sites coincide in the decoded motion",
+     "failed",
+     null
+    ],
+    [
+     "objects/keyed-rack/demo/second/fingers/top/parameters/length - length parameter equals its blade's decoded extent along X",
+     "failed",
+     null
+    ],
+    [
+     "poses (extra identities)",
+     "failed",
+     null
+    ],
+    [
+     "profile (contract 3.4) - exactly 18 nodes, one for each object, and no other node",
+     "failed",
+     null
+    ],
+    [
+     "semantic.objects[keyed-rack/demo/second/fingers/top/blade/extra]",
+     "failed",
+     null
+    ],
+    [
+     "semantic.sites[keyed-rack/demo/second/fingers/top/blade/base]",
+     "failed",
+     null
+    ],
+    [
+     "semantic.sites[keyed-rack/demo/second/fingers/top/blade/extra/@system/origin]",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C16",
+   "kind": "fault",
+   "description": "two stored input times between the observation times swapped in one sampler",
+   "expected": "the profile row 'input times strictly increase' fails (INPUT_TIMES)",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "INPUT_TIMES"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 1,
+    "faultCodes": [
+     "INPUT_TIMES"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "profile (contract 3.4) - every channel's sampler input times strictly increase",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C17",
+   "kind": "fault",
+   "description": "one stored rotation keyframe of node 2 between the observation times given norm 1.01",
+   "expected": "the profile row 'unit norm within 1e-6' fails (ROTATION_NORM)",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "ROTATION_NORM"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 1,
+    "faultCodes": [
+     "ROTATION_NORM"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "profile (contract 3.4) - every stored rotation, each keyframe and each static rotation, has a unit norm within 1e-6",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C09",
+   "kind": "fault",
+   "description": "the file truncated to 65714 of 131428 bytes",
+   "expected": "the reader refuses (GLB_TRUNCATED)",
+   "faulty": {
+    "pass": false,
+    "readerFault": {
+     "part": "reader",
+     "code": "GLB_TRUNCATED",
+     "detail": "declared length differs from the bytes"
+    },
+    "failingRows": 1,
+    "faultCodes": [
+     "GLB_TRUNCATED"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "intendedCodes": [
+    [
+     "GLB_TRUNCATED"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "detected": true,
+   "twinJudgedAsUnaltered": true,
+   "controlPassed": true
+  },
+  {
+   "id": "P01",
+   "kind": "positive",
+   "description": "every stored rotation keyframe of the single node 2 negated in the bytes",
+   "expected": "judged exactly as the unaltered file (q and -q are one rotation): no fault code beyond the unaltered file's",
+   "intendedCodes": [],
+   "intendedCodeRaised": true,
+   "altered": {
+    "pass": true,
+    "readerFault": null,
+    "failingRows": 0,
+    "faultCodes": []
+   },
+   "readerPartsChanged": [
+    "poses"
+   ],
+   "judgedAsUnaltered": true,
+   "controlPassed": true
+  }
+ ],
+ "statement": "Evaluator controls on altered actual bytes; never case outcomes and never route evidence.",
+ "allControlsPassed": true,
+ "label": "evaluator controls on the bytes of a delivered GLB artifact (only the artifact was read): assembly-98aa6d82e04b.glb, judged as V1 final; the controls are never case outcomes"
+}

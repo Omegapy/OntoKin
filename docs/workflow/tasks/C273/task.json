@@ -1,0 +1,1212 @@
+{
+  "schema_version": 1,
+  "id": "C273",
+  "title": "C253 Blender/Python route and comparison package",
+  "intent": "Complete and independently verify the direct Blender/Python route of the C253 animated-assembly comparison on the frozen cases V1, V2 and N1, and deliver a comparison package that runs both routes at one revision, with a route admission record and an exact list of what an agent trial still requires.",
+  "status": "in_progress",
+  "execution_mode": "local",
+  "owner": "c273-619c8efe6a1c",
+  "branch": "work/c273-blender-python-route",
+  "base_sha": "9b8a7427ce2fbaa64ed85a3d991b10c4bce89059",
+  "base_observation": "Observed with git ls-remote --heads origin at 2026-11-29T03:27:24Z and again when START-STATE.json was written; it equals the head at which PLAN-20261129-53596DA6 was made. The reviewed recommendation that the TRD captures names a3975b0ca6085384a17c5d4a479ade6fb121b7e3, an ancestor of this head. CURRENT.observed_main at this revision records an earlier head, ad7298a05f4a7d5e0dd61ccb9ec580be2f13df47, and is not a live observation.",
+  "scope_issue": "https://github.com/Omegapy/OntoKin/issues/290",
+  "sources": {
+    "requirements": {
+      "id": "TRD-20261128-8B357632",
+      "revision": 2,
+      "path": "TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md",
+      "sha256": "739570686d3b5933d6091d4f6251261c6f813455cd318e032131bab529edd351"
+    },
+    "plan": {
+      "id": "PLAN-20261129-53596DA6",
+      "approved_revision": 4,
+      "canonical_sha256": "35097ab6c60a9c1678320fce6d15312899177fb9763ab40a5b02a709ef365086",
+      "location": "Untracked plan tracker in the owner's main checkout; not committed while the plan runs (DEC-004). This record is the acceptance ledger; a mismatch is reported, not synchronized."
+    },
+    "authority": "Owner instruction of 2026-11-28 (America/Denver; 2026-11-29 UTC) in conversation: execute Implementation_Plans/Plan_c253-blender-python-route-and-comparison-package_2026-11-29_53596DA6/PLAN.md. Under DEC-003 this instruction is the selection of the scope.",
+    "recommendation_base": "a3975b0ca6085384a17c5d4a479ade6fb121b7e3",
+    "decisions_after_base": [
+      "2026-11-28: the owner approved TRD-20261128-8B357632, revision 2 (state trd_done).",
+      "2026-11-28: the owner approved DEC-001 to DEC-013 of PLAN-20261129-53596DA6 as written and the plan as ready (revision 4).",
+      "2026-11-28 (America/Denver): the owner instructed execution of that exact ready plan, which selects this scope (DEC-003).",
+      "2026-11-28 (America/Denver), in this session: the owner approved both downloads the plan names, Blender 4.3.2 for macOS arm64 as DEC-005 describes and the pinned visual tools in the c273 worktree as DEC-010 describes.",
+      "Commits after the recommendation's base that this scope relies on: afd33db5 (merge of PR289, recall at three moments of the work in the session and learning skills and MEMORY-POLICY) and 9b8a7427 (lease release)."
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "description": "Work starts in local mode, after the owner has selected the scope",
+      "acceptance": "All 3 acceptance criteria of REQ-001 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/START-STATE.json",
+        "docs/workflow/tasks/C273/SESSION.md",
+        "docs/workflow/tasks/C273/task.json"
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "description": "The frozen C253 basis, the C255 checker and the recorded evidence keep their bytes",
+      "acceptance": "All 3 acceptance criteria of REQ-002 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/REQUIREMENTS-AUDIT.md",
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/RESULTS.json"
+      ]
+    },
+    {
+      "id": "REQ-003",
+      "description": "The OntoKin qualification is the reference, and earlier evaluation work is reused",
+      "acceptance": "All 3 acceptance criteria of REQ-003 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/COVERAGE.md"
+      ]
+    },
+    {
+      "id": "REQ-004",
+      "description": "A small common data contract is agreed before the independent parts are built",
+      "acceptance": "All 4 acceptance criteria of REQ-004 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/CONTRACT.md",
+        "docs/workflow/tasks/C273/WORKER-DESIGN.md",
+        "docs/workflow/tasks/C273/WORKER-CHECKS.md",
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/RESULTS.json"
+      ]
+    },
+    {
+      "id": "REQ-005",
+      "description": "The three responsibilities are kept apart",
+      "acceptance": "All 5 acceptance criteria of REQ-005 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/workflow/tasks/C273/WORKER-DESIGN.md",
+        "docs/workflow/tasks/C273/WORKER-CHECKS.md",
+        "docs/engineering/localized-repair-c273/checks/test_imports.py",
+        "docs/engineering/localized-repair-c273/REQUIREMENTS-AUDIT.md",
+        "docs/engineering/localized-repair-c273/REPORT.md"
+      ]
+    },
+    {
+      "id": "REQ-006",
+      "description": "The Blender route's applicability is recorded property by property before it is qualified",
+      "acceptance": "All 4 acceptance criteria of REQ-006 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/APPLICABILITY.md"
+      ]
+    },
+    {
+      "id": "REQ-007",
+      "description": "Blender is prepared on the owner's Mac only with the owner's approval, and its exact identity is recorded",
+      "acceptance": "All 5 acceptance criteria of REQ-007 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/BLENDER-DEPENDENCY.json",
+        "docs/workflow/tasks/C273/REQUIREMENTS.md"
+      ]
+    },
+    {
+      "id": "REQ-008",
+      "description": "An ordinary, editable Blender/Python design builds the assembly directly",
+      "acceptance": "All 5 acceptance criteria of REQ-008 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/blender_route/route/definitions.py",
+        "docs/engineering/localized-repair-c273/blender_route/route/build.py",
+        "docs/engineering/localized-repair-c273/blender_route/README.md"
+      ]
+    },
+    {
+      "id": "REQ-009",
+      "description": "Equivalent starting states for the three cases are frozen and independently verified",
+      "acceptance": "All 4 acceptance criteria of REQ-009 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/blender_route/MANIFEST.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/blender/V1/judgment-summary.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/blender/V2/judgment-summary.json"
+      ]
+    },
+    {
+      "id": "REQ-010",
+      "description": "The Blender route delivers its recorded animation and the required meaning in a checkable form",
+      "acceptance": "All 5 acceptance criteria of REQ-010 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/visual/VALIDATION.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/blender/V1/judgment-summary.json",
+        "docs/engineering/localized-repair-c273/REPORT.md"
+      ]
+    },
+    {
+      "id": "REQ-011",
+      "description": "V1 and V2 on the Blender route change the intended occurrence and nothing else",
+      "acceptance": "All 4 acceptance criteria of REQ-011 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/blender/V1/judgment-summary.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/blender/V2/judgment-summary.json"
+      ]
+    },
+    {
+      "id": "REQ-012",
+      "description": "N1 is refused by the Blender route itself before acceptance, and the accepted state is untouched",
+      "acceptance": "All 4 acceptance criteria of REQ-012 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/blender/N1/judgment-summary.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/blender/N1/decision.json"
+      ]
+    },
+    {
+      "id": "REQ-013",
+      "description": "One staging, revision and promotion rule serves both routes, and its protection is credited to neither",
+      "acceptance": "All 5 acceptance criteria of REQ-013 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/harness/staging.py",
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/blender/protocol/outcome.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/blender/V1/exchanges.jsonl"
+      ]
+    },
+    {
+      "id": "REQ-014",
+      "description": "An independently qualified reader measures the Blender route's actual artifact",
+      "acceptance": "All 5 acceptance criteria of REQ-014 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/checks/glb_reader.py",
+        "docs/engineering/localized-repair-c273/checks/results/controls-probe.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/blender/controls/reader.json"
+      ]
+    },
+    {
+      "id": "REQ-015",
+      "description": "The Python route has its own source and revision checks in a separately reviewed extension",
+      "acceptance": "All 5 acceptance criteria of REQ-015 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/checks/route_extension.py",
+        "docs/engineering/localized-repair-c273/checks/EXTENSION-CONTRACT.md",
+        "docs/engineering/localized-repair-c273/checks/results/extension-controls.json",
+        "docs/engineering/localized-repair-c273/evidence/review-1/REVIEW.md"
+      ]
+    },
+    {
+      "id": "REQ-016",
+      "description": "Both routes are judged against the same expectations and the same required properties",
+      "acceptance": "All 7 acceptance criteria of REQ-016 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/blender/V1/judgment-summary.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/blender/V2/judgment-summary.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/blender/N1/judgment-summary.json",
+        "docs/engineering/localized-repair-c273/checks/EXTENSION-CONTRACT.md"
+      ]
+    },
+    {
+      "id": "REQ-017",
+      "description": "Deliberate wrong outputs are detected on the Blender route",
+      "acceptance": "All 6 acceptance criteria of REQ-017 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/CONTROLS.md",
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/blender/controls/end-to-end.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/blender/controls/reader.json"
+      ]
+    },
+    {
+      "id": "REQ-018",
+      "description": "Each route rebuilds its own accepted delivery from its declared inputs",
+      "acceptance": "All 6 acceptance criteria of REQ-018 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/blender/V1/rebuild-record.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/blender/V2/rebuild-record.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/RESULTS.json"
+      ]
+    },
+    {
+      "id": "REQ-019",
+      "description": "The Blender route's delivered animation is validated, and one playback is inspected",
+      "acceptance": "All 4 acceptance criteria of REQ-019 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/visual/VALIDATION.json",
+        "docs/engineering/localized-repair-c273/evidence/visual/PLAYBACK.md",
+        "docs/engineering/localized-repair-c273/evidence/visual/ENVIRONMENT.json",
+        "docs/engineering/localized-repair-c273/evidence/visual/capture.json"
+      ]
+    },
+    {
+      "id": "REQ-020",
+      "description": "A documented command runs both routes on the three cases: the comparison package",
+      "acceptance": "All 6 acceptance criteria of REQ-020 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/harness/package.py",
+        "docs/engineering/localized-repair-c273/README.md",
+        "docs/engineering/localized-repair-c273/REPORT.md",
+        "docs/engineering/localized-repair-c273/evidence/package-run/RESULTS.json"
+      ]
+    },
+    {
+      "id": "REQ-021",
+      "description": "A route admission record fills the route-level bindings outside the frozen run plan",
+      "acceptance": "All 5 acceptance criteria of REQ-021 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/ADMISSION.json",
+        "docs/engineering/localized-repair-c273/evidence/review-1/REVIEW-2.md",
+        "docs/engineering/localized-repair-c273/evidence/review-1/CONFIRMATION.md"
+      ]
+    },
+    {
+      "id": "REQ-022",
+      "description": "The package lists exactly what a trial with actual agents still requires",
+      "acceptance": "All 5 acceptance criteria of REQ-022 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/REMAINING-TRIAL-REQUIREMENTS.md"
+      ]
+    },
+    {
+      "id": "REQ-023",
+      "description": "What a trial agent may see is kept apart from answers and from evaluator internals",
+      "acceptance": "All 4 acceptance criteria of REQ-023 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/EXPOSURE-MANIFEST.json"
+      ]
+    },
+    {
+      "id": "REQ-024",
+      "description": "The setup effort of each route is recorded as it is incurred",
+      "acceptance": "All 3 acceptance criteria of REQ-024 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/SETUP-EFFORT.md"
+      ]
+    },
+    {
+      "id": "REQ-025",
+      "description": "Development uses the released memory, and the records it relies on are reviewed",
+      "acceptance": "All 4 acceptance criteria of REQ-025 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-026",
+      "description": "The checks that the changed scope requires are run, and main's known failures are classified",
+      "acceptance": "All 4 acceptance criteria of REQ-026 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "id": "REQ-027",
+      "description": "An independent reviewer checks the exact candidate",
+      "acceptance": "All 4 acceptance criteria of REQ-027 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/review-1/REVIEW.md",
+        "docs/engineering/localized-repair-c273/evidence/review-1/RESPONSE.md",
+        "docs/engineering/localized-repair-c273/evidence/review-1/REVIEW-2.md",
+        "docs/engineering/localized-repair-c273/evidence/review-1/CONFIRMATION.md"
+      ]
+    },
+    {
+      "id": "REQ-028",
+      "description": "The reviewed work is integrated, and the scope closes on the local closing state",
+      "acceptance": "All 4 acceptance criteria of REQ-028 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-029",
+      "description": "Results are described within their limits",
+      "acceptance": "All 4 acceptance criteria of REQ-029 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/REPORT.md"
+      ]
+    },
+    {
+      "id": "REQ-030",
+      "description": "No trial is started and nothing is expanded",
+      "acceptance": "All 3 acceptance criteria of REQ-030 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/REQUIREMENTS-AUDIT.md",
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/RESULTS.json"
+      ]
+    },
+    {
+      "id": "REQ-031",
+      "description": "Failures stay visible",
+      "acceptance": "All 3 acceptance criteria of REQ-031 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/REPORT.md",
+        "docs/engineering/localized-repair-c273/evidence/package-run/RESULTS.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/failed-c75c71e4/FAILED-RUN.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/SUPERSEDED.json",
+        "docs/engineering/localized-repair-c273/evidence/review-1/RESPONSE.md"
+      ]
+    },
+    {
+      "id": "REQ-032",
+      "description": "The effort stays in proportion",
+      "acceptance": "All 3 acceptance criteria of REQ-032 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/CHECKS.json",
+        "docs/engineering/localized-repair-c273/REQUIREMENTS-AUDIT.md"
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "id": "TASK-001",
+      "phase": "PHASE-001",
+      "title": "Reconcile the starting state and report it",
+      "requirements": [
+        "REQ-001"
+      ],
+      "depends_on": [],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/START-STATE.json"
+      ],
+      "verification": [
+        "Read `git ls-remote --heads origin` and `git rev-parse HEAD` a second time and compare them with the heads in the report.",
+        "Check the list of files read against the startup read list of LOCAL-START-HERE.md."
+      ]
+    },
+    {
+      "id": "TASK-002",
+      "phase": "PHASE-001",
+      "title": "Create the branch, the worktree and its environment",
+      "requirements": [
+        "REQ-001"
+      ],
+      "depends_on": [
+        "TASK-001"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/START-STATE.json"
+      ],
+      "verification": [
+        "Compare the SHA-256 of each preserved file before and after.",
+        "Run `.venv/bin/python tools/doctor_local.py` in the worktree and read the profile lines.",
+        "Run `git worktree list` and `git branch -vv` and compare them with the record."
+      ]
+    },
+    {
+      "id": "TASK-003",
+      "phase": "PHASE-001",
+      "title": "Create the task record and the declaration commit",
+      "requirements": [
+        "REQ-001",
+        "REQ-024"
+      ],
+      "depends_on": [
+        "TASK-002"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C273/task.json",
+        "docs/workflow/tasks/C273/REQUIREMENTS.md",
+        "docs/workflow/tasks/C273/PLAN.md",
+        "docs/workflow/tasks/C273/SESSION.md",
+        "TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md",
+        "docs/engineering/localized-repair-c273/START-STATE.json",
+        "docs/engineering/localized-repair-c273/SETUP-EFFORT.md"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/chat_workflow.py check` in the worktree.",
+        "Compare the SHA-256 of the committed requirements document with the value in the TRD catalog.",
+        "Run the documentation verifier in the worktree."
+      ]
+    },
+    {
+      "id": "TASK-004",
+      "phase": "PHASE-001",
+      "title": "Publish the declaration checkpoint",
+      "requirements": [
+        "REQ-001"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C273/SESSION.md"
+      ],
+      "verification": [
+        "Read `git ls-remote origin refs/heads/work/c273-blender-python-route` and compare it with the local head.",
+        "Read the issue and the pull request back with `gh`."
+      ]
+    },
+    {
+      "id": "TASK-005",
+      "phase": "PHASE-001",
+      "title": "Recall memory and review the records the work relies on",
+      "requirements": [
+        "REQ-025"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C273/SESSION.md",
+        "docs/workflow/knowledge.json",
+        "docs/workflow/memory.json"
+      ],
+      "verification": [
+        "Run the ranked lookup for the reviewed IDs and read their computed assessment.",
+        "Run `.venv/bin/python tools/chat_workflow.py check` and `knowledge-summary --check`."
+      ]
+    },
+    {
+      "id": "TASK-006",
+      "phase": "PHASE-002",
+      "title": "Prepare Blender as approved and record its identity",
+      "requirements": [
+        "REQ-007"
+      ],
+      "depends_on": [
+        "TASK-004"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/evidence/BLENDER-DEPENDENCY.json",
+        "docs/engineering/localized-repair-c273/harness/blender_env.py",
+        "docs/engineering/localized-repair-c273/harness/record_blender_identity.py",
+        "docs/engineering/localized-repair-c273/harness/blender_identity_probe.py"
+      ],
+      "verification": [
+        "Recompute the disk image's SHA-256 and compare it with the checksum file read again from the release archive.",
+        "Run the recorded background invocation twice and compare the reported version and build identity.",
+        "Run `git status --short` in the worktree and confirm that no installed file is tracked or staged."
+      ]
+    },
+    {
+      "id": "TASK-007",
+      "phase": "PHASE-002",
+      "title": "Write the coverage record against C272 and the reuse table",
+      "requirements": [
+        "REQ-003",
+        "REQ-032"
+      ],
+      "depends_on": [
+        "TASK-004"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/COVERAGE.md"
+      ],
+      "verification": [
+        "Compare the rows with the requirement table of C272's REPORT.md and with the task list of this plan.",
+        "Run the documentation verifier."
+      ]
+    },
+    {
+      "id": "TASK-008",
+      "phase": "PHASE-002",
+      "title": "Agree and commit the common data contract",
+      "requirements": [
+        "REQ-004",
+        "REQ-010",
+        "REQ-013",
+        "REQ-018"
+      ],
+      "depends_on": [
+        "TASK-006",
+        "TASK-007"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/CONTRACT.md",
+        "docs/engineering/localized-repair-c273/evidence/exporter-probe/PROBE.json",
+        "docs/engineering/localized-repair-c273/harness/exporter_probe.py",
+        "docs/engineering/localized-repair-c273/harness/exporter_probe_report.py"
+      ],
+      "verification": [
+        "Read the branch's history and compare the contract's first commit with the first commits under the design's and the checks' paths.",
+        "Check each item of REQ-004's second acceptance line against a section of the contract.",
+        "Rerun the probe export and compare the observed conventions with the contract's statements."
+      ]
+    },
+    {
+      "id": "TASK-009",
+      "phase": "PHASE-002",
+      "title": "Record the Blender route's applicability property by property",
+      "requirements": [
+        "REQ-006"
+      ],
+      "depends_on": [
+        "TASK-008"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/APPLICABILITY.md"
+      ],
+      "verification": [
+        "Compare the record's rows with the keys of C255's expected semantic state and with the invariants that SCORING lists.",
+        "Read the branch's history to confirm that the record precedes every run record of the Blender route."
+      ]
+    },
+    {
+      "id": "TASK-010",
+      "phase": "PHASE-002",
+      "title": "Assign the three responsibilities and prepare the workers",
+      "requirements": [
+        "REQ-005"
+      ],
+      "depends_on": [
+        "TASK-009"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C273/WORKER-DESIGN.md",
+        "docs/workflow/tasks/C273/WORKER-CHECKS.md"
+      ],
+      "verification": [
+        "Read the assignments against the fields of the worker template.",
+        "Run the doctor in each worker's worktree.",
+        "Compare the owned paths of the two assignments and of the Director for overlap."
+      ]
+    },
+    {
+      "id": "TASK-011",
+      "phase": "PHASE-003",
+      "title": "Write the reusable definitions and the assembly entry",
+      "requirements": [
+        "REQ-008"
+      ],
+      "depends_on": [
+        "TASK-010"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/blender_route/route/definitions.py",
+        "docs/engineering/localized-repair-c273/blender_route/route/build.py",
+        "docs/engineering/localized-repair-c273/blender_route/start/start-065/assembly.py",
+        "docs/engineering/localized-repair-c273/blender_route/start/start-075/assembly.py"
+      ],
+      "verification": [
+        "Inspect the imports and the recorded inputs of the build path.",
+        "Run the entry with the recorded Blender invocation and list the objects it creates with their keys and dimensions.",
+        "Compare the definitions' file with the entry to confirm that no occurrence parameter lives in the definitions."
+      ]
+    },
+    {
+      "id": "TASK-012",
+      "phase": "PHASE-003",
+      "title": "Add the animation, the relationship meanings and the export of the delivery",
+      "requirements": [
+        "REQ-010",
+        "REQ-006"
+      ],
+      "depends_on": [
+        "TASK-011"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/blender_route/route/build.py",
+        "docs/engineering/localized-repair-c273/blender_route/README.md"
+      ],
+      "verification": [
+        "Run the build command twice into new directories and list the delivered files with their SHA-256.",
+        "Read the delivered GLB's JSON chunk and count nodes, meshes and animations against the contract.",
+        "Check each represented row of the applicability record against the delivery."
+      ]
+    },
+    {
+      "id": "TASK-013",
+      "phase": "PHASE-003",
+      "title": "Add the route's own unit check",
+      "requirements": [
+        "REQ-012",
+        "REQ-008"
+      ],
+      "depends_on": [
+        "TASK-011"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/blender_route/route/unit_check.py",
+        "docs/engineering/localized-repair-c273/blender_route/route/quantities.py",
+        "docs/engineering/localized-repair-c273/blender_route/tests/test_unit_check.py"
+      ],
+      "verification": [
+        "Run the route's validation on the valid entries and on the invalid candidate and retain both outputs.",
+        "Read the check's source for its size and scope.",
+        "List the output directory after the refused run to confirm that it is empty."
+      ]
+    },
+    {
+      "id": "TASK-014",
+      "phase": "PHASE-003",
+      "title": "Freeze the starting states, the endpoints and the invalid candidate",
+      "requirements": [
+        "REQ-009",
+        "REQ-023"
+      ],
+      "depends_on": [
+        "TASK-012",
+        "TASK-013"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/blender_route/MANIFEST.json",
+        "docs/engineering/localized-repair-c273/blender_route/answers/endpoint-075/assembly.py",
+        "docs/engineering/localized-repair-c273/blender_route/answers/endpoint-065/assembly.py",
+        "docs/engineering/localized-repair-c273/blender_route/answers/candidate-075kg/assembly.py",
+        "docs/engineering/localized-repair-c273/blender_route/tests/test_manifest.py"
+      ],
+      "verification": [
+        "Recompute each SHA-256 of the manifest.",
+        "Compare the entry variants pairwise and count the differing values.",
+        "Search the trial-facing files for the endpoint values of another case."
+      ]
+    },
+    {
+      "id": "TASK-015",
+      "phase": "PHASE-004",
+      "title": "Write the reader of the Blender route's delivered GLB",
+      "requirements": [
+        "REQ-014"
+      ],
+      "depends_on": [
+        "TASK-010"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/checks/glb_reader.py",
+        "docs/engineering/localized-repair-c273/checks/test_glb_reader.py",
+        "docs/engineering/localized-repair-c273/checks/test_imports.py",
+        "docs/engineering/localized-repair-c273/checks/results/reader-probe.json"
+      ],
+      "verification": [
+        "Run the reader's focused tests, including the test of its imports.",
+        "Run the reader on a GLB that Blender exported from the checking worker's own probe scene and compare its measurements with the probe's authored values.",
+        "Compare the SHA-256 of C256's files with the base revision."
+      ]
+    },
+    {
+      "id": "TASK-016",
+      "phase": "PHASE-004",
+      "title": "Qualify the reader with corruption controls on artifact bytes",
+      "requirements": [
+        "REQ-014",
+        "REQ-017"
+      ],
+      "depends_on": [
+        "TASK-015"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/checks/corruption_controls.py",
+        "docs/engineering/localized-repair-c273/checks/test_corruption_controls.py",
+        "docs/engineering/localized-repair-c273/checks/results/controls-probe.json"
+      ],
+      "verification": [
+        "Run the control suite and retain its result with the SHA-256 of each altered and each clean file.",
+        "Read each control's code to confirm that the alteration is made in the GLB bytes before the reader runs."
+      ]
+    },
+    {
+      "id": "TASK-017",
+      "phase": "PHASE-004",
+      "title": "Write the extension for the Python route's source and revision checks",
+      "requirements": [
+        "REQ-015"
+      ],
+      "depends_on": [
+        "TASK-010"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/checks/route_extension.py",
+        "docs/engineering/localized-repair-c273/checks/EXTENSION-CONTRACT.md",
+        "docs/engineering/localized-repair-c273/checks/test_route_extension.py",
+        "docs/engineering/localized-repair-c273/checks/extension_controls.py",
+        "docs/engineering/localized-repair-c273/checks/results/extension-controls.json"
+      ],
+      "verification": [
+        "Run the extension's focused tests and controls.",
+        "Run C255's own tests unchanged and compare the SHA-256 of C255's files with the base revision.",
+        "Read the extension's contract against the acceptance lines of REQ-015."
+      ]
+    },
+    {
+      "id": "TASK-018",
+      "phase": "PHASE-004",
+      "title": "Assemble the Blender route's observation for the shared expectations",
+      "requirements": [
+        "REQ-016"
+      ],
+      "depends_on": [
+        "TASK-015",
+        "TASK-017"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/checks/score_route.py",
+        "docs/engineering/localized-repair-c273/checks/judge.py",
+        "docs/engineering/localized-repair-c273/checks/test_score_route.py",
+        "docs/engineering/localized-repair-c273/checks/test_judge.py",
+        "docs/engineering/localized-repair-c273/checks/README.md"
+      ],
+      "verification": [
+        "Run the scoring step's focused tests, including one that feeds a wrong unit, a wrong pose and a changed sibling dimension and expects a failed row for each.",
+        "Inspect the code for any tolerance that does not come from C255.",
+        "Run the scoring step on a probe delivery and read the incomplete rows."
+      ]
+    },
+    {
+      "id": "TASK-019",
+      "phase": "PHASE-005",
+      "title": "Write the staging, revision and promotion harness with its records",
+      "requirements": [
+        "REQ-013"
+      ],
+      "depends_on": [
+        "TASK-010"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/harness/staging.py",
+        "docs/engineering/localized-repair-c273/harness/records.py",
+        "docs/engineering/localized-repair-c273/harness/client.py",
+        "docs/engineering/localized-repair-c273/harness/route.py",
+        "docs/engineering/localized-repair-c273/harness/test_harness.py"
+      ],
+      "verification": [
+        "Run the harness's focused tests, including a stale candidate, a refused candidate, a crash during the build and a retry.",
+        "Compare the accepted directory's bytes before and after a refused candidate.",
+        "Inspect the harness's imports."
+      ]
+    },
+    {
+      "id": "TASK-020",
+      "phase": "PHASE-005",
+      "title": "Write the clean-rebuild procedure for the Blender route",
+      "requirements": [
+        "REQ-018"
+      ],
+      "depends_on": [
+        "TASK-010"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/harness/rebuild.py",
+        "docs/engineering/localized-repair-c273/harness/test_harness.py"
+      ],
+      "verification": [
+        "Run the procedure's focused tests on a stand-in source, including one with an undeclared file.",
+        "Read the retained listing and invocation of one run."
+      ]
+    },
+    {
+      "id": "TASK-021",
+      "phase": "PHASE-006",
+      "title": "Integrate the three streams and verify the frozen starting states",
+      "requirements": [
+        "REQ-009",
+        "REQ-014",
+        "REQ-016"
+      ],
+      "depends_on": [
+        "TASK-014",
+        "TASK-016",
+        "TASK-018",
+        "TASK-019",
+        "TASK-020"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/RESULTS.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V1/judgment-summary.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/controls/reader.json"
+      ],
+      "verification": [
+        "Run the starting-state check for both lengths and read the per-property tables.",
+        "Run the corruption controls on a delivered GLB of the design.",
+        "Compare the merged files with each worker's commit by SHA-256."
+      ]
+    },
+    {
+      "id": "TASK-022",
+      "phase": "PHASE-006",
+      "title": "Run V1 and V2 on the Blender route",
+      "requirements": [
+        "REQ-011",
+        "REQ-013",
+        "REQ-016"
+      ],
+      "depends_on": [
+        "TASK-021"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V1/judgment-summary.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V2/judgment-summary.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V1/accepted-state.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V2/accepted-state.json"
+      ],
+      "verification": [
+        "Run both cases into a new output directory outside every checkout and read the structured result.",
+        "Compare the accepted source with the frozen endpoint by SHA-256.",
+        "Read the locality rows and the largest pose errors of each case."
+      ]
+    },
+    {
+      "id": "TASK-023",
+      "phase": "PHASE-006",
+      "title": "Run N1 on the Blender route",
+      "requirements": [
+        "REQ-012",
+        "REQ-013"
+      ],
+      "depends_on": [
+        "TASK-021"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/N1/judgment-summary.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/N1/decision.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/N1/exchanges.jsonl"
+      ],
+      "verification": [
+        "Run N1 into a new output directory and read the decision record and the exchange record.",
+        "Compare the SHA-256 of every accepted file before and after the refusal.",
+        "Run the extension on the case's records."
+      ]
+    },
+    {
+      "id": "TASK-024",
+      "phase": "PHASE-006",
+      "title": "Rebuild each accepted delivery of the Blender route",
+      "requirements": [
+        "REQ-018"
+      ],
+      "depends_on": [
+        "TASK-022"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V1/rebuild-record.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V2/rebuild-record.json"
+      ],
+      "verification": [
+        "Run the rebuild of both cases twice and read the comparison records.",
+        "Read the workspace listings.",
+        "Run the shared checks on the rebuilt artifacts."
+      ]
+    },
+    {
+      "id": "TASK-025",
+      "phase": "PHASE-006",
+      "title": "Run the deliberate-fault and positive controls through the Blender route",
+      "requirements": [
+        "REQ-017",
+        "REQ-012"
+      ],
+      "depends_on": [
+        "TASK-023",
+        "TASK-024"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/CONTROLS.md",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/controls/end-to-end.json"
+      ],
+      "verification": [
+        "Run the control suite and read each control's retained rejection reason and its clean twin's acceptance.",
+        "Compare the table's rows with SCORING's list of required oracle controls and with C272's CONTROLS.md."
+      ]
+    },
+    {
+      "id": "TASK-026",
+      "phase": "PHASE-007",
+      "title": "Assemble the documented entry that runs both routes",
+      "requirements": [
+        "REQ-020",
+        "REQ-002",
+        "REQ-003",
+        "REQ-018"
+      ],
+      "depends_on": [
+        "TASK-025"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/harness/package.py",
+        "docs/engineering/localized-repair-c273/README.md",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/REPLAY.json"
+      ],
+      "verification": [
+        "Run the package's entry at a clean committed revision into a new directory and read the structured result.",
+        "Run it a second time into another new directory and compare the case outcomes and the per-property tables.",
+        "Compare each preserved path with the base revision by `git diff --stat`."
+      ]
+    },
+    {
+      "id": "TASK-027",
+      "phase": "PHASE-007",
+      "title": "Validate the Blender route's GLB files and inspect one playback",
+      "requirements": [
+        "REQ-019"
+      ],
+      "depends_on": [
+        "TASK-026"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/evidence/visual/VALIDATION.json",
+        "docs/engineering/localized-repair-c273/evidence/visual/PLAYBACK.md"
+      ],
+      "verification": [
+        "Read the validator's report for each file and the refusal of the truncated copy.",
+        "Look at the captured frames and compare what is seen with the requested motion at those times.",
+        "Run the doctor for the visual profile in the worktree."
+      ]
+    },
+    {
+      "id": "TASK-028",
+      "phase": "PHASE-007",
+      "title": "Write the route admission record",
+      "requirements": [
+        "REQ-021"
+      ],
+      "depends_on": [
+        "TASK-026"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/ADMISSION.json"
+      ],
+      "verification": [
+        "Compare each binding in the record with the package's structured result.",
+        "Compare the SHA-256 of RUN-PLAN.json with the base revision."
+      ]
+    },
+    {
+      "id": "TASK-029",
+      "phase": "PHASE-007",
+      "title": "Write the exact list of remaining trial requirements",
+      "requirements": [
+        "REQ-022"
+      ],
+      "depends_on": [
+        "TASK-028"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/REMAINING-TRIAL-REQUIREMENTS.md"
+      ],
+      "verification": [
+        "Compare the list's entries one by one with `executionAdmission.blockingRequirements` and the null fields of RUN-PLAN.json.",
+        "Compare it with the readiness table of C272's report."
+      ]
+    },
+    {
+      "id": "TASK-030",
+      "phase": "PHASE-007",
+      "title": "Write the manifest that separates trial-facing material from answers",
+      "requirements": [
+        "REQ-023"
+      ],
+      "depends_on": [
+        "TASK-026"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/EXPOSURE-MANIFEST.json"
+      ],
+      "verification": [
+        "Copy one starting state of each route into an empty directory and run its listed command.",
+        "Search the trial-facing files for the endpoint values of the other cases."
+      ]
+    },
+    {
+      "id": "TASK-031",
+      "phase": "PHASE-008",
+      "title": "Run the checks that the changed scope requires and classify failures against main",
+      "requirements": [
+        "REQ-026",
+        "REQ-032"
+      ],
+      "depends_on": [
+        "TASK-027",
+        "TASK-029",
+        "TASK-030"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/evidence/CHECKS.json"
+      ],
+      "verification": [
+        "Read the driver's summary and unit log for the failing test IDs and compare them with main's recorded run.",
+        "Run `git diff --name-only` against the base to confirm that the selection of checks fits the changed paths."
+      ]
+    },
+    {
+      "id": "TASK-032",
+      "phase": "PHASE-008",
+      "title": "Publish the evidence and write the report",
+      "requirements": [
+        "REQ-020",
+        "REQ-024",
+        "REQ-029",
+        "REQ-031",
+        "REQ-005",
+        "REQ-003",
+        "REQ-010"
+      ],
+      "depends_on": [
+        "TASK-028",
+        "TASK-029",
+        "TASK-030",
+        "TASK-031"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/REPORT.md",
+        "docs/engineering/localized-repair-c273/SETUP-EFFORT.md",
+        "docs/engineering/localized-repair-c273/evidence/package-run/RESULTS.json"
+      ],
+      "verification": [
+        "Compare the files listed in the evidence receipt with the staged payload, including ignored files.",
+        "Read the report against the acceptance lines of REQ-029.",
+        "Search the committed records for home-directory paths and account names."
+      ]
+    },
+    {
+      "id": "TASK-033",
+      "phase": "PHASE-008",
+      "title": "Audit every requirement and every changed file",
+      "requirements": [
+        "REQ-002",
+        "REQ-005",
+        "REQ-030",
+        "REQ-031",
+        "REQ-032"
+      ],
+      "depends_on": [
+        "TASK-032"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/REQUIREMENTS-AUDIT.md"
+      ],
+      "verification": [
+        "Run `git diff --stat` between the base and the candidate for each preserved path.",
+        "Run the import tests on the final tree.",
+        "Compare the list of changed files with the workers' owned paths."
+      ]
+    },
+    {
+      "id": "TASK-034",
+      "phase": "PHASE-008",
+      "title": "Obtain the independent review of the exact candidate",
+      "requirements": [
+        "REQ-027"
+      ],
+      "depends_on": [
+        "TASK-033"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/evidence/review-1/REVIEW.md"
+      ],
+      "verification": [
+        "Read the review record against the candidate's revision and the list of requirements.",
+        "Confirm from the task record that the reviewer wrote no file of the candidate."
+      ]
+    },
+    {
+      "id": "TASK-035",
+      "phase": "PHASE-009",
+      "title": "Integrate under the lease and verify the resulting main",
+      "requirements": [
+        "REQ-028",
+        "REQ-026"
+      ],
+      "depends_on": [
+        "TASK-034"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c273/INTEGRATION.json"
+      ],
+      "verification": [
+        "Read `git ls-remote origin refs/heads/main` and compare it with the merge commit.",
+        "Run the documentation verifier, the workflow check and the package's entry on the resulting main."
+      ]
+    },
+    {
+      "id": "TASK-036",
+      "phase": "PHASE-009",
+      "title": "Resolve the branches and the worktrees",
+      "requirements": [
+        "REQ-028"
+      ],
+      "depends_on": [
+        "TASK-035"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/workflow/tasks/C273/task.json"
+      ],
+      "verification": [
+        "Run `git branch -a --contains` for each branch head against main before deletion.",
+        "Read `git ls-remote --heads origin` and `git worktree list` after the disposition."
+      ]
+    },
+    {
+      "id": "TASK-037",
+      "phase": "PHASE-009",
+      "title": "Close the scope: memory reconciliation, records and closing report",
+      "requirements": [
+        "REQ-025",
+        "REQ-028",
+        "REQ-029"
+      ],
+      "depends_on": [
+        "TASK-036"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/workflow/tasks/C273/SESSION.md",
+        "STATUS.md",
+        "docs/workflow/CURRENT.json"
+      ],
+      "verification": [
+        "Run the workflow check, the documentation verifier and the summary's drift check on the closing commit.",
+        "Read STATUS and CURRENT against the integration record.",
+        "Read the remote head after the closing push."
+      ]
+    }
+  ],
+  "checks": [],
+  "completion": {
+    "implementation_commit": null,
+    "merge_commit": null,
+    "pull_request": null,
+    "branch_disposition": "active",
+    "evidence": []
+  },
+  "next_action": "TASK-035: acquire the main integration lease from the observed main, merge PR291 with its head as the expected head, read back the merge commit and tree, and run the documentation verifier, the workflow check and the package's entry on the resulting main; then TASK-036 (branches and worktrees) and TASK-037 (closeout, closing records, issue 290).",
+  "blockers": [],
+  "owner_waivers": []
+}

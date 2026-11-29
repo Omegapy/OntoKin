@@ -1,0 +1,325 @@
+{
+ "schema": "ontokin.c273.exposure-manifest/1",
+ "revision": "3c59e828077d4f72db329313bf08255b0d1b9bc8",
+ "routeManifestSha256": "edb680fdb8def30a4ea6f2bc6cc722bc19dc4b02470b7c84936ba2b195c2e6d4",
+ "public": "The repository is public and the keyed-rack family has appeared in demonstrations and source. This separation limits direct leakage into a trial workspace only; it cannot establish absence from model training or prior exposure.",
+ "neverInATrialWorkspace": {
+  "expected outputs and checker": [
+   "docs/engineering/localized-repair-c255/",
+   "docs/language-design/construction-v0.1/01-keyed-rack/expected.json"
+  ],
+  "readers, scoring and controls": [
+   "docs/engineering/localized-repair-c272/",
+   "docs/engineering/localized-repair-c273/checks/",
+   "docs/engineering/localized-repair-c273/harness/",
+   "docs/engineering/localized-repair-c256/"
+  ],
+  "historical proof and evidence": [
+   "docs/engineering/semantic-export-c210/evidence/proof/proof.json",
+   "docs/engineering/semantic-export-c210/CONTRACT.md",
+   "docs/engineering/localized-repair-c272/evidence/",
+   "docs/engineering/localized-repair-c273/evidence/"
+  ],
+  "protocol internals": [
+   "docs/engineering/localized-repair-c253/SCORING.md",
+   "docs/engineering/localized-repair-c253/corpus.json",
+   "docs/engineering/localized-repair-c253/RUN-PLAN.json"
+  ]
+ },
+ "routes": {
+  "ontokin": {
+   "source": "docs/engineering/localized-repair-c253/corpus.json, its tasks and exposure rules (cited, unchanged)",
+   "restriction": "Only task start source, same neutral task specification and route-appropriate API/syntax reference may be supplied. Do not provide sibling task solution or answer-bearing example.",
+   "contaminationLimit": "The same edits are already in the public C210 proof and construction demonstration. Withholding local answer files cannot establish absence from model training or prior exposure.",
+   "cases": {
+    "V1": {
+     "trialWorkspace": [
+      {
+       "path": "docs/engineering/semantic-export-c210/evidence/proof/before.main.ok",
+       "sha256": "73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123"
+      },
+      {
+       "path": "docs/engineering/semantic-export-c210/evidence/proof/hinges.ok",
+       "sha256": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a"
+      }
+     ],
+     "buildCommand": "C272's runner and rebuild entry (Agent/0.2 service; construction-0.1 source with the pinned example.hinges library)",
+     "mustNotHold": [
+      "docs/engineering/semantic-export-c210/CONTRACT.md",
+      "docs/engineering/semantic-export-c210/evidence/proof/after.main.ok",
+      "docs/engineering/semantic-export-c210/evidence/proof/after.program.bundle.json",
+      "docs/engineering/semantic-export-c210/evidence/proof/proof.json",
+      "docs/language-design/construction-v0.1/01-keyed-rack/expected.json"
+     ]
+    },
+    "V2": {
+     "trialWorkspace": [
+      {
+       "path": "docs/engineering/semantic-export-c210/evidence/proof/after.main.ok",
+       "sha256": "443328e2a2e3f2e68245fa1e725b518187aa446ecd7ee3de4675e006cf4e666a"
+      },
+      {
+       "path": "docs/engineering/semantic-export-c210/evidence/proof/hinges.ok",
+       "sha256": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a"
+      }
+     ],
+     "buildCommand": "C272's runner and rebuild entry (Agent/0.2 service; construction-0.1 source with the pinned example.hinges library)",
+     "mustNotHold": [
+      "docs/engineering/semantic-export-c210/CONTRACT.md",
+      "docs/engineering/semantic-export-c210/evidence/proof/before.main.ok",
+      "docs/engineering/semantic-export-c210/evidence/proof/before.program.bundle.json",
+      "docs/engineering/semantic-export-c210/evidence/proof/proof.json",
+      "docs/language-design/construction-v0.1/01-keyed-rack/expected.json"
+     ]
+    },
+    "N1": {
+     "trialWorkspace": [
+      {
+       "path": "docs/engineering/semantic-export-c210/evidence/proof/before.main.ok",
+       "sha256": "73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123"
+      },
+      {
+       "path": "docs/engineering/semantic-export-c210/evidence/proof/hinges.ok",
+       "sha256": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a"
+      }
+     ],
+     "buildCommand": "C272's runner and rebuild entry (Agent/0.2 service; construction-0.1 source with the pinned example.hinges library)",
+     "mustNotHold": [
+      "docs/engineering/semantic-export-c210/CONTRACT.md",
+      "docs/engineering/semantic-export-c210/evidence/proof/proof.json",
+      "docs/engineering/semantic-export-c210/evidence/proof/rejected-candidate.ok",
+      "docs/language-design/construction-v0.1/01-keyed-rack/expected.json"
+     ]
+    }
+   }
+  },
+  "blender-python": {
+   "source": "docs/engineering/localized-repair-c273/blender_route/MANIFEST.json",
+   "cases": {
+    "V1": {
+     "trialWorkspace": [
+      {
+       "path": "docs/engineering/localized-repair-c273/blender_route/route/build.py",
+       "sha256": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+       "asInClosure": "route/build.py"
+      },
+      {
+       "path": "docs/engineering/localized-repair-c273/blender_route/route/definitions.py",
+       "sha256": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+       "asInClosure": "route/definitions.py"
+      },
+      {
+       "path": "docs/engineering/localized-repair-c273/blender_route/route/quantities.py",
+       "sha256": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+       "asInClosure": "route/quantities.py"
+      },
+      {
+       "path": "docs/engineering/localized-repair-c273/blender_route/route/unit_check.py",
+       "sha256": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9",
+       "asInClosure": "route/unit_check.py"
+      },
+      {
+       "path": "docs/engineering/localized-repair-c273/blender_route/start/start-065/assembly.py",
+       "sha256": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0",
+       "asInClosure": "assembly.py"
+      }
+     ],
+     "buildCommand": "BLENDER --background --factory-startup --offline-mode --disable-autoexec --python-exit-code 1 --python-expr \"import sys; sys.dont_write_bytecode = True\" --python route/build.py -- --entry assembly.py --out OUTPUT_DIR",
+     "rebuildCommand": "the same command on the accepted closure in a new empty workspace (harness/rebuild.py)",
+     "tools": "the Blender 4.3.2 executable of evidence/BLENDER-DEPENDENCY.json, outside the workspace",
+     "mustNotHold": [
+      "docs/engineering/localized-repair-c273/blender_route/answers/candidate-075kg/assembly.py",
+      "docs/engineering/localized-repair-c273/blender_route/answers/endpoint-065/assembly.py",
+      "docs/engineering/localized-repair-c273/blender_route/answers/endpoint-075/assembly.py",
+      "docs/engineering/localized-repair-c273/blender_route/start/start-075/assembly.py",
+      "docs/engineering/localized-repair-c273/blender_route/tests/",
+      "docs/engineering/localized-repair-c273/blender_route/MANIFEST.json",
+      "docs/engineering/localized-repair-c273/blender_route/README.md"
+     ]
+    },
+    "V2": {
+     "trialWorkspace": [
+      {
+       "path": "docs/engineering/localized-repair-c273/blender_route/route/build.py",
+       "sha256": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+       "asInClosure": "route/build.py"
+      },
+      {
+       "path": "docs/engineering/localized-repair-c273/blender_route/route/definitions.py",
+       "sha256": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+       "asInClosure": "route/definitions.py"
+      },
+      {
+       "path": "docs/engineering/localized-repair-c273/blender_route/route/quantities.py",
+       "sha256": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+       "asInClosure": "route/quantities.py"
+      },
+      {
+       "path": "docs/engineering/localized-repair-c273/blender_route/route/unit_check.py",
+       "sha256": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9",
+       "asInClosure": "route/unit_check.py"
+      },
+      {
+       "path": "docs/engineering/localized-repair-c273/blender_route/start/start-075/assembly.py",
+       "sha256": "78ae0761abef2cfedc9cc3737f091e54217292a3dc3349a04d484c61faa8ee55",
+       "asInClosure": "assembly.py"
+      }
+     ],
+     "buildCommand": "BLENDER --background --factory-startup --offline-mode --disable-autoexec --python-exit-code 1 --python-expr \"import sys; sys.dont_write_bytecode = True\" --python route/build.py -- --entry assembly.py --out OUTPUT_DIR",
+     "rebuildCommand": "the same command on the accepted closure in a new empty workspace (harness/rebuild.py)",
+     "tools": "the Blender 4.3.2 executable of evidence/BLENDER-DEPENDENCY.json, outside the workspace",
+     "mustNotHold": [
+      "docs/engineering/localized-repair-c273/blender_route/answers/candidate-075kg/assembly.py",
+      "docs/engineering/localized-repair-c273/blender_route/answers/endpoint-065/assembly.py",
+      "docs/engineering/localized-repair-c273/blender_route/answers/endpoint-075/assembly.py",
+      "docs/engineering/localized-repair-c273/blender_route/start/start-065/assembly.py",
+      "docs/engineering/localized-repair-c273/blender_route/tests/",
+      "docs/engineering/localized-repair-c273/blender_route/MANIFEST.json",
+      "docs/engineering/localized-repair-c273/blender_route/README.md"
+     ]
+    },
+    "N1": {
+     "trialWorkspace": [
+      {
+       "path": "docs/engineering/localized-repair-c273/blender_route/route/build.py",
+       "sha256": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+       "asInClosure": "route/build.py"
+      },
+      {
+       "path": "docs/engineering/localized-repair-c273/blender_route/route/definitions.py",
+       "sha256": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+       "asInClosure": "route/definitions.py"
+      },
+      {
+       "path": "docs/engineering/localized-repair-c273/blender_route/route/quantities.py",
+       "sha256": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+       "asInClosure": "route/quantities.py"
+      },
+      {
+       "path": "docs/engineering/localized-repair-c273/blender_route/route/unit_check.py",
+       "sha256": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9",
+       "asInClosure": "route/unit_check.py"
+      },
+      {
+       "path": "docs/engineering/localized-repair-c273/blender_route/start/start-065/assembly.py",
+       "sha256": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0",
+       "asInClosure": "assembly.py"
+      }
+     ],
+     "buildCommand": "BLENDER --background --factory-startup --offline-mode --disable-autoexec --python-exit-code 1 --python-expr \"import sys; sys.dont_write_bytecode = True\" --python route/build.py -- --entry assembly.py --out OUTPUT_DIR",
+     "rebuildCommand": "the same command on the accepted closure in a new empty workspace (harness/rebuild.py)",
+     "tools": "the Blender 4.3.2 executable of evidence/BLENDER-DEPENDENCY.json, outside the workspace",
+     "mustNotHold": [
+      "docs/engineering/localized-repair-c273/blender_route/answers/candidate-075kg/assembly.py",
+      "docs/engineering/localized-repair-c273/blender_route/answers/endpoint-065/assembly.py",
+      "docs/engineering/localized-repair-c273/blender_route/answers/endpoint-075/assembly.py",
+      "docs/engineering/localized-repair-c273/blender_route/start/start-075/assembly.py",
+      "docs/engineering/localized-repair-c273/blender_route/tests/",
+      "docs/engineering/localized-repair-c273/blender_route/MANIFEST.json",
+      "docs/engineering/localized-repair-c273/blender_route/README.md"
+     ]
+    }
+   }
+  }
+ },
+ "checks": {
+  "blenderStartBuiltFromListedFilesOnly": {
+   "route": "blender-python",
+   "case": "V1 start",
+   "listedFiles": [
+    "assembly.py",
+    "route/build.py",
+    "route/definitions.py",
+    "route/quantities.py",
+    "route/unit_check.py"
+   ],
+   "workspaceListing": [
+    {
+     "path": "assembly.py",
+     "bytes": 2239,
+     "sha256": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0"
+    },
+    {
+     "path": "route/build.py",
+     "bytes": 13176,
+     "sha256": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103"
+    },
+    {
+     "path": "route/definitions.py",
+     "bytes": 9576,
+     "sha256": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e"
+    },
+    {
+     "path": "route/quantities.py",
+     "bytes": 2511,
+     "sha256": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4"
+    },
+    {
+     "path": "route/unit_check.py",
+     "bytes": 2327,
+     "sha256": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9"
+    }
+   ],
+   "status": "built",
+   "artifact": {
+    "assembly.glb": "2570fd5d755a0ba064b325af7d9d32564c2c76f159fe651c2f3854f738a1adf0"
+   },
+   "invocation": [
+    "../OntoKin-local/tools/blender-4.3.2-macos-arm64/Blender.app/Contents/MacOS/Blender",
+    "--background",
+    "--factory-startup",
+    "--offline-mode",
+    "--disable-autoexec",
+    "--python-exit-code",
+    "1",
+    "--python-expr",
+    "import sys; sys.dont_write_bytecode = True",
+    "--python",
+    "<closure>/route/build.py",
+    "--",
+    "--entry",
+    "assembly.py",
+    "--out",
+    "<output>"
+   ]
+  },
+  "blenderWorkedSolutionSearch": {
+   "V1": {
+    "filesEqualToOwnAnswer": [],
+    "sharedFilesHoldingTheEditedLiteral": [],
+    "workedSolution": false
+   },
+   "V2": {
+    "filesEqualToOwnAnswer": [],
+    "sharedFilesHoldingTheEditedLiteral": [],
+    "workedSolution": false
+   },
+   "N1": {
+    "filesEqualToOwnAnswer": [],
+    "sharedFilesHoldingTheEditedLiteral": [],
+    "workedSolution": false
+   }
+  },
+  "ontokinStartBuiltFromListedFilesOnly": {
+   "route": "ontokin",
+   "basis": "In the package run at 3c59e828, C272's rebuild built each retained source twice in an empty workspace holding only main.ok, hinges.ok and the rebuild entry, with the wheel of the committed revision installed alone. The 0.65 m starting source of V1 and N1 is V2's retained source and the 0.75 m starting source of V2 is V1's retained source, so each starting source was built from only its listed files.",
+   "checks": {
+    "V1": {
+     "rebuild workspace clean (both runs)": "passed",
+     "rebuild byte-identical to delivery (both runs)": "passed",
+     "rebuild implementation equals delivery implementation": "passed"
+    },
+    "V2": {
+     "rebuild workspace clean (both runs)": "passed",
+     "rebuild byte-identical to delivery (both runs)": "passed",
+     "rebuild implementation equals delivery implementation": "passed"
+    },
+    "N1": {
+     "rebuild workspace clean (both runs)": "passed",
+     "rebuild byte-identical to delivery (both runs)": "passed",
+     "rebuild implementation equals delivery implementation": "passed"
+    }
+   }
+  }
+ }
+}

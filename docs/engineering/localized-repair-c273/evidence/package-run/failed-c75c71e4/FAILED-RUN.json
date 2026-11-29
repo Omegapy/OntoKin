@@ -1,0 +1,40 @@
+{
+ "schema": "ontokin.c273.failed-run/1",
+ "revision": "c75c71e4b4c4d0f110fd0c91c539760ea4f4638d",
+ "outcome": "failed: the package stopped with an exception after both routes' cases had run, at the reader's corruption controls; no RESULTS.json was written",
+ "cause": "In one process the Director's end-to-end controls had imported harness/glb_edit.py first; the checks' corruption_controls then received that module instead of checks/glb_edit.py, and its split returned three values where two were expected (ValueError).",
+ "traceback_tail": [
+  "Traceback (most recent call last):",
+  "  File \"<worktree c273>/docs/engineering/localized-repair-c273/harness/package.py\", line 204, in <module>",
+  "    sys.exit(main())",
+  "             ^^^^^^",
+  "  File \"<worktree c273>/docs/engineering/localized-repair-c273/harness/package.py\", line 195, in main",
+  "    results[\"routes\"][\"blender-python\"] = run_blender(out / \"blender\", args.blender, checks, tools, dependency)",
+  "                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+  "  File \"<worktree c273>/docs/engineering/localized-repair-c273/harness/package.py\", line 143, in run_blender",
+  "    reader = checks[\"controls\"].run_controls(v1, \"V1\", \"final\", materials[\"V1\"][\"authority\"][\"retained\"][\"sourceRevision\"])",
+  "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+  "  File \"<worktree c273>/docs/engineering/localized-repair-c273/checks/corruption_controls.py\", line 200, in run_controls",
+  "    document, binary = glb_edit.split(raw)",
+  "    ^^^^^^^^^^^^^^^^",
+  "ValueError: too many values to unpack (expected 2)"
+ ],
+ "ontokin_route_in_this_run": {
+  "passed": true,
+  "summary": {
+   "cases_passed": [
+    "V1",
+    "V2",
+    "N1"
+   ],
+   "cases_failed": [],
+   "controls_passed": 24,
+   "controls_total": 24,
+   "controls_failed": [],
+   "seconds": 183.2
+  }
+ },
+ "replaced_by": "the run at 028e6e4e, after harness/glb_edit.py was renamed glb_bytes.py and a test added that no harness module shares a name with a checks module",
+ "launch_before_it": "An earlier launch at the same revision never started: the shell could not create its log file because the log directory did not exist; nothing ran and no output was written.",
+ "kept_at": "<parent of the clone>/OntoKin-local/c273/package/run-c75c71e4/ (not committed: 1.1 GB, mostly C272's rebuild environments)"
+}

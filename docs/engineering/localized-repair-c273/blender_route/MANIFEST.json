@@ -1,0 +1,105 @@
+{
+  "schema": "ontokin.c273.blender-route-manifest/1",
+  "route": "blender-python",
+  "files": {
+    "route/build.py": {
+      "bytes": 13176,
+      "sha256": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+      "role": "build"
+    },
+    "route/definitions.py": {
+      "bytes": 9576,
+      "sha256": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+      "role": "definitions"
+    },
+    "route/quantities.py": {
+      "bytes": 2511,
+      "sha256": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+      "role": "support"
+    },
+    "route/unit_check.py": {
+      "bytes": 2327,
+      "sha256": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9",
+      "role": "unit-check"
+    },
+    "start/start-065/assembly.py": {
+      "bytes": 2239,
+      "sha256": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0",
+      "role": "entry"
+    },
+    "start/start-075/assembly.py": {
+      "bytes": 2239,
+      "sha256": "78ae0761abef2cfedc9cc3737f091e54217292a3dc3349a04d484c61faa8ee55",
+      "role": "entry"
+    },
+    "answers/endpoint-075/assembly.py": {
+      "bytes": 2239,
+      "sha256": "78ae0761abef2cfedc9cc3737f091e54217292a3dc3349a04d484c61faa8ee55",
+      "role": "entry"
+    },
+    "answers/endpoint-065/assembly.py": {
+      "bytes": 2239,
+      "sha256": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0",
+      "role": "entry"
+    },
+    "answers/candidate-075kg/assembly.py": {
+      "bytes": 2240,
+      "sha256": "c0418bcf3cfa73af94919d3cfc53ee6633c37ca2377c83909390ee6c6f9bdf40",
+      "role": "entry"
+    }
+  },
+  "shared": [
+    "route/build.py",
+    "route/definitions.py",
+    "route/quantities.py",
+    "route/unit_check.py"
+  ],
+  "definitions": [
+    "route/definitions.py"
+  ],
+  "states": {
+    "start-065": "start/start-065/assembly.py",
+    "start-075": "start/start-075/assembly.py",
+    "endpoint-075": "answers/endpoint-075/assembly.py",
+    "endpoint-065": "answers/endpoint-065/assembly.py",
+    "candidate-075kg": "answers/candidate-075kg/assembly.py"
+  },
+  "cases": {
+    "V1": {
+      "kind": "valid_edit",
+      "start": "start-065",
+      "candidate": "endpoint-075",
+      "parameter": "first.fingers[\"middle\"].length",
+      "patch": {
+        "startByte": 1215,
+        "endByteExclusive": 1219,
+        "expectedText": "0.65",
+        "replacement": "0.75"
+      }
+    },
+    "V2": {
+      "kind": "valid_edit",
+      "start": "start-075",
+      "candidate": "endpoint-065",
+      "parameter": "first.fingers[\"middle\"].length",
+      "patch": {
+        "startByte": 1215,
+        "endByteExclusive": 1219,
+        "expectedText": "0.75",
+        "replacement": "0.65"
+      }
+    },
+    "N1": {
+      "kind": "invalid_edit",
+      "start": "start-065",
+      "candidate": "candidate-075kg",
+      "parameter": "first.fingers[\"middle\"].length",
+      "patch": {
+        "startByte": 1215,
+        "endByteExclusive": 1224,
+        "expectedText": "0.65, \"m\"",
+        "replacement": "0.75, \"kg\""
+      }
+    }
+  }
+}

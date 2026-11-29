@@ -1,0 +1,1018 @@
+{
+ "schema": "ontokin.c273.corruption-controls/1",
+ "contractVersion": 3,
+ "caseId": "V1",
+ "phase": "start",
+ "artifact": {
+  "bytes": 39720,
+  "sha256": "43797c0a991c86fac5bbd999014fbf890f6fb1afd53199d3e55d4a77ea573c72"
+ },
+ "baseline": {
+  "pass": false,
+  "readerFault": null,
+  "failingRows": 145,
+  "faultCodes": [
+   "CHECK_FAILED",
+   "GEOMETRY_COVERAGE",
+   "NODE_COUNT",
+   "POSE_COVERAGE",
+   "SCENE_ROOTS",
+   "SEMANTIC"
+  ]
+ },
+ "controls": [
+  {
+   "id": "C01",
+   "kind": "fault",
+   "description": "one translation keyframe of node 2 at 0.5 s moved by 0.01 m in x",
+   "expected": "C255 pose_check fails (TOLERANCE) on that node's pose row",
+   "expectedShown": false,
+   "intendedCodes": [
+    [
+     "TOLERANCE"
+    ]
+   ],
+   "intendedCodeRaised": false,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 146,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "actions/probe/checks/slide - move velocity times elapsed time equals the decoded displacement",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C02",
+   "kind": "fault",
+   "description": "vertex 0 of node 0's mesh moved by 0.01 m in x",
+   "expected": "C255 geometry_check fails (MESH_CLOSURE or BOX_CORNER) on a geometry row",
+   "expectedShown": false,
+   "intendedCodes": [
+    [
+     "BOX_CORNER",
+     "MESH_CLOSURE"
+    ]
+   ],
+   "intendedCodeRaised": false,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "reader only (the alteration appears in the reading; its row is already incomplete on this probe)",
+   "readerPartsChanged": [
+    "geometry"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [],
+   "controlPassed": true
+  },
+  {
+   "id": "C03",
+   "kind": "fault",
+   "description": "node 1's display name changed (its key unchanged)",
+   "expected": "C255 semantic_check fails (SEMANTIC, objects/path) on that object's row",
+   "expectedShown": false,
+   "intendedCodes": [
+    [
+     "SEMANTIC"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "reader only (the alteration appears in the reading; its row is already incomplete on this probe)",
+   "readerPartsChanged": [
+    "nodes"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [],
+   "controlPassed": true
+  },
+  {
+   "id": "C04",
+   "kind": "fault",
+   "description": "node 3 duplicated (same key, same parent)",
+   "expected": "C255 semantic_check fails (DUPLICATE_IDENTITY); the 18-node profile row fails (NODE_COUNT)",
+   "expectedShown": false,
+   "intendedCodes": [
+    [
+     "DUPLICATE_IDENTITY"
+    ],
+    [
+     "NODE_COUNT"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "DUPLICATE_IDENTITY",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "reader only (the alteration appears in the reading; its row is already incomplete on this probe)",
+   "readerPartsChanged": [
+    "geometry",
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [],
+   "controlPassed": true
+  },
+  {
+   "id": "C05",
+   "kind": "fault",
+   "description": "the keyframe at 0.5 s removed from one sampler (new accessors appended)",
+   "expected": "the pose at 0.5 s goes missing: C255 pose_check fails (POSE_COVERAGE)",
+   "expectedShown": false,
+   "intendedCodes": [
+    [
+     "POSE_COVERAGE"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 146,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "missingPoses",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "actions/probe/checks/slide - move velocity times elapsed time equals the decoded displacement",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C06",
+   "kind": "fault",
+   "description": "one stored vertex coordinate set to NaN",
+   "expected": "the reader refuses (NONFINITE)",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "NONFINITE"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": {
+     "part": "reader",
+     "code": "NONFINITE",
+     "detail": "/accessors/0 element 0"
+    },
+    "failingRows": 1,
+    "faultCodes": [
+     "NONFINITE"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "reader refusal",
+   "readerPartsChanged": [],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "every property",
+     "incomplete",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C07",
+   "kind": "fault",
+   "description": "node 1 given the stored scale [1.01, 1, 1]",
+   "expected": "C255 pose_check fails (SEMANTIC, pose/scale) on its chain's pose rows",
+   "expectedShown": false,
+   "intendedCodes": [
+    [
+     "SEMANTIC"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "reader only (the alteration appears in the reading; its row is already incomplete on this probe)",
+   "readerPartsChanged": [
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [
+    "nodes"
+   ],
+   "newFailures": [],
+   "controlPassed": true
+  },
+  {
+   "id": "C08",
+   "kind": "fault",
+   "description": "node 1 given the reflecting stored scale [-1, 1, 1]",
+   "expected": "C255 pose_check fails on its chain's pose rows: TOLERANCE first where a mirrored child moves (the second rack's blades), RAW_REFLECTION where no position moves; C18 isolates RAW_REFLECTION",
+   "expectedShown": false,
+   "intendedCodes": [
+    [
+     "RAW_REFLECTION",
+     "TOLERANCE"
+    ]
+   ],
+   "intendedCodeRaised": false,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "reader only (the alteration appears in the reading; its row is already incomplete on this probe)",
+   "readerPartsChanged": [
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [
+    "nodes"
+   ],
+   "newFailures": [],
+   "controlPassed": true
+  },
+  {
+   "id": "C18",
+   "kind": "fault",
+   "description": "node 1 given the reflecting stored scale [1, 1, -1], which moves no observed position",
+   "expected": "C255 pose_check fails (RAW_REFLECTION)",
+   "expectedShown": false,
+   "intendedCodes": [
+    [
+     "RAW_REFLECTION"
+    ]
+   ],
+   "intendedCodeRaised": false,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "reader only (the alteration appears in the reading; its row is already incomplete on this probe)",
+   "readerPartsChanged": [
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [
+    "nodes"
+   ],
+   "newFailures": [],
+   "controlPassed": true
+  },
+  {
+   "id": "C10",
+   "kind": "fault",
+   "description": "every stored rotation keyframe of node 0 turned by 0.002 rad",
+   "expected": "C255 pose_check fails (POSE_ROTATION) on that node's pose row",
+   "expectedShown": false,
+   "intendedCodes": [
+    [
+     "POSE_ROTATION"
+    ]
+   ],
+   "intendedCodeRaised": false,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "reader only (the alteration appears in the reading; its row is already incomplete on this probe)",
+   "readerPartsChanged": [
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [],
+   "controlPassed": true
+  },
+  {
+   "id": "C11",
+   "kind": "fault",
+   "description": "an extra object with a mesh and no extras, as a child of node 2",
+   "expected": "profile rows fail: NODE_COUNT (exactly 18 nodes) and NODE_UNKEYED (every node carries its object record key)",
+   "expectedShown": false,
+   "intendedCodes": [
+    [
+     "NODE_COUNT"
+    ],
+    [
+     "NODE_UNKEYED"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 146,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "NODE_UNKEYED",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "geometry",
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "profile (contract 3.4) - every node carries its object record with a key in extras.assembly",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C12",
+   "kind": "fault",
+   "description": "an extra object with a mesh and no extras, as a further root of scene 0",
+   "expected": "profile rows fail: NODE_COUNT, NODE_UNKEYED and SCENE_ROOTS (scene 0's roots are exactly the two racks)",
+   "expectedShown": false,
+   "intendedCodes": [
+    [
+     "NODE_COUNT"
+    ],
+    [
+     "NODE_UNKEYED"
+    ],
+    [
+     "SCENE_ROOTS"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 146,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "NODE_UNKEYED",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "geometry",
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "profile (contract 3.4) - every node carries its object record with a key in extras.assembly",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C13",
+   "kind": "fault",
+   "description": "an unrelated leaf, node 3, removed with every node index re-mapped",
+   "expected": "the 18-node profile row fails (NODE_COUNT); C255 semantic_check fails (IDENTITY_SET): the object is not observed",
+   "expectedShown": false,
+   "intendedCodes": [
+    [
+     "IDENTITY_SET"
+    ],
+    [
+     "NODE_COUNT"
+    ]
+   ],
+   "intendedCodeRaised": false,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 143,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "reader only (the alteration appears in the reading; its row is already incomplete on this probe)",
+   "readerPartsChanged": [
+    "geometry",
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [],
+   "controlPassed": true
+  },
+  {
+   "id": "C14",
+   "kind": "fault",
+   "description": "node 3's identity key changed to a key outside the 18",
+   "expected": "C255 semantic_check fails (IDENTITY_SET): one admitted object missing, one identity not admitted",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "IDENTITY_SET"
+    ]
+   ],
+   "intendedCodeRaised": false,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "nodes"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "semantic.objects[probe/checks/post/plate]",
+     "failed",
+     null
+    ],
+    [
+     "semantic.sites[probe/checks/post/plate/@system/origin]",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C15",
+   "kind": "fault",
+   "description": "a 19th object with a new key, a copy of an unrelated leaf beside it",
+   "expected": "the 18-node profile row fails (NODE_COUNT); C255 semantic_check fails (IDENTITY_SET): an identity not admitted",
+   "expectedShown": false,
+   "intendedCodes": [
+    [
+     "IDENTITY_SET"
+    ],
+    [
+     "NODE_COUNT"
+    ]
+   ],
+   "intendedCodeRaised": false,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 147,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "geometry",
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "semantic.objects[probe/checks/post/cap/extra]",
+     "failed",
+     null
+    ],
+    [
+     "semantic.sites[probe/checks/post/cap/extra/@system/origin]",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C16",
+   "kind": "fault",
+   "description": "two stored input times between the observation times swapped in one sampler",
+   "expected": "the profile row 'input times strictly increase' fails (INPUT_TIMES)",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "INPUT_TIMES"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 146,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "INPUT_TIMES",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "profile (contract 3.4) - every channel's sampler input times strictly increase",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C17",
+   "kind": "fault",
+   "description": "one stored rotation keyframe of node 0 between the observation times given norm 1.01",
+   "expected": "the profile row 'unit norm within 1e-6' fails (ROTATION_NORM)",
+   "expectedShown": true,
+   "intendedCodes": [
+    [
+     "ROTATION_NORM"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 146,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "ROTATION_NORM",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "profile (contract 3.4) - every stored rotation, each keyframe and each static rotation, has a unit norm within 1e-6",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C09",
+   "kind": "fault",
+   "description": "the file truncated to 19860 of 39720 bytes",
+   "expected": "the reader refuses (GLB_TRUNCATED)",
+   "faulty": {
+    "pass": false,
+    "readerFault": {
+     "part": "reader",
+     "code": "GLB_TRUNCATED",
+     "detail": "declared length differs from the bytes"
+    },
+    "failingRows": 1,
+    "faultCodes": [
+     "GLB_TRUNCATED"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "intendedCodes": [
+    [
+     "GLB_TRUNCATED"
+    ]
+   ],
+   "intendedCodeRaised": true,
+   "detected": true,
+   "twinJudgedAsUnaltered": true,
+   "controlPassed": true
+  },
+  {
+   "id": "P01",
+   "kind": "positive",
+   "description": "every stored rotation keyframe of the single node 0 negated in the bytes",
+   "expected": "judged exactly as the unaltered file (q and -q are one rotation): no fault code beyond the unaltered file's",
+   "intendedCodes": [
+    "CHECK_FAILED",
+    "GEOMETRY_COVERAGE",
+    "NODE_COUNT",
+    "POSE_COVERAGE",
+    "SCENE_ROOTS",
+    "SEMANTIC"
+   ],
+   "intendedCodeRaised": true,
+   "altered": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 145,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "NODE_COUNT",
+     "POSE_COVERAGE",
+     "SCENE_ROOTS",
+     "SEMANTIC"
+    ]
+   },
+   "readerPartsChanged": [
+    "poses"
+   ],
+   "judgedAsUnaltered": true,
+   "controlPassed": true
+  }
+ ],
+ "statement": "Evaluator controls on altered actual bytes; never case outcomes and never route evidence.",
+ "allControlsPassed": true,
+ "label": "C273 checking-worker evaluator result on labelled test fixtures; not route evidence"
+}

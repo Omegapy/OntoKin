@@ -1,0 +1,87 @@
+{
+ "status": "accepted",
+ "reason": "route-accepted",
+ "candidate_id": "V2-candidate-0001",
+ "parent": "V2-accepted-0001",
+ "accepted_revision": "V2-accepted-0002",
+ "previous_revision": "V2-accepted-0001",
+ "route_diagnostic": null,
+ "refusal": null,
+ "decided_by": {
+  "route": {
+   "status": "built",
+   "detail": "the build exited 0 and wrote assembly.glb"
+  },
+  "harness": {
+   "rule": "promoted",
+   "detail": "the parent was current; the staged closure and its artifact replaced the accepted state"
+  }
+ },
+ "build": {
+  "status": "built",
+  "exit_status": 0,
+  "reason": "the build exited 0 and wrote assembly.glb only",
+  "artifacts": {
+   "assembly.glb": {
+    "bytes": 131468,
+    "sha256": "2570fd5d755a0ba064b325af7d9d32564c2c76f159fe651c2f3854f738a1adf0"
+   }
+  },
+  "route_diagnostic": null,
+  "refusal_lines": 0,
+  "output_files": [
+   "assembly.glb"
+  ],
+  "invocation": [
+   "../OntoKin-local/tools/blender-4.3.2-macos-arm64/Blender.app/Contents/MacOS/Blender",
+   "--background",
+   "--factory-startup",
+   "--offline-mode",
+   "--disable-autoexec",
+   "--python-exit-code",
+   "1",
+   "--python-expr",
+   "import sys; sys.dont_write_bytecode = True",
+   "--python",
+   "<closure>/route/build.py",
+   "--",
+   "--entry",
+   "assembly.py",
+   "--out",
+   "<output>"
+  ],
+  "environment": {
+   "PATH": "/usr/bin:/bin",
+   "HOME": "<isolation>/home",
+   "TMPDIR": "<isolation><path>",
+   "LANG": "C",
+   "LC_ALL": "C",
+   "BLENDER_USER_RESOURCES": "<isolation>/user-resources",
+   "BLENDER_USER_CONFIG": "<isolation>/user-config",
+   "BLENDER_USER_SCRIPTS": "<isolation>/user-scripts",
+   "BLENDER_USER_EXTENSIONS": "<isolation>/user-extensions",
+   "BLENDER_USER_DATAFILES": "<isolation>/user-datafiles"
+  },
+  "started_utc": "2026-11-29T05:42:21.436045Z",
+  "finished_utc": "2026-11-29T05:42:21.956163Z",
+  "stdout_tail": [
+   "22:42:21 | INFO: Extracting primitive: second.fingers[\"upper\"].blade",
+   "22:42:21 | INFO: Primitives created: 1",
+   "22:42:21 | INFO: Finished glTF 2.0 export in 0.021656036376953125 s",
+   "",
+   "route/build.py: wrote assembly.glb, 131468 bytes, 18 objects, frames 0 to 48",
+   "Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 02:14:25)",
+   "",
+   "Blender quit"
+  ],
+  "stderr_tail": []
+ },
+ "route_build": {
+  "status": "built",
+  "exitStatus": 0,
+  "refusalLines": 0,
+  "outputFiles": [
+   "assembly.glb"
+  ]
+ }
+}

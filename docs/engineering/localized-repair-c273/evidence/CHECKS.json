@@ -1,0 +1,272 @@
+{
+ "schema": "ontokin.c273.checks/1",
+ "task": "C273",
+ "candidate_code_revision": "3c59e828077d4f72db329313bf08255b0d1b9bc8",
+ "candidate_tree": "32aa09771130d04a348725890af9001b45c9c03b",
+ "code_identity": "The checked revision is the code-final revision after review 1's fixes. The commits after it change records only: `git diff` from it is empty for ontokin/, tools/, tests/, examples/, pyproject.toml, harness/, blender_route/ and checks/ (ADMISSION.json states the same comparison over every input the package executes).",
+ "changed_files_against_base": "git diff --name-only 9b8a7427 HEAD: the TRD copy under TRDs/, docs/workflow/CURRENT.json, docs/workflow/knowledge.json, docs/workflow/tasks/C273/ and docs/engineering/localized-repair-c273/ only; nothing under ontokin/, tools/, tests/, examples/ or pyproject.toml",
+ "owner_cost_notice": {
+  "time": "2026-11-29T07:11Z, in the Director's message that preceded the driver's start at 07:11:32Z",
+  "stated": "Before this second driver run, the Director told the owner in the session that it takes about 21 minutes of machine time on this Mac (the previous run: 1,249 s), costs no money and no hosted CI, and is required because the checked code changed after review 1; the cheaper alternative, reusing the earlier run by code identity, was not accepted by the review for this change."
+ },
+ "check_table_rows": [
+  {
+   "row": "Routine development, except documentation-only",
+   "applies": true,
+   "reason": "new Python code and tests in the scope directory",
+   "command": "TMPDIR=<resolved>/ .venv/bin/python tools/check_local.py --timeout 14400 --output-dir <OntoKin-local>/c273/final-checks/driver-3c59e828",
+   "executor": "a clean detached worktree <parent>/OntoKin-worktrees/c273-driver at the checked revision, with its own .venv (python-verification ready)",
+   "outcome": "failed only by main's known baseline; see routine_driver and classification_against_main"
+  },
+  {
+   "row": "Documentation/navigation",
+   "applies": true,
+   "reason": "new and changed records",
+   "command": ".venv/bin/python -I -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+   "outcome": "passed (29 sources verified, no failures)"
+  },
+  {
+   "row": "Workflow records/tools",
+   "applies": true,
+   "reason": "the task record, CURRENT and the knowledge catalog; no workflow tool changed",
+   "commands": [
+    ".venv/bin/python -B tools/chat_workflow.py check --json",
+    ".venv/bin/python -B tools/chat_workflow.py knowledge-summary --check"
+   ],
+   "outcome": "passed (17 tasks); no drift"
+  },
+  {
+   "row": "Runtime/semantics",
+   "applies": false,
+   "reason": "nothing under ontokin/ changed; the driver's unit-test step runs the product's complete suite unchanged, and `python -m ontokin conformance` was not run separately"
+  },
+  {
+   "row": "Local environment specification, locks or setup tools",
+   "applies": false,
+   "reason": "no change to tools/local-environment.json, the locks or the setup tools; the unchanged setup tool prepared the visual profile (TASK-027) and the checks worktree"
+  },
+  {
+   "row": "Agent/0.5",
+   "applies": false,
+   "reason": "no Agent code changed (DEC-011); --force-agent not run"
+  },
+  {
+   "row": "Exporter/viewer",
+   "applies": false,
+   "reason": "neither exporter nor viewer changed (DEC-011); --full not run. REQ-019's validation and playback of the Blender route's GLB files were run (evidence/visual/)"
+  },
+  {
+   "row": "Agent interface",
+   "applies": false,
+   "reason": "no Agent interface changed; the Blender route's protocol exercise (stale candidate, failed build, retry) runs in every package run"
+  }
+ ],
+ "routine_driver": {
+  "revision": "3c59e828077d4f72db329313bf08255b0d1b9bc8",
+  "tree": "32aa09771130d04a348725890af9001b45c9c03b",
+  "tracked_status_at_start": "clean",
+  "untracked_source_files_at_start": [],
+  "executor": "macOS-26.6.2-arm64-arm-64bit, CPython 3.12.13, the checks worktree's own .venv",
+  "temporary_directory": "resolved (TMPDIR set to the real path of the macOS temporary directory)",
+  "started_at": "2026-11-29T07:11:32.794182+00:00",
+  "finished_at": "2026-11-29T07:33:00.484963+00:00",
+  "duration_seconds": 1287.448,
+  "status": "failed",
+  "exit_code": 1,
+  "source_unchanged": true,
+  "steps": [
+   {
+    "id": "unit-tests",
+    "status": "failed",
+    "duration_seconds": 1186.097
+   },
+   {
+    "id": "source",
+    "status": "passed",
+    "duration_seconds": 0.507
+   },
+   {
+    "id": "agent",
+    "status": "passed",
+    "duration_seconds": 0.683
+   },
+   {
+    "id": "construction",
+    "status": "passed",
+    "duration_seconds": 23.484
+   },
+   {
+    "id": "surface",
+    "status": "passed",
+    "duration_seconds": 14.027
+   },
+   {
+    "id": "impulse",
+    "status": "passed",
+    "duration_seconds": 36.114
+   },
+   {
+    "id": "documents",
+    "status": "passed",
+    "duration_seconds": 1.796
+   }
+  ],
+  "unit_tests": {
+   "execution": {
+    "tests_run": 5077,
+    "skipped": 3,
+    "expected_failures": 0,
+    "executed_without_skips": 5074,
+    "complete_regression_passed": false
+   },
+   "summary_line": "FAILED (failures=1, skipped=3)",
+   "ran_line": "Ran 5077 tests in 1183.471s",
+   "failing": {
+    "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical": {
+     "kind": "FAIL",
+     "reason": "AssertionError: ... : acceptance.json",
+     "reason_sha256": "fbf1a2194ce31111482f1b7cea5e686854ef27d92c28464d5af37a1d96f240eb"
+    }
+   },
+   "skipped": {
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_q01_actual_synthetic_meshes_load_in_both_libraries": "Retained exact Node/readback dependencies are unavailable",
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_q03_actual_synthetic_rotations_load_in_both_libraries": "Retained exact Node/readback dependencies are unavailable",
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_three_rejects_changed_synthetic_reference": "Retained exact Node/readback dependencies are unavailable"
+   }
+  },
+  "summary_sha256": "02df73a7ba1e034f7b79d7aa57caf653da0e34676656f0b1fb6a6b144ef32df4",
+  "unit_log_sha256": "f88c2a72c453ef1fb14d17e6230ce96226459fb1d81a620aaa4b564abfa28800",
+  "pending_external_cases": 16,
+  "release_certified": false,
+  "remote_checks_executed": false,
+  "location": "<OntoKin-local>/c273/final-checks/driver-3c59e828 (summary.json, logs/)"
+ },
+ "classification_against_main": {
+  "rule": "AGENTS, owner direction of 2026-11-28, OK-ENG-009 amendment; DEC-011",
+  "main_run": {
+   "commit": "3b723bd4f5cc7bc6aa9bc4ef6428f1cc59a2da47",
+   "record": "docs/engineering/development-memory-20261128/m2/CHECKS.json (routine_driver)",
+   "retained_at": "<OntoKin-local>/memory-m2/checks/driver-3b723bd4",
+   "unit_log_sha256": "b00d5ede9302712c289128a566ff9a335c84f154609771b535b6b8d7582a7351",
+   "summary_line": "FAILED (failures=1, skipped=3)",
+   "ran_line": "Ran 5077 tests in 1233.144s",
+   "unit_execution": {
+    "tests_run": 5077,
+    "skipped": 3,
+    "expected_failures": 0,
+    "executed_without_skips": 5074,
+    "complete_regression_passed": false
+   },
+   "host": "the same Mac, macOS 26.6.2 arm64, CPython 3.12.13",
+   "temporary_directory": "resolved"
+  },
+  "identity_condition": "git diff 3b723bd4..9b8a7427 is empty for ontokin/, tools/, tests/, examples/ and pyproject.toml, so the run at 3b723bd4 is main's recorded run for this task's base; the command and the temporary-directory setting are the same, and both environments were made by the unchanged setup tool from the same lock",
+  "comparison": {
+   "same_failing_ids": true,
+   "same_reason_text": true,
+   "same_reason_line_bytes": true,
+   "same_skip_set": true
+  },
+  "known_baseline": [
+   "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical"
+  ],
+  "new_or_worsened": [],
+  "new_skips": [],
+  "fixed_on_candidate": [],
+  "repair_of_baseline": "none; repairing main's known failure is separate work"
+ },
+ "focused_checks": {
+  "revision": "3c59e828077d4f72db329313bf08255b0d1b9bc8",
+  "tree": "32aa09771130d04a348725890af9001b45c9c03b",
+  "tracked_status_at_start": "clean",
+  "untracked_at_start": "none",
+  "tracked_status_at_end": "clean",
+  "untracked_at_end": "none",
+  "executor": "the C273 worktree's own .venv (CPython 3.12.13), resolved TMPDIR",
+  "checks": [
+   {
+    "id": "checks-tests",
+    "command": "./.venv/bin/python -I -B -m unittest discover -s docs/engineering/localized-repair-c273/checks -v",
+    "started": "2026-11-29T07:20:48Z",
+    "finished": "2026-11-29T07:21:18Z",
+    "exit_status": 0,
+    "log_sha256": "05260fcb26e449d26dedea7cd3e1c8bdb9d7b5704fdb21496ce9521b55c5698f",
+    "last_line": "OK"
+   },
+   {
+    "id": "harness-tests",
+    "command": "./.venv/bin/python -I -B -m unittest discover -s docs/engineering/localized-repair-c273/harness -p test_*.py -v",
+    "started": "2026-11-29T07:21:18Z",
+    "finished": "2026-11-29T07:21:18Z",
+    "exit_status": 0,
+    "log_sha256": "0be4e443dee291415c8b00f05d8e49246fee109049c39cc2694ab54d7e5199db",
+    "last_line": "OK"
+   },
+   {
+    "id": "design-tests",
+    "command": "./.venv/bin/python -I -B -m unittest discover -s docs/engineering/localized-repair-c273/blender_route/tests -t docs/engineering/localized-repair-c273/blender_route -v",
+    "started": "2026-11-29T07:21:18Z",
+    "finished": "2026-11-29T07:21:18Z",
+    "exit_status": 0,
+    "log_sha256": "8aa855ef20555ae52273680893324283f2b9058a2174a336e8cf2ba2ce7377d9",
+    "last_line": "OK"
+   },
+   {
+    "id": "c255-oracle-tests",
+    "command": "./.venv/bin/python -I -B docs/engineering/localized-repair-c255/test_oracle.py -v",
+    "started": "2026-11-29T07:21:18Z",
+    "finished": "2026-11-29T07:21:25Z",
+    "exit_status": 0,
+    "log_sha256": "bc085d71a5c8ff156941a96261fc05a023ac18efbc5a6ed7e2bd34039513c8f8",
+    "last_line": "OK"
+   },
+   {
+    "id": "c272-observer-regression",
+    "command": "./.venv/bin/python -I -B docs/engineering/localized-repair-c272/run_observer_regression.py --with-c272 --output-dir <output>/observer-regression",
+    "started": "2026-11-29T07:21:25Z",
+    "finished": "2026-11-29T07:23:06Z",
+    "exit_status": 0,
+    "log_sha256": "ed50d255f6f0bf58956f23749287df8b27447b7ffc9885b076fd5fc0dfb0dc2b",
+    "last_line": "c272-qualification     passed  methods=27 recorded=None 60.52s"
+   },
+   {
+    "id": "documentation-verifier",
+    "command": "./.venv/bin/python -I -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+    "started": "2026-11-29T07:23:06Z",
+    "finished": "2026-11-29T07:23:08Z",
+    "exit_status": 0,
+    "log_sha256": "a3ec45a807177723ff253ffe2cc41dd4cbdb96019fb2ddc63dd938337a9fa2bc",
+    "last_line": "}"
+   },
+   {
+    "id": "workflow-check",
+    "command": "./.venv/bin/python -B tools/chat_workflow.py check --json",
+    "started": "2026-11-29T07:23:08Z",
+    "finished": "2026-11-29T07:23:08Z",
+    "exit_status": 0,
+    "log_sha256": "8711582730b87e69b50f21effb5f5a3fc8e88bd865e904e8800f401c6ef00493",
+    "last_line": "}"
+   },
+   {
+    "id": "knowledge-summary-check",
+    "command": "./.venv/bin/python -B tools/chat_workflow.py knowledge-summary --check",
+    "started": "2026-11-29T07:23:08Z",
+    "finished": "2026-11-29T07:23:08Z",
+    "exit_status": 0,
+    "log_sha256": "0cd00f6c76e5cdbe4b3f4aa8a94c416e767a3807e7481e453e1907e9af34f49a",
+    "last_line": "}"
+   }
+  ],
+  "location": "<OntoKin-local>/c273/final-checks/focused-3c59e828 (RESULTS.json, logs, observer-regression/)",
+  "results_sha256": "c82993307145c975bda22f24b38cbf824697788fb0a30433dee793035f89346e"
+ },
+ "package_runs": "The comparison package itself ran twice at the checked revision 3c59e828, passed and compared equal (evidence/package-run/3c59e828/).",
+ "earlier_runs": "Before review 1 the driver ran at 0152fc8f (1,249.2 s) with the same outcome: 5,077 tests, the same one failure and three skips as main's recorded run, every other step passed; that run's record was this file's previous version at 0a0dbf49.",
+ "not_run": [
+  "--full visual job of the driver: no exporter or viewer change (DEC-011); REQ-019's own validation and playback were run",
+  "--force-agent Agent/0.5 job: no Agent code change (DEC-011)",
+  "`python -m ontokin conformance` as a separate command: no runtime or semantic change; the driver's steps ran the product's suite",
+  "hosted CI: manual-only by the owner's no-payment direction (OK-ENG-006); none requested"
+ ],
+ "statement": "Fresh local checks on the owner's Mac. They certify no release and no destination; the driver's pending external cases remain pending."
+}
