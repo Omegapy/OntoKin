@@ -1,0 +1,506 @@
+{
+ "schema": "ontokin.c274.boundary-controls/1",
+ "requirement": "REQ-025 (TASK-028)",
+ "label": "evaluator control on actual delivered bytes; not a case outcome, an attempt or a corpus fixture",
+ "tolerances": {
+  "position_m": 0.001,
+  "angle_rad": 0.001,
+  "time_s": 1e-06,
+  "source": "C255 oracle.DELIVERY_POSITION, DELIVERY_ANGLE, DELIVERY_TIME, unchanged; inclusive, no epsilon"
+ },
+ "deliveries": {
+  "ontokin": "C272 runner.run_case N1 (start state), the real Agent/0.2 service",
+  "blender_python": "C273 harness client.run_case N1 (start state), the recorded Blender 4.3.2",
+  "rebuildEnvironment": "<OntoKin-local>/c273/package/run-028e6e4e/ontokin/rebuild/install-env",
+  "keptRunKey": "a12ae83cd11611c7b198"
+ },
+ "editors": {
+  "ontokin": "C272 glb_edit (split, join) and controls.rebind",
+  "blender_python": "C273 checks/glb_edit (rewrite, read, write)"
+ },
+ "controls": [
+  {
+   "id": "B-O1",
+   "route": "ontokin",
+   "tolerance": "position",
+   "limit": 0.001,
+   "unit": "m",
+   "label": "evaluator control on actual delivered bytes; not a case outcome, an attempt or a corpus fixture",
+   "delivery": "start state of the route's own scripted N1 run (actual bytes)",
+   "altered": "second rack, stored translation sample at 1 s, shared Z component (expected 0 m); only its pose at 1 s moves",
+   "storedValue": "the stored value",
+   "atLimit": {
+    "binary32": {
+     "value": "0.0009999999310821295",
+     "binary32Hex": "3a83126e",
+     "exact": "4294967/4294967296"
+    },
+    "deviation": "4294967/4294967296",
+    "deviationFloat": 0.0009999999310821295,
+    "side": "inside (at or below the limit)",
+    "verdict": "passed",
+    "faultCodes": [],
+    "largest": {
+     "position_m": 0.0009999999310821295,
+     "angle_rad": 3.6418333454513564e-08
+    }
+   },
+   "beyondLimit": {
+    "binary32": {
+     "value": "0.0010000000474974513",
+     "binary32Hex": "3a83126f",
+     "exact": "8589935/8589934592"
+    },
+    "deviation": "8589935/8589934592",
+    "deviationFloat": 0.0010000000474974513,
+    "side": "outside (above the limit)",
+    "verdict": "failed",
+    "faultCodes": [
+     "TOLERANCE",
+     "follow offset holds in the decoded motion: keyed-rack/demo/second/fingers/bottom/mounting",
+     "follow offset holds in the decoded motion: keyed-rack/demo/second/fingers/lower/mounting",
+     "follow offset holds in the decoded motion: keyed-rack/demo/second/fingers/middle/mounting",
+     "follow offset holds in the decoded motion: keyed-rack/demo/second/fingers/top/mounting",
+     "follow offset holds in the decoded motion: keyed-rack/demo/second/fingers/upper/mounting"
+    ],
+    "largest": {
+     "position_m": 0.0010000000474974513,
+     "angle_rad": 3.6418333454513564e-08
+    }
+   },
+   "cleanTwin": {
+    "verdict": "passed",
+    "faultCodes": []
+   },
+   "assertion": "clean twin and at-limit artifact pass; the artifact beyond the limit fails with TOLERANCE",
+   "assertedFaultCode": "TOLERANCE",
+   "passed": true
+  },
+  {
+   "id": "B-O2",
+   "route": "ontokin",
+   "tolerance": "rotation angle",
+   "limit": 0.001,
+   "unit": "rad",
+   "label": "evaluator control on actual delivered bytes; not a case outcome, an attempt or a corpus fixture",
+   "delivery": "start state of the route's own scripted N1 run (actual bytes)",
+   "altered": "second.fingers[\"top\"].blade, stored rotation sample at 1.5 s set to (x, y, z, w) = (0, 0, s, w(s)), w(s) the binary32 nearest sqrt(1 - s^2): a turn about the hinge axis +Z",
+   "storedValue": "s",
+   "atLimit": {
+    "binary32": {
+     "value": "0.0004999999655410647",
+     "binary32Hex": "3a03126e",
+     "exact": "4294967/8589934592"
+    },
+    "w": {
+     "value": "0.9999998807907104",
+     "binary32Hex": "3f7ffffe",
+     "exact": "8388607/8388608"
+    },
+    "angles": {
+     "quaternion": 0.0009999999669580916,
+     "matrix": 0.00099999997853949
+    },
+    "deviation": "0.00099999997853949",
+    "deviationFloat": 0.00099999997853949,
+    "side": "inside (at or below the limit)",
+    "verdict": "passed",
+    "faultCodes": [],
+    "largest": {
+     "position_m": 4.768371586472142e-08,
+     "angle_rad": 0.0009999999669580916
+    }
+   },
+   "beyondLimit": {
+    "binary32": {
+     "value": "0.0005000000237487257",
+     "binary32Hex": "3a03126f",
+     "exact": "8589935/17179869184"
+    },
+    "w": {
+     "value": "0.9999998807907104",
+     "binary32Hex": "3f7ffffe",
+     "exact": "8388607/8388608"
+    },
+    "angles": {
+     "quaternion": 0.0010000000833733983,
+     "matrix": 0.001000000094954856
+    },
+    "deviation": "0.001000000094954856",
+    "deviationFloat": 0.001000000094954856,
+    "side": "outside (above the limit)",
+    "verdict": "failed",
+    "faultCodes": [
+     "POSE_ROTATION"
+    ],
+    "largest": {
+     "position_m": 4.768371586472142e-08,
+     "angle_rad": 0.0010000000833733983
+    }
+   },
+   "cleanTwin": {
+    "verdict": "passed",
+    "faultCodes": []
+   },
+   "assertion": "clean twin and at-limit artifact pass; the artifact beyond the limit fails with POSE_ROTATION",
+   "assertedFaultCode": "POSE_ROTATION",
+   "passed": true
+  },
+  {
+   "id": "B-O3",
+   "route": "ontokin",
+   "tolerance": "time",
+   "limit": 1e-06,
+   "unit": "s",
+   "label": "evaluator control on actual delivered bytes; not a case outcome, an attempt or a corpus fixture",
+   "delivery": "start state of the route's own scripted N1 run (actual bytes)",
+   "altered": "the shared animation time accessor's sample at 1 s (all 36 channels)",
+   "storedValue": "the stored value",
+   "atLimit": {
+    "binary32": {
+     "value": "1.0000009536743164",
+     "binary32Hex": "3f800008",
+     "exact": "1048577/1048576"
+    },
+    "deviation": "1/1048576",
+    "deviationFloat": 9.5367431640625e-07,
+    "side": "inside (at or below the limit)",
+    "verdict": "passed",
+    "faultCodes": [],
+    "largest": {
+     "position_m": 3.783299600268464e-07,
+     "angle_rad": 7.38806620711228e-07
+    }
+   },
+   "beyondLimit": {
+    "binary32": {
+     "value": "1.000001072883606",
+     "binary32Hex": "3f800009",
+     "exact": "8388617/8388608"
+    },
+    "deviation": "9/8388608",
+    "deviationFloat": 1.0728836059570312e-06,
+    "side": "outside (above the limit)",
+    "verdict": "passed",
+    "faultCodes": [],
+    "largest": {
+     "position_m": 4.238227967467978e-07,
+     "angle_rad": 8.324222172237505e-07
+    }
+   },
+   "cleanTwin": {
+    "verdict": "passed",
+    "faultCodes": []
+   },
+   "assertion": "both pass: the limit is not applied to this quantity on this route (see finding)",
+   "assertedFaultCode": null,
+   "passed": true,
+   "finding": "Not applied on this route: C256's reader samples every channel at the requested times and interpolates between stored keyframes, so C255's pose rows carry the requested times exactly and C255's 1e-6 s limit never meets a stored keyframe time. A stored time just beyond 1e-6 s is interpolated into values far inside the position and angle limits; both artifacts pass."
+  },
+  {
+   "id": "B-B1",
+   "route": "blender_python",
+   "tolerance": "position",
+   "limit": 0.001,
+   "unit": "m",
+   "label": "evaluator control on actual delivered bytes; not a case outcome, an attempt or a corpus fixture",
+   "delivery": "start state of the route's own scripted N1 run (actual bytes)",
+   "altered": "second rack, its static translation's shared Z component (expected 0 m): the rack and its ten descendants at all seven times, and its placement claim",
+   "storedValue": "the stored value",
+   "atLimit": {
+    "binary32": {
+     "value": "0.0009999999310821295",
+     "binary32Hex": "3a83126e",
+     "exact": "4294967/4294967296"
+    },
+    "deviation": "4294967/4294967296",
+    "deviationFloat": 0.0009999999310821295,
+    "side": "inside (at or below the limit)",
+    "verdict": "passed",
+    "faultCodes": [],
+    "largest": {
+     "pose_position_m": {
+      "value": 0.0009999999310821295,
+      "id": [
+       "keyed-rack",
+       "demo",
+       "second"
+      ],
+      "time_s": 0.0
+     },
+     "pose_angle_rad": {
+      "value": 2.8337674044231803e-07,
+      "id": [
+       "keyed-rack",
+       "demo",
+       "first",
+       "fingers",
+       "middle",
+       "blade"
+      ],
+      "time_s": 0.75
+     }
+    }
+   },
+   "beyondLimit": {
+    "binary32": {
+     "value": "0.0010000000474974513",
+     "binary32Hex": "3a83126f",
+     "exact": "8589935/8589934592"
+    },
+    "deviation": "8589935/8589934592",
+    "deviationFloat": 0.0010000000474974513,
+    "side": "outside (above the limit)",
+    "verdict": "failed",
+    "faultCodes": [
+     "CHECK_FAILED",
+     "TOLERANCE"
+    ],
+    "largest": {
+     "pose_position_m": {
+      "value": 0.0010000000474974513,
+      "id": [
+       "keyed-rack",
+       "demo",
+       "second"
+      ],
+      "time_s": 0.0
+     },
+     "pose_angle_rad": {
+      "value": 2.8337674044231803e-07,
+      "id": [
+       "keyed-rack",
+       "demo",
+       "first",
+       "fingers",
+       "middle",
+       "blade"
+      ],
+      "time_s": 0.75
+     }
+    }
+   },
+   "cleanTwin": {
+    "verdict": "passed",
+    "faultCodes": []
+   },
+   "assertion": "clean twin and at-limit artifact pass; the artifact beyond the limit fails with TOLERANCE",
+   "assertedFaultCode": "TOLERANCE",
+   "passed": true
+  },
+  {
+   "id": "B-B2",
+   "route": "blender_python",
+   "tolerance": "rotation angle",
+   "limit": 0.001,
+   "unit": "rad",
+   "label": "evaluator control on actual delivered bytes; not a case outcome, an attempt or a corpus fixture",
+   "delivery": "start state of the route's own scripted N1 run (actual bytes)",
+   "altered": "second.fingers[\"top\"].blade, its static rotation set to (x, y, z, w) = (0, 0, s, w(s)), w(s) the binary32 nearest sqrt(1 - s^2): a turn about the hinge axis +Z at all seven times",
+   "storedValue": "s",
+   "atLimit": {
+    "binary32": {
+     "value": "0.0004999999655410647",
+     "binary32Hex": "3a03126e",
+     "exact": "4294967/8589934592"
+    },
+    "w": {
+     "value": "0.9999998807907104",
+     "binary32Hex": "3f7ffffe",
+     "exact": "8388607/8388608"
+    },
+    "angles": {
+     "quaternion": 0.0009999999669580916,
+     "matrix": 0.00099999997853949
+    },
+    "deviation": "0.00099999997853949",
+    "deviationFloat": 0.00099999997853949,
+    "side": "inside (at or below the limit)",
+    "verdict": "passed",
+    "faultCodes": [],
+    "largest": {
+     "pose_position_m": {
+      "value": 6.628974125177933e-08,
+      "id": [
+       "keyed-rack",
+       "demo",
+       "first",
+       "fingers",
+       "middle",
+       "blade"
+      ],
+      "time_s": 0.25
+     },
+     "pose_angle_rad": {
+      "value": 0.0009999999669580916,
+      "id": [
+       "keyed-rack",
+       "demo",
+       "second",
+       "fingers",
+       "top",
+       "blade"
+      ],
+      "time_s": 0.0
+     }
+    }
+   },
+   "beyondLimit": {
+    "binary32": {
+     "value": "0.0005000000237487257",
+     "binary32Hex": "3a03126f",
+     "exact": "8589935/17179869184"
+    },
+    "w": {
+     "value": "0.9999998807907104",
+     "binary32Hex": "3f7ffffe",
+     "exact": "8388607/8388608"
+    },
+    "angles": {
+     "quaternion": 0.0010000000833733983,
+     "matrix": 0.001000000094954856
+    },
+    "deviation": "0.001000000094954856",
+    "deviationFloat": 0.001000000094954856,
+    "side": "outside (above the limit)",
+    "verdict": "failed",
+    "faultCodes": [
+     "CHECK_FAILED",
+     "POSE_ROTATION"
+    ],
+    "largest": {
+     "pose_position_m": {
+      "value": 6.628974125177933e-08,
+      "id": [
+       "keyed-rack",
+       "demo",
+       "first",
+       "fingers",
+       "middle",
+       "blade"
+      ],
+      "time_s": 0.25
+     },
+     "pose_angle_rad": {
+      "value": 0.0010000000833733983,
+      "id": [
+       "keyed-rack",
+       "demo",
+       "second",
+       "fingers",
+       "top",
+       "blade"
+      ],
+      "time_s": 0.0
+     }
+    }
+   },
+   "cleanTwin": {
+    "verdict": "passed",
+    "faultCodes": []
+   },
+   "assertion": "clean twin and at-limit artifact pass; the artifact beyond the limit fails with POSE_ROTATION",
+   "assertedFaultCode": "POSE_ROTATION",
+   "passed": true
+  },
+  {
+   "id": "B-B3",
+   "route": "blender_python",
+   "tolerance": "time",
+   "limit": 1e-06,
+   "unit": "s",
+   "label": "evaluator control on actual delivered bytes; not a case outcome, an attempt or a corpus fixture",
+   "delivery": "start state of the route's own scripted N1 run (actual bytes)",
+   "altered": "every animation input accessor's stored time at 1 s (the first rack's travel and the selected blade's flex)",
+   "storedValue": "the stored value",
+   "atLimit": {
+    "binary32": {
+     "value": "1.0000009536743164",
+     "binary32Hex": "3f800008",
+     "exact": "1048577/1048576"
+    },
+    "deviation": "1/1048576",
+    "deviationFloat": 9.5367431640625e-07,
+    "side": "inside (at or below the limit)",
+    "verdict": "passed",
+    "faultCodes": [],
+    "largest": {
+     "pose_position_m": {
+      "value": 6.628974125177933e-08,
+      "id": [
+       "keyed-rack",
+       "demo",
+       "first",
+       "fingers",
+       "middle",
+       "blade"
+      ],
+      "time_s": 0.25
+     },
+     "pose_angle_rad": {
+      "value": 2.8337674044231803e-07,
+      "id": [
+       "keyed-rack",
+       "demo",
+       "first",
+       "fingers",
+       "middle",
+       "blade"
+      ],
+      "time_s": 0.75
+     }
+    }
+   },
+   "beyondLimit": {
+    "binary32": {
+     "value": "1.000001072883606",
+     "binary32Hex": "3f800009",
+     "exact": "8388617/8388608"
+    },
+    "deviation": "9/8388608",
+    "deviationFloat": 1.0728836059570312e-06,
+    "side": "outside (above the limit)",
+    "verdict": "failed",
+    "faultCodes": [
+     "CHECK_FAILED",
+     "POSE_COVERAGE"
+    ],
+    "largest": {
+     "pose_position_m": {
+      "value": 6.628974125177933e-08,
+      "id": [
+       "keyed-rack",
+       "demo",
+       "first",
+       "fingers",
+       "middle",
+       "blade"
+      ],
+      "time_s": 0.25
+     },
+     "pose_angle_rad": {
+      "value": 2.8337674044231803e-07,
+      "id": [
+       "keyed-rack",
+       "demo",
+       "first",
+       "fingers",
+       "middle",
+       "blade"
+      ],
+      "time_s": 0.75
+     }
+    }
+   },
+   "cleanTwin": {
+    "verdict": "passed",
+    "faultCodes": []
+   },
+   "assertion": "clean twin and at-limit artifact pass; the artifact beyond the limit fails with POSE_COVERAGE",
+   "assertedFaultCode": "POSE_COVERAGE",
+   "passed": true
+  }
+ ],
+ "allPassed": true,
+ "statement": "End-to-end through each route's reader and the unchanged checker, on actual delivered bytes; the seven sampled times of one exposed family. No tolerance was changed."
+}
