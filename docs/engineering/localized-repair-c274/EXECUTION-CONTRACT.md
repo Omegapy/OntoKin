@@ -1,0 +1,86 @@
+# C274 execution contract
+
+This record serves TASK-012 (REQ-004 to REQ-007). It holds the owner's choice of the model and
+of the way it is reached, the authorization and the ceiling, and it states S1 to S6 for the
+chosen method with what cannot be observed or controlled and the narrower claim that results
+then support. The facts behind it are in [EXECUTION-FACTS.md](EXECUTION-FACTS.md). It precedes
+every provider-specific part of the runner in the branch's history (REQ-004).
+
+## The owner's decisions, 2026-11-29
+
+| Decision | The owner's words or choice | Time (UTC) |
+| --- | --- | --- |
+| Method | "I don't want to use API. I want to use my subscription to do this." Asked to choose between three ways of starting an independent thread on the subscription, the owner chose **"Runner starts claude CLI"**: for every attempt the runner starts the installed Claude Code client as a fresh, non-interactive session, signed in with the owner's subscription. This is candidate 1 of DEC-009. The owner did not choose a subagent of the local agent's session or a desktop session per attempt | about 17:25 |
+| Model | **Claude Opus 5.5**, `claude-opus-5-5` ("Let's use Opus 5.5") | 17:30Z |
+| Reasoning setting | **effort `medium`**, the model's documented default, passed explicitly on every attempt of both routes | before 17:38Z |
+| Authorization in this scope | **"Both"**: (a) capturing what the client sends, by pointing it at a local recorder on this host, with no model call and no use of the plan; (b) **one toy-task call** (DEC-013) through the subscription, run once, recorded apart as setup | before 17:38Z |
+| Ceiling | Use through the subscription is not billed per token: it draws on the owner's plan allowance. No API key is used and no per-token spending is authorized. No measured attempt is authorized in this scope; the run of the 36 attempts is the following scope, and its authorization is recorded with that scope's selection | before 17:38Z |
+
+The earlier question, which offered four candidates with the API first, was not answered; the
+owner replied with the message quoted above instead.
+
+## The method: what the runner starts
+
+For each attempt the runner starts one child process of the installed client (`claude`, version
+2.1.332 at the time of choice; its executable's SHA-256 is recorded in every attempt record):
+
+```text
+claude -p --input-format text --output-format stream-json --verbose --include-partial-messages
+       --model claude-opus-5-5 --effort medium
+       --system-prompt <the composed system text>
+       --tools "" --strict-mcp-config --mcp-config <one stdio server: the runner's tool bridge>
+       --allowedTools <the route's bridged tool names> --permission-prompts none
+       --restricted --settings '{"switchModelsOnFlag": false}'
+       --disable-slash-commands --no-session-persistence
+```
+
+with the first user message on standard input, the working directory an empty directory outside
+every checkout, and an environment that the runner builds itself: `HOME` and `PATH`, the
+switches `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1`, `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`,
+`ENABLE_TOOL_SEARCH=false`, `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` and
+`CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS=1`, and none of the session's own variables
+(`ANTHROPIC_BASE_URL` and `ANTHROPIC_API_KEY` among them, so that the subscription login is
+used). The exact argument vector and environment names are recorded in every attempt record; the
+received-information check (TASK-037) establishes what this invocation actually sends, and an
+option that does not behave as documented is corrected there and recorded.
+
+The trial's tools reach the model as the bridge's MCP tools. The client names them
+`mcp__trial__NAME`; their descriptions and input schemas are the frozen tool definitions
+unchanged. Each call goes from the client to the bridge, from the bridge to the runner, which
+executes it under the limits and records it, and back. The runner reads the client's event stream
+as it is written.
+
+## S1 to S6 for this method
+
+| Item | What is fixed | What cannot be observed or controlled | Narrower claim |
+| --- | --- | --- | --- |
+| S1 model identity | `--model claude-opus-5-5`, a pinned snapshot ID; content-based fallback is turned off through the session settings (`switchModelsOnFlag: false`) and no `--fallback-model` is given | The stream reports the model of each call; a call served by another model is recorded as returned and flags the attempt. There is no serving fingerprint (documented), and the serving infrastructure behind a fixed ID can change | Results hold for `claude-opus-5-5` as served through Claude Code 2.1.332 on the dates of the run |
+| S2 reasoning | `--effort medium` on every attempt; adaptive thinking, which cannot be turned off on this model | The effort is reported in the client's init event; the thinking itself is not returned | — |
+| S3 sampling | Nothing: the client exposes no temperature, top_p or seed | RP's `temperature` 0 and `topP` 1 cannot be applied; `seed` is unsupported | An amendment beside the unchanged plan, decided by the owner at TASK-041, before any measured attempt (REQ-006) |
+| S4 usage | Mapped onto RP's rule: `input` = the call's `input_tokens + cache_creation_input_tokens + cache_read_input_tokens`; `cachedInput` = `cache_read_input_tokens`; `output` = `output_tokens`, thinking included | The client documents per-step `output_tokens` as a placeholder; exact per-call output is expected from the streamed `message_delta` events of `--include-partial-messages`, and exact totals from the result message. The toy-task call establishes which holds. Where exact per-call output is not available, the token limit cannot be enforced per call and the rule of the trial contract's next version applies | Token efficiency is scorable only where every call's usage is complete |
+| S5 tools | Only the route's five bridged tools are allowed; built-in tools are removed with `--tools ""` | The client keeps its built-in `EndConversation` tool whenever an MCP tool exists (documented). Whether it adds further tools, reminders or system text is established by the capture | A thread may end its conversation through `EndConversation`; the runner records that as the end of its turn |
+| S6 execution and cost | The owner's subscription login; no per-token billing; no API key | Plan usage per attempt is not reported in money; the client's own cost estimate (`total_cost_usd`) is recorded as reported and is not billing data | No figure in money is given for the run; setup and trial usage are reported in tokens |
+
+## What else this method leaves unobserved
+
+- The exact bytes that the client sends to the provider in a real run stay inside the client.
+  The runner records what it gives the client (arguments, environment names, system text, first
+  message, tool definitions, every tool result) and everything the client emits. What the client
+  adds is established once, by the capture check on a local recorder with the same invocation.
+  Its finding is frozen and named in the admission record. If a real run could send something
+  that the capture does not show, isolation holds only as far as the capture shows.
+- Retries, queueing and errors inside the client are visible only as far as its event stream
+  reports them.
+- The client's own state directories under the owner's home (logs, telemetry switches) are not
+  part of a thread's context. They are kept out of the workspace and out of the record.
+
+## Authorization and refusal rules for the runner
+
+- The runner calls no real model unless the method is `cli` and an authorization record of this
+  file names the purpose (the toy task in this scope).
+- The launch command refuses to start measured attempts with the real method until an
+  authorization for the measured run, given with the following scope's selection, is recorded
+  beside this file (REQ-007, REQ-031).
+- No API key is read or used. A credential that the client holds stays inside the client; the
+  recorder of the capture check replaces any credential header by `<credential>` before anything
+  is written (DEC-012).

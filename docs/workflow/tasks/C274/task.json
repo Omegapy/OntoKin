@@ -665,13 +665,17 @@
       "depends_on": [
         "TASK-011"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md"
       ],
       "verification": [
         "Compare the contract's record of the choice and of the authorization with the owner's words in the session.",
         "Check each of S1 to S6 and each of the five settings against a section of the contract."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md",
+        "docs/workflow/tasks/C274/task.json"
       ]
     },
     {
@@ -1600,7 +1604,43 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "owner_decisions": [],
+  "owner_decisions": [
+    {
+      "decision": "model and method (REQ-004)",
+      "asked_at": "TASK-012",
+      "answer": "The runner starts the installed claude CLI (Claude Code) as a fresh non-interactive session per attempt, on the owner's subscription; model claude-opus-5-5. The owner wrote: 'I don't want to use API. I want to use my subscription to do this.' and chose 'Runner starts claude CLI' over a subagent of the local agent's session and a desktop session per attempt.",
+      "date": "2026-11-29",
+      "record": "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md"
+    },
+    {
+      "decision": "reasoning setting (REQ-005)",
+      "asked_at": "TASK-012",
+      "answer": "effort medium on every attempt of both routes",
+      "date": "2026-11-29",
+      "record": "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md"
+    },
+    {
+      "decision": "authorization and ceiling (REQ-007)",
+      "asked_at": "TASK-012",
+      "answer": "Subscription use, not billed per token; in this scope a capture of what the client sends to a local recorder (no model call) and one toy-task call; no measured attempt authorized in this scope",
+      "date": "2026-11-29",
+      "record": "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md"
+    },
+    {
+      "decision": "real call on a toy task (REQ-030)",
+      "asked_at": "TASK-012 (ahead of TASK-038, with its reason stated)",
+      "answer": "one toy-task call authorized",
+      "date": "2026-11-29",
+      "record": "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md"
+    },
+    {
+      "decision": "TRD markup revision",
+      "asked_at": "TASK-003",
+      "answer": "to-trd markup-only revision 3 approved",
+      "date": "2026-11-29",
+      "record": "docs/workflow/tasks/C274/PLAN.md"
+    }
+  ],
   "next_action": "TASK-012: the owner chooses model and method, authorization and ceiling; meanwhile PHASE-005 runner with the fake provider; the inputs and checking workers run.",
   "blockers": [],
   "owner_waivers": [],
