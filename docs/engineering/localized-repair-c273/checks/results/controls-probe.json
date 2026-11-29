@@ -1,0 +1,439 @@
+{
+ "schema": "ontokin.c273.corruption-controls/1",
+ "contractVersion": 3,
+ "caseId": "V1",
+ "phase": "start",
+ "artifact": {
+  "bytes": 39720,
+  "sha256": "43797c0a991c86fac5bbd999014fbf890f6fb1afd53199d3e55d4a77ea573c72"
+ },
+ "baseline": {
+  "pass": false,
+  "readerFault": null,
+  "failingRows": 143,
+  "faultCodes": [
+   "CHECK_FAILED",
+   "GEOMETRY_COVERAGE",
+   "POSE_COVERAGE",
+   "SEMANTIC"
+  ]
+ },
+ "controls": [
+  {
+   "id": "C01",
+   "kind": "fault",
+   "description": "one translation keyframe of node 2 at 0.5 s moved by 0.01 m in x",
+   "expected": "a pose or cross-check row fails",
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 144,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 143,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "actions/probe/checks/slide - move velocity times elapsed time equals the decoded displacement",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C02",
+   "kind": "fault",
+   "description": "vertex 0 of node 0's mesh moved by 0.01 m in x",
+   "expected": "a geometry or primitive row fails",
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 143,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 143,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "reader only (the alteration appears in the reading; its row is already incomplete on this probe)",
+   "readerPartsChanged": [
+    "geometry"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [],
+   "controlPassed": true
+  },
+  {
+   "id": "C03",
+   "kind": "fault",
+   "description": "node 1 renamed",
+   "expected": "an object row fails (its path)",
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 143,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 143,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "reader only (the alteration appears in the reading; its row is already incomplete on this probe)",
+   "readerPartsChanged": [
+    "nodes"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [],
+   "controlPassed": true
+  },
+  {
+   "id": "C04",
+   "kind": "fault",
+   "description": "node 3 duplicated (same key, same parent)",
+   "expected": "an identity, geometry or pose row fails",
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 143,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "DUPLICATE_IDENTITY",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 143,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "reader only (the alteration appears in the reading; its row is already incomplete on this probe)",
+   "readerPartsChanged": [
+    "geometry",
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [],
+   "controlPassed": true
+  },
+  {
+   "id": "C05",
+   "kind": "fault",
+   "description": "the keyframe at 0.5 s removed from one sampler (new accessors appended)",
+   "expected": "the pose at 0.5 s goes missing",
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 144,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 143,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "scoring step",
+   "readerPartsChanged": [
+    "missingPoses",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "actions/probe/checks/slide - move velocity times elapsed time equals the decoded displacement",
+     "failed",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C06",
+   "kind": "fault",
+   "description": "one stored vertex coordinate set to NaN",
+   "expected": "the reader refuses (NONFINITE)",
+   "faulty": {
+    "pass": false,
+    "readerFault": {
+     "part": "reader",
+     "code": "NONFINITE",
+     "detail": "/accessors/0 element 0"
+    },
+    "failingRows": 1,
+    "faultCodes": [
+     "NONFINITE"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 143,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "reader refusal",
+   "readerPartsChanged": [],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [
+    [
+     "every property",
+     "incomplete",
+     null
+    ]
+   ],
+   "controlPassed": true
+  },
+  {
+   "id": "C07",
+   "kind": "fault",
+   "description": "node 1 given the stored scale [1.01, 1, 1]",
+   "expected": "a pose row fails (scale)",
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 143,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 143,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "reader only (the alteration appears in the reading; its row is already incomplete on this probe)",
+   "readerPartsChanged": [
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [
+    "nodes"
+   ],
+   "newFailures": [],
+   "controlPassed": true
+  },
+  {
+   "id": "C08",
+   "kind": "fault",
+   "description": "node 1 given the reflecting stored scale [-1, 1, 1]",
+   "expected": "a pose row fails (reflection)",
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 143,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 143,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "reader only (the alteration appears in the reading; its row is already incomplete on this probe)",
+   "readerPartsChanged": [
+    "nodes",
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [
+    "nodes"
+   ],
+   "newFailures": [],
+   "controlPassed": true
+  },
+  {
+   "id": "C10",
+   "kind": "fault",
+   "description": "every stored rotation keyframe of node 0 turned by 0.002 rad",
+   "expected": "a pose or hinge row fails (rotation)",
+   "faulty": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 143,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 143,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "detectedBy": "reader only (the alteration appears in the reading; its row is already incomplete on this probe)",
+   "readerPartsChanged": [
+    "poses"
+   ],
+   "twinJudgedAsUnaltered": true,
+   "twinReadingPartsDifferingFromUnaltered": [],
+   "newFailures": [],
+   "controlPassed": true
+  },
+  {
+   "id": "C09",
+   "kind": "fault",
+   "description": "the file truncated to 19860 of 39720 bytes",
+   "expected": "the reader refuses (GLB_TRUNCATED)",
+   "faulty": {
+    "pass": false,
+    "readerFault": {
+     "part": "reader",
+     "code": "GLB_TRUNCATED",
+     "detail": "declared length differs from the bytes"
+    },
+    "failingRows": 1,
+    "faultCodes": [
+     "GLB_TRUNCATED"
+    ]
+   },
+   "twin": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 143,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "detected": true,
+   "twinJudgedAsUnaltered": true,
+   "controlPassed": true
+  },
+  {
+   "id": "P01",
+   "kind": "positive",
+   "description": "every stored rotation keyframe of the single node 0 negated in the bytes",
+   "expected": "judged exactly as the unaltered file (q and -q are one rotation)",
+   "altered": {
+    "pass": false,
+    "readerFault": null,
+    "failingRows": 143,
+    "faultCodes": [
+     "CHECK_FAILED",
+     "GEOMETRY_COVERAGE",
+     "POSE_COVERAGE",
+     "SEMANTIC"
+    ]
+   },
+   "readerPartsChanged": [
+    "poses"
+   ],
+   "judgedAsUnaltered": true,
+   "controlPassed": true
+  }
+ ],
+ "statement": "Evaluator controls on altered actual bytes; never case outcomes and never route evidence.",
+ "allControlsPassed": true,
+ "label": "C273 checking-worker evaluator result on labelled test fixtures; not route evidence"
+}

@@ -1,0 +1,1041 @@
+{
+ "label": "C273 checking-worker evaluator result on labelled test fixtures; not route evidence",
+ "note": "the probe is not the assembly: its identities, geometry and poses cannot meet C255's expectations",
+ "pass": false,
+ "c255": {
+  "semantic": {
+   "outcome": "failed",
+   "fault": {
+    "code": "SEMANTIC",
+    "detail": "scene/id/0"
+   }
+  },
+  "geometry": {
+   "outcome": "failed",
+   "fault": {
+    "code": "GEOMETRY_COVERAGE",
+    "detail": "all 18 geometries"
+   }
+  },
+  "poses": {
+   "outcome": "failed",
+   "fault": {
+    "code": "POSE_COVERAGE",
+    "detail": "126 required rows"
+   }
+  }
+ },
+ "counts": {
+  "passed": 26,
+  "failed": 37,
+  "incomplete": 106
+ },
+ "faults": [
+  {
+   "part": "c255.semantic",
+   "code": "SEMANTIC",
+   "detail": "scene/id/0"
+  },
+  {
+   "part": "c255.geometry",
+   "code": "GEOMETRY_COVERAGE",
+   "detail": "all 18 geometries"
+  },
+  {
+   "part": "c255.poses",
+   "code": "POSE_COVERAGE",
+   "detail": "126 required rows"
+  },
+  {
+   "part": "cross-check",
+   "code": "CHECK_FAILED",
+   "detail": "objects/probe/checks/carrier/joint/lever/parameters/length: length parameter equals its blade's decoded extent along X"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "frame (derived)"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "sites[keyed-rack/demo/first/@system/origin] (derived)"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "sites[keyed-rack/demo/first/fingers/lower/@system/origin] (derived)"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "sites[keyed-rack/demo/first/fingers/lower/blade/@system/origin] (derived)"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "sites[keyed-rack/demo/first/fingers/middle/@system/origin] (derived)"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "sites[keyed-rack/demo/first/fingers/middle/blade/@system/origin] (derived)"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "sites[keyed-rack/demo/first/fingers/upper/@system/origin] (derived)"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "sites[keyed-rack/demo/first/fingers/upper/blade/@system/origin] (derived)"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "sites[keyed-rack/demo/second/@system/origin] (derived)"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "sites[keyed-rack/demo/second/fingers/bottom/@system/origin] (derived)"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "sites[keyed-rack/demo/second/fingers/bottom/blade/@system/origin] (derived)"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "sites[keyed-rack/demo/second/fingers/lower/@system/origin] (derived)"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "sites[keyed-rack/demo/second/fingers/lower/blade/@system/origin] (derived)"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "sites[keyed-rack/demo/second/fingers/middle/@system/origin] (derived)"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "sites[keyed-rack/demo/second/fingers/middle/blade/@system/origin] (derived)"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "sites[keyed-rack/demo/second/fingers/top/@system/origin] (derived)"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "sites[keyed-rack/demo/second/fingers/top/blade/@system/origin] (derived)"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "sites[keyed-rack/demo/second/fingers/upper/@system/origin] (derived)"
+  },
+  {
+   "part": "derived",
+   "code": "CHECK_FAILED",
+   "detail": "sites[keyed-rack/demo/second/fingers/upper/blade/@system/origin] (derived)"
+  }
+ ],
+ "crossChecks": [
+  {
+   "check": "length parameter equals its blade's decoded extent along X",
+   "property": "objects/probe/checks/carrier/joint/lever/parameters/length",
+   "outcome": "failed",
+   "detail": "no blade mesh or no length value"
+  },
+  {
+   "check": "declared primitive agrees with the decoded mesh",
+   "property": "objects/probe/checks/carrier/joint/lever/primitive",
+   "outcome": "passed",
+   "maxError": 5.960464455334602e-09,
+   "tolerance": 0.001,
+   "origin": "/nodes/0/extras/assembly/primitive"
+  },
+  {
+   "check": "appearance rounded to float32 equals the material's stored base color",
+   "property": "objects/probe/checks/carrier/joint/lever/appearance",
+   "outcome": "passed",
+   "origin": "/materials/0/pbrMetallicRoughness/baseColorFactor"
+  },
+  {
+   "check": "declared primitive agrees with the decoded mesh",
+   "property": "objects/probe/checks/carrier/joint/primitive",
+   "outcome": "passed",
+   "maxError": 4.610600165544376e-09,
+   "tolerance": 0.001,
+   "origin": "/nodes/1/extras/assembly/primitive"
+  },
+  {
+   "check": "appearance rounded to float32 equals the material's stored base color",
+   "property": "objects/probe/checks/carrier/joint/appearance",
+   "outcome": "passed",
+   "origin": "/materials/1/pbrMetallicRoughness/baseColorFactor"
+  },
+  {
+   "check": "placement claim equals the decoded pose at 0 s on a root node",
+   "property": "objects/probe/checks/carrier/placement",
+   "outcome": "passed",
+   "maxError": [
+    0.0,
+    0.0
+   ],
+   "tolerance": [
+    0.001,
+    0.001
+   ],
+   "origin": "/nodes/2/extras/assembly/placement"
+  },
+  {
+   "check": "declared primitive agrees with the decoded mesh",
+   "property": "objects/probe/checks/carrier/primitive",
+   "outcome": "passed",
+   "maxError": 1.1920928966180355e-08,
+   "tolerance": 0.001,
+   "origin": "/nodes/2/extras/assembly/primitive"
+  },
+  {
+   "check": "appearance rounded to float32 equals the material's stored base color",
+   "property": "objects/probe/checks/carrier/appearance",
+   "outcome": "passed",
+   "origin": "/materials/2/pbrMetallicRoughness/baseColorFactor"
+  },
+  {
+   "check": "declared primitive agrees with the decoded mesh",
+   "property": "objects/probe/checks/post/cap/primitive",
+   "outcome": "passed",
+   "maxError": 2.305300082772188e-09,
+   "tolerance": 0.001,
+   "origin": "/nodes/3/extras/assembly/primitive"
+  },
+  {
+   "check": "appearance rounded to float32 equals the material's stored base color",
+   "property": "objects/probe/checks/post/cap/appearance",
+   "outcome": "passed",
+   "origin": "/materials/1/pbrMetallicRoughness/baseColorFactor"
+  },
+  {
+   "check": "placement claim equals the decoded pose at 0 s on a root node",
+   "property": "objects/probe/checks/post/placement",
+   "outcome": "passed",
+   "maxError": [
+    0.0,
+    5.713665703746134e-11
+   ],
+   "tolerance": [
+    0.001,
+    0.001
+   ],
+   "origin": "/nodes/4/extras/assembly/placement"
+  },
+  {
+   "check": "declared primitive agrees with the decoded mesh",
+   "property": "objects/probe/checks/post/primitive",
+   "outcome": "passed",
+   "maxError": 1.4901161138336505e-09,
+   "tolerance": 0.001,
+   "origin": "/nodes/4/extras/assembly/primitive"
+  },
+  {
+   "check": "appearance rounded to float32 equals the material's stored base color",
+   "property": "objects/probe/checks/post/appearance",
+   "outcome": "passed",
+   "origin": "/materials/2/pbrMetallicRoughness/baseColorFactor"
+  },
+  {
+   "check": "move velocity times elapsed time equals the decoded displacement",
+   "property": "actions/probe/checks/slide",
+   "outcome": "passed",
+   "maxError": 0.0,
+   "tolerance": 0.001,
+   "origin": "/scenes/0/extras/assembly/actions/0"
+  },
+  {
+   "check": "scene duration equals the animation's last stored time",
+   "property": "scene/duration_s",
+   "outcome": "passed",
+   "maxError": 0.0,
+   "tolerance": 1e-06,
+   "origin": "/scenes/0/extras/assembly/duration_s"
+  },
+  {
+   "check": "asset.generator names the recorded exporter",
+   "property": "asset/generator",
+   "outcome": "passed",
+   "detail": "observed 'Khronos glTF Blender I/O v4.3.47', recorded 'Khronos glTF Blender I/O v4.3.47'",
+   "origin": "/asset/generator"
+  },
+  {
+   "check": "no node, mesh, material or scene carries extras other than the two assembly records",
+   "property": "extras",
+   "outcome": "passed"
+  }
+ ],
+ "profile": [
+  {
+   "check": "asset.version is 2.0",
+   "property": "profile (contract 3.4)",
+   "outcome": "passed",
+   "detail": "observed '2.0'"
+  },
+  {
+   "check": "no extensionsUsed and no extensions object",
+   "property": "profile (contract 3.4)",
+   "outcome": "passed"
+  },
+  {
+   "check": "no camera, light, skin or morph target",
+   "property": "profile (contract 3.4)",
+   "outcome": "passed"
+  },
+  {
+   "check": "scene 0 is the only scene and the default scene",
+   "property": "profile (contract 3.4)",
+   "outcome": "passed",
+   "detail": "1 scenes, default 0"
+  },
+  {
+   "check": "every node belongs to scene 0's tree and its roots have no parent",
+   "property": "profile (contract 3.4)",
+   "outcome": "passed"
+  },
+  {
+   "check": "each node has one mesh with one primitive of float32 POSITION, indices and optionally NORMAL",
+   "property": "profile (contract 3.4)",
+   "outcome": "passed"
+  },
+  {
+   "check": "exactly one animation",
+   "property": "profile (contract 3.4)",
+   "outcome": "passed",
+   "detail": "1 animations"
+  },
+  {
+   "check": "stored scales (judged by C255's pose predicates, not here)",
+   "property": "profile (contract 3.4)",
+   "outcome": "observed",
+   "detail": "none"
+  },
+  {
+   "check": "stored times at the seven observation times (a missing one leaves its pose missing)",
+   "property": "profile (contract 3.4)",
+   "outcome": "observed",
+   "detail": "0 missing poses"
+  }
+ ],
+ "failedAndIncompleteRows": [
+  {
+   "property": "semantic.scene",
+   "outcome": "failed",
+   "fault": {
+    "code": "SEMANTIC",
+    "detail": "scene/id/0"
+   }
+  },
+  {
+   "property": "semantic.events",
+   "outcome": "failed",
+   "fault": {
+    "code": "SEMANTIC",
+    "detail": "events/0/operations"
+   }
+  },
+  {
+   "property": "semantic.objects[keyed-rack/demo/first]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.objects[keyed-rack/demo/first/fingers/lower]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.objects[keyed-rack/demo/first/fingers/lower/blade]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.objects[keyed-rack/demo/first/fingers/middle]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.objects[keyed-rack/demo/first/fingers/middle/blade]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.objects[keyed-rack/demo/first/fingers/upper]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.objects[keyed-rack/demo/first/fingers/upper/blade]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.objects[keyed-rack/demo/second]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.objects[keyed-rack/demo/second/fingers/bottom]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.objects[keyed-rack/demo/second/fingers/bottom/blade]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.objects[keyed-rack/demo/second/fingers/lower]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.objects[keyed-rack/demo/second/fingers/lower/blade]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.objects[keyed-rack/demo/second/fingers/middle]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.objects[keyed-rack/demo/second/fingers/middle/blade]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.objects[keyed-rack/demo/second/fingers/top]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.objects[keyed-rack/demo/second/fingers/top/blade]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.objects[keyed-rack/demo/second/fingers/upper]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.objects[keyed-rack/demo/second/fingers/upper/blade]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.objects[probe/checks/carrier]",
+   "outcome": "failed",
+   "reason": "an identity that the requested meaning does not admit"
+  },
+  {
+   "property": "semantic.objects[probe/checks/carrier/joint]",
+   "outcome": "failed",
+   "reason": "an identity that the requested meaning does not admit"
+  },
+  {
+   "property": "semantic.objects[probe/checks/carrier/joint/lever]",
+   "outcome": "failed",
+   "reason": "an identity that the requested meaning does not admit"
+  },
+  {
+   "property": "semantic.objects[probe/checks/post]",
+   "outcome": "failed",
+   "reason": "an identity that the requested meaning does not admit"
+  },
+  {
+   "property": "semantic.objects[probe/checks/post/cap]",
+   "outcome": "failed",
+   "reason": "an identity that the requested meaning does not admit"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/first/fingers/lower/pivot]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/first/fingers/lower/blade/base]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/first/fingers/middle/pivot]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/first/fingers/middle/blade/base]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/first/fingers/upper/pivot]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/first/fingers/upper/blade/base]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/bottom/pivot]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/bottom/blade/base]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/lower/pivot]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/lower/blade/base]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/middle/pivot]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/middle/blade/base]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/top/pivot]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/top/blade/base]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/upper/pivot]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/upper/blade/base]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/first/@system/origin]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/first/fingers/lower/@system/origin]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/first/fingers/lower/blade/@system/origin]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/first/fingers/middle/@system/origin]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/first/fingers/middle/blade/@system/origin]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/first/fingers/upper/@system/origin]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/first/fingers/upper/blade/@system/origin]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/@system/origin]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/bottom/@system/origin]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/bottom/blade/@system/origin]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/lower/@system/origin]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/lower/blade/@system/origin]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/middle/@system/origin]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/middle/blade/@system/origin]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/top/@system/origin]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/top/blade/@system/origin]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/upper/@system/origin]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[keyed-rack/demo/second/fingers/upper/blade/@system/origin]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.sites[probe/checks/carrier/@system/origin]",
+   "outcome": "failed",
+   "reason": "an identity that the requested meaning does not admit"
+  },
+  {
+   "property": "semantic.sites[probe/checks/carrier/joint/@system/origin]",
+   "outcome": "failed",
+   "reason": "an identity that the requested meaning does not admit"
+  },
+  {
+   "property": "semantic.sites[probe/checks/carrier/joint/centre]",
+   "outcome": "failed",
+   "reason": "an identity that the requested meaning does not admit"
+  },
+  {
+   "property": "semantic.sites[probe/checks/carrier/joint/lever/@system/origin]",
+   "outcome": "failed",
+   "reason": "an identity that the requested meaning does not admit"
+  },
+  {
+   "property": "semantic.sites[probe/checks/carrier/joint/lever/end]",
+   "outcome": "failed",
+   "reason": "an identity that the requested meaning does not admit"
+  },
+  {
+   "property": "semantic.sites[probe/checks/post/@system/origin]",
+   "outcome": "failed",
+   "reason": "an identity that the requested meaning does not admit"
+  },
+  {
+   "property": "semantic.sites[probe/checks/post/cap/@system/origin]",
+   "outcome": "failed",
+   "reason": "an identity that the requested meaning does not admit"
+  },
+  {
+   "property": "semantic.follows[keyed-rack/demo/first/fingers/lower/mounting]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.follows[keyed-rack/demo/first/fingers/middle/mounting]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.follows[keyed-rack/demo/first/fingers/upper/mounting]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.follows[keyed-rack/demo/second/fingers/bottom/mounting]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.follows[keyed-rack/demo/second/fingers/lower/mounting]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.follows[keyed-rack/demo/second/fingers/middle/mounting]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.follows[keyed-rack/demo/second/fingers/top/mounting]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.follows[keyed-rack/demo/second/fingers/upper/mounting]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.hinges[keyed-rack/demo/first/fingers/lower/flex]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.hinges[keyed-rack/demo/first/fingers/middle/flex]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.hinges[keyed-rack/demo/first/fingers/upper/flex]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.hinges[keyed-rack/demo/second/fingers/bottom/flex]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.hinges[keyed-rack/demo/second/fingers/lower/flex]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.hinges[keyed-rack/demo/second/fingers/middle/flex]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.hinges[keyed-rack/demo/second/fingers/top/flex]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.hinges[keyed-rack/demo/second/fingers/upper/flex]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.actions[keyed-rack/demo/flex]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.actions[keyed-rack/demo/travel]",
+   "outcome": "incomplete",
+   "reason": "not observed in the delivery"
+  },
+  {
+   "property": "semantic.actions[probe/checks/slide]",
+   "outcome": "failed",
+   "reason": "an identity that the requested meaning does not admit"
+  },
+  {
+   "property": "geometry[keyed-rack/demo/first]",
+   "outcome": "incomplete",
+   "reason": "no decoded mesh for this identity"
+  },
+  {
+   "property": "geometry[keyed-rack/demo/first/fingers/lower]",
+   "outcome": "incomplete",
+   "reason": "no decoded mesh for this identity"
+  },
+  {
+   "property": "geometry[keyed-rack/demo/first/fingers/lower/blade]",
+   "outcome": "incomplete",
+   "reason": "no decoded mesh for this identity"
+  },
+  {
+   "property": "geometry[keyed-rack/demo/first/fingers/middle]",
+   "outcome": "incomplete",
+   "reason": "no decoded mesh for this identity"
+  },
+  {
+   "property": "geometry[keyed-rack/demo/first/fingers/middle/blade]",
+   "outcome": "incomplete",
+   "reason": "no decoded mesh for this identity"
+  },
+  {
+   "property": "geometry[keyed-rack/demo/first/fingers/upper]",
+   "outcome": "incomplete",
+   "reason": "no decoded mesh for this identity"
+  },
+  {
+   "property": "geometry[keyed-rack/demo/first/fingers/upper/blade]",
+   "outcome": "incomplete",
+   "reason": "no decoded mesh for this identity"
+  },
+  {
+   "property": "geometry[keyed-rack/demo/second]",
+   "outcome": "incomplete",
+   "reason": "no decoded mesh for this identity"
+  },
+  {
+   "property": "geometry[keyed-rack/demo/second/fingers/bottom]",
+   "outcome": "incomplete",
+   "reason": "no decoded mesh for this identity"
+  },
+  {
+   "property": "geometry[keyed-rack/demo/second/fingers/bottom/blade]",
+   "outcome": "incomplete",
+   "reason": "no decoded mesh for this identity"
+  },
+  {
+   "property": "geometry[keyed-rack/demo/second/fingers/lower]",
+   "outcome": "incomplete",
+   "reason": "no decoded mesh for this identity"
+  },
+  {
+   "property": "geometry[keyed-rack/demo/second/fingers/lower/blade]",
+   "outcome": "incomplete",
+   "reason": "no decoded mesh for this identity"
+  },
+  {
+   "property": "geometry[keyed-rack/demo/second/fingers/middle]",
+   "outcome": "incomplete",
+   "reason": "no decoded mesh for this identity"
+  },
+  {
+   "property": "geometry[keyed-rack/demo/second/fingers/middle/blade]",
+   "outcome": "incomplete",
+   "reason": "no decoded mesh for this identity"
+  },
+  {
+   "property": "geometry[keyed-rack/demo/second/fingers/top]",
+   "outcome": "incomplete",
+   "reason": "no decoded mesh for this identity"
+  },
+  {
+   "property": "geometry[keyed-rack/demo/second/fingers/top/blade]",
+   "outcome": "incomplete",
+   "reason": "no decoded mesh for this identity"
+  },
+  {
+   "property": "geometry[keyed-rack/demo/second/fingers/upper]",
+   "outcome": "incomplete",
+   "reason": "no decoded mesh for this identity"
+  },
+  {
+   "property": "geometry[keyed-rack/demo/second/fingers/upper/blade]",
+   "outcome": "incomplete",
+   "reason": "no decoded mesh for this identity"
+  },
+  {
+   "property": "geometry (extra identities)",
+   "outcome": "failed",
+   "reason": "5 decoded meshes of identities that the requested meaning does not admit"
+  },
+  {
+   "property": "poses[keyed-rack/demo/first]",
+   "outcome": "incomplete",
+   "reason": "no observed pose at [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0] s"
+  },
+  {
+   "property": "poses[keyed-rack/demo/first/fingers/lower]",
+   "outcome": "incomplete",
+   "reason": "no observed pose at [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0] s"
+  },
+  {
+   "property": "poses[keyed-rack/demo/first/fingers/lower/blade]",
+   "outcome": "incomplete",
+   "reason": "no observed pose at [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0] s"
+  },
+  {
+   "property": "poses[keyed-rack/demo/first/fingers/middle]",
+   "outcome": "incomplete",
+   "reason": "no observed pose at [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0] s"
+  },
+  {
+   "property": "poses[keyed-rack/demo/first/fingers/middle/blade]",
+   "outcome": "incomplete",
+   "reason": "no observed pose at [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0] s"
+  },
+  {
+   "property": "poses[keyed-rack/demo/first/fingers/upper]",
+   "outcome": "incomplete",
+   "reason": "no observed pose at [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0] s"
+  },
+  {
+   "property": "poses[keyed-rack/demo/first/fingers/upper/blade]",
+   "outcome": "incomplete",
+   "reason": "no observed pose at [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0] s"
+  },
+  {
+   "property": "poses[keyed-rack/demo/second]",
+   "outcome": "incomplete",
+   "reason": "no observed pose at [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0] s"
+  },
+  {
+   "property": "poses[keyed-rack/demo/second/fingers/bottom]",
+   "outcome": "incomplete",
+   "reason": "no observed pose at [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0] s"
+  },
+  {
+   "property": "poses[keyed-rack/demo/second/fingers/bottom/blade]",
+   "outcome": "incomplete",
+   "reason": "no observed pose at [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0] s"
+  },
+  {
+   "property": "poses[keyed-rack/demo/second/fingers/lower]",
+   "outcome": "incomplete",
+   "reason": "no observed pose at [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0] s"
+  },
+  {
+   "property": "poses[keyed-rack/demo/second/fingers/lower/blade]",
+   "outcome": "incomplete",
+   "reason": "no observed pose at [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0] s"
+  },
+  {
+   "property": "poses[keyed-rack/demo/second/fingers/middle]",
+   "outcome": "incomplete",
+   "reason": "no observed pose at [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0] s"
+  },
+  {
+   "property": "poses[keyed-rack/demo/second/fingers/middle/blade]",
+   "outcome": "incomplete",
+   "reason": "no observed pose at [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0] s"
+  },
+  {
+   "property": "poses[keyed-rack/demo/second/fingers/top]",
+   "outcome": "incomplete",
+   "reason": "no observed pose at [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0] s"
+  },
+  {
+   "property": "poses[keyed-rack/demo/second/fingers/top/blade]",
+   "outcome": "incomplete",
+   "reason": "no observed pose at [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0] s"
+  },
+  {
+   "property": "poses[keyed-rack/demo/second/fingers/upper]",
+   "outcome": "incomplete",
+   "reason": "no observed pose at [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0] s"
+  },
+  {
+   "property": "poses[keyed-rack/demo/second/fingers/upper/blade]",
+   "outcome": "incomplete",
+   "reason": "no observed pose at [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0] s"
+  },
+  {
+   "property": "poses (extra identities)",
+   "outcome": "failed",
+   "reason": "5 extra identities"
+  },
+  {
+   "check": "length parameter equals its blade's decoded extent along X",
+   "property": "objects/probe/checks/carrier/joint/lever/parameters/length - length parameter equals its blade's decoded extent along X",
+   "outcome": "failed",
+   "detail": "no blade mesh or no length value"
+  },
+  {
+   "property": "frame (derived)",
+   "outcome": "failed"
+  },
+  {
+   "property": "sites[keyed-rack/demo/first/@system/origin] (derived)",
+   "outcome": "failed"
+  },
+  {
+   "property": "sites[keyed-rack/demo/first/fingers/lower/@system/origin] (derived)",
+   "outcome": "failed"
+  },
+  {
+   "property": "sites[keyed-rack/demo/first/fingers/lower/blade/@system/origin] (derived)",
+   "outcome": "failed"
+  },
+  {
+   "property": "sites[keyed-rack/demo/first/fingers/middle/@system/origin] (derived)",
+   "outcome": "failed"
+  },
+  {
+   "property": "sites[keyed-rack/demo/first/fingers/middle/blade/@system/origin] (derived)",
+   "outcome": "failed"
+  },
+  {
+   "property": "sites[keyed-rack/demo/first/fingers/upper/@system/origin] (derived)",
+   "outcome": "failed"
+  },
+  {
+   "property": "sites[keyed-rack/demo/first/fingers/upper/blade/@system/origin] (derived)",
+   "outcome": "failed"
+  },
+  {
+   "property": "sites[keyed-rack/demo/second/@system/origin] (derived)",
+   "outcome": "failed"
+  },
+  {
+   "property": "sites[keyed-rack/demo/second/fingers/bottom/@system/origin] (derived)",
+   "outcome": "failed"
+  },
+  {
+   "property": "sites[keyed-rack/demo/second/fingers/bottom/blade/@system/origin] (derived)",
+   "outcome": "failed"
+  },
+  {
+   "property": "sites[keyed-rack/demo/second/fingers/lower/@system/origin] (derived)",
+   "outcome": "failed"
+  },
+  {
+   "property": "sites[keyed-rack/demo/second/fingers/lower/blade/@system/origin] (derived)",
+   "outcome": "failed"
+  },
+  {
+   "property": "sites[keyed-rack/demo/second/fingers/middle/@system/origin] (derived)",
+   "outcome": "failed"
+  },
+  {
+   "property": "sites[keyed-rack/demo/second/fingers/middle/blade/@system/origin] (derived)",
+   "outcome": "failed"
+  },
+  {
+   "property": "sites[keyed-rack/demo/second/fingers/top/@system/origin] (derived)",
+   "outcome": "failed"
+  },
+  {
+   "property": "sites[keyed-rack/demo/second/fingers/top/blade/@system/origin] (derived)",
+   "outcome": "failed"
+  },
+  {
+   "property": "sites[keyed-rack/demo/second/fingers/upper/@system/origin] (derived)",
+   "outcome": "failed"
+  },
+  {
+   "property": "sites[keyed-rack/demo/second/fingers/upper/blade/@system/origin] (derived)",
+   "outcome": "failed"
+  }
+ ]
+}

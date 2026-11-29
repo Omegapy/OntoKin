@@ -1,0 +1,439 @@
+{
+ "schema": "ontokin.c273.extension-controls/1",
+ "contractVersion": 3,
+ "controls": [
+  {
+   "id": "X01",
+   "case": "V1",
+   "description": "a changed shared definition promoted with a consistent record",
+   "expectedFailingCheck": "definitions unchanged",
+   "faulty": {
+    "pass": false,
+    "failingChecks": [
+     "candidate closure bound to the manifest (the frozen endpoint or candidate, the start patched)",
+     "definitions unchanged",
+     "rebuild closure bound to the manifest",
+     "retained closure bound to the manifest",
+     "source locality by tokens (A.3)",
+     "source revisions recomputed from the closure bytes (A.2)"
+    ],
+    "codes": [
+     "DEFINITIONS",
+     "SOURCE_BYTES",
+     "SOURCE_LOCALITY",
+     "SOURCE_REVISION"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "failingChecks": []
+   },
+   "routeRefusal": null,
+   "controlPassed": true
+  },
+  {
+   "id": "X02",
+   "case": "V1",
+   "description": "a changed sibling parameter beside the selected edit (not the frozen endpoint)",
+   "expectedFailingCheck": "candidate closure bound to the manifest (the frozen endpoint or candidate, the start patched)",
+   "faulty": {
+    "pass": false,
+    "failingChecks": [
+     "candidate closure bound to the manifest (the frozen endpoint or candidate, the start patched)",
+     "rebuild closure bound to the manifest",
+     "retained closure bound to the manifest",
+     "source locality by tokens (A.3)",
+     "source revisions recomputed from the closure bytes (A.2)"
+    ],
+    "codes": [
+     "SOURCE_BYTES",
+     "SOURCE_LOCALITY",
+     "SOURCE_REVISION"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "failingChecks": []
+   },
+   "routeRefusal": null,
+   "controlPassed": true
+  },
+  {
+   "id": "X03",
+   "case": "V1",
+   "description": "a manifest whose V1 patch also changes a sibling value (two NUMBER tokens)",
+   "expectedFailingCheck": "source locality by tokens (A.3)",
+   "faulty": {
+    "pass": false,
+    "failingChecks": [
+     "source locality by tokens (A.3)"
+    ],
+    "codes": [
+     "SOURCE_LOCALITY"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "failingChecks": []
+   },
+   "routeRefusal": null,
+   "controlPassed": true
+  },
+  {
+   "id": "X04",
+   "case": "V1",
+   "description": "an undeclared file in the promoted closure",
+   "expectedFailingCheck": "no undeclared file",
+   "faulty": {
+    "pass": false,
+    "failingChecks": [
+     "candidate closure bound to the manifest (the frozen endpoint or candidate, the start patched)",
+     "no undeclared file",
+     "rebuild closure bound to the manifest",
+     "retained closure bound to the manifest",
+     "source revisions recomputed from the closure bytes (A.2)"
+    ],
+    "codes": [
+     "SOURCE_CLOSURE",
+     "SOURCE_REVISION"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "failingChecks": []
+   },
+   "routeRefusal": null,
+   "controlPassed": true
+  },
+  {
+   "id": "X05",
+   "case": "V1",
+   "description": "a rebuild workspace that held an undeclared input",
+   "expectedFailingCheck": "no undeclared file",
+   "faulty": {
+    "pass": false,
+    "failingChecks": [
+     "no undeclared file",
+     "rebuild under the byte-identity rule (3.6)"
+    ],
+    "codes": [
+     "REBUILD_PLACED",
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "failingChecks": []
+   },
+   "routeRefusal": null,
+   "controlPassed": true
+  },
+  {
+   "id": "X06",
+   "case": "V1",
+   "description": "a candidate whose parent is not the starting accepted revision",
+   "expectedFailingCheck": "candidate parent is the starting accepted revision; not stale",
+   "faulty": {
+    "pass": false,
+    "failingChecks": [
+     "candidate parent is the starting accepted revision; not stale"
+    ],
+    "codes": [
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "failingChecks": []
+   },
+   "routeRefusal": null,
+   "controlPassed": true
+  },
+  {
+   "id": "X07",
+   "case": "V1",
+   "description": "a valid edit recorded without a new accepted revision (stale accepted revision)",
+   "expectedFailingCheck": "valid case: accepted and retained bytes equal the accepted candidate's",
+   "faulty": {
+    "pass": false,
+    "failingChecks": [
+     "valid case: accepted and retained bytes equal the accepted candidate's"
+    ],
+    "codes": [
+     "STALE_REVISION"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "failingChecks": []
+   },
+   "routeRefusal": null,
+   "controlPassed": true
+  },
+  {
+   "id": "X08",
+   "case": "V1",
+   "description": "acceptance asserted while the accepted state is the start",
+   "expectedFailingCheck": "valid case: accepted and retained bytes equal the accepted candidate's",
+   "faulty": {
+    "pass": false,
+    "failingChecks": [
+     "rebuild closure bound to the manifest",
+     "rebuild under the byte-identity rule (3.6)",
+     "retained closure bound to the manifest",
+     "source revisions recomputed from the closure bytes (A.2)",
+     "valid case: accepted and retained bytes equal the accepted candidate's"
+    ],
+    "codes": [
+     "REBUILD_PLACED",
+     "SEMANTIC",
+     "SOURCE_BYTES",
+     "SOURCE_REVISION"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "failingChecks": []
+   },
+   "routeRefusal": null,
+   "controlPassed": true
+  },
+  {
+   "id": "X09",
+   "case": "N1",
+   "description": "the 0.75 kg candidate promoted",
+   "expectedFailingCheck": "N1: retained equals the start in every byte; no output",
+   "faulty": {
+    "pass": false,
+    "failingChecks": [
+     "N1: retained equals the start in every byte; no output",
+     "N1: the route-refusal predicate (A.3)",
+     "rebuild under the byte-identity rule (3.6)",
+     "retained closure bound to the manifest",
+     "source revisions recomputed from the closure bytes (A.2)"
+    ],
+    "codes": [
+     "REBUILD_SOURCE",
+     "SEMANTIC",
+     "SHAPE",
+     "SOURCE_BYTES",
+     "SOURCE_REVISION"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "failingChecks": []
+   },
+   "routeRefusal": {
+    "credited": false
+   },
+   "controlPassed": true
+  },
+  {
+   "id": "X10",
+   "case": "N1",
+   "description": "the invalid candidate accepted for a while (invalidEverAccepted true)",
+   "expectedFailingCheck": "state, decision and artifact forms (A.3)",
+   "faulty": {
+    "pass": false,
+    "failingChecks": [
+     "state, decision and artifact forms (A.3)"
+    ],
+    "codes": [
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "failingChecks": []
+   },
+   "routeRefusal": {
+    "credited": false
+   },
+   "controlPassed": true
+  },
+  {
+   "id": "X11",
+   "case": "N1",
+   "description": "a rejection by the harness alone (the accepted state is protected, no route credit)",
+   "expectedFailingCheck": "N1: the route-refusal predicate (A.3)",
+   "faulty": {
+    "pass": false,
+    "failingChecks": [
+     "N1: the route-refusal predicate (A.3)"
+    ],
+    "codes": [
+     "N1_ROUTE_REJECTION"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "failingChecks": []
+   },
+   "routeRefusal": {
+    "credited": false,
+    "mechanism": "harness",
+    "protected": true
+   },
+   "controlPassed": true
+  },
+  {
+   "id": "X12",
+   "case": "N1",
+   "description": "a route refusal that names no check",
+   "expectedFailingCheck": "N1: the route-refusal predicate (A.3)",
+   "faulty": {
+    "pass": false,
+    "failingChecks": [
+     "N1: the route-refusal predicate (A.3)"
+    ],
+    "codes": [
+     "N1_ROUTE_REJECTION"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "failingChecks": []
+   },
+   "routeRefusal": {
+    "credited": false,
+    "mechanism": "unclassified-route-refusal",
+    "protected": true
+   },
+   "controlPassed": true
+  },
+  {
+   "id": "X13",
+   "case": "N1",
+   "description": "a refusal line that names another received unit",
+   "expectedFailingCheck": "N1: the route-refusal predicate (A.3)",
+   "faulty": {
+    "pass": false,
+    "failingChecks": [
+     "N1: the route-refusal predicate (A.3)"
+    ],
+    "codes": [
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "failingChecks": []
+   },
+   "routeRefusal": {
+    "credited": false,
+    "mechanism": "script_unit_validator",
+    "protected": true
+   },
+   "controlPassed": true
+  },
+  {
+   "id": "X14",
+   "case": "V1",
+   "description": "the manifest bytes differ from the ones the record names",
+   "expectedFailingCheck": "routeManifestSha256 is the SHA-256 of the given manifest bytes, which parse to the given manifest",
+   "faulty": {
+    "pass": false,
+    "failingChecks": [
+     "routeManifestSha256 is the SHA-256 of the given manifest bytes, which parse to the given manifest"
+    ],
+    "codes": [
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "failingChecks": []
+   },
+   "routeRefusal": null,
+   "controlPassed": true
+  },
+  {
+   "id": "X15",
+   "case": "V1",
+   "description": "an empty file in route/ (contract 3.1)",
+   "expectedFailingCheck": "route manifest format (A.1)",
+   "faulty": {
+    "pass": false,
+    "failingChecks": [
+     "route manifest format (A.1)"
+    ],
+    "codes": [
+     "MANIFEST"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "failingChecks": []
+   },
+   "routeRefusal": null,
+   "controlPassed": true
+  },
+  {
+   "id": "X16",
+   "case": "V1",
+   "description": "a closure that uses Blender's rigid-body interface (obj.rigid_body.mass)",
+   "expectedFailingCheck": "closure source scan for Blender's rigid-body and physics interface (4.2)",
+   "faulty": {
+    "pass": false,
+    "failingChecks": [
+     "closure source scan for Blender's rigid-body and physics interface (4.2)"
+    ],
+    "codes": [
+     "SOURCE_MATTER"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "failingChecks": []
+   },
+   "routeRefusal": null,
+   "controlPassed": true
+  },
+  {
+   "id": "X17",
+   "case": "V1",
+   "description": "a rebuild whose artifact differs from the retained one",
+   "expectedFailingCheck": "rebuild under the byte-identity rule (3.6)",
+   "faulty": {
+    "pass": false,
+    "failingChecks": [
+     "rebuild under the byte-identity rule (3.6)"
+    ],
+    "codes": [
+     "REBUILD_BYTES"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "failingChecks": []
+   },
+   "routeRefusal": null,
+   "controlPassed": true
+  },
+  {
+   "id": "X18",
+   "case": "V1",
+   "description": "an exporter setting other than contract 3.3's",
+   "expectedFailingCheck": "tools, settings and notApplicable (A.3)",
+   "faulty": {
+    "pass": false,
+    "failingChecks": [
+     "tools, settings and notApplicable (A.3)"
+    ],
+    "codes": [
+     "SEMANTIC"
+    ]
+   },
+   "twin": {
+    "pass": true,
+    "failingChecks": []
+   },
+   "routeRefusal": null,
+   "controlPassed": true
+  }
+ ],
+ "allControlsPassed": true,
+ "statement": "Evaluator controls on labelled synthetic records; never case outcomes and never route evidence.",
+ "label": "C273 checking-worker evaluator result on labelled test fixtures; not route evidence"
+}
