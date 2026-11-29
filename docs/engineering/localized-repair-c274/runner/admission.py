@@ -1,6 +1,6 @@
 """Write the trial admission record beside the unchanged run plan (TASK-044, REQ-032).
 
-    .venv/bin/python docs/engineering/localized-repair-c274/runner/admission.py --schedule-run RUN_DIR --out TRIAL-ADMISSION.json
+    .venv/bin/python docs/engineering/localized-repair-c274/runner/admission.py --schedule-run RUN_DIR_OR_SUMMARY --out TRIAL-ADMISSION.json
 
 It fills every field that RUN-PLAN.json leaves null for the two-route run, binds every input to
 an exact version (the launch command's own `bindings()`), answers each blocking requirement of
@@ -21,6 +21,57 @@ import limits  # noqa: E402
 import qualify_trial  # noqa: E402
 
 
+EVIDENCE = HERE.parent / "evidence"
+
+
+def _json(path: Path):
+    try:
+        return json.loads(path.read_bytes())
+    except (OSError, ValueError):
+        return None
+
+
+def measured_readers(recorded: dict) -> dict:
+    """The reader's identity measured at this revision, file by file, beside C273's recorded identity."""
+    measured = {path: common.sha256((common.ROOT / path).read_bytes()) for path in sorted(recorded)}
+    return {"files": measured, "equalToC273": measured == recorded,
+            "c273": "docs/engineering/localized-repair-c273/ADMISSION.json"}
+
+
+def blocking_states(schedule: dict) -> list[dict]:
+    """Each blocking requirement's state from the committed evidence: met, partly met or unmet, with a note."""
+    controls = _json(EVIDENCE / "controls" / "RUNNER-CONTROLS.json") or {}
+    parity = _json(EVIDENCE / "controls" / "PARITY-THROUGH-RUNNER.json") or {}
+    access = _json(EVIDENCE / "controls" / "ACCESS-BOUNDARY.json") or {}
+    package = _json(EVIDENCE / "c273-package" / "PACKAGE-RUN.json") or {}
+    boundary = _json(HERE.parent / "checks" / "results" / "boundary-controls.json") or {}
+    toy = _json(EVIDENCE / "toy-task" / "TOY-TASK.json")
+    controls_ok = bool(controls.get("controls")) and all(c.get("passed") for c in controls["controls"])
+    parity_ok = bool(parity.get("controls")) and all(c.get("passed") for c in parity["controls"])
+    attempts = schedule.get("attempts") or []
+    schedule_ok = len(attempts) == 36 and all(a.get("state") in ("passed", "failed") for a in attempts)
+    preflight = {c["check"]: c["state"] for c in schedule.get("preflight") or []}
+    oracle = controls_ok and parity_ok and package.get("passed") is True and boundary.get("allPassed") is True
+    return [
+        {"state": "partly met" if oracle else "unmet",
+         "note": ("for this family and this host; every positive, adversarial, parity and boundary control passed and C273's "
+                  "package passed again, but on the OntoKin route the time tolerance is not observable apart (limits)") if oracle
+                 else "a control, the package or a boundary control did not pass",
+         "evidence": ["CONTROLS.md", "evidence/controls/", "evidence/c273-package/", "checks/results/boundary-controls.json"]},
+        {"state": "met" if controls_ok and schedule_ok and access.get("passed") else "unmet",
+         "note": "for this family and this host; the runner has run no measured attempt",
+         "evidence": ["runner/", "evidence/controls/", "evidence/schedule-run/"]},
+        {"state": "met" if toy and (common.SCOPE / "RUN-PLAN-AMENDMENT-1.json").exists() else "unmet",
+         "note": "under RUN-PLAN-AMENDMENT-1.json, with the limits below",
+         "evidence": ["EXECUTION-CONTRACT.md", "evidence/toy-task/TOY-TASK.json", "RUN-PLAN-AMENDMENT-1.json"]},
+        {"state": "met" if preflight.get("Blender executable") == "passed" else "unmet", "note": "for this host",
+         "evidence": ["../localized-repair-c273/evidence/BLENDER-DEPENDENCY.json", "evidence/schedule-run/ (preflight)"]},
+        {"state": "met" if preflight.get("bindings: inputs") == "passed" else "unmet",
+         "note": "the equivalence of the packs is judged by the independent review",
+         "evidence": ["inputs/INPUTS.json", "this record's routeInputs and routeRoster"]},
+        {"state": "unmet", "note": "it blocks an advantage study only, not this qualification", "evidence": []}]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--schedule-run", required=True)
@@ -34,8 +85,12 @@ def main() -> int:
     c273 = json.loads((common.C273 / "ADMISSION.json").read_bytes())
     plan = limits.plan_in_force()
     inputs = json.loads(common.INPUTS.read_bytes())
-    schedule = json.loads((Path(args.schedule_run) / "results.json").read_bytes())
+    source = Path(args.schedule_run)
+    schedule = json.loads((source / "results.json" if source.is_dir() else source).read_bytes())
     admitted_revision = qualify_trial.git("rev-parse", "HEAD")
+    admitted_tree = qualify_trial.git("rev-parse", "HEAD^{tree}")
+    states = blocking_states(schedule)
+    readers = {route: measured_readers(c273["routes"][route]["artifactReaderIdentity"]) for route in ("ontokin", "blender_python")}
     doc = {
         "schema": "ontokin.c274.trial-admission/1",
         "beside": {"runPlan": {"path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
@@ -43,6 +98,7 @@ def main() -> int:
                    "c273Admission": {"path": "docs/engineering/localized-repair-c273/ADMISSION.json",
                                      "sha256": common.sha256((common.C273 / "ADMISSION.json").read_bytes()), "unchanged": True}},
         "admittedRevision": admitted_revision,
+        "admittedTree": admitted_tree,
         "reviewedRevision": None,
         "reviewedRevisionNote": "Filled by a records-only commit after the independent review (REQ-033) confirms the candidate",
         "decision": "admitted",
@@ -75,21 +131,16 @@ def main() -> int:
             "toolsAndDependencyClosure": {"ontokin": {"implementation": bindings["tools"]["ontokin"]["implementation"],
                                                       "rebuild": "C272's clean rebuild from the run's revision, installed alone as a wheel"},
                                           "blender_python": bindings["tools"]["blender_python"], "openusd_native": None},
-            "artifactReaderIdentity": {"ontokin": c273["routes"]["ontokin"]["artifactReaderIdentity"],
-                                       "blender_python": c273["routes"]["blender_python"]["artifactReaderIdentity"],
+            "artifactReaderIdentity": {"ontokin": readers["ontokin"], "blender_python": readers["blender_python"],
                                        "trialChecks": bindings["checks"], "openusd_native": None}},
         "routeRoster": {"qualifiedRoutes": ["ontokin", "blender_python"],
                         "openusd_native": "unavailable and unqualified for this run; OpenUSD tools exist on the owner's Mac (OPENUSD-INVENTORY.json) but no route is assessed"},
         "bindings": bindings,
         "blockingRequirementStates": "each state is met, partly met or unmet; its note narrows it",
-        "blockingRequirements": [
-            {"requirement": rp["executionAdmission"]["blockingRequirements"][0], "state": "met", "note": "for this family and this host", "evidence": ["CONTROLS.md", "checks/results/boundary-controls.json", "evidence/c273-package/"]},
-            {"requirement": rp["executionAdmission"]["blockingRequirements"][1], "state": "met", "note": "for this family and this host; the runner has run no measured attempt", "evidence": ["runner/", "evidence/controls/", "evidence/schedule-run/"]},
-            {"requirement": rp["executionAdmission"]["blockingRequirements"][2], "state": "met", "note": "under RUN-PLAN-AMENDMENT-1.json, with the limits below", "evidence": ["EXECUTION-CONTRACT.md", "evidence/toy-task/TOY-TASK.json", "RUN-PLAN-AMENDMENT-1.json"]},
-            {"requirement": rp["executionAdmission"]["blockingRequirements"][3], "state": "met", "note": "for this host", "evidence": ["../localized-repair-c273/evidence/BLENDER-DEPENDENCY.json", "the launch command's preflight"]},
-            {"requirement": rp["executionAdmission"]["blockingRequirements"][4], "state": "met", "note": "the equivalence of the packs is judged by the independent review", "evidence": ["inputs/INPUTS.json", "this record's routeInputs and routeRoster"]},
-            {"requirement": rp["executionAdmission"]["blockingRequirements"][5], "state": "unmet", "note": "it blocks an advantage study only, not this qualification", "evidence": []}],
-        "scheduleTest": {"run": "evidence/schedule-run/", "kind": schedule["kind"], "attempts": len(schedule["attempts"])},
+        "blockingRequirements": [dict(requirement=rp["executionAdmission"]["blockingRequirements"][i], **states[i]) for i in range(6)],
+        "scheduleTest": {"run": "evidence/schedule-run/", "kind": schedule["kind"], "attempts": len(schedule["attempts"]),
+                         "revision": schedule["runner"]["revision"],
+                         "states": sorted({a["state"] for a in schedule["attempts"]})},
         "authorization": {"measuredRun": None,
                           "note": "Not given in this scope. The launch command refuses a run with --provider cli until the owner's authorization of the measured run is recorded here, with the following scope's selection."},
         "limits": [
@@ -102,6 +153,10 @@ def main() -> int:
             "The client sets max_tokens itself; the runner enforces the output limit after each call.",
             "The frozen literal form is scored: a correct change written in another form fails (D09).",
             "Model output and thinking per call on the task are not measured before the run.",
+            "The exact bytes that the client sends to the provider in a real run stay inside the client; what it adds was established once, by the capture on a local recorder, and isolation holds only as far as that capture shows (EXECUTION-CONTRACT.md).",
+            "Retries, queueing and errors inside the client are visible only as far as its event stream reports them.",
+            "A model-request entry's maxOutputTokens is the runner's allowance for the call; the client sends its own max_tokens, and the runner enforces the output limit after each call.",
+            "On the OntoKin route the time tolerance of 1e-6 s is not observable apart: the reader samples the delivery at the requested times, so a stored time beyond the limit still passes (checks/results/boundary-controls.json, B-O3).",
             "Admission starts no attempt; no model has worked on any case."]}
     Path(args.out).write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     print(args.out, common.sha256(Path(args.out).read_bytes()))

@@ -35,7 +35,10 @@ def diagnostics_of(text: str) -> list[str]:
 def account(attempt_dir: Path) -> dict:
     entries = [json.loads(l) for l in (Path(attempt_dir) / "attempt.jsonl").read_bytes().splitlines()]
     start = next(e["body"] for e in entries if e["kind"] == "attempt-start")
-    route = start["attemptId"]["routeId"]
+    # The toy task's record (schema ontokin.c274.toy-task/1) has no attempt identifier and offers its own tool.
+    toy = "attemptId" not in start
+    route = "toy task" if toy else start["attemptId"]["routeId"]
+    offered = [t["name"] for t in start.get("tools", [])] if toy else OFFERED[route]
     calls = [e["body"] for e in entries if e["kind"] == "tool-call"]
     results = {e["body"]["toolCallId"]: e["body"] for e in entries if e["kind"] == "tool-result"}
     candidates = {e["body"]["toolCallId"]: e["body"] for e in entries if e["kind"] == "candidate"}
@@ -45,18 +48,18 @@ def account(attempt_dir: Path) -> dict:
         r = results.get(c["toolCallId"])
         nxt = calls[i + 1]["name"] if i + 1 < len(calls) else (f"ended: {terminal['cause']}" if terminal else "unfinished")
         steps.append({"n": c["toolCallNumber"], "function": c["name"], "kind": c["kind"], "arguments": c["arguments"],
-                      "executed": c["executed"], "notExecutedReason": c["notExecutedReason"],
+                      "executed": c["executed"], "notExecutedReason": c.get("notExecutedReason"),
                       "returned": (r["text"][:600] if r else None), "error": (r["isError"] if r else None),
-                      "shortened": (r["shortened"] if r else None),
+                      "shortened": (r.get("shortened") if r else None),
                       "diagnostics": diagnostics_of(r["text"]) if r else [],
                       "decision": (candidates[c["toolCallId"]]["decision"]["status"] + " (" +
                                    candidates[c["toolCallId"]]["decision"]["reason"] + ")") if c["toolCallId"] in candidates else None,
                       "next": nxt})
     used = {c["name"] for c in calls}
     texts = [b["text"] for e in entries if e["kind"] == "model-response" for b in e["body"]["blocks"] if b.get("type") == "text"]
-    return {"schema": "ontokin.c274.usage-account/1", "opaqueId": start["opaqueId"], "route": route,
-            "case": start["attemptId"]["caseId"], "steps": steps,
-            "offeredNeverUsed": [name for name in OFFERED[route] if name not in used],
+    return {"schema": "ontokin.c274.usage-account/1", "opaqueId": start.get("opaqueId", "toy task"), "route": route,
+            "case": "toy" if toy else start["attemptId"]["caseId"], "steps": steps,
+            "offeredNeverUsed": [name for name in offered if name not in used],
             "modelText": texts, "terminal": terminal,
             "readings": {"note": "statements about why the model acted are the local agent's reading, not recorded facts", "items": []}}
 

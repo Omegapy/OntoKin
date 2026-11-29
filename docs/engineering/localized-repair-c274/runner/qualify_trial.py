@@ -129,37 +129,104 @@ def frozen_edit_script(route: str, case: str) -> list:
     return scripts.author(route, case, value, unit)
 
 
-def preflight(admission: dict, provider, kind: str, out: Path) -> dict:
+def upper_bound(plan: dict, attempts: int) -> dict:
+    """The run's priced upper bound: every attempt may count up to its limits (PRICED-PROPOSAL.md)."""
+    return {"countedTokens": attempts * plan["limits"]["inputPlusOutputTokensPerAttempt"],
+            "outputTokens": attempts * plan["limits"]["outputTokensPerAttempt"], "attempts": attempts}
+
+
+def ceiling_problems(authorization: dict, plan: dict, attempts: int) -> list[str]:
+    """REQ-007, REQ-031: the authorization names its date, its method and a ceiling the upper bound does not exceed."""
     problems = []
-    if git("status", "--porcelain"):
-        problems.append("the checkout has changes; a run needs a clean tree")
+    for key in ("date", "method", "ceiling"):
+        if not authorization.get(key):
+            problems.append(f"the authorization of the measured run has no {key}")
+    ceiling = authorization.get("ceiling") or {}
+    bound = upper_bound(plan, attempts)
+    if not isinstance(ceiling.get("countedTokens"), int):
+        problems.append("the authorization's ceiling names no number of counted tokens")
+    elif bound["countedTokens"] > ceiling["countedTokens"]:
+        problems.append(f"the run's upper bound of {bound['countedTokens']} counted tokens exceeds the authorized "
+                        f"ceiling of {ceiling['countedTokens']}")
+    if authorization.get("method") not in (None, "cli"):
+        problems.append(f"the authorization covers the method {authorization.get('method')!r}, not cli")
+    return problems
+
+
+def preflight(admission: dict, provider, kind: str, out: Path) -> dict:
+    problems, checks = [], []
+
+    def check(name: str, found: list[str] | None) -> None:
+        """One preflight check: `found` lists its problems; None means it was not run in this mode."""
+        checks.append({"check": name, "state": "not_run" if found is None else ("failed" if found else "passed"),
+                       "problems": found or []})
+        problems.extend(found or [])
+
+    check("clean tree", ["the checkout has changes; a run needs a clean tree"] if git("status", "--porcelain") else [])
     admitted_revision = admission.get("admittedRevision")
     if not admitted_revision:
-        problems.append("the admission record names no admitted revision")
-    elif subprocess.run(["git", "merge-base", "--is-ancestor", admitted_revision, "HEAD"], cwd=common.ROOT).returncode != 0:
-        problems.append("the admitted revision is not an ancestor of the checkout's head")
+        check("admitted revision", ["the admission record names no admitted revision"])
+    else:
+        ancestor = subprocess.run(["git", "merge-base", "--is-ancestor", admitted_revision, "HEAD"], cwd=common.ROOT).returncode == 0
+        check("admitted revision", [] if ancestor else ["the admitted revision is not an ancestor of the checkout's head"])
     measured = bindings(provider.configuration())
     for key in ("runner", "plan", "inputs", "tools", "checks"):
         if admission.get("bindings", {}).get(key) is None:
-            problems.append(f"the admission record has no {key}")
+            check(f"bindings: {key}", [f"the admission record has no {key}"])
         else:
-            problems += compare(admission["bindings"][key], measured[key], key)
-    if measured["tools"]["blender_python"]["executableSha256"] != measured["tools"]["blender_python"]["recordedExecutableSha256"]:
-        problems.append("the Blender executable differs from C273's dependency record")
+            check(f"bindings: {key}", compare(admission["bindings"][key], measured[key], key))
+    blender = measured["tools"]["blender_python"]
+    check("Blender executable", [] if blender["executableSha256"] == blender["recordedExecutableSha256"]
+          else ["the Blender executable differs from C273's dependency record"])
     admitted_model = admission.get("bindings", {}).get("model")
     if kind == "cli":
-        if admission.get("decision") != "admitted":
-            problems.append("the admission record does not admit the run")
-        if not (admission.get("authorization") or {}).get("measuredRun"):
-            problems.append("no authorization of the measured run is recorded (REQ-007)")
-        problems += compare(admitted_model, measured["model"], "model")
+        check("decision", [] if admission.get("decision") == "admitted" else ["the admission record does not admit the run"])
+        authorization = (admission.get("authorization") or {}).get("measuredRun")
+        check("authorization and ceiling", ceiling_problems(authorization, limits.plan_in_force(), len(schedule()))
+              if authorization else ["no authorization of the measured run is recorded (REQ-007)"])
+        check("bindings: model", compare(admitted_model, measured["model"], "model"))
+    else:
+        for name in ("decision", "authorization and ceiling", "bindings: model"):
+            check(name, None)
     boundary = access_boundary.run(out / "preflight" / "access-boundary")
-    if not boundary["passed"]:
-        problems.append("the access-boundary tests did not pass")
+    check("access boundary", [] if boundary["passed"] else ["the access-boundary tests did not pass"])
     nulls = [k for k, v in (admission.get("model") or {}).items() if v is None and k not in admission.get("nullReasons", {})]
-    if nulls:
-        problems.append(f"null model fields without a recorded reason: {nulls}")
-    return {"problems": problems, "measured": measured, "boundaryPassed": boundary["passed"]}
+    check("null model fields have reasons", [f"null model fields without a recorded reason: {nulls}"] if nulls else [])
+    return {"problems": problems, "checks": checks, "measured": measured, "boundaryPassed": boundary["passed"]}
+
+
+def _state(value) -> str:
+    return "not_run" if value is None else ("passed" if value else "failed")
+
+
+def attempt_states(row: dict, judgment: dict) -> dict:
+    """passed, failed or not_run for the attempt and each of its checks, with its measures (REQ-031)."""
+    o, n1 = judgment["outcome"], judgment["n1"]
+    invalid = row["caseId"] == "N1"
+    scored = n1["passed"] if invalid else judgment["final"]["passed"]
+    components = judgment.get("components", {})
+    return {
+        "state": _state(scored if o.get("started", True) else None),
+        "checks": {"record": _state((components.get("record") or {}).get("passed")),
+                   "final": _state(None if invalid else judgment["final"]["passed"]),
+                   "firstPass": _state(None if invalid else judgment["firstPass"]["passed"]),
+                   "n1": _state(n1["passed"] if invalid else None),
+                   "quarantine": "failed" if judgment["flags"]["quarantine"] else "passed"},
+        "row": o["row"], "mechanism": n1["mechanism"], "terminalLimit": o.get("terminalLimit"),
+        "incidentKind": o.get("incidentKind"), "tokens": judgment["tokens"]["total"],
+        "tokenEfficiency": judgment["tokens"]["tokenEfficiency"], "toolCalls": o.get("toolCalls"),
+        "submissions": o.get("submissions"), "repairs": o.get("repairs"), "elapsedS": o.get("elapsedS")}
+
+
+def route_case_states(rows: list[dict]) -> dict:
+    table: dict = {}
+    for row in rows:
+        cell = table.setdefault(row["routeId"], {}).setdefault(row["caseId"], {"passed": 0, "failed": 0, "not_run": 0})
+        cell[row["state"]] += 1
+    for route, cases in table.items():
+        for case, cell in cases.items():
+            cell["state"] = "not_run" if cell["passed"] + cell["failed"] == 0 else ("passed" if cell["failed"] == 0 else "failed")
+    return table
 
 
 def run(args) -> int:
@@ -206,10 +273,13 @@ def run(args) -> int:
         judgment = outcomes.judge_attempt(out / "attempts" / row["opaqueId"], common.ROOT)
         judgments.append(judgment)
         (out / "attempts" / row["opaqueId"] / "judgment.json").write_text(json.dumps(judgment, indent=1, default=str))
-    summary = outcomes.summarize(judgments, labels)
-    tables = {"schema": "ontokin.c274.trial-results/1", "kind": FAKE_NOTE if kind == "fake" else "measured run",
+    summary = outcomes.summarize(judgments, labels)      # component scores are locked here, before the join below
+    for row, judgment in zip(rows, judgments):
+        row.update(attempt_states(row, judgment))
+    tables = {"schema": "ontokin.c274.trial-results/2", "kind": FAKE_NOTE if kind == "fake" else "measured run",
               "admission": {"path": str(args.admission), "sha256": common.sha256(Path(args.admission).read_bytes())},
-              "runner": identity, "preflightSeconds": round(preflight_s, 1), "attempts": rows, "summary": summary,
+              "runner": identity, "preflightSeconds": round(preflight_s, 1), "preflight": check["checks"],
+              "attempts": rows, "byRouteAndCase": route_case_states(rows), "summary": summary,
               "populationInterval": None,
               "populationIntervalReason": "one public assembly family; repetitions are not independent assemblies (RP analysis.uncertainty)"}
     (out / "results.json").write_text(json.dumps(tables, indent=1, default=str))

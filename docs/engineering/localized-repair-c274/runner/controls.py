@@ -194,6 +194,16 @@ def incident_controls(r: Runner, route: str) -> None:
               after=lambda adir: reconcile.reconcile_unfinished(adir, "the control interrupted the runner after the submission"))
 
 
+def corrupt_kept_bytes(attempt_dir: Path) -> None:
+    """Flip one bit of the start's first kept file, so that its bytes no longer match the digest that names them."""
+    entries = record.read_entries(attempt_dir)
+    start = next(e["body"] for e in entries if e["kind"] == "attempt-start")["start"]
+    path = Path(attempt_dir) / "bytes" / sorted(start["files"].values())[0]
+    raw = bytearray(path.read_bytes())
+    raw[0] ^= 1
+    path.write_bytes(bytes(raw))
+
+
 def outcome_controls(r: Runner, route: str) -> None:
     p = route[:2]
     alt = "0.750" if route == "ontokin" else "0.750"
@@ -228,6 +238,11 @@ def outcome_controls(r: Runner, route: str) -> None:
               {"cause": "model_ended", "n1Success": False})
     r.attempt(f"{p}-O13-n1-harness-only", route, "N1", scripts.harness_only(route),
               {"cause": "model_ended", "n1Success": False, "mechanism": "harness"})
+    # SC's row "invalid or corrupt evaluator result" (REQ-023): a correct attempt whose kept bytes are changed
+    # after it ended. The checks must quarantine it and score nothing; no score is edited by hand.
+    r.attempt(f"{p}-O14-corrupt-evaluator-input", route, "V1", scripts.author(route, "V1", "0.75", "m"),
+              {"cause": "model_ended", "row": "invalid-evaluator-result", "finalSuccess": False, "quarantine": True},
+              after=corrupt_kept_bytes)
 
 
 GROUPS = {"limits": limit_controls, "incidents": incident_controls, "outcomes": outcome_controls}
