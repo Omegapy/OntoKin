@@ -253,6 +253,26 @@ class Hooks:
                            reason=None)
 
 
+_IDENTITIES: dict = {}
+
+
+def tool_identity(route: str, tools, blender: Path | None) -> dict:
+    """The route's tool identity in appendix A's form, measured once per process."""
+    if route in _IDENTITIES:
+        return _IDENTITIES[route]
+    if route == "ontokin":
+        identity = {"implementation": tools.implementation()}
+    else:
+        records = __import__("common").c273_harness("records")
+        dependency = __import__("common").C273 / "evidence" / "BLENDER-DEPENDENCY.json"
+        recorded = records.tools_record(dependency)
+        identity = {"executableSha256": sha256(Path(blender).read_bytes()), "version": recorded["blender"]["version"],
+                    "dependencyRecordSha256": sha256(dependency.read_bytes()),
+                    "exporterSettings": recorded["exporterSettings"], "sceneSettings": recorded["sceneSettings"]}
+    _IDENTITIES[route] = identity
+    return identity
+
+
 def new_opaque() -> str:
     return "att-" + secrets.token_hex(8)
 
@@ -288,7 +308,8 @@ def run_attempt(spec: AttemptSpec) -> dict:
                   "configuration": configuration, "configurationSha256": sha256(canonical(configuration))},
         "inputs": {k: comp.digests[k] for k in ("taskSheetSha256", "requestSection", "packSha256",
                                                  "toolDefinitionsSha256", "startingFiles")},
-        "runner": dict(spec.runner_identity), "tools": dict(spec.tool_identity),
+        "runner": dict(spec.runner_identity),
+        "tools": tool_identity(spec.route, tools, spec.blender) if spec.tools_factory is None else dict(spec.tool_identity),
         "workspace": workspace.listing(),
         "start": {"acceptedRevision": start["acceptedRevision"], "sourceRevision": start["sourceRevision"],
                   "files": record.put_files(start["files"]), "artifacts": record.put_files(start["artifacts"])}})
