@@ -68,7 +68,8 @@ class Interruptions(unittest.TestCase):
 
     def test_during_staging(self):
         route = common.c273_harness("route")
-        original = route.BlenderRoute.build
+        import confined_blender
+        original = confined_blender.ConfinedBlenderRoute.build
         calls = {"n": 0}
 
         def build(self, *args, **kwargs):
@@ -77,7 +78,7 @@ class Interruptions(unittest.TestCase):
                 raise KeyboardInterrupt()
             return original(self, *args, **kwargs)
         script = scripts.blender_author(scripts.BLENDER_065, scripts.BLENDER_075)
-        self._check(interrupted(script, mock.patch.object(route.BlenderRoute, "build", build)), "during-decision", False)
+        self._check(interrupted(script, mock.patch.object(confined_blender.ConfinedBlenderRoute, "build", build)), "during-decision", False)
 
     def test_after_the_decision_before_the_thread_received_it(self):
         import tools_blender
@@ -92,7 +93,8 @@ class Interruptions(unittest.TestCase):
         self.assertEqual(len(kinds(record.read_entries(adir), "accepted")), 1)
 
     def test_during_the_rebuild(self):
-        route = common.c273_harness("route").BlenderRoute(BLENDER, timeout=30.0)
+        from confined_blender import ConfinedBlenderRoute
+        route = ConfinedBlenderRoute(BLENDER, timeout=30.0)
         collector = finalize.Collector(blender_route=route, rebuild_root=tmpdir())
         with mock.patch.object(finalize.Collector, "_rebuild", side_effect=KeyboardInterrupt()):
             adir = interrupted(scripts.blender_author(scripts.BLENDER_065, scripts.BLENDER_075), collector=collector)

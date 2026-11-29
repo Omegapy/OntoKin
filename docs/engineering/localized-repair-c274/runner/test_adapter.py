@@ -73,6 +73,21 @@ class Adapter(unittest.TestCase):
         self.assertEqual(kinds(entries, "candidate"), [])
         self.assertEqual(len([r for r in rec.requests if r["path"].startswith("/v1/messages")]), 1)
 
+    def test_the_wall_limit_bounds_the_first_call(self):
+        plan = json.loads(json.dumps(PLAN))
+        plan["limits"]["wallSecondsPerAttempt"] = 6
+        script = [{"content": [{"type": "text", "text": "too late"}], "delay_s": 40}]
+        result, entries, rec = self._run(script, plan)
+        self.assertEqual(result["terminal"]["cause"], "limit")
+        self.assertEqual(result["terminal"]["limit"], "wallSecondsPerAttempt")
+        self.assertLess(result["terminal"]["elapsedS"], 30)
+
+    def test_the_client_caps_one_call_at_the_remaining_output(self):
+        script = [{"content": [{"type": "text", "text": "done"}]}]
+        result, entries, rec = self._run(script)
+        first = json.loads((rec.out / "request-001.body").read_bytes())
+        self.assertEqual(first["max_tokens"], PLAN["limits"]["outputTokensPerAttempt"])
+
 
 if __name__ == "__main__":
     unittest.main()

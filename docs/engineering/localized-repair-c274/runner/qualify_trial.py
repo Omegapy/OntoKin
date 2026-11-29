@@ -31,6 +31,7 @@ import common  # noqa: E402
 import composer  # noqa: E402
 import finalize  # noqa: E402
 import limits  # noqa: E402
+import reconcile  # noqa: E402
 import scripts  # noqa: E402
 from fake_provider import FakeProvider  # noqa: E402
 
@@ -72,12 +73,14 @@ def bindings(provider_config: dict | None = None) -> dict:
         "tools": {"blender_python": {"executableSha256": common.sha256(Path(blender).read_bytes()),
                                      "recordedExecutableSha256": dependency["executable"]["sha256"],
                                      "dependencyRecordSha256": common.sha256((common.C273 / "evidence" / "BLENDER-DEPENDENCY.json").read_bytes()),
-                                     "routeManifestSha256": common.sha256((common.C273 / "blender_route" / "MANIFEST.json").read_bytes())},
+                                     "routeManifestSha256": common.sha256((common.C273 / "blender_route" / "MANIFEST.json").read_bytes()),
+                                     "confinement": _confinement()},
                   "ontokin": {"implementation": _implementation(OntoKinTools)}},
         "checks": {"oracleSha256": common.sha256((common.C255 / "oracle.py").read_bytes()),
                    "checksDigest": common.file_set_digest({p.name: common.sha256(p.read_bytes())
                                                            for p in sorted((common.SCOPE / "checks").glob("*.py"))})},
         "model": provider_config,
+        "interpreter": interpreter(),
     }
 
 
@@ -87,6 +90,20 @@ CODE = ["docs/engineering/localized-repair-c274/runner", "docs/engineering/local
         "docs/engineering/localized-repair-c272", "docs/engineering/localized-repair-c273/harness",
         "docs/engineering/localized-repair-c273/checks", "docs/engineering/localized-repair-c273/blender_route",
         "docs/engineering/localized-repair-c273/EXPOSURE-MANIFEST.json", "ontokin", "pyproject.toml"]
+
+
+def _confinement() -> dict:
+    import confined_blender
+    return confined_blender.identity()
+
+
+def interpreter() -> dict:
+    """The Python that runs the runner, the checks and the OntoKin service's child process (review 1, M5)."""
+    import platform
+    binary = Path(sys.executable).resolve()
+    return {"implementation": platform.python_implementation(), "version": platform.python_version(),
+            "binarySha256": common.sha256(binary.read_bytes()), "binaryBytes": binary.stat().st_size,
+            "system": platform.system(), "release": platform.release(), "machine": platform.machine()}
 
 
 def code_digest() -> str:
@@ -129,10 +146,26 @@ def frozen_edit_script(route: str, case: str) -> list:
     return scripts.author(route, case, value, unit)
 
 
+RESULT_OVERHEAD_TOKENS = 100     # the client's wrapper of one tool result, generously
+
+
 def upper_bound(plan: dict, attempts: int) -> dict:
-    """The run's priced upper bound: every attempt may count up to its limits (PRICED-PROPOSAL.md)."""
-    return {"countedTokens": attempts * plan["limits"]["inputPlusOutputTokensPerAttempt"],
-            "outputTokens": attempts * plan["limits"]["outputTokensPerAttempt"], "attempts": attempts}
+    """An upper bound of what the run can consume on the cli method (review 1, M4; trial contract version 5, section 4).
+
+    The limits are checked after each call, so one call can take an attempt past them. With the client's output
+    capped per call at the attempt's output limit (CLAUDE_CODE_MAX_OUTPUT_TOKENS), an attempt's output stays below
+    twice its limit. Its counted tokens stay below the limit plus one further call: that call's input repeats the
+    conversation, which the limit bounds, plus the results of at most the attempt's tool calls, each at most
+    MAX_RESPONSE bytes (a token is at least one byte) with the client's wrapper; its output is at most the cap.
+    The expected use is far lower (WORKLOAD.md); this is the bound that the ceiling is compared against.
+    """
+    from workspace import MAX_RESPONSE
+    lim = plan["limits"]
+    tokens, output, calls = lim["inputPlusOutputTokensPerAttempt"], lim["outputTokensPerAttempt"], lim["toolCallsPerAttempt"]
+    per_attempt = tokens + (tokens + calls * (MAX_RESPONSE + RESULT_OVERHEAD_TOKENS)) + output
+    return {"countedTokens": attempts * per_attempt, "countedTokensPerAttempt": per_attempt,
+            "outputTokens": attempts * 2 * output, "outputTokensPerAttempt": 2 * output, "attempts": attempts,
+            "rule": "per attempt: limit + (limit + tool calls x (response bound + wrapper)) + output cap; output below twice its limit"}
 
 
 def ceiling_problems(authorization: dict, plan: dict, attempts: int) -> list[str]:
@@ -170,7 +203,7 @@ def preflight(admission: dict, provider, kind: str, out: Path) -> dict:
         ancestor = subprocess.run(["git", "merge-base", "--is-ancestor", admitted_revision, "HEAD"], cwd=common.ROOT).returncode == 0
         check("admitted revision", [] if ancestor else ["the admitted revision is not an ancestor of the checkout's head"])
     measured = bindings(provider.configuration())
-    for key in ("runner", "plan", "inputs", "tools", "checks"):
+    for key in ("runner", "plan", "inputs", "tools", "checks", "interpreter"):
         if admission.get("bindings", {}).get(key) is None:
             check(f"bindings: {key}", [f"the admission record has no {key}"])
         else:
@@ -188,7 +221,7 @@ def preflight(admission: dict, provider, kind: str, out: Path) -> dict:
     else:
         for name in ("decision", "authorization and ceiling", "bindings: model"):
             check(name, None)
-    boundary = access_boundary.run(out / "preflight" / "access-boundary")
+    boundary = access_boundary.run(out / "access-boundary")
     check("access boundary", [] if boundary["passed"] else ["the access-boundary tests did not pass"])
     nulls = [k for k, v in (admission.get("model") or {}).items() if v is None and k not in admission.get("nullReasons", {})]
     check("null model fields have reasons", [f"null model fields without a recorded reason: {nulls}"] if nulls else [])
@@ -229,44 +262,95 @@ def route_case_states(rows: list[dict]) -> dict:
     return table
 
 
-def run(args) -> int:
-    out = Path(args.out)
-    if out.exists():
-        print("refused: the output directory must be new; a run never replaces another run's records")
-        return 2
-    out.mkdir(parents=True)
-    admission = json.loads(Path(args.admission).read_bytes())
-    provider, kind = provider_for(args.provider, out)
-    started = time.monotonic()
-    check = preflight(admission, provider, kind, out)
-    (out / "preflight.json").write_text(json.dumps({k: v for k, v in check.items()}, indent=1, default=str))
-    if check["problems"]:
-        print(json.dumps({"refused": True, "problems": check["problems"]}, indent=1))
-        return 3
-    preflight_s = time.monotonic() - started
-    plan = limits.plan_in_force()
+def _collector(out: Path, plan: dict, revision: str):
     blender = common.c273_harness("blender_env").default_blender(common.ROOT)
     c272_rebuild = common.load("c272_rebuild", common.C272 / "rebuild.py")
+    env = out / "ontokin-rebuild-env"
+    if env.exists():                      # a continued run prepares its own rebuild environment beside the first
+        env = out / f"ontokin-rebuild-env-{int(time.time())}"
+    prepared = c272_rebuild.prepare(env, revision)
+    from confined_blender import ConfinedBlenderRoute
+    route_build = ConfinedBlenderRoute(blender, timeout=float(plan["limits"]["toolWallSecondsPerCall"]))
+    return blender, finalize.Collector(prepared, env, route_build, out / "blender-rebuilds")
+
+
+def _state_path(out: Path) -> Path:
+    return out / "run-state.json"
+
+
+def _save_state(out: Path, state: dict) -> None:
+    """Written after every change, so that an interrupted run can be reconciled from it (review 1, M6)."""
+    tmp = out / "run-state.json.tmp"
+    tmp.write_text(json.dumps(state, indent=1, default=str))
+    tmp.replace(_state_path(out))
+    (out / "labels.json").write_text(json.dumps({s["opaqueId"]: {k: s[k] for k in ("routeId", "caseId", "repetition")}
+                                                 for s in state["slots"] if s.get("opaqueId")}, indent=1))
+
+
+def _preflight_or_refuse(admission_path: str, provider_kind: str, out: Path, label: str):
+    admission = json.loads(Path(admission_path).read_bytes())
+    provider, kind = provider_for(provider_kind, out)
+    started = time.monotonic()
+    check = preflight(admission, provider, kind, out / label)
+    (out / f"{label}.json").write_text(json.dumps({k: v for k, v in check.items()}, indent=1, default=str))
+    return admission, provider, kind, check, time.monotonic() - started
+
+
+def _run_slots(out: Path, state: dict, provider, kind: str, check: dict) -> None:
+    plan = limits.plan_in_force()
     identity = {"revision": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"), "clean": True}
-    prepared = c272_rebuild.prepare(out / "ontokin-rebuild-env", identity["revision"])
-    route_build = common.c273_harness("route").BlenderRoute(blender, timeout=float(plan["limits"]["toolWallSecondsPerCall"]))
-    collector = finalize.Collector(prepared, out / "ontokin-rebuild-env", route_build, out / "blender-rebuilds")
+    blender, collector = _collector(out, plan, identity["revision"])
     tool_identity = check["measured"]["tools"]
-    rows, labels = [], {}
-    for slot in schedule():
+    for slot in state["slots"]:
+        if slot.get("state") is not None:
+            continue
         route, case = slot["routeId"], slot["caseId"]
         opaque = attempt.new_opaque()
+        slot.update({"opaqueId": opaque, "state": "started", "runner": identity})
+        _save_state(out, state)
         if kind == "fake":
             provider = FakeProvider({opaque: frozen_edit_script(route, case)})
         spec = attempt.AttemptSpec(route, case, slot["repetition"], out / "attempts" / opaque, provider, plan, identity,
                                    tool_identity, blender=blender, opaque_id=opaque, collector=collector)
         t0 = time.monotonic()
         result = attempt.run_attempt(spec)
-        labels[opaque] = {"routeId": route, "caseId": case, "repetition": slot["repetition"]}
-        rows.append({**slot, "opaqueId": opaque, "terminal": result["terminal"]["cause"], "chainOk": result["chain"]["ok"],
+        slot.update({"state": "finished", "terminal": result["terminal"]["cause"], "chainOk": result["chain"]["ok"],
                      "seconds": round(time.monotonic() - t0, 1)})
+        _save_state(out, state)
         print(f"{slot['n']:2d}/36 {route:15s} {case} rep {slot['repetition']}: {result['terminal']['cause']}", flush=True)
-    (out / "labels.json").write_text(json.dumps(labels, indent=1))
+
+
+def _reconcile_slots(out: Path, state: dict) -> list[dict]:
+    """Every started attempt without its terminal entry is reconciled; a collector cut off is finished."""
+    done = []
+    plan = limits.plan_in_force()
+    collector = None
+    for slot in state["slots"]:
+        if slot.get("state") != "started":
+            continue
+        adir = out / "attempts" / slot["opaqueId"]
+        found = {"opaqueId": slot["opaqueId"], "n": slot["n"]}
+        if not (adir / "attempt.jsonl").exists():
+            slot.update({"state": None, "opaqueId": None})        # interrupted before its record began: the slot is free
+            found["result"] = "no record: the slot was not started"
+        else:
+            found["reconciled"] = reconcile.reconcile_unfinished(adir)
+            if collector is None:
+                _, collector = _collector(out, plan, git("rev-parse", "HEAD"))
+            found["collector"] = reconcile.finish_collection(adir, collector)
+            entries = [json.loads(l) for l in (adir / "attempt.jsonl").read_bytes().splitlines()]
+            terminal = next(e["body"] for e in entries if e["kind"] == "terminal")
+            slot.update({"state": "finished", "terminal": terminal["cause"], "chainOk": True, "seconds": None,
+                         "reconciled": True})
+        done.append(found)
+    state.setdefault("reconciliations", []).append({"at": common.utc_now(), "slots": done})
+    _save_state(out, state)
+    return done
+
+
+def _finish(out: Path, state: dict, admission_path: str, kind: str, check: dict, preflight_s: float) -> dict:
+    labels = {s["opaqueId"]: {k: s[k] for k in ("routeId", "caseId", "repetition")} for s in state["slots"] if s.get("opaqueId")}
+    rows = [dict(s) for s in state["slots"] if s.get("state") == "finished"]
     outcomes = common.load("c274_checks_outcomes", common.SCOPE / "checks" / "outcomes.py", common.SCOPE / "checks")
     judgments = []
     for row in rows:                       # judged under opaque identifiers only; labels are joined in summarize()
@@ -276,14 +360,72 @@ def run(args) -> int:
     summary = outcomes.summarize(judgments, labels)      # component scores are locked here, before the join below
     for row, judgment in zip(rows, judgments):
         row.update(attempt_states(row, judgment))
+    not_run = [{**{k: s[k] for k in ("n", "routeId", "caseId", "repetition")}, "state": "not_run"}
+               for s in state["slots"] if s.get("state") != "finished"]
     tables = {"schema": "ontokin.c274.trial-results/2", "kind": FAKE_NOTE if kind == "fake" else "measured run",
-              "admission": {"path": str(args.admission), "sha256": common.sha256(Path(args.admission).read_bytes())},
-              "runner": identity, "preflightSeconds": round(preflight_s, 1), "preflight": check["checks"],
-              "attempts": rows, "byRouteAndCase": route_case_states(rows), "summary": summary,
+              "admission": {"path": str(admission_path), "sha256": common.sha256(Path(admission_path).read_bytes())},
+              "runner": rows[0]["runner"] if rows else None, "preflightSeconds": round(preflight_s, 1),
+              "preflight": check["checks"], "attempts": rows, "notRun": not_run,
+              "byRouteAndCase": route_case_states(rows + not_run), "summary": summary,
+              "reconciliations": state.get("reconciliations", []), "complete": not not_run,
               "populationInterval": None,
               "populationIntervalReason": "one public assembly family; repetitions are not independent assemblies (RP analysis.uncertainty)"}
     (out / "results.json").write_text(json.dumps(tables, indent=1, default=str))
-    print(json.dumps({"attempts": len(rows), "results": str(out / "results.json")}, indent=1))
+    return tables
+
+
+def run(args) -> int:
+    out = Path(args.out).resolve()   # relative paths are resolved once, here (review 1, M2)
+    if out.exists():
+        print("refused: the output directory must be new; a run never replaces another run's records")
+        return 2
+    out.mkdir(parents=True)
+    admission, provider, kind, check, preflight_s = _preflight_or_refuse(args.admission, args.provider, out, "preflight")
+    if check["problems"]:
+        print(json.dumps({"refused": True, "problems": check["problems"]}, indent=1))
+        return 3
+    state = {"schema": "ontokin.c274.run-state/1", "kind": kind, "admission": str(args.admission),
+             "slots": [{**slot, "state": None} for slot in schedule()]}
+    _save_state(out, state)
+    _run_slots(out, state, provider, kind, check)
+    tables = _finish(out, state, args.admission, kind, check, preflight_s)
+    print(json.dumps({"attempts": len(tables["attempts"]), "results": str(out / "results.json")}, indent=1))
+    return 0
+
+
+def reconcile_run(args) -> int:
+    """An interrupted run: reconcile its cut-off attempt, judge what ran, and mark the rest not_run (review 1, M6)."""
+    out = Path(args.out).resolve()
+    state = json.loads(_state_path(out).read_bytes())
+    found = _reconcile_slots(out, state)
+    check = json.loads((out / "preflight.json").read_bytes())
+    tables = _finish(out, state, state["admission"], state["kind"], check, 0.0)
+    print(json.dumps({"reconciled": found, "finished": len(tables["attempts"]), "notRun": len(tables["notRun"]),
+                      "results": str(out / "results.json")}, indent=1, default=str))
+    return 0
+
+
+def continue_run(args) -> int:
+    """Continue an interrupted run: verify again, reconcile, run the slots not yet started, judge all (review 1, M6).
+
+    An interrupted attempt keeps its record and its place in its denominator (trial contract, section 11); it is
+    never run again by this command. A rerun of an attempt is the owner's decision under the run plan.
+    """
+    out = Path(args.out).resolve()
+    state = json.loads(_state_path(out).read_bytes())
+    if str(args.admission) != state["admission"] or args.provider != state["kind"]:
+        print("refused: a run continues with its own admission record and provider")
+        return 2
+    label = f"preflight-continue-{len(state.get('reconciliations', [])) + 1}"
+    admission, provider, kind, check, preflight_s = _preflight_or_refuse(args.admission, args.provider, out, label)
+    if check["problems"]:
+        print(json.dumps({"refused": True, "problems": check["problems"]}, indent=1))
+        return 3
+    _reconcile_slots(out, state)
+    _run_slots(out, state, provider, kind, check)
+    tables = _finish(out, state, args.admission, kind, check, preflight_s)
+    print(json.dumps({"attempts": len(tables["attempts"]), "complete": tables["complete"],
+                      "results": str(out / "results.json")}, indent=1))
     return 0
 
 
@@ -297,6 +439,12 @@ def main() -> int:
     r.add_argument("--admission", required=True)
     r.add_argument("--provider", choices=["fake", "cli"], required=True)
     r.add_argument("--out", required=True)
+    rc = sub.add_parser("reconcile", help="close an interrupted run: reconcile, judge what ran, mark the rest not_run")
+    rc.add_argument("--out", required=True)
+    c = sub.add_parser("continue", help="continue an interrupted run with its own admission record and provider")
+    c.add_argument("--admission", required=True)
+    c.add_argument("--provider", choices=["fake", "cli"], required=True)
+    c.add_argument("--out", required=True)
     args = parser.parse_args()
     if args.command == "schedule":
         rows = schedule()
@@ -309,6 +457,10 @@ def main() -> int:
         Path(args.out).write_text(json.dumps(doc, indent=1))
         print(args.out)
         return 0
+    if args.command == "reconcile":
+        return reconcile_run(args)
+    if args.command == "continue":
+        return continue_run(args)
     return run(args)
 
 

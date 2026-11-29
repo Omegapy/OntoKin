@@ -53,6 +53,21 @@ def reconcile_unfinished(attempt_dir: Path, detail: str = "the runner stopped be
     if point == "during-decision" and found != last_accepted:
         point = "after-decision"      # the store decided and promoted; the thread never received the decision
     record = AttemptRecord(attempt_dir, resume=True)
+    last_request = next((e for e in reversed(entries) if e["kind"] in ("model-request", "model-response")), None)
+    in_flight = last_request is not None and last_request["kind"] == "model-request"
+    if in_flight:
+        # The call was in flight: nothing came back and its usage is unknown, so the total is missing, never zero
+        # (REQ-016; appendix A: a model-response with no response bytes and an incident).
+        prior = [e["body"]["counters"] for e in entries if e["kind"] == "model-response"]
+        record.append("model-response", {
+            "call": last_request["body"]["call"], "responseSha256": None, "status": "incident", "stopReason": None,
+            "modelIdentity": None, "servingFingerprint": None, "usageRaw": None, "usage": None, "blocks": [],
+            "counters": {"tokens": None, "outputTokens": None,
+                         "toolCalls": sum(1 for e in entries if e["kind"] == "tool-call"),
+                         "submissions": sum(1 for e in entries if e["kind"] == "tool-call" and e["body"]["kind"] == "submission"),
+                         "elapsedS": _elapsed_before_interruption(entries)},
+            "incident": {"kind": "transport", "detail": "the runner was interrupted while this call was in flight; nothing "
+                                                        "came back and its usage is unknown"}})
     record.append("interruption", {"point": point, "detail": detail})
     if found == last_accepted:
         concluded = "the accepted store holds the last accepted decision of the record; nothing else was accepted"
@@ -103,8 +118,12 @@ def reconcile_unfinished(attempt_dir: Path, detail: str = "the runner stopped be
                 "submissions": sum(1 for e in entries if e["kind"] == "tool-call" and e["body"]["kind"] == "submission"),
                 "elapsedS": _elapsed_before_interruption(entries)}
     responses = [e["body"] for e in entries if e["kind"] == "model-response"]
-    if responses:
+    if in_flight:
+        counters["tokens"], counters["outputTokens"] = None, None
+    elif responses:
         counters["tokens"], counters["outputTokens"] = responses[-1]["counters"]["tokens"], responses[-1]["counters"]["outputTokens"]
+    else:
+        counters["tokens"], counters["outputTokens"] = 0, 0
     # The candidate written by this reconciliation counts: read the record again.
     now = read_entries(attempt_dir)
     candidates = [e["body"] for e in now if e["kind"] == "candidate"]
@@ -156,23 +175,57 @@ class _StoreView:
         self.root = Path(attempt_dir) / "store"
 
 
-def finish_rebuild(attempt_dir: Path, collector) -> dict:
-    """An interruption during the collector's rebuild: run it again in a new workspace, with its cause."""
+def finish_collection(attempt_dir: Path, collector) -> dict:
+    """An interruption during the collector: finish what it left, in new workspaces, with the cause recorded.
+
+    The terminal entry exists; the collector stopped before the chain head. Every candidate's files are
+    recorded from the record itself, and every accepted state whose delivery is recorded and whose
+    rebuild is not is rebuilt again (trial contract, section 11). A delivery that was not recorded is not
+    repeated, because the attempt's tools are gone: it is recorded as an incident of the collector, an
+    incident of the evaluation, never of the thread.
+    """
     attempt_dir = Path(attempt_dir)
     entries = read_entries(attempt_dir)
+    if not any(e["kind"] == "terminal" for e in entries):
+        return {"finished": False, "reason": "the attempt has no terminal entry; reconcile it first"}
+    final_steps = [e["body"] for e in entries if e["kind"] == "finalization"]
+    if any(b.get("step") == "chain-head" for b in final_steps):
+        return {"finished": False, "reason": "the collector's work is recorded to its chain head"}
+    start = next(e["body"] for e in entries if e["kind"] == "attempt-start")
+    route = start["attemptId"]["routeId"]
     final = next(e["body"] for e in entries if e["kind"] == "terminal")["finalAcceptedRevision"]
-    if any(e["kind"] == "finalization" and e["body"].get("step") == "rebuild" for e in entries):
-        return {"rebuilt": False, "reason": "the rebuild is recorded"}
-    route = next(e["body"] for e in entries if e["kind"] == "attempt-start")["attemptId"]["routeId"]
-    delivery = next(e["body"] for e in entries if e["kind"] == "finalization" and e["body"].get("step") == "delivery"
-                    and e["body"]["acceptedRevision"] == final)
-    load = lambda m: {n: (attempt_dir / "bytes" / d).read_bytes() for n, d in m.items()}
+    accepted = [e["body"]["acceptedRevision"] for e in entries if e["kind"] == "accepted"]
+    deliveries = {b["acceptedRevision"]: b for b in final_steps if b.get("step") == "delivery"}
+    rebuilt = {b["acceptedRevision"] for b in final_steps if b.get("step") == "rebuild"}
+    files_recorded = {b["candidateId"] for b in final_steps if b.get("step") == "candidate-files"}
     record = AttemptRecord(attempt_dir, resume=True)
-    record.append("interruption", {"point": "during-rebuild", "detail": "the collector stopped before the rebuild was recorded"})
-    record.append("reconciliation", {"point": "during-rebuild", "found": {"rebuildRecorded": False},
-                                     "concluded": "the rebuild is run again in a new workspace; the first one left no record",
-                                     "acceptedRevision": final})
-    collector._rebuild(attempt_dir, record, route, final, (load(delivery["files"]), load(delivery["artifacts"])))
+    record.append("interruption", {"point": "during-rebuild", "detail": "the collector stopped before its chain head"})
+    missing = [r for r in [final] + accepted if r not in rebuilt]
+    record.append("reconciliation", {"point": "during-rebuild",
+                                     "found": {"deliveries": sorted(deliveries), "rebuilt": sorted(rebuilt)},
+                                     "concluded": "the collector's remaining work is finished in new workspaces; nothing that "
+                                                  "it recorded is repeated", "acceptedRevision": final})
+    for revision in [start["start"]["acceptedRevision"]] + accepted:
+        if revision not in deliveries:
+            record.append("finalization", {"step": "incident", "kind": "collector",
+                                           "detail": f"delivery of {revision}: interrupted and not repeated"})
+    for e in entries:
+        if e["kind"] == "candidate" and e["body"].get("candidateId") and e["body"]["candidateId"] not in files_recorded:
+            record.append("finalization", {"step": "candidate-files", "candidateId": e["body"]["candidateId"],
+                                           "files": e["body"]["files"]})
+    load = lambda m: {n: (attempt_dir / "bytes" / d).read_bytes() for n, d in m.items()}
+    done = set()
+    for revision in missing:
+        if revision in deliveries and revision not in done:
+            done.add(revision)
+            d = deliveries[revision]
+            collector._rebuild(attempt_dir, record, route, revision, (load(d["files"]), load(d["artifacts"])))
     lines = (attempt_dir / "attempt.jsonl").read_bytes().splitlines()
     record.append("finalization", {"step": "chain-head", "headSha256": sha256(lines[-1]), "lines": len(lines)})
-    return {"rebuilt": True}
+    return {"finished": True, "rebuilt": sorted(done)}
+
+
+def finish_rebuild(attempt_dir: Path, collector) -> dict:
+    """The case of an interruption during the rebuild itself (kept for the controls and tests)."""
+    result = finish_collection(attempt_dir, collector)
+    return {"rebuilt": bool(result.get("rebuilt")), **result}

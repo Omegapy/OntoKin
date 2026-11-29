@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import http.server
 import json
+import time
 import threading
 from pathlib import Path
 
@@ -55,6 +56,7 @@ class Recorder:
                     return
                 request = json.loads(body or b"{}")
                 turn = recorder.next_turn(request)
+                time.sleep(float(turn.get("delay_s", 0)) if isinstance(turn, dict) else 0)   # a slow provider
                 self.send_response(200)
                 self.send_header("content-type", "text/event-stream")
                 self.end_headers()

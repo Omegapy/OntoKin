@@ -57,7 +57,8 @@ class Runner:
         self.blender = common.c273_harness("blender_env").default_blender(common.ROOT)
         self.plan = limits.load_plan()
         self.results, self.labels = [], {}
-        route = common.c273_harness("route").BlenderRoute(self.blender, timeout=float(self.plan["limits"]["toolWallSecondsPerCall"]))
+        from confined_blender import ConfinedBlenderRoute
+        route = ConfinedBlenderRoute(self.blender, timeout=float(self.plan["limits"]["toolWallSecondsPerCall"]))
         prepared, work = None, None
         if rebuild:
             c272_rebuild = common.load("c272_rebuild", common.C272 / "rebuild.py")

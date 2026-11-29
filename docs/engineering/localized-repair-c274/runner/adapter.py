@@ -53,6 +53,7 @@ class ClaudeCliProvider:
                 "model": self.model, "effort": self.effort, "method": "cli", "client": "claude",
                 "clientVersion": self.client_version, "clientSha256": self.client_sha256,
                 "fallbacks": "none: switchModelsOnFlag false, no --fallback-model", "sampling": "not settable",
+                "maxOutputTokensPerCall": "the attempt's remaining output allowance at the client's start, through CLAUDE_CODE_MAX_OUTPUT_TOKENS",
                 "purpose": self.purpose}
 
     def argv(self, system: str, mcp_config: Path, allowed: list[str]) -> list[str]:
@@ -114,7 +115,11 @@ class ClaudeCliProvider:
         mcp_path.write_text(json.dumps(mcp), encoding="utf-8")
         allowed = [PREFIX + t["name"] for t in tools]
         argv = self.argv(system, mcp_path, allowed)
-        env = self.environment(work / "tmp", self.extra_env)
+        cap = getattr(hooks, "output_cap_per_call", None)
+        # The client sends max_tokens 128,000 unless told otherwise; one call may take no more than the attempt's
+        # remaining output allowance, so the output limit is overshot by less than one call (review 1, M4).
+        env = self.environment(work / "tmp", {**(self.extra_env or {}),
+                                              **({"CLAUDE_CODE_MAX_OUTPUT_TOKENS": str(cap())} if cap else {})})
         given = canonical({"argv": [a if a != system else f"<system text, sha256 {sha256(system.encode())}>" for a in argv],
                            "environmentNames": sorted(env), "system": system, "firstMessage": first_message,
                            "tools": tools})
@@ -127,7 +132,9 @@ class ClaudeCliProvider:
         state["proc"] = proc
         proc.stdin.write(first_message.encode("utf-8"))
         proc.stdin.close()
-        report, deadline = None, [time.monotonic() + 3600]
+        # The attempt's clock is running: the client's start and its first call are bounded by what remains of it.
+        remaining = getattr(hooks, "remaining_wall_s", None)
+        report, deadline = None, [time.monotonic() + (remaining() if remaining else 3600)]
 
         def watchdog():
             while proc.poll() is None:

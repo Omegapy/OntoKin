@@ -21,8 +21,8 @@ class BlenderTools:
     def __init__(self, attempt_dir: Path, workspace, case_id: str, blender: Path, tool_limit_s: float):
         self.dir, self.workspace, self.case = Path(attempt_dir), workspace, case_id
         self.staging = c273_harness("staging")
-        route_module = c273_harness("route")
-        self.route_build = route_module.BlenderRoute(blender, timeout=float(tool_limit_s))
+        from confined_blender import ConfinedBlenderRoute
+        self.route_build = ConfinedBlenderRoute(blender, timeout=float(tool_limit_s))   # review 1, M1
         self.store = self.staging.AcceptedStore(self.dir / "store", case_id)
         self.log = self.staging.ExchangeLog(self.dir / "store-exchanges.jsonl", case_id)
         self.scratch = self.dir / "scratch"

@@ -71,6 +71,14 @@ class Hooks:
             self.terminal = {"cause": "incident", "limit": None, "incidentKind": kind}
 
     # -- hooks ----------------------------------------------------------------------------------
+    def remaining_wall_s(self) -> float:
+        """The attempt's remaining wall time: a provider bounds its start and first call by it (review 1, M3)."""
+        return max(0.0, self.counters.remaining_wall())
+
+    def output_cap_per_call(self) -> int:
+        """The most output one call may take: the attempt's remaining output allowance (review 1, M4)."""
+        return max(1, self.counters.remaining_output())
+
     def on_request(self, call: int, request_bytes: bytes | None) -> Allowance:
         if self.terminal is not None or self.stop_after_tools:
             return Allowance(True, reason="the attempt has ended")
