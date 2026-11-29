@@ -1,4 +1,4 @@
-# C274 trial contract, version 2
+# C274 trial contract, version 3
 
 This contract serves TASK-009 (REQ-012, REQ-015, REQ-016, REQ-018 to REQ-022). It fixes what
 the C253 agent trial needs beyond the components that C272 and C273 qualified: the tools of a
@@ -127,6 +127,8 @@ that a route's output contains is replaced by `<workspace>`, `<output>` or `<hos
 
 ### 3.4 How a tool runs
 
+- **[OntoKin]** `inspect` without a `limit` is sent with `limit` 20, because the service requires
+  one; the record shows the value sent.
 - **[OntoKin]** Each `inspect`, `validate` and `edit` sends one Agent/0.2 request
   (`schema_version` `ontokin.agent/0.2`, the attempt's project, a fresh `request_id`, the
   operation, `requested_level` `evaluated` for `validate` and `edit`, and the thread's own
@@ -170,35 +172,52 @@ limit's name, and nothing is granted beyond it (RP `stopRule`).
 ## 5. The interface between the runner and a provider
 
 One interface serves the fake provider, a provider's API and a command-line client
-(`runner/provider.py`):
+(`runner/provider.py`). Because a command-line client runs the model's loop itself, **the
+provider drives the loop and calls back into the runner for every tool call**:
 
 ```text
 Provider
-  configuration() -> dict            the pinned model configuration; its canonical JSON's SHA-256
-                                     is the configuration identity of every attempt
-  open(attempt_id, system, tools) -> Thread
-Thread
-  send(messages, max_output_tokens, timeout_s) -> Reply    one model call
-  close()
+  method                              "fake", "api" or "cli"
+  configuration() -> dict             the pinned model configuration; its canonical JSON's SHA-256
+                                      is the configuration identity of every attempt
+  run(attempt_id, system, first_message, tools, hooks, deadline) -> ThreadEnd
+hooks (supplied by the runner)
+  on_request(call, request_bytes, max_output_tokens) -> None     a model call begins
+  on_response(call, Reply) -> Verdict                            a model call ended; the verdict
+                                                                 says continue or stop, and why
+  on_tool_call(call, ToolCall) -> ToolOutcome                    run one tool call under the limits;
+                                                                 the outcome is the text to return,
+                                                                 its error flag, and whether the
+                                                                 thread must stop now
 Reply
-  blocks         ordered text and tool-call blocks; a tool call has id, name and arguments
-  stop_reason    as the method reports it
-  usage          {input, cached_input, cache_creation_input, output, reasoning} or None, and the raw usage
-  model_identity, serving_fingerprint   as returned, or None
-  request_bytes, response_bytes         the exact bytes exchanged with the method
-  incident       None, or a provider or transport failure with its evidence
+  blocks, stop_reason, usage {input, cached_input, cache_creation_input, output, reasoning} or None,
+  usage_raw, model_identity, serving_fingerprint, request_bytes, response_bytes, incident
+ThreadEnd
+  cause ("model_ended", "stopped" or "incident"), incident, the method's own final report
 ```
 
-`messages` are the neutral conversation: the first user message, then for each call the
-model's reply and the results of its tool calls (`id`, text, error flag). An adapter for an API
-keeps the whole conversation and sends it again on every call, as the API asks; an adapter for
-a client that keeps its own conversation passes only the new results. An adapter that cannot
-supply a part leaves it `None` and the record says so: a client whose exact request bytes stay
-inside it leaves `request_bytes` as what the runner gave it, and the received-information
-check (section 8) must then establish what the model received; usage that is reported only for
-a whole session leaves per-call usage `None`. A credential is taken only from the environment
-of the session that starts the runner; a header that carries one is replaced in the recorded
-bytes by `<credential>`, and the record states that replacement (DEC-012).
+The runner owns every decision: the counters, the record, the execution of tools and the limits.
+The provider only carries the conversation. When a verdict or a tool outcome says stop, the
+provider ends the thread at once (an API adapter sends nothing more; a client's process is ended)
+and returns. A tool call that arrives after a stop is refused without execution.
+
+- **[fake]** The fake provider plays a scripted list of turns; each turn is one model call with its
+  blocks and usage, and it calls `on_tool_call` for each tool call of the turn in order.
+- **[api]** An API adapter keeps the whole conversation and sends it again on every call.
+- **[cli]** A client adapter starts the client with the runner's tools behind a local tool bridge.
+  It reads the client's event stream as it is written. Each model call it observes is reported
+  through `on_request` and `on_response`, and each bridged tool call through `on_tool_call`. A
+  bridged call is held until the response that requested it has been reported, so that an
+  over-budget response's tool calls are refused, as section 4 asks. The tool names that the client
+  shows the model (`mcp__trial__NAME`) are mapped back to the frozen names.
+
+An adapter that cannot supply a part leaves it `None`, and the record says so. Where the client
+keeps the exact bytes it sends, `request_bytes` holds what the runner gave the client, and the
+received-information check (section 8) must establish what the model received. Where usage is
+reported only for a whole session, per-call usage is `None`. A credential is taken only from the
+environment of the session that starts the runner, or is held inside the client. A header that
+carries a credential is replaced in the recorded bytes by `<credential>`, and the record states
+that replacement (DEC-012).
 
 ## 6. Usage and missing usage
 
@@ -402,6 +421,7 @@ before the affected part is built (DEC-007).
 | Version | Date | Change |
 | --- | --- | --- |
 | 1 | 2026-11-29 | First version, before any file of the runner, the inputs or the checks (`63535629`) |
+| 3 | 2026-11-29 | Section 5: the provider drives the loop and calls back into the runner (`on_request`, `on_response`, `on_tool_call`), because the owner chose a command-line client (`EXECUTION-CONTRACT.md`), which runs the model's loop itself; section 3.4: the default `limit` of `inspect`, which the inputs worker found the service to require. Appendix A and every other rule are unchanged. Committed before the provider adapter |
 | 2 | 2026-11-29 | Adds appendix A, the exact formats of the attempt record and its bytes, because the runner writes the record and the checking worker reads it, each without the other's code; section 9 now leaves every authority record to the checks, so that no judgment input is a claim of the runner. No rule of version 1 changes otherwise. Committed before either worker started. |
 
 The inputs worker and the checking worker each state their agreement with this version, or their
@@ -443,7 +463,7 @@ revision `CASE-accepted-NNNN` with its source revision `sha256:…`.
 
 | Kind | Body fields |
 | --- | --- |
-| `attempt-start` | `schema` `"ontokin.c274.attempt-record/1"`; `contractVersion` 2; `attemptId` `{protocolVersion, routeId, caseId, repetition}`; `opaqueId` (`att-` and 16 hexadecimal characters); `rerunOf` (null or an opaque identifier); `plan` `{path, sha256, amendment}` (amendment null or `{path, sha256}`); `limits` (the six counted limits of section 4 under RP's names); `model` `{method, provider, configuration, configurationSha256}` (`method` one of `fake`, `api`, `cli`); `inputs` `{taskSheetSha256, requestSection, packSha256, toolDefinitionsSha256, startingFiles}` (`startingFiles` maps each workspace path to its SHA-256); `runner` `{revision, tree, clean}`; `tools` (**[OntoKin]** `{implementation}` as the service reports it; **[Blender]** `{executableSha256, version, dependencyRecordSha256, exporterSettings, sceneSettings}`); `workspace` (a list of `{path, bytes, sha256}`); `start` `{acceptedRevision, sourceRevision, files, artifacts}`, each of `files` and `artifacts` mapping a name to a digest in `bytes/` (**[OntoKin]** `artifacts` stays `{}` until the collector) |
+| `attempt-start` | `schema` `"ontokin.c274.attempt-record/1"`; `contractVersion` (2 or later; the version in force); `attemptId` `{protocolVersion, routeId, caseId, repetition}`; `opaqueId` (`att-` and 16 hexadecimal characters); `rerunOf` (null or an opaque identifier); `plan` `{path, sha256, amendment}` (amendment null or `{path, sha256}`); `limits` (the six counted limits of section 4 under RP's names); `model` `{method, provider, configuration, configurationSha256}` (`method` one of `fake`, `api`, `cli`); `inputs` `{taskSheetSha256, requestSection, packSha256, toolDefinitionsSha256, startingFiles}` (`startingFiles` maps each workspace path to its SHA-256); `runner` `{revision, tree, clean}`; `tools` (**[OntoKin]** `{implementation}` as the service reports it; **[Blender]** `{executableSha256, version, dependencyRecordSha256, exporterSettings, sceneSettings}`); `workspace` (a list of `{path, bytes, sha256}`); `start` `{acceptedRevision, sourceRevision, files, artifacts}`, each of `files` and `artifacts` mapping a name to a digest in `bytes/` (**[OntoKin]** `artifacts` stays `{}` until the collector) |
 | `model-request` | `call` (from 1); `requestSha256`; `requestBytes`; `messagesSha256` (of the canonical neutral messages sent); `maxOutputTokens`; `timeoutS` |
 | `model-response` | `call`; `responseSha256` (null when nothing came back); `status` `ok` or `incident`; `stopReason`; `modelIdentity`; `servingFingerprint`; `usageRaw` (as the method returned it, or null); `usage` (null, or `{input, cachedInput, cacheCreationInput, output, reasoning}`, each an integer or null); `blocks` (a list of `{type: "text", text}` and `{type: "tool_call", id, name, arguments}`); `counters` `{tokens, outputTokens, toolCalls, submissions, elapsedS}` after the call (`tokens` and `outputTokens` null once usage is missing); `incident` (null or `{kind, detail}`) |
 | `tool-call` | `call`; `toolCallId`; `name`; `arguments` (exactly as requested); `kind` (`inspection`, `editing`, `validation`, `submission`, `refusal` or `unknown`); `toolCallNumber` (counted from 1 over the attempt); `submissionNumber` (null, or counted from 1); `executed`; `notExecutedReason` (null, `limit:NAME`, or `after-limit` for a call after one a limit refused) |
