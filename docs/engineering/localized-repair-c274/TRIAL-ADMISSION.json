@@ -12,8 +12,8 @@
    "unchanged": true
   }
  },
- "admittedRevision": "f89a352ca700976742c3745803108ecab3b53bef",
- "admittedTree": "9a5ffb9374508245b3df60d516a4ac30b1ad4907",
+ "admittedRevision": "bae1644419e9d70a568eaa82cbf536ed9043a98a",
+ "admittedTree": "f96b0f3f0e18e774cacc64a1622aafc9c263808f",
  "reviewedRevision": null,
  "reviewedRevisionNote": "Filled by a records-only commit after the independent review (REQ-033) confirms the candidate",
  "decision": "admitted",
@@ -61,9 +61,10 @@
    "clientSha256": "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f",
    "fallbacks": "none: switchModelsOnFlag false, no --fallback-model",
    "sampling": "not settable",
+   "maxOutputTokensPerCall": "the attempt's remaining output allowance at the client's start, through CLAUDE_CODE_MAX_OUTPUT_TOKENS",
    "purpose": "trial"
   },
-  "configurationSha256": "7f451e8b5a57631b97a33982969c13db88fbfcd7c66adb77f742ee1bba803677",
+  "configurationSha256": "9c8934e7495957a729e8b44169e82fc1d2ea8567903a0b63b96695525d8de256",
   "singleModelForAllRoutes": true,
   "freshContextPerAttempt": true
  },
@@ -194,7 +195,16 @@
     "executableSha256": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753",
     "recordedExecutableSha256": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753",
     "dependencyRecordSha256": "ec29b569ce88cf7a11676e346e08094475ac40f13a1bc98a311b2ba349a3be0c",
-    "routeManifestSha256": "edb680fdb8def30a4ea6f2bc6cc722bc19dc4b02470b7c84936ba2b195c2e6d4"
+    "routeManifestSha256": "edb680fdb8def30a4ea6f2bc6cc722bc19dc4b02470b7c84936ba2b195c2e6d4",
+    "confinement": {
+     "profile": "docs/engineering/localized-repair-c274/runner/blender.sb",
+     "profileSha256": "5fff2b9309c8789a4d1f490fd9f3bf3545a4058d900f8e0738d29f4ad46f24f0",
+     "sandboxExec": "/usr/bin/sandbox-exec",
+     "sandboxExecSha256": "abc5bb136d6b5cce8fa85d789f78e3326c51ca60cae637b2064adfb67a1dcd9a",
+     "reads": "the closure, the Blender bundle, the isolation directory, the output directory and the system's own files",
+     "writes": "the output and isolation directories",
+     "network": "none"
+    }
    },
    "openusd_native": null
   },
@@ -238,7 +248,7 @@
  },
  "bindings": {
   "runner": {
-   "codeDigest": "edfd0e71a5043b6244d3e4bfdd0e9af2af70af04aec87eeac3471e916adacf19"
+   "codeDigest": "2d92e6ce5053c1c11b7f3b8bd9a87b1042d1aab81ce500619d155b980982ec1c"
   },
   "plan": {
    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
@@ -354,7 +364,16 @@
     "executableSha256": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753",
     "recordedExecutableSha256": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753",
     "dependencyRecordSha256": "ec29b569ce88cf7a11676e346e08094475ac40f13a1bc98a311b2ba349a3be0c",
-    "routeManifestSha256": "edb680fdb8def30a4ea6f2bc6cc722bc19dc4b02470b7c84936ba2b195c2e6d4"
+    "routeManifestSha256": "edb680fdb8def30a4ea6f2bc6cc722bc19dc4b02470b7c84936ba2b195c2e6d4",
+    "confinement": {
+     "profile": "docs/engineering/localized-repair-c274/runner/blender.sb",
+     "profileSha256": "5fff2b9309c8789a4d1f490fd9f3bf3545a4058d900f8e0738d29f4ad46f24f0",
+     "sandboxExec": "/usr/bin/sandbox-exec",
+     "sandboxExecSha256": "abc5bb136d6b5cce8fa85d789f78e3326c51ca60cae637b2064adfb67a1dcd9a",
+     "reads": "the closure, the Blender bundle, the isolation directory, the output directory and the system's own files",
+     "writes": "the output and isolation directories",
+     "network": "none"
+    }
    },
    "ontokin": {
     "implementation": {
@@ -378,7 +397,17 @@
    "clientSha256": "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f",
    "fallbacks": "none: switchModelsOnFlag false, no --fallback-model",
    "sampling": "not settable",
+   "maxOutputTokensPerCall": "the attempt's remaining output allowance at the client's start, through CLAUDE_CODE_MAX_OUTPUT_TOKENS",
    "purpose": "trial"
+  },
+  "interpreter": {
+   "implementation": "CPython",
+   "version": "3.12.13",
+   "binarySha256": "31b9c9a8d50289f3a13f014b3efd8ea3534fc3eea7ca7d9809e166139910b805",
+   "binaryBytes": 52448,
+   "system": "Darwin",
+   "release": "25.6.0",
+   "machine": "arm64"
   }
  },
  "blockingRequirementStates": "each state is met, partly met or unmet; its note narrows it",
@@ -443,7 +472,7 @@
   "run": "evidence/schedule-run/",
   "kind": "a test of the launch command with the fake provider: not a measured run, no attempt of a model",
   "attempts": 36,
-  "revision": "1154af1fb7d3e9c65960296589fa37ceed1e3448",
+  "revision": "664c470fdb70c722ad042b28412796511490d7c5",
   "states": [
    "passed"
   ]
@@ -466,6 +495,12 @@
   "Retries, queueing and errors inside the client are visible only as far as its event stream reports them.",
   "A model-request entry's maxOutputTokens is the runner's allowance for the call; the client sends its own max_tokens, and the runner enforces the output limit after each call.",
   "On the OntoKin route the time tolerance of 1e-6 s is not observable apart: the reader samples the delivery at the requested times, so a stored time beyond the limit still passes (checks/results/boundary-controls.json, B-O3).",
+  "First-submission success means different things on the two routes: the Blender thread can build before its first submission, while OntoKin's first edit is its first checked candidate (TRIAL-CONTRACT.md 3.1). A comparison of first-pass success must state it (review 1, N4).",
+  "OntoKin's accepted edit response is about 30 KB, shortened to 12,000 bytes, and repeats in every later call's input (about 7,300 tokens), so the token limit binds sooner on that route (WORKLOAD.md; review 1, N4).",
+  "The limits are checked after each call; the call that exhausts a limit is consumed whole. The run's upper bound is therefore 19,958,400 counted tokens, not 36 times the limit (TRIAL-CONTRACT.md section 4, version 5).",
+  "Every Blender build runs under the sandbox profile runner/blender.sb; on the OntoKin route no tool runs code that the thread writes (TRIAL-CONTRACT.md section 12, version 5).",
+  "A bridged tool call that the client sends but that cannot be matched to a reported response within 20 s gets an error and is not counted as a tool call; calls of one response run in their arrival order (review 1, N2).",
+  "The client's per-attempt files (its argument vector, stream, result and error log) are kept beside the record but are not bound by its hash chain, and the client's additions were captured once, not again before each run (review 1, N9, N10).",
   "Admission starts no attempt; no model has worked on any case."
  ]
 }

@@ -2,7 +2,7 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-11-29T21:10Z, during PHASE-010; Director `c274-4ca489dc9669` (Claude Code, desktop application, Code tab).
+- Checkpoint time and author identity: 2026-11-29T23:20Z, during PHASE-010; Director `c274-4ca489dc9669` (Claude Code, desktop application, Code tab).
 - Task, session, and agent or tool identity: C274; one Director session and its actual subagents: an Investigator of the execution facts (returned 17:14Z), the inputs worker (returned 17:28Z, `271495ad`, merged at `02838116`), the checking worker (returned 18:13Z, `c82e0a10`, merged at `96af9561`; resumed four times for readings 12 to 15 and its version 2, last `89264335`, merged at `1154af1f`), an auditing helper (two read-only passes, 19:40Z to 20:08Z and 20:46Z to about 21:00Z). The independent reviewer follows (TASK-049).
 - Execution mode, and the entry document or record that declared it: `local`, declared by [LOCAL-START-HERE](../../../../LOCAL-START-HERE.md) in the owner's persistent clone (CLAUDE.md names it for persistent local development).
 - Worktree and branch: `../OntoKin-worktrees/c274` on `work/c274-agent-trial-preparation`.
@@ -35,7 +35,7 @@
 - Completed acceptance items and last completed gate: TASK-001 to TASK-048. Last gate: the requirements audit (TASK-048) and the checks (TASK-046: the routine driver failed only by main's known baseline; every focused check passed).
 - Changed artifact paths and exact code/input identities: `docs/engineering/localized-repair-c274/` (contracts, inputs version 2, runner, checks version 2, evidence, CONTROLS.md, TRIAL-ADMISSION.json, REPORT.md, REQUIREMENTS-AUDIT.md), this task directory, the TRD revision 4 under TRDs/, README.md (the owner's note). TRIAL-ADMISSION.json binds the code digest of `1154af1f`.
 - Decisions made: the names of DEC-002 were free and are used unchanged. The owner chose, and approved, a markup-only TRD revision through to-trd, because revision 2's quoted link `[task.json](task.json)` failed the documentation verifier (deviation recorded in PLAN.md).
-- Remaining items: TASK-049 (the independent review per WORKER-REVIEW.md, its findings and a re-review), TASK-050 to TASK-052 (integration under the lease, branches and worktrees, closing).
+- Remaining items: TASK-049 review 2 of the candidate after review 1's six fixes (RESPONSE.md); TASK-050 to TASK-052.
 - Owner decisions so far: TRD revision 3; the subscription method with `claude-opus-5-5` at effort medium; the no-cost capture and one toy call; the neutral counting calls; the account email as a named limit; the token limit amended to 128,000; and the README note that the project trains no AI model (task.json `owner_decisions`).
 - Learning checkpoint result and capture preference: not yet; at closing (TASK-052).
 
@@ -57,7 +57,7 @@
 - Durable logs, review findings, and evidence links: `docs/engineering/localized-repair-c274/evidence/`; run output under `../OntoKin-local/c274/`.
 - Evidence locations and hashes: evidence/CHECKS.json, evidence/schedule-run/SCHEDULE-RUN.json (its `resultsSha256`), evidence/c273-package/PACKAGE-RUN.json, TRIAL-ADMISSION.json.
 - Relevant validation/CI results and source revisions: hosted CI is manual-only and not used.
-- Current review eligibility and any changes since review: eligible at `b06ba8fc`; no review yet.
+- Current review eligibility and any changes since review: review 1 of `a98d3cf5` found six mandatory defects, fixed at code-final `664c470f`; eligible for review 2.
 
 ## Recovery
 

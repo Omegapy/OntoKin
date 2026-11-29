@@ -11,13 +11,13 @@ fake provider are tests of the runner and of the checks, never attempts or resul
 
 | Piece | Where | State |
 | --- | --- | --- |
-| Trial contract, version 4 | [TRIAL-CONTRACT.md](TRIAL-CONTRACT.md) | Tools, limits, provider interface, permitted feedback, attempt record (appendix A), judgment, reconciliation, boundary; versions 1 to 4 each with its reason |
+| Trial contract, version 5 | [TRIAL-CONTRACT.md](TRIAL-CONTRACT.md) | Tools, limits, provider interface, permitted feedback, attempt record (appendix A), judgment, reconciliation, boundary and the Blender build's confinement; versions 1 to 5 each with its reason |
 | Execution contract | [EXECUTION-CONTRACT.md](EXECUTION-CONTRACT.md), [EXECUTION-FACTS.md](EXECUTION-FACTS.md) | The owner's choice: `claude-opus-5-5` through Claude Code on the owner's subscription, effort `medium`; no API key |
 | Inputs, version 2 | `inputs/` | The neutral task sheet, two reference packs, their comparison, the tool definitions; version 2 states the token limit in force |
-| Runner | `runner/` | Provider interface, fake provider, Claude Code adapter and tool bridge, composer, workspace, both routes' tools, record, limits, collector, reconciliation, monitor, account, controls, launch command; 31 focused tests |
+| Runner | `runner/` | Provider interface, fake provider, Claude Code adapter and tool bridge, composer, workspace, both routes' tools, the confined Blender build, record, limits, collector, reconciliation, monitor, account, controls, launch command with `reconcile` and `continue`; 39 focused tests |
 | Checking path, version 2 | `checks/` ([CHECKS-CONTRACT.md](checks/CHECKS-CONTRACT.md)) | Record checks, refusal predicate, outcome judgment, usage and limits, boundary and parity controls; 79 focused tests; built by the checking worker |
 | Workload and the plan | [WORKLOAD.md](WORKLOAD.md), [PLAN-DECISION.md](PLAN-DECISION.md), [RUN-PLAN-AMENDMENT-1.json](RUN-PLAN-AMENDMENT-1.json) | The frozen 32,000-token limit does not fit the shortest OntoKin thread on this method; the owner amended it to 128,000 for both routes |
-| Controls | [CONTROLS.md](CONTROLS.md), `evidence/controls/` | 54 runner controls, 6 parity, 6 boundary, the access boundary: all passed at `1154af1f`, with one finding (B-O3) |
+| Controls | [CONTROLS.md](CONTROLS.md), `evidence/controls/` | 54 runner controls, 6 parity, 6 boundary, the access boundary with code written by a thread: all passed at `664c470f`, with one finding (B-O3) |
 | Schedule test | `evidence/schedule-run/` (with [FEEDBACK-SCAN.json](evidence/schedule-run/FEEDBACK-SCAN.json)) | The launch command ran the 36 attempts with the fake provider in RP's order, one configuration, every attempt judged as its scripted author makes it |
 | Accounts of use | [evidence/accounts/](evidence/accounts/README.md) | The toy task's account and four accounts of fake-provider attempts, two per route |
 | Admission | [TRIAL-ADMISSION.json](TRIAL-ADMISSION.json) | Admitted for the two-route qualification on this family and this host, subject to the independent review; admission starts no attempt |
@@ -48,6 +48,13 @@ for the reply OK.
   samples the delivery at the requested times (B-O3).
 - How much a model will think and write on the real task was not measured; the output limit of
   8,000 tokens is neither shown to fit nor shown not to fit.
+- The limits are checked after each call, and the call that exhausts one is consumed whole: the
+  run's upper bound is 19,958,400 counted tokens, not 36 times the limit (trial contract version 5,
+  section 4).
+- First-submission success means different things on the two routes: the Blender thread can build
+  before submitting, and OntoKin's accepted edit response repeats in every later call's input.
+- E3's derivation check re-derives OntoKin patches; `module_changes`, which the OntoKin tool
+  admits, are recorded but not re-derived (review 1, N8).
 
 ## Defects found and results judged again
 
@@ -66,6 +73,29 @@ No tolerance, endpoint, expected value or historical expectation was changed, an
 expectation was changed to pass. The requirements audit's other findings were records to correct;
 [REQUIREMENTS-AUDIT.md](REQUIREMENTS-AUDIT.md) gives each one's disposition.
 
+## The independent review
+
+Review 1 ([evidence/review-1/REVIEW.md](evidence/review-1/REVIEW.md)) inspected `a98d3cf5` with a
+fresh context and found the candidate not ready: E3, E5 and E7 established, E1, E4 and E6 partly,
+E2 and E8 not, with six mandatory findings and eleven notes. The Director's response
+([evidence/review-1/RESPONSE.md](evidence/review-1/RESPONSE.md)) names each fix:
+
+- **M1**, the most serious: the Blender route's `build` and `submit` ran Python that the thread
+  wrote with access to the host. The reviewer's probe read V1's answer file and the evaluator
+  through a `build` response, and the feedback scan, which reads only what comes back, did not
+  see it. Every Blender build of a trial now runs under a macOS sandbox profile (trial contract
+  version 5, section 12), confined builds are byte-identical to unconfined ones, and the access
+  boundary tests code written by the thread through `build` and `submit`.
+- **M2** a relative output directory crashed the preflight; **M3** the client's start and first
+  call were bounded at 3,600 s, not by the wall limit; **M4** one call could take 128,000 output
+  tokens, and the stated upper bound was no bound; **M5** the interpreter was not bound; **M6** an
+  interrupted run had no command to reconcile or continue it. Each is fixed, with its test.
+
+The fixes changed the runner, so the controls, the schedule test and C273's package ran again at
+`664c470f` (CONTROLS.md, `evidence/`). That run found one more consequence of M1: the stalled-build
+control's stand-in executable could no longer run inside the confinement, so its stall now comes
+before the confined command. Review 2 inspects the result.
+
 ## Failed and superseded runs
 
 All lie under `../OntoKin-local/c274/`, outside every checkout.
@@ -76,6 +106,11 @@ All lie under `../OntoKin-local/c274/`, outside every checkout.
 | `controls/run-690f02f5`, `run-7a7e5003`, `rerun13-b4c5053d`, `rerun6-586ea81e` | Quarantined or failed controls, each traced as above | `controls/rerunI4-639f4858`, then `final-639f4858` |
 | `final-639f4858` | Passed in full | `final-1154af1f`, after the audit's fixes and two new controls on each route |
 | `final-ade58e69` | Stopped during the controls when the audit's findings changed the runner | `final-1154af1f` |
+| `final-1154af1f`, `schedule/run-1154af1f`, `c273-package/1154af1f` | Passed in full, before review 1 | `final-664c470f`, `schedule/run-664c470f`, `c273-package/664c470f` |
+| `final-8b2e2448`, `schedule/run-8b2e2448` | Stopped at their start: review 1's notes changed the runner | `final-2e1321df` |
+| `schedule/stopped-wrong-relative-path-2e1321df` | A relative `--out` written for the clone's top was given from a worktree and resolved beside the worktrees; stopped and moved beside the other runs | `schedule/run-2e1321df` |
+| `final-2e1321df`, `schedule/run-2e1321df`, `schedule/scan-2e1321df` | `bl-L6` failed under the new confinement; the feedback scan crashed on the code probe's decoy record in the run's preflight directory | `final-664c470f`, `schedule/run-664c470f` |
+| `final-664c470f/tests-runner.log` | Two tests lost to the setup tool's lock, held by the parallel schedule test's rebuild preparation | `final-664c470f/tests-runner-alone.log` (39 passed) |
 | `controls/L1b-ade58e69`, `controls/O14-570ec0d6`, `controls/accepted-states-0106fe20` | Development runs of the new controls and records for the checking worker; passed | `final-1154af1f` |
 | `schedule/run-639f4858` | Stopped after the preflight | `run-ff0d88ef` |
 | `schedule/run-ff0d88ef` | All 36 quarantined by the shared check's defect | `run-ade58e69` |
@@ -107,15 +142,19 @@ work; waiting for the owner is included where the estimate says so.
 | PHASE-007 Integration and the executed controls | 45 to 60 min | 18:14 to 19:56 for the first complete passing set, about 100 min; the final set at the candidate 20:29 to 20:58 | **no**: more than half again of its upper figure |
 | PHASE-008 Provider, workload, the decision on the plan | 30 to 45 min and the decision | 17:48 to 19:04, about 40 min of its own work, interleaved | yes |
 | PHASE-009 Launch command, admission, lists | about 30 min | 18:52 to 20:58, interleaved; about 40 min of its own work with three schedule runs | slightly over |
-| PHASE-010 Checks, report, review | 75 to 100 min | from 19:57; the review follows this report | in progress |
+| PHASE-010 Checks, report, review | 75 to 100 min | 19:57 to 21:45 for the checks, the audit and review 1; 21:46 to 23:15 for review 1's fixes and the runs again; review 2 follows | **no**: about three hours, reported to the owner at 21:52 with the reason and the options |
 | PHASE-011 Integration and closing | 20 to 30 min | not started | — |
 
 PHASE-007 exceeded its estimate because the control runs kept finding places where the runner's
 records did not match what the checks require, and each fix needed its controls run again. The
 Director reported it to the owner at about 19:40Z, with the reason and the options (continue with
 the final control run, or stop after it and report), and continued. The requirements audit's
-findings then added about 20 minutes of fixes and a further complete run. The scope as a whole had
-used about 4 h 15 min at 21:00Z, within the estimate of five and a half to seven and a half hours.
+findings then added about 20 minutes of fixes and a further complete run. Review 1's six mandatory
+findings then needed about 90 minutes of fixes and three more complete runs; the Director reported
+it to the owner at about 21:52Z, with options (fix all and re-review; fix all but M1 and narrow the
+claim; stop), and continued with the first. The scope had used about 6 h 30 min at 23:15Z, within
+the estimate of five and a half to seven and a half hours before review 2 and closing, which will
+take it beyond the upper figure.
 
 ## What stays open
 

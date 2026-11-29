@@ -703,3 +703,23 @@ inputs, so that the code digest that TRIAL-ADMISSION.json binds stays the one of
 - The owner's words, the startup report and the 19:40Z overrun report are taken from the records.
 - The routine driver's own logs were not read; CHECKS.json's account of them was taken, and its
   identity conditions were checked with `git diff`.
+
+## 8. After review 1
+
+Review 1 of `a98d3cf5` found six mandatory defects that this audit had not found (M1 to M6). The
+Director's response ([evidence/review-1/RESPONSE.md](evidence/review-1/RESPONSE.md)) fixes each, and
+the code-final revision is now `664c470f`. The lines that those findings bear on change as follows;
+every other line keeps the state given above, with its evidence now at `664c470f`
+([evidence/CHECKS.json](evidence/CHECKS.json), [CONTROLS.md](CONTROLS.md)).
+
+| Requirement | What review 1 found | State after the fix | Evidence |
+| --- | --- | --- | --- |
+| REQ-011, REQ-012 #4, E2 | The Blender build ran the thread's code with access to the host (M1) | met | The confinement of trial contract version 5, section 12; the code probes in `evidence/controls/ACCESS-BOUNDARY.json`; `runner/test_confinement.py` |
+| REQ-031 #1, E8 | A relative output path crashed the preflight (M2) | met | `runner/test_launch.py` `RelativeOutput`; the schedule test ran with a relative path |
+| REQ-015, E4 | The `cli` client's start and first call were not bounded by the wall limit (M3); one call's output was not capped (M4) | met | `runner/test_adapter.py`; `evidence/received-information/RECEIVED.json` (`max_tokens` 8,000) |
+| REQ-007 #3, REQ-031 #4 | The ceiling was compared with a figure that is no upper bound (M4) | met | `upper_bound()` and `runner/test_launch.py` `Ceiling`; PRICED-PROPOSAL.md |
+| REQ-032 #2, E1 | The interpreter was not bound (M5) | met | TRIAL-ADMISSION.json `bindings.interpreter`; the preflight's `bindings: interpreter` |
+| REQ-020, E6 | An interrupted run had no command to reconcile or continue it (M6) | met | `qualify_trial.py reconcile` and `continue`; `runner/test_launch.py` `Interrupted` |
+
+This audit missed M1 because it took the access-boundary tests' scope, tools that take a path, as
+the boundary; review 1 tested what the thread's own code can do. The lesson is recorded at closing.

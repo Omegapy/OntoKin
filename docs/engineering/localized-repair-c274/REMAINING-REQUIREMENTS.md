@@ -42,7 +42,7 @@ for having none (REQ-006).
 
 | # | Requirement | State after C274 | Evidence or missing piece |
 | --- | --- | --- | --- |
-| T1 | A model-facing trial runner with enforced budgets | met | `runner/`, its 31 focused tests, the limit controls on both routes under the frozen plan and under the plan in force |
+| T1 | A model-facing trial runner with enforced budgets | met | `runner/`, its 39 focused tests, the limit controls on both routes under the frozen plan and under the plan in force, the Blender build's confinement (trial contract version 5) |
 | T2 | The neutral task sheet | met | `inputs/TASK-SHEET.md`; its neutrality is a separate item of the independent review |
 | T3 | Matched reference packs with their hashes | met | `inputs/packs/`, `inputs/PACK-COMPARISON.md`; equivalence judged by the review |
 | T4 | The exact model snapshot with settings and usage semantics | met | As B3, with its limits |
