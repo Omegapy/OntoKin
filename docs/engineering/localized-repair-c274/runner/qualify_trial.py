@@ -180,10 +180,10 @@ def run(args) -> int:
     plan = limits.plan_in_force()
     blender = common.c273_harness("blender_env").default_blender(common.ROOT)
     c272_rebuild = common.load("c272_rebuild", common.C272 / "rebuild.py")
-    prepared = c272_rebuild.prepare(out / "ontokin-rebuild-env", check["measured"]["runner"]["revision"])
+    identity = {"revision": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"), "clean": True}
+    prepared = c272_rebuild.prepare(out / "ontokin-rebuild-env", identity["revision"])
     route_build = common.c273_harness("route").BlenderRoute(blender, timeout=float(plan["limits"]["toolWallSecondsPerCall"]))
     collector = finalize.Collector(prepared, out / "ontokin-rebuild-env", route_build, out / "blender-rebuilds")
-    identity = {"revision": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"), "clean": True}
     tool_identity = check["measured"]["tools"]
     rows, labels = [], {}
     for slot in schedule():
