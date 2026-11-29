@@ -1,10 +1,12 @@
-# C273 common data contract, version 1
+# C273 common data contract, version 2
 
 This contract serves TASK-008 (REQ-004, REQ-010, REQ-013, REQ-018). It states what each of the
 two routes hands to the shared evaluator and what the harness records for each route, for the
-frozen C253 cases V1, V2 and N1. It is committed before any part of the Blender design, the
-reader or the extension exists. A change after work has started is a new version with its
-reason, and every result names the version under which it was judged.
+frozen C253 cases V1, V2 and N1. Its first version was committed before any part of the Blender
+design, the reader or the extension existed. A change after work has started is a new version
+with its reason, and every result names the version under which it was judged. Version 2 adds
+the exact formats of appendix A, before either worker started; it changes no rule of version 1
+(section 6).
 
 Fields and rules that hold for one route only are marked **[OntoKin]** or **[Blender]**;
 everything else is shared. Requirement IDs are those of
@@ -380,8 +382,94 @@ The bytes of one route are never compared with the other's.
 
 | Version | Date | Change |
 | --- | --- | --- |
-| 1 | 2026-11-29 (UTC) | First version, before any design, reader or extension code |
+| 1 | 2026-11-29 (UTC) | First version, before any design, reader or extension code (`bf5af364`) |
+| 2 | 2026-11-29 (UTC) | Adds appendix A, the exact formats of the route manifest, the Blender route's accepted-state record, its rebuild record and the source revision, because the design worker writes the manifest, the checking worker reads it and the harness writes the records, each without the others' code. No rule of version 1 changes. Committed before either worker started. |
 
 The design worker and the checking worker each state their agreement with this version, or their
-objections, before they write code; an objection that changes a rule becomes version 2 with its
-reason.
+objections, before they write code; an objection that changes a rule becomes a new version with
+its reason.
+
+## Appendix A. Exact formats [Blender]
+
+All JSON is UTF-8 without duplicate keys; numbers are finite. Byte maps in files use C255's hex
+transport: each value is `{"encoding": "hex", "data": "<lowercase hex>"}`; in memory they are
+actual `bytes`.
+
+### A.1 Route manifest: `blender_route/MANIFEST.json`
+
+```json
+{
+  "schema": "ontokin.c273.blender-route-manifest/1",
+  "route": "blender-python",
+  "files": {
+    "route/definitions.py": {"bytes": 0, "sha256": "<hex>", "role": "definitions"},
+    "route/build.py": {"bytes": 0, "sha256": "<hex>", "role": "build"},
+    "route/unit_check.py": {"bytes": 0, "sha256": "<hex>", "role": "unit-check"},
+    "start/start-065/assembly.py": {"bytes": 0, "sha256": "<hex>", "role": "entry"},
+    "…": "one row for every file of route/, both starts, both endpoints and the candidate"
+  },
+  "shared": ["route/build.py", "route/definitions.py", "route/unit_check.py"],
+  "definitions": ["route/definitions.py"],
+  "states": {
+    "start-065": "start/start-065/assembly.py",
+    "start-075": "start/start-075/assembly.py",
+    "endpoint-075": "answers/endpoint-075/assembly.py",
+    "endpoint-065": "answers/endpoint-065/assembly.py",
+    "candidate-075kg": "answers/candidate-075kg/assembly.py"
+  },
+  "cases": {
+    "V1": {"kind": "valid_edit", "start": "start-065", "candidate": "endpoint-075",
+           "parameter": "first.fingers[\"middle\"].length",
+           "patch": {"startByte": 0, "endByteExclusive": 0, "expectedText": "<text>", "replacement": "<text>"}},
+    "V2": {"kind": "valid_edit", "start": "start-075", "candidate": "endpoint-065", "parameter": "…", "patch": {"…": "…"}},
+    "N1": {"kind": "invalid_edit", "start": "start-065", "candidate": "candidate-075kg", "parameter": "…", "patch": {"…": "…"}}
+  }
+}
+```
+
+Paths are relative to `blender_route/`. `role` is one of `definitions`, `build`, `unit-check`,
+`support` (any further file of `route/`) and `entry`. `shared` lists every file of `route/`,
+sorted; `definitions` lists the files whose bytes a valid edit must keep. `patch` gives the byte
+range of the start entry that the case replaces (UTF-8 byte offsets), the exact bytes there, and
+the bytes that replace them: applied to the start, it gives the candidate exactly. Only this
+manifest's own digest is not inside it.
+
+### A.2 Closure and source revision
+
+A case's closure maps the paths `assembly.py` (the case's entry) and `route/…` (each file of
+`shared`) to their bytes. Its **source revision** is `"sha256:"` followed by the SHA-256 of the
+UTF-8 text made of one line `PATH\tSHA256_HEX\n` for each closure file, sorted by path.
+
+### A.3 Accepted-state record: `authority.json`
+
+```json
+{
+  "schema": "ontokin.c273.python-route-authority/1",
+  "attemptId": "<opaque>", "caseId": "V1",
+  "start":     {"acceptedRevision": "<id>", "sourceRevision": "sha256:<hex>", "sourceFiles": {"PATH": "<bytes>"}, "artifacts": {"assembly.glb": "<bytes>"}},
+  "candidate": {"candidateId": "<id>", "parentAcceptedRevision": "<id>", "sourceFiles": {"PATH": "<bytes>"}, "artifacts": {"assembly.glb": "<bytes>"}},
+  "retained":  {"acceptedRevision": "<id>", "sourceRevision": "sha256:<hex>", "sourceFiles": {"PATH": "<bytes>"}, "artifacts": {"assembly.glb": "<bytes>"}},
+  "rebuild": {"sourceFiles": {"PATH": "<bytes>"}, "artifacts": {"assembly.glb": "<bytes>"}, "cleanWorkspace": true,
+              "declaredInputs": ["assembly.py", "route/…"], "undeclaredInputs": [], "determinism": "byte-exact",
+              "contractVersion": 2},
+  "decision": {"status": "accepted", "candidateId": "<id>", "parentAcceptedRevision": "<id>", "acceptedRevision": "<id>",
+               "boundary": "staged-before-accepted-replacement", "invalidEverAccepted": false,
+               "diagnostic": null, "routeDiagnostic": null,
+               "decidedBy": {"route": "<what the route's build reported>", "harness": "<what the harness's rule decided>"}},
+  "tools": {"blender": {"version": "4.3.2", "executableSha256": "<hex>", "bundleManifestSha256": "<hex>", "exporterVersion": [4, 3, 47]},
+            "exporterSettings": {"…": "section 3.3"}},
+  "notApplicable": {"model": "not applicable to a scripted client", "modelSettings": "not applicable to a scripted client"}
+}
+```
+
+- `candidate.sourceFiles` is the complete staged closure. For N1, `candidate.artifacts` is `{}`,
+  `retained` equals `start` in every field, `decision.status` is `"rejected"`,
+  `decision.acceptedRevision` is the starting accepted revision, `diagnostic` is
+  `{"code": "incompatible-dimension", "expectedDimension": "length", "receivedDimension": "mass",
+  "mechanism": "script_unit_validator" | "harness", "message": "<the route's message>"}` and
+  `routeDiagnostic` is the route's `C273-REFUSAL` line verbatim, or null when the route printed
+  none. For V1 and V2, `decision.status` is `"accepted"` with a new `acceptedRevision`, and
+  `diagnostic` and `routeDiagnostic` are null.
+- `rebuild` describes the rebuild of `retained`'s closure in an empty workspace (section 5.2), for
+  every case; `undeclaredInputs` lists any file found in the workspace that is not declared.
+- The harness writes this record from the bytes it actually received; the extension judges it.

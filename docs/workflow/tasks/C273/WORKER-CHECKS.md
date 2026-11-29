@@ -1,0 +1,103 @@
+# C273 worker assignment: the independent checks
+
+## Identity and objective
+
+- Task and requirement IDs: C273; PHASE-004 (TASK-015 to TASK-018); REQ-014, REQ-015, REQ-016, REQ-017 (the reader's controls and the extension's controls).
+- Assigning Director and actual worker identity: Director `c273-619c8efe6a1c`. The worker is an actual subagent of the Director's Claude Code session, started with the Agent tool; its identity is the agent ID that the tool returns, recorded in [task.json](task.json) and in the session checkpoint when it is launched.
+- Role and required role/procedure paths: Implementer of the evaluator parts under [ROLE](../../../../ROLE.md) and [PROTOCOL section 4](../../PROTOCOL.md#4-implement-delegate-and-bound-the-session); this worker writes no part of the design and never sees it.
+- One bounded objective: write, without the design's code, the reader of the Blender route's GLB, its corruption controls, the separately reviewed extension for the Python route's source and revision checks with its own contract and controls, and the scoring step that judges the Blender route's observation with C255's unchanged expectations and predicates, as the [common data contract](../../../engineering/localized-repair-c273/CONTRACT.md) version 2 defines.
+- Session phase, completion criteria and stopping condition: two rounds. Round 1 reads the contract, the applicability record and C255, and returns agreement or objections, writing no code. Round 2, after the Director's answer, builds the checks and stops when the acceptance criteria below hold or a blocker is reached; then it returns.
+- Actual subagent capability and launch receipt: the Agent tool; the receipt is the agent ID and its returned messages.
+- Model/settings inheritance evidence: the subagent inherits the Director's model by the tool's default; no setting is changed.
+- Context mode and actual independence: fresh context, with no history of the Director's conversation. The application may also supply the project's instruction files and the owner's private memory index (memory record `memory-subagent-private-memory`); the work is therefore not described as isolated or repository-only.
+- Applicable current user instructions supplied explicitly: the owner approved PLAN-20261129-53596DA6 with DEC-001 to DEC-013 and instructed its execution. Nothing may be installed, published to main or deleted by the worker.
+- Full governing instructions to read: [AGENTS](../../../../AGENTS.md), [ROLE](../../../../ROLE.md), this assignment, the contract, the [applicability record](../../../engineering/localized-repair-c273/APPLICABILITY.md), C255's [contract](../../../engineering/localized-repair-c255/CONTRACT.md) and `oracle.py`, C253's SCORING.
+
+## Inputs and ownership
+
+- Repository and observed base: Omegapy/OntoKin; the worker's branch `work/c273-checks` starts at the commit of `work/c273-blender-python-route` that adds contract version 2 and this assignment; the Director records its SHA in the task record.
+- Worktree: `../OntoKin-worktrees/c273-checks` with its own `.venv`, created in place; the doctor reports `python-verification` ready.
+- Allowed reads: the contract, the applicability record, `evidence/BLENDER-DEPENDENCY.json`, `evidence/exporter-probe/PROBE.json`, `harness/blender_env.py`, `harness/exporter_probe.py`, C255's files, C253's files, C272's files (for example `observe.pinned`, the way C272 loads C255 from its pinned bytes, and its controls as practice), C256's reader for reference only, OK-ENG-002.
+- **Forbidden**: reading the branch `work/c273-design` or any `blender_route/` directory, and importing the design's code; importing any module of the OntoKin product; editing any existing file outside `checks/`, in particular C255's, C256's and C272's files.
+- Exclusive allowed writes: `docs/engineering/localized-repair-c273/checks/` only, in this worktree, on this branch. Working output goes to `../OntoKin-local/c273/checks/` beside the clone.
+- Protected files and shared state: everything outside `checks/`, every frozen file, C255's `oracle.py` and its tests (they must keep their bytes and still pass).
+- Dependencies and other workers' ownership: the design worker owns `blender_route/` on `work/c273-design`; the Director owns everything else, including the harness that writes `authority.json`.
+- Branch arrangement: commit on `work/c273-checks` and push that branch; the Director merges it into `work/c273-blender-python-route` without a forced update.
+- Integration owner: the Director; the worker has no integration authority.
+- Available tools: Bash, file tools, the recorded Blender executable through `harness/blender_env.py` for the worker's own probe scenes. Missing: none known.
+
+## What to build
+
+Standard library only; C255 loaded from its file with its SHA-256 pin `b7275bd4…f593`, registered
+in `sys.modules` before it executes, as C272's `observe.pinned` does. No component takes a
+tolerance from a caller; the only limits are C255's constants.
+
+1. `checks/glb_reader.py` (TASK-015, REQ-014): from the GLB's bytes alone, the identities (from
+   `extras.assembly.key`), names, hierarchy, local geometry, the composed local-to-world transform
+   of every node at the seven times (raw row-major matrix and decomposition, rotation W, X, Y, Z),
+   materials, extras and the animation, each field with the artifact's SHA-256 and a concrete
+   node, accessor, buffer view or JSON-pointer reference, in the frame contract 3.4 fixes. It
+   refuses a malformed, truncated or oversized file and any structure outside contract 3.4 with a
+   typed fault, and normalizes nothing invalid into something valid.
+2. `checks/corruption_controls.py` (TASK-016): controls that alter actual GLB bytes before the
+   reader runs (a moved pose sample, a changed vertex, a renamed object, a duplicated object, a
+   removed time, a nonfinite value, a scaled transform, a reflected transform, a truncated file),
+   each with its clean twin accepted; one control that negates the stored rotation keyframes of a
+   **single** node and is judged end to end as the same motion; one that turns a single node's
+   stored rotation by more than C255's limit and is rejected (memory record
+   `memory-c272-sign-equivalence-control`). They are evaluator controls and never case outcomes.
+3. `checks/route_extension.py` with `checks/EXTENSION-CONTRACT.md` (TASK-017, REQ-015): the Python
+   route's source and revision checks beside the unchanged C255 checker, on the formats of contract
+   appendix A: the candidate closure bound to the route manifest (exactly the frozen endpoint or
+   candidate, the start patched by the manifest's patch), the definitions unchanged, no undeclared
+   file, retained bytes equal accepted bytes, N1 retaining every starting byte with an explicit
+   incompatible-dimension refusal from a mechanism of C255's distinct set and never crediting a
+   refusal that only the harness produced, the rebuild record under the declared byte-identity
+   rule, and a locality check that the start and accepted entries differ in exactly one value with
+   its unit unchanged (for example by comparing `tokenize` tokens; never by executing the entry).
+   Its controls show that it rejects a changed definition, a changed sibling parameter, an
+   undeclared file, a stale accepted revision, a self-asserted acceptance and a promoted invalid
+   candidate, and accepts each clean twin. Its contract states what it establishes and what not,
+   and every rule that differs from C255's for the OntoKin closure, with the reason.
+4. `checks/score_route.py` (TASK-018, REQ-016): from the reader's output, C255's observation
+   shapes by the rules of contract 4.2 exactly; C255's `semantic_check`, `geometry_check` and
+   `pose_check` (layer `delivery`) against C255's expectations for the case and phase; the
+   cross-checks of contract 4.3; and the per-property table of contract 4.4. It never fills a
+   property from an expected value; a property without a trustworthy observation is listed as
+   incomplete with the reason.
+
+Interfaces the Director's harness will call (document the exact return shapes in
+`checks/README.md`):
+- `glb_reader.read_glb(raw: bytes, artifact_name: str = "assembly.glb") -> dict`, raising a typed `ReaderFault(code, detail)`;
+- `score_route.score_delivery(raw: bytes, case_id: str, phase: str, source_revision: str, artifact_name: str = "assembly.glb") -> dict` with at least `pass`, `faults`, `table`, `largestErrors`;
+- `route_extension.check_case(authority: dict, manifest: dict, case_id: str) -> dict` with at least `pass`, `faults`, `rows`, and `route_extension.load_authority(path) -> dict` decoding the hex transport;
+- `corruption_controls.run_controls(raw: bytes, case_id: str, phase: str, source_revision: str) -> dict`.
+
+Test fixtures: the worker may build its own probe scenes with Blender (they are not the
+assembly and no part of the design) and may generate synthetic GLB files or records in test code;
+both are labelled test fixtures and are never route evidence. Every module that computes or
+compares expected values gets a test of its imports showing that it imports nothing from the
+design and nothing from the OntoKin product.
+
+## Delivery and checks
+
+- Required artifact paths: those above, their focused tests (`checks/test_*.py`, runnable with
+  `.venv/bin/python -I -B -m unittest discover -s docs/engineering/localized-repair-c273/checks`),
+  `checks/README.md`, and the retained result of the corruption controls on the worker's probe GLBs
+  under `checks/results/`.
+- Commands and acceptance evidence: the focused tests; C255's own tests unchanged
+  (`python3 -IB docs/engineering/localized-repair-c255/test_oracle.py`) and the SHA-256 of C255's
+  files equal to the base revision; the reader on a Blender-exported probe GLB compared with the
+  probe's authored values; the scoring step on a probe delivery, reading its failed and incomplete rows.
+- One way the Director can inspect the result: call the four interfaces on a GLB and records.
+- Mandatory review: the independent review of REQ-027 reports on the extension as a separate item.
+- Known limitations: the reader is developed on probe and synthetic files; PHASE-006 runs it on the
+  design's actual deliveries, and a fix found then is a recorded change by this worker.
+
+## Worker return
+
+At most about 250 words, with the detail in files under `checks/` or the working output: changed
+paths and the commit identity; executed checks with their outcomes; open points and assumptions,
+including every difference from a C255 rule written into the extension's contract; anything
+incomplete. Do not update the task record, CURRENT, STATUS, the catalogs or another branch; launch
+no further worker.
