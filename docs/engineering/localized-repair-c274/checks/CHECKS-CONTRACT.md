@@ -169,6 +169,16 @@ write these forms; a difference shows as a record or component fault, never as a
     it. The total stays `missing`, token efficiency is unscorable, and the row is timeout: an
     unsuccessful started attempt. (Added after the Director's integrated control run.)
 
+13. **A call interrupted after its decision.** Contract section 11: after the decision, before the
+    thread received it, the attempt ends as `interrupted` and the thread is not told; a
+    `tool-result`'s `text` is "exactly what was sent back", so that call has none. At the terminal
+    entry a tool call without its result is accepted only when the cause is `interrupted`, it is the
+    only pending call, and an `interruption` entry follows it before the terminal entry with no
+    model request, model response or other tool call between the call and the interruption. Every
+    other pending call stays `REC_ORDER`. A `candidate` or `accepted` entry after the interruption
+    keeps its own checks (the candidate follows its own call; an unknown outcome needs its
+    reconciliation). The row is incident after start. (Added after the Director's integrated control run.)
+
 ## Findings of the controls
 
 * **[OntoKin] a changed default is caught by the exact source binding, not by a measured locality.**

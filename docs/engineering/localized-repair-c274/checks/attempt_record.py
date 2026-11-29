@@ -765,11 +765,33 @@ def _wall_timeout(record, state, b) -> bool:
             and any(x["seq"] > missing["seq"] and x["body"]["limit"] == "wallSecondsPerAttempt" for x in state["limits"]))
 
 
+def _interrupted_call(record, state, b, terminal) -> bool:
+    """Contract section 11: after the decision, before the thread received it, the attempt ends as interrupted.
+
+    The thread is not told, so the call has no ``tool-result`` (its ``text`` is "exactly what was
+    sent back"). A tool call without its result at the terminal entry is accepted only when the
+    cause is ``interrupted``, it is the only pending call, and an ``interruption`` entry follows it
+    before the terminal entry with no model request, model response or other tool call between
+    the call and the interruption (CHECKS-CONTRACT.md, reading 13).
+    """
+    if b["cause"] != "interrupted" or len(state["pending"]) != 1:
+        return False
+    call = next(iter(state["pending"].values()))
+    between = [e for e in record["entries"] if call["seq"] < e["seq"] < terminal["seq"]]
+    for e in between:
+        if e["kind"] == "interruption":
+            return True
+        if e["kind"] in ("model-request", "model-response", "tool-call"):
+            return False
+    return False
+
+
 def _terminal(record, state, c, entry):
     b = entry["body"]
     c.keys(b, ("cause", "limit", "incidentKind", "startAcceptedRevision", "finalAcceptedRevision", "counters", "elapsedS",
                "firstSubmission", "submissions", "repairs"), "body")
-    c.require(not state["pending"], "REC_ORDER", "the terminal entry leaves a tool call without its result")
+    if state["pending"]:
+        c.require(_interrupted_call(record, state, b, entry), "REC_ORDER", "the terminal entry leaves a tool call without its result")
     c.require(state["open_request"] is None or b["cause"] in ("incident", "crash", "interrupted", "limit"), "REC_ORDER",
               "a model request without its response ends the attempt only by an incident, a crash, an interruption or a limit")
     c.require(b["cause"] in CAUSES, "REC_BODY", "cause")

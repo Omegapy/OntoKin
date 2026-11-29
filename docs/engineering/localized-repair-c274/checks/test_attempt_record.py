@@ -172,6 +172,52 @@ class Bodies(unittest.TestCase):
         self.assertEqual(self.fault("n1-author-refusal", "ontokin", words).code, "REC_REFUSAL")
 
 
+class InterruptedAfterDecision(unittest.TestCase):
+    """Contract section 11: a call interrupted after its decision has no tool-result (reading 13)."""
+
+    NAME = "v1-interrupted-after-submission"
+
+    def test_accepted_on_both_routes(self):
+        for route in ("ontokin", "blender_python"):
+            with self.subTest(route=route):
+                record = R.load_record(T.record(self.NAME, route))
+                self.assertEqual(record["terminal"]["cause"], "interrupted")
+                pending = [t for t in record["toolCalls"] if t["body"]["executed"] and t["body"]["toolCallId"] not in record["results"]]
+                self.assertEqual(len(pending), 1)
+                self.assertTrue(R.chain(record)["passed"])
+                j = T.judged(self.NAME, route)
+                self.assertEqual(j["outcome"]["row"], "incident-after-start")
+                self.assertFalse(j["final"]["passed"])
+                self.assertTrue(j["flags"]["incident"])
+                self.assertFalse(j["flags"]["quarantine"], j["flags"]["quarantineReasons"])
+
+    def fault(self, route, label, change) -> str:
+        path = T.copy_record(self.NAME, route, f"interrupted-{route}-{label}")
+        scenarios.rewrite(path, change)
+        with self.assertRaises(R.RecordFault) as caught:
+            R.load_record(path)
+        return caught.exception.code
+
+    def test_refused_otherwise(self):
+        def crash(objs):
+            next(o for o in objs if o["kind"] == "terminal")["body"]["cause"] = "crash"
+
+        def no_interruption(objs):
+            objs[:] = [o for o in objs if o["kind"] != "interruption"]
+
+        def model_request(objs):
+            call = [o for o in objs if o["kind"] == "tool-call"][-1]
+            request = json.loads(json.dumps([o for o in objs if o["kind"] == "model-request"][-1]))
+            request["body"]["call"] += 1
+            request["time_utc"] = call["time_utc"]
+            request["body"]["maxOutputTokens"] = 0
+            objs.insert(objs.index(call) + 1, request)
+        for route in ("ontokin", "blender_python"):
+            for label, change in (("crash", crash), ("no-interruption", no_interruption), ("model-request", model_request)):
+                with self.subTest(route=route, case=label):
+                    self.assertEqual(self.fault(route, label, change), "REC_ORDER")
+
+
 class ScriptedFormats(unittest.TestCase):
     def test_scripted_records_are_not_trial_records(self):
         for route in ("ontokin", "blender_python"):

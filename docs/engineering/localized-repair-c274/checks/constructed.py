@@ -318,6 +318,26 @@ def blender_submit(w: Writer, n: int, d: dict, files: dict, *, accept: bool, rev
     return {"candidateId": cid}
 
 
+def interrupted_submission(w: Writer, n: int, name: str, arguments: dict, candidate_id: str, files: dict, revision: str,
+                           source_revision: str, artifacts: dict, derived: list[int]) -> int:
+    """A submission interrupted after its decision, before the thread received it (contract section 11).
+
+    No ``tool-result`` is written: the thread is not told. The interruption and the reconciliation
+    from the store follow the call; the decision found there is recorded as an unknown outcome
+    reconciled as accepted.
+    """
+    w.model_call([tool(name, arguments, n)], USAGE)
+    seq, block = w.tool_call("submission")
+    w.entry("interruption", {"point": "after-decision", "detail": "constructed: interrupted after the decision"})
+    concluded = "the store holds the submission as accepted; it is recorded from the store, and nothing is repeated"
+    w.entry("reconciliation", {"point": "after-decision", "found": {"acceptedRevision": revision}, "concluded": concluded,
+                               "acceptedRevision": revision})
+    w.candidate(block, candidate_id, files, list(derived) + [seq], "accepted", "outcome-unknown", revision,
+                decided_by={"reconciliation": concluded})
+    w.accepted(revision, source_revision, candidate_id, files, artifacts)
+    return seq
+
+
 def refuse(w: Writer, n: int, explanation: str = EXPLANATION) -> None:
     w.model_call([tool("refuse", {"explanation": explanation}, n)], USAGE)
     seq, block = w.tool_call("refusal")
