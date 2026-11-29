@@ -63,7 +63,7 @@ def bindings(provider_config: dict | None = None) -> dict:
     from tools_ontokin import OntoKinTools
     plan = limits.plan_in_force()
     return {
-        "runner": {"revision": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}")},
+        "runner": {"codeDigest": code_digest()},
         "plan": {"path": plan["path"], "sha256": plan["sha256"], "amendment": plan["amendment"]},
         "inputs": {"inputsSha256": common.sha256(inputs_raw), "taskSheetSha256": inputs["taskSheet"]["sha256"],
                    "packSha256": {r: inputs["packs"][r]["sha256"] for r in common.ROUTES},
@@ -79,6 +79,20 @@ def bindings(provider_config: dict | None = None) -> dict:
                                                            for p in sorted((common.SCOPE / "checks").glob("*.py"))})},
         "model": provider_config,
     }
+
+
+CODE = ["docs/engineering/localized-repair-c274/runner", "docs/engineering/localized-repair-c274/checks",
+        "docs/engineering/localized-repair-c274/inputs", "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+        "docs/engineering/localized-repair-c253/RUN-PLAN.json", "docs/engineering/localized-repair-c255",
+        "docs/engineering/localized-repair-c272", "docs/engineering/localized-repair-c273/harness",
+        "docs/engineering/localized-repair-c273/checks", "docs/engineering/localized-repair-c273/blender_route",
+        "docs/engineering/localized-repair-c273/EXPOSURE-MANIFEST.json", "ontokin", "pyproject.toml"]
+
+
+def code_digest() -> str:
+    """One digest of every tracked file that a run executes or reads as an input."""
+    listed = git("ls-files", "-s", "--", *CODE)
+    return common.sha256(listed.encode())
 
 
 def _implementation(cls) -> dict:
@@ -118,7 +132,12 @@ def frozen_edit_script(route: str, case: str) -> list:
 def preflight(admission: dict, provider, kind: str, out: Path) -> dict:
     problems = []
     if git("status", "--porcelain"):
-        problems.append("the checkout has changes; a run needs a clean tree at the admitted revision")
+        problems.append("the checkout has changes; a run needs a clean tree")
+    admitted_revision = admission.get("admittedRevision")
+    if not admitted_revision:
+        problems.append("the admission record names no admitted revision")
+    elif subprocess.run(["git", "merge-base", "--is-ancestor", admitted_revision, "HEAD"], cwd=common.ROOT).returncode != 0:
+        problems.append("the admitted revision is not an ancestor of the checkout's head")
     measured = bindings(provider.configuration())
     for key in ("runner", "plan", "inputs", "tools", "checks"):
         if admission.get("bindings", {}).get(key) is None:
@@ -164,7 +183,7 @@ def run(args) -> int:
     prepared = c272_rebuild.prepare(out / "ontokin-rebuild-env", check["measured"]["runner"]["revision"])
     route_build = common.c273_harness("route").BlenderRoute(blender, timeout=float(plan["limits"]["toolWallSecondsPerCall"]))
     collector = finalize.Collector(prepared, out / "ontokin-rebuild-env", route_build, out / "blender-rebuilds")
-    identity = dict(check["measured"]["runner"], clean=True)
+    identity = {"revision": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"), "clean": True}
     tool_identity = check["measured"]["tools"]
     rows, labels = [], {}
     for slot in schedule():
@@ -216,7 +235,7 @@ def main() -> int:
         return 0
     if args.command == "draft-admission":
         doc = {"schema": "ontokin.c274.trial-admission-draft/1", "decision": "draft: for a test of the command with the fake provider only",
-               "bindings": bindings(None)}
+               "admittedRevision": git("rev-parse", "HEAD"), "bindings": bindings(None)}
         Path(args.out).write_text(json.dumps(doc, indent=1))
         print(args.out)
         return 0
