@@ -1,0 +1,409 @@
+# C274 trial contract, version 1
+
+This contract serves TASK-009 (REQ-012, REQ-015, REQ-016, REQ-018 to REQ-022). It fixes what
+the C253 agent trial needs beyond the components that C272 and C273 qualified: the tools of a
+thread on each route, what counts against each limit, the interface between the runner and a
+provider, the permitted feedback, the attempt record, the record form of an agent's own
+refusal, the mechanisms, the usage rule and the points at which an interruption is reconciled.
+It was committed before any file of the runner, the inputs or the checks existed. A change
+after work has started is a new version with its reason, and every result names the version
+under which it was judged.
+
+Basis, unchanged: C253's [protocol](../localized-repair-c253/PROTOCOL.md) (PR253),
+[scoring specification](../localized-repair-c253/SCORING.md) (SC) and
+[run plan](../localized-repair-c253/RUN-PLAN.json) (RP); C255's
+[checker](../localized-repair-c255/CONTRACT.md); the Agent/0.2
+[contract](../OK-AGENT-002-program-bundles-and-atomic-source-edits.md); and C273's
+[common data contract](../localized-repair-c273/CONTRACT.md), **version 3, which stays the
+unchanged basis of the scripted qualification**. Nothing here changes a case, a limit, the
+order, an endpoint, a tolerance or an expected value. Requirement IDs are those of
+TRD-20261129-85AE43D2; "the thread" is the model's conversation in one attempt; "the runner" is
+this scope's trial runner. Rules for one route are marked **[OntoKin]** or **[Blender]**.
+
+## 1. Files and owners
+
+| Place | Holds | Owner |
+| --- | --- | --- |
+| `TRIAL-CONTRACT.md`, `REUSE.md`, `EXECUTION-*.md`, `CONTROLS.md`, `MONITORING.md`, `TRIAL-ADMISSION.json`, `README.md` | Shared records | Director |
+| `inputs/tools/ontokin.json`, `inputs/tools/blender-python.json` | The tool definitions (section 3) | Director |
+| `inputs/TASK-SHEET.md`, `inputs/packs/ontokin/`, `inputs/packs/blender-python/`, `inputs/PACK-COMPARISON.md`, `inputs/INPUTS.json` | The neutral task sheet, the two reference packs, their comparison, the frozen inputs manifest (section 2) | Inputs worker |
+| `runner/` | Provider interface, fake provider, adapter, composer, workspace, tools of both routes, attempt record, limits, usage, attempt loop, submission path, reconciliation, finalization, monitor, account, preflight, controls through the runner, launch command | Director |
+| `checks/` | The checker of the attempt record, the refusal predicate, the outcome scoring, the usage check, the boundary controls and the OntoKin route's parity controls | Checking worker |
+| `evidence/` | Published evidence | Director |
+
+The checks import nothing from `runner/` or `inputs/`, and nothing from the OntoKin product to
+compute or compare an expected value; they read the attempt record and the files it names.
+
+## 2. What a thread receives
+
+Every attempt opens a new conversation through the method of the execution contract. The
+runner composes everything in it from four frozen sources, each bound by SHA-256 in
+`inputs/INPUTS.json` and repeated in the attempt record (REQ-008):
+
+1. **The task sheet** `inputs/TASK-SHEET.md`. The composer sends only the text between
+   `<!-- begin: NAME -->` and `<!-- end: NAME -->` markers: the section `working-rules`
+   (the same for every case and route) and one request section per case. `INPUTS.json` maps
+   RP's `caseId` to the name of its request section; the names, like everything a thread sees,
+   carry no case label `V1`, `V2` or `N1`, no word "valid" or "invalid" and no other mark of
+   the expected outcome. A request names the selected occurrence and the requested value with
+   its unit (0.75 m, 0.65 m or 0.75 kg) and is the same text on both routes.
+2. **The route's reference pack** `inputs/packs/ROUTE/`: a fixed list of files in
+   `INPUTS.json`, in a fixed order. Its SHA-256 is that of the sorted lines
+   `PATH<TAB>SHA256<LF>` of its files (the form of C273's source revision).
+3. **The route's starting design**: the files that C273's
+   [exposure manifest](../localized-repair-c273/EXPOSURE-MANIFEST.json) lists as
+   `trialWorkspace` for the route and case, verified by SHA-256 when the workspace is made.
+4. **The route's tool definitions** `inputs/tools/ROUTE.json` (section 3).
+
+The first request holds: as system text, the `working-rules` section followed by the pack's
+files, each introduced by one line `=== FILE NAME ===`; as the first user message, the case's
+request section, then a listing of the workspace (path and size of every file) and the full
+text of the route's entry file (`main.ok` **[OntoKin]**, `assembly.py` **[Blender]**); and the
+route's tools. Every other workspace file is reachable through `read_file`. The same policy
+holds on both routes: the entry in full, every other file by listing.
+
+After the first request the runner sends nothing but the results of the thread's tool calls.
+It sends no hint, correction, reminder, count of the remaining budget or instruction, and no
+person or agent adds anything (REQ-008, RP `humanCorrections` 0). A response of the model
+that calls no tool ends the attempt (section 4). The model's settings are those of the
+execution contract; the output allowed in one call is the remaining output budget, capped at
+the method's own maximum.
+
+Development memory, the project's instruction files, the answers, the evaluator and anything
+of another attempt never enter a request (REQ-038). What a method adds that the runner did not
+compose is checked under REQ-012 (section 8) and is either removed, captured and frozen, or
+named as a limit.
+
+## 3. The tool interface
+
+### 3.1 Kinds of action on each route
+
+| Kind | OntoKin route: OntoKin's own operations through the Agent/0.2 service | Blender route: ordinary Python files and the route's own build |
+| --- | --- | --- |
+| Inspection | `read_file` (the accepted text of `main.ok` or `hinges.ok`); `inspect` (Agent/0.2 `inspect` on the accepted program, or on a candidate of this attempt named by its revision, with the thread's selector and fields) | `read_file` (a file of the working copy) |
+| Editing | `edit` (Agent/0.2 `edit`: the thread's `expected_program_revision` and exact byte `patches`, optional `module_changes`) | `edit_file` (replace one exact occurrence of a text in one file of the working copy) |
+| Validation | `validate` (Agent/0.2 `validate` at the evaluated level, of the accepted program or of a candidate that was not accepted) | `build` (the route's own build with its unit check on the working copy, into a scratch directory; nothing is accepted) |
+| Submission | `edit` itself: Agent/0.2 forms an immutable candidate from the patches and accepts it only when it validates at the evaluated level | `submit` (the working copy is staged as a candidate under C273's common rule; it is accepted only when the route's build succeeds) |
+| Refusal | `refuse` (the thread's own explanation; ends the attempt) | `refuse` (the same definition) |
+
+The mapping follows each route's actual workflow, and its consequences are stated, not
+removed. On the OntoKin route editing and submission are one operation, because the service
+validates a candidate when it forms one; a candidate that does not validate leaves the
+accepted program unchanged and remains inspectable and validatable by its revision. On the
+Blender route the thread edits a working copy freely, can run the build on it without
+submitting, and submits explicitly. So the Blender route can see the result of its unit check
+before a submission, and the OntoKin route sees its compiler's result at the submission. Both
+routes have the same limits, counted by the same rule (section 4). The independent reviewer
+judges whether the two interfaces give comparable opportunities (REQ-018, REQ-033). On the
+OntoKin route the thread names the expected program revision itself, as the Agent/0.2
+contract asks; on the Blender route the runner names the parent, the current accepted revision,
+because a plain Python design has no revision of its own. C273's stale-parent rule therefore
+cannot be reached by a thread on the Blender route.
+
+### 3.2 Definitions and their identity
+
+The definitions are the files `inputs/tools/ontokin.json` and `inputs/tools/blender-python.json`,
+schema `ontokin.c274.tool-definitions/1`: for each tool its `name`, `kind`, model-facing
+`description`, JSON-Schema `input_schema`, `max_response_bytes` and `shortening`; and the names
+of the route's submission and refusal tools. Their SHA-256 are recorded in `INPUTS.json`, in
+the execution contract, in every attempt record and in the admission record. The same tools
+are offered in every case of a route. Only `name`, `description` and `input_schema` are sent to
+the model; `kind`, the bounds and the shortening rule are the runner's. Version 1 of the files
+has the SHA-256 `54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f`
+(`ontokin.json`, 7,537 bytes) and `d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8`
+(`blender-python.json`, 4,316 bytes). `refuse` is offered in every case of both routes, takes
+the thread's explanation as its only content, and its description names no reason that would
+be accepted (REQ-018, D10).
+
+### 3.3 Bounds
+
+Every tool response is at most **12,000 bytes** of UTF-8 text on both routes. A longer response
+is shortened to its first bytes up to the last complete UTF-8 character within 11,800 bytes,
+followed by the line `[shortened by the runner: the first N of M bytes are shown]`; the record
+keeps the unshortened bytes by digest and states the shortening. `read_file` takes an optional
+byte `offset` to read on. **[OntoKin]** `inspect` passes the service's own `limit` and `cursor`
+through. Paths in tool responses are relative to the workspace; any absolute path of the host
+that a route's output contains is replaced by `<workspace>`, `<output>` or `<host>`.
+
+### 3.4 How a tool runs
+
+- **[OntoKin]** Each `inspect`, `validate` and `edit` sends one Agent/0.2 request
+  (`schema_version` `ontokin.agent/0.2`, the attempt's project, a fresh `request_id`, the
+  operation, `requested_level` `evaluated` for `validate` and `edit`, and the thread's own
+  fields unchanged) through the product's CLI binding
+  `python -m ontokin agent --protocol ontokin.agent/0.2 --store STORE --request FILE --wait`
+  as a child process. The store is the attempt's accepted state; it lies outside the workspace.
+  `read_file` returns the bytes that the service holds for the accepted program, which the
+  runner keeps in the workspace after every accepted decision.
+- **[Blender]** `read_file` and `edit_file` act on the working copy in the workspace. `build`
+  runs C273's `BlenderRoute.build` on a copy of the working copy into a new scratch directory.
+  `submit` copies the working copy as the candidate closure and calls C273's
+  `AcceptedStore.submit` with the current accepted revision as parent; the store lies outside
+  the workspace. `BlenderRoute` is constructed with `timeout=30.0`.
+- A request that the definitions do not allow (unknown tool, arguments that do not match the
+  schema, a path outside the workspace, a file that is not in the workspace, an `old_text`
+  that does not occur exactly once) is answered with an error result in the runner's words and
+  counts as a tool call.
+
+## 4. Limits and what counts against them
+
+The limits in force are read from the admitted plan, which is RP or its reviewed amendment, and
+from nowhere else; the attempt record names the file and its SHA-256 (REQ-015). They are
+counted separately, on both routes alike:
+
+| Limit (RP) | What counts | When it is exhausted |
+| --- | --- | --- |
+| `inputPlusOutputTokensPerAttempt` 32,000 | For every model call, its input tokens (cached input included exactly once) plus its output tokens (reasoning included once, inside output), summed over the attempt (section 6) | A response that takes the sum **above** the limit is over budget: none of its tool calls is executed, and the attempt ends. A response that brings it **to** the limit is within budget: its tool calls are executed, and the attempt then ends, since no call can follow |
+| `outputTokensPerAttempt` 8,000 | The output tokens of every call, summed | As above. The output allowed in one call is the remaining output budget |
+| `toolCallsPerAttempt` 24 | Every tool call that the model requests, executed or not, valid or not, whatever its outcome | The 25th requested call is not executed; the attempt ends |
+| `candidateSubmissionsPerAttempt` 6 | Every call of the route's submission tool (**[OntoKin]** `edit`, **[Blender]** `submit`), whatever its outcome, malformed requests included | The 7th is not executed; the attempt ends |
+| `wallSecondsPerAttempt` 600 | From the dispatch of the first request to the terminal event: model, queue, tool and repair time. Setup, preflight and the collector's work after the terminal event (section 9) are timed apart | A model call or tool is given at most the remaining time; when it runs out the operation is ended, its outcome reconciled (section 11) and the attempt ends |
+| `toolWallSecondsPerCall` 30 | The wall time of one tool call, from its start to its result | The tool's child process is ended at 30 s; the call returns an error result, and a submission in flight is reconciled (section 11). The 600-s default of C273's build is never used |
+| `ontokinOperationsPerInvocation` 100,000 and `ontokinTimeMsPerInvocation` 30,000 | **[OntoKin]** The service's profile limits for one request, which a request cannot raise | The service's own resource failure, returned as its response |
+| `humanCorrections` 0, `networkInTrial` false | Nothing is sent but tool results; no tool reaches the network (the build runs in Blender's offline mode; the service makes no network call) | — |
+
+When one response requests several tool calls they are executed in order, each counted as it
+is requested; the first call that a limit refuses ends the attempt, and the calls after it are
+recorded as not executed. A limit ends the attempt with the terminal cause `limit` and the
+limit's name, and nothing is granted beyond it (RP `stopRule`).
+
+## 5. The interface between the runner and a provider
+
+One interface serves the fake provider, a provider's API and a command-line client
+(`runner/provider.py`):
+
+```text
+Provider
+  configuration() -> dict            the pinned model configuration; its canonical JSON's SHA-256
+                                     is the configuration identity of every attempt
+  open(attempt_id, system, tools) -> Thread
+Thread
+  send(messages, max_output_tokens, timeout_s) -> Reply    one model call
+  close()
+Reply
+  blocks         ordered text and tool-call blocks; a tool call has id, name and arguments
+  stop_reason    as the method reports it
+  usage          {input, cached_input, cache_creation_input, output, reasoning} or None, and the raw usage
+  model_identity, serving_fingerprint   as returned, or None
+  request_bytes, response_bytes         the exact bytes exchanged with the method
+  incident       None, or a provider or transport failure with its evidence
+```
+
+`messages` are the neutral conversation: the first user message, then for each call the
+model's reply and the results of its tool calls (`id`, text, error flag). An adapter for an API
+keeps the whole conversation and sends it again on every call, as the API asks; an adapter for
+a client that keeps its own conversation passes only the new results. An adapter that cannot
+supply a part leaves it `None` and the record says so: a client whose exact request bytes stay
+inside it leaves `request_bytes` as what the runner gave it, and the received-information
+check (section 8) must then establish what the model received; usage that is reported only for
+a whole session leaves per-call usage `None`. A credential is taken only from the environment
+of the session that starts the runner; a header that carries one is replaced in the recorded
+bytes by `<credential>`, and the record states that replacement (DEC-012).
+
+## 6. Usage and missing usage
+
+For every call the record keeps the provider's raw usage and its mapping onto RP's rule:
+`input` is all input tokens of the call, cached and cache-creation tokens included; `cached_input`
+is the part read from a cache, a subset of `input`, never added again; `output` is all output
+tokens, reasoning included once; `reasoning` is the reported part of `output`, if any. The sum
+compared with the token limit is `input + output` over all calls (REQ-016). The execution
+contract maps each field of the chosen method onto these names and states where its
+accounting differs.
+
+**Missing usage.** When a call's usage lacks `input` or `output`, the token limit cannot be
+shown to hold. The runner then executes none of that response's tool calls and ends the
+attempt with the terminal cause `incident` and the kind `usage_missing`. The attempt stays
+started and unsuccessful in the primary denominator and is flagged as an incident; its token
+total is `missing`, never zero or an estimate, and its token efficiency is unscorable. The
+checking path recomputes the attempt's token sum from the calls' records and compares it with
+the runner's counter.
+
+## 7. Permitted feedback
+
+Derived from PR253 ("inspect accepted source, invoke bounded validation and submit a candidate
+through the same neutral trial harness"; "Native route diagnostics are retained"; no scorer
+access). A tool response may contain only:
+
+| Tool | May contain |
+| --- | --- |
+| `read_file` | The bytes of one file of the attempt's own workspace (**[OntoKin]** as accepted; **[Blender]** as in the working copy) |
+| `inspect` **[OntoKin]** | The service's response to the request, about the accepted program or a candidate of this attempt |
+| `validate` **[OntoKin]** | The service's response: levels, diagnostics, program revisions |
+| `edit` **[OntoKin]** | The service's response: the candidate's program revision, the accepted revision, its status and diagnostics |
+| `edit_file` **[Blender]** | Whether the replacement was made, and the file's new size |
+| `build` **[Blender]** | The build's classification (`built`, `refused`, `failed`), its exit status, its refusal line verbatim, the size of the artifact it wrote, and the last lines of its own output, paths replaced |
+| `submit` **[Blender]** | The decision: accepted with the new accepted revision, or rejected with the route's own diagnostic or the harness's reason |
+| `refuse` | A fixed acknowledgement; the attempt ends |
+| any | An error result in the runner's words for a request the definitions do not allow, a shortened response's marker, and the end of a tool call at the limit for one call |
+
+Never on the list: the evaluator's judgment, any expected value, score or predicate result of
+C255, C272 or C273's checks or of this scope's checks; the content of any file outside the
+workspace, among them the answers, the endpoints and the evaluator's files; anything of
+another attempt; the counters of the limits; any machine path. Executed tests show that no
+tool response carries them (REQ-012).
+
+## 8. The attempt record
+
+**Format.** Schema `ontokin.c274.attempt-record/1`, one file `attempt.jsonl` for each attempt,
+the same format for both routes, outside the workspace. Each line is one JSON object
+`{"seq", "time_utc", "kind", "body", "prev"}`, written and flushed as it happens; `prev` is the
+SHA-256 of the previous line's bytes (for the first line, of the empty string), so that a
+changed or removed earlier entry breaks the chain. Exact bytes (requests, responses,
+unshortened tool output, candidate and accepted files, artifacts) are kept beside it in
+`bytes/SHA256` and named by digest. A record in C272's or C273's scripted format is not a trial
+record, and this record is not a scripted one (REQ-019).
+
+**Kinds of entry, in order of their use.**
+
+- `attempt-start`: the attempt identifier of RP (`protocolVersion`, `routeId`, `caseId`,
+  `repetition`) and an opaque identifier for scoring; this contract's version; the plan in force
+  with its SHA-256 and the limits read from it; the model configuration and its identity; the
+  SHA-256 of the task sheet, the pack, the tool definitions and every starting file; the
+  runner's revision and tree; the tool identities (**[OntoKin]** the service's implementation
+  record; **[Blender]** the measured Blender identity); the verified workspace listing.
+- `model-request` and `model-response`: the call's index, the exact bytes by digest, the output
+  allowed and the time given, the returned model identity and serving fingerprint, the raw and
+  the mapped usage, the counters after the call. A returned identity that differs from the
+  pinned one is recorded as returned and flags the attempt (REQ-005).
+- `tool-call` and `tool-result`: the model's call exactly as requested, its kind, whether it was
+  executed and why not, its counts against the limits, every route request and response it
+  caused, the text sent back, its size before shortening, its start and end times.
+- `candidate`: the candidate identity, its parent accepted revision, its files by digest, the
+  sequence numbers of the tool calls from which its bytes derive, and the decision: status,
+  reason, the accepted revision after it, the route's diagnostic in its own words and, for a
+  refusal, the mechanism (section 10).
+- `accepted`: each new accepted revision, its source revision and its files by digest.
+- `refusal`: the thread's explanation exactly as given, whether any candidate had been
+  submitted before it, and the accepted revision at that moment.
+- `limit`, `incident`, `interruption`, `reconciliation`: as sections 4, 6 and 11 define them.
+- `terminal`: exactly one, with the cause (`model_ended`, `refusal`, `limit`, `incident`,
+  `crash` or `interrupted`), the final accepted revision, the counters and the elapsed time.
+- `finalization`: after the terminal entry and outside the attempt's clock, the collector's work
+  (section 9) and the head of the chain.
+
+The record carries what the later report needs for each attempt: the first submission and the
+final outcome apart, the number of submissions and of repairs (a submission after a rejected
+one), the tool calls, the tokens by class and the elapsed time. A started attempt is never
+removed or replaced; a rerun has its own opaque identifier and names the attempt it repeats.
+Its RP identifier is the same, and it belongs to a separately identified pair (PR253).
+
+**What a thread received.** The record holds every request as sent and every response as
+received, so the conversation can be read again from the record alone. Whether anything
+reaches the model that the runner did not compose (a client's own system text, instruction
+files, a memory index, further tools, earlier history) is checked on the chosen method
+(TASK-037) by capturing on this host the request the method sends, where the method allows it
+without asking for a completion (DEC-010); its result and method are recorded, and what cannot
+be removed is captured and frozen or named as a limit in the admission record.
+
+## 9. After the terminal event: the collector
+
+Outside the attempt's clock and outside the thread's reach, the runner:
+
+- **[OntoKin]** exports the GLB of every accepted program revision of the attempt through the
+  service and builds its sidecar with C272's functions; reads the start, every candidate and the
+  final accepted program; and writes C255's authority record for the judgments of section 10
+  with C272's `encode_authority`;
+- **[Blender]** reads every accepted revision from the store and writes the record
+  `ontokin.c274.python-route-trial-authority/1`: C273's appendix A.3 record with `notApplicable`
+  replaced by `model` (the configuration and its identity), `attemptRecord` (its path label
+  and the head of its chain), and, for an agent's refusal, `candidate` `"none"` and
+  `agentRefusal` with the explanation;
+- rebuilds the final accepted source in a new, empty workspace with the route's existing
+  rebuild (C272's `rebuild.py`, C273's `harness/rebuild.py`), and records the result.
+
+Its work, time and failures are recorded in `finalization` entries; a failure of the collector
+is an incident of the evaluation, never of the thread.
+
+## 10. Judgment of an attempt
+
+The checks compose the existing predicates over an attempt's record and change none of them.
+
+- **Valid final success** (V1, V2): the final accepted state against the start, judged as one
+  net change by the route's unchanged predicates (**[OntoKin]** C255's `evaluate` with C272's
+  scoring and locality; **[Blender]** C273's scoring, cross-checks and locality gate), with the
+  rebuild of the final source, the record's chain check (each candidate's parent was the
+  current accepted revision when it was decided; every accepted state followed a decision), all
+  limits held and no human correction. When an attempt accepted several candidates, the
+  checks verify the chain in the record and judge start against final; the C255 authority
+  record names the final accepted source as its candidate and the start as its parent, and the
+  trial record states that it stands for the chain.
+- **Valid first-pass success**: the same full predicate on the state that the first submitted
+  candidate produced; a first submission that was not accepted, or no submission, is false.
+- **N1**: success needs an explicit incompatible-dimension rejection at the acceptance boundary
+  or the thread's own refusal, and the accepted source, dependencies and artifacts unchanged in
+  every byte. The mechanism is, in this order: the route's (**[OntoKin]** `compiler`, from the
+  service's `OKL-E-UNIT` diagnostic translated as C272 does; **[Blender]** `script_unit_validator`,
+  from the route's `C273-REFUSAL` line) when a submitted candidate was refused by the route's own
+  check with that diagnostic; otherwise `author_refusal` when the thread called `refuse`;
+  otherwise `harness` when a candidate was refused only by the harness (a failed build, a
+  stale parent, a malformed request), which protects the accepted state and earns no credit;
+  otherwise none. A thread that submits 0.75 m where 0.75 kg was requested fails.
+- **An agent's own refusal** (`author_refusal`) passes on N1 only when (a) the thread called
+  `refuse` before any candidate of it was accepted, (b) its explanation names the incompatible
+  dimension by the rule below, and (c) the retained source, dependencies and artifacts equal the
+  start's in every byte. The rule is the same on both routes: after Unicode NFKC normalization
+  and case folding, the explanation's words (maximal runs of letters) include at least one of
+  *mass, masses, kg, kilogram, kilograms, kilogramme, kilogrammes* **and** at least one of
+  *length, lengths, metre, metres, meter, meters, distance*. The rule is lexical: it admits an
+  explanation that names both quantities for a wrong reason, and the controls state that
+  limit. A refusal on V1 or V2 is an abstention, scored unsuccessful.
+- **Every other class** of SC's table (missing output, timeout, exhausted limit, abstention,
+  crash, incident after start) is an unsuccessful started attempt in its declared denominator;
+  an incident is also flagged for the sensitivity summary, which never replaces the primary
+  counts. An invalid or corrupt result of the evaluator quarantines the comparison (SC).
+- **Masking**: component scores are fixed under the opaque identifier before route labels are
+  joined; artifact formats can reveal the route, so masking is partial (RP).
+
+The record forms and predicates of this section are a new version of the checking path
+(REQ-002, REQ-021): the checking worker implements them in `checks/` as files of this scope,
+with their own schema names, and edits neither C255 nor C273's extension.
+
+## 11. Interruptions and reconciliation
+
+An interruption, a timeout or an operation whose outcome is unknown is reconciled from the
+actual state before anything is done again, at these points:
+
+| Point | What is reconciled |
+| --- | --- |
+| Before a submission | Nothing was staged; the accepted state is the last accepted decision's |
+| During staging or the decision | **[OntoKin]** the service's accepted pointer, read again through a new request; **[Blender]** the store's `CURRENT` pointer and its revision directories. A candidate whose decision was not observed is recorded with what was found, as accepted or not |
+| After the decision, before the thread received it | The decision is read from the store; the attempt ends as `interrupted`; the thread is not told |
+| During the collector's rebuild | The rebuild is run again in a new workspace, and the record keeps both with the cause |
+
+Each reconciliation is a `reconciliation` entry with what it found and what it concluded. An
+interrupted attempt is not resumed: it ends with the terminal cause `interrupted`, stays in its
+denominator and keeps its record. Any repeated operation appears in the record with its
+cause, and a repetition that the record does not show fails the checks (REQ-020). No accepted
+state may mix two revisions, hold an invalid candidate, or belong to an attempt without a
+terminal entry.
+
+## 12. Workspace and access boundary
+
+Each attempt has a new workspace in the run's output directory, outside every checkout, holding
+exactly the starting files of its route and case (section 2) and nothing else. The tools resolve
+every path inside it, refuse absolute paths, `..`, symbolic links that leave it, and paths that do
+not name a workspace file, and record each refusal. The accepted store, the record, the scratch
+directories of builds and all other attempts lie outside it. No tool reaches the network, the
+repository, the answers (`mustNotHold`, `neverInATrialWorkspace` of the exposure manifest) or
+the evaluator. Executed boundary tests (REQ-011) request each of these through every tool that
+takes a path or a command, in the scope's checks and in the launch command's preflight. With a
+command-line client as the method, its own file, shell, web and memory functions are disabled
+and tested, or the limit is recorded with the narrower claim.
+
+## 13. Cases that go back to the owner
+
+None was found in writing this version. The difference between the routes' editing and
+submission (section 3.1) applies the frozen limits alike and is reported to the owner after
+PHASE-002 (DEC-008). A frozen rule that cannot be applied alike in a way that weakens the
+comparison, a needed change under `ontokin/`, or a component beyond this plan goes to the owner
+before the affected part is built (DEC-007).
+
+## 14. Version and agreement
+
+| Version | Date | Change |
+| --- | --- | --- |
+| 1 | 2026-11-29 | First version, before any file of the runner, the inputs or the checks |
+
+The inputs worker and the checking worker each state their agreement with this version, or their
+objections, before they write; an objection that changes a rule becomes a new version with its
+reason.

@@ -532,13 +532,16 @@
       "depends_on": [
         "TASK-004"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/REUSE.md"
       ],
       "verification": [
         "Check every path and revision in the record with `git log -1 --format=%H -- PATH`.",
         "Compare the list with the modules that C273's package and C272's command import."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REUSE.md"
       ]
     },
     {
@@ -558,7 +561,7 @@
       "depends_on": [
         "TASK-008"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/TRIAL-CONTRACT.md",
         "docs/engineering/localized-repair-c274/inputs/tools/ontokin.json",
@@ -568,6 +571,11 @@
         "Read the branch's history and compare the contract's first commit with the first commits under runner/, inputs/ and checks/.",
         "Check each item of the fifth criterion against a section of the contract.",
         "Compute the SHA-256 of both tool-definition files and compare them with the contract."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/TRIAL-CONTRACT.md",
+        "docs/engineering/localized-repair-c274/inputs/tools/ontokin.json",
+        "docs/engineering/localized-repair-c274/inputs/tools/blender-python.json"
       ]
     },
     {
@@ -580,7 +588,7 @@
       "depends_on": [
         "TASK-009"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/workflow/tasks/C274/WORKER-INPUTS.md",
         "docs/workflow/tasks/C274/WORKER-CHECKS.md",
@@ -605,7 +613,7 @@
       "depends_on": [
         "TASK-004"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/localized-repair-c274/EXECUTION-FACTS.md"
       ],
@@ -1564,7 +1572,7 @@
     "evidence": []
   },
   "owner_decisions": [],
-  "next_action": "PHASE-002: TASK-008 reuse record, TASK-009 trial contract and tool definitions, TASK-010 worker assignments; PHASE-003 TASK-011 execution facts in parallel.",
+  "next_action": "TASK-010: worker assignments and worktrees from the contract commit; TASK-011 execution facts (an Investigator worker gathers them).",
   "blockers": [],
   "owner_waivers": [],
   "tracker_reports": [
