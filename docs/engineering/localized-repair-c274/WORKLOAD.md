@@ -72,8 +72,12 @@ limit for one tool call is 30 s.
 | Blender | `submit` (staging and the route's build) | 21 | 0.56 s | 0.67 s | yes, 29.3 s |
 | Blender | `edit_file`, `read_file` | 51 | under 0.01 s | under 0.01 s | yes |
 
-`validate` and `build` were exercised by the route tests and the smoke runs (`build` 0.39 s); they
-are of the same order as `edit` and `submit`. Setup (the creation of the start at the evaluated
+A second measurement, `runner/workload.py timing`, ran every tool of each route on each case's
+starting design three times, without a model
+([evidence/workload/TIMING.json](evidence/workload/TIMING.json)). The maxima over its 9 runs per
+route were: OntoKin `validate` 0.36 s, `inspect` 0.30 s, `edit` 0.59 s; Blender `build` 0.62 s,
+`submit` 0.62 s. `read_file` and `edit_file` were under 0.01 s on both routes. All 48 timed
+operations fit the 30-s limit. Setup (the creation of the start at the evaluated
 level, the start's build) and the collector run outside the attempt's clock. The wall time of an
 attempt (600 s) is then bound by the model's own time, which cannot be measured before a real
 thread.
