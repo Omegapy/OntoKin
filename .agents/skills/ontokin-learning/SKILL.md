@@ -15,6 +15,12 @@ Use `python3 tools/chat_workflow.py lookup QUERY --mode ranked` and `memory-audi
 available; otherwise read JSON and [guide](../../../docs/workflow/KNOWLEDGE.md). Retrieval
 grants neither write authority nor automatic cross-session learning.
 
+Retrieve during the work too, at the three moments that
+[ontokin-session](../ontokin-session/SKILL.md#recall-again-at-three-moments-of-the-work) names:
+before a risky action, when a check fails unexpectedly, and before editing a file that records
+bind. Query with words of the action or failure and without `--tag`, which leaves out untagged
+records.
+
 After substantive verified work, assess reusable decisions, lessons, constraints
 or open questions. Skip acknowledgments, read-only requests, duplicates,
 speculation and unsupported agent assertions; finding nothing useful is valid.
@@ -30,7 +36,8 @@ At the close of substantive verified work, the only capture point:
    the closeout reruns no check, and an unreceipted statement supports no verified claim.
 2. Find the related records and summaries: `memory-audit --path PATH`, `--capability ID` and
    `--task ID` through bindings, citations, capability links and origins, plus a bounded ranked
-   lookup with `--include-history`; a lookup shows matches and proves no absence.
+   lookup with `--include-history`; a lookup shows matches and proves no absence. Add the IDs
+   that the session checkpoint's recall line records from the work.
 3. Decide for each affected claim whether it stays applicable, needs a narrower scope, is
    superseded or needs review; the policy maps each outcome to a status and a disposition.
 4. Select any durable new lesson, decision, failure or open question; a suspected cause stays
