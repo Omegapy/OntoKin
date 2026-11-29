@@ -35,7 +35,7 @@ def store_pointer(attempt_dir: Path, route: str, project: str | None = None) -> 
     class _Quiet:
         known: set = set()
     tools = OntoKinTools(attempt_dir, _Quiet(), project)
-    return tools.accepted_revision(30.0)
+    return tools.accepted_revision()
 
 
 def reconcile_unfinished(attempt_dir: Path, detail: str = "the runner stopped before the attempt's terminal entry") -> dict:
@@ -48,9 +48,11 @@ def reconcile_unfinished(attempt_dir: Path, detail: str = "the runner stopped be
     last_accepted = ([e["body"]["acceptedRevision"] for e in entries if e["kind"] == "accepted"]
                      or [start["start"]["acceptedRevision"]])[-1]
     point = _point(entries)
+    found = store_pointer(attempt_dir, route, f"c274-{start['opaqueId']}")
+    if point == "during-decision" and found != last_accepted:
+        point = "after-decision"      # the store decided and promoted; the thread never received the decision
     record = AttemptRecord(attempt_dir, resume=True)
     record.append("interruption", {"point": point, "detail": detail})
-    found = store_pointer(attempt_dir, route, f"c274-{start['opaqueId']}")
     if found == last_accepted:
         concluded = "the accepted store holds the last accepted decision of the record; nothing else was accepted"
     else:
@@ -94,3 +96,25 @@ class _StoreView:
     """Just enough of C273's AcceptedStore to call its unchanged retrieve() on an existing store."""
     def __init__(self, attempt_dir: Path):
         self.root = Path(attempt_dir) / "store"
+
+
+def finish_rebuild(attempt_dir: Path, collector) -> dict:
+    """An interruption during the collector's rebuild: run it again in a new workspace, with its cause."""
+    attempt_dir = Path(attempt_dir)
+    entries = read_entries(attempt_dir)
+    final = next(e["body"] for e in entries if e["kind"] == "terminal")["finalAcceptedRevision"]
+    if any(e["kind"] == "finalization" and e["body"].get("step") == "rebuild" for e in entries):
+        return {"rebuilt": False, "reason": "the rebuild is recorded"}
+    route = next(e["body"] for e in entries if e["kind"] == "attempt-start")["attemptId"]["routeId"]
+    delivery = next(e["body"] for e in entries if e["kind"] == "finalization" and e["body"].get("step") == "delivery"
+                    and e["body"]["acceptedRevision"] == final)
+    load = lambda m: {n: (attempt_dir / "bytes" / d).read_bytes() for n, d in m.items()}
+    record = AttemptRecord(attempt_dir, resume=True)
+    record.append("interruption", {"point": "during-rebuild", "detail": "the collector stopped before the rebuild was recorded"})
+    record.append("reconciliation", {"point": "during-rebuild", "found": {"rebuildRecorded": False},
+                                     "concluded": "the rebuild is run again in a new workspace; the first one left no record",
+                                     "acceptedRevision": final})
+    collector._rebuild(attempt_dir, record, route, final, (load(delivery["files"]), load(delivery["artifacts"])))
+    lines = (attempt_dir / "attempt.jsonl").read_bytes().splitlines()
+    record.append("finalization", {"step": "chain-head", "headSha256": sha256(lines[-1]), "lines": len(lines)})
+    return {"rebuilt": True}

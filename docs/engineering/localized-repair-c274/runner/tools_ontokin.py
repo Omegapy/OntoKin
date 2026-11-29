@@ -19,6 +19,7 @@ from tools_common import ToolRun
 
 PROTOCOL = "ontokin.agent/0.2"
 DEFAULT_INSPECT_LIMIT = 20
+HOUSEKEEPING_TIMEOUT_S = 120.0   # setup, reconciliation and the collector, outside any tool call
 IMPORT = re.compile(rb'import\s+\w+\s+@\s+"[^"]*"\s+from\s+"([^"]+)"\s+version\s+"([^"]+)"')
 
 
@@ -64,11 +65,11 @@ class OntoKinTools:
         result = self._call("request", timeout, request=path)
         return request, result["response"], result
 
-    def program_files(self, revision: str, timeout: float = 30.0) -> dict[str, bytes]:
+    def program_files(self, revision: str, timeout: float = HOUSEKEEPING_TIMEOUT_S) -> dict[str, bytes]:
         files = self._call("program", timeout, revision=revision)["files"]
         return {name: base64.b64decode(data) for name, data in files.items()}
 
-    def accepted_revision(self, timeout: float = 30.0) -> str | None:
+    def accepted_revision(self, timeout: float = HOUSEKEEPING_TIMEOUT_S) -> str | None:
         return self._call("accepted", timeout)["accepted"]
 
     def implementation(self) -> dict:
@@ -132,7 +133,7 @@ class OntoKinTools:
         before = self.accepted
         run, seen = self._service_tool("edit", fields, timeout)
         if seen is None:   # timed out: the decision is reconciled from the store (contract section 11)
-            found = self._reconcile(timeout=30.0)
+            found = self._reconcile(timeout=HOUSEKEEPING_TIMEOUT_S)
             run.reconciliation = found
             run.candidate = {"candidateId": None, "parentAcceptedRevision": args.get("expected_program_revision"),
                              "files": {}, "decision": {"status": "unknown" if found["acceptedRevision"] == before else "accepted",
@@ -149,7 +150,7 @@ class OntoKinTools:
         diagnostics = response.get("diagnostics") or []
         diagnostic, translation = self.c272.translate_diagnostic(diagnostics)
         reason = "route-accepted" if status == "accepted" else ("route-refused" if formed else "no-candidate")
-        files = self.program_files(candidate) if formed else {}
+        files = self.program_files(candidate, max(timeout, 1.0)) if formed else {}
         run.candidate = {"candidateId": candidate if formed else None,
                          "parentAcceptedRevision": args.get("expected_program_revision"), "files": files,
                          "decision": {"status": status, "reason": reason, "acceptedRevisionAfter": accepted,

@@ -37,7 +37,8 @@ class Recorder:
                          "bodyBytes": len(body), "bodySha256": sha256(body),
                          "credentialHeadersReplaced": sorted(k for k in self.headers.keys() if k.lower() in CREDENTIAL_HEADERS)}
                 recorder.requests.append(entry)
-                (recorder.out / "requests.jsonl").open("a").write(json.dumps(entry) + "\n")
+                with (recorder.out / "requests.jsonl").open("a", encoding="utf-8") as stream:
+                    stream.write(json.dumps(entry) + "\n")
                 return entry
 
             def do_GET(self):

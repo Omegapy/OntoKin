@@ -39,6 +39,7 @@ class AttemptSpec:
     collector: object | None = None   # finalize.Collector, or None to record the rebuild as not run
     inputs_path: Path | None = None
     exposure_path: Path | None = None
+    tools_factory: object | None = None   # tests only: a stand-in for the route's tools
 
 
 class Hooks:
@@ -97,7 +98,10 @@ class Hooks:
                 "counters": self.counters.snapshot(), "incident": reply.incident}
         self.record.append("model-response", body)
         verdict = Verdict(False)
-        if reply.incident:
+        if reply.incident and self.counters.remaining_wall() <= 0.05:
+            self._limit("wallSecondsPerAttempt", round(self.counters.elapsed(), 3))
+            verdict = Verdict(True, "limit:wallSecondsPerAttempt", execute_tools=False)
+        elif reply.incident:
             self._incident(reply.incident.get("kind", "provider_error"), reply.incident.get("detail", ""))
             verdict = Verdict(True, "incident", execute_tools=False)
         elif state == "missing":
@@ -264,7 +268,9 @@ def run_attempt(spec: AttemptSpec) -> dict:
     if {r["path"]: r["sha256"] for r in workspace.listing()} != comp.digests["startingFiles"]:
         raise RuntimeError("the workspace differs from the composed starting design")
     record = AttemptRecord(attempt_dir)
-    if spec.route == "ontokin":
+    if spec.tools_factory is not None:
+        tools = spec.tools_factory(attempt_dir, workspace)
+    elif spec.route == "ontokin":
         tools = OntoKinTools(attempt_dir, workspace, project=f"c274-{opaque}")
     else:
         tools = BlenderTools(attempt_dir, workspace, spec.case, spec.blender, spec.plan["limits"]["toolWallSecondsPerCall"])
@@ -303,7 +309,7 @@ def run_attempt(spec: AttemptSpec) -> dict:
             hooks._incident((end.incident or {}).get("kind", "provider_error"), (end.incident or {}).get("detail", ""))
         else:
             hooks.terminal = {"cause": "model_ended", "limit": None, "incidentKind": None}
-    final = tools.accepted_revision() if spec.route == "blender_python" else hooks.accepted_revision
+    final = hooks.accepted_revision
     terminal = {"cause": hooks.terminal["cause"], "limit": hooks.terminal["limit"],
                 "incidentKind": hooks.terminal["incidentKind"], "startAcceptedRevision": start["acceptedRevision"],
                 "finalAcceptedRevision": final, "counters": counters.snapshot(),
