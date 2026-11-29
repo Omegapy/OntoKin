@@ -1,0 +1,95 @@
+{
+ "schema": "ontokin.c273.integration/1",
+ "task": "C273",
+ "reviewed_candidate": "9e329f0bff23a4cbfde6b50be55f658320e18d48",
+ "confirmed_completion": "ac5300dfbe21ccdfbda6d94c9bef81a8561c0b54",
+ "merged_head": {
+  "commit": "a0f5addb4b26e5fe7b7530ba738bb4e408940d32",
+  "basis": "records only after the confirmed completion: the reviewer's confirmation and the round-3 messages retained, REQ-021 and REQ-027 marked"
+ },
+ "code_final_revision": "3c59e828077d4f72db329313bf08255b0d1b9bc8",
+ "lease": {
+  "owner": "c273-619c8efe6a1c",
+  "acquired_by": "c98b896e1f3fe86ffa83c278b3cc33b6ae8f7257",
+  "acquired_at": "2026-11-29T07:50:42Z",
+  "observed_main": "9b8a7427ce2fbaa64ed85a3d991b10c4bce89059",
+  "expiry": "2026-11-29T08:20:42Z",
+  "update": "a non-forced push of a commit whose only parent was the observed main; read back with git ls-remote",
+  "released_by": "the closing commit, which carries this record"
+ },
+ "pull_request": {
+  "number": 291,
+  "url": "https://github.com/Omegapy/OntoKin/pull/291",
+  "merge": "gh pr merge 291 --merge --match-head-commit a0f5addb4b26e5fe7b7530ba738bb4e408940d32",
+  "merged_at": "2026-11-29T07:50:55Z",
+  "merge_commit": "c5ad563615b24288d15ad38bc0f9ea7fa766941e",
+  "merge_tree": "c17d1308b879d8e3aa628c019dcc52df216f1173",
+  "parents": [
+   "c98b896e1f3fe86ffa83c278b3cc33b6ae8f7257",
+   "a0f5addb4b26e5fe7b7530ba738bb4e408940d32"
+  ],
+  "readback": "git ls-remote origin refs/heads/main returned the merge commit",
+  "tree_check": "git diff a0f5addb..c5ad5636 lists only STATUS.md, the lease commit's line"
+ },
+ "resulting_main_checks": {
+  "commit": "c5ad563615b24288d15ad38bc0f9ea7fa766941e",
+  "where": "a clean detached worktree with its own environment (python-verification ready)",
+  "documentation_verifier": "passed",
+  "workflow_check": "passed (17 tasks)",
+  "knowledge_summary_check": "passed (no drift)",
+  "package": {
+   "command": "TMPDIR=<resolved> .venv/bin/python -I -B docs/engineering/localized-repair-c273/harness/package.py --output-dir <OntoKin-local>/c273/main-checks/package-c5ad5636",
+   "started": "2026-11-29T07:51:21Z",
+   "finished": "2026-11-29T07:55:16Z",
+   "seconds": 235.1,
+   "passed": true,
+   "blenderIdentityMeasuredEqual": true,
+   "ontokin": {
+    "passed": true,
+    "controls": "24 of 24"
+   },
+   "blender_python": {
+    "passed": true,
+    "cases": {
+     "V1": true,
+     "V2": true,
+     "N1": true
+    },
+    "protocol": true,
+    "readerControls": "19, all passed",
+    "endToEndControls": "25, all passed",
+    "retainedGlbs": {
+     "V1": "98aa6d82e04bdf3b8cfc8c0561546f65b2c85d74593980e0a61ac288e95700eb",
+     "V2": "2570fd5d755a0ba064b325af7d9d32564c2c76f159fe651c2f3854f738a1adf0",
+     "N1": "2570fd5d755a0ba064b325af7d9d32564c2c76f159fe651c2f3854f738a1adf0"
+    }
+   },
+   "results_sha256": "00596150bfa8b84eb0caca180eec162751f6277d3456f027e5655573d90fd3e0",
+   "kept_at": "<OntoKin-local>/c273/main-checks/package-c5ad5636 (working evidence beside the clone)"
+  },
+  "routine_driver": "not rerun: git diff 3c59e828..c5ad5636 is empty for ontokin/, tools/, tests/, examples/, pyproject.toml, harness/, checks/ and blender_route/, so the run at 3c59e828 (evidence/CHECKS.json: main's known baseline only) applies by exact identity (PROTOCOL section 5)",
+  "new_or_worsened_failures": []
+ },
+ "branch_and_worktrees": {
+  "work/c273-blender-python-route": "the remote branch was deleted by GitHub at the merge and is absent from git ls-remote; its head a0f5addb is a parent of the merge; the local branch was deleted after that check",
+  "work/c273-design": "head 25b68154, an ancestor of main; deleted on the remote with git push --delete and locally after that check",
+  "work/c273-checks": "head 205c09c0, an ancestor of main; deleted on the remote with git push --delete and locally after that check",
+  "worktrees_removed_before_closing": [
+   "../OntoKin-worktrees/c273",
+   "c273-design",
+   "c273-checks",
+   "c273-driver",
+   "c273-review"
+  ],
+  "worktrees_removed_after_closing": [
+   "c273-run (the resulting-main checks) and c273-lease (the closing commit), detached checkouts removed after the closing push"
+  ],
+  "remote_heads_after": "only main",
+  "working_evidence": "retained beside the clone in OntoKin-local/c273 (runs, checks, reviews, probes, captures)"
+ },
+ "closeout": {
+  "disposition": "updated",
+  "reason": "The capability localized-repair-qualification now binds C273's report and states that both routes are admitted for the scripted qualification of one family on one host, and what is not established; one lesson, memory-c273-blender-sphere-face-order, records that bmesh's UV sphere broke byte-identical exports. Both carry a self-review and read reviewed_current; memory-c272-sign-equivalence-control stays applicable unchanged."
+ },
+ "statement": "Integration is not release acceptance. The result holds for the scripted qualification of C253's three cases on one host."
+}

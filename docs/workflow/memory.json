@@ -1039,6 +1039,101 @@
         "task": "MEMORY-M2-20261128",
         "work_ref": "docs/engineering/development-memory-20261128/m2/CHECKS.json"
       }
+    },
+    {
+      "id": "memory-c273-blender-sphere-face-order",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "In Blender 4.3.2 a sphere made with bmesh.ops.create_uvsphere exported different GLB bytes from run to run, because its face order varied; meshes built from explicit vertex and face lists exported byte-identically. A Blender route whose clean rebuild must be byte-identical builds its meshes from explicit lists, or declares a normalization before any comparison.",
+      "sources": [
+        "docs/engineering/localized-repair-c273/CONTRACT.md",
+        "docs/engineering/localized-repair-c273/evidence/exporter-probe/PROBE.json",
+        "docs/engineering/localized-repair-c273/harness/exporter_probe.py",
+        "docs/engineering/localized-repair-c273/evidence/BLENDER-DEPENDENCY.json"
+      ],
+      "scope": "Blender/Python routes with a byte-identity rebuild rule; observed in C273's exporter probe.",
+      "recorded_at": "2026-11-29",
+      "supersedes": null,
+      "claim_class": "implementation_observation",
+      "limitations": [
+        "Observed with Blender 4.3.2 on one macOS arm64 host, two runs of each sphere construction",
+        "Other Blender versions, hosts and mesh operators are not tested"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [
+        "localized-repair-qualification"
+      ],
+      "source_bindings": [
+        {
+          "id": "contract",
+          "source_ref": "docs/engineering/localized-repair-c273/CONTRACT.md",
+          "role": "specification",
+          "path": "docs/engineering/localized-repair-c273/CONTRACT.md",
+          "revision": "c5ad563615b24288d15ad38bc0f9ea7fa766941e",
+          "sha256": "2617ed1386720980b500479c1dbbbcc3086b5b6f9fec8d88443f2539d5d18bb8",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "probe",
+          "source_ref": "docs/engineering/localized-repair-c273/evidence/exporter-probe/PROBE.json",
+          "role": "artifact",
+          "path": "docs/engineering/localized-repair-c273/evidence/exporter-probe/PROBE.json",
+          "revision": "c5ad563615b24288d15ad38bc0f9ea7fa766941e",
+          "sha256": "df59afe984f4bb35737bc60ba43ef2a8d2e1fdb61ec9f6a0489c061f33f2b659",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "probe-script",
+          "source_ref": "docs/engineering/localized-repair-c273/harness/exporter_probe.py",
+          "role": "test",
+          "path": "docs/engineering/localized-repair-c273/harness/exporter_probe.py",
+          "revision": "c5ad563615b24288d15ad38bc0f9ea7fa766941e",
+          "sha256": "d46d72a539dc911a7aec645ec7a641c9cf825f555dc7bdd4736cf54cb6b3b40d",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "dependency",
+          "source_ref": "docs/engineering/localized-repair-c273/evidence/BLENDER-DEPENDENCY.json",
+          "role": "context",
+          "path": "docs/engineering/localized-repair-c273/evidence/BLENDER-DEPENDENCY.json",
+          "revision": "c5ad563615b24288d15ad38bc0f9ea7fa766941e",
+          "sha256": "ec29b569ce88cf7a11676e346e08094475ac40f13a1bc98a311b2ba349a3be0c",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "input"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "Blender/Python routes whose clean rebuild must be byte-identical"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": [
+          "dependency"
+        ]
+      },
+      "origin": {
+        "task": "C273",
+        "work_ref": "docs/workflow/tasks/C273/task.json"
+      },
+      "review": {
+        "reviewed_at": "2026-11-29T07:54:03Z",
+        "reviewer": "C273 Director c273-619c8efe6a1c (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "c5ad563615b24288d15ad38bc0f9ea7fa766941e",
+        "record_sha256": "45947ed4e4307f1424eb405f40d40631ca580298446ef394038787f9bd54b640",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "PROBE.json records two runs of each sphere construction with Blender 4.3.2: the bmesh variant's GLB digests differ between runs, the explicit-list variant's agree; CONTRACT.md section 3 states the rule and the design follows it; the probe script shows both constructions. It applies while the route's Blender dependency record, the input bound here, names the same Blender."
+      }
     }
   ]
 }

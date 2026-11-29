@@ -3,7 +3,7 @@
   "id": "C273",
   "title": "C253 Blender/Python route and comparison package",
   "intent": "Complete and independently verify the direct Blender/Python route of the C253 animated-assembly comparison on the frozen cases V1, V2 and N1, and deliver a comparison package that runs both routes at one revision, with a route admission record and an exact list of what an agent trial still requires.",
-  "status": "in_progress",
+  "status": "done",
   "execution_mode": "local",
   "owner": "c273-619c8efe6a1c",
   "branch": "work/c273-blender-python-route",
@@ -295,8 +295,13 @@
       "id": "REQ-025",
       "description": "Development uses the released memory, and the records it relies on are reviewed",
       "acceptance": "All 4 acceptance criteria of REQ-025 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/workflow/tasks/C273/SESSION.md",
+        "docs/workflow/knowledge.json",
+        "docs/workflow/memory.json",
+        "docs/engineering/localized-repair-c273/INTEGRATION.json"
+      ]
     },
     {
       "id": "REQ-026",
@@ -323,8 +328,12 @@
       "id": "REQ-028",
       "description": "The reviewed work is integrated, and the scope closes on the local closing state",
       "acceptance": "All 4 acceptance criteria of REQ-028 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/INTEGRATION.json",
+        "STATUS.md",
+        "docs/workflow/CURRENT.json"
+      ]
     },
     {
       "id": "REQ-029",
@@ -1145,7 +1154,7 @@
       "depends_on": [
         "TASK-034"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c273/INTEGRATION.json"
       ],
@@ -1164,7 +1173,7 @@
       "depends_on": [
         "TASK-035"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C273/task.json"
       ],
@@ -1185,7 +1194,7 @@
       "depends_on": [
         "TASK-036"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C273/SESSION.md",
         "STATUS.md",
@@ -1198,15 +1207,117 @@
       ]
     }
   ],
-  "checks": [],
+  "checks": [
+    {
+      "name": "comparison package, run twice at the code-final revision 3c59e828",
+      "command": ".venv/bin/python -I -B docs/engineering/localized-repair-c273/harness/package.py --output-dir <new>",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/RESULTS.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/REPLAY.json"
+      ]
+    },
+    {
+      "name": "comparison package on the resulting main c5ad5636",
+      "command": ".venv/bin/python -I -B docs/engineering/localized-repair-c273/harness/package.py --output-dir <new>",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c273/INTEGRATION.json"
+      ]
+    },
+    {
+      "name": "routine driver at 3c59e828 (resolved TMPDIR)",
+      "command": "TMPDIR=<resolved>/ .venv/bin/python tools/check_local.py --timeout 14400 --output-dir <OntoKin-local>/c273/final-checks/driver-3c59e828",
+      "result": "failed",
+      "required": false,
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "routine driver classified against main's recorded run at 3b723bd4: known baseline only",
+      "command": "comparison of the unit logs by test ID, reason and skips (evidence/CHECKS.json)",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "focused checks at 3c59e828: checks, harness, design, C255 and C272's observer regression",
+      "command": ".venv/bin/python -I -B -m unittest discover (each component); docs/engineering/localized-repair-c272/run_observer_regression.py --with-c272 --output-dir <new>",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "GLB format validation and one playback inspection",
+      "command": "node docs/engineering/localized-repair-c273/harness/validate_glb.mjs; node docs/engineering/localized-repair-c272/inspect_playback.mjs",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/visual/VALIDATION.json",
+        "docs/engineering/localized-repair-c273/evidence/visual/PLAYBACK.md"
+      ]
+    },
+    {
+      "name": "documentation verifier",
+      "command": "python3 docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/CHECKS.json",
+        "docs/engineering/localized-repair-c273/INTEGRATION.json"
+      ]
+    },
+    {
+      "name": "workflow check",
+      "command": "python3 tools/chat_workflow.py check",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/CHECKS.json",
+        "docs/engineering/localized-repair-c273/INTEGRATION.json"
+      ]
+    },
+    {
+      "name": "knowledge-summary drift check",
+      "command": "python3 tools/chat_workflow.py knowledge-summary --check",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/CHECKS.json",
+        "docs/engineering/localized-repair-c273/INTEGRATION.json"
+      ]
+    },
+    {
+      "name": "independent review",
+      "command": "review 1 by a fresh subagent; review 2 and the confirmation by the same reviewer (evidence/review-1/)",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/review-1/REVIEW-2.md",
+        "docs/engineering/localized-repair-c273/evidence/review-1/CONFIRMATION.md"
+      ]
+    }
+  ],
   "completion": {
-    "implementation_commit": null,
-    "merge_commit": null,
-    "pull_request": null,
-    "branch_disposition": "active",
-    "evidence": []
+    "implementation_commit": "a0f5addb4b26e5fe7b7530ba738bb4e408940d32",
+    "merge_commit": "c5ad563615b24288d15ad38bc0f9ea7fa766941e",
+    "pull_request": "https://github.com/Omegapy/OntoKin/pull/291",
+    "branch_disposition": "deleted",
+    "evidence": [
+      "docs/engineering/localized-repair-c273/INTEGRATION.json",
+      "docs/engineering/localized-repair-c273/REPORT.md",
+      "docs/engineering/localized-repair-c273/evidence/review-1/REVIEW-2.md",
+      "docs/engineering/localized-repair-c273/evidence/review-1/CONFIRMATION.md"
+    ]
   },
-  "next_action": "TASK-035: acquire the main integration lease from the observed main, merge PR291 with its head as the expected head, read back the merge commit and tree, and run the documentation verifier, the workflow check and the package's entry on the resulting main; then TASK-036 (branches and worktrees) and TASK-037 (closeout, closing records, issue 290).",
+  "next_action": "None. C273 is complete: merged into main at c5ad5636 with PR291 and closed. The owner selects the next scope; the report and CURRENT propose one next action.",
   "blockers": [],
   "owner_waivers": []
 }
