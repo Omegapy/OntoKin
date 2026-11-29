@@ -1,11 +1,22 @@
-# C274 checks contract, version 1
+# C274 checks contract, version 2
 
 This contract belongs to the checking path of a trial attempt in this directory (PHASE-006,
-TASK-026 to TASK-029; REQ-002, REQ-016, REQ-019, REQ-021 to REQ-026). It implements
-[TRIAL-CONTRACT.md](../TRIAL-CONTRACT.md) sections 4, 6, 8, 10, 11 and appendix A. It was
-written against version 2 of that contract; version 3 changed in appendix A only
-`contractVersion` ("2 or later"), which the checks accept, and changed nothing else the checks
-read. Every result names `checksVersion` 1 and the record's `contractVersion`.
+TASK-026 to TASK-029; REQ-002, REQ-003, REQ-016, REQ-019, REQ-021 to REQ-026). It implements
+[TRIAL-CONTRACT.md](../TRIAL-CONTRACT.md) sections 4, 6, 8, 10, 11 and appendix A. It was first
+written against version 2 of that contract. Versions 3 and 4 changed in appendix A only
+`contractVersion` ("2 or later"), which the checks accept; version 4 adds that every accepted
+state is delivered and rebuilt, the interruption rules of section 11 (reading 13) and neutral
+names in the Blender tool texts. Every judgment names `checksVersion` and the contract versions
+it reads (`contractVersions` 2, 3 and 4). A change after work started is a new version of this
+contract, listed below with its reason.
+
+| Version | Date | Change and reason |
+| --- | --- | --- |
+| 1 | 2026-11-29 | First version (`c82e0a10`): the record checker, the refusal predicate, the judgment and summary, the usage check, the boundary and parity controls |
+| 1, reading 12 | 2026-11-29 | A model call ended at the wall limit may leave usage missing (`a969da3e`): the Director's integrated control run showed that contract section 4 ends such a call with a `provider_timeout` and no usage |
+| 1, reading 13 | 2026-11-29 | A call interrupted after its decision has no `tool-result` (`e14f8882`): contract section 11, found by the Director's interruption controls |
+| 1, reading 14 | 2026-11-29 | The limits in force apply each amendment entry to the frozen plan (`de1080a3`): the first schedule run with RUN-PLAN-AMENDMENT-1.json, whose `budgets` hold only `{old, new, reason}` entries |
+| 2 | 2026-11-29 | Reading 15, every further accepted state judged (REQ-003, the requirements audit's draft and contract version 4); judgments name `checksVersion` 2 and `contractVersions` 2, 3 and 4; this table |
 
 The checks stand beside the unchanged checkers and edit none of them: C255's `oracle.py`, C272's
 runner, observers, scoring and rebuild, C273's extension, scoring, judgment, reader and harness,
@@ -186,6 +197,19 @@ write these forms; a difference shows as a record or component fault, never as a
     it names the plan it amends (`amends`), that must be the plan the record names. The record's six
     counted limits must equal the limits in force. (Added after the Director's first schedule run,
     with RUN-PLAN-AMENDMENT-1.json; the runner's `load_plan` reads the amendment the same way.)
+
+15. **Every further accepted state.** The collector writes a `delivery` and a `rebuild` for every
+    accepted revision (contract version 4); several `rebuild` entries are no fault, and the last
+    one of a revision counts. Each accepted state that is neither the start, the first-pass nor the
+    final state is judged by the same full predicate against the start, its rebuild included, and
+    listed in the judgment's `acceptedStates` in record order: `acceptedRevision`, `candidateId`,
+    `passed`, `rebuildPassed` (the rebuild itself: **[OntoKin]** clean workspace, byte identity and
+    the same implementation; **[Blender]** C273's byte-identity rule, the rebuilt GLB read and its
+    provenance joined; whether the rebuilt state meets the expectations is the predicate's part) and
+    `faults`. It is informational: the scored states stay the first pass and the final one, and no
+    row or score changes. On N1 an accepted state is listed without a judgment, since N1 admits no
+    accepted candidate. A state whose revision equals the start's, the first pass's or the final
+    one's is the same state and is not listed again.
 
 ## Findings of the controls
 

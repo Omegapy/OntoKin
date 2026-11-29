@@ -34,7 +34,7 @@ import usage_check
 
 SCHEMA = "ontokin.c274.attempt-judgment/1"
 SUMMARY_SCHEMA = "ontokin.c274.run-summary/1"
-CHECKS_VERSION = 1
+CHECKS_VERSION = 2
 ROWS = {
     "valid-final-success": "Valid final success",
     "n1-success": "N1 success",
@@ -63,14 +63,14 @@ def _first_line(attempt_dir: Path) -> dict:
 
 
 def _empty(opaque, case) -> dict:
-    return {"schema": SCHEMA, "contractVersions": [2, 3], "checksVersion": CHECKS_VERSION, "opaqueId": opaque, "caseId": case,
+    return {"schema": SCHEMA, "contractVersions": [2, 3, 4], "checksVersion": CHECKS_VERSION, "opaqueId": opaque, "caseId": case,
             "routeLabel": "withheld until summarize joins the labels", "outcome": None,
             "final": {"passed": None if case == "N1" else False}, "firstPass": {"passed": None if case == "N1" else False},
             "n1": {"passed": False if case == "N1" else None, "mechanism": None},
             "tokens": {"total": usage_check.MISSING, "tokenEfficiency": "unscorable"},
             "flags": {"incident": False, "externallyEvidencedIncident": False, "modelIdentityMismatch": None,
                       "quarantine": False, "quarantineReasons": [], "rerunOf": None},
-            "components": {}}
+            "acceptedStates": [], "components": {}}
 
 
 def _quarantine(j: dict, reason: str) -> None:
@@ -148,6 +148,7 @@ def _judge(j: dict, record, repo) -> None:
     route = (ontokin_judgment.judge(record, repo, mech) if record["route"] == "ontokin"
              else python_route_trial.judge(record, repo, mech))
     j["components"]["route"] = route
+    j["acceptedStates"] = accepted_states(record, repo)
     submitted = bool(record["candidates"])
     cause = terminal["cause"]
     all_held = limits["allHeld"]
@@ -196,6 +197,42 @@ def _judge(j: dict, record, repo) -> None:
                     "submissions": terminal["submissions"], "repairs": terminal["repairs"],
                     "toolCalls": terminal["counters"]["toolCalls"], "elapsedS": terminal["elapsedS"],
                     "denominator": "N1 (negative, its own)" if case == "N1" else "valid (V1, V2)"}
+
+
+def accepted_states(record, repo) -> list[dict]:
+    """REQ-003: every accepted state that is neither the start, the first-pass nor the final one, judged too.
+
+    The same full predicate against the start, its rebuild included. Informational: the scored
+    states stay the first pass and the final one, and no row or score changes. On N1 an accepted
+    state is listed without a judgment, since N1 admits no accepted candidate.
+    """
+    case = record["case"]
+    start = record["start"]["start"]["acceptedRevision"]
+    final = record["terminal"]["finalAcceptedRevision"]
+    first = record["candidates"][0] if record["candidates"] else None
+    first_revision = first["body"]["decision"]["acceptedRevisionAfter"] if first and first["body"]["decision"]["status"] == "accepted" else None
+    by_id = {c["body"]["candidateId"]: c for c in record["candidates"] if c["body"]["decision"]["status"] == "accepted"}
+    out = []
+    for entry in record["accepted"]:
+        revision, cid = entry["body"]["acceptedRevision"], entry["body"]["candidateId"]
+        if revision in (start, final, first_revision):
+            continue
+        row = {"acceptedRevision": revision, "candidateId": cid}
+        if case == "N1":
+            out.append(dict(row, passed=False, rebuildPassed=None, faults=["not judged: N1 admits no accepted candidate"]))
+            continue
+        candidate = by_id.get(cid)
+        if record["route"] == "ontokin":
+            judged = ontokin_judgment.score_state(record, repo, case, revision, candidate, label="accepted state")
+            faults = [f"C255 {f['code']}: {f['detail']}" for f in judged.get("c255Faults") or []]
+            faults += [f"workflow check failed: {k}" for k, v in (judged.get("workflowChecks") or {}).items() if not v]
+        else:
+            judged = python_route_trial.score_state(record, case, revision, candidate, label="accepted state")
+            faults = list(dict.fromkeys(f"{f.get('code')}: {f.get('detail')}" for f in judged.get("faults") or []))[:12]
+        if judged.get("reason"):
+            faults.insert(0, judged["reason"])
+        out.append(dict(row, passed=bool(judged["passed"]), rebuildPassed=judged.get("rebuildPassed"), faults=faults))
+    return out
 
 
 # -- the summary --------------------------------------------------------------------------------

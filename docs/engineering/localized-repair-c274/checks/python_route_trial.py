@@ -312,7 +312,13 @@ def judge_trial_case(authority: dict, case_id: str) -> dict:
         faults.append({"part": "locality", "code": "LOCALITY", "detail": "the start and final deliveries differ outside the edit"})
     passed = (ext["pass"] and all(label in scores and scores[label]["pass"] for label in ("start", "final", "rebuild"))
               and all(r["outcome"] == "passed" for r in rows if r["part"] in ("provenance", "scoring")) and local["passed"])
+    # The rebuild itself: C273's byte-identity rule held, the rebuilt GLB was read, its provenance joins.
+    # Whether the rebuilt state meets the expectations is the predicate's part, not the rebuild's.
+    rebuild_ok = (any(r["check"] == "rebuild under the byte-identity rule (3.6)" and r["outcome"] == "passed" for r in ext["rows"])
+                  and "rebuild" in scores and scores["rebuild"]["reading"] is not None
+                  and not any(f.get("part") == "provenance" and f.get("check") == "rebuild" for f in faults))
     return {"schema": JUDGMENT_SCHEMA, "caseId": case_id, "attemptId": authority.get("attemptId"), "pass": passed,
+            "rebuildPassed": bool(rebuild_ok),
             "faults": faults, "rows": rows, "locality": local, "extensionPass": ext["pass"],
             "largestErrors": {k: v["largestErrors"] for k, v in scores.items()},
             "routeRefusal": ext["routeRefusal"], "sourceLocality": ext["sourceLocality"],
@@ -323,9 +329,10 @@ def score_state(record, case_id: str, revision: str, candidate: dict | None, lab
     """The full predicate of the Python route on one accepted state of an attempt."""
     built, problems = build_authority(record, case_id, revision, candidate)
     if built is None:
-        return {"state": label, "acceptedRevision": revision, "passed": False, "reason": "; ".join(problems), "faults": []}
+        return {"state": label, "acceptedRevision": revision, "passed": False, "rebuildPassed": False,
+                "reason": "; ".join(problems), "faults": []}
     judged = judge_trial_case(built, case_id)
-    return {"state": label, "acceptedRevision": revision, "passed": judged["pass"],
+    return {"state": label, "acceptedRevision": revision, "passed": judged["pass"], "rebuildPassed": judged["rebuildPassed"],
             "faults": [{k: f.get(k) for k in ("part", "check", "code", "detail", "delivery") if k in f} for f in judged["faults"]],
             "failedRows": [{k: r.get(k) for k in ("part", "check", "outcome", "fault")} for r in judged["rows"] if r["outcome"] != "passed"],
             "locality": judged["locality"], "largestErrors": judged["largestErrors"], "routeRefusal": judged["routeRefusal"],

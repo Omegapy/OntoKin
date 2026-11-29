@@ -123,7 +123,7 @@ def score_state(record, repo, case_id: str, revision: str, candidate: dict | Non
     """The full predicate on one accepted state: C255's authority, C272's observers, ``score_case``."""
     c272 = reuse.c272()
     score = c272["score"]
-    out = {"state": label, "acceptedRevision": revision, "passed": False}
+    out = {"state": label, "acceptedRevision": revision, "passed": False, "rebuildPassed": False}
     built, problems = authority(record, case_id, revision, candidate, diagnostic, invalid_ever)
     if built is None:
         out.update(reason="; ".join(problems), c255Faults=[])
@@ -149,7 +149,12 @@ def score_state(record, repo, case_id: str, revision: str, candidate: dict | Non
         "rebuild implementation equals delivery implementation": info.get("implementation") == implementation,
     }
     scored = score.score_case(_corpus(repo), case_id, built, start, final, rebuilt, part["artifacts"], workflow)
-    out.update(passed=bool(scored["passed"]), c255Faults=scored["c255"]["faults"], componentPass=scored["c255"]["componentPass"],
+    # The rebuild itself (clean workspace, byte identity, same implementation); the expectations are the predicate's.
+    rebuild_ok = (workflow["rebuild workspace clean"] and workflow["rebuild byte-identical to delivery"]
+                  and workflow["rebuild implementation equals delivery implementation"]
+                  and not [f for f in scored["c255"]["faults"] if f["code"].startswith("REBUILD")])
+    out.update(passed=bool(scored["passed"]), rebuildPassed=bool(rebuild_ok), c255Faults=scored["c255"]["faults"],
+               componentPass=scored["c255"]["componentPass"],
                workflowChecks=scored["workflowChecks"], locality=scored["locality"],
                failedProperties=[{k: r.get(k) for k in ("property", "outcome", "fault")} for r in scored["properties"] if r["outcome"] != "passed"],
                largestPoseErrors={"position_m": max((p.get("position_error_m", 0.0) for p in scored["poses"]), default=None),

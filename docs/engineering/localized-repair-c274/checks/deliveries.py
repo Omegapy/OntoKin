@@ -112,7 +112,8 @@ def scripted(route: str) -> dict:
         marker.write_text(json.dumps({"key": base.name, "route": route, **info}, indent=1) + "\n")
     info = json.loads(marker.read_text())
     return {"route": route, "dir": out, "key": base.name, "info": info,
-            "cases": {case: (_ontokin_case(out, case) if route == "ontokin" else _blender_case(out, case)) for case in ("V1", "V2", "N1")}}
+            "cases": {case: (_ontokin_case(out, case) if route == "ontokin" else _blender_case(out, case))
+                      for case in ("V1", "V2", "N1") + (("V1-other-form",) if route == "ontokin" else ())}}
 
 
 def _hex_map(value: dict) -> dict:
