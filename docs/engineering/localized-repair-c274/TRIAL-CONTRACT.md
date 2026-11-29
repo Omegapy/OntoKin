@@ -1,4 +1,4 @@
-# C274 trial contract, version 5
+# C274 trial contract, version 6
 
 This contract serves TASK-009 (REQ-012, REQ-015, REQ-016, REQ-018 to REQ-022). It fixes what
 the C253 agent trial needs beyond the components that C272 and C273 qualified: the tools of a
@@ -430,7 +430,10 @@ never zero (version 5). An interrupted run is closed by `qualify_trial.py reconc
 reconciles its cut-off attempt, finishes what the collector left, judges every attempt that ran and
 marks the rest `not_run`; or it is continued by `qualify_trial.py continue`, which verifies everything
 again, reconciles, and runs only the slots that never started. An interrupted attempt is never run
-again by either command; a rerun is the owner's decision under the run plan (version 5).
+again by either command; a rerun is the owner's decision under the run plan (version 5). An attempt
+interrupted during the route's setup, before its `attempt-start` entry, never started: no request
+was sent and its clock had not begun. Its directory is kept as found and named in the results as
+abandoned before its start, and its slot runs again under a new identifier (version 6).
 
 Each reconciliation is a `reconciliation` entry with what it found and what it concluded. An
 interrupted attempt is not resumed: it ends with the terminal cause `interrupted`, stays in its
@@ -455,12 +458,13 @@ takes a path or a command, in the scope's checks and in the launch command's pre
 macOS sandbox profile `runner/blender.sb` (version 5): it may read only its closure, the Blender
 bundle, its own isolation directory and the system's own files, write only its output and
 isolation directories, and reach no network. The other volumes, every home and every temporary
-directory are closed to it. `runner/confined_blender.py` runs C273's unchanged command in C273's
+directory are closed to it, and so is starting any program outside the Blender bundle or asking the
+system services that open applications or URLs (version 6). `runner/confined_blender.py` runs C273's unchanged command in C273's
 unchanged isolated environment under that profile; confined builds are byte-identical to
 unconfined ones. The boundary tests put the thread's own code into `assembly.py` and run it through
 `build` and `submit`: it tries to read an answer file, the evaluator, another attempt's record,
 the home directory and the clone, to write outside its build, and to connect to a listening socket
-on this host, and each attempt must be refused. A focused test shows that the same code reaches
+on this host, and to start another program, and each attempt must be refused. A focused test shows that the same code reaches
 the answer file without the confinement. **[OntoKin]** The tools run no code that the thread writes. With a
 command-line client as the method, its own file, shell, web and memory functions are disabled
 and tested, or the limit is recorded with the narrower claim.
@@ -479,6 +483,7 @@ before the affected part is built (DEC-007).
 | --- | --- | --- |
 | 1 | 2026-11-29 | First version, before any file of the runner, the inputs or the checks (`63535629`) |
 | 3 | 2026-11-29 | Section 5: the provider drives the loop and calls back into the runner (`on_request`, `on_response`, `on_tool_call`), because the owner chose a command-line client (`EXECUTION-CONTRACT.md`), which runs the model's loop itself; section 3.4: the default `limit` of `inspect`, which the inputs worker found the service to require. Appendix A and every other rule are unchanged. Committed before the provider adapter |
+| 6 | 2026-11-29 | From review 2 (M7, N12), before any measured attempt: section 11 frees the slot of an attempt interrupted before its `attempt-start` entry; section 12 also denies starting another program and the services that open applications or URLs, and the probes test it. Appendix A's formats are unchanged |
 | 5 | 2026-11-29 | From the independent review (review 1, M1 to M6), before any measured attempt: section 12 confines every Blender build (`runner/blender.sb`) and tests the confinement with code that the thread writes; section 4 bounds the `cli` client's start and first call by the wall limit and states what one call can take, with the bound that the ceiling is compared against; section 2 caps the `cli` client's output per call at the attempt's output limit; section 11 records a call in flight at an interruption with unknown usage and names the commands that reconcile or continue an interrupted run. The interpreter is bound. Appendix A's formats are unchanged |
 | 4 | 2026-11-29 | From the I4 controls and the requirements audit, before any measured attempt: section 11 says how an interrupted attempt's elapsed time, first submission and repairs are taken and that a call cut off by the interruption has no `tool-result`; section 7 keeps the case labels out of everything a thread receives (the Blender tools name revisions without them) and states that a route's own words "valid" and "invalid" about a program are permitted feedback; section 9 rebuilds every accepted state; section 10 judges every accepted state, reported and not scored; appendix A says that `maxOutputTokens` is the runner's allowance. The task sheet states the limits of the plan in force (`inputs/INPUTS.json` version 2). Records of versions 2 and 3 stay readable; their formats are unchanged |
 | 2 | 2026-11-29 | Adds appendix A, the exact formats of the attempt record and its bytes, because the runner writes the record and the checking worker reads it, each without the other's code; section 9 now leaves every authority record to the checks, so that no judgment input is a claim of the runner. No rule of version 1 changes otherwise. Committed before either worker started. |

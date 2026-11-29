@@ -117,6 +117,47 @@ class Interrupted(unittest.TestCase):
         self.assertEqual(next(r for r in results["attempts"] if r["n"] == 3)["terminal"], "interrupted")
         self.assertEqual(next(r for r in results["attempts"] if r["n"] == 4)["state"], "passed")
 
+    def test_an_interruption_during_setup_frees_the_slot(self):
+        """Review 2, M7: interrupted before its attempt-start entry, the attempt never started; continue runs the slot."""
+        import tools_blender
+        import tools_ontokin
+        base = tmpdir()
+        admission = base / "admission.json"
+        admission.write_text("{}")
+        args = argparse.Namespace(admission=str(admission), provider="fake", out=str(base / "run"))
+        calls = {"n": 0}
+        originals = {cls: cls.setup for cls in (tools_ontokin.OntoKinTools, tools_blender.BlenderTools)}
+
+        def setup_for(cls):
+            def setup(self):
+                calls["n"] += 1
+                if calls["n"] == 3:
+                    raise KeyboardInterrupt()
+                return originals[cls](self)
+            return setup
+        patches = self._patches() + [mock.patch.object(cls, "setup", setup_for(cls)) for cls in originals]
+        for p in patches:
+            p.start()
+        try:
+            with self.assertRaises(KeyboardInterrupt):
+                qualify_trial.run(args)
+        finally:
+            for p in patches:
+                p.stop()
+        patches = self._patches()
+        for p in patches:
+            p.start()
+        try:
+            self.assertEqual(qualify_trial.continue_run(args), 0)
+        finally:
+            for p in patches:
+                p.stop()
+        results = json.loads((base / "run" / "results.json").read_bytes())
+        self.assertTrue(results["complete"])
+        self.assertEqual(sorted(r["n"] for r in results["attempts"]), [1, 2, 3, 4])
+        self.assertEqual([a["n"] for a in results["abandonedBeforeStart"]], [3])
+        self.assertTrue(all(r["state"] == "passed" for r in results["attempts"]))
+
 
 class RelativeOutput(unittest.TestCase):
     def test_the_access_boundary_runs_with_a_relative_path(self):

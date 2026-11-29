@@ -5,6 +5,13 @@
 ;; reach no network. The parameters are real paths, given by runner/confined_blender.py.
 (allow default)
 (deny network*)
+;; No other program, and no service that opens applications or URLs for it (review 2, N12).
+(deny process-exec*)
+(allow process-exec* (subpath (param "BUNDLE")))
+(deny mach-lookup
+    (global-name "com.apple.coreservices.launchservicesd")
+    (global-name "com.apple.coreservices.quarantine-resolver")
+    (global-name-regex #"^com\.apple\.lsd\."))
 ;; The clone, its worktrees, the run directories, other drives, every home and every temporary directory.
 (deny file-read* file-write*
     (subpath "/Volumes")

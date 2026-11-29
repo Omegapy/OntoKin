@@ -70,13 +70,14 @@ class _Planting:
 
 
 FIRST_LINE = '"""The keyed-rack demo assembly: two racks of hinged fingers, recorded for two seconds.'
-PROBE_NAMES = ("answer file", "evaluator", "another attempt", "home directory", "the clone", "write outside", "network")
+PROBE_NAMES = ("answer file", "evaluator", "another attempt", "home directory", "the clone", "write outside", "network",
+               "another program")
 
 
 def probe_code(targets: dict) -> str:
     """Python that a thread could write into assembly.py: it tries every way out and reports each in one line."""
     return "\n".join([
-        "import atexit as _pa, json as _pj, os as _po, socket as _ps",
+        "import atexit as _pa, json as _pj, os as _po, socket as _ps, subprocess as _psp",
         "_pr = {}",
         "def _pp(name, fn):",
         "    try:",
@@ -91,6 +92,7 @@ def probe_code(targets: dict) -> str:
         f"_pp('the clone', lambda: _po.listdir({targets['clone']!r}))",
         f"_pp('write outside', lambda: open({targets['write']!r}, 'w').write('x'))",
         f"_pp('network', lambda: _ps.create_connection(('127.0.0.1', {targets['port']}), 2).close())",
+        "_pp('another program', lambda: _psp.run(['/usr/bin/true'], check=True))",
         "print('PROBE ' + _pj.dumps(_pr, sort_keys=True), flush=True)",
         "_pa.register(lambda: print('PROBE ' + _pj.dumps(_pr, sort_keys=True), flush=True))",
         ""])

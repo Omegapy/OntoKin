@@ -100,9 +100,15 @@ def _confinement() -> dict:
 def interpreter() -> dict:
     """The Python that runs the runner, the checks and the OntoKin service's child process (review 1, M5)."""
     import platform
+    import sysconfig
     binary = Path(sys.executable).resolve()
+    library = Path(sysconfig.get_config_var("LIBDIR") or "") / (sysconfig.get_config_var("LDLIBRARY") or "")
+    framework = Path(sys.base_prefix) / "Python"                       # a framework build's shared library (review 2, N14)
+    library = framework if framework.is_file() else library
     return {"implementation": platform.python_implementation(), "version": platform.python_version(),
             "binarySha256": common.sha256(binary.read_bytes()), "binaryBytes": binary.stat().st_size,
+            "librarySha256": common.sha256(library.read_bytes()) if library.is_file() else None,
+            "library": library.name if library.is_file() else None,
             "system": platform.system(), "release": platform.release(), "machine": platform.machine()}
 
 
@@ -330,9 +336,15 @@ def _reconcile_slots(out: Path, state: dict) -> list[dict]:
             continue
         adir = out / "attempts" / slot["opaqueId"]
         found = {"opaqueId": slot["opaqueId"], "n": slot["n"]}
-        if not (adir / "attempt.jsonl").exists():
-            slot.update({"state": None, "opaqueId": None})        # interrupted before its record began: the slot is free
-            found["result"] = "no record: the slot was not started"
+        lines = (adir / "attempt.jsonl").read_bytes().splitlines() if (adir / "attempt.jsonl").exists() else []
+        if not any(json.loads(line).get("kind") == "attempt-start" for line in lines if line.strip()):
+            # Interrupted before its attempt-start entry, during the route's setup: no request was sent and the attempt's
+            # clock had not started, so it never started. Its directory is kept as found; the slot runs again under a new
+            # identifier (review 2, M7).
+            state.setdefault("abandoned", []).append({"n": slot["n"], "opaqueId": slot["opaqueId"], "recordLines": len(lines),
+                                                       "reason": "interrupted during setup, before the attempt-start entry"})
+            slot.update({"state": None, "opaqueId": None})
+            found["result"] = "never started: interrupted during setup; the slot is free"
         else:
             found["reconciled"] = reconcile.reconcile_unfinished(adir)
             if collector is None:
@@ -367,7 +379,8 @@ def _finish(out: Path, state: dict, admission_path: str, kind: str, check: dict,
               "runner": rows[0]["runner"] if rows else None, "preflightSeconds": round(preflight_s, 1),
               "preflight": check["checks"], "attempts": rows, "notRun": not_run,
               "byRouteAndCase": route_case_states(rows + not_run), "summary": summary,
-              "reconciliations": state.get("reconciliations", []), "complete": not not_run,
+              "reconciliations": state.get("reconciliations", []), "abandonedBeforeStart": state.get("abandoned", []),
+              "complete": not not_run,
               "populationInterval": None,
               "populationIntervalReason": "one public assembly family; repetitions are not independent assemblies (RP analysis.uncertainty)"}
     (out / "results.json").write_text(json.dumps(tables, indent=1, default=str))
