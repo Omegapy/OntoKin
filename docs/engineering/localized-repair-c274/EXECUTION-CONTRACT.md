@@ -10,7 +10,7 @@ every provider-specific part of the runner in the branch's history (REQ-004).
 
 | Decision | The owner's words or choice | Time (UTC) |
 | --- | --- | --- |
-| Method | "I don't want to use API. I want to use my subscription to do this." Asked to choose between three ways of starting an independent thread on the subscription, the owner chose **"Runner starts claude CLI"**: for every attempt the runner starts the installed Claude Code client as a fresh, non-interactive session, signed in with the owner's subscription. This is candidate 1 of DEC-009. The owner did not choose a subagent of the local agent's session or a desktop session per attempt | about 17:25 |
+| Method | "I don't want to use API. I want to use my subscription to do this." Asked to choose between three ways of starting an independent thread on the subscription, the owner chose **"Runner starts claude CLI"**: for every attempt the runner starts the installed Claude Code client as a fresh, non-interactive session, signed in with the owner's subscription. This is candidate 1 of DEC-009. The owner did not choose a subagent of the local agent's session or a desktop session per attempt | message 17:30Z; choice before 17:38Z |
 | Model | **Claude Opus 5.5**, `claude-opus-5-5` ("Let's use Opus 5.5") | 17:30Z |
 | Reasoning setting | **effort `medium`**, the model's documented default, passed explicitly on every attempt of both routes | before 17:38Z |
 | Authorization in this scope | **"Both"**: (a) capturing what the client sends, by pointing it at a local recorder on this host, with no model call and no use of the plan; (b) **one toy-task call** (DEC-013) through the subscription, run once, recorded apart as setup | before 17:38Z |
