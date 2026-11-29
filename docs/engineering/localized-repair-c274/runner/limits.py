@@ -17,6 +17,11 @@ COUNTED = ("inputPlusOutputTokensPerAttempt", "outputTokensPerAttempt", "toolCal
 CARRIED = ("ontokinOperationsPerInvocation", "ontokinTimeMsPerInvocation", "humanCorrections", "networkInTrial")
 
 
+def _label(path: Path) -> str:
+    path = Path(path).resolve()
+    return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else f"<control plan outside the checkout>/{path.name}"
+
+
 def load_plan(plan_path: Path = RUN_PLAN, amendment_path: Path | None = None) -> dict:
     raw = Path(plan_path).read_bytes()
     budgets = dict(json.loads(raw)["budgets"])
@@ -28,11 +33,11 @@ def load_plan(plan_path: Path = RUN_PLAN, amendment_path: Path | None = None) ->
             if name not in budgets:
                 raise ValueError(f"the amendment changes an unknown budget {name}")
             budgets[name] = change["new"]
-        amendment = {"path": str(Path(amendment_path).resolve().relative_to(ROOT)), "sha256": sha256(araw)}
+        amendment = {"path": _label(amendment_path), "sha256": sha256(araw)}
     missing = [n for n in COUNTED + CARRIED if n not in budgets]
     if missing:
         raise ValueError(f"the plan in force lacks {missing}")
-    return {"path": str(Path(plan_path).resolve().relative_to(ROOT)), "sha256": sha256(raw), "amendment": amendment,
+    return {"path": _label(plan_path), "sha256": sha256(raw), "amendment": amendment,
             "limits": {n: budgets[n] for n in COUNTED}, "carried": {n: budgets[n] for n in CARRIED}}
 
 
