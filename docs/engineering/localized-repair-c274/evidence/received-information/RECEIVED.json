@@ -12,12 +12,12 @@
   "sampling": "not settable",
   "purpose": "received-information check"
  },
- "how": "the installed client, started with the adapter's arguments and environment, pointed at the local recorder with a placeholder key; the first request of each thread is compared with the runner's composition",
+ "how": "the installed client, started with the adapter's arguments and environment, pointed at the local recorder with a placeholder key and a scripted reply with one tool call; the first request of each thread is compared with the runner's composition, and the second with the first and the recorded tool result",
  "captures": [
   {
    "route": "ontokin",
    "case": "V1",
-   "requests": 1,
+   "requests": 2,
    "systemTextSentUnchanged": true,
    "firstMessageSentUnchanged": true,
    "toolsSent": [
@@ -68,12 +68,24 @@
    },
    "metadataKeys": [
     "user_id"
+   ],
+   "laterRequests": [
+    {
+     "request": 2,
+     "earlierConversationRepeated": true,
+     "earlierConversationByteIdentical": false,
+     "systemUnchanged": true,
+     "toolsUnchanged": true,
+     "toolResults": 1,
+     "toolResultsEqualRecord": true,
+     "additions": []
+    }
    ]
   },
   {
    "route": "ontokin",
    "case": "V2",
-   "requests": 1,
+   "requests": 2,
    "systemTextSentUnchanged": true,
    "firstMessageSentUnchanged": true,
    "toolsSent": [
@@ -124,12 +136,24 @@
    },
    "metadataKeys": [
     "user_id"
+   ],
+   "laterRequests": [
+    {
+     "request": 2,
+     "earlierConversationRepeated": true,
+     "earlierConversationByteIdentical": false,
+     "systemUnchanged": true,
+     "toolsUnchanged": true,
+     "toolResults": 1,
+     "toolResultsEqualRecord": true,
+     "additions": []
+    }
    ]
   },
   {
    "route": "ontokin",
    "case": "N1",
-   "requests": 1,
+   "requests": 2,
    "systemTextSentUnchanged": true,
    "firstMessageSentUnchanged": true,
    "toolsSent": [
@@ -180,12 +204,24 @@
    },
    "metadataKeys": [
     "user_id"
+   ],
+   "laterRequests": [
+    {
+     "request": 2,
+     "earlierConversationRepeated": true,
+     "earlierConversationByteIdentical": false,
+     "systemUnchanged": true,
+     "toolsUnchanged": true,
+     "toolResults": 1,
+     "toolResultsEqualRecord": true,
+     "additions": []
+    }
    ]
   },
   {
    "route": "blender_python",
    "case": "V1",
-   "requests": 1,
+   "requests": 2,
    "systemTextSentUnchanged": true,
    "firstMessageSentUnchanged": true,
    "toolsSent": [
@@ -236,12 +272,24 @@
    },
    "metadataKeys": [
     "user_id"
+   ],
+   "laterRequests": [
+    {
+     "request": 2,
+     "earlierConversationRepeated": true,
+     "earlierConversationByteIdentical": false,
+     "systemUnchanged": true,
+     "toolsUnchanged": true,
+     "toolResults": 1,
+     "toolResultsEqualRecord": true,
+     "additions": []
+    }
    ]
   },
   {
    "route": "blender_python",
    "case": "V2",
-   "requests": 1,
+   "requests": 2,
    "systemTextSentUnchanged": true,
    "firstMessageSentUnchanged": true,
    "toolsSent": [
@@ -292,12 +340,24 @@
    },
    "metadataKeys": [
     "user_id"
+   ],
+   "laterRequests": [
+    {
+     "request": 2,
+     "earlierConversationRepeated": true,
+     "earlierConversationByteIdentical": false,
+     "systemUnchanged": true,
+     "toolsUnchanged": true,
+     "toolResults": 1,
+     "toolResultsEqualRecord": true,
+     "additions": []
+    }
    ]
   },
   {
    "route": "blender_python",
    "case": "N1",
-   "requests": 1,
+   "requests": 2,
    "systemTextSentUnchanged": true,
    "firstMessageSentUnchanged": true,
    "toolsSent": [
@@ -348,6 +408,18 @@
    },
    "metadataKeys": [
     "user_id"
+   ],
+   "laterRequests": [
+    {
+     "request": 2,
+     "earlierConversationRepeated": true,
+     "earlierConversationByteIdentical": false,
+     "systemUnchanged": true,
+     "toolsUnchanged": true,
+     "toolResults": 1,
+     "toolResultsEqualRecord": true,
+     "additions": []
+    }
    ]
   }
  ],
@@ -406,6 +478,18 @@
   },
   "metadataKeys": [
    "user_id"
+  ],
+  "laterRequests": [
+   {
+    "request": 2,
+    "earlierConversationRepeated": true,
+    "earlierConversationByteIdentical": false,
+    "systemUnchanged": true,
+    "toolsUnchanged": true,
+    "toolResults": 1,
+    "toolResultsEqualRecord": true,
+    "additions": []
+   }
   ]
  }
 }
