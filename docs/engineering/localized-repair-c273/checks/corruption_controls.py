@@ -4,10 +4,12 @@ Each control alters the actual GLB bytes **before the reader runs** and is judge
 the scoring step; each has a clean twin that goes through the same edit path without the fault.
 They are evaluator controls, never case outcomes.
 
-* Fault controls (each must be detected; its twin must be judged as the unaltered file):
-  a moved pose sample, a changed vertex, a renamed object, a duplicated object, a removed time,
-  a nonfinite value, a scaled transform, a reflected transform, a truncated file, and a single
-  node's stored rotation turned by more than C255's 0.001 rad limit.
+* Fault controls (each must be detected with its intended fault code; its twin must be judged as
+  the unaltered file): a moved pose sample, a changed vertex, a changed display name, a duplicated
+  object, a removed time, a nonfinite value, a scaled transform, two reflected transforms, a
+  truncated file, a single node's stored rotation turned by more than C255's 0.001 rad limit, an
+  extra unkeyed object as a child and as a root, a removed object, a changed identity key, an
+  extra keyed object, unordered input times and a rotation keyframe off unit norm.
 * A positive control: every stored rotation keyframe of a **single** node negated (q and -q are
   one rotation) must be judged exactly as the unaltered file (memory record
   ``memory-c272-sign-equivalence-control``: single nodes, actual bytes, end to end).
@@ -33,6 +35,7 @@ import score_route
 SCHEMA = "ontokin.c273.corruption-controls/1"
 SELECTED_BLADE = ["keyed-rack", "demo", "first", "fingers", "middle", "blade"]
 SECOND_RACK = ["keyed-rack", "demo", "second"]
+UNRELATED_LEAF = ["keyed-rack", "demo", "second", "fingers", "top", "blade"]
 TURN = 0.002  # rad: twice C255's delivery angle limit
 OFFSET = 0.01  # m: ten times C255's delivery position limit
 
@@ -74,13 +77,19 @@ def _targets(document: dict) -> dict:
     blade = glb_edit.node_by_key(document, SELECTED_BLADE)
     rotation_nodes = list(animated("rotation"))
     translation_nodes = list(animated("translation"))
+    animated_nodes = set(rotation_nodes) | set(translation_nodes)
     rotated = blade if blade in rotation_nodes else (rotation_nodes[0] if rotation_nodes else None)
     moved = blade if blade in translation_nodes else (translation_nodes[0] if translation_nodes else None)
     static = glb_edit.node_by_key(document, SECOND_RACK)
     if static is None:
         static = next((i for i, n in enumerate(nodes) if i not in translation_nodes and i not in rotation_nodes), 0)
     box = next((i for i, n in enumerate(nodes) if "mesh" in n), None)
-    return {"rotated": rotated, "moved": moved, "static": static, "mesh": box,
+    leaf = glb_edit.node_by_key(document, UNRELATED_LEAF)
+    if leaf is None:
+        leaf = next((i for i in range(len(nodes) - 1, -1, -1) if not nodes[i].get("children") and i not in animated_nodes), None)
+    rack = static if static is not None and not any(static in n.get("children", []) for n in nodes) else \
+        (document.get("scenes", [{}])[0].get("nodes", [None]) or [None])[0]
+    return {"rotated": rotated, "moved": moved, "static": static, "mesh": box, "leaf": leaf, "rack": rack,
             "duplicate": next((i for i, n in enumerate(nodes) if not n.get("children") and i not in rotation_nodes), 0)}
 
 
@@ -94,10 +103,23 @@ def _keyframe(document, binary, node, path, t):
     return (sampler, hits[0]) if len(hits) == 1 else None
 
 
+def _between_times(document, binary, sampler) -> int | None:
+    """A keyframe index whose stored time is none of the seven observation times."""
+    times = glb_edit.read(document, binary, sampler["input"])
+    return next((k for k, (x,) in enumerate(times)
+                 if all(abs(x - t) > 1e-6 for t in score_route.glb_reader.TIMES)), None)
+
+
 def _edits(document: dict, binary: bytes) -> list:
-    """(id, description, expected detection, fault edit, twin edit) for this document."""
+    """Each control: id, description, the expected fault, the rows (or reader code) that must show it,
+    the fault edit and the twin edit (the same path without the fault)."""
     targets = _targets(document)
     edits = []
+
+    def add(cid, description, expected, rows, fault, twin, reader=None, codes=()):
+        """``codes``: the intended fault codes, each a set of alternatives; every one must be raised."""
+        edits.append({"id": cid, "description": description, "expected": expected, "rows": rows, "reader": reader,
+                      "codes": [set(c) for c in codes] or ([{reader}] if reader else []), "fault": fault, "twin": twin})
 
     def moved(delta):
         def change(doc, binary):
@@ -106,8 +128,9 @@ def _edits(document: dict, binary: bytes) -> list:
             glb_edit.write(doc, binary, sampler["output"], k, [value[0] + delta, value[1], value[2]])
         return change
     if targets["moved"] is not None:
-        edits.append(("C01", f"one translation keyframe of node {targets['moved']} at 0.5 s moved by {OFFSET} m in x",
-                      "a pose or cross-check row fails", moved(OFFSET), moved(0.0)))
+        add("C01", f"one translation keyframe of node {targets['moved']} at 0.5 s moved by {OFFSET} m in x",
+            "C255 pose_check fails (TOLERANCE) on that node's pose row", ["poses["], moved(OFFSET), moved(0.0),
+            codes=[{"TOLERANCE"}])
 
     def vertex(delta):
         def change(doc, binary):
@@ -117,23 +140,27 @@ def _edits(document: dict, binary: bytes) -> list:
             glb_edit.write(doc, binary, accessor, 0, [value[0] + delta, value[1], value[2]])
         return change
     if targets["mesh"] is not None:
-        edits.append(("C02", f"vertex 0 of node {targets['mesh']}'s mesh moved by {OFFSET} m in x",
-                      "a geometry or primitive row fails", vertex(OFFSET), vertex(0.0)))
+        add("C02", f"vertex 0 of node {targets['mesh']}'s mesh moved by {OFFSET} m in x",
+            "C255 geometry_check fails (MESH_CLOSURE or BOX_CORNER) on a geometry row", ["geometry["], vertex(OFFSET), vertex(0.0),
+            codes=[{"MESH_CLOSURE", "BOX_CORNER"}])
 
     def rename(suffix):
         def change(doc, binary):
             node = doc["nodes"][targets["static"]]
             node["name"] = str(node.get("name", "")) + suffix
         return change
-    edits.append(("C03", f"node {targets['static']} renamed", "an object row fails (its path)", rename("-renamed"), rename("")))
+    add("C03", f"node {targets['static']}'s display name changed (its key unchanged)",
+        "C255 semantic_check fails (SEMANTIC, objects/path) on that object's row", ["semantic.objects["], rename("-renamed"), rename(""),
+        codes=[{"SEMANTIC"}])
 
     def duplicate(real):
         def change(doc, binary):
             if real:
                 glb_edit.duplicate_node(doc, targets["duplicate"])
         return change
-    edits.append(("C04", f"node {targets['duplicate']} duplicated (same key, same parent)",
-                  "an identity, geometry or pose row fails", duplicate(True), duplicate(False)))
+    add("C04", f"node {targets['duplicate']} duplicated (same key, same parent)",
+        "C255 semantic_check fails (DUPLICATE_IDENTITY); the 18-node profile row fails (NODE_COUNT)",
+        ["semantic.objects[", "exactly 18 nodes"], duplicate(True), duplicate(False), codes=[{"DUPLICATE_IDENTITY"}, {"NODE_COUNT"}])
 
     def remove_time(real):
         def change(doc, binary):
@@ -149,8 +176,9 @@ def _edits(document: dict, binary: bytes) -> list:
             sampler["output"] = glb_edit.append(doc, binary, values, 5126, out_type)
         return change
     if targets["moved"] is not None or targets["rotated"] is not None:
-        edits.append(("C05", "the keyframe at 0.5 s removed from one sampler (new accessors appended)",
-                      "the pose at 0.5 s goes missing", remove_time(True), remove_time(False)))
+        add("C05", "the keyframe at 0.5 s removed from one sampler (new accessors appended)",
+            "the pose at 0.5 s goes missing: C255 pose_check fails (POSE_COVERAGE)", ["poses["], remove_time(True), remove_time(False),
+            codes=[{"POSE_COVERAGE"}])
 
     def nonfinite(real):
         def change(doc, binary):
@@ -160,16 +188,22 @@ def _edits(document: dict, binary: bytes) -> list:
             glb_edit.write(doc, binary, accessor, 0, [math.nan if real else value[0], value[1], value[2]])
         return change
     if targets["mesh"] is not None:
-        edits.append(("C06", "one stored vertex coordinate set to NaN", "the reader refuses (NONFINITE)", nonfinite(True), nonfinite(False)))
+        add("C06", "one stored vertex coordinate set to NaN", "the reader refuses (NONFINITE)", None,
+            nonfinite(True), nonfinite(False), reader="NONFINITE")
 
     def scale(value):
         def change(doc, binary):
             doc["nodes"][targets["static"]]["scale"] = value
         return change
-    edits.append(("C07", f"node {targets['static']} given the stored scale [1.01, 1, 1]", "a pose row fails (scale)",
-                  scale([1.01, 1, 1]), scale([1, 1, 1])))
-    edits.append(("C08", f"node {targets['static']} given the reflecting stored scale [-1, 1, 1]", "a pose row fails (reflection)",
-                  scale([-1, 1, 1]), scale([1, 1, 1])))
+    add("C07", f"node {targets['static']} given the stored scale [1.01, 1, 1]",
+        "C255 pose_check fails (SEMANTIC, pose/scale) on its chain's pose rows", ["poses["], scale([1.01, 1, 1]), scale([1, 1, 1]),
+        codes=[{"SEMANTIC"}])
+    add("C08", f"node {targets['static']} given the reflecting stored scale [-1, 1, 1]",
+        "C255 pose_check fails on its chain's pose rows: TOLERANCE first where a mirrored child moves (the second rack's "
+        "blades), RAW_REFLECTION where no position moves; C18 isolates RAW_REFLECTION", ["poses["], scale([-1, 1, 1]),
+        scale([1, 1, 1]), codes=[{"RAW_REFLECTION", "TOLERANCE"}])
+    add("C18", f"node {targets['static']} given the reflecting stored scale [1, 1, -1], which moves no observed position",
+        "C255 pose_check fails (RAW_REFLECTION)", ["poses["], scale([1, 1, -1]), scale([1, 1, 1]), codes=[{"RAW_REFLECTION"}])
 
     def turn(angle):
         def change(doc, binary):
@@ -180,9 +214,100 @@ def _edits(document: dict, binary: bytes) -> list:
                 glb_edit.write(doc, binary, sampler["output"], k, [w * s + x * c, y * c + z * s, z * c - y * s, w * c - x * s])
         return change
     if targets["rotated"] is not None:
-        edits.append(("C10", f"every stored rotation keyframe of node {targets['rotated']} turned by {TURN} rad",
-                      "a pose or hinge row fails (rotation)", turn(TURN), turn(0.0)))
+        add("C10", f"every stored rotation keyframe of node {targets['rotated']} turned by {TURN} rad",
+            "C255 pose_check fails (POSE_ROTATION) on that node's pose row", ["poses["], turn(TURN), turn(0.0),
+            codes=[{"POSE_ROTATION"}])
+
+    # Identity controls (review M2).
+    def extra_unkeyed(as_root):
+        def change(doc, binary):
+            if as_root is None:
+                return
+            mesh = doc["nodes"][targets["leaf"]].get("mesh", 0)
+            doc["nodes"].append({"mesh": mesh, "name": "extra-object", "translation": [0.5, 0.0, 0.0]})
+            new = len(doc["nodes"]) - 1
+            if as_root:
+                doc["scenes"][0]["nodes"].append(new)
+            else:
+                doc["nodes"][targets["rack"]].setdefault("children", []).append(new)
+        return change
+    if targets["leaf"] is not None and targets["rack"] is not None:
+        add("C11", f"an extra object with a mesh and no extras, as a child of node {targets['rack']}",
+            "profile rows fail: NODE_COUNT (exactly 18 nodes) and NODE_UNKEYED (every node carries its object record key)",
+            ["exactly 18 nodes", "every node carries its object record"], extra_unkeyed(False), extra_unkeyed(None),
+            codes=[{"NODE_COUNT"}, {"NODE_UNKEYED"}])
+        add("C12", "an extra object with a mesh and no extras, as a further root of scene 0",
+            "profile rows fail: NODE_COUNT, NODE_UNKEYED and SCENE_ROOTS (scene 0's roots are exactly the two racks)",
+            ["exactly 18 nodes", "every node carries its object record", "root nodes are exactly the two racks"],
+            extra_unkeyed(True), extra_unkeyed(None), codes=[{"NODE_COUNT"}, {"NODE_UNKEYED"}, {"SCENE_ROOTS"}])
+
+    def remove(real):
+        def change(doc, binary):
+            glb_edit.delete_node(doc, targets["leaf"] if real else None)
+        return change
+    if targets["leaf"] is not None:
+        add("C13", f"an unrelated leaf, node {targets['leaf']}, removed with every node index re-mapped",
+            "the 18-node profile row fails (NODE_COUNT); C255 semantic_check fails (IDENTITY_SET): the object is not observed",
+            ["exactly 18 nodes", "semantic.objects["], remove(True), remove(False), codes=[{"IDENTITY_SET"}, {"NODE_COUNT"}])
+
+    def rekey(real):
+        def change(doc, binary):
+            record = doc["nodes"][targets["leaf"]]["extras"]["assembly"]
+            if real:
+                record["key"] = list(record["key"][:-1]) + ["plate"]
+        return change
+    if targets["leaf"] is not None and _has_key(document, targets["leaf"]):
+        add("C14", f"node {targets['leaf']}'s identity key changed to a key outside the 18",
+            "C255 semantic_check fails (IDENTITY_SET): one admitted object missing, one identity not admitted",
+            ["semantic.objects["], rekey(True), rekey(False), codes=[{"IDENTITY_SET"}])
+
+    def extra_keyed(real):
+        def change(doc, binary):
+            if real:
+                new = glb_edit.duplicate_node(doc, targets["leaf"])
+                record = doc["nodes"][new]["extras"]["assembly"]
+                record["key"] = list(record["key"]) + ["extra"]
+                doc["nodes"][new]["name"] = str(doc["nodes"][new].get("name", "")) + ".extra"
+        return change
+    if targets["leaf"] is not None and _has_key(document, targets["leaf"]):
+        add("C15", "a 19th object with a new key, a copy of an unrelated leaf beside it",
+            "the 18-node profile row fails (NODE_COUNT); C255 semantic_check fails (IDENTITY_SET): an identity not admitted",
+            ["exactly 18 nodes", "semantic.objects["], extra_keyed(True), extra_keyed(False), codes=[{"IDENTITY_SET"}, {"NODE_COUNT"}])
+
+    # Profile controls (review O2, parity with C256).
+    def unordered(real):
+        def change(doc, binary):
+            node = targets["moved"] if targets["moved"] is not None else targets["rotated"]
+            path = "translation" if targets["moved"] is not None else "rotation"
+            _, sampler = glb_edit.channel(doc, node, path)
+            k = _between_times(doc, binary, sampler)
+            times = glb_edit.read(doc, binary, sampler["input"])
+            first, second = (times[k + 1], times[k]) if real else (times[k], times[k + 1])
+            glb_edit.write(doc, binary, sampler["input"], k, first)
+            glb_edit.write(doc, binary, sampler["input"], k + 1, second)
+        return change
+    if targets["moved"] is not None or targets["rotated"] is not None:
+        add("C16", "two stored input times between the observation times swapped in one sampler",
+            "the profile row 'input times strictly increase' fails (INPUT_TIMES)", ["input times strictly increase"],
+            unordered(True), unordered(False), codes=[{"INPUT_TIMES"}])
+
+    def norm(factor):
+        def change(doc, binary):
+            _, sampler = glb_edit.channel(doc, targets["rotated"], "rotation")
+            k = _between_times(doc, binary, sampler)
+            value = glb_edit.read(doc, binary, sampler["output"])[k]
+            glb_edit.write(doc, binary, sampler["output"], k, [x * factor for x in value])
+        return change
+    if targets["rotated"] is not None:
+        add("C17", f"one stored rotation keyframe of node {targets['rotated']} between the observation times given norm 1.01",
+            "the profile row 'unit norm within 1e-6' fails (ROTATION_NORM)", ["unit norm within 1e-6"], norm(1.01), norm(1.0),
+            codes=[{"ROTATION_NORM"}])
     return edits
+
+
+def _has_key(document, index) -> bool:
+    extras = document["nodes"][index].get("extras")
+    return isinstance(extras, dict) and isinstance(extras.get("assembly"), dict) and isinstance(extras["assembly"].get("key"), list)
 
 
 def run_controls(raw: bytes, case_id: str, phase: str, source_revision: str) -> dict:
@@ -198,21 +323,30 @@ def run_controls(raw: bytes, case_id: str, phase: str, source_revision: str) -> 
         result["note"] = "the reader refused the unaltered file, so no byte control can be judged"
         return result
     document, binary = glb_edit.split(raw)
-    for cid, description, expected, fault, twin in _edits(document, bytes(binary)):
-        row = {"id": cid, "kind": "fault", "description": description, "expected": expected}
+    for edit in _edits(document, bytes(binary)):
+        cid = edit["id"]
+        row = {"id": cid, "kind": "fault", "description": edit["description"], "expected": edit["expected"]}
         try:
-            faulty_raw = glb_edit.rewrite(raw, fault)
-            twin_raw = glb_edit.rewrite(raw, twin)
+            faulty_raw = glb_edit.rewrite(raw, edit["fault"])
+            twin_raw = glb_edit.rewrite(raw, edit["twin"])
         except (AssertionError, KeyError, IndexError, TypeError) as error:
             row.update(controlPassed=False, error=f"the edit could not be applied: {type(error).__name__}")
             result["controls"].append(row)
             continue
         faulty, clean = _judge(faulty_raw, case_id, phase, source_revision, dependency), _judge(twin_raw, case_id, phase, source_revision, dependency)
-        by_scoring = faulty["reader"] is not None or bool(set(faulty["failing"]) - set(clean["failing"]))
+        new = sorted(set(faulty["failing"]) - set(clean["failing"]))
+        by_scoring = faulty["reader"] is not None or bool(new)
         reported = sorted(k for k in clean["parts"] if faulty["parts"].get(k) != clean["parts"][k]) if faulty["reader"] is None else []
         twin_same = clean["pass"] == baseline["pass"] and clean["failing"] == baseline["failing"]
+        if edit["reader"] is not None:
+            shown = faulty["reader"] is not None and faulty["reader"]["code"] == edit["reader"]
+        else:
+            shown = all(any(wanted in prop for prop, _, _ in new) for wanted in edit["rows"])
+        raised = set(faulty["codes"]) | ({faulty["reader"]["code"]} if faulty["reader"] else set())
+        intended = all(alternatives & raised for alternatives in edit["codes"]) and bool(edit["codes"])
+        row.update(expectedShown=shown, intendedCodes=[sorted(c) for c in edit["codes"]], intendedCodeRaised=intended)
         if baseline["pass"]:
-            passed = by_scoring and twin_same and not faulty["pass"]
+            passed = by_scoring and shown and intended and twin_same and not faulty["pass"]
             detected_by = "reader refusal" if faulty["reader"] else "scoring step" if by_scoring else None
         else:  # a probe that is not the assembly: rows that need the assembly's expectations are already incomplete
             passed = (by_scoring or bool(reported)) and twin_same and not faulty["pass"]
@@ -222,12 +356,14 @@ def run_controls(raw: bytes, case_id: str, phase: str, source_revision: str) -> 
         row.update(faulty=_summary(faulty), twin=_summary(clean), detected=bool(detected_by), detectedBy=detected_by,
                    readerPartsChanged=reported, twinJudgedAsUnaltered=twin_same,
                    twinReadingPartsDifferingFromUnaltered=sorted(k for k in baseline["parts"] if clean["parts"].get(k) != baseline["parts"][k]),
-                   newFailures=sorted(set(faulty["failing"]) - set(clean["failing"]))[:8], controlPassed=passed)
+                   newFailures=new[:12], controlPassed=passed)
         result["controls"].append(row)
     truncated, whole = raw[: len(raw) // 2], raw
     faulty, clean = _judge(truncated, case_id, phase, source_revision, dependency), _judge(whole, case_id, phase, source_revision, dependency)
     result["controls"].append({"id": "C09", "kind": "fault", "description": f"the file truncated to {len(truncated)} of {len(raw)} bytes",
                                "expected": "the reader refuses (GLB_TRUNCATED)", "faulty": _summary(faulty), "twin": _summary(clean),
+                               "intendedCodes": [["GLB_TRUNCATED"]],
+                               "intendedCodeRaised": faulty["reader"] is not None and faulty["reader"]["code"] == "GLB_TRUNCATED",
                                "detected": faulty["reader"] is not None, "twinJudgedAsUnaltered": clean["failing"] == baseline["failing"],
                                "controlPassed": faulty["reader"] is not None and faulty["reader"]["code"] == "GLB_TRUNCATED"
                                and clean["pass"] == baseline["pass"] and clean["failing"] == baseline["failing"]})
@@ -238,11 +374,14 @@ def run_controls(raw: bytes, case_id: str, phase: str, source_revision: str) -> 
             for k, value in enumerate(glb_edit.read(doc, binary, sampler["output"])):
                 glb_edit.write(doc, binary, sampler["output"], k, [-x for x in value])
         negated = _judge(glb_edit.rewrite(raw, negate), case_id, phase, source_revision, dependency)
-        same = negated["pass"] == baseline["pass"] and negated["failing"] == baseline["failing"]
+        same = (negated["pass"] == baseline["pass"] and negated["failing"] == baseline["failing"]
+                and negated["codes"] == baseline["codes"])
         changed = sorted(k for k in baseline["parts"] if negated["parts"].get(k) != baseline["parts"][k])
         result["controls"].append({"id": "P01", "kind": "positive",
                                    "description": f"every stored rotation keyframe of the single node {targets['rotated']} negated in the bytes",
-                                   "expected": "judged exactly as the unaltered file (q and -q are one rotation)",
+                                   "expected": "judged exactly as the unaltered file (q and -q are one rotation): no fault code "
+                                               "beyond the unaltered file's",
+                                   "intendedCodes": baseline["codes"], "intendedCodeRaised": same,
                                    "altered": _summary(negated), "readerPartsChanged": changed, "judgedAsUnaltered": same,
                                    "controlPassed": same and "poses" in changed})
     else:

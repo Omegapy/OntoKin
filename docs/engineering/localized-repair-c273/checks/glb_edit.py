@@ -109,6 +109,39 @@ def channel(document: dict, node: int, path: str) -> tuple[int, dict] | None:
     return None
 
 
+def delete_node(document: dict, index: int | None) -> None:
+    """Delete one node and re-map every node index (children, scene roots, animation targets).
+
+    ``index`` None runs the same re-mapping with nothing deleted: the clean twin's path.
+    """
+    nodes = document["nodes"]
+    gone = index if index is not None else len(nodes)
+    if index is not None:
+        del nodes[index]
+
+    def remap(i):
+        return i - 1 if i > gone else i
+    for node in nodes:
+        if "children" in node:
+            children = [remap(c) for c in node["children"] if c != gone]
+            if children:
+                node["children"] = children
+            else:
+                del node["children"]
+    for scene in document.get("scenes", []):
+        scene["nodes"] = [remap(n) for n in scene.get("nodes", []) if n != gone]
+    for animation in document.get("animations", []):
+        kept = []
+        for c in animation.get("channels", []):
+            target = c.get("target", {})
+            if target.get("node") == gone:
+                continue
+            if "node" in target:
+                target["node"] = remap(target["node"])
+            kept.append(c)
+        animation["channels"] = kept
+
+
 def duplicate_node(document: dict, index: int) -> int:
     """Append a copy of a node (and of its subtree's root only) as another child of the same parent."""
     copy_node = copy.deepcopy(document["nodes"][index])

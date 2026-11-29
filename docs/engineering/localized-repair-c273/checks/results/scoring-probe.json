@@ -26,8 +26,8 @@
   }
  },
  "counts": {
-  "passed": 26,
-  "failed": 37,
+  "passed": 29,
+  "failed": 39,
   "incomplete": 106
  },
  "faults": [
@@ -50,6 +50,16 @@
    "part": "cross-check",
    "code": "CHECK_FAILED",
    "detail": "objects/probe/checks/carrier/joint/lever/parameters/length: length parameter equals its blade's decoded extent along X"
+  },
+  {
+   "part": "profile",
+   "code": "NODE_COUNT",
+   "detail": "profile (contract 3.4): exactly 18 nodes, one for each object, and no other node"
+  },
+  {
+   "part": "profile",
+   "code": "SCENE_ROOTS",
+   "detail": "profile (contract 3.4): scene 0's root nodes are exactly the two racks"
   },
   {
    "part": "derived",
@@ -319,6 +329,38 @@
    "property": "profile (contract 3.4)",
    "outcome": "passed",
    "detail": "1 animations"
+  },
+  {
+   "check": "exactly 18 nodes, one for each object, and no other node",
+   "property": "profile (contract 3.4)",
+   "outcome": "failed",
+   "detail": "5 nodes",
+   "code": "NODE_COUNT"
+  },
+  {
+   "check": "every node carries its object record with a key in extras.assembly",
+   "property": "profile (contract 3.4)",
+   "outcome": "passed",
+   "code": "NODE_UNKEYED"
+  },
+  {
+   "check": "scene 0's root nodes are exactly the two racks",
+   "property": "profile (contract 3.4)",
+   "outcome": "failed",
+   "detail": "roots of scene 0: [['probe', 'checks', 'carrier'], ['probe', 'checks', 'post']]",
+   "code": "SCENE_ROOTS"
+  },
+  {
+   "check": "every channel's sampler input times strictly increase",
+   "property": "profile (contract 3.4)",
+   "outcome": "passed",
+   "code": "INPUT_TIMES"
+  },
+  {
+   "check": "every stored rotation, each keyframe and each static rotation, has a unit norm within 1e-6",
+   "property": "profile (contract 3.4)",
+   "outcome": "passed",
+   "code": "ROTATION_NORM"
   },
   {
    "check": "stored scales (judged by C255's pose predicates, not here)",
@@ -1036,6 +1078,18 @@
   {
    "property": "sites[keyed-rack/demo/second/fingers/upper/blade/@system/origin] (derived)",
    "outcome": "failed"
+  },
+  {
+   "check": "exactly 18 nodes, one for each object, and no other node",
+   "property": "profile (contract 3.4) - exactly 18 nodes, one for each object, and no other node",
+   "outcome": "failed",
+   "detail": "5 nodes"
+  },
+  {
+   "check": "scene 0's root nodes are exactly the two racks",
+   "property": "profile (contract 3.4) - scene 0's root nodes are exactly the two racks",
+   "outcome": "failed",
+   "detail": "roots of scene 0: [['probe', 'checks', 'carrier'], ['probe', 'checks', 'post']]"
   }
  ]
 }

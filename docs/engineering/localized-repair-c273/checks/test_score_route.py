@@ -166,6 +166,102 @@ class ClaimsAgainstDecodedData(unittest.TestCase):
         self.assertIn("poses[keyed-rack/demo/second/fingers/top]", props)
 
 
+class NodeStatements(unittest.TestCase):
+    """Contract 3.4's node statements, judged as profile rows (review M1)."""
+
+    def rows(self, change):
+        result = score(glb_edit.rewrite(START, change))
+        self.assertFalse(result["pass"])
+        self.codes = {f["code"] for f in result["faults"]}
+        return {r["check"]: r for r in result["profile"] if r["outcome"] == "failed"}
+
+    def extra(self, as_root):
+        def change(doc, binary):
+            doc["nodes"].append({"mesh": 0, "name": "extra-object", "translation": [0.5, 0.0, 0.0]})
+            new = len(doc["nodes"]) - 1
+            if as_root:
+                doc["scenes"][0]["nodes"].append(new)
+            else:
+                doc["nodes"][glb_edit.node_by_key(doc, ["keyed-rack", "demo", "second"])]["children"].append(new)
+        return change
+
+    def test_an_unkeyed_extra_child_with_a_mesh(self):
+        failed = self.rows(self.extra(False))
+        self.assertEqual(failed["exactly 18 nodes, one for each object, and no other node"]["detail"], "19 nodes")
+        self.assertIn("node 18 ('extra-object')", failed["every node carries its object record with a key in extras.assembly"]["detail"])
+        self.assertNotIn("scene 0's root nodes are exactly the two racks", failed)
+        self.assertEqual(self.codes, {"NODE_COUNT", "NODE_UNKEYED"})
+
+    def test_an_unkeyed_extra_root_with_a_mesh(self):
+        failed = self.rows(self.extra(True))
+        self.assertIn("scene 0's root nodes are exactly the two racks", failed)
+        self.assertIn("exactly 18 nodes, one for each object, and no other node", failed)
+        self.assertEqual(self.codes, {"NODE_COUNT", "NODE_UNKEYED", "SCENE_ROOTS"})
+
+    def test_a_node_whose_record_lost_its_key(self):
+        def change(doc, binary):
+            del doc["nodes"][glb_edit.node_by_key(doc, ["keyed-rack", "demo", "second", "fingers", "top", "blade"])]["extras"]["assembly"]["key"]
+        failed = self.rows(change)
+        self.assertIn("every node carries its object record with a key in extras.assembly", failed)
+
+    def test_a_removed_node(self):
+        def change(doc, binary):
+            glb_edit.delete_node(doc, glb_edit.node_by_key(doc, ["keyed-rack", "demo", "second", "fingers", "top", "blade"]))
+        failed = self.rows(change)
+        self.assertEqual(failed["exactly 18 nodes, one for each object, and no other node"]["detail"], "17 nodes")
+
+    def test_a_rack_that_is_not_a_root(self):
+        def change(doc, binary):
+            first = glb_edit.node_by_key(doc, ["keyed-rack", "demo", "first"])
+            second = glb_edit.node_by_key(doc, ["keyed-rack", "demo", "second"])
+            doc["scenes"][0]["nodes"] = [first]
+            doc["nodes"][first]["children"].append(second)
+        failed = self.rows(change)
+        self.assertIn("scene 0's root nodes are exactly the two racks", failed)
+
+    def test_a_second_scene(self):
+        failed = self.rows(lambda doc, binary: doc["scenes"].append({"nodes": []}))
+        self.assertIn("scene 0 is the only scene and the default scene", failed)
+
+    def test_the_clean_file_passes_every_node_row(self):
+        result = score(START)
+        checks = {r["check"]: r["outcome"] for r in result["profile"]}
+        for check in ("exactly 18 nodes, one for each object, and no other node",
+                      "every node carries its object record with a key in extras.assembly",
+                      "scene 0's root nodes are exactly the two racks"):
+            self.assertEqual(checks[check], "passed")
+
+
+class StoredAnimationStatements(unittest.TestCase):
+    """Strictly increasing input times and every stored rotation's norm (review O2, parity with C256)."""
+
+    def test_swapped_times_between_the_observation_times(self):
+        def change(doc, binary):
+            _, sampler = glb_edit.channel(doc, glb_edit.node_by_key(doc, fixtures.SELECTED_BLADE), "translation")
+            times = glb_edit.read(doc, binary, sampler["input"])
+            glb_edit.write(doc, binary, sampler["input"], 1, times[2])
+            glb_edit.write(doc, binary, sampler["input"], 2, times[1])
+        result = score(glb_edit.rewrite(START, change))
+        self.assertEqual(result["c255"]["poses"]["outcome"], "passed")
+        self.assertIn("profile (contract 3.4) - every channel's sampler input times strictly increase", failing(result))
+        self.assertEqual({f["code"] for f in result["faults"]}, {"INPUT_TIMES"})
+
+    def test_a_rotation_keyframe_off_unit_between_the_observation_times(self):
+        def change(doc, binary):
+            _, sampler = glb_edit.channel(doc, glb_edit.node_by_key(doc, fixtures.SELECTED_BLADE), "rotation")
+            value = glb_edit.read(doc, binary, sampler["output"])[1]
+            glb_edit.write(doc, binary, sampler["output"], 1, [x * 1.000002 for x in value])
+        result = score(glb_edit.rewrite(START, change))
+        self.assertEqual(result["c255"]["poses"]["outcome"], "passed")
+        self.assertTrue(any("unit norm within 1e-6" in p for p in failing(result)))
+        self.assertEqual({f["code"] for f in result["faults"]}, {"ROTATION_NORM"})
+
+    def test_a_static_rotation_off_unit(self):
+        def change(doc, binary):
+            doc["nodes"][glb_edit.node_by_key(doc, ["keyed-rack", "demo", "second"])]["rotation"] = [0, 0, 0, 1.00001]
+        self.assertTrue(any("unit norm within 1e-6" in p for p in failing(score(glb_edit.rewrite(START, change)))))
+
+
 class Matter(unittest.TestCase):
     def test_a_mass_key_in_an_object_record_is_a_declaration(self):
         def change(doc, binary):

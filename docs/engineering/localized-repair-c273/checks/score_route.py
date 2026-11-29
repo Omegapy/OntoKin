@@ -37,6 +37,13 @@ ZERO = [0, 0, 0]
 ORIGIN_SITE = {"position_m": [0, 0, 0], "rotation_wxyz": [1.0, 0.0, 0.0, 0.0], "interface": "rigid.origin",
                "size_m": 0, "kind": "system"}
 OBJECT_FIELDS = ("key", "definition", "parameters", "primitive", "placement", "appearance_rgba", "sites", "follow", "hinge")
+# Contract 3.4's node statements: 18 nodes, and scene 0's roots are the two racks of section 1.
+NODE_COUNT = 18
+RACK_KEYS = [("keyed-rack", "demo", "first"), ("keyed-rack", "demo", "second")]
+# C255 pose_check's structural bound on a raw quaternion's norm at the delivery layer (oracle.py,
+# ``structural_tolerance`` 1e-6), applied here to every stored rotation, not only the seven sampled
+# poses; C256's ROTATION_RESIDUAL has the same value. It is no limit of this component's own.
+ROTATION_RESIDUAL = 1e-6
 MATTER_KEY_PARTS = ("mass", "body", "velocit", "inertia", "density", "physic", "rigid", "matter")
 PHYSICS_EXTENSIONS = ("physic", "rigid", "implicit_shapes", "collider")
 DERIVATIONS = {
@@ -716,9 +723,10 @@ def cross_checks(obs: Observation, dependency: dict) -> tuple[list, dict]:
 # -- the profile statements of contract 3.4 that the reader reports as observed ------------------
 def profile_checks(reading: dict) -> list:
     rows = []
-    def add(statement, passed, detail=None):
+    def add(statement, passed, detail=None, code=None):
+        """``code`` names the fault a failing row raises; rows without one raise CHECK_FAILED."""
         rows.append({"check": statement, "property": "profile (contract 3.4)", "outcome": "passed" if passed else "failed",
-                     **({"detail": detail} if detail else {})})
+                     **({"detail": detail} if detail else {}), **({"code": code} if code else {})})
     counts = reading["counts"]
     add("asset.version is 2.0", reading["asset"]["version"] == "2.0", f"observed {reading['asset']['version']!r}")
     add("no extensionsUsed and no extensions object", not reading["extensionsUsed"] and not reading["extensionPointers"],
@@ -749,6 +757,34 @@ def profile_checks(reading: dict) -> list:
             bad.append(f"node {g['node']}: NORMAL and POSITION counts differ")
     add("each node has one mesh with one primitive of float32 POSITION, indices and optionally NORMAL", not bad, "; ".join(bad) or None)
     add("exactly one animation", reading["animation"]["count"] == 1, f"{reading['animation']['count']} animations")
+    # Contract 3.4's node statements (review M1): exactly 18 nodes, each with its object record, and
+    # scene 0's roots exactly the two racks. An unkeyed node is no object of the delivery.
+    nodes = reading["nodes"]
+    add("exactly 18 nodes, one for each object, and no other node", len(nodes) == NODE_COUNT,
+        None if len(nodes) == NODE_COUNT else f"{len(nodes)} nodes", code="NODE_COUNT")
+    unkeyed = [f"node {n['index']} ({n['name']!r})" for n in nodes if n["key"] is None]
+    add("every node carries its object record with a key in extras.assembly", not unkeyed,
+        ("nodes without a key in extras.assembly: " + ", ".join(unkeyed)) if unkeyed else None, code="NODE_UNKEYED")
+    root_keys = sorted(tuple(nodes[r]["key"]) if nodes[r]["key"] is not None else ("<no key>", f"node {r}") for r in reading["roots"])
+    add("scene 0's root nodes are exactly the two racks", root_keys == sorted(RACK_KEYS),
+        None if root_keys == sorted(RACK_KEYS) else f"roots of scene 0: {[list(k) for k in root_keys]}", code="SCENE_ROOTS")
+    # O2, for parity with C256: strictly increasing input times and every stored rotation's norm.
+    unordered = [c["pointer"] for c in reading["animation"]["channels"]
+                 if any(b <= a for a, b in zip(c["times"], c["times"][1:]))]
+    add("every channel's sampler input times strictly increase", not unordered,
+        ("not strictly increasing: " + ", ".join(unordered)) if unordered else None, code="INPUT_TIMES")
+    bad_norms = []
+    for c in reading["animation"]["channels"]:
+        if c["path"] == "rotation":
+            for k, q in enumerate(c["values"]):
+                if not abs(math.hypot(*q) - 1) <= ROTATION_RESIDUAL:
+                    bad_norms.append(f"{c['pointer']} keyframe {k} (norm {math.hypot(*q)!r})")
+    for n in nodes:
+        if n["rotation_xyzw"] is not None and not abs(math.hypot(*n["rotation_xyzw"]) - 1) <= ROTATION_RESIDUAL:
+            bad_norms.append(f"{n['pointer']}/rotation (norm {math.hypot(*n['rotation_xyzw'])!r})")
+    add("every stored rotation, each keyframe and each static rotation, has a unit norm within 1e-6", not bad_norms,
+        ("; ".join(bad_norms[:8]) + (f"; and {len(bad_norms) - 8} more" if len(bad_norms) > 8 else "")) if bad_norms else None,
+        code="ROTATION_NORM")
     scaled = sorted({c["node"] for c in reading["animation"]["channels"] if c["path"] == "scale"}
                     | {n["index"] for n in reading["nodes"] if n["scale"] is not None})
     rows.append({"check": "stored scales (judged by C255's pose predicates, not here)", "property": "profile (contract 3.4)",
@@ -1006,7 +1042,8 @@ def _judge(result, reading, expected, case_id, phase, origin_revision, check_art
     for r in crosses + profile + derived:
         if r["outcome"] == "failed":
             result["faults"].append({"part": "cross-check" if r in crosses else "profile" if r in profile else "derived",
-                                     "code": "CHECK_FAILED", "detail": f"{r['property']}: {r.get('check', '')}".strip(": ")})
+                                     "code": r.get("code", "CHECK_FAILED"),
+                                     "detail": f"{r['property']}: {r.get('check', '')}".strip(": ")})
     result.update(profile=profile, crossChecks=crosses, derived=derived, table=table,
                   largestErrors={**largest, "crossChecks": {f"{r['property']} - {r['check']}": r["maxError"] for r in crosses if "maxError" in r}},
                   observation={"semantic": semantic, "poses": obs.pose_rows,

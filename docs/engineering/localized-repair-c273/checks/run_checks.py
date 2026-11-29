@@ -1,6 +1,8 @@
 """Write the checking worker's retained results under ``checks/results/`` (labelled test fixtures only).
 
-Usage: ``.venv/bin/python -I -B docs/engineering/localized-repair-c273/checks/run_checks.py [BASE_REVISION]``.
+Usage: ``.venv/bin/python -I -B docs/engineering/localized-repair-c273/checks/run_checks.py [BASE_REVISION]
+[--delivery CASE:PHASE:PATH ...]``. Each ``--delivery`` runs the corruption controls on one delivered
+GLB's bytes (only the artifact is read) and writes ``controls-delivery-<sha12>.json``.
 
 * ``reader-probe.json``: the reader on the Blender-exported probe GLB against the probe's authored values;
 * ``scoring-probe.json``: the scoring step on the probe delivery, with its failed and incomplete rows;
@@ -146,7 +148,13 @@ def c255_digests(base: str | None) -> dict:
 
 
 def main() -> int:
-    base = sys.argv[1] if len(sys.argv) > 1 else None
+    args, deliveries = sys.argv[1:], []
+    while "--delivery" in args:
+        i = args.index("--delivery")
+        case, phase, path = args[i + 1].split(":", 2)
+        deliveries.append((case, phase, Path(path)))
+        del args[i:i + 2]
+    base = args[0] if args else None
     head = subprocess.run(["git", "-C", str(c255.REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     outcomes = {}
     r = reader_probe()
@@ -162,6 +170,13 @@ def main() -> int:
         result = corruption_controls.run_controls(fixtures.synthetic_glb(case, phase), case, phase, REV)
         write(f"controls-synthetic-{case}-{phase}.json", dict(result, label=LABEL))
         outcomes[f"controls-synthetic-{case}-{phase}"] = result["allControlsPassed"]
+    for case, phase, path in deliveries:
+        raw = path.read_bytes()
+        result = corruption_controls.run_controls(raw, case, phase, REV)
+        name = f"controls-delivery-{hashlib.sha256(raw).hexdigest()[:12]}.json"
+        write(name, dict(result, label=("evaluator controls on the bytes of a delivered GLB artifact (only the artifact was read): "
+                                        f"{path.name}, judged as {case} {phase}; the controls are never case outcomes")))
+        outcomes[name[:-5]] = result["allControlsPassed"] and result["baseline"]["pass"]
     e = extension_controls.run_extension_controls()
     write("extension-controls.json", dict(e, label=LABEL))
     outcomes["extension-controls"] = e["allControlsPassed"]
@@ -172,7 +187,8 @@ def main() -> int:
     run = {"schema": "ontokin.c273.checks-run/1", "label": LABEL, "contractVersion": c255.CONTRACT_VERSION,
            "recorded_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "workingTreeHead": head, "baseRevision": base, "python": sys.version, "platform": platform.platform(),
-           "command": ".venv/bin/python -I -B docs/engineering/localized-repair-c273/checks/run_checks.py " + (base or ""),
+           "command": ".venv/bin/python -I -B docs/engineering/localized-repair-c273/checks/run_checks.py " + (base or "")
+                      + "".join(f" --delivery {c}:{ph}:<{p.name}>" for c, ph, p in deliveries),
            "c255": {"pin": c255.ORACLE_SHA256, "files": digests},
            "fixtures": {"probe.glb": hashlib.sha256((CHECKS / "fixtures" / "probe.glb").read_bytes()).hexdigest()},
            "outcomes": outcomes}

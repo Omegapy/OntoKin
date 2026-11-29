@@ -162,6 +162,12 @@ def locality(case_id: str, ext: dict, start_score: dict, final_score: dict) -> d
         diff = _same_node(_node_view(sr, i, key != SELECTED_FINGER), _node_view(fr, j, key != SELECTED_FINGER))
         if diff:
             mismatched["/".join(key)] = diff
+
+    def node_set(reading):
+        return sorted(("/".join(n["key"]) if n["key"] is not None else f"<no key: {n['name']!r}>") for n in reading["nodes"])
+    if node_set(sr) != node_set(fr) or sr["roots"] and len(sr["roots"]) != len(fr["roots"]):
+        mismatched["the node set"] = [f"start {len(sr['nodes'])} nodes, final {len(fr['nodes'])} nodes; "
+                                      f"only in one: {sorted(set(node_set(sr)) ^ set(node_set(fr)))[:8]}"]
     result["nodes"] = {"passed": not mismatched, "unrelatedObjects": len(unrelated),
                        "unrelatedUnchanged": sum(1 for k in unrelated if "/".join(k) not in mismatched),
                        "selectedFingerUnchanged": "/".join(SELECTED_FINGER) not in mismatched, "mismatched": mismatched}
