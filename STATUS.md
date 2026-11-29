@@ -52,7 +52,9 @@ C264 starting inventory: only main/no open PRs; after PR255, `work/c264-required
 
 ## Main integration lease
 
-State: released. Previous owner: `records-55a9b4e3f5b4`. Acquired at UTC `2026-11-28T23:37:01Z` by `11280dca5ed72b4ff37d863befd0ecb2bba6da6d`, whose only parent is the observed main `44f10186ad0fcdbf0e5618e4b0ed803b00853e4a`, expiry `2026-11-29T00:07:01Z`, for the records-only commit of PLAN-20261128-C8D6C4DD's final tracker state and the two regenerated indexes (DEC-004); released by that commit, which carries this line. No write is unknown.
+State: held. Owner: `recall-moments-9ed0c7039575`. Acquired at UTC `2026-11-29T02:36:53Z` by the commit that carries this line, whose only parent is the observed main `a3975b0ca6085384a17c5d4a479ade6fb121b7e3`, expiry `2026-11-29T03:06:53Z`, for the merge of [PR289](https://github.com/Omegapy/OntoKin/pull/289), the documentation and workflow change that adds recall at three moments of the work.
+
+Previous lease: released. Previous owner: `records-55a9b4e3f5b4`. Acquired at UTC `2026-11-28T23:37:01Z` by `11280dca5ed72b4ff37d863befd0ecb2bba6da6d`, whose only parent is the observed main `44f10186ad0fcdbf0e5618e4b0ed803b00853e4a`, expiry `2026-11-29T00:07:01Z`, for the records-only commit of PLAN-20261128-C8D6C4DD's final tracker state and the two regenerated indexes (DEC-004); released by that commit, which carries this line. No write is unknown.
 
 Previous lease: released. Previous owner: `memory-m2-f77915067a9f`. Acquired at UTC `2026-11-28T23:20:22Z` by `ae92dcf032246bd61294fbd1e78cb00e03e2ca0a`, whose only parent is the observed main `47e0194d32acbb4c95311d04815884042b1f15c6`, expiry `2026-11-28T23:50:22Z`, for the integration of MEMORY-M2-20261128 ([PR288](https://github.com/Omegapy/OntoKin/pull/288), [scope287](https://github.com/Omegapy/OntoKin/issues/287), [record](docs/engineering/development-memory-20261128/m2/INTEGRATION.json)); merged at `ad7298a05f4a7d5e0dd61ccb9ec580be2f13df47`, whose resulting-main checks passed; released with the closing commit, after the branch and worktree disposition. No write is unknown.
 
