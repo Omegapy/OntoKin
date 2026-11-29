@@ -146,7 +146,8 @@ write these forms; a difference shows as a record or component fault, never as a
 7. **Incidents.** An incident is externally evidenced when its `incident` entry has non-empty
    `evidence`. A `provider_timeout` incident and an interruption are incidents after start.
 8. **Missing usage.** A response without `input` or `output` makes the total `missing`; no tool call
-   may then be executed, and the attempt must end as an incident (or a crash or interruption). A
+   may then be executed, and the attempt must end as an incident (or a crash or interruption, or at
+   the wall limit as item 12 states). A
    command-line method that reports usage only for a whole session therefore ends every attempt
    at its first call under section 6; that is the runner's concern.
 9. **N1 bookkeeping.** `invalidEverAccepted` is true on N1 when any candidate was accepted; with the
@@ -157,6 +158,16 @@ write these forms; a difference shows as a record or component fault, never as a
     limits-in-force fault, a token counter that disagrees, an incident of the collector, or an
     exception of the evaluator makes the judgment's `quarantine` flag true; `summarize` then
     quarantines the comparison. The attempt stays counted; nothing is hand-fixed.
+
+12. **A model call ended at the wall limit.** Contract section 4 ends a model call when the
+    attempt's time runs out; that call never completed, so its `model-response` has `status`
+    `incident`, the kind `provider_timeout` and no usage, and the token total is missing (section
+    6: never zero). The terminal cause `limit` with `wallSecondsPerAttempt` is then allowed with a
+    missing total, besides `incident`, `crash` and `interrupted`, only when that response is the
+    first without usage and the last response, was recorded at or after the wall limit
+    (`counters.elapsedS` at least the limit) and a `limit` entry of `wallSecondsPerAttempt` follows
+    it. The total stays `missing`, token efficiency is unscorable, and the row is timeout: an
+    unsuccessful started attempt. (Added after the Director's integrated control run.)
 
 ## Findings of the controls
 
