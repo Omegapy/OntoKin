@@ -9,7 +9,8 @@ no cost of any trial attempt, because this scope runs none.
 
 - **Working time** is measured: the elapsed wall-clock interval between two timestamps that
   the session's own commands printed (`date -u`), at the start and at the end of the work
-  that an entry names. It is the elapsed time of one agent session on this host, waiting
+  that an entry names. Time between two entries is not attributed to either of them. It
+  is the elapsed time of one agent session on this host, waiting
   for tools included; it is not the effort of a person and not a count of active minutes.
   For a worker it is the interval between its assignment and its return as the Director
   observed them.
@@ -39,5 +40,5 @@ earlier milestones whose effort is not recorded in this form; none of it is esti
 | Task | Category | What was built or done | Start (UTC) | End (UTC) | Working time (measured) | Model usage |
 | --- | --- | --- | --- | --- | --- | --- |
 | TASK-001 to TASK-003 | records, environment | Startup report; the worktree `../OntoKin-worktrees/c273` and its `.venv`; the task record, START-STATE.json, this record, scope issue 290 | 2026-11-29T03:27:24Z | 2026-11-29T03:36:56Z | 9 min 32 s; the reading of the plan and the required documents before the first timestamp is not included | Unavailable as cumulative usage. Director context window: 304,978 tokens at about 03:36Z (one reading of size) |
-| TASK-004, TASK-005 | records | Declaration pushed and read back, draft PR291; recall and the review of `localized-repair-qualification` through `memory-apply` | 2026-11-29T03:36:56Z | 2026-11-29T03:43:50Z | about 7 min (the end is the time of the TASK-005 commit's push, read from the session) | Unavailable |
-| TASK-006 | environment | Blender 4.3.2 for macOS arm64: checksum file read twice, disk image downloaded (5 s) and verified, `Blender.app` copied outside every checkout; the invocation wrapper `harness/blender_env.py`, the identity recorder and its in-Blender probe; two recordings of two runs each; `evidence/BLENDER-DEPENDENCY.json` | 2026-11-29T03:43:50Z | 2026-11-29T03:48:39Z | 4 min 49 s | Unavailable |
+| TASK-004, TASK-005 | records | Declaration pushed and read back, draft PR291; recall and the review of `localized-repair-qualification` through `memory-apply` | 2026-11-29T03:36:56Z | 2026-11-29T03:42:35Z | 5 min 39 s, to the last observed timestamp of TASK-005 (the review's preparation); its commit and push are not timed | Unavailable |
+| TASK-006 | environment | Blender 4.3.2 for macOS arm64: checksum file read twice, disk image downloaded (5 s) and verified, `Blender.app` copied outside every checkout; the invocation wrapper `harness/blender_env.py`, the identity recorder and its in-Blender probe; two recordings of two runs each; `evidence/BLENDER-DEPENDENCY.json` | 2026-11-29T03:44:30Z | 2026-11-29T03:48:39Z | 4 min 9 s, from the first observed timestamp of the step (the start of the download); the recall and the first checksum read before it are not timed | Unavailable |
