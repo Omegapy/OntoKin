@@ -588,16 +588,41 @@
       "depends_on": [
         "TASK-009"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C274/WORKER-INPUTS.md",
-        "docs/workflow/tasks/C274/WORKER-CHECKS.md",
-        "Worktrees OntoKin-worktrees/c274-inputs and OntoKin-worktrees/c274-checks (beside the clone)"
+        "docs/workflow/tasks/C274/WORKER-CHECKS.md"
       ],
       "verification": [
         "Run `git worktree list` and each worktree's doctor.",
         "Read each worker's first return for its statement on the contract and for the context it reports having received."
-      ]
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C274/WORKER-INPUTS.md",
+        "docs/workflow/tasks/C274/WORKER-CHECKS.md"
+      ],
+      "workers": {
+        "inputs": {
+          "branch": "work/c274-inputs",
+          "worktree": "OntoKin-worktrees/c274-inputs (beside the clone)",
+          "base": "f7c549c42183318dd6d565233a715c7bc9818137",
+          "launched_utc": "2026-11-29T17:13Z",
+          "context": "fresh; the application supplies the project's instruction files and the owner's private memory index"
+        },
+        "checks": {
+          "branch": "work/c274-checks",
+          "worktree": "OntoKin-worktrees/c274-checks (beside the clone)",
+          "base": "f7c549c42183318dd6d565233a715c7bc9818137",
+          "launched_utc": "2026-11-29T17:13Z",
+          "context": "fresh; as above"
+        },
+        "investigator": {
+          "task": "TASK-011 facts",
+          "launched_utc": "2026-11-29T16:59Z",
+          "returned_utc": "2026-11-29T17:14Z",
+          "writes": "one scratch file, kept as evidence/execution-facts/FACT-SHEET.md"
+        }
+      }
     },
     {
       "id": "TASK-011",
@@ -613,13 +638,17 @@
       "depends_on": [
         "TASK-004"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/EXECUTION-FACTS.md"
       ],
       "verification": [
         "Open each cited place again and compare the statement with it.",
         "Read the session's commands for this task and confirm that none sent a request to a model."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/EXECUTION-FACTS.md",
+        "docs/engineering/localized-repair-c274/evidence/execution-facts/FACT-SHEET.md"
       ]
     },
     {
@@ -636,7 +665,7 @@
       "depends_on": [
         "TASK-011"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md"
       ],
@@ -739,7 +768,7 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/localized-repair-c274/runner/provider.py",
         "docs/engineering/localized-repair-c274/runner/fake_provider.py",
@@ -1572,7 +1601,7 @@
     "evidence": []
   },
   "owner_decisions": [],
-  "next_action": "TASK-010: worker assignments and worktrees from the contract commit; TASK-011 execution facts (an Investigator worker gathers them).",
+  "next_action": "TASK-012: the owner chooses model and method, authorization and ceiling; meanwhile PHASE-005 runner with the fake provider; the inputs and checking workers run.",
   "blockers": [],
   "owner_waivers": [],
   "tracker_reports": [

@@ -37,3 +37,5 @@ scope runs none.
 | TASK-003 | records | Task record, start state, this record; TRD markup revision through to-trd with the owner (two questions) | 16:49 | 16:59 | about 10 min | unavailable |
 | TASK-004 to TASK-007 | records | Publication, recall and review, OpenUSD inventory, tracker report | 16:56 | 16:59 | about 3 min | unavailable |
 | TASK-008, TASK-009 | shared | Reuse record; trial contract version 1 and the tool definitions of both routes (reading of the frozen basis included) | 16:59 | 17:09 | about 10 min | unavailable |
+| TASK-010 | records | Contract version 2 (appendix A), worker assignments, two worker worktrees and environments | 17:09 | 17:13 | about 4 min | unavailable |
+| TASK-011 | shared | Execution facts: an Investigator worker read the providers' documentation and the clients' help (16:59 to 17:14 as the Director observed it; the application reported 376,291 tokens and 87 tool uses for it); the Director's cross-check and EXECUTION-FACTS.md to 17:20 | 16:59 | 17:20 | about 21 min (worker 15 min in parallel) | worker: 376,291 tokens as reported; Director: unavailable |
