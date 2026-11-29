@@ -63,8 +63,12 @@
       "id": "REQ-004",
       "description": "A small common data contract is agreed before the independent parts are built",
       "acceptance": "All 4 acceptance criteria of REQ-004 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/CONTRACT.md",
+        "docs/workflow/tasks/C273/WORKER-DESIGN.md",
+        "docs/workflow/tasks/C273/WORKER-CHECKS.md"
+      ]
     },
     {
       "id": "REQ-005",
@@ -77,15 +81,20 @@
       "id": "REQ-006",
       "description": "The Blender route's applicability is recorded property by property before it is qualified",
       "acceptance": "All 4 acceptance criteria of REQ-006 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/APPLICABILITY.md"
+      ]
     },
     {
       "id": "REQ-007",
       "description": "Blender is prepared on the owner's Mac only with the owner's approval, and its exact identity is recorded",
       "acceptance": "All 5 acceptance criteria of REQ-007 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/BLENDER-DEPENDENCY.json",
+        "docs/workflow/tasks/C273/REQUIREMENTS.md"
+      ]
     },
     {
       "id": "REQ-008",
@@ -467,7 +476,7 @@
       "depends_on": [
         "TASK-009"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C273/WORKER-DESIGN.md",
         "docs/workflow/tasks/C273/WORKER-CHECKS.md"
@@ -488,7 +497,7 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/localized-repair-c273/blender_route/definitions.py",
         "docs/engineering/localized-repair-c273/blender_route/build.py"
@@ -510,7 +519,7 @@
       "depends_on": [
         "TASK-011"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/localized-repair-c273/blender_route/build.py",
         "docs/engineering/localized-repair-c273/blender_route/README.md"
@@ -532,7 +541,7 @@
       "depends_on": [
         "TASK-011"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/localized-repair-c273/blender_route/unit_check.py",
         "docs/engineering/localized-repair-c273/blender_route/test_unit_check.py"
@@ -555,7 +564,7 @@
         "TASK-012",
         "TASK-013"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/localized-repair-c273/blender_route/MANIFEST.json"
       ],
@@ -575,7 +584,7 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/localized-repair-c273/checks/glb_reader.py",
         "docs/engineering/localized-repair-c273/checks/test_glb_reader.py"
@@ -597,7 +606,7 @@
       "depends_on": [
         "TASK-015"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/localized-repair-c273/checks/corruption_controls.py",
         "docs/engineering/localized-repair-c273/checks/test_corruption_controls.py"
@@ -617,7 +626,7 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/localized-repair-c273/checks/route_extension.py",
         "docs/engineering/localized-repair-c273/checks/EXTENSION-CONTRACT.md",
@@ -640,7 +649,7 @@
         "TASK-015",
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/localized-repair-c273/checks/score_route.py",
         "docs/engineering/localized-repair-c273/checks/test_score_route.py"
@@ -1076,7 +1085,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-007 coverage record against C272, then TASK-008: the exporter probe and the common data contract, version 1, committed before any design or checks code.",
+  "next_action": "Await both workers' round-2 returns (design on work/c273-design, checks on work/c273-checks); inspect their artifacts; then TASK-021: merge both branches without a forced update and run the reader, the extension and the shared checks on the design's actual deliveries.",
   "blockers": [],
   "owner_waivers": []
 }

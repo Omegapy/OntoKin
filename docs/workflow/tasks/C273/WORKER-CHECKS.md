@@ -102,3 +102,10 @@ paths and the commit identity; executed checks with their outcomes; open points 
 including every difference from a C255 rule written into the extension's contract; anything
 incomplete. Do not update the task record, CURRENT, STATUS, the catalogs or another branch; launch
 no further worker.
+
+## Round 1 (agreement), as returned
+
+- Started 2026-11-29T04:11Z; returned after the design worker. Usage reported by the application: 289,737 tokens, 35 tool uses, 1,063,203 ms. Wrote no file and made no commit.
+- Context it reports receiving besides this assignment: the project's CLAUDE.md and AGENTS.md and the owner's MEMORY.md index, which it did not use for task state. Besides its allowed reads it saw, through a search for a memory record, one line each of the TRD and the session checkpoint.
+- Verdict: agreement with contract version 2 provided nine points were settled: reader faults versus observations and the scale of pose rows; no replacement for C255's provenance check; decoded placement in an exact sign-sensitive comparison; cross-checks weaker than C272's G3; no locality gate for the Blender route; four rows that could not fail; three mapping gaps; open record formats for the extension; and the permitted test fixtures.
+- Resolution: contract version 3 (`5218c840`) settles each point; round 2 was sent after version 3 was committed, before any code.
