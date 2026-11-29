@@ -168,7 +168,8 @@ def run_protocol_exercise(route_dir: Path, route, out_dir: Path) -> dict:
     closure, artifacts_before = store.retrieve(start_revision)
     edited = dict(closure, **{"assembly.py": apply_patch(closure["assembly.py"], case["patch"])})
     stale = store.submit("protocol-stale-0001", "protocol-accepted-0000", edited, route, log, scratch)
-    broken = dict(closure, **{"assembly.py": closure["assembly.py"] + b"\nraise RuntimeError('C273 protocol exercise: a failing build')\n"})
+    # A syntax error fails the build under any reading of the entry, executed or parsed.
+    broken = dict(closure, **{"assembly.py": closure["assembly.py"] + b"\n# C273 protocol exercise: a failing build\n)\n"})
     failed = store.submit("protocol-failing-0001", start_revision, broken, route, log, scratch)
     unchanged = store.retrieve(store.current()) == (closure, artifacts_before)
     retry = store.submit("protocol-retry-0001", start_revision, edited, route, log, scratch)
