@@ -1313,14 +1313,20 @@
       "depends_on": [
         "TASK-036"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/localized-repair-c274/evidence/received-information",
-        "Entries on what could not be observed, in docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md"
+        "docs/engineering/localized-repair-c274/evidence/received-information/RECEIVED.json",
+        "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md",
+        "docs/engineering/localized-repair-c274/runner/received.py"
       ],
       "verification": [
         "Compare the captured request with the composed request, byte for byte, and list every difference.",
         "With a command-line client, ask for each of its own functions from a scripted thread and read the refusal."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/evidence/received-information/RECEIVED.json",
+        "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md",
+        "docs/engineering/localized-repair-c274/runner/received.py"
       ]
     },
     {
@@ -1362,15 +1368,23 @@
         "TASK-016",
         "TASK-030"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/WORKLOAD.md",
-        "docs/engineering/localized-repair-c274/evidence/workload"
+        "docs/engineering/localized-repair-c274/evidence/workload/COUNTS.json",
+        "docs/engineering/localized-repair-c274/evidence/workload/TOOL-DURATIONS.json",
+        "docs/engineering/localized-repair-c274/runner/count_tokens.py"
       ],
       "verification": [
         "Count one first request a second time with the stated mechanism and compare.",
         "Time each exposed operation again and compare with the record.",
         "Check that every figure stands beside its frozen limit."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/WORKLOAD.md",
+        "docs/engineering/localized-repair-c274/evidence/workload/COUNTS.json",
+        "docs/engineering/localized-repair-c274/evidence/workload/TOOL-DURATIONS.json",
+        "docs/engineering/localized-repair-c274/runner/count_tokens.py"
       ]
     },
     {
@@ -1383,13 +1397,16 @@
       "depends_on": [
         "TASK-039"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/PRICED-PROPOSAL.md"
       ],
       "verification": [
         "Compute the ceiling of counted tokens and the priced upper bound again from the admitted limits and the recorded rates.",
         "Search the scope's records for the word small beside a cost and for a figure in money dated before the rates."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/PRICED-PROPOSAL.md"
       ]
     },
     {
@@ -1404,14 +1421,18 @@
         "TASK-039",
         "TASK-040"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/PLAN-DECISION.md",
-        "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json, where an amendment is decided"
+        "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json"
       ],
       "verification": [
         "Compare the decision record with the owner's words in the session.",
         "Compute the SHA-256 of the run plan and compare it with the recorded value."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/PLAN-DECISION.md",
+        "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json"
       ]
     },
     {
@@ -1737,6 +1758,13 @@
       "answer": "The owner asked for a note in the project's README: 'We're not training a AI model here. We are making a tool that AI can use to create 3D shapes and animations.' Added under the README's tagline.",
       "date": "2026-11-29",
       "record": "README.md"
+    },
+    {
+      "decision": "keep or amend the frozen plan (REQ-014)",
+      "asked_at": "TASK-041",
+      "answer": "Amend: inputPlusOutputTokensPerAttempt 32,000 to 128,000 for both routes; temperature and topP not settable; seed and serving fingerprint null; everything else unchanged",
+      "date": "2026-11-29",
+      "record": "docs/engineering/localized-repair-c274/PLAN-DECISION.md"
     }
   ],
   "next_action": "Integrate the checking worker (PHASE-006) and run the executed controls through the runner (PHASE-007); then the received-information check, the workload and the owner's plan decision (PHASE-008).",

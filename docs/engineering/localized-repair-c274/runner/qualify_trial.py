@@ -61,7 +61,7 @@ def bindings(provider_config: dict | None = None) -> dict:
     blender = common.c273_harness("blender_env").default_blender(common.ROOT)
     dependency = json.loads((common.C273 / "evidence" / "BLENDER-DEPENDENCY.json").read_bytes())
     from tools_ontokin import OntoKinTools
-    plan = limits.load_plan()
+    plan = limits.plan_in_force()
     return {
         "runner": {"revision": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}")},
         "plan": {"path": plan["path"], "sha256": plan["sha256"], "amendment": plan["amendment"]},
@@ -158,7 +158,7 @@ def run(args) -> int:
         print(json.dumps({"refused": True, "problems": check["problems"]}, indent=1))
         return 3
     preflight_s = time.monotonic() - started
-    plan = limits.load_plan()
+    plan = limits.plan_in_force()
     blender = common.c273_harness("blender_env").default_blender(common.ROOT)
     c272_rebuild = common.load("c272_rebuild", common.C272 / "rebuild.py")
     prepared = c272_rebuild.prepare(out / "ontokin-rebuild-env", check["measured"]["runner"]["revision"])

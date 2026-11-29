@@ -41,6 +41,12 @@ def load_plan(plan_path: Path = RUN_PLAN, amendment_path: Path | None = None) ->
             "limits": {n: budgets[n] for n in COUNTED}, "carried": {n: budgets[n] for n in CARRIED}}
 
 
+def plan_in_force() -> dict:
+    """RUN-PLAN.json with the owner's reviewed amendment, the plan that a measured run uses."""
+    from common import AMENDMENT
+    return load_plan(RUN_PLAN, AMENDMENT)
+
+
 class Counters:
     def __init__(self, limits: dict):
         self.limits = limits

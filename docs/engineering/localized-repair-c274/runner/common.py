@@ -21,6 +21,7 @@ C255 = ROOT / "docs/engineering/localized-repair-c255"
 C272 = ROOT / "docs/engineering/localized-repair-c272"
 C273 = ROOT / "docs/engineering/localized-repair-c273"
 RUN_PLAN = C253 / "RUN-PLAN.json"
+AMENDMENT = SCOPE / "RUN-PLAN-AMENDMENT-1.json"   # the owner's amendment of 2026-11-29 (PLAN-DECISION.md)
 EXPOSURE = C273 / "EXPOSURE-MANIFEST.json"
 INPUTS = SCOPE / "inputs" / "INPUTS.json"
 CONTRACT_VERSION = 3
