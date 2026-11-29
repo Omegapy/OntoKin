@@ -73,8 +73,10 @@ class BlenderTools:
         self.route_build.timeout = max(0.001, timeout)
         result = self.route_build.build(base / "closure", base / "output", base)
         timed_out = result.exit_status is None and "Timeout" in " ".join(result.stderr_tail or [])
+        request = {"operation": "build", "closure": {p: sha256(b) for p, b in sorted(self.workspace.files().items())}}
         return ToolRun(self._describe(result), is_error=result.status == "failed", timed_out=timed_out,
-                       exchanges=[{"operation": "build", "result": result.summary()}])
+                       exchanges=[{"operation": "build", "request": request, "result": result.summary(),
+                                   "status": result.status}])
 
     def submit(self, args: dict, timeout: float) -> ToolRun:
         self.submits += 1
@@ -96,7 +98,10 @@ class BlenderTools:
             text = "decision: rejected; " + scrub(decision.decided_by["route"]["detail"], self.labels)
             if tail:
                 text += "\nlast lines of the build's output:\n" + "\n".join(tail)
-        run = ToolRun(text, exchanges=[{"operation": "submit", "decision": decision.as_dict()}])
+        request = {"operation": "submit", "candidateId": candidate_id, "parentAcceptedRevision": parent,
+                   "files": {p: sha256(b) for p, b in sorted(closure.items())}}
+        run = ToolRun(text, exchanges=[{"operation": "submit", "request": request, "decision": decision.as_dict(),
+                                        "status": decision.status}])
         timed_out = (decision.build or {}).get("exit_status") is None and decision.reason == "build-failed"
         run.timed_out = timed_out
         run.candidate = {"candidateId": candidate_id, "parentAcceptedRevision": parent, "files": closure,

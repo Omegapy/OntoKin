@@ -118,16 +118,18 @@ def common_git(*args):
 
 
 def verdict(row) -> dict:
-    """Compare a control's expectation with its record and judgment, item by item."""
+    """Compare a control's expectation with its record and the checks' judgment, item by item."""
     j, e, t = row.get("judgment") or {}, row["expect"], row.get("terminal") or {}
+    n1 = j.get("n1") or {}
     found = {"cause": t.get("cause"), "limit": t.get("limit"), "incidentKind": t.get("incidentKind"),
-             "row": j.get("outcome", {}).get("row") if isinstance(j.get("outcome"), dict) else j.get("outcome"),
-             "finalSuccess": j.get("finalSuccess"), "firstPassSuccess": j.get("firstPassSuccess"),
-             "mechanism": (j.get("n1") or {}).get("mechanism") if isinstance(j.get("n1"), dict) else j.get("mechanism"),
-             "n1Success": (j.get("n1") or {}).get("success") if isinstance(j.get("n1"), dict) else None}
+             "row": (j.get("outcome") or {}).get("row"), "finalSuccess": (j.get("final") or {}).get("passed"),
+             "firstPassSuccess": (j.get("firstPass") or {}).get("passed"), "n1Success": n1.get("passed"),
+             "mechanism": n1.get("mechanism"), "quarantine": (j.get("flags") or {}).get("quarantine")}
     items = {k: {"expected": v, "found": found.get(k), "ok": found.get(k) == v} for k, v in e.items()}
-    return {"ok": all(i["ok"] for i in items.values()) and not row.get("error") or (e.get("error") and row.get("error")),
-            "items": items}
+    row["found"] = found
+    quarantined = found["quarantine"] is True and e.get("quarantine") is not True
+    return {"ok": all(i["ok"] for i in items.values()) and not quarantined and (not row.get("error") or row["error"].startswith("interrupted")),
+            "items": items, "quarantined": quarantined}
 
 
 # -- the controls ------------------------------------------------------------------------------------------

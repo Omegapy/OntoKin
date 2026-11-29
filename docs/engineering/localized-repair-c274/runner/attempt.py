@@ -332,10 +332,11 @@ def run_attempt(spec: AttemptSpec) -> dict:
         else:
             hooks.terminal = {"cause": "model_ended", "limit": None, "incidentKind": None}
     final = hooks.accepted_revision
+    snapshot = counters.snapshot()
     terminal = {"cause": hooks.terminal["cause"], "limit": hooks.terminal["limit"],
                 "incidentKind": hooks.terminal["incidentKind"], "startAcceptedRevision": start["acceptedRevision"],
-                "finalAcceptedRevision": final, "counters": counters.snapshot(),
-                "elapsedS": round(counters.elapsed(), 6), "firstSubmission": hooks.first_submission,
+                "finalAcceptedRevision": final, "counters": snapshot,
+                "elapsedS": snapshot["elapsedS"], "firstSubmission": hooks.first_submission,
                 "submissions": counters.submissions, "repairs": hooks.repairs}
     record.append("terminal", terminal)
     if spec.collector is not None:
