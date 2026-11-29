@@ -1,0 +1,127 @@
+{
+ "schema": "ontokin.c273.visual-environment/1",
+ "profile": "visual-verification",
+ "checkout": "the C273 worktree, branch work/c273-blender-python-route",
+ "authority": "DEC-010 of PLAN-20261129-53596DA6, approved with the plan; the owner approved this installation again in conversation at 2026-11-29T03:29:56Z, together with the download of Blender.",
+ "installation": {
+  "command": "python3.12 tools/bootstrap_local.py --profile visual-verification --node <Node.js 22>",
+  "started": "2026-11-29T05:48:34Z",
+  "finished": "2026-11-29T05:48:40Z",
+  "steps": [
+   {
+    "id": "install-node-dependencies",
+    "exitStatus": 0,
+    "seconds": 0.72,
+    "what": "the pinned packages of tools/package-lock.json, installed into tools/node_modules of the C273 worktree"
+   },
+   {
+    "id": "install-chromium",
+    "exitStatus": 0,
+    "seconds": 0.56,
+    "what": "Playwright's Chromium headless shell. The expected revision, chromium_headless_shell-1194, was already in Playwright's cache; a listing of the cache before and after the step shows no added entry, so nothing was downloaded for it."
+   }
+  ],
+  "smoke": [
+   "capabilities passed",
+   "check passed"
+  ],
+  "notInstalled": "Nothing was installed outside the worktree: no change to .venv, Homebrew, /Applications or the main checkout."
+ },
+ "doctor": {
+  "tool": "tools/doctor_local.py",
+  "toolSha256": "sha256:acf4947bd6d753ddb0a305f551fe93553c5bb43c7f094f22f287d30f9dc9e24b",
+  "command": ".venv/bin/python -I -B tools/doctor_local.py --root . --profile visual-verification --portable-paths --node <Node.js 22>",
+  "generatedAt": "2026-11-29T05:51:52+00:00",
+  "head": "156df75eb7d10c55f69159449618e2259bacd8cb",
+  "tree": "4cd0083aeccfeacba0781ea1b1d7689ad8bfa98a",
+  "trackedModifications": [],
+  "untrackedCount": 0,
+  "exitStatus": 0,
+  "selected": {
+   "profile": "visual-verification",
+   "state": "ready",
+   "next_action": null
+  },
+  "profileState": "ready",
+  "profileChecks": [
+   {
+    "id": "node",
+    "state": "ready",
+    "detail": "Node.js v22.23.5; the target is Node.js 22."
+   },
+   {
+    "id": "npm",
+    "state": "ready",
+    "detail": "npm 10.9.9."
+   },
+   {
+    "id": "npm-dependencies",
+    "state": "ready",
+    "detail": "All 7 packages of the committed lock for this platform are at their versions."
+   },
+   {
+    "id": "chromium",
+    "state": "ready",
+    "detail": "Present in the Playwright cache."
+   }
+  ],
+  "node": {
+   "version": "v22.23.5",
+   "targetMajor": 22
+  },
+  "npm": {
+   "version": "10.9.9"
+  },
+  "npmDirectory": "tools/node_modules",
+  "npmDependencies": [
+   {
+    "name": "@esbuild/darwin-arm64",
+    "expected": "0.25.10",
+    "installed": "0.25.10",
+    "direct": false
+   },
+   {
+    "name": "esbuild",
+    "expected": "0.25.10",
+    "installed": "0.25.10",
+    "direct": true
+   },
+   {
+    "name": "fsevents",
+    "expected": "2.3.2",
+    "installed": "2.3.2",
+    "direct": false
+   },
+   {
+    "name": "gltf-validator",
+    "expected": "2.0.0-dev.3.10",
+    "installed": "2.0.0-dev.3.10",
+    "direct": true
+   },
+   {
+    "name": "playwright",
+    "expected": "1.56.1",
+    "installed": "1.56.1",
+    "direct": true
+   },
+   {
+    "name": "playwright-core",
+    "expected": "1.56.1",
+    "installed": "1.56.1",
+    "direct": false
+   },
+   {
+    "name": "three",
+    "expected": "0.180.0",
+    "installed": "0.180.0",
+    "direct": true
+   }
+  ],
+  "browser": {
+   "state": "ready",
+   "expected": "chromium_headless_shell-1194",
+   "detail": "Present in the Playwright cache."
+  }
+ },
+ "note": "Node.js 22 is keg-only on this host and is not first on PATH, where Node.js v26.13.1 is. The setup tool, the doctor, the validator and the playback capture were each given the Node.js 22 executable explicitly, as LOCAL-SETUP describes. Run without --node, the doctor reports v26.13.1 against the target 22."
+}
