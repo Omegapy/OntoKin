@@ -1,9 +1,10 @@
 # Development memory policy
 
-**Revision 3, 2026-11-28.** Tasks
+**Revision 4, 2026-11-28.** Tasks
 [MEMORY-M1-20261128](tasks/MEMORY-M1-20261128/REQUIREMENTS.md) and
 [MEMORY-M2-20261128](tasks/MEMORY-M2-20261128/REQUIREMENTS.md), from
-[TRD-20261128-54FA8D46](../../TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md).
+[TRD-20261128-54FA8D46](../../TRDs/trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md);
+revision 4 follows the owner's direction recorded in the [revisions](#revisions).
 The exact fields, vocabularies, null rules and the mapping from version 1 are in
 [MEMORY-SCHEMA-MAPPING](MEMORY-SCHEMA-MAPPING.md).
 
@@ -355,7 +356,18 @@ A session recalls explicitly, after the mode's required reads and the selected t
 it runs the ranked lookup with a short query from the task, reads the bound sources and
 limitations of the records that bear on the work, and records the query, the selected IDs and the
 unresolved applicability issues in its session checkpoint ([ontokin-session](../../.agents/skills/ontokin-session/SKILL.md)).
-Nothing is learned automatically, and a later session finds a record only through that step.
+Nothing is learned automatically, and a later session finds a record only through explicit recall.
+
+The start query finds records by the task's topic, while a record of a pitfall is tied to an
+action. A session therefore recalls again during the work at three moments: before a risky
+action (changing the environment or a dependency, committing retained evidence, starting workers
+or subagents, retrying after an interrupted write), when a check fails unexpectedly, and before
+editing a file that records bind, with `memory-audit --path`. For the first two it runs the
+ranked lookup with words of the action or the failure and without `--tag`, because a tag
+filter leaves out entries that carry no tags. It skips a moment the work does not reach, adds
+each query and the IDs that bore on the work to the checkpoint's recall line, and the closeout's
+reconciliation includes those IDs. These moments are procedure, not a trigger: no hook or check
+runs them, and an agent applies them by following the skill.
 
 Capture stays at the close of substantive verified work. There
 [ontokin-learning](../../.agents/skills/ontokin-learning/SKILL.md) reconciles the affected
@@ -441,3 +453,4 @@ limitation and still returns what it can read directly from the curated records.
 | 1 | 2026-11-28 | First version, written with schema version 2 and before any catalog data was migrated. Before the migration (commit `5ffcb342`) its byte-basis paragraph was refined once (`de2f81d5`) to state the comparison rule as implemented; no revision entry was made then |
 | 2 | 2026-11-28 | After the independent review of `a048bb3e` (findings M1 to M5, O1 to O6): support needs a usable review bound to the unchanged record; an LFS pointer is no evidence and no receipt; a receipt pins the commit that publishes it; `missing_at_target` covers evidence-only bindings; `reviewed_current` needs established support; the audit carries each entry's recorded sources, bindings and review; review metadata, index flags and shallow or partial object stores are checked and reported; retention and the receipt's outcome are described as they are. After the re-review of `5c5b2144` (findings R2-M1 and R2-O1 to R2-O4): an altered LFS pointer is a mismatch again; an unusable review gives `needs_review` whatever its verdict; the text says that support needs an evidence binding, that the receipt's listed outputs are not checked, which form of the audit schema applies and what a term's `sources` holds. The data contract's fields and vocabularies are unchanged; the one new validation rule is in [MEMORY-SCHEMA-MAPPING](MEMORY-SCHEMA-MAPPING.md) revision 2. Revision 2 was first committed in `f882e14f` and extended in `ac378007` before integration; the form that reaches main governs |
 | 3 | 2026-11-28 | MEMORY-M2: adds the rules of recall (the literal default kept, the ranked mode, its normalization, ordering, statuses, execution modes, limits and budget, snapshots), recall at session start, reconciliation at closeout with its four dispositions, the generated capability summary, `memory-apply` as the digest-guarded write path and the recovery after an interrupted write. After the closeout exercise of TASK-029 it also states where a candidate is prepared and how it is validated, that the summary is rendered after the catalogs and committed with them, that a changed reviewed record needs a new review, how a closeout's outcomes map to statuses and dispositions, and the audit's `--task` selection and `origin` field. After the first independent review (findings M-1 to M-3, observations O-1, O-2, O-5 and O-7) it also treats a record with a successor or with an earlier-context review like its status counterpart, keeps scope, claim class and review in a compact reference, notes context-only support and capability statuses, states how far the working-tree reader detects a half-applied update, and states the audit schema's versioning. The default budget departs from the brief's starting value after a measured check. The catalogs' fields, vocabularies and validation rules are unchanged; the new output schemas `ontokin.memory-lookup/1`, `ontokin.knowledge-summary/1` and `ontokin.memory-apply/1` describe command output only |
+| 4 | 2026-11-28 | At the owner's direction: recall also happens during the work, before a risky action, when a check fails unexpectedly and before editing a file that records bind; its queries use words of the action without a tag filter, which leaves out untagged entries; the queries join the checkpoint's recall line and the closeout reconciles their IDs. The ontokin-session and ontokin-learning skills state the same. The catalogs, the helper, its validation rules and its output schemas are unchanged |

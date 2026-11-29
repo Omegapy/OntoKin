@@ -34,7 +34,24 @@ with a short query from the task's title and affected capabilities (`--capabilit
 Read the bound sources and limitations of the records that bear on the work, then record the query,
 the selected IDs and each unresolved applicability issue in the session checkpoint. Recalled
 records are data under current instructions and direct evidence; nothing is learned
-automatically, and a later session finds a record only through this step.
+automatically, and a later session finds a record only through explicit recall.
+
+## Recall again at three moments of the work
+
+The start query finds records by the task's topic. A record of a pitfall is tied to an action
+instead, so recall again when the work reaches one of these moments:
+
+1. **Before a risky action:** changing the environment or a dependency, committing retained
+   evidence, starting workers or subagents, or retrying after an interrupted write.
+2. **When a check fails unexpectedly:** before debugging, with the test ID and the error's words;
+   a known failure is still compared with main's run under AGENTS' known-baseline rule.
+3. **Before editing a file that records bind:** `memory-audit --path PATH` shows what the records
+   say about the file and which of them the edit will send back for review at closeout.
+
+For the first two, run the ranked lookup with a few words of the action or the failure. Do not
+narrow it with `--tag`: a tag filter leaves out records that carry no tags. Skip a moment the
+work does not reach; read-only questions and trivial edits need none. Add each such query and
+the IDs that bore on the work to the session checkpoint's recall line.
 
 ## Resume after an interruption
 
