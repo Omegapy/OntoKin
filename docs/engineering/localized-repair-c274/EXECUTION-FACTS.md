@@ -4,7 +4,7 @@ This record serves TASK-011 (REQ-004 to REQ-007, REQ-016). It sets out, for each
 candidates of DEC-009, what can be established about S1 to S6 before the owner chooses the
 model and the method. It is facts only, plus the consequences for the frozen run plan. The
 choice, the authorization and the ceiling are recorded in
-[EXECUTION-CONTRACT.md](EXECUTION-CONTRACT.md) (TASK-012).
+`EXECUTION-CONTRACT.md` (TASK-012).
 
 **How the facts were gathered (2026-11-29).** An Investigator worker of the Director's session
 (fresh context; it reports that the project's instruction files and the owner's private memory
