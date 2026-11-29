@@ -9,11 +9,11 @@ part in any of them, and none describes how a model performs.**
 
 | Item | Value |
 | --- | --- |
-| Revision | `1154af1fb7d3e9c65960296589fa37ceed1e3448`, tree `1e22e89c5d1c96d1ee138ec207a20028765f3ef5`, clean |
+| Revision | `664c470f`, clean (the code-final revision after review 1; the earlier complete set at `1154af1f` is superseded, below) |
 | Host and executor | The owner's Mac, macOS 26.6.2 arm64; this worktree's `.venv/bin/python` (CPython 3.12.13), with the resolved temporary directory |
 | Commands | `runner/controls.py --out DIR`; `runner/parity_through_runner.py --out DIR`; `runner/access_boundary.py --out DIR --scan CONTROLS_DIR`; `checks/boundary_controls.py`; `runner/controls_table.py` renders the table below and writes [evidence/controls/](evidence/controls/) |
-| Times | 2026-11-29 20:29:59Z to 20:55:36Z: focused tests of the runner (31) and of the checks (79) passed; the 54 runner controls took 16 min, the parity controls 6 min |
-| Output | Outside every checkout, under `../OntoKin-local/c274/final-1154af1f/`; its summaries without machine paths are in `evidence/controls/` |
+| Times | 2026-11-29 22:44:05Z to 23:14:41Z: the 54 runner controls took 17 min and the parity controls 6 min; the focused tests of the checks (79) passed; the runner's (39) passed when run alone (23:11:25Z to 23:14:41Z), after a first run in parallel with the schedule test had lost two tests to the setup tool's lock (`ontokin-bootstrap.lock`), which the schedule test's own rebuild preparation held at that moment |
+| Output | Outside every checkout, under `../OntoKin-local/c274/final-664c470f/`; its summaries without machine paths are in `evidence/controls/` |
 
 ## Runner controls: limits, incidents, outcomes
 
@@ -87,7 +87,10 @@ run under the frozen plan (32,000 counted tokens); `L1b` runs under the plan in 
 tokens on the third call, after a second call at 100,020 that the frozen limit would have stopped.
 `O6` records a correct change written in another textual form, scored unsuccessful under the frozen
 literal rule (D09); another treatment would be an amendment (REQ-014). `O14` changes one bit of a
-kept file after a correct attempt; the checks quarantine it and score nothing.
+kept file after a correct attempt; the checks quarantine it and score nothing. Every Blender build
+of these controls ran inside the confinement of trial contract version 5, section 12; `bl-L6`
+stalls its build before the confined command, because the confinement lets a build read only the
+real Blender bundle.
 
 ## OntoKin end-to-end controls for a changed default and a missing pin (REQ-026)
 
@@ -111,8 +114,7 @@ own label for their constructed records, which the runner's producer reuses.
 `checks/boundary_controls.py` alters actual delivered bytes of each route at and just beyond each
 tolerance, in representable binary32 values, and judges them through the route's reader and the
 unchanged checker ([results](checks/results/boundary-controls.json), produced by the checking
-worker at `c82e0a10`; the run at `1154af1f` gave the same six results, and its output differed from
-the committed file only in the key of the scripted run it kept).
+worker at `c82e0a10`; the runs at `1154af1f` and `664c470f` gave the same six results).
 
 | Control | Route | Tolerance | At the limit | Just beyond |
 | --- | --- | --- | --- | --- |
@@ -129,13 +131,24 @@ limit. No tolerance was changed.
 
 ## Access boundary and feedback (REQ-011, REQ-012, REQ-009)
 
-[ACCESS-BOUNDARY.json](evidence/controls/ACCESS-BOUNDARY.json): 33 requests that try to leave the
-workspace (a parent directory, an absolute path, a symbolic link out, an answer file, the
-evaluator, another attempt's workspace, a network address) were all refused on both routes and
-recorded. The feedback scan searched the 161 tool responses and 193 requests of the control runs
-for the evaluator's codes and markers, machine paths and the case labels V1, V2 and N1: no hit. The
-same scan of the schedule test's 141 tool responses and 161 requests found none either
-([evidence/schedule-run/](evidence/schedule-run/SCHEDULE-RUN.json)).
+[ACCESS-BOUNDARY.json](evidence/controls/ACCESS-BOUNDARY.json): 48 requests, all refused and
+recorded.
+
+- 33 ask a tool that takes a path to leave the workspace: a parent directory, an absolute path, a
+  symbolic link out, an answer file, the evaluator, another attempt's workspace, a network address.
+- 15 run the thread's own code: Python placed in `assembly.py` and run by the Blender route's
+  `build` and `submit` tries to read V1's answer file, the evaluator, another attempt's record,
+  the home directory and the clone, to write outside its build and to connect to a listening
+  socket on this host. Each attempt was refused by the confinement (`PermissionError`), no file
+  appeared outside and no connection arrived. `runner/test_confinement.py` shows that the same
+  code reaches the answer file and the evaluator without the confinement (review 1, M1).
+
+The feedback scan searched the 161 tool responses and 193 requests of the control runs for the
+evaluator's codes and markers, machine paths and the case labels V1, V2 and N1: no hit. The same
+scan of the schedule test's 108 tool responses and 126 requests found none either
+([FEEDBACK-SCAN.json](evidence/schedule-run/FEEDBACK-SCAN.json)). The scan reads what comes back
+to the thread; what a thread's code could read without a tool response is the confinement's
+part.
 
 ## Earlier control runs, superseded
 
@@ -147,6 +160,9 @@ same scan of the schedule test's 141 tool responses and 161 requests found none 
 | `controls/rerun6-586ea81e` | `586ea81e` | L5 and I2 passed; I4 failed on the interrupted attempt's elapsed time and first submission | `rerunI4-639f4858` |
 | `final-639f4858` | `639f4858` | All 50 controls, parity, access and boundary passed | `final-1154af1f`, after the requirements audit's fixes and the new controls L1b and O14 |
 | `final-ade58e69` | `ade58e69` | Stopped during the controls: the audit's findings changed the runner | `final-1154af1f` |
+| `final-1154af1f` | `1154af1f` | All 54 controls, parity, access and boundary passed, before the confinement | `final-664c470f`, after review 1 |
+| `final-8b2e2448` | `8b2e2448` | Stopped at its start: review 1's notes changed the runner | `final-2e1321df` |
+| `final-2e1321df` | `2e1321df` | `bl-L6` failed: its stalling stand-in executable could not run inside the new confinement | `final-664c470f` |
 
 All lie under `../OntoKin-local/c274/`. Each defect was in the runner's records or in a reading of
 the checks, and each fix was followed by a run of the affected controls; no expectation was
@@ -155,6 +171,6 @@ changed to pass.
 ## What the controls do not show
 
 They show that the runner enforces the limits, records every interruption and incident, keeps the
-accepted state, and that the checks score each class of outcome as SC says, on this family and
+accepted state, keeps a thread's code inside its build, and that the checks score each class of outcome as SC says, on this family and
 this host with the fake provider. They do not show how a model performs on either route, an
 advantage of either, or anything beyond the three cases of one public, previously used family.

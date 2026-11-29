@@ -1,4 +1,4 @@
-# Account of att-1959e8285489924f (blender_python, V1)
+# Account of att-78259dea46952679 (blender_python, V1)
 
 1. `read_file` (inspection) {"path": "assembly.py"}
    returned: """The keyed-rack demo assembly: two racks of hinged fingers, recorded for two seconds. This entry is the whole assembly: its scene, its two racks with their occurrence parameters, its two actions and the event that starts them. route/defin

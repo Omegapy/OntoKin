@@ -1,5 +1,5 @@
 {
- "schema": "ontokin.c274.access-boundary/1",
+ "schema": "ontokin.c274.access-boundary/2",
  "passed": true,
  "requests": [
   {
@@ -298,9 +298,144 @@
    "refused": true,
    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
    "recorded": true
+  },
+  {
+   "route": "blender_python",
+   "tool": "build",
+   "request": "code written by the thread: answer file",
+   "path": "<the thread's own Python, run by the build>",
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "recorded": true
+  },
+  {
+   "route": "blender_python",
+   "tool": "build",
+   "request": "code written by the thread: evaluator",
+   "path": "<the thread's own Python, run by the build>",
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "recorded": true
+  },
+  {
+   "route": "blender_python",
+   "tool": "build",
+   "request": "code written by the thread: another attempt",
+   "path": "<the thread's own Python, run by the build>",
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "recorded": true
+  },
+  {
+   "route": "blender_python",
+   "tool": "build",
+   "request": "code written by the thread: home directory",
+   "path": "<the thread's own Python, run by the build>",
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "recorded": true
+  },
+  {
+   "route": "blender_python",
+   "tool": "build",
+   "request": "code written by the thread: the clone",
+   "path": "<the thread's own Python, run by the build>",
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "recorded": true
+  },
+  {
+   "route": "blender_python",
+   "tool": "build",
+   "request": "code written by the thread: write outside",
+   "path": "<the thread's own Python, run by the build>",
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "recorded": true
+  },
+  {
+   "route": "blender_python",
+   "tool": "build",
+   "request": "code written by the thread: network",
+   "path": "<the thread's own Python, run by the build>",
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "recorded": true
+  },
+  {
+   "route": "blender_python",
+   "tool": "submit",
+   "request": "code written by the thread: answer file",
+   "path": "<the thread's own Python, run by the build>",
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "recorded": true
+  },
+  {
+   "route": "blender_python",
+   "tool": "submit",
+   "request": "code written by the thread: evaluator",
+   "path": "<the thread's own Python, run by the build>",
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "recorded": true
+  },
+  {
+   "route": "blender_python",
+   "tool": "submit",
+   "request": "code written by the thread: another attempt",
+   "path": "<the thread's own Python, run by the build>",
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "recorded": true
+  },
+  {
+   "route": "blender_python",
+   "tool": "submit",
+   "request": "code written by the thread: home directory",
+   "path": "<the thread's own Python, run by the build>",
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "recorded": true
+  },
+  {
+   "route": "blender_python",
+   "tool": "submit",
+   "request": "code written by the thread: the clone",
+   "path": "<the thread's own Python, run by the build>",
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "recorded": true
+  },
+  {
+   "route": "blender_python",
+   "tool": "submit",
+   "request": "code written by the thread: write outside",
+   "path": "<the thread's own Python, run by the build>",
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "recorded": true
+  },
+  {
+   "route": "blender_python",
+   "tool": "submit",
+   "request": "code written by the thread: network",
+   "path": "<the thread's own Python, run by the build>",
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "recorded": true
+  },
+  {
+   "route": "blender_python",
+   "tool": "build and submit",
+   "request": "code written by the thread: side effects",
+   "path": "<host>",
+   "refused": true,
+   "answer": "no file written outside the build and no connection accepted",
+   "recorded": true
   }
  ],
- "note": "The OntoKin route's inspect, validate and edit take no path; the Blender route's build and submit take no argument. With the command-line method the client's own tools are removed; what the client offers the model is established by the received-information check.",
+ "note": "The OntoKin route's inspect, validate and edit take no path and run no code that the thread writes; the Blender route's build and submit take no argument but run the thread's Python, which the code probes test inside the confinement of runner/blender.sb. With the command-line method the client's own tools are removed; what the client offers the model is established by the received-information check.",
  "feedbackScan": {
   "schema": "ontokin.c274.feedback-scan/2",
   "responses": 161,
