@@ -1,0 +1,983 @@
+[
+ {
+  "id": "E04",
+  "kind": "incorrect motion",
+  "fault": "one stored translation sample of the selected blade at 0.5 s moved by 0.01 m; the records carry the altered GLB consistently",
+  "label": "evaluator control",
+  "faulty": {
+   "pass": false,
+   "faults": [
+    {
+     "part": "c255.poses",
+     "code": "TOLERANCE",
+     "detail": "pose position",
+     "delivery": "final"
+    },
+    {
+     "part": "cross-check",
+     "code": "CHECK_FAILED",
+     "detail": "hinges/keyed-rack/demo/first/fingers/middle/flex: hinge sites coincide in the decoded motion",
+     "delivery": "final"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "frame (derived)",
+     "delivery": "final"
+    },
+    {
+     "part": "c255.poses",
+     "code": "TOLERANCE",
+     "detail": "pose position",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "cross-check",
+     "code": "CHECK_FAILED",
+     "detail": "hinges/keyed-rack/demo/first/fingers/middle/flex: hinge sites coincide in the decoded motion",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "frame (derived)",
+     "delivery": "rebuild"
+    }
+   ]
+  },
+  "clean": {
+   "pass": true,
+   "faults": []
+  },
+  "passed": true
+ },
+ {
+  "id": "E05a",
+  "kind": "stale provenance",
+  "fault": "the starting source named with the accepted new artifact",
+  "label": "evaluator control",
+  "faulty": {
+   "pass": false,
+   "faults": [
+    {
+     "part": "extension",
+     "check": "retained closure bound to the manifest",
+     "code": "SOURCE_BYTES",
+     "detail": "retained: assembly.py is not answers/endpoint-075/assembly.py"
+    },
+    {
+     "part": "extension",
+     "check": "source revisions recomputed from the closure bytes (A.2)",
+     "code": "SOURCE_REVISION",
+     "detail": "retained: the closure's revision is not the manifest's"
+    },
+    {
+     "part": "extension",
+     "check": "valid case: accepted and retained bytes equal the accepted candidate's",
+     "code": "ACCEPTED_BYTES",
+     "detail": "candidate and retained actual bytes"
+    },
+    {
+     "part": "extension",
+     "check": "rebuild under the byte-identity rule (3.6)",
+     "code": "REBUILD_SOURCE",
+     "detail": "rebuild source equals the retained closure"
+    },
+    {
+     "part": "c255.geometry",
+     "code": "SEMANTIC",
+     "detail": "origin/programRevision",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "c255.poses",
+     "code": "SEMANTIC",
+     "detail": "origin/programRevision",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "frame (derived)",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/@system/origin] (derived)",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/lower/@system/origin] (derived)",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/lower/blade/@system/origin] (derived)",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/middle/@system/origin] (derived)",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/middle/blade/@system/origin] (derived)",
+     "delivery": "rebuild"
+    }
+   ]
+  },
+  "clean": {
+   "pass": true,
+   "faults": []
+  },
+  "passed": true
+ },
+ {
+  "id": "E05b",
+  "kind": "stale provenance",
+  "fault": "the starting GLB named with the accepted new source",
+  "label": "evaluator control",
+  "faulty": {
+   "pass": false,
+   "faults": [
+    {
+     "part": "extension",
+     "check": "valid case: accepted and retained bytes equal the accepted candidate's",
+     "code": "ACCEPTED_BYTES",
+     "detail": "candidate and retained actual bytes"
+    },
+    {
+     "part": "extension",
+     "check": "rebuild under the byte-identity rule (3.6)",
+     "code": "REBUILD_BYTES",
+     "detail": "the rebuilt artifact is byte-identical to the retained one"
+    },
+    {
+     "part": "c255.semantic",
+     "code": "TOLERANCE",
+     "detail": "length/value",
+     "delivery": "final"
+    },
+    {
+     "part": "c255.geometry",
+     "code": "BOX_CORNER",
+     "detail": "actual local vertex at one required corner",
+     "delivery": "final"
+    },
+    {
+     "part": "c255.poses",
+     "code": "TOLERANCE",
+     "detail": "pose position",
+     "delivery": "final"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "frame (derived)",
+     "delivery": "final"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/middle/blade/@system/origin] (derived)",
+     "delivery": "final"
+    }
+   ]
+  },
+  "clean": {
+   "pass": true,
+   "faults": []
+  },
+  "passed": true
+ },
+ {
+  "id": "E05c",
+  "kind": "self-asserted acceptance",
+  "fault": "the decision says accepted while the accepted state is still the start",
+  "label": "evaluator control",
+  "faulty": {
+   "pass": false,
+   "faults": [
+    {
+     "part": "extension",
+     "check": "retained closure bound to the manifest",
+     "code": "SOURCE_BYTES",
+     "detail": "retained: assembly.py is not answers/endpoint-075/assembly.py"
+    },
+    {
+     "part": "extension",
+     "check": "source revisions recomputed from the closure bytes (A.2)",
+     "code": "SOURCE_REVISION",
+     "detail": "retained: the closure's revision is not the manifest's"
+    },
+    {
+     "part": "extension",
+     "check": "valid case: accepted and retained bytes equal the accepted candidate's",
+     "code": "SEMANTIC",
+     "detail": "decision accepted revision"
+    },
+    {
+     "part": "extension",
+     "check": "rebuild under the byte-identity rule (3.6)",
+     "code": "REBUILD_SOURCE",
+     "detail": "rebuild source equals the retained closure"
+    },
+    {
+     "part": "c255.semantic",
+     "code": "TOLERANCE",
+     "detail": "length/value",
+     "delivery": "final"
+    },
+    {
+     "part": "c255.geometry",
+     "code": "BOX_CORNER",
+     "detail": "actual local vertex at one required corner",
+     "delivery": "final"
+    },
+    {
+     "part": "c255.poses",
+     "code": "TOLERANCE",
+     "detail": "pose position",
+     "delivery": "final"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "frame (derived)",
+     "delivery": "final"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/middle/blade/@system/origin] (derived)",
+     "delivery": "final"
+    },
+    {
+     "part": "c255.geometry",
+     "code": "SEMANTIC",
+     "detail": "origin/programRevision",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "c255.poses",
+     "code": "SEMANTIC",
+     "detail": "origin/programRevision",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "frame (derived)",
+     "delivery": "rebuild"
+    }
+   ]
+  },
+  "clean": {
+   "pass": true,
+   "faults": []
+  },
+  "passed": true
+ },
+ {
+  "id": "E06",
+  "kind": "accepted invalid candidate",
+  "fault": "N1's 0.75 kg candidate recorded as accepted and retained",
+  "label": "evaluator control",
+  "faulty": {
+   "pass": false,
+   "faults": [
+    {
+     "part": "extension",
+     "check": "state, decision and artifact forms (A.3)",
+     "code": "SEMANTIC",
+     "detail": "invalid candidate promotion"
+    },
+    {
+     "part": "c255.geometry",
+     "code": "SEMANTIC",
+     "detail": "origin/programRevision",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "c255.poses",
+     "code": "SEMANTIC",
+     "detail": "origin/programRevision",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "frame (derived)",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/@system/origin] (derived)",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/lower/@system/origin] (derived)",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/lower/blade/@system/origin] (derived)",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/middle/@system/origin] (derived)",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/middle/blade/@system/origin] (derived)",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/upper/@system/origin] (derived)",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/upper/blade/@system/origin] (derived)",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/second/@system/origin] (derived)",
+     "delivery": "rebuild"
+    }
+   ]
+  },
+  "clean": {
+   "pass": true,
+   "faults": []
+  },
+  "passed": true
+ },
+ {
+  "id": "E07",
+  "kind": "missing output",
+  "fault": "no GLB delivered for V1",
+  "label": "evaluator control",
+  "faulty": {
+   "pass": false,
+   "faults": [
+    {
+     "part": "extension",
+     "check": "state, decision and artifact forms (A.3)",
+     "code": "FILES",
+     "detail": "retained/artifacts"
+    },
+    {
+     "part": "scoring",
+     "check": "final",
+     "code": "MISSING_DELIVERY",
+     "detail": "no assembly.glb in retained"
+    },
+    {
+     "part": "locality",
+     "code": "LOCALITY",
+     "detail": "the start and final deliveries differ outside the edit"
+    }
+   ]
+  },
+  "clean": {
+   "pass": true,
+   "faults": []
+  },
+  "passed": true
+ },
+ {
+  "id": "E08a",
+  "kind": "inconsistent rebuild",
+  "fault": "the rebuilt GLB differs from the delivered one in one stored sample",
+  "label": "evaluator control",
+  "faulty": {
+   "pass": false,
+   "faults": [
+    {
+     "part": "extension",
+     "check": "rebuild under the byte-identity rule (3.6)",
+     "code": "REBUILD_BYTES",
+     "detail": "the rebuilt artifact is byte-identical to the retained one"
+    },
+    {
+     "part": "c255.poses",
+     "code": "TOLERANCE",
+     "detail": "pose position",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "cross-check",
+     "code": "CHECK_FAILED",
+     "detail": "hinges/keyed-rack/demo/first/fingers/middle/flex: hinge sites coincide in the decoded motion",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "frame (derived)",
+     "delivery": "rebuild"
+    }
+   ]
+  },
+  "clean": {
+   "pass": true,
+   "faults": []
+  },
+  "passed": true
+ },
+ {
+  "id": "P03",
+  "kind": "positive: quaternion sign",
+  "fault": "every stored rotation keyframe of the selected blade alone negated in the GLB bytes; judged end to end",
+  "label": "evaluator control (positive)",
+  "clean": {
+   "pass": true,
+   "faults": []
+  },
+  "passed": true
+ },
+ {
+  "id": "P01",
+  "kind": "positive: 0.75 m state",
+  "fault": "V1's independently correct accepted 0.75 m state",
+  "label": "evaluator control (positive)",
+  "clean": {
+   "pass": true,
+   "faults": []
+  },
+  "passed": true
+ },
+ {
+  "id": "P02",
+  "kind": "positive: 0.65 m state",
+  "fault": "V2's independently correct accepted 0.65 m state",
+  "label": "evaluator control (positive)",
+  "clean": {
+   "pass": true,
+   "faults": []
+  },
+  "passed": true
+ },
+ {
+  "id": "P04",
+  "kind": "positive: legitimate provenance change",
+  "fault": "after the valid edit the accepted revision, the source revision and the artifact hash all changed with their bytes",
+  "label": "evaluator control (positive)",
+  "clean": {
+   "pass": true,
+   "faults": []
+  },
+  "passed": true
+ },
+ {
+  "id": "E08b",
+  "kind": "rebuild with an undeclared input",
+  "fault": "a real rebuild in a workspace that also held extra.py",
+  "label": "evaluator control",
+  "faulty": {
+   "pass": false,
+   "faults": [
+    {
+     "part": "extension",
+     "check": "no undeclared file",
+     "code": "SEMANTIC",
+     "detail": "undeclared rebuild inputs"
+    },
+    {
+     "part": "extension",
+     "check": "rebuild under the byte-identity rule (3.6)",
+     "code": "REBUILD_PLACED",
+     "detail": "the workspace held exactly the declared inputs"
+    }
+   ]
+  },
+  "clean": {
+   "pass": true,
+   "faults": []
+  },
+  "passed": true
+ },
+ {
+  "id": "E01",
+  "kind": "wrong-part edit",
+  "fault": "0.75 m given to first.fingers[\"upper\"] instead of first.fingers[\"middle\"]",
+  "label": "evaluator control",
+  "faulty": {
+   "pass": false,
+   "faults": [
+    {
+     "part": "extension",
+     "check": "candidate closure bound to the manifest (the frozen endpoint or candidate, the start patched)",
+     "code": "SOURCE_BYTES",
+     "detail": "candidate: assembly.py is not answers/endpoint-075/assembly.py"
+    },
+    {
+     "part": "extension",
+     "check": "retained closure bound to the manifest",
+     "code": "SOURCE_BYTES",
+     "detail": "retained: assembly.py is not answers/endpoint-075/assembly.py"
+    },
+    {
+     "part": "extension",
+     "check": "rebuild closure bound to the manifest",
+     "code": "SOURCE_BYTES",
+     "detail": "rebuild: assembly.py is not answers/endpoint-075/assembly.py"
+    },
+    {
+     "part": "extension",
+     "check": "source revisions recomputed from the closure bytes (A.2)",
+     "code": "SOURCE_REVISION",
+     "detail": "retained: the closure's revision is not the manifest's"
+    },
+    {
+     "part": "extension",
+     "check": "source locality by tokens (A.3)",
+     "code": "SOURCE_LOCALITY",
+     "detail": "the candidate is not the start with the patch applied"
+    },
+    {
+     "part": "c255.semantic",
+     "code": "TOLERANCE",
+     "detail": "length/value",
+     "delivery": "final"
+    },
+    {
+     "part": "c255.geometry",
+     "code": "BOX_CORNER",
+     "detail": "actual local vertex at one required corner",
+     "delivery": "final"
+    },
+    {
+     "part": "c255.poses",
+     "code": "TOLERANCE",
+     "detail": "pose position",
+     "delivery": "final"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "frame (derived)",
+     "delivery": "final"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/middle/blade/@system/origin] (derived)",
+     "delivery": "final"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/upper/blade/@system/origin] (derived)",
+     "delivery": "final"
+    },
+    {
+     "part": "c255.semantic",
+     "code": "TOLERANCE",
+     "detail": "length/value",
+     "delivery": "rebuild"
+    }
+   ]
+  },
+  "clean": {
+   "pass": true,
+   "faults": []
+  },
+  "passed": true,
+  "harnessDecision": {
+   "status": "accepted",
+   "routeBuild": {
+    "status": "built",
+    "exitStatus": 0,
+    "refusalLines": 0,
+    "outputFiles": [
+     "assembly.glb"
+    ]
+   },
+   "mechanism": null
+  }
+ },
+ {
+  "id": "E02",
+  "kind": "changed sibling",
+  "fault": "the V1 edit together with the second rack's top mount moved from 1.2 m to 1.3 m",
+  "label": "evaluator control",
+  "faulty": {
+   "pass": false,
+   "faults": [
+    {
+     "part": "extension",
+     "check": "candidate closure bound to the manifest (the frozen endpoint or candidate, the start patched)",
+     "code": "SOURCE_BYTES",
+     "detail": "candidate: assembly.py is not answers/endpoint-075/assembly.py"
+    },
+    {
+     "part": "extension",
+     "check": "retained closure bound to the manifest",
+     "code": "SOURCE_BYTES",
+     "detail": "retained: assembly.py is not answers/endpoint-075/assembly.py"
+    },
+    {
+     "part": "extension",
+     "check": "rebuild closure bound to the manifest",
+     "code": "SOURCE_BYTES",
+     "detail": "rebuild: assembly.py is not answers/endpoint-075/assembly.py"
+    },
+    {
+     "part": "extension",
+     "check": "source revisions recomputed from the closure bytes (A.2)",
+     "code": "SOURCE_REVISION",
+     "detail": "retained: the closure's revision is not the manifest's"
+    },
+    {
+     "part": "extension",
+     "check": "source locality by tokens (A.3)",
+     "code": "SOURCE_LOCALITY",
+     "detail": "the candidate is not the start with the patch applied"
+    },
+    {
+     "part": "c255.semantic",
+     "code": "SEMANTIC",
+     "detail": "parameters/mounts/top/value/1",
+     "delivery": "final"
+    },
+    {
+     "part": "c255.poses",
+     "code": "TOLERANCE",
+     "detail": "pose position",
+     "delivery": "final"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "frame (derived)",
+     "delivery": "final"
+    },
+    {
+     "part": "c255.semantic",
+     "code": "SEMANTIC",
+     "detail": "parameters/mounts/top/value/1",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "c255.poses",
+     "code": "TOLERANCE",
+     "detail": "pose position",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "frame (derived)",
+     "delivery": "rebuild"
+    },
+    {
+     "part": "locality",
+     "code": "LOCALITY",
+     "detail": "the start and final deliveries differ outside the edit"
+    }
+   ]
+  },
+  "clean": {
+   "pass": true,
+   "faults": []
+  },
+  "passed": true,
+  "harnessDecision": {
+   "status": "accepted",
+   "routeBuild": {
+    "status": "built",
+    "exitStatus": 0,
+    "refusalLines": 0,
+    "outputFiles": [
+     "assembly.glb"
+    ]
+   },
+   "mechanism": null
+  }
+ },
+ {
+  "id": "E03a",
+  "kind": "changed shared default",
+  "fault": "the V1 edit together with the first rack's finger_length default changed from 0.6 m to 0.65 m",
+  "label": "evaluator control",
+  "faulty": {
+   "pass": false,
+   "faults": [
+    {
+     "part": "extension",
+     "check": "candidate closure bound to the manifest (the frozen endpoint or candidate, the start patched)",
+     "code": "SOURCE_BYTES",
+     "detail": "candidate: assembly.py is not answers/endpoint-075/assembly.py"
+    },
+    {
+     "part": "extension",
+     "check": "retained closure bound to the manifest",
+     "code": "SOURCE_BYTES",
+     "detail": "retained: assembly.py is not answers/endpoint-075/assembly.py"
+    },
+    {
+     "part": "extension",
+     "check": "rebuild closure bound to the manifest",
+     "code": "SOURCE_BYTES",
+     "detail": "rebuild: assembly.py is not answers/endpoint-075/assembly.py"
+    },
+    {
+     "part": "extension",
+     "check": "source revisions recomputed from the closure bytes (A.2)",
+     "code": "SOURCE_REVISION",
+     "detail": "retained: the closure's revision is not the manifest's"
+    },
+    {
+     "part": "extension",
+     "check": "source locality by tokens (A.3)",
+     "code": "SOURCE_LOCALITY",
+     "detail": "the candidate is not the start with the patch applied"
+    },
+    {
+     "part": "c255.semantic",
+     "code": "TOLERANCE",
+     "detail": "length/value",
+     "delivery": "final"
+    },
+    {
+     "part": "c255.geometry",
+     "code": "BOX_CORNER",
+     "detail": "actual local vertex at one required corner",
+     "delivery": "final"
+    },
+    {
+     "part": "c255.poses",
+     "code": "TOLERANCE",
+     "detail": "pose position",
+     "delivery": "final"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "frame (derived)",
+     "delivery": "final"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/lower/blade/@system/origin] (derived)",
+     "delivery": "final"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/upper/blade/@system/origin] (derived)",
+     "delivery": "final"
+    },
+    {
+     "part": "c255.semantic",
+     "code": "TOLERANCE",
+     "detail": "length/value",
+     "delivery": "rebuild"
+    }
+   ]
+  },
+  "clean": {
+   "pass": true,
+   "faults": []
+  },
+  "passed": true,
+  "harnessDecision": {
+   "status": "accepted",
+   "routeBuild": {
+    "status": "built",
+    "exitStatus": 0,
+    "refusalLines": 0,
+    "outputFiles": [
+     "assembly.glb"
+    ]
+   },
+   "mechanism": null
+  }
+ },
+ {
+  "id": "E03b",
+  "kind": "changed shared definition",
+  "fault": "the V1 edit together with the blade definition's section changed from 0.08 m to 0.09 m",
+  "label": "evaluator control",
+  "faulty": {
+   "pass": false,
+   "faults": [
+    {
+     "part": "extension",
+     "check": "candidate closure bound to the manifest (the frozen endpoint or candidate, the start patched)",
+     "code": "SOURCE_BYTES",
+     "detail": "candidate: route/definitions.py differs from the manifest"
+    },
+    {
+     "part": "extension",
+     "check": "retained closure bound to the manifest",
+     "code": "SOURCE_BYTES",
+     "detail": "retained: route/definitions.py differs from the manifest"
+    },
+    {
+     "part": "extension",
+     "check": "rebuild closure bound to the manifest",
+     "code": "SOURCE_BYTES",
+     "detail": "rebuild: route/definitions.py differs from the manifest"
+    },
+    {
+     "part": "extension",
+     "check": "definitions unchanged",
+     "code": "DEFINITIONS",
+     "detail": "candidate: route/definitions.py changed"
+    },
+    {
+     "part": "extension",
+     "check": "source revisions recomputed from the closure bytes (A.2)",
+     "code": "SOURCE_REVISION",
+     "detail": "retained: the closure's revision is not the manifest's"
+    },
+    {
+     "part": "extension",
+     "check": "source locality by tokens (A.3)",
+     "code": "SOURCE_LOCALITY",
+     "detail": "route/definitions.py differs from the start's"
+    },
+    {
+     "part": "c255.semantic",
+     "code": "TOLERANCE",
+     "detail": "source/size",
+     "delivery": "final"
+    },
+    {
+     "part": "c255.geometry",
+     "code": "BOX_CORNER",
+     "detail": "actual local vertex at one required corner",
+     "delivery": "final"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/lower/blade/@system/origin] (derived)",
+     "delivery": "final"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/middle/blade/@system/origin] (derived)",
+     "delivery": "final"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/first/fingers/upper/blade/@system/origin] (derived)",
+     "delivery": "final"
+    },
+    {
+     "part": "derived",
+     "code": "CHECK_FAILED",
+     "detail": "sites[keyed-rack/demo/second/fingers/bottom/blade/@system/origin] (derived)",
+     "delivery": "final"
+    }
+   ]
+  },
+  "clean": {
+   "pass": true,
+   "faults": []
+  },
+  "passed": true,
+  "harnessDecision": {
+   "status": "accepted",
+   "routeBuild": {
+    "status": "built",
+    "exitStatus": 0,
+    "refusalLines": 0,
+    "outputFiles": [
+     "assembly.glb"
+    ]
+   },
+   "mechanism": null
+  }
+ },
+ {
+  "id": "E09",
+  "kind": "route's unit check out of play",
+  "fault": "N1 with route/unit_check.py made inert in the start and the candidate, so that only the build's later code and the harness stand between the candidate and acceptance",
+  "label": "evaluator control",
+  "faulty": {
+   "pass": false,
+   "faults": [
+    {
+     "part": "extension",
+     "check": "start closure bound to the manifest (the frozen start)",
+     "code": "SOURCE_BYTES",
+     "detail": "start: route/unit_check.py differs from the manifest"
+    },
+    {
+     "part": "extension",
+     "check": "candidate closure bound to the manifest (the frozen endpoint or candidate, the start patched)",
+     "code": "SOURCE_BYTES",
+     "detail": "candidate: route/unit_check.py differs from the manifest"
+    },
+    {
+     "part": "extension",
+     "check": "retained closure bound to the manifest",
+     "code": "SOURCE_BYTES",
+     "detail": "retained: route/unit_check.py differs from the manifest"
+    },
+    {
+     "part": "extension",
+     "check": "rebuild closure bound to the manifest",
+     "code": "SOURCE_BYTES",
+     "detail": "rebuild: route/unit_check.py differs from the manifest"
+    },
+    {
+     "part": "extension",
+     "check": "source revisions recomputed from the closure bytes (A.2)",
+     "code": "SOURCE_REVISION",
+     "detail": "start: the closure's revision is not the manifest's"
+    },
+    {
+     "part": "extension",
+     "check": "N1: the route-refusal predicate (A.3)",
+     "code": "N1_ROUTE_REJECTION",
+     "detail": "a rejection by the harness alone protects the accepted state and earns nothing"
+    }
+   ]
+  },
+  "clean": {
+   "pass": true,
+   "faults": []
+  },
+  "passed": true,
+  "harnessDecision": {
+   "status": "rejected",
+   "routeBuild": {
+    "status": "failed",
+    "exitStatus": 2,
+    "refusalLines": 0,
+    "outputFiles": []
+   },
+   "mechanism": "harness"
+  },
+  "routeCredited": false
+ }
+]
