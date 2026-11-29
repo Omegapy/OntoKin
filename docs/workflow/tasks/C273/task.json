@@ -378,9 +378,12 @@
       "depends_on": [
         "TASK-004"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/localized-repair-c273/evidence/BLENDER-DEPENDENCY.json"
+        "docs/engineering/localized-repair-c273/evidence/BLENDER-DEPENDENCY.json",
+        "docs/engineering/localized-repair-c273/harness/blender_env.py",
+        "docs/engineering/localized-repair-c273/harness/record_blender_identity.py",
+        "docs/engineering/localized-repair-c273/harness/blender_identity_probe.py"
       ],
       "verification": [
         "Recompute the disk image's SHA-256 and compare it with the checksum file read again from the release archive.",
@@ -1068,7 +1071,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "PHASE-002: prepare Blender 4.3.2 as approved and record its identity (TASK-006), write the coverage record (TASK-007), then the common data contract with the exporter probe (TASK-008) and the applicability record (TASK-009).",
+  "next_action": "TASK-007 coverage record against C272, then TASK-008: the exporter probe and the common data contract, version 1, committed before any design or checks code.",
   "blockers": [],
   "owner_waivers": []
 }
