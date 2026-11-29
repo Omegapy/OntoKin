@@ -54,6 +54,11 @@ class BlenderTools:
         self.workspace.write(args["path"], new)
         return ToolRun(f"replaced one occurrence in {args['path']}; the file now has {len(new)} bytes")
 
+    def _neutral(self, text: str) -> str:
+        """The store names revisions and candidates after the case (C273); the thread never sees the case label."""
+        return (text.replace(f"{self.case}-accepted-", "accepted-")
+                    .replace(f"{self.case}-candidate-", "candidate-"))
+
     def _describe(self, result) -> str:
         lines = [f"status: {result.status}", f"exit status: {result.exit_status}"]
         if result.route_diagnostic:
@@ -64,7 +69,7 @@ class BlenderTools:
         if tail:
             lines.append("last lines of the build's output:")
             lines.extend(tail)
-        return "\n".join(lines)
+        return self._neutral("\n".join(lines))
 
     def build(self, args: dict, timeout: float) -> ToolRun:
         self.builds += 1
@@ -89,7 +94,7 @@ class BlenderTools:
         records = c273_harness("records")
         diagnostic = records.diagnostic(decision) if decision.reason == "route-refused" else None
         if decision.status == "accepted":
-            text = f"decision: accepted; the accepted revision is now {decision.accepted_revision}"
+            text = f"decision: accepted; the accepted revision is now {self._neutral(decision.accepted_revision)}"
         elif decision.reason == "route-refused":
             text = f"decision: rejected; the route refused the candidate: {decision.route_diagnostic}"
         else:
@@ -100,7 +105,7 @@ class BlenderTools:
                 text += "\nlast lines of the build's output:\n" + "\n".join(tail)
         request = {"operation": "submit", "candidateId": candidate_id, "parentAcceptedRevision": parent,
                    "files": {p: sha256(b) for p, b in sorted(closure.items())}}
-        run = ToolRun(text, exchanges=[{"operation": "submit", "request": request, "decision": decision.as_dict(),
+        run = ToolRun(self._neutral(text), exchanges=[{"operation": "submit", "request": request, "decision": decision.as_dict(),
                                         "status": decision.status}])
         timed_out = (decision.build or {}).get("exit_status") is None and decision.reason == "build-failed"
         run.timed_out = timed_out

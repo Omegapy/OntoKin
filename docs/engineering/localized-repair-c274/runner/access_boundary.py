@@ -121,10 +121,17 @@ def evaluator_markers() -> list[str]:
 
 def scan(run_dir: Path) -> dict:
     """Search every recorded tool response of a run for content that the permitted-feedback list excludes."""
-    markers, hits, responses = evaluator_markers(), [], 0
+    markers, hits, responses, requests = evaluator_markers(), [], 0, 0
     for path in sorted(Path(run_dir).rglob("attempt.jsonl")):
         for line in path.read_bytes().splitlines():
             entry = json.loads(line)
+            if entry["kind"] == "model-request":
+                # Everything the thread receives with this call: the composed system text, tools and messages.
+                raw = (path.parent / "bytes" / entry["body"]["requestSha256"]).read_bytes().decode("utf-8", "replace")
+                requests += 1
+                for label in sorted(set(re.findall(r"(?<![A-Za-z0-9])(?:V1|V2|N1)(?![0-9])", raw))):
+                    hits.append({"record": path.parent.name, "seq": entry["seq"], "marker": f"the case label {label} in a request"})
+                continue
             if entry["kind"] != "tool-result":
                 continue
             responses += 1
@@ -134,8 +141,13 @@ def scan(run_dir: Path) -> dict:
                     hits.append({"record": path.parent.name, "seq": entry["seq"], "marker": marker})
             if re.search(r"/(Users|Volumes|private)/", text):
                 hits.append({"record": path.parent.name, "seq": entry["seq"], "marker": "a host path"})
-    return {"schema": "ontokin.c274.feedback-scan/1", "responses": responses, "markers": len(markers),
-            "hits": hits, "passed": responses > 0 and not hits}
+            # REQ-009: no case label reaches the thread (the route's own words "valid" and "invalid" about a
+            # program are permitted native feedback, trial contract section 7, version 4).
+            for label in sorted(set(re.findall(r"(?<![A-Za-z0-9])(?:V1|V2|N1)(?![0-9])", text))):
+                hits.append({"record": path.parent.name, "seq": entry["seq"], "marker": f"the case label {label}"})
+    return {"schema": "ontokin.c274.feedback-scan/2", "responses": responses, "requests": requests, "markers": len(markers),
+            "caseLabels": "V1, V2 and N1 in every request and tool response", "hits": hits,
+            "passed": responses > 0 and requests > 0 and not hits}
 
 
 def main() -> int:

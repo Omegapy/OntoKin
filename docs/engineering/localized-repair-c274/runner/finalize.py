@@ -1,7 +1,7 @@
 """The collector after an attempt's terminal event (trial contract section 9).
 
 Outside the attempt's clock and the thread's reach it keeps the delivery of every accepted
-revision, the files of every candidate, and the rebuild of the final accepted source in a new,
+revision, the files of every candidate, and the rebuild of every accepted source in a new,
 empty workspace under the route's existing rule (C272's rebuild, C273's rebuild). It writes no
 judgment and no authority record; the checks build those from the record.
 """
@@ -43,13 +43,13 @@ class Collector:
                 record.append("finalization", {"step": "candidate-files", "candidateId": entry["body"]["candidateId"],
                                                "files": entry["body"]["files"]})
         self._rebuild(attempt_dir, record, route, final, deliveries.get(final))
-        # The first-pass state is judged by the same full predicate, its rebuild included (CHECKS-CONTRACT, reading 10).
-        first = next((e["body"] for e in entries if e["kind"] == "candidate"), None)
-        if first and first["decision"]["status"] == "accepted":
-            first_revision = next((a["acceptedRevision"] for a in accepted if a["candidateId"] == first["candidateId"]),
-                                  first["decision"]["acceptedRevisionAfter"])
-            if first_revision != final and first_revision in deliveries:
-                self._rebuild(attempt_dir, record, route, first_revision, deliveries[first_revision])
+        # Every other accepted state is rebuilt too, in the order of the record (contract version 4, section 9;
+        # REQ-003): the first-pass state among them, which the checks judge by the same full predicate.
+        done = {final}
+        for revision in [a["acceptedRevision"] for a in accepted]:
+            if revision not in done and revision in deliveries:
+                done.add(revision)
+                self._rebuild(attempt_dir, record, route, revision, deliveries[revision])
 
     def _delivery(self, attempt_dir, tools, route, revision):
         if route == "blender_python":
