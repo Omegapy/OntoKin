@@ -1,0 +1,37 @@
+# C274 setup effort
+
+This record serves REQ-037. It lists what was built to prepare the agent trial — the runner,
+the task sheet, the reference packs, the tool definitions, the checking additions and the
+controls — with the working time and the model usage of each, while the work is done. It is
+extended at each task boundary (DEC-012). It holds no cost of any trial attempt, because this
+scope runs none.
+
+## How each quantity is taken
+
+- **Working time** is measured: the elapsed wall-clock interval between two timestamps that
+  the session's own commands printed (`date -u`) or that the session transcript records, at
+  the start and at the end of the work an entry names. Time between two entries is not
+  attributed to either of them. It is the elapsed time of one agent session on this host,
+  waiting for tools included; it is not the effort of a person and not a count of active
+  minutes. For a worker it is the interval between its assignment and its return as the
+  Director observed them.
+- **Model usage**: the Claude desktop application reports no cumulative token count for a
+  session, a task or a worker. Cumulative model usage of development is therefore entered as
+  **unavailable**. Whatever the application reports about a worker's usage when it returns is
+  recorded as reported.
+- **Model usage of the trial's provider** (token counting, a toy task) is setup, recorded here
+  with the provider's own figures, apart from any per-attempt cost (REQ-037).
+- **Measured** values come from observed timestamps or tool output. **Estimates** are
+  labelled as such. No cost is divided over an assumed number of future tasks, and no figure
+  in money is given unless a provider's rates were observed and recorded.
+- **Category** is one of: OntoKin route (its pack, its tools, its adapter), Blender route
+  (its pack, its tools, its adapter), shared (runner, fake provider, task sheet, checking
+  additions, controls, launch command), environment, records.
+
+## Entries
+
+| Task | Category | What was built or done | Start (UTC) | End (UTC) | Working time (measured) | Model usage |
+| --- | --- | --- | --- | --- | --- | --- |
+| TASK-001 | records | Startup reads, state reconciliation, doctor and workflow check, startup report | 16:45:12 | 16:47 | about 2 min | unavailable |
+| TASK-002 | environment | Branch, worktree and its `.venv` created in place | 16:47 | 16:49 | about 2 min | unavailable |
+| TASK-003 | records | Task record, start state, this record; TRD markup revision through to-trd with the owner (two questions) | 16:49 | 16:59 | about 10 min | unavailable |
