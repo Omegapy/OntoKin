@@ -1,0 +1,210 @@
+{
+ "schema": "ontokin.c274.checks/1",
+ "task": "C274",
+ "statement": "The checks that the changed scope requires (AGENTS, DEC-011), run on the owner's Mac. Fake-provider runs named here are tests of the runner and of the checks, never attempts of a model.",
+ "candidate_code_revision": "1154af1fb7d3e9c65960296589fa37ceed1e3448",
+ "candidate_code_tree": "1e22e89c5d1c96d1ee138ec207a20028765f3ef5",
+ "code_identity": "1154af1f is the code-final revision of the runner, the checks and the inputs. The commits after it add evidence, records and TRIAL-ADMISSION.json only; the launch command binds the same code digest at the admitted revision f89a352c (TRIAL-ADMISSION.json). The routine driver ran at ade58e69: `git diff ade58e69 HEAD` is empty for ontokin/, tools/, tests/, examples/ and pyproject.toml, which are all that its unit, conformance and package steps execute; the steps that read records (the documentation verifier, the workflow tests) ran again at the candidate.",
+ "executor": {
+  "host": "the owner's Mac, macOS 26.6.2 arm64",
+  "python": "CPython 3.12.13, each worktree's own .venv (python-verification ready)",
+  "temporary_directory": "resolved (TMPDIR set to the real path)"
+ },
+ "owner_cost_notice": {
+  "time": "2026-11-29T19:57Z, in the Director's message before the driver's start at 19:58:11Z",
+  "stated": "about 21 minutes of machine time on this Mac (C273's run: 1,249 s), no money, no hosted CI; it runs again if the review changes code"
+ },
+ "check_table_rows": [
+  {
+   "row": "Routine development, except documentation-only",
+   "applies": true,
+   "reason": "new Python code and tests in the scope directory",
+   "command": "TMPDIR=<resolved>/ .venv/bin/python tools/check_local.py --timeout 14400 --output-dir <OntoKin-local>/c274/final-checks/driver-ade58e69",
+   "executor": "a clean detached worktree <parent>/OntoKin-worktrees/c274-driver at ade58e69 with its own .venv, made by tools/bootstrap_local.py",
+   "outcome": "failed only by main's known baseline in unit-tests; documents failed on two links to files not yet written, which passes at the candidate (row Documentation/navigation)"
+  },
+  {
+   "row": "Runtime/semantics",
+   "applies": false,
+   "reason": "no change under ontokin/, no language rule, contract, exporter or viewer changed; the driver's conformance steps (construction, surface, impulse) passed"
+  },
+  {
+   "row": "Documentation/navigation",
+   "applies": true,
+   "reason": "new and changed records",
+   "command": ".venv/bin/python -I -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+   "revision": "f89a352c and after",
+   "outcome": "passed (29 sources verified, no failures)"
+  },
+  {
+   "row": "Workflow records/tools",
+   "applies": true,
+   "reason": "the task record; no workflow tool changed",
+   "commands": [
+    ".venv/bin/python -B tools/chat_workflow.py check",
+    ".venv/bin/python -B tools/chat_workflow.py knowledge-summary --check",
+    ".venv/bin/python -m unittest tests.test_chat_workflow tests.test_workflow_memory tests.test_doctor_local"
+   ],
+   "outcome": "passed (18 tasks); no drift; 278 tests passed in 95.0 s"
+  },
+  {
+   "row": "Local environment specification, locks or setup tools",
+   "applies": false,
+   "reason": "none changed"
+  },
+  {
+   "row": "Agent/0.5",
+   "applies": false,
+   "reason": "no Agent/0.5 file changed; the trial uses the Agent/0.2 service unchanged"
+  },
+  {
+   "row": "Exporter/viewer",
+   "applies": false,
+   "reason": "no exporter or viewer changed"
+  },
+  {
+   "row": "Agent interface",
+   "applies": true,
+   "reason": "the runner's tool interface and its provider interface",
+   "evidence": "actual protocol cases through the complete runner on the real route components, failure and retry among them: the 54 runner controls (limits, incidents, a wrong then a correct submission, six wrong submissions, a stale parent, an interruption after the decision with its reconciliation, a corrupt kept file) and the access-boundary command's 33 refused requests; the adapter's tests against the local recorder",
+   "outcome": "passed"
+  }
+ ],
+ "routine_driver": {
+  "revision": "ade58e69698d0c8ef1d42a375e691f0171b778d6",
+  "tree": "7a2eefa91f6fdc5dd555f4f209f439752fafcc97",
+  "started": "2026-11-29T19:58:11Z",
+  "finished": "2026-11-29T20:20:00Z",
+  "duration_s": 1308.3,
+  "exit_code": 1,
+  "steps": {
+   "unit-tests": "failed (1210.2 s)",
+   "source": "passed",
+   "agent": "passed",
+   "construction": "passed",
+   "surface": "passed",
+   "impulse": "passed",
+   "documents": "failed (two links of REMAINING-REQUIREMENTS.md to files written later)"
+  },
+  "unit_tests": {
+   "ran_line": "Ran 5077 tests in 1207.640s",
+   "summary_line": "FAILED (failures=1, skipped=3)",
+   "failures": [
+    "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical"
+   ],
+   "skips": [
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_q01_actual_synthetic_meshes_load_in_both_libraries",
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_q03_actual_synthetic_rotations_load_in_both_libraries",
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_three_rejects_changed_synthetic_reference"
+   ],
+   "skip_reason": "Retained exact Node/readback dependencies are unavailable",
+   "log_sha256": "31bc0fadff27941500e48feca04e9d733a77d59700d29d4b627510b2a94c86b3"
+  },
+  "retained_at": "<OntoKin-local>/c274/final-checks/driver-ade58e69",
+  "source_unchanged": true,
+  "git_revision_unchanged": true
+ },
+ "classification_against_main": {
+  "rule": "AGENTS, owner direction of 2026-11-28, OK-ENG-009 amendment; DEC-011",
+  "main_run": {
+   "commit": "3b723bd4f5cc7bc6aa9bc4ef6428f1cc59a2da47",
+   "record": "docs/engineering/development-memory-20261128/m2/CHECKS.json (routine_driver), as C273 used it",
+   "retained_at": "<OntoKin-local>/memory-m2/checks/driver-3b723bd4",
+   "unit_log_sha256": "b00d5ede9302712c289128a566ff9a335c84f154609771b535b6b8d7582a7351",
+   "summary_line": "FAILED (failures=1, skipped=3)",
+   "ran_line": "Ran 5077 tests in 1233.144s"
+  },
+  "identity_condition": "git diff 3b723bd4 ade58e69 is empty for ontokin/, tools/, tests/, examples/ and pyproject.toml",
+  "comparison": {
+   "same_failing_ids": true,
+   "same_failure_block": true,
+   "same_skip_set": true,
+   "same_skip_reason": true
+  },
+  "known_baseline": [
+   "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical"
+  ],
+  "new_or_worsened": [],
+  "new_skips": [],
+  "fixed_on_candidate": [],
+  "repair_of_baseline": "none; repairing main's known failure is separate work"
+ },
+ "focused_checks": {
+  "revision": "1154af1fb7d3e9c65960296589fa37ceed1e3448",
+  "started": "2026-11-29T20:29:59Z",
+  "finished": "2026-11-29T20:55:42Z",
+  "retained_at": "<OntoKin-local>/c274/final-1154af1f",
+  "rows": [
+   {
+    "check": "runner focused tests",
+    "command": ".venv/bin/python -m unittest discover -s docs/engineering/localized-repair-c274/runner -p 'test_*.py'",
+    "outcome": "passed: 31 tests"
+   },
+   {
+    "check": "checks focused tests",
+    "command": ".venv/bin/python -m unittest discover -s docs/engineering/localized-repair-c274/checks -p 'test_*.py'",
+    "outcome": "passed: 79 tests"
+   },
+   {
+    "check": "runner controls",
+    "command": "runner/controls.py --out DIR",
+    "outcome": "passed: 54 of 54",
+    "evidence": "evidence/controls/RUNNER-CONTROLS.json, CONTROLS.md"
+   },
+   {
+    "check": "OntoKin parity controls through the runner",
+    "command": "runner/parity_through_runner.py --out DIR",
+    "outcome": "passed: 6 of 6",
+    "evidence": "evidence/controls/PARITY-THROUGH-RUNNER.json"
+   },
+   {
+    "check": "access boundary and feedback scan",
+    "command": "runner/access_boundary.py --out DIR --scan CONTROLS_DIR",
+    "outcome": "passed: 33 of 33 refused; no hit in 161 tool responses and 193 requests",
+    "evidence": "evidence/controls/ACCESS-BOUNDARY.json"
+   },
+   {
+    "check": "boundary controls",
+    "command": "checks/boundary_controls.py",
+    "outcome": "passed: 6 of 6, B-O3 recorded as a finding (the OntoKin time tolerance is not observed apart)",
+    "evidence": "checks/results/boundary-controls.json"
+   },
+   {
+    "check": "received information",
+    "command": "runner/received.py --out DIR --toy-bodies DIR --toy-record DIR",
+    "outcome": "passed: the composed system text, first message and tools reach the client unchanged; the second request repeats the conversation in text and carries the recorded tool result with no addition, in all six captures and in the toy run",
+    "evidence": "evidence/received-information/RECEIVED.json"
+   },
+   {
+    "check": "schedule test with the fake provider",
+    "command": "runner/qualify_trial.py draft-admission; run --provider fake",
+    "outcome": "passed: 36 attempts in RP's order, one configuration, every preflight check passed or not run for the fake method, every attempt judged as its scripted author makes it, no quarantine; feedback scan: no hit in 141 tool responses and 161 requests",
+    "evidence": "evidence/schedule-run/SCHEDULE-RUN.json"
+   },
+   {
+    "check": "C273's scripted package",
+    "command": ".venv/bin/python -I -B docs/engineering/localized-repair-c273/harness/package.py --output-dir DIR",
+    "outcome": "passed on both routes with every case and control; 14 fields differ from C273's recorded run, all a revision, a time, a duration or a path",
+    "evidence": "evidence/c273-package/PACKAGE-RUN.json"
+   }
+  ]
+ },
+ "not_run": [
+  {
+   "check": "tools/check_local.py --full (visual job)",
+   "reason": "no exporter or viewer changed"
+  },
+  {
+   "check": "tools/check_local.py --force-agent",
+   "reason": "no Agent/0.5 file changed"
+  },
+  {
+   "check": "hosted CI",
+   "reason": "the owner's no-payment direction (OK-ENG-006); no workflow was started"
+  },
+  {
+   "check": "a measured run with --provider cli",
+   "reason": "not authorized in this scope; it is the following scope (REQ-042)"
+  }
+ ]
+}
