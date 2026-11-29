@@ -1,10 +1,13 @@
 """Tests of the usage recomputation, the limits in force and the model identity (TASK-027) on constructed records."""
 from __future__ import annotations
 
+import json
 import unittest
 
 import testsupport as T  # noqa: F401  (sets the path)
 import attempt_record as R
+import constructed as C
+import outcomes
 import reuse
 import scenarios
 import usage_check as U
@@ -116,6 +119,68 @@ class Limits(unittest.TestCase):
         self.assertFalse(result["held"]["inputPlusOutputTokensPerAttempt"])
         result = U.limits(R.load_record(T.record("v1-timeout", "ontokin")), reuse.REPO)
         self.assertEqual(result["exhausted"], "wallSecondsPerAttempt")
+
+
+class Amendment(unittest.TestCase):
+    """The limits in force: RP's budgets with each entry of the named amendment applied (reading 14)."""
+
+    ACTUAL = "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json"
+
+    def record(self, label, tokens, amendment_path, raw):
+        limits = {"inputPlusOutputTokensPerAttempt": tokens, "outputTokensPerAttempt": 8000, "toolCallsPerAttempt": 24,
+                  "candidateSubmissionsPerAttempt": 6, "wallSecondsPerAttempt": 600, "toolWallSecondsPerCall": 30}
+        d = scenarios.materials("ontokin")["V1"]
+        w = C.Writer(T.fresh(f"amendment-{label}"), "ontokin", "V1", limits=limits,
+                     amendment={"path": str(amendment_path), "sha256": R.sha256(raw)})
+        C._ontokin_start(w, d)
+        C.ontokin_edit(w, 1, d, accept=True)
+        C.end(w)
+        w.terminal("model_ended")
+        C.ontokin_finalize(w, d, d)
+        return w.close()
+
+    def amendment_file(self, label, change):
+        document = json.loads((reuse.REPO / self.ACTUAL).read_text())
+        change(document)
+        path = T.root() / f"amendment-{label}.json"
+        raw = (json.dumps(document, indent=1) + "\n").encode()
+        path.write_bytes(raw)
+        return path, raw
+
+    def test_the_actual_amendment(self):
+        raw = (reuse.REPO / self.ACTUAL).read_bytes()
+        path = self.record("actual", 128000, self.ACTUAL, raw)
+        result = U.limits(R.load_record(path), reuse.REPO)
+        self.assertEqual(result["faults"], [])
+        self.assertEqual(result["inForce"]["inputPlusOutputTokensPerAttempt"], 128000)
+        self.assertEqual(result["amended"], {"inputPlusOutputTokensPerAttempt": {"old": 32000, "new": 128000}})
+        j = outcomes.judge_attempt(path, reuse.REPO)
+        self.assertEqual(j["outcome"]["row"], "valid-final-success")
+        self.assertFalse(j["flags"]["quarantine"], j["flags"]["quarantineReasons"])
+
+    def test_the_frozen_value_under_the_amendment_is_refused(self):
+        raw = (reuse.REPO / self.ACTUAL).read_bytes()
+        result = U.limits(R.load_record(self.record("frozen-value", 32000, self.ACTUAL, raw)), reuse.REPO)
+        self.assertTrue(any("are not the plan's" in f["detail"] for f in result["faults"]), result["faults"])
+
+    def test_a_wrong_old_value_or_an_unknown_budget(self):
+        def wrong_old(document):
+            document["budgets"]["inputPlusOutputTokensPerAttempt"]["old"] = 30000
+
+        def unknown(document):
+            document["budgets"]["tokensPerDay"] = {"old": 1, "new": 2, "reason": "constructed test entry"}
+        for label, change, words in (("wrong-old", wrong_old, "old value"), ("unknown", unknown, "lacks")):
+            with self.subTest(case=label):
+                path, raw = self.amendment_file(label, change)
+                result = U.limits(R.load_record(self.record(label, 128000, path, raw)), reuse.REPO)
+                self.assertTrue(any(f["code"] == "PLAN" and words in f["detail"] for f in result["faults"]), result["faults"])
+
+    def test_amendment_bytes_must_match_the_recorded_digest(self):
+        path, raw = self.amendment_file("digest", lambda document: None)
+        record = self.record("digest", 128000, path, raw)
+        path.write_bytes(raw + b" ")
+        result = U.limits(R.load_record(record), reuse.REPO)
+        self.assertTrue(any("not the SHA-256" in f["detail"] for f in result["faults"]), result["faults"])
 
 
 class ModelIdentity(unittest.TestCase):

@@ -38,7 +38,7 @@ class Writer:
 
     def __init__(self, attempt_dir: Path, route: str, case: str, *, repetition: int = 1, opaque: str | None = None,
                  rerun_of: str | None = None, contract_version: int = 3, configuration: dict | None = None,
-                 limits: dict | None = None, plan_sha256: str | None = None):
+                 limits: dict | None = None, plan_sha256: str | None = None, amendment: dict | None = None):
         self.dir = Path(attempt_dir)
         self.dir.mkdir(parents=True, exist_ok=False)
         (self.dir / "bytes").mkdir()
@@ -52,6 +52,7 @@ class Writer:
         self.limits = limits or {"inputPlusOutputTokensPerAttempt": 32000, "outputTokensPerAttempt": 8000, "toolCallsPerAttempt": 24,
                                  "candidateSubmissionsPerAttempt": 6, "wallSecondsPerAttempt": 600, "toolWallSecondsPerCall": 30}
         self.plan_sha256 = plan_sha256 or "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+        self.amendment = amendment
         self.call = 0
         self.tokens = 0
         self.output = 0
@@ -98,7 +99,7 @@ class Writer:
         body = {"schema": attempt_record.SCHEMA, "contractVersion": self.contract_version,
                 "attemptId": {"protocolVersion": "C253/0.1", "routeId": self.route, "caseId": self.case, "repetition": self.repetition},
                 "opaqueId": self.opaque, "rerunOf": self.rerun_of,
-                "plan": {"path": "docs/engineering/localized-repair-c253/RUN-PLAN.json", "sha256": self.plan_sha256, "amendment": None},
+                "plan": {"path": "docs/engineering/localized-repair-c253/RUN-PLAN.json", "sha256": self.plan_sha256, "amendment": self.amendment},
                 "limits": dict(self.limits),
                 "model": {"method": "fake", "provider": PROVIDER, "configuration": self.configuration,
                           "configurationSha256": sha256(attempt_record.canonical(self.configuration))},
