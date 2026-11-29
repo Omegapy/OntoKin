@@ -1,0 +1,222 @@
+{
+ "schema": "ontokin.c273.route-admission/1",
+ "revision": "2533f5813217a4d1871e6257bc5f808ae046a5d5",
+ "tree": "e9031c880009e5cc726b48869b30689ce3b924b6",
+ "contractVersion": 3,
+ "executor": {
+  "python": "3.12.13",
+  "implementation": "CPython",
+  "system": "Darwin",
+  "release": "26.6.2",
+  "machine": "arm64"
+ },
+ "client": "scripted client; no model",
+ "scope": "Admits routes for the scripted qualification of C253's three cases V1, V2 and N1 of the one public, previously used keyed-rack family, on this host, by a scripted client without a model. It admits no route for a trial: the execution of the frozen run plan stays blocked by the requirements in REMAINING-TRIAL-REQUIREMENTS.md, and the plan's model, task-sheet and reference-pack bindings stay null.",
+ "reviewedRevision": "the revision that the independent review of REQ-027 inspects; see evidence/review-1/REVIEW.md",
+ "runPlan": {
+  "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+  "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b",
+  "unchanged": true,
+  "edited": false
+ },
+ "routes": {
+  "ontokin": {
+   "admitted": true,
+   "basis": "C272's unchanged qualify.py in this package run: V1, V2 and N1 passed with every check, rebuild and C272's 24 controls",
+   "cases": {
+    "V1": {
+     "passed": true,
+     "largestErrors": {
+      "count": 126,
+      "max_position_error_m": 4.768371586472142e-08,
+      "max_angle_error_rad": 3.6418333454513564e-08
+     }
+    },
+    "V2": {
+     "passed": true,
+     "largestErrors": {
+      "count": 126,
+      "max_position_error_m": 4.768371586472142e-08,
+      "max_angle_error_rad": 3.6418333454513564e-08
+     }
+    },
+    "N1": {
+     "passed": true,
+     "largestErrors": {
+      "count": 126,
+      "max_position_error_m": 4.768371586472142e-08,
+      "max_angle_error_rad": 3.6418333454513564e-08
+     }
+    }
+   },
+   "equivalentStartingSourceSha256": {
+    "V1": {
+     "main.ok": {
+      "path": "docs/engineering/semantic-export-c210/evidence/proof/before.main.ok",
+      "sha256": "73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123"
+     },
+     "hinges.ok": {
+      "path": "docs/engineering/semantic-export-c210/evidence/proof/hinges.ok",
+      "sha256": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a"
+     }
+    },
+    "V2": {
+     "main.ok": {
+      "path": "docs/engineering/semantic-export-c210/evidence/proof/after.main.ok",
+      "sha256": "443328e2a2e3f2e68245fa1e725b518187aa446ecd7ee3de4675e006cf4e666a"
+     },
+     "hinges.ok": {
+      "path": "docs/engineering/semantic-export-c210/evidence/proof/hinges.ok",
+      "sha256": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a"
+     }
+    },
+    "N1": {
+     "main.ok": {
+      "path": "docs/engineering/semantic-export-c210/evidence/proof/before.main.ok",
+      "sha256": "73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123"
+     },
+     "hinges.ok": {
+      "path": "docs/engineering/semantic-export-c210/evidence/proof/hinges.ok",
+      "sha256": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a"
+     }
+    }
+   },
+   "programRevisions": {
+    "V1": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+    "V2": "sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082",
+    "N1": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f"
+   },
+   "toolsAndDependencyClosure": {
+    "product": "the OntoKin package at 2533f5813217a4d1871e6257bc5f808ae046a5d5, built as a wheel from the committed revision and installed alone for the rebuild (C272)",
+    "rebuildEnvironment": {
+     "revision": "2533f5813217a4d1871e6257bc5f808ae046a5d5",
+     "tree": "e9031c880009e5cc726b48869b30689ce3b924b6",
+     "source_date_epoch": 1795930738,
+     "wheel": {
+      "filename": "ontokin_reference-0.4.0-py3-none-any.whl",
+      "bytes": 1194407,
+      "sha256": "95c1bd6286f405414c7646d0ccf16d0f8381d1a4a55b748100b8d7fd17f045ab"
+     },
+     "build_environment": {
+      "setuptools": "84.2.1",
+      "pip": "26.0"
+     },
+     "install_environment": {
+      "ontokin-reference": "0.4.0",
+      "pip": "26.0"
+     },
+     "interpreter": "3.12.13",
+     "interpreter_binary_sha256": "31b9c9a8d50289f3a13f014b3efd8ea3534fc3eea7ca7d9809e166139910b805",
+     "build_requirement": "setuptools>=77 resolved from the package index at build time; the version used is in build_environment"
+    },
+    "interpreter": {
+     "python": "3.12.13",
+     "implementation": "CPython",
+     "system": "Darwin",
+     "release": "26.6.2",
+     "machine": "arm64"
+    }
+   },
+   "artifactReaderIdentity": {
+    "docs/engineering/localized-repair-c255/oracle.py": "b7275bd40bd429397ce6db5608bc025493a5e92cfc378f70e05cc799f50ff593",
+    "docs/engineering/localized-repair-c256/reader.py": "5993d1a9ca1cbccd4518ed6f113238d18f6b71ba02befd59900b93fe47ef6e6a",
+    "docs/engineering/localized-repair-c272/observe.py": "11e167fbd70e3acb12092d796b78740846e93049c25932cbf0910602d87c4a63",
+    "docs/engineering/localized-repair-c272/semantic_observe.py": "7ec262576f5f722015a16baf7b10467ebb6d0cb3a4ab0393ebc10b1a97b73c4a",
+    "docs/engineering/localized-repair-c272/score.py": "0def2441cf34fa5cacf5591a308eb8f178557eda485653e9df0709a8b2d9288f"
+   },
+   "rebuildRule": "byte identity (C272)"
+  },
+  "blender_python": {
+   "admitted": true,
+   "basis": "this package run: V1, V2 and N1 passed the case judgment of contract 4.1, each rebuild byte-identical, the protocol exercise, the reader's corruption controls and the end-to-end controls",
+   "cases": {
+    "V1": {
+     "passed": true,
+     "decision": "accepted",
+     "mechanism": null
+    },
+    "V2": {
+     "passed": true,
+     "decision": "accepted",
+     "mechanism": null
+    },
+    "N1": {
+     "passed": true,
+     "decision": "rejected",
+     "mechanism": "script_unit_validator"
+    }
+   },
+   "equivalentStartingSourceSha256": {
+    "V1": {
+     "entry": {
+      "path": "blender_route/start/start-065/assembly.py",
+      "sha256": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0"
+     },
+     "sourceRevision": "sha256:d8a38840c371e98cff23e7b231478f4f9b2cc085de58a27e3d63254007666d96"
+    },
+    "V2": {
+     "entry": {
+      "path": "blender_route/start/start-075/assembly.py",
+      "sha256": "78ae0761abef2cfedc9cc3737f091e54217292a3dc3349a04d484c61faa8ee55"
+     },
+     "sourceRevision": "sha256:6d4984439943488b45997601a309593dae9dba6c116458d02b6e31a123d44806"
+    },
+    "N1": {
+     "entry": {
+      "path": "blender_route/start/start-065/assembly.py",
+      "sha256": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0"
+     },
+     "sourceRevision": "sha256:d8a38840c371e98cff23e7b231478f4f9b2cc085de58a27e3d63254007666d96"
+    }
+   },
+   "routeManifest": {
+    "path": "docs/engineering/localized-repair-c273/blender_route/MANIFEST.json",
+    "sha256": "edb680fdb8def30a4ea6f2bc6cc722bc19dc4b02470b7c84936ba2b195c2e6d4"
+   },
+   "toolsAndDependencyClosure": {
+    "blender": {
+     "version": "4.3.2",
+     "buildHash": "32f5fdce0a0a",
+     "executableSha256": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753",
+     "bundleManifestSha256": "9fe58385d736ba9d7f62eafbe92b4b08f99e0937e7dafdd21cc10f07738f67c1",
+     "exporterVersion": [
+      4,
+      3,
+      47
+     ],
+     "python": [
+      3,
+      11,
+      9
+     ]
+    },
+    "dependencyRecord": {
+     "path": "docs/engineering/localized-repair-c273/evidence/BLENDER-DEPENDENCY.json",
+     "sha256": "ec29b569ce88cf7a11676e346e08094475ac40f13a1bc98a311b2ba349a3be0c"
+    },
+    "exporterSettings": "contract section 3.3",
+    "routeSource": {
+     "route/build.py": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+     "route/definitions.py": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+     "route/quantities.py": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+     "route/unit_check.py": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9"
+    }
+   },
+   "artifactReaderIdentity": {
+    "docs/engineering/localized-repair-c255/oracle.py": "b7275bd40bd429397ce6db5608bc025493a5e92cfc378f70e05cc799f50ff593",
+    "docs/engineering/localized-repair-c273/checks/glb_reader.py": "b904ce4b039f00f5f3947fe8ad3914366817294b6dccac8653560d08fb1d630a",
+    "docs/engineering/localized-repair-c273/checks/score_route.py": "9363c2d4925d1ca4e8015ded5f7947ff26ba0933247fc657dc48827fd31437c0",
+    "docs/engineering/localized-repair-c273/checks/route_extension.py": "f2da6154824ac6b3d44b051a5e300232bf3567956884305d7862ab38969c1743",
+    "docs/engineering/localized-repair-c273/checks/judge.py": "b82b5bd33e87df390334ffd13c48982b931ec21ad5b13a09eb9d7566ac11f8d5",
+    "docs/engineering/localized-repair-c273/checks/c255.py": "09695fe1c054bf9e1aaeab3753953880699596364b911f79aff316e8dc896aa7"
+   },
+   "rebuildRule": "byte identity (contract section 3.6, DEC-009)"
+  }
+ },
+ "openBindings": {
+  "model": "every field of RUN-PLAN.json's model section stays null: no model snapshot, provider, settings or usage semantics is selected or verified",
+  "neutralTaskSheetSha256": "null: no neutral task sheet exists",
+  "syntaxReferencePackSha256": "null for both routes: no reference pack exists",
+  "openusd_native": "unavailable and unqualified; its fields stay null"
+ }
+}

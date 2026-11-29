@@ -100,15 +100,23 @@
       "id": "REQ-008",
       "description": "An ordinary, editable Blender/Python design builds the assembly directly",
       "acceptance": "All 5 acceptance criteria of REQ-008 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/blender_route/route/definitions.py",
+        "docs/engineering/localized-repair-c273/blender_route/route/build.py",
+        "docs/engineering/localized-repair-c273/blender_route/README.md"
+      ]
     },
     {
       "id": "REQ-009",
       "description": "Equivalent starting states for the three cases are frozen and independently verified",
       "acceptance": "All 4 acceptance criteria of REQ-009 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/blender_route/MANIFEST.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V1/judgment-summary.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V2/judgment-summary.json"
+      ]
     },
     {
       "id": "REQ-010",
@@ -121,29 +129,43 @@
       "id": "REQ-011",
       "description": "V1 and V2 on the Blender route change the intended occurrence and nothing else",
       "acceptance": "All 4 acceptance criteria of REQ-011 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V1/judgment-summary.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V2/judgment-summary.json"
+      ]
     },
     {
       "id": "REQ-012",
       "description": "N1 is refused by the Blender route itself before acceptance, and the accepted state is untouched",
       "acceptance": "All 4 acceptance criteria of REQ-012 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/N1/judgment-summary.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/N1/decision.json"
+      ]
     },
     {
       "id": "REQ-013",
       "description": "One staging, revision and promotion rule serves both routes, and its protection is credited to neither",
       "acceptance": "All 5 acceptance criteria of REQ-013 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/harness/staging.py",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/protocol/outcome.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V1/exchanges.jsonl"
+      ]
     },
     {
       "id": "REQ-014",
       "description": "An independently qualified reader measures the Blender route's actual artifact",
       "acceptance": "All 5 acceptance criteria of REQ-014 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/checks/glb_reader.py",
+        "docs/engineering/localized-repair-c273/checks/results/controls-probe.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/controls/reader.json"
+      ]
     },
     {
       "id": "REQ-015",
@@ -170,8 +192,12 @@
       "id": "REQ-018",
       "description": "Each route rebuilds its own accepted delivery from its declared inputs",
       "acceptance": "All 6 acceptance criteria of REQ-018 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V1/rebuild-record.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V2/rebuild-record.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/RESULTS.json"
+      ]
     },
     {
       "id": "REQ-019",
@@ -735,9 +761,11 @@
         "TASK-019",
         "TASK-020"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/localized-repair-c273/evidence/qualification/RESULTS.json"
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/RESULTS.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V1/judgment-summary.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/controls/reader.json"
       ],
       "verification": [
         "Run the starting-state check for both lengths and read the per-property tables.",
@@ -757,9 +785,12 @@
       "depends_on": [
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/localized-repair-c273/evidence/qualification/RESULTS.json"
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V1/judgment-summary.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V2/judgment-summary.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V1/accepted-state.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V2/accepted-state.json"
       ],
       "verification": [
         "Run both cases into a new output directory outside every checkout and read the structured result.",
@@ -778,9 +809,11 @@
       "depends_on": [
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/localized-repair-c273/evidence/qualification/RESULTS.json"
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/N1/judgment-summary.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/N1/decision.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/N1/exchanges.jsonl"
       ],
       "verification": [
         "Run N1 into a new output directory and read the decision record and the exchange record.",
@@ -798,9 +831,10 @@
       "depends_on": [
         "TASK-022"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/localized-repair-c273/evidence/qualification/RESULTS.json"
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V1/rebuild-record.json",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/V2/rebuild-record.json"
       ],
       "verification": [
         "Run the rebuild of both cases twice and read the comparison records.",
@@ -820,10 +854,10 @@
         "TASK-023",
         "TASK-024"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c273/CONTROLS.md",
-        "docs/engineering/localized-repair-c273/evidence/qualification/RESULTS.json"
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/controls/end-to-end.json"
       ],
       "verification": [
         "Run the control suite and read each control's retained rejection reason and its clean twin's acceptance.",
@@ -843,10 +877,11 @@
       "depends_on": [
         "TASK-025"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c273/harness/package.py",
-        "docs/engineering/localized-repair-c273/README.md"
+        "docs/engineering/localized-repair-c273/README.md",
+        "docs/engineering/localized-repair-c273/evidence/package-run/2533f581/REPLAY.json"
       ],
       "verification": [
         "Run the package's entry at a clean committed revision into a new directory and read the structured result.",
@@ -885,7 +920,7 @@
       "depends_on": [
         "TASK-026"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c273/ADMISSION.json"
       ],
@@ -904,7 +939,7 @@
       "depends_on": [
         "TASK-028"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c273/REMAINING-TRIAL-REQUIREMENTS.md"
       ],
@@ -923,7 +958,7 @@
       "depends_on": [
         "TASK-026"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c273/EXPOSURE-MANIFEST.json"
       ],
@@ -1100,7 +1135,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "Run the comparison package at a clean committed revision (both routes, the three cases, rebuilds and all controls) into a new directory outside the checkouts; commit its evidence (TASK-022 to TASK-026); report the Blender route's results to the owner (DEC-013).",
+  "next_action": "TASK-027: prepare the visual tools in this worktree (DEC-010), validate the Blender route's GLBs and a truncated copy, inspect the edited V1 playback; then PHASE-008: checks, evidence and report, requirements audit, independent review.",
   "blockers": [],
   "owner_waivers": []
 }

@@ -1,0 +1,151 @@
+{
+ "schema": "ontokin.c273.rebuild-record/1",
+ "contractVersion": 3,
+ "rule": "byte identity of assembly.glb with the delivered artifact under the same closure, Blender executable, exporter and scene settings and host (contract section 3.6, DEC-009)",
+ "workspace": {
+  "location": "<rebuild>/workspace",
+  "outsideEveryCheckout": true,
+  "emptyBeforePlacement": true,
+  "declaredInputs": [
+   "assembly.py",
+   "route/build.py",
+   "route/definitions.py",
+   "route/quantities.py",
+   "route/unit_check.py"
+  ],
+  "placed": [
+   {
+    "path": "assembly.py",
+    "bytes": 2239,
+    "sha256": "78ae0761abef2cfedc9cc3737f091e54217292a3dc3349a04d484c61faa8ee55"
+   },
+   {
+    "path": "route/build.py",
+    "bytes": 13176,
+    "sha256": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103"
+   },
+   {
+    "path": "route/definitions.py",
+    "bytes": 9576,
+    "sha256": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e"
+   },
+   {
+    "path": "route/quantities.py",
+    "bytes": 2511,
+    "sha256": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4"
+   },
+   {
+    "path": "route/unit_check.py",
+    "bytes": 2327,
+    "sha256": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9"
+   }
+  ],
+  "afterBuild": [
+   {
+    "path": "assembly.py",
+    "bytes": 2239,
+    "sha256": "78ae0761abef2cfedc9cc3737f091e54217292a3dc3349a04d484c61faa8ee55"
+   },
+   {
+    "path": "route/build.py",
+    "bytes": 13176,
+    "sha256": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103"
+   },
+   {
+    "path": "route/definitions.py",
+    "bytes": 9576,
+    "sha256": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e"
+   },
+   {
+    "path": "route/quantities.py",
+    "bytes": 2511,
+    "sha256": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4"
+   },
+   {
+    "path": "route/unit_check.py",
+    "bytes": 2327,
+    "sha256": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9"
+   }
+  ],
+  "undeclaredInputs": [],
+  "writtenIntoWorkspaceByBuild": []
+ },
+ "build": {
+  "status": "built",
+  "exit_status": 0,
+  "reason": "the build exited 0 and wrote assembly.glb only",
+  "artifacts": {
+   "assembly.glb": {
+    "bytes": 131428,
+    "sha256": "98aa6d82e04bdf3b8cfc8c0561546f65b2c85d74593980e0a61ac288e95700eb"
+   }
+  },
+  "route_diagnostic": null,
+  "refusal_lines": 0,
+  "output_files": [
+   "assembly.glb"
+  ],
+  "invocation": [
+   "../OntoKin-local/tools/blender-4.3.2-macos-arm64/Blender.app/Contents/MacOS/Blender",
+   "--background",
+   "--factory-startup",
+   "--offline-mode",
+   "--disable-autoexec",
+   "--python-exit-code",
+   "1",
+   "--python-expr",
+   "import sys; sys.dont_write_bytecode = True",
+   "--python",
+   "<closure>/route/build.py",
+   "--",
+   "--entry",
+   "assembly.py",
+   "--out",
+   "<output>"
+  ],
+  "environment": {
+   "PATH": "/usr/bin:/bin",
+   "HOME": "<isolation>/home",
+   "TMPDIR": "<isolation><path>",
+   "LANG": "C",
+   "LC_ALL": "C",
+   "BLENDER_USER_RESOURCES": "<isolation>/user-resources",
+   "BLENDER_USER_CONFIG": "<isolation>/user-config",
+   "BLENDER_USER_SCRIPTS": "<isolation>/user-scripts",
+   "BLENDER_USER_EXTENSIONS": "<isolation>/user-extensions",
+   "BLENDER_USER_DATAFILES": "<isolation>/user-datafiles"
+  },
+  "started_utc": "2026-11-29T05:42:19.488553Z",
+  "finished_utc": "2026-11-29T05:42:20.008505Z",
+  "stdout_tail": [
+   "22:42:19 | INFO: Extracting primitive: second.fingers[\"upper\"].blade",
+   "22:42:19 | INFO: Primitives created: 1",
+   "22:42:19 | INFO: Finished glTF 2.0 export in 0.0211179256439209 s",
+   "",
+   "route/build.py: wrote assembly.glb, 131428 bytes, 18 objects, frames 0 to 48",
+   "Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 02:14:25)",
+   "",
+   "Blender quit"
+  ],
+  "stderr_tail": []
+ },
+ "delivered": {
+  "assembly.glb": {
+   "bytes": 131428,
+   "sha256": "98aa6d82e04bdf3b8cfc8c0561546f65b2c85d74593980e0a61ac288e95700eb"
+  }
+ },
+ "rebuilt": {
+  "assembly.glb": {
+   "bytes": 131428,
+   "sha256": "98aa6d82e04bdf3b8cfc8c0561546f65b2c85d74593980e0a61ac288e95700eb"
+  }
+ },
+ "byteIdentical": true,
+ "retainedRawBytes": {
+  "delivered": "retained/delivered/",
+  "rebuilt": "retained/rebuilt/"
+ },
+ "result": "passed",
+ "reasons": []
+}
