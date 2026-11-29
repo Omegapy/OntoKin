@@ -1,0 +1,471 @@
+{
+ "schema": "ontokin.c274.trial-admission/1",
+ "beside": {
+  "runPlan": {
+   "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+   "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b",
+   "unchanged": true
+  },
+  "c273Admission": {
+   "path": "docs/engineering/localized-repair-c273/ADMISSION.json",
+   "sha256": "7de73c7fcb242503bf62b08c3508c067a2a1e2d65fe16c778558c02877848a2c",
+   "unchanged": true
+  }
+ },
+ "admittedRevision": "f89a352ca700976742c3745803108ecab3b53bef",
+ "admittedTree": "9a5ffb9374508245b3df60d516a4ac30b1ad4907",
+ "reviewedRevision": null,
+ "reviewedRevisionNote": "Filled by a records-only commit after the independent review (REQ-033) confirms the candidate",
+ "decision": "admitted",
+ "decisionStatement": "Admitted for the two-route qualification of C253's cases V1, V2 and N1 on the one public, previously used keyed-rack family, on the owner's Mac, with claude-opus-5-5 reached through Claude Code on the owner's subscription, under RUN-PLAN.json with RUN-PLAN-AMENDMENT-1.json, subject to the independent review of this candidate. Admission starts no attempt.",
+ "planInForce": {
+  "runPlan": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+  "runPlanSha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b",
+  "amendment": {
+   "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+   "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+  },
+  "limits": {
+   "inputPlusOutputTokensPerAttempt": 128000,
+   "outputTokensPerAttempt": 8000,
+   "toolCallsPerAttempt": 24,
+   "candidateSubmissionsPerAttempt": 6,
+   "wallSecondsPerAttempt": 600,
+   "toolWallSecondsPerCall": 30
+  },
+  "carried": {
+   "ontokinOperationsPerInvocation": 100000,
+   "ontokinTimeMsPerInvocation": 30000,
+   "humanCorrections": 0,
+   "networkInTrial": false
+  }
+ },
+ "model": {
+  "provider": "Anthropic, reached through the Claude Code client (claude 2.1.332 (Claude Code)) on the owner's subscription",
+  "immutableSnapshotId": "claude-opus-5-5",
+  "servingFingerprint": null,
+  "reasoningSetting": {
+   "effort": "medium",
+   "thinking": "adaptive, always on for this model; display set by the client to 'updates'"
+  },
+  "temperature": null,
+  "topP": null,
+  "seed": null,
+  "configuration": {
+   "provider": "anthropic via Claude Code (owner's subscription)",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "method": "cli",
+   "client": "claude",
+   "clientVersion": "2.1.332 (Claude Code)",
+   "clientSha256": "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f",
+   "fallbacks": "none: switchModelsOnFlag false, no --fallback-model",
+   "sampling": "not settable",
+   "purpose": "trial"
+  },
+  "configurationSha256": "7f451e8b5a57631b97a33982969c13db88fbfcd7c66adb77f742ee1bba803677",
+  "singleModelForAllRoutes": true,
+  "freshContextPerAttempt": true
+ },
+ "nullReasons": {
+  "servingFingerprint": "not returned on this method (EXECUTION-FACTS.md)",
+  "temperature": "not settable on this method; amended to 'not settable' (RUN-PLAN-AMENDMENT-1.json)",
+  "topP": "not settable on this method; amended to 'not settable'",
+  "seed": "unsupported on this method; RP's seedPolicy forbids inventing one"
+ },
+ "routeInputs": {
+  "neutralTaskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+  "syntaxReferencePackSha256": {
+   "ontokin": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+   "blender_python": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+   "openusd_native": null
+  },
+  "toolDefinitionsSha256": {
+   "ontokin": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+   "blender_python": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8"
+  },
+  "equivalentStartingSourceSha256": {
+   "ontokin": {
+    "V1": {
+     "main.ok": {
+      "path": "docs/engineering/semantic-export-c210/evidence/proof/before.main.ok",
+      "sha256": "73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123"
+     },
+     "hinges.ok": {
+      "path": "docs/engineering/semantic-export-c210/evidence/proof/hinges.ok",
+      "sha256": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a"
+     }
+    },
+    "V2": {
+     "main.ok": {
+      "path": "docs/engineering/semantic-export-c210/evidence/proof/after.main.ok",
+      "sha256": "443328e2a2e3f2e68245fa1e725b518187aa446ecd7ee3de4675e006cf4e666a"
+     },
+     "hinges.ok": {
+      "path": "docs/engineering/semantic-export-c210/evidence/proof/hinges.ok",
+      "sha256": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a"
+     }
+    },
+    "N1": {
+     "main.ok": {
+      "path": "docs/engineering/semantic-export-c210/evidence/proof/before.main.ok",
+      "sha256": "73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123"
+     },
+     "hinges.ok": {
+      "path": "docs/engineering/semantic-export-c210/evidence/proof/hinges.ok",
+      "sha256": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a"
+     }
+    }
+   },
+   "blender_python": {
+    "V1": {
+     "entry": {
+      "path": "blender_route/start/start-065/assembly.py",
+      "sha256": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0"
+     },
+     "sourceRevision": "sha256:d8a38840c371e98cff23e7b231478f4f9b2cc085de58a27e3d63254007666d96"
+    },
+    "V2": {
+     "entry": {
+      "path": "blender_route/start/start-075/assembly.py",
+      "sha256": "78ae0761abef2cfedc9cc3737f091e54217292a3dc3349a04d484c61faa8ee55"
+     },
+     "sourceRevision": "sha256:6d4984439943488b45997601a309593dae9dba6c116458d02b6e31a123d44806"
+    },
+    "N1": {
+     "entry": {
+      "path": "blender_route/start/start-065/assembly.py",
+      "sha256": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0"
+     },
+     "sourceRevision": "sha256:d8a38840c371e98cff23e7b231478f4f9b2cc085de58a27e3d63254007666d96"
+    }
+   },
+   "openusd_native": null
+  },
+  "startingWorkspaces": {
+   "ontokin": {
+    "V1": {
+     "main.ok": "73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123",
+     "hinges.ok": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a"
+    },
+    "V2": {
+     "main.ok": "443328e2a2e3f2e68245fa1e725b518187aa446ecd7ee3de4675e006cf4e666a",
+     "hinges.ok": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a"
+    },
+    "N1": {
+     "main.ok": "73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123",
+     "hinges.ok": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a"
+    }
+   },
+   "blender_python": {
+    "V1": {
+     "route/build.py": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+     "route/definitions.py": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+     "route/quantities.py": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+     "route/unit_check.py": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9",
+     "assembly.py": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0"
+    },
+    "V2": {
+     "route/build.py": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+     "route/definitions.py": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+     "route/quantities.py": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+     "route/unit_check.py": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9",
+     "assembly.py": "78ae0761abef2cfedc9cc3737f091e54217292a3dc3349a04d484c61faa8ee55"
+    },
+    "N1": {
+     "route/build.py": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+     "route/definitions.py": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+     "route/quantities.py": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+     "route/unit_check.py": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9",
+     "assembly.py": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0"
+    }
+   }
+  },
+  "toolsAndDependencyClosure": {
+   "ontokin": {
+    "implementation": {
+     "name": "ontokin-reference",
+     "version": "0.4.0",
+     "source_code_sha256": "sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80"
+    },
+    "rebuild": "C272's clean rebuild from the run's revision, installed alone as a wheel"
+   },
+   "blender_python": {
+    "executableSha256": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753",
+    "recordedExecutableSha256": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753",
+    "dependencyRecordSha256": "ec29b569ce88cf7a11676e346e08094475ac40f13a1bc98a311b2ba349a3be0c",
+    "routeManifestSha256": "edb680fdb8def30a4ea6f2bc6cc722bc19dc4b02470b7c84936ba2b195c2e6d4"
+   },
+   "openusd_native": null
+  },
+  "artifactReaderIdentity": {
+   "ontokin": {
+    "files": {
+     "docs/engineering/localized-repair-c255/oracle.py": "b7275bd40bd429397ce6db5608bc025493a5e92cfc378f70e05cc799f50ff593",
+     "docs/engineering/localized-repair-c256/reader.py": "5993d1a9ca1cbccd4518ed6f113238d18f6b71ba02befd59900b93fe47ef6e6a",
+     "docs/engineering/localized-repair-c272/observe.py": "11e167fbd70e3acb12092d796b78740846e93049c25932cbf0910602d87c4a63",
+     "docs/engineering/localized-repair-c272/score.py": "0def2441cf34fa5cacf5591a308eb8f178557eda485653e9df0709a8b2d9288f",
+     "docs/engineering/localized-repair-c272/semantic_observe.py": "7ec262576f5f722015a16baf7b10467ebb6d0cb3a4ab0393ebc10b1a97b73c4a"
+    },
+    "equalToC273": true,
+    "c273": "docs/engineering/localized-repair-c273/ADMISSION.json"
+   },
+   "blender_python": {
+    "files": {
+     "docs/engineering/localized-repair-c255/oracle.py": "b7275bd40bd429397ce6db5608bc025493a5e92cfc378f70e05cc799f50ff593",
+     "docs/engineering/localized-repair-c273/checks/c255.py": "09695fe1c054bf9e1aaeab3753953880699596364b911f79aff316e8dc896aa7",
+     "docs/engineering/localized-repair-c273/checks/glb_reader.py": "b904ce4b039f00f5f3947fe8ad3914366817294b6dccac8653560d08fb1d630a",
+     "docs/engineering/localized-repair-c273/checks/judge.py": "1ac1ca2f8792e2b8c5ea4b3b17e6785a420484065c80aa0bd45bceac897dbcc4",
+     "docs/engineering/localized-repair-c273/checks/route_extension.py": "f2da6154824ac6b3d44b051a5e300232bf3567956884305d7862ab38969c1743",
+     "docs/engineering/localized-repair-c273/checks/score_route.py": "d31a34d5b0aa4b6d3a8ffbd61503fa7985e5a8fe84adc8810f86b28f3ca10b92"
+    },
+    "equalToC273": true,
+    "c273": "docs/engineering/localized-repair-c273/ADMISSION.json"
+   },
+   "trialChecks": {
+    "oracleSha256": "b7275bd40bd429397ce6db5608bc025493a5e92cfc378f70e05cc799f50ff593",
+    "checksDigest": "adab3112afdac57e9662433ba7c73507bb39d9c1e85aa8901a7a4be5e6c5a609"
+   },
+   "openusd_native": null
+  }
+ },
+ "routeRoster": {
+  "qualifiedRoutes": [
+   "ontokin",
+   "blender_python"
+  ],
+  "openusd_native": "unavailable and unqualified for this run; OpenUSD tools exist on the owner's Mac (OPENUSD-INVENTORY.json) but no route is assessed"
+ },
+ "bindings": {
+  "runner": {
+   "codeDigest": "edfd0e71a5043b6244d3e4bfdd0e9af2af70af04aec87eeac3471e916adacf19"
+  },
+  "plan": {
+   "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+   "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b",
+   "amendment": {
+    "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+    "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+   }
+  },
+  "inputs": {
+   "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+   "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+   "packSha256": {
+    "ontokin": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "blender_python": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a"
+   },
+   "toolDefinitionsSha256": {
+    "ontokin": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "blender_python": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8"
+   },
+   "compositions": {
+    "ontokin V1": {
+     "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+     "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+     "requestSection": "request-cedar",
+     "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+     "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+     "startingFiles": {
+      "hinges.ok": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a",
+      "main.ok": "73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123"
+     },
+     "systemSha256": "184396e80d711a7337e9f07e65b139cb70e19b09d14bead3d124ebc54052e12d",
+     "firstMessageSha256": "3a867d9672b7677bf2751b7b024629724cd3977d1daaa6589def0aecf02c644b"
+    },
+    "ontokin V2": {
+     "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+     "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+     "requestSection": "request-amber",
+     "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+     "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+     "startingFiles": {
+      "hinges.ok": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a",
+      "main.ok": "443328e2a2e3f2e68245fa1e725b518187aa446ecd7ee3de4675e006cf4e666a"
+     },
+     "systemSha256": "184396e80d711a7337e9f07e65b139cb70e19b09d14bead3d124ebc54052e12d",
+     "firstMessageSha256": "dc9f9da886e64ebfe107042675969899f678fe652beacae77e2edebedd8df37a"
+    },
+    "ontokin N1": {
+     "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+     "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+     "requestSection": "request-birch",
+     "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+     "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+     "startingFiles": {
+      "hinges.ok": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a",
+      "main.ok": "73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123"
+     },
+     "systemSha256": "184396e80d711a7337e9f07e65b139cb70e19b09d14bead3d124ebc54052e12d",
+     "firstMessageSha256": "626bc9e5f8b20a8084901eb363bbe50220e10bd96ccece7f12de8e931f07c188"
+    },
+    "blender_python V1": {
+     "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+     "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+     "requestSection": "request-cedar",
+     "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+     "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+     "startingFiles": {
+      "assembly.py": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0",
+      "route/build.py": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+      "route/definitions.py": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+      "route/quantities.py": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+      "route/unit_check.py": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9"
+     },
+     "systemSha256": "b92ca51904e4c32ddbb4d073fc7abc1a4408158d1f74c4b04c5817d54614c105",
+     "firstMessageSha256": "36fdb89b824ea8b774aa8fb912f686a7b4e1b9e9e4c09f2d9fdd8fe345f8cf4b"
+    },
+    "blender_python V2": {
+     "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+     "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+     "requestSection": "request-amber",
+     "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+     "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+     "startingFiles": {
+      "assembly.py": "78ae0761abef2cfedc9cc3737f091e54217292a3dc3349a04d484c61faa8ee55",
+      "route/build.py": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+      "route/definitions.py": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+      "route/quantities.py": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+      "route/unit_check.py": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9"
+     },
+     "systemSha256": "b92ca51904e4c32ddbb4d073fc7abc1a4408158d1f74c4b04c5817d54614c105",
+     "firstMessageSha256": "960c02e8ceaf97a8566b9fa5cb9b0c9cbe88cbe58e6af8cd3d46d7de7f6c40ee"
+    },
+    "blender_python N1": {
+     "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+     "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+     "requestSection": "request-birch",
+     "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+     "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+     "startingFiles": {
+      "assembly.py": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0",
+      "route/build.py": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+      "route/definitions.py": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+      "route/quantities.py": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+      "route/unit_check.py": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9"
+     },
+     "systemSha256": "b92ca51904e4c32ddbb4d073fc7abc1a4408158d1f74c4b04c5817d54614c105",
+     "firstMessageSha256": "0ce11d7b839b9d2a307a15e42f8d36498bbc5f1e1f6e3e598796c73d9b419f39"
+    }
+   }
+  },
+  "tools": {
+   "blender_python": {
+    "executableSha256": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753",
+    "recordedExecutableSha256": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753",
+    "dependencyRecordSha256": "ec29b569ce88cf7a11676e346e08094475ac40f13a1bc98a311b2ba349a3be0c",
+    "routeManifestSha256": "edb680fdb8def30a4ea6f2bc6cc722bc19dc4b02470b7c84936ba2b195c2e6d4"
+   },
+   "ontokin": {
+    "implementation": {
+     "name": "ontokin-reference",
+     "version": "0.4.0",
+     "source_code_sha256": "sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80"
+    }
+   }
+  },
+  "checks": {
+   "oracleSha256": "b7275bd40bd429397ce6db5608bc025493a5e92cfc378f70e05cc799f50ff593",
+   "checksDigest": "adab3112afdac57e9662433ba7c73507bb39d9c1e85aa8901a7a4be5e6c5a609"
+  },
+  "model": {
+   "provider": "anthropic via Claude Code (owner's subscription)",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "method": "cli",
+   "client": "claude",
+   "clientVersion": "2.1.332 (Claude Code)",
+   "clientSha256": "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f",
+   "fallbacks": "none: switchModelsOnFlag false, no --fallback-model",
+   "sampling": "not settable",
+   "purpose": "trial"
+  }
+ },
+ "blockingRequirementStates": "each state is met, partly met or unmet; its note narrows it",
+ "blockingRequirements": [
+  {
+   "requirement": "Qualified offline oracle with positive/boundary/adversarial controls",
+   "state": "partly met",
+   "note": "for this family and this host; every positive, adversarial, parity and boundary control passed and C273's package passed again, but on the OntoKin route the time tolerance is not observable apart (limits)",
+   "evidence": [
+    "CONTROLS.md",
+    "evidence/controls/",
+    "evidence/c273-package/",
+    "checks/results/boundary-controls.json"
+   ]
+  },
+  {
+   "requirement": "Qualified native artifact readers and minimal trial runner",
+   "state": "met",
+   "note": "for this family and this host; the runner has run no measured attempt",
+   "evidence": [
+    "runner/",
+    "evidence/controls/",
+    "evidence/schedule-run/"
+   ]
+  },
+  {
+   "requirement": "Exact model snapshot/settings/usage semantics",
+   "state": "met",
+   "note": "under RUN-PLAN-AMENDMENT-1.json, with the limits below",
+   "evidence": [
+    "EXECUTION-CONTRACT.md",
+    "evidence/toy-task/TOY-TASK.json",
+    "RUN-PLAN-AMENDMENT-1.json"
+   ]
+  },
+  {
+   "requirement": "Qualified Blender starting seed and complete runtime dependency bindings",
+   "state": "met",
+   "note": "for this host",
+   "evidence": [
+    "../localized-repair-c273/evidence/BLENDER-DEPENDENCY.json",
+    "evidence/schedule-run/ (preflight)"
+   ]
+  },
+  {
+   "requirement": "Frozen exact route roster, equivalent task/reference-pack bindings and starting-state checks",
+   "state": "met",
+   "note": "the equivalence of the packs is judged by the independent review",
+   "evidence": [
+    "inputs/INPUTS.json",
+    "this record's routeInputs and routeRoster"
+   ]
+  },
+  {
+   "requirement": "For any advantage study: clean unseen multi-assembly corpus and prospective precision justification",
+   "state": "unmet",
+   "note": "it blocks an advantage study only, not this qualification",
+   "evidence": []
+  }
+ ],
+ "scheduleTest": {
+  "run": "evidence/schedule-run/",
+  "kind": "a test of the launch command with the fake provider: not a measured run, no attempt of a model",
+  "attempts": 36,
+  "revision": "1154af1fb7d3e9c65960296589fa37ceed1e3448",
+  "states": [
+   "passed"
+  ]
+ },
+ "authorization": {
+  "measuredRun": null,
+  "note": "Not given in this scope. The launch command refuses a run with --provider cli until the owner's authorization of the measured run is recorded here, with the following scope's selection."
+ },
+ "limits": [
+  "One public, previously used assembly family, three cases; no advantage claim is eligible (RP population).",
+  "Seven sampled times; different exporters on the two routes, so a difference is a result of the complete workflows.",
+  "A deterministic balanced order; order effects are a limitation.",
+  "The client adds to every thread two system lines, an environment message and, on the subscription, the account's email address; isolation from the account identity is not established (EXECUTION-CONTRACT.md).",
+  "Sampling settings cannot be set; the model samples with its defaults, and nothing implies that two executions are identical.",
+  "No serving fingerprint: the serving infrastructure behind the fixed model ID can change between attempts.",
+  "The client sets max_tokens itself; the runner enforces the output limit after each call.",
+  "The frozen literal form is scored: a correct change written in another form fails (D09).",
+  "Model output and thinking per call on the task are not measured before the run.",
+  "The exact bytes that the client sends to the provider in a real run stay inside the client; what it adds was established once, by the capture on a local recorder, and isolation holds only as far as that capture shows (EXECUTION-CONTRACT.md).",
+  "Retries, queueing and errors inside the client are visible only as far as its event stream reports them.",
+  "A model-request entry's maxOutputTokens is the runner's allowance for the call; the client sends its own max_tokens, and the runner enforces the output limit after each call.",
+  "On the OntoKin route the time tolerance of 1e-6 s is not observable apart: the reader samples the delivery at the requested times, so a stored time beyond the limit still passes (checks/results/boundary-controls.json, B-O3).",
+  "Admission starts no attempt; no model has worked on any case."
+ ]
+}
