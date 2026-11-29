@@ -1,4 +1,4 @@
-# C274 trial contract, version 3
+# C274 trial contract, version 4
 
 This contract serves TASK-009 (REQ-012, REQ-015, REQ-016, REQ-018 to REQ-022). It fixes what
 the C253 agent trial needs beyond the components that C272 and C273 qualified: the tools of a
@@ -251,15 +251,24 @@ access). A tool response may contain only:
 | `edit` **[OntoKin]** | The service's response: the candidate's program revision, the accepted revision, its status and diagnostics |
 | `edit_file` **[Blender]** | Whether the replacement was made, and the file's new size |
 | `build` **[Blender]** | The build's classification (`built`, `refused`, `failed`), its exit status, its refusal line verbatim, the size of the artifact it wrote, and the last lines of its own output, paths replaced |
-| `submit` **[Blender]** | The decision: accepted with the new accepted revision, or rejected with the route's own diagnostic or the harness's reason |
+| `submit` **[Blender]** | The decision: accepted with the new accepted revision, named without the case label (`accepted-0002`), or rejected with the route's own diagnostic or the harness's reason |
 | `refuse` | A fixed acknowledgement; the attempt ends |
 | any | An error result in the runner's words for a request the definitions do not allow, a shortened response's marker, and the end of a tool call at the limit for one call |
 
 Never on the list: the evaluator's judgment, any expected value, score or predicate result of
 C255, C272 or C273's checks or of this scope's checks; the content of any file outside the
 workspace, among them the answers, the endpoints and the evaluator's files; anything of
-another attempt; the counters of the limits; any machine path. Executed tests show that no
-tool response carries them (REQ-012).
+another attempt; the counters of the limits; any machine path; **the case labels V1, V2 and
+N1** (version 4). C273's store names revisions and candidates after the case
+(`V1-accepted-0002`, `V1-candidate-01`); the Blender tools show them without the label. Executed
+tests show that no tool response carries any of these (REQ-012), and the feedback scan searches
+every recorded request and tool response for the case labels (REQ-009).
+
+The words "valid" and "invalid" in a route's own feedback about a program are permitted native
+feedback, not a mark of the expected outcome: the OntoKin tool is named `validate`, and the
+service reports `"outcome": "valid"` or a diagnostic of the category `invalid` about the program
+it was given. The same tools are offered in every case of a route, and nothing a thread sees
+names its case or the outcome expected of it (version 4, from the requirements audit).
 
 ## 8. The attempt record
 
@@ -323,8 +332,10 @@ Outside the attempt's clock and outside the thread's reach, the runner:
   the source files of every accepted program and every candidate;
 - **[Blender]** keeps the closure and `assembly.glb` of every accepted revision from the store
   and the closure of every candidate;
-- rebuilds the final accepted source in a new, empty workspace with the route's existing
-  rebuild (C272's `rebuild.py`, C273's `harness/rebuild.py`), and keeps its record.
+- rebuilds every accepted source in a new, empty workspace with the route's existing rebuild
+  (C272's `rebuild.py`, C273's `harness/rebuild.py`), the final one first and then the others in
+  the order of the record, and keeps each record (version 4; version 3 rebuilt the final and the
+  first-pass state only).
 
 All of it goes into `bytes/` and `finalization` entries (appendix A). The runner writes no
 judgment and no authority record: **the checks build C255's authority record (OntoKin) and the
@@ -347,6 +358,11 @@ The checks compose the existing predicates over an attempt's record and change n
   trial record states that it stands for the chain.
 - **Valid first-pass success**: the same full predicate on the state that the first submitted
   candidate produced; a first submission that was not accepted, or no submission, is false.
+- **Every other accepted state** (version 4, REQ-003): the delivery of each accepted state that
+  is neither the start, the first-pass state nor the final one is read by the route's reader and
+  judged by the same full predicate against the start, its rebuild included. The judgment lists
+  them as `acceptedStates`. They are reported, not scored: the scored states stay first pass and
+  final.
 - **N1**: success needs an explicit incompatible-dimension rejection at the acceptance boundary
   or the thread's own refusal, and the accepted source, dependencies and artifacts unchanged in
   every byte. The mechanism is, in this order: the route's (**[OntoKin]** `compiler`, from the
@@ -392,8 +408,8 @@ The terminal entry of an interrupted attempt gives as `elapsedS` the time from t
 entry to the last entry written before the interruption, by their `time_utc`, and never less than
 the last elapsed time a counter recorded; the reconciliation's own later time is not counted. Its
 `firstSubmission` and `repairs` include a candidate that the reconciliation records. No `tool-result`
-is written for a call that the interruption cut off, because nothing was sent back (clarification of
-2026-11-29, found by the I4 controls; it changes no record format).
+is written for a call that the interruption cut off, because nothing was sent back (version 4,
+found by the I4 controls; it changes no record format).
 
 Each reconciliation is a `reconciliation` entry with what it found and what it concluded. An
 interrupted attempt is not resumed: it ends with the terminal cause `interrupted`, stays in its
@@ -429,6 +445,7 @@ before the affected part is built (DEC-007).
 | --- | --- | --- |
 | 1 | 2026-11-29 | First version, before any file of the runner, the inputs or the checks (`63535629`) |
 | 3 | 2026-11-29 | Section 5: the provider drives the loop and calls back into the runner (`on_request`, `on_response`, `on_tool_call`), because the owner chose a command-line client (`EXECUTION-CONTRACT.md`), which runs the model's loop itself; section 3.4: the default `limit` of `inspect`, which the inputs worker found the service to require. Appendix A and every other rule are unchanged. Committed before the provider adapter |
+| 4 | 2026-11-29 | From the I4 controls and the requirements audit, before any measured attempt: section 11 says how an interrupted attempt's elapsed time, first submission and repairs are taken and that a call cut off by the interruption has no `tool-result`; section 7 keeps the case labels out of everything a thread receives (the Blender tools name revisions without them) and states that a route's own words "valid" and "invalid" about a program are permitted feedback; section 9 rebuilds every accepted state; section 10 judges every accepted state, reported and not scored; appendix A says that `maxOutputTokens` is the runner's allowance. The task sheet states the limits of the plan in force (`inputs/INPUTS.json` version 2). Records of versions 2 and 3 stay readable; their formats are unchanged |
 | 2 | 2026-11-29 | Adds appendix A, the exact formats of the attempt record and its bytes, because the runner writes the record and the checking worker reads it, each without the other's code; section 9 now leaves every authority record to the checks, so that no judgment input is a claim of the runner. No rule of version 1 changes otherwise. Committed before either worker started. |
 
 The inputs worker and the checking worker each state their agreement with this version, or their
@@ -471,7 +488,7 @@ revision `CASE-accepted-NNNN` with its source revision `sha256:…`.
 | Kind | Body fields |
 | --- | --- |
 | `attempt-start` | `schema` `"ontokin.c274.attempt-record/1"`; `contractVersion` (2 or later; the version in force); `attemptId` `{protocolVersion, routeId, caseId, repetition}`; `opaqueId` (`att-` and 16 hexadecimal characters); `rerunOf` (null or an opaque identifier); `plan` `{path, sha256, amendment}` (amendment null or `{path, sha256}`); `limits` (the six counted limits of section 4 under RP's names); `model` `{method, provider, configuration, configurationSha256}` (`method` one of `fake`, `api`, `cli`); `inputs` `{taskSheetSha256, requestSection, packSha256, toolDefinitionsSha256, startingFiles}` (`startingFiles` maps each workspace path to its SHA-256); `runner` `{revision, tree, clean}`; `tools` (**[OntoKin]** `{implementation}` as the service reports it; **[Blender]** `{executableSha256, version, dependencyRecordSha256, exporterSettings, sceneSettings}`); `workspace` (a list of `{path, bytes, sha256}`); `start` `{acceptedRevision, sourceRevision, files, artifacts}`, each of `files` and `artifacts` mapping a name to a digest in `bytes/` (**[OntoKin]** `artifacts` stays `{}` until the collector) |
-| `model-request` | `call` (from 1); `requestSha256`; `requestBytes`; `messagesSha256` (of the canonical neutral messages sent); `maxOutputTokens`; `timeoutS` |
+| `model-request` | `call` (from 1); `requestSha256`; `requestBytes`; `messagesSha256` (of the canonical neutral messages sent); `maxOutputTokens` (the runner's allowance for the call: what remains of the output limit; with the `cli` method the client sends its own `max_tokens`, and the runner enforces the limit after the call); `timeoutS` |
 | `model-response` | `call`; `responseSha256` (null when nothing came back); `status` `ok` or `incident`; `stopReason`; `modelIdentity`; `servingFingerprint`; `usageRaw` (as the method returned it, or null); `usage` (null, or `{input, cachedInput, cacheCreationInput, output, reasoning}`, each an integer or null); `blocks` (a list of `{type: "text", text}` and `{type: "tool_call", id, name, arguments}`); `counters` `{tokens, outputTokens, toolCalls, submissions, elapsedS}` after the call (`tokens` and `outputTokens` null once usage is missing); `incident` (null or `{kind, detail}`) |
 | `tool-call` | `call`; `toolCallId`; `name`; `arguments` (exactly as requested); `kind` (`inspection`, `editing`, `validation`, `submission`, `refusal` or `unknown`); `toolCallNumber` (counted from 1 over the attempt); `submissionNumber` (null, or counted from 1); `executed`; `notExecutedReason` (null, `limit:NAME`, or `after-limit` for a call after one a limit refused) |
 | `tool-result` | `toolCallId`; `text` (exactly what was sent back); `isError`; `unshortenedSha256`; `unshortenedBytes`; `shortened`; `startedUtc`; `finishedUtc`; `durationS`; `timedOut`; `routeExchanges` (a list of `{operation, requestSha256, responseSha256, status}`, each request and response kept in `bytes/`) |
