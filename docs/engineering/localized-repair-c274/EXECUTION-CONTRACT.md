@@ -84,3 +84,40 @@ as it is written.
 - No API key is read or used. A credential that the client holds stays inside the client; the
   recorder of the capture check replaces any credential header by `<credential>` before anything
   is written (DEC-012).
+
+## What a thread actually receives (TASK-037)
+
+Established on 2026-11-29 by [evidence/received-information/RECEIVED.json](evidence/received-information/RECEIVED.json).
+The installed client was started with the adapter's arguments and environment for every route and
+case, pointed at the local recorder (no model call). Its first request was compared with the
+runner's composition. The toy task's real run on the subscription
+([evidence/toy-task/TOY-TASK.json](evidence/toy-task/TOY-TASK.json)) shows what the subscription
+login adds.
+
+- **Unchanged:** the composed system text, the first message and the five tool definitions of
+  every route and case reach the model byte for byte. No other tool is offered: neither the client's
+  built-in tools nor `EndConversation` appear in the request. No text of the project's instruction
+  files or of the owner's memory index appears.
+- **Added by the client in every thread** (cannot be removed without `--bare`, which needs an API
+  key):
+  - a system block with a billing header line and per-request identifiers;
+  - the system line "You are a Claude agent, built on Anthropic's Claude Agent SDK.";
+  - a system message `# Environment` after the first user message. It names a neutral working
+    directory (`/private/tmp/thread-<random>`), "Is a git repository: false", the platform, shell
+    and OS version, two general instructions about downloaded files and `curl`, the model's name
+    and knowledge cutoff, and the date;
+  - request settings of the client's own: adaptive thinking with display `updates`, a
+    thinking-clearing context edit, `max_tokens` 128,000 (so the runner cannot cap the output of one
+    call; it enforces the output limit after each call, as section 4 of the trial contract states),
+    and session metadata.
+- **Added only with the subscription login:** a `<system-reminder>` in the first user turn (about
+  650 bytes) that gives the model **the logged-in account's email address**, with instructions to
+  treat it as private. The client takes it from the login and drops it only under internal flags;
+  no documented option removes it. It holds nothing about the task, the routes or the evaluator.
+  It is the same in every thread of both routes. It is named as a limit in the admission record,
+  and the address is written to no committed record.
+- **Narrower claim.** A thread's context holds exactly the runner's composition plus the client's
+  additions listed here, as far as the capture and the toy task's real bodies show them. Isolation
+  from the project's files, the owner's memory and other attempts is established to that extent.
+  Isolation from the owner's account identity is not established: every thread receives the account's
+  email address.
