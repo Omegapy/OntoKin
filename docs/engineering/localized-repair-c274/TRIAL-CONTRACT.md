@@ -1,4 +1,4 @@
-# C274 trial contract, version 1
+# C274 trial contract, version 2
 
 This contract serves TASK-009 (REQ-012, REQ-015, REQ-016, REQ-018 to REQ-022). It fixes what
 the C253 agent trial needs beyond the components that C272 and C273 qualified: the tools of a
@@ -300,19 +300,18 @@ be removed is captured and frozen or named as a limit in the admission record.
 Outside the attempt's clock and outside the thread's reach, the runner:
 
 - **[OntoKin]** exports the GLB of every accepted program revision of the attempt through the
-  service and builds its sidecar with C272's functions; reads the start, every candidate and the
-  final accepted program; and writes C255's authority record for the judgments of section 10
-  with C272's `encode_authority`;
-- **[Blender]** reads every accepted revision from the store and writes the record
-  `ontokin.c274.python-route-trial-authority/1`: C273's appendix A.3 record with `notApplicable`
-  replaced by `model` (the configuration and its identity), `attemptRecord` (its path label
-  and the head of its chain), and, for an agent's refusal, `candidate` `"none"` and
-  `agentRefusal` with the explanation;
+  service and builds its sidecar with C272's functions (`Client.export`, `sidecar`), and keeps
+  the source files of every accepted program and every candidate;
+- **[Blender]** keeps the closure and `assembly.glb` of every accepted revision from the store
+  and the closure of every candidate;
 - rebuilds the final accepted source in a new, empty workspace with the route's existing
-  rebuild (C272's `rebuild.py`, C273's `harness/rebuild.py`), and records the result.
+  rebuild (C272's `rebuild.py`, C273's `harness/rebuild.py`), and keeps its record.
 
-Its work, time and failures are recorded in `finalization` entries; a failure of the collector
-is an incident of the evaluation, never of the thread.
+All of it goes into `bytes/` and `finalization` entries (appendix A). The runner writes no
+judgment and no authority record: **the checks build C255's authority record (OntoKin) and the
+trial's record of the Python route (Blender) themselves from the attempt record and its bytes**,
+so that no judgment input is a claim of the runner. The collector's work, time and failures are
+recorded; a failure of the collector is an incident of the evaluation, never of the thread.
 
 ## 10. Judgment of an attempt
 
@@ -402,8 +401,65 @@ before the affected part is built (DEC-007).
 
 | Version | Date | Change |
 | --- | --- | --- |
-| 1 | 2026-11-29 | First version, before any file of the runner, the inputs or the checks |
+| 1 | 2026-11-29 | First version, before any file of the runner, the inputs or the checks (`63535629`) |
+| 2 | 2026-11-29 | Adds appendix A, the exact formats of the attempt record and its bytes, because the runner writes the record and the checking worker reads it, each without the other's code; section 9 now leaves every authority record to the checks, so that no judgment input is a claim of the runner. No rule of version 1 changes otherwise. Committed before either worker started. |
 
 The inputs worker and the checking worker each state their agreement with this version, or their
 objections, before they write; an objection that changes a rule becomes a new version with its
 reason.
+
+## Appendix A. Exact formats of the attempt record
+
+All JSON is UTF-8, without duplicate keys, with finite numbers. Times are UTC in the form
+`YYYY-MM-DDTHH:MM:SS.ffffffZ`. A digest is 64 lowercase hexadecimal characters.
+
+### A.1 The attempt directory
+
+```text
+ATTEMPT_DIR/
+  attempt.jsonl        the record (A.2)
+  bytes/DIGEST         every byte string that an entry names by digest, written before the entry
+  store/               the accepted store: the service's store [OntoKin] or C273's AcceptedStore [Blender]
+  workspace/           the thread's workspace (section 12)
+  scratch/             builds and other temporary work
+  rebuild/             the collector's rebuild workspace and record
+```
+
+The record and `bytes/` are what the checks read; `store/` and `workspace/` are kept as evidence.
+
+### A.2 Lines
+
+Each line is `{"seq": N, "time_utc": T, "kind": K, "body": {...}, "prev": D}` with `N` counting from
+1, and `D` the SHA-256 of the previous line's bytes without its newline (for line 1, of the empty
+string, `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`). Lines are written in
+canonical form (`json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)`)
+followed by one newline.
+
+### A.3 Bodies
+
+`routeId` is RP's: `ontokin` or `blender_python`. A revision is written in its route's own form:
+**[OntoKin]** the service's program revision `sha256:…`; **[Blender]** the store's accepted
+revision `CASE-accepted-NNNN` with its source revision `sha256:…`.
+
+| Kind | Body fields |
+| --- | --- |
+| `attempt-start` | `schema` `"ontokin.c274.attempt-record/1"`; `contractVersion` 2; `attemptId` `{protocolVersion, routeId, caseId, repetition}`; `opaqueId` (`att-` and 16 hexadecimal characters); `rerunOf` (null or an opaque identifier); `plan` `{path, sha256, amendment}` (amendment null or `{path, sha256}`); `limits` (the six counted limits of section 4 under RP's names); `model` `{method, provider, configuration, configurationSha256}` (`method` one of `fake`, `api`, `cli`); `inputs` `{taskSheetSha256, requestSection, packSha256, toolDefinitionsSha256, startingFiles}` (`startingFiles` maps each workspace path to its SHA-256); `runner` `{revision, tree, clean}`; `tools` (**[OntoKin]** `{implementation}` as the service reports it; **[Blender]** `{executableSha256, version, dependencyRecordSha256, exporterSettings, sceneSettings}`); `workspace` (a list of `{path, bytes, sha256}`); `start` `{acceptedRevision, sourceRevision, files, artifacts}`, each of `files` and `artifacts` mapping a name to a digest in `bytes/` (**[OntoKin]** `artifacts` stays `{}` until the collector) |
+| `model-request` | `call` (from 1); `requestSha256`; `requestBytes`; `messagesSha256` (of the canonical neutral messages sent); `maxOutputTokens`; `timeoutS` |
+| `model-response` | `call`; `responseSha256` (null when nothing came back); `status` `ok` or `incident`; `stopReason`; `modelIdentity`; `servingFingerprint`; `usageRaw` (as the method returned it, or null); `usage` (null, or `{input, cachedInput, cacheCreationInput, output, reasoning}`, each an integer or null); `blocks` (a list of `{type: "text", text}` and `{type: "tool_call", id, name, arguments}`); `counters` `{tokens, outputTokens, toolCalls, submissions, elapsedS}` after the call (`tokens` and `outputTokens` null once usage is missing); `incident` (null or `{kind, detail}`) |
+| `tool-call` | `call`; `toolCallId`; `name`; `arguments` (exactly as requested); `kind` (`inspection`, `editing`, `validation`, `submission`, `refusal` or `unknown`); `toolCallNumber` (counted from 1 over the attempt); `submissionNumber` (null, or counted from 1); `executed`; `notExecutedReason` (null, `limit:NAME`, or `after-limit` for a call after one a limit refused) |
+| `tool-result` | `toolCallId`; `text` (exactly what was sent back); `isError`; `unshortenedSha256`; `unshortenedBytes`; `shortened`; `startedUtc`; `finishedUtc`; `durationS`; `timedOut`; `routeExchanges` (a list of `{operation, requestSha256, responseSha256, status}`, each request and response kept in `bytes/`) |
+| `candidate` | `toolCallId`; `submissionNumber`; `candidateId` (null when no candidate was formed); `parentAcceptedRevision`; `files` (path to digest; empty when no candidate was formed); `derivedFrom` (the `seq` of every `tool-call` entry whose execution produced the candidate's bytes: **[OntoKin]** the `edit` call itself; **[Blender]** every executed `edit_file` since the start, and the `submit`); `decision` `{status, reason, acceptedRevisionAfter, routeDiagnostic, diagnostic, decidedBy}` with `status` `accepted`, `rejected` or `unknown`, `reason` one of `route-accepted`, `route-refused`, `build-failed`, `stale-parent`, `no-candidate`, `outcome-unknown`, `routeDiagnostic` the route's own words or null, and `diagnostic` null or C255's form `{code: "incompatible-dimension", expectedDimension: "length", receivedDimension: "mass", mechanism, message}` with `mechanism` `compiler` [OntoKin] or `script_unit_validator` [Blender], filled only when the route's own check refused the candidate with that dimension |
+| `accepted` | `acceptedRevision`; `sourceRevision`; `parent` (the accepted revision it replaced); `candidateId`; `files`; `artifacts` (**[OntoKin]** `{}`; **[Blender]** `{"assembly.glb": digest}`) |
+| `refusal` | `toolCallId`; `explanation` (exactly as given); `beforeAnySubmission`; `acceptedRevisionAtRefusal` |
+| `limit` | `limit` (RP's name); `value`; `observed` |
+| `incident` | `kind` (`usage_missing`, `provider_error`, `provider_timeout`, `transport` or `collector`); `detail`; `evidence` |
+| `interruption` | `point` (`before-submission`, `during-decision`, `after-decision` or `during-rebuild`); `detail` |
+| `reconciliation` | `point`; `found` (what the store holds); `concluded` (in words); `acceptedRevision` |
+| `terminal` | `cause` (`model_ended`, `refusal`, `limit`, `incident`, `crash` or `interrupted`); `limit` (null or RP's name); `incidentKind` (null or as in `incident`); `startAcceptedRevision`; `finalAcceptedRevision`; `counters`; `elapsedS`; `firstSubmission` (null, or `{candidateId, status}`); `submissions`; `repairs` |
+| `finalization` | `step` and its fields: `delivery` `{acceptedRevision, files, artifacts}` for every accepted revision (**[OntoKin]** `scene.glb` and `scene.semantic.json`; **[Blender]** `assembly.glb`); `candidate-files` `{candidateId, files}` for every candidate; `rebuild` `{acceptedRevision, rule, status, artifacts, recordSha256}`; `incident` `{kind, detail}`; and last `chain-head` `{headSha256, lines}` |
+
+A `tool-call` entry is written before the tool runs, its `tool-result` after it, and a `candidate`
+entry after the submission's decision is observed; an `accepted` entry follows each accepted
+decision. A record without exactly one `terminal` entry is an unfinished attempt and fails the
+checks.
+
