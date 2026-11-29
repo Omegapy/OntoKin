@@ -260,6 +260,15 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(argv[-3:], ["--", "--out", "o"])
         self.assertEqual(blender_env.labelled(["/x/Blender", "/x/Blender/a"], {"/x/Blender": "<B>"}), ["<B>", "<B>/a"])
 
+    def test_no_harness_module_shares_a_name_with_a_checks_module(self):
+        # The package loads both directories into one process; a shared name would let one
+        # directory's module stand in for the other's (observed: glb_edit, renamed glb_bytes).
+        checks = HERE.parent / "checks"
+        if checks.is_dir():
+            ours = {p.stem for p in HERE.glob("*.py")}
+            theirs = {p.stem for p in checks.glob("*.py")}
+            self.assertEqual(ours & theirs, set())
+
     def test_harness_imports_no_reader_extension_design_or_product(self):
         forbidden = {"ontokin", "glb_reader", "route_extension", "score_route", "corruption_controls", "definitions", "unit_check", "oracle"}
         for path in HERE.glob("*.py"):

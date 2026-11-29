@@ -21,7 +21,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import client  # noqa: E402
-import glb_edit  # noqa: E402
+import glb_bytes as glb_edit  # noqa: E402  (named apart from checks/glb_edit.py, which the checks import)
 import rebuild as rebuild_procedure  # noqa: E402
 import staging  # noqa: E402
 
