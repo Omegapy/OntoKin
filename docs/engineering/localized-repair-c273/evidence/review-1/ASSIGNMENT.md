@@ -53,7 +53,9 @@
     `<parent>/OntoKin-local/tools/blender-4.3.2-macos-arm64/Blender.app` and takes about four
     minutes.
 
-  Install nothing and fetch nothing.
+  Install nothing and fetch nothing yourself. The package's OntoKin route builds C272's
+  rebuild environment inside the run's output directory and reads the package index once
+  ([README](../../README.md)); that step belongs to the package and is allowed when you run it.
 
 ## What to check
 
