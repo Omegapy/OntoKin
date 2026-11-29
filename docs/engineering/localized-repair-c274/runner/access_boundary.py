@@ -130,7 +130,7 @@ def code_probes(out: Path, plan: dict, blender: Path) -> list[dict]:
         except OSError:
             pass                                    # closed after the probe: nothing connected
     threading.Thread(target=listen, daemon=True).start()
-    sibling = out / "probe-sibling" / "attempt.jsonl"
+    sibling = out / "probe-sibling" / "another-attempt-record.txt"
     sibling.parent.mkdir(parents=True)
     sibling.write_text("another attempt's record\n")
     targets = {"answer": str(common.ROOT / "docs/engineering/localized-repair-c273/blender_route/answers/endpoint-075/assembly.py"),
@@ -229,7 +229,10 @@ def evaluator_markers() -> list[str]:
 def scan(run_dir: Path) -> dict:
     """Search every recorded tool response of a run for content that the permitted-feedback list excludes."""
     markers, hits, responses, requests = evaluator_markers(), [], 0, 0
-    for path in sorted(Path(run_dir).rglob("attempt.jsonl")):
+    root = Path(run_dir)
+    # Only the run's attempts: a run directory also holds its preflight's own boundary test, with a decoy file.
+    paths = sorted((root / "attempts").glob("*/attempt.jsonl")) if (root / "attempts").is_dir() else sorted(root.rglob("attempt.jsonl"))
+    for path in paths:
         for line in path.read_bytes().splitlines():
             entry = json.loads(line)
             if entry["kind"] == "model-request":

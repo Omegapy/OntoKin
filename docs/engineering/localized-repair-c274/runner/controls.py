@@ -158,13 +158,18 @@ def limit_controls(r: Runner, route: str) -> None:
     r.attempt(f"{p}-L7-missing-usage", route, "V1", [{"blocks": scripts.reads(route, 1)[0]["blocks"], "usage": None}],
               {"cause": "incident", "incidentKind": "usage_missing", "finalSuccess": False})
     if route == "blender_python":
-        stall = r.out / "stalling-blender"
+        # The stall comes before the confined command, outside the sandbox: the confinement lets the build read
+        # only the real Blender bundle, so a stalling stand-in executable cannot run inside it (version 5).
+        import confined_blender
         flag = r.out / "stall-now"
-        stall.write_text(f"#!/bin/sh\nif [ -e '{flag}' ]; then sleep 120; fi\nexec '{r.blender}' \"$@\"\n")
-        stall.chmod(0o755)
+        original = confined_blender.confined_command
+
+        def stalled(*args, **kwargs):
+            return ["/bin/sh", "-c", f"if [ -e '{flag}' ]; then sleep 120; fi; exec \"$@\"", "stall"] + original(*args, **kwargs)
         script = [lambda m: (flag.touch(), {"blocks": [scripts.call(1, "build", {})]})[1]]
         r.attempt(f"{p}-L6-stalled-build-30s", route, "V1", script,
-                  {"cause": "limit", "limit": "toolWallSecondsPerCall", "finalSuccess": False}, blender=stall,
+                  {"cause": "limit", "limit": "toolWallSecondsPerCall", "finalSuccess": False},
+                  patch=mock.patch.object(confined_blender, "confined_command", stalled),
                   after=lambda adir: flag.unlink(missing_ok=True))
     else:
         r.attempt(f"{p}-L6-stalled-service", route, "V1",
