@@ -40,12 +40,31 @@ step is done by hand. The command exits with 0 only when both routes pass every 
 | Path in the output directory | Content |
 | --- | --- |
 | `RESULTS.json` | The revision, the executor, the tool identities, the contract version, and for each route, case and check `passed`, `failed` or `not_run` |
-| `ontokin/` | C272's unchanged `qualify.py` output for the OntoKin route, with its own `RESULTS.json` |
-| `blender/cases/CASE/record/` | The harness's external record of each Blender case: `exchanges.jsonl`, `authority.json` (hex transport), `accepted-state.json`, `decision.json`, `outcome.json`, and the start, candidate and retained files |
-| `blender/cases/CASE/store/`, `client/`, `rebuild/` | The accepted store, the scripted client's workspace, and the clean rebuild with its record and both raw artifacts |
-| `blender/cases/CASE/*-judgment.json` | The scoring step's judgments of the start, final and rebuilt deliveries and the extension's judgment of the records |
-| `blender/protocol/` | The stale-candidate, failed-build and retry exercise |
-| `blender/controls/` | The reader's corruption controls and the end-to-end controls on actual bytes |
+| `ontokin/`, `ontokin-qualify.log` | C272's unchanged `qualify.py` output for the OntoKin route, with its own `RESULTS.json`, and its log |
+| `blender/cases/CASE/record/` | The harness's external record of each Blender case: `exchanges.jsonl`, `authority.json` (hex transport), `accepted-state.json`, `decision.json`, `outcome.json`, and under `files/` the start, candidate and retained source files and the start and retained artifacts |
+| `blender/cases/CASE/store/`, `client/`, `scratch/` | The accepted store, the scripted client's workspace and the builds' isolated scratch directories |
+| `blender/cases/CASE/rebuild/` | The clean rebuild: its workspace and output, `record.json`, and both raw artifacts under `retained/delivered/` and `retained/rebuilt/` |
+| `blender/cases/CASE/judgment.json` | The case judgment of contract section 4.1: the extension's rows, the scoring of the start, final and rebuilt deliveries, the provenance joins and the locality gate |
+| `blender/protocol/` | The stale-candidate, failed-build and retry exercise, with its record and store |
+| `blender/controls/` | The end-to-end controls on actual bytes (`end-to-end.json`), with the build-level controls' runs (`build/`) and the undeclared-input rebuild (`E08b/`). The reader's corruption controls are in `RESULTS.json`. |
+
+## Evidence and report
+
+- [REPORT.md](REPORT.md) sets the two routes' results side by side, with their limits.
+- [evidence/package-run/RESULTS.json](evidence/package-run/RESULTS.json) indexes the published
+  runs: the current run, `2533f581`, with its second run's comparison, the superseded run and
+  the failed run. The current run's directory holds its path-free results, the Blender route's
+  records and the delivered files of both routes byte for byte, with a receipt of SHA-256
+  digests. Those files are the Blender route's two GLB files and the OntoKin route's two GLB
+  files and two semantic sidecars. The superseded run's directory is kept as it was published,
+  with the Blender route's files only.
+- [evidence/visual/](evidence/visual/PLAYBACK.md) holds the format validation and the playback
+  observation.
+- The controls are in [CONTROLS.md](CONTROLS.md). [ADMISSION.json](ADMISSION.json) is the
+  admission record.
+- [REMAINING-TRIAL-REQUIREMENTS.md](REMAINING-TRIAL-REQUIREMENTS.md) lists what a trial still
+  needs, and [EXPOSURE-MANIFEST.json](EXPOSURE-MANIFEST.json) lists what stays out of a trial
+  workspace.
 
 ## Limits
 

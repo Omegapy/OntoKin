@@ -2,11 +2,11 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-11-29T05:58Z; Director `c273-619c8efe6a1c` (Claude Code, desktop application, Code tab).
+- Checkpoint time and author identity: 2026-11-29T06:23Z; Director `c273-619c8efe6a1c` (Claude Code, desktop application, Code tab).
 - Task, session, and agent or tool identity: C273; one Director session, whose context was summarized once by the application at about 05:50Z. Work continued from the actual worktree, refs and files, not from the summary alone. Two workers were started at 2026-11-29T04:11Z as actual subagents of this session (Agent tool, general-purpose type, fresh context). The design worker (`work/c273-design`, final commit `25b68154`) and the checking worker (`work/c273-checks`, final commit `cdba46f2`) have both returned; neither is active.
 - Execution mode, and the entry document or record that declared it: `local`, declared by [LOCAL-START-HERE](../../../../LOCAL-START-HERE.md) in the owner's persistent clone (CLAUDE.md names it for persistent local development).
 - Worktree and branch: `../OntoKin-worktrees/c273`, `work/c273-blender-python-route`.
-- Current user objective and bounded milestone: execute PLAN-20261129-53596DA6, the direct Blender/Python route of the C253 comparison and the comparison package. PHASE-001 to PHASE-007 (TASK-001 to TASK-030) are done; PHASE-008 and PHASE-009 (TASK-031 to TASK-037) remain.
+- Current user objective and bounded milestone: execute PLAN-20261129-53596DA6, the direct Blender/Python route of the C253 comparison and the comparison package. TASK-001 to TASK-033 are done; TASK-034 (the independent review) and PHASE-009 (TASK-035 to TASK-037) remain.
 - Task, requirements, and plan paths: [task.json](task.json), [REQUIREMENTS.md](REQUIREMENTS.md), [PLAN.md](PLAN.md); TRD at `TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md`.
 
 ## Context loaded
@@ -22,6 +22,8 @@
   - Before starting the workers (04:07Z), "start worker subagent assignment fresh context independence". It returned the worker assignment template, which the assignments follow.
   - Before installing the visual tools (05:23Z), "install npm Playwright Chromium visual verification Node". It returned `memory-c272-homebrew-shared-dependency`. The install used the Node.js 22 already on the machine and made no Homebrew change.
   - Before committing retained evidence (05:36Z), "commit retained evidence receipt staged payload ignored files". It returned `memory-c272-ignored-evidence-files` (needs_review: `.gitignore` excludes `*.log`). The published evidence holds no log file. At this checkpoint every file in both run receipts is tracked by Git with its recorded digest.
+  - Before creating the checks worktree (05:59Z), "detached checks worktree own venv routine driver resolved temporary directory". It returned `memory-routine-driver-partial-copy` (reviewed). No C273 record cites `.claude/`, so its failure mode does not arise.
+  - Before committing the OntoKin route's published deliveries (06:22Z), the evidence query again returned `memory-c272-ignored-evidence-files`. Every file of the run's receipt is checked against `git ls-files` after staging.
   - No recall was run when the package run at `c75c71e4` failed. Its cause was read from the traceback (see Verification).
 - Review (TASK-005): `localized-repair-qualification` was reviewed through `memory-apply` at 2026-11-29T03:42:35Z by the Director. It was a self-review of the record's four bound sources at `3a250c18` (support `supported`, applicability `current`), and its computed assessment reads `reviewed_current`. Unresolved applicability: none for the relied-on records.
 
@@ -37,10 +39,11 @@
 ## Work
 
 - Requirements completed, incomplete, blocked, and excluded:
-  - Done: REQ-001, REQ-006 to REQ-009, REQ-011 to REQ-014, REQ-018 and REQ-019.
-  - Not done: the rest, which wait for the final checks, the report, the audit, the review or the closing. None is blocked. Exclusions are as in REQUIREMENTS.md.
+  - Done: REQ-001 to REQ-014, REQ-016 to REQ-020, REQ-022 to REQ-024, REQ-026 and REQ-029 to REQ-032; see the [audit](../../../engineering/localized-repair-c273/REQUIREMENTS-AUDIT.md).
+  - Partly met: REQ-015 and REQ-021, which wait for the review, and REQ-025, which waits for the closeout.
+  - Not met yet: REQ-027 (TASK-034) and REQ-028 (TASK-035 to TASK-037). None is blocked. Exclusions are as in REQUIREMENTS.md.
 - Completed acceptance items and last completed gate:
-  - TASK-001 to TASK-030 are done. The last gate is TASK-027.
+  - TASK-001 to TASK-033 are done. The last gate is TASK-033: the checks of the candidate ([CHECKS.json](../../../engineering/localized-repair-c273/evidence/CHECKS.json)), the [report](../../../engineering/localized-repair-c273/REPORT.md) and the [requirements audit](../../../engineering/localized-repair-c273/REQUIREMENTS-AUDIT.md).
   - Both distinct delivered GLB files passed the Khronos validator with no error or warning, and the truncated copy was refused.
   - The edited V1 playback was inspected in the offline viewer, and the doctor shows `visual-verification` ready in this worktree.
   - Evidence: [evidence/visual/](../../../engineering/localized-repair-c273/evidence/visual/PLAYBACK.md).
@@ -51,7 +54,7 @@
   - The plan tracker is not mutated, because its skill acts only on explicit invocation; the task record is the ledger.
   - The package run at `028e6e4e` is superseded by the runs at `2533f581`, which add the end-to-end controls E10 to E14. Its evidence is kept.
   - Frames and run output stay beside the clone (DEC-012).
-- Remaining items: TASK-031 (checks), TASK-032 (report, closing effort entries), TASK-033 (requirements audit), TASK-034 (independent review), TASK-035 to TASK-037 (integration, branch disposition, closing).
+- Remaining items: TASK-034 (independent review), TASK-035 to TASK-037 (integration, branch disposition, closing).
 - Learning checkpoint result and capture preference: not yet applied; due at TASK-037.
 
 ## Environment
@@ -72,17 +75,21 @@
 ## Verification
 
 - Commands actually executed and observed outcomes:
+  - TASK-031, recorded in [CHECKS.json](../../../engineering/localized-repair-c273/evidence/CHECKS.json):
+    - The routine driver ran at `0152fc8f` in the detached worktree `c273-driver`, with the resolved temporary directory, in 1,249 s, with the source unchanged. Its unit-test step ran 5,077 tests. The one failure (`test_force_contract…test_original_corpus_and_author_remain_byte_identical`) and the three skips equal main's recorded run at `3b723bd4` by test ID and reason: main's known baseline, nothing new or worse. Its six other steps passed.
+    - The focused checks at `0152fc8f` all passed: the checks (68 tests), the harness (13), the design (16), C255 (31), and C272's observer regression with its tests (13 groups, 309 methods). The documentation verifier, the workflow check (17 tasks) and the knowledge-summary check passed too.
+  - The harness's tests passed again after `harness/publish_evidence.py` changed.
   - The package entry passed twice at `2533f581`, and the two runs compare equal ([REPLAY.json](../../../engineering/localized-repair-c273/evidence/package-run/2533f581/REPLAY.json)). It passed twice at `028e6e4e` too, now superseded.
   - The focused tests and C255's tests passed on the merged tree at TASK-021.
   - The format validation and the playback capture passed (TASK-027), and so did the visual doctor.
 - Failures:
   - The package run at `c75c71e4` stopped with a ValueError at the reader's corruption controls: the harness's `glb_edit.py` shadowed the checks' module of the same name. It is recorded in [FAILED-RUN.json](../../../engineering/localized-repair-c273/evidence/package-run/failed-c75c71e4/FAILED-RUN.json), and the fix renamed the harness's module (`028e6e4e`).
   - An earlier launch failed before it started, because its log directory did not exist.
-- Pending and not-run checks: TASK-031's routine driver and the final focused, C255, C272, documentation, workflow and knowledge-summary checks at the code-final revision.
+- Pending and not-run checks: the independent review (TASK-034); the checks of the resulting main after integration. Not run, with reasons in CHECKS.json: the driver's `--full` and `--force-agent` jobs, a separate conformance run and hosted CI.
 - Durable logs, review findings, and evidence links: working output in `../OntoKin-local/c273/`; published evidence under `docs/engineering/localized-repair-c273/evidence/`.
 - Evidence locations and hashes: each run's RECEIPT.json lists its published files with SHA-256; START-STATE.json lists the inventory and read-set.
 - Relevant validation/CI results and source revisions: no hosted CI requested.
-- Current review eligibility and any changes since review: the review candidate is the revision after TASK-031 to TASK-033; no review yet.
+- Current review eligibility and any changes since review: the candidate is the commit of this checkpoint; no review yet.
 
 ## Recovery
 
@@ -97,7 +104,7 @@
 
 ## Coordination
 
-- Active workers and reserved files: none active. The design (`blender_route/`) and the checks (`checks/`) are merged into the scope branch, and their worktrees `../OntoKin-worktrees/c273-design` and `c273-checks` remain until TASK-036.
+- Active workers and reserved files: none active. The design (`blender_route/`) and the checks (`checks/`) are merged into the scope branch. Their worktrees `../OntoKin-worktrees/c273-design` and `c273-checks` remain until TASK-036, beside the detached `c273-driver` (the driver's checkout at `0152fc8f`) and `c273-review` (prepared for the reviewer).
 - Actual subagents, assigned scopes, and unresolved worker activity: none unresolved. [WORKER-DESIGN.md](WORKER-DESIGN.md) and [WORKER-CHECKS.md](WORKER-CHECKS.md) record the assignments and returns. The application's internal agent identifiers are not published.
 - Integration owner, expiry, and latest verified ownership record: no lease held; STATUS at `9b8a7427` records it released.
 - Lease status: released.
@@ -106,19 +113,19 @@
 ## Continuation
 
 - One exact next action, inputs, acceptance gate, and stopping condition:
-  - TASK-031: tell the owner the routine driver's cost (about 20 minutes), then run `tools/check_local.py` at the code-final revision with the resolved TMPDIR and its output outside the checkout.
-  - With it, run the focused tests (checks, harness, design), C255's and C272's tests, the documentation verifier, the workflow check and `knowledge-summary --check`.
-  - Classify each failure against main's recorded run, and write `evidence/CHECKS.json`.
-- The condition that makes that action safe and useful to execute: the code is final for the package. TASK-032 and TASK-033 change records only.
+  - TASK-034: commit the review assignment naming this checkpoint's commit as the candidate, move `c273-review` to it, and start one fresh subagent as the reviewer.
+  - The review covers the contract, the applicability record, the reader with its controls, the extension as a separate item, the fairness of the design, the harness and controls, the admission record, CHECKS.json and the evidence for every requirement. It is written outside the checkout and copied into `evidence/review-1/`.
+  - Resolve each mandatory finding and have the affected change reviewed again before TASK-035.
+- The condition that makes that action safe and useful to execute: the candidate is committed and pushed, and the reviewer built none of it.
 
 ## Delivery
 
-- Local checkpoint status: TASK-001 to TASK-030 committed and pushed with this checkpoint.
+- Local checkpoint status: TASK-001 to TASK-033 committed and pushed with this checkpoint.
 - Verified push state, or unconfirmed: each checkpoint is read back with `git ls-remote` after its push.
 - Actual merge/resulting-main checks, or remaining integration gate: not integrated.
 - Branch retention/deletion evidence, or exact pending cleanup instruction: branches active.
 - Durable evidence references: START-STATE.json, SETUP-EFFORT.md, the package-run evidence, ADMISSION.json, evidence/visual/.
 - Integration state separate from saved-delivery state: not integrated; no ZIP required in local mode.
-- Published checkpoint revision and readback result: recorded after this checkpoint's push in the next one.
+- Published checkpoint revision and readback result: the previous checkpoint `0152fc8f` equalled `refs/heads/work/c273-blender-python-route` on the remote at 2026-11-29T05:58:57Z (`git ls-remote`). This checkpoint's readback is recorded in the next one.
 - (browser) Required session ZIP delivery still open, with intended filename and folder: not applicable.
 - (browser) Latest confirmed saved recovery/handoff identity, version, size and SHA-256: not applicable.

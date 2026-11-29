@@ -87,3 +87,27 @@ another branch; launch no further worker.
 - Context it reports receiving besides this assignment: the project's CLAUDE.md and AGENTS.md and the owner's private memory index, which it did not use for task state.
 - Verdict: agreement with contract version 2, with one objection (3.5's "no velocity anywhere" contradicted the move action's velocity), three questions (where a rack's box size lives; the manifest's closure layout; the entry holding the whole assembly) and four assumptions about the build command. It read nothing forbidden.
 - Resolution: contract version 3 (`5218c840`) accepts the objection and answers each question and assumption; the Director checked nested string lists and exit status 3 in Blender. Round 2 was sent after version 3 was committed, before any code.
+
+## Round 2 (build), as returned
+
+- Returned at 2026-11-29T04:55:18Z. Usage reported by the application at the end of round 2: 404,279 tokens, 45 tool uses, 1,108,096 ms; whether the count includes round 1 is not stated.
+- Commit `25b68154497dff86eff426cf3ff032a4f19ce03c` on `work/c273-design`, pushed; the worker read the remote head back with `git ls-remote`.
+- Paths, all under `blender_route/`, and nothing outside it changed:
+  - `route/definitions.py`, `route/build.py`, `route/unit_check.py`;
+  - `route/quantities.py`, an extra file with role `support` that holds the unit table and conversions;
+  - `start/start-065/assembly.py` and `start/start-075/assembly.py`;
+  - `answers/endpoint-075/`, `answers/endpoint-065/` and `answers/candidate-075kg/`, each with its `assembly.py`;
+  - three test files, `MANIFEST.json` (SHA-256 `edb680fd…`) and `README.md`.
+- Checks it reports:
+  - All 16 tests pass with `-I -B`, run from the repository root and from the folder, and no bytecode is written.
+  - Each start was built twice into new directories. `start-065` gave `2570fd5d…` (131,468 bytes) both times and `start-075` gave `98aa6d82…` (131,428 bytes) both times, and `cmp` found each pair identical.
+  - The candidate exits with status 3, prints exactly one `C273-REFUSAL` line with the values A.3 requires and leaves the output directory empty. A missing or non-empty output directory gives exit status 2, and nothing is written.
+  - Each GLB has 18 nodes carrying the 18 keys, with roots `first` and `second`. Only the two `assembly` records carry extras, and there are no extensions. The one animation has three linear channels of 49 keys each over 0 to 2 s, and each sphere has 482 positions and 960 triangles.
+  - The manifest's digests, recomputed from the files and from the committed blobs, show no mismatch.
+- Open points it reports:
+  - The tween keys the blade's location and rotation at every frame, so its center follows the arc about the pivot. The move uses linear keys at frames 0 and 48.
+  - An unknown unit or a bare number is an entry error (exit status 2), not a refusal.
+  - It wrote no reader or checker into the design. Its development scripts and run summary are working output beside the clone.
+  - The independent review was not yet done.
+- Context: its round-2 report names nothing beyond what round 1 reported.
+- Director's inspection: the commit changes only `blender_route/`. It was merged into the scope branch without a forced update (`cb0251e5`), and the design was then exercised through the harness (`9bc5899e`).

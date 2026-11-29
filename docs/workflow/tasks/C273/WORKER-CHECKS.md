@@ -109,3 +109,33 @@ no further worker.
 - Context it reports receiving besides this assignment: the project's CLAUDE.md and AGENTS.md and the owner's MEMORY.md index, which it did not use for task state. Besides its allowed reads it saw, through a search for a memory record, one line each of the TRD and the session checkpoint.
 - Verdict: agreement with contract version 2 provided nine points were settled: reader faults versus observations and the scale of pose rows; no replacement for C255's provenance check; decoded placement in an exact sign-sensitive comparison; cross-checks weaker than C272's G3; no locality gate for the Blender route; four rows that could not fail; three mapping gaps; open record formats for the extension; and the permitted test fixtures.
 - Resolution: contract version 3 (`5218c840`) settles each point; round 2 was sent after version 3 was committed, before any code.
+
+## Round 2 (build), as returned
+
+- Returned at 2026-11-29T05:19:29Z. Usage reported by the application at the end of round 2: 635,398 tokens, 77 tool uses, 2,541,272 ms.
+- Commit `cdba46f28eda8002eef6b384f9625542f54d741b` on `work/c273-checks`, pushed; the worker read the remote head back with `git ls-remote`. All 30 new files are under `checks/`, and nothing outside it changed.
+- Paths:
+  - `glb_reader.py`, `score_route.py` and `judge.py` (`judge_case`, the case judgment);
+  - `route_extension.py` with `EXTENSION-CONTRACT.md`;
+  - `corruption_controls.py` and `extension_controls.py`;
+  - the fixtures: a Blender probe GLB of its own and a synthetic 18-node GLB;
+  - the tests, `README.md` (exact return shapes) and `results/`.
+- Checks it reports:
+  - All 68 focused tests pass.
+  - C255's 31 tests pass unchanged, and every C255 file equals the base (recorded in `results/RUN.json`).
+  - On the probe, two exports are identical. World matrices match the authored ones within 1.1e-7, and vertices, float32 colors, records and stored times match exactly. The scoring fails the probe, as a non-assembly must, and gives a reason for every failed or incomplete row.
+  - The synthetic V1, V2 and N1 pass `judge_case`. The locality gate fails an unrelated change of 1e-4 m that C255 itself accepts.
+  - The controls C01 to C10, P01 and X01 to X18 pass, and so does the documentation check.
+- Open points it reports:
+  - Every difference from C255 is tabled with its reason in `EXTENSION-CONTRACT.md`: the A.3 fields, recomputed source revisions, a closure bound to the manifest with patch and token locality, N1 credit for `script_unit_validator` only, the 12-field rebuild record, the tools, the source scans and the provenance join without `semanticOrigin`.
+  - It asks for review of these choices:
+    - contract 3.4's profile statements are judged as failing rows;
+    - changed tokens need only overlap the patch;
+    - its own lists of matter keys, physics-extension names and unit spellings, and the reader's size bounds;
+    - when a node has several animated properties, its pose time is the stored time farthest from the requested one.
+  - On the probe, the controls that depend on the assembly's identities show the alteration only in the reader's output, and are labelled so.
+  - One test imports the harness's `records`, `staging` and `rebuild`, to confirm that the extension accepts the record they write.
+  - It had not done the runs on actual deliveries (PHASE-006) or the independent review.
+  - It never read the design branch or `blender_route/`.
+- Context: its round-2 report names nothing beyond what round 1 reported.
+- Director's inspection: the commit adds files under `checks/` only. It was merged without a forced update (`a7db3505`), and the checks were then run on the actual deliveries (`c75c71e4`).

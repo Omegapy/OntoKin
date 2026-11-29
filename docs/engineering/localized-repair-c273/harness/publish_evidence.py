@@ -7,9 +7,15 @@ From a package output directory it copies what the record needs and nothing mach
 the structured results of both routes, each Blender case's accepted-state record in digest form
 with its decision, exchange record, outcome and rebuild record, a summary of each case judgment
 (verdict, faults, rows, per-property table, largest errors, locality), the protocol exercise, the
-controls, and the distinct delivered GLB files, which the repository then holds byte for byte.
+controls, and the distinct delivered files of both routes: the Blender route's GLB files and the
+OntoKin route's GLB and semantic sidecar files, which the repository then holds byte for byte.
 Every absolute path is replaced by a label; a receipt lists each published file with its size and
 SHA-256. Standard library only; it computes no expected value.
+
+    ... publish_evidence.py --run RUN --label RUN --out DIR --complete
+
+adds the OntoKin route's delivered files to an existing publication of the same run, leaves every
+file already there unchanged, and rewrites the receipt over the whole directory.
 """
 from __future__ import annotations
 
@@ -55,18 +61,64 @@ def summary_of_judgment(judgment: dict) -> dict:
     return out
 
 
+def ontokin_deliveries(run: Path, target: Path) -> list[str]:
+    """Copy the OntoKin route's distinct delivered GLB and sidecar files byte for byte."""
+    found = {}
+    for case in CASES:
+        for which in ("start", "retained"):
+            base = run / "ontokin" / "delivery" / "cases" / case / "record" / "files" / which
+            for name in ("scene.glb", "scene.semantic.json"):
+                raw = (base / name).read_bytes()
+                stem, suffix = name.split(".", 1)
+                found[f"{stem}-{hashlib.sha256(raw).hexdigest()[:12]}.{suffix}"] = raw
+    folder = target / "ontokin" / "deliveries"
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, raw in sorted(found.items()):
+        path = folder / name
+        if path.exists() and path.read_bytes() != raw:
+            raise SystemExit(f"{path.relative_to(target)} exists with other bytes")
+        path.write_bytes(raw)
+    return sorted(found)
+
+
+def write_receipt(target: Path, label: str, revision: str) -> list[dict]:
+    """List every published file except the receipt itself, refusing any machine path."""
+    receipt = []
+    for path in sorted(p for p in target.rglob("*") if p.is_file() and p != target / "RECEIPT.json"):
+        data = path.read_bytes()
+        if PATH_PATTERN.search(data.decode("latin-1")):
+            raise SystemExit(f"a machine path is left in {path.relative_to(target)}")
+        receipt.append({"path": path.relative_to(target).as_posix(), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+    write(target / "RECEIPT.json", {"schema": "ontokin.c273.evidence-receipt/1", "label": label,
+                                    "revision": revision, "files": receipt})
+    return receipt
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--label", required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--complete", action="store_true",
+                        help="add the OntoKin route's delivered files to an existing publication of the same run")
     args = parser.parse_args()
     run, out = args.run.resolve(), args.out.resolve()
     labels = {str(run): f"<package-run {args.label}>", str(run.parent.parent.parent.parent): "<parent of the clone>"}
     target = out / args.label
+    results = json.loads((run / "RESULTS.json").read_text(encoding="utf-8"))
+    if args.complete:
+        published = json.loads((target / "RESULTS.json").read_text(encoding="utf-8"))
+        if published.get("revision") != results["revision"]:
+            raise SystemExit("the existing publication is of another run")
+        before = {p: p.read_bytes() for p in target.rglob("*") if p.is_file() and p != target / "RECEIPT.json"}
+        added = ontokin_deliveries(run, target)
+        if any(p.read_bytes() != raw for p, raw in before.items()):
+            raise SystemExit("a published file changed")
+        receipt = write_receipt(target, args.label, results["revision"])
+        print(json.dumps({"files": len(receipt), "added": added}))
+        return 0
     if target.exists():
         raise SystemExit("the evidence directory for this label exists already")
-    results = json.loads((run / "RESULTS.json").read_text(encoding="utf-8"))
     write(target / "RESULTS.json", scrub(results, labels))
     write(target / "ontokin" / "RESULTS.json", scrub(json.loads((run / "ontokin" / "RESULTS.json").read_text()), labels))
     glbs = {}
@@ -92,15 +144,10 @@ def main() -> int:
                 for line in (run / "blender" / "protocol" / "record" / "exchanges.jsonl").read_text().splitlines()), encoding="utf-8")
     write(target / "blender" / "controls" / "end-to-end.json", scrub(json.loads((run / "blender" / "controls" / "end-to-end.json").read_text()), labels))
     write(target / "blender" / "controls" / "reader.json", scrub(results["routes"]["blender-python"]["controls"]["reader"], labels))
-    receipt = []
-    for path in sorted(p for p in target.rglob("*") if p.is_file()):
-        data = path.read_bytes()
-        if PATH_PATTERN.search(data.decode("latin-1")):
-            raise SystemExit(f"a machine path is left in {path.relative_to(target)}")
-        receipt.append({"path": path.relative_to(target).as_posix(), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
-    write(target / "RECEIPT.json", {"schema": "ontokin.c273.evidence-receipt/1", "label": args.label,
-                                    "revision": results["revision"], "files": receipt})
-    print(json.dumps({"files": len(receipt), "bytes": sum(r["bytes"] for r in receipt), "glbs": sorted(d[:12] for d in glbs)}))
+    ontokin = ontokin_deliveries(run, target)
+    receipt = write_receipt(target, args.label, results["revision"])
+    print(json.dumps({"files": len(receipt), "bytes": sum(r["bytes"] for r in receipt), "glbs": sorted(d[:12] for d in glbs),
+                      "ontokinDeliveries": ontokin}))
     return 0
 
 
