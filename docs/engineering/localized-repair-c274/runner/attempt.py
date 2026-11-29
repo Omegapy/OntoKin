@@ -102,7 +102,8 @@ class Hooks:
             self._limit("wallSecondsPerAttempt", round(self.counters.elapsed(), 3))
             verdict = Verdict(True, "limit:wallSecondsPerAttempt", execute_tools=False)
         elif reply.incident:
-            self._incident(reply.incident.get("kind", "provider_error"), reply.incident.get("detail", ""))
+            self._incident(reply.incident.get("kind", "provider_error"), reply.incident.get("detail", ""),
+                           {"providerReport": reply.incident, "call": call})
             verdict = Verdict(True, "incident", execute_tools=False)
         elif state == "missing":
             self._incident("usage_missing", "the call's usage lacks input or output tokens; the token limit cannot be shown to hold",
