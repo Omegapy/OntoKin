@@ -98,6 +98,38 @@ def record_controls(judge, materials: dict, manifest: dict, manifest_raw: bytes,
     rows.append(control("E08a", "inconsistent rebuild", "the rebuilt GLB differs from the delivered one in one stored sample",
                         v(inconsistent, "V1"), v1_clean))
 
+    def regraft(doc):
+        """second.fingers["top"], with its blade, moved from the second rack to the first."""
+        top = glb_edit.node_index(doc, ["keyed-rack", "demo", "second", "fingers", "top"])
+        first = glb_edit.node_index(doc, ["keyed-rack", "demo", "first"])
+        second = glb_edit.node_index(doc, ["keyed-rack", "demo", "second"])
+        doc["nodes"][second]["children"].remove(top)
+        doc["nodes"][first]["children"].append(top)
+        return doc
+    rows.append(control("E10", "changed ownership", "second.fingers[\"top\"] with its blade moved under the first rack in the GLB hierarchy; the records carry the altered GLB consistently",
+                        v(_with_artifact(v1, glb_edit.edit_json(glb, regraft)), "V1"), v1_clean))
+
+    def record_edit(key, change):
+        def edit(doc):
+            change(doc["nodes"][glb_edit.node_index(doc, key)]["extras"]["assembly"])
+            return doc
+        return edit
+    lower = ["keyed-rack", "demo", "first", "fingers", "lower"]
+    upper = ["keyed-rack", "demo", "first", "fingers", "upper"]
+    rows.append(control("E11", "changed hinge relation", "the hinge of first.fingers[\"lower\"] declared about Blender's +Z instead of −Y, the geometry and motion unchanged",
+                        v(_with_artifact(v1, glb_edit.edit_json(glb, record_edit(lower, lambda r: r["hinge"].update(axis=[0.0, 0.0, 1.0])))), "V1"), v1_clean))
+    rows.append(control("E12", "changed follow", "the follow of first.fingers[\"upper\"] declared with the offset 0.7 m instead of 0.6 m, the geometry and motion unchanged",
+                        v(_with_artifact(v1, glb_edit.edit_json(glb, record_edit(upper, lambda r: r["follow"].update(offset_m=[0.0, 0.0, 0.7])))), "V1"), v1_clean))
+    rows.append(control("E13", "correct value, wrong unit", "the selected blade's length parameter declared in cm instead of m, its value unchanged",
+                        v(_with_artifact(v1, glb_edit.edit_json(glb, record_edit(SELECTED_BLADE, lambda r: r["parameters"]["length"].update(unit="cm")))), "V1"), v1_clean))
+    n1_glb = n1["retained"]["artifacts"]["assembly.glb"]
+    altered = glb_edit.set_output(n1_glb, ["keyed-rack", "demo", "first"], "translation", 1.5, lambda xyz: [xyz[0], xyz[1], xyz[2] + 0.0001])
+    rejected_altered = copy.deepcopy(n1)
+    rejected_altered["retained"]["artifacts"] = {"assembly.glb": altered}
+    rejected_altered["rebuild"]["artifacts"] = {"assembly.glb": altered}
+    rows.append(control("E14", "rejected candidate that altered retained bytes", "after N1's refusal the retained GLB differs from the start's in one stored sample (0.1 mm)",
+                        v(rejected_altered, "N1"), v(n1, "N1")))
+
     negated = glb_edit.map_outputs(glb, SELECTED_BLADE, "rotation", lambda q: [-c for c in q])
     rows.append(control("P03", "positive: quaternion sign", "every stored rotation keyframe of the selected blade alone negated in the GLB bytes; judged end to end",
                         None, v(_with_artifact(v1, negated), "V1"), positive=True))

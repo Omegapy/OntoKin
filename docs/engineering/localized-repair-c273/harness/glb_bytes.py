@@ -95,6 +95,13 @@ def set_output(raw: bytes, key: list[str], path: str, time_s: float, change) -> 
     return join(json_bytes, bytes(new))
 
 
+def edit_json(raw: bytes, change) -> bytes:
+    """Apply ``change(document)`` to the parsed JSON chunk; the BIN chunk keeps its bytes."""
+    doc, _, binary = split(raw)
+    doc = change(doc)
+    return join(json.dumps(doc, separators=(",", ":"), allow_nan=False).encode("utf-8"), binary)
+
+
 def map_outputs(raw: bytes, key: list[str], path: str, change) -> bytes:
     """Apply ``change(values) -> values`` to every stored keyframe of key's channel."""
     doc, json_bytes, binary = split(raw)
