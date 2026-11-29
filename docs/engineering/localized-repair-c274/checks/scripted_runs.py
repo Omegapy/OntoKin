@@ -5,7 +5,8 @@
 
 This file runs as a child process of ``deliveries.py`` so that the checks' own process never
 imports the product: here C272's unchanged ``runner.run_case`` drives the real Agent/0.2 service
-for V1, V2 and N1, and C272's unchanged ``rebuild.rebuild_case`` rebuilds each retained source in
+for V1, V2 and N1 (and, with C272's own variant hook, V1 written as ``0.750[m]``, a further
+accepted state for the tests), and C272's unchanged ``rebuild.rebuild_case`` rebuilds each retained source in
 a new empty workspace with an installed environment that ``deliveries.py`` verified; or C273's
 unchanged ``client.run_case`` takes each case through the shared harness with the recorded
 Blender executable, its rebuild included. Each reused file is checked against its pin first.
@@ -46,8 +47,12 @@ def ontokin(out: Path, install_env: Path | None) -> dict:
         (work / "workspaces").mkdir(parents=True)
         (work / "home").mkdir()
         os.symlink(install_env, work / "install-env")
-    for case in CASES:
-        outcome = runner.run_case(case, out)
+    def other_form(patch, program):
+        """A correct change in another textual form (0.750[m]): a further actual accepted state."""
+        return [{**patch, "replacement": "0.750[m]"}]
+    for case, label, variant in [(c, c, None) for c in CASES] + [("V1", "V1-other-form", other_form)]:
+        outcome = runner.run_case(case, out, label=label, variant=variant)
+        case = label
         row = {"status": outcome["status"], "error": outcome.get("error")}
         if outcome["status"] == "completed" and install_env is not None:
             authority = json.loads((out / "cases" / case / "record/authority.json").read_text())

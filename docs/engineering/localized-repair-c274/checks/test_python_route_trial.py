@@ -98,7 +98,8 @@ class OntoKinAuthority(unittest.TestCase):
         oracle = reuse.oracle_c272()
         corpus = oracle.load_corpus(reuse.REPO)
         score = reuse.c272()["score"]
-        for case, d in deliveries.scripted("ontokin")["cases"].items():
+        cases = deliveries.scripted("ontokin")["cases"]
+        for case, d in ((c, cases[c]) for c in ("V1", "V2", "N1")):
             with self.subTest(case=case):
                 authority = {"schema": "ontokin.c255.inert-authority/0.1", "attemptId": f"c272-{case}", "caseId": case,
                              "start": d["start"], "candidate": d["candidate"], "retained": d["retained"], "decision": d["decision"]}

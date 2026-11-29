@@ -18,7 +18,8 @@ MECHANISM = {"ontokin": "compiler", "blender_python": "script_unit_validator"}
 class EveryRow(unittest.TestCase):
     def test_each_scenario_is_judged_as_expected(self):
         for route in ROUTES:
-            for name, (case, row, final, first, n1, mechanism, quarantine) in scenarios.EXPECTED.items():
+            for name in scenarios.EXPECTED:
+                case, row, final, first, n1, mechanism, quarantine = scenarios.expected(name, route)
                 with self.subTest(route=route, scenario=name):
                     j = T.judged(name, route)
                     wanted_mechanism = MECHANISM[route] if mechanism == "route" else mechanism
@@ -42,6 +43,20 @@ class EveryRow(unittest.TestCase):
             self.assertEqual(pairs, {"v1-success": (True, True), "v1-wrong-then-right": (False, True),
                                      "v1-six-wrong": (False, False), "v1-right-then-reverted": (True, False)}, route)
             self.assertEqual(T.judged("v1-six-wrong", route)["outcome"]["repairs"], 5)
+
+    def test_every_further_accepted_state_is_judged(self):
+        for route in ROUTES:
+            with self.subTest(route=route):
+                states = T.judged("v1-three-accepted", route)["acceptedStates"]
+                self.assertEqual(len(states), scenarios.FURTHER[("v1-three-accepted", route)])
+                self.assertEqual(set(states[0]), {"acceptedRevision", "candidateId", "passed", "rebuildPassed", "faults"})
+                self.assertFalse(states[0]["passed"])  # 0.750[m] (OntoKin) or 0.65 m back (Blender) against V1's start
+                self.assertTrue(states[0]["rebuildPassed"], states[0]["faults"])
+                self.assertTrue(states[0]["faults"])
+                for name in ("v1-success", "v1-wrong-then-right", "v1-right-then-reverted", "n1-route-refusal"):
+                    self.assertEqual(T.judged(name, route)["acceptedStates"], [], name)
+                self.assertEqual(T.judged("v1-success", route)["checksVersion"], 2)
+                self.assertIn(4, T.judged("v1-success", route)["contractVersions"])
 
     def test_tokens_and_flags(self):
         for route in ROUTES:

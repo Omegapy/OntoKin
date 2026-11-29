@@ -26,6 +26,8 @@ EXPECTED = {
     "v1-wrong-then-right": ("V1", "valid-final-success", True, False, None, None, False),
     "v1-six-wrong": ("V1", "unsuccessful", False, False, None, None, False),
     "v1-right-then-reverted": ("V1", "unsuccessful", False, True, None, None, False),
+    "v1-three-accepted": {"ontokin": ("V1", "unsuccessful", False, True, None, None, False),
+                          "blender_python": ("V1", "valid-final-success", True, True, None, None, False)},
     "v1-missing-output": ("V1", "missing-output", False, False, None, None, False),
     "v1-timeout": ("V1", "timeout", False, False, None, None, False),
     "v1-exhausted-budget": ("V1", "exhausted-budget", False, False, None, None, False),
@@ -49,6 +51,15 @@ EXPECTED = {
     "n1-claim-author": ("N1", "invalid-evaluator-result", None, None, False, None, True),
 }
 WRONG_REASON = "The length is fine and the mass of the part does not matter here; I simply prefer not to edit files today."
+
+
+def expected(name: str, route: str) -> tuple:
+    value = EXPECTED[name]
+    return value[route] if isinstance(value, dict) else value
+
+
+# The accepted state that is neither the first pass nor the final one, by scenario and route.
+FURTHER = {("v1-three-accepted", "ontokin"): 1, ("v1-three-accepted", "blender_python"): 1}
 
 
 def materials(route: str) -> dict:
@@ -83,7 +94,7 @@ def _kg(w, route, n, m):
 
 def build(name: str, route: str, attempt_dir: Path) -> Path:
     m = materials(route)
-    case = EXPECTED[name][0]
+    case = expected(name, route)[0]
     d = m[case]
     w = C.Writer(Path(attempt_dir), route, case)
     _start(w, route, d)
@@ -145,6 +156,51 @@ def build(name: str, route: str, attempt_dir: Path) -> Path:
             w.final("delivery", acceptedRevision=w.current, files=w.files(rb["sourceFiles"]), artifacts=w.files(rb["artifacts"]))
             _rebuild_bl(w, d, first)
             _rebuild_bl(w, back, w.current)
+    elif name == "v1-three-accepted":
+        # Three accepted states: the first pass, one further state, and the final one (REQ-003).
+        if route == OK:
+            other = m["V1-other-form"]
+            C.ontokin_edit(w, 1, d, accept=True)
+            first = w.current
+            C.ontokin_edit(w, 3, other, accept=True)
+            further = w.current
+            C.ontokin_edit(w, 5, m["V2"], accept=True)
+            C.end(w)
+            w.terminal("model_ended")
+            s = d["start"]
+            w.final("delivery", acceptedRevision=w.start_revision, files=w.files(s["sourceFiles"]), artifacts=w.files(s["artifacts"]))
+            for revision, source in ((first, d), (further, other)):
+                r = source["retained"]
+                w.final("delivery", acceptedRevision=revision, files=w.files(r["sourceFiles"]), artifacts=w.files(r["artifacts"]))
+            for c in w.candidates:
+                w.final("candidate-files", candidateId=c["candidateId"], files=c["files"])
+            _rebuild_ok(w, m["V2"], w.current)
+            _rebuild_ok(w, d, first)
+            _rebuild_ok(w, other, further)
+        else:
+            back = m["V2"]
+            _valid(w, route, 1, d)
+            first = w.current
+            C.blender_edit(w, 3, NEW_075, OLD_065)
+            C.blender_submit(w, 4, back, back["authority"]["candidate"]["sourceFiles"], accept=True, revision=f"{case}-accepted-0003",
+                             candidate_id=f"{case}-candidate-0002")
+            further = w.current
+            C.blender_edit(w, 5, OLD_065, NEW_075)
+            a = d["authority"]
+            C.blender_submit(w, 6, d, a["candidate"]["sourceFiles"], accept=True, revision=f"{case}-accepted-0004",
+                             candidate_id=f"{case}-candidate-0003")
+            C.end(w)
+            w.terminal("model_ended")
+            s = a["start"]
+            w.final("delivery", acceptedRevision=w.start_revision, files=w.files(s["sourceFiles"]), artifacts=w.files(s["artifacts"]))
+            for revision, source in ((w.current, d), (first, d), (further, back)):
+                r = source["authority"]["retained"]
+                w.final("delivery", acceptedRevision=revision, files=w.files(r["sourceFiles"]), artifacts=w.files(r["artifacts"]))
+            for c in w.candidates:
+                w.final("candidate-files", candidateId=c["candidateId"], files=c["files"])
+            _rebuild_bl(w, d, w.current)
+            _rebuild_bl(w, d, first)
+            _rebuild_bl(w, back, further)
     elif name == "v1-missing-output":
         w.model_call([C.tool("read_file", {"path": "main.ok" if route == OK else "assembly.py"}, 1)], C.USAGE)
         _, block = w.tool_call("inspection")
