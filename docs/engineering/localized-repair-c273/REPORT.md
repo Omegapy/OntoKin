@@ -248,9 +248,8 @@ fresh-context review. It accepted the corrected candidate `9e329f0b`
 - Its five optional notes are answered in [RESPONSE.md](evidence/review-1/RESPONSE.md).
 
 As agreed, the admission record was then completed with the reviewed revision in the
-records-only commit that adds this paragraph. The reviewer is asked to confirm that commit, and
-`evidence/review-1/CONFIRMATION.md` will record the confirmation. Until then, REQ-027's last
-step is open.
+records-only commit `ac5300df`. The reviewer confirmed that it changes no code and no result
+([CONFIRMATION.md](evidence/review-1/CONFIRMATION.md)).
 
 ## Checks of the candidate
 

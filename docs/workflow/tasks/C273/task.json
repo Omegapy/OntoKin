@@ -257,8 +257,12 @@
       "id": "REQ-021",
       "description": "A route admission record fills the route-level bindings outside the frozen run plan",
       "acceptance": "All 5 acceptance criteria of REQ-021 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/ADMISSION.json",
+        "docs/engineering/localized-repair-c273/evidence/review-1/REVIEW-2.md",
+        "docs/engineering/localized-repair-c273/evidence/review-1/CONFIRMATION.md"
+      ]
     },
     {
       "id": "REQ-022",
@@ -307,8 +311,13 @@
       "id": "REQ-027",
       "description": "An independent reviewer checks the exact candidate",
       "acceptance": "All 4 acceptance criteria of REQ-027 in TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md (revision 2), which states the requirement in full.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c273/evidence/review-1/REVIEW.md",
+        "docs/engineering/localized-repair-c273/evidence/review-1/RESPONSE.md",
+        "docs/engineering/localized-repair-c273/evidence/review-1/REVIEW-2.md",
+        "docs/engineering/localized-repair-c273/evidence/review-1/CONFIRMATION.md"
+      ]
     },
     {
       "id": "REQ-028",
@@ -1116,7 +1125,7 @@
       "depends_on": [
         "TASK-033"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c273/evidence/review-1/REVIEW.md"
       ],
@@ -1197,7 +1206,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-034: retain the reviewer's confirmation of the records-only commit that completes ADMISSION.json's reviewedRevision with 9e329f0b, and mark REQ-021 and REQ-027; then TASK-035 (integration under the lease), TASK-036 and TASK-037.",
+  "next_action": "TASK-035: acquire the main integration lease from the observed main, merge PR291 with its head as the expected head, read back the merge commit and tree, and run the documentation verifier, the workflow check and the package's entry on the resulting main; then TASK-036 (branches and worktrees) and TASK-037 (closeout, closing records, issue 290).",
   "blockers": [],
   "owner_waivers": []
 }

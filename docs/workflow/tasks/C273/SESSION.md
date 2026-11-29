@@ -2,11 +2,11 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-11-29T07:46Z; Director `c273-619c8efe6a1c` (Claude Code, desktop application, Code tab).
+- Checkpoint time and author identity: 2026-11-29T07:49Z; Director `c273-619c8efe6a1c` (Claude Code, desktop application, Code tab).
 - Task, session, and agent or tool identity: C273; one Director session, whose context was summarized once by the application at about 05:50Z. Work continued from the actual worktree, refs and files, not from the summary alone. Two workers were started at 2026-11-29T04:11Z as actual subagents of this session (Agent tool, general-purpose type, fresh context). The design worker (`work/c273-design`, final commit `25b68154`) and the checking worker (`work/c273-checks`, final commit `cdba46f2`) have both returned; neither is active.
 - Execution mode, and the entry document or record that declared it: `local`, declared by [LOCAL-START-HERE](../../../../LOCAL-START-HERE.md) in the owner's persistent clone (CLAUDE.md names it for persistent local development).
 - Worktree and branch: `../OntoKin-worktrees/c273`, `work/c273-blender-python-route`.
-- Current user objective and bounded milestone: execute PLAN-20261129-53596DA6, the direct Blender/Python route of the C253 comparison and the comparison package. TASK-001 to TASK-033 are done. TASK-034 is in progress: review 1 required changes, they are made, and review 2 inspects the corrected candidate. PHASE-009 (TASK-035 to TASK-037) remains.
+- Current user objective and bounded milestone: execute PLAN-20261129-53596DA6, the direct Blender/Python route of the C253 comparison and the comparison package. TASK-001 to TASK-034 are done: review 1 required changes, review 2 accepted `9e329f0b`, and the reviewer confirmed the completion commit. PHASE-009 (TASK-035 to TASK-037) remains.
 - Task, requirements, and plan paths: [task.json](task.json), [REQUIREMENTS.md](REQUIREMENTS.md), [PLAN.md](PLAN.md); TRD at `TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md`.
 
 ## Context loaded
@@ -40,9 +40,8 @@
 ## Work
 
 - Requirements completed, incomplete, blocked, and excluded:
-  - Done: REQ-001 to REQ-014, REQ-016 to REQ-020, REQ-022 to REQ-024, REQ-026 and REQ-029 to REQ-032; see the [audit](../../../engineering/localized-repair-c273/REQUIREMENTS-AUDIT.md).
-  - Partly met: REQ-015 and REQ-021, which wait for the review, and REQ-025, which waits for the closeout.
-  - Not met yet: REQ-027 (TASK-034) and REQ-028 (TASK-035 to TASK-037). None is blocked. Exclusions are as in REQUIREMENTS.md.
+  - Done: REQ-001 to REQ-024, REQ-026, REQ-027 and REQ-029 to REQ-032; see the [audit](../../../engineering/localized-repair-c273/REQUIREMENTS-AUDIT.md).
+  - Not met yet: REQ-025 (the closeout at TASK-037) and REQ-028 (TASK-035 to TASK-037). None is blocked. Exclusions are as in REQUIREMENTS.md.
 - Completed acceptance items and last completed gate:
   - TASK-001 to TASK-033 are done. The last gate is TASK-033: the checks of the candidate ([CHECKS.json](../../../engineering/localized-repair-c273/evidence/CHECKS.json)), the [report](../../../engineering/localized-repair-c273/REPORT.md) and the [requirements audit](../../../engineering/localized-repair-c273/REQUIREMENTS-AUDIT.md).
   - Both distinct delivered GLB files passed the Khronos validator with no error or warning, and the truncated copy was refused.
@@ -120,9 +119,10 @@
 ## Continuation
 
 - One exact next action, inputs, acceptance gate, and stopping condition:
-  - Review 2 accepted `9e329f0b`. This checkpoint's commit completes ADMISSION.json's `reviewedRevision` with it, answers review 2's notes N1, N3 and N5, and corrects one sentence of the report.
-  - Next, ask the reviewer to confirm this records-only commit, retain its confirmation, and mark REQ-021 and REQ-027. Then TASK-035 (integration under the lease), TASK-036 and TASK-037.
-- The condition that makes that action safe and useful to execute: the commit is pushed and changes records only.
+  - TASK-035: read main and the lease again, acquire the lease from the lease worktree `c273-lease` by a non-forced push, and merge PR291 with this checkpoint's commit as the expected head.
+  - Read back the merge commit and tree, and run the documentation verifier, the workflow check and the package's entry on the resulting main.
+  - Then TASK-036 (branches and worktrees) and TASK-037 (memory closeout, closing records, issue 290, lease release). If main moved, reconcile first; never force.
+- The condition that makes that action safe and useful to execute: review 2 accepted the candidate, and the reviewer confirmed the completion commit.
 
 ## Delivery
 

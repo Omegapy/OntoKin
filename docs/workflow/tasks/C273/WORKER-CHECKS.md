@@ -142,7 +142,7 @@ no further worker.
 
 ## Round 3 (review 1's findings), as returned
 
-- **The message.** It was sent at about 2026-11-29T06:52Z and continued the worker's own context.
+- **The message.** It was sent at 2026-11-29T06:52:58Z and continued the worker's own context. Both of its parts are retained verbatim below.
   - It gave review 1's findings M1 and M2 and observations O2 and O3 in the Director's words: the defect, the reviewer's evidence (a 19th node without extras passes), and the rows and controls to add.
   - An addendum asked for asserted fault codes in every control and for the reflection control C18.
   - It did not contain review 1 in full, in particular not review 1's item 6, which describes the design.
@@ -165,3 +165,67 @@ no further worker.
   - On its probe, which is not the assembly, most controls cannot raise their intended codes. They pass on reader-level evidence, labelled as such.
 - **Context.** Its round-3 report names no further context and does not restate that it read no design file. It reports using only its own fixtures and the delivered GLB artifacts.
 - **Director's inspection.** The commit changes 17 files, all under `checks/` (2 added, 15 modified), with C255 unchanged. It was merged at `1343526b`. Review 2 found the checks' imports unchanged: the standard library, their own modules, and C255 by pin.
+
+## Round 3 messages, as sent
+
+The two messages the Director sent for round 3, copied from the session's transcript; the review asked that their content be checkable.
+
+**Sent at 2026-11-29T06:52:58Z.**
+
+```text
+C273 checking worker, round 3: the independent review found a defect in the checks (M1) and a coverage gap (M2); please fix both in checks/ on work/c273-checks.
+
+This is the Director, continuing your assignment (WORKER-CHECKS.md). Your branch work/c273-checks is still at your commit cdba46f2. Your worktree ../OntoKin-worktrees/c273-checks is clean. No one else has changed checks/ since the merge.
+
+**M1 (mandatory, a defect in a check).**
+- The defect: `score_route.py` `profile_checks` judges none of contract 3.4's node statements (CONTRACT.md lines 207 to 211; line 240 says the reader reports the node count, keys, roots and hierarchy "for the shared checks to judge"):
+  - `scene` 0 is the only scene;
+  - its root nodes are exactly the two racks;
+  - there are exactly 18 nodes, each with the object record in `extras.assembly`, and no other node.
+- The reviewer's evidence: an actual V1 delivery with a 19th node added (a mesh and a translation, no `extras`) passes `score_delivery` and `judge_case`, both as a child of the second rack and as a third scene root. `_geometry`, `_pose_rows`, `cross_checks` and the locality gate skip unkeyed nodes. If the node has no mesh, the profile row fails, and with `extras: {}` the extras row fails; only a node with a mesh and no `extras` passes.
+- Why it matters: C256's reader refuses anything but its 18 object nodes, so this rule is easier for the Blender route (REQ-016).
+- Please add failing rows, each with its reason, for:
+  - a node count other than 18;
+  - any node without an `extras.assembly` key;
+  - scene 0's roots not exactly the two rack keys;
+  - more than one scene, if your profile does not already refuse it.
+
+**M2 (mandatory, coverage).** The controls table claimed that executed controls cover missing, extra or duplicate identity and an omitted object, but C03 changes only a node's display `name`. Please add corruption controls on actual bytes. Judge each through the reader and the scoring, as C01 to C10 are, and give each a clean twin that must pass:
+- (a) an extra object with a mesh and no `extras`, as a child of a rack;
+- (b) the same as a third scene root;
+- (c) a removed object: an unrelated leaf node deleted, with every node index re-mapped;
+- (d) a renamed identity key: one node's `extras.assembly.key` changed to a key outside the 18;
+- (e) an extra keyed object: a 19th node with a new key.
+
+The reviewer found that (c) to (e) are already rejected by existing rows, but no control executes them. (a) and (b) can only fail after M1. Keep the existing controls and ids, number the new ones C11 onward, and state each one's expected fault.
+
+**O2 (optional, recommended for parity with C256).** Refuse non-increasing sampler input times. Check the norm of every stored rotation keyframe, not only at the seven times, as profile faults with a control each. Glossing over these was optional in the review; do it if it stays small.
+
+**Constraints, as before.**
+- Own only checks/.
+- Do not read `blender_route/`, the design branch, the package runs' record directories under OntoKin-local (their `authority.json` and `files/` hold the design's closure) or the reviewer's probes under OntoKin-local/c273/review-1/ (they load those records).
+- You may use your own fixtures. You may also use the delivered GLB artifacts in `docs/engineering/localized-repair-c273/evidence/package-run/2533f581/blender/deliveries/` (artifact bytes only).
+- C255 stays pinned and unchanged, and no function takes a tolerance from a caller.
+- Apply memory-c272-sign-equivalence-control's lesson: alter the actual bytes and judge end to end.
+
+**Then:**
+- Run all your focused tests (`.venv/bin/python -I -B -m unittest discover -s docs/engineering/localized-repair-c273/checks`) and C255's tests. Update README.md, EXTENSION-CONTRACT.md if needed, and your `results/`.
+- Commit on work/c273-checks from cdba46f2, push, and read the head back with `git ls-remote`.
+- Return at most about 250 words: the commit, the changed files, each new row and control with its fault code, the tests and their outcomes, and anything left open.
+
+Do not update the task record, CURRENT, STATUS, the catalogs or another branch, and launch no further worker.
+```
+
+**Sent at 2026-11-29T07:01:01Z.**
+
+```text
+Addendum to round 3: also assert each corruption control's intended fault code, and add one reflection control (review 1, observation O3).
+
+**Assert the intended fault.** Your controls assert only "the fault fails and the twin passes". Please also assert each control's intended fault code: C01 to C10, P01 and your new ones. A control should pass only when that code is among the faults it raises.
+
+**Why C08 needs a companion.** The reviewer found C08 (reflection) is caught by the position tolerance of the second rack's blades, not by `RAW_REFLECTION`.
+
+**The new control.** A reflection that moves no observed position: scale `[1, 1, -1]` on the second rack's node. The reviewer saw it caught by `RAW_REFLECTION`. Add it as a control with its own clean twin, expecting `RAW_REFLECTION`.
+
+For information: my end-to-end controls in harness/ now assert their intended codes too. They add E15 and E16 (the extra unkeyed object as a child and as a root) and E17 (a removed object, which C255's `IDENTITY_SET` rejects). So please tell me, in your return, the exact fault code and detail your new node-set rows raise for an extra unkeyed node. My E15 and E16 will expect that code.
+```
