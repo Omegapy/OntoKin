@@ -179,6 +179,14 @@ write these forms; a difference shows as a record or component fault, never as a
     keeps its own checks (the candidate follows its own call; an unknown outcome needs its
     reconciliation). The row is incident after start. (Added after the Director's integrated control run.)
 
+14. **The limits in force under an amendment.** They are the frozen plan's `budgets` with each
+    entry of the amendment's `budgets` applied: an entry is `{old, new, reason}`, its value in force
+    is `new`, its `old` must equal the frozen plan's value, and it must name a budget the plan has;
+    otherwise a `PLAN` fault. The amendment's bytes must have the SHA-256 the record names, and when
+    it names the plan it amends (`amends`), that must be the plan the record names. The record's six
+    counted limits must equal the limits in force. (Added after the Director's first schedule run,
+    with RUN-PLAN-AMENDMENT-1.json; the runner's `load_plan` reads the amendment the same way.)
+
 ## Findings of the controls
 
 * **[OntoKin] a changed default is caught by the exact source binding, not by a measured locality.**
