@@ -80,8 +80,8 @@
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: read the results of `../OntoKin-local/c274/controls/run-690f02f5/results.json` and `parity-febbc426/results.json`; if every control passed, render CONTROLS.md with `runner/controls_table.py`, report PHASE-007 to the owner, then run the schedule with the fake provider (`qualify_trial.py draft-admission`, `run --provider fake`) and C273's package (TASK-043).
-- The condition that makes that action safe and useful to execute: both runs have finished; a control that should fail and passed stops the work for the owner (DEC-008).
+- One exact next action, inputs, acceptance gate, and stopping condition: read `../OntoKin-local/c274/controls/rerun6-586ea81e.log` (the six controls on-/bl-L5, I2, I4 after the checks' wall-limit rule a969da3e, merged at 586ea81e); if all six pass, run the full controls at one revision, render CONTROLS.md with `runner/controls_table.py`, report PHASE-007 to the owner, then TASK-043 (`qualify_trial.py draft-admission`, `run --provider fake`) and read C273's package result under `../OntoKin-local/c274/c273-package/c9f5fc54`.
+- The condition that makes that action safe and useful to execute: the runs have finished; a control that should fail and passed stops the work for the owner (DEC-008).
 
 ## Delivery
 
