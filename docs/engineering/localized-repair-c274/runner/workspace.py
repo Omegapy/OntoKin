@@ -36,7 +36,7 @@ class Workspace:
         if pure.is_absolute() or any(part in ("..", ".", "") for part in path.split("/")):
             raise BoundaryError("the path must be relative to the workspace, without '..' or '.'")
         if path not in self.known:
-            raise BoundaryError(f"the workspace has no file {path}")
+            raise BoundaryError("the workspace has no such file")
         candidate = self.root / path
         real = Path(os.path.realpath(candidate))
         if candidate.is_symlink() or not real.is_relative_to(self.real_root) or not real.is_file():

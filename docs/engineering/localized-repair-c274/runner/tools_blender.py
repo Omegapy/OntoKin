@@ -48,7 +48,7 @@ class BlenderTools:
         text = raw.decode("utf-8")
         count = text.count(args["old_text"])
         if count != 1:
-            return ToolRun(f"error: old_text occurs {count} times in {args['path']}; it must occur exactly once",
+            return ToolRun(f"error: old_text occurs {count} times in the file; it must occur exactly once",
                            is_error=True)
         new = text.replace(args["old_text"], args["new_text"], 1).encode("utf-8")
         self.workspace.write(args["path"], new)
