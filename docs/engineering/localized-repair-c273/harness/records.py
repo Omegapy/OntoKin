@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import staging  # noqa: E402
 
 SCHEMA = "ontokin.c273.python-route-authority/1"
-CONTRACT_VERSION = 2
+CONTRACT_VERSION = 3
 EXPORTER_SETTINGS = {
     "export_format": "GLB", "export_yup": True, "export_apply": False, "export_extras": True,
     "export_animations": True, "export_animation_mode": "ACTIVE_ACTIONS", "export_force_sampling": True,
@@ -57,14 +57,15 @@ def diagnostic(decision: staging.Decision) -> dict | None:
                 "receivedDimension": refusal.get("received_dimension"), "mechanism": mechanism,
                 "message": refusal.get("message")}
     return {"code": "harness-rejection", "expectedDimension": None, "receivedDimension": None,
-            "mechanism": "harness", "message": decision.decided_by["route"]}
+            "mechanism": "harness", "message": decision.decided_by["route"]["detail"]}
 
 
 def authority(attempt_id: str, case_id: str, start: dict, candidate_id: str, parent: str,
               candidate_closure: dict[str, bytes], candidate_artifacts: dict[str, bytes], retained: dict,
-              rebuild_part: dict, decision: staging.Decision, tools: dict, invalid_ever_accepted: bool) -> dict:
+              rebuild_part: dict, decision: staging.Decision, tools: dict, invalid_ever_accepted: bool,
+              manifest_sha256: str) -> dict:
     return {
-        "schema": SCHEMA, "attemptId": attempt_id, "caseId": case_id,
+        "schema": SCHEMA, "attemptId": attempt_id, "caseId": case_id, "routeManifestSha256": manifest_sha256,
         "start": start,
         "candidate": {"candidateId": candidate_id, "parentAcceptedRevision": parent,
                       "sourceFiles": dict(candidate_closure), "artifacts": dict(candidate_artifacts)},
@@ -73,7 +74,9 @@ def authority(attempt_id: str, case_id: str, start: dict, candidate_id: str, par
         "decision": {"status": decision.status, "candidateId": candidate_id, "parentAcceptedRevision": parent,
                      "acceptedRevision": decision.accepted_revision, "boundary": staging.BOUNDARY,
                      "invalidEverAccepted": invalid_ever_accepted, "diagnostic": diagnostic(decision),
-                     "routeDiagnostic": decision.route_diagnostic, "decidedBy": dict(decision.decided_by)},
+                     "routeDiagnostic": decision.route_diagnostic,
+                     "routeBuild": dict(decision.route_build or staging.route_build(None)),
+                     "decidedBy": {k: dict(v) for k, v in decision.decided_by.items()}},
         "tools": tools,
         "notApplicable": dict(NOT_APPLICABLE),
     }

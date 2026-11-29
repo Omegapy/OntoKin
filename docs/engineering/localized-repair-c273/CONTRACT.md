@@ -1,12 +1,12 @@
-# C273 common data contract, version 2
+# C273 common data contract, version 3
 
 This contract serves TASK-008 (REQ-004, REQ-010, REQ-013, REQ-018). It states what each of the
 two routes hands to the shared evaluator and what the harness records for each route, for the
 frozen C253 cases V1, V2 and N1. Its first version was committed before any part of the Blender
 design, the reader or the extension existed. A change after work has started is a new version
-with its reason, and every result names the version under which it was judged. Version 2 adds
-the exact formats of appendix A, before either worker started; it changes no rule of version 1
-(section 6).
+with its reason, and every result names the version under which it was judged. Version 2 added
+the exact formats of appendix A; version 3 settles the two workers' objections and questions of
+their first round, before either of them wrote code (section 6).
 
 Fields and rules that hold for one route only are marked **[OntoKin]** or **[Blender]**;
 everything else is shared. Requirement IDs are those of
@@ -111,7 +111,7 @@ apart from answers (REQ-023):
 | Place | Role | Trial-facing |
 | --- | --- | --- |
 | `blender_route/route/` | The route's shared source: `definitions.py` (the reusable rack, finger and blade definitions), `build.py` (the build command), `unit_check.py` (the route's own unit check) and any small module they need | yes |
-| `blender_route/start/start-065/assembly.py`, `blender_route/start/start-075/assembly.py` | The entry: the occurrence parameters of both racks with explicit units; the only file that a valid edit changes | the case's own start only |
+| `blender_route/start/start-065/assembly.py`, `blender_route/start/start-075/assembly.py` | The entry: the whole assembly (the scene key, both racks with their occurrence parameters and explicit units, both actions and the event block); the only file that a valid edit changes | the case's own start only |
 | `blender_route/answers/endpoint-075/assembly.py` (V1), `answers/endpoint-065/assembly.py` (V2), `answers/candidate-075kg/assembly.py` (N1) | The frozen endpoints and the invalid candidate | no |
 | `blender_route/tests/` | The design's focused tests | no |
 | `blender_route/MANIFEST.json`, `blender_route/README.md` | The route manifest and the design's notes | the manifest's starting-state part only |
@@ -119,9 +119,15 @@ apart from answers (REQ-023):
 A case's **closure** is every file of `route/` plus the case's entry placed beside it as
 `assembly.py`; paths in records are relative to that layout (`assembly.py`, `route/build.py`,
 …). The closure holds no file of the OntoKin product, no `.ok` file and no output of the OntoKin
-route. The entry, the definitions and the build are ordinary, editable Python; the entry and the
-unit check import no `bpy` and run with any CPython 3.11 or later; `definitions.py` and
-`build.py` use Blender's Python interface.
+route, and no empty file (C255's byte maps refuse empty files). The entry, the definitions and the
+build are ordinary, editable Python; the entry and the unit check import no `bpy` and run with
+any CPython 3.11 or later; `definitions.py` and `build.py` use Blender's Python interface. In the
+entry the selected length's value is its own number token, with its unit as a separate token, so
+that the edit changes one value and, for N1, its unit.
+
+`route/` stays reusable and holds no occurrence parameter. `start/start-075/assembly.py` equals
+`answers/endpoint-075/assembly.py` byte for byte, and `start/start-065/assembly.py` equals
+`answers/endpoint-065/assembly.py`, as C253's corpus uses one file for V1's target and V2's start.
 
 The **route manifest** binds, by path, size and SHA-256: every file of `route/`, both starting
 entries, both endpoints and the invalid candidate; it names for each case its start, its
@@ -156,9 +162,14 @@ It runs in this order:
    entry, and exports `OUTPUT_DIR/assembly.glb` with Blender's own glTF exporter and the settings
    of section 3.3. OUTPUT_DIR then holds exactly that file. It exits with status 0.
 
-Any other failure is a nonzero exit status. The build reads no file outside the closure and
-writes none outside OUTPUT_DIR; it must give the same bytes on every run from the same closure
-(section 3.6).
+Any other failure is a nonzero exit status. OUTPUT_DIR exists and is empty when the build starts
+(the harness creates it); otherwise the build exits with a nonzero status other than 3 and writes
+nothing. The refusal line goes to standard output. The build reads no file outside the closure and
+writes none outside OUTPUT_DIR (Blender's own writes into the isolated user directories are the
+recipe's, not the build's); it must give the same bytes on every run from the same closure
+(section 3.6). A candidate's `route/` files are the accepted ones: the scripted client never
+changes them, and a candidate closure that differs in any file other than the entry's patch is
+rejected by the extension.
 
 ### 3.3 Exporter settings and scene settings
 
@@ -174,7 +185,8 @@ export_materials="EXPORT", export_cameras=False, export_lights=False
 
 The scene uses 24 frames per second (`fps_base` 1), `frame_start` 0 and `frame_end` 48, and the
 factory metric units with `scale_length` 1.0, so that glTF times are `frame / 24` seconds and
-glTF lengths are metres.
+glTF lengths are metres. The exporter samples each object over its own action's frame range, so
+each animated object's action spans frames 0 to 48 (a held value is keyed to frame 48).
 
 Observed on the probe with these settings ([PROBE.json](evidence/exporter-probe/PROBE.json)):
 - a Blender location `(x, y, z)` becomes the glTF translation `(x, z, −y)`; mesh data and rotations follow the same conversion, so a rotation about Blender's −Y is a rotation about glTF's +Z;
@@ -213,7 +225,23 @@ version BLENDER-DEPENDENCY.json records, with one embedded buffer and no externa
   applies no further axis or unit conversion to the GLB; it composes each node's local transform
   with its ancestors' at each observation time to obtain the local-to-world matrix, and reports
   the raw matrix (row-major, translation at indices 3, 7, 11) and its decomposition, rotation as
-  W, X, Y, Z.
+  W, X, Y, Z. It normalizes no quaternion: the composed quaternion is the product of the stored
+  ones along the chain, and C255's predicates admit the binary32 residual with their own bound.
+
+**What the reader refuses and what it reports.** The reader refuses, with a typed fault and no
+observation, a file it cannot read as this profile: not a GLB 2.0 container, a bad chunk length,
+alignment or type, invalid JSON or a duplicate key, a size or count above its bounds, an external
+URI, `extensionsRequired`, a sparse accessor, an accessor out of its buffer view or with a
+component type or shape other than this profile's (float32 VEC3 positions and translations,
+float32 VEC4 rotations, float32 scalar times, unsigned integer scalar indices), a nonfinite stored
+number, a node with `matrix`, a primitive mode other than TRIANGLES, a scene index other than 0, a
+node with two parents or a cycle, a channel that targets weights or no node, and an interpolation
+other than LINEAR. Everything else is **reported as observed** for the shared checks to judge:
+the number of nodes and their keys, roots and hierarchy, every scale (a scale other than 1 then
+fails C255's pose predicates), the tessellation, the colors, the stored times (a missing time
+leaves its pose missing, which fails C255's pose coverage), shared meshes or accessors (accepted),
+`asset.generator` (checked against the recorded exporter, section 4.3), and any extras on nodes,
+meshes, materials or the scene other than the two `assembly` records (each fails, section 4.3).
 
 ### 3.5 Identity and the delivered meaning
 
@@ -230,15 +258,17 @@ converts them. Numbers are double precision as authored.
 | --- | --- |
 | `key` | The object's key |
 | `definition` | `"rack"`, `"finger"` or `"blade"`: the reusable definition in `definitions.py` that built the object |
-| `parameters` | The typed parameters of section 1 under their names there, lengths as `{"value": number, "unit": "m"}`, vectors as `{"value": [x, y, z], "unit": "m"}`, colors as RGBA lists; a rack's `mounts` maps each mount key to its vector quantity. The finger's mounting frame is not repeated here: it is its parent node. |
+| `parameters` | Exactly the typed parameters of section 1 under their names there, lengths as `{"value": number, "unit": "m"}`, vectors as `{"value": [x, y, z], "unit": "m"}`, colors as RGBA lists; a rack's `mounts` maps each mount key to its vector quantity. The finger's mounting frame is not repeated here: it is its parent node. A dimension that the design states as an input of an object's geometry, such as a rack's box size, is delivered in `primitive`, not here. |
 | `primitive` | `{"kind": "box", "size_m": [x, y, z]}` or `{"kind": "sphere", "radius_m": r}` |
+| `placement` | On racks only: `{"frame": "world", "position_m": [x, y, z], "rotation_wxyz": [w, x, y, z]}`, the rack's authored placement in the world; fingers and blades carry none |
 | `appearance_rgba` | The RGBA appearance |
 | `sites` | The object's authored sites: a list of `{"key": [...], "position_m": [x, y, z], "rotation_wxyz": [w, x, y, z]}` in the object's frame; empty for racks |
 | `follow` | On fingers only: `{"key": [...], "parent": [...], "offset_m": [x, y, z], "offset_rotation_wxyz": [w, x, y, z]}` |
 | `hinge` | On fingers only: `{"key": [...], "parent_site": [...], "child_site": [...], "axis": [x, y, z], "limits": {"value": [low, high], "unit": "deg" or "rad"}, "initial": {"value": number, "unit": "deg" or "rad"}}`, the axis in the parent site's frame |
 
-No other key appears in a node's `extras`. No mass, rigid body or velocity is declared anywhere
-in the delivery.
+No other key appears in a node's `extras`. No object declares a mass, a body or an initial
+velocity, in the delivery or in the closure's source, and the delivery uses no physics extension;
+the velocity of the move action belongs to the action in the scene record.
 
 **Scene record** (`extras.assembly` of scene 0):
 
@@ -279,6 +309,21 @@ constants and no tolerance of any component's own.
 - **[OntoKin]** C255's `evaluate` with its authority record.
 - **[Blender]** These three predicates on the observation that section 4.2 assembles; C255's `authority_check` and `provenance_check`, which bind `main.ok` and `hinges.ok`, are replaced by the extension (REQ-015, `checks/EXTENSION-CONTRACT.md`). For the predicates' artifact origins, the field that C255 names `programRevision` holds the route's `sourceRevision` (section 5.1).
 
+**The case judgment [Blender].** A case is judged from the accepted-state record (`authority.json`)
+and the route manifest only, never from values that a caller passes beside them:
+1. the extension's checks of the record (appendix A.3) against the manifest;
+2. every source revision **recomputed** from the closure bytes in the record (A.2) and compared with
+   the record's;
+3. the scoring of the GLB bytes found **in the record**: the start's and the retained artifact,
+   and the rebuild's artifact, each against the expectations of its phase;
+4. the **provenance join**, which takes the place of C255's `provenance_check`: for each scored
+   delivery, the observation's accepted revision, source revision, source and artifact hashes and
+   every origin's artifact hash equal those of the record's state that holds those bytes;
+5. the locality gate of section 4.5.
+
+The case passes only when all of them pass. A lower-level scoring call on bytes alone is an aid for
+tests and controls, never a case result.
+
 ### 4.2 From the Blender delivery to C255's records [Blender]
 
 The scoring step builds C255's observation shapes from what the reader extracts from the actual
@@ -292,7 +337,7 @@ shared frame; a size or extent `(x, y, z)` becomes `(x, z, y)`; a rotation `(w, 
 
 | C255 field | Taken from |
 | --- | --- |
-| `units`, `scene.id`, `scene.duration_s`, `scene.gravity_mps2`, `scene.gravityFrame`, `actions`, `events` | The scene record: `key` as `scene.id`; actions with `key`→`id`, `joint`, `object`, `target`→`targetAngle`, `velocity_mps` converted, `frame`, `duration_s`; events with `start` → operations `{"operation": "start", "action": key}` in order |
+| `units`, `scene.id`, `scene.duration_s`, `scene.gravity_mps2`, `scene.gravityFrame`, `actions`, `events` | The scene record: `key` as `scene.id`, `gravity_frame` as `gravityFrame`; actions with `key`→`id`, `kind`→`kind`, `joint`, `object`, `target`→`targetAngle`, `velocity_mps` converted, `frame`, `duration_s`; events with `time_s`, `mode`, and `start` → operations `{"operation": "start", "action": key}` in order |
 | `frame` | glTF 2.0's frame, read from `asset.version`: `{"handedness": "right", "up": "+Y", "basis": "world", "quaternionOrder": "WXYZ"}` |
 | object `id`, `path` | `extras.assembly.key`; the node's `name` |
 | object `definitionId` | `definition` by this table: `rack` → `["entry", "keyed-rack", "definitions", "rack"]`, `finger` → `["package", "example.hinges", "hinges", "definitions", "finger"]`, `blade` → `["package", "example.hinges", "hinges", "definitions", "blade"]`; any other value is reported as it is and fails |
@@ -300,28 +345,33 @@ shared frame; a size or extent `(x, y, z)` becomes `(x, z, y)`; a rotation `(w, 
 | object `parameters` | `parameters`, vectors converted; for a finger, `parent_frame` = `{"object": key of its parent node}` |
 | object `primitive` | `primitive`, sizes converted |
 | object `appearance` | `appearance_rgba` |
-| object `placement` | Decoded: a root node has `{"kind": "declared", "frame": "world", "position_m": [...], "rotation_wxyz": [...]}` from its pose at 0 s; a child node has `{"kind": "undeclared"}` |
-| object `matter`, `initialLinearVelocity_mps`, `initialAngularVelocity_radps` | The absence of any mass, body, velocity or physics extension in the delivery gives `{"kind": "no_body", "own_mass_kg": 0, "aggregate_mass_kg": 0}` and zero vectors; any such declaration is reported as observed and fails |
+| object `placement` | The object record's `placement` claim, converted, as `{"kind": "declared", "frame": ..., "position_m": ..., "rotation_wxyz": ...}`; without a claim `{"kind": "undeclared"}`. Section 4.3 cross-checks it against the decoded pose at 0 s and the hierarchy |
+| object `matter`, `initialLinearVelocity_mps`, `initialAngularVelocity_radps` | Observed in two places: the delivery (no physics extension, no mass, body or velocity key in any object record) and the closure's source (the extension's scan of its Python tokens, comments and docstrings excluded, for Blender's rigid-body and physics interface: the name tokens `rigid_body`, `rigidbody`, `rigid_body_world`, `rigidbody_world`, `rigid_body_constraint`, `soft_body`, `collision`, `cloth`, `particle_systems`; the attribute `mass` after a dot; and the string tokens `"RIGID_BODY"`, `"SOFT_BODY"`, `"COLLISION"`, `"CLOTH"`, `"PARTICLE_SYSTEM"`). When neither holds a declaration: `{"kind": "no_body", "own_mass_kg": 0, "aggregate_mass_kg": 0}` and zero vectors; otherwise the declaration is reported and fails |
 | `sites` | Each authored site of an object record: `id` = its `key`, `owner` and `frame` = the object, position and rotation converted, `size_m` 0, `kind` `"authored"`, `interface` `"hinged.part"` when a delivered hinge names the site as its parent or child site; plus, for each object node, its origin site `{id: key + ["@system", "origin"], owner and frame: the object, position (0, 0, 0), rotation identity, interface "rigid.origin", size_m 0, kind "system"}` |
 | `follows` | Each finger's `follow`: `id` = its `key`, `parentFrame` = `parent`, `child` = the finger, `offsetPosition_m` and `offsetRotation_wxyz` converted |
 | `hinges` | Each finger's `hinge`: `id` = its `key`, `kind` `"hinge"`, `parentSite`, `childSite`, `axis` converted, `axisFrame` = `parent_site`, `limits_rad` and `initial_rad` from the quantities, `deg` converted with `math.radians` |
 | `geometry` | Each node's decoded local vertices and triangles |
-| `poses` | Each node's composed local-to-world transform at each observation time, `side` `"after"`, `scale` `[1, 1, 1]` only when every stored scale along the node's chain is absent or exactly 1 (otherwise the stored values, which then fail) |
+| `poses` | Each node's composed local-to-world transform at each observation time, `side` `"after"`; `time_s` is the stored input time of the keyframe that supplies the node's own animated property, or, without one, of its nearest animated ancestor, or, for a chain without animation, the requested time; `scale` is `[1, 1, 1]` when every stored scale along the chain at that time is absent or exactly 1, and otherwise the column norms of the composed 3×3 matrix as computed, which then fail C255's exact comparison |
 
 These rules translate names and frames; they compute no expected value, and none of them fills a
 field from an expectation. A field the reader cannot observe stays missing and fails.
 
 ### 4.3 Cross-checks of the delivered claims against decoded geometry and motion [Blender]
 
-The minimum, each with C255's delivery limits only (0.001 m, 0.001 rad, 1e-6 s), with quaternion
-comparisons that are sign-invariant on the stored values of single nodes:
-- each follow's offset equals the finger's decoded position relative to its rack at all seven times;
-- each hinge's child site, carried by the blade's decoded transform, lies on the parent site, carried by the finger's, at all seven times; the blade's rotation relative to its finger is about the declared axis, at the declared initial angle at 0 s and within the limits;
+The minimum, each with C255's delivery limits only (0.001 m, 0.001 rad, 1e-6 s), inclusive, with
+quaternion comparisons that are sign-invariant on the stored values of single nodes, at all seven
+times where motion is involved:
+- each follow's offset, and the finger's `mount_offset` parameter, equal the finger's decoded position relative to its rack, and the follow's offset rotation equals the finger's decoded rotation relative to its rack;
+- each finger's `pivot` site lies at the finger's decoded centre (the centre of its decoded mesh), and each blade's `base` site lies at the centre of the blade's decoded −X face;
+- each hinge's child site, carried by the blade's decoded transform, lies on the parent site, carried by the finger's; the blade's rotation relative to its finger is about the declared axis, at the declared initial angle at 0 s, and within the declared limits widened by nothing but the 0.001 rad delivery limit;
 - the tween's target equals the selected hinge's decoded angle from 1 s on, and the angle at 0 s is the initial angle;
 - the move's velocity times the elapsed time equals the first rack's decoded displacement up to the action's duration;
+- each rack's `placement` claim equals its decoded pose at 0 s, a node with a placement claim is a root node, and each root node has one;
+- each finger's and each blade's `length` parameter equals its blade's decoded extent along its local X, and each object's declared primitive agrees with its decoded mesh (box extents; sphere radius);
 - the scene's duration equals the animation's last time;
 - each appearance, rounded to float32, equals the bytes of its material's base color;
-- each object's declared primitive agrees with its decoded mesh (box extents; sphere radius).
+- `asset.generator` names the exporter version that BLENDER-DEPENDENCY.json records;
+- no node, mesh, material or the scene carries extras other than the two `assembly` records.
 
 A claim that disagrees with decoded data fails its property even where it agrees with the
 expectation.
@@ -331,6 +381,25 @@ expectation.
 For each case and route, a table lists every required property with the observation used, its
 origin in the actual bytes, the independent derivation of the expected value, and the outcome; a
 property without a trustworthy observation and comparison is listed as incomplete with the reason.
+A row whose C255 record is fixed by the format or derived from another observation names the
+observation that establishes it and passes only with it: the frame by the 126 decoded poses and
+the hinge axis, each origin site by its node and its centred decoded mesh, matter and initial
+velocities by the delivery and the source scan of section 4.2.
+
+### 4.5 Locality gate [Blender]
+
+As C272 does for the OntoKin route, a valid case passes only when its start and final deliveries,
+both from the record, differ in nothing but the edit:
+- the start's and the final's C255 semantic records, built by section 4.2, are equal in every
+  field except the selected finger's and the selected blade's `length` parameter, the selected
+  blade's primitive size along X and the selected blade's `base` site position along X;
+- each of the 16 unrelated objects has the same stored node properties, the same stored keyframe
+  values (rotations equal up to sign) and the same mesh data in both GLBs, and the selected finger
+  has the same mesh and node properties;
+- the closures differ only in `assembly.py`, within the manifest's patch.
+
+For N1 the retained record equals the start in every byte (appendix A.3), so its gate is that
+equality.
 
 ## 5. What the harness records for each route
 
@@ -384,6 +453,7 @@ The bytes of one route are never compared with the other's.
 | --- | --- | --- |
 | 1 | 2026-11-29 (UTC) | First version, before any design, reader or extension code (`bf5af364`) |
 | 2 | 2026-11-29 (UTC) | Adds appendix A, the exact formats of the route manifest, the Blender route's accepted-state record, its rebuild record and the source revision, because the design worker writes the manifest, the checking worker reads it and the harness writes the records, each without the others' code. No rule of version 1 changes. Committed before either worker started. |
+| 3 | 2026-11-29 (UTC) | Settles both workers' first-round objections and questions before either wrote code. The design worker found that "no velocity anywhere" contradicted the move action's velocity: the rule now covers objects only (3.5). The checking worker found that no part replaced C255's provenance check, so origins would only have compared a caller's value with itself: section 4.1 adds the case judgment with recomputed source revisions and the provenance join. It found that decoded binary32 placements met C255's exact, sign-sensitive comparison only by the accident of ±1 and 0: placement is now a claim cross-checked against the decoded pose, as C272's G3 does. It found that section 4.3 lacked G3's checks of the pivot, the base face, the follow rotation and the lengths against the mesh, and that the Blender route had no start-to-final locality gate while the OntoKin route has one: both are added (4.3, 4.5). It found that matter and velocities could not fail: they are now also observed by a scan of the closure's source (4.2). Also: reader faults versus observations (3.4); `kind` in actions; the time and scale of pose rows; no normalization of quaternions; geometry inputs in `primitive` (3.5); the entry holds the whole assembly; no empty closure file; starts equal endpoints; each action spans frames 0 to 48; the exact forms of appendix A.3 (manifest digest, route build, structured `decidedBy`, rebuild fields, `tools`, `notApplicable`, `routeDiagnostic`), the only mechanism this route can earn, the harness-only diagnostic and the token rule of source locality. No tolerance and no expectation changes; the predicates stay C255's. |
 
 The design worker and the checking worker each state their agreement with this version, or their
 objections, before they write code; an objection that changes a rule becomes a new version with
@@ -446,30 +516,78 @@ UTF-8 text made of one line `PATH\tSHA256_HEX\n` for each closure file, sorted b
 {
   "schema": "ontokin.c273.python-route-authority/1",
   "attemptId": "<opaque>", "caseId": "V1",
+  "routeManifestSha256": "<SHA-256 of the MANIFEST.json bytes the harness verified>",
   "start":     {"acceptedRevision": "<id>", "sourceRevision": "sha256:<hex>", "sourceFiles": {"PATH": "<bytes>"}, "artifacts": {"assembly.glb": "<bytes>"}},
   "candidate": {"candidateId": "<id>", "parentAcceptedRevision": "<id>", "sourceFiles": {"PATH": "<bytes>"}, "artifacts": {"assembly.glb": "<bytes>"}},
   "retained":  {"acceptedRevision": "<id>", "sourceRevision": "sha256:<hex>", "sourceFiles": {"PATH": "<bytes>"}, "artifacts": {"assembly.glb": "<bytes>"}},
-  "rebuild": {"sourceFiles": {"PATH": "<bytes>"}, "artifacts": {"assembly.glb": "<bytes>"}, "cleanWorkspace": true,
-              "declaredInputs": ["assembly.py", "route/…"], "undeclaredInputs": [], "determinism": "byte-exact",
-              "contractVersion": 2},
+  "rebuild": {"sourceFiles": {"PATH": "<bytes>"}, "artifacts": {"assembly.glb": "<bytes>"},
+              "cleanWorkspace": true, "outsideEveryCheckout": true,
+              "declaredInputs": ["assembly.py", "route/…"], "placed": [{"path": "PATH", "bytes": 0, "sha256": "<hex>"}],
+              "undeclaredInputs": [], "writtenByBuild": [],
+              "determinism": "byte-exact", "rule": "<contract section 3.6>", "result": "passed", "contractVersion": 3},
   "decision": {"status": "accepted", "candidateId": "<id>", "parentAcceptedRevision": "<id>", "acceptedRevision": "<id>",
                "boundary": "staged-before-accepted-replacement", "invalidEverAccepted": false,
                "diagnostic": null, "routeDiagnostic": null,
-               "decidedBy": {"route": "<what the route's build reported>", "harness": "<what the harness's rule decided>"}},
-  "tools": {"blender": {"version": "4.3.2", "executableSha256": "<hex>", "bundleManifestSha256": "<hex>", "exporterVersion": [4, 3, 47]},
-            "exporterSettings": {"…": "section 3.3"}},
-  "notApplicable": {"model": "not applicable to a scripted client", "modelSettings": "not applicable to a scripted client"}
+               "routeBuild": {"status": "built", "exitStatus": 0, "refusalLines": 0, "outputFiles": ["assembly.glb"]},
+               "decidedBy": {"route": {"status": "built", "detail": "<text>"},
+                             "harness": {"rule": "promoted", "detail": "<text>"}}},
+  "tools": {"blender": {"version": "4.3.2", "buildHash": "<hex>", "executableSha256": "<hex>", "bundleManifestSha256": "<hex>",
+                        "exporterVersion": [4, 3, 47], "python": [3, 11, 9]},
+            "exporterSettings": {"…": "exactly section 3.3"},
+            "sceneSettings": {"fps": 24, "fps_base": 1.0, "frame_start": 0, "frame_end": 48, "unit_scale_length": 1.0}},
+  "notApplicable": {"model": "not applicable to a scripted client", "modelSettings": "not applicable to a scripted client",
+                    "modelUsage": "not applicable to a scripted client"}
 }
 ```
 
-- `candidate.sourceFiles` is the complete staged closure. For N1, `candidate.artifacts` is `{}`,
-  `retained` equals `start` in every field, `decision.status` is `"rejected"`,
-  `decision.acceptedRevision` is the starting accepted revision, `diagnostic` is
-  `{"code": "incompatible-dimension", "expectedDimension": "length", "receivedDimension": "mass",
-  "mechanism": "script_unit_validator" | "harness", "message": "<the route's message>"}` and
-  `routeDiagnostic` is the route's `C273-REFUSAL` line verbatim, or null when the route printed
-  none. For V1 and V2, `decision.status` is `"accepted"` with a new `acceptedRevision`, and
-  `diagnostic` and `routeDiagnostic` are null.
-- `rebuild` describes the rebuild of `retained`'s closure in an empty workspace (section 5.2), for
-  every case; `undeclaredInputs` lists any file found in the workspace that is not declared.
-- The harness writes this record from the bytes it actually received; the extension judges it.
+**Fields.**
+- `routeManifestSha256` is the SHA-256 of the manifest bytes that the harness verified the route
+  against; the case judgment compares it with the committed manifest it is given. The manifest's
+  digest is pinned at the reviewed revision by the route admission record.
+- `candidate.sourceFiles` is the complete staged closure. `declaredInputs` is the sorted list of
+  `retained.sourceFiles`' paths; `placed` lists what the rebuild workspace held after the inputs
+  were placed; `undeclaredInputs` and `writtenByBuild` list files in it that are not declared and
+  files the build wrote into it; `cleanWorkspace` is true only when the workspace was empty before
+  placement, lies outside every checkout and nothing was written into it. `rebuild` describes the
+  rebuild of `retained`'s closure (section 5.2), for every case.
+- `decision.routeBuild` is what the harness observed of the route's build of the candidate: its
+  status (`built`, `refused`, `failed`, or `not_run` for a stale parent), exit status, number of
+  `C273-REFUSAL` lines and the files it wrote. `decidedBy.route.status` repeats that status;
+  `decidedBy.harness.rule` is `promoted` (accepted), `kept-accepted` (refused or failed) or
+  `stale-parent`; each `detail` is text for people.
+- `tools.blender` equals the identity in BLENDER-DEPENDENCY.json (`identity.version_string`,
+  `identity.build_hash`, `executable.sha256`, `bundle.manifest_sha256`,
+  `identity.gltf_exporter.version`, `identity.python_version_info`); `exporterSettings` equals
+  section 3.3 exactly; `sceneSettings` is as shown.
+- `notApplicable` has exactly the three keys shown, each with the value shown.
+
+**Decision forms.** For V1 and V2, `decision.status` is `"accepted"` with a new
+`acceptedRevision`, `routeBuild.status` is `built`, and `diagnostic` and `routeDiagnostic` are
+null. For N1, `candidate.artifacts` is `{}`, `retained` equals `start` in every field,
+`decision.status` is `"rejected"`, `decision.acceptedRevision` is the starting accepted revision,
+and `diagnostic` is one of:
+- a refusal by the route: `{"code": <the route's code>, "expectedDimension": <the route's>,
+  "receivedDimension": <the route's>, "mechanism": "script_unit_validator", "message": <the
+  route's message>}` when the route's `C273-REFUSAL` line names the check
+  `"script-level unit check"`, or the same with the mechanism `"unclassified-route-refusal"` when
+  it names none; `routeDiagnostic` is that standard-output line exactly as printed: the marker
+  `C273-REFUSAL `, then the route's JSON object;
+- a rejection by the harness alone (the build failed without a refusal):
+  `{"code": "harness-rejection", "expectedDimension": null, "receivedDimension": null,
+  "mechanism": "harness", "message": <what the build reported>}`; the harness never recognizes a
+  unit, so it states no dimension.
+
+**The route-refusal predicate for N1.** It holds only when `routeBuild` shows status `refused`,
+exit status 3, exactly one refusal line and no output file; the line's JSON object has `code`
+`"incompatible-dimension"`, `parameter` `first.fingers["middle"].length`, `expected_dimension`
+`"length"`, `received_dimension` `"mass"`, `received_unit` `"kg"` and `check`
+`"script-level unit check"`; and `diagnostic` repeats those values with the mechanism
+`"script_unit_validator"` and the line's `message`. This route has no compiler, and no author
+takes part in a scripted run, so `script_unit_validator` is the only mechanism it can earn here;
+a harness-only rejection protects the accepted state and earns nothing.
+
+**Source locality.** Compared with Python's `tokenize`, never by executing the entry, the start and
+the candidate entry are byte-identical outside the manifest's patch range, and their token
+sequences differ only there: for V1 and V2 in exactly one NUMBER token (the selected value), for
+N1 in exactly that NUMBER token and the unit token next to it (a STRING or NAME token whose text
+changes from the metre to the kilogram). Every other closure file is byte-identical to the start's.

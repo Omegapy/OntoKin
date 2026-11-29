@@ -15,7 +15,7 @@
 
 ## Inputs and ownership
 
-- Repository and observed base: Omegapy/OntoKin; the worker's branch `work/c273-design` starts at the commit of `work/c273-blender-python-route` that adds contract version 2 and this assignment (contract version 1 at `bf5af364`, applicability at `800e9706`); the Director records its SHA in the task record.
+- Repository and observed base: Omegapy/OntoKin; the worker's branch `work/c273-design` was fast-forwarded before round 2 to the commit of `work/c273-blender-python-route` that adds contract version 3 (versions 1 and 2 at `bf5af364` and `6b9e4c37`, applicability at `800e9706`); the Director records its SHA in the task record.
 - Worktree: `../OntoKin-worktrees/c273-design` with its own `.venv`, created in place; the doctor reports `python-verification` ready.
 - Allowed reads: the contract, the applicability record, `evidence/BLENDER-DEPENDENCY.json`, `evidence/exporter-probe/PROBE.json`, `harness/blender_env.py`, `harness/exporter_probe.py`, C253's [PROTOCOL](../../../engineering/localized-repair-c253/PROTOCOL.md), the repository's general instructions, Blender's bundled Python API.
 - **Forbidden reads**: `docs/engineering/localized-repair-c255/` (the checker and its tests: expected values); the equation and tolerance sections of C253's `SCORING.md`; C253's `corpus.json` and `RUN-PLAN.json`; the OntoKin keyed-rack source and its outputs (`docs/language-design/construction-v0.1/01-keyed-rack/`, `docs/engineering/semantic-export-c210/`); the product package `ontokin/`; the observers and tools of C256 to C272; any `checks/` directory; the branch `work/c273-checks`.

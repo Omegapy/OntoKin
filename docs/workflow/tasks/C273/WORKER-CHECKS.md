@@ -5,7 +5,7 @@
 - Task and requirement IDs: C273; PHASE-004 (TASK-015 to TASK-018); REQ-014, REQ-015, REQ-016, REQ-017 (the reader's controls and the extension's controls).
 - Assigning Director and actual worker identity: Director `c273-619c8efe6a1c`. The worker is an actual subagent of the Director's Claude Code session, started with the Agent tool; its identity is the agent ID that the tool returns, recorded in [task.json](task.json) and in the session checkpoint when it is launched.
 - Role and required role/procedure paths: Implementer of the evaluator parts under [ROLE](../../../../ROLE.md) and [PROTOCOL section 4](../../PROTOCOL.md#4-implement-delegate-and-bound-the-session); this worker writes no part of the design and never sees it.
-- One bounded objective: write, without the design's code, the reader of the Blender route's GLB, its corruption controls, the separately reviewed extension for the Python route's source and revision checks with its own contract and controls, and the scoring step that judges the Blender route's observation with C255's unchanged expectations and predicates, as the [common data contract](../../../engineering/localized-repair-c273/CONTRACT.md) version 2 defines.
+- One bounded objective: write, without the design's code, the reader of the Blender route's GLB, its corruption controls, the separately reviewed extension for the Python route's source and revision checks with its own contract and controls, and the scoring step that judges the Blender route's observation with C255's unchanged expectations and predicates, as the [common data contract](../../../engineering/localized-repair-c273/CONTRACT.md) version 3 defines.
 - Session phase, completion criteria and stopping condition: two rounds. Round 1 reads the contract, the applicability record and C255, and returns agreement or objections, writing no code. Round 2, after the Director's answer, builds the checks and stops when the acceptance criteria below hold or a blocker is reached; then it returns.
 - Actual subagent capability and launch receipt: the Agent tool; the receipt is the agent ID and its returned messages.
 - Model/settings inheritance evidence: the subagent inherits the Director's model by the tool's default; no setting is changed.
@@ -15,7 +15,7 @@
 
 ## Inputs and ownership
 
-- Repository and observed base: Omegapy/OntoKin; the worker's branch `work/c273-checks` starts at the commit of `work/c273-blender-python-route` that adds contract version 2 and this assignment; the Director records its SHA in the task record.
+- Repository and observed base: Omegapy/OntoKin; the worker's branch `work/c273-checks` was fast-forwarded before round 2 to the commit of `work/c273-blender-python-route` that adds contract version 3; the Director records its SHA in the task record.
 - Worktree: `../OntoKin-worktrees/c273-checks` with its own `.venv`, created in place; the doctor reports `python-verification` ready.
 - Allowed reads: the contract, the applicability record, `evidence/BLENDER-DEPENDENCY.json`, `evidence/exporter-probe/PROBE.json`, `harness/blender_env.py`, `harness/exporter_probe.py`, C255's files, C253's files, C272's files (for example `observe.pinned`, the way C272 loads C255 from its pinned bytes, and its controls as practice), C256's reader for reference only, OK-ENG-002.
 - **Forbidden**: reading the branch `work/c273-design` or any `blender_route/` directory, and importing the design's code; importing any module of the OntoKin product; editing any existing file outside `checks/`, in particular C255's, C256's and C272's files.
@@ -59,7 +59,7 @@ tolerance from a caller; the only limits are C255's constants.
    undeclared file, a stale accepted revision, a self-asserted acceptance and a promoted invalid
    candidate, and accepts each clean twin. Its contract states what it establishes and what not,
    and every rule that differs from C255's for the OntoKin closure, with the reason.
-4. `checks/score_route.py` (TASK-018, REQ-016): from the reader's output, C255's observation
+4. `checks/score_route.py` and `checks/judge.py` (TASK-018, REQ-016): from the reader's output, C255's observation
    shapes by the rules of contract 4.2 exactly; C255's `semantic_check`, `geometry_check` and
    `pose_check` (layer `delivery`) against C255's expectations for the case and phase; the
    cross-checks of contract 4.3; and the per-property table of contract 4.4. It never fills a
@@ -69,8 +69,9 @@ tolerance from a caller; the only limits are C255's constants.
 Interfaces the Director's harness will call (document the exact return shapes in
 `checks/README.md`):
 - `glb_reader.read_glb(raw: bytes, artifact_name: str = "assembly.glb") -> dict`, raising a typed `ReaderFault(code, detail)`;
-- `score_route.score_delivery(raw: bytes, case_id: str, phase: str, source_revision: str, artifact_name: str = "assembly.glb") -> dict` with at least `pass`, `faults`, `table`, `largestErrors`;
-- `route_extension.check_case(authority: dict, manifest: dict, case_id: str) -> dict` with at least `pass`, `faults`, `rows`, and `route_extension.load_authority(path) -> dict` decoding the hex transport;
+- `score_route.score_delivery(raw: bytes, case_id: str, phase: str, source_revision: str, artifact_name: str = "assembly.glb") -> dict` with at least `pass`, `faults`, `table`, `largestErrors`: an aid for tests and controls, never a case result (contract 4.1);
+- `route_extension.load_authority(path) -> dict`, decoding the hex transport;
+- `judge.judge_case(authority: dict, manifest: dict, manifest_raw: bytes, case_id: str, dependency: dict) -> dict`: **the case judgment of contract 4.1** (the extension's checks of the record, the recomputed source revisions, the scoring of the GLB bytes found in the record for start, retained and rebuild, the provenance join, and the locality gate of 4.5), with at least `pass`, `faults`, `rows`, `table`, `largestErrors` and `locality`; `dependency` is the parsed `evidence/BLENDER-DEPENDENCY.json`;
 - `corruption_controls.run_controls(raw: bytes, case_id: str, phase: str, source_revision: str) -> dict`.
 
 Test fixtures: the worker may build its own probe scenes with Blender (they are not the

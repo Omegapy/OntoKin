@@ -106,11 +106,14 @@ class BuildResult:
     stdout_tail: list[str]
     stderr_tail: list[str]
     environment: dict | None = None
+    refusal_lines: int = 0
+    output_files: list | None = None
 
     def summary(self) -> dict:
         return {"status": self.status, "exit_status": self.exit_status, "reason": self.reason,
                 "artifacts": {n: {"bytes": len(b), "sha256": sha256(b)} for n, b in sorted(self.artifacts.items())},
-                "route_diagnostic": self.route_diagnostic, "invocation": self.invocation,
+                "route_diagnostic": self.route_diagnostic, "refusal_lines": self.refusal_lines,
+                "output_files": self.output_files, "invocation": self.invocation,
                 "environment": self.environment,
                 "started_utc": self.started_utc, "finished_utc": self.finished_utc,
                 "stdout_tail": self.stdout_tail, "stderr_tail": self.stderr_tail}
@@ -150,6 +153,21 @@ def classify(exit_status: int | None, stdout: str, output_dir: Path) -> tuple[st
     return "failed", written, (lines[0] if lines else None), refusal, "the build failed: " + ", ".join(reasons or ["unknown"])
 
 
+def route_build(result: "BuildResult | None") -> dict:
+    """Contract A.3 ``routeBuild``: what the harness observed of the route's build."""
+    if result is None:
+        return {"status": "not_run", "exitStatus": None, "refusalLines": 0, "outputFiles": []}
+    return {"status": result.status, "exitStatus": result.exit_status, "refusalLines": result.refusal_lines,
+            "outputFiles": sorted(result.output_files or [])}
+
+
+def observe_build(exit_status, stdout: str, output_dir: Path) -> tuple[int, list]:
+    """The number of refusal lines and the files written, for the record."""
+    lines = [line for line in stdout.splitlines() if line.startswith(REFUSAL_MARKER)]
+    written = sorted(read_tree(output_dir)) if output_dir.is_dir() else []
+    return len(lines), written
+
+
 class ExchangeLog:
     """Append-only JSON-lines record; each entry is written and flushed as it happens."""
 
@@ -186,6 +204,7 @@ class Decision:
     refusal: dict | None
     decided_by: dict
     build: dict | None
+    route_build: dict | None = None
 
     def as_dict(self) -> dict:
         return dataclasses.asdict(self)
@@ -258,8 +277,9 @@ class AcceptedStore:
                                                   "files": {p: sha256(b) for p, b in sorted(closure.items())}})
         if parent != current:
             decision = Decision("rejected", "stale-parent", candidate_id, parent, current, current, None, None,
-                                {"route": "not run", "harness": f"the candidate's parent {parent} is not the current accepted revision {current}; nothing was staged or built"},
-                                None)
+                                {"route": {"status": "not_run", "detail": "not run"},
+                                 "harness": {"rule": "stale-parent", "detail": f"the candidate's parent {parent} is not the current accepted revision {current}; nothing was staged or built"}},
+                                None, route_build(None))
             log.append("harness->client", "response", decision.as_dict())
             return decision
         staged = self.root / "staging" / candidate_id
@@ -273,21 +293,21 @@ class AcceptedStore:
         if result.status == "built":
             revision = self._promote(closure, result.artifacts, f"candidate {candidate_id}")
             decision = Decision("accepted", "route-accepted", candidate_id, parent, revision, current, None, None,
-                                {"route": "the build exited 0 and wrote assembly.glb",
-                                 "harness": "the parent was current; the staged closure and its artifact replaced the accepted state"},
-                                result.summary())
+                                {"route": {"status": "built", "detail": "the build exited 0 and wrote assembly.glb"},
+                                 "harness": {"rule": "promoted", "detail": "the parent was current; the staged closure and its artifact replaced the accepted state"}},
+                                result.summary(), route_build(result))
         elif result.status == "refused":
             decision = Decision("rejected", "route-refused", candidate_id, parent, current, current,
                                 result.route_diagnostic, result.refusal,
-                                {"route": "the route's own build refused the candidate: " + str(result.refusal.get("message")),
-                                 "harness": "the parent was current; the refused candidate was not promoted; the accepted state is unchanged"},
-                                result.summary())
+                                {"route": {"status": "refused", "detail": "the route's own build refused the candidate: " + str(result.refusal.get("message"))},
+                                 "harness": {"rule": "kept-accepted", "detail": "the parent was current; the refused candidate was not promoted; the accepted state is unchanged"}},
+                                result.summary(), route_build(result))
         else:
             decision = Decision("rejected", "build-failed", candidate_id, parent, current, current,
                                 result.route_diagnostic, result.refusal,
-                                {"route": "the build reported no refusal: " + result.reason,
-                                 "harness": "the common rule keeps a failed build from replacing the accepted state; this is protection by the harness, not a refusal by the route"},
-                                result.summary())
+                                {"route": {"status": "failed", "detail": "the build reported no refusal: " + result.reason},
+                                 "harness": {"rule": "kept-accepted", "detail": "the common rule keeps a failed build from replacing the accepted state; this is protection by the harness, not a refusal by the route"}},
+                                result.summary(), route_build(result))
         if self.current() != decision.accepted_revision:
             raise HarnessError("the accepted pointer disagrees with the decision")
         log.append("harness->client", "response", decision.as_dict())

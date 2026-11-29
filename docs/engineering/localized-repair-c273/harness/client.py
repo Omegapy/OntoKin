@@ -135,7 +135,7 @@ def run_case(case_id: str, route_dir: Path, route, out_dir: Path, tools: dict,
     retained = records.state(current, retained_closure, retained_artifacts)
     authority = records.authority(attempt_id, case_id, start, candidate_id, start_revision, candidate_closure,
                                   candidate_artifacts, retained, rebuild_procedure.authority_part(rb, retained_closure),
-                                  decision, tools, invalid_ever)
+                                  decision, tools, invalid_ever, staging.sha256(manifest_raw))
     records.write_json(record_dir / "authority.json", authority)
     records.write_json(record_dir / "accepted-state.json", records.digest_view(authority))
     (record_dir / "decision.json").write_text(json.dumps(decision.as_dict(), indent=1) + "\n", encoding="utf-8")

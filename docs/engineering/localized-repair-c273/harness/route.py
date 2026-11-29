@@ -44,9 +44,10 @@ class BlenderRoute:
             exit_status, stdout, stderr = None, "", f"{type(error).__name__}: {error}"
         finished = staging.utc_now()
         status, artifacts, diagnostic, refusal, reason = staging.classify(exit_status, stdout, output_dir)
+        refusal_lines, output_files = staging.observe_build(exit_status, stdout, output_dir)
         labels = {str(self.blender): blender_env.EXECUTABLE_LABEL, str(closure_dir): "<closure>",
                   str(output_dir): "<output>", str(isolation): "<isolation>"}
         argv = blender_env.labelled(blender_env.command(self.blender, script, args), labels)
         return staging.BuildResult(status, exit_status, artifacts, diagnostic, refusal, reason, argv, started,
                                    finished, stdout.strip().splitlines()[-8:], stderr.strip().splitlines()[-8:],
-                                   blender_env.describe_env())
+                                   blender_env.describe_env(), refusal_lines, output_files)

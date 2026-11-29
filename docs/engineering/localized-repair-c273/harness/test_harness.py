@@ -65,9 +65,10 @@ class StandInRoute:
         proc = subprocess.run([sys.executable, "-I", "-B", "route/build.py", "--entry", "assembly.py", "--out", str(output_dir)],
                               cwd=closure_dir, capture_output=True, text=True, timeout=60)
         status, artifacts, diagnostic, refusal, reason = staging.classify(proc.returncode, proc.stdout, output_dir)
+        lines, written = staging.observe_build(proc.returncode, proc.stdout, output_dir)
         return staging.BuildResult(status, proc.returncode, artifacts, diagnostic, refusal, reason,
                                    ["python", "route/build.py"], started, staging.utc_now(),
-                                   proc.stdout.splitlines()[-5:], proc.stderr.splitlines()[-5:])
+                                   proc.stdout.splitlines()[-5:], proc.stderr.splitlines()[-5:], None, lines, written)
 
 
 def make_route(root: Path, build: str = STANDIN_BUILD) -> Path:
@@ -144,6 +145,12 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(auth["rebuild"]["declaredInputs"], sorted(auth["retained"]["sourceFiles"]))
         self.assertIsNone(auth["decision"]["diagnostic"])
         self.assertFalse(auth["decision"]["invalidEverAccepted"])
+        self.assertEqual(auth["decision"]["routeBuild"], {"status": "built", "exitStatus": 0, "refusalLines": 0, "outputFiles": ["assembly.glb"]})
+        self.assertEqual(auth["decision"]["decidedBy"]["harness"]["rule"], "promoted")
+        self.assertEqual(auth["routeManifestSha256"], hashlib.sha256((self.route_dir / "MANIFEST.json").read_bytes()).hexdigest())
+        self.assertEqual(auth["rebuild"]["result"], "passed")
+        self.assertEqual([r["path"] for r in auth["rebuild"]["placed"]], auth["rebuild"]["declaredInputs"])
+        self.assertEqual(auth["rebuild"]["contractVersion"], records.CONTRACT_VERSION)
         written = records.from_transport(json.loads((result["record_dir"] / "authority.json").read_text()))
         self.assertEqual(written["retained"]["artifacts"], auth["retained"]["artifacts"])
         lines = (result["record_dir"] / "exchanges.jsonl").read_text(encoding="utf-8").splitlines()
@@ -162,6 +169,8 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(auth["decision"]["diagnostic"]["expectedDimension"], "length")
         self.assertEqual(auth["decision"]["diagnostic"]["receivedDimension"], "mass")
         self.assertTrue(auth["decision"]["routeDiagnostic"].startswith("C273-REFUSAL "))
+        self.assertEqual(auth["decision"]["routeBuild"], {"status": "refused", "exitStatus": 3, "refusalLines": 1, "outputFiles": []})
+        self.assertEqual(auth["decision"]["decidedBy"]["route"]["status"], "refused")
         self.assertFalse(auth["decision"]["invalidEverAccepted"])
         self.assertEqual(len(result["outcome"]["acceptedHistory"]), 1)
         self.assertEqual(result["retained"], result["baseline"])
@@ -174,6 +183,7 @@ class HarnessTests(unittest.TestCase):
         closure, artifacts = store.retrieve(rev)
         decision = store.submit("stale-1", "S-accepted-0000", closure, self.route, log, self.root / "scratch")
         self.assertEqual((decision.status, decision.reason), ("rejected", "stale-parent"))
+        self.assertEqual(decision.route_build["status"], "not_run")
         self.assertFalse((store.root / "staging" / "stale-1").exists())
         self.assertEqual(store.retrieve(store.current()), (closure, artifacts))
 
@@ -187,9 +197,10 @@ class HarnessTests(unittest.TestCase):
 
     def test_refusal_without_a_named_check_earns_no_mechanism_and_failure_is_harness_protection(self):
         decision = staging.Decision("rejected", "route-refused", "c", "p", "p", "p", "C273-REFUSAL {}", {"code": "x"},
-                                    {"route": "r", "harness": "h"}, None)
+                                    {"route": {"status": "refused", "detail": "r"}, "harness": {"rule": "kept-accepted", "detail": "h"}}, None)
         self.assertEqual(records.diagnostic(decision)["mechanism"], "unclassified-route-refusal")
-        failed = staging.Decision("rejected", "build-failed", "c", "p", "p", "p", None, None, {"route": "crash", "harness": "h"}, None)
+        failed = staging.Decision("rejected", "build-failed", "c", "p", "p", "p", None, None,
+                                  {"route": {"status": "failed", "detail": "crash"}, "harness": {"rule": "kept-accepted", "detail": "h"}}, None)
         self.assertEqual(records.diagnostic(failed)["mechanism"], "harness")
         self.assertIsNone(records.diagnostic(failed)["expectedDimension"])
 

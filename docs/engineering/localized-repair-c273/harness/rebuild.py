@@ -93,9 +93,11 @@ def rebuild(closure: dict[str, bytes], delivered: dict[str, bytes], route, work:
 
 def authority_part(record: dict, closure: dict[str, bytes]) -> dict:
     """The ``rebuild`` member of the accepted-state record (contract appendix A.3)."""
+    ws = record["workspace"]
     return {"sourceFiles": dict(closure), "artifacts": dict(record["_rebuilt_bytes"]),
-            "cleanWorkspace": record["workspace"]["emptyBeforePlacement"] and record["workspace"]["outsideEveryCheckout"]
-            and not record["workspace"]["writtenIntoWorkspaceByBuild"],
-            "declaredInputs": list(record["workspace"]["declaredInputs"]),
-            "undeclaredInputs": list(record["workspace"]["undeclaredInputs"]),
-            "determinism": "byte-exact", "contractVersion": record["contractVersion"]}
+            "cleanWorkspace": ws["emptyBeforePlacement"] and ws["outsideEveryCheckout"] and not ws["writtenIntoWorkspaceByBuild"],
+            "outsideEveryCheckout": ws["outsideEveryCheckout"],
+            "declaredInputs": list(ws["declaredInputs"]), "placed": list(ws["placed"]),
+            "undeclaredInputs": list(ws["undeclaredInputs"]), "writtenByBuild": list(ws["writtenIntoWorkspaceByBuild"]),
+            "determinism": "byte-exact", "rule": record["rule"], "result": record["result"],
+            "contractVersion": record["contractVersion"]}
