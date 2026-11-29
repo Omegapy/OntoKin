@@ -688,14 +688,18 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/inputs/TASK-SHEET.md"
       ],
       "verification": [
         "Search the sheet for the case labels, the words valid and invalid, an edited source line and a patch.",
         "Compare each requested value and unit with the case table of the frozen protocol."
-      ]
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/inputs/TASK-SHEET.md"
+      ],
+      "worker": "inputs worker, commit 271495ad on work/c274-inputs, merged at 02838116"
     },
     {
       "id": "TASK-014",
@@ -708,14 +712,18 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/inputs/packs/ontokin"
       ],
       "verification": [
         "Search the pack for the frozen replacement texts, for the selected occurrence's path beside a length value, and for text of the answer files.",
         "Check each kind of information against a section of the pack."
-      ]
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/inputs/packs/ontokin"
+      ],
+      "worker": "inputs worker, commit 271495ad on work/c274-inputs, merged at 02838116"
     },
     {
       "id": "TASK-015",
@@ -728,14 +736,18 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/inputs/packs/blender-python"
       ],
       "verification": [
         "Search the pack for the frozen replacement texts, for the selected occurrence's parameter beside a length value, and for text of the answer files.",
         "Check each kind of information against a section of the pack."
-      ]
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/inputs/packs/blender-python"
+      ],
+      "worker": "inputs worker, commit 271495ad on work/c274-inputs, merged at 02838116"
     },
     {
       "id": "TASK-016",
@@ -751,7 +763,7 @@
         "TASK-014",
         "TASK-015"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/inputs/PACK-COMPARISON.md",
         "docs/engineering/localized-repair-c274/inputs/INPUTS.json"
@@ -759,7 +771,12 @@
       "verification": [
         "Recompute every SHA-256 of the manifest from the files.",
         "Read the comparison table against both packs, kind by kind."
-      ]
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/inputs/PACK-COMPARISON.md",
+        "docs/engineering/localized-repair-c274/inputs/INPUTS.json"
+      ],
+      "worker": "inputs worker, commit 271495ad on work/c274-inputs, merged at 02838116"
     },
     {
       "id": "TASK-017",
@@ -772,15 +789,20 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/runner/provider.py",
         "docs/engineering/localized-repair-c274/runner/fake_provider.py",
-        "docs/engineering/localized-repair-c274/runner/test_fake_provider.py"
+        "docs/engineering/localized-repair-c274/runner/test_runner.py"
       ],
       "verification": [
         "Run the focused tests of the runner directory.",
         "Inspect the imports of both files."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/provider.py",
+        "docs/engineering/localized-repair-c274/runner/fake_provider.py",
+        "docs/engineering/localized-repair-c274/runner/test_runner.py"
       ]
     },
     {
@@ -795,14 +817,18 @@
       "depends_on": [
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/runner/composer.py",
-        "docs/engineering/localized-repair-c274/runner/test_composer.py"
+        "docs/engineering/localized-repair-c274/runner/test_runner.py"
       ],
       "verification": [
         "Run the focused tests.",
         "Compare a composed first request of each case and route with the frozen sources, byte for byte."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/composer.py",
+        "docs/engineering/localized-repair-c274/runner/test_runner.py"
       ]
     },
     {
@@ -817,15 +843,20 @@
       "depends_on": [
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/runner/workspace.py",
         "docs/engineering/localized-repair-c274/runner/tools_blender.py",
-        "docs/engineering/localized-repair-c274/runner/test_tools_blender.py"
+        "docs/engineering/localized-repair-c274/runner/test_routes.py"
       ],
       "verification": [
         "Run the focused tests, the path tests among them.",
         "List a prepared workspace and compare it with the exposure manifest's list for its route and case."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/workspace.py",
+        "docs/engineering/localized-repair-c274/runner/tools_blender.py",
+        "docs/engineering/localized-repair-c274/runner/test_routes.py"
       ]
     },
     {
@@ -841,14 +872,20 @@
       "depends_on": [
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/runner/tools_ontokin.py",
-        "docs/engineering/localized-repair-c274/runner/test_tools_ontokin.py"
+        "docs/engineering/localized-repair-c274/runner/ontokin_call.py",
+        "docs/engineering/localized-repair-c274/runner/test_routes.py"
       ],
       "verification": [
         "Run the focused tests, the retry and the changed-payload cases among them.",
         "Run `git diff --stat` against the base for the product directory and confirm that nothing changed."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/tools_ontokin.py",
+        "docs/engineering/localized-repair-c274/runner/ontokin_call.py",
+        "docs/engineering/localized-repair-c274/runner/test_routes.py"
       ]
     },
     {
@@ -864,14 +901,18 @@
       "depends_on": [
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/runner/record.py",
-        "docs/engineering/localized-repair-c274/runner/test_record.py"
+        "docs/engineering/localized-repair-c274/runner/test_runner.py"
       ],
       "verification": [
         "Run the focused tests, among them the detection of a changed or removed entry and the flag for a returned identity that differs from the pinned one.",
         "Search a written record for the marker and for any string shaped like a credential."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/record.py",
+        "docs/engineering/localized-repair-c274/runner/test_runner.py"
       ]
     },
     {
@@ -885,16 +926,20 @@
       "depends_on": [
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/runner/limits.py",
         "docs/engineering/localized-repair-c274/runner/usage.py",
-        "docs/engineering/localized-repair-c274/runner/test_limits.py",
-        "docs/engineering/localized-repair-c274/runner/test_usage.py"
+        "docs/engineering/localized-repair-c274/runner/test_runner.py"
       ],
       "verification": [
         "Run the focused tests for each counter and for missing usage.",
         "Search the runner for the literal values of the limits and confirm that none is a constant."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/limits.py",
+        "docs/engineering/localized-repair-c274/runner/usage.py",
+        "docs/engineering/localized-repair-c274/runner/test_runner.py"
       ]
     },
     {
@@ -910,15 +955,20 @@
         "TASK-020",
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/runner/attempt.py",
-        "docs/engineering/localized-repair-c274/runner/submit.py",
-        "docs/engineering/localized-repair-c274/runner/test_attempt.py"
+        "docs/engineering/localized-repair-c274/runner/finalize.py",
+        "docs/engineering/localized-repair-c274/runner/test_routes.py"
       ],
       "verification": [
         "Run the focused tests on a stand-in route and on both real routes with the fake provider.",
         "Inspect the imports of the trial's path for the scripted clients and for the answers."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/attempt.py",
+        "docs/engineering/localized-repair-c274/runner/finalize.py",
+        "docs/engineering/localized-repair-c274/runner/test_routes.py"
       ]
     },
     {
@@ -931,7 +981,7 @@
       "depends_on": [
         "TASK-023"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/runner/reconcile.py",
         "docs/engineering/localized-repair-c274/runner/test_reconcile.py"
@@ -939,6 +989,10 @@
       "verification": [
         "Run the focused tests that interrupt a stand-in attempt at each named point.",
         "Read a reconciled record for the finding, the conclusion and the terminal outcome."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/reconcile.py",
+        "docs/engineering/localized-repair-c274/runner/test_reconcile.py"
       ]
     },
     {
@@ -952,16 +1006,22 @@
       "depends_on": [
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/runner/monitor.py",
         "docs/engineering/localized-repair-c274/runner/account.py",
-        "docs/engineering/localized-repair-c274/runner/test_monitor.py",
+        "docs/engineering/localized-repair-c274/runner/test_runner.py",
         "docs/engineering/localized-repair-c274/MONITORING.md"
       ],
       "verification": [
         "Run the focused tests, among them the write through the monitor that must fail.",
         "Produce the account from a recorded stand-in attempt of each route and compare its lines with the record's entries."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/monitor.py",
+        "docs/engineering/localized-repair-c274/runner/account.py",
+        "docs/engineering/localized-repair-c274/runner/test_runner.py",
+        "docs/engineering/localized-repair-c274/MONITORING.md"
       ]
     },
     {
@@ -1218,15 +1278,23 @@
         "TASK-012",
         "TASK-030"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/runner/adapter.py",
+        "docs/engineering/localized-repair-c274/runner/mcp_bridge.py",
+        "docs/engineering/localized-repair-c274/runner/recorder.py",
         "docs/engineering/localized-repair-c274/runner/test_adapter.py"
       ],
       "verification": [
         "Compare the commit of the adapter with the commit of the owner's recorded choice in the branch's history.",
         "Run the adapter's tests and the runner's tests with the fake provider through the same interface.",
         "Inspect the adapter's imports."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/adapter.py",
+        "docs/engineering/localized-repair-c274/runner/mcp_bridge.py",
+        "docs/engineering/localized-repair-c274/runner/recorder.py",
+        "docs/engineering/localized-repair-c274/runner/test_adapter.py"
       ]
     },
     {
@@ -1264,13 +1332,18 @@
       "depends_on": [
         "TASK-036"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/localized-repair-c274/evidence/toy-task"
+        "docs/engineering/localized-repair-c274/evidence/toy-task/TOY-TASK.json",
+        "docs/engineering/localized-repair-c274/runner/toy_task.py"
       ],
       "verification": [
         "Read the toy task's record for its purpose, its calls and its usage, and compare the usage fields with the mapping of the execution contract.",
         "Search every request in this scope's records for the keyed-rack design, the three requests and the frozen inputs."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/evidence/toy-task/TOY-TASK.json",
+        "docs/engineering/localized-repair-c274/runner/toy_task.py"
       ]
     },
     {
@@ -1641,7 +1714,7 @@
       "record": "docs/workflow/tasks/C274/PLAN.md"
     }
   ],
-  "next_action": "TASK-012: the owner chooses model and method, authorization and ceiling; meanwhile PHASE-005 runner with the fake provider; the inputs and checking workers run.",
+  "next_action": "Integrate the checking worker (PHASE-006) and run the executed controls through the runner (PHASE-007); then the received-information check, the workload and the owner's plan decision (PHASE-008).",
   "blockers": [],
   "owner_waivers": [],
   "tracker_reports": [
