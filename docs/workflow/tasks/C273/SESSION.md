@@ -28,7 +28,7 @@
 
 ## Work
 
-- Requirements completed, incomplete, blocked, and excluded: REQ-001, REQ-004, REQ-006 and REQ-007 done; the others not done; none blocked; exclusions as in REQUIREMENTS.md.
+- Requirements completed, incomplete, blocked, and excluded: REQ-001, REQ-006 and REQ-007 done; REQ-004 waits only for results that name the contract version they were judged under; the others not done; none blocked; exclusions as in REQUIREMENTS.md.
 - Completed acceptance items and last completed gate: TASK-001 (startup report, given before the first change), TASK-002 (preservation, names, branch, worktree, environment), TASK-003 (task record, TRD copy, START-STATE.json, SETUP-EFFORT.md, CURRENT), TASK-004 (declaration pushed, remote head read back, draft PR291 referring to issue 290), TASK-005 (recall and the capability review).
 - Changed artifact paths and exact code/input identities: this task directory, the TRD file (unchanged bytes), START-STATE.json, SETUP-EFFORT.md, CURRENT.json, `docs/workflow/knowledge.json` (the capability's bindings, applicability and review only; the generated summary showed no drift).
 - Decisions made: the plan tracker is not mutated, because its skill acts only on explicit invocation; the task record is the ledger. The scope issue was opened before the declaration commit so that the commit can cite it. STATUS is not changed by the declaration; it still describes main truthfully.
