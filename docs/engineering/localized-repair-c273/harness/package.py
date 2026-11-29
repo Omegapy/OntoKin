@@ -29,6 +29,7 @@ ROOT = SCOPE.parents[2]
 sys.path.insert(0, str(HERE))
 import blender_env  # noqa: E402
 import client  # noqa: E402
+import controls as e2e  # noqa: E402
 import records  # noqa: E402
 import rebuild as rebuild_procedure  # noqa: E402
 import route as route_module  # noqa: E402
@@ -135,11 +136,26 @@ def run_blender(out: Path, blender: Path, checks: dict, tools: dict, dependency:
                                                 "candidate": auth["decision"]["candidateId"]}}
         (out / "cases" / case / "judgment.json").write_text(json.dumps(judgment, indent=1, default=str) + "\n", encoding="utf-8")
         materials[case] = {"authority": auth, "manifest": manifest, "glb": glb}
+    judge = checks["judge"]
     v1 = materials["V1"]["glb"]
-    if v1:
-        result["controls"]["reader"] = checks["controls"].run_controls(v1, "V1", "final", materials["V1"]["authority"]["retained"]["sourceRevision"])
+    controls = {}
+    if all(materials[c]["glb"] for c in ("V1", "V2", "N1")):
+        reader = checks["controls"].run_controls(v1, "V1", "final", materials["V1"]["authority"]["retained"]["sourceRevision"])
+        controls["reader"] = reader
+        clean = {c: e2e._verdict(judge, materials[c]["authority"], manifest, manifest_raw, c, dependency) for c in CASES}
+        rows = e2e.record_controls(judge, materials, manifest, manifest_raw, dependency)
+        rows.append(e2e.undeclared_rebuild_control(judge, materials, manifest, manifest_raw, dependency, route, out / "controls"))
+        rows += e2e.build_controls(judge, ROUTE_DIR, route, out / "controls" / "build", tools, manifest, manifest_raw, dependency, clean)
+        e2e.write(rows, out / "controls" / "end-to-end.json")
+        controls["endToEnd"] = [{k: r[k] for k in ("id", "kind", "label", "passed")} for r in rows]
+        controls["endToEndPassed"] = all(r["passed"] for r in rows)
+        controls["readerPassed"] = bool(reader.get("pass", reader.get("passed")))
+    else:
+        controls = {"reader": "not_run: a case delivered no GLB", "endToEnd": "not_run: a case delivered no GLB"}
+    result["controls"] = controls
     result["protocolPassed"] = protocol_ok
-    result["passed"] = protocol_ok and all(c["passed"] for c in result["cases"].values())
+    result["passed"] = (protocol_ok and all(c["passed"] for c in result["cases"].values())
+                        and controls.get("endToEndPassed") is True and controls.get("readerPassed") is True)
     result["seconds"] = round(time.time() - began, 1)
     return result
 

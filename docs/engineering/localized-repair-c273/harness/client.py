@@ -86,8 +86,14 @@ def apply_patch(start: bytes, patch: dict) -> bytes:
 
 
 def run_case(case_id: str, route_dir: Path, route, out_dir: Path, tools: dict,
-             contract_version: int = records.CONTRACT_VERSION, attempt_id: str | None = None) -> dict:
-    """Run one case; every step is appended to the exchange record as it happens."""
+             contract_version: int = records.CONTRACT_VERSION, attempt_id: str | None = None,
+             start_edit=None, edit=None) -> dict:
+    """Run one case; every step is appended to the exchange record as it happens.
+
+    ``start_edit`` and ``edit`` exist for the end-to-end controls only: ``start_edit(closure)``
+    replaces the case's starting closure and ``edit(closure)`` the scripted edit, so that a
+    control can present one fault through the same path. A case run passes neither.
+    """
     out_dir = Path(out_dir)
     if out_dir.exists() and any(out_dir.iterdir()):
         raise staging.HarnessError("the case directory must be new or empty")
@@ -106,17 +112,25 @@ def run_case(case_id: str, route_dir: Path, route, out_dir: Path, tools: dict,
                                       "manifestSha256": staging.sha256(manifest_raw), "files": len(verified)})
     case = manifest["cases"][case_id]
     store = staging.AcceptedStore(store_dir, case_id)
-    start_revision, start_build = store.initialize(closure_for(route_dir, manifest, case["start"]), route, log, scratch)
+    start_closure = closure_for(route_dir, manifest, case["start"])
+    if start_edit is not None:
+        start_closure = start_edit(dict(start_closure))
+        log.append("harness", "outcome", {"operation": "control-start-edit", "sourceRevision": staging.source_revision(start_closure)})
+    start_revision, start_build = store.initialize(start_closure, route, log, scratch)
     start_closure, start_artifacts = store.retrieve(start_revision)
     log.append("harness->client", "response", {"operation": "read-accepted", "acceptedRevision": start_revision,
                                                "files": {p: staging.sha256(b) for p, b in sorted(start_closure.items())},
                                                "artifacts": {n: staging.sha256(b) for n, b in sorted(start_artifacts.items())}})
     staging.write_tree(client_dir / "start", start_closure)
-    candidate_entry = apply_patch(start_closure["assembly.py"], case["patch"])
-    frozen = Path(route_dir).joinpath(*manifest["states"][case["candidate"]].split("/")).read_bytes()
-    if candidate_entry != frozen:
-        raise RouteMismatch("the manifest's patch does not give the frozen candidate")
-    candidate_closure = dict(start_closure, **{"assembly.py": candidate_entry})
+    if edit is None:
+        candidate_entry = apply_patch(start_closure["assembly.py"], case["patch"])
+        frozen = Path(route_dir).joinpath(*manifest["states"][case["candidate"]].split("/")).read_bytes()
+        if candidate_entry != frozen:
+            raise RouteMismatch("the manifest's patch does not give the frozen candidate")
+        candidate_closure = dict(start_closure, **{"assembly.py": candidate_entry})
+    else:
+        candidate_closure = edit(dict(start_closure))
+        log.append("harness", "outcome", {"operation": "control-edit", "sourceRevision": staging.source_revision(candidate_closure)})
     staging.write_tree(client_dir / "candidate", candidate_closure)
     candidate_id = f"{case_id}-candidate-0001"
     decision = store.submit(candidate_id, start_revision, candidate_closure, route, log, scratch)

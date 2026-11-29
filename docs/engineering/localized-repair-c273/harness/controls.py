@@ -125,6 +125,64 @@ def undeclared_rebuild_control(judge, materials: dict, manifest: dict, manifest_
                    _verdict(judge, v1, manifest, manifest_raw, "V1", dependency))
 
 
+def _replace(path: str, old: bytes, new: bytes):
+    """An edit of one closure file that replaces the first occurrence of ``old``, which must exist."""
+    def edit(closure: dict) -> dict:
+        if old not in closure[path]:
+            raise ValueError(f"{path} does not hold {old!r}")
+        closure[path] = closure[path].replace(old, new, 1)
+        return closure
+    return edit
+
+
+def _chain(*edits):
+    def edit(closure: dict) -> dict:
+        for one in edits:
+            closure = one(closure)
+        return closure
+    return edit
+
+
+MIDDLE_065 = b'"middle": {"length": (0.65, "m")},'
+MIDDLE_075 = b'"middle": {"length": (0.75, "m")},'
+
+
+def build_controls(judge, route_dir: Path, route, out: Path, tools: dict, manifest: dict, manifest_raw: bytes,
+                   dependency: dict, clean: dict) -> list[dict]:
+    """Real candidates through the shared harness and the route's own build, judged as their case.
+
+    ``clean`` holds the verdicts of the actual V1 and N1 runs, the clean twins.
+    """
+    v1_edit = _replace("assembly.py", MIDDLE_065, MIDDLE_075)
+    variants = {
+        "E01": ("wrong-part edit", "V1", "0.75 m given to first.fingers[\"upper\"] instead of first.fingers[\"middle\"]",
+                None, _replace("assembly.py", MIDDLE_065, MIDDLE_065 + b'\n            "upper": {"length": (0.75, "m")},')),
+        "E02": ("changed sibling", "V1", "the V1 edit together with the second rack's top mount moved from 1.2 m to 1.3 m",
+                None, _chain(v1_edit, _replace("assembly.py", b'"top": ((0.0, 0.0, 1.2), "m"),', b'"top": ((0.0, 0.0, 1.3), "m"),'))),
+        "E03a": ("changed shared default", "V1", "the V1 edit together with the first rack's finger_length default changed from 0.6 m to 0.65 m",
+                 None, _chain(v1_edit, _replace("assembly.py", b'"finger_length": (0.6, "m"),', b'"finger_length": (0.65, "m"),'))),
+        "E03b": ("changed shared definition", "V1", "the V1 edit together with the blade definition's section changed from 0.08 m to 0.09 m",
+                 None, _chain(v1_edit, _replace("route/definitions.py", b"section = 0.08", b"section = 0.09"))),
+        "E09": ("route's unit check out of play", "N1", "N1 with route/unit_check.py made inert in the start and the candidate, so that only the build's later code and the harness stand between the candidate and acceptance",
+                _replace("route/unit_check.py", b"    for path, quantity in lengths(entry):", b"    return None  # C273 control E09: the check is out of play\n    for path, quantity in lengths(entry):"),
+                None),
+    }
+    rows = []
+    for cid, (kind, case_id, fault, start_edit, edit) in variants.items():
+        ran = client.run_case(case_id, route_dir, route, out / cid, tools, attempt_id=f"c273-control-{cid}",
+                              start_edit=start_edit, edit=edit)
+        verdict = _verdict(judge, ran["authority"], manifest, manifest_raw, case_id, dependency)
+        row = control(cid, kind, fault, verdict, clean[case_id])
+        row["harnessDecision"] = {"status": ran["authority"]["decision"]["status"],
+                                  "routeBuild": ran["authority"]["decision"]["routeBuild"],
+                                  "mechanism": (ran["authority"]["decision"]["diagnostic"] or {}).get("mechanism")}
+        if cid == "E09":
+            row["routeCredited"] = row["harnessDecision"]["mechanism"] == "script_unit_validator"
+            row["passed"] = row["passed"] and not row["routeCredited"]
+        rows.append(row)
+    return rows
+
+
 def write(rows: list[dict], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(rows, indent=1, default=str) + "\n", encoding="utf-8")
