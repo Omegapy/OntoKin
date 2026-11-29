@@ -2,7 +2,7 @@
 
 ## Identity
 
-- Checkpoint time and author identity: CHECKPOINT_TIME; Director `c273-619c8efe6a1c` (Claude Code, desktop application, Code tab).
+- Checkpoint time and author identity: 2026-11-29T07:46Z; Director `c273-619c8efe6a1c` (Claude Code, desktop application, Code tab).
 - Task, session, and agent or tool identity: C273; one Director session, whose context was summarized once by the application at about 05:50Z. Work continued from the actual worktree, refs and files, not from the summary alone. Two workers were started at 2026-11-29T04:11Z as actual subagents of this session (Agent tool, general-purpose type, fresh context). The design worker (`work/c273-design`, final commit `25b68154`) and the checking worker (`work/c273-checks`, final commit `cdba46f2`) have both returned; neither is active.
 - Execution mode, and the entry document or record that declared it: `local`, declared by [LOCAL-START-HERE](../../../../LOCAL-START-HERE.md) in the owner's persistent clone (CLAUDE.md names it for persistent local development).
 - Worktree and branch: `../OntoKin-worktrees/c273`, `work/c273-blender-python-route`.
@@ -120,10 +120,9 @@
 ## Continuation
 
 - One exact next action, inputs, acceptance gate, and stopping condition:
-  - TASK-034, review 2: move `c273-review` to this checkpoint's commit and send the same reviewer the corrected candidate. Its review is written outside the checkout and copied into `evidence/review-1/REVIEW-2.md`.
-  - On acceptance, complete ADMISSION.json's `reviewedRevision` with that commit (`admission.py --reviewed-revision`) in a records-only commit, and have the reviewer confirm only that change. Then TASK-035 to TASK-037.
-  - A new mandatory finding is resolved and reviewed again first.
-- The condition that makes that action safe and useful to execute: the candidate is committed and pushed; the reviewer built none of it.
+  - Review 2 accepted `9e329f0b`. This checkpoint's commit completes ADMISSION.json's `reviewedRevision` with it, answers review 2's notes N1, N3 and N5, and corrects one sentence of the report.
+  - Next, ask the reviewer to confirm this records-only commit, retain its confirmation, and mark REQ-021 and REQ-027. Then TASK-035 (integration under the lease), TASK-036 and TASK-037.
+- The condition that makes that action safe and useful to execute: the commit is pushed and changes records only.
 
 ## Delivery
 

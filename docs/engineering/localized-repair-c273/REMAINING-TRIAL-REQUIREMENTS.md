@@ -9,6 +9,7 @@ the [admission record](ADMISSION.json) cites; review 1 superseded the run at `25
 and the null fields of `model` and `routeInputs`), the readiness table of
 [C272's report](../localized-repair-c272/REPORT.md#readiness), and REQ-022's list in
 [TRD-20261128-8B357632](../../../TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md).
+Its sources are byte-identical at `9e329f0b`, the revision that review 2 accepted.
 Nothing below is described as done on the strength of C273's scripted runs: those runs admit two
 routes for the scripted qualification on this family and this host, and no more.
 

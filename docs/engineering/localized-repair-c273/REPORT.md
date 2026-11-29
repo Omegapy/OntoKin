@@ -202,8 +202,11 @@ M1).
 
   The checking worker also saw one line each of the TRD and the session checkpoint, through a
   search for a memory record. Neither worker is described as isolated or repository-only.
-  The checking worker reports that it never read the design branch or `blender_route/`, also in
-  its third round, which fixed review 1's findings in the checks.
+  The checking worker reports that it never read the design branch or `blender_route/` (round
+  2). Its third round fixed review 1's findings in the checks. That round was given the
+  findings in the Director's words and forbidden the design and the records that hold it. It
+  reports using only its own fixtures and the delivered GLB artifacts
+  ([WORKER-CHECKS.md](../../workflow/tasks/C273/WORKER-CHECKS.md)).
 
   The independent reviewer received its assignment, the same instruction files and the same
   private memory index, and used nothing from the index.
@@ -237,8 +240,17 @@ M1).
 adopts six of the observations. It records O6 as a remaining trial requirement and gives the
 reason for not adopting O4.
 
-**Review 2.** The same reviewer inspects the corrected candidate, the commit that adds this text,
-and writes `evidence/review-1/REVIEW-2.md`. Until that record accepts the candidate, REQ-027 is not met.
+**Review 2.** The same reviewer was continued with its context from review 1, so this is not a
+fresh-context review. It accepted the corrected candidate `9e329f0b`
+([REVIEW-2.md](evidence/review-1/REVIEW-2.md)).
+- All four findings are resolved, and the changes introduce no new mandatory finding.
+- Its own package run reproduced the results, and its probes now fail for the intended reasons.
+- Its five optional notes are answered in [RESPONSE.md](evidence/review-1/RESPONSE.md).
+
+As agreed, the admission record was then completed with the reviewed revision in the
+records-only commit that adds this paragraph. The reviewer is asked to confirm that commit, and
+`evidence/review-1/CONFIRMATION.md` will record the confirmation. Until then, REQ-027's last
+step is open.
 
 ## Checks of the candidate
 

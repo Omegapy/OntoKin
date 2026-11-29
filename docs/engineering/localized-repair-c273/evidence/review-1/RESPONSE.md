@@ -10,8 +10,7 @@ The fixes keep REQ-005's split:
   was continued with its own context and with the review's findings.
 - The Director changed the harness and the records.
 
-The candidate for review 2 is the commit that adds this record's final state.
-`REVIEW-2.md`, beside this record, holds that review once it is written.
+Review 2 inspected the corrected candidate `9e329f0b` and accepted it ([REVIEW-2.md](REVIEW-2.md)). Its notes are answered at the end of this record.
 
 ## Mandatory findings
 
@@ -61,3 +60,23 @@ The defect of M1 is recorded as REQ-031 asks:
 | O6: a trial needs a record form for an author's own refusal | Recorded as a remaining trial requirement (T13). |
 | O7: C272's package-smoke tool writes a report into the checkout's ignored `build/local-environment/` | Documented in README.md's "What a run writes". C272's machinery stays unchanged. |
 | O8: `admission.py` read MANIFEST.json from the working tree | Fixed: it reads the manifest from the run's revision. |
+
+## Review 2's notes
+
+| Note | Disposition |
+| --- | --- |
+| N1: CONTROLS.md's E05c row did not name its asserted code | Fixed in the completion commit. |
+| N2: E05a could assert `ACCEPTED_BYTES`, its primary reason | Not adopted. It would change the end-to-end controls' code after review. E05a's asserted fault is raised in every run, and so is `ACCEPTED_BYTES` (review 2). |
+| N3: the checking worker's third round was not in its record | Fixed. WORKER-CHECKS.md records round 3, including what its message did and did not contain. |
+| N4: the executed-input list omits the two documents that C255 pins | Not adopted. It would change the admission tool after review. C255's pin check stops any run in which either document differs, so no result could differ silently, and both are unchanged since the base. |
+| N5: the audit's REQ-010 row did not name the node-set check | Fixed. |
+
+One correction of the Director's own text, found while answering N3: REPORT.md said that the
+checking worker reported not reading the design "also in its third round". Its round-3 return
+does not say so. The report now states what the record shows: what that round was given and
+forbidden, and what it reports using.
+
+The completion commit also fills ADMISSION.json's `reviewedRevision` with `9e329f0b`, as review 2
+agreed (`admission.py --reviewed-revision`). Only that field, its note and the comparison's
+`comparedWith` and `command` changed. The comparison's `differences` stay empty.
+

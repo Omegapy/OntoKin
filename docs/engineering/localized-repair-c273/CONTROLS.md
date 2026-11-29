@@ -28,7 +28,7 @@ then the other rejections observed.
 | E04 | incorrect motion | One stored translation sample of the selected blade at 0.5 s moved by 0.01 m; the record carries the altered GLB consistently | asserted `TOLERANCE` (pose position); C255's pose predicate |
 | E05a | stale provenance | The starting source named with the accepted new artifact | asserted `SEMANTIC` (origin/programRevision); the extension (source bytes) |
 | E05b | stale provenance | The starting GLB named with the accepted new source | asserted `REBUILD_BYTES`; the extension (accepted bytes) |
-| E05c | self-asserted acceptance | A decision that says accepted while the accepted state is still the start | the extension |
+| E05c | self-asserted acceptance | A decision that says accepted while the accepted state is still the start | asserted `SEMANTIC` (decision accepted revision); the extension |
 | E06 | accepted invalid candidate | N1's 0.75 kg candidate recorded as accepted and retained | asserted `SEMANTIC` (invalid candidate promotion); the extension, C255's semantic predicate |
 | E07 | missing output | No GLB delivered for V1 | asserted `MISSING_DELIVERY`; the extension (file maps) |
 | E08a | inconsistent rebuild | The rebuilt GLB differs from the delivered one in one stored sample | asserted `REBUILD_BYTES`; the extension (byte-identity rule) |

@@ -139,3 +139,29 @@ no further worker.
   - It never read the design branch or `blender_route/`.
 - Context: its round-2 report names nothing beyond what round 1 reported.
 - Director's inspection: the commit adds files under `checks/` only. It was merged without a forced update (`a7db3505`), and the checks were then run on the actual deliveries (`c75c71e4`).
+
+## Round 3 (review 1's findings), as returned
+
+- **The message.** It was sent at about 2026-11-29T06:52Z and continued the worker's own context.
+  - It gave review 1's findings M1 and M2 and observations O2 and O3 in the Director's words: the defect, the reviewer's evidence (a 19th node without extras passes), and the rows and controls to add.
+  - An addendum asked for asserted fault codes in every control and for the reflection control C18.
+  - It did not contain review 1 in full, in particular not review 1's item 6, which describes the design.
+  - It forbade `blender_route/`, the design branch, the package runs' record directories (which hold the design's closure) and the reviewer's probes. It allowed the worker's own fixtures and the delivered GLB artifacts.
+- **Return.** Between 2026-11-29T07:07:41Z (its commit) and 07:08:41Z (the merge). Usage reported by the application for this round: 753,142 tokens, 62 tool uses, 916,272 ms. Whether the token count includes earlier rounds is not stated.
+- **Commit.** `205c09c0` on `work/c273-checks`, fast-forwarded from `cdba46f2` and pushed; the worker read the remote head back with `git ls-remote`.
+- **Changes.**
+  - `score_route.py`: the rows `NODE_COUNT`, `NODE_UNKEYED` and `SCENE_ROOTS`, then `INPUT_TIMES` and `ROTATION_NORM`. A failing profile row raises its own code.
+  - `judge.py`: the locality gate compares the node sets.
+  - `corruption_controls.py`: C11 to C18, and every control asserts its intended code.
+  - `glb_edit.py`: node deletion with index re-mapping.
+  - Also `run_checks.py` (`--delivery`), three test files, `README.md` and `results/`, with controls on both delivered GLBs.
+  - `EXTENSION-CONTRACT.md` is unchanged, because the extension did not change.
+- **Checks it reports.**
+  - 83 focused tests pass, and C255's 31 tests pass with its files equal to the base.
+  - Every control passes on the synthetic fixture and on both delivered GLBs of the run at `2533f581`, artifact bytes only.
+  - The documentation check passes.
+- **Open points it reports.**
+  - The older profile, cross-check and derived rows still raise `CHECK_FAILED`.
+  - On its probe, which is not the assembly, most controls cannot raise their intended codes. They pass on reader-level evidence, labelled as such.
+- **Context.** Its round-3 report names no further context and does not restate that it read no design file. It reports using only its own fixtures and the delivered GLB artifacts.
+- **Director's inspection.** The commit changes 17 files, all under `checks/` (2 added, 15 modified), with C255 unchanged. It was merged at `1343526b`. Review 2 found the checks' imports unchanged: the standard library, their own modules, and C255 by pin.
