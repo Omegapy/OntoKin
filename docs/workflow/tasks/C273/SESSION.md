@@ -2,11 +2,11 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-11-29T03:45Z; Director `c273-619c8efe6a1c` (Claude Code, desktop application, Code tab).
-- Task, session, and agent or tool identity: C273; one Director session; no worker yet.
+- Checkpoint time and author identity: 2026-11-29T04:20Z; Director `c273-619c8efe6a1c` (Claude Code, desktop application, Code tab).
+- Task, session, and agent or tool identity: C273; one Director session; two workers started at 2026-11-29T04:11Z as actual subagents of this session (Agent tool, general-purpose type, fresh context): the design worker (`work/c273-design`) and the checking worker (`work/c273-checks`), both in round 1 (agreement or objections, no code).
 - Execution mode, and the entry document or record that declared it: `local`, declared by [LOCAL-START-HERE](../../../../LOCAL-START-HERE.md) in the owner's persistent clone (CLAUDE.md names it for persistent local development).
 - Worktree and branch: `../OntoKin-worktrees/c273`, `work/c273-blender-python-route`.
-- Current user objective and bounded milestone: execute PLAN-20261129-53596DA6, the direct Blender/Python route of the C253 comparison and the comparison package; this checkpoint closes PHASE-001 (TASK-001 to TASK-005).
+- Current user objective and bounded milestone: execute PLAN-20261129-53596DA6, the direct Blender/Python route of the C253 comparison and the comparison package; this checkpoint records PHASE-001, TASK-006 to TASK-009, the Director's part of TASK-010 and PHASE-005 (TASK-019, TASK-020) as done.
 - Task, requirements, and plan paths: [task.json](task.json), [REQUIREMENTS.md](REQUIREMENTS.md), [PLAN.md](PLAN.md); TRD at `TRDs/trd_c253-blender-python-route-and-comparison-package_2026-11-28.md`.
 
 ## Context loaded
@@ -32,7 +32,7 @@
 - Completed acceptance items and last completed gate: TASK-001 (startup report, given before the first change), TASK-002 (preservation, names, branch, worktree, environment), TASK-003 (task record, TRD copy, START-STATE.json, SETUP-EFFORT.md, CURRENT), TASK-004 (declaration pushed, remote head read back, draft PR291 referring to issue 290), TASK-005 (recall and the capability review).
 - Changed artifact paths and exact code/input identities: this task directory, the TRD file (unchanged bytes), START-STATE.json, SETUP-EFFORT.md, CURRENT.json, `docs/workflow/knowledge.json` (the capability's bindings, applicability and review only; the generated summary showed no drift).
 - Decisions made: the plan tracker is not mutated, because its skill acts only on explicit invocation; the task record is the ledger. The scope issue was opened before the declaration commit so that the commit can cite it. STATUS is not changed by the declaration; it still describes main truthfully.
-- Remaining items: TASK-006 to TASK-037.
+- Remaining items: TASK-010's agreement round, PHASE-003 and PHASE-004 by the workers, TASK-021 to TASK-037. Contract: version 2 (`6b9e4c37`); applicability `800e9706`; harness `6426213e`.
 - Learning checkpoint result and capture preference: not yet applied; due before closing.
 
 ## Environment
@@ -68,16 +68,16 @@
 
 ## Coordination
 
-- Active workers and reserved files: none.
-- Actual subagents, assigned scopes, and unresolved worker activity: none.
+- Active workers and reserved files: the design worker owns `docs/engineering/localized-repair-c273/blender_route/` on `work/c273-design`; the checking worker owns `docs/engineering/localized-repair-c273/checks/` on `work/c273-checks`; the Director owns everything else.
+- Actual subagents, assigned scopes, and unresolved worker activity: the two workers above, round 1 running at this checkpoint ([WORKER-DESIGN.md](WORKER-DESIGN.md), [WORKER-CHECKS.md](WORKER-CHECKS.md)); the application's internal agent identifiers are not published.
 - Integration owner, expiry, and latest verified ownership record: no lease held; STATUS at `9b8a7427` records it released.
 - Lease status: released.
 - Ownership released, renewed, transferred, or still uncertain: not applicable.
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: TASK-006, download `blender-4.3.2-macos-arm64.dmg`, accept it only on the published SHA-256, copy the application to `../OntoKin-local/tools/blender-4.3.2-macos-arm64/`, run it in background mode with factory settings and write `evidence/BLENDER-DEPENDENCY.json`; stop and ask the owner if it does not start or export (DEC-005).
-- The condition that makes that action safe and useful to execute: the owner approved the download in this session; the checksum is read again from the release archive before acceptance.
+- One exact next action, inputs, acceptance gate, and stopping condition: read both workers' round-1 returns, resolve objections (a new contract version if a rule changes), send round 2; then integrate their branches (TASK-021). If this session ends first, the workers' state is in their worktrees `../OntoKin-worktrees/c273-design` and `c273-checks`; a new session reads their branches and restarts round 2 with fresh workers if needed.
+- The condition that makes that action safe and useful to execute: contract version 2 is committed and both worker branches start from it.
 
 ## Delivery
 
