@@ -9,7 +9,7 @@ allowance.
 | --- | --- | --- |
 | Counted-token ceiling of the planned attempts | 36 × 32,000 = **1,152,000** counted tokens | The run cannot consume more under RP's rule; most input of later calls is read from the cache, and the rule counts it in full |
 | Output tokens at most | 36 × 8,000 = 288,000 | |
-| Setup calls of this scope, apart | the toy task, 2,071 input and 86 output tokens; eight counting calls, about 70,000 input and 32 output tokens | Recorded in SETUP-EFFORT.md and the evidence |
+| Setup calls of this scope, apart | the toy task, 2,071 input and 86 output tokens; eight counting calls, about 66,500 input and 32 output tokens | Recorded in SETUP-EFFORT.md and the evidence |
 | Money | none | Subscription use; the client reports its own list-price estimate (`total_cost_usd`), which is not billing data and is recorded only as reported |
 
 For reference only, and not a cost of this method: Anthropic's documented list rates read on
