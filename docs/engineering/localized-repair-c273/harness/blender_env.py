@@ -86,6 +86,17 @@ def isolated_env(scratch: Path) -> dict[str, str]:
     }
 
 
+def describe_env() -> dict[str, str]:
+    """The isolated environment's variables with the isolation directory as a label."""
+    return {
+        "PATH": "/usr/bin:/bin", "HOME": "<isolation>/home", "TMPDIR": "<isolation>/tmp/",
+        "LANG": "C", "LC_ALL": "C",
+        "BLENDER_USER_RESOURCES": "<isolation>/user-resources", "BLENDER_USER_CONFIG": "<isolation>/user-config",
+        "BLENDER_USER_SCRIPTS": "<isolation>/user-scripts", "BLENDER_USER_EXTENSIONS": "<isolation>/user-extensions",
+        "BLENDER_USER_DATAFILES": "<isolation>/user-datafiles",
+    }
+
+
 def command(blender: Path, script: Path, args: tuple | list = ()) -> list[str]:
     """The exact argument vector of one background run of ``script`` with ``args``."""
     return [str(blender), *FLAGS, "--python-expr", PRELUDE, "--python", str(script), "--",

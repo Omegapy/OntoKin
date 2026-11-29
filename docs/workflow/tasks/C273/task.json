@@ -467,7 +467,7 @@
       "depends_on": [
         "TASK-009"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/workflow/tasks/C273/WORKER-DESIGN.md",
         "docs/workflow/tasks/C273/WORKER-CHECKS.md"
@@ -661,10 +661,13 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c273/harness/staging.py",
-        "docs/engineering/localized-repair-c273/harness/test_staging.py"
+        "docs/engineering/localized-repair-c273/harness/records.py",
+        "docs/engineering/localized-repair-c273/harness/client.py",
+        "docs/engineering/localized-repair-c273/harness/route.py",
+        "docs/engineering/localized-repair-c273/harness/test_harness.py"
       ],
       "verification": [
         "Run the harness's focused tests, including a stale candidate, a refused candidate, a crash during the build and a retry.",
@@ -682,10 +685,10 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c273/harness/rebuild.py",
-        "docs/engineering/localized-repair-c273/harness/test_rebuild.py"
+        "docs/engineering/localized-repair-c273/harness/test_harness.py"
       ],
       "verification": [
         "Run the procedure's focused tests on a stand-in source, including one with an undeclared file.",
