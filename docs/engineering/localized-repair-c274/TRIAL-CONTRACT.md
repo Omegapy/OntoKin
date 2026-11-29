@@ -1,4 +1,4 @@
-# C274 trial contract, version 4
+# C274 trial contract, version 5
 
 This contract serves TASK-009 (REQ-012, REQ-015, REQ-016, REQ-018 to REQ-022). It fixes what
 the C253 agent trial needs beyond the components that C272 and C273 qualified: the tools of a
@@ -66,8 +66,11 @@ After the first request the runner sends nothing but the results of the thread's
 It sends no hint, correction, reminder, count of the remaining budget or instruction, and no
 person or agent adds anything (REQ-008, RP `humanCorrections` 0). A response of the model
 that calls no tool ends the attempt (section 4). The model's settings are those of the
-execution contract; the output allowed in one call is the remaining output budget, capped at
-the method's own maximum.
+execution contract. On the `fake` and `api` methods the output allowed in one call is the
+remaining output budget. On the `cli` method the client is started with its output per call capped
+at the attempt's output limit (`CLAUDE_CODE_MAX_OUTPUT_TOKENS`; the client otherwise sends
+`max_tokens` 128,000), because one client process makes all the calls of an attempt and its cap
+cannot follow the remaining budget (version 5).
 
 Development memory, the project's instruction files, the answers, the evaluator and anything
 of another attempt never enter a request (REQ-038). What a method adds that the runner did not
@@ -156,18 +159,27 @@ counted separately, on both routes alike:
 | Limit (RP) | What counts | When it is exhausted |
 | --- | --- | --- |
 | `inputPlusOutputTokensPerAttempt` 32,000 | For every model call, its input tokens (cached input included exactly once) plus its output tokens (reasoning included once, inside output), summed over the attempt (section 6) | A response that takes the sum **above** the limit is over budget: none of its tool calls is executed, and the attempt ends. A response that brings it **to** the limit is within budget: its tool calls are executed, and the attempt then ends, since no call can follow |
-| `outputTokensPerAttempt` 8,000 | The output tokens of every call, summed | As above. The output allowed in one call is the remaining output budget |
+| `outputTokensPerAttempt` 8,000 | The output tokens of every call, summed | As above. The output allowed in one call is the remaining output budget, or on the `cli` method the attempt's limit (section 2) |
 | `toolCallsPerAttempt` 24 | Every tool call that the model requests, executed or not, valid or not, whatever its outcome | The 25th requested call is not executed; the attempt ends |
 | `candidateSubmissionsPerAttempt` 6 | Every call of the route's submission tool (**[OntoKin]** `edit`, **[Blender]** `submit`), whatever its outcome, malformed requests included | The 7th is not executed; the attempt ends |
-| `wallSecondsPerAttempt` 600 | From the dispatch of the first request to the terminal event: model, queue, tool and repair time. Setup, preflight and the collector's work after the terminal event (section 9) are timed apart | A model call or tool is given at most the remaining time; when it runs out the operation is ended, its outcome reconciled (section 11) and the attempt ends |
+| `wallSecondsPerAttempt` 600 | From the dispatch of the first request to the terminal event: model, queue, tool and repair time. Setup, preflight and the collector's work after the terminal event (section 9) are timed apart | A model call or tool is given at most the remaining time; on the `cli` method the client's start, its tool bridge and its first call are bounded by it too (version 5). When it runs out the operation is ended, its outcome reconciled (section 11) and the attempt ends |
 | `toolWallSecondsPerCall` 30 | The wall time of one tool call, from its start to its result | The tool's child process is ended at 30 s; the call returns an error result, and a submission in flight is reconciled (section 11). The 600-s default of C273's build is never used |
 | `ontokinOperationsPerInvocation` 100,000 and `ontokinTimeMsPerInvocation` 30,000 | **[OntoKin]** The service's profile limits for one request, which a request cannot raise | The service's own resource failure, returned as its response |
-| `humanCorrections` 0, `networkInTrial` false | Nothing is sent but tool results; no tool reaches the network (the build runs in Blender's offline mode; the service makes no network call) | — |
+| `humanCorrections` 0, `networkInTrial` false | Nothing is sent but tool results; no tool reaches the network (the build runs in Blender's offline mode inside the confinement of section 12, which denies every network operation; the service makes no network call) | — |
 
 When one response requests several tool calls they are executed in order, each counted as it
 is requested; the first call that a limit refuses ends the attempt, and the calls after it are
 recorded as not executed. A limit ends the attempt with the terminal cause `limit` and the
 limit's name, and nothing is granted beyond it (RP `stopRule`).
+
+**What one call can take (version 5).** The limits are checked after each call, so the call that
+exhausts a limit is consumed whole: its tool calls are not executed, but its tokens are counted.
+On the `cli` method an attempt's output therefore stays below twice its limit, and its counted
+tokens below the limit plus one further call, whose input repeats the conversation (bounded by the
+limit) with the results of at most 24 tool calls of at most 12,000 bytes each, and whose output is
+at most the cap. Under the plan in force that is 554,400 counted tokens and 16,000 output tokens per
+attempt, and 19,958,400 and 576,000 for the 36 attempts. This is the bound that the launch command
+compares with the owner's ceiling (`upper_bound`); the expected use is far lower (WORKLOAD.md).
 
 ## 5. The interface between the runner and a provider
 
@@ -411,6 +423,15 @@ the last elapsed time a counter recorded; the reconciliation's own later time is
 is written for a call that the interruption cut off, because nothing was sent back (version 4,
 found by the I4 controls; it changes no record format).
 
+A call that was in flight when the runner was interrupted is recorded, before the
+`interruption` entry, as a `model-response` with no response bytes, the status `incident` and the
+incident `transport`: nothing came back and its usage is unknown, so the attempt's total is missing,
+never zero (version 5). An interrupted run is closed by `qualify_trial.py reconcile --out RUN`, which
+reconciles its cut-off attempt, finishes what the collector left, judges every attempt that ran and
+marks the rest `not_run`; or it is continued by `qualify_trial.py continue`, which verifies everything
+again, reconciles, and runs only the slots that never started. An interrupted attempt is never run
+again by either command; a rerun is the owner's decision under the run plan (version 5).
+
 Each reconciliation is a `reconciliation` entry with what it found and what it concluded. An
 interrupted attempt is not resumed: it ends with the terminal cause `interrupted`, stays in its
 denominator and keeps its record. Any repeated operation appears in the record with its
@@ -427,7 +448,20 @@ not name a workspace file, and record each refusal. The accepted store, the reco
 directories of builds and all other attempts lie outside it. No tool reaches the network, the
 repository, the answers (`mustNotHold`, `neverInATrialWorkspace` of the exposure manifest) or
 the evaluator. Executed boundary tests (REQ-011) request each of these through every tool that
-takes a path or a command, in the scope's checks and in the launch command's preflight. With a
+takes a path or a command, in the scope's checks and in the launch command's preflight.
+
+**[Blender]** `build` and `submit` run Python that the thread wrote. Every Blender build of a trial
+(the start's, each `build` and `submit`, and the collector's rebuilds) therefore runs under the
+macOS sandbox profile `runner/blender.sb` (version 5): it may read only its closure, the Blender
+bundle, its own isolation directory and the system's own files, write only its output and
+isolation directories, and reach no network. The other volumes, every home and every temporary
+directory are closed to it. `runner/confined_blender.py` runs C273's unchanged command in C273's
+unchanged isolated environment under that profile; confined builds are byte-identical to
+unconfined ones. The boundary tests put the thread's own code into `assembly.py` and run it through
+`build` and `submit`: it tries to read an answer file, the evaluator, another attempt's record,
+the home directory and the clone, to write outside its build, and to connect to a listening socket
+on this host, and each attempt must be refused. A focused test shows that the same code reaches
+the answer file without the confinement. **[OntoKin]** The tools run no code that the thread writes. With a
 command-line client as the method, its own file, shell, web and memory functions are disabled
 and tested, or the limit is recorded with the narrower claim.
 
@@ -445,6 +479,7 @@ before the affected part is built (DEC-007).
 | --- | --- | --- |
 | 1 | 2026-11-29 | First version, before any file of the runner, the inputs or the checks (`63535629`) |
 | 3 | 2026-11-29 | Section 5: the provider drives the loop and calls back into the runner (`on_request`, `on_response`, `on_tool_call`), because the owner chose a command-line client (`EXECUTION-CONTRACT.md`), which runs the model's loop itself; section 3.4: the default `limit` of `inspect`, which the inputs worker found the service to require. Appendix A and every other rule are unchanged. Committed before the provider adapter |
+| 5 | 2026-11-29 | From the independent review (review 1, M1 to M6), before any measured attempt: section 12 confines every Blender build (`runner/blender.sb`) and tests the confinement with code that the thread writes; section 4 bounds the `cli` client's start and first call by the wall limit and states what one call can take, with the bound that the ceiling is compared against; section 2 caps the `cli` client's output per call at the attempt's output limit; section 11 records a call in flight at an interruption with unknown usage and names the commands that reconcile or continue an interrupted run. The interpreter is bound. Appendix A's formats are unchanged |
 | 4 | 2026-11-29 | From the I4 controls and the requirements audit, before any measured attempt: section 11 says how an interrupted attempt's elapsed time, first submission and repairs are taken and that a call cut off by the interruption has no `tool-result`; section 7 keeps the case labels out of everything a thread receives (the Blender tools name revisions without them) and states that a route's own words "valid" and "invalid" about a program are permitted feedback; section 9 rebuilds every accepted state; section 10 judges every accepted state, reported and not scored; appendix A says that `maxOutputTokens` is the runner's allowance. The task sheet states the limits of the plan in force (`inputs/INPUTS.json` version 2). Records of versions 2 and 3 stay readable; their formats are unchanged |
 | 2 | 2026-11-29 | Adds appendix A, the exact formats of the attempt record and its bytes, because the runner writes the record and the checking worker reads it, each without the other's code; section 9 now leaves every authority record to the checks, so that no judgment input is a claim of the runner. No rule of version 1 changes otherwise. Committed before either worker started. |
 
@@ -488,7 +523,7 @@ revision `CASE-accepted-NNNN` with its source revision `sha256:…`.
 | Kind | Body fields |
 | --- | --- |
 | `attempt-start` | `schema` `"ontokin.c274.attempt-record/1"`; `contractVersion` (2 or later; the version in force); `attemptId` `{protocolVersion, routeId, caseId, repetition}`; `opaqueId` (`att-` and 16 hexadecimal characters); `rerunOf` (null or an opaque identifier); `plan` `{path, sha256, amendment}` (amendment null or `{path, sha256}`); `limits` (the six counted limits of section 4 under RP's names); `model` `{method, provider, configuration, configurationSha256}` (`method` one of `fake`, `api`, `cli`); `inputs` `{taskSheetSha256, requestSection, packSha256, toolDefinitionsSha256, startingFiles}` (`startingFiles` maps each workspace path to its SHA-256); `runner` `{revision, tree, clean}`; `tools` (**[OntoKin]** `{implementation}` as the service reports it; **[Blender]** `{executableSha256, version, dependencyRecordSha256, exporterSettings, sceneSettings}`); `workspace` (a list of `{path, bytes, sha256}`); `start` `{acceptedRevision, sourceRevision, files, artifacts}`, each of `files` and `artifacts` mapping a name to a digest in `bytes/` (**[OntoKin]** `artifacts` stays `{}` until the collector) |
-| `model-request` | `call` (from 1); `requestSha256`; `requestBytes`; `messagesSha256` (of the canonical neutral messages sent); `maxOutputTokens` (the runner's allowance for the call: what remains of the output limit; with the `cli` method the client sends its own `max_tokens`, and the runner enforces the limit after the call); `timeoutS` |
+| `model-request` | `call` (from 1); `requestSha256`; `requestBytes`; `messagesSha256` (of the canonical neutral messages sent); `maxOutputTokens` (the runner's allowance for the call: what remains of the output limit; with the `cli` method the client sends the cap of section 2 as its `max_tokens`, and the runner enforces the limit after the call); `timeoutS` |
 | `model-response` | `call`; `responseSha256` (null when nothing came back); `status` `ok` or `incident`; `stopReason`; `modelIdentity`; `servingFingerprint`; `usageRaw` (as the method returned it, or null); `usage` (null, or `{input, cachedInput, cacheCreationInput, output, reasoning}`, each an integer or null); `blocks` (a list of `{type: "text", text}` and `{type: "tool_call", id, name, arguments}`); `counters` `{tokens, outputTokens, toolCalls, submissions, elapsedS}` after the call (`tokens` and `outputTokens` null once usage is missing); `incident` (null or `{kind, detail}`) |
 | `tool-call` | `call`; `toolCallId`; `name`; `arguments` (exactly as requested); `kind` (`inspection`, `editing`, `validation`, `submission`, `refusal` or `unknown`); `toolCallNumber` (counted from 1 over the attempt); `submissionNumber` (null, or counted from 1); `executed`; `notExecutedReason` (null, `limit:NAME`, or `after-limit` for a call after one a limit refused) |
 | `tool-result` | `toolCallId`; `text` (exactly what was sent back); `isError`; `unshortenedSha256`; `unshortenedBytes`; `shortened`; `startedUtc`; `finishedUtc`; `durationS`; `timedOut`; `routeExchanges` (a list of `{operation, requestSha256, responseSha256, status}`, each request and response kept in `bytes/`) |

@@ -7,7 +7,7 @@ allowance.
 
 | Line | Under the frozen plan | Note |
 | --- | --- | --- |
-| Counted-token ceiling of the planned attempts | 36 × 32,000 = **1,152,000** counted tokens | The run cannot consume more under RP's rule; most input of later calls is read from the cache, and the rule counts it in full |
+| Counted-token ceiling of the planned attempts | 36 × 32,000 = **1,152,000** counted tokens | Under the frozen plan, as first written. **Corrected after review 1 (M4):** the limits are checked after each call, so the call that exhausts a limit is consumed whole, and this figure is no upper bound; see the bound below. Most input of later calls is read from the cache, and the rule counts it in full |
 | Output tokens at most | 36 × 8,000 = 288,000 | |
 | Setup calls of this scope, apart | the toy task, 2,071 input and 86 output tokens; eight counting calls, about 66,500 input and 32 output tokens | Recorded in SETUP-EFFORT.md and the evidence |
 | Money | none | Subscription use; the client reports its own list-price estimate (`total_cost_usd`), which is not billing data and is recorded only as reported |
@@ -25,3 +25,15 @@ money applies.
 The launch command refuses a measured run with the real method unless an authorization of the
 measured run is recorded beside the execution contract. With the subscription that authorization
 needs no money ceiling; it names the run and the plan usage it allows.
+
+## The bound that holds on this method (after review 1, M4)
+
+The client is started with its output per call capped at the attempt's output limit, 8,000
+tokens. An attempt's output then stays below 2 × 8,000 = 16,000 tokens. Its counted tokens stay
+below the limit plus one further call, whose input repeats the conversation (at most the limit)
+with at most 24 tool results of at most 12,000 bytes each and the client's wrapper, and whose
+output is at most 8,000: 128,000 + (128,000 + 24 × 12,100) + 8,000 = **554,400** counted tokens per
+attempt. For the 36 attempts the bound is **19,958,400** counted tokens and **576,000** output
+tokens. It is a worst case; the measured workload expects about 20,000 to 80,000 counted tokens per
+attempt (WORKLOAD.md). The owner's ceiling for a measured run is compared with this bound
+(`runner/qualify_trial.py`, `upper_bound`). No figure in money applies.

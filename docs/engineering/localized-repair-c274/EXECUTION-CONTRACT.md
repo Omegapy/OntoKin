@@ -39,7 +39,9 @@ with the first user message on standard input, the working directory an empty di
 every checkout, and an environment that the runner builds itself: `HOME` and `PATH`, the
 switches `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1`, `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`,
 `ENABLE_TOOL_SEARCH=false`, `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` and
-`CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS=1`, and none of the session's own variables
+`CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS=1`, the output cap `CLAUDE_CODE_MAX_OUTPUT_TOKENS` set to the
+attempt's output limit (trial contract version 5, section 2; the client then sends `max_tokens`
+8,000, which the capture on the local recorder shows), and none of the session's own variables
 (`ANTHROPIC_BASE_URL` and `ANTHROPIC_API_KEY` among them, so that the subscription login is
 used). The exact argument vector and environment names are recorded in every attempt record; the
 received-information check (TASK-037) establishes what this invocation actually sends, and an
@@ -93,9 +95,11 @@ inputs manifest (trial contract, section 3.2):
 - The launch command refuses to start measured attempts with the real method until an
   authorization for the measured run, given with the following scope's selection, is recorded
   in the admission record's `authorization.measuredRun` with its `date`, its `method` (`cli`) and
-  its `ceiling` in counted tokens. It also refuses when the run's upper bound, the number of
-  planned attempts times the plan in force's counted-token limit (36 × 128,000 = 4,608,000),
-  exceeds that ceiling (REQ-007, REQ-031). **No such authorization was given in this scope.**
+  its `ceiling` in counted tokens. It also refuses when the run's upper bound exceeds that
+  ceiling (REQ-007, REQ-031). The limits are checked after each call, so the bound is not 36 times
+  the limit: it is 36 × 554,400 = 19,958,400 counted tokens and 36 × 16,000 = 576,000 output tokens
+  (trial contract version 5, section 4, `upper_bound`). **No such authorization was given in this
+  scope.**
 - No API key is read or used. A credential that the client holds stays inside the client; the
   recorder of the capture check replaces any credential header by `<credential>` before anything
   is written (DEC-012).
@@ -122,9 +126,10 @@ login adds.
     and OS version, two general instructions about downloaded files and `curl`, the model's name
     and knowledge cutoff, and the date;
   - request settings of the client's own: adaptive thinking with display `updates`, a
-    thinking-clearing context edit, `max_tokens` 128,000 (so the runner cannot cap the output of one
-    call; it enforces the output limit after each call, as section 4 of the trial contract states),
-    and session metadata.
+    thinking-clearing context edit, `max_tokens` (128,000 by default, which this capture showed;
+    since version 5 of the trial contract the runner sets the client's cap to the attempt's output
+    limit, and the capture then shows 8,000; the runner enforces the limits after each call, as
+    section 4 of the trial contract states), and session metadata.
 - **Added only with the subscription login:** a `<system-reminder>` in the first user turn (about
   650 bytes) that gives the model **the logged-in account's email address**, with instructions to
   treat it as private. The client takes it from the login and drops it only under internal flags;

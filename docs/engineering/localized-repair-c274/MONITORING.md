@@ -32,8 +32,10 @@ runner composed and the results of its own tool calls (trial contract, section 2
   analysis is labelled invalid until a separately versioned correction exists. No score is edited
   by hand, and no attempt is rerun to repair it.
 - An attempt that the monitor shows as stalled is left to the runner's limits. The local agent
-  does not stop, resume or retry it. An interrupted run is reconciled by `runner/reconcile.py`,
-  never by hand.
+  does not stop, resume or retry it. An interrupted run is closed by
+  `runner/qualify_trial.py reconcile --out RUN`, or continued by `runner/qualify_trial.py continue`
+  with the run's own admission record and provider, which reconciles it first (trial contract,
+  section 11); never by hand.
 
 ## The account of use
 

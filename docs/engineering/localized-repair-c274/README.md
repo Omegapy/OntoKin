@@ -29,7 +29,8 @@ each route's tools.
 - Blender 4.3.2 at `../OntoKin-local/tools/blender-4.3.2-macos-arm64/` beside the clone, as C273 records it.
 - For a measured run, the installed `claude` client signed in with the owner's subscription
   (`claude auth status` shows `loggedIn: true`). No API key is used.
-- A clean tree at the admitted revision, and output directories outside every checkout.
+- macOS's `/usr/bin/sandbox-exec`, which confines every Blender build (`runner/blender.sb`; trial contract version 5, section 12).
+- A clean tree at the admitted revision, and output directories outside every checkout (a relative path is resolved from the checkout's top).
 
 ## The command
 
@@ -45,15 +46,24 @@ each route's tools.
 - the revision and a clean tree;
 - the model configuration;
 - the task sheet, the packs, the tool definitions and every starting design;
-- the tool and dependency identities;
-- the plan in force and the access boundary.
+- the tool and dependency identities, the Blender build's confinement and the interpreter;
+- the plan in force and the access boundary, including code written by a thread and run by the Blender build.
 
 It refuses to start on any difference or missing value. With `--provider cli` it also requires the
-decision `admitted` and a recorded authorization of the measured run. It then runs the attempts one
+decision `admitted` and a recorded authorization of the measured run whose ceiling in counted tokens
+is at least the run's upper bound, 19,958,400 under the plan in force (trial contract version 5,
+section 4). It then runs the attempts one
 after another, each in a new thread and a new workspace, with no step by hand between attempts. It
 judges every attempt with the checks under opaque identifiers before joining route labels. A run
 with `--provider fake` is a test of the command, never a measured run; its `--admission` may be a
 draft written by `qualify_trial.py draft-admission`.
+
+If a run is interrupted, its `run-state.json` names every slot's state. Close it with
+`qualify_trial.py reconcile --out RUN`: the cut-off attempt is reconciled and kept in its denominator,
+every attempt that ran is judged, and the rest is marked `not_run`. Or continue it with
+`qualify_trial.py continue --admission FILE --provider PROVIDER --out RUN`, which verifies everything
+again, reconciles, and runs only the slots that never started. Neither command runs an attempt
+again; a rerun is the owner's decision under the run plan.
 
 ## What a run writes
 
