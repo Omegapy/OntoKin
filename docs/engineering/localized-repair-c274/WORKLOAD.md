@@ -14,7 +14,10 @@ one piece each: the workspace listing and starting design, or one representative
 The provider's own usage report (`input_tokens + cache_creation_input_tokens +
 cache_read_input_tokens`) is the count, and a piece's count is the difference from the baseline
 call. The case requests were never sent; their size is **estimated from bytes** at each route's
-measured ratio and labelled so. Raw counts:
+measured ratio and labelled so. The counts are of V1's composition; V2 and N1 differ from it only
+in the request's value and unit and, on the OntoKin route, in V2's starting design, which is
+estimated the same way. The task sheet then stated the frozen limit of 32,000 tokens; version 2
+of the inputs states 128,000, one byte more, which changes no figure here materially. Raw counts:
 [evidence/workload/COUNTS.json](evidence/workload/COUNTS.json). Each call returned 4 output tokens
 and 0 thinking tokens.
 
@@ -60,7 +63,7 @@ would be decided by the budget, not by the route.
 
 ## Wall time of the exposed operations
 
-Every executed tool call of the 50 control attempts at `7a7e5003` was timed on the real
+Every executed tool call of the 50 control runs at `7a7e5003` (tests of the runner with the fake provider) was timed on the real
 components: [evidence/workload/TOOL-DURATIONS.json](evidence/workload/TOOL-DURATIONS.json). The
 limit for one tool call is 30 s.
 

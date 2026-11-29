@@ -24,8 +24,9 @@ runner composed and the results of its own tool calls (trial contract, section 2
 ## Rules during a run
 
 - Nothing seen during a run changes the task sheet, the packs, the tool definitions, the limits or
-  the runner for the remaining attempts of that run. Each of them is frozen by its digest, and the
-  launch command checks them against the admission record before every attempt.
+  the runner for the remaining attempts of that run. Each of them is frozen by its digest: the
+  launch command checks them against the admission record once, in its preflight before the first
+  attempt, and the composer checks the inputs against `INPUTS.json` before every attempt.
 - A defect seen during a run is handled by the scoring specification's rule for an invalid or
   corrupt evaluator result. The affected comparison is quarantined, all attempts are kept, and the
   analysis is labelled invalid until a separately versioned correction exists. No score is edited

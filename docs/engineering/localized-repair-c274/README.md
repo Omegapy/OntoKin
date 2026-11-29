@@ -12,7 +12,7 @@ each route's tools.
 
 | Place | Holds |
 | --- | --- |
-| [TRIAL-CONTRACT.md](TRIAL-CONTRACT.md) | The trial contract (version 3): tools, limits, provider interface, permitted feedback, attempt record (appendix A), judgment, reconciliation, boundary |
+| [TRIAL-CONTRACT.md](TRIAL-CONTRACT.md) | The trial contract (version 4): tools, limits, provider interface, permitted feedback, attempt record (appendix A), judgment, reconciliation, boundary |
 | [EXECUTION-CONTRACT.md](EXECUTION-CONTRACT.md), [EXECUTION-FACTS.md](EXECUTION-FACTS.md) | The owner's choice of method and model, and the facts it rests on, with what a thread actually receives |
 | [WORKLOAD.md](WORKLOAD.md), [PRICED-PROPOSAL.md](PRICED-PROPOSAL.md), [PLAN-DECISION.md](PLAN-DECISION.md), [RUN-PLAN-AMENDMENT-1.json](RUN-PLAN-AMENDMENT-1.json) | The measured workload, what a run consumes, the owner's decision and the amendment beside the unchanged run plan |
 | `inputs/` | The neutral task sheet, the two reference packs, their comparison, the tool definitions and `INPUTS.json` |

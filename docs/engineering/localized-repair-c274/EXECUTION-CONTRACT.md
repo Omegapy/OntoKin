@@ -14,6 +14,7 @@ every provider-specific part of the runner in the branch's history (REQ-004).
 | Model | **Claude Opus 5.5**, `claude-opus-5-5` ("Let's use Opus 5.5") | 17:30Z |
 | Reasoning setting | **effort `medium`**, the model's documented default, passed explicitly on every attempt of both routes | before 17:38Z |
 | Authorization in this scope | **"Both"**: (a) capturing what the client sends, by pointing it at a local recorder on this host, with no model call and no use of the plan; (b) **one toy-task call** (DEC-013) through the subscription, run once, recorded apart as setup | before 17:38Z |
+| Token counting (TASK-039) | **"Neutral counting calls"**: eight calls through the subscription, four per route, each with the route's composed system text and tools and a neutral message that asks only for the reply OK, three of them with one appended piece (the starting design or one representative tool response); no case request is sent | asked at TASK-039, before the calls at 18:59Z |
 | Ceiling | Use through the subscription is not billed per token: it draws on the owner's plan allowance. No API key is used and no per-token spending is authorized. No measured attempt is authorized in this scope; the run of the 36 attempts is the following scope, and its authorization is recorded with that scope's selection | before 17:38Z |
 
 The earlier question, which offered four candidates with the API first, was not answered; the
@@ -50,6 +51,16 @@ unchanged. Each call goes from the client to the bridge, from the bridge to the 
 executes it under the limits and records it, and back. The runner reads the client's event stream
 as it is written.
 
+## The tool definitions
+
+The tool definitions that the adapter offers through its bridge are the frozen files of the
+inputs manifest (trial contract, section 3.2):
+
+| Route | File | SHA-256 |
+| --- | --- | --- |
+| OntoKin | `inputs/tools/ontokin.json` | `54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f` |
+| Blender/Python | `inputs/tools/blender-python.json` | `d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8` |
+
 ## S1 to S6 for this method
 
 | Item | What is fixed | What cannot be observed or controlled | Narrower claim |
@@ -77,10 +88,14 @@ as it is written.
 ## Authorization and refusal rules for the runner
 
 - The runner calls no real model unless the method is `cli` and an authorization record of this
-  file names the purpose (the toy task in this scope).
+  file names the purpose: in this scope the toy task and the eight neutral counting calls of the
+  table above, and nothing else.
 - The launch command refuses to start measured attempts with the real method until an
   authorization for the measured run, given with the following scope's selection, is recorded
-  beside this file (REQ-007, REQ-031).
+  in the admission record's `authorization.measuredRun` with its `date`, its `method` (`cli`) and
+  its `ceiling` in counted tokens. It also refuses when the run's upper bound, the number of
+  planned attempts times the plan in force's counted-token limit (36 × 128,000 = 4,608,000),
+  exceeds that ceiling (REQ-007, REQ-031). **No such authorization was given in this scope.**
 - No API key is read or used. A credential that the client holds stays inside the client; the
   recorder of the capture check replaces any credential header by `<credential>` before anything
   is written (DEC-012).
