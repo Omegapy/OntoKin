@@ -54,6 +54,45 @@ class Usage(unittest.TestCase):
             R.load_record(path)
 
 
+class WallLimitWithoutUsage(unittest.TestCase):
+    """A model call ended at the wall limit has no usage: cause limit, the total missing (reading 12)."""
+
+    def test_a_provider_timeout_at_the_wall_limit(self):
+        for route in ("ontokin", "blender_python"):
+            with self.subTest(route=route):
+                record = R.load_record(T.record("v1-wall-provider-timeout", route))
+                self.assertEqual((record["terminal"]["cause"], record["terminal"]["limit"]), ("limit", "wallSecondsPerAttempt"))
+                used = U.usage(record)
+                self.assertEqual(used["tokens"], "missing")
+                self.assertEqual(used["tokenEfficiency"], "unscorable")
+                j = T.judged("v1-wall-provider-timeout", route)
+                self.assertEqual(j["outcome"]["row"], "timeout")
+                self.assertFalse(j["final"]["passed"])
+                self.assertFalse(j["flags"]["quarantine"], j["flags"]["quarantineReasons"])
+
+    def fault(self, change, label):
+        path = T.copy_record("v1-wall-provider-timeout", "ontokin", label)
+        scenarios.rewrite(path, change)
+        with self.assertRaises(R.RecordFault) as caught:
+            R.load_record(path)
+        return caught.exception.code
+
+    def test_only_that_case_is_allowed(self):
+        def before(objs):
+            response = [o for o in objs if o["kind"] == "model-response"][-1]
+            response["body"]["counters"]["elapsedS"] = 599.5
+        self.assertIn(self.fault(before, "wall-before"), ("REC_TERMINAL", "REC_COUNTERS"))
+
+        def kind(objs):
+            [o for o in objs if o["kind"] == "model-response"][-1]["body"]["incident"]["kind"] = "provider_error"
+        self.assertEqual(self.fault(kind, "wall-kind"), "REC_TERMINAL")
+
+        def other_limit(objs):
+            next(o for o in objs if o["kind"] == "limit")["body"].update(limit="toolCallsPerAttempt", value=24)
+            next(o for o in objs if o["kind"] == "terminal")["body"]["limit"] = "toolCallsPerAttempt"
+        self.assertEqual(self.fault(other_limit, "wall-other-limit"), "REC_TERMINAL")
+
+
 class Limits(unittest.TestCase):
     def test_limits_in_force_are_rps(self):
         result = U.limits(R.load_record(T.record("v1-success", "ontokin")), reuse.REPO)

@@ -423,7 +423,7 @@ def _walk(record: dict) -> None:
 
     state = {"call": 0, "open_request": None, "response": None, "tool_calls": [], "pending": {}, "tool_number": 0,
              "submission_number": 0, "tokens": 0, "output": 0, "tokens_missing": False, "output_missing": False,
-             "elapsed": 0.0, "limit_refused": False, "response_calls": [], "response_next": 0,
+             "elapsed": 0.0, "limit_refused": False, "response_calls": [], "response_next": 0, "missing_at": None,
              "current": start["start"]["acceptedRevision"], "current_files": start["start"]["files"],
              "current_artifacts": start["start"]["artifacts"], "awaiting_accept": None, "terminal": None,
              "submissions": [], "candidates": [], "accepted": [], "refusals": [], "limits": [], "incidents": [],
@@ -502,6 +502,8 @@ def _model_response(record, state, c, entry):
         c.require(b["incident"] is None, "REC_BODY", "incident must be null when status is ok")
     usage = b["usage"]
     if usage is None or usage["input"] is None or usage["output"] is None:
+        if not state["tokens_missing"]:
+            state["missing_at"] = entry
         state["tokens_missing"] = True
     else:
         state["tokens"] += usage["input"] + usage["output"]
@@ -743,6 +745,26 @@ def _reconciliation(record, state, c, entry):
     state["reconciliations"].append(entry)
 
 
+def _wall_timeout(record, state, b) -> bool:
+    """Contract section 4 with section 6: a model call ended at the attempt's wall limit has no usage.
+
+    The terminal cause ``limit`` with ``wallSecondsPerAttempt`` is allowed with a missing token
+    total only when the first response without usage is the last response, has status
+    ``incident`` with the kind ``provider_timeout``, was recorded at or after the wall limit
+    (its ``counters.elapsedS`` at least the limit), and a ``limit`` entry of
+    ``wallSecondsPerAttempt`` follows it. The total stays missing (CHECKS-CONTRACT.md, reading 12).
+    """
+    missing = state.get("missing_at")
+    if b["cause"] != "limit" or b["limit"] != "wallSecondsPerAttempt" or missing is None:
+        return False
+    body = missing["body"]
+    wall = record["limits"]["wallSecondsPerAttempt"]
+    return (missing is state["responses"][-1] and body["status"] == "incident"
+            and (body["incident"] or {}).get("kind") == "provider_timeout"
+            and body["counters"]["elapsedS"] >= wall
+            and any(x["seq"] > missing["seq"] and x["body"]["limit"] == "wallSecondsPerAttempt" for x in state["limits"]))
+
+
 def _terminal(record, state, c, entry):
     b = entry["body"]
     c.keys(b, ("cause", "limit", "incidentKind", "startAcceptedRevision", "finalAcceptedRevision", "counters", "elapsedS",
@@ -771,8 +793,9 @@ def _terminal(record, state, c, entry):
                   and not any(blk["type"] == "tool_call" for blk in last["body"]["blocks"]), "REC_TERMINAL",
                   "model_ended follows a response that calls no tool")
     if state["tokens_missing"]:
-        c.require(b["cause"] in ("incident", "crash", "interrupted"), "REC_TERMINAL",
-                  "missing usage ends the attempt as an incident (usage_missing)")
+        c.require(b["cause"] in ("incident", "crash", "interrupted") or _wall_timeout(record, state, b), "REC_TERMINAL",
+                  "missing usage ends the attempt as an incident (usage_missing), a crash or an interruption, or as the wall "
+                  "limit when the call without usage is a provider_timeout ended at that limit")
     c.require(b["startAcceptedRevision"] == record["start"]["start"]["acceptedRevision"], "REC_TERMINAL", "startAcceptedRevision")
     c.require(b["finalAcceptedRevision"] == state["current"], "REC_TERMINAL",
               "finalAcceptedRevision is not the last accepted decision's revision")

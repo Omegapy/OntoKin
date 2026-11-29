@@ -29,6 +29,7 @@ EXPECTED = {
     "v1-missing-output": ("V1", "missing-output", False, False, None, None, False),
     "v1-timeout": ("V1", "timeout", False, False, None, None, False),
     "v1-exhausted-budget": ("V1", "exhausted-budget", False, False, None, None, False),
+    "v1-wall-provider-timeout": ("V1", "timeout", False, False, None, None, False),
     "v1-abstention": ("V1", "abstention", False, False, None, None, False),
     "v1-crash": ("V1", "crash", False, False, None, None, False),
     "v1-incident": ("V1", "incident-after-start", False, False, None, None, False),
@@ -157,6 +158,16 @@ def build(name: str, route: str, attempt_dir: Path) -> Path:
         w.elapsed = 600.5
         w.model_call([{"type": "text", "text": "..."}], C.USAGE, response=False)
         w.entry("limit", {"limit": "wallSecondsPerAttempt", "value": 600, "observed": 600.5})
+        w.terminal("limit", limit="wallSecondsPerAttempt")
+        _finalize(w, route, m["N1"], None)
+    elif name == "v1-wall-provider-timeout":
+        w.model_call([C.tool("read_file", {"path": "main.ok" if route == OK else "assembly.py"}, 1)], C.USAGE)
+        _, block = w.tool_call("inspection")
+        w.tool_result(block, "(the file's text)")
+        w.elapsed = 599.0  # the next call is given the remaining time and ended at the wall limit
+        w.model_call([], None, status="incident", identity=None,
+                     incident={"kind": "provider_timeout", "detail": "no response within the remaining time"})
+        w.entry("limit", {"limit": "wallSecondsPerAttempt", "value": 600, "observed": w.elapsed})
         w.terminal("limit", limit="wallSecondsPerAttempt")
         _finalize(w, route, m["N1"], None)
     elif name == "v1-exhausted-budget":
