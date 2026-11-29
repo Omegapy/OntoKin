@@ -108,6 +108,17 @@ class LocalityGate(unittest.TestCase):
         self.assertTrue(result["locality"]["passed"], result["locality"])
         self.assertTrue(result["pass"], result["faults"][:3])
 
+    def test_an_extra_unkeyed_node_fails_the_delivery_and_the_gate(self):
+        """Review M1: a 19th node with a mesh and no extras, on the actual bytes of the record's final GLB."""
+        def change(doc, binary):
+            doc["nodes"].append({"mesh": 0, "name": "extra-object", "translation": [0.5, 0.0, 0.0]})
+            doc["nodes"][glb_edit.node_by_key(doc, ["keyed-rack", "demo", "second"])]["children"].append(len(doc["nodes"]) - 1)
+        result = judged(CASES["V1"], "V1", with_final("V1", change))
+        self.assertFalse(result["pass"])
+        self.assertFalse(result["scores"]["final"]["pass"])
+        self.assertFalse(result["scores"]["rebuild"]["pass"])
+        self.assertIn("the node set", result["locality"]["nodes"]["mismatched"])
+
     def test_n1s_gate_is_the_byte_equality_of_retained_and_start(self):
         result = judged(CASES["N1"], "N1")
         self.assertTrue(result["locality"]["passed"])

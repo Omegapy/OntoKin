@@ -102,6 +102,22 @@ reading {nodes, poses, missingPoses, generator} | null when the reader refused
 statement
 ```
 
+A failing profile, cross-check or derived row raises one fault whose `detail` is the row's
+`property: check`. Its `code` is one of these:
+- `NODE_COUNT`, `NODE_UNKEYED`, `SCENE_ROOTS`, `INPUT_TIMES` or `ROTATION_NORM` for the rows
+  added in round 3;
+- `CHECK_FAILED` for every other row.
+
+For example, an extra node with a mesh and no `extras`, as a child of a rack, raises exactly two
+faults:
+- `{"part": "profile", "code": "NODE_COUNT", "detail": "profile (contract 3.4): exactly 18 nodes, one for each object, and no other node"}`
+- `{"part": "profile", "code": "NODE_UNKEYED", "detail": "profile (contract 3.4): every node carries its object record with a key in extras.assembly"}`
+
+As a further root of scene 0, it also raises
+`{"part": "profile", "code": "SCENE_ROOTS", "detail": "profile (contract 3.4): scene 0's root nodes are exactly the two racks"}`.
+The reason, such as "19 nodes" or "node 18 ('extra-object')", is in the profile row's own
+`detail`.
+
 When the reader refuses the file, `faults` holds the reader fault and the table lists every
 property as incomplete. The `pass` of this aid excludes the closure's source scan, the provenance
 join, the extension and the locality gate, which `notEvaluated` names. Its origins carry the
@@ -141,6 +157,8 @@ The locality gate of 4.5 compares the start and the retained deliveries:
 - For the 16 unrelated objects, the stored node properties, keyframes and mesh data must be equal
   (rotations up to sign). Mesh data are positions, normals, triangles and the material color.
 - For the selected finger, the same holds without its extras.
+- Both deliveries must hold the same nodes: the same count and the same keys, with any unkeyed node
+  counted by its name.
 - The extension's token rule must hold for the closures.
 
 ### `check_case` (the extension)
@@ -158,28 +176,40 @@ manifestSha256, limits
 
 ```text
 schema "ontokin.c273.corruption-controls/1", caseId, phase, artifact, baseline {pass, readerFault, failingRows, faultCodes}
-controls [{id C01..C10, kind "fault", description, expected, faulty, twin, detected, detectedBy, readerPartsChanged,
-           twinJudgedAsUnaltered, newFailures, controlPassed}
-          | {id "P01", kind "positive", altered, readerPartsChanged, judgedAsUnaltered, controlPassed}]
+controls [{id C01..C18, kind "fault", description, expected, intendedCodes, intendedCodeRaised, expectedShown, faulty,
+           twin, detected, detectedBy, readerPartsChanged, twinJudgedAsUnaltered, newFailures, controlPassed}
+          | {id "P01", kind "positive", altered, intendedCodes, intendedCodeRaised, readerPartsChanged, judgedAsUnaltered,
+             controlPassed}]
 allControlsPassed, statement
 ```
 
-| Control | Fault |
-| --- | --- |
-| C01 | A moved pose sample (+0.01 m) |
-| C02 | A changed vertex (+0.01 m) |
-| C03 | A renamed object |
-| C04 | A duplicated object |
-| C05 | A removed time (the keyframe at 0.5 s, with new accessors appended) |
-| C06 | A NaN vertex coordinate |
-| C07 | A stored scale of `[1.01, 1, 1]` |
-| C08 | A reflecting scale of `[-1, 1, 1]` |
-| C09 | A truncated file |
-| C10 | Every stored rotation keyframe of a single node turned by 0.002 rad |
-| P01 | Every stored rotation keyframe of a **single** node negated: judged exactly as the unaltered file |
+Each control alters the actual bytes and is judged through the reader and the scoring step.
+
+| Control | Fault | Intended fault code (and the rows that must show it) |
+| --- | --- | --- |
+| C01 | A moved pose sample (+0.01 m) | `TOLERANCE` (C255 `pose_check`), in a `poses[...]` row |
+| C02 | A changed vertex (+0.01 m) | `MESH_CLOSURE` or `BOX_CORNER` (C255 `geometry_check`), in a `geometry[...]` row |
+| C03 | A node's display `name` changed, its key unchanged | `SEMANTIC` (C255 `semantic_check`, objects/path), in a `semantic.objects[...]` row |
+| C04 | A node duplicated with the same key and parent | `DUPLICATE_IDENTITY` (C255) and `NODE_COUNT` |
+| C05 | A removed time (the keyframe at 0.5 s, with new accessors appended) | `POSE_COVERAGE` (C255), in a `poses[...]` row |
+| C06 | A NaN vertex coordinate | Reader `NONFINITE` |
+| C07 | A stored scale of `[1.01, 1, 1]` | `SEMANTIC` (C255, pose/scale), in `poses[...]` rows |
+| C08 | A reflecting scale of `[-1, 1, 1]` on the second rack | `RAW_REFLECTION` or `TOLERANCE` (C255). On the deliveries, the mirrored blades' positions fail first, with `TOLERANCE` |
+| C18 | A reflecting scale of `[1, 1, -1]` on the second rack, which moves no observed position | `RAW_REFLECTION` (C255) |
+| C09 | A truncated file | Reader `GLB_TRUNCATED` |
+| C10 | Every stored rotation keyframe of a single node turned by 0.002 rad | `POSE_ROTATION` (C255), in a `poses[...]` row |
+| C11 | An extra object with a mesh and no extras, as a child of a rack | `NODE_COUNT` and `NODE_UNKEYED` |
+| C12 | The same object as a further root of scene 0 | `NODE_COUNT`, `NODE_UNKEYED` and `SCENE_ROOTS` |
+| C13 | An unrelated leaf (the second rack's top blade) deleted, every node index re-mapped | `IDENTITY_SET` (C255) and `NODE_COUNT` |
+| C14 | That leaf's identity key changed to one outside the 18 | `IDENTITY_SET` (C255) |
+| C15 | A 19th object with a new key, a copy of that leaf beside it | `IDENTITY_SET` (C255) and `NODE_COUNT` |
+| C16 | Two stored input times between the observation times swapped | `INPUT_TIMES` |
+| C17 | One stored rotation keyframe between the observation times given norm 1.01 | `ROTATION_NORM` |
+| P01 | Every stored rotation keyframe of a **single** node negated | No code beyond the unaltered file's; its reported poses change |
 
 Each fault has a clean twin that goes through the same edit path without the fault.
-- On a correct delivery, each fault must fail and its twin must pass.
+- On a correct delivery, each fault must fail, raise every intended code (`intendedCodeRaised`)
+  and show its expected rows (`expectedShown`), and its twin must pass.
 - On a probe that is not the assembly, a fault may land in a row that is already incomplete. The
   control then passes only if the alteration appears in the reader's output (`detectedBy`:
   "reader only") and the twin is judged as the unaltered file. This is reader-level evidence,
@@ -226,9 +256,18 @@ rows:
 - scene 0 is the only scene and the default one, and every node belongs to its tree;
 - each node has one mesh with one primitive of POSITION, indices and optionally NORMAL (with
   equal counts);
-- there is exactly one animation.
+- there is exactly one animation;
+- there are exactly 18 nodes, one for each object, and no other node (review M1);
+- every node carries its object record with a key in `extras.assembly` (M1);
+- scene 0's root nodes are exactly the two racks, by key (M1);
+- every channel's sampler input times strictly increase (review O2, parity with C256);
+- every stored rotation, each keyframe and each static rotation, has a unit norm within 1e-6. That
+  is C255 `pose_check`'s structural bound for the delivery layer, applied here to every stored
+  value, not only the seven sampled poses (O2).
 
-Stored scales and stored times are listed as observations only, for C255 to judge.
+Each failing row gives its reason, for example "19 nodes" or the unkeyed node's index and name.
+Contract 3.4's list of reader refusals stays as it is: the O2 statements are judged rows, not
+refusals. Stored scales and stored times are listed as observations only, for C255 to judge.
 
 **Table (4.4).** The table has these rows:
 - one row per semantic field or entry, judged by C255's `semantic_check` with only that entry
@@ -246,14 +285,19 @@ A `TABLE_INCONSISTENT` fault is raised if the table disagrees with C255's verdic
 ## Commands and retained results
 
 ```text
-.venv/bin/python -I -B -m unittest discover -s docs/engineering/localized-repair-c273/checks   # 68 focused tests
+.venv/bin/python -I -B -m unittest discover -s docs/engineering/localized-repair-c273/checks   # 83 focused tests
 .venv/bin/python -IB docs/engineering/localized-repair-c255/test_oracle.py                      # C255's own tests, unchanged
-.venv/bin/python -I -B docs/engineering/localized-repair-c273/checks/run_checks.py 5218c840     # writes results/
+.venv/bin/python -I -B docs/engineering/localized-repair-c273/checks/run_checks.py 5218c840 \
+  --delivery V1:final:PATH/assembly-98aa6d82e04b.glb --delivery V1:start:PATH/assembly-2570fd5d755a.glb   # writes results/
 .venv/bin/python -I -B docs/engineering/localized-repair-c273/checks/make_probe.py              # re-exports the probe (Blender)
 ```
 
-The results under [`results/`](results/) were all produced on labelled fixtures; none is route
-evidence:
+The two delivered GLB artifacts are those of the package run `2533f581`
+(`evidence/package-run/2533f581/blender/deliveries/` on the integration branch at `1de41836`).
+Only their bytes were read, into the working output beside the clone.
+
+Except for `controls-delivery-*.json`, the results under [`results/`](results/) were produced on
+labelled fixtures; none is route evidence:
 - [`reader-probe.json`](results/reader-probe.json): the reader on the Blender probe GLB against
   the probe's authored values. World matrices agree within 1.1e-7, and the vertex sets, float32
   colors, records and stored times are exact.
@@ -262,7 +306,12 @@ evidence:
   primitive, color, placement, motion, duration and generator cross-checks pass on Blender's
   output.
 - [`controls-probe.json`](results/controls-probe.json) and `controls-synthetic-V1-*.json`: the
-  corruption controls.
+  corruption controls C01 to C18 and P01.
+- [`controls-delivery-98aa6d82e04b.json`](results/controls-delivery-98aa6d82e04b.json) (V1 final,
+  0.75 m) and [`controls-delivery-2570fd5d755a.json`](results/controls-delivery-2570fd5d755a.json)
+  (V1 start, 0.65 m): the same controls on the delivered GLBs' bytes. Both baselines pass; every
+  fault fails with its intended codes and expected rows; every twin passes. They are evaluator
+  controls, never case outcomes.
 - [`extension-controls.json`](results/extension-controls.json): X01 to X18.
 - [`judge-synthetic.json`](results/judge-synthetic.json): the case judgment of the synthetic V1,
   V2 and N1 (all pass), and two locality controls. In each, an unrelated change within C255's
