@@ -35,3 +35,4 @@ scope runs none.
 | TASK-001 | records | Startup reads, state reconciliation, doctor and workflow check, startup report | 16:45:12 | 16:47 | about 2 min | unavailable |
 | TASK-002 | environment | Branch, worktree and its `.venv` created in place | 16:47 | 16:49 | about 2 min | unavailable |
 | TASK-003 | records | Task record, start state, this record; TRD markup revision through to-trd with the owner (two questions) | 16:49 | 16:59 | about 10 min | unavailable |
+| TASK-004 to TASK-007 | records | Publication, recall and review, OpenUSD inventory, tracker report | 16:59 | 17:01 | about 2 min | unavailable |

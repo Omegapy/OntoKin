@@ -18,7 +18,7 @@
 - Recall:
   - Start query, "agent trial runner model provider admission C253 worktree environment" (ranked, local), at 16:47Z, after the required reads and before the environment change. It returned `localized-repair-qualification` (capability, partial; this scope relies on it, rechecked in TASK-005), `memory-local-state-in-checkpoint` (task state stays in this checkpoint, not in the application's private memory), `MEM-006` (fresh local checks), `hinge-historical-admission` (not relied on) and `memory-c272-homebrew-shared-dependency` (applies to Homebrew installs; this scope plans none, and the worktree environment was created with the setup tool after its `--preview`).
   - Second query, "subagent fresh context worker private memory", at 16:48Z. It returned `memory-subagent-private-memory` (a fresh subagent still receives the owner's private memory index; it bears on the workers, the reviewer and on what a trial thread may receive through a command-line client), `memory-local-state-in-checkpoint`, `MEM-008` (reconcile an uncertain write before retrying), `MEM-006` and `MEM-009`.
-  - Unresolved applicability: none so far; TASK-005 records the recheck.
+  - Review (TASK-005), at 16:58Z on `8fc98603`: `memory-audit --json` computes for `memory-subagent-private-memory` and for the capability `localized-repair-qualification` an identity check `passed` on every binding (3 of 3 and 5 of 5 verified against current bytes) and the applicability `reviewed_current`; both are rechecked and unchanged, so no catalog review entry is written. `memory-local-state-in-checkpoint` and `memory-c272-homebrew-shared-dependency` read the same. Unresolved applicability: none.
 
 ## Source
 
@@ -26,13 +26,13 @@
 - Dirty and untracked state: the declaration's files only. The main checkout keeps the owner's 17 uncommitted files (plan tracker, TRD and two indexes) in place, listed with SHA-256 in START-STATE.json.
 - Actual remote observation, with command and time, or offline and stale: `git ls-remote --heads origin` at 2026-11-29T16:47Z showed only `main` at `a5382960`.
 - Repository, actual main SHA/tree, and observation time: Omegapy/OntoKin, `a538296090391531f891ecb0c75dbcb2c0deccbd` (tree `36e52318…`), 16:47Z.
-- Active branch/head, open PR, and scope issue: `work/c274-agent-trial-preparation`; [issue 292](https://github.com/Omegapy/OntoKin/issues/292); the draft pull request follows the push (TASK-004).
+- Active branch/head, open PR, and scope issue: `work/c274-agent-trial-preparation` at `8fc98603` (remote readback equal, 16:58Z); [issue 292](https://github.com/Omegapy/OntoKin/issues/292); draft [PR 293](https://github.com/Omegapy/OntoKin/pull/293), base main.
 - Local checkout identity and unpublished changes, if a workspace exists: the worktree above; nothing published yet.
 
 ## Work
 
 - Requirements completed, incomplete, blocked, and excluded: none completed yet; none blocked. Exclusions are as in REQUIREMENTS.md.
-- Completed acceptance items and last completed gate: TASK-001 (startup report given in conversation before the first change) and TASK-002 (branch, worktree, environment).
+- Completed acceptance items and last completed gate: PHASE-001, TASK-001 to TASK-007: startup report before the first change, branch, worktree and environment, task record, publication, recall and review, the OpenUSD inventory, and the report on C273's plan tracker (recorded in task.json `tracker_reports`).
 - Changed artifact paths and exact code/input identities: this task directory, `docs/engineering/localized-repair-c274/START-STATE.json` and `SETUP-EFFORT.md`, the TRD committed unchanged, CURRENT.json.
 - Decisions made: the names of DEC-002 were free and are used unchanged. The owner chose, and approved, a markup-only TRD revision through to-trd, because revision 2's quoted link `[task.json](task.json)` failed the documentation verifier (deviation recorded in PLAN.md).
 - Remaining items: TASK-003 to TASK-052.

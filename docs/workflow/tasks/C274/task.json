@@ -436,15 +436,24 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
-        "Remote branch work/c274-agent-trial-preparation",
-        "Scope issue and draft pull request on GitHub"
+        "docs/workflow/tasks/C274/SESSION.md",
+        "docs/workflow/CURRENT.json"
       ],
       "verification": [
         "Run `git ls-remote --heads origin` and compare the branch's head.",
         "Read the issue and the pull request with `gh`."
-      ]
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C274/SESSION.md"
+      ],
+      "published": {
+        "branch_head": "8fc98603a2dea25486b6bf69ebb554ffa4b7433b",
+        "readback": "git ls-remote --heads origin at 2026-11-29T16:58Z: refs/heads/work/c274-agent-trial-preparation 8fc98603, refs/heads/main a5382960",
+        "scope_issue": "https://github.com/Omegapy/OntoKin/issues/292",
+        "pull_request": "https://github.com/Omegapy/OntoKin/pull/293 (draft, base main)"
+      }
     },
     {
       "id": "TASK-005",
@@ -456,14 +465,16 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "Recall line in docs/workflow/tasks/C274/SESSION.md",
-        "Review entries in the memory catalog, where a record changed"
+        "docs/workflow/tasks/C274/SESSION.md"
       ],
       "verification": [
         "Run `.venv/bin/python tools/chat_workflow.py lookup --mode ranked` with the scope's words and compare the checkpoint's recall line with its output.",
         "Run `.venv/bin/python tools/chat_workflow.py memory-audit` and read the entries the work relies on."
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C274/SESSION.md"
       ]
     },
     {
@@ -476,13 +487,16 @@
       "depends_on": [
         "TASK-004"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/OPENUSD-INVENTORY.json"
       ],
       "verification": [
         "Run each recorded command again and compare path, size, SHA-256 and reported version.",
         "Run `git diff --stat` against the base for C253's and C273's directories and confirm that nothing changed."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/OPENUSD-INVENTORY.json"
       ]
     },
     {
@@ -495,14 +509,16 @@
       "depends_on": [
         "TASK-004"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "Report in the session's reply to the owner",
-        "Entry in docs/workflow/tasks/C274/task.json"
+        "docs/workflow/tasks/C274/task.json"
       ],
       "verification": [
         "Run the plan helper's `show PLAN-20261129-53596DA6` and compare its status and revision with the report.",
         "Read docs/workflow/tasks/C273/task.json and compare its state with the report."
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C274/task.json"
       ]
     },
     {
@@ -1543,12 +1559,24 @@
   "completion": {
     "implementation_commit": null,
     "merge_commit": null,
-    "pull_request": null,
+    "pull_request": "https://github.com/Omegapy/OntoKin/pull/293",
     "branch_disposition": "active",
     "evidence": []
   },
   "owner_decisions": [],
-  "next_action": "TASK-004: push the declaration commit, open the scope issue and the draft pull request, and read the published state back.",
+  "next_action": "PHASE-002: TASK-008 reuse record, TASK-009 trial contract and tool definitions, TASK-010 worker assignments; PHASE-003 TASK-011 execution facts in parallel.",
   "blockers": [],
-  "owner_waivers": []
+  "owner_waivers": [],
+  "tracker_reports": [
+    {
+      "at_utc": "2026-11-29T17:00Z",
+      "task": "TASK-007",
+      "requirement": "REQ-035",
+      "observed": "The plan helper's show PLAN-20261129-53596DA6 reports revision 4, status ready, validation pass (canonical SHA-256 35097ab6c60a9c1678320fce6d15312899177fb9763ab40a5b02a709ef365086); docs/workflow/tasks/C273/task.json records status done, and CURRENT and STATUS record C273 as complete.",
+      "proposed_invocation": "to-implementation-plan: retire PLAN-20261129-53596DA6 with the reason: C273 was executed and closed under its task ledger docs/workflow/tasks/C273/task.json, and this tracker was not used during execution (DEC-004 of that plan); the ledger is the record of what was done.",
+      "basis": "DEC-014 of PLAN-20261129-EA9AD717. The tracker's lifecycle rules say that a retired plan preserves a completed or inactive plan and deletes no file.",
+      "session_action": "Reported to the owner in conversation; the session changes neither tracker by itself. TASK-052 reads the tracker back at closing.",
+      "owner_invocation": null
+    }
+  ]
 }
