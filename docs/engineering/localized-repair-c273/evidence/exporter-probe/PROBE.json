@@ -1,0 +1,2343 @@
+{
+ "schema": "ontokin.c273.exporter-probe/1",
+ "recorded_utc": "2026-11-29T03:59:37Z",
+ "blender": {
+  "label": "../OntoKin-local/tools/blender-4.3.2-macos-arm64/Blender.app/Contents/MacOS/Blender",
+  "sha256": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753"
+ },
+ "probe_script": "docs/engineering/localized-repair-c273/harness/exporter_probe.py",
+ "note": "A trivial probe scene; it is not the C273 assembly and contains no part of the Blender design.",
+ "runs": [
+  {
+   "variant": "lists",
+   "index": 1,
+   "exit_status": 0,
+   "log": {
+    "authored": {
+     "actions": {
+      "probe.arm": "probe.armAction",
+      "probe.base": "probe.baseAction"
+     },
+     "fps": 24,
+     "frame_range": [
+      0,
+      48
+     ],
+     "probe.arm": {
+      "box_size": [
+       0.3,
+       0.05,
+       0.05
+      ],
+      "location": [
+       0.15,
+       0.0,
+       0.0
+      ],
+      "parent": "probe.ball",
+      "rotation": "about Blender -Y from 0 to 30 degrees over frames 0 to 24, then constant"
+     },
+     "probe.ball": {
+      "location": [
+       0.5,
+       0.0,
+       0.0
+      ],
+      "parent": "probe.base",
+      "uv_sphere": [
+       32,
+       16,
+       0.25
+      ]
+     },
+     "probe.base": {
+      "box_size": [
+       0.4,
+       0.2,
+       0.1
+      ],
+      "location": [
+       1.0,
+       2.0,
+       3.0
+      ]
+     },
+     "probe.base motion": "location z from 3.0 to 3.4 over frames 0 to 48 (linear)"
+    },
+    "custom_property_trials": {
+     "Scene:scene_record": {
+      "accepted": true,
+      "readback": {
+       "duration_s": 2.0,
+       "gravity_mps2": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "key": "probe/scene"
+      },
+      "stored_type": "IDPropertyGroup"
+     },
+     "probe-grey:material_record": {
+      "accepted": true,
+      "readback": {
+       "kind": "grey"
+      },
+      "stored_type": "IDPropertyGroup"
+     },
+     "probe.base-mesh:mesh_record": {
+      "accepted": true,
+      "readback": {
+       "kind": "box"
+      },
+      "stored_type": "IDPropertyGroup"
+     },
+     "probe.base:_underscore": {
+      "accepted": true,
+      "readback": 1,
+      "stored_type": "int"
+     },
+     "probe.base:groups": {
+      "accepted": true,
+      "readback": [
+       "<bpy id prop: owner=\"OBprobe.base\", name=\"\", address=0x843884788>",
+       "<bpy id prop: owner=\"OBprobe.base\", name=\"\", address=0x843884810>"
+      ],
+      "stored_type": "list"
+     },
+     "probe.base:record": {
+      "accepted": true,
+      "readback": {
+       "degrees": 45,
+       "empty_list": [],
+       "flag": true,
+       "key": "probe/base",
+       "length": {
+        "unit": "m",
+        "value": 0.65
+       },
+       "none_value": null,
+       "tint": [
+        0.2,
+        0.6,
+        0.9,
+        1.0
+       ],
+       "vector_m": [
+        0.0,
+        -0.6,
+        0.0
+       ]
+      },
+      "stored_type": "IDPropertyGroup"
+     },
+     "probe.base:strings": {
+      "accepted": true,
+      "readback": [
+       "probe",
+       "base"
+      ],
+      "stored_type": "list"
+     },
+     "probe.base:text": {
+      "accepted": true,
+      "readback": "probe/base",
+      "stored_type": "str"
+     }
+    },
+    "exports": {
+     "actions": {
+      "bytes": 23820,
+      "result": [
+       "FINISHED"
+      ],
+      "settings": {
+       "export_anim_slide_to_zero": false,
+       "export_animation_mode": "ACTIONS",
+       "export_animations": true,
+       "export_apply": false,
+       "export_cameras": false,
+       "export_extras": true,
+       "export_force_sampling": true,
+       "export_format": "GLB",
+       "export_frame_range": true,
+       "export_frame_step": 1,
+       "export_lights": false,
+       "export_materials": "EXPORT",
+       "export_normals": true,
+       "export_optimize_animation_size": false,
+       "export_texcoords": false,
+       "export_yup": true
+      }
+     },
+     "active-actions": {
+      "bytes": 23760,
+      "result": [
+       "FINISHED"
+      ],
+      "settings": {
+       "export_anim_slide_to_zero": false,
+       "export_animation_mode": "ACTIVE_ACTIONS",
+       "export_animations": true,
+       "export_apply": false,
+       "export_cameras": false,
+       "export_extras": true,
+       "export_force_sampling": true,
+       "export_format": "GLB",
+       "export_frame_range": true,
+       "export_frame_step": 1,
+       "export_lights": false,
+       "export_materials": "EXPORT",
+       "export_normals": true,
+       "export_optimize_animation_size": false,
+       "export_texcoords": false,
+       "export_yup": true
+      }
+     },
+     "scene": {
+      "bytes": 24156,
+      "result": [
+       "FINISHED"
+      ],
+      "settings": {
+       "export_anim_slide_to_zero": false,
+       "export_animation_mode": "SCENE",
+       "export_animations": true,
+       "export_apply": false,
+       "export_cameras": false,
+       "export_extras": true,
+       "export_force_sampling": true,
+       "export_format": "GLB",
+       "export_frame_range": true,
+       "export_frame_step": 1,
+       "export_lights": false,
+       "export_materials": "EXPORT",
+       "export_normals": true,
+       "export_optimize_animation_size": false,
+       "export_texcoords": false,
+       "export_yup": true
+      }
+     }
+    },
+    "sphere_construction": "explicit vertex and face lists (Mesh.from_pydata)"
+   },
+   "files": {
+    "probe-actions.glb": {
+     "bytes": 23820,
+     "sha256": "b16538c2509c1590d994f021d3e312c3cdaff2e89b4c3e93b6ec5d992124384d"
+    },
+    "probe-active-actions.glb": {
+     "bytes": 23760,
+     "sha256": "96b044ffe00dad89fc5cb7d86464a9a5f7d29243d549f9a9876129ad72cd41cb"
+    },
+    "probe-scene.glb": {
+     "bytes": 24156,
+     "sha256": "8684f56b30dcd303f02934d5f34728e6f1c6fc6748e14f7b6bc5d51c752856b7"
+    }
+   },
+   "stderr_tail": []
+  },
+  {
+   "variant": "lists",
+   "index": 2,
+   "exit_status": 0,
+   "log": {
+    "authored": {
+     "actions": {
+      "probe.arm": "probe.armAction",
+      "probe.base": "probe.baseAction"
+     },
+     "fps": 24,
+     "frame_range": [
+      0,
+      48
+     ],
+     "probe.arm": {
+      "box_size": [
+       0.3,
+       0.05,
+       0.05
+      ],
+      "location": [
+       0.15,
+       0.0,
+       0.0
+      ],
+      "parent": "probe.ball",
+      "rotation": "about Blender -Y from 0 to 30 degrees over frames 0 to 24, then constant"
+     },
+     "probe.ball": {
+      "location": [
+       0.5,
+       0.0,
+       0.0
+      ],
+      "parent": "probe.base",
+      "uv_sphere": [
+       32,
+       16,
+       0.25
+      ]
+     },
+     "probe.base": {
+      "box_size": [
+       0.4,
+       0.2,
+       0.1
+      ],
+      "location": [
+       1.0,
+       2.0,
+       3.0
+      ]
+     },
+     "probe.base motion": "location z from 3.0 to 3.4 over frames 0 to 48 (linear)"
+    },
+    "custom_property_trials": {
+     "Scene:scene_record": {
+      "accepted": true,
+      "readback": {
+       "duration_s": 2.0,
+       "gravity_mps2": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "key": "probe/scene"
+      },
+      "stored_type": "IDPropertyGroup"
+     },
+     "probe-grey:material_record": {
+      "accepted": true,
+      "readback": {
+       "kind": "grey"
+      },
+      "stored_type": "IDPropertyGroup"
+     },
+     "probe.base-mesh:mesh_record": {
+      "accepted": true,
+      "readback": {
+       "kind": "box"
+      },
+      "stored_type": "IDPropertyGroup"
+     },
+     "probe.base:_underscore": {
+      "accepted": true,
+      "readback": 1,
+      "stored_type": "int"
+     },
+     "probe.base:groups": {
+      "accepted": true,
+      "readback": [
+       "<bpy id prop: owner=\"OBprobe.base\", name=\"\", address=0x9799e2f88>",
+       "<bpy id prop: owner=\"OBprobe.base\", name=\"\", address=0x9799e3010>"
+      ],
+      "stored_type": "list"
+     },
+     "probe.base:record": {
+      "accepted": true,
+      "readback": {
+       "degrees": 45,
+       "empty_list": [],
+       "flag": true,
+       "key": "probe/base",
+       "length": {
+        "unit": "m",
+        "value": 0.65
+       },
+       "none_value": null,
+       "tint": [
+        0.2,
+        0.6,
+        0.9,
+        1.0
+       ],
+       "vector_m": [
+        0.0,
+        -0.6,
+        0.0
+       ]
+      },
+      "stored_type": "IDPropertyGroup"
+     },
+     "probe.base:strings": {
+      "accepted": true,
+      "readback": [
+       "probe",
+       "base"
+      ],
+      "stored_type": "list"
+     },
+     "probe.base:text": {
+      "accepted": true,
+      "readback": "probe/base",
+      "stored_type": "str"
+     }
+    },
+    "exports": {
+     "actions": {
+      "bytes": 23820,
+      "result": [
+       "FINISHED"
+      ],
+      "settings": {
+       "export_anim_slide_to_zero": false,
+       "export_animation_mode": "ACTIONS",
+       "export_animations": true,
+       "export_apply": false,
+       "export_cameras": false,
+       "export_extras": true,
+       "export_force_sampling": true,
+       "export_format": "GLB",
+       "export_frame_range": true,
+       "export_frame_step": 1,
+       "export_lights": false,
+       "export_materials": "EXPORT",
+       "export_normals": true,
+       "export_optimize_animation_size": false,
+       "export_texcoords": false,
+       "export_yup": true
+      }
+     },
+     "active-actions": {
+      "bytes": 23760,
+      "result": [
+       "FINISHED"
+      ],
+      "settings": {
+       "export_anim_slide_to_zero": false,
+       "export_animation_mode": "ACTIVE_ACTIONS",
+       "export_animations": true,
+       "export_apply": false,
+       "export_cameras": false,
+       "export_extras": true,
+       "export_force_sampling": true,
+       "export_format": "GLB",
+       "export_frame_range": true,
+       "export_frame_step": 1,
+       "export_lights": false,
+       "export_materials": "EXPORT",
+       "export_normals": true,
+       "export_optimize_animation_size": false,
+       "export_texcoords": false,
+       "export_yup": true
+      }
+     },
+     "scene": {
+      "bytes": 24156,
+      "result": [
+       "FINISHED"
+      ],
+      "settings": {
+       "export_anim_slide_to_zero": false,
+       "export_animation_mode": "SCENE",
+       "export_animations": true,
+       "export_apply": false,
+       "export_cameras": false,
+       "export_extras": true,
+       "export_force_sampling": true,
+       "export_format": "GLB",
+       "export_frame_range": true,
+       "export_frame_step": 1,
+       "export_lights": false,
+       "export_materials": "EXPORT",
+       "export_normals": true,
+       "export_optimize_animation_size": false,
+       "export_texcoords": false,
+       "export_yup": true
+      }
+     }
+    },
+    "sphere_construction": "explicit vertex and face lists (Mesh.from_pydata)"
+   },
+   "files": {
+    "probe-actions.glb": {
+     "bytes": 23820,
+     "sha256": "b16538c2509c1590d994f021d3e312c3cdaff2e89b4c3e93b6ec5d992124384d"
+    },
+    "probe-active-actions.glb": {
+     "bytes": 23760,
+     "sha256": "96b044ffe00dad89fc5cb7d86464a9a5f7d29243d549f9a9876129ad72cd41cb"
+    },
+    "probe-scene.glb": {
+     "bytes": 24156,
+     "sha256": "8684f56b30dcd303f02934d5f34728e6f1c6fc6748e14f7b6bc5d51c752856b7"
+    }
+   },
+   "stderr_tail": []
+  },
+  {
+   "variant": "bmesh",
+   "index": 1,
+   "exit_status": 0,
+   "log": {
+    "authored": {
+     "actions": {
+      "probe.arm": "probe.armAction",
+      "probe.base": "probe.baseAction"
+     },
+     "fps": 24,
+     "frame_range": [
+      0,
+      48
+     ],
+     "probe.arm": {
+      "box_size": [
+       0.3,
+       0.05,
+       0.05
+      ],
+      "location": [
+       0.15,
+       0.0,
+       0.0
+      ],
+      "parent": "probe.ball",
+      "rotation": "about Blender -Y from 0 to 30 degrees over frames 0 to 24, then constant"
+     },
+     "probe.ball": {
+      "location": [
+       0.5,
+       0.0,
+       0.0
+      ],
+      "parent": "probe.base",
+      "uv_sphere": [
+       32,
+       16,
+       0.25
+      ]
+     },
+     "probe.base": {
+      "box_size": [
+       0.4,
+       0.2,
+       0.1
+      ],
+      "location": [
+       1.0,
+       2.0,
+       3.0
+      ]
+     },
+     "probe.base motion": "location z from 3.0 to 3.4 over frames 0 to 48 (linear)"
+    },
+    "custom_property_trials": {
+     "Scene:scene_record": {
+      "accepted": true,
+      "readback": {
+       "duration_s": 2.0,
+       "gravity_mps2": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "key": "probe/scene"
+      },
+      "stored_type": "IDPropertyGroup"
+     },
+     "probe-grey:material_record": {
+      "accepted": true,
+      "readback": {
+       "kind": "grey"
+      },
+      "stored_type": "IDPropertyGroup"
+     },
+     "probe.base-mesh:mesh_record": {
+      "accepted": true,
+      "readback": {
+       "kind": "box"
+      },
+      "stored_type": "IDPropertyGroup"
+     },
+     "probe.base:_underscore": {
+      "accepted": true,
+      "readback": 1,
+      "stored_type": "int"
+     },
+     "probe.base:groups": {
+      "accepted": true,
+      "readback": [
+       "<bpy id prop: owner=\"OBprobe.base\", name=\"\", address=0xa99059408>",
+       "<bpy id prop: owner=\"OBprobe.base\", name=\"\", address=0xa99059490>"
+      ],
+      "stored_type": "list"
+     },
+     "probe.base:record": {
+      "accepted": true,
+      "readback": {
+       "degrees": 45,
+       "empty_list": [],
+       "flag": true,
+       "key": "probe/base",
+       "length": {
+        "unit": "m",
+        "value": 0.65
+       },
+       "none_value": null,
+       "tint": [
+        0.2,
+        0.6,
+        0.9,
+        1.0
+       ],
+       "vector_m": [
+        0.0,
+        -0.6,
+        0.0
+       ]
+      },
+      "stored_type": "IDPropertyGroup"
+     },
+     "probe.base:strings": {
+      "accepted": true,
+      "readback": [
+       "probe",
+       "base"
+      ],
+      "stored_type": "list"
+     },
+     "probe.base:text": {
+      "accepted": true,
+      "readback": "probe/base",
+      "stored_type": "str"
+     }
+    },
+    "exports": {
+     "actions": {
+      "bytes": 23864,
+      "result": [
+       "FINISHED"
+      ],
+      "settings": {
+       "export_anim_slide_to_zero": false,
+       "export_animation_mode": "ACTIONS",
+       "export_animations": true,
+       "export_apply": false,
+       "export_cameras": false,
+       "export_extras": true,
+       "export_force_sampling": true,
+       "export_format": "GLB",
+       "export_frame_range": true,
+       "export_frame_step": 1,
+       "export_lights": false,
+       "export_materials": "EXPORT",
+       "export_normals": true,
+       "export_optimize_animation_size": false,
+       "export_texcoords": false,
+       "export_yup": true
+      }
+     },
+     "active-actions": {
+      "bytes": 23804,
+      "result": [
+       "FINISHED"
+      ],
+      "settings": {
+       "export_anim_slide_to_zero": false,
+       "export_animation_mode": "ACTIVE_ACTIONS",
+       "export_animations": true,
+       "export_apply": false,
+       "export_cameras": false,
+       "export_extras": true,
+       "export_force_sampling": true,
+       "export_format": "GLB",
+       "export_frame_range": true,
+       "export_frame_step": 1,
+       "export_lights": false,
+       "export_materials": "EXPORT",
+       "export_normals": true,
+       "export_optimize_animation_size": false,
+       "export_texcoords": false,
+       "export_yup": true
+      }
+     },
+     "scene": {
+      "bytes": 24200,
+      "result": [
+       "FINISHED"
+      ],
+      "settings": {
+       "export_anim_slide_to_zero": false,
+       "export_animation_mode": "SCENE",
+       "export_animations": true,
+       "export_apply": false,
+       "export_cameras": false,
+       "export_extras": true,
+       "export_force_sampling": true,
+       "export_format": "GLB",
+       "export_frame_range": true,
+       "export_frame_step": 1,
+       "export_lights": false,
+       "export_materials": "EXPORT",
+       "export_normals": true,
+       "export_optimize_animation_size": false,
+       "export_texcoords": false,
+       "export_yup": true
+      }
+     }
+    },
+    "sphere_construction": "bmesh.ops.create_uvsphere"
+   },
+   "files": {
+    "probe-actions.glb": {
+     "bytes": 23864,
+     "sha256": "3967f014eec71c490297ee0212decb10b0cc0d141fe75220f20d243753f0033d"
+    },
+    "probe-active-actions.glb": {
+     "bytes": 23804,
+     "sha256": "0bd7971b4466f8ecd5c9075456923e858c24986c8d064c2e70c354d53fb4c3dc"
+    },
+    "probe-scene.glb": {
+     "bytes": 24200,
+     "sha256": "673b1fab6d454781640e3c405f378efc66d442084a5b80973bde8e3376b122e0"
+    }
+   },
+   "stderr_tail": []
+  },
+  {
+   "variant": "bmesh",
+   "index": 2,
+   "exit_status": 0,
+   "log": {
+    "authored": {
+     "actions": {
+      "probe.arm": "probe.armAction",
+      "probe.base": "probe.baseAction"
+     },
+     "fps": 24,
+     "frame_range": [
+      0,
+      48
+     ],
+     "probe.arm": {
+      "box_size": [
+       0.3,
+       0.05,
+       0.05
+      ],
+      "location": [
+       0.15,
+       0.0,
+       0.0
+      ],
+      "parent": "probe.ball",
+      "rotation": "about Blender -Y from 0 to 30 degrees over frames 0 to 24, then constant"
+     },
+     "probe.ball": {
+      "location": [
+       0.5,
+       0.0,
+       0.0
+      ],
+      "parent": "probe.base",
+      "uv_sphere": [
+       32,
+       16,
+       0.25
+      ]
+     },
+     "probe.base": {
+      "box_size": [
+       0.4,
+       0.2,
+       0.1
+      ],
+      "location": [
+       1.0,
+       2.0,
+       3.0
+      ]
+     },
+     "probe.base motion": "location z from 3.0 to 3.4 over frames 0 to 48 (linear)"
+    },
+    "custom_property_trials": {
+     "Scene:scene_record": {
+      "accepted": true,
+      "readback": {
+       "duration_s": 2.0,
+       "gravity_mps2": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "key": "probe/scene"
+      },
+      "stored_type": "IDPropertyGroup"
+     },
+     "probe-grey:material_record": {
+      "accepted": true,
+      "readback": {
+       "kind": "grey"
+      },
+      "stored_type": "IDPropertyGroup"
+     },
+     "probe.base-mesh:mesh_record": {
+      "accepted": true,
+      "readback": {
+       "kind": "box"
+      },
+      "stored_type": "IDPropertyGroup"
+     },
+     "probe.base:_underscore": {
+      "accepted": true,
+      "readback": 1,
+      "stored_type": "int"
+     },
+     "probe.base:groups": {
+      "accepted": true,
+      "readback": [
+       "<bpy id prop: owner=\"OBprobe.base\", name=\"\", address=0x7e206bc08>",
+       "<bpy id prop: owner=\"OBprobe.base\", name=\"\", address=0x7e206bc90>"
+      ],
+      "stored_type": "list"
+     },
+     "probe.base:record": {
+      "accepted": true,
+      "readback": {
+       "degrees": 45,
+       "empty_list": [],
+       "flag": true,
+       "key": "probe/base",
+       "length": {
+        "unit": "m",
+        "value": 0.65
+       },
+       "none_value": null,
+       "tint": [
+        0.2,
+        0.6,
+        0.9,
+        1.0
+       ],
+       "vector_m": [
+        0.0,
+        -0.6,
+        0.0
+       ]
+      },
+      "stored_type": "IDPropertyGroup"
+     },
+     "probe.base:strings": {
+      "accepted": true,
+      "readback": [
+       "probe",
+       "base"
+      ],
+      "stored_type": "list"
+     },
+     "probe.base:text": {
+      "accepted": true,
+      "readback": "probe/base",
+      "stored_type": "str"
+     }
+    },
+    "exports": {
+     "actions": {
+      "bytes": 23864,
+      "result": [
+       "FINISHED"
+      ],
+      "settings": {
+       "export_anim_slide_to_zero": false,
+       "export_animation_mode": "ACTIONS",
+       "export_animations": true,
+       "export_apply": false,
+       "export_cameras": false,
+       "export_extras": true,
+       "export_force_sampling": true,
+       "export_format": "GLB",
+       "export_frame_range": true,
+       "export_frame_step": 1,
+       "export_lights": false,
+       "export_materials": "EXPORT",
+       "export_normals": true,
+       "export_optimize_animation_size": false,
+       "export_texcoords": false,
+       "export_yup": true
+      }
+     },
+     "active-actions": {
+      "bytes": 23804,
+      "result": [
+       "FINISHED"
+      ],
+      "settings": {
+       "export_anim_slide_to_zero": false,
+       "export_animation_mode": "ACTIVE_ACTIONS",
+       "export_animations": true,
+       "export_apply": false,
+       "export_cameras": false,
+       "export_extras": true,
+       "export_force_sampling": true,
+       "export_format": "GLB",
+       "export_frame_range": true,
+       "export_frame_step": 1,
+       "export_lights": false,
+       "export_materials": "EXPORT",
+       "export_normals": true,
+       "export_optimize_animation_size": false,
+       "export_texcoords": false,
+       "export_yup": true
+      }
+     },
+     "scene": {
+      "bytes": 24200,
+      "result": [
+       "FINISHED"
+      ],
+      "settings": {
+       "export_anim_slide_to_zero": false,
+       "export_animation_mode": "SCENE",
+       "export_animations": true,
+       "export_apply": false,
+       "export_cameras": false,
+       "export_extras": true,
+       "export_force_sampling": true,
+       "export_format": "GLB",
+       "export_frame_range": true,
+       "export_frame_step": 1,
+       "export_lights": false,
+       "export_materials": "EXPORT",
+       "export_normals": true,
+       "export_optimize_animation_size": false,
+       "export_texcoords": false,
+       "export_yup": true
+      }
+     }
+    },
+    "sphere_construction": "bmesh.ops.create_uvsphere"
+   },
+   "files": {
+    "probe-actions.glb": {
+     "bytes": 23864,
+     "sha256": "2bb025af86c04bd378887e796ec09b2a94d1f2028a11f49cd860b14e67959738"
+    },
+    "probe-active-actions.glb": {
+     "bytes": 23804,
+     "sha256": "6abb6119440628c0e1d9f024ecc48a6cbdd499ee2ffe3dbf4c54f2c8668cc9b3"
+    },
+    "probe-scene.glb": {
+     "bytes": 24200,
+     "sha256": "7e4c69165d3708c65edf2aae1942c7d87e16304b0d5060e5c5efcee84ca12406"
+    }
+   },
+   "stderr_tail": []
+  }
+ ],
+ "repeatable": {
+  "lists": true,
+  "bmesh": false
+ },
+ "summaries": {
+  "probe-actions.glb": {
+   "bytes": 23820,
+   "sha256": "b16538c2509c1590d994f021d3e312c3cdaff2e89b4c3e93b6ec5d992124384d",
+   "asset": {
+    "generator": "Khronos glTF Blender I/O v4.3.47",
+    "version": "2.0"
+   },
+   "extensionsUsed": null,
+   "scene": 0,
+   "scenes": [
+    {
+     "name": "Scene",
+     "nodes": [
+      2
+     ],
+     "extras": {
+      "scene_record": {
+       "key": "probe/scene",
+       "duration_s": 2.0,
+       "gravity_mps2": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ],
+   "nodes": [
+    {
+     "index": 0,
+     "name": "probe.arm",
+     "children": [],
+     "mesh": 0,
+     "translation": [
+      0.1499999761581421,
+      0,
+      0
+     ],
+     "rotation_xyzw": null,
+     "scale": null,
+     "matrix": null,
+     "extras": null,
+     "mesh_detail": {
+      "name": "probe.arm-mesh",
+      "extras": null,
+      "primitives": [
+       {
+        "attributes": [
+         "NORMAL",
+         "POSITION"
+        ],
+        "mode": 4,
+        "vertices": 24,
+        "distinct_positions": 8,
+        "triangles": 12,
+        "min": [
+         -0.15000000596046448,
+         -0.02500000037252903,
+         -0.02500000037252903
+        ],
+        "max": [
+         0.15000000596046448,
+         0.02500000037252903,
+         0.02500000037252903
+        ],
+        "material": 0,
+        "first_positions": [
+         [
+          -0.15000000596046448,
+          -0.02500000037252903,
+          0.02500000037252903
+         ],
+         [
+          -0.15000000596046448,
+          -0.02500000037252903,
+          0.02500000037252903
+         ],
+         [
+          -0.15000000596046448,
+          -0.02500000037252903,
+          0.02500000037252903
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "index": 1,
+     "name": "probe.ball",
+     "children": [
+      0
+     ],
+     "mesh": 1,
+     "translation": [
+      0.5,
+      0,
+      0
+     ],
+     "rotation_xyzw": null,
+     "scale": null,
+     "matrix": null,
+     "extras": null,
+     "mesh_detail": {
+      "name": "probe.ball-mesh",
+      "extras": null,
+      "primitives": [
+       {
+        "attributes": [
+         "NORMAL",
+         "POSITION"
+        ],
+        "mode": 4,
+        "vertices": 482,
+        "distinct_positions": 482,
+        "triangles": 960,
+        "min": [
+         -0.25,
+         -0.25,
+         -0.25
+        ],
+        "max": [
+         0.25,
+         0.25,
+         0.25
+        ],
+        "material": 0,
+        "first_positions": [
+         [
+          0.0,
+          0.25,
+          -0.0
+         ],
+         [
+          0.04877258092164993,
+          0.24519631266593933,
+          -0.0
+         ],
+         [
+          0.04783542826771736,
+          0.24519631266593933,
+          -0.009515058249235153
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "index": 2,
+     "name": "probe.base",
+     "children": [
+      1
+     ],
+     "mesh": 2,
+     "translation": [
+      1,
+      3,
+      -2
+     ],
+     "rotation_xyzw": null,
+     "scale": null,
+     "matrix": null,
+     "extras": {
+      "record": {
+       "key": "probe/base",
+       "length": {
+        "value": 0.65,
+        "unit": "m"
+       },
+       "vector_m": [
+        0.0,
+        -0.6,
+        0.0
+       ],
+       "degrees": 45,
+       "tint": [
+        0.2,
+        0.6,
+        0.9,
+        1.0
+       ],
+       "flag": true,
+       "empty_list": [],
+       "none_value": null
+      },
+      "groups": [
+       {
+        "name": "pivot",
+        "position_m": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       {
+        "name": "base",
+        "position_m": [
+         -0.325,
+         0.0,
+         0.0
+        ]
+       }
+      ],
+      "strings": [
+       "probe",
+       "base"
+      ],
+      "text": "probe/base",
+      "_underscore": 1
+     },
+     "mesh_detail": {
+      "name": "probe.base-mesh",
+      "extras": {
+       "mesh_record": {
+        "kind": "box"
+       }
+      },
+      "primitives": [
+       {
+        "attributes": [
+         "NORMAL",
+         "POSITION"
+        ],
+        "mode": 4,
+        "vertices": 24,
+        "distinct_positions": 8,
+        "triangles": 12,
+        "min": [
+         -0.20000000298023224,
+         -0.05000000074505806,
+         -0.10000000149011612
+        ],
+        "max": [
+         0.20000000298023224,
+         0.05000000074505806,
+         0.10000000149011612
+        ],
+        "material": 1,
+        "first_positions": [
+         [
+          -0.20000000298023224,
+          -0.05000000074505806,
+          0.10000000149011612
+         ],
+         [
+          -0.20000000298023224,
+          -0.05000000074505806,
+          0.10000000149011612
+         ],
+         [
+          -0.20000000298023224,
+          -0.05000000074505806,
+          0.10000000149011612
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "materials": [
+    {
+     "name": "probe-blue",
+     "baseColorFactor": [
+      0.20000000298023224,
+      0.6000000238418579,
+      0.8999999761581421,
+      1
+     ],
+     "extras": null
+    },
+    {
+     "name": "probe-grey",
+     "baseColorFactor": [
+      0.44999998807907104,
+      0.44999998807907104,
+      0.5,
+      1
+     ],
+     "extras": {
+      "material_record": {
+       "kind": "grey"
+      }
+     }
+    }
+   ],
+   "animations": [
+    {
+     "name": "probe.baseAction",
+     "channels": [
+      {
+       "node": 2,
+       "node_name": "probe.base",
+       "path": "translation",
+       "interpolation": "LINEAR",
+       "keyframes": 49,
+       "first_time": 0.0,
+       "last_time": 2.0,
+       "values_at_required_times": {
+        "0.0": {
+         "stored_time": 0.0,
+         "value": [
+          1.0,
+          3.0,
+          -2.0
+         ]
+        },
+        "0.25": {
+         "stored_time": 0.25,
+         "value": [
+          1.0,
+          3.049999952316284,
+          -2.0
+         ]
+        },
+        "0.5": {
+         "stored_time": 0.5,
+         "value": [
+          1.0,
+          3.0999999046325684,
+          -2.0
+         ]
+        },
+        "0.75": {
+         "stored_time": 0.75,
+         "value": [
+          1.0,
+          3.1500000953674316,
+          -2.0
+         ]
+        },
+        "1.0": {
+         "stored_time": 1.0,
+         "value": [
+          1.0,
+          3.200000047683716,
+          -2.0
+         ]
+        },
+        "1.5": {
+         "stored_time": 1.5,
+         "value": [
+          1.0,
+          3.3000001907348633,
+          -2.0
+         ]
+        },
+        "2.0": {
+         "stored_time": 2.0,
+         "value": [
+          1.0,
+          3.4000000953674316,
+          -2.0
+         ]
+        }
+       }
+      }
+     ],
+     "extras": null
+    },
+    {
+     "name": "probe.armAction",
+     "channels": [
+      {
+       "node": 0,
+       "node_name": "probe.arm",
+       "path": "rotation",
+       "interpolation": "LINEAR",
+       "keyframes": 49,
+       "first_time": 0.0,
+       "last_time": 2.0,
+       "values_at_required_times": {
+        "0.0": {
+         "stored_time": 0.0,
+         "value": [
+          0.0,
+          0.0,
+          -0.0,
+          1.0
+         ]
+        },
+        "0.25": {
+         "stored_time": 0.25,
+         "value": [
+          0.0,
+          0.0,
+          0.06540313363075256,
+          0.9978589415550232
+         ]
+        },
+        "0.5": {
+         "stored_time": 0.5,
+         "value": [
+          0.0,
+          0.0,
+          0.13052619993686676,
+          0.9914448261260986
+         ]
+        },
+        "0.75": {
+         "stored_time": 0.75,
+         "value": [
+          0.0,
+          0.0,
+          0.19509032368659973,
+          0.9807853102684021
+         ]
+        },
+        "1.0": {
+         "stored_time": 1.0,
+         "value": [
+          0.0,
+          0.0,
+          0.2588191032409668,
+          0.9659258127212524
+         ]
+        },
+        "1.5": {
+         "stored_time": 1.5,
+         "value": [
+          0.0,
+          0.0,
+          0.2588191032409668,
+          0.9659258127212524
+         ]
+        },
+        "2.0": {
+         "stored_time": 2.0,
+         "value": [
+          0.0,
+          0.0,
+          0.2588191032409668,
+          0.9659258127212524
+         ]
+        }
+       }
+      }
+     ],
+     "extras": null
+    }
+   ],
+   "top_level_keys": [
+    "accessors",
+    "animations",
+    "asset",
+    "bufferViews",
+    "buffers",
+    "materials",
+    "meshes",
+    "nodes",
+    "scene",
+    "scenes"
+   ]
+  },
+  "probe-active-actions.glb": {
+   "bytes": 23760,
+   "sha256": "96b044ffe00dad89fc5cb7d86464a9a5f7d29243d549f9a9876129ad72cd41cb",
+   "asset": {
+    "generator": "Khronos glTF Blender I/O v4.3.47",
+    "version": "2.0"
+   },
+   "extensionsUsed": null,
+   "scene": 0,
+   "scenes": [
+    {
+     "name": "Scene",
+     "nodes": [
+      2
+     ],
+     "extras": {
+      "scene_record": {
+       "key": "probe/scene",
+       "duration_s": 2.0,
+       "gravity_mps2": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ],
+   "nodes": [
+    {
+     "index": 0,
+     "name": "probe.arm",
+     "children": [],
+     "mesh": 0,
+     "translation": [
+      0.1499999761581421,
+      0,
+      0
+     ],
+     "rotation_xyzw": null,
+     "scale": null,
+     "matrix": null,
+     "extras": null,
+     "mesh_detail": {
+      "name": "probe.arm-mesh",
+      "extras": null,
+      "primitives": [
+       {
+        "attributes": [
+         "NORMAL",
+         "POSITION"
+        ],
+        "mode": 4,
+        "vertices": 24,
+        "distinct_positions": 8,
+        "triangles": 12,
+        "min": [
+         -0.15000000596046448,
+         -0.02500000037252903,
+         -0.02500000037252903
+        ],
+        "max": [
+         0.15000000596046448,
+         0.02500000037252903,
+         0.02500000037252903
+        ],
+        "material": 0,
+        "first_positions": [
+         [
+          -0.15000000596046448,
+          -0.02500000037252903,
+          0.02500000037252903
+         ],
+         [
+          -0.15000000596046448,
+          -0.02500000037252903,
+          0.02500000037252903
+         ],
+         [
+          -0.15000000596046448,
+          -0.02500000037252903,
+          0.02500000037252903
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "index": 1,
+     "name": "probe.ball",
+     "children": [
+      0
+     ],
+     "mesh": 1,
+     "translation": [
+      0.5,
+      0,
+      0
+     ],
+     "rotation_xyzw": null,
+     "scale": null,
+     "matrix": null,
+     "extras": null,
+     "mesh_detail": {
+      "name": "probe.ball-mesh",
+      "extras": null,
+      "primitives": [
+       {
+        "attributes": [
+         "NORMAL",
+         "POSITION"
+        ],
+        "mode": 4,
+        "vertices": 482,
+        "distinct_positions": 482,
+        "triangles": 960,
+        "min": [
+         -0.25,
+         -0.25,
+         -0.25
+        ],
+        "max": [
+         0.25,
+         0.25,
+         0.25
+        ],
+        "material": 0,
+        "first_positions": [
+         [
+          0.0,
+          0.25,
+          -0.0
+         ],
+         [
+          0.04877258092164993,
+          0.24519631266593933,
+          -0.0
+         ],
+         [
+          0.04783542826771736,
+          0.24519631266593933,
+          -0.009515058249235153
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "index": 2,
+     "name": "probe.base",
+     "children": [
+      1
+     ],
+     "mesh": 2,
+     "translation": [
+      1,
+      3,
+      -2
+     ],
+     "rotation_xyzw": null,
+     "scale": null,
+     "matrix": null,
+     "extras": {
+      "record": {
+       "key": "probe/base",
+       "length": {
+        "value": 0.65,
+        "unit": "m"
+       },
+       "vector_m": [
+        0.0,
+        -0.6,
+        0.0
+       ],
+       "degrees": 45,
+       "tint": [
+        0.2,
+        0.6,
+        0.9,
+        1.0
+       ],
+       "flag": true,
+       "empty_list": [],
+       "none_value": null
+      },
+      "groups": [
+       {
+        "name": "pivot",
+        "position_m": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       {
+        "name": "base",
+        "position_m": [
+         -0.325,
+         0.0,
+         0.0
+        ]
+       }
+      ],
+      "strings": [
+       "probe",
+       "base"
+      ],
+      "text": "probe/base",
+      "_underscore": 1
+     },
+     "mesh_detail": {
+      "name": "probe.base-mesh",
+      "extras": {
+       "mesh_record": {
+        "kind": "box"
+       }
+      },
+      "primitives": [
+       {
+        "attributes": [
+         "NORMAL",
+         "POSITION"
+        ],
+        "mode": 4,
+        "vertices": 24,
+        "distinct_positions": 8,
+        "triangles": 12,
+        "min": [
+         -0.20000000298023224,
+         -0.05000000074505806,
+         -0.10000000149011612
+        ],
+        "max": [
+         0.20000000298023224,
+         0.05000000074505806,
+         0.10000000149011612
+        ],
+        "material": 1,
+        "first_positions": [
+         [
+          -0.20000000298023224,
+          -0.05000000074505806,
+          0.10000000149011612
+         ],
+         [
+          -0.20000000298023224,
+          -0.05000000074505806,
+          0.10000000149011612
+         ],
+         [
+          -0.20000000298023224,
+          -0.05000000074505806,
+          0.10000000149011612
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "materials": [
+    {
+     "name": "probe-blue",
+     "baseColorFactor": [
+      0.20000000298023224,
+      0.6000000238418579,
+      0.8999999761581421,
+      1
+     ],
+     "extras": null
+    },
+    {
+     "name": "probe-grey",
+     "baseColorFactor": [
+      0.44999998807907104,
+      0.44999998807907104,
+      0.5,
+      1
+     ],
+     "extras": {
+      "material_record": {
+       "kind": "grey"
+      }
+     }
+    }
+   ],
+   "animations": [
+    {
+     "name": "Animation",
+     "channels": [
+      {
+       "node": 2,
+       "node_name": "probe.base",
+       "path": "translation",
+       "interpolation": "LINEAR",
+       "keyframes": 49,
+       "first_time": 0.0,
+       "last_time": 2.0,
+       "values_at_required_times": {
+        "0.0": {
+         "stored_time": 0.0,
+         "value": [
+          1.0,
+          3.0,
+          -2.0
+         ]
+        },
+        "0.25": {
+         "stored_time": 0.25,
+         "value": [
+          1.0,
+          3.049999952316284,
+          -2.0
+         ]
+        },
+        "0.5": {
+         "stored_time": 0.5,
+         "value": [
+          1.0,
+          3.0999999046325684,
+          -2.0
+         ]
+        },
+        "0.75": {
+         "stored_time": 0.75,
+         "value": [
+          1.0,
+          3.1500000953674316,
+          -2.0
+         ]
+        },
+        "1.0": {
+         "stored_time": 1.0,
+         "value": [
+          1.0,
+          3.200000047683716,
+          -2.0
+         ]
+        },
+        "1.5": {
+         "stored_time": 1.5,
+         "value": [
+          1.0,
+          3.3000001907348633,
+          -2.0
+         ]
+        },
+        "2.0": {
+         "stored_time": 2.0,
+         "value": [
+          1.0,
+          3.4000000953674316,
+          -2.0
+         ]
+        }
+       }
+      },
+      {
+       "node": 0,
+       "node_name": "probe.arm",
+       "path": "rotation",
+       "interpolation": "LINEAR",
+       "keyframes": 49,
+       "first_time": 0.0,
+       "last_time": 2.0,
+       "values_at_required_times": {
+        "0.0": {
+         "stored_time": 0.0,
+         "value": [
+          0.0,
+          0.0,
+          -0.0,
+          1.0
+         ]
+        },
+        "0.25": {
+         "stored_time": 0.25,
+         "value": [
+          0.0,
+          0.0,
+          0.06540313363075256,
+          0.9978589415550232
+         ]
+        },
+        "0.5": {
+         "stored_time": 0.5,
+         "value": [
+          0.0,
+          0.0,
+          0.13052619993686676,
+          0.9914448261260986
+         ]
+        },
+        "0.75": {
+         "stored_time": 0.75,
+         "value": [
+          0.0,
+          0.0,
+          0.19509032368659973,
+          0.9807853102684021
+         ]
+        },
+        "1.0": {
+         "stored_time": 1.0,
+         "value": [
+          0.0,
+          0.0,
+          0.2588191032409668,
+          0.9659258127212524
+         ]
+        },
+        "1.5": {
+         "stored_time": 1.5,
+         "value": [
+          0.0,
+          0.0,
+          0.2588191032409668,
+          0.9659258127212524
+         ]
+        },
+        "2.0": {
+         "stored_time": 2.0,
+         "value": [
+          0.0,
+          0.0,
+          0.2588191032409668,
+          0.9659258127212524
+         ]
+        }
+       }
+      }
+     ],
+     "extras": null
+    }
+   ],
+   "top_level_keys": [
+    "accessors",
+    "animations",
+    "asset",
+    "bufferViews",
+    "buffers",
+    "materials",
+    "meshes",
+    "nodes",
+    "scene",
+    "scenes"
+   ]
+  },
+  "probe-scene.glb": {
+   "bytes": 24156,
+   "sha256": "8684f56b30dcd303f02934d5f34728e6f1c6fc6748e14f7b6bc5d51c752856b7",
+   "asset": {
+    "generator": "Khronos glTF Blender I/O v4.3.47",
+    "version": "2.0"
+   },
+   "extensionsUsed": null,
+   "scene": 0,
+   "scenes": [
+    {
+     "name": "Scene",
+     "nodes": [
+      2
+     ],
+     "extras": {
+      "scene_record": {
+       "key": "probe/scene",
+       "duration_s": 2.0,
+       "gravity_mps2": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ],
+   "nodes": [
+    {
+     "index": 0,
+     "name": "probe.arm",
+     "children": [],
+     "mesh": 0,
+     "translation": [
+      0.1499999761581421,
+      0,
+      0
+     ],
+     "rotation_xyzw": null,
+     "scale": null,
+     "matrix": null,
+     "extras": null,
+     "mesh_detail": {
+      "name": "probe.arm-mesh",
+      "extras": null,
+      "primitives": [
+       {
+        "attributes": [
+         "NORMAL",
+         "POSITION"
+        ],
+        "mode": 4,
+        "vertices": 24,
+        "distinct_positions": 8,
+        "triangles": 12,
+        "min": [
+         -0.15000000596046448,
+         -0.02500000037252903,
+         -0.02500000037252903
+        ],
+        "max": [
+         0.15000000596046448,
+         0.02500000037252903,
+         0.02500000037252903
+        ],
+        "material": 0,
+        "first_positions": [
+         [
+          -0.15000000596046448,
+          -0.02500000037252903,
+          0.02500000037252903
+         ],
+         [
+          -0.15000000596046448,
+          -0.02500000037252903,
+          0.02500000037252903
+         ],
+         [
+          -0.15000000596046448,
+          -0.02500000037252903,
+          0.02500000037252903
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "index": 1,
+     "name": "probe.ball",
+     "children": [
+      0
+     ],
+     "mesh": 1,
+     "translation": [
+      0.5,
+      0,
+      0
+     ],
+     "rotation_xyzw": null,
+     "scale": null,
+     "matrix": null,
+     "extras": null,
+     "mesh_detail": {
+      "name": "probe.ball-mesh",
+      "extras": null,
+      "primitives": [
+       {
+        "attributes": [
+         "NORMAL",
+         "POSITION"
+        ],
+        "mode": 4,
+        "vertices": 482,
+        "distinct_positions": 482,
+        "triangles": 960,
+        "min": [
+         -0.25,
+         -0.25,
+         -0.25
+        ],
+        "max": [
+         0.25,
+         0.25,
+         0.25
+        ],
+        "material": 0,
+        "first_positions": [
+         [
+          0.0,
+          0.25,
+          -0.0
+         ],
+         [
+          0.04877258092164993,
+          0.24519631266593933,
+          -0.0
+         ],
+         [
+          0.04783542826771736,
+          0.24519631266593933,
+          -0.009515058249235153
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "index": 2,
+     "name": "probe.base",
+     "children": [
+      1
+     ],
+     "mesh": 2,
+     "translation": [
+      1,
+      3,
+      -2
+     ],
+     "rotation_xyzw": null,
+     "scale": null,
+     "matrix": null,
+     "extras": {
+      "record": {
+       "key": "probe/base",
+       "length": {
+        "value": 0.65,
+        "unit": "m"
+       },
+       "vector_m": [
+        0.0,
+        -0.6,
+        0.0
+       ],
+       "degrees": 45,
+       "tint": [
+        0.2,
+        0.6,
+        0.9,
+        1.0
+       ],
+       "flag": true,
+       "empty_list": [],
+       "none_value": null
+      },
+      "groups": [
+       {
+        "name": "pivot",
+        "position_m": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       {
+        "name": "base",
+        "position_m": [
+         -0.325,
+         0.0,
+         0.0
+        ]
+       }
+      ],
+      "strings": [
+       "probe",
+       "base"
+      ],
+      "text": "probe/base",
+      "_underscore": 1
+     },
+     "mesh_detail": {
+      "name": "probe.base-mesh",
+      "extras": {
+       "mesh_record": {
+        "kind": "box"
+       }
+      },
+      "primitives": [
+       {
+        "attributes": [
+         "NORMAL",
+         "POSITION"
+        ],
+        "mode": 4,
+        "vertices": 24,
+        "distinct_positions": 8,
+        "triangles": 12,
+        "min": [
+         -0.20000000298023224,
+         -0.05000000074505806,
+         -0.10000000149011612
+        ],
+        "max": [
+         0.20000000298023224,
+         0.05000000074505806,
+         0.10000000149011612
+        ],
+        "material": 1,
+        "first_positions": [
+         [
+          -0.20000000298023224,
+          -0.05000000074505806,
+          0.10000000149011612
+         ],
+         [
+          -0.20000000298023224,
+          -0.05000000074505806,
+          0.10000000149011612
+         ],
+         [
+          -0.20000000298023224,
+          -0.05000000074505806,
+          0.10000000149011612
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "materials": [
+    {
+     "name": "probe-blue",
+     "baseColorFactor": [
+      0.20000000298023224,
+      0.6000000238418579,
+      0.8999999761581421,
+      1
+     ],
+     "extras": null
+    },
+    {
+     "name": "probe-grey",
+     "baseColorFactor": [
+      0.44999998807907104,
+      0.44999998807907104,
+      0.5,
+      1
+     ],
+     "extras": {
+      "material_record": {
+       "kind": "grey"
+      }
+     }
+    }
+   ],
+   "animations": [
+    {
+     "name": "probe.base",
+     "channels": [
+      {
+       "node": 2,
+       "node_name": "probe.base",
+       "path": "translation",
+       "interpolation": "LINEAR",
+       "keyframes": 49,
+       "first_time": 0.0,
+       "last_time": 2.0,
+       "values_at_required_times": {
+        "0.0": {
+         "stored_time": 0.0,
+         "value": [
+          1.0,
+          3.0,
+          -2.0
+         ]
+        },
+        "0.25": {
+         "stored_time": 0.25,
+         "value": [
+          1.0,
+          3.049999952316284,
+          -2.0
+         ]
+        },
+        "0.5": {
+         "stored_time": 0.5,
+         "value": [
+          1.0,
+          3.0999999046325684,
+          -2.0
+         ]
+        },
+        "0.75": {
+         "stored_time": 0.75,
+         "value": [
+          1.0,
+          3.1500000953674316,
+          -2.0
+         ]
+        },
+        "1.0": {
+         "stored_time": 1.0,
+         "value": [
+          1.0,
+          3.200000047683716,
+          -2.0
+         ]
+        },
+        "1.5": {
+         "stored_time": 1.5,
+         "value": [
+          1.0,
+          3.3000001907348633,
+          -2.0
+         ]
+        },
+        "2.0": {
+         "stored_time": 2.0,
+         "value": [
+          1.0,
+          3.4000000953674316,
+          -2.0
+         ]
+        }
+       }
+      }
+     ],
+     "extras": {
+      "record": {
+       "key": "probe/base",
+       "length": {
+        "value": 0.65,
+        "unit": "m"
+       },
+       "vector_m": [
+        0.0,
+        -0.6,
+        0.0
+       ],
+       "degrees": 45,
+       "tint": [
+        0.2,
+        0.6,
+        0.9,
+        1.0
+       ],
+       "flag": true,
+       "empty_list": [],
+       "none_value": null
+      },
+      "groups": [
+       {
+        "name": "pivot",
+        "position_m": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       {
+        "name": "base",
+        "position_m": [
+         -0.325,
+         0.0,
+         0.0
+        ]
+       }
+      ],
+      "strings": [
+       "probe",
+       "base"
+      ],
+      "text": "probe/base",
+      "_underscore": 1
+     }
+    },
+    {
+     "name": "probe.arm",
+     "channels": [
+      {
+       "node": 0,
+       "node_name": "probe.arm",
+       "path": "rotation",
+       "interpolation": "LINEAR",
+       "keyframes": 49,
+       "first_time": 0.0,
+       "last_time": 2.0,
+       "values_at_required_times": {
+        "0.0": {
+         "stored_time": 0.0,
+         "value": [
+          0.0,
+          0.0,
+          -0.0,
+          1.0
+         ]
+        },
+        "0.25": {
+         "stored_time": 0.25,
+         "value": [
+          0.0,
+          0.0,
+          0.06540313363075256,
+          0.9978589415550232
+         ]
+        },
+        "0.5": {
+         "stored_time": 0.5,
+         "value": [
+          0.0,
+          0.0,
+          0.13052619993686676,
+          0.9914448261260986
+         ]
+        },
+        "0.75": {
+         "stored_time": 0.75,
+         "value": [
+          0.0,
+          0.0,
+          0.19509032368659973,
+          0.9807853102684021
+         ]
+        },
+        "1.0": {
+         "stored_time": 1.0,
+         "value": [
+          0.0,
+          0.0,
+          0.2588191032409668,
+          0.9659258127212524
+         ]
+        },
+        "1.5": {
+         "stored_time": 1.5,
+         "value": [
+          0.0,
+          0.0,
+          0.2588191032409668,
+          0.9659258127212524
+         ]
+        },
+        "2.0": {
+         "stored_time": 2.0,
+         "value": [
+          0.0,
+          0.0,
+          0.2588191032409668,
+          0.9659258127212524
+         ]
+        }
+       }
+      }
+     ],
+     "extras": null
+    }
+   ],
+   "top_level_keys": [
+    "accessors",
+    "animations",
+    "asset",
+    "bufferViews",
+    "buffers",
+    "materials",
+    "meshes",
+    "nodes",
+    "scene",
+    "scenes"
+   ]
+  }
+ }
+}
