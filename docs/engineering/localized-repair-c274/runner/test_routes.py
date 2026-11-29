@@ -123,6 +123,31 @@ class OntoKinRoute(unittest.TestCase):
         self.assertEqual(run.reconciliation["acceptedRevision"], before)
         self.assertEqual(run.candidate["decision"]["reason"], "outcome-unknown")
 
+    def test_a_failure_after_the_service_accepted_is_reconciled(self):
+        """Review 1, N1: the service accepted, then reading the candidate's files failed."""
+        from unittest import mock
+        tools = self._tools()
+        before = tools.accepted
+        inspected = tools.inspect({"selector": {"path": 'first.fingers["middle"].length'}, "fields": ["source"]}, 30.0).text
+        source = tools.read_file({"path": "main.ok"}, 30.0).text
+        messages = [{"role": "tool", "content": [{"text": inspected}, {"text": source}]}]
+        args = scripts.ontokin_edit_from_inspect(messages, "0.75[m]")["blocks"][0]["arguments"]
+        original = OntoKinTools.program_files
+        calls = {"n": 0}
+
+        def failing(self, revision, *rest):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise RuntimeError("the second request failed")
+            return original(self, revision, *rest)
+        with mock.patch.object(OntoKinTools, "program_files", failing):
+            run = tools.edit(args, timeout=30.0)
+        self.assertEqual(run.candidate["decision"]["reason"], "outcome-unknown")
+        self.assertEqual(run.candidate["decision"]["status"], "accepted")
+        self.assertNotEqual(run.reconciliation["acceptedRevision"], before)
+        self.assertIn("RuntimeError", run.reconciliation["failure"])
+        self.assertEqual(run.accepted["acceptedRevision"], run.reconciliation["acceptedRevision"])
+
     def test_n1_is_refused_by_the_compiler_with_every_accepted_byte_kept(self):
         result, entries, adir = real("ontokin", "N1", scripts.ontokin_author("0.75[kg]"))
         candidate = kinds(entries, "candidate")[0]

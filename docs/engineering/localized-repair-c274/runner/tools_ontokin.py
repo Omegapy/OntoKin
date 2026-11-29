@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import base64
 import json
+import time
 from pathlib import Path
 import re
 import subprocess
@@ -126,6 +127,7 @@ class OntoKinTools:
                                                "requested_level": "evaluated"}, timeout)[0]
 
     def edit(self, args: dict, timeout: float) -> ToolRun:
+        started = time.monotonic()
         fields = {"expected_program_revision": args["expected_program_revision"],
                   "patches": args.get("patches", []), "requested_level": "evaluated"}
         if "module_changes" in args:
@@ -133,35 +135,49 @@ class OntoKinTools:
         before = self.accepted
         run, seen = self._service_tool("edit", fields, timeout)
         if seen is None:   # timed out: the decision is reconciled from the store (contract section 11)
-            found = self._reconcile(timeout=HOUSEKEEPING_TIMEOUT_S)
-            run.reconciliation = found
-            run.candidate = {"candidateId": None, "parentAcceptedRevision": args.get("expected_program_revision"),
-                             "files": {}, "decision": {"status": "unknown" if found["acceptedRevision"] == before else "accepted",
-                                                       "reason": "outcome-unknown", "acceptedRevisionAfter": found["acceptedRevision"],
-                                                       "routeDiagnostic": None, "diagnostic": None,
-                                                       "decidedBy": {"reconciliation": found["concluded"]}}}
-            if found["acceptedRevision"] != before:
-                self._accept(found["acceptedRevision"], before, None, run)
+            return self._outcome_unknown(run, args, before)
+        try:
+            response, accepted = seen["response"], seen["accepted"]
+            candidate = response.get("program_revision")
+            formed = candidate is not None and candidate != before
+            status = "accepted" if response.get("status") == "succeeded" and accepted == candidate and formed else "rejected"
+            diagnostics = response.get("diagnostics") or []
+            diagnostic, translation = self.c272.translate_diagnostic(diagnostics)
+            stale = args.get("expected_program_revision") != before
+            reason = "route-accepted" if status == "accepted" else (
+                "stale-parent" if stale else ("route-refused" if formed else "no-candidate"))
+            # The candidate's files are read with what remains of the call's limit (review 1, N1).
+            remaining = timeout - (time.monotonic() - started)
+            if formed and remaining <= 0:
+                raise TimeoutError("the call's limit was reached before the candidate's files were read")
+            files = self.program_files(candidate, remaining) if formed else {}
+            run.candidate = {"candidateId": candidate if formed else None,
+                             "parentAcceptedRevision": args.get("expected_program_revision"), "files": files,
+                             "decision": {"status": status, "reason": reason, "acceptedRevisionAfter": accepted,
+                                          "routeDiagnostic": json.dumps(diagnostics, ensure_ascii=False) if diagnostics else None,
+                                          "diagnostic": diagnostic if status == "rejected" and formed else None,
+                                          "decidedBy": {"route": "the Agent/0.2 service's own validation and acceptance",
+                                                        "translation": {k: v for k, v in translation.items() if k != "service_diagnostics"}}}}
+            if status == "accepted":
+                self._accept(accepted, before, candidate, run, files)
             return run
-        response, accepted = seen["response"], seen["accepted"]
-        candidate = response.get("program_revision")
-        formed = candidate is not None and candidate != before
-        status = "accepted" if response.get("status") == "succeeded" and accepted == candidate and formed else "rejected"
-        diagnostics = response.get("diagnostics") or []
-        diagnostic, translation = self.c272.translate_diagnostic(diagnostics)
-        stale = args.get("expected_program_revision") != before
-        reason = "route-accepted" if status == "accepted" else (
-            "stale-parent" if stale else ("route-refused" if formed else "no-candidate"))
-        files = self.program_files(candidate, max(timeout, 1.0)) if formed else {}
-        run.candidate = {"candidateId": candidate if formed else None,
-                         "parentAcceptedRevision": args.get("expected_program_revision"), "files": files,
-                         "decision": {"status": status, "reason": reason, "acceptedRevisionAfter": accepted,
-                                      "routeDiagnostic": json.dumps(diagnostics, ensure_ascii=False) if diagnostics else None,
-                                      "diagnostic": diagnostic if status == "rejected" and formed else None,
-                                      "decidedBy": {"route": "the Agent/0.2 service's own validation and acceptance",
-                                                    "translation": {k: v for k, v in translation.items() if k != "service_diagnostics"}}}}
-        if status == "accepted":
-            self._accept(accepted, before, candidate, run, files)
+        except Exception as failure:
+            # A failure after the service decided: what the service holds is reconciled, never assumed (N1).
+            run.candidate, run.accepted = None, None
+            return self._outcome_unknown(run, args, before, f"{type(failure).__name__}: {failure}")
+
+    def _outcome_unknown(self, run: ToolRun, args: dict, before: str | None, failure: str | None = None) -> ToolRun:
+        found = self._reconcile(timeout=HOUSEKEEPING_TIMEOUT_S)
+        if failure:
+            found = dict(found, failure=failure)
+        run.reconciliation = found
+        run.candidate = {"candidateId": None, "parentAcceptedRevision": args.get("expected_program_revision"),
+                         "files": {}, "decision": {"status": "unknown" if found["acceptedRevision"] == before else "accepted",
+                                                   "reason": "outcome-unknown", "acceptedRevisionAfter": found["acceptedRevision"],
+                                                   "routeDiagnostic": None, "diagnostic": None,
+                                                   "decidedBy": {"reconciliation": found["concluded"]}}}
+        if found["acceptedRevision"] != before:
+            self._accept(found["acceptedRevision"], before, None, run)
         return run
 
     def _accept(self, revision: str, parent: str | None, candidate: str | None, run: ToolRun, files: dict | None = None) -> None:

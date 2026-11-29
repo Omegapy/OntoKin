@@ -157,6 +157,12 @@ def main() -> int:
             "Retries, queueing and errors inside the client are visible only as far as its event stream reports them.",
             "A model-request entry's maxOutputTokens is the runner's allowance for the call; the client sends its own max_tokens, and the runner enforces the output limit after each call.",
             "On the OntoKin route the time tolerance of 1e-6 s is not observable apart: the reader samples the delivery at the requested times, so a stored time beyond the limit still passes (checks/results/boundary-controls.json, B-O3).",
+            "First-submission success means different things on the two routes: the Blender thread can build before its first submission, while OntoKin's first edit is its first checked candidate (TRIAL-CONTRACT.md 3.1). A comparison of first-pass success must state it (review 1, N4).",
+            "OntoKin's accepted edit response is about 30 KB, shortened to 12,000 bytes, and repeats in every later call's input (about 7,300 tokens), so the token limit binds sooner on that route (WORKLOAD.md; review 1, N4).",
+            "The limits are checked after each call; the call that exhausts a limit is consumed whole. The run's upper bound is therefore 19,958,400 counted tokens, not 36 times the limit (TRIAL-CONTRACT.md section 4, version 5).",
+            "Every Blender build runs under the sandbox profile runner/blender.sb; on the OntoKin route no tool runs code that the thread writes (TRIAL-CONTRACT.md section 12, version 5).",
+            "A bridged tool call that the client sends but that cannot be matched to a reported response within 20 s gets an error and is not counted as a tool call; calls of one response run in their arrival order (review 1, N2).",
+            "The client's per-attempt files (its argument vector, stream, result and error log) are kept beside the record but are not bound by its hash chain, and the client's additions were captured once, not again before each run (review 1, N9, N10).",
             "Admission starts no attempt; no model has worked on any case."]}
     Path(args.out).write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     print(args.out, common.sha256(Path(args.out).read_bytes()))

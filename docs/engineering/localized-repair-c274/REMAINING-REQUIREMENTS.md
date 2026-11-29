@@ -67,6 +67,13 @@ for having none (REQ-006).
   - the paired outcomes of both routes;
   - setup and maintenance effort apart from per-attempt effort;
   - the local agent's account of how the model used each route.
+- **Comparing first-pass success across the routes.** It means different things: the Blender thread
+  can build before its first submission, while OntoKin's first edit is its first checked candidate.
+  OntoKin's accepted edit response also makes the token limit bind sooner. The following scope's
+  report states both beside any comparison (review 1, N4).
+- **The wording of the refusal rule.** The frozen lexical rule fails some correct explanations
+  ("a unit of weight, not of size"). Widening its terms would be a new version before any result
+  (review 1, N5); the owner decides.
 - **Acceptance rules that admit different correct implementations.** The qualification scores the
   frozen literal form: a correct change written as `0.750[m]` or `(0.750, "m")` fails (D09, control O6).
 - **A clean unseen multi-assembly corpus** and a prospective precision justification, for any
