@@ -2,11 +2,11 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-11-29T16:55Z, the declaration checkpoint; Director `c274-4ca489dc9669` (Claude Code, desktop application, Code tab).
-- Task, session, and agent or tool identity: C274; one Director session. No worker has been started yet.
+- Checkpoint time and author identity: 2026-11-29T19:10Z, during PHASE-007 to PHASE-009; Director `c274-4ca489dc9669` (Claude Code, desktop application, Code tab).
+- Task, session, and agent or tool identity: C274; one Director session and three actual subagents: an Investigator of the execution facts (returned 17:14Z), the inputs worker (returned 17:28Z, `271495ad`, merged at `02838116`) and the checking worker (returned 18:13Z, `c82e0a10`, merged at `96af9561`). None is active.
 - Execution mode, and the entry document or record that declared it: `local`, declared by [LOCAL-START-HERE](../../../../LOCAL-START-HERE.md) in the owner's persistent clone (CLAUDE.md names it for persistent local development).
 - Worktree and branch: `../OntoKin-worktrees/c274` on `work/c274-agent-trial-preparation`.
-- Current user objective and bounded milestone: execute PLAN-20261129-EA9AD717, the preparation and admission of the C253 agent trial. PHASE-001 is in progress.
+- Current user objective and bounded milestone: execute PLAN-20261129-EA9AD717, the preparation and admission of the C253 agent trial. PHASE-001 to PHASE-006 and PHASE-008 are done; PHASE-007's control runs and PHASE-009 are in progress.
 - Task, requirements, and plan paths: [task.json](task.json), [REQUIREMENTS.md](REQUIREMENTS.md), [PLAN.md](PLAN.md); TRD at `TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md`.
 
 ## Context loaded
@@ -35,7 +35,8 @@
 - Completed acceptance items and last completed gate: PHASE-001, TASK-001 to TASK-007: startup report before the first change, branch, worktree and environment, task record, publication, recall and review, the OpenUSD inventory, and the report on C273's plan tracker (recorded in task.json `tracker_reports`).
 - Changed artifact paths and exact code/input identities: this task directory, `docs/engineering/localized-repair-c274/START-STATE.json` and `SETUP-EFFORT.md`, the TRD committed unchanged, CURRENT.json.
 - Decisions made: the names of DEC-002 were free and are used unchanged. The owner chose, and approved, a markup-only TRD revision through to-trd, because revision 2's quoted link `[task.json](task.json)` failed the documentation verifier (deviation recorded in PLAN.md).
-- Remaining items: TASK-003 to TASK-052.
+- Remaining items: TASK-030 to TASK-035 (the control rerun at `690f02f5` and the parity rerun at `febbc426` are running; CONTROLS.md follows), TASK-042 to TASK-045 (the schedule run with the fake provider, C273's package, the admission record, the list), PHASE-010 and PHASE-011.
+- Owner decisions so far: TRD revision 3; the subscription method with `claude-opus-5-5` at effort medium; the no-cost capture and one toy call; the neutral counting calls; the account email as a named limit; the token limit amended to 128,000; and the README note that the project trains no AI model (task.json `owner_decisions`).
 - Learning checkpoint result and capture preference: not yet; at closing (TASK-052).
 
 ## Environment
@@ -79,8 +80,8 @@
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: TASK-004, publish the declaration checkpoint (push, scope issue, draft pull request, readback); then TASK-005 to TASK-007 and PHASE-002.
-- The condition that makes that action safe and useful to execute: the declaration commit exists on the branch and the remote head of main still equals the base.
+- One exact next action, inputs, acceptance gate, and stopping condition: read the results of `../OntoKin-local/c274/controls/run-690f02f5/results.json` and `parity-febbc426/results.json`; if every control passed, render CONTROLS.md with `runner/controls_table.py`, report PHASE-007 to the owner, then run the schedule with the fake provider (`qualify_trial.py draft-admission`, `run --provider fake`) and C273's package (TASK-043).
+- The condition that makes that action safe and useful to execute: both runs have finished; a control that should fail and passed stops the work for the owner (DEC-008).
 
 ## Delivery
 
