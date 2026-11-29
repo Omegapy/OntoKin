@@ -1041,7 +1041,7 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/checks/attempt_record.py",
         "docs/engineering/localized-repair-c274/checks/refusal.py",
@@ -1053,6 +1053,14 @@
         "Run the focused tests of the checks directory.",
         "Run the unchanged tests of C273's checks and of C255 and compare their counts with C273's record of checks.",
         "Inspect the imports of the checking additions."
+      ],
+      "worker": "checking worker, commit c82e0a10 on work/c274-checks, merged at 96af9561",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/checks/attempt_record.py",
+        "docs/engineering/localized-repair-c274/checks/refusal.py",
+        "docs/engineering/localized-repair-c274/checks/test_attempt_record.py",
+        "docs/engineering/localized-repair-c274/checks/test_refusal.py",
+        "docs/engineering/localized-repair-c274/checks/CHECKS-CONTRACT.md"
       ]
     },
     {
@@ -1067,7 +1075,7 @@
       "depends_on": [
         "TASK-026"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/checks/outcomes.py",
         "docs/engineering/localized-repair-c274/checks/usage_check.py",
@@ -1076,6 +1084,12 @@
       "verification": [
         "Run the focused tests with one constructed record for each row of the outcome table.",
         "Compare the classification rules, line by line, with the table of the frozen scoring specification."
+      ],
+      "worker": "checking worker, commit c82e0a10 on work/c274-checks, merged at 96af9561",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/checks/outcomes.py",
+        "docs/engineering/localized-repair-c274/checks/usage_check.py",
+        "docs/engineering/localized-repair-c274/checks/test_outcomes.py"
       ]
     },
     {
@@ -1088,7 +1102,7 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/checks/boundary_controls.py",
         "docs/engineering/localized-repair-c274/checks/test_boundary_controls.py",
@@ -1097,6 +1111,12 @@
       "verification": [
         "Run the controls and read, for each tolerance and route, the pair of verdicts at the limit and just beyond it.",
         "Recompute one boundary value by hand from the artifact's stored number and the tolerance."
+      ],
+      "worker": "checking worker, commit c82e0a10 on work/c274-checks, merged at 96af9561",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/checks/boundary_controls.py",
+        "docs/engineering/localized-repair-c274/checks/test_boundary_controls.py",
+        "docs/engineering/localized-repair-c274/checks/results/boundary-controls.json"
       ]
     },
     {
@@ -1109,7 +1129,7 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/checks/ontokin_parity_controls.py",
         "docs/engineering/localized-repair-c274/checks/test_ontokin_parity_controls.py"
@@ -1117,6 +1137,11 @@
       "verification": [
         "Run both controls with their clean twins and read the fault codes.",
         "Compare the two faults with the entries of C273's controls table that name them as open on the OntoKin route."
+      ],
+      "worker": "checking worker, commit c82e0a10 on work/c274-checks, merged at 96af9561",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/checks/ontokin_parity_controls.py",
+        "docs/engineering/localized-repair-c274/checks/test_ontokin_parity_controls.py"
       ]
     },
     {
@@ -1140,10 +1165,9 @@
         "TASK-028",
         "TASK-029"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
-        "Merged branch work/c274-agent-trial-preparation",
-        "Run output under OntoKin-local/c274/integration (beside the clone)"
+        "docs/engineering/localized-repair-c274/runner/controls.py"
       ],
       "verification": [
         "Run the focused tests of the three directories on the merged tree.",
@@ -1162,10 +1186,9 @@
       "depends_on": [
         "TASK-030"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
-        "docs/engineering/localized-repair-c274/runner/controls_limits.py",
-        "Results under OntoKin-local/c274/controls/limits (beside the clone)"
+        "docs/engineering/localized-repair-c274/runner/controls.py"
       ],
       "verification": [
         "Run the limit controls on both routes and read the terminal cause of each.",
@@ -1185,10 +1208,9 @@
       "depends_on": [
         "TASK-030"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
-        "docs/engineering/localized-repair-c274/runner/controls_boundary.py",
-        "Results under OntoKin-local/c274/controls/boundary (beside the clone)"
+        "docs/engineering/localized-repair-c274/runner/access_boundary.py"
       ],
       "verification": [
         "Run the boundary tests on both routes and read each refusal in the record.",
@@ -1208,10 +1230,9 @@
       "depends_on": [
         "TASK-030"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
-        "docs/engineering/localized-repair-c274/runner/controls_outcomes.py",
-        "Results under OntoKin-local/c274/controls/outcomes (beside the clone)"
+        "docs/engineering/localized-repair-c274/runner/controls.py"
       ],
       "verification": [
         "Run the controls and compare each recorded outcome with the row of the frozen outcome table that it is meant to produce.",
@@ -1230,10 +1251,9 @@
       "depends_on": [
         "TASK-030"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
-        "docs/engineering/localized-repair-c274/runner/controls_incidents.py",
-        "Results under OntoKin-local/c274/controls/incidents (beside the clone)"
+        "docs/engineering/localized-repair-c274/runner/controls.py"
       ],
       "verification": [
         "Run the incident and the interruption controls on both routes.",
@@ -1256,10 +1276,10 @@
         "TASK-033",
         "TASK-034"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
-        "docs/engineering/localized-repair-c274/CONTROLS.md",
-        "docs/engineering/localized-repair-c274/evidence/controls"
+        "docs/engineering/localized-repair-c274/runner/controls_table.py",
+        "docs/engineering/localized-repair-c274/runner/parity_through_runner.py"
       ],
       "verification": [
         "Run all controls once more at one revision and compare the table with their output.",
@@ -1448,7 +1468,7 @@
       "depends_on": [
         "TASK-041"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/localized-repair-c274/runner/qualify_trial.py",
         "docs/engineering/localized-repair-c274/README.md"
@@ -1520,7 +1540,7 @@
         "TASK-044",
         "TASK-006"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/localized-repair-c274/REMAINING-REQUIREMENTS.md"
       ],
@@ -1767,7 +1787,7 @@
       "record": "docs/engineering/localized-repair-c274/PLAN-DECISION.md"
     }
   ],
-  "next_action": "Integrate the checking worker (PHASE-006) and run the executed controls through the runner (PHASE-007); then the received-information check, the workload and the owner's plan decision (PHASE-008).",
+  "next_action": "Merge the checking worker's fix of the wall-limit rule; run the full controls at one revision; CONTROLS.md; the schedule run with the fake provider and the admission record; then PHASE-010.",
   "blockers": [],
   "owner_waivers": [],
   "tracker_reports": [
