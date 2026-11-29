@@ -47,6 +47,12 @@ step is done by hand. The command exits with 0 only when both routes pass every 
 | `blender/cases/CASE/judgment.json` | The case judgment of contract section 4.1: the extension's rows, the scoring of the start, final and rebuilt deliveries, the provenance joins and the locality gate |
 | `blender/protocol/` | The stale-candidate, failed-build and retry exercise, with its record and store |
 | `blender/controls/` | The end-to-end controls on actual bytes (`end-to-end.json`), with the build-level controls' runs (`build/`) and the undeclared-input rebuild (`E08b/`). The reader's corruption controls are in `RESULTS.json`. |
+| `blender-identity/` | The isolated directory of the one `--version` run with which the package measures the Blender executable before any case; the measurement is in `RESULTS.json` (`blenderIdentity`), and the package stops when it differs from `evidence/BLENDER-DEPENDENCY.json` |
+
+One write lands inside the checkout. During every run, C272's machinery for the OntoKin route
+calls the package-smoke setup tool. That tool writes one report, `run-TIMESTAMP.json`, into the
+checkout's ignored `build/local-environment/`, as C272's README states. C273 does not change
+C272's machinery, so the write stays. It is ignored by Git and is not part of any result.
 
 ## Evidence and report
 

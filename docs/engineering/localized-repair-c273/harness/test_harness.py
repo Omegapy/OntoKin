@@ -260,6 +260,58 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(argv[-3:], ["--", "--out", "o"])
         self.assertEqual(blender_env.labelled(["/x/Blender", "/x/Blender/a"], {"/x/Blender": "<B>"}), ["<B>", "<B>/a"])
 
+    def test_blender_identity_is_measured_and_a_mismatch_is_named(self):
+        # Review 1, M3: the run measures the executable, the bundle and the exporter directory.
+        import record_blender_identity as identity
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            exe = tmp / "Fake.app" / "Contents" / "MacOS" / "Blender"
+            exe.parent.mkdir(parents=True)
+            exe.write_text("#!/bin/sh\necho 'Blender 4.3.2'\necho '\tbuild hash: 32f5fdce0a0a'\n")
+            exe.chmod(0o755)
+            exporter = tmp / "Fake.app" / "Contents" / "Resources" / "io_scene_gltf2"
+            exporter.mkdir(parents=True)
+            (exporter / "__init__.py").write_text("# exporter\n")
+            bundle = blender_env.bundle_of(exe)
+            manifest, _ = identity.bundle_manifest(bundle)
+            subtree = identity.subtree_digest(bundle, "Contents/Resources/io_scene_gltf2")
+            dependency = {"executable": {"bytes": exe.stat().st_size, "sha256": blender_env.sha256_file(exe)},
+                          "bundle": {"entries": manifest["entries"], "manifest_sha256": manifest["manifest_sha256"]},
+                          "gltf_exporter_directory": {"path": "Contents/Resources/io_scene_gltf2", "files": subtree["files"],
+                                                      "manifest_sha256": subtree["manifest_sha256"]},
+                          "identity": {"version_string": "4.3.2", "build_hash": "32f5fdce0a0a"}}
+            same = identity.observe(exe, dependency, tmp / "scratch-1")
+            self.assertTrue(same["equal"], same["mismatches"])
+            other = json.loads(json.dumps(dependency))
+            other["executable"]["sha256"] = "0" * 64
+            self.assertEqual(identity.observe(exe, other, tmp / "scratch-2")["mismatches"], ["executableSha256"])
+            (exporter / "changed.py").write_text("# changed\n")
+            later = identity.observe(exe, dependency, tmp / "scratch-3")
+            self.assertFalse(later["equal"])
+            self.assertIn("bundleManifestSha256", later["mismatches"])
+            self.assertIn("exporterDirectoryManifestSha256", later["mismatches"])
+
+    def test_a_fault_control_must_name_and_find_its_intended_reason(self):
+        # Review 1, O3: a control passes only when its intended fault is among the faults.
+        import controls
+        clean = {"pass": True, "faults": [], "faultCount": 0, "_all": []}
+        fault = {"code": "TOLERANCE", "detail": "pose position"}
+        faulty = {"pass": False, "faults": [fault], "faultCount": 1, "_all": [fault]}
+        with self.assertRaises(ValueError):
+            controls.control("X", "kind", "fault", faulty, clean)
+        self.assertTrue(controls.control("X", "kind", "fault", faulty, clean, expect=[("TOLERANCE", "pose")])["passed"])
+        wrong = controls.control("X", "kind", "fault", faulty, clean, expect=[("SEMANTIC", None)])
+        self.assertFalse(wrong["passed"])
+        self.assertFalse(wrong["expectedFound"])
+        self.assertNotIn("_all", json.dumps(wrong))
+
+    def test_the_evidence_scrubber_keeps_labels_and_removes_machine_paths(self):
+        # Review 1, O1: "<isolation>/tmp/" is a label, not a machine path.
+        import publish_evidence
+        self.assertEqual(publish_evidence.scrub('"TMPDIR": "<isolation>/tmp/"', {}), '"TMPDIR": "<isolation>/tmp/"')
+        self.assertEqual(publish_evidence.scrub("/private/var/folders/x/T/run", {}), "<path>")
+        self.assertEqual(publish_evidence.scrub("cwd=/Volumes/disk/x", {}), "cwd=<path>")
+
     def test_no_harness_module_shares_a_name_with_a_checks_module(self):
         # The package loads both directories into one process; a shared name would let one
         # directory's module stand in for the other's (observed: glb_edit, renamed glb_bytes).

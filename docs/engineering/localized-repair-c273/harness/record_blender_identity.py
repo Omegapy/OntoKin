@@ -19,6 +19,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import subprocess
 import sys
 
@@ -112,6 +113,48 @@ def relabel(value: str, labels: dict[str, str]) -> str:
         if value.startswith(prefix):
             return label + value[len(prefix):]
     return "<outside the bundle and the isolation directory>" if value.startswith("/") else value
+
+
+OBSERVED_FIELDS = ("executableBytes", "executableSha256", "bundleEntries", "bundleManifestSha256",
+                   "exporterDirectoryFiles", "exporterDirectoryManifestSha256", "version", "buildHash")
+
+
+def recorded_identity(dependency: dict) -> dict:
+    """The identity that the committed dependency record states, in the fields a run observes."""
+    return {"executableBytes": dependency["executable"]["bytes"], "executableSha256": dependency["executable"]["sha256"],
+            "bundleEntries": dependency["bundle"]["entries"], "bundleManifestSha256": dependency["bundle"]["manifest_sha256"],
+            "exporterDirectoryFiles": dependency["gltf_exporter_directory"]["files"],
+            "exporterDirectoryManifestSha256": dependency["gltf_exporter_directory"]["manifest_sha256"],
+            "version": dependency["identity"]["version_string"], "buildHash": dependency["identity"]["build_hash"]}
+
+
+def observe(blender: Path, dependency: dict, scratch: Path) -> dict:
+    """Measure the executable that a run is about to use and compare it with the committed record.
+
+    It hashes the executable, every entry of its application bundle (the method of
+    ``bundle_manifest``) and the glTF exporter's directory, and reads ``--version`` once in an
+    isolated environment under ``scratch``. The package stops when any field differs, so that a
+    record never names an identity that its run did not observe (review 1, finding M3).
+    """
+    blender = Path(blender)
+    bundle = blender_env.bundle_of(blender)
+    manifest, _ = bundle_manifest(bundle)
+    exporter = subtree_digest(bundle, dependency["gltf_exporter_directory"]["path"])
+    proc = subprocess.run([str(blender), "--factory-startup", "--version"], env=blender_env.isolated_env(scratch),
+                          cwd=str(scratch), stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120, check=False)
+    version = re.search(r"^Blender (\S+)", proc.stdout, re.MULTILINE)
+    build = re.search(r"build hash: (\S+)", proc.stdout)
+    observed = {"executableBytes": blender.stat().st_size, "executableSha256": blender_env.sha256_file(blender),
+                "bundleEntries": manifest["entries"], "bundleManifestSha256": manifest["manifest_sha256"],
+                "exporterDirectoryFiles": exporter["files"], "exporterDirectoryManifestSha256": exporter["manifest_sha256"],
+                "version": version.group(1) if version else None, "buildHash": build.group(1) if build else None}
+    recorded = recorded_identity(dependency)
+    mismatches = [field for field in OBSERVED_FIELDS if observed[field] != recorded[field]]
+    return {"observedUtc": now(), "observed": observed, "recorded": recorded, "versionExitStatus": proc.returncode,
+            "mismatches": mismatches, "equal": not mismatches and proc.returncode == 0,
+            "method": ("the executable's size and SHA-256; the bundle manifest and the exporter directory's manifest by the "
+                       "methods of evidence/BLENDER-DEPENDENCY.json; the version and build hash from --version, run once "
+                       "in an isolated environment")}
 
 
 def main() -> int:

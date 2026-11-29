@@ -57,6 +57,22 @@ mapping supplies it from a fact of the Blender delivery; those rows say so.
 | 27 | N1: refusal of 0.75 kg as a length at the acceptance decision, before any accepted replacement, with every accepted byte kept | The route's own script-level unit check in `route/build.py`'s first step, recorded as `script_unit_validator` | The build's `C273-REFUSAL` line and exit status; the harness's decision and accepted-state records | The accepted bytes before and after | represented. It is a script-level check, not type checking |
 | 28 | Clean rebuild, byte identity | The build command on the accepted closure in an empty workspace | The rebuild record | The rebuilt GLB through the same checks | represented, subject to the design building its mesh data in a fixed order (contract 3.6) |
 
+## Note of 2026-11-29: what contract version 3 changed in three rows
+
+This record was written under contract version 1 and keeps its rows as they were. The
+independent review (review 1, observation O5) noted that version 3 judges three of them
+differently. The routes, the properties and their carriers are unchanged; only the observation
+named in the fourth column changed.
+
+- **Row 15, placement.** Version 3 takes each rack's placement from its `placement` claim in
+  the object record. It cross-checks the claim against the rack's decoded pose at 0 s and
+  requires that a node with a placement claim is a root node, and each root node has one
+  (contract sections 4.2 and 4.3). The placement is no longer taken from the root nodes' poses
+  alone.
+- **Rows 16 and 17, matter and initial velocities.** Version 3 observes them in two places: in
+  the delivery, as this record says, and in the closure's source scan for Blender's rigid-body
+  and physics interface (contract section 4.2).
+
 ## What this record does not claim
 
 It states how each property is carried; whether the delivery actually carries it is shown only

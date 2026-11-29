@@ -27,7 +27,8 @@ import re
 import shutil
 
 CASES = ("V1", "V2", "N1")
-PATH_PATTERN = re.compile(r"(/Volumes|/Users|/private|/var/folders|/tmp)/[^\"\s,\]\}]*")
+# An absolute machine path; a label such as "<isolation>/tmp/" is not one (review 1, O1).
+PATH_PATTERN = re.compile(r"(?<![\w>.~-])(/Volumes|/Users|/private|/var/folders|/tmp)/[^\"\s,\]\}]*")
 
 
 def scrub(value, labels: dict[str, str]):

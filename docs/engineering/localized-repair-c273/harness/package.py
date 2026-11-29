@@ -32,6 +32,7 @@ import client  # noqa: E402
 import controls as e2e  # noqa: E402
 import records  # noqa: E402
 import rebuild as rebuild_procedure  # noqa: E402
+import record_blender_identity  # noqa: E402
 import route as route_module  # noqa: E402
 
 CASES = ("V1", "V2", "N1")
@@ -180,16 +181,28 @@ def main() -> int:
     client.verify_route(ROUTE_DIR, manifest)
     if corpus["mismatches"]:
         parser.error(f"the OntoKin route's frozen inputs differ from the C253 corpus: {corpus['mismatches']}")
+    dependency = json.loads(DEPENDENCY.read_text(encoding="utf-8"))
+    # The Blender identity is measured now, not copied: the run stops when the executable it would
+    # use (the default or a --blender override) differs from evidence/BLENDER-DEPENDENCY.json.
+    identity = record_blender_identity.observe(args.blender, dependency, out / "blender-identity")
+    identity["executable"] = ("the recorded executable beside the clone" if args.blender.resolve() == blender_env.default_blender().resolve()
+                              else "an executable given with --blender")
+    if not identity["equal"]:
+        stopped = {"schema": "ontokin.c273.package-results/1", "revision": git("rev-parse", "HEAD"), "passed": False,
+                   "stopped": "the Blender executable differs from evidence/BLENDER-DEPENDENCY.json; no case was run",
+                   "blenderIdentity": identity, "routes": {}}
+        (out / "RESULTS.json").write_text(json.dumps(stopped, indent=1) + "\n", encoding="utf-8")
+        print(json.dumps({"passed": False, "stopped": stopped["stopped"], "mismatches": identity["mismatches"]}))
+        return 2
     tools = records.tools_record(DEPENDENCY)
     checks = {"judge": load("c273_judge", CHECKS_DIR / "judge.py"),
               "controls": load("c273_corruption_controls", CHECKS_DIR / "corruption_controls.py")}
-    dependency = json.loads(DEPENDENCY.read_text(encoding="utf-8"))
     results = {"schema": "ontokin.c273.package-results/1",
                "revision": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
                "executor": {"python": platform.python_version(), "implementation": platform.python_implementation(),
                             "system": platform.system(), "release": platform.mac_ver()[0] or platform.release(),
                             "machine": platform.machine()},
-               "tools": tools, "contractVersion": records.CONTRACT_VERSION,
+               "tools": tools, "blenderIdentity": identity, "contractVersion": records.CONTRACT_VERSION,
                "client": "scripted client; no model", "corpusCheck": corpus, "routes": {}}
     results["routes"]["ontokin"] = run_ontokin(out / "ontokin")
     results["routes"]["blender-python"] = run_blender(out / "blender", args.blender, checks, tools, dependency)
