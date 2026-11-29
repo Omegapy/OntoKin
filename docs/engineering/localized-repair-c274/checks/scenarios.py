@@ -30,6 +30,7 @@ EXPECTED = {
     "v1-timeout": ("V1", "timeout", False, False, None, None, False),
     "v1-exhausted-budget": ("V1", "exhausted-budget", False, False, None, None, False),
     "v1-wall-provider-timeout": ("V1", "timeout", False, False, None, None, False),
+    "v1-interrupted-after-submission": ("V1", "incident-after-start", False, False, None, None, False),
     "v1-abstention": ("V1", "abstention", False, False, None, None, False),
     "v1-crash": ("V1", "crash", False, False, None, None, False),
     "v1-incident": ("V1", "incident-after-start", False, False, None, None, False),
@@ -170,6 +171,20 @@ def build(name: str, route: str, attempt_dir: Path) -> Path:
         w.entry("limit", {"limit": "wallSecondsPerAttempt", "value": 600, "observed": w.elapsed})
         w.terminal("limit", limit="wallSecondsPerAttempt")
         _finalize(w, route, m["N1"], None)
+    elif name == "v1-interrupted-after-submission":
+        if route == OK:
+            request = d["editRequest"]
+            revision = d["retained"]["programRevision"]
+            C.interrupted_submission(w, 1, "edit", {"expected_program_revision": w.current, "patches": request["patches"]},
+                                     revision, d["candidate"]["sourceFiles"], revision, revision, {}, [])
+        else:
+            a = d["authority"]
+            C.blender_edit(w, 1, OLD_065, NEW_075)
+            C.interrupted_submission(w, 2, "submit", {}, f"{case}-candidate-0001", a["candidate"]["sourceFiles"],
+                                     a["retained"]["acceptedRevision"], a["retained"]["sourceRevision"], a["retained"]["artifacts"],
+                                     w.edit_seqs)
+        w.terminal("interrupted")
+        _finalize(w, route, d, d)
     elif name == "v1-exhausted-budget":
         big = {"input": 31000, "cachedInput": 0, "cacheCreationInput": 0, "output": 1200, "reasoning": 0}
         w.model_call([C.tool("read_file", {"path": "main.ok" if route == OK else "assembly.py"}, 1)], big)
@@ -272,10 +287,11 @@ def _rewrite(path: Path, change) -> None:
     objs = [json.loads(x) for x in lines]
     change(objs)
     prev, out = attempt_record.EMPTY_SHA256, []
-    for obj in objs:
+    for seq, obj in enumerate(objs, 1):
+        obj["seq"] = seq
         obj["prev"] = prev
         if obj["kind"] == "finalization" and obj["body"].get("step") == "chain-head":
-            obj["body"]["headSha256"] = prev
+            obj["body"].update(headSha256=prev, lines=seq - 1)
         line = attempt_record.canonical(obj)
         out.append(line)
         prev = attempt_record.sha256(line)
