@@ -149,7 +149,7 @@ def run_blender(out: Path, blender: Path, checks: dict, tools: dict, dependency:
         e2e.write(rows, out / "controls" / "end-to-end.json")
         controls["endToEnd"] = [{k: r[k] for k in ("id", "kind", "label", "passed")} for r in rows]
         controls["endToEndPassed"] = all(r["passed"] for r in rows)
-        controls["readerPassed"] = bool(reader.get("pass", reader.get("passed")))
+        controls["readerPassed"] = bool(reader.get("allControlsPassed"))
     else:
         controls = {"reader": "not_run: a case delivered no GLB", "endToEnd": "not_run: a case delivered no GLB"}
     result["controls"] = controls

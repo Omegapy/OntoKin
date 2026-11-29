@@ -591,10 +591,12 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c273/checks/glb_reader.py",
-        "docs/engineering/localized-repair-c273/checks/test_glb_reader.py"
+        "docs/engineering/localized-repair-c273/checks/test_glb_reader.py",
+        "docs/engineering/localized-repair-c273/checks/test_imports.py",
+        "docs/engineering/localized-repair-c273/checks/results/reader-probe.json"
       ],
       "verification": [
         "Run the reader's focused tests, including the test of its imports.",
@@ -613,10 +615,11 @@
       "depends_on": [
         "TASK-015"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c273/checks/corruption_controls.py",
-        "docs/engineering/localized-repair-c273/checks/test_corruption_controls.py"
+        "docs/engineering/localized-repair-c273/checks/test_corruption_controls.py",
+        "docs/engineering/localized-repair-c273/checks/results/controls-probe.json"
       ],
       "verification": [
         "Run the control suite and retain its result with the SHA-256 of each altered and each clean file.",
@@ -633,11 +636,13 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c273/checks/route_extension.py",
         "docs/engineering/localized-repair-c273/checks/EXTENSION-CONTRACT.md",
-        "docs/engineering/localized-repair-c273/checks/test_route_extension.py"
+        "docs/engineering/localized-repair-c273/checks/test_route_extension.py",
+        "docs/engineering/localized-repair-c273/checks/extension_controls.py",
+        "docs/engineering/localized-repair-c273/checks/results/extension-controls.json"
       ],
       "verification": [
         "Run the extension's focused tests and controls.",
@@ -656,10 +661,13 @@
         "TASK-015",
         "TASK-017"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c273/checks/score_route.py",
-        "docs/engineering/localized-repair-c273/checks/test_score_route.py"
+        "docs/engineering/localized-repair-c273/checks/judge.py",
+        "docs/engineering/localized-repair-c273/checks/test_score_route.py",
+        "docs/engineering/localized-repair-c273/checks/test_judge.py",
+        "docs/engineering/localized-repair-c273/checks/README.md"
       ],
       "verification": [
         "Run the scoring step's focused tests, including one that feeds a wrong unit, a wrong pose and a changed sibling dimension and expects a failed row for each.",
@@ -1092,7 +1100,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "Await both workers' round-2 returns (design on work/c273-design, checks on work/c273-checks); inspect their artifacts; then TASK-021: merge both branches without a forced update and run the reader, the extension and the shared checks on the design's actual deliveries.",
+  "next_action": "Run the comparison package at a clean committed revision (both routes, the three cases, rebuilds and all controls) into a new directory outside the checkouts; commit its evidence (TASK-022 to TASK-026); report the Blender route's results to the owner (DEC-013).",
   "blockers": [],
   "owner_waivers": []
 }
