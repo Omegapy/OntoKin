@@ -232,6 +232,7 @@ def main() -> int:
     parser.add_argument("--route", action="append", choices=list(ROUTES))
     parser.add_argument("--no-rebuild", action="store_true")
     parser.add_argument("--no-judge", action="store_true")
+    parser.add_argument("--only", action="append", help="run only the controls whose id starts with this")
     args = parser.parse_args()
     out = Path(args.out)
     if out.exists():
@@ -239,6 +240,12 @@ def main() -> int:
         return 2
     out.mkdir(parents=True)
     runner = Runner(out, rebuild=not args.no_rebuild)
+    if args.only:
+        original = runner.attempt
+        def only(cid, *a, **k):
+            if any(cid.startswith(p) for p in args.only):
+                return original(cid, *a, **k)
+        runner.attempt = only
     for group in args.group or list(GROUPS):
         for route in args.route or list(ROUTES):
             GROUPS[group](runner, route)

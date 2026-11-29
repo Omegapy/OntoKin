@@ -19,7 +19,9 @@ CARRIED = ("ontokinOperationsPerInvocation", "ontokinTimeMsPerInvocation", "huma
 
 def _label(path: Path) -> str:
     path = Path(path).resolve()
-    return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else f"<control plan outside the checkout>/{path.name}"
+    # A control plan outside the checkout is named by its absolute path so that the checks can read it;
+    # such records stay outside every checkout, and published summaries replace host paths.
+    return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
 
 
 def load_plan(plan_path: Path = RUN_PLAN, amendment_path: Path | None = None) -> dict:

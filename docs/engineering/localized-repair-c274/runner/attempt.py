@@ -90,7 +90,7 @@ class Hooks:
 
     def on_response(self, call: int, reply) -> Verdict:
         response_digest = self.record.put(reply.response_bytes) if reply.response_bytes is not None else None
-        state = None if reply.incident else self.counters.add_usage(reply.usage)
+        state = self.counters.add_usage(None if reply.incident else reply.usage)
         body = {"call": call, "responseSha256": response_digest, "status": "incident" if reply.incident else "ok",
                 "stopReason": reply.stop_reason, "modelIdentity": reply.model_identity,
                 "servingFingerprint": reply.serving_fingerprint, "usageRaw": reply.usage_raw,
@@ -105,7 +105,7 @@ class Hooks:
             self._incident(reply.incident.get("kind", "provider_error"), reply.incident.get("detail", ""),
                            {"providerReport": reply.incident, "call": call})
             verdict = Verdict(True, "incident", execute_tools=False)
-        elif state == "missing":
+        elif state == "missing" and not reply.incident:
             self._incident("usage_missing", "the call's usage lacks input or output tokens; the token limit cannot be shown to hold",
                            {"call": call, "usageRaw": reply.usage_raw})
             verdict = Verdict(True, "incident:usage_missing", execute_tools=False)
@@ -122,8 +122,12 @@ class Hooks:
             self._limit(name, self.counters.tokens if name.startswith("input") else self.counters.output)
             verdict = Verdict(True, f"limit:{name}", execute_tools=True)
         if not verdict.execute_tools:
+            reason = verdict.reason or "after-limit"
+            if not reason.startswith("limit:"):
+                # missing usage or an incident: the token limit cannot be shown to hold (contract section 6)
+                reason = "limit:inputPlusOutputTokensPerAttempt"
             for tool_call in reply.tool_calls():
-                self._not_executed(call, tool_call, (verdict.reason or "after-limit"))
+                self._not_executed(call, tool_call, reason)
         return verdict
 
     def _not_executed(self, call: int, tool_call: ToolCall, reason: str) -> None:
@@ -136,6 +140,8 @@ class Hooks:
         if kind == "submission":
             self.counters.submissions += 1
             submission = self.counters.submissions
+            if self.last_rejected:
+                self.repairs += 1
         self.record.append("tool-call", {"call": call, "toolCallId": tool_call.id, "name": tool_call.name,
                                          "arguments": tool_call.arguments, "kind": kind,
                                          "toolCallNumber": self.counters.tool_calls, "submissionNumber": submission,

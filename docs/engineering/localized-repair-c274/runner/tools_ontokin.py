@@ -149,7 +149,9 @@ class OntoKinTools:
         status = "accepted" if response.get("status") == "succeeded" and accepted == candidate and formed else "rejected"
         diagnostics = response.get("diagnostics") or []
         diagnostic, translation = self.c272.translate_diagnostic(diagnostics)
-        reason = "route-accepted" if status == "accepted" else ("route-refused" if formed else "no-candidate")
+        stale = args.get("expected_program_revision") != before
+        reason = "route-accepted" if status == "accepted" else (
+            "stale-parent" if stale else ("route-refused" if formed else "no-candidate"))
         files = self.program_files(candidate, max(timeout, 1.0)) if formed else {}
         run.candidate = {"candidateId": candidate if formed else None,
                          "parentAcceptedRevision": args.get("expected_program_revision"), "files": files,

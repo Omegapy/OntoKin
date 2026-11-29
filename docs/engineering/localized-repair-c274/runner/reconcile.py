@@ -60,6 +60,19 @@ def reconcile_unfinished(attempt_dir: Path, detail: str = "the runner stopped be
                      "accepted; it is recorded here from the store, and no operation is repeated")
     record.append("reconciliation", {"point": point, "found": {"acceptedRevision": found},
                                      "concluded": concluded, "acceptedRevision": found})
+    submissions = [e for e in entries if e["kind"] == "tool-call" and e["body"]["kind"] == "submission" and e["body"]["executed"]]
+    decided = {e["body"]["toolCallId"] for e in entries if e["kind"] == "candidate"}
+    open_call = submissions[-1] if submissions and submissions[-1]["body"]["toolCallId"] not in decided else None
+    if open_call is not None:
+        derived = [e["seq"] for e in entries if e["kind"] == "tool-call" and e["body"]["name"] == "edit_file"
+                   and e["body"]["executed"]] + [open_call["seq"]] if route == "blender_python" else [open_call["seq"]]
+        record.append("candidate", {"toolCallId": open_call["body"]["toolCallId"], "submissionNumber": open_call["body"]["submissionNumber"],
+                                    "candidateId": None if found == last_accepted else found,
+                                    "parentAcceptedRevision": last_accepted, "files": {}, "derivedFrom": derived,
+                                    "decision": {"status": "unknown" if found == last_accepted else "accepted",
+                                                 "reason": "outcome-unknown", "acceptedRevisionAfter": found,
+                                                 "routeDiagnostic": None, "diagnostic": None,
+                                                 "decidedBy": {"reconciliation": concluded}}})
     if found != last_accepted and found is not None:
         if route == "blender_python":
             files, artifacts = c273_harness("staging").AcceptedStore.retrieve.__get__(_StoreView(attempt_dir))(found)
@@ -71,7 +84,7 @@ def reconcile_unfinished(attempt_dir: Path, detail: str = "the runner stopped be
             files, artifacts = OntoKinTools(attempt_dir, _Quiet(), f"c274-{start['opaqueId']}").program_files(found), {}
         record.append("accepted", {"acceptedRevision": found, "sourceRevision": found if route == "ontokin" else
                                    c273_harness("staging").source_revision(files), "parent": last_accepted,
-                                   "candidateId": None, "files": record.put_files(files),
+                                   "candidateId": found, "files": record.put_files(files),
                                    "artifacts": record.put_files(artifacts)})
     counters = {"tokens": None, "outputTokens": None,
                 "toolCalls": sum(1 for e in entries if e["kind"] == "tool-call"),
