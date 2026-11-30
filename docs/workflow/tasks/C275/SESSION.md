@@ -2,7 +2,7 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-11-30T14:24Z; Director of C275.
+- Checkpoint time and author identity: 2026-11-30T14:52Z; Director of C275.
 - Task, session, and agent or tool identity: C275. One Claude Code session in the Claude
   desktop application (Code tab), model `claude-opus-5-5`, owner token `c275-b06b2c512abb`.
 - Execution mode, and the entry document or record that declared it: `local`, declared by
@@ -114,15 +114,25 @@
 
 ## Verification
 
-- Commands actually executed and observed outcomes: the doctor (exit 0, main checkout and
-  worktree); `chat_workflow.py check` (passed, 18 tasks); the plan helper's `show` and
-  `validate` (revision 3, pass); `cmp` of the TRD copy (identical).
-- Failures: none.
-- Pending and not-run checks: all of DEC-012.
-- Durable logs, review findings, and evidence links: none yet.
-- Evidence locations and hashes: none yet.
-- Relevant validation/CI results and source revisions: hosted CI is manual-only and not used.
-- Current review eligibility and any changes since review: not applicable yet.
+- Commands actually executed and observed outcomes: see
+  [CHECKS.json](../../../engineering/localized-repair-c275/evidence/CHECKS.json).
+  - The routine driver at `2732c263` failed only by main's known baseline, identical to main's
+    run `3b723bd4`.
+  - The documentation verifier, the workflow check, the knowledge-summary check and the
+    focused tests (launch 20, analysis 27) pass at the candidate.
+- Failures: none beyond the known baseline.
+- Pending and not-run checks: `--full`, `--force-agent`, C274's fake-provider launch test and
+  hosted CI were not run, with their reasons in CHECKS.json. The resulting-main checks come
+  after the merge.
+- Durable logs, review findings, and evidence links: `evidence/review-1/`. Review 1 (four
+  mandatory and ten optional findings) was resolved; review 2 accepted `fa97b5c9`; the
+  confirmation accepted `57c4efa8`. The driver's output is `<OntoKin-local>/c275/checks/driver-2732c263`.
+- Evidence locations and hashes: [PRESERVATION.json](../../../engineering/localized-repair-c275/evidence/PRESERVATION.json),
+  [RAW-INVENTORY.json](../../../engineering/localized-repair-c275/evidence/RAW-INVENTORY.json).
+- Relevant validation/CI results and source revisions: no hosted CI.
+- Current review eligibility and any changes since review: the confirmed revision is
+  `57c4efa8`. The commits after it are records only: the review records, the audit,
+  CHECKS.json, EFFORT, the ledger and this checkpoint.
 
 ## Recovery
 
@@ -147,17 +157,21 @@
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: TASK-026.
-  1. Run the focused tests, the documentation verifier, the workflow check and
-     `knowledge-summary --check` at the candidate.
-  2. Tell the owner the routine driver's cost (about 21 min of machine time; main's known
-     baseline expected), then run it once in a clean detached worktree with its own
-     environment.
-  3. TASK-027: audit the requirements and changed files.
-  4. TASK-028: the independent review by a separate worker, of the report against the raw
-     records in `../OntoKin-local/c275/measured/run-1`.
-- The condition that makes that action safe and useful to execute: the candidate is pushed. The
-  run directory and the archive verify against `evidence/RAW-INVENTORY.json`.
+- One exact next action, inputs, acceptance gate, and stopping condition: PHASE-007.
+  1. TASK-029:
+     - mark PR 295 ready;
+     - observe main;
+     - acquire the lease by a commit on main whose only parent is the observed main;
+     - merge PR 295 with `--match-head-commit` at the branch head;
+     - read it back with `git ls-remote`;
+     - run the documentation, workflow and knowledge-summary checks and the focused tests in a
+       clean detached worktree of the resulting main.
+  2. TASK-030: delete the merged branches and remove the worktrees `c275`, `c275-driver` and
+     `c275-review` after verifying them; verify the raw records again.
+  3. TASK-031: the learning closeout; task.json done; CURRENT with X3 as suggested task; STATUS;
+     the lease released by the closing commit; issue 294 closed; the closing report.
+- The condition that makes that action safe and useful to execute: the independent review has
+  no open finding. The lease in STATUS is released, and main is observed before acquiring it.
 
 ## Delivery
 
