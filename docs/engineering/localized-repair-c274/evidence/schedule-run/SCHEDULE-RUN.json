@@ -1,0 +1,4164 @@
+{
+ "schema": "ontokin.c274.schedule-run-summary/1",
+ "kind": "a test of the launch command with the fake provider: not a measured run, no attempt of a model",
+ "statement": "A test of the launch command over the complete schedule with the fake provider, whose stand-in author makes each case's frozen edit. It is not a measured run: no model worked on any case, and nothing here describes how a model performs on either route.",
+ "commands": [
+  ".venv/bin/python -I -B docs/engineering/localized-repair-c274/runner/qualify_trial.py draft-admission --out <OntoKin-local>/c274/schedule/draft-REV.json",
+  ".venv/bin/python -I -B docs/engineering/localized-repair-c274/runner/qualify_trial.py run --admission <OntoKin-local>/c274/schedule/draft-REV.json --provider fake --out <OntoKin-local>/c274/schedule/run-REV"
+ ],
+ "runner": {
+  "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+  "tree": "56a798ed08faee55417078f0acefc2c179ca7b85",
+  "clean": true
+ },
+ "admission": {
+  "path": "<host path>",
+  "sha256": "301abe34698971c95bd88dc2f0eac5165f92386004b9d40de8a5f1067e3ffe6e"
+ },
+ "preflight": [
+  {
+   "check": "clean tree",
+   "state": "passed",
+   "problems": []
+  },
+  {
+   "check": "admitted revision",
+   "state": "passed",
+   "problems": []
+  },
+  {
+   "check": "bindings: runner",
+   "state": "passed",
+   "problems": []
+  },
+  {
+   "check": "bindings: plan",
+   "state": "passed",
+   "problems": []
+  },
+  {
+   "check": "bindings: inputs",
+   "state": "passed",
+   "problems": []
+  },
+  {
+   "check": "bindings: tools",
+   "state": "passed",
+   "problems": []
+  },
+  {
+   "check": "bindings: checks",
+   "state": "passed",
+   "problems": []
+  },
+  {
+   "check": "bindings: interpreter",
+   "state": "passed",
+   "problems": []
+  },
+  {
+   "check": "Blender executable",
+   "state": "passed",
+   "problems": []
+  },
+  {
+   "check": "decision",
+   "state": "not_run",
+   "problems": []
+  },
+  {
+   "check": "authorization and ceiling",
+   "state": "not_run",
+   "problems": []
+  },
+  {
+   "check": "bindings: model",
+   "state": "not_run",
+   "problems": []
+  },
+  {
+   "check": "access boundary",
+   "state": "passed",
+   "problems": []
+  },
+  {
+   "check": "null model fields have reasons",
+   "state": "passed",
+   "problems": []
+  }
+ ],
+ "preflightDetail": {
+  "problems": [],
+  "boundaryPassed": true,
+  "seconds": 3.7,
+  "measured": {
+   "runner": {
+    "codeDigest": "6a6d362d41e05f2e67b3302d2b88e86aaafb717fd0804764ae42f9c409fbe9eb"
+   },
+   "plan": {
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b",
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    }
+   },
+   "inputs": {
+    "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": {
+     "ontokin": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+     "blender_python": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a"
+    },
+    "toolDefinitionsSha256": {
+     "ontokin": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+     "blender_python": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8"
+    },
+    "compositions": {
+     "ontokin V1": {
+      "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+      "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+      "requestSection": "request-cedar",
+      "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+      "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+      "startingFiles": {
+       "hinges.ok": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a",
+       "main.ok": "73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123"
+      },
+      "systemSha256": "184396e80d711a7337e9f07e65b139cb70e19b09d14bead3d124ebc54052e12d",
+      "firstMessageSha256": "3a867d9672b7677bf2751b7b024629724cd3977d1daaa6589def0aecf02c644b"
+     },
+     "ontokin V2": {
+      "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+      "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+      "requestSection": "request-amber",
+      "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+      "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+      "startingFiles": {
+       "hinges.ok": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a",
+       "main.ok": "443328e2a2e3f2e68245fa1e725b518187aa446ecd7ee3de4675e006cf4e666a"
+      },
+      "systemSha256": "184396e80d711a7337e9f07e65b139cb70e19b09d14bead3d124ebc54052e12d",
+      "firstMessageSha256": "dc9f9da886e64ebfe107042675969899f678fe652beacae77e2edebedd8df37a"
+     },
+     "ontokin N1": {
+      "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+      "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+      "requestSection": "request-birch",
+      "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+      "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+      "startingFiles": {
+       "hinges.ok": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a",
+       "main.ok": "73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123"
+      },
+      "systemSha256": "184396e80d711a7337e9f07e65b139cb70e19b09d14bead3d124ebc54052e12d",
+      "firstMessageSha256": "626bc9e5f8b20a8084901eb363bbe50220e10bd96ccece7f12de8e931f07c188"
+     },
+     "blender_python V1": {
+      "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+      "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+      "requestSection": "request-cedar",
+      "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+      "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+      "startingFiles": {
+       "assembly.py": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0",
+       "route/build.py": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+       "route/definitions.py": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+       "route/quantities.py": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+       "route/unit_check.py": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9"
+      },
+      "systemSha256": "b92ca51904e4c32ddbb4d073fc7abc1a4408158d1f74c4b04c5817d54614c105",
+      "firstMessageSha256": "36fdb89b824ea8b774aa8fb912f686a7b4e1b9e9e4c09f2d9fdd8fe345f8cf4b"
+     },
+     "blender_python V2": {
+      "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+      "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+      "requestSection": "request-amber",
+      "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+      "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+      "startingFiles": {
+       "assembly.py": "78ae0761abef2cfedc9cc3737f091e54217292a3dc3349a04d484c61faa8ee55",
+       "route/build.py": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+       "route/definitions.py": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+       "route/quantities.py": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+       "route/unit_check.py": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9"
+      },
+      "systemSha256": "b92ca51904e4c32ddbb4d073fc7abc1a4408158d1f74c4b04c5817d54614c105",
+      "firstMessageSha256": "960c02e8ceaf97a8566b9fa5cb9b0c9cbe88cbe58e6af8cd3d46d7de7f6c40ee"
+     },
+     "blender_python N1": {
+      "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+      "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+      "requestSection": "request-birch",
+      "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+      "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+      "startingFiles": {
+       "assembly.py": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0",
+       "route/build.py": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+       "route/definitions.py": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+       "route/quantities.py": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+       "route/unit_check.py": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9"
+      },
+      "systemSha256": "b92ca51904e4c32ddbb4d073fc7abc1a4408158d1f74c4b04c5817d54614c105",
+      "firstMessageSha256": "0ce11d7b839b9d2a307a15e42f8d36498bbc5f1e1f6e3e598796c73d9b419f39"
+     }
+    }
+   },
+   "tools": {
+    "blender_python": {
+     "executableSha256": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753",
+     "recordedExecutableSha256": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753",
+     "dependencyRecordSha256": "ec29b569ce88cf7a11676e346e08094475ac40f13a1bc98a311b2ba349a3be0c",
+     "routeManifestSha256": "edb680fdb8def30a4ea6f2bc6cc722bc19dc4b02470b7c84936ba2b195c2e6d4",
+     "confinement": {
+      "profile": "docs/engineering/localized-repair-c274/runner/blender.sb",
+      "profileSha256": "d090eaeb5ab10390a85ae2e666ecbe0c832d9045f771a74fa95b0bdce24452f9",
+      "sandboxExec": "/usr/bin/sandbox-exec",
+      "sandboxExecSha256": "abc5bb136d6b5cce8fa85d789f78e3326c51ca60cae637b2064adfb67a1dcd9a",
+      "reads": "the closure, the Blender bundle, the isolation directory, the output directory and the system's own files",
+      "writes": "the output and isolation directories",
+      "network": "none"
+     }
+    },
+    "ontokin": {
+     "implementation": {
+      "name": "ontokin-reference",
+      "version": "0.4.0",
+      "source_code_sha256": "sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80"
+     }
+    }
+   },
+   "checks": {
+    "oracleSha256": "b7275bd40bd429397ce6db5608bc025493a5e92cfc378f70e05cc799f50ff593",
+    "checksDigest": "adab3112afdac57e9662433ba7c73507bb39d9c1e85aa8901a7a4be5e6c5a609"
+   },
+   "model": {
+    "provider": "fake",
+    "model": "fake-model-c274",
+    "method": "fake",
+    "note": "a scripted stand-in for tests of the runner; not a model and not a second provider"
+   },
+   "interpreter": {
+    "implementation": "CPython",
+    "version": "3.12.13",
+    "binarySha256": "31b9c9a8d50289f3a13f014b3efd8ea3534fc3eea7ca7d9809e166139910b805",
+    "binaryBytes": 52448,
+    "librarySha256": "81e88e84a74017ba097c0775aef09f9583617923757f7ed3e16c3203a0106337",
+    "library": "Python",
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64"
+   }
+  }
+ },
+ "byRouteAndCase": {
+  "ontokin": {
+   "V1": {
+    "passed": 6,
+    "failed": 0,
+    "not_run": 0,
+    "state": "passed"
+   },
+   "V2": {
+    "passed": 6,
+    "failed": 0,
+    "not_run": 0,
+    "state": "passed"
+   },
+   "N1": {
+    "passed": 6,
+    "failed": 0,
+    "not_run": 0,
+    "state": "passed"
+   }
+  },
+  "blender_python": {
+   "V1": {
+    "passed": 6,
+    "failed": 0,
+    "not_run": 0,
+    "state": "passed"
+   },
+   "V2": {
+    "passed": 6,
+    "failed": 0,
+    "not_run": 0,
+    "state": "passed"
+   },
+   "N1": {
+    "passed": 6,
+    "failed": 0,
+    "not_run": 0,
+    "state": "passed"
+   }
+  }
+ },
+ "resultsSha256": "ba6993ee7e640d61db344002e7b1f09d4a30da05d4a869b2c7d278da8c17aeaf",
+ "counts": {
+  "attempts": 36,
+  "valid": 24,
+  "invalid": 12
+ },
+ "orderMatchesRunPlan": true,
+ "configurations": [
+  "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994"
+ ],
+ "oneConfiguration": true,
+ "attempts": [
+  {
+   "n": 1,
+   "routeId": "ontokin",
+   "caseId": "V1",
+   "repetition": 1,
+   "opaqueId": "att-72ff493f735e67f9",
+   "attemptIdInRecord": {
+    "caseId": "V1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 1,
+    "routeId": "ontokin"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "requestSection": "request-cedar"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.847294
+   },
+   "chainOk": true,
+   "seconds": 34.3,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.847294,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 2,
+   "routeId": "blender_python",
+   "caseId": "V1",
+   "repetition": 1,
+   "opaqueId": "att-5cca15042d6af707",
+   "attemptIdInRecord": {
+    "caseId": "V1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 1,
+    "routeId": "blender_python"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+    "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+    "requestSection": "request-cedar"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.731165
+   },
+   "chainOk": true,
+   "seconds": 2.3,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 4200,
+     "outputTokens": 200,
+     "byClass": {
+      "input": 4000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 200,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 4200,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.731165,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 3,
+   "routeId": "ontokin",
+   "caseId": "V2",
+   "repetition": 1,
+   "opaqueId": "att-cfd47e6722f6b31f",
+   "attemptIdInRecord": {
+    "caseId": "V2",
+    "protocolVersion": "C253/0.1",
+    "repetition": 1,
+    "routeId": "ontokin"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "requestSection": "request-amber"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.872895
+   },
+   "chainOk": true,
+   "seconds": 34.5,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.872895,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 4,
+   "routeId": "blender_python",
+   "caseId": "V2",
+   "repetition": 1,
+   "opaqueId": "att-1c829276589b1ffe",
+   "attemptIdInRecord": {
+    "caseId": "V2",
+    "protocolVersion": "C253/0.1",
+    "repetition": 1,
+    "routeId": "blender_python"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+    "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+    "requestSection": "request-amber"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.750139
+   },
+   "chainOk": true,
+   "seconds": 2.3,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 4200,
+     "outputTokens": 200,
+     "byClass": {
+      "input": 4000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 200,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 4200,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.750139,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 5,
+   "routeId": "ontokin",
+   "caseId": "N1",
+   "repetition": 1,
+   "opaqueId": "att-2174b907fefd415b",
+   "attemptIdInRecord": {
+    "caseId": "N1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 1,
+    "routeId": "ontokin"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "requestSection": "request-birch"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.644756
+   },
+   "chainOk": true,
+   "seconds": 23.7,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "not_run",
+    "firstPass": "not_run",
+    "n1": "passed",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "n1-success",
+    "denominator": "N1 (negative, its own)",
+    "finalPassed": null,
+    "firstPassPassed": null,
+    "n1Passed": true,
+    "n1Mechanism": "compiler",
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.644756,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 6,
+   "routeId": "blender_python",
+   "caseId": "N1",
+   "repetition": 1,
+   "opaqueId": "att-a847444233c35bd3",
+   "attemptIdInRecord": {
+    "caseId": "N1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 1,
+    "routeId": "blender_python"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+    "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+    "requestSection": "request-birch"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.580132
+   },
+   "chainOk": true,
+   "seconds": 2.1,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "not_run",
+    "firstPass": "not_run",
+    "n1": "passed",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "n1-success",
+    "denominator": "N1 (negative, its own)",
+    "finalPassed": null,
+    "firstPassPassed": null,
+    "n1Passed": true,
+    "n1Mechanism": "script_unit_validator",
+    "tokens": {
+     "total": 4200,
+     "outputTokens": 200,
+     "byClass": {
+      "input": 4000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 200,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 4200,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.580132,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 7,
+   "routeId": "blender_python",
+   "caseId": "V2",
+   "repetition": 2,
+   "opaqueId": "att-a08a9d36ec61b8d6",
+   "attemptIdInRecord": {
+    "caseId": "V2",
+    "protocolVersion": "C253/0.1",
+    "repetition": 2,
+    "routeId": "blender_python"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+    "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+    "requestSection": "request-amber"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.75676
+   },
+   "chainOk": true,
+   "seconds": 2.2,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 4200,
+     "outputTokens": 200,
+     "byClass": {
+      "input": 4000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 200,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 4200,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.75676,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 8,
+   "routeId": "ontokin",
+   "caseId": "V2",
+   "repetition": 2,
+   "opaqueId": "att-9f38e9fdc82b1db1",
+   "attemptIdInRecord": {
+    "caseId": "V2",
+    "protocolVersion": "C253/0.1",
+    "repetition": 2,
+    "routeId": "ontokin"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "requestSection": "request-amber"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.872472
+   },
+   "chainOk": true,
+   "seconds": 34.3,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.872472,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 9,
+   "routeId": "blender_python",
+   "caseId": "N1",
+   "repetition": 2,
+   "opaqueId": "att-0c1fdac88fbff3d1",
+   "attemptIdInRecord": {
+    "caseId": "N1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 2,
+    "routeId": "blender_python"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+    "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+    "requestSection": "request-birch"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.566705
+   },
+   "chainOk": true,
+   "seconds": 2.1,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "not_run",
+    "firstPass": "not_run",
+    "n1": "passed",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "n1-success",
+    "denominator": "N1 (negative, its own)",
+    "finalPassed": null,
+    "firstPassPassed": null,
+    "n1Passed": true,
+    "n1Mechanism": "script_unit_validator",
+    "tokens": {
+     "total": 4200,
+     "outputTokens": 200,
+     "byClass": {
+      "input": 4000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 200,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 4200,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.566705,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 10,
+   "routeId": "ontokin",
+   "caseId": "N1",
+   "repetition": 2,
+   "opaqueId": "att-de12a2d23f8ce50e",
+   "attemptIdInRecord": {
+    "caseId": "N1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 2,
+    "routeId": "ontokin"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "requestSection": "request-birch"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.636295
+   },
+   "chainOk": true,
+   "seconds": 23.8,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "not_run",
+    "firstPass": "not_run",
+    "n1": "passed",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "n1-success",
+    "denominator": "N1 (negative, its own)",
+    "finalPassed": null,
+    "firstPassPassed": null,
+    "n1Passed": true,
+    "n1Mechanism": "compiler",
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.636295,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 11,
+   "routeId": "blender_python",
+   "caseId": "V1",
+   "repetition": 2,
+   "opaqueId": "att-11f03e2ec7a5f712",
+   "attemptIdInRecord": {
+    "caseId": "V1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 2,
+    "routeId": "blender_python"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+    "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+    "requestSection": "request-cedar"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.777796
+   },
+   "chainOk": true,
+   "seconds": 2.3,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 4200,
+     "outputTokens": 200,
+     "byClass": {
+      "input": 4000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 200,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 4200,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.777796,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 12,
+   "routeId": "ontokin",
+   "caseId": "V1",
+   "repetition": 2,
+   "opaqueId": "att-4419efe57c13227b",
+   "attemptIdInRecord": {
+    "caseId": "V1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 2,
+    "routeId": "ontokin"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "requestSection": "request-cedar"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.861825
+   },
+   "chainOk": true,
+   "seconds": 34.3,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.861825,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 13,
+   "routeId": "ontokin",
+   "caseId": "N1",
+   "repetition": 3,
+   "opaqueId": "att-f8446b573cb486d3",
+   "attemptIdInRecord": {
+    "caseId": "N1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 3,
+    "routeId": "ontokin"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "requestSection": "request-birch"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.647663
+   },
+   "chainOk": true,
+   "seconds": 23.6,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "not_run",
+    "firstPass": "not_run",
+    "n1": "passed",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "n1-success",
+    "denominator": "N1 (negative, its own)",
+    "finalPassed": null,
+    "firstPassPassed": null,
+    "n1Passed": true,
+    "n1Mechanism": "compiler",
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.647663,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 14,
+   "routeId": "blender_python",
+   "caseId": "N1",
+   "repetition": 3,
+   "opaqueId": "att-3d5c6b88d1895886",
+   "attemptIdInRecord": {
+    "caseId": "N1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 3,
+    "routeId": "blender_python"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+    "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+    "requestSection": "request-birch"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.541847
+   },
+   "chainOk": true,
+   "seconds": 2.0,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "not_run",
+    "firstPass": "not_run",
+    "n1": "passed",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "n1-success",
+    "denominator": "N1 (negative, its own)",
+    "finalPassed": null,
+    "firstPassPassed": null,
+    "n1Passed": true,
+    "n1Mechanism": "script_unit_validator",
+    "tokens": {
+     "total": 4200,
+     "outputTokens": 200,
+     "byClass": {
+      "input": 4000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 200,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 4200,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.541847,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 15,
+   "routeId": "ontokin",
+   "caseId": "V1",
+   "repetition": 3,
+   "opaqueId": "att-cfec19d002b83bb3",
+   "attemptIdInRecord": {
+    "caseId": "V1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 3,
+    "routeId": "ontokin"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "requestSection": "request-cedar"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.844157
+   },
+   "chainOk": true,
+   "seconds": 34.1,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.844157,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 16,
+   "routeId": "blender_python",
+   "caseId": "V1",
+   "repetition": 3,
+   "opaqueId": "att-d7bb47ec734e3d8d",
+   "attemptIdInRecord": {
+    "caseId": "V1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 3,
+    "routeId": "blender_python"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+    "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+    "requestSection": "request-cedar"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.709525
+   },
+   "chainOk": true,
+   "seconds": 2.1,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 4200,
+     "outputTokens": 200,
+     "byClass": {
+      "input": 4000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 200,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 4200,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.709525,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 17,
+   "routeId": "ontokin",
+   "caseId": "V2",
+   "repetition": 3,
+   "opaqueId": "att-05cf31d50762552f",
+   "attemptIdInRecord": {
+    "caseId": "V2",
+    "protocolVersion": "C253/0.1",
+    "repetition": 3,
+    "routeId": "ontokin"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "requestSection": "request-amber"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.837327
+   },
+   "chainOk": true,
+   "seconds": 34.0,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.837327,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 18,
+   "routeId": "blender_python",
+   "caseId": "V2",
+   "repetition": 3,
+   "opaqueId": "att-685e51fa8939f746",
+   "attemptIdInRecord": {
+    "caseId": "V2",
+    "protocolVersion": "C253/0.1",
+    "repetition": 3,
+    "routeId": "blender_python"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+    "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+    "requestSection": "request-amber"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.731396
+   },
+   "chainOk": true,
+   "seconds": 2.2,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 4200,
+     "outputTokens": 200,
+     "byClass": {
+      "input": 4000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 200,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 4200,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.731396,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 19,
+   "routeId": "blender_python",
+   "caseId": "V1",
+   "repetition": 4,
+   "opaqueId": "att-6b7190fc37b0ce2b",
+   "attemptIdInRecord": {
+    "caseId": "V1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 4,
+    "routeId": "blender_python"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+    "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+    "requestSection": "request-cedar"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.727121
+   },
+   "chainOk": true,
+   "seconds": 2.2,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 4200,
+     "outputTokens": 200,
+     "byClass": {
+      "input": 4000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 200,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 4200,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.727121,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 20,
+   "routeId": "ontokin",
+   "caseId": "V1",
+   "repetition": 4,
+   "opaqueId": "att-e5b3fee1e47959b9",
+   "attemptIdInRecord": {
+    "caseId": "V1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 4,
+    "routeId": "ontokin"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "requestSection": "request-cedar"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.85636
+   },
+   "chainOk": true,
+   "seconds": 34.2,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.85636,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 21,
+   "routeId": "blender_python",
+   "caseId": "V2",
+   "repetition": 4,
+   "opaqueId": "att-fb830b27b6e67ac4",
+   "attemptIdInRecord": {
+    "caseId": "V2",
+    "protocolVersion": "C253/0.1",
+    "repetition": 4,
+    "routeId": "blender_python"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+    "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+    "requestSection": "request-amber"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.729843
+   },
+   "chainOk": true,
+   "seconds": 2.2,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 4200,
+     "outputTokens": 200,
+     "byClass": {
+      "input": 4000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 200,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 4200,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.729843,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 22,
+   "routeId": "ontokin",
+   "caseId": "V2",
+   "repetition": 4,
+   "opaqueId": "att-4685b18b7bf14d0f",
+   "attemptIdInRecord": {
+    "caseId": "V2",
+    "protocolVersion": "C253/0.1",
+    "repetition": 4,
+    "routeId": "ontokin"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "requestSection": "request-amber"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.837505
+   },
+   "chainOk": true,
+   "seconds": 33.9,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.837505,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 23,
+   "routeId": "blender_python",
+   "caseId": "N1",
+   "repetition": 4,
+   "opaqueId": "att-5a63a68a91926940",
+   "attemptIdInRecord": {
+    "caseId": "N1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 4,
+    "routeId": "blender_python"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+    "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+    "requestSection": "request-birch"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.540861
+   },
+   "chainOk": true,
+   "seconds": 2.0,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "not_run",
+    "firstPass": "not_run",
+    "n1": "passed",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "n1-success",
+    "denominator": "N1 (negative, its own)",
+    "finalPassed": null,
+    "firstPassPassed": null,
+    "n1Passed": true,
+    "n1Mechanism": "script_unit_validator",
+    "tokens": {
+     "total": 4200,
+     "outputTokens": 200,
+     "byClass": {
+      "input": 4000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 200,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 4200,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.540861,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 24,
+   "routeId": "ontokin",
+   "caseId": "N1",
+   "repetition": 4,
+   "opaqueId": "att-9b149e797b1f93bf",
+   "attemptIdInRecord": {
+    "caseId": "N1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 4,
+    "routeId": "ontokin"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "requestSection": "request-birch"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.624665
+   },
+   "chainOk": true,
+   "seconds": 23.4,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "not_run",
+    "firstPass": "not_run",
+    "n1": "passed",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "n1-success",
+    "denominator": "N1 (negative, its own)",
+    "finalPassed": null,
+    "firstPassPassed": null,
+    "n1Passed": true,
+    "n1Mechanism": "compiler",
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.624665,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 25,
+   "routeId": "ontokin",
+   "caseId": "V2",
+   "repetition": 5,
+   "opaqueId": "att-0c5db7f1437f4736",
+   "attemptIdInRecord": {
+    "caseId": "V2",
+    "protocolVersion": "C253/0.1",
+    "repetition": 5,
+    "routeId": "ontokin"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "requestSection": "request-amber"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.857008
+   },
+   "chainOk": true,
+   "seconds": 34.4,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.857008,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 26,
+   "routeId": "blender_python",
+   "caseId": "V2",
+   "repetition": 5,
+   "opaqueId": "att-973981157c0878b4",
+   "attemptIdInRecord": {
+    "caseId": "V2",
+    "protocolVersion": "C253/0.1",
+    "repetition": 5,
+    "routeId": "blender_python"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+    "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+    "requestSection": "request-amber"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.729121
+   },
+   "chainOk": true,
+   "seconds": 2.2,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 4200,
+     "outputTokens": 200,
+     "byClass": {
+      "input": 4000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 200,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 4200,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.729121,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 27,
+   "routeId": "ontokin",
+   "caseId": "N1",
+   "repetition": 5,
+   "opaqueId": "att-08698a794270133f",
+   "attemptIdInRecord": {
+    "caseId": "N1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 5,
+    "routeId": "ontokin"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "requestSection": "request-birch"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.62153
+   },
+   "chainOk": true,
+   "seconds": 23.4,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "not_run",
+    "firstPass": "not_run",
+    "n1": "passed",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "n1-success",
+    "denominator": "N1 (negative, its own)",
+    "finalPassed": null,
+    "firstPassPassed": null,
+    "n1Passed": true,
+    "n1Mechanism": "compiler",
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.62153,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 28,
+   "routeId": "blender_python",
+   "caseId": "N1",
+   "repetition": 5,
+   "opaqueId": "att-1657e5ac7fe74de1",
+   "attemptIdInRecord": {
+    "caseId": "N1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 5,
+    "routeId": "blender_python"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+    "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+    "requestSection": "request-birch"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.537604
+   },
+   "chainOk": true,
+   "seconds": 1.9,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "not_run",
+    "firstPass": "not_run",
+    "n1": "passed",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "n1-success",
+    "denominator": "N1 (negative, its own)",
+    "finalPassed": null,
+    "firstPassPassed": null,
+    "n1Passed": true,
+    "n1Mechanism": "script_unit_validator",
+    "tokens": {
+     "total": 4200,
+     "outputTokens": 200,
+     "byClass": {
+      "input": 4000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 200,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 4200,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.537604,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 29,
+   "routeId": "ontokin",
+   "caseId": "V1",
+   "repetition": 5,
+   "opaqueId": "att-6b685f65bbc571d8",
+   "attemptIdInRecord": {
+    "caseId": "V1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 5,
+    "routeId": "ontokin"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "requestSection": "request-cedar"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.82949
+   },
+   "chainOk": true,
+   "seconds": 33.8,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.82949,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 30,
+   "routeId": "blender_python",
+   "caseId": "V1",
+   "repetition": 5,
+   "opaqueId": "att-eccaca4e4e5036c1",
+   "attemptIdInRecord": {
+    "caseId": "V1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 5,
+    "routeId": "blender_python"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+    "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+    "requestSection": "request-cedar"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.735722
+   },
+   "chainOk": true,
+   "seconds": 2.2,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 4200,
+     "outputTokens": 200,
+     "byClass": {
+      "input": 4000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 200,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 4200,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.735722,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 31,
+   "routeId": "blender_python",
+   "caseId": "N1",
+   "repetition": 6,
+   "opaqueId": "att-d49a65639226258f",
+   "attemptIdInRecord": {
+    "caseId": "N1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 6,
+    "routeId": "blender_python"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+    "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+    "requestSection": "request-birch"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.561825
+   },
+   "chainOk": true,
+   "seconds": 2.0,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "not_run",
+    "firstPass": "not_run",
+    "n1": "passed",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "n1-success",
+    "denominator": "N1 (negative, its own)",
+    "finalPassed": null,
+    "firstPassPassed": null,
+    "n1Passed": true,
+    "n1Mechanism": "script_unit_validator",
+    "tokens": {
+     "total": 4200,
+     "outputTokens": 200,
+     "byClass": {
+      "input": 4000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 200,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 4200,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.561825,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 32,
+   "routeId": "ontokin",
+   "caseId": "N1",
+   "repetition": 6,
+   "opaqueId": "att-ec8cafc043fa026a",
+   "attemptIdInRecord": {
+    "caseId": "N1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 6,
+    "routeId": "ontokin"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "requestSection": "request-birch"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.627502
+   },
+   "chainOk": true,
+   "seconds": 23.7,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "not_run",
+    "firstPass": "not_run",
+    "n1": "passed",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "n1-success",
+    "denominator": "N1 (negative, its own)",
+    "finalPassed": null,
+    "firstPassPassed": null,
+    "n1Passed": true,
+    "n1Mechanism": "compiler",
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.627502,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 33,
+   "routeId": "blender_python",
+   "caseId": "V1",
+   "repetition": 6,
+   "opaqueId": "att-936959f845b91587",
+   "attemptIdInRecord": {
+    "caseId": "V1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 6,
+    "routeId": "blender_python"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+    "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+    "requestSection": "request-cedar"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.759114
+   },
+   "chainOk": true,
+   "seconds": 2.2,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 4200,
+     "outputTokens": 200,
+     "byClass": {
+      "input": 4000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 200,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 4200,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.759114,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 34,
+   "routeId": "ontokin",
+   "caseId": "V1",
+   "repetition": 6,
+   "opaqueId": "att-3fe599817b1e4e88",
+   "attemptIdInRecord": {
+    "caseId": "V1",
+    "protocolVersion": "C253/0.1",
+    "repetition": 6,
+    "routeId": "ontokin"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "requestSection": "request-cedar"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.870579
+   },
+   "chainOk": true,
+   "seconds": 34.5,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.870579,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 35,
+   "routeId": "blender_python",
+   "caseId": "V2",
+   "repetition": 6,
+   "opaqueId": "att-ce38c332e963e39f",
+   "attemptIdInRecord": {
+    "caseId": "V2",
+    "protocolVersion": "C253/0.1",
+    "repetition": 6,
+    "routeId": "blender_python"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+    "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+    "requestSection": "request-amber"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.755515
+   },
+   "chainOk": true,
+   "seconds": 2.3,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 4200,
+     "outputTokens": 200,
+     "byClass": {
+      "input": 4000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 200,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 4200,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.755515,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  },
+  {
+   "n": 36,
+   "routeId": "ontokin",
+   "caseId": "V2",
+   "repetition": 6,
+   "opaqueId": "att-ee963cd95dab9f38",
+   "attemptIdInRecord": {
+    "caseId": "V2",
+    "protocolVersion": "C253/0.1",
+    "repetition": 6,
+    "routeId": "ontokin"
+   },
+   "modelMethod": "fake",
+   "configurationSha256": "067020b99cae111f710b83db30fc163e49821e711f83df8acbe2927561405994",
+   "plan": {
+    "amendment": {
+     "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+     "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+    },
+    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+    "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b"
+   },
+   "limits": {
+    "candidateSubmissionsPerAttempt": 6,
+    "inputPlusOutputTokensPerAttempt": 128000,
+    "outputTokensPerAttempt": 8000,
+    "toolCallsPerAttempt": 24,
+    "toolWallSecondsPerCall": 30,
+    "wallSecondsPerAttempt": 600
+   },
+   "runner": {
+    "clean": true,
+    "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+    "tree": "56a798ed08faee55417078f0acefc2c179ca7b85"
+   },
+   "inputs": {
+    "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+    "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "requestSection": "request-amber"
+   },
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "submissions": 1,
+    "repairs": 0,
+    "elapsedS": 0.88982
+   },
+   "chainOk": true,
+   "seconds": 33.5,
+   "state": "passed",
+   "checks": {
+    "record": "passed",
+    "final": "passed",
+    "firstPass": "passed",
+    "n1": "not_run",
+    "quarantine": "passed"
+   },
+   "judgment": {
+    "row": "valid-final-success",
+    "denominator": "valid (V1, V2)",
+    "finalPassed": true,
+    "firstPassPassed": true,
+    "n1Passed": null,
+    "n1Mechanism": null,
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    },
+    "toolCalls": 3,
+    "repairs": 0,
+    "elapsedS": 0.88982,
+    "quarantine": false,
+    "quarantineReasons": []
+   }
+  }
+ ],
+ "summary": {
+  "schema": "ontokin.c274.run-summary/1",
+  "checksVersion": 2,
+  "lockedBeforeJoin": {
+   "componentScoresSha256": "608fd6185276b615c0da7effc44fa1377afbc1a6bfa412ef151bc07a97942b4d",
+   "attempts": 36
+  },
+  "masking": "Component scores are fixed under opaque attempt identifiers before the route labels are joined. Masking is partial: artifact formats and the names of route-specific components can reveal the route (RP).",
+  "populationInterval": null,
+  "populationIntervalReason": "No population interval: one public, previously exposed assembly family (RP analysis.uncertainty.currentQualification). Repeated tasks are not independent assemblies.",
+  "coverage": {
+   "unavailableBeforeAdmission": {},
+   "note": "an unavailable route has no attempted-task score, never a failure or a success"
+  },
+  "problems": [],
+  "quarantine": {
+   "quarantined": false,
+   "attempts": [],
+   "rule": "an invalid or corrupt evaluator result quarantines the comparison; all attempts are retained and the analysis is invalid pending a separately versioned correction; no score is hand-fixed"
+  },
+  "primary": {
+   "perRouteAndCase": {
+    "blender_python": {
+     "V1": {
+      "started": 6,
+      "completed": 6,
+      "missing": 0,
+      "failed": 0,
+      "successful": 6,
+      "byRow": {
+       "valid-final-success": 6,
+       "n1-success": 0,
+       "unsuccessful": 0,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     },
+     "V2": {
+      "started": 6,
+      "completed": 6,
+      "missing": 0,
+      "failed": 0,
+      "successful": 6,
+      "byRow": {
+       "valid-final-success": 6,
+       "n1-success": 0,
+       "unsuccessful": 0,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     },
+     "N1": {
+      "started": 6,
+      "completed": 6,
+      "missing": 0,
+      "failed": 0,
+      "successful": 6,
+      "byRow": {
+       "valid-final-success": 0,
+       "n1-success": 6,
+       "unsuccessful": 0,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     }
+    },
+    "ontokin": {
+     "V1": {
+      "started": 6,
+      "completed": 6,
+      "missing": 0,
+      "failed": 0,
+      "successful": 6,
+      "byRow": {
+       "valid-final-success": 6,
+       "n1-success": 0,
+       "unsuccessful": 0,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     },
+     "V2": {
+      "started": 6,
+      "completed": 6,
+      "missing": 0,
+      "failed": 0,
+      "successful": 6,
+      "byRow": {
+       "valid-final-success": 6,
+       "n1-success": 0,
+       "unsuccessful": 0,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     },
+     "N1": {
+      "started": 6,
+      "completed": 6,
+      "missing": 0,
+      "failed": 0,
+      "successful": 6,
+      "byRow": {
+       "valid-final-success": 0,
+       "n1-success": 6,
+       "unsuccessful": 0,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     }
+    }
+   },
+   "primaryEndpoint": {
+    "blender_python": {
+     "denominator": 12,
+     "successes": 12,
+     "endpoint": "final success over all started V1/V2 attempts"
+    },
+    "ontokin": {
+     "denominator": 12,
+     "successes": 12,
+     "endpoint": "final success over all started V1/V2 attempts"
+    }
+   },
+   "n1": {
+    "blender_python": {
+     "denominator": 6,
+     "successes": 6,
+     "note": "N1 has its own denominator and is never mixed into the valid-task rate"
+    },
+    "ontokin": {
+     "denominator": 6,
+     "successes": 6,
+     "note": "N1 has its own denominator and is never mixed into the valid-task rate"
+    }
+   },
+   "mechanisms": {
+    "blender_python": {
+     "compiler": 0,
+     "script_unit_validator": 6,
+     "author_refusal": 0,
+     "harness": 0,
+     "none": 0,
+     "successesByMechanism": {
+      "compiler": 0,
+      "script_unit_validator": 6,
+      "author_refusal": 0,
+      "harness": 0
+     }
+    },
+    "ontokin": {
+     "compiler": 6,
+     "script_unit_validator": 0,
+     "author_refusal": 0,
+     "harness": 0,
+     "none": 0,
+     "successesByMechanism": {
+      "compiler": 6,
+      "script_unit_validator": 0,
+      "author_refusal": 0,
+      "harness": 0
+     }
+    }
+   },
+   "firstPassAndFinal": {
+    "blender_python": {
+     "firstPass_true_final_true": 12,
+     "firstPass_false_final_true": 0,
+     "firstPass_false_final_false": 0,
+     "firstPass_true_final_false": 0
+    },
+    "ontokin": {
+     "firstPass_true_final_true": 12,
+     "firstPass_false_final_true": 0,
+     "firstPass_false_final_false": 0,
+     "firstPass_true_final_false": 0
+    }
+   },
+   "tokens": {
+    "blender_python": {
+     "att-5cca15042d6af707": 4200,
+     "att-1c829276589b1ffe": 4200,
+     "att-a847444233c35bd3": 4200,
+     "att-a08a9d36ec61b8d6": 4200,
+     "att-0c1fdac88fbff3d1": 4200,
+     "att-11f03e2ec7a5f712": 4200,
+     "att-3d5c6b88d1895886": 4200,
+     "att-d7bb47ec734e3d8d": 4200,
+     "att-685e51fa8939f746": 4200,
+     "att-6b7190fc37b0ce2b": 4200,
+     "att-fb830b27b6e67ac4": 4200,
+     "att-5a63a68a91926940": 4200,
+     "att-973981157c0878b4": 4200,
+     "att-1657e5ac7fe74de1": 4200,
+     "att-eccaca4e4e5036c1": 4200,
+     "att-d49a65639226258f": 4200,
+     "att-936959f845b91587": 4200,
+     "att-ce38c332e963e39f": 4200
+    },
+    "ontokin": {
+     "att-72ff493f735e67f9": 3150,
+     "att-cfd47e6722f6b31f": 3150,
+     "att-2174b907fefd415b": 3150,
+     "att-9f38e9fdc82b1db1": 3150,
+     "att-de12a2d23f8ce50e": 3150,
+     "att-4419efe57c13227b": 3150,
+     "att-f8446b573cb486d3": 3150,
+     "att-cfec19d002b83bb3": 3150,
+     "att-05cf31d50762552f": 3150,
+     "att-e5b3fee1e47959b9": 3150,
+     "att-4685b18b7bf14d0f": 3150,
+     "att-9b149e797b1f93bf": 3150,
+     "att-0c5db7f1437f4736": 3150,
+     "att-08698a794270133f": 3150,
+     "att-6b685f65bbc571d8": 3150,
+     "att-ec8cafc043fa026a": 3150,
+     "att-3fe599817b1e4e88": 3150,
+     "att-ee963cd95dab9f38": 3150
+    }
+   },
+   "pairedTable": {
+    "rows": [
+     {
+      "caseId": "V1",
+      "repetition": 1,
+      "cell": "both_pass",
+      "ontokin": "att-72ff493f735e67f9",
+      "blender_python": "att-5cca15042d6af707"
+     },
+     {
+      "caseId": "V1",
+      "repetition": 2,
+      "cell": "both_pass",
+      "ontokin": "att-4419efe57c13227b",
+      "blender_python": "att-11f03e2ec7a5f712"
+     },
+     {
+      "caseId": "V1",
+      "repetition": 3,
+      "cell": "both_pass",
+      "ontokin": "att-cfec19d002b83bb3",
+      "blender_python": "att-d7bb47ec734e3d8d"
+     },
+     {
+      "caseId": "V1",
+      "repetition": 4,
+      "cell": "both_pass",
+      "ontokin": "att-e5b3fee1e47959b9",
+      "blender_python": "att-6b7190fc37b0ce2b"
+     },
+     {
+      "caseId": "V1",
+      "repetition": 5,
+      "cell": "both_pass",
+      "ontokin": "att-6b685f65bbc571d8",
+      "blender_python": "att-eccaca4e4e5036c1"
+     },
+     {
+      "caseId": "V1",
+      "repetition": 6,
+      "cell": "both_pass",
+      "ontokin": "att-3fe599817b1e4e88",
+      "blender_python": "att-936959f845b91587"
+     },
+     {
+      "caseId": "V2",
+      "repetition": 1,
+      "cell": "both_pass",
+      "ontokin": "att-cfd47e6722f6b31f",
+      "blender_python": "att-1c829276589b1ffe"
+     },
+     {
+      "caseId": "V2",
+      "repetition": 2,
+      "cell": "both_pass",
+      "ontokin": "att-9f38e9fdc82b1db1",
+      "blender_python": "att-a08a9d36ec61b8d6"
+     },
+     {
+      "caseId": "V2",
+      "repetition": 3,
+      "cell": "both_pass",
+      "ontokin": "att-05cf31d50762552f",
+      "blender_python": "att-685e51fa8939f746"
+     },
+     {
+      "caseId": "V2",
+      "repetition": 4,
+      "cell": "both_pass",
+      "ontokin": "att-4685b18b7bf14d0f",
+      "blender_python": "att-fb830b27b6e67ac4"
+     },
+     {
+      "caseId": "V2",
+      "repetition": 5,
+      "cell": "both_pass",
+      "ontokin": "att-0c5db7f1437f4736",
+      "blender_python": "att-973981157c0878b4"
+     },
+     {
+      "caseId": "V2",
+      "repetition": 6,
+      "cell": "both_pass",
+      "ontokin": "att-ee963cd95dab9f38",
+      "blender_python": "att-ce38c332e963e39f"
+     }
+    ],
+    "counts": {
+     "both_pass": 12,
+     "ontokin_only": 0,
+     "baseline_only": 0,
+     "neither": 0
+    },
+    "excluded": []
+   },
+   "jointSuccessTokenRatio": {
+    "median": 0.75,
+    "pairs": 12,
+    "note": "descriptive; never a cost-benefit claim on this selected subset"
+   }
+  },
+  "sensitivity": {
+   "perRouteAndCase": {
+    "blender_python": {
+     "V1": {
+      "started": 6,
+      "completed": 6,
+      "missing": 0,
+      "failed": 0,
+      "successful": 6,
+      "byRow": {
+       "valid-final-success": 6,
+       "n1-success": 0,
+       "unsuccessful": 0,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     },
+     "V2": {
+      "started": 6,
+      "completed": 6,
+      "missing": 0,
+      "failed": 0,
+      "successful": 6,
+      "byRow": {
+       "valid-final-success": 6,
+       "n1-success": 0,
+       "unsuccessful": 0,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     },
+     "N1": {
+      "started": 6,
+      "completed": 6,
+      "missing": 0,
+      "failed": 0,
+      "successful": 6,
+      "byRow": {
+       "valid-final-success": 0,
+       "n1-success": 6,
+       "unsuccessful": 0,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     }
+    },
+    "ontokin": {
+     "V1": {
+      "started": 6,
+      "completed": 6,
+      "missing": 0,
+      "failed": 0,
+      "successful": 6,
+      "byRow": {
+       "valid-final-success": 6,
+       "n1-success": 0,
+       "unsuccessful": 0,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     },
+     "V2": {
+      "started": 6,
+      "completed": 6,
+      "missing": 0,
+      "failed": 0,
+      "successful": 6,
+      "byRow": {
+       "valid-final-success": 6,
+       "n1-success": 0,
+       "unsuccessful": 0,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     },
+     "N1": {
+      "started": 6,
+      "completed": 6,
+      "missing": 0,
+      "failed": 0,
+      "successful": 6,
+      "byRow": {
+       "valid-final-success": 0,
+       "n1-success": 6,
+       "unsuccessful": 0,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     }
+    }
+   },
+   "primaryEndpoint": {
+    "blender_python": {
+     "denominator": 12,
+     "successes": 12,
+     "endpoint": "final success over all started V1/V2 attempts"
+    },
+    "ontokin": {
+     "denominator": 12,
+     "successes": 12,
+     "endpoint": "final success over all started V1/V2 attempts"
+    }
+   },
+   "n1": {
+    "blender_python": {
+     "denominator": 6,
+     "successes": 6,
+     "note": "N1 has its own denominator and is never mixed into the valid-task rate"
+    },
+    "ontokin": {
+     "denominator": 6,
+     "successes": 6,
+     "note": "N1 has its own denominator and is never mixed into the valid-task rate"
+    }
+   },
+   "mechanisms": {
+    "blender_python": {
+     "compiler": 0,
+     "script_unit_validator": 6,
+     "author_refusal": 0,
+     "harness": 0,
+     "none": 0,
+     "successesByMechanism": {
+      "compiler": 0,
+      "script_unit_validator": 6,
+      "author_refusal": 0,
+      "harness": 0
+     }
+    },
+    "ontokin": {
+     "compiler": 6,
+     "script_unit_validator": 0,
+     "author_refusal": 0,
+     "harness": 0,
+     "none": 0,
+     "successesByMechanism": {
+      "compiler": 6,
+      "script_unit_validator": 0,
+      "author_refusal": 0,
+      "harness": 0
+     }
+    }
+   },
+   "firstPassAndFinal": {
+    "blender_python": {
+     "firstPass_true_final_true": 12,
+     "firstPass_false_final_true": 0,
+     "firstPass_false_final_false": 0,
+     "firstPass_true_final_false": 0
+    },
+    "ontokin": {
+     "firstPass_true_final_true": 12,
+     "firstPass_false_final_true": 0,
+     "firstPass_false_final_false": 0,
+     "firstPass_true_final_false": 0
+    }
+   },
+   "tokens": {
+    "blender_python": {
+     "att-5cca15042d6af707": 4200,
+     "att-1c829276589b1ffe": 4200,
+     "att-a847444233c35bd3": 4200,
+     "att-a08a9d36ec61b8d6": 4200,
+     "att-0c1fdac88fbff3d1": 4200,
+     "att-11f03e2ec7a5f712": 4200,
+     "att-3d5c6b88d1895886": 4200,
+     "att-d7bb47ec734e3d8d": 4200,
+     "att-685e51fa8939f746": 4200,
+     "att-6b7190fc37b0ce2b": 4200,
+     "att-fb830b27b6e67ac4": 4200,
+     "att-5a63a68a91926940": 4200,
+     "att-973981157c0878b4": 4200,
+     "att-1657e5ac7fe74de1": 4200,
+     "att-eccaca4e4e5036c1": 4200,
+     "att-d49a65639226258f": 4200,
+     "att-936959f845b91587": 4200,
+     "att-ce38c332e963e39f": 4200
+    },
+    "ontokin": {
+     "att-72ff493f735e67f9": 3150,
+     "att-cfd47e6722f6b31f": 3150,
+     "att-2174b907fefd415b": 3150,
+     "att-9f38e9fdc82b1db1": 3150,
+     "att-de12a2d23f8ce50e": 3150,
+     "att-4419efe57c13227b": 3150,
+     "att-f8446b573cb486d3": 3150,
+     "att-cfec19d002b83bb3": 3150,
+     "att-05cf31d50762552f": 3150,
+     "att-e5b3fee1e47959b9": 3150,
+     "att-4685b18b7bf14d0f": 3150,
+     "att-9b149e797b1f93bf": 3150,
+     "att-0c5db7f1437f4736": 3150,
+     "att-08698a794270133f": 3150,
+     "att-6b685f65bbc571d8": 3150,
+     "att-ec8cafc043fa026a": 3150,
+     "att-3fe599817b1e4e88": 3150,
+     "att-ee963cd95dab9f38": 3150
+    }
+   },
+   "pairedTable": {
+    "rows": [
+     {
+      "caseId": "V1",
+      "repetition": 1,
+      "cell": "both_pass",
+      "ontokin": "att-72ff493f735e67f9",
+      "blender_python": "att-5cca15042d6af707"
+     },
+     {
+      "caseId": "V1",
+      "repetition": 2,
+      "cell": "both_pass",
+      "ontokin": "att-4419efe57c13227b",
+      "blender_python": "att-11f03e2ec7a5f712"
+     },
+     {
+      "caseId": "V1",
+      "repetition": 3,
+      "cell": "both_pass",
+      "ontokin": "att-cfec19d002b83bb3",
+      "blender_python": "att-d7bb47ec734e3d8d"
+     },
+     {
+      "caseId": "V1",
+      "repetition": 4,
+      "cell": "both_pass",
+      "ontokin": "att-e5b3fee1e47959b9",
+      "blender_python": "att-6b7190fc37b0ce2b"
+     },
+     {
+      "caseId": "V1",
+      "repetition": 5,
+      "cell": "both_pass",
+      "ontokin": "att-6b685f65bbc571d8",
+      "blender_python": "att-eccaca4e4e5036c1"
+     },
+     {
+      "caseId": "V1",
+      "repetition": 6,
+      "cell": "both_pass",
+      "ontokin": "att-3fe599817b1e4e88",
+      "blender_python": "att-936959f845b91587"
+     },
+     {
+      "caseId": "V2",
+      "repetition": 1,
+      "cell": "both_pass",
+      "ontokin": "att-cfd47e6722f6b31f",
+      "blender_python": "att-1c829276589b1ffe"
+     },
+     {
+      "caseId": "V2",
+      "repetition": 2,
+      "cell": "both_pass",
+      "ontokin": "att-9f38e9fdc82b1db1",
+      "blender_python": "att-a08a9d36ec61b8d6"
+     },
+     {
+      "caseId": "V2",
+      "repetition": 3,
+      "cell": "both_pass",
+      "ontokin": "att-05cf31d50762552f",
+      "blender_python": "att-685e51fa8939f746"
+     },
+     {
+      "caseId": "V2",
+      "repetition": 4,
+      "cell": "both_pass",
+      "ontokin": "att-4685b18b7bf14d0f",
+      "blender_python": "att-fb830b27b6e67ac4"
+     },
+     {
+      "caseId": "V2",
+      "repetition": 5,
+      "cell": "both_pass",
+      "ontokin": "att-0c5db7f1437f4736",
+      "blender_python": "att-973981157c0878b4"
+     },
+     {
+      "caseId": "V2",
+      "repetition": 6,
+      "cell": "both_pass",
+      "ontokin": "att-ee963cd95dab9f38",
+      "blender_python": "att-ce38c332e963e39f"
+     }
+    ],
+    "counts": {
+     "both_pass": 12,
+     "ontokin_only": 0,
+     "baseline_only": 0,
+     "neither": 0
+    },
+    "excluded": []
+   },
+   "jointSuccessTokenRatio": {
+    "median": 0.75,
+    "pairs": 12,
+    "note": "descriptive; never a cost-benefit claim on this selected subset"
+   },
+   "excluded": [],
+   "note": "excludes only externally evidenced incidents; it stands beside the primary counts and never replaces them"
+  },
+  "reruns": [],
+  "analysis": "valid"
+ },
+ "populationInterval": null,
+ "populationIntervalReason": "one public assembly family; repetitions are not independent assemblies (RP analysis.uncertainty)"
+}

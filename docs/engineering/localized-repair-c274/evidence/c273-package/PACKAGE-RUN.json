@@ -1,0 +1,117 @@
+{
+ "schema": "ontokin.c274.c273-package-rerun/1",
+ "statement": "C273's scripted package (docs/engineering/localized-repair-c273/harness/package.py), run unchanged at a C274 revision on the owner's Mac. It shows that the additions of C274 did not change the scripted qualification (REQ-002, TASK-043). The run's own output stays outside every checkout; this summary is the evidence.",
+ "command": ".venv/bin/python -I -B docs/engineering/localized-repair-c273/harness/package.py --output-dir ../OntoKin-local/c274/c273-package/REVISION",
+ "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+ "tree": "56a798ed08faee55417078f0acefc2c179ca7b85",
+ "executor": {
+  "python": "3.12.13",
+  "implementation": "CPython",
+  "system": "Darwin",
+  "release": "26.6.2",
+  "machine": "arm64"
+ },
+ "passed": true,
+ "routes": {
+  "ontokin": true,
+  "blender-python": true
+ },
+ "cases": {
+  "ontokin": {
+   "V1": true,
+   "V2": true,
+   "N1": true
+  },
+  "blender-python": {
+   "V1": true,
+   "V2": true,
+   "N1": true
+  }
+ },
+ "seconds": 253.5,
+ "resultsSha256": "2f3592548c4fa5c3f72cbc696b7c929dab07944e733636b478b6302c1c75ba0a",
+ "blenderIdentityMeasuredEqual": true,
+ "comparedWith": {
+  "label": "3c59e828",
+  "path": "docs/engineering/localized-repair-c273/evidence/package-run/3c59e828/RESULTS.json",
+  "sha256": "7d084ae9ed1e3f6bc7c3ffa58d83cbdc7f5e989d313b772f4dca8aca62a703e0"
+ },
+ "leaves": {
+  "recorded": 2462,
+  "thisRun": 2462,
+  "differing": 14,
+  "unexpectedDifferences": 0
+ },
+ "differingFields": [
+  {
+   "field": "/blenderIdentity/observedUtc",
+   "expectedToDiffer": true,
+   "why": "a timestamp"
+  },
+  {
+   "field": "/revision",
+   "expectedToDiffer": true,
+   "why": "the revision"
+  },
+  {
+   "field": "/routes/blender-python/protocol/failed/build/finished_utc",
+   "expectedToDiffer": true,
+   "why": "a timestamp"
+  },
+  {
+   "field": "/routes/blender-python/protocol/failed/build/started_utc",
+   "expectedToDiffer": true,
+   "why": "a timestamp"
+  },
+  {
+   "field": "/routes/blender-python/protocol/failed/build/stderr_tail/2",
+   "expectedToDiffer": true,
+   "why": "the run directory's absolute path inside a recorded build error of a refusal control"
+  },
+  {
+   "field": "/routes/blender-python/protocol/failed/build/stderr_tail/7",
+   "expectedToDiffer": true,
+   "why": "the run directory's absolute path inside a recorded build error of a refusal control"
+  },
+  {
+   "field": "/routes/blender-python/protocol/history/0/time_utc",
+   "expectedToDiffer": true,
+   "why": "a timestamp"
+  },
+  {
+   "field": "/routes/blender-python/protocol/history/1/time_utc",
+   "expectedToDiffer": true,
+   "why": "a timestamp"
+  },
+  {
+   "field": "/routes/blender-python/seconds",
+   "expectedToDiffer": true,
+   "why": "a duration"
+  },
+  {
+   "field": "/routes/ontokin/revision",
+   "expectedToDiffer": true,
+   "why": "the revision"
+  },
+  {
+   "field": "/routes/ontokin/seconds",
+   "expectedToDiffer": true,
+   "why": "a duration"
+  },
+  {
+   "field": "/routes/ontokin/summary/seconds",
+   "expectedToDiffer": true,
+   "why": "a duration"
+  },
+  {
+   "field": "/seconds",
+   "expectedToDiffer": true,
+   "why": "a duration"
+  },
+  {
+   "field": "/tree",
+   "expectedToDiffer": true,
+   "why": "the tree"
+  }
+ ]
+}

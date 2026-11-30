@@ -1,0 +1,1975 @@
+{
+  "schema_version": 1,
+  "id": "C274",
+  "title": "C253 agent trial preparation and admission",
+  "intent": "Make the frozen C253 comparison executable by one pinned model on both admitted routes and admit it for execution without executing it: the smallest trial runner with fixed inputs, enforced limits and complete attempt records, the open controls closed, one documented launch command and a reviewed admission record beside the unchanged run plan.",
+  "status": "in_progress",
+  "execution_mode": "local",
+  "owner": "c274-4ca489dc9669",
+  "branch": "work/c274-agent-trial-preparation",
+  "base_sha": "a538296090391531f891ecb0c75dbcb2c0deccbd",
+  "base_observation": "Observed with git ls-remote --heads origin at 2026-11-29T16:47Z as the only remote head; it equals the head at which PLAN-20261129-EA9AD717 was made and the revision that IR reviewed. CURRENT.observed_main at this revision records an earlier head, c5ad563615b24288d15ad38bc0f9ea7fa766941e, and is not a live observation.",
+  "scope_issue": "https://github.com/Omegapy/OntoKin/issues/292",
+  "sources": {
+    "requirements": {
+      "id": "TRD-20261129-85AE43D2",
+      "revision": 4,
+      "approved_content_revision": 3,
+      "path": "TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md",
+      "sha256": "f153bad4a42ec0e3c02b15e7c6b4c6987b3864a0df5eef4faa0a225ba81f0bf2",
+      "history": "Revision 2 (SHA-256 e832fe3f3a7e4aa6d96b87ca5732513ef63910c049286dda53c0cbee0bbe9b80) is the baseline that PLAN-20261129-EA9AD717 names (DEC-001). On 2026-11-29 the documentation verifier rejected its one quoted relative link [task.json](task.json) (body line 707, file line 722) as unresolvable from TRDs/. The owner chose a markup-only revision through to-trd: revision 3 (SHA-256 51c9854db6884adae774f15057c54cc5b5419f0d3dbacf1ca3ed85cfe2917ed1) quotes `task.json` as code text, and the owner approved it at 16:56Z; revision 4 is its trd_done record. No requirement, source, acceptance criterion, decision or assumption changed."
+    },
+    "plan": {
+      "id": "PLAN-20261129-EA9AD717",
+      "approved_revision": 3,
+      "canonical_sha256": "7606f77772979486ab1d37407963ee57f2deb3c9d0d426bd2e0b9af682df813a",
+      "location": "Untracked plan tracker in the owner's main checkout; not committed while the plan runs (DEC-004). This record is the acceptance ledger; a mismatch is reported, not synchronized."
+    },
+    "authority": "Owner instruction of 2026-11-29 (16:45Z) in conversation: execute Implementation_Plans/Plan_c253-agent-trial-preparation-and-admission_2026-11-29_EA9AD717/PLAN.md. Under DEC-003 this instruction is the selection of the scope.",
+    "recommendation_base": "a538296090391531f891ecb0c75dbcb2c0deccbd",
+    "decisions_after_base": [
+      "2026-11-29: the owner approved TRD-20261129-85AE43D2, revision 2 (state trd_done), at 08:37 America/Denver.",
+      "2026-11-29: the owner approved DEC-001 to DEC-015 of PLAN-20261129-EA9AD717 as written and the plan as ready (revision 3, 16:39Z).",
+      "2026-11-29 (16:45Z): the owner instructed execution of that exact ready plan, which selects this scope (DEC-003).",
+      "2026-11-29 (16:54Z to 16:56Z): on the owner's choice, TRD-20261129-85AE43D2 received a markup-only revision through to-trd (revision 3, approved by the owner; revision 4 is its trd_done record), so that the committed copy passes the documentation verifier.",
+      "No commit exists after the base: the observed main equals a538296090391531f891ecb0c75dbcb2c0deccbd."
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "description": "Work starts in local mode, after the owner has selected the scope",
+      "acceptance": "All 3 acceptance criteria of REQ-001 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "description": "What is frozen keeps its bytes, and every necessary change is a versioned addition",
+      "acceptance": "All 4 acceptance criteria of REQ-002 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-003",
+      "description": "The qualified staging, rebuild, reading and checking components are reused",
+      "acceptance": "All 3 acceptance criteria of REQ-003 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-004",
+      "description": "The execution contract is settled with the owner before provider-specific code is written",
+      "acceptance": "All 4 acceptance criteria of REQ-004 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-005",
+      "description": "One exact model with one configuration serves both routes",
+      "acceptance": "All 3 acceptance criteria of REQ-005 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-006",
+      "description": "A setting that the provider does not support is recorded and resolved before attempts, never invented",
+      "acceptance": "All 4 acceptance criteria of REQ-006 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-007",
+      "description": "No real model is called without the owner's authorization, and no cost is stated before its inputs are known",
+      "acceptance": "All 4 acceptance criteria of REQ-007 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-008",
+      "description": "Each attempt is a separate, independent conversation that the runner starts",
+      "acceptance": "All 4 acceptance criteria of REQ-008 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-009",
+      "description": "A neutral task sheet states each requested change without its solution",
+      "acceptance": "All 4 acceptance criteria of REQ-009 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-010",
+      "description": "Each route has a frozen reference pack that gives equivalent access to useful information",
+      "acceptance": "All 5 acceptance criteria of REQ-010 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-011",
+      "description": "The access boundary of an attempt is tested, not assumed",
+      "acceptance": "All 4 acceptance criteria of REQ-011 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-012",
+      "description": "What a model actually receives is recorded in full and checked",
+      "acceptance": "All 4 acceptance criteria of REQ-012 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ],
+      "note": "acceptance line 1: with the cli method the record holds what the runner gives the client and everything it emits, not the exact bytes the client sends to the provider (TRIAL-ADMISSION.json limits); the owner decides whether to accept the named limit"
+    },
+    {
+      "id": "REQ-013",
+      "description": "The real token and time workload is measured before the limits are judged",
+      "acceptance": "All 5 acceptance criteria of REQ-013 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ],
+      "note": "acceptance line 1: tokens were counted for V1's composition per route, the other cases estimated from bytes (WORKLOAD.md); the owner decides whether to accept it"
+    },
+    {
+      "id": "REQ-014",
+      "description": "The owner's decision to keep or amend the frozen plan is recorded before admission",
+      "acceptance": "All 4 acceptance criteria of REQ-014 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-015",
+      "description": "The runner enforces every admitted limit and stops at the first one exhausted",
+      "acceptance": "All 5 acceptance criteria of REQ-015 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-016",
+      "description": "Usage is accounted completely, and missing usage never becomes zero",
+      "acceptance": "All 4 acceptance criteria of REQ-016 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-017",
+      "description": "Every submitted candidate comes from the model's own output",
+      "acceptance": "All 4 acceptance criteria of REQ-017 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-018",
+      "description": "A restricted tool interface gives both routes the same kinds of action",
+      "acceptance": "All 5 acceptance criteria of REQ-018 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-019",
+      "description": "One versioned attempt record holds every request, response, call, submission, usage figure and outcome",
+      "acceptance": "All 4 acceptance criteria of REQ-019 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-020",
+      "description": "Failures and interruptions keep the accepted state, and nothing is retried without a record",
+      "acceptance": "All 4 acceptance criteria of REQ-020 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-021",
+      "description": "An agent's own refusal has a record form and a checking path",
+      "acceptance": "All 5 acceptance criteria of REQ-021 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-022",
+      "description": "The four mechanisms of refusal stay distinct in records and results",
+      "acceptance": "All 4 acceptance criteria of REQ-022 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-023",
+      "description": "Valid edits and every class of outcome are scored by the frozen rules",
+      "acceptance": "All 5 acceptance criteria of REQ-023 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-024",
+      "description": "Timeouts and infrastructure incidents are exercised through the complete runner",
+      "acceptance": "All 4 acceptance criteria of REQ-024 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-025",
+      "description": "The tolerance boundaries are exercised through the complete checking path",
+      "acceptance": "All 3 acceptance criteria of REQ-025 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ],
+      "note": "acceptance line 1: on the OntoKin route the 1e-6 s time tolerance is not observable apart (B-O3, CONTROLS.md); the owner decides whether to accept the limit"
+    },
+    {
+      "id": "REQ-026",
+      "description": "The OntoKin route has end-to-end controls for a changed default and a missing dependency pin",
+      "acceptance": "All 3 acceptance criteria of REQ-026 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-027",
+      "description": "The local agent can follow every thread without taking part",
+      "acceptance": "All 3 acceptance criteria of REQ-027 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-028",
+      "description": "How the model used OntoKin can be reported from the record",
+      "acceptance": "All 4 acceptance criteria of REQ-028 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-029",
+      "description": "The runner stays small",
+      "acceptance": "All 2 acceptance criteria of REQ-029 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-030",
+      "description": "The runner is tested with a fake provider, and no frozen case reaches a real model in this scope",
+      "acceptance": "All 3 acceptance criteria of REQ-030 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-031",
+      "description": "One documented command launches the admitted qualification",
+      "acceptance": "All 5 acceptance criteria of REQ-031 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-032",
+      "description": "A reviewed admission record fills the run plan's open fields beside the plan",
+      "acceptance": "All 5 acceptance criteria of REQ-032 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-033",
+      "description": "An independent reviewer establishes the eight exit points on the exact candidate",
+      "acceptance": "All 5 acceptance criteria of REQ-033 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-034",
+      "description": "The list of what a trial still requires is brought up to date",
+      "acceptance": "All 3 acceptance criteria of REQ-034 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-035",
+      "description": "The plan tracker of C273 is reconciled through its own workflow",
+      "acceptance": "All 2 acceptance criteria of REQ-035 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ],
+      "note": "acceptance line 2 waits for the owner's invocation of the plan skill to retire PLAN-20261129-53596DA6 (DEC-014); the session reported the mismatch and the invocation"
+    },
+    {
+      "id": "REQ-036",
+      "description": "The OpenUSD tools on the owner's Mac are verified, and the inventory is corrected",
+      "acceptance": "All 3 acceptance criteria of REQ-036 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-037",
+      "description": "Setup effort is recorded as it is incurred, apart from per-attempt effort",
+      "acceptance": "All 3 acceptance criteria of REQ-037 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-038",
+      "description": "Development uses the released memory, and no thread receives it",
+      "acceptance": "All 3 acceptance criteria of REQ-038 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-039",
+      "description": "The checks that the changed scope requires are run, and main's known failures are classified",
+      "acceptance": "All 4 acceptance criteria of REQ-039 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-040",
+      "description": "The reviewed work is integrated, and the scope closes on the local closing state",
+      "acceptance": "All 3 acceptance criteria of REQ-040 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-041",
+      "description": "Results are described within their limits",
+      "acceptance": "All 3 acceptance criteria of REQ-041 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-042",
+      "description": "No measured attempt is started and nothing is expanded",
+      "acceptance": "All 2 acceptance criteria of REQ-042 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-043",
+      "description": "Failures stay visible",
+      "acceptance": "All 2 acceptance criteria of REQ-043 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-044",
+      "description": "The effort stays in proportion",
+      "acceptance": "All 2 acceptance criteria of REQ-044 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "id": "TASK-001",
+      "phase": "PHASE-001",
+      "title": "Reconcile the starting state and report it",
+      "requirements": [
+        "REQ-001"
+      ],
+      "depends_on": [],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/START-STATE.json",
+        "docs/workflow/tasks/C274/SESSION.md"
+      ],
+      "verification": [
+        "Run `git status --short --branch`, `git worktree list`, `git branch -vv`, `git stash list` and `git ls-remote --heads origin`, and compare the report with their output.",
+        "Run `.venv/bin/python tools/doctor_local.py` and `.venv/bin/python tools/chat_workflow.py check` and record their outcomes.",
+        "Run the plan helper's `show` and `validate` for this plan and compare the revision and the SHA-256 with the approved ones."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/START-STATE.json",
+        "docs/workflow/tasks/C274/SESSION.md"
+      ]
+    },
+    {
+      "id": "TASK-002",
+      "phase": "PHASE-001",
+      "title": "Create the branch, the worktree and its environment",
+      "requirements": [
+        "REQ-001"
+      ],
+      "depends_on": [
+        "TASK-001"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/START-STATE.json"
+      ],
+      "verification": [
+        "Run `git worktree list` and `git -C ../OntoKin-worktrees/c274 status --short --branch`.",
+        "Run the doctor with the worktree's own interpreter and read its profile lines."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/START-STATE.json"
+      ]
+    },
+    {
+      "id": "TASK-003",
+      "phase": "PHASE-001",
+      "title": "Create the task record and the declaration commit",
+      "requirements": [
+        "REQ-001",
+        "REQ-037",
+        "REQ-044"
+      ],
+      "depends_on": [
+        "TASK-002"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C274/REQUIREMENTS.md",
+        "docs/workflow/tasks/C274/PLAN.md",
+        "docs/workflow/tasks/C274/task.json",
+        "docs/engineering/localized-repair-c274/START-STATE.json",
+        "docs/engineering/localized-repair-c274/SETUP-EFFORT.md",
+        "TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md"
+      ],
+      "verification": [
+        "Compare the SHA-256 of the committed requirements document with the value that the TRD helper reports.",
+        "Run `.venv/bin/python tools/chat_workflow.py check` in the worktree.",
+        "Read the branch's history and confirm that no commit for this scope precedes the owner's instruction."
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C274/REQUIREMENTS.md",
+        "docs/workflow/tasks/C274/PLAN.md",
+        "docs/workflow/tasks/C274/task.json",
+        "docs/engineering/localized-repair-c274/START-STATE.json",
+        "docs/engineering/localized-repair-c274/SETUP-EFFORT.md",
+        "TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md"
+      ]
+    },
+    {
+      "id": "TASK-004",
+      "phase": "PHASE-001",
+      "title": "Publish the declaration checkpoint",
+      "requirements": [
+        "REQ-001"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C274/SESSION.md",
+        "docs/workflow/CURRENT.json"
+      ],
+      "verification": [
+        "Run `git ls-remote --heads origin` and compare the branch's head.",
+        "Read the issue and the pull request with `gh`."
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C274/SESSION.md"
+      ],
+      "published": {
+        "branch_head": "8fc98603a2dea25486b6bf69ebb554ffa4b7433b",
+        "readback": "git ls-remote --heads origin at 2026-11-29T16:58Z: refs/heads/work/c274-agent-trial-preparation 8fc98603, refs/heads/main a5382960",
+        "scope_issue": "https://github.com/Omegapy/OntoKin/issues/292",
+        "pull_request": "https://github.com/Omegapy/OntoKin/pull/293 (draft, base main)"
+      }
+    },
+    {
+      "id": "TASK-005",
+      "phase": "PHASE-001",
+      "title": "Recall memory and review the records the work relies on",
+      "requirements": [
+        "REQ-038"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C274/SESSION.md"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/chat_workflow.py lookup --mode ranked` with the scope's words and compare the checkpoint's recall line with its output.",
+        "Run `.venv/bin/python tools/chat_workflow.py memory-audit` and read the entries the work relies on."
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C274/SESSION.md"
+      ]
+    },
+    {
+      "id": "TASK-006",
+      "phase": "PHASE-001",
+      "title": "Verify the OpenUSD tools and record the inventory",
+      "requirements": [
+        "REQ-036"
+      ],
+      "depends_on": [
+        "TASK-004"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/OPENUSD-INVENTORY.json"
+      ],
+      "verification": [
+        "Run each recorded command again and compare path, size, SHA-256 and reported version.",
+        "Run `git diff --stat` against the base for C253's and C273's directories and confirm that nothing changed."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/OPENUSD-INVENTORY.json"
+      ]
+    },
+    {
+      "id": "TASK-007",
+      "phase": "PHASE-001",
+      "title": "Report the mismatch of C273's plan tracker",
+      "requirements": [
+        "REQ-035"
+      ],
+      "depends_on": [
+        "TASK-004"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C274/task.json"
+      ],
+      "verification": [
+        "Run the plan helper's `show PLAN-20261129-53596DA6` and compare its status and revision with the report.",
+        "Read docs/workflow/tasks/C273/task.json and compare its state with the report."
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C274/task.json"
+      ]
+    },
+    {
+      "id": "TASK-008",
+      "phase": "PHASE-002",
+      "title": "Write the reuse record against C272 and C273",
+      "requirements": [
+        "REQ-002",
+        "REQ-003"
+      ],
+      "depends_on": [
+        "TASK-004"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/REUSE.md"
+      ],
+      "verification": [
+        "Check every path and revision in the record with `git log -1 --format=%H -- PATH`.",
+        "Compare the list with the modules that C273's package and C272's command import."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REUSE.md"
+      ]
+    },
+    {
+      "id": "TASK-009",
+      "phase": "PHASE-002",
+      "title": "Agree and commit the trial contract and the tool definitions",
+      "requirements": [
+        "REQ-012",
+        "REQ-015",
+        "REQ-016",
+        "REQ-018",
+        "REQ-019",
+        "REQ-020",
+        "REQ-021",
+        "REQ-022"
+      ],
+      "depends_on": [
+        "TASK-008"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/TRIAL-CONTRACT.md",
+        "docs/engineering/localized-repair-c274/inputs/tools/ontokin.json",
+        "docs/engineering/localized-repair-c274/inputs/tools/blender-python.json"
+      ],
+      "verification": [
+        "Read the branch's history and compare the contract's first commit with the first commits under runner/, inputs/ and checks/.",
+        "Check each item of the fifth criterion against a section of the contract.",
+        "Compute the SHA-256 of both tool-definition files and compare them with the contract."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/TRIAL-CONTRACT.md",
+        "docs/engineering/localized-repair-c274/inputs/tools/ontokin.json",
+        "docs/engineering/localized-repair-c274/inputs/tools/blender-python.json"
+      ]
+    },
+    {
+      "id": "TASK-010",
+      "phase": "PHASE-002",
+      "title": "Assign the three responsibilities and prepare the workers",
+      "requirements": [
+        "REQ-033"
+      ],
+      "depends_on": [
+        "TASK-009"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C274/WORKER-INPUTS.md",
+        "docs/workflow/tasks/C274/WORKER-CHECKS.md"
+      ],
+      "verification": [
+        "Run `git worktree list` and each worktree's doctor.",
+        "Read each worker's first return for its statement on the contract and for the context it reports having received."
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C274/WORKER-INPUTS.md",
+        "docs/workflow/tasks/C274/WORKER-CHECKS.md"
+      ],
+      "workers": {
+        "inputs": {
+          "branch": "work/c274-inputs",
+          "worktree": "OntoKin-worktrees/c274-inputs (beside the clone)",
+          "base": "f7c549c42183318dd6d565233a715c7bc9818137",
+          "launched_utc": "2026-11-29T17:13Z",
+          "context": "fresh; the application supplies the project's instruction files and the owner's private memory index"
+        },
+        "checks": {
+          "branch": "work/c274-checks",
+          "worktree": "OntoKin-worktrees/c274-checks (beside the clone)",
+          "base": "f7c549c42183318dd6d565233a715c7bc9818137",
+          "launched_utc": "2026-11-29T17:13Z",
+          "context": "fresh; as above"
+        },
+        "investigator": {
+          "task": "TASK-011 facts",
+          "launched_utc": "2026-11-29T16:59Z",
+          "returned_utc": "2026-11-29T17:14Z",
+          "writes": "one scratch file, kept as evidence/execution-facts/FACT-SHEET.md"
+        }
+      }
+    },
+    {
+      "id": "TASK-011",
+      "phase": "PHASE-003",
+      "title": "Gather the facts for the execution contract",
+      "requirements": [
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-016"
+      ],
+      "depends_on": [
+        "TASK-004"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/EXECUTION-FACTS.md"
+      ],
+      "verification": [
+        "Open each cited place again and compare the statement with it.",
+        "Read the session's commands for this task and confirm that none sent a request to a model."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/EXECUTION-FACTS.md",
+        "docs/engineering/localized-repair-c274/evidence/execution-facts/FACT-SHEET.md"
+      ]
+    },
+    {
+      "id": "TASK-012",
+      "phase": "PHASE-003",
+      "title": "Put the comparison before the owner and record the choice and the authorization",
+      "requirements": [
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-016"
+      ],
+      "depends_on": [
+        "TASK-011"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md"
+      ],
+      "verification": [
+        "Compare the contract's record of the choice and of the authorization with the owner's words in the session.",
+        "Check each of S1 to S6 and each of the five settings against a section of the contract."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md",
+        "docs/workflow/tasks/C274/task.json"
+      ]
+    },
+    {
+      "id": "TASK-013",
+      "phase": "PHASE-004",
+      "title": "Write the neutral task sheet",
+      "requirements": [
+        "REQ-009"
+      ],
+      "depends_on": [
+        "TASK-010"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/inputs/TASK-SHEET.md"
+      ],
+      "verification": [
+        "Search the sheet for the case labels, the words valid and invalid, an edited source line and a patch.",
+        "Compare each requested value and unit with the case table of the frozen protocol."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/inputs/TASK-SHEET.md"
+      ],
+      "worker": "inputs worker, commit 271495ad on work/c274-inputs, merged at 02838116"
+    },
+    {
+      "id": "TASK-014",
+      "phase": "PHASE-004",
+      "title": "Write the OntoKin route's reference pack",
+      "requirements": [
+        "REQ-010",
+        "REQ-038"
+      ],
+      "depends_on": [
+        "TASK-010"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/inputs/packs/ontokin/1-workflow.md",
+        "docs/engineering/localized-repair-c274/inputs/packs/ontokin/2-language.md"
+      ],
+      "verification": [
+        "Search the pack for the frozen replacement texts, for the selected occurrence's path beside a length value, and for text of the answer files.",
+        "Check each kind of information against a section of the pack."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/inputs/packs/ontokin/1-workflow.md",
+        "docs/engineering/localized-repair-c274/inputs/packs/ontokin/2-language.md"
+      ],
+      "worker": "inputs worker, commit 271495ad on work/c274-inputs, merged at 02838116"
+    },
+    {
+      "id": "TASK-015",
+      "phase": "PHASE-004",
+      "title": "Write the Blender/Python route's reference pack",
+      "requirements": [
+        "REQ-010",
+        "REQ-038"
+      ],
+      "depends_on": [
+        "TASK-010"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/inputs/packs/blender-python/1-workflow.md",
+        "docs/engineering/localized-repair-c274/inputs/packs/blender-python/2-components.md"
+      ],
+      "verification": [
+        "Search the pack for the frozen replacement texts, for the selected occurrence's parameter beside a length value, and for text of the answer files.",
+        "Check each kind of information against a section of the pack."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/inputs/packs/blender-python/1-workflow.md",
+        "docs/engineering/localized-repair-c274/inputs/packs/blender-python/2-components.md"
+      ],
+      "worker": "inputs worker, commit 271495ad on work/c274-inputs, merged at 02838116"
+    },
+    {
+      "id": "TASK-016",
+      "phase": "PHASE-004",
+      "title": "Set the packs side by side and freeze the inputs by hash",
+      "requirements": [
+        "REQ-009",
+        "REQ-010",
+        "REQ-037"
+      ],
+      "depends_on": [
+        "TASK-013",
+        "TASK-014",
+        "TASK-015"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/inputs/PACK-COMPARISON.md",
+        "docs/engineering/localized-repair-c274/inputs/INPUTS.json"
+      ],
+      "verification": [
+        "Recompute every SHA-256 of the manifest from the files.",
+        "Read the comparison table against both packs, kind by kind."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/inputs/PACK-COMPARISON.md",
+        "docs/engineering/localized-repair-c274/inputs/INPUTS.json"
+      ],
+      "worker": "inputs worker, commit 271495ad on work/c274-inputs, merged at 02838116"
+    },
+    {
+      "id": "TASK-017",
+      "phase": "PHASE-005",
+      "title": "Write the provider interface and the fake provider",
+      "requirements": [
+        "REQ-029",
+        "REQ-030"
+      ],
+      "depends_on": [
+        "TASK-010"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/runner/provider.py",
+        "docs/engineering/localized-repair-c274/runner/fake_provider.py",
+        "docs/engineering/localized-repair-c274/runner/test_runner.py"
+      ],
+      "verification": [
+        "Run the focused tests of the runner directory.",
+        "Inspect the imports of both files."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/provider.py",
+        "docs/engineering/localized-repair-c274/runner/fake_provider.py",
+        "docs/engineering/localized-repair-c274/runner/test_runner.py"
+      ]
+    },
+    {
+      "id": "TASK-018",
+      "phase": "PHASE-005",
+      "title": "Write the request composer and the start of a thread",
+      "requirements": [
+        "REQ-008",
+        "REQ-012",
+        "REQ-038"
+      ],
+      "depends_on": [
+        "TASK-017"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/runner/composer.py",
+        "docs/engineering/localized-repair-c274/runner/test_runner.py"
+      ],
+      "verification": [
+        "Run the focused tests.",
+        "Compare a composed first request of each case and route with the frozen sources, byte for byte."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/composer.py",
+        "docs/engineering/localized-repair-c274/runner/test_runner.py"
+      ]
+    },
+    {
+      "id": "TASK-019",
+      "phase": "PHASE-005",
+      "title": "Write the attempt workspace and the Blender route's tools",
+      "requirements": [
+        "REQ-011",
+        "REQ-017",
+        "REQ-018"
+      ],
+      "depends_on": [
+        "TASK-017"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/runner/workspace.py",
+        "docs/engineering/localized-repair-c274/runner/tools_blender.py",
+        "docs/engineering/localized-repair-c274/runner/test_routes.py"
+      ],
+      "verification": [
+        "Run the focused tests, the path tests among them.",
+        "List a prepared workspace and compare it with the exposure manifest's list for its route and case."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/workspace.py",
+        "docs/engineering/localized-repair-c274/runner/tools_blender.py",
+        "docs/engineering/localized-repair-c274/runner/test_routes.py"
+      ]
+    },
+    {
+      "id": "TASK-020",
+      "phase": "PHASE-005",
+      "title": "Write the OntoKin route's tools over the Agent/0.2 service",
+      "requirements": [
+        "REQ-003",
+        "REQ-015",
+        "REQ-017",
+        "REQ-018"
+      ],
+      "depends_on": [
+        "TASK-017"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/runner/tools_ontokin.py",
+        "docs/engineering/localized-repair-c274/runner/ontokin_call.py",
+        "docs/engineering/localized-repair-c274/runner/test_routes.py"
+      ],
+      "verification": [
+        "Run the focused tests, the retry and the changed-payload cases among them.",
+        "Run `git diff --stat` against the base for the product directory and confirm that nothing changed."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/tools_ontokin.py",
+        "docs/engineering/localized-repair-c274/runner/ontokin_call.py",
+        "docs/engineering/localized-repair-c274/runner/test_routes.py"
+      ]
+    },
+    {
+      "id": "TASK-021",
+      "phase": "PHASE-005",
+      "title": "Write the attempt record",
+      "requirements": [
+        "REQ-005",
+        "REQ-006",
+        "REQ-012",
+        "REQ-019"
+      ],
+      "depends_on": [
+        "TASK-017"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/runner/record.py",
+        "docs/engineering/localized-repair-c274/runner/test_runner.py"
+      ],
+      "verification": [
+        "Run the focused tests, among them the detection of a changed or removed entry and the flag for a returned identity that differs from the pinned one.",
+        "Search a written record for the marker and for any string shaped like a credential."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/record.py",
+        "docs/engineering/localized-repair-c274/runner/test_runner.py"
+      ]
+    },
+    {
+      "id": "TASK-022",
+      "phase": "PHASE-005",
+      "title": "Write the limit counters and the usage accounting",
+      "requirements": [
+        "REQ-015",
+        "REQ-016"
+      ],
+      "depends_on": [
+        "TASK-021"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/runner/limits.py",
+        "docs/engineering/localized-repair-c274/runner/usage.py",
+        "docs/engineering/localized-repair-c274/runner/test_runner.py"
+      ],
+      "verification": [
+        "Run the focused tests for each counter and for missing usage.",
+        "Search the runner for the literal values of the limits and confirm that none is a constant."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/limits.py",
+        "docs/engineering/localized-repair-c274/runner/usage.py",
+        "docs/engineering/localized-repair-c274/runner/test_runner.py"
+      ]
+    },
+    {
+      "id": "TASK-023",
+      "phase": "PHASE-005",
+      "title": "Carry each submission into the qualified staging, rebuild and judgment",
+      "requirements": [
+        "REQ-003",
+        "REQ-017"
+      ],
+      "depends_on": [
+        "TASK-019",
+        "TASK-020",
+        "TASK-021"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/runner/attempt.py",
+        "docs/engineering/localized-repair-c274/runner/finalize.py",
+        "docs/engineering/localized-repair-c274/runner/test_routes.py"
+      ],
+      "verification": [
+        "Run the focused tests on a stand-in route and on both real routes with the fake provider.",
+        "Inspect the imports of the trial's path for the scripted clients and for the answers."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/attempt.py",
+        "docs/engineering/localized-repair-c274/runner/finalize.py",
+        "docs/engineering/localized-repair-c274/runner/test_routes.py"
+      ]
+    },
+    {
+      "id": "TASK-024",
+      "phase": "PHASE-005",
+      "title": "Write the reconciliation after an interruption",
+      "requirements": [
+        "REQ-020"
+      ],
+      "depends_on": [
+        "TASK-023"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/runner/reconcile.py",
+        "docs/engineering/localized-repair-c274/runner/test_reconcile.py"
+      ],
+      "verification": [
+        "Run the focused tests that interrupt a stand-in attempt at each named point.",
+        "Read a reconciled record for the finding, the conclusion and the terminal outcome."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/reconcile.py",
+        "docs/engineering/localized-repair-c274/runner/test_reconcile.py"
+      ]
+    },
+    {
+      "id": "TASK-025",
+      "phase": "PHASE-005",
+      "title": "Write the read-only monitor and the usage account",
+      "requirements": [
+        "REQ-027",
+        "REQ-028"
+      ],
+      "depends_on": [
+        "TASK-021"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/runner/monitor.py",
+        "docs/engineering/localized-repair-c274/runner/account.py",
+        "docs/engineering/localized-repair-c274/runner/test_runner.py",
+        "docs/engineering/localized-repair-c274/MONITORING.md"
+      ],
+      "verification": [
+        "Run the focused tests, among them the write through the monitor that must fail.",
+        "Produce the account from a recorded stand-in attempt of each route and compare its lines with the record's entries."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/monitor.py",
+        "docs/engineering/localized-repair-c274/runner/account.py",
+        "docs/engineering/localized-repair-c274/runner/test_runner.py",
+        "docs/engineering/localized-repair-c274/MONITORING.md"
+      ]
+    },
+    {
+      "id": "TASK-026",
+      "phase": "PHASE-006",
+      "title": "Write the checker of the attempt record, the mechanisms and the agent's refusal",
+      "requirements": [
+        "REQ-002",
+        "REQ-019",
+        "REQ-021",
+        "REQ-022"
+      ],
+      "depends_on": [
+        "TASK-010"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/checks/attempt_record.py",
+        "docs/engineering/localized-repair-c274/checks/refusal.py",
+        "docs/engineering/localized-repair-c274/checks/test_attempt_record.py",
+        "docs/engineering/localized-repair-c274/checks/test_refusal.py",
+        "docs/engineering/localized-repair-c274/checks/CHECKS-CONTRACT.md"
+      ],
+      "verification": [
+        "Run the focused tests of the checks directory.",
+        "Run the unchanged tests of C273's checks and of C255 and compare their counts with C273's record of checks.",
+        "Inspect the imports of the checking additions."
+      ],
+      "worker": "checking worker: c82e0a10, then readings 12 to 15 and version 2 (a969da3e, e14f8882, de1080a3, 89264335) on work/c274-checks, merged at 586ea81e, 157e2c0c, a9809620, 1154af1f",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/checks/attempt_record.py",
+        "docs/engineering/localized-repair-c274/checks/refusal.py",
+        "docs/engineering/localized-repair-c274/checks/test_attempt_record.py",
+        "docs/engineering/localized-repair-c274/checks/test_refusal.py",
+        "docs/engineering/localized-repair-c274/checks/CHECKS-CONTRACT.md"
+      ]
+    },
+    {
+      "id": "TASK-027",
+      "phase": "PHASE-006",
+      "title": "Write the scoring of every class of outcome and the usage recomputation",
+      "requirements": [
+        "REQ-016",
+        "REQ-023",
+        "REQ-024"
+      ],
+      "depends_on": [
+        "TASK-026"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/checks/outcomes.py",
+        "docs/engineering/localized-repair-c274/checks/usage_check.py",
+        "docs/engineering/localized-repair-c274/checks/test_outcomes.py"
+      ],
+      "verification": [
+        "Run the focused tests with one constructed record for each row of the outcome table.",
+        "Compare the classification rules, line by line, with the table of the frozen scoring specification."
+      ],
+      "worker": "checking worker: c82e0a10, then readings 12 to 15 and version 2 (a969da3e, e14f8882, de1080a3, 89264335) on work/c274-checks, merged at 586ea81e, 157e2c0c, a9809620, 1154af1f",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/checks/outcomes.py",
+        "docs/engineering/localized-repair-c274/checks/usage_check.py",
+        "docs/engineering/localized-repair-c274/checks/test_outcomes.py"
+      ]
+    },
+    {
+      "id": "TASK-028",
+      "phase": "PHASE-006",
+      "title": "Write the end-to-end boundary controls for both routes",
+      "requirements": [
+        "REQ-025"
+      ],
+      "depends_on": [
+        "TASK-010"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/checks/boundary_controls.py",
+        "docs/engineering/localized-repair-c274/checks/test_boundary_controls.py",
+        "docs/engineering/localized-repair-c274/checks/results/boundary-controls.json"
+      ],
+      "verification": [
+        "Run the controls and read, for each tolerance and route, the pair of verdicts at the limit and just beyond it.",
+        "Recompute one boundary value by hand from the artifact's stored number and the tolerance."
+      ],
+      "worker": "checking worker: c82e0a10, then readings 12 to 15 and version 2 (a969da3e, e14f8882, de1080a3, 89264335) on work/c274-checks, merged at 586ea81e, 157e2c0c, a9809620, 1154af1f",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/checks/boundary_controls.py",
+        "docs/engineering/localized-repair-c274/checks/test_boundary_controls.py",
+        "docs/engineering/localized-repair-c274/checks/results/boundary-controls.json"
+      ]
+    },
+    {
+      "id": "TASK-029",
+      "phase": "PHASE-006",
+      "title": "Write the OntoKin route's end-to-end controls for a changed default and a missing pin",
+      "requirements": [
+        "REQ-026"
+      ],
+      "depends_on": [
+        "TASK-010"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/checks/ontokin_parity_controls.py",
+        "docs/engineering/localized-repair-c274/checks/test_ontokin_parity_controls.py"
+      ],
+      "verification": [
+        "Run both controls with their clean twins and read the fault codes.",
+        "Compare the two faults with the entries of C273's controls table that name them as open on the OntoKin route."
+      ],
+      "worker": "checking worker: c82e0a10, then readings 12 to 15 and version 2 (a969da3e, e14f8882, de1080a3, 89264335) on work/c274-checks, merged at 586ea81e, 157e2c0c, a9809620, 1154af1f",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/checks/ontokin_parity_controls.py",
+        "docs/engineering/localized-repair-c274/checks/test_ontokin_parity_controls.py"
+      ]
+    },
+    {
+      "id": "TASK-030",
+      "phase": "PHASE-007",
+      "title": "Integrate the three streams and run both routes with the fake provider",
+      "requirements": [
+        "REQ-003",
+        "REQ-008",
+        "REQ-011",
+        "REQ-027",
+        "REQ-028"
+      ],
+      "depends_on": [
+        "TASK-016",
+        "TASK-022",
+        "TASK-023",
+        "TASK-024",
+        "TASK-025",
+        "TASK-027",
+        "TASK-028",
+        "TASK-029"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/runner/controls.py",
+        "docs/engineering/localized-repair-c274/CONTROLS.md",
+        "docs/engineering/localized-repair-c274/evidence/controls/RUNNER-CONTROLS.json"
+      ],
+      "verification": [
+        "Run the focused tests of the three directories on the merged tree.",
+        "Read the six judged outcomes and their records.",
+        "Follow one running fake-provider attempt with the monitor."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/controls.py",
+        "docs/engineering/localized-repair-c274/CONTROLS.md",
+        "docs/engineering/localized-repair-c274/evidence/controls/RUNNER-CONTROLS.json"
+      ]
+    },
+    {
+      "id": "TASK-031",
+      "phase": "PHASE-007",
+      "title": "Drive an attempt to each limit and exercise missing usage",
+      "requirements": [
+        "REQ-015",
+        "REQ-016"
+      ],
+      "depends_on": [
+        "TASK-030"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/runner/controls.py",
+        "docs/engineering/localized-repair-c274/evidence/controls/RUNNER-CONTROLS.json"
+      ],
+      "verification": [
+        "Run the limit controls on both routes and read the terminal cause of each.",
+        "Run the stalled-build control and compare the elapsed time of the tool call with the admitted limit.",
+        "Compare the checking path's recomputed token sum with the runner's counter for each control run."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/controls.py",
+        "docs/engineering/localized-repair-c274/evidence/controls/RUNNER-CONTROLS.json"
+      ]
+    },
+    {
+      "id": "TASK-032",
+      "phase": "PHASE-007",
+      "title": "Test the access boundary and the permitted feedback",
+      "requirements": [
+        "REQ-011",
+        "REQ-012",
+        "REQ-018"
+      ],
+      "depends_on": [
+        "TASK-030"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/runner/access_boundary.py",
+        "docs/engineering/localized-repair-c274/evidence/controls/ACCESS-BOUNDARY.json"
+      ],
+      "verification": [
+        "Run the boundary tests on both routes and read each refusal in the record.",
+        "Run the feedback tests and search every recorded tool response for an expected value, a score or a verdict of the evaluator."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/access_boundary.py",
+        "docs/engineering/localized-repair-c274/evidence/controls/ACCESS-BOUNDARY.json"
+      ]
+    },
+    {
+      "id": "TASK-033",
+      "phase": "PHASE-007",
+      "title": "Exercise authorship, the mechanisms of refusal and every class of outcome",
+      "requirements": [
+        "REQ-017",
+        "REQ-021",
+        "REQ-022",
+        "REQ-023"
+      ],
+      "depends_on": [
+        "TASK-030"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/runner/controls.py",
+        "docs/engineering/localized-repair-c274/CONTROLS.md"
+      ],
+      "verification": [
+        "Run the controls and compare each recorded outcome with the row of the frozen outcome table that it is meant to produce.",
+        "Trace file access during one fake-provider attempt of each route and compare the opened paths with the answers, the endpoints, the manifest's patch and the corpus's candidates.",
+        "Read the mechanism named in each refusal record of each route."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/controls.py",
+        "docs/engineering/localized-repair-c274/CONTROLS.md"
+      ]
+    },
+    {
+      "id": "TASK-034",
+      "phase": "PHASE-007",
+      "title": "Exercise timeouts, incidents and interruptions through the complete runner",
+      "requirements": [
+        "REQ-020",
+        "REQ-024"
+      ],
+      "depends_on": [
+        "TASK-030"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/runner/controls.py",
+        "docs/engineering/localized-repair-c274/CONTROLS.md"
+      ],
+      "verification": [
+        "Run the incident and the interruption controls on both routes.",
+        "After each, read the accepted store and compare it with the last accepted revision.",
+        "Read the primary counts and the sensitivity summary side by side."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/controls.py",
+        "docs/engineering/localized-repair-c274/CONTROLS.md"
+      ]
+    },
+    {
+      "id": "TASK-035",
+      "phase": "PHASE-007",
+      "title": "Run the boundary and parity controls on the integrated path and write the controls table",
+      "requirements": [
+        "REQ-024",
+        "REQ-025",
+        "REQ-026"
+      ],
+      "depends_on": [
+        "TASK-031",
+        "TASK-032",
+        "TASK-033",
+        "TASK-034"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/runner/controls_table.py",
+        "docs/engineering/localized-repair-c274/runner/parity_through_runner.py",
+        "docs/engineering/localized-repair-c274/CONTROLS.md",
+        "docs/engineering/localized-repair-c274/evidence/controls/PARITY-THROUGH-RUNNER.json"
+      ],
+      "verification": [
+        "Run all controls once more at one revision and compare the table with their output.",
+        "Compare the table's list of faults with the list in the frozen scoring specification."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/controls_table.py",
+        "docs/engineering/localized-repair-c274/runner/parity_through_runner.py",
+        "docs/engineering/localized-repair-c274/CONTROLS.md",
+        "docs/engineering/localized-repair-c274/evidence/controls/PARITY-THROUGH-RUNNER.json"
+      ]
+    },
+    {
+      "id": "TASK-036",
+      "phase": "PHASE-008",
+      "title": "Write the provider adapter for the chosen method",
+      "requirements": [
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-008",
+        "REQ-029",
+        "REQ-030"
+      ],
+      "depends_on": [
+        "TASK-012",
+        "TASK-030"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/runner/adapter.py",
+        "docs/engineering/localized-repair-c274/runner/mcp_bridge.py",
+        "docs/engineering/localized-repair-c274/runner/recorder.py",
+        "docs/engineering/localized-repair-c274/runner/test_adapter.py"
+      ],
+      "verification": [
+        "Compare the commit of the adapter with the commit of the owner's recorded choice in the branch's history.",
+        "Run the adapter's tests and the runner's tests with the fake provider through the same interface.",
+        "Inspect the adapter's imports."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/adapter.py",
+        "docs/engineering/localized-repair-c274/runner/mcp_bridge.py",
+        "docs/engineering/localized-repair-c274/runner/recorder.py",
+        "docs/engineering/localized-repair-c274/runner/test_adapter.py"
+      ]
+    },
+    {
+      "id": "TASK-037",
+      "phase": "PHASE-008",
+      "title": "Check what a thread actually receives on the chosen method",
+      "requirements": [
+        "REQ-004",
+        "REQ-011",
+        "REQ-012"
+      ],
+      "depends_on": [
+        "TASK-036"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/evidence/received-information/RECEIVED.json",
+        "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md",
+        "docs/engineering/localized-repair-c274/runner/received.py"
+      ],
+      "verification": [
+        "Compare the captured request with the composed request, byte for byte, and list every difference.",
+        "With a command-line client, ask for each of its own functions from a scripted thread and read the refusal."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/evidence/received-information/RECEIVED.json",
+        "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md",
+        "docs/engineering/localized-repair-c274/runner/received.py"
+      ]
+    },
+    {
+      "id": "TASK-038",
+      "phase": "PHASE-008",
+      "title": "Make the connectivity check on a toy task, where it is needed and authorized",
+      "requirements": [
+        "REQ-007",
+        "REQ-028",
+        "REQ-030",
+        "REQ-037"
+      ],
+      "depends_on": [
+        "TASK-036"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/evidence/toy-task/TOY-TASK.json",
+        "docs/engineering/localized-repair-c274/runner/toy_task.py"
+      ],
+      "verification": [
+        "Read the toy task's record for its purpose, its calls and its usage, and compare the usage fields with the mapping of the execution contract.",
+        "Search every request in this scope's records for the keyed-rack design, the three requests and the frozen inputs."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/evidence/toy-task/TOY-TASK.json",
+        "docs/engineering/localized-repair-c274/runner/toy_task.py"
+      ]
+    },
+    {
+      "id": "TASK-039",
+      "phase": "PHASE-008",
+      "title": "Measure the token and time workload",
+      "requirements": [
+        "REQ-013"
+      ],
+      "depends_on": [
+        "TASK-036",
+        "TASK-016",
+        "TASK-030"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/WORKLOAD.md",
+        "docs/engineering/localized-repair-c274/evidence/workload/COUNTS.json",
+        "docs/engineering/localized-repair-c274/evidence/workload/TOOL-DURATIONS.json",
+        "docs/engineering/localized-repair-c274/runner/count_tokens.py"
+      ],
+      "verification": [
+        "Count one first request a second time with the stated mechanism and compare.",
+        "Time each exposed operation again and compare with the record.",
+        "Check that every figure stands beside its frozen limit."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/WORKLOAD.md",
+        "docs/engineering/localized-repair-c274/evidence/workload/COUNTS.json",
+        "docs/engineering/localized-repair-c274/evidence/workload/TOOL-DURATIONS.json",
+        "docs/engineering/localized-repair-c274/runner/count_tokens.py"
+      ]
+    },
+    {
+      "id": "TASK-040",
+      "phase": "PHASE-008",
+      "title": "Write the priced proposal",
+      "requirements": [
+        "REQ-007"
+      ],
+      "depends_on": [
+        "TASK-039"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/PRICED-PROPOSAL.md"
+      ],
+      "verification": [
+        "Compute the ceiling of counted tokens and the priced upper bound again from the admitted limits and the recorded rates.",
+        "Search the scope's records for the word small beside a cost and for a figure in money dated before the rates."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/PRICED-PROPOSAL.md"
+      ]
+    },
+    {
+      "id": "TASK-041",
+      "phase": "PHASE-008",
+      "title": "Put the workload before the owner and record the decision to keep or amend",
+      "requirements": [
+        "REQ-006",
+        "REQ-014"
+      ],
+      "depends_on": [
+        "TASK-039",
+        "TASK-040"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/PLAN-DECISION.md",
+        "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json"
+      ],
+      "verification": [
+        "Compare the decision record with the owner's words in the session.",
+        "Compute the SHA-256 of the run plan and compare it with the recorded value."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/PLAN-DECISION.md",
+        "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json"
+      ]
+    },
+    {
+      "id": "TASK-042",
+      "phase": "PHASE-009",
+      "title": "Write the launch command and its README",
+      "requirements": [
+        "REQ-007",
+        "REQ-011",
+        "REQ-022",
+        "REQ-031"
+      ],
+      "depends_on": [
+        "TASK-041"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/runner/qualify_trial.py",
+        "docs/engineering/localized-repair-c274/runner/test_launch.py",
+        "docs/engineering/localized-repair-c274/README.md"
+      ],
+      "verification": [
+        "Run the command with a changed input, with a missing value in a draft admission record and with an unclean tree, and read each refusal.",
+        "Print the command's schedule without running it and compare it with the frozen order."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/runner/qualify_trial.py",
+        "docs/engineering/localized-repair-c274/runner/test_launch.py",
+        "docs/engineering/localized-repair-c274/README.md"
+      ]
+    },
+    {
+      "id": "TASK-043",
+      "phase": "PHASE-009",
+      "title": "Run the complete schedule with the fake provider and C273's scripted package",
+      "requirements": [
+        "REQ-002",
+        "REQ-005",
+        "REQ-017",
+        "REQ-022",
+        "REQ-031"
+      ],
+      "depends_on": [
+        "TASK-042"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/evidence/schedule-run/SCHEDULE-RUN.json",
+        "docs/engineering/localized-repair-c274/evidence/schedule-run/summarize.py",
+        "docs/engineering/localized-repair-c274/evidence/c273-package/PACKAGE-RUN.json",
+        "docs/engineering/localized-repair-c274/evidence/c273-package/summarize.py"
+      ],
+      "verification": [
+        "Count the attempts, the valid and the invalid ones, and compare their order with the frozen plan.",
+        "Run C273's package at the scope's revision and compare its results with C273's recorded run.",
+        "Read the SHA-256 of the configuration in every attempt record."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/evidence/schedule-run/SCHEDULE-RUN.json",
+        "docs/engineering/localized-repair-c274/evidence/schedule-run/summarize.py",
+        "docs/engineering/localized-repair-c274/evidence/c273-package/PACKAGE-RUN.json",
+        "docs/engineering/localized-repair-c274/evidence/c273-package/summarize.py"
+      ]
+    },
+    {
+      "id": "TASK-044",
+      "phase": "PHASE-009",
+      "title": "Write the trial admission record",
+      "requirements": [
+        "REQ-004",
+        "REQ-009",
+        "REQ-010",
+        "REQ-018",
+        "REQ-032"
+      ],
+      "depends_on": [
+        "TASK-043"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/TRIAL-ADMISSION.json",
+        "docs/engineering/localized-repair-c274/runner/admission.py"
+      ],
+      "verification": [
+        "Recompute every hash in the record from the files at the run's revision.",
+        "Check each blocking requirement of the run plan against an entry of the record.",
+        "Compute the SHA-256 of the run plan and of C273's admission record and compare them with their recorded values."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/TRIAL-ADMISSION.json",
+        "docs/engineering/localized-repair-c274/runner/admission.py"
+      ]
+    },
+    {
+      "id": "TASK-045",
+      "phase": "PHASE-009",
+      "title": "Bring the list of remaining trial requirements up to date",
+      "requirements": [
+        "REQ-034",
+        "REQ-036"
+      ],
+      "depends_on": [
+        "TASK-044",
+        "TASK-006"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/REMAINING-REQUIREMENTS.md"
+      ],
+      "verification": [
+        "Compare the list's entries with C273's list, entry by entry.",
+        "Compute the SHA-256 of C273's list and compare it with its value at the base revision."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REMAINING-REQUIREMENTS.md"
+      ]
+    },
+    {
+      "id": "TASK-046",
+      "phase": "PHASE-010",
+      "title": "Run the checks that the changed scope requires and classify failures against main",
+      "requirements": [
+        "REQ-039"
+      ],
+      "depends_on": [
+        "TASK-045"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/evidence/CHECKS.json"
+      ],
+      "verification": [
+        "Read the driver's summary and the focused results and compare them with the record of checks.",
+        "Compare each failure, error and skip with main's recorded run by test identifier and reason."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "id": "TASK-047",
+      "phase": "PHASE-010",
+      "title": "Publish the evidence and write the report",
+      "requirements": [
+        "REQ-037",
+        "REQ-041",
+        "REQ-043",
+        "REQ-044"
+      ],
+      "depends_on": [
+        "TASK-046"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/REPORT.md",
+        "docs/engineering/localized-repair-c274/SETUP-EFFORT.md",
+        "docs/engineering/localized-repair-c274/evidence/accounts/toy-task.md"
+      ],
+      "verification": [
+        "Compare the files that the evidence receipt lists with the staged payload, ignored files included.",
+        "Search the report for a statement about a model's performance, about an advantage or about readiness beyond the stated limits.",
+        "Compare the report's table of failed and superseded runs with the retained output directories."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REPORT.md",
+        "docs/engineering/localized-repair-c274/SETUP-EFFORT.md",
+        "docs/engineering/localized-repair-c274/evidence/accounts/toy-task.md"
+      ]
+    },
+    {
+      "id": "TASK-048",
+      "phase": "PHASE-010",
+      "title": "Audit every requirement and every changed file",
+      "requirements": [
+        "REQ-002",
+        "REQ-006",
+        "REQ-007",
+        "REQ-029",
+        "REQ-030",
+        "REQ-036",
+        "REQ-038",
+        "REQ-042",
+        "REQ-044"
+      ],
+      "depends_on": [
+        "TASK-047"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ],
+      "verification": [
+        "Run `git diff --name-only` against the base and assign every changed file to a requirement.",
+        "Compare the bytes of every preserved path with the base revision.",
+        "Search all requests recorded in this scope for the three requests and the keyed-rack design."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+      ],
+      "worker": "an auditing subagent of the Director's session drafted it read-only (two passes); the Director verified and committed it"
+    },
+    {
+      "id": "TASK-049",
+      "phase": "PHASE-010",
+      "title": "Obtain the independent review of the exact candidate",
+      "requirements": [
+        "REQ-002",
+        "REQ-006",
+        "REQ-009",
+        "REQ-010",
+        "REQ-014",
+        "REQ-018",
+        "REQ-021",
+        "REQ-033"
+      ],
+      "depends_on": [
+        "TASK-048"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/evidence/review-1/REVIEW.md",
+        "docs/engineering/localized-repair-c274/evidence/review-1/RESPONSE.md",
+        "docs/engineering/localized-repair-c274/evidence/review-2/REVIEW.md",
+        "docs/engineering/localized-repair-c274/evidence/review-2/RESPONSE.md",
+        "docs/engineering/localized-repair-c274/evidence/review-3/REVIEW.md"
+      ],
+      "verification": [
+        "Read the review record against the candidate's revision and the eight exit points.",
+        "Confirm from the task record that the reviewer wrote no file of the candidate."
+      ],
+      "worker": "independent reviewer: one fresh-context subagent of the Director's session; review 1 of a98d3cf5 (9f4aebb0, retained at 2162cfc6), review 2 of 5dd94bb1 (efff921c, retained at e1dbb130); review 3 of 5133e27c (00453fcb, retained at a9cf41b4): no mandatory finding",
+      "evidence": [
+        "docs/engineering/localized-repair-c274/evidence/review-1/REVIEW.md",
+        "docs/engineering/localized-repair-c274/evidence/review-1/RESPONSE.md",
+        "docs/engineering/localized-repair-c274/evidence/review-2/REVIEW.md",
+        "docs/engineering/localized-repair-c274/evidence/review-2/RESPONSE.md",
+        "docs/engineering/localized-repair-c274/evidence/review-3/REVIEW.md"
+      ]
+    },
+    {
+      "id": "TASK-050",
+      "phase": "PHASE-011",
+      "title": "Integrate under the lease and verify the resulting main",
+      "requirements": [
+        "REQ-039",
+        "REQ-040"
+      ],
+      "depends_on": [
+        "TASK-049"
+      ],
+      "status": "in_progress",
+      "artifacts": [
+        "Merged pull request of the scope",
+        "docs/engineering/localized-repair-c274/INTEGRATION.json"
+      ],
+      "verification": [
+        "Run `git ls-remote --heads origin` before and after the merge.",
+        "Run the applicable checks on the resulting main and record them."
+      ]
+    },
+    {
+      "id": "TASK-051",
+      "phase": "PHASE-011",
+      "title": "Resolve the branches and the worktrees",
+      "requirements": [
+        "REQ-040"
+      ],
+      "depends_on": [
+        "TASK-050"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "Record of the disposition of branches and worktrees in docs/engineering/localized-repair-c274/INTEGRATION.json"
+      ],
+      "verification": [
+        "Run `git worktree list`, `git branch -a` and `git ls-remote --heads origin`."
+      ]
+    },
+    {
+      "id": "TASK-052",
+      "phase": "PHASE-011",
+      "title": "Close the scope: memory reconciliation, records, tracker readback and closing report",
+      "requirements": [
+        "REQ-035",
+        "REQ-038",
+        "REQ-040",
+        "REQ-042"
+      ],
+      "depends_on": [
+        "TASK-051"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "Closing report in the session's reply to the owner",
+        "docs/workflow/tasks/C274/SESSION.md",
+        "STATUS.md and docs/workflow/CURRENT.json on main"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/chat_workflow.py check` and the knowledge summary's drift check on the resulting main.",
+        "Run the plan helper's `show` for both plans and compare the result with the closing report.",
+        "Search the scope's records for an attempt of a real model on a frozen case."
+      ]
+    }
+  ],
+  "checks": [],
+  "completion": {
+    "implementation_commit": null,
+    "merge_commit": null,
+    "pull_request": "https://github.com/Omegapy/OntoKin/pull/293",
+    "branch_disposition": "active",
+    "evidence": []
+  },
+  "owner_decisions": [
+    {
+      "decision": "model and method (REQ-004)",
+      "asked_at": "TASK-012",
+      "answer": "The runner starts the installed claude CLI (Claude Code) as a fresh non-interactive session per attempt, on the owner's subscription; model claude-opus-5-5. The owner wrote: 'I don't want to use API. I want to use my subscription to do this.' and chose 'Runner starts claude CLI' over a subagent of the local agent's session and a desktop session per attempt.",
+      "date": "2026-11-29",
+      "record": "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md"
+    },
+    {
+      "decision": "reasoning setting (REQ-005)",
+      "asked_at": "TASK-012",
+      "answer": "effort medium on every attempt of both routes",
+      "date": "2026-11-29",
+      "record": "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md"
+    },
+    {
+      "decision": "authorization and ceiling (REQ-007)",
+      "asked_at": "TASK-012",
+      "answer": "Subscription use, not billed per token; in this scope a capture of what the client sends to a local recorder (no model call) and one toy-task call; no measured attempt authorized in this scope",
+      "date": "2026-11-29",
+      "record": "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md"
+    },
+    {
+      "decision": "real call on a toy task (REQ-030)",
+      "asked_at": "TASK-012 (ahead of TASK-038, with its reason stated)",
+      "answer": "one toy-task call authorized",
+      "date": "2026-11-29",
+      "record": "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md"
+    },
+    {
+      "decision": "TRD markup revision",
+      "asked_at": "TASK-003",
+      "answer": "to-trd markup-only revision 3 approved",
+      "date": "2026-11-29",
+      "record": "docs/workflow/tasks/C274/PLAN.md"
+    },
+    {
+      "decision": "token counting of the workload (REQ-013)",
+      "asked_at": "TASK-039",
+      "answer": "Neutral counting calls on the subscription: the composed system text, tools, starting design and representative tool responses with the instruction to reply OK; the case requests are never sent and their bytes are estimated and labelled so",
+      "date": "2026-11-29",
+      "record": "docs/engineering/localized-repair-c274/WORKLOAD.md"
+    },
+    {
+      "decision": "the account email that Claude Code adds in subscription mode",
+      "asked_at": "TASK-037",
+      "answer": "Accepted as a named limit; isolation from the account identity is not established; the address is written to no committed record",
+      "date": "2026-11-29",
+      "record": "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md"
+    },
+    {
+      "decision": "README note (owner's direction, outside the plan's tasks)",
+      "asked_at": "owner's message during PHASE-007",
+      "answer": "The owner asked for a note in the project's README: 'We're not training a AI model here. We are making a tool that AI can use to create 3D shapes and animations.' Added under the README's tagline.",
+      "date": "2026-11-29",
+      "record": "README.md"
+    },
+    {
+      "decision": "keep or amend the frozen plan (REQ-014)",
+      "asked_at": "TASK-041",
+      "answer": "Amend: inputPlusOutputTokensPerAttempt 32,000 to 128,000 for both routes; temperature and topP not settable; seed and serving fingerprint null; everything else unchanged",
+      "date": "2026-11-29",
+      "record": "docs/engineering/localized-repair-c274/PLAN-DECISION.md"
+    }
+  ],
+  "next_action": "Obtain review 3 of the candidate after review 2's fixes (TASK-049); then PHASE-011.",
+  "blockers": [],
+  "owner_waivers": [],
+  "tracker_reports": [
+    {
+      "at_utc": "2026-11-29T17:00Z",
+      "task": "TASK-007",
+      "requirement": "REQ-035",
+      "observed": "The plan helper's show PLAN-20261129-53596DA6 reports revision 4, status ready, validation pass (canonical SHA-256 35097ab6c60a9c1678320fce6d15312899177fb9763ab40a5b02a709ef365086); docs/workflow/tasks/C273/task.json records status done, and CURRENT and STATUS record C273 as complete.",
+      "proposed_invocation": "to-implementation-plan: retire PLAN-20261129-53596DA6 with the reason: C273 was executed and closed under its task ledger docs/workflow/tasks/C273/task.json, and this tracker was not used during execution (DEC-004 of that plan); the ledger is the record of what was done.",
+      "basis": "DEC-014 of PLAN-20261129-EA9AD717. The tracker's lifecycle rules say that a retired plan preserves a completed or inactive plan and deletes no file.",
+      "session_action": "Reported to the owner in conversation; the session changes neither tracker by itself. TASK-052 reads the tracker back at closing.",
+      "owner_invocation": null
+    }
+  ]
+}

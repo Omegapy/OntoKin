@@ -1,0 +1,107 @@
+{
+  "schema": "ontokin.c274.openusd-inventory/1",
+  "task": "C274",
+  "requirement": "REQ-036",
+  "observed_at_utc": "2026-11-29T16:58:47Z",
+  "host": {
+    "operating_system": "macOS 26.6.2 (25G83)",
+    "architecture": "arm64",
+    "label": "the owner's Mac, on which C272 and C273 ran"
+  },
+  "tools": [
+    {
+      "tool": "usdcat",
+      "path": "/usr/bin/usdcat",
+      "bytes": 952000,
+      "sha256": "1f41a54ef3b1ee0e06d1d2534b391202a1ba621a707b772e0bee195f47988672",
+      "reported_version": "Apple USD Tools (0.25.2)",
+      "architectures": "Mach-O universal binary: x86_64 and arm64e (file)"
+    },
+    {
+      "tool": "usdchecker",
+      "path": "/usr/bin/usdchecker",
+      "bytes": 957040,
+      "sha256": "4fea0b3fd48764b8dc356db5e74cd2db40520b44b407fb78aec8b80fd66d5ec5",
+      "reported_version": "Apple USD Tools (0.25.2)",
+      "architectures": "Mach-O universal binary: x86_64 and arm64e (file)"
+    },
+    {
+      "tool": "usdcrush",
+      "path": "/usr/bin/usdcrush",
+      "bytes": 1073232,
+      "sha256": "4cd10a1f71c3d2a2b78a20bc5352268a3d6a483cd6a3018d1534dec5fa211f2e",
+      "reported_version": "Apple USD Tools (0.25.2)",
+      "architectures": "Mach-O universal binary: x86_64 and arm64e (file)"
+    },
+    {
+      "tool": "usdextract",
+      "path": "/usr/bin/usdextract",
+      "bytes": 957280,
+      "sha256": "28547153a480006be391c7d2d0f8f424fa898849b2dee37cef11a8fe3c9569a2",
+      "reported_version": "Apple USD Tools (0.25.2)",
+      "architectures": "Mach-O universal binary: x86_64 and arm64e (file)"
+    },
+    {
+      "tool": "usdrecord",
+      "path": "/usr/bin/usdrecord",
+      "bytes": 1206544,
+      "sha256": "ee359cba3ec3f5dd1f69404f31fa51da554484fe242c16efca15299d3472c832",
+      "reported_version": "Apple USD Tools (0.25.2)",
+      "architectures": "Mach-O universal binary: x86_64 and arm64e (file)"
+    },
+    {
+      "tool": "usdtree",
+      "path": "/usr/bin/usdtree",
+      "bytes": 940336,
+      "sha256": "571ee102f71016eeeb8d60f28dc850fef512b40571f7d021523afe0753ba7b89",
+      "reported_version": "Apple USD Tools (0.25.2)",
+      "architectures": "Mach-O universal binary: x86_64 and arm64e (file)"
+    },
+    {
+      "tool": "usdzip",
+      "path": "/usr/bin/usdzip",
+      "bytes": 1913504,
+      "sha256": "c407267eee8f28e4c9342dbeb24a843b3e3f0d0eec6055a79cf9a41eb598d1ec",
+      "reported_version": "Apple USD Tools (0.25.2)",
+      "architectures": "Mach-O universal binary: x86_64 and arm64e (file)"
+    }
+  ],
+  "commands": [
+    "ls -la /usr/bin/usd*",
+    "shasum -a 256 /usr/bin/usd*",
+    "file /usr/bin/usd*",
+    "/usr/bin/<tool> --version for each tool",
+    "sw_vers",
+    "pkgutil --file-info /usr/bin/usdcat",
+    "csrutil status",
+    "diskutil info /"
+  ],
+  "provenance": {
+    "part_of_the_operating_system": true,
+    "evidence": "The tools lie in /usr/bin, which is on the sealed, read-only system volume: diskutil info / reports an APFS volume snapshot named com.apple.os.update-…, System Integrity Protection is enabled, and pkgutil --file-info /usr/bin/usdcat names only the volume / and no installer package, as for other files of the system snapshot. Each tool reports 'Apple USD Tools (0.25.2)'.",
+    "installed_by_this_scope": false
+  },
+  "method_limits": "Only the files' metadata, digests and the --version output were read. No USD file was read, written, converted or validated, no help text beyond --version was needed, and no OpenUSD Python module was looked for.",
+  "correction": {
+    "earlier_statements": [
+      {
+        "source": "docs/engineering/localized-repair-c253/PROTOCOL.md",
+        "statement": "No OpenUSD command or standalone package was found in bounded environment probes.",
+        "probe_host": "CPython 3.12.14 on Linux x86-64, as the same file records for C253's observations; it adds that absence in bounded probes does not establish absence on the owner's other machines."
+      },
+      {
+        "source": "docs/engineering/localized-repair-c273/REMAINING-TRIAL-REQUIREMENTS.md, entry T8",
+        "statement": "No OpenUSD command or package on this host (C253)",
+        "probe_host": "the Linux host of C253's probe, which T8 cites; 'this host' there does not describe the owner's Mac"
+      }
+    ],
+    "corrected_statement": "On the owner's Mac (macOS 26.6.2, arm64) the operating system provides seven OpenUSD command-line tools, Apple USD Tools 0.25.2, in /usr/bin. This changes the inventory only.",
+    "frozen_files_changed": false,
+    "how_carried_forward": "The updated list of remaining trial requirements (REQ-034) states for T8 what is installed and that the assessment remains open."
+  },
+  "nonclaims": [
+    "The OpenUSD-native route is neither available as a qualified route, nor assessed, nor qualified on the strength of these tools.",
+    "The roster of the trial stays at two routes, OntoKin and direct Blender/Python; RUN-PLAN.json's routeRoster.openusd_native stays as it is.",
+    "No OpenUSD authoring was attempted, and no statement is made about what these tools can author, read or validate."
+  ]
+}

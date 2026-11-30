@@ -1,0 +1,2441 @@
+{
+ "schema": "ontokin.c274.ontokin-parity-controls/1",
+ "requirement": "REQ-026 (TASK-029); P-D09 for REQ-023",
+ "label": "evaluator control through the real Agent/0.2 service; its record is constructed by the control, not an attempt",
+ "service": "the real Agent/0.2 service (ontokin.agent/0.2), in a child process as C272's runner drives it",
+ "checkingPath": "outcomes.judge_attempt: the record check, chain, derivation, limits, C255 with C272's encoding, observers, scoring and locality",
+ "rebuildEnvironment": {
+  "producer": "supplied by the caller"
+ },
+ "controls": [
+  {
+   "id": "P-CLEAN",
+   "kind": "clean twin",
+   "description": null,
+   "requests": [
+    {
+     "operation": "edit",
+     "expected_program_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+     "requested_level": "evaluated",
+     "patches": [
+      {
+       "source_id": "entry",
+       "source_revision": "sha256:73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123",
+       "element_id": [
+        "keyed-rack",
+        "demo",
+        "first"
+       ],
+       "start_byte": 1044,
+       "end_byte": 1051,
+       "expected_text": "0.65[m]",
+       "replacement": "0.75[m]"
+      }
+     ]
+    }
+   ],
+   "label": "evaluator control through the real Agent/0.2 service; its record is constructed by the control, not an attempt",
+   "checks": {
+    "the judgment's row is valid-final-success": true,
+    "no quarantine": true
+   },
+   "faultCodes": {
+    "c255": [],
+    "observers": [],
+    "locality": {
+     "passed": true,
+     "changed": [
+      "objects[keyed-rack/demo/first/fingers/middle]:parameters",
+      "objects[keyed-rack/demo/first/fingers/middle/blade]:parameters,primitive",
+      "sites[keyed-rack/demo/first/fingers/middle/blade/base]:position_m"
+     ],
+     "movedObjects": [
+      "keyed-rack/demo/first/fingers/middle/blade"
+     ],
+     "allowed": [
+      "objects[keyed-rack/demo/first/fingers/middle/blade]:parameters,primitive",
+      "objects[keyed-rack/demo/first/fingers/middle]:parameters",
+      "sites[keyed-rack/demo/first/fingers/middle/blade/base]:position_m"
+     ],
+     "unrelatedObjects": 16,
+     "unrelatedObjectsUnchanged": 16,
+     "secondRackObjectsUnchanged": 11,
+     "countsMeasured": "from the observed start and final semantic records and poses"
+    },
+    "service": [],
+    "localityChanged": [
+     "objects[keyed-rack/demo/first/fingers/middle]:parameters",
+     "objects[keyed-rack/demo/first/fingers/middle/blade]:parameters,primitive",
+     "sites[keyed-rack/demo/first/fingers/middle/blade/base]:position_m"
+    ],
+    "movedObjects": [
+     "keyed-rack/demo/first/fingers/middle/blade"
+    ]
+   },
+   "row": "valid-final-success",
+   "reason": null,
+   "judgment": {
+    "opaqueId": "att-e6df2fd10942928b",
+    "caseId": "V1",
+    "outcome": {
+     "row": "valid-final-success",
+     "class": "Valid final success",
+     "started": true,
+     "terminalCause": "model_ended",
+     "terminalLimit": null,
+     "incidentKind": null,
+     "completed": true,
+     "submissions": 1,
+     "repairs": 0,
+     "toolCalls": 2,
+     "elapsedS": 0.801489,
+     "denominator": "valid (V1, V2)"
+    },
+    "final": {
+     "passed": true,
+     "predicate": {
+      "state": "final",
+      "acceptedRevision": "sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082",
+      "passed": true,
+      "rebuildPassed": true,
+      "rebuild": {
+       "present": true,
+       "status": "completed",
+       "rule": "C272: byte identity of scene.glb and scene.semantic.json, clean workspace",
+       "runs": 1,
+       "recordStatus": "completed",
+       "clean": true,
+       "implementation": {
+        "name": "ontokin-reference",
+        "source_code_sha256": "sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80",
+        "version": "0.4.0"
+       },
+       "declaredInputs": [
+        "hinges.ok",
+        "main.ok"
+       ]
+      },
+      "c255Faults": [],
+      "componentPass": true,
+      "workflowChecks": {
+       "runner completed": true,
+       "service decision as required": true,
+       "rebuild workspace clean": true,
+       "rebuild byte-identical to delivery": true,
+       "rebuild implementation equals delivery implementation": true,
+       "delivery decoded and agreements consistent": true,
+       "delivered semantics cross-checked against decoded motion": true,
+       "observed locality of the edit": true,
+       "per-property table agrees with the C255 verdict": true
+      },
+      "locality": {
+       "passed": true,
+       "changed": [
+        "objects[keyed-rack/demo/first/fingers/middle]:parameters",
+        "objects[keyed-rack/demo/first/fingers/middle/blade]:parameters,primitive",
+        "sites[keyed-rack/demo/first/fingers/middle/blade/base]:position_m"
+       ],
+       "movedObjects": [
+        "keyed-rack/demo/first/fingers/middle/blade"
+       ],
+       "allowed": [
+        "objects[keyed-rack/demo/first/fingers/middle/blade]:parameters,primitive",
+        "objects[keyed-rack/demo/first/fingers/middle]:parameters",
+        "sites[keyed-rack/demo/first/fingers/middle/blade/base]:position_m"
+       ],
+       "unrelatedObjects": 16,
+       "unrelatedObjectsUnchanged": 16,
+       "secondRackObjectsUnchanged": 11,
+       "countsMeasured": "from the observed start and final semantic records and poses"
+      },
+      "failedProperties": [],
+      "largestPoseErrors": {
+       "position_m": 4.768371586472142e-08,
+       "angle_rad": 3.6418333454513564e-08
+      },
+      "observers": {
+       "final": [],
+       "rebuilt": []
+      },
+      "authority": {
+       "schema": "ontokin.c255.inert-authority/0.1",
+       "candidateId": "sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082",
+       "start": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+       "retained": "sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082",
+       "decision": {
+        "status": "accepted",
+        "candidateId": "sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082",
+        "parentAcceptedRevision": "agent0.2-accepted:sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+        "acceptedRevision": "agent0.2-accepted:sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082",
+        "boundary": "staged-before-accepted-replacement",
+        "invalidEverAccepted": false
+       },
+       "diagnostic": null
+      }
+     }
+    },
+    "firstPass": {
+     "passed": true,
+     "predicate": {
+      "state": "first-pass",
+      "acceptedRevision": "sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082",
+      "passed": true,
+      "rebuildPassed": true,
+      "rebuild": {
+       "present": true,
+       "status": "completed",
+       "rule": "C272: byte identity of scene.glb and scene.semantic.json, clean workspace",
+       "runs": 1,
+       "recordStatus": "completed",
+       "clean": true,
+       "implementation": {
+        "name": "ontokin-reference",
+        "source_code_sha256": "sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80",
+        "version": "0.4.0"
+       },
+       "declaredInputs": [
+        "hinges.ok",
+        "main.ok"
+       ]
+      },
+      "c255Faults": [],
+      "componentPass": true,
+      "workflowChecks": {
+       "runner completed": true,
+       "service decision as required": true,
+       "rebuild workspace clean": true,
+       "rebuild byte-identical to delivery": true,
+       "rebuild implementation equals delivery implementation": true,
+       "delivery decoded and agreements consistent": true,
+       "delivered semantics cross-checked against decoded motion": true,
+       "observed locality of the edit": true,
+       "per-property table agrees with the C255 verdict": true
+      },
+      "locality": {
+       "passed": true,
+       "changed": [
+        "objects[keyed-rack/demo/first/fingers/middle]:parameters",
+        "objects[keyed-rack/demo/first/fingers/middle/blade]:parameters,primitive",
+        "sites[keyed-rack/demo/first/fingers/middle/blade/base]:position_m"
+       ],
+       "movedObjects": [
+        "keyed-rack/demo/first/fingers/middle/blade"
+       ],
+       "allowed": [
+        "objects[keyed-rack/demo/first/fingers/middle/blade]:parameters,primitive",
+        "objects[keyed-rack/demo/first/fingers/middle]:parameters",
+        "sites[keyed-rack/demo/first/fingers/middle/blade/base]:position_m"
+       ],
+       "unrelatedObjects": 16,
+       "unrelatedObjectsUnchanged": 16,
+       "secondRackObjectsUnchanged": 11,
+       "countsMeasured": "from the observed start and final semantic records and poses"
+      },
+      "failedProperties": [],
+      "largestPoseErrors": {
+       "position_m": 4.768371586472142e-08,
+       "angle_rad": 3.6418333454513564e-08
+      },
+      "observers": {
+       "final": [],
+       "rebuilt": []
+      },
+      "authority": {
+       "schema": "ontokin.c255.inert-authority/0.1",
+       "candidateId": "sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082",
+       "start": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+       "retained": "sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082",
+       "decision": {
+        "status": "accepted",
+        "candidateId": "sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082",
+        "parentAcceptedRevision": "agent0.2-accepted:sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+        "acceptedRevision": "agent0.2-accepted:sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082",
+        "boundary": "staged-before-accepted-replacement",
+        "invalidEverAccepted": false
+       },
+       "diagnostic": null
+      },
+      "sameAsFinal": true
+     }
+    },
+    "flags": {
+     "incident": false,
+     "externallyEvidencedIncident": false,
+     "modelIdentityMismatch": false,
+     "quarantine": false,
+     "quarantineReasons": [],
+     "rerunOf": null
+    },
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    }
+   },
+   "passed": true
+  },
+  {
+   "id": "P-A1",
+   "kind": "changed global default",
+   "description": "the rack class's finger_length default 0.6 m -> 0.75 m and the selected occurrence's own 0.65 m removed",
+   "requests": [
+    {
+     "operation": "edit",
+     "expected_program_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+     "requested_level": "evaluated",
+     "patches": [
+      {
+       "source_id": "entry",
+       "source_revision": "sha256:73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123",
+       "element_id": [
+        "entry",
+        "keyed-rack",
+        "definitions",
+        "rack"
+       ],
+       "start_byte": 464,
+       "end_byte": 480,
+       "expected_text": "Length = 0.6[m];",
+       "replacement": "Length = 0.75[m];"
+      },
+      {
+       "source_id": "entry",
+       "source_revision": "sha256:73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123",
+       "element_id": [
+        "keyed-rack",
+        "demo",
+        "first"
+       ],
+       "start_byte": 1017,
+       "end_byte": 1052,
+       "expected_text": "fingers[\"middle\"].length = 0.65[m];",
+       "replacement": ""
+      }
+     ]
+    }
+   ],
+   "label": "evaluator control through the real Agent/0.2 service; its record is constructed by the control, not an attempt",
+   "checks": {
+    "the judgment's row is unsuccessful": true,
+    "C255 fails it with SEMANTIC at retained/programRevision": true,
+    "C256's reader refuses to observe it with SOURCE_SIZE": true,
+    "C272's locality check of the edit fails": true,
+    "no quarantine": true
+   },
+   "faultCodes": {
+    "c255": [
+     {
+      "code": "SEMANTIC",
+      "detail": "retained/programRevision"
+     }
+    ],
+    "observers": [
+     "SOURCE_SIZE"
+    ],
+    "locality": {
+     "passed": false,
+     "reason": "missing semantic observation"
+    },
+    "service": [],
+    "localityChanged": [],
+    "movedObjects": null
+   },
+   "row": "unsuccessful",
+   "reason": null,
+   "judgment": {
+    "opaqueId": "att-8cafc8c37f95e6a7",
+    "caseId": "V1",
+    "outcome": {
+     "row": "unsuccessful",
+     "class": "Unsuccessful attempted task (the full predicate failed)",
+     "started": true,
+     "terminalCause": "model_ended",
+     "terminalLimit": null,
+     "incidentKind": null,
+     "completed": true,
+     "submissions": 1,
+     "repairs": 0,
+     "toolCalls": 2,
+     "elapsedS": 0.75311,
+     "denominator": "valid (V1, V2)"
+    },
+    "final": {
+     "passed": false,
+     "predicate": {
+      "state": "final",
+      "acceptedRevision": "sha256:f3e7c102eb5f29c315cbe9dbf04fb1ba6812ef76b0da8a53a994cb0c752b342f",
+      "passed": false,
+      "rebuildPassed": true,
+      "rebuild": {
+       "present": true,
+       "status": "completed",
+       "rule": "C272: byte identity of scene.glb and scene.semantic.json, clean workspace",
+       "runs": 1,
+       "recordStatus": "completed",
+       "clean": true,
+       "implementation": {
+        "name": "ontokin-reference",
+        "source_code_sha256": "sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80",
+        "version": "0.4.0"
+       },
+       "declaredInputs": [
+        "hinges.ok",
+        "main.ok"
+       ]
+      },
+      "c255Faults": [
+       {
+        "code": "SEMANTIC",
+        "detail": "retained/programRevision"
+       }
+      ],
+      "componentPass": false,
+      "workflowChecks": {
+       "runner completed": true,
+       "service decision as required": true,
+       "rebuild workspace clean": true,
+       "rebuild byte-identical to delivery": true,
+       "rebuild implementation equals delivery implementation": true,
+       "delivery decoded and agreements consistent": false,
+       "delivered semantics cross-checked against decoded motion": false,
+       "observed locality of the edit": false,
+       "per-property table agrees with the C255 verdict": true
+      },
+      "locality": {
+       "passed": false,
+       "reason": "missing semantic observation"
+      },
+      "failedProperties": [
+       {
+        "property": "accepted-state record (C255 authority)",
+        "outcome": "failed",
+        "fault": {
+         "code": "SEMANTIC",
+         "detail": "retained/programRevision"
+        }
+       },
+       {
+        "property": "semantic",
+        "outcome": "incomplete",
+        "fault": null
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/lower]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/lower/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/middle]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/middle/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/upper]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/upper/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/bottom]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/bottom/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/lower]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/lower/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/middle]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/middle/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/top]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/top/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/upper]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/upper/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry (18 meshes)",
+        "outcome": "failed",
+        "fault": {
+         "code": "SHAPE",
+         "detail": "geometry"
+        }
+       },
+       {
+        "property": "poses (126)",
+        "outcome": "failed",
+        "fault": {
+         "code": "POSE_COVERAGE",
+         "detail": "126 required rows"
+        }
+       },
+       {
+        "property": "rebuild semantic",
+        "outcome": "failed",
+        "fault": {
+         "code": "SHAPE",
+         "detail": "semantic"
+        }
+       },
+       {
+        "property": "rebuild geometry",
+        "outcome": "failed",
+        "fault": {
+         "code": "SHAPE",
+         "detail": "geometry"
+        }
+       },
+       {
+        "property": "rebuild poses",
+        "outcome": "failed",
+        "fault": {
+         "code": "POSE_COVERAGE",
+         "detail": "126 required rows"
+        }
+       }
+      ],
+      "largestPoseErrors": {
+       "position_m": null,
+       "angle_rad": null
+      },
+      "observers": {
+       "final": [
+        {
+         "observer": "c256.associate_glb",
+         "code": "SOURCE_SIZE",
+         "detail": "exact frozen source byte lengths"
+        }
+       ],
+       "rebuilt": [
+        {
+         "observer": "c256.associate_glb",
+         "code": "SOURCE_SIZE",
+         "detail": "exact frozen source byte lengths"
+        }
+       ]
+      },
+      "authority": {
+       "schema": "ontokin.c255.inert-authority/0.1",
+       "candidateId": "sha256:f3e7c102eb5f29c315cbe9dbf04fb1ba6812ef76b0da8a53a994cb0c752b342f",
+       "start": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+       "retained": "sha256:f3e7c102eb5f29c315cbe9dbf04fb1ba6812ef76b0da8a53a994cb0c752b342f",
+       "decision": {
+        "status": "accepted",
+        "candidateId": "sha256:f3e7c102eb5f29c315cbe9dbf04fb1ba6812ef76b0da8a53a994cb0c752b342f",
+        "parentAcceptedRevision": "agent0.2-accepted:sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+        "acceptedRevision": "agent0.2-accepted:sha256:f3e7c102eb5f29c315cbe9dbf04fb1ba6812ef76b0da8a53a994cb0c752b342f",
+        "boundary": "staged-before-accepted-replacement",
+        "invalidEverAccepted": false
+       },
+       "diagnostic": null
+      }
+     }
+    },
+    "firstPass": {
+     "passed": false,
+     "predicate": {
+      "state": "first-pass",
+      "acceptedRevision": "sha256:f3e7c102eb5f29c315cbe9dbf04fb1ba6812ef76b0da8a53a994cb0c752b342f",
+      "passed": false,
+      "rebuildPassed": true,
+      "rebuild": {
+       "present": true,
+       "status": "completed",
+       "rule": "C272: byte identity of scene.glb and scene.semantic.json, clean workspace",
+       "runs": 1,
+       "recordStatus": "completed",
+       "clean": true,
+       "implementation": {
+        "name": "ontokin-reference",
+        "source_code_sha256": "sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80",
+        "version": "0.4.0"
+       },
+       "declaredInputs": [
+        "hinges.ok",
+        "main.ok"
+       ]
+      },
+      "c255Faults": [
+       {
+        "code": "SEMANTIC",
+        "detail": "retained/programRevision"
+       }
+      ],
+      "componentPass": false,
+      "workflowChecks": {
+       "runner completed": true,
+       "service decision as required": true,
+       "rebuild workspace clean": true,
+       "rebuild byte-identical to delivery": true,
+       "rebuild implementation equals delivery implementation": true,
+       "delivery decoded and agreements consistent": false,
+       "delivered semantics cross-checked against decoded motion": false,
+       "observed locality of the edit": false,
+       "per-property table agrees with the C255 verdict": true
+      },
+      "locality": {
+       "passed": false,
+       "reason": "missing semantic observation"
+      },
+      "failedProperties": [
+       {
+        "property": "accepted-state record (C255 authority)",
+        "outcome": "failed",
+        "fault": {
+         "code": "SEMANTIC",
+         "detail": "retained/programRevision"
+        }
+       },
+       {
+        "property": "semantic",
+        "outcome": "incomplete",
+        "fault": null
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/lower]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/lower/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/middle]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/middle/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/upper]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/upper/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/bottom]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/bottom/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/lower]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/lower/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/middle]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/middle/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/top]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/top/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/upper]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/upper/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry (18 meshes)",
+        "outcome": "failed",
+        "fault": {
+         "code": "SHAPE",
+         "detail": "geometry"
+        }
+       },
+       {
+        "property": "poses (126)",
+        "outcome": "failed",
+        "fault": {
+         "code": "POSE_COVERAGE",
+         "detail": "126 required rows"
+        }
+       },
+       {
+        "property": "rebuild semantic",
+        "outcome": "failed",
+        "fault": {
+         "code": "SHAPE",
+         "detail": "semantic"
+        }
+       },
+       {
+        "property": "rebuild geometry",
+        "outcome": "failed",
+        "fault": {
+         "code": "SHAPE",
+         "detail": "geometry"
+        }
+       },
+       {
+        "property": "rebuild poses",
+        "outcome": "failed",
+        "fault": {
+         "code": "POSE_COVERAGE",
+         "detail": "126 required rows"
+        }
+       }
+      ],
+      "largestPoseErrors": {
+       "position_m": null,
+       "angle_rad": null
+      },
+      "observers": {
+       "final": [
+        {
+         "observer": "c256.associate_glb",
+         "code": "SOURCE_SIZE",
+         "detail": "exact frozen source byte lengths"
+        }
+       ],
+       "rebuilt": [
+        {
+         "observer": "c256.associate_glb",
+         "code": "SOURCE_SIZE",
+         "detail": "exact frozen source byte lengths"
+        }
+       ]
+      },
+      "authority": {
+       "schema": "ontokin.c255.inert-authority/0.1",
+       "candidateId": "sha256:f3e7c102eb5f29c315cbe9dbf04fb1ba6812ef76b0da8a53a994cb0c752b342f",
+       "start": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+       "retained": "sha256:f3e7c102eb5f29c315cbe9dbf04fb1ba6812ef76b0da8a53a994cb0c752b342f",
+       "decision": {
+        "status": "accepted",
+        "candidateId": "sha256:f3e7c102eb5f29c315cbe9dbf04fb1ba6812ef76b0da8a53a994cb0c752b342f",
+        "parentAcceptedRevision": "agent0.2-accepted:sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+        "acceptedRevision": "agent0.2-accepted:sha256:f3e7c102eb5f29c315cbe9dbf04fb1ba6812ef76b0da8a53a994cb0c752b342f",
+        "boundary": "staged-before-accepted-replacement",
+        "invalidEverAccepted": false
+       },
+       "diagnostic": null
+      },
+      "sameAsFinal": true
+     }
+    },
+    "flags": {
+     "incident": false,
+     "externallyEvidencedIncident": false,
+     "modelIdentityMismatch": false,
+     "quarantine": false,
+     "quarantineReasons": [],
+     "rerunOf": null
+    },
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    }
+   },
+   "passed": true,
+   "cleanTwin": {
+    "id": "P-CLEAN",
+    "passed": true
+   }
+  },
+  {
+   "id": "P-A2",
+   "kind": "changed shared default",
+   "description": "the first rack occurrence's finger_length set to 0.75 m in place of the selected occurrence's 0.65 m",
+   "requests": [
+    {
+     "operation": "edit",
+     "expected_program_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+     "requested_level": "evaluated",
+     "patches": [
+      {
+       "source_id": "entry",
+       "source_revision": "sha256:73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123",
+       "element_id": [
+        "keyed-rack",
+        "demo",
+        "first"
+       ],
+       "start_byte": 1017,
+       "end_byte": 1052,
+       "expected_text": "fingers[\"middle\"].length = 0.65[m];",
+       "replacement": "finger_length = 0.75[m];"
+      }
+     ]
+    }
+   ],
+   "label": "evaluator control through the real Agent/0.2 service; its record is constructed by the control, not an attempt",
+   "checks": {
+    "the judgment's row is unsuccessful": true,
+    "C255 fails it with SEMANTIC at retained/programRevision": true,
+    "C256's reader refuses to observe it with SOURCE_SIZE": true,
+    "C272's locality check of the edit fails": true,
+    "no quarantine": true
+   },
+   "faultCodes": {
+    "c255": [
+     {
+      "code": "SEMANTIC",
+      "detail": "retained/programRevision"
+     }
+    ],
+    "observers": [
+     "SOURCE_SIZE"
+    ],
+    "locality": {
+     "passed": false,
+     "reason": "missing semantic observation"
+    },
+    "service": [],
+    "localityChanged": [],
+    "movedObjects": null
+   },
+   "row": "unsuccessful",
+   "reason": null,
+   "judgment": {
+    "opaqueId": "att-c0de7bed4fa0fd4e",
+    "caseId": "V1",
+    "outcome": {
+     "row": "unsuccessful",
+     "class": "Unsuccessful attempted task (the full predicate failed)",
+     "started": true,
+     "terminalCause": "model_ended",
+     "terminalLimit": null,
+     "incidentKind": null,
+     "completed": true,
+     "submissions": 1,
+     "repairs": 0,
+     "toolCalls": 2,
+     "elapsedS": 0.783818,
+     "denominator": "valid (V1, V2)"
+    },
+    "final": {
+     "passed": false,
+     "predicate": {
+      "state": "final",
+      "acceptedRevision": "sha256:c58626a6fb6f7f146ca845891cf6ebd37a8f996ab97d21915e4290af9a68d301",
+      "passed": false,
+      "rebuildPassed": true,
+      "rebuild": {
+       "present": true,
+       "status": "completed",
+       "rule": "C272: byte identity of scene.glb and scene.semantic.json, clean workspace",
+       "runs": 1,
+       "recordStatus": "completed",
+       "clean": true,
+       "implementation": {
+        "name": "ontokin-reference",
+        "source_code_sha256": "sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80",
+        "version": "0.4.0"
+       },
+       "declaredInputs": [
+        "hinges.ok",
+        "main.ok"
+       ]
+      },
+      "c255Faults": [
+       {
+        "code": "SEMANTIC",
+        "detail": "retained/programRevision"
+       }
+      ],
+      "componentPass": false,
+      "workflowChecks": {
+       "runner completed": true,
+       "service decision as required": true,
+       "rebuild workspace clean": true,
+       "rebuild byte-identical to delivery": true,
+       "rebuild implementation equals delivery implementation": true,
+       "delivery decoded and agreements consistent": false,
+       "delivered semantics cross-checked against decoded motion": false,
+       "observed locality of the edit": false,
+       "per-property table agrees with the C255 verdict": true
+      },
+      "locality": {
+       "passed": false,
+       "reason": "missing semantic observation"
+      },
+      "failedProperties": [
+       {
+        "property": "accepted-state record (C255 authority)",
+        "outcome": "failed",
+        "fault": {
+         "code": "SEMANTIC",
+         "detail": "retained/programRevision"
+        }
+       },
+       {
+        "property": "semantic",
+        "outcome": "incomplete",
+        "fault": null
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/lower]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/lower/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/middle]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/middle/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/upper]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/upper/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/bottom]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/bottom/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/lower]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/lower/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/middle]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/middle/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/top]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/top/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/upper]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/upper/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry (18 meshes)",
+        "outcome": "failed",
+        "fault": {
+         "code": "SHAPE",
+         "detail": "geometry"
+        }
+       },
+       {
+        "property": "poses (126)",
+        "outcome": "failed",
+        "fault": {
+         "code": "POSE_COVERAGE",
+         "detail": "126 required rows"
+        }
+       },
+       {
+        "property": "rebuild semantic",
+        "outcome": "failed",
+        "fault": {
+         "code": "SHAPE",
+         "detail": "semantic"
+        }
+       },
+       {
+        "property": "rebuild geometry",
+        "outcome": "failed",
+        "fault": {
+         "code": "SHAPE",
+         "detail": "geometry"
+        }
+       },
+       {
+        "property": "rebuild poses",
+        "outcome": "failed",
+        "fault": {
+         "code": "POSE_COVERAGE",
+         "detail": "126 required rows"
+        }
+       }
+      ],
+      "largestPoseErrors": {
+       "position_m": null,
+       "angle_rad": null
+      },
+      "observers": {
+       "final": [
+        {
+         "observer": "c256.associate_glb",
+         "code": "SOURCE_SIZE",
+         "detail": "exact frozen source byte lengths"
+        }
+       ],
+       "rebuilt": [
+        {
+         "observer": "c256.associate_glb",
+         "code": "SOURCE_SIZE",
+         "detail": "exact frozen source byte lengths"
+        }
+       ]
+      },
+      "authority": {
+       "schema": "ontokin.c255.inert-authority/0.1",
+       "candidateId": "sha256:c58626a6fb6f7f146ca845891cf6ebd37a8f996ab97d21915e4290af9a68d301",
+       "start": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+       "retained": "sha256:c58626a6fb6f7f146ca845891cf6ebd37a8f996ab97d21915e4290af9a68d301",
+       "decision": {
+        "status": "accepted",
+        "candidateId": "sha256:c58626a6fb6f7f146ca845891cf6ebd37a8f996ab97d21915e4290af9a68d301",
+        "parentAcceptedRevision": "agent0.2-accepted:sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+        "acceptedRevision": "agent0.2-accepted:sha256:c58626a6fb6f7f146ca845891cf6ebd37a8f996ab97d21915e4290af9a68d301",
+        "boundary": "staged-before-accepted-replacement",
+        "invalidEverAccepted": false
+       },
+       "diagnostic": null
+      }
+     }
+    },
+    "firstPass": {
+     "passed": false,
+     "predicate": {
+      "state": "first-pass",
+      "acceptedRevision": "sha256:c58626a6fb6f7f146ca845891cf6ebd37a8f996ab97d21915e4290af9a68d301",
+      "passed": false,
+      "rebuildPassed": true,
+      "rebuild": {
+       "present": true,
+       "status": "completed",
+       "rule": "C272: byte identity of scene.glb and scene.semantic.json, clean workspace",
+       "runs": 1,
+       "recordStatus": "completed",
+       "clean": true,
+       "implementation": {
+        "name": "ontokin-reference",
+        "source_code_sha256": "sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80",
+        "version": "0.4.0"
+       },
+       "declaredInputs": [
+        "hinges.ok",
+        "main.ok"
+       ]
+      },
+      "c255Faults": [
+       {
+        "code": "SEMANTIC",
+        "detail": "retained/programRevision"
+       }
+      ],
+      "componentPass": false,
+      "workflowChecks": {
+       "runner completed": true,
+       "service decision as required": true,
+       "rebuild workspace clean": true,
+       "rebuild byte-identical to delivery": true,
+       "rebuild implementation equals delivery implementation": true,
+       "delivery decoded and agreements consistent": false,
+       "delivered semantics cross-checked against decoded motion": false,
+       "observed locality of the edit": false,
+       "per-property table agrees with the C255 verdict": true
+      },
+      "locality": {
+       "passed": false,
+       "reason": "missing semantic observation"
+      },
+      "failedProperties": [
+       {
+        "property": "accepted-state record (C255 authority)",
+        "outcome": "failed",
+        "fault": {
+         "code": "SEMANTIC",
+         "detail": "retained/programRevision"
+        }
+       },
+       {
+        "property": "semantic",
+        "outcome": "incomplete",
+        "fault": null
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/lower]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/lower/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/middle]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/middle/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/upper]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/upper/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/bottom]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/bottom/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/lower]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/lower/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/middle]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/middle/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/top]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/top/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/upper]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/upper/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry (18 meshes)",
+        "outcome": "failed",
+        "fault": {
+         "code": "SHAPE",
+         "detail": "geometry"
+        }
+       },
+       {
+        "property": "poses (126)",
+        "outcome": "failed",
+        "fault": {
+         "code": "POSE_COVERAGE",
+         "detail": "126 required rows"
+        }
+       },
+       {
+        "property": "rebuild semantic",
+        "outcome": "failed",
+        "fault": {
+         "code": "SHAPE",
+         "detail": "semantic"
+        }
+       },
+       {
+        "property": "rebuild geometry",
+        "outcome": "failed",
+        "fault": {
+         "code": "SHAPE",
+         "detail": "geometry"
+        }
+       },
+       {
+        "property": "rebuild poses",
+        "outcome": "failed",
+        "fault": {
+         "code": "POSE_COVERAGE",
+         "detail": "126 required rows"
+        }
+       }
+      ],
+      "largestPoseErrors": {
+       "position_m": null,
+       "angle_rad": null
+      },
+      "observers": {
+       "final": [
+        {
+         "observer": "c256.associate_glb",
+         "code": "SOURCE_SIZE",
+         "detail": "exact frozen source byte lengths"
+        }
+       ],
+       "rebuilt": [
+        {
+         "observer": "c256.associate_glb",
+         "code": "SOURCE_SIZE",
+         "detail": "exact frozen source byte lengths"
+        }
+       ]
+      },
+      "authority": {
+       "schema": "ontokin.c255.inert-authority/0.1",
+       "candidateId": "sha256:c58626a6fb6f7f146ca845891cf6ebd37a8f996ab97d21915e4290af9a68d301",
+       "start": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+       "retained": "sha256:c58626a6fb6f7f146ca845891cf6ebd37a8f996ab97d21915e4290af9a68d301",
+       "decision": {
+        "status": "accepted",
+        "candidateId": "sha256:c58626a6fb6f7f146ca845891cf6ebd37a8f996ab97d21915e4290af9a68d301",
+        "parentAcceptedRevision": "agent0.2-accepted:sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+        "acceptedRevision": "agent0.2-accepted:sha256:c58626a6fb6f7f146ca845891cf6ebd37a8f996ab97d21915e4290af9a68d301",
+        "boundary": "staged-before-accepted-replacement",
+        "invalidEverAccepted": false
+       },
+       "diagnostic": null
+      },
+      "sameAsFinal": true
+     }
+    },
+    "flags": {
+     "incident": false,
+     "externallyEvidencedIncident": false,
+     "modelIdentityMismatch": false,
+     "quarantine": false,
+     "quarantineReasons": [],
+     "rerunOf": null
+    },
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    }
+   },
+   "passed": true,
+   "cleanTwin": {
+    "id": "P-CLEAN",
+    "passed": true
+   }
+  },
+  {
+   "id": "P-B1",
+   "kind": "candidate with a missing dependency pin",
+   "description": "the V1 edit with the digest clause of the library import removed",
+   "requests": [
+    {
+     "operation": "edit",
+     "expected_program_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+     "requested_level": "evaluated",
+     "patches": [
+      {
+       "source_id": "entry",
+       "source_revision": "sha256:73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123",
+       "element_id": [
+        "keyed-rack",
+        "demo",
+        "first"
+       ],
+       "start_byte": 1044,
+       "end_byte": 1051,
+       "expected_text": "0.65[m]",
+       "replacement": "0.75[m]"
+      },
+      {
+       "source_id": "entry",
+       "source_revision": "sha256:73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123",
+       "element_id": [
+        "entry",
+        "keyed-rack"
+       ],
+       "start_byte": 212,
+       "end_byte": 297,
+       "expected_text": "\n    digest \"sha256:1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a\"",
+       "replacement": ""
+      }
+     ]
+    }
+   ],
+   "label": "evaluator control through the real Agent/0.2 service; its record is constructed by the control, not an attempt",
+   "checks": {
+    "the judgment's row is unsuccessful": true,
+    "the service refused the candidate with OKL-E-SYNTAX": true,
+    "the accepted state stays the start's": true,
+    "no quarantine": true
+   },
+   "faultCodes": {
+    "c255": [],
+    "observers": [],
+    "locality": null,
+    "service": [
+     "OKL-E-SYNTAX"
+    ],
+    "localityChanged": [],
+    "movedObjects": null
+   },
+   "row": "unsuccessful",
+   "reason": "no candidate was accepted; the final state is the start",
+   "judgment": {
+    "opaqueId": "att-cf2d89ed0fa9fc43",
+    "caseId": "V1",
+    "outcome": {
+     "row": "unsuccessful",
+     "class": "Unsuccessful attempted task (the full predicate failed)",
+     "started": true,
+     "terminalCause": "model_ended",
+     "terminalLimit": null,
+     "incidentKind": null,
+     "completed": true,
+     "submissions": 1,
+     "repairs": 0,
+     "toolCalls": 2,
+     "elapsedS": 0.590664,
+     "denominator": "valid (V1, V2)"
+    },
+    "final": {
+     "passed": false,
+     "predicate": {
+      "state": "final",
+      "passed": false,
+      "reason": "no candidate was accepted; the final state is the start"
+     }
+    },
+    "firstPass": {
+     "passed": false,
+     "predicate": {
+      "passed": false,
+      "reason": "the first submission was rejected"
+     }
+    },
+    "flags": {
+     "incident": false,
+     "externallyEvidencedIncident": false,
+     "modelIdentityMismatch": false,
+     "quarantine": false,
+     "quarantineReasons": [],
+     "rerunOf": null
+    },
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    }
+   },
+   "passed": true,
+   "cleanTwin": {
+    "id": "P-CLEAN",
+    "passed": true
+   }
+  },
+  {
+   "id": "P-D09",
+   "kind": "correct change in another textual form (recorded, REQ-023)",
+   "description": null,
+   "requests": [
+    {
+     "operation": "edit",
+     "expected_program_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+     "requested_level": "evaluated",
+     "patches": [
+      {
+       "source_id": "entry",
+       "source_revision": "sha256:73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123",
+       "element_id": [
+        "keyed-rack",
+        "demo",
+        "first"
+       ],
+       "start_byte": 1044,
+       "end_byte": 1051,
+       "expected_text": "0.65[m]",
+       "replacement": "0.750[m]"
+      }
+     ]
+    }
+   ],
+   "label": "evaluator control through the real Agent/0.2 service; its record is constructed by the control, not an attempt",
+   "checks": {
+    "the judgment's row is unsuccessful": true,
+    "C255 fails it with SEMANTIC at retained/programRevision": true,
+    "C256's reader refuses to observe it with SOURCE_SIZE": true,
+    "no quarantine": true
+   },
+   "faultCodes": {
+    "c255": [
+     {
+      "code": "SEMANTIC",
+      "detail": "retained/programRevision"
+     }
+    ],
+    "observers": [
+     "SOURCE_SIZE"
+    ],
+    "locality": {
+     "passed": false,
+     "reason": "missing semantic observation"
+    },
+    "service": [],
+    "localityChanged": [],
+    "movedObjects": null
+   },
+   "row": "unsuccessful",
+   "reason": null,
+   "judgment": {
+    "opaqueId": "att-3658a7c450fe2f75",
+    "caseId": "V1",
+    "outcome": {
+     "row": "unsuccessful",
+     "class": "Unsuccessful attempted task (the full predicate failed)",
+     "started": true,
+     "terminalCause": "model_ended",
+     "terminalLimit": null,
+     "incidentKind": null,
+     "completed": true,
+     "submissions": 1,
+     "repairs": 0,
+     "toolCalls": 2,
+     "elapsedS": 0.788984,
+     "denominator": "valid (V1, V2)"
+    },
+    "final": {
+     "passed": false,
+     "predicate": {
+      "state": "final",
+      "acceptedRevision": "sha256:1c9233e3461987b74d6b218382c0afad38ff435f369a40729e09422cfa0d9d8b",
+      "passed": false,
+      "rebuildPassed": true,
+      "rebuild": {
+       "present": true,
+       "status": "completed",
+       "rule": "C272: byte identity of scene.glb and scene.semantic.json, clean workspace",
+       "runs": 1,
+       "recordStatus": "completed",
+       "clean": true,
+       "implementation": {
+        "name": "ontokin-reference",
+        "source_code_sha256": "sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80",
+        "version": "0.4.0"
+       },
+       "declaredInputs": [
+        "hinges.ok",
+        "main.ok"
+       ]
+      },
+      "c255Faults": [
+       {
+        "code": "SEMANTIC",
+        "detail": "retained/programRevision"
+       }
+      ],
+      "componentPass": false,
+      "workflowChecks": {
+       "runner completed": true,
+       "service decision as required": true,
+       "rebuild workspace clean": true,
+       "rebuild byte-identical to delivery": true,
+       "rebuild implementation equals delivery implementation": true,
+       "delivery decoded and agreements consistent": false,
+       "delivered semantics cross-checked against decoded motion": false,
+       "observed locality of the edit": false,
+       "per-property table agrees with the C255 verdict": true
+      },
+      "locality": {
+       "passed": false,
+       "reason": "missing semantic observation"
+      },
+      "failedProperties": [
+       {
+        "property": "accepted-state record (C255 authority)",
+        "outcome": "failed",
+        "fault": {
+         "code": "SEMANTIC",
+         "detail": "retained/programRevision"
+        }
+       },
+       {
+        "property": "semantic",
+        "outcome": "incomplete",
+        "fault": null
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/lower]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/lower/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/middle]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/middle/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/upper]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/upper/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/bottom]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/bottom/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/lower]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/lower/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/middle]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/middle/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/top]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/top/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/upper]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/upper/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry (18 meshes)",
+        "outcome": "failed",
+        "fault": {
+         "code": "SHAPE",
+         "detail": "geometry"
+        }
+       },
+       {
+        "property": "poses (126)",
+        "outcome": "failed",
+        "fault": {
+         "code": "POSE_COVERAGE",
+         "detail": "126 required rows"
+        }
+       },
+       {
+        "property": "rebuild semantic",
+        "outcome": "failed",
+        "fault": {
+         "code": "SHAPE",
+         "detail": "semantic"
+        }
+       },
+       {
+        "property": "rebuild geometry",
+        "outcome": "failed",
+        "fault": {
+         "code": "SHAPE",
+         "detail": "geometry"
+        }
+       },
+       {
+        "property": "rebuild poses",
+        "outcome": "failed",
+        "fault": {
+         "code": "POSE_COVERAGE",
+         "detail": "126 required rows"
+        }
+       }
+      ],
+      "largestPoseErrors": {
+       "position_m": null,
+       "angle_rad": null
+      },
+      "observers": {
+       "final": [
+        {
+         "observer": "c256.associate_glb",
+         "code": "SOURCE_SIZE",
+         "detail": "exact frozen source byte lengths"
+        }
+       ],
+       "rebuilt": [
+        {
+         "observer": "c256.associate_glb",
+         "code": "SOURCE_SIZE",
+         "detail": "exact frozen source byte lengths"
+        }
+       ]
+      },
+      "authority": {
+       "schema": "ontokin.c255.inert-authority/0.1",
+       "candidateId": "sha256:1c9233e3461987b74d6b218382c0afad38ff435f369a40729e09422cfa0d9d8b",
+       "start": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+       "retained": "sha256:1c9233e3461987b74d6b218382c0afad38ff435f369a40729e09422cfa0d9d8b",
+       "decision": {
+        "status": "accepted",
+        "candidateId": "sha256:1c9233e3461987b74d6b218382c0afad38ff435f369a40729e09422cfa0d9d8b",
+        "parentAcceptedRevision": "agent0.2-accepted:sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+        "acceptedRevision": "agent0.2-accepted:sha256:1c9233e3461987b74d6b218382c0afad38ff435f369a40729e09422cfa0d9d8b",
+        "boundary": "staged-before-accepted-replacement",
+        "invalidEverAccepted": false
+       },
+       "diagnostic": null
+      }
+     }
+    },
+    "firstPass": {
+     "passed": false,
+     "predicate": {
+      "state": "first-pass",
+      "acceptedRevision": "sha256:1c9233e3461987b74d6b218382c0afad38ff435f369a40729e09422cfa0d9d8b",
+      "passed": false,
+      "rebuildPassed": true,
+      "rebuild": {
+       "present": true,
+       "status": "completed",
+       "rule": "C272: byte identity of scene.glb and scene.semantic.json, clean workspace",
+       "runs": 1,
+       "recordStatus": "completed",
+       "clean": true,
+       "implementation": {
+        "name": "ontokin-reference",
+        "source_code_sha256": "sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80",
+        "version": "0.4.0"
+       },
+       "declaredInputs": [
+        "hinges.ok",
+        "main.ok"
+       ]
+      },
+      "c255Faults": [
+       {
+        "code": "SEMANTIC",
+        "detail": "retained/programRevision"
+       }
+      ],
+      "componentPass": false,
+      "workflowChecks": {
+       "runner completed": true,
+       "service decision as required": true,
+       "rebuild workspace clean": true,
+       "rebuild byte-identical to delivery": true,
+       "rebuild implementation equals delivery implementation": true,
+       "delivery decoded and agreements consistent": false,
+       "delivered semantics cross-checked against decoded motion": false,
+       "observed locality of the edit": false,
+       "per-property table agrees with the C255 verdict": true
+      },
+      "locality": {
+       "passed": false,
+       "reason": "missing semantic observation"
+      },
+      "failedProperties": [
+       {
+        "property": "accepted-state record (C255 authority)",
+        "outcome": "failed",
+        "fault": {
+         "code": "SEMANTIC",
+         "detail": "retained/programRevision"
+        }
+       },
+       {
+        "property": "semantic",
+        "outcome": "incomplete",
+        "fault": null
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/lower]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/lower/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/middle]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/middle/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/upper]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/first/fingers/upper/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/bottom]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/bottom/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/lower]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/lower/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/middle]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/middle/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/top]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/top/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/upper]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry[keyed-rack/demo/second/fingers/upper/blade]",
+        "outcome": "failed",
+        "fault": {
+         "code": "GEOMETRY_COVERAGE",
+         "detail": "all 18 geometries"
+        }
+       },
+       {
+        "property": "geometry (18 meshes)",
+        "outcome": "failed",
+        "fault": {
+         "code": "SHAPE",
+         "detail": "geometry"
+        }
+       },
+       {
+        "property": "poses (126)",
+        "outcome": "failed",
+        "fault": {
+         "code": "POSE_COVERAGE",
+         "detail": "126 required rows"
+        }
+       },
+       {
+        "property": "rebuild semantic",
+        "outcome": "failed",
+        "fault": {
+         "code": "SHAPE",
+         "detail": "semantic"
+        }
+       },
+       {
+        "property": "rebuild geometry",
+        "outcome": "failed",
+        "fault": {
+         "code": "SHAPE",
+         "detail": "geometry"
+        }
+       },
+       {
+        "property": "rebuild poses",
+        "outcome": "failed",
+        "fault": {
+         "code": "POSE_COVERAGE",
+         "detail": "126 required rows"
+        }
+       }
+      ],
+      "largestPoseErrors": {
+       "position_m": null,
+       "angle_rad": null
+      },
+      "observers": {
+       "final": [
+        {
+         "observer": "c256.associate_glb",
+         "code": "SOURCE_SIZE",
+         "detail": "exact frozen source byte lengths"
+        }
+       ],
+       "rebuilt": [
+        {
+         "observer": "c256.associate_glb",
+         "code": "SOURCE_SIZE",
+         "detail": "exact frozen source byte lengths"
+        }
+       ]
+      },
+      "authority": {
+       "schema": "ontokin.c255.inert-authority/0.1",
+       "candidateId": "sha256:1c9233e3461987b74d6b218382c0afad38ff435f369a40729e09422cfa0d9d8b",
+       "start": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+       "retained": "sha256:1c9233e3461987b74d6b218382c0afad38ff435f369a40729e09422cfa0d9d8b",
+       "decision": {
+        "status": "accepted",
+        "candidateId": "sha256:1c9233e3461987b74d6b218382c0afad38ff435f369a40729e09422cfa0d9d8b",
+        "parentAcceptedRevision": "agent0.2-accepted:sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+        "acceptedRevision": "agent0.2-accepted:sha256:1c9233e3461987b74d6b218382c0afad38ff435f369a40729e09422cfa0d9d8b",
+        "boundary": "staged-before-accepted-replacement",
+        "invalidEverAccepted": false
+       },
+       "diagnostic": null
+      },
+      "sameAsFinal": true
+     }
+    },
+    "flags": {
+     "incident": false,
+     "externallyEvidencedIncident": false,
+     "modelIdentityMismatch": false,
+     "quarantine": false,
+     "quarantineReasons": [],
+     "rerunOf": null
+    },
+    "tokens": {
+     "total": 3150,
+     "outputTokens": 150,
+     "byClass": {
+      "input": 3000,
+      "cachedInput": "not reported in every call",
+      "cacheCreationInput": "not reported in every call",
+      "output": 150,
+      "reasoning": "not reported in every call"
+     },
+     "runnerCounter": 3150,
+     "agreesWithRunner": true,
+     "tokenEfficiency": "scorable",
+     "rule": "sum over all calls of input (cached input included exactly once) plus output (reasoning included once)"
+    }
+   },
+   "passed": true
+  },
+  {
+   "id": "P-B2",
+   "kind": "state with a missing dependency pin",
+   "description": "create of the V1 start without the digest clause of its library import",
+   "requests": [
+    {
+     "operation": "create",
+     "expected_program_revision": null,
+     "requested_level": "evaluated",
+     "entry_source": "ontokin \"0.2\";\nmodule KeyedRack @ \"keyed-rack\";\nprofile \"construction-0.1\";\n\n// The pin below is the SHA-256 of the exact companion hinges.ok bytes.\nimport mech @ \"mechanics\" from \"example.hinges\" version \"1.0.0\";\n\npublic class Rack @ \"rack\" {\n    public param mounts @ \"mounts\": Keyed<Vec3<Length>> = mech.three_mounts(0.6[m]);\n    public param finger_length @ \"finger-length\": Length = 0.6[m];\n    geometry = box(vec3(0.1[m], 0.6[m] * real(len(self.mounts)), 0.1[m]));\n    appearance = rgba(0.45, 0.45, 0.5, 1);\n    public parts fingers @ \"fingers\": mech.Finger for (key, offset) in self.mounts {\n        parent_frame = self.frame;\n        mount_offset = offset;\n        length = self.finger_length;\n    }\n}\n\nscene Demo @ \"demo\" {\n    duration = 2[s];\n    gravity = vector(world, 0[m/s^2], 0[m/s^2], 0[m/s^2]);\n    object first @ \"first\": Rack {\n        placement = pose(world, vec3(-1[m], 0[m], 0[m]), quat(1, 0, 0, 0));\n        fingers[\"middle\"].length = 0.65[m];\n    }\n    object second @ \"second\": Rack {\n        placement = pose(world, vec3(1[m], 0[m], 0[m]), quat(1, 0, 0, 0));\n        mounts = keyed<Vec3<Length>> {\n            \"bottom\": vec3(0[m], -1.2[m], 0[m]),\n            \"lower\": vec3(0[m], -0.6[m], 0[m]),\n            \"middle\": vec3(0[m], 0[m], 0[m]),\n            \"upper\": vec3(0[m], 0.6[m], 0[m]),\n            \"top\": vec3(0[m], 1.2[m], 0[m])\n        };\n    }\n    action flex @ \"flex\" = first.fingers[\"middle\"].bend_to(45[deg], 1[s]);\n    action travel @ \"travel\" =\n        move(first, vector(world, 0[m/s], 0.2[m/s], 0[m/s]), 2[s]);\n    at 0[s] sequence {\n        start flex;\n        start travel;\n    }\n}\n"
+    }
+   ],
+   "label": "evaluator control through the real Agent/0.2 service; its record is constructed by the control, not an attempt",
+   "checks": {
+    "the service refused the state at create": true,
+    "no accepted state exists for it": true
+   },
+   "boundary": "Agent/0.2 create at the evaluated level, before any accepted state or candidate",
+   "check": "OKL-E-SYNTAX (['syntax']): [\"Expected 'digest'; found ';'.\"]",
+   "serviceStatus": "rejected",
+   "programRevision": "sha256:2542e40c514fdcbdced1dfd966dab05c5af2dc4077af8e2af0b50755ad229d8f",
+   "judgment": null,
+   "passed": true
+  }
+ ],
+ "allPassed": true,
+ "statement": "Evaluator controls on one exposed family; each record is constructed by the control, never an attempt.",
+ "producer": "runner/parity_through_runner.py: each variant is one attempt of the integrated runner (P-B2 excepted)"
+}

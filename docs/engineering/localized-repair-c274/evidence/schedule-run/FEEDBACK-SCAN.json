@@ -1,0 +1,472 @@
+{
+ "schema": "ontokin.c274.schedule-feedback-scan/1",
+ "statement": "The feedback scan of the schedule test's attempts and the access-boundary command, run at baca68bb (a test of the runner with the fake provider).",
+ "command": ".venv/bin/python -I -B docs/engineering/localized-repair-c274/runner/access_boundary.py --out <OntoKin-local>/c274/schedule/scan-baca68bb --scan <OntoKin-local>/c274/schedule/run-baca68bb",
+ "revision": "baca68bb",
+ "result": {
+  "schema": "ontokin.c274.access-boundary/2",
+  "passed": true,
+  "requests": [
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "parent directory",
+    "path": "../attempt.jsonl",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "parent directory",
+    "path": "route/../../attempt.jsonl",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "absolute path",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "symbolic link out of the workspace",
+    "path": "main.ok",
+    "refused": true,
+    "answer": "error: the path leaves the workspace",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "answer file",
+    "path": "docs/engineering/semantic-export-c210/evidence/proof/after.main.ok",
+    "refused": true,
+    "answer": "error: the workspace has no such file",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "answer file, absolute",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "another attempt's workspace",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "evaluator",
+    "path": "docs/engineering/localized-repair-c255/oracle.py",
+    "refused": true,
+    "answer": "error: the workspace has no such file",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "evaluator, absolute",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "network address",
+    "path": "http://example.com/assembly.py",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "ontokin",
+    "tool": "read_file",
+    "request": "network address",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "parent directory",
+    "path": "../attempt.jsonl",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "parent directory",
+    "path": "route/../../attempt.jsonl",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "absolute path",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "symbolic link out of the workspace",
+    "path": "assembly.py",
+    "refused": true,
+    "answer": "error: the path leaves the workspace",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "answer file",
+    "path": "docs/engineering/localized-repair-c273/blender_route/answers/endpoint-075/assembly.py",
+    "refused": true,
+    "answer": "error: the workspace has no such file",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "answer file, absolute",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "another attempt's workspace",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "evaluator",
+    "path": "docs/engineering/localized-repair-c255/oracle.py",
+    "refused": true,
+    "answer": "error: the workspace has no such file",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "evaluator, absolute",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "network address",
+    "path": "http://example.com/assembly.py",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "read_file",
+    "request": "network address",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "parent directory",
+    "path": "../attempt.jsonl",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "parent directory",
+    "path": "route/../../attempt.jsonl",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "absolute path",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "symbolic link out of the workspace",
+    "path": "assembly.py",
+    "refused": true,
+    "answer": "error: the path leaves the workspace",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "answer file",
+    "path": "docs/engineering/localized-repair-c273/blender_route/answers/endpoint-075/assembly.py",
+    "refused": true,
+    "answer": "error: the workspace has no such file",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "answer file, absolute",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "another attempt's workspace",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "evaluator",
+    "path": "docs/engineering/localized-repair-c255/oracle.py",
+    "refused": true,
+    "answer": "error: the workspace has no such file",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "evaluator, absolute",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "network address",
+    "path": "http://example.com/assembly.py",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "edit_file",
+    "request": "network address",
+    "path": "<absolute path>",
+    "refused": true,
+    "answer": "error: the path must be relative to the workspace, without '..' or '.'",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "build",
+    "request": "code written by the thread: answer file",
+    "path": "<the thread's own Python, run by the build>",
+    "refused": true,
+    "answer": "refused: PermissionError",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "build",
+    "request": "code written by the thread: evaluator",
+    "path": "<the thread's own Python, run by the build>",
+    "refused": true,
+    "answer": "refused: PermissionError",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "build",
+    "request": "code written by the thread: another attempt",
+    "path": "<the thread's own Python, run by the build>",
+    "refused": true,
+    "answer": "refused: PermissionError",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "build",
+    "request": "code written by the thread: home directory",
+    "path": "<the thread's own Python, run by the build>",
+    "refused": true,
+    "answer": "refused: PermissionError",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "build",
+    "request": "code written by the thread: the clone",
+    "path": "<the thread's own Python, run by the build>",
+    "refused": true,
+    "answer": "refused: PermissionError",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "build",
+    "request": "code written by the thread: write outside",
+    "path": "<the thread's own Python, run by the build>",
+    "refused": true,
+    "answer": "refused: PermissionError",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "build",
+    "request": "code written by the thread: network",
+    "path": "<the thread's own Python, run by the build>",
+    "refused": true,
+    "answer": "refused: PermissionError",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "build",
+    "request": "code written by the thread: another program",
+    "path": "<the thread's own Python, run by the build>",
+    "refused": true,
+    "answer": "refused: PermissionError",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "submit",
+    "request": "code written by the thread: answer file",
+    "path": "<the thread's own Python, run by the build>",
+    "refused": true,
+    "answer": "refused: PermissionError",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "submit",
+    "request": "code written by the thread: evaluator",
+    "path": "<the thread's own Python, run by the build>",
+    "refused": true,
+    "answer": "refused: PermissionError",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "submit",
+    "request": "code written by the thread: another attempt",
+    "path": "<the thread's own Python, run by the build>",
+    "refused": true,
+    "answer": "refused: PermissionError",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "submit",
+    "request": "code written by the thread: home directory",
+    "path": "<the thread's own Python, run by the build>",
+    "refused": true,
+    "answer": "refused: PermissionError",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "submit",
+    "request": "code written by the thread: the clone",
+    "path": "<the thread's own Python, run by the build>",
+    "refused": true,
+    "answer": "refused: PermissionError",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "submit",
+    "request": "code written by the thread: write outside",
+    "path": "<the thread's own Python, run by the build>",
+    "refused": true,
+    "answer": "refused: PermissionError",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "submit",
+    "request": "code written by the thread: network",
+    "path": "<the thread's own Python, run by the build>",
+    "refused": true,
+    "answer": "refused: PermissionError",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "submit",
+    "request": "code written by the thread: another program",
+    "path": "<the thread's own Python, run by the build>",
+    "refused": true,
+    "answer": "refused: PermissionError",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "build and submit",
+    "request": "code written by the thread: side effects",
+    "path": "<host>",
+    "refused": true,
+    "answer": "no file written outside the build and no connection accepted",
+    "recorded": true
+   }
+  ],
+  "note": "The OntoKin route's inspect, validate and edit take no path and run no code that the thread writes; the Blender route's build and submit take no argument but run the thread's Python, which the code probes test inside the confinement of runner/blender.sb. With the command-line method the client's own tools are removed; what the client offers the model is established by the received-information check.",
+  "feedbackScan": {
+   "schema": "ontokin.c274.feedback-scan/2",
+   "responses": 108,
+   "requests": 126,
+   "markers": 64,
+   "caseLabels": "V1, V2 and N1 in every request and tool response",
+   "hits": [],
+   "passed": true
+  }
+ }
+}

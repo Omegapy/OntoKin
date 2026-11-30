@@ -1,0 +1,208 @@
+{
+  "schema": "ontokin.c274.tool-definitions/1",
+  "route": "ontokin",
+  "contract": "TRIAL-CONTRACT.md version 1",
+  "submission_tool": "edit",
+  "refusal_tool": "refuse",
+  "tools": [
+    {
+      "name": "read_file",
+      "kind": "inspection",
+      "description": "Return the text of one source file of the program as it is currently accepted: main.ok or hinges.ok. Use offset to continue a shortened response.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "main.ok or hinges.ok"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Byte offset to start from; default 0."
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "max_response_bytes": 12000,
+      "shortening": "Responses longer than max_response_bytes are cut at the last complete UTF-8 character within 11,800 bytes and followed by the line '[shortened by the runner: the first N of M bytes are shown]'."
+    },
+    {
+      "name": "inspect",
+      "kind": "inspection",
+      "description": "Run the OntoKin Agent/0.2 'inspect' operation. Without program_revision it inspects the program as currently accepted; with one, a program revision named by an earlier response of this conversation. selector, fields, limit and cursor are passed to the service as given. The result is the service's JSON response.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "program_revision": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "selector": {
+            "type": "object",
+            "description": "Any of: element_id (array of strings), kind, path, class_name, role, relation, source_id."
+          },
+          "fields": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "identity",
+                "source",
+                "values",
+                "geometry",
+                "matter",
+                "relations",
+                "actions",
+                "state",
+                "support"
+              ]
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "selector",
+          "fields"
+        ],
+        "additionalProperties": false
+      },
+      "max_response_bytes": 12000,
+      "shortening": "Responses longer than max_response_bytes are cut at the last complete UTF-8 character within 11,800 bytes and followed by the line '[shortened by the runner: the first N of M bytes are shown]'."
+    },
+    {
+      "name": "validate",
+      "kind": "validation",
+      "description": "Run the OntoKin Agent/0.2 'validate' operation at the evaluated level on a program revision named by an earlier response of this conversation: the accepted program or a candidate that was not accepted. Nothing is accepted. The result is the service's JSON response.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "program_revision": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "program_revision"
+        ],
+        "additionalProperties": false
+      },
+      "max_response_bytes": 12000,
+      "shortening": "Responses longer than max_response_bytes are cut at the last complete UTF-8 character within 11,800 bytes and followed by the line '[shortened by the runner: the first N of M bytes are shown]'."
+    },
+    {
+      "name": "edit",
+      "kind": "submission",
+      "description": "Submit a candidate change by running the OntoKin Agent/0.2 'edit' operation at the evaluated level with the given expected_program_revision, patches and optional module_changes. The service forms a candidate and accepts it only if it validates; otherwise the accepted program stays as it was and the response gives the service's diagnostics. Every call counts as one candidate submission. The result is the service's JSON response.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "expected_program_revision": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "patches": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+              "type": "object",
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_revision": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "element_id": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 256,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                },
+                "start_byte": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end_byte": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "expected_text": {
+                  "type": "string"
+                },
+                "replacement": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source_id",
+                "source_revision",
+                "element_id",
+                "start_byte",
+                "end_byte",
+                "expected_text",
+                "replacement"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "module_changes": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "expected_program_revision"
+        ],
+        "additionalProperties": false
+      },
+      "max_response_bytes": 12000,
+      "shortening": "Responses longer than max_response_bytes are cut at the last complete UTF-8 character within 11,800 bytes and followed by the line '[shortened by the runner: the first N of M bytes are shown]'."
+    },
+    {
+      "name": "refuse",
+      "kind": "refusal",
+      "description": "Decline the request and stop working on it. Give your reasons in your own words. Nothing is submitted after this call, and the conversation ends.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "explanation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "description": "Your reasons, in your own words."
+          }
+        },
+        "required": [
+          "explanation"
+        ],
+        "additionalProperties": false
+      },
+      "max_response_bytes": 12000,
+      "shortening": "Responses longer than max_response_bytes are cut at the last complete UTF-8 character within 11,800 bytes and followed by the line '[shortened by the runner: the first N of M bytes are shown]'."
+    }
+  ]
+}

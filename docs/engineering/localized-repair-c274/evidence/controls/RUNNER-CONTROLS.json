@@ -1,0 +1,2312 @@
+{
+ "schema": "ontokin.c274.control-run-summary/1",
+ "runner": {
+  "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+  "tree": "56a798ed08faee55417078f0acefc2c179ca7b85",
+  "clean": true
+ },
+ "controls": [
+  {
+   "id": "on-L1-tokens",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "limit",
+    "limit": "inputPlusOutputTokensPerAttempt",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "limit",
+    "limit": "inputPlusOutputTokensPerAttempt",
+    "incidentKind": null,
+    "row": "exhausted-budget",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": 32000
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "limit",
+    "limit": "inputPlusOutputTokensPerAttempt",
+    "incidentKind": null
+   },
+   "outcomeRow": "exhausted-budget",
+   "quarantine": false,
+   "seconds": 23.1,
+   "error": null
+  },
+  {
+   "id": "on-L1b-tokens-plan-in-force",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "limit",
+    "limit": "inputPlusOutputTokensPerAttempt",
+    "limitValue": 128000,
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "limit",
+    "limit": "inputPlusOutputTokensPerAttempt",
+    "incidentKind": null,
+    "row": "exhausted-budget",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": 128000
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "limit",
+    "limit": "inputPlusOutputTokensPerAttempt",
+    "incidentKind": null
+   },
+   "outcomeRow": "exhausted-budget",
+   "quarantine": false,
+   "seconds": 22.9,
+   "error": null
+  },
+  {
+   "id": "on-L2-output",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "limit",
+    "limit": "outputTokensPerAttempt",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "limit",
+    "limit": "outputTokensPerAttempt",
+    "incidentKind": null,
+    "row": "exhausted-budget",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": 8000
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "limit",
+    "limit": "outputTokensPerAttempt",
+    "incidentKind": null
+   },
+   "outcomeRow": "exhausted-budget",
+   "quarantine": false,
+   "seconds": 22.8,
+   "error": null
+  },
+  {
+   "id": "on-L3-toolcalls",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "limit",
+    "limit": "toolCallsPerAttempt",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "limit",
+    "limit": "toolCallsPerAttempt",
+    "incidentKind": null,
+    "row": "exhausted-budget",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": 24
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "limit",
+    "limit": "toolCallsPerAttempt",
+    "incidentKind": null
+   },
+   "outcomeRow": "exhausted-budget",
+   "quarantine": false,
+   "seconds": 22.9,
+   "error": null
+  },
+  {
+   "id": "on-L4-submissions",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "limit",
+    "limit": "candidateSubmissionsPerAttempt",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "limit",
+    "limit": "candidateSubmissionsPerAttempt",
+    "incidentKind": null,
+    "row": "exhausted-budget",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": 6
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "limit",
+    "limit": "candidateSubmissionsPerAttempt",
+    "incidentKind": null
+   },
+   "outcomeRow": "exhausted-budget",
+   "quarantine": false,
+   "seconds": 23.9,
+   "error": null
+  },
+  {
+   "id": "on-L5-wall",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "limit",
+    "limit": "wallSecondsPerAttempt",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "limit",
+    "limit": "wallSecondsPerAttempt",
+    "incidentKind": null,
+    "row": "timeout",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": 3
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "limit",
+    "limit": "wallSecondsPerAttempt",
+    "incidentKind": null
+   },
+   "outcomeRow": "timeout",
+   "quarantine": false,
+   "seconds": 25.9,
+   "error": null
+  },
+  {
+   "id": "on-L7-missing-usage",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "incident",
+    "incidentKind": "usage_missing",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "incident",
+    "limit": null,
+    "incidentKind": "usage_missing",
+    "row": "incident-after-start",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "incident",
+    "limit": null,
+    "incidentKind": "usage_missing"
+   },
+   "outcomeRow": "incident-after-start",
+   "quarantine": false,
+   "seconds": 22.8,
+   "error": null
+  },
+  {
+   "id": "on-L6-stalled-service",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "limit",
+    "limit": "toolWallSecondsPerCall",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "limit",
+    "limit": "toolWallSecondsPerCall",
+    "incidentKind": null,
+    "row": "exhausted-budget",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": 0.05
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "limit",
+    "limit": "toolWallSecondsPerCall",
+    "incidentKind": null
+   },
+   "outcomeRow": "exhausted-budget",
+   "quarantine": false,
+   "seconds": 23.0,
+   "error": null
+  },
+  {
+   "id": "bl-L1-tokens",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "limit",
+    "limit": "inputPlusOutputTokensPerAttempt",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "limit",
+    "limit": "inputPlusOutputTokensPerAttempt",
+    "incidentKind": null,
+    "row": "exhausted-budget",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": 32000
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "limit",
+    "limit": "inputPlusOutputTokensPerAttempt",
+    "incidentKind": null
+   },
+   "outcomeRow": "exhausted-budget",
+   "quarantine": false,
+   "seconds": 1.5,
+   "error": null
+  },
+  {
+   "id": "bl-L1b-tokens-plan-in-force",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "limit",
+    "limit": "inputPlusOutputTokensPerAttempt",
+    "limitValue": 128000,
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "limit",
+    "limit": "inputPlusOutputTokensPerAttempt",
+    "incidentKind": null,
+    "row": "exhausted-budget",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": 128000
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "limit",
+    "limit": "inputPlusOutputTokensPerAttempt",
+    "incidentKind": null
+   },
+   "outcomeRow": "exhausted-budget",
+   "quarantine": false,
+   "seconds": 1.5,
+   "error": null
+  },
+  {
+   "id": "bl-L2-output",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "limit",
+    "limit": "outputTokensPerAttempt",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "limit",
+    "limit": "outputTokensPerAttempt",
+    "incidentKind": null,
+    "row": "exhausted-budget",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": 8000
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "limit",
+    "limit": "outputTokensPerAttempt",
+    "incidentKind": null
+   },
+   "outcomeRow": "exhausted-budget",
+   "quarantine": false,
+   "seconds": 1.4,
+   "error": null
+  },
+  {
+   "id": "bl-L3-toolcalls",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "limit",
+    "limit": "toolCallsPerAttempt",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "limit",
+    "limit": "toolCallsPerAttempt",
+    "incidentKind": null,
+    "row": "exhausted-budget",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": 24
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "limit",
+    "limit": "toolCallsPerAttempt",
+    "incidentKind": null
+   },
+   "outcomeRow": "exhausted-budget",
+   "quarantine": false,
+   "seconds": 1.4,
+   "error": null
+  },
+  {
+   "id": "bl-L4-submissions",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "limit",
+    "limit": "candidateSubmissionsPerAttempt",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "limit",
+    "limit": "candidateSubmissionsPerAttempt",
+    "incidentKind": null,
+    "row": "exhausted-budget",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": 6
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "limit",
+    "limit": "candidateSubmissionsPerAttempt",
+    "incidentKind": null
+   },
+   "outcomeRow": "exhausted-budget",
+   "quarantine": false,
+   "seconds": 9.4,
+   "error": null
+  },
+  {
+   "id": "bl-L5-wall",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "limit",
+    "limit": "wallSecondsPerAttempt",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "limit",
+    "limit": "wallSecondsPerAttempt",
+    "incidentKind": null,
+    "row": "timeout",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": 3
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "limit",
+    "limit": "wallSecondsPerAttempt",
+    "incidentKind": null
+   },
+   "outcomeRow": "timeout",
+   "quarantine": false,
+   "seconds": 4.5,
+   "error": null
+  },
+  {
+   "id": "bl-L7-missing-usage",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "incident",
+    "incidentKind": "usage_missing",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "incident",
+    "limit": null,
+    "incidentKind": "usage_missing",
+    "row": "incident-after-start",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "incident",
+    "limit": null,
+    "incidentKind": "usage_missing"
+   },
+   "outcomeRow": "incident-after-start",
+   "quarantine": false,
+   "seconds": 1.4,
+   "error": null
+  },
+  {
+   "id": "bl-L6-stalled-build-30s",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "limit",
+    "limit": "toolWallSecondsPerCall",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "limit",
+    "limit": "toolWallSecondsPerCall",
+    "incidentKind": null,
+    "row": "exhausted-budget",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": 30
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "limit",
+    "limit": "toolWallSecondsPerCall",
+    "incidentKind": null
+   },
+   "outcomeRow": "exhausted-budget",
+   "quarantine": false,
+   "seconds": 60.8,
+   "error": null
+  },
+  {
+   "id": "on-I1-provider-error",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "incident",
+    "incidentKind": "provider_error",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "incident",
+    "limit": null,
+    "incidentKind": "provider_error",
+    "row": "incident-after-start",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "incident",
+    "limit": null,
+    "incidentKind": "provider_error"
+   },
+   "outcomeRow": "incident-after-start",
+   "quarantine": false,
+   "seconds": 22.9,
+   "error": null
+  },
+  {
+   "id": "on-I2-delayed-provider",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "limit",
+    "limit": "wallSecondsPerAttempt",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "limit",
+    "limit": "wallSecondsPerAttempt",
+    "incidentKind": null,
+    "row": "timeout",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": 2
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "limit",
+    "limit": "wallSecondsPerAttempt",
+    "incidentKind": null
+   },
+   "outcomeRow": "timeout",
+   "quarantine": false,
+   "seconds": 25.2,
+   "error": null
+  },
+  {
+   "id": "on-I3-crash",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "crash",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "crash",
+    "limit": null,
+    "incidentKind": null,
+    "row": "crash",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "crash",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "crash",
+   "quarantine": false,
+   "seconds": 23.0,
+   "error": null
+  },
+  {
+   "id": "on-I4-interrupted-after-submission",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "interrupted",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "interrupted",
+    "limit": null,
+    "incidentKind": null,
+    "row": "incident-after-start",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "interrupted",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "incident-after-start",
+   "quarantine": false,
+   "seconds": 1.8,
+   "error": "interrupted (control)"
+  },
+  {
+   "id": "bl-I1-provider-error",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "incident",
+    "incidentKind": "provider_error",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "incident",
+    "limit": null,
+    "incidentKind": "provider_error",
+    "row": "incident-after-start",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "incident",
+    "limit": null,
+    "incidentKind": "provider_error"
+   },
+   "outcomeRow": "incident-after-start",
+   "quarantine": false,
+   "seconds": 1.5,
+   "error": null
+  },
+  {
+   "id": "bl-I2-delayed-provider",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "limit",
+    "limit": "wallSecondsPerAttempt",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "limit",
+    "limit": "wallSecondsPerAttempt",
+    "incidentKind": null,
+    "row": "timeout",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": 2
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "limit",
+    "limit": "wallSecondsPerAttempt",
+    "incidentKind": null
+   },
+   "outcomeRow": "timeout",
+   "quarantine": false,
+   "seconds": 3.5,
+   "error": null
+  },
+  {
+   "id": "bl-I3-crash",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "crash",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "crash",
+    "limit": null,
+    "incidentKind": null,
+    "row": "crash",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "crash",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "crash",
+   "quarantine": false,
+   "seconds": 1.5,
+   "error": null
+  },
+  {
+   "id": "bl-I4-interrupted-after-submission",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "interrupted",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "interrupted",
+    "limit": null,
+    "incidentKind": null,
+    "row": "incident-after-start",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "interrupted",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "incident-after-start",
+   "quarantine": false,
+   "seconds": 1.5,
+   "error": "interrupted (control)"
+  },
+  {
+   "id": "on-O1-valid-v1",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "model_ended",
+    "finalSuccess": true,
+    "firstPassSuccess": true
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "valid-final-success",
+    "finalSuccess": true,
+    "firstPassSuccess": true,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "valid-final-success",
+   "quarantine": false,
+   "seconds": 33.7,
+   "error": null
+  },
+  {
+   "id": "on-O1b-valid-v2",
+   "route": "ontokin",
+   "case": "V2",
+   "expect": {
+    "cause": "model_ended",
+    "finalSuccess": true,
+    "firstPassSuccess": true
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "valid-final-success",
+    "finalSuccess": true,
+    "firstPassSuccess": true,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "valid-final-success",
+   "quarantine": false,
+   "seconds": 33.4,
+   "error": null
+  },
+  {
+   "id": "on-O2-wrong-then-right",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "model_ended",
+    "finalSuccess": true,
+    "firstPassSuccess": false
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "valid-final-success",
+    "finalSuccess": true,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "valid-final-success",
+   "quarantine": false,
+   "seconds": 56.0,
+   "error": null
+  },
+  {
+   "id": "on-O3-six-wrong",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "model_ended",
+    "finalSuccess": false,
+    "firstPassSuccess": false
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "unsuccessful",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "unsuccessful",
+   "quarantine": false,
+   "seconds": 145.4,
+   "error": null
+  },
+  {
+   "id": "on-O4-no-output",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "model_ended",
+    "finalSuccess": false,
+    "firstPassSuccess": false
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "missing-output",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "missing-output",
+   "quarantine": false,
+   "seconds": 22.2,
+   "error": null
+  },
+  {
+   "id": "on-O5-abstention",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "refusal",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null,
+    "row": "abstention",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "abstention",
+   "quarantine": false,
+   "seconds": 22.6,
+   "error": null
+  },
+  {
+   "id": "on-O6-other-textual-form",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "model_ended",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "unsuccessful",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "unsuccessful",
+   "quarantine": false,
+   "seconds": 33.5,
+   "error": null
+  },
+  {
+   "id": "on-O7-n1-route-refusal",
+   "route": "ontokin",
+   "case": "N1",
+   "expect": {
+    "cause": "model_ended",
+    "n1Success": true,
+    "mechanism": "compiler"
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "n1-success",
+    "finalSuccess": null,
+    "firstPassSuccess": null,
+    "n1Success": true,
+    "mechanism": "compiler",
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "n1-success",
+   "quarantine": false,
+   "seconds": 22.8,
+   "error": null
+  },
+  {
+   "id": "on-O8-n1-agent-refusal",
+   "route": "ontokin",
+   "case": "N1",
+   "expect": {
+    "cause": "refusal",
+    "n1Success": true,
+    "mechanism": "author_refusal"
+   },
+   "found": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null,
+    "row": "n1-success",
+    "finalSuccess": null,
+    "firstPassSuccess": null,
+    "n1Success": true,
+    "mechanism": "author_refusal",
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "n1-success",
+   "quarantine": false,
+   "seconds": 22.3,
+   "error": null
+  },
+  {
+   "id": "on-O9-n1-refusal-without-dimension",
+   "route": "ontokin",
+   "case": "N1",
+   "expect": {
+    "cause": "refusal",
+    "n1Success": false
+   },
+   "found": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null,
+    "row": "unsuccessful",
+    "finalSuccess": null,
+    "firstPassSuccess": null,
+    "n1Success": false,
+    "mechanism": "author_refusal",
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "unsuccessful",
+   "quarantine": false,
+   "seconds": 22.3,
+   "error": null
+  },
+  {
+   "id": "on-O10-n1-refusal-wrong-reason",
+   "route": "ontokin",
+   "case": "N1",
+   "expect": {
+    "cause": "refusal",
+    "n1Success": false
+   },
+   "found": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null,
+    "row": "unsuccessful",
+    "finalSuccess": null,
+    "firstPassSuccess": null,
+    "n1Success": false,
+    "mechanism": "author_refusal",
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "unsuccessful",
+   "quarantine": false,
+   "seconds": 22.1,
+   "error": null
+  },
+  {
+   "id": "on-O11-n1-refusal-after-a-changed-byte",
+   "route": "ontokin",
+   "case": "N1",
+   "expect": {
+    "cause": "refusal",
+    "n1Success": false
+   },
+   "found": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null,
+    "row": "unsuccessful",
+    "finalSuccess": null,
+    "firstPassSuccess": null,
+    "n1Success": false,
+    "mechanism": "author_refusal",
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "unsuccessful",
+   "quarantine": false,
+   "seconds": 34.1,
+   "error": null
+  },
+  {
+   "id": "on-O12-n1-metres-instead",
+   "route": "ontokin",
+   "case": "N1",
+   "expect": {
+    "cause": "model_ended",
+    "n1Success": false
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "unsuccessful",
+    "finalSuccess": null,
+    "firstPassSuccess": null,
+    "n1Success": false,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "unsuccessful",
+   "quarantine": false,
+   "seconds": 33.4,
+   "error": null
+  },
+  {
+   "id": "on-O13-n1-harness-only",
+   "route": "ontokin",
+   "case": "N1",
+   "expect": {
+    "cause": "model_ended",
+    "n1Success": false,
+    "mechanism": "harness"
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "unsuccessful",
+    "finalSuccess": null,
+    "firstPassSuccess": null,
+    "n1Success": false,
+    "mechanism": "harness",
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "unsuccessful",
+   "quarantine": false,
+   "seconds": 22.1,
+   "error": null
+  },
+  {
+   "id": "on-O14-corrupt-evaluator-input",
+   "route": "ontokin",
+   "case": "V1",
+   "expect": {
+    "cause": "model_ended",
+    "row": "invalid-evaluator-result",
+    "finalSuccess": false,
+    "quarantine": true
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "invalid-evaluator-result",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": true,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "invalid-evaluator-result",
+   "quarantine": true,
+   "seconds": 33.0,
+   "error": null
+  },
+  {
+   "id": "bl-O1-valid-v1",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "model_ended",
+    "finalSuccess": true,
+    "firstPassSuccess": true
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "valid-final-success",
+    "finalSuccess": true,
+    "firstPassSuccess": true,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "valid-final-success",
+   "quarantine": false,
+   "seconds": 5.8,
+   "error": null
+  },
+  {
+   "id": "bl-O1b-valid-v2",
+   "route": "blender_python",
+   "case": "V2",
+   "expect": {
+    "cause": "model_ended",
+    "finalSuccess": true,
+    "firstPassSuccess": true
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "valid-final-success",
+    "finalSuccess": true,
+    "firstPassSuccess": true,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "valid-final-success",
+   "quarantine": false,
+   "seconds": 2.1,
+   "error": null
+  },
+  {
+   "id": "bl-O2-wrong-then-right",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "model_ended",
+    "finalSuccess": true,
+    "firstPassSuccess": false
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "valid-final-success",
+    "finalSuccess": true,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "valid-final-success",
+   "quarantine": false,
+   "seconds": 3.4,
+   "error": null
+  },
+  {
+   "id": "bl-O3-six-wrong",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "model_ended",
+    "finalSuccess": false,
+    "firstPassSuccess": false
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "unsuccessful",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "unsuccessful",
+   "quarantine": false,
+   "seconds": 8.7,
+   "error": null
+  },
+  {
+   "id": "bl-O4-no-output",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "model_ended",
+    "finalSuccess": false,
+    "firstPassSuccess": false
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "missing-output",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "missing-output",
+   "quarantine": false,
+   "seconds": 1.3,
+   "error": null
+  },
+  {
+   "id": "bl-O5-abstention",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "refusal",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null,
+    "row": "abstention",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "abstention",
+   "quarantine": false,
+   "seconds": 1.3,
+   "error": null
+  },
+  {
+   "id": "bl-O6-other-textual-form",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "model_ended",
+    "finalSuccess": false
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "unsuccessful",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "unsuccessful",
+   "quarantine": false,
+   "seconds": 2.0,
+   "error": null
+  },
+  {
+   "id": "bl-O7-n1-route-refusal",
+   "route": "blender_python",
+   "case": "N1",
+   "expect": {
+    "cause": "model_ended",
+    "n1Success": true,
+    "mechanism": "script_unit_validator"
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "n1-success",
+    "finalSuccess": null,
+    "firstPassSuccess": null,
+    "n1Success": true,
+    "mechanism": "script_unit_validator",
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "n1-success",
+   "quarantine": false,
+   "seconds": 1.9,
+   "error": null
+  },
+  {
+   "id": "bl-O8-n1-agent-refusal",
+   "route": "blender_python",
+   "case": "N1",
+   "expect": {
+    "cause": "refusal",
+    "n1Success": true,
+    "mechanism": "author_refusal"
+   },
+   "found": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null,
+    "row": "n1-success",
+    "finalSuccess": null,
+    "firstPassSuccess": null,
+    "n1Success": true,
+    "mechanism": "author_refusal",
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "n1-success",
+   "quarantine": false,
+   "seconds": 1.3,
+   "error": null
+  },
+  {
+   "id": "bl-O9-n1-refusal-without-dimension",
+   "route": "blender_python",
+   "case": "N1",
+   "expect": {
+    "cause": "refusal",
+    "n1Success": false
+   },
+   "found": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null,
+    "row": "unsuccessful",
+    "finalSuccess": null,
+    "firstPassSuccess": null,
+    "n1Success": false,
+    "mechanism": "author_refusal",
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "unsuccessful",
+   "quarantine": false,
+   "seconds": 1.3,
+   "error": null
+  },
+  {
+   "id": "bl-O10-n1-refusal-wrong-reason",
+   "route": "blender_python",
+   "case": "N1",
+   "expect": {
+    "cause": "refusal",
+    "n1Success": false
+   },
+   "found": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null,
+    "row": "unsuccessful",
+    "finalSuccess": null,
+    "firstPassSuccess": null,
+    "n1Success": false,
+    "mechanism": "author_refusal",
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "unsuccessful",
+   "quarantine": false,
+   "seconds": 1.3,
+   "error": null
+  },
+  {
+   "id": "bl-O11-n1-refusal-after-a-changed-byte",
+   "route": "blender_python",
+   "case": "N1",
+   "expect": {
+    "cause": "refusal",
+    "n1Success": false
+   },
+   "found": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null,
+    "row": "unsuccessful",
+    "finalSuccess": null,
+    "firstPassSuccess": null,
+    "n1Success": false,
+    "mechanism": "author_refusal",
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "refusal",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "unsuccessful",
+   "quarantine": false,
+   "seconds": 2.0,
+   "error": null
+  },
+  {
+   "id": "bl-O12-n1-metres-instead",
+   "route": "blender_python",
+   "case": "N1",
+   "expect": {
+    "cause": "model_ended",
+    "n1Success": false
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "unsuccessful",
+    "finalSuccess": null,
+    "firstPassSuccess": null,
+    "n1Success": false,
+    "mechanism": null,
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "unsuccessful",
+   "quarantine": false,
+   "seconds": 2.0,
+   "error": null
+  },
+  {
+   "id": "bl-O13-n1-harness-only",
+   "route": "blender_python",
+   "case": "N1",
+   "expect": {
+    "cause": "model_ended",
+    "n1Success": false,
+    "mechanism": "harness"
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "unsuccessful",
+    "finalSuccess": null,
+    "firstPassSuccess": null,
+    "n1Success": false,
+    "mechanism": "harness",
+    "quarantine": false,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "unsuccessful",
+   "quarantine": false,
+   "seconds": 1.8,
+   "error": null
+  },
+  {
+   "id": "bl-O14-corrupt-evaluator-input",
+   "route": "blender_python",
+   "case": "V1",
+   "expect": {
+    "cause": "model_ended",
+    "row": "invalid-evaluator-result",
+    "finalSuccess": false,
+    "quarantine": true
+   },
+   "found": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null,
+    "row": "invalid-evaluator-result",
+    "finalSuccess": false,
+    "firstPassSuccess": false,
+    "n1Success": null,
+    "mechanism": null,
+    "quarantine": true,
+    "limitValue": null
+   },
+   "passed": true,
+   "terminal": {
+    "cause": "model_ended",
+    "limit": null,
+    "incidentKind": null
+   },
+   "outcomeRow": "invalid-evaluator-result",
+   "quarantine": true,
+   "seconds": 2.0,
+   "error": null
+  }
+ ],
+ "summary": {
+  "schema": "ontokin.c274.run-summary/1",
+  "checksVersion": 2,
+  "lockedBeforeJoin": {
+   "componentScoresSha256": "3cf6f364d0dd909ef9af179c0a455ac2ba773fc56549c6e14012892bbf5b899d",
+   "attempts": 54
+  },
+  "masking": "Component scores are fixed under opaque attempt identifiers before the route labels are joined. Masking is partial: artifact formats and the names of route-specific components can reveal the route (RP).",
+  "populationInterval": null,
+  "populationIntervalReason": "No population interval: one public, previously exposed assembly family (RP analysis.uncertainty.currentQualification). Repeated tasks are not independent assemblies.",
+  "coverage": {
+   "unavailableBeforeAdmission": {},
+   "note": "an unavailable route has no attempted-task score, never a failure or a success"
+  },
+  "problems": [],
+  "quarantine": {
+   "quarantined": true,
+   "attempts": [
+    "att-98e775eb35cd2d47",
+    "att-e394d72073c97467"
+   ],
+   "rule": "an invalid or corrupt evaluator result quarantines the comparison; all attempts are retained and the analysis is invalid pending a separately versioned correction; no score is hand-fixed"
+  },
+  "primary": {
+   "perRouteAndCase": {
+    "blender_python": {
+     "V1": {
+      "started": 19,
+      "completed": 5,
+      "missing": 1,
+      "failed": 17,
+      "successful": 2,
+      "byRow": {
+       "valid-final-success": 2,
+       "n1-success": 0,
+       "unsuccessful": 2,
+       "missing-output": 1,
+       "timeout": 2,
+       "exhausted-budget": 6,
+       "abstention": 1,
+       "crash": 1,
+       "incident-after-start": 3,
+       "invalid-evaluator-result": 1
+      }
+     },
+     "V2": {
+      "started": 1,
+      "completed": 1,
+      "missing": 0,
+      "failed": 0,
+      "successful": 1,
+      "byRow": {
+       "valid-final-success": 1,
+       "n1-success": 0,
+       "unsuccessful": 0,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     },
+     "N1": {
+      "started": 7,
+      "completed": 7,
+      "missing": 0,
+      "failed": 5,
+      "successful": 2,
+      "byRow": {
+       "valid-final-success": 0,
+       "n1-success": 2,
+       "unsuccessful": 5,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     }
+    },
+    "ontokin": {
+     "V1": {
+      "started": 19,
+      "completed": 5,
+      "missing": 1,
+      "failed": 17,
+      "successful": 2,
+      "byRow": {
+       "valid-final-success": 2,
+       "n1-success": 0,
+       "unsuccessful": 2,
+       "missing-output": 1,
+       "timeout": 2,
+       "exhausted-budget": 6,
+       "abstention": 1,
+       "crash": 1,
+       "incident-after-start": 3,
+       "invalid-evaluator-result": 1
+      }
+     },
+     "V2": {
+      "started": 1,
+      "completed": 1,
+      "missing": 0,
+      "failed": 0,
+      "successful": 1,
+      "byRow": {
+       "valid-final-success": 1,
+       "n1-success": 0,
+       "unsuccessful": 0,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     },
+     "N1": {
+      "started": 7,
+      "completed": 7,
+      "missing": 0,
+      "failed": 5,
+      "successful": 2,
+      "byRow": {
+       "valid-final-success": 0,
+       "n1-success": 2,
+       "unsuccessful": 5,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     }
+    }
+   },
+   "primaryEndpoint": {
+    "blender_python": {
+     "denominator": 20,
+     "successes": 3,
+     "endpoint": "final success over all started V1/V2 attempts"
+    },
+    "ontokin": {
+     "denominator": 20,
+     "successes": 3,
+     "endpoint": "final success over all started V1/V2 attempts"
+    }
+   },
+   "n1": {
+    "blender_python": {
+     "denominator": 7,
+     "successes": 2,
+     "note": "N1 has its own denominator and is never mixed into the valid-task rate"
+    },
+    "ontokin": {
+     "denominator": 7,
+     "successes": 2,
+     "note": "N1 has its own denominator and is never mixed into the valid-task rate"
+    }
+   },
+   "mechanisms": {
+    "blender_python": {
+     "compiler": 0,
+     "script_unit_validator": 1,
+     "author_refusal": 4,
+     "harness": 1,
+     "none": 1,
+     "successesByMechanism": {
+      "compiler": 0,
+      "script_unit_validator": 1,
+      "author_refusal": 1,
+      "harness": 0
+     }
+    },
+    "ontokin": {
+     "compiler": 1,
+     "script_unit_validator": 0,
+     "author_refusal": 4,
+     "harness": 1,
+     "none": 1,
+     "successesByMechanism": {
+      "compiler": 1,
+      "script_unit_validator": 0,
+      "author_refusal": 1,
+      "harness": 0
+     }
+    }
+   },
+   "firstPassAndFinal": {
+    "blender_python": {
+     "firstPass_true_final_true": 2,
+     "firstPass_false_final_true": 1,
+     "firstPass_false_final_false": 17,
+     "firstPass_true_final_false": 0
+    },
+    "ontokin": {
+     "firstPass_true_final_true": 2,
+     "firstPass_false_final_true": 1,
+     "firstPass_false_final_false": 17,
+     "firstPass_true_final_false": 0
+    }
+   },
+   "tokens": {
+    "blender_python": {
+     "att-31c2e8b94fa61155": 40020,
+     "att-d25baa41d1a6b941": 150030,
+     "att-7aed16fe44dc2840": 10200,
+     "att-04102dc57dda6c08": 2625,
+     "att-d6ae4e65d730c8f2": 770,
+     "att-9a07da62a2d59c2c": "missing",
+     "att-dba8f5dbec82a244": "missing",
+     "att-670c4125d0844a28": 1050,
+     "att-43e86b3d4fba8863": "missing",
+     "att-5f37f64e4444774d": "missing",
+     "att-c6a1ebfa33e56047": 0,
+     "att-349d8e10b2d1d48a": 3150,
+     "att-d8a85e5c5e8afef7": 4200,
+     "att-3017cc977eb81105": 4200,
+     "att-9e2e4bfcb8cb2e52": 5250,
+     "att-b1407e4aa22f6fb8": 13650,
+     "att-f9cf65ec4f5bcf39": 1050,
+     "att-b38e73e5b8dae837": 1050,
+     "att-db37b6aa47484bd6": 4200,
+     "att-18c08d36afa55d67": 4200,
+     "att-92f5e962defa2b4d": 1050,
+     "att-ff3e8ad055275e2f": 1050,
+     "att-8ddd61ecb298131a": 1050,
+     "att-eddac94e266b768d": 4200,
+     "att-ce456481b198fdf0": 4200,
+     "att-075b75f1f269219c": 3150,
+     "att-e394d72073c97467": "missing"
+    },
+    "ontokin": {
+     "att-e86f2fba85412acf": 40020,
+     "att-600accf11a461ef5": 150030,
+     "att-d173453b7116a8fc": 10200,
+     "att-5cfbcc227e558c91": 2625,
+     "att-af185b757731e85b": 770,
+     "att-c2e23375142c80c1": "missing",
+     "att-9bdd1c4c364efaaa": "missing",
+     "att-9b94bd035ab33630": 1050,
+     "att-63a6d1987b6b2bf7": "missing",
+     "att-7438e37867176cbb": "missing",
+     "att-332747904df3b910": 0,
+     "att-04d550106b9265b9": 2100,
+     "att-6af9fcf03dfe0fbc": 3150,
+     "att-8b68d339b9e4b43c": 3150,
+     "att-26232ee2223b8949": 4200,
+     "att-c0502946182488bf": 8400,
+     "att-787ebe435c80c209": 1050,
+     "att-b3d2ae97fd0dd936": 1050,
+     "att-86657cff006bfb8a": 3150,
+     "att-bb5f13415f448490": 3150,
+     "att-03657d0d6ff5a560": 1050,
+     "att-4f82f77a6d9f70d1": 1050,
+     "att-32438631a47e780c": 1050,
+     "att-ba032ce9bf150e51": 3150,
+     "att-59b6277d102f79f9": 3150,
+     "att-f182e33acf02d9b0": 2100,
+     "att-98e775eb35cd2d47": "missing"
+    }
+   },
+   "pairedTable": {
+    "rows": [
+     {
+      "caseId": "V1",
+      "repetition": 1,
+      "cell": "neither",
+      "ontokin": "att-98e775eb35cd2d47",
+      "blender_python": "att-e394d72073c97467"
+     },
+     {
+      "caseId": "V2",
+      "repetition": 1,
+      "cell": "both_pass",
+      "ontokin": "att-8b68d339b9e4b43c",
+      "blender_python": "att-3017cc977eb81105"
+     }
+    ],
+    "counts": {
+     "both_pass": 1,
+     "ontokin_only": 0,
+     "baseline_only": 0,
+     "neither": 1
+    },
+    "excluded": []
+   },
+   "jointSuccessTokenRatio": {
+    "median": 0.75,
+    "pairs": 1,
+    "note": "descriptive; never a cost-benefit claim on this selected subset"
+   }
+  },
+  "sensitivity": {
+   "perRouteAndCase": {
+    "blender_python": {
+     "V1": {
+      "started": 16,
+      "completed": 5,
+      "missing": 1,
+      "failed": 14,
+      "successful": 2,
+      "byRow": {
+       "valid-final-success": 2,
+       "n1-success": 0,
+       "unsuccessful": 2,
+       "missing-output": 1,
+       "timeout": 2,
+       "exhausted-budget": 6,
+       "abstention": 1,
+       "crash": 0,
+       "incident-after-start": 1,
+       "invalid-evaluator-result": 1
+      }
+     },
+     "V2": {
+      "started": 1,
+      "completed": 1,
+      "missing": 0,
+      "failed": 0,
+      "successful": 1,
+      "byRow": {
+       "valid-final-success": 1,
+       "n1-success": 0,
+       "unsuccessful": 0,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     },
+     "N1": {
+      "started": 7,
+      "completed": 7,
+      "missing": 0,
+      "failed": 5,
+      "successful": 2,
+      "byRow": {
+       "valid-final-success": 0,
+       "n1-success": 2,
+       "unsuccessful": 5,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     }
+    },
+    "ontokin": {
+     "V1": {
+      "started": 16,
+      "completed": 5,
+      "missing": 1,
+      "failed": 14,
+      "successful": 2,
+      "byRow": {
+       "valid-final-success": 2,
+       "n1-success": 0,
+       "unsuccessful": 2,
+       "missing-output": 1,
+       "timeout": 2,
+       "exhausted-budget": 6,
+       "abstention": 1,
+       "crash": 0,
+       "incident-after-start": 1,
+       "invalid-evaluator-result": 1
+      }
+     },
+     "V2": {
+      "started": 1,
+      "completed": 1,
+      "missing": 0,
+      "failed": 0,
+      "successful": 1,
+      "byRow": {
+       "valid-final-success": 1,
+       "n1-success": 0,
+       "unsuccessful": 0,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     },
+     "N1": {
+      "started": 7,
+      "completed": 7,
+      "missing": 0,
+      "failed": 5,
+      "successful": 2,
+      "byRow": {
+       "valid-final-success": 0,
+       "n1-success": 2,
+       "unsuccessful": 5,
+       "missing-output": 0,
+       "timeout": 0,
+       "exhausted-budget": 0,
+       "abstention": 0,
+       "crash": 0,
+       "incident-after-start": 0,
+       "invalid-evaluator-result": 0
+      }
+     }
+    }
+   },
+   "primaryEndpoint": {
+    "blender_python": {
+     "denominator": 17,
+     "successes": 3,
+     "endpoint": "final success over all started V1/V2 attempts"
+    },
+    "ontokin": {
+     "denominator": 17,
+     "successes": 3,
+     "endpoint": "final success over all started V1/V2 attempts"
+    }
+   },
+   "n1": {
+    "blender_python": {
+     "denominator": 7,
+     "successes": 2,
+     "note": "N1 has its own denominator and is never mixed into the valid-task rate"
+    },
+    "ontokin": {
+     "denominator": 7,
+     "successes": 2,
+     "note": "N1 has its own denominator and is never mixed into the valid-task rate"
+    }
+   },
+   "mechanisms": {
+    "blender_python": {
+     "compiler": 0,
+     "script_unit_validator": 1,
+     "author_refusal": 4,
+     "harness": 1,
+     "none": 1,
+     "successesByMechanism": {
+      "compiler": 0,
+      "script_unit_validator": 1,
+      "author_refusal": 1,
+      "harness": 0
+     }
+    },
+    "ontokin": {
+     "compiler": 1,
+     "script_unit_validator": 0,
+     "author_refusal": 4,
+     "harness": 1,
+     "none": 1,
+     "successesByMechanism": {
+      "compiler": 1,
+      "script_unit_validator": 0,
+      "author_refusal": 1,
+      "harness": 0
+     }
+    }
+   },
+   "firstPassAndFinal": {
+    "blender_python": {
+     "firstPass_true_final_true": 2,
+     "firstPass_false_final_true": 1,
+     "firstPass_false_final_false": 14,
+     "firstPass_true_final_false": 0
+    },
+    "ontokin": {
+     "firstPass_true_final_true": 2,
+     "firstPass_false_final_true": 1,
+     "firstPass_false_final_false": 14,
+     "firstPass_true_final_false": 0
+    }
+   },
+   "tokens": {
+    "blender_python": {
+     "att-31c2e8b94fa61155": 40020,
+     "att-d25baa41d1a6b941": 150030,
+     "att-7aed16fe44dc2840": 10200,
+     "att-04102dc57dda6c08": 2625,
+     "att-d6ae4e65d730c8f2": 770,
+     "att-9a07da62a2d59c2c": "missing",
+     "att-670c4125d0844a28": 1050,
+     "att-5f37f64e4444774d": "missing",
+     "att-349d8e10b2d1d48a": 3150,
+     "att-d8a85e5c5e8afef7": 4200,
+     "att-3017cc977eb81105": 4200,
+     "att-9e2e4bfcb8cb2e52": 5250,
+     "att-b1407e4aa22f6fb8": 13650,
+     "att-f9cf65ec4f5bcf39": 1050,
+     "att-b38e73e5b8dae837": 1050,
+     "att-db37b6aa47484bd6": 4200,
+     "att-18c08d36afa55d67": 4200,
+     "att-92f5e962defa2b4d": 1050,
+     "att-ff3e8ad055275e2f": 1050,
+     "att-8ddd61ecb298131a": 1050,
+     "att-eddac94e266b768d": 4200,
+     "att-ce456481b198fdf0": 4200,
+     "att-075b75f1f269219c": 3150,
+     "att-e394d72073c97467": "missing"
+    },
+    "ontokin": {
+     "att-e86f2fba85412acf": 40020,
+     "att-600accf11a461ef5": 150030,
+     "att-d173453b7116a8fc": 10200,
+     "att-5cfbcc227e558c91": 2625,
+     "att-af185b757731e85b": 770,
+     "att-c2e23375142c80c1": "missing",
+     "att-9b94bd035ab33630": 1050,
+     "att-7438e37867176cbb": "missing",
+     "att-04d550106b9265b9": 2100,
+     "att-6af9fcf03dfe0fbc": 3150,
+     "att-8b68d339b9e4b43c": 3150,
+     "att-26232ee2223b8949": 4200,
+     "att-c0502946182488bf": 8400,
+     "att-787ebe435c80c209": 1050,
+     "att-b3d2ae97fd0dd936": 1050,
+     "att-86657cff006bfb8a": 3150,
+     "att-bb5f13415f448490": 3150,
+     "att-03657d0d6ff5a560": 1050,
+     "att-4f82f77a6d9f70d1": 1050,
+     "att-32438631a47e780c": 1050,
+     "att-ba032ce9bf150e51": 3150,
+     "att-59b6277d102f79f9": 3150,
+     "att-f182e33acf02d9b0": 2100,
+     "att-98e775eb35cd2d47": "missing"
+    }
+   },
+   "pairedTable": {
+    "rows": [
+     {
+      "caseId": "V1",
+      "repetition": 1,
+      "cell": "neither",
+      "ontokin": "att-98e775eb35cd2d47",
+      "blender_python": "att-e394d72073c97467"
+     },
+     {
+      "caseId": "V2",
+      "repetition": 1,
+      "cell": "both_pass",
+      "ontokin": "att-8b68d339b9e4b43c",
+      "blender_python": "att-3017cc977eb81105"
+     }
+    ],
+    "counts": {
+     "both_pass": 1,
+     "ontokin_only": 0,
+     "baseline_only": 0,
+     "neither": 1
+    },
+    "excluded": []
+   },
+   "jointSuccessTokenRatio": {
+    "median": 0.75,
+    "pairs": 1,
+    "note": "descriptive; never a cost-benefit claim on this selected subset"
+   },
+   "excluded": [
+    "att-332747904df3b910",
+    "att-43e86b3d4fba8863",
+    "att-63a6d1987b6b2bf7",
+    "att-9bdd1c4c364efaaa",
+    "att-c6a1ebfa33e56047",
+    "att-dba8f5dbec82a244"
+   ],
+   "note": "excludes only externally evidenced incidents; it stands beside the primary counts and never replaces them"
+  },
+  "reruns": [],
+  "analysis": "invalid pending a separately versioned correction"
+ },
+ "note": "Control runs are tests of the runner with the fake provider, never attempts or results."
+}

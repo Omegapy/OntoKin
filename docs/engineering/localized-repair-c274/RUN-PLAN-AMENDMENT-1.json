@@ -1,0 +1,64 @@
+{
+ "schema": "ontokin.c253.run-plan-amendment/1",
+ "version": 1,
+ "date": "2026-11-29",
+ "amends": {
+  "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+  "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b",
+  "note": "RUN-PLAN.json keeps its bytes; the plan in force is RUN-PLAN.json with this amendment"
+ },
+ "decidedBy": "The owner, on 2026-11-29, choosing 'Amend tokens to 128,000' after the measured workload (WORKLOAD.md) was put before them (TASK-041)",
+ "beforeAnyMeasuredAttempt": true,
+ "appliesTo": [
+  "ontokin",
+  "blender_python"
+ ],
+ "budgets": {
+  "inputPlusOutputTokensPerAttempt": {
+   "old": 32000,
+   "new": 128000,
+   "reason": "Measured with the provider's own usage report on the chosen method (WORKLOAD.md, evidence/workload/COUNTS.json): the shortest workable OntoKin thread (inspect, edit, end) counts about 38,700 tokens and a Blender thread that reads one supplied definition file about 38,800, both above 32,000; a thread with one repair or a second read counts about 55,000 to 80,200. Under 32,000 most attempts would end on the budget rather than on the route. One policy for both routes."
+  }
+ },
+ "model": {
+  "temperature": {
+   "old": 0,
+   "new": null,
+   "reason": "Not settable on the chosen method: the claude client exposes no sampling control, and the Anthropic API rejects temperature on every current model under API version 2026-10-21 (EXECUTION-FACTS.md). The model samples with its defaults. No record holds a value, and nothing implies that two executions are identical."
+  },
+  "topP": {
+   "old": 1,
+   "new": null,
+   "reason": "Not settable, as for temperature."
+  },
+  "seed": {
+   "old": null,
+   "new": null,
+   "reason": "Unsupported on the chosen method; stays null (RP seedPolicy)."
+  },
+  "servingFingerprint": {
+   "old": null,
+   "new": null,
+   "reason": "Not returned on the chosen method; stays null."
+  }
+ },
+ "unchanged": [
+  "outputTokensPerAttempt 8,000",
+  "toolCallsPerAttempt 24",
+  "candidateSubmissionsPerAttempt 6",
+  "wallSecondsPerAttempt 600",
+  "toolWallSecondsPerCall 30",
+  "humanCorrections 0",
+  "ontokinOperationsPerInvocation 100,000",
+  "ontokinTimeMsPerInvocation 30,000",
+  "networkInTrial false",
+  "tokenAccounting (cached input counted once, reasoning inside output)",
+  "the design, its order and pairs",
+  "the cases, endpoints, tolerances and scoring",
+  "the analysis rules"
+ ],
+ "review": {
+  "state": "pending",
+  "by": "the independent reviewer of REQ-033, as a separate item, before integration and before any measured attempt"
+ }
+}

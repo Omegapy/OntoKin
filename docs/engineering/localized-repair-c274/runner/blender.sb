@@ -1,0 +1,35 @@
+(version 1)
+;; C274: the confinement of one Blender build of the trial (review 1, M1; trial contract version 5, section 12).
+;; The build runs Python that the thread wrote. It may read only its closure, the Blender bundle and its own
+;; isolation directory (and the system's own files), write only its output and isolation directories, and
+;; reach no network. The parameters are real paths, given by runner/confined_blender.py.
+(allow default)
+(deny network*)
+;; No other program, and no service that opens applications or URLs for it (review 2, N12).
+(deny process-exec*)
+(allow process-exec* (subpath (param "BUNDLE")))
+(deny mach-lookup
+    (global-name "com.apple.coreservices.launchservicesd")
+    (global-name "com.apple.coreservices.quarantine-resolver")
+    (global-name-regex #"^com\.apple\.lsd\."))
+;; The clone, its worktrees, the run directories, other drives, every home and every temporary directory.
+(deny file-read* file-write*
+    (subpath "/Volumes")
+    (subpath "/Users")
+    (subpath "/private/tmp")
+    (subpath "/private/var/folders")
+    (subpath "/opt"))
+;; No write anywhere else either.
+(deny file-write*)
+;; The build's own places.
+(allow file-read*
+    (subpath (param "CLOSURE"))
+    (subpath (param "BUNDLE"))
+    (subpath (param "ISOLATION"))
+    (subpath (param "OUTPUT")))
+(allow file-write*
+    (subpath (param "OUTPUT"))
+    (subpath (param "ISOLATION"))
+    (literal "/dev/null")
+    (regex #"^/dev/tty")
+    (regex #"^/dev/fd/"))

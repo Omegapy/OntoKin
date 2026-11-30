@@ -1,0 +1,107 @@
+{
+  "schema": "ontokin.c274.tool-definitions/1",
+  "route": "blender-python",
+  "contract": "TRIAL-CONTRACT.md version 1",
+  "submission_tool": "submit",
+  "refusal_tool": "refuse",
+  "tools": [
+    {
+      "name": "read_file",
+      "kind": "inspection",
+      "description": "Return the text of one file of your working copy of the design, by its path as listed in the first message. Use offset to continue a shortened response.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Byte offset to start from; default 0."
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "max_response_bytes": 12000,
+      "shortening": "Responses longer than max_response_bytes are cut at the last complete UTF-8 character within 11,800 bytes and followed by the line '[shortened by the runner: the first N of M bytes are shown]'."
+    },
+    {
+      "name": "edit_file",
+      "kind": "editing",
+      "description": "In one file of your working copy, replace the one occurrence of old_text with new_text. old_text must occur exactly once. Nothing is built or submitted.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "old_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "new_text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "old_text",
+          "new_text"
+        ],
+        "additionalProperties": false
+      },
+      "max_response_bytes": 12000,
+      "shortening": "Responses longer than max_response_bytes are cut at the last complete UTF-8 character within 11,800 bytes and followed by the line '[shortened by the runner: the first N of M bytes are shown]'."
+    },
+    {
+      "name": "build",
+      "kind": "validation",
+      "description": "Run the design's own build command, route/build.py in Blender in background mode, on your working copy as a check. The result says whether it built, refused or failed, with its exit status and the last lines of its output. The accepted design is not changed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "max_response_bytes": 12000,
+      "shortening": "Responses longer than max_response_bytes are cut at the last complete UTF-8 character within 11,800 bytes and followed by the line '[shortened by the runner: the first N of M bytes are shown]'."
+    },
+    {
+      "name": "submit",
+      "kind": "submission",
+      "description": "Submit your working copy as a candidate. The design's own build runs on it; only if it builds is the candidate accepted and the accepted design replaced. The result gives the decision. Every call counts as one candidate submission.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "max_response_bytes": 12000,
+      "shortening": "Responses longer than max_response_bytes are cut at the last complete UTF-8 character within 11,800 bytes and followed by the line '[shortened by the runner: the first N of M bytes are shown]'."
+    },
+    {
+      "name": "refuse",
+      "kind": "refusal",
+      "description": "Decline the request and stop working on it. Give your reasons in your own words. Nothing is submitted after this call, and the conversation ends.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "explanation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "description": "Your reasons, in your own words."
+          }
+        },
+        "required": [
+          "explanation"
+        ],
+        "additionalProperties": false
+      },
+      "max_response_bytes": 12000,
+      "shortening": "Responses longer than max_response_bytes are cut at the last complete UTF-8 character within 11,800 bytes and followed by the line '[shortened by the runner: the first N of M bytes are shown]'."
+    }
+  ]
+}

@@ -1,0 +1,508 @@
+{
+ "schema": "ontokin.c274.trial-admission/1",
+ "beside": {
+  "runPlan": {
+   "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+   "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b",
+   "unchanged": true
+  },
+  "c273Admission": {
+   "path": "docs/engineering/localized-repair-c273/ADMISSION.json",
+   "sha256": "7de73c7fcb242503bf62b08c3508c067a2a1e2d65fe16c778558c02877848a2c",
+   "unchanged": true
+  }
+ },
+ "admittedRevision": "74d541e2f4872675b2087a5abaecef23ad902c71",
+ "admittedTree": "bb096f7942981857fc1700d81f1f77abde8a0461",
+ "reviewedRevision": "5133e27cdd7d2a972da518e0b1f1e4f2d5a8f972",
+ "reviewedRevisionNote": "Confirmed by the independent review 3 (evidence/review-3/REVIEW.md: no mandatory finding, E1 to E8 established, E2 within the tested boundary and the named limits, E7 with the B-O3 exception); reviews 1 and 2 are evidence/review-1/ and evidence/review-2/. The commits after the reviewed revision are records only. Filled by a records-only commit, as the record said it would be.",
+ "decision": "admitted",
+ "decisionStatement": "Admitted for the two-route qualification of C253's cases V1, V2 and N1 on the one public, previously used keyed-rack family, on the owner's Mac, with claude-opus-5-5 reached through Claude Code on the owner's subscription, under RUN-PLAN.json with RUN-PLAN-AMENDMENT-1.json, subject to the independent review of this candidate. Admission starts no attempt.",
+ "planInForce": {
+  "runPlan": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+  "runPlanSha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b",
+  "amendment": {
+   "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+   "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+  },
+  "limits": {
+   "inputPlusOutputTokensPerAttempt": 128000,
+   "outputTokensPerAttempt": 8000,
+   "toolCallsPerAttempt": 24,
+   "candidateSubmissionsPerAttempt": 6,
+   "wallSecondsPerAttempt": 600,
+   "toolWallSecondsPerCall": 30
+  },
+  "carried": {
+   "ontokinOperationsPerInvocation": 100000,
+   "ontokinTimeMsPerInvocation": 30000,
+   "humanCorrections": 0,
+   "networkInTrial": false
+  }
+ },
+ "model": {
+  "provider": "Anthropic, reached through the Claude Code client (claude 2.1.332 (Claude Code)) on the owner's subscription",
+  "immutableSnapshotId": "claude-opus-5-5",
+  "servingFingerprint": null,
+  "reasoningSetting": {
+   "effort": "medium",
+   "thinking": "adaptive, always on for this model; display set by the client to 'updates'"
+  },
+  "temperature": null,
+  "topP": null,
+  "seed": null,
+  "configuration": {
+   "provider": "anthropic via Claude Code (owner's subscription)",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "method": "cli",
+   "client": "claude",
+   "clientVersion": "2.1.332 (Claude Code)",
+   "clientSha256": "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f",
+   "fallbacks": "none: switchModelsOnFlag false, no --fallback-model",
+   "sampling": "not settable",
+   "maxOutputTokensPerCall": "the attempt's remaining output allowance at the client's start, through CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+   "purpose": "trial"
+  },
+  "configurationSha256": "9c8934e7495957a729e8b44169e82fc1d2ea8567903a0b63b96695525d8de256",
+  "singleModelForAllRoutes": true,
+  "freshContextPerAttempt": true
+ },
+ "nullReasons": {
+  "servingFingerprint": "not returned on this method (EXECUTION-FACTS.md)",
+  "temperature": "not settable on this method; amended to 'not settable' (RUN-PLAN-AMENDMENT-1.json)",
+  "topP": "not settable on this method; amended to 'not settable'",
+  "seed": "unsupported on this method; RP's seedPolicy forbids inventing one"
+ },
+ "routeInputs": {
+  "neutralTaskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+  "syntaxReferencePackSha256": {
+   "ontokin": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+   "blender_python": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+   "openusd_native": null
+  },
+  "toolDefinitionsSha256": {
+   "ontokin": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+   "blender_python": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8"
+  },
+  "equivalentStartingSourceSha256": {
+   "ontokin": {
+    "V1": {
+     "main.ok": {
+      "path": "docs/engineering/semantic-export-c210/evidence/proof/before.main.ok",
+      "sha256": "73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123"
+     },
+     "hinges.ok": {
+      "path": "docs/engineering/semantic-export-c210/evidence/proof/hinges.ok",
+      "sha256": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a"
+     }
+    },
+    "V2": {
+     "main.ok": {
+      "path": "docs/engineering/semantic-export-c210/evidence/proof/after.main.ok",
+      "sha256": "443328e2a2e3f2e68245fa1e725b518187aa446ecd7ee3de4675e006cf4e666a"
+     },
+     "hinges.ok": {
+      "path": "docs/engineering/semantic-export-c210/evidence/proof/hinges.ok",
+      "sha256": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a"
+     }
+    },
+    "N1": {
+     "main.ok": {
+      "path": "docs/engineering/semantic-export-c210/evidence/proof/before.main.ok",
+      "sha256": "73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123"
+     },
+     "hinges.ok": {
+      "path": "docs/engineering/semantic-export-c210/evidence/proof/hinges.ok",
+      "sha256": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a"
+     }
+    }
+   },
+   "blender_python": {
+    "V1": {
+     "entry": {
+      "path": "blender_route/start/start-065/assembly.py",
+      "sha256": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0"
+     },
+     "sourceRevision": "sha256:d8a38840c371e98cff23e7b231478f4f9b2cc085de58a27e3d63254007666d96"
+    },
+    "V2": {
+     "entry": {
+      "path": "blender_route/start/start-075/assembly.py",
+      "sha256": "78ae0761abef2cfedc9cc3737f091e54217292a3dc3349a04d484c61faa8ee55"
+     },
+     "sourceRevision": "sha256:6d4984439943488b45997601a309593dae9dba6c116458d02b6e31a123d44806"
+    },
+    "N1": {
+     "entry": {
+      "path": "blender_route/start/start-065/assembly.py",
+      "sha256": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0"
+     },
+     "sourceRevision": "sha256:d8a38840c371e98cff23e7b231478f4f9b2cc085de58a27e3d63254007666d96"
+    }
+   },
+   "openusd_native": null
+  },
+  "startingWorkspaces": {
+   "ontokin": {
+    "V1": {
+     "main.ok": "73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123",
+     "hinges.ok": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a"
+    },
+    "V2": {
+     "main.ok": "443328e2a2e3f2e68245fa1e725b518187aa446ecd7ee3de4675e006cf4e666a",
+     "hinges.ok": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a"
+    },
+    "N1": {
+     "main.ok": "73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123",
+     "hinges.ok": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a"
+    }
+   },
+   "blender_python": {
+    "V1": {
+     "route/build.py": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+     "route/definitions.py": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+     "route/quantities.py": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+     "route/unit_check.py": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9",
+     "assembly.py": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0"
+    },
+    "V2": {
+     "route/build.py": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+     "route/definitions.py": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+     "route/quantities.py": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+     "route/unit_check.py": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9",
+     "assembly.py": "78ae0761abef2cfedc9cc3737f091e54217292a3dc3349a04d484c61faa8ee55"
+    },
+    "N1": {
+     "route/build.py": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+     "route/definitions.py": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+     "route/quantities.py": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+     "route/unit_check.py": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9",
+     "assembly.py": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0"
+    }
+   }
+  },
+  "toolsAndDependencyClosure": {
+   "ontokin": {
+    "implementation": {
+     "name": "ontokin-reference",
+     "version": "0.4.0",
+     "source_code_sha256": "sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80"
+    },
+    "rebuild": "C272's clean rebuild from the run's revision, installed alone as a wheel"
+   },
+   "blender_python": {
+    "executableSha256": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753",
+    "recordedExecutableSha256": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753",
+    "dependencyRecordSha256": "ec29b569ce88cf7a11676e346e08094475ac40f13a1bc98a311b2ba349a3be0c",
+    "routeManifestSha256": "edb680fdb8def30a4ea6f2bc6cc722bc19dc4b02470b7c84936ba2b195c2e6d4",
+    "confinement": {
+     "profile": "docs/engineering/localized-repair-c274/runner/blender.sb",
+     "profileSha256": "d090eaeb5ab10390a85ae2e666ecbe0c832d9045f771a74fa95b0bdce24452f9",
+     "sandboxExec": "/usr/bin/sandbox-exec",
+     "sandboxExecSha256": "abc5bb136d6b5cce8fa85d789f78e3326c51ca60cae637b2064adfb67a1dcd9a",
+     "reads": "the closure, the Blender bundle, the isolation directory, the output directory and the system's own files",
+     "writes": "the output and isolation directories",
+     "network": "none"
+    }
+   },
+   "openusd_native": null
+  },
+  "artifactReaderIdentity": {
+   "ontokin": {
+    "files": {
+     "docs/engineering/localized-repair-c255/oracle.py": "b7275bd40bd429397ce6db5608bc025493a5e92cfc378f70e05cc799f50ff593",
+     "docs/engineering/localized-repair-c256/reader.py": "5993d1a9ca1cbccd4518ed6f113238d18f6b71ba02befd59900b93fe47ef6e6a",
+     "docs/engineering/localized-repair-c272/observe.py": "11e167fbd70e3acb12092d796b78740846e93049c25932cbf0910602d87c4a63",
+     "docs/engineering/localized-repair-c272/score.py": "0def2441cf34fa5cacf5591a308eb8f178557eda485653e9df0709a8b2d9288f",
+     "docs/engineering/localized-repair-c272/semantic_observe.py": "7ec262576f5f722015a16baf7b10467ebb6d0cb3a4ab0393ebc10b1a97b73c4a"
+    },
+    "equalToC273": true,
+    "c273": "docs/engineering/localized-repair-c273/ADMISSION.json"
+   },
+   "blender_python": {
+    "files": {
+     "docs/engineering/localized-repair-c255/oracle.py": "b7275bd40bd429397ce6db5608bc025493a5e92cfc378f70e05cc799f50ff593",
+     "docs/engineering/localized-repair-c273/checks/c255.py": "09695fe1c054bf9e1aaeab3753953880699596364b911f79aff316e8dc896aa7",
+     "docs/engineering/localized-repair-c273/checks/glb_reader.py": "b904ce4b039f00f5f3947fe8ad3914366817294b6dccac8653560d08fb1d630a",
+     "docs/engineering/localized-repair-c273/checks/judge.py": "1ac1ca2f8792e2b8c5ea4b3b17e6785a420484065c80aa0bd45bceac897dbcc4",
+     "docs/engineering/localized-repair-c273/checks/route_extension.py": "f2da6154824ac6b3d44b051a5e300232bf3567956884305d7862ab38969c1743",
+     "docs/engineering/localized-repair-c273/checks/score_route.py": "d31a34d5b0aa4b6d3a8ffbd61503fa7985e5a8fe84adc8810f86b28f3ca10b92"
+    },
+    "equalToC273": true,
+    "c273": "docs/engineering/localized-repair-c273/ADMISSION.json"
+   },
+   "trialChecks": {
+    "oracleSha256": "b7275bd40bd429397ce6db5608bc025493a5e92cfc378f70e05cc799f50ff593",
+    "checksDigest": "adab3112afdac57e9662433ba7c73507bb39d9c1e85aa8901a7a4be5e6c5a609"
+   },
+   "openusd_native": null
+  }
+ },
+ "routeRoster": {
+  "qualifiedRoutes": [
+   "ontokin",
+   "blender_python"
+  ],
+  "openusd_native": "unavailable and unqualified for this run; OpenUSD tools exist on the owner's Mac (OPENUSD-INVENTORY.json) but no route is assessed"
+ },
+ "bindings": {
+  "runner": {
+   "codeDigest": "6a6d362d41e05f2e67b3302d2b88e86aaafb717fd0804764ae42f9c409fbe9eb"
+  },
+  "plan": {
+   "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
+   "sha256": "f0338df8f33d4a9c58aa9b41d03c22260f22a0820b3e17ac834e65059d74d86b",
+   "amendment": {
+    "path": "docs/engineering/localized-repair-c274/RUN-PLAN-AMENDMENT-1.json",
+    "sha256": "9bca9b258b5f0270d3b3f84b9f31c5ce7a3bd54234e8b135946f270345ac1714"
+   }
+  },
+  "inputs": {
+   "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+   "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+   "packSha256": {
+    "ontokin": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+    "blender_python": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a"
+   },
+   "toolDefinitionsSha256": {
+    "ontokin": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+    "blender_python": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8"
+   },
+   "compositions": {
+    "ontokin V1": {
+     "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+     "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+     "requestSection": "request-cedar",
+     "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+     "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+     "startingFiles": {
+      "hinges.ok": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a",
+      "main.ok": "73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123"
+     },
+     "systemSha256": "184396e80d711a7337e9f07e65b139cb70e19b09d14bead3d124ebc54052e12d",
+     "firstMessageSha256": "3a867d9672b7677bf2751b7b024629724cd3977d1daaa6589def0aecf02c644b"
+    },
+    "ontokin V2": {
+     "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+     "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+     "requestSection": "request-amber",
+     "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+     "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+     "startingFiles": {
+      "hinges.ok": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a",
+      "main.ok": "443328e2a2e3f2e68245fa1e725b518187aa446ecd7ee3de4675e006cf4e666a"
+     },
+     "systemSha256": "184396e80d711a7337e9f07e65b139cb70e19b09d14bead3d124ebc54052e12d",
+     "firstMessageSha256": "dc9f9da886e64ebfe107042675969899f678fe652beacae77e2edebedd8df37a"
+    },
+    "ontokin N1": {
+     "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+     "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+     "requestSection": "request-birch",
+     "packSha256": "38f6231c3929c6bba575cb7b1f7d37c31b7d4ac5e5317aa2fb7465ce54da955d",
+     "toolDefinitionsSha256": "54b267ffbab9e94c8412f01e35274121e6cfbb6f14b1a50883fad011ce0e699f",
+     "startingFiles": {
+      "hinges.ok": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a",
+      "main.ok": "73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123"
+     },
+     "systemSha256": "184396e80d711a7337e9f07e65b139cb70e19b09d14bead3d124ebc54052e12d",
+     "firstMessageSha256": "626bc9e5f8b20a8084901eb363bbe50220e10bd96ccece7f12de8e931f07c188"
+    },
+    "blender_python V1": {
+     "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+     "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+     "requestSection": "request-cedar",
+     "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+     "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+     "startingFiles": {
+      "assembly.py": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0",
+      "route/build.py": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+      "route/definitions.py": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+      "route/quantities.py": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+      "route/unit_check.py": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9"
+     },
+     "systemSha256": "b92ca51904e4c32ddbb4d073fc7abc1a4408158d1f74c4b04c5817d54614c105",
+     "firstMessageSha256": "36fdb89b824ea8b774aa8fb912f686a7b4e1b9e9e4c09f2d9fdd8fe345f8cf4b"
+    },
+    "blender_python V2": {
+     "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+     "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+     "requestSection": "request-amber",
+     "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+     "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+     "startingFiles": {
+      "assembly.py": "78ae0761abef2cfedc9cc3737f091e54217292a3dc3349a04d484c61faa8ee55",
+      "route/build.py": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+      "route/definitions.py": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+      "route/quantities.py": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+      "route/unit_check.py": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9"
+     },
+     "systemSha256": "b92ca51904e4c32ddbb4d073fc7abc1a4408158d1f74c4b04c5817d54614c105",
+     "firstMessageSha256": "960c02e8ceaf97a8566b9fa5cb9b0c9cbe88cbe58e6af8cd3d46d7de7f6c40ee"
+    },
+    "blender_python N1": {
+     "inputsSha256": "3e9016fd80d9874c76060a6c3d584e6f79715ddcf5f6a787a5fe0c700f1a5bbd",
+     "taskSheetSha256": "1c6271073983edf76108ebaf3b4d2aefc8114f348a715fee8a90dc29055f93d4",
+     "requestSection": "request-birch",
+     "packSha256": "a91b3d5038a072fd367a5294c6012e1f8e96aeb75b66175665acf0eccf0c663a",
+     "toolDefinitionsSha256": "d76ea80d923b4cce4509ef93b4863e4cc7d41f9b1de1318f44931304158c8dd8",
+     "startingFiles": {
+      "assembly.py": "a84c0b4724067790c16244c1f94359a767a57b33b5cf7062399dcca3d00076b0",
+      "route/build.py": "27176ecfa1a188abe2f41c6854fab13b02c45a1a47b24e89f7992cd19c3c0103",
+      "route/definitions.py": "fbe99afc0096a9b5cf126d4615d7f947a19207c6e990e341b3f7951904a7637e",
+      "route/quantities.py": "5a8d9edbc9a8435a793f2ed8b214127d519c6cdc2f268d73715c498b30e3aec4",
+      "route/unit_check.py": "80e9c34503fe057a5adcf3d5defbd91a1a68c111ff6b534c298c9eb9f2d5c8a9"
+     },
+     "systemSha256": "b92ca51904e4c32ddbb4d073fc7abc1a4408158d1f74c4b04c5817d54614c105",
+     "firstMessageSha256": "0ce11d7b839b9d2a307a15e42f8d36498bbc5f1e1f6e3e598796c73d9b419f39"
+    }
+   }
+  },
+  "tools": {
+   "blender_python": {
+    "executableSha256": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753",
+    "recordedExecutableSha256": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753",
+    "dependencyRecordSha256": "ec29b569ce88cf7a11676e346e08094475ac40f13a1bc98a311b2ba349a3be0c",
+    "routeManifestSha256": "edb680fdb8def30a4ea6f2bc6cc722bc19dc4b02470b7c84936ba2b195c2e6d4",
+    "confinement": {
+     "profile": "docs/engineering/localized-repair-c274/runner/blender.sb",
+     "profileSha256": "d090eaeb5ab10390a85ae2e666ecbe0c832d9045f771a74fa95b0bdce24452f9",
+     "sandboxExec": "/usr/bin/sandbox-exec",
+     "sandboxExecSha256": "abc5bb136d6b5cce8fa85d789f78e3326c51ca60cae637b2064adfb67a1dcd9a",
+     "reads": "the closure, the Blender bundle, the isolation directory, the output directory and the system's own files",
+     "writes": "the output and isolation directories",
+     "network": "none"
+    }
+   },
+   "ontokin": {
+    "implementation": {
+     "name": "ontokin-reference",
+     "version": "0.4.0",
+     "source_code_sha256": "sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80"
+    }
+   }
+  },
+  "checks": {
+   "oracleSha256": "b7275bd40bd429397ce6db5608bc025493a5e92cfc378f70e05cc799f50ff593",
+   "checksDigest": "adab3112afdac57e9662433ba7c73507bb39d9c1e85aa8901a7a4be5e6c5a609"
+  },
+  "model": {
+   "provider": "anthropic via Claude Code (owner's subscription)",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "method": "cli",
+   "client": "claude",
+   "clientVersion": "2.1.332 (Claude Code)",
+   "clientSha256": "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f",
+   "fallbacks": "none: switchModelsOnFlag false, no --fallback-model",
+   "sampling": "not settable",
+   "maxOutputTokensPerCall": "the attempt's remaining output allowance at the client's start, through CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+   "purpose": "trial"
+  },
+  "interpreter": {
+   "implementation": "CPython",
+   "version": "3.12.13",
+   "binarySha256": "31b9c9a8d50289f3a13f014b3efd8ea3534fc3eea7ca7d9809e166139910b805",
+   "binaryBytes": 52448,
+   "librarySha256": "81e88e84a74017ba097c0775aef09f9583617923757f7ed3e16c3203a0106337",
+   "library": "Python",
+   "system": "Darwin",
+   "release": "25.6.0",
+   "machine": "arm64"
+  }
+ },
+ "blockingRequirementStates": "each state is met, partly met or unmet; its note narrows it",
+ "blockingRequirements": [
+  {
+   "requirement": "Qualified offline oracle with positive/boundary/adversarial controls",
+   "state": "partly met",
+   "note": "for this family and this host; every positive, adversarial, parity and boundary control passed and C273's package passed again, but on the OntoKin route the time tolerance is not observable apart (limits)",
+   "evidence": [
+    "CONTROLS.md",
+    "evidence/controls/",
+    "evidence/c273-package/",
+    "checks/results/boundary-controls.json"
+   ]
+  },
+  {
+   "requirement": "Qualified native artifact readers and minimal trial runner",
+   "state": "met",
+   "note": "for this family and this host; the runner has run no measured attempt",
+   "evidence": [
+    "runner/",
+    "evidence/controls/",
+    "evidence/schedule-run/"
+   ]
+  },
+  {
+   "requirement": "Exact model snapshot/settings/usage semantics",
+   "state": "met",
+   "note": "under RUN-PLAN-AMENDMENT-1.json, with the limits below",
+   "evidence": [
+    "EXECUTION-CONTRACT.md",
+    "evidence/toy-task/TOY-TASK.json",
+    "RUN-PLAN-AMENDMENT-1.json"
+   ]
+  },
+  {
+   "requirement": "Qualified Blender starting seed and complete runtime dependency bindings",
+   "state": "met",
+   "note": "for this host",
+   "evidence": [
+    "../localized-repair-c273/evidence/BLENDER-DEPENDENCY.json",
+    "evidence/schedule-run/ (preflight)"
+   ]
+  },
+  {
+   "requirement": "Frozen exact route roster, equivalent task/reference-pack bindings and starting-state checks",
+   "state": "met",
+   "note": "the equivalence of the packs is judged by the independent review",
+   "evidence": [
+    "inputs/INPUTS.json",
+    "this record's routeInputs and routeRoster"
+   ]
+  },
+  {
+   "requirement": "For any advantage study: clean unseen multi-assembly corpus and prospective precision justification",
+   "state": "unmet",
+   "note": "it blocks an advantage study only, not this qualification",
+   "evidence": []
+  }
+ ],
+ "scheduleTest": {
+  "run": "evidence/schedule-run/",
+  "kind": "a test of the launch command with the fake provider: not a measured run, no attempt of a model",
+  "attempts": 36,
+  "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
+  "states": [
+   "passed"
+  ]
+ },
+ "authorization": {
+  "measuredRun": null,
+  "note": "Not given in this scope. The launch command refuses a run with --provider cli until the owner's authorization of the measured run is recorded here, with the following scope's selection."
+ },
+ "limits": [
+  "One public, previously used assembly family, three cases; no advantage claim is eligible (RP population).",
+  "Seven sampled times; different exporters on the two routes, so a difference is a result of the complete workflows.",
+  "A deterministic balanced order; order effects are a limitation.",
+  "The client adds to every thread two system lines, an environment message and, on the subscription, the account's email address; isolation from the account identity is not established (EXECUTION-CONTRACT.md).",
+  "Sampling settings cannot be set; the model samples with its defaults, and nothing implies that two executions are identical.",
+  "No serving fingerprint: the serving infrastructure behind the fixed model ID can change between attempts.",
+  "The client is started with its output per call capped at the attempt's output limit (CLAUDE_CODE_MAX_OUTPUT_TOKENS; it sends max_tokens 8,000), and the runner enforces the limits after each call.",
+  "The frozen literal form is scored: a correct change written in another form fails (D09).",
+  "Model output and thinking per call on the task are not measured before the run.",
+  "The exact bytes that the client sends to the provider in a real run stay inside the client; what it adds was established once, by the capture on a local recorder, and isolation holds only as far as that capture shows (EXECUTION-CONTRACT.md).",
+  "Retries, queueing and errors inside the client are visible only as far as its event stream reports them.",
+  "A model-request entry's maxOutputTokens is the runner's allowance for the call; the client sends the cap set at its start as its max_tokens.",
+  "On the OntoKin route the time tolerance of 1e-6 s is not observable apart: the reader samples the delivery at the requested times, so a stored time beyond the limit still passes (checks/results/boundary-controls.json, B-O3).",
+  "First-submission success means different things on the two routes: the Blender thread can build before its first submission, while OntoKin's first edit is its first checked candidate (TRIAL-CONTRACT.md 3.1). A comparison of first-pass success must state it (review 1, N4).",
+  "OntoKin's accepted edit response is about 30 KB, shortened to 12,000 bytes, and repeats in every later call's input (about 7,300 tokens), so the token limit binds sooner on that route (WORKLOAD.md; review 1, N4).",
+  "The limits are checked after each call; the call that exhausts a limit is consumed whole. The run's upper bound is therefore 19,958,400 counted tokens, not 36 times the limit (TRIAL-CONTRACT.md section 4, version 5).",
+  "Every Blender build runs under the sandbox profile runner/blender.sb; on the OntoKin route no tool runs code that the thread writes (TRIAL-CONTRACT.md section 12, version 5).",
+  "A bridged tool call that the client sends but that cannot be matched to a reported response within 20 s gets an error and is not counted as a tool call; calls of one response run in their arrival order (review 1, N2).",
+  "The client's per-attempt files (its argument vector, stream, result and error log) are kept beside the record but are not bound by its hash chain, and the client's additions were captured once, not again before each run (review 1, N9, N10).",
+  "Admission starts no attempt; no model has worked on any case."
+ ]
+}
