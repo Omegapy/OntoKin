@@ -29,8 +29,8 @@ OP's words as that document reproduces them.
 
 ## Current priority
 
-**Proposal, awaiting the owner's approval of GOAL.md's wording (REQ-004).** RH's suggested
-wording is the starting text:
+The owner approved this wording, RH's suggested wording unchanged, as the wording of GOAL.md on
+2026-11-30 ([owner decisions](../authoring-loop-c276/OWNER-DECISIONS.md)):
 
 > OntoKin's current priority is an agent-usable workflow for constructing and revising
 > dimensioned 3D objects, with rendered feedback and checked delivery. The selected
@@ -43,9 +43,6 @@ wording is the starting text:
 > tasks work. Accepted source, identities, units, revision safety, explicit loss, bounded
 > execution and historical evidence remain authoritative. No comparative advantage is
 > claimed.
-
-When the owner approves GOAL.md's wording, this section states the approved text and this
-label is removed.
 
 ## What changes and what stays
 

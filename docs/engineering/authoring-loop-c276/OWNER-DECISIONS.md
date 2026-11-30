@@ -18,9 +18,18 @@ declaration commit. The owner chose an offered answer for each.
 
 No Node.js installation was asked for, because Node.js 22 is present (DEC-014).
 
+## GOAL.md's wording (TASK-008, TASK-009)
+
+- 2026-11-30, about 20:00Z (draft committed at 19:58Z): the exact changed wording of GOAL.md was shown to the owner in the session
+  as a comparison with the base revision `7f8459ed` (draft commit `08797b5e`, marked as awaiting
+  approval), with RH's suggested priority wording marked as a proposal.
+- 2026-11-30, between 21:10Z and 21:16Z: the owner was asked whether they approve that exact wording (the
+  question named the draft's file, its comparison and its parts, and showed the priority
+  paragraph) and answered **"Approve as drafted"**. GOAL.md on the branch holds that wording and no
+  other; the decision record states the current priority in the same words.
+
 ## Still open
 
-- GOAL.md's exact wording (REQ-004): asked when the draft is shown (TASK-008).
 - A changed Blender pin: not needed, because the official listing holds 5.2.5.
 - A smaller result if the time box is missed (DEC-016): asked only if the box is passed.
 - The selection of the next stage: at closing.
