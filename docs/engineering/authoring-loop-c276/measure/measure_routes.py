@@ -134,12 +134,12 @@ def measure_author01(store: Path, inputs: dict, workdir: Path, adapter: bool, fi
     meter = Meter()
     if adapter:
         from ontokin.authoring import mcp_client
-        AuthoringInterface.create_project(store, "rack", bundle)
+        AuthoringInterface.create_project(store, "rack", bundle, outputs=workdir / "outputs").close()
         client = mcp_client.StdioClient.start(store=store, project="rack", outputs=workdir / "outputs")
         try:
             client.initialize()
             started = time.perf_counter()
-            calls = [("inspect", {"selector": {"path": target_path}, "fields": ["source", "values"], "limit": 1})]
+            calls = [("inspect", {"selector": {"path": target_path}, "fields": ["identity", "source", "values"], "limit": 1})]
             state = client.tool("state", {})
             base = state["structured"]["accepted_revision"]
             inspected = client.tool("inspect", calls[0][1])
@@ -164,7 +164,7 @@ def measure_author01(store: Path, inputs: dict, workdir: Path, adapter: bool, fi
     with interface:
         started = time.perf_counter()
         base = interface.call("state", {})["accepted_revision"]
-        inspected = interface.call("inspect", {"selector": {"path": target_path}, "fields": ["source", "values"], "limit": 1})
+        inspected = interface.call("inspect", {"selector": {"path": target_path}, "fields": ["identity", "source", "values"], "limit": 1})
         meter.add("inspect", inspected)
         edited = interface.call("edit", {"request_id": "m-edit-1", "expected_revision": base,
                                          "set": [{"path": target_path, "value": value}]})
