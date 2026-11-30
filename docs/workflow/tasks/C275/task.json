@@ -308,7 +308,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C275/SESSION.md"
       ],
@@ -316,7 +316,9 @@
         "Run `git push -u origin work/c275-measured-agent-trial` and then `git ls-remote --heads origin`.",
         "Read the issue and the pull request back with `gh issue view` and `gh pr view`."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/workflow/tasks/C275/SESSION.md"
+      ]
     },
     {
       "id": "TASK-005",
@@ -328,7 +330,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C275/SESSION.md"
       ],
@@ -336,7 +338,9 @@
         "Run the workflow tool's ranked `lookup` with the task's words and `--execution-mode local`, and read the returned records.",
         "Run `.venv/bin/python tools/chat_workflow.py memory-audit --capability localized-repair-qualification` and read its assessment."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/workflow/tasks/C275/SESSION.md"
+      ]
     },
     {
       "id": "TASK-006",
@@ -348,7 +352,7 @@
       "depends_on": [
         "TASK-004"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c275/EFFICIENCY-DECISION.md"
       ],
@@ -356,7 +360,9 @@
         "Compare the quoted decision with the requirements document character for character.",
         "Run `shasum -a 256` on RUN-PLAN.json and RUN-PLAN-AMENDMENT-1.json and compare with the admitted values."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/EFFICIENCY-DECISION.md"
+      ]
     },
     {
       "id": "TASK-007",
@@ -376,7 +382,7 @@
       "depends_on": [
         "TASK-004"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c275/ANALYSIS-SPEC.md"
       ],
@@ -384,7 +390,9 @@
         "Read the specification against REQ-013 to REQ-018, REQ-024 and DEC-007 to DEC-010 and note every table and part that it does not define.",
         "Compare the time of its commit with the time in the run's preflight record once the run has started."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/ANALYSIS-SPEC.md"
+      ]
     },
     {
       "id": "TASK-008",
@@ -397,7 +405,7 @@
       "depends_on": [
         "TASK-004"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c275/launch/measure_bindings.py",
         "docs/engineering/localized-repair-c275/launch/run_and_watch.py",
@@ -409,7 +417,12 @@
         "Run the measuring script once in the worktree and read its output for a model call, a host path or an account name.",
         "Recompute the code digest over the bound paths and compare it with 6a6d362d41e05f2e67b3302d2b88e86aaafb717fd0804764ae42f9c409fbe9eb."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/launch/measure_bindings.py",
+        "docs/engineering/localized-repair-c275/launch/run_and_watch.py",
+        "docs/engineering/localized-repair-c275/launch/test_measure_bindings.py",
+        "docs/engineering/localized-repair-c275/launch/test_run_and_watch.py"
+      ]
     },
     {
       "id": "TASK-009",
@@ -423,7 +436,7 @@
       "depends_on": [
         "TASK-004"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/localized-repair-c274/TRIAL-ADMISSION.json",
         "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
@@ -962,16 +975,27 @@
       "evidence": []
     }
   ],
-  "checks": [],
+  "checks": [
+    {
+      "name": "launch helpers' focused tests (20) at the pre-launch head",
+      "command": ".venv/bin/python -B -W error::ResourceWarning -m unittest discover -s docs/engineering/localized-repair-c275/launch -p 'test_*.py'",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c275/launch/test_measure_bindings.py",
+        "docs/engineering/localized-repair-c275/launch/test_run_and_watch.py"
+      ]
+    }
+  ],
   "completion": {
     "implementation_commit": null,
     "merge_commit": null,
-    "pull_request": null,
+    "pull_request": "https://github.com/Omegapy/OntoKin/pull/295",
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-004: push the branch and open the scope issue and a draft pull request; TASK-005 recall is recorded in SESSION.md; then PHASE-002 before the launch.",
-  "scope_issue": null,
+  "next_action": "TASK-009: put the one pre-launch message to the owner (authorization with its ceiling, allowance, client auto-updates, place of the second copy, notices); then TASK-010 commit and TASK-011 measurement.",
+  "scope_issue": "https://github.com/Omegapy/OntoKin/issues/294",
   "sources": {
     "requirements": {
       "id": "TRD-20261129-22EAACD0",
