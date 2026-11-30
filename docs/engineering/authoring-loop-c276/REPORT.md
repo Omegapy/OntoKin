@@ -62,7 +62,9 @@ Requirements: TRD-20261130-430113A4. Plan: PLAN-20261130-50B5C661.
   compares mesh-local vertices (placements are seen only in the images); the normal comparison
   takes, at each corner, the nearest GLB normal at the same position, which is lenient at box
   corners; a render refuses on the main executable's hash, while the bundled importer and Python
-  are recorded but not rehashed per render (review 1, O8 and O9).
+  are recorded but not rehashed per render (review 1, O8 and O9). A cancel that arrives in the
+  milliseconds before a render's process starts is dropped, so that preview still renders; its
+  image is correctly bound (re-review, N2).
 - **No comparison**: no formal comparative trial ran, X3's remeasurement was not made, no token
   reduction is claimed, and nothing here shows that OntoKin is better than another workflow. No later
   stage (curved geometry, the car, textures, authored motion, Unreal) exists or was started.
@@ -155,7 +157,7 @@ Every one observed in the scope, with its cause:
 | Two driver tests fail under the default macOS temporary directory | the known path-related baseline (symlinked `/var`) | they fail identically at the base and pass with a resolved directory, which the driver now gives its steps |
 | The routine driver at `b4c93eb3` was interrupted after 613.5 s of its unit step | stopped on purpose by the Director: `7b7a14be` changed the code, so that revision was no longer the code-final one; 912 tests had passed and the one failure was main's known baseline | the driver ran again at `398080a3` and, after review 1, at `caf2b649` ([CHECKS.json](evidence/CHECKS.json)) |
 | The routine driver's unit step at `398080a3` failed | main's known baseline only: `test_force_contract…test_original_corpus_and_author_remain_byte_identical`, same reason as main's run at `3b723bd4`; three skips as on main | recorded and classified in `evidence/CHECKS.json`; not repaired here |
-| Independent review 1 found one mandatory finding (M1) and twelve optional ones | a reconciled edit did not name its own resulting revision; see [review-1](evidence/review-1/REVIEW.md) | M1 and O3, O5, O10, O12 fixed in `caf2b649`; O1, O2, O4, O6, O7, O9, O11 answered in the records; O8 recorded as a known limit ([response](evidence/review-1/RESPONSE.md)) |
+| Independent review 1 found one mandatory finding (M1) and twelve optional ones; the re-review accepted `caf2b649` with two optional findings | a reconciled edit did not name its own resulting revision; see [review-1](evidence/review-1/REVIEW.md) | M1 and O3, O5, O10, O12 fixed in `caf2b649`; O1, O2, O4, O6, O7, O9, O11 answered in the records; O8 recorded as a known limit ([response](evidence/review-1/RESPONSE.md)) |
 | In the model sessions: four `inspect` calls over the result bound, one with unknown field groups, three by stable ids that returned nothing; two instructed refusals | the model's choices of selector and limit; the instructions | each listed with what the model did next in the [account](ACCOUNT.md) |
 
 No model session failed, timed out or was replaced; three of the six authorized sessions were used.

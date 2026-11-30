@@ -33,3 +33,15 @@ reviewer for re-review.
 The routine driver runs again at `caf2b649` in the clean worktree; the protocol cases (13 passed)
 and the measures were rerun at `caf2b649`; the render checks, the focused subset and the
 regeneration comparison run at `caf2b649` as recorded in [CHECKS.json](../CHECKS.json).
+
+## Re-review
+
+[REVIEW-2.md](REVIEW-2.md), of `caf2b649` with the records at `5445ef3a`, committed by the reviewer
+as `05df54bd` and copied here unchanged: **the candidate is accepted**; M1 is closed (the reviewer
+ran a late reconciliation through the adapter itself), the code fixes are verified, O8 is accepted
+as a known limit, and REQ-015, REQ-041, REQ-042 and REQ-047 are met. Two new optional findings:
+
+| Finding | Disposition |
+| --- | --- |
+| N1 CHECKS.json named main's run as 5,042 tests | **Corrected**: the run at `3b723bd4` is the file's `candidate` entry (5,077 tests, log `b00d5ede…`); CHECKS.json now cites it. Its failure and skips are the same as the earlier entry's, so the classification is unchanged. |
+| N2 a cancel in the milliseconds before a render starts is dropped | Recorded as a known limit in REPORT.md: that preview renders and is correctly bound; nothing false is shown. |
