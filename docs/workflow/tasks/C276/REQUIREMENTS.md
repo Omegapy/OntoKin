@@ -7,7 +7,7 @@ full. This file does not restate them. The titles below are the TRD's own headin
 `task.json` records status and evidence. A session reads the TRD's sections for the
 requirements of the step it carries out. The committed copy of the TRD is byte-identical to
 the approved, untracked copy in the owner's main checkout (`cmp` and `shasum -a 256`, run at
-about 19:55Z on 2026-11-30), as DEC-004 requires.
+about 19:49Z on 2026-11-30, before the declaration commit at 19:50Z), as DEC-004 requires.
 
 ## Authority and selection
 

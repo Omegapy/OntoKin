@@ -397,7 +397,7 @@
       "depends_on": [
         "TASK-002"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C276/REQUIREMENTS.md",
         "docs/workflow/tasks/C276/PLAN.md",
@@ -412,7 +412,10 @@
         "Run `git show --stat` on the declaration commit and read the list of its paths.",
         "Read `git ls-remote --heads origin` and `gh issue view` after publishing."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/workflow/tasks/C276/REQUIREMENTS.md",
+        "docs/workflow/tasks/C276/SESSION.md"
+      ]
     },
     {
       "id": "TASK-004",
@@ -424,7 +427,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C276/SESSION.md"
       ],
@@ -432,7 +435,9 @@
         "Run `.venv/bin/python tools/chat_workflow.py lookup QUERY --mode ranked --execution-mode local` with words of the interface, of the Blender installation and of the review, and record the queries.",
         "Run `.venv/bin/python tools/chat_workflow.py memory-audit --path STATUS.md`, and the same for GOAL.md, AGENTS.md and tools/check_local.py, before these files are edited."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/workflow/tasks/C276/SESSION.md"
+      ]
     },
     {
       "id": "TASK-005",
@@ -447,7 +452,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md"
       ],
@@ -456,7 +461,9 @@
         "Run `which -a node`, `node --version` and the version of every other Node installation found, and compare the message with the output.",
         "Compare OWNER-DECISIONS.md with the owner's words in the session."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md"
+      ]
     },
     {
       "id": "TASK-006",
@@ -471,7 +478,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/direction-20261130/DECISION.md"
       ],
@@ -481,7 +488,9 @@
         "Run `git merge-base --is-ancestor` with the record's commit and the first commit that touches `ontokin/` or `pyproject.toml`.",
         "Run the documentation verifier."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/direction-20261130/DECISION.md"
+      ]
     },
     {
       "id": "TASK-007",
@@ -494,7 +503,7 @@
       "depends_on": [
         "TASK-006"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "STATUS.md",
         "docs/workflow/CURRENT.json"
@@ -503,7 +512,10 @@
         "Run `.venv/bin/python tools/chat_workflow.py check` and the documentation verifier.",
         "Compare the unresolved failures that STATUS lists at the base revision with the changed file, one by one."
       ],
-      "evidence": []
+      "evidence": [
+        "STATUS.md",
+        "docs/workflow/CURRENT.json"
+      ]
     },
     {
       "id": "TASK-008",
@@ -515,7 +527,7 @@
       "depends_on": [
         "TASK-006"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "GOAL.md",
         "docs/workflow/tasks/C276/SESSION.md"
@@ -525,7 +537,10 @@
         "Compare the bytes of GOAL.md from the heading 'Invariants, budgets and completion' to the end of the file with the base revision.",
         "Run the documentation verifier."
       ],
-      "evidence": []
+      "evidence": [
+        "GOAL.md",
+        "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md"
+      ]
     },
     {
       "id": "TASK-009",
@@ -538,7 +553,7 @@
       "depends_on": [
         "TASK-008"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "GOAL.md",
         "docs/engineering/direction-20261130/DECISION.md",
@@ -549,7 +564,11 @@
         "Compare the bytes of GOAL.md from the heading 'Invariants, budgets and completion' to the end of the file with the base revision.",
         "Run the documentation verifier."
       ],
-      "evidence": []
+      "evidence": [
+        "GOAL.md",
+        "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md",
+        "docs/engineering/direction-20261130/DECISION.md"
+      ]
     },
     {
       "id": "TASK-010",
@@ -561,7 +580,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-loop-c276/measure/measure_routes.py",
         "docs/engineering/authoring-loop-c276/measure/test_measure_routes.py",
@@ -574,7 +593,9 @@
         "Compare the starting source's SHA-256 with the corpus.",
         "Compare the measured size of the `edit` response with the size that C275's report gives, and record a difference if there is one."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/MEASURES.json"
+      ]
     },
     {
       "id": "TASK-011",
@@ -589,7 +610,7 @@
       "depends_on": [
         "TASK-006"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-interface/SPECIFICATION.md"
       ],
@@ -598,7 +619,9 @@
         "Compare the commit of each bound with the commit of the test that checks it.",
         "Run the documentation verifier."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-interface/SPECIFICATION.md"
+      ]
     },
     {
       "id": "TASK-012",
@@ -610,11 +633,11 @@
       "depends_on": [
         "TASK-011"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/registry.py",
         "docs/engineering/authoring-interface/CARD.md",
-        "docs/engineering/authoring-interface/help",
+        "docs/engineering/authoring-interface/help/edit.md",
         "tests/test_authoring_registry.py"
       ],
       "verification": [
@@ -622,7 +645,10 @@
         "Read the registry module's imports and confirm that no binding is computed from the membership sets of `ontokin/profile_capabilities.py`.",
         "Measure the byte sizes of the card and of each help topic."
       ],
-      "evidence": []
+      "evidence": [
+        "tests/test_authoring_registry.py",
+        "docs/engineering/authoring-interface/CARD.md"
+      ]
     },
     {
       "id": "TASK-013",
@@ -639,7 +665,7 @@
         "TASK-010",
         "TASK-011"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/__init__.py",
         "ontokin/authoring/interface.py",
@@ -654,7 +680,10 @@
         "Compare the historical service's implementation identity with sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80.",
         "Read pyproject.toml's package list for the entry of the new subpackage; the built wheel itself is checked in TASK-042."
       ],
-      "evidence": []
+      "evidence": [
+        "tests/test_authoring_interface.py",
+        "docs/engineering/authoring-loop-c276/MEASURES.md"
+      ]
     },
     {
       "id": "TASK-014",
@@ -666,9 +695,9 @@
       "depends_on": [
         "TASK-013"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "examples/authoring/rack-100",
+        "examples/authoring/rack-100/bundle.json",
         "tests/test_authoring_scoping.py"
       ],
       "verification": [
@@ -676,7 +705,10 @@
         "Count the fixture's source objects through the existing inspection and expect 100.",
         "Read the interface's code for a filter, a selector walk or a cursor of its own."
       ],
-      "evidence": []
+      "evidence": [
+        "tests/test_authoring_scoping.py",
+        "examples/authoring/rack-100/bundle.json"
+      ]
     },
     {
       "id": "TASK-015",
@@ -689,7 +721,7 @@
       "depends_on": [
         "TASK-013"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/interface.py",
         "tests/test_authoring_refusals.py"
@@ -699,7 +731,9 @@
         "After each refusal, read the store's accepted source and artifact bytes directly and compare their SHA-256 with the values before.",
         "Read the code and confirm that reconciliation and cancellation go through the service's own `status` and `cancel` operations and that no second store of request identities is added."
       ],
-      "evidence": []
+      "evidence": [
+        "tests/test_authoring_refusals.py"
+      ]
     },
     {
       "id": "TASK-016",
@@ -711,7 +745,7 @@
       "depends_on": [
         "TASK-013"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/handles.py",
         "tests/test_authoring_handles.py"
@@ -720,7 +754,9 @@
         "Run the focused tests of the handles.",
         "Fetch the same accepted revision's GLB through the handle and through the `artifact` operation of `ontokin.agent/0.2`, and compare the SHA-256 of the two byte strings."
       ],
-      "evidence": []
+      "evidence": [
+        "tests/test_authoring_handles.py"
+      ]
     },
     {
       "id": "TASK-017",
@@ -733,7 +769,7 @@
         "TASK-012",
         "TASK-013"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/mcp_server.py",
         "docs/engineering/authoring-interface/SPECIFICATION.md",
@@ -745,7 +781,10 @@
         "Read `pyproject.toml` and the adapter's imports.",
         "Count the adapter's files and lines."
       ],
-      "evidence": []
+      "evidence": [
+        "tests/test_authoring_mcp.py",
+        "docs/engineering/authoring-interface/SPECIFICATION.md"
+      ]
     },
     {
       "id": "TASK-018",
@@ -763,7 +802,7 @@
         "TASK-016",
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tests/test_authoring_mcp_cases.py",
         "docs/engineering/authoring-loop-c276/evidence/PROTOCOL-CASES.json",
@@ -774,7 +813,9 @@
         "After each refused or failed case, compare the store's accepted revision and artifact hashes with the values before.",
         "Compare the list of cases in the evidence file with REQ-019's lines."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/PROTOCOL-CASES.json"
+      ]
     },
     {
       "id": "TASK-019",
@@ -787,7 +828,7 @@
       "depends_on": [
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/user-guide/authoring-interface.md"
       ],
@@ -795,7 +836,9 @@
         "Run each command of the entry document as written.",
         "Run the documentation verifier."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/user-guide/authoring-interface.md"
+      ]
     },
     {
       "id": "TASK-020",
@@ -807,7 +850,7 @@
       "depends_on": [
         "TASK-005"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C276/SESSION.md",
         "docs/engineering/authoring-loop-c276/evidence/BLENDER-DEPENDENCY.json"
@@ -818,7 +861,9 @@
         "Run `shasum -a 256` on the 4.3.2 executable and compare with 308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753.",
         "Run `.venv/bin/python tools/doctor_local.py` and `.venv/bin/python -m pip list` before and after, and compare."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/BLENDER-DEPENDENCY.json"
+      ]
     },
     {
       "id": "TASK-021",
@@ -832,7 +877,7 @@
         "TASK-006",
         "TASK-020"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/blender_studio.py",
         "ontokin/authoring/preview_settings.py",
@@ -845,7 +890,10 @@
         "Read the script for every call that changes mesh data.",
         "View the contact sheet."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/PROTOCOL-CASES.json",
+        "docs/engineering/authoring-loop-c276/checks/test_render.py"
+      ]
     },
     {
       "id": "TASK-022",
@@ -860,7 +908,7 @@
         "TASK-017",
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/preview.py",
         "tests/test_authoring_preview.py"
@@ -869,7 +917,9 @@
         "Request a preview with the scripted client and check the content type, the pixel dimensions and the byte size of what the adapter returns.",
         "Read an edit result and a card request and confirm that neither holds image content."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/PROTOCOL-CASES.json"
+      ]
     },
     {
       "id": "TASK-023",
@@ -882,7 +932,7 @@
       "depends_on": [
         "TASK-022"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/preview.py",
         "docs/engineering/authoring-loop-c276/checks/test_render.py",
@@ -893,7 +943,9 @@
         "Run the focused tests of staleness and of a preview request that names a candidate revision.",
         "Recompute the GLB hash of a stored image's binding and compare it with the store."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/FRAMING-CONTROL.json"
+      ]
     },
     {
       "id": "TASK-024",
@@ -905,7 +957,7 @@
       "depends_on": [
         "TASK-022"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/preview.py",
         "docs/engineering/authoring-loop-c276/checks/test_render.py",
@@ -915,7 +967,9 @@
         "Run the four failure cases through the adapter.",
         "After each case, compare the store's accepted revision and artifact hashes with the values before, and list the preview directory for a partial file."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/PROTOCOL-CASES.json"
+      ]
     },
     {
       "id": "TASK-025",
@@ -927,7 +981,7 @@
       "depends_on": [
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/blender_studio.py",
         "docs/engineering/authoring-loop-c276/evidence/IMPORT-INSPECTION.json"
@@ -936,7 +990,9 @@
         "Run the import check on the rack's GLB and, as a control, on a copy with one moved vertex, and expect the control to fail.",
         "Read the inspection record against the four views."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/IMPORT-INSPECTION.json"
+      ]
     },
     {
       "id": "TASK-026",
@@ -948,7 +1004,7 @@
       "depends_on": [
         "TASK-005"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-loop-c276/MODEL-SESSIONS.md"
       ],
@@ -957,7 +1013,9 @@
         "Read the client's version without a model call and compare it with the record.",
         "Compare the record with the owner's words in OWNER-DECISIONS.md."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/MODEL-SESSIONS.md"
+      ]
     },
     {
       "id": "TASK-027",
@@ -970,16 +1028,18 @@
         "TASK-018",
         "TASK-022"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "examples/authoring/second-object"
+        "examples/authoring/second-object/bundle.json"
       ],
       "verification": [
         "Read `git log` for the order of the object's commit and the tests' commits.",
         "Validate and export the object through the existing `ontokin.agent/0.2` route with a scripted client.",
         "Run `git diff --stat` between the object's commit and its parent and expect only paths under examples/authoring/second-object/."
       ],
-      "evidence": []
+      "evidence": [
+        "examples/authoring/second-object/bundle.json"
+      ]
     },
     {
       "id": "TASK-028",
@@ -995,7 +1055,7 @@
         "TASK-022",
         "TASK-026"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-loop-c276/sessions/INSTRUCTIONS-1-rack-loop.md",
         "docs/engineering/authoring-loop-c276/sessions/INSTRUCTIONS-2-rack-refusals.md",
@@ -1008,7 +1068,10 @@
         "Read the tool list that the client reports for the launcher's configuration, without a model call where the client permits it.",
         "Read the instructions of the first session and confirm that they name no second edit."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/sessions/launch_session.py",
+        "docs/engineering/authoring-loop-c276/sessions/test_launch_session.py"
+      ]
     },
     {
       "id": "TASK-029",
@@ -1025,7 +1088,7 @@
         "TASK-025",
         "TASK-028"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-loop-c276/evidence/OUTPUTS.json",
         "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json"
@@ -1036,7 +1099,10 @@
         "Compare the session code that the contact sheet prints with the code that the model quotes (DEC-012).",
         "View the contact sheets of the rack before and after the model's edits."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json",
+        "docs/engineering/authoring-loop-c276/ACCOUNT.md"
+      ]
     },
     {
       "id": "TASK-030",
@@ -1048,7 +1114,7 @@
       "depends_on": [
         "TASK-029"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-loop-c276/evidence/OUTPUTS.json",
         "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json"
@@ -1057,7 +1123,10 @@
         "Read the raw session record for the two refusals and for the model's next call after each.",
         "Compare the SHA-256 of the stored accepted source and of every stored artifact before and after each refusal."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json",
+        "docs/engineering/authoring-loop-c276/ACCOUNT.md"
+      ]
     },
     {
       "id": "TASK-031",
@@ -1070,7 +1139,7 @@
         "TASK-027",
         "TASK-029"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-loop-c276/evidence/OUTPUTS.json",
         "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json"
@@ -1079,7 +1148,10 @@
         "Read the raw session record for the inspection, the accepted edit and the delivered preview.",
         "Search ontokin/authoring/ for the names and identifiers of the rack and of the second object, and expect no match outside examples and tests."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json",
+        "docs/engineering/authoring-loop-c276/ACCOUNT.md"
+      ]
     },
     {
       "id": "TASK-032",
@@ -1095,7 +1167,7 @@
         "TASK-014",
         "TASK-018"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-loop-c276/evidence/MEASURES.json",
         "docs/engineering/authoring-loop-c276/MEASURES.md",
@@ -1105,7 +1177,10 @@
         "Run the measurement script at the code-final revision with the command that the table names, and compare its output with the table.",
         "Compare the starting source's SHA-256 of both runs."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/MEASURES.md",
+        "docs/engineering/authoring-loop-c276/evidence/MEASURES.json"
+      ]
     },
     {
       "id": "TASK-033",
@@ -1120,7 +1195,7 @@
         "TASK-030",
         "TASK-031"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-loop-c276/ACCOUNT.md",
         "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json"
@@ -1129,7 +1204,10 @@
         "Compare the account's list of tool calls and bytes with the raw session records.",
         "Scan the committed account and SESSIONS.json for an email address, an account identifier and a home-directory path."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/ACCOUNT.md",
+        "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json"
+      ]
     },
     {
       "id": "TASK-034",
@@ -1142,7 +1220,7 @@
         "TASK-031",
         "TASK-032"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-loop-c276/evidence/OUTPUTS.json",
         "docs/engineering/authoring-loop-c276/regenerate.py",
@@ -1154,7 +1232,9 @@
         "Compute the SHA-256 of the archive at both places and compare with the manifest.",
         "Run `git diff 7f8459ed -- .gitattributes .gitignore` and expect no output."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/OUTPUTS.json"
+      ]
     },
     {
       "id": "TASK-035",
@@ -1166,7 +1246,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tools/check_local.py",
         "tests/test_local_checks.py",
@@ -1177,7 +1257,10 @@
         "Read the unit step's result of the driver run of TASK-042, which is started without the override, and compare its failing test IDs with main's recorded run.",
         "Run the documentation verifier on the changed LOCAL-SETUP."
       ],
-      "evidence": []
+      "evidence": [
+        "tests/test_local_checks.py",
+        "docs/development/LOCAL-SETUP.md"
+      ]
     },
     {
       "id": "TASK-036",
@@ -1189,7 +1272,7 @@
       "depends_on": [
         "TASK-005"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-loop-c276/evidence/NODE.json",
         "docs/workflow/tasks/C276/SESSION.md"
@@ -1200,7 +1283,9 @@
         "Run `.venv/bin/python tools/doctor_local.py --profile visual-verification --node NODE22` and expect exit status 0.",
         "Run `git status --porcelain` in the persistent clone before and after, and expect no new tracked change."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/NODE.json"
+      ]
     },
     {
       "id": "TASK-037",
@@ -1212,7 +1297,7 @@
       "depends_on": [
         "TASK-007"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "STATUS.md",
         "docs/engineering/authoring-loop-c276/history/MAIN-INTEGRATION-LEASE-HISTORY.md"
@@ -1222,7 +1307,9 @@
         "Run `git show --stat` on the commit and expect exactly the two files.",
         "Run the documentation verifier and `.venv/bin/python tools/chat_workflow.py check` at that commit."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/history/MAIN-INTEGRATION-LEASE-HISTORY.md"
+      ]
     },
     {
       "id": "TASK-038",
@@ -1235,7 +1322,7 @@
         "TASK-018",
         "TASK-024"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tools/check_authoring.py",
         "tests/test_check_authoring.py",
@@ -1246,7 +1333,9 @@
         "Run the command's own focused test.",
         "Read the scope's integration record and checks record for any citation of the subset in place of a required check."
       ],
-      "evidence": []
+      "evidence": [
+        "tests/test_check_authoring.py"
+      ]
     },
     {
       "id": "TASK-039",
@@ -1259,7 +1348,7 @@
         "TASK-006",
         "TASK-019"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/README.md",
         "AGENTS.md"
@@ -1268,7 +1357,10 @@
         "Run the documentation verifier.",
         "Run `git diff 7f8459ed -- docs/README.md AGENTS.md` and read that it adds links only."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/README.md",
+        "AGENTS.md"
+      ]
     },
     {
       "id": "TASK-040",
@@ -1281,7 +1373,7 @@
         "TASK-029",
         "TASK-034"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "README.md"
       ],
@@ -1290,7 +1382,9 @@
         "Search README.md for the words of the later stages and read each match.",
         "Run the documentation verifier."
       ],
-      "evidence": []
+      "evidence": [
+        "README.md"
+      ]
     },
     {
       "id": "TASK-041",
@@ -1312,7 +1406,7 @@
         "TASK-033",
         "TASK-034"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-loop-c276/REPORT.md",
         "docs/engineering/authoring-loop-c276/README.md"
@@ -1322,7 +1416,9 @@
         "Search every file that the branch changes for the phrases that REQ-044 excludes, and read each match.",
         "Follow each link of the report to its record or image."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REPORT.md"
+      ]
     },
     {
       "id": "TASK-042",
@@ -1342,7 +1438,7 @@
         "TASK-040",
         "TASK-041"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/authoring-loop-c276/evidence/CHECKS.json",
         "docs/engineering/authoring-loop-c276/evidence/OUTPUTS.json"
@@ -1372,7 +1468,7 @@
       "depends_on": [
         "TASK-041"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-loop-c276/evidence/PRESERVATION.json"
       ],
@@ -1382,7 +1478,9 @@
         "List the places of C275's raw records for a file newer than the scope's first commit.",
         "Run `git diff --stat 7f8459ed HEAD -- docs/language-design 'ontokin/*.py' pyproject.toml` and read every changed path."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/PRESERVATION.json"
+      ]
     },
     {
       "id": "TASK-044",
@@ -1514,12 +1612,12 @@
   "completion": {
     "implementation_commit": null,
     "merge_commit": null,
-    "pull_request": null,
+    "pull_request": "https://github.com/Omegapy/OntoKin/pull/297",
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-003: publish the declaration commit, the scope issue and the pull request; then TASK-004 recall and TASK-005, the one message with the owner's decisions.",
-  "scope_issue": null,
+  "next_action": "TASK-042: the routine driver at b4c93eb3 in a clean detached worktree (running), then C272's qualification, the regeneration comparison, the protocol cases, the focused subset and the documentation and workflow checks; then the audit (TASK-044) and the independent review (TASK-045).",
+  "scope_issue": "https://github.com/Omegapy/OntoKin/issues/296",
   "sources": {
     "requirements": {
       "id": "TRD-20261130-430113A4",
@@ -1554,7 +1652,43 @@
     ],
     "smaller_result_or_revised_decision": null
   },
-  "owner_decisions": [],
+  "owner_decisions": [
+    {
+      "decision": "Blender 5.2.5 download (REQ-020)",
+      "asked_at": "TASK-005",
+      "answer": "Approve download",
+      "date": "2026-11-30",
+      "record": "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md"
+    },
+    {
+      "decision": "model, client and authorization (REQ-030)",
+      "asked_at": "TASK-005",
+      "answer": "Approve as proposed (claude-opus-5-5, effort medium, Claude Code on the subscription, at most six sessions)",
+      "date": "2026-11-30",
+      "record": "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md"
+    },
+    {
+      "decision": "visual profile preparation (REQ-035, DEC-014)",
+      "asked_at": "TASK-005",
+      "answer": "Approve both steps",
+      "date": "2026-11-30",
+      "record": "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md"
+    },
+    {
+      "decision": "second copy of the raw session records (DEC-013)",
+      "asked_at": "TASK-005",
+      "answer": "Mac internal disk",
+      "date": "2026-11-30",
+      "record": "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md"
+    },
+    {
+      "decision": "GOAL.md's exact wording (REQ-004)",
+      "asked_at": "TASK-009",
+      "answer": "Approve as drafted",
+      "date": "2026-11-30",
+      "record": "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md"
+    }
+  ],
   "blockers": [],
   "owner_waivers": [],
   "tracker_reports": []
