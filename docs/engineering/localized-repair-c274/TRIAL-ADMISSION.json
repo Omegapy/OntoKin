@@ -12,8 +12,8 @@
    "unchanged": true
   }
  },
- "admittedRevision": "bae1644419e9d70a568eaa82cbf536ed9043a98a",
- "admittedTree": "f96b0f3f0e18e774cacc64a1622aafc9c263808f",
+ "admittedRevision": "74d541e2f4872675b2087a5abaecef23ad902c71",
+ "admittedTree": "bb096f7942981857fc1700d81f1f77abde8a0461",
  "reviewedRevision": null,
  "reviewedRevisionNote": "Filled by a records-only commit after the independent review (REQ-033) confirms the candidate",
  "decision": "admitted",
@@ -198,7 +198,7 @@
     "routeManifestSha256": "edb680fdb8def30a4ea6f2bc6cc722bc19dc4b02470b7c84936ba2b195c2e6d4",
     "confinement": {
      "profile": "docs/engineering/localized-repair-c274/runner/blender.sb",
-     "profileSha256": "5fff2b9309c8789a4d1f490fd9f3bf3545a4058d900f8e0738d29f4ad46f24f0",
+     "profileSha256": "d090eaeb5ab10390a85ae2e666ecbe0c832d9045f771a74fa95b0bdce24452f9",
      "sandboxExec": "/usr/bin/sandbox-exec",
      "sandboxExecSha256": "abc5bb136d6b5cce8fa85d789f78e3326c51ca60cae637b2064adfb67a1dcd9a",
      "reads": "the closure, the Blender bundle, the isolation directory, the output directory and the system's own files",
@@ -248,7 +248,7 @@
  },
  "bindings": {
   "runner": {
-   "codeDigest": "2d92e6ce5053c1c11b7f3b8bd9a87b1042d1aab81ce500619d155b980982ec1c"
+   "codeDigest": "6a6d362d41e05f2e67b3302d2b88e86aaafb717fd0804764ae42f9c409fbe9eb"
   },
   "plan": {
    "path": "docs/engineering/localized-repair-c253/RUN-PLAN.json",
@@ -367,7 +367,7 @@
     "routeManifestSha256": "edb680fdb8def30a4ea6f2bc6cc722bc19dc4b02470b7c84936ba2b195c2e6d4",
     "confinement": {
      "profile": "docs/engineering/localized-repair-c274/runner/blender.sb",
-     "profileSha256": "5fff2b9309c8789a4d1f490fd9f3bf3545a4058d900f8e0738d29f4ad46f24f0",
+     "profileSha256": "d090eaeb5ab10390a85ae2e666ecbe0c832d9045f771a74fa95b0bdce24452f9",
      "sandboxExec": "/usr/bin/sandbox-exec",
      "sandboxExecSha256": "abc5bb136d6b5cce8fa85d789f78e3326c51ca60cae637b2064adfb67a1dcd9a",
      "reads": "the closure, the Blender bundle, the isolation directory, the output directory and the system's own files",
@@ -405,6 +405,8 @@
    "version": "3.12.13",
    "binarySha256": "31b9c9a8d50289f3a13f014b3efd8ea3534fc3eea7ca7d9809e166139910b805",
    "binaryBytes": 52448,
+   "librarySha256": "81e88e84a74017ba097c0775aef09f9583617923757f7ed3e16c3203a0106337",
+   "library": "Python",
    "system": "Darwin",
    "release": "25.6.0",
    "machine": "arm64"
@@ -472,7 +474,7 @@
   "run": "evidence/schedule-run/",
   "kind": "a test of the launch command with the fake provider: not a measured run, no attempt of a model",
   "attempts": 36,
-  "revision": "664c470fdb70c722ad042b28412796511490d7c5",
+  "revision": "baca68bb51cb6dc52e9b83a945ce14ab40e32551",
   "states": [
    "passed"
   ]
@@ -488,12 +490,12 @@
   "The client adds to every thread two system lines, an environment message and, on the subscription, the account's email address; isolation from the account identity is not established (EXECUTION-CONTRACT.md).",
   "Sampling settings cannot be set; the model samples with its defaults, and nothing implies that two executions are identical.",
   "No serving fingerprint: the serving infrastructure behind the fixed model ID can change between attempts.",
-  "The client sets max_tokens itself; the runner enforces the output limit after each call.",
+  "The client is started with its output per call capped at the attempt's output limit (CLAUDE_CODE_MAX_OUTPUT_TOKENS; it sends max_tokens 8,000), and the runner enforces the limits after each call.",
   "The frozen literal form is scored: a correct change written in another form fails (D09).",
   "Model output and thinking per call on the task are not measured before the run.",
   "The exact bytes that the client sends to the provider in a real run stay inside the client; what it adds was established once, by the capture on a local recorder, and isolation holds only as far as that capture shows (EXECUTION-CONTRACT.md).",
   "Retries, queueing and errors inside the client are visible only as far as its event stream reports them.",
-  "A model-request entry's maxOutputTokens is the runner's allowance for the call; the client sends its own max_tokens, and the runner enforces the output limit after each call.",
+  "A model-request entry's maxOutputTokens is the runner's allowance for the call; the client sends the cap set at its start as its max_tokens.",
   "On the OntoKin route the time tolerance of 1e-6 s is not observable apart: the reader samples the delivery at the requested times, so a stored time beyond the limit still passes (checks/results/boundary-controls.json, B-O3).",
   "First-submission success means different things on the two routes: the Blender thread can build before its first submission, while OntoKin's first edit is its first checked candidate (TRIAL-CONTRACT.md 3.1). A comparison of first-pass success must state it (review 1, N4).",
   "OntoKin's accepted edit response is about 30 KB, shortened to 12,000 bytes, and repeats in every later call's input (about 7,300 tokens), so the token limit binds sooner on that route (WORKLOAD.md; review 1, N4).",
