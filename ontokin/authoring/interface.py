@@ -290,7 +290,8 @@ class AuthoringInterface:
                 "note": "The answer did not arrive in time; the edit may or may not have committed.",
                 "next": f"Call reconcile with request_id {request_id} before any other edit."}
 
-    def _edit_result(self, request_id: str, base: str | None, response: dict, changes: list | None) -> dict:
+    def _edit_result(self, request_id: str, base: str | None, response: dict, changes: list | None,
+                     glb_wait: float = EDIT_GLB_WAIT_S) -> dict:
         status = response["status"]
         accepted = self.accepted()
         candidate = response.get("program_revision")
@@ -338,7 +339,7 @@ class AuthoringInterface:
                 parts = self._changed_parts(request_id, base, response)
                 result["changed_parts"] = {"items": parts[:PAGE], "total": len(parts),
                                            "cursor": str(PAGE) if len(parts) > PAGE else None}
-            result["handles"] = {"glb": self._edit_glb(candidate)}
+            result["handles"] = {"glb": self._edit_glb(candidate, glb_wait)}
             if changes:
                 result["handles"]["inspect"] = {"operation": "inspect", "selector": {"path": changes[0]["path"]},
                                                 "fields": ["values"]}
@@ -385,10 +386,10 @@ class AuthoringInterface:
                 parts.append({"part": name, "fields": sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))})
         return parts
 
-    def _edit_glb(self, revision: str) -> dict:
+    def _edit_glb(self, revision: str, wait: float = EDIT_GLB_WAIT_S) -> dict:
         """Wait a short, declared time for the accepted revision's GLB; the export continues if it is slower."""
         try:
-            exported = self.export(revision, timeout=EDIT_GLB_WAIT_S)
+            exported = self.export(revision, timeout=wait)
         except _Unknown:
             return {"kind": "glb", "revision": revision, "state": "not_ready",
                     "next": "The export is running; call artifact with kind glb."}
@@ -446,7 +447,8 @@ class AuthoringInterface:
         if target.get("operation") != "edit":
             return {"request_id": request_id, "operation_reconciled": target.get("operation"),
                     "status": target.get("status"), "accepted_revision": self.accepted()}
-        return {**self._edit_result(request_id, self._base_of(request_id), target, None), "reconciled": True}
+        return {**self._edit_result(request_id, self._base_of(request_id), target, None, glb_wait=0.5),
+                "reconciled": True}
 
     @staticmethod
     def _offset(cursor) -> int:
@@ -478,7 +480,8 @@ class AuthoringInterface:
         result = response["result"]
         out = {"request_id": request_id, "disposition": result["disposition"], "accepted_revision": self.accepted()}
         if result["disposition"] != "unknown_identity" and result["target"].get("operation") == "edit":
-            out["target"] = self._edit_result(request_id, self._base_of(request_id), result["target"], None)
+            out["target"] = self._edit_result(request_id, self._base_of(request_id), result["target"], None,
+                                              glb_wait=0.5)
         return out
 
     # -- artifacts ---------------------------------------------------------------------------

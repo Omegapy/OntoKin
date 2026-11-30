@@ -82,8 +82,10 @@ def main(argv=None) -> int:
             print(json.dumps({"project": args.project, "accepted_revision": interface.accepted()}))
         return 0
     from .mcp_server import serve_stdio
+    # Each service request inside a tool call waits less than the call's own limit, so that the
+    # interface can still answer with a structured unknown outcome.
     interface = AuthoringInterface(args.store, args.project, args.outputs, previewer=make_previewer(args),
-                                   call_timeout=args.tool_timeout)
+                                   call_timeout=max(0.1, args.tool_timeout - 2.0))
     if args.fault_plan:
         interface._transport = fault_transport(interface.service, json.loads(args.fault_plan.read_text(encoding="utf-8")))
     log = args.log.open("a", encoding="utf-8") if args.log else None
