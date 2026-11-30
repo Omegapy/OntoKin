@@ -1438,7 +1438,7 @@
         "TASK-040",
         "TASK-041"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-loop-c276/evidence/CHECKS.json",
         "docs/engineering/authoring-loop-c276/evidence/OUTPUTS.json"
@@ -1451,7 +1451,9 @@
         "Run the protocol cases, the documentation verifier, `.venv/bin/python tools/chat_workflow.py check`, `.venv/bin/python tools/chat_workflow.py knowledge-summary --check` and the focused tests of the driver and of the new tool.",
         "Run `git diff --stat 7f8459ed -- tests docs/language-design examples` and read every changed path for an expectation or fixture of a historical route."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/CHECKS.json"
+      ]
     },
     {
       "id": "TASK-043",
@@ -1498,7 +1500,7 @@
         "TASK-042",
         "TASK-043"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md",
         "docs/workflow/tasks/C276/task.json"
@@ -1508,7 +1510,9 @@
         "Read the audit's evidence for each acceptance line and open each cited record.",
         "Read the task record's working days against the session checkpoints."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
     },
     {
       "id": "TASK-045",
@@ -1520,7 +1524,7 @@
       "depends_on": [
         "TASK-044"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/authoring-loop-c276/evidence/review-1/REVIEW.md",
         "docs/engineering/authoring-loop-c276/evidence/review-1/RESPONSE.md"
@@ -1608,7 +1612,71 @@
       "evidence": []
     }
   ],
-  "checks": [],
+  "checks": [
+    {
+      "name": "routine driver at caf2b649 (no TMPDIR override), clean detached worktree",
+      "command": ".venv/bin/python tools/check_local.py --timeout 14400 --output-dir <OntoKin-local>/c276/checks/driver-caf2b649",
+      "result": "failed",
+      "required": false,
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "routine driver at caf2b649, classified against main's run at 3b723bd4: known baseline only",
+      "command": "comparison of failing test IDs, reasons and skips (CHECKS.json classification)",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "C272 qualification at caf2b649 (V1, V2, N1; 24 controls)",
+      "command": ".venv/bin/python -B docs/engineering/localized-repair-c272/qualify.py --output-dir <OntoKin-local>/c276/checks/c272-caf2b649",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "executed protocol cases at caf2b649",
+      "command": "C276_CASES_OUT=<dir> .venv/bin/python -B -m unittest discover -s tests -p test_authoring_mcp_cases.py -v",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/PROTOCOL-CASES.json"
+      ]
+    },
+    {
+      "name": "render checks and focused subset at caf2b649",
+      "command": ".venv/bin/python -B tools/check_authoring.py",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "regeneration in a fresh checkout of caf2b649 compared with the manifest",
+      "command": ".venv/bin/python -B docs/engineering/authoring-loop-c276/regenerate.py --output-dir <OntoKin-local>/c276/regenerate/check-caf2b649",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "documentation verifier, workflow check and knowledge-summary check",
+      "command": "verify_reorganization.py; chat_workflow.py check; chat_workflow.py knowledge-summary --check",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/CHECKS.json"
+      ]
+    }
+  ],
   "completion": {
     "implementation_commit": null,
     "merge_commit": null,
@@ -1616,7 +1684,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-042: the routine driver at b4c93eb3 in a clean detached worktree (running), then C272's qualification, the regeneration comparison, the protocol cases, the focused subset and the documentation and workflow checks; then the audit (TASK-044) and the independent review (TASK-045).",
+  "next_action": "TASK-045: the re-review of the changes made for independent review 1 by the same reviewer; then TASK-046 integration under the lease.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/296",
   "sources": {
     "requirements": {

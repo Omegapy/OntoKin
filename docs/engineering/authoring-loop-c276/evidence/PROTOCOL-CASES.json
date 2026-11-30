@@ -1,9 +1,9 @@
 {
   "schema": "ontokin.c276.protocol-cases/1",
-  "revision": "d4ec97913191f701c8e8820d17dcd31e4ce4a273",
+  "revision": "caf2b64975aa9f0e360bc78ba80fb51895f3bfa9",
   "entry_point": "python -B -m ontokin.authoring serve --store <tmp> --project rack --outputs <tmp> [--fault-plan F] [--tool-timeout S], started by the scripted client with an environment holding only PATH",
   "client": "ontokin.authoring.mcp_client.StdioClient: scripted, no model; these cases are not model sessions",
-  "command": "C276_CASES_OUT=<OntoKin-local>/c276/protocol-cases/run-2 .venv/bin/python -B -m unittest discover -s tests -p test_authoring_mcp_cases.py -v",
+  "command": "TMPDIR=<resolved>/ C276_CASES_OUT=<OntoKin-local>/c276/protocol-cases/run-caf2b649 .venv/bin/python -B -m unittest discover -s tests -p test_authoring_mcp_cases.py -v",
   "interpreter": "CPython 3.12.13",
   "platform": "macOS-26.6.2-arm64",
   "result": "13 tests passed",
@@ -22,8 +22,8 @@
     "test_an_unsupported_version_is_answered_with_the_implemented_one (test_authoring_mcp_cases.VersionCases.test_an_unsupported_version_is_answered_with_the_implemented_one) ... ok",
     "test_the_specifications_worked_examples_run_through_the_adapter (test_authoring_mcp_cases.WorkedExampleCases.test_the_specifications_worked_examples_run_through_the_adapter) ... ok"
   ],
-  "location_label": "../OntoKin-local/c276/protocol-cases/run-2/ (cases.jsonl, unittest.txt)",
-  "cases_jsonl_sha256": "93fddad268d5d4e886d3883f66c00d96099d1d0a15017925d16e1cc203bfbcfc",
+  "location_label": "../OntoKin-local/c276/protocol-cases/run-caf2b649/ (cases.jsonl, unittest.txt)",
+  "cases_jsonl_sha256": "888b2778b6a22ec14bdccfdbe38b0337307ad4b5b602e082c2ff78f11626e9b5",
   "observed": [
     {
       "case": "request-over-bound",
@@ -31,7 +31,8 @@
         "code": -32600,
         "message": "The message exceeds the bound of 262144 bytes.",
         "data": {
-          "bound": 262144
+          "bound": 262144,
+          "next": "Send a JSON-RPC 2.0 request within the bound, after initialize."
         }
       }
     },
@@ -49,7 +50,7 @@
     },
     {
       "case": "timeout-unknown-reconciled",
-      "waited_s": 1.19,
+      "waited_s": 1.2,
       "first": "unknown",
       "reconciled": "accepted",
       "retry_same_identity": "unknown"
@@ -68,8 +69,8 @@
     },
     {
       "case": "v1-sizes",
-      "result_bytes": 1390,
-      "envelope_bytes": 3043,
+      "result_bytes": 1480,
+      "envelope_bytes": 3227,
       "outcome": "accepted"
     },
     {
@@ -82,11 +83,17 @@
       "codes": [
         {
           "code": -32700,
-          "message": "Parse error: the line is not JSON."
+          "message": "Parse error: the line is not JSON.",
+          "data": {
+            "next": "Send one JSON-RPC object per line, without embedded newlines."
+          }
         },
         {
           "code": -32601,
-          "message": "Method not found: tools/destroy"
+          "message": "Method not found: tools/destroy",
+          "data": {
+            "next": "Call tools/list or resources/list for what this server offers."
+          }
         },
         {
           "code": -32602,
@@ -104,14 +111,16 @@
               "preview",
               "reconcile",
               "state"
-            ]
+            ],
+            "next": "Check the tool name, the arguments or the resource uri; call tools/list or resources/list."
           }
         },
         {
           "code": -32602,
           "message": "Resource not found: ontokin-author://rack/glb/0000000000000000000000000000000000000000000000000000000000000000",
           "data": {
-            "uri": "ontokin-author://rack/glb/0000000000000000000000000000000000000000000000000000000000000000"
+            "uri": "ontokin-author://rack/glb/0000000000000000000000000000000000000000000000000000000000000000",
+            "next": "Check the tool name, the arguments or the resource uri; call tools/list or resources/list."
           }
         }
       ]
@@ -158,7 +167,8 @@
           "supported": [
             "2025-11-25"
           ],
-          "requested": "2026-07-28"
+          "requested": "2026-07-28",
+          "next": "Retry with protocolVersion 2025-11-25."
         }
       }
     },
@@ -166,7 +176,10 @@
       "case": "not-initialized",
       "error": {
         "code": -32600,
-        "message": "Not initialized: send initialize with protocolVersion 2025-11-25 first."
+        "message": "Not initialized: send initialize with protocolVersion 2025-11-25 first.",
+        "data": {
+          "next": "Send a JSON-RPC 2.0 request within the bound, after initialize."
+        }
       }
     },
     {
@@ -192,15 +205,15 @@
     {
       "case": "worked-examples",
       "result_bytes": {
-        "card": 1859,
+        "card": 2619,
         "help": 609,
         "state": 471,
-        "discover": 1772,
+        "discover": 2605,
         "inspect": 1012,
-        "edit": 1402,
+        "edit": 1492,
         "changes": 373,
-        "reconcile": 1221,
-        "cancel": 1369,
+        "reconcile": 1311,
+        "cancel": 1459,
         "artifact": 579
       }
     }
@@ -347,5 +360,11 @@
         "latest_preview_in_state": null
       }
     }
+  },
+  "earlier_run": {
+    "revision": "d4ec97913191f701c8e8820d17dcd31e4ce4a273",
+    "location_label": "../OntoKin-local/c276/protocol-cases/run-2/ (cases.jsonl, unittest.txt)",
+    "cases_jsonl_sha256": "93fddad268d5d4e886d3883f66c00d96099d1d0a15017925d16e1cc203bfbcfc",
+    "result": "13 tests passed"
   }
 }

@@ -2,6 +2,14 @@
 
 Usability evidence, not a comparison. One model (`claude-opus-5-5` at effort `medium`, as the client reports it in every session), through one client (Claude Code 2.1.332 on the owner's subscription), on one host (the owner's Mac), with two objects (the keyed rack and the wall cabinet), in three sessions on 2026-11-30. That supports no statement about other models, other objects, other hosts or an advantage over another workflow. The pre-session record is [MODEL-SESSIONS.md](MODEL-SESSIONS.md); the derived data is [evidence/SESSIONS.json](evidence/SESSIONS.json); the raw records stay outside Git (`../OntoKin-local/c276/sessions/`), with their SHA-256 in that file.
 
+**Code the sessions used.** All three sessions ran the adapter from the scope's worktree at
+interface code `sha256:21f82e34…` (session 1 at commit `cdb1436f`, sessions 2 and 3 at `b949b629`;
+nothing under `ontokin/authoring/` differs between the two). Their card was 1,859 bytes as a
+result. Later commits added the interface's standing to the card and to `discover`, and, after
+independent review 1, `edit_revision` to edit results and the preview fixes; the sessions saw none
+of these. `evidence/SESSIONS.json` does not carry the revision; the launcher records it for later
+sessions.
+
 ## What every session could see
 
 The system text below, the session's instructions as its first and only message, the adapter's eleven tool definitions with their results and the compact contact sheets as image content, and what the client adds by itself (two system lines and an environment message, with the account's email address on the subscription, as C274 established). The working directory was new and empty. Not visible: the repository, CLAUDE.md, the application's memory, other servers, a shell, files or the web. Isolation from the account identity is not established.

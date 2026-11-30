@@ -15,9 +15,10 @@ Requirements: TRD-20261130-430113A4. Plan: PLAN-20261130-50B5C661.
 2. **A concise, separately identified interface**, `ontokin.author/0.1`
    ([specification](../authoring-interface/SPECIFICATION.md), [card](../authoring-interface/CARD.md)),
    wraps the existing program service at `ontokin.agent/0.2` without changing it. The routine
-   one-object edit of the keyed rack returns **1,402 to 1,404 bytes** at the final revision against
-   RH's engineering acceptance target of 2,048 bytes; the same edit on the existing route returns
-   30,400 bytes ([measures](MEASURES.md)). Refusals name the unchanged accepted revision; a lost or
+   one-object edit of the keyed rack returns **1,493 to 1,495 bytes** at the candidate `caf2b649`
+   against RH's engineering acceptance target of 2,048 bytes (1,402 to 1,404 before independent
+   review 1 added `edit_revision`); the same edit on the existing route returns 30,400 bytes
+   ([measures](MEASURES.md)). Refusals name the unchanged accepted revision; a lost or
    late response is an unknown outcome reconciled by the request identity; artifacts are handles.
 3. **A production MCP adapter** (`python -m ontokin.authoring serve`, standard library only, in
    one process with the service) passed 13 executed protocol cases, including version agreement,
@@ -48,10 +49,28 @@ Requirements: TRD-20261130-430113A4. Plan: PLAN-20261130-50B5C661.
   about normals.
 - **2,048 bytes is an engineering acceptance target** that RH proposed, not a standard; the measured
   values stand beside it. The envelope that the client receives is about 2.2 times the result
-  (3,067 bytes for V1), because it carries the result as structured content and again as text.
+  (3,253 bytes for V1 at the candidate), because it carries the result as structured content and
+  again as text.
+- The **model sessions ran at interface code `sha256:21f82e34…`** (commits `cdb1436f` and
+  `b949b629`). Afterwards the card and `discover` gained the interface's standing (`7b7a14be`), and
+  review 1 added `edit_revision` to edit results, next actions to JSON-RPC errors and the preview
+  fixes (`caf2b649`, interface code at the candidate as `card` reports it). The edit, refusal,
+  reconciliation and preview paths that the sessions used are otherwise unchanged; the sessions
+  did not see the newer card text.
+- The preview's three-quarter view can **clip a compact object** (its scale fits the bounding
+  diagonal to the frame's width); kept framing clips more when an object grows. The import check
+  compares mesh-local vertices (placements are seen only in the images); the normal comparison
+  takes, at each corner, the nearest GLB normal at the same position, which is lenient at box
+  corners; a render refuses on the main executable's hash, while the bundled importer and Python
+  are recorded but not rehashed per render (review 1, O8 and O9).
 - **No comparison**: no formal comparative trial ran, X3's remeasurement was not made, no token
   reduction is claimed, and nothing here shows that OntoKin is better than another workflow. No later
   stage (curved geometry, the car, textures, authored motion, Unreal) exists or was started.
+
+- The shortening of long diagnostics with a `reconcile` handle is tested with an **injected**
+  service response that repeats N1's real diagnostic eight times: no invalid candidate tried in
+  this scope made the service report more than one diagnostic, so the path is coded and tested
+  but never needed on real candidates here (review 1, O4).
 
 ## What the interface reaches, and what it does not
 
@@ -60,7 +79,7 @@ Requirements: TRD-20261130-430113A4. Plan: PLAN-20261130-50B5C661.
 - Not reachable through the concise interface, and claimed for nothing: `ontokin.agent/0.1` and
   `ontokin.agent/0.3` to `ontokin.agent/0.22`, their profiles and destinations. They answer exactly
   as before: the C272 qualification and the routine driver are the scope's checks of that
-  (`evidence/CHECKS.json`, written with the checks).
+  ([CHECKS.json](evidence/CHECKS.json)).
 
 ## Shared code that changed
 
@@ -70,8 +89,8 @@ Requirements: TRD-20261130-430113A4. Plan: PLAN-20261130-50B5C661.
 | `pyproject.toml` | one package entry, `_ontokin_reference_payload.ontokin.authoring`; `dependencies = []` kept | C272's qualification builds and installs the wheel |
 | `tools/check_local.py` | resolves the temporary directory for its child steps (REQ-034) | `tests/test_local_checks.py` (5 new tests) and the routine driver's own run |
 
-All new product code lives in `ontokin/authoring/` (11 files, 2,007 lines). The adapter itself is
-`mcp_server.py` (238 lines) with the scripted client `mcp_client.py` (101 lines). From C274's bridge
+All new product code lives in `ontokin/authoring/` (11 files, 2,042 lines at the candidate). The
+adapter itself is `mcp_server.py` (247 lines) with the scripted client `mcp_client.py` (101 lines). From C274's bridge
 (62 lines, unchanged) it reuses only the shape of the forwarding loop: one line in, one dispatch,
 one line out. It imports nothing from the trial tree, reads no trial variable and opens no socket.
 
@@ -107,6 +126,18 @@ The contact sheets are generated outputs and stay outside Git (REQ-033). Each is
   code, under `../OntoKin-local/c276/sessions/session-N/outputs/artifacts/`;
 - the cabinet as committed: the second object's first sheet in the regeneration's reference run.
 
+## Checks
+
+At the candidate `caf2b649`, in a clean detached worktree with its own environment
+([CHECKS.json](evidence/CHECKS.json)): the routine driver ran 5,159 unit tests without a `TMPDIR`
+override and failed only by main's known baseline, the same test and reason as main's run at
+`3b723bd4`, with main's three skips; its conformance, agent, construction, surface, impulse and
+documents steps passed. C272's qualification passed on V1, V2 and N1 with 24 of 24 controls, and
+the wheel it built carries `ontokin/authoring`. The 13 protocol cases, the 13 render checks, the
+regeneration comparison (all 10 revisions, GLBs and sheets byte-identical) and the focused subset
+passed. The Agent/0.5 cohort and the exporter and viewer checks do not apply: no file of theirs
+changed.
+
 ## Failures, refusals and interruptions
 
 Every one observed in the scope, with its cause:
@@ -122,10 +153,13 @@ Every one observed in the scope, with its cause:
 | The scripted second client's first value was refused (`not_editable`) | `second.placement` is not a parameter with an authored literal | the second client edits `second.mounts` |
 | One batch command was refused by the session's safety check | it removed directories through an unguarded shell variable | it was not run; the measurements went to new directories instead |
 | Two driver tests fail under the default macOS temporary directory | the known path-related baseline (symlinked `/var`) | they fail identically at the base and pass with a resolved directory, which the driver now gives its steps |
+| The routine driver at `b4c93eb3` was interrupted after 613.5 s of its unit step | stopped on purpose by the Director: `7b7a14be` changed the code, so that revision was no longer the code-final one; 912 tests had passed and the one failure was main's known baseline | the driver ran again at `398080a3` and, after review 1, at `caf2b649` ([CHECKS.json](evidence/CHECKS.json)) |
+| The routine driver's unit step at `398080a3` failed | main's known baseline only: `test_force_contract…test_original_corpus_and_author_remain_byte_identical`, same reason as main's run at `3b723bd4`; three skips as on main | recorded and classified in `evidence/CHECKS.json`; not repaired here |
+| Independent review 1 found one mandatory finding (M1) and twelve optional ones | a reconciled edit did not name its own resulting revision; see [review-1](evidence/review-1/REVIEW.md) | M1 and O3, O5, O10, O12 fixed in `caf2b649`; O1, O2, O4, O6, O7, O9, O11 answered in the records; O8 recorded as a known limit ([response](evidence/review-1/RESPONSE.md)) |
 | In the model sessions: four `inspect` calls over the result bound, one with unknown field groups, three by stable ids that returned nothing; two instructed refusals | the model's choices of selector and limit; the instructions | each listed with what the model did next in the [account](ACCOUNT.md) |
 
 No model session failed, timed out or was replaced; three of the six authorized sessions were used.
-The checks of the candidate are recorded in `evidence/CHECKS.json` with their own
+The checks of the candidate are recorded in [CHECKS.json](evidence/CHECKS.json) with their own
 failures and main's known baseline.
 
 ## What the requirements ask the report to list
@@ -140,5 +174,5 @@ failures and main's known baseline.
   in the `inspect` help text.
 - The process items: the driver resolves its temporary directory; the visual-verification profile is
   prepared in the main checkout with Node.js 22.23.5 and reports ready when given that Node
-  ([NODE.json](evidence/NODE.json)); the fast focused subset is `tools/check_authoring.py`; and the
+  ([NODE.json](evidence/NODE.json)); the fast focused subset is `tools/check_authoring.py`, which took 562 s at `caf2b649` beside the routine driver's about 1,670 s on the owner's Mac and replaces neither it nor any release check; and the
   13 obsolete lease paragraphs moved unchanged into [history](history/MAIN-INTEGRATION-LEASE-HISTORY.md).
