@@ -40,6 +40,7 @@ Each bound is fixed here before the test that checks it.
 | `set` entries in one edit | 20 |
 | `request_id` | 1 to 120 characters of `A-Z a-z 0-9 . _ : -` |
 | Time limit of a tool call that renders nothing | 30 s |
+| Wait for the GLB inside an accepted edit (the export then continues; see below) | 10 s |
 | Time limit of a render | 180 s |
 | Compact preview | 1,024 by 768 pixels, at most 524,288 bytes (PNG) |
 | Larger preview | 2,048 by 1,536 pixels, written to disk only |
@@ -78,9 +79,14 @@ text, for example `0.75[m]`. For each entry the interface inspects `P` at `expec
 through the service, finds the authored literal that initializes it (`values.*.origin` with
 category `authored`), and builds the byte patch that `ontokin.agent/0.2` accepts. It submits one
 service `edit` at level `evaluated` under the client's `request_id`. When the edit is accepted
-it exports the GLB through the service's `export` under the identity `REQUEST_ID#export` and
-computes the changed parts by comparing the evaluated objects of the base and the accepted
-revision.
+it computes the changed parts by comparing the evaluated objects of the base revision (validated
+under the identity `REQUEST_ID#base`) and the accepted revision, and it exports the GLB through
+the service's `export` under the identity `export:` followed by the first 40 hexadecimal digits
+of the revision. It waits at most 10 s for that export; when the export is slower (the existing
+exporter takes about 5 s for the 18-part rack and more than 30 s for 100 parts on the owner's
+Mac), the GLB handle says `not_ready` and the export continues, and `artifact` and `preview`
+wait on the same service request. This bound was added during implementation, before its test,
+when the 100-part edit was observed to pass the 30 s limit inside the export.
 
 The edit result has these fields:
 
@@ -88,7 +94,7 @@ The edit result has these fields:
 | --- | --- |
 | `request_id` | The client's identity, as the service recorded it |
 | `outcome` | `accepted`, `refused`, `failed`, `cancelled` or `unknown` |
-| `reason` | For a refusal or failure: `stale_revision`, `invalid_candidate`, `not_editable`, `limit` or `service_error`; otherwise `null` |
+| `reason` | For a refusal or failure: `stale_revision`, `invalid_candidate`, `not_editable`, `request_id_reused`, `limit` or `service_error`; for `unknown`: `timeout`, `lost` or `in_progress`; otherwise `null` |
 | `base_revision` | `expected_revision` |
 | `accepted_revision` | The project's accepted revision after the call; for a refusal, the unchanged one |
 | `candidate_revision` | For a refused candidate, its revision; otherwise absent |
