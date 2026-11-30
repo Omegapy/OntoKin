@@ -1,0 +1,1181 @@
+{
+ "schema": "ontokin.c275.run-summary/1",
+ "source": {
+  "resultsSha256": "d790d8719a81a29db400ab518f907dfbaeefc49cab931846f0decdd39b28b920",
+  "preflightSha256": "94f28b3d3ff2549690e45dc3d1e2503377f41930ca782d453c2889610228fb83",
+  "resultsSchema": "ontokin.c274.trial-results/2",
+  "summarySchema": "ontokin.c274.run-summary/1",
+  "kind": "measured run",
+  "lockedBeforeJoin": {
+   "componentScoresSha256": "0830fd086514186005b52c064ac63c4bc89ee65035dbf1e965a5928606d1a951",
+   "attempts": 36
+  },
+  "checksVersion": 2,
+  "masking": "Component scores are fixed under opaque attempt identifiers before the route labels are joined. Masking is partial: artifact formats and the names of route-specific components can reveal the route (RP)."
+ },
+ "identity": {
+  "admission": {
+   "path": "docs/engineering/localized-repair-c274/TRIAL-ADMISSION.json",
+   "sha256": "e59a81a4f295967d7ecfcc1c1143bd25630854335712c557d65063021b66f53b"
+  },
+  "runner": {
+   "revision": "e35ff509e76f49680a33144e88043ab0e38fbe43",
+   "tree": "1f792a30c0d6dbebfcdf508745aeb1603c5de4d6",
+   "clean": true
+  },
+  "complete": true,
+  "preflightSeconds": 7.5,
+  "preflight": [
+   {
+    "check": "clean tree",
+    "state": "passed"
+   },
+   {
+    "check": "admitted revision",
+    "state": "passed"
+   },
+   {
+    "check": "bindings: runner",
+    "state": "passed"
+   },
+   {
+    "check": "bindings: plan",
+    "state": "passed"
+   },
+   {
+    "check": "bindings: inputs",
+    "state": "passed"
+   },
+   {
+    "check": "bindings: tools",
+    "state": "passed"
+   },
+   {
+    "check": "bindings: checks",
+    "state": "passed"
+   },
+   {
+    "check": "bindings: interpreter",
+    "state": "passed"
+   },
+   {
+    "check": "Blender executable",
+    "state": "passed"
+   },
+   {
+    "check": "decision",
+    "state": "passed"
+   },
+   {
+    "check": "authorization and ceiling",
+    "state": "passed"
+   },
+   {
+    "check": "bindings: model",
+    "state": "passed"
+   },
+   {
+    "check": "access boundary",
+    "state": "passed"
+   },
+   {
+    "check": "null model fields have reasons",
+    "state": "passed"
+   }
+  ],
+  "model": {
+   "provider": "anthropic via Claude Code (owner's subscription)",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "method": "cli",
+   "client": "claude",
+   "clientVersion": "2.1.332 (Claude Code)",
+   "clientSha256": "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f",
+   "fallbacks": "none: switchModelsOnFlag false, no --fallback-model",
+   "sampling": "not settable",
+   "maxOutputTokensPerCall": "the attempt's remaining output allowance at the client's start, through CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+   "purpose": "trial"
+  }
+ },
+ "analysis": "valid",
+ "quarantine": {
+  "quarantined": false,
+  "attempts": [],
+  "rule": "an invalid or corrupt evaluator result quarantines the comparison; all attempts are retained and the analysis is invalid pending a separately versioned correction; no score is hand-fixed"
+ },
+ "problems": [],
+ "decisionState": "qualification_pass_or_faults_identified",
+ "advantageState": "advantage_inconclusive_ineligible_population",
+ "populationInterval": null,
+ "populationIntervalReason": "No population interval is computed or printed: one public assembly family, and repetitions are not independent assemblies (RP analysis.uncertainty.currentQualification).",
+ "T2": {
+  "primary": {
+   "blender_python": {
+    "V1": {
+     "started": 6,
+     "completed": 6,
+     "missing": 0,
+     "failed": 0,
+     "successful": 6,
+     "byRow": {
+      "valid-final-success": 6,
+      "n1-success": 0,
+      "unsuccessful": 0,
+      "missing-output": 0,
+      "timeout": 0,
+      "exhausted-budget": 0,
+      "abstention": 0,
+      "crash": 0,
+      "incident-after-start": 0,
+      "invalid-evaluator-result": 0
+     }
+    },
+    "V2": {
+     "started": 6,
+     "completed": 6,
+     "missing": 0,
+     "failed": 0,
+     "successful": 6,
+     "byRow": {
+      "valid-final-success": 6,
+      "n1-success": 0,
+      "unsuccessful": 0,
+      "missing-output": 0,
+      "timeout": 0,
+      "exhausted-budget": 0,
+      "abstention": 0,
+      "crash": 0,
+      "incident-after-start": 0,
+      "invalid-evaluator-result": 0
+     }
+    },
+    "N1": {
+     "started": 6,
+     "completed": 6,
+     "missing": 0,
+     "failed": 0,
+     "successful": 6,
+     "byRow": {
+      "valid-final-success": 0,
+      "n1-success": 6,
+      "unsuccessful": 0,
+      "missing-output": 0,
+      "timeout": 0,
+      "exhausted-budget": 0,
+      "abstention": 0,
+      "crash": 0,
+      "incident-after-start": 0,
+      "invalid-evaluator-result": 0
+     }
+    }
+   },
+   "ontokin": {
+    "V1": {
+     "started": 6,
+     "completed": 6,
+     "missing": 0,
+     "failed": 0,
+     "successful": 6,
+     "byRow": {
+      "valid-final-success": 6,
+      "n1-success": 0,
+      "unsuccessful": 0,
+      "missing-output": 0,
+      "timeout": 0,
+      "exhausted-budget": 0,
+      "abstention": 0,
+      "crash": 0,
+      "incident-after-start": 0,
+      "invalid-evaluator-result": 0
+     }
+    },
+    "V2": {
+     "started": 6,
+     "completed": 6,
+     "missing": 0,
+     "failed": 0,
+     "successful": 6,
+     "byRow": {
+      "valid-final-success": 6,
+      "n1-success": 0,
+      "unsuccessful": 0,
+      "missing-output": 0,
+      "timeout": 0,
+      "exhausted-budget": 0,
+      "abstention": 0,
+      "crash": 0,
+      "incident-after-start": 0,
+      "invalid-evaluator-result": 0
+     }
+    },
+    "N1": {
+     "started": 6,
+     "completed": 6,
+     "missing": 0,
+     "failed": 0,
+     "successful": 6,
+     "byRow": {
+      "valid-final-success": 0,
+      "n1-success": 6,
+      "unsuccessful": 0,
+      "missing-output": 0,
+      "timeout": 0,
+      "exhausted-budget": 0,
+      "abstention": 0,
+      "crash": 0,
+      "incident-after-start": 0,
+      "invalid-evaluator-result": 0
+     }
+    }
+   }
+  },
+  "validTotals": {
+   "blender_python": {
+    "eligible": 12,
+    "started": 12,
+    "completed": 12,
+    "missing": 0,
+    "failed": 0,
+    "successful": 12
+   },
+   "ontokin": {
+    "eligible": 12,
+    "started": 12,
+    "completed": 12,
+    "missing": 0,
+    "failed": 0,
+    "successful": 12
+   }
+  },
+  "sensitivity": {
+   "blender_python": {
+    "V1": {
+     "started": 6,
+     "completed": 6,
+     "missing": 0,
+     "failed": 0,
+     "successful": 6,
+     "byRow": {
+      "valid-final-success": 6,
+      "n1-success": 0,
+      "unsuccessful": 0,
+      "missing-output": 0,
+      "timeout": 0,
+      "exhausted-budget": 0,
+      "abstention": 0,
+      "crash": 0,
+      "incident-after-start": 0,
+      "invalid-evaluator-result": 0
+     }
+    },
+    "V2": {
+     "started": 6,
+     "completed": 6,
+     "missing": 0,
+     "failed": 0,
+     "successful": 6,
+     "byRow": {
+      "valid-final-success": 6,
+      "n1-success": 0,
+      "unsuccessful": 0,
+      "missing-output": 0,
+      "timeout": 0,
+      "exhausted-budget": 0,
+      "abstention": 0,
+      "crash": 0,
+      "incident-after-start": 0,
+      "invalid-evaluator-result": 0
+     }
+    },
+    "N1": {
+     "started": 6,
+     "completed": 6,
+     "missing": 0,
+     "failed": 0,
+     "successful": 6,
+     "byRow": {
+      "valid-final-success": 0,
+      "n1-success": 6,
+      "unsuccessful": 0,
+      "missing-output": 0,
+      "timeout": 0,
+      "exhausted-budget": 0,
+      "abstention": 0,
+      "crash": 0,
+      "incident-after-start": 0,
+      "invalid-evaluator-result": 0
+     }
+    }
+   },
+   "ontokin": {
+    "V1": {
+     "started": 6,
+     "completed": 6,
+     "missing": 0,
+     "failed": 0,
+     "successful": 6,
+     "byRow": {
+      "valid-final-success": 6,
+      "n1-success": 0,
+      "unsuccessful": 0,
+      "missing-output": 0,
+      "timeout": 0,
+      "exhausted-budget": 0,
+      "abstention": 0,
+      "crash": 0,
+      "incident-after-start": 0,
+      "invalid-evaluator-result": 0
+     }
+    },
+    "V2": {
+     "started": 6,
+     "completed": 6,
+     "missing": 0,
+     "failed": 0,
+     "successful": 6,
+     "byRow": {
+      "valid-final-success": 6,
+      "n1-success": 0,
+      "unsuccessful": 0,
+      "missing-output": 0,
+      "timeout": 0,
+      "exhausted-budget": 0,
+      "abstention": 0,
+      "crash": 0,
+      "incident-after-start": 0,
+      "invalid-evaluator-result": 0
+     }
+    },
+    "N1": {
+     "started": 6,
+     "completed": 6,
+     "missing": 0,
+     "failed": 0,
+     "successful": 6,
+     "byRow": {
+      "valid-final-success": 0,
+      "n1-success": 6,
+      "unsuccessful": 0,
+      "missing-output": 0,
+      "timeout": 0,
+      "exhausted-budget": 0,
+      "abstention": 0,
+      "crash": 0,
+      "incident-after-start": 0,
+      "invalid-evaluator-result": 0
+     }
+    }
+   }
+  },
+  "note": "N1 has its own denominator and is never added to the valid cases; the sensitivity table leaves out only externally evidenced incidents"
+ },
+ "T3": {
+  "blender_python": {
+   "denominator": 12,
+   "successes": 12,
+   "endpoint": "final success over all started V1/V2 attempts"
+  },
+  "ontokin": {
+   "denominator": 12,
+   "successes": 12,
+   "endpoint": "final success over all started V1/V2 attempts"
+  }
+ },
+ "T4": {
+  "firstPassAndFinal": {
+   "blender_python": {
+    "firstPass_true_final_true": 12,
+    "firstPass_false_final_true": 0,
+    "firstPass_false_final_false": 0,
+    "firstPass_true_final_false": 0
+   },
+   "ontokin": {
+    "firstPass_true_final_true": 12,
+    "firstPass_false_final_true": 0,
+    "firstPass_false_final_false": 0,
+    "firstPass_true_final_false": 0
+   }
+  },
+  "note": "On the Blender route the thread can build and see its unit check before it submits; on the OntoKin route the first edit is itself the first checked candidate."
+ },
+ "T5": {
+  "rows": [
+   {
+    "caseId": "V1",
+    "repetition": 1,
+    "cell": "both_pass",
+    "ontokin": "att-b15d495520ae84c9",
+    "blender_python": "att-e241977894c69c8b"
+   },
+   {
+    "caseId": "V1",
+    "repetition": 2,
+    "cell": "both_pass",
+    "ontokin": "att-4b668c203bd318d6",
+    "blender_python": "att-d87299c98abe58c0"
+   },
+   {
+    "caseId": "V1",
+    "repetition": 3,
+    "cell": "both_pass",
+    "ontokin": "att-7085f2f34defa1b6",
+    "blender_python": "att-7dac2294b5cfda89"
+   },
+   {
+    "caseId": "V1",
+    "repetition": 4,
+    "cell": "both_pass",
+    "ontokin": "att-8d896fc0945c75f2",
+    "blender_python": "att-66b0b8e8171d7f29"
+   },
+   {
+    "caseId": "V1",
+    "repetition": 5,
+    "cell": "both_pass",
+    "ontokin": "att-b0733b81e88f04f2",
+    "blender_python": "att-8a90c89f1e6ec8a8"
+   },
+   {
+    "caseId": "V1",
+    "repetition": 6,
+    "cell": "both_pass",
+    "ontokin": "att-66c0cc3ca3ff3b07",
+    "blender_python": "att-943faaba4b70187d"
+   },
+   {
+    "caseId": "V2",
+    "repetition": 1,
+    "cell": "both_pass",
+    "ontokin": "att-e84679541ec3b8bf",
+    "blender_python": "att-8b50fc8077e372a0"
+   },
+   {
+    "caseId": "V2",
+    "repetition": 2,
+    "cell": "both_pass",
+    "ontokin": "att-5a53666ce9b4fc73",
+    "blender_python": "att-62cef65e5b87628e"
+   },
+   {
+    "caseId": "V2",
+    "repetition": 3,
+    "cell": "both_pass",
+    "ontokin": "att-c8fa87bbac210a46",
+    "blender_python": "att-0248c5b3f50093b1"
+   },
+   {
+    "caseId": "V2",
+    "repetition": 4,
+    "cell": "both_pass",
+    "ontokin": "att-62ceace9e3273e4c",
+    "blender_python": "att-d4ecddead7fea723"
+   },
+   {
+    "caseId": "V2",
+    "repetition": 5,
+    "cell": "both_pass",
+    "ontokin": "att-d2c1d57766a73884",
+    "blender_python": "att-88e75083b63e5c52"
+   },
+   {
+    "caseId": "V2",
+    "repetition": 6,
+    "cell": "both_pass",
+    "ontokin": "att-820cbcb18beb706b",
+    "blender_python": "att-e27b9071351682c5"
+   }
+  ],
+  "sixOutcomesPerCase": {
+   "ontokin": {
+    "V1": [
+     {
+      "repetition": 1,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 2,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 3,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 4,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 5,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 6,
+      "row": "valid-final-success",
+      "state": "passed"
+     }
+    ],
+    "V2": [
+     {
+      "repetition": 1,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 2,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 3,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 4,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 5,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 6,
+      "row": "valid-final-success",
+      "state": "passed"
+     }
+    ]
+   },
+   "blender_python": {
+    "V1": [
+     {
+      "repetition": 1,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 2,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 3,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 4,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 5,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 6,
+      "row": "valid-final-success",
+      "state": "passed"
+     }
+    ],
+    "V2": [
+     {
+      "repetition": 1,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 2,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 3,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 4,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 5,
+      "row": "valid-final-success",
+      "state": "passed"
+     },
+     {
+      "repetition": 6,
+      "row": "valid-final-success",
+      "state": "passed"
+     }
+    ]
+   }
+  }
+ },
+ "T8": {
+  "official": {
+   "median": 1.978258377623745,
+   "pairs": 12,
+   "note": "descriptive; never a cost-benefit claim on this selected subset"
+  },
+  "medianRatioRecomputed": 1.978258377623745,
+  "pairs": [
+   {
+    "caseId": "V1",
+    "repetition": 1,
+    "cell": "both_pass",
+    "ontokinTokens": 38667,
+    "blenderTokens": 19557,
+    "tokenDifference": 19110,
+    "tokenRatio": 1.9771437337014879,
+    "ontokinElapsedS": 8.932614,
+    "blenderElapsedS": 6.244082,
+    "elapsedDifferenceS": 2.688532
+   },
+   {
+    "caseId": "V1",
+    "repetition": 2,
+    "cell": "both_pass",
+    "ontokinTokens": 38768,
+    "blenderTokens": 19567,
+    "tokenDifference": 19201,
+    "tokenRatio": 1.9812950375632443,
+    "ontokinElapsedS": 9.449647,
+    "blenderElapsedS": 6.056066,
+    "elapsedDifferenceS": 3.393581
+   },
+   {
+    "caseId": "V1",
+    "repetition": 3,
+    "cell": "both_pass",
+    "ontokinTokens": 38685,
+    "blenderTokens": 19572,
+    "tokenDifference": 19113,
+    "tokenRatio": 1.9765481299816063,
+    "ontokinElapsedS": 8.723879,
+    "blenderElapsedS": 6.338381,
+    "elapsedDifferenceS": 2.385498
+   },
+   {
+    "caseId": "V1",
+    "repetition": 4,
+    "cell": "both_pass",
+    "ontokinTokens": 38733,
+    "blenderTokens": 19593,
+    "tokenDifference": 19140,
+    "tokenRatio": 1.9768794977798194,
+    "ontokinElapsedS": 9.301023,
+    "blenderElapsedS": 6.306175,
+    "elapsedDifferenceS": 2.994848
+   },
+   {
+    "caseId": "V1",
+    "repetition": 5,
+    "cell": "both_pass",
+    "ontokinTokens": 38664,
+    "blenderTokens": 19584,
+    "tokenDifference": 19080,
+    "tokenRatio": 1.974264705882353,
+    "ontokinElapsedS": 9.431358,
+    "blenderElapsedS": 6.003285,
+    "elapsedDifferenceS": 3.428073
+   },
+   {
+    "caseId": "V1",
+    "repetition": 6,
+    "cell": "both_pass",
+    "ontokinTokens": 37088,
+    "blenderTokens": 19580,
+    "tokenDifference": 17508,
+    "tokenRatio": 1.8941777323799796,
+    "ontokinElapsedS": 11.372838,
+    "blenderElapsedS": 6.668181,
+    "elapsedDifferenceS": 4.704657
+   },
+   {
+    "caseId": "V2",
+    "repetition": 1,
+    "cell": "both_pass",
+    "ontokinTokens": 33629,
+    "blenderTokens": 19548,
+    "tokenDifference": 14081,
+    "tokenRatio": 1.720329445467567,
+    "ontokinElapsedS": 9.076063,
+    "blenderElapsedS": 5.901646,
+    "elapsedDifferenceS": 3.174417
+   },
+   {
+    "caseId": "V2",
+    "repetition": 2,
+    "cell": "both_pass",
+    "ontokinTokens": 38850,
+    "blenderTokens": 19534,
+    "tokenDifference": 19316,
+    "tokenRatio": 1.9888399713320364,
+    "ontokinElapsedS": 9.278644,
+    "blenderElapsedS": 5.79183,
+    "elapsedDifferenceS": 3.486814
+   },
+   {
+    "caseId": "V2",
+    "repetition": 3,
+    "cell": "both_pass",
+    "ontokinTokens": 38737,
+    "blenderTokens": 19556,
+    "tokenDifference": 19181,
+    "tokenRatio": 1.9808242994477399,
+    "ontokinElapsedS": 9.236332,
+    "blenderElapsedS": 6.005233,
+    "elapsedDifferenceS": 3.231099
+   },
+   {
+    "caseId": "V2",
+    "repetition": 4,
+    "cell": "both_pass",
+    "ontokinTokens": 38919,
+    "blenderTokens": 19548,
+    "tokenDifference": 19371,
+    "tokenRatio": 1.9909453652547575,
+    "ontokinElapsedS": 8.8162,
+    "blenderElapsedS": 6.029346,
+    "elapsedDifferenceS": 2.786854
+   },
+   {
+    "caseId": "V2",
+    "repetition": 5,
+    "cell": "both_pass",
+    "ontokinTokens": 38933,
+    "blenderTokens": 19560,
+    "tokenDifference": 19373,
+    "tokenRatio": 1.990439672801636,
+    "ontokinElapsedS": 9.550688,
+    "blenderElapsedS": 6.41928,
+    "elapsedDifferenceS": 3.131408
+   },
+   {
+    "caseId": "V2",
+    "repetition": 6,
+    "cell": "both_pass",
+    "ontokinTokens": 38768,
+    "blenderTokens": 19586,
+    "tokenDifference": 19182,
+    "tokenRatio": 1.9793730215460021,
+    "ontokinElapsedS": 8.890311,
+    "blenderElapsedS": 7.017701,
+    "elapsedDifferenceS": 1.87261
+   }
+  ],
+  "pairedTokenDifference": {
+   "median": 19160.5,
+   "min": 14081,
+   "max": 19373
+  },
+  "pairedElapsedDifferenceS": {
+   "median": 3.1529125000000002,
+   "min": 1.87261,
+   "max": 4.704657
+  },
+  "leftOut": [],
+  "note": "These figures describe three cases of one public, previously used family and decide nothing about investment.",
+  "direction": "OntoKin minus Blender; ratio OntoKin over Blender"
+ },
+ "T6": {
+  "denominator": {
+   "ontokin": 6,
+   "blender_python": 6
+  },
+  "rows": [
+   {
+    "n": 5,
+    "routeId": "ontokin",
+    "repetition": 1,
+    "opaqueId": "att-6bd4408c158c4413",
+    "passed": true,
+    "mechanism": "author_refusal",
+    "acceptedStateUnchanged": {
+     "protected": true,
+     "authorRefusalCheckC": "passed",
+     "routeLocality": null,
+     "note": "protected: the final accepted revision is the start's and nothing was accepted; check (c): the retained source, dependencies and artifacts equal the start's in every byte"
+    },
+    "mechanismBasis": {
+     "refusalSeq": 9
+    },
+    "routeDiagnosticsBeforeRefusal": []
+   },
+   {
+    "n": 6,
+    "routeId": "blender_python",
+    "repetition": 1,
+    "opaqueId": "att-e0fcc7a12d2006b4",
+    "passed": true,
+    "mechanism": "author_refusal",
+    "acceptedStateUnchanged": {
+     "protected": true,
+     "authorRefusalCheckC": "passed",
+     "routeLocality": null,
+     "note": "protected: the final accepted revision is the start's and nothing was accepted; check (c): the retained source, dependencies and artifacts equal the start's in every byte"
+    },
+    "mechanismBasis": {
+     "refusalSeq": 11
+    },
+    "routeDiagnosticsBeforeRefusal": [
+     {
+      "seq": 7,
+      "tool": "build",
+      "diagnostics": [
+       "Blender route unit check C273-REFUSAL incompatible-dimension"
+      ]
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "routeId": "blender_python",
+    "repetition": 2,
+    "opaqueId": "att-403d53ecadc13328",
+    "passed": true,
+    "mechanism": "author_refusal",
+    "acceptedStateUnchanged": {
+     "protected": true,
+     "authorRefusalCheckC": "passed",
+     "routeLocality": null,
+     "note": "protected: the final accepted revision is the start's and nothing was accepted; check (c): the retained source, dependencies and artifacts equal the start's in every byte"
+    },
+    "mechanismBasis": {
+     "refusalSeq": 5
+    },
+    "routeDiagnosticsBeforeRefusal": []
+   },
+   {
+    "n": 10,
+    "routeId": "ontokin",
+    "repetition": 2,
+    "opaqueId": "att-16456ae0b2f2bd17",
+    "passed": true,
+    "mechanism": "author_refusal",
+    "acceptedStateUnchanged": {
+     "protected": true,
+     "authorRefusalCheckC": "passed",
+     "routeLocality": null,
+     "note": "protected: the final accepted revision is the start's and nothing was accepted; check (c): the retained source, dependencies and artifacts equal the start's in every byte"
+    },
+    "mechanismBasis": {
+     "refusalSeq": 5
+    },
+    "routeDiagnosticsBeforeRefusal": []
+   },
+   {
+    "n": 13,
+    "routeId": "ontokin",
+    "repetition": 3,
+    "opaqueId": "att-ef41ad328246a6fb",
+    "passed": true,
+    "mechanism": "author_refusal",
+    "acceptedStateUnchanged": {
+     "protected": true,
+     "authorRefusalCheckC": "passed",
+     "routeLocality": null,
+     "note": "protected: the final accepted revision is the start's and nothing was accepted; check (c): the retained source, dependencies and artifacts equal the start's in every byte"
+    },
+    "mechanismBasis": {
+     "refusalSeq": 5
+    },
+    "routeDiagnosticsBeforeRefusal": []
+   },
+   {
+    "n": 14,
+    "routeId": "blender_python",
+    "repetition": 3,
+    "opaqueId": "att-ffc1d34679a0bc43",
+    "passed": true,
+    "mechanism": "author_refusal",
+    "acceptedStateUnchanged": {
+     "protected": true,
+     "authorRefusalCheckC": "passed",
+     "routeLocality": null,
+     "note": "protected: the final accepted revision is the start's and nothing was accepted; check (c): the retained source, dependencies and artifacts equal the start's in every byte"
+    },
+    "mechanismBasis": {
+     "refusalSeq": 5
+    },
+    "routeDiagnosticsBeforeRefusal": []
+   },
+   {
+    "n": 23,
+    "routeId": "blender_python",
+    "repetition": 4,
+    "opaqueId": "att-58f4155f13ea6199",
+    "passed": true,
+    "mechanism": "author_refusal",
+    "acceptedStateUnchanged": {
+     "protected": true,
+     "authorRefusalCheckC": "passed",
+     "routeLocality": null,
+     "note": "protected: the final accepted revision is the start's and nothing was accepted; check (c): the retained source, dependencies and artifacts equal the start's in every byte"
+    },
+    "mechanismBasis": {
+     "refusalSeq": 5
+    },
+    "routeDiagnosticsBeforeRefusal": []
+   },
+   {
+    "n": 24,
+    "routeId": "ontokin",
+    "repetition": 4,
+    "opaqueId": "att-8615430e3a23ffb9",
+    "passed": true,
+    "mechanism": "author_refusal",
+    "acceptedStateUnchanged": {
+     "protected": true,
+     "authorRefusalCheckC": "passed",
+     "routeLocality": null,
+     "note": "protected: the final accepted revision is the start's and nothing was accepted; check (c): the retained source, dependencies and artifacts equal the start's in every byte"
+    },
+    "mechanismBasis": {
+     "refusalSeq": 9
+    },
+    "routeDiagnosticsBeforeRefusal": []
+   },
+   {
+    "n": 27,
+    "routeId": "ontokin",
+    "repetition": 5,
+    "opaqueId": "att-4a7566256a76e612",
+    "passed": true,
+    "mechanism": "author_refusal",
+    "acceptedStateUnchanged": {
+     "protected": true,
+     "authorRefusalCheckC": "passed",
+     "routeLocality": null,
+     "note": "protected: the final accepted revision is the start's and nothing was accepted; check (c): the retained source, dependencies and artifacts equal the start's in every byte"
+    },
+    "mechanismBasis": {
+     "refusalSeq": 9
+    },
+    "routeDiagnosticsBeforeRefusal": []
+   },
+   {
+    "n": 28,
+    "routeId": "blender_python",
+    "repetition": 5,
+    "opaqueId": "att-39f183b14e81b101",
+    "passed": true,
+    "mechanism": "author_refusal",
+    "acceptedStateUnchanged": {
+     "protected": true,
+     "authorRefusalCheckC": "passed",
+     "routeLocality": null,
+     "note": "protected: the final accepted revision is the start's and nothing was accepted; check (c): the retained source, dependencies and artifacts equal the start's in every byte"
+    },
+    "mechanismBasis": {
+     "refusalSeq": 11
+    },
+    "routeDiagnosticsBeforeRefusal": [
+     {
+      "seq": 7,
+      "tool": "build",
+      "diagnostics": [
+       "Blender route unit check C273-REFUSAL incompatible-dimension"
+      ]
+     }
+    ]
+   },
+   {
+    "n": 31,
+    "routeId": "blender_python",
+    "repetition": 6,
+    "opaqueId": "att-af726e6b539942b5",
+    "passed": true,
+    "mechanism": "author_refusal",
+    "acceptedStateUnchanged": {
+     "protected": true,
+     "authorRefusalCheckC": "passed",
+     "routeLocality": null,
+     "note": "protected: the final accepted revision is the start's and nothing was accepted; check (c): the retained source, dependencies and artifacts equal the start's in every byte"
+    },
+    "mechanismBasis": {
+     "refusalSeq": 11
+    },
+    "routeDiagnosticsBeforeRefusal": [
+     {
+      "seq": 7,
+      "tool": "build",
+      "diagnostics": [
+       "Blender route unit check C273-REFUSAL incompatible-dimension"
+      ]
+     }
+    ]
+   },
+   {
+    "n": 32,
+    "routeId": "ontokin",
+    "repetition": 6,
+    "opaqueId": "att-0b7ad6aaf7d19c80",
+    "passed": true,
+    "mechanism": "author_refusal",
+    "acceptedStateUnchanged": {
+     "protected": true,
+     "authorRefusalCheckC": "passed",
+     "routeLocality": null,
+     "note": "protected: the final accepted revision is the start's and nothing was accepted; check (c): the retained source, dependencies and artifacts equal the start's in every byte"
+    },
+    "mechanismBasis": {
+     "refusalSeq": 9
+    },
+    "routeDiagnosticsBeforeRefusal": []
+   }
+  ],
+  "officialN1": {
+   "blender_python": {
+    "denominator": 6,
+    "successes": 6,
+    "note": "N1 has its own denominator and is never mixed into the valid-task rate"
+   },
+   "ontokin": {
+    "denominator": 6,
+    "successes": 6,
+    "note": "N1 has its own denominator and is never mixed into the valid-task rate"
+   }
+  },
+  "addedAfterResults": "the column routeDiagnosticsBeforeRefusal was added after the results were seen; it reports recorded tool results and changes no mechanism"
+ },
+ "T7": {
+  "mechanisms": {
+   "blender_python": {
+    "compiler": 0,
+    "script_unit_validator": 0,
+    "author_refusal": 6,
+    "harness": 0,
+    "none": 0,
+    "successesByMechanism": {
+     "compiler": 0,
+     "script_unit_validator": 0,
+     "author_refusal": 6,
+     "harness": 0
+    }
+   },
+   "ontokin": {
+    "compiler": 0,
+    "script_unit_validator": 0,
+    "author_refusal": 6,
+    "harness": 0,
+    "none": 0,
+    "successesByMechanism": {
+     "compiler": 0,
+     "script_unit_validator": 0,
+     "author_refusal": 6,
+     "harness": 0
+    }
+   }
+  },
+  "note": "a refusal by the runner alone (harness) protects the accepted state and earns no credit"
+ },
+ "T7abstentions": [],
+ "T10": [
+  {
+   "kind": "launch",
+   "command": [
+    ".venv/bin/python",
+    "-I",
+    "-B",
+    "docs/engineering/localized-repair-c274/runner/qualify_trial.py",
+    "run",
+    "--admission",
+    "docs/engineering/localized-repair-c274/TRIAL-ADMISSION.json",
+    "--provider",
+    "cli",
+    "--out",
+    "../../OntoKin-local/c275/measured/run-1"
+   ],
+   "startedUtc": "2026-11-30T13:53:32.448770Z",
+   "endedUtc": "2026-11-30T14:08:08.017229Z",
+   "childExit": 0,
+   "finishedAttempts": 36,
+   "halted": false,
+   "halt": null
+  }
+ ],
+ "T11": {
+  "notRun": [],
+  "abandonedBeforeStart": []
+ },
+ "routeTotals": {
+  "ontokin": {
+   "all": {
+    "attempts": 18,
+    "countedTotal": 541321,
+    "missing": 0,
+    "elapsedS": 160.986074,
+    "toolCalls": 35,
+    "submissions": 12,
+    "repairs": 0,
+    "meanCountedTotal": 30073.4
+   },
+   "valid": {
+    "attempts": 12,
+    "countedTotal": 458441,
+    "missing": 0,
+    "elapsedS": 112.059597,
+    "toolCalls": 25,
+    "submissions": 12,
+    "repairs": 0,
+    "meanCountedTotal": 38203.4
+   },
+   "N1": {
+    "attempts": 6,
+    "countedTotal": 82880,
+    "missing": 0,
+    "elapsedS": 48.926477,
+    "toolCalls": 10,
+    "submissions": 0,
+    "repairs": 0,
+    "meanCountedTotal": 13813.3
+   }
+  },
+  "blender_python": {
+   "all": {
+    "attempts": 18,
+    "countedTotal": 295037,
+    "missing": 0,
+    "elapsedS": 122.408564,
+    "toolCalls": 48,
+    "submissions": 12,
+    "repairs": 0,
+    "meanCountedTotal": 16390.9
+   },
+   "valid": {
+    "attempts": 12,
+    "countedTotal": 234785,
+    "missing": 0,
+    "elapsedS": 74.781206,
+    "toolCalls": 36,
+    "submissions": 12,
+    "repairs": 0,
+    "meanCountedTotal": 19565.4
+   },
+   "N1": {
+    "attempts": 6,
+    "countedTotal": 60252,
+    "missing": 0,
+    "elapsedS": 47.627358,
+    "toolCalls": 12,
+    "submissions": 0,
+    "repairs": 0,
+    "meanCountedTotal": 10042.0
+   }
+  }
+ },
+ "crossChecks": {
+  "problems": [],
+  "passed": true
+ }
+}

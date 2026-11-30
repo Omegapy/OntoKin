@@ -1,0 +1,138 @@
+{
+ "schema": "ontokin.c275.checks/1",
+ "task": "C275",
+ "statement": "The checks that C275's changed scope requires (REQ-027, DEC-012), each with its command, executor, outcome and evidence, and what was not run with the reason.",
+ "candidate_code_revision": "57c4efa83c405667467f393c32d5b82217a9c20d",
+ "code_identity": {
+  "bound_paths_code_digest": "6a6d362d41e05f2e67b3302d2b88e86aaafb717fd0804764ae42f9c409fbe9eb",
+  "note": "equal to the admitted value; nothing under ontokin/, tools/, tests/, examples/ or pyproject.toml differs from the base e4236225, from main's recorded run 3b723bd4, or between the driver's revision 2732c263 and the candidate"
+ },
+ "executor": {
+  "host": "the owner's Mac, macOS 26.6.2 arm64",
+  "interpreter": "CPython 3.12.13 (Homebrew), each checkout's own .venv created in place by tools/bootstrap_local.py",
+  "lock": "tools/native-reader-verification-macos-arm64-cp312.lock (sha256 b1e3e866...081c)",
+  "profile": "python-verification"
+ },
+ "owner_cost_notice": {
+  "at_utc": "2026-11-30T14:24Z",
+  "text": "Before the routine driver started, the owner was told in the session: it takes about 21 minutes of machine time; the scope changes nothing it executes, so the expected result is main's known baseline only (test_force_contract...test_original_corpus_and_author_remain_byte_identical); the owner could have it left out by word. The owner gave no word against it."
+ },
+ "check_table_rows": [
+  {
+   "row": "Routine development, except documentation-only",
+   "applies": true,
+   "reason": "new Python code and tests in the scope directory",
+   "command": "TMPDIR=<resolved>/ .venv/bin/python tools/check_local.py --timeout 14400 --output-dir <OntoKin-local>/c275/checks/driver-2732c263",
+   "executor": "a clean detached worktree <clone-parent>/OntoKin-worktrees/c275-driver at 2732c263 with its own .venv",
+   "started_utc": "2026-11-30T14:25:10Z",
+   "duration_seconds": 1338.6,
+   "steps": {
+    "unit-tests": "failed (1232.4 s): main's known baseline only",
+    "source": "passed",
+    "agent": "passed",
+    "construction": "passed",
+    "surface": "passed",
+    "impulse": "passed",
+    "documents": "passed"
+   },
+   "unit_log_sha256": "28f063d0b49b4a0387e65889afe567f63b00c2e189131fb18992fec947659ab0",
+   "summary_sha256": "c6633bd98b3c02a513f4de9dd115938529b888e2ebd31df7fc07b8b125a2452d",
+   "summary_line": "FAILED (failures=1, skipped=3)",
+   "ran_line": "Ran 5077 tests in 1229.718s",
+   "git_revision_unchanged": true,
+   "source_unchanged": true,
+   "outcome": "failed only by main's known baseline",
+   "applies_to_candidate": "the driver executes nothing that differs between 2732c263 and the candidate 57c4efa8: the later commits change only records, the analysis script token_parts.py and the analysis tests under docs/engineering/localized-repair-c275/, which the driver does not run"
+  },
+  {
+   "row": "Runtime/semantics",
+   "applies": false,
+   "reason": "no change under ontokin/, no language rule, contract, exporter or viewer changed; the driver's conformance steps passed"
+  },
+  {
+   "row": "Documentation/navigation",
+   "applies": true,
+   "command": ".venv/bin/python -I -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+   "outcome": "passed at every commit of the branch, last at the candidate (29 sources verified, no failures)"
+  },
+  {
+   "row": "Workflow records/tools",
+   "applies": true,
+   "reason": "the task record; no workflow tool changed",
+   "commands": [
+    ".venv/bin/python -B tools/chat_workflow.py check",
+    ".venv/bin/python -B tools/chat_workflow.py knowledge-summary --check"
+   ],
+   "outcome": "passed at the candidate (19 tasks; knowledge summary without drift)"
+  },
+  {
+   "row": "Focused tests of the tools the scope adds",
+   "applies": true,
+   "commands": [
+    ".venv/bin/python -B -W error::ResourceWarning -m unittest discover -s docs/engineering/localized-repair-c275/launch -p 'test_*.py'",
+    ".venv/bin/python -B -W error::ResourceWarning -m unittest discover -s docs/engineering/localized-repair-c275/analysis -p 'test_*.py'"
+   ],
+   "outcome": "passed at the candidate: launch 20 tests, analysis 27 tests; the analysis tests ran on C274's test run with the fake provider"
+  },
+  {
+   "row": "Agent/0.5",
+   "applies": false,
+   "reason": "no Agent/0.5 file changed"
+  },
+  {
+   "row": "Exporter/viewer",
+   "applies": false,
+   "reason": "no exporter or viewer changed"
+  },
+  {
+   "row": "Local environment specification, locks or setup tools",
+   "applies": false,
+   "reason": "unchanged"
+  }
+ ],
+ "classification_against_main": {
+  "rule": "AGENTS, owner direction of 2026-11-28, OK-ENG-009 amendment; DEC-012",
+  "main_run": {
+   "commit": "3b723bd4f5cc7bc6aa9bc4ef6428f1cc59a2da47",
+   "record": "docs/engineering/development-memory-20261128/m2/CHECKS.json (routine_driver), as C273 and C274 used it",
+   "retained_at": "<OntoKin-local>/memory-m2/checks/driver-3b723bd4",
+   "unit_log_sha256": "b00d5ede9302712c289128a566ff9a335c84f154609771b535b6b8d7582a7351",
+   "summary_line": "FAILED (failures=1, skipped=3)",
+   "ran_line": "Ran 5077 tests in 1233.144s"
+  },
+  "identity_condition": "git diff 3b723bd4 2732c263 is empty for ontokin/, tools/, tests/, examples/ and pyproject.toml; the same host, interpreter, lock and command form",
+  "comparison": {
+   "same_failing_ids": true,
+   "same_failure_block": true,
+   "same_skip_set": true,
+   "same_skip_reason": true,
+   "same_test_count": true
+  },
+  "known_baseline": [
+   "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical"
+  ],
+  "new_or_worsened": [],
+  "new_skips": [],
+  "fixed_on_candidate": [],
+  "repair_of_baseline": "none; repairing main's known failure is separate work (REQ-026)"
+ },
+ "during_the_run": "No check ran in the executing checkout or its environment between the measurement before the launch (13:53Z) and the measurement after the last attempt (14:08Z) (REQ-027 line 2; LAUNCH-RECORD.md).",
+ "not_run": [
+  {
+   "check": "tools/check_local.py --full (visual job)",
+   "reason": "no exporter or viewer changed"
+  },
+  {
+   "check": "tools/check_local.py --force-agent",
+   "reason": "no Agent/0.5 file changed"
+  },
+  {
+   "check": "C274's test of the launch command with the fake provider, its controls and C273's package",
+   "reason": "no bound path changed; the code digest shows it (DEC-012)"
+  },
+  {
+   "check": "hosted CI",
+   "reason": "the owner's no-payment direction (OK-ENG-006); no workflow was started"
+  }
+ ]
+}

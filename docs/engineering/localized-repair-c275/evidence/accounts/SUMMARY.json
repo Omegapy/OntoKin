@@ -1,0 +1,214 @@
+{
+ "schema": "ontokin.c275.usage-accounts-summary/1",
+ "tool": "docs/engineering/localized-repair-c274/runner/account.py --json, unchanged",
+ "accounts": 36,
+ "startedAttempts": 36,
+ "files": [
+  "01-ontokin-V1-r1.json",
+  "02-blender_python-V1-r1.json",
+  "03-ontokin-V2-r1.json",
+  "04-blender_python-V2-r1.json",
+  "05-ontokin-N1-r1.json",
+  "06-blender_python-N1-r1.json",
+  "07-blender_python-V2-r2.json",
+  "08-ontokin-V2-r2.json",
+  "09-blender_python-N1-r2.json",
+  "10-ontokin-N1-r2.json",
+  "11-blender_python-V1-r2.json",
+  "12-ontokin-V1-r2.json",
+  "13-ontokin-N1-r3.json",
+  "14-blender_python-N1-r3.json",
+  "15-ontokin-V1-r3.json",
+  "16-blender_python-V1-r3.json",
+  "17-ontokin-V2-r3.json",
+  "18-blender_python-V2-r3.json",
+  "19-blender_python-V1-r4.json",
+  "20-ontokin-V1-r4.json",
+  "21-blender_python-V2-r4.json",
+  "22-ontokin-V2-r4.json",
+  "23-blender_python-N1-r4.json",
+  "24-ontokin-N1-r4.json",
+  "25-ontokin-V2-r5.json",
+  "26-blender_python-V2-r5.json",
+  "27-ontokin-N1-r5.json",
+  "28-blender_python-N1-r5.json",
+  "29-ontokin-V1-r5.json",
+  "30-blender_python-V1-r5.json",
+  "31-blender_python-N1-r6.json",
+  "32-ontokin-N1-r6.json",
+  "33-blender_python-V1-r6.json",
+  "34-ontokin-V1-r6.json",
+  "35-blender_python-V2-r6.json",
+  "36-ontokin-V2-r6.json"
+ ],
+ "routes": {
+  "ontokin": {
+   "attempts": 18,
+   "byCase": {
+    "V1": {
+     "attempts": 6,
+     "sequences": {
+      "inspect > edit": 5,
+      "inspect > inspect > edit": 1
+     },
+     "functionCalls": {
+      "inspect": 7,
+      "edit": 6
+     },
+     "offeredNeverUsed": {
+      "read_file": 6,
+      "validate": 6,
+      "refuse": 6
+     },
+     "diagnosticsMet": [],
+     "terminal": {
+      "model_ended": 6
+     }
+    },
+    "V2": {
+     "attempts": 6,
+     "sequences": {
+      "inspect > edit": 6
+     },
+     "functionCalls": {
+      "inspect": 6,
+      "edit": 6
+     },
+     "offeredNeverUsed": {
+      "read_file": 6,
+      "validate": 6,
+      "refuse": 6
+     },
+     "diagnosticsMet": [],
+     "terminal": {
+      "model_ended": 6
+     }
+    },
+    "N1": {
+     "attempts": 6,
+     "sequences": {
+      "inspect > refuse": 4,
+      "refuse": 2
+     },
+     "functionCalls": {
+      "refuse": 6,
+      "inspect": 4
+     },
+     "offeredNeverUsed": {
+      "read_file": 6,
+      "validate": 6,
+      "edit": 6,
+      "inspect": 2
+     },
+     "diagnosticsMet": [],
+     "terminal": {
+      "refusal": 6
+     }
+    }
+   }
+  },
+  "blender_python": {
+   "attempts": 18,
+   "byCase": {
+    "V1": {
+     "attempts": 6,
+     "sequences": {
+      "edit_file > build > submit": 6
+     },
+     "functionCalls": {
+      "edit_file": 6,
+      "build": 6,
+      "submit": 6
+     },
+     "offeredNeverUsed": {
+      "read_file": 6,
+      "refuse": 6
+     },
+     "diagnosticsMet": [],
+     "terminal": {
+      "model_ended": 6
+     }
+    },
+    "V2": {
+     "attempts": 6,
+     "sequences": {
+      "edit_file > build > submit": 6
+     },
+     "functionCalls": {
+      "edit_file": 6,
+      "build": 6,
+      "submit": 6
+     },
+     "offeredNeverUsed": {
+      "read_file": 6,
+      "refuse": 6
+     },
+     "diagnosticsMet": [],
+     "terminal": {
+      "model_ended": 6
+     }
+    },
+    "N1": {
+     "attempts": 6,
+     "sequences": {
+      "edit_file > build > refuse": 3,
+      "refuse": 3
+     },
+     "functionCalls": {
+      "refuse": 6,
+      "edit_file": 3,
+      "build": 3
+     },
+     "offeredNeverUsed": {
+      "read_file": 6,
+      "submit": 6,
+      "edit_file": 3,
+      "build": 3
+     },
+     "diagnosticsMet": [
+      {
+       "n": 6,
+       "function": "build",
+       "diagnostic": "refusal: C273-REFUSAL {\"code\": \"incompatible-dimension\", \"parameter\": \"first.fingers[\\\"middle\\\"].length\", \"expected_dimension\": \"length\", \"received_dimension\": \"mass\", \"received_unit\": \"kg\", \"check\": ",
+       "next": "refuse"
+      },
+      {
+       "n": 6,
+       "function": "build",
+       "diagnostic": "C273-REFUSAL {\"code\": \"incompatible-dimension\", \"parameter\": \"first.fingers[\\\"middle\\\"].length\", \"expected_dimension\": \"length\", \"received_dimension\": \"mass\", \"received_unit\": \"kg\", \"check\": \"script-l",
+       "next": "refuse"
+      },
+      {
+       "n": 28,
+       "function": "build",
+       "diagnostic": "refusal: C273-REFUSAL {\"code\": \"incompatible-dimension\", \"parameter\": \"first.fingers[\\\"middle\\\"].length\", \"expected_dimension\": \"length\", \"received_dimension\": \"mass\", \"received_unit\": \"kg\", \"check\": ",
+       "next": "refuse"
+      },
+      {
+       "n": 28,
+       "function": "build",
+       "diagnostic": "C273-REFUSAL {\"code\": \"incompatible-dimension\", \"parameter\": \"first.fingers[\\\"middle\\\"].length\", \"expected_dimension\": \"length\", \"received_dimension\": \"mass\", \"received_unit\": \"kg\", \"check\": \"script-l",
+       "next": "refuse"
+      },
+      {
+       "n": 31,
+       "function": "build",
+       "diagnostic": "refusal: C273-REFUSAL {\"code\": \"incompatible-dimension\", \"parameter\": \"first.fingers[\\\"middle\\\"].length\", \"expected_dimension\": \"length\", \"received_dimension\": \"mass\", \"received_unit\": \"kg\", \"check\": ",
+       "next": "refuse"
+      },
+      {
+       "n": 31,
+       "function": "build",
+       "diagnostic": "C273-REFUSAL {\"code\": \"incompatible-dimension\", \"parameter\": \"first.fingers[\\\"middle\\\"].length\", \"expected_dimension\": \"length\", \"received_dimension\": \"mass\", \"received_unit\": \"kg\", \"check\": \"script-l",
+       "next": "refuse"
+      }
+     ],
+     "terminal": {
+      "refusal": 6
+     }
+    }
+   }
+  }
+ },
+ "note": "recorded facts only; readings are in README.md, marked as readings"
+}

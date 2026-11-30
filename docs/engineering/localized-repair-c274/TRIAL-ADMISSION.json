@@ -480,7 +480,18 @@
   ]
  },
  "authorization": {
-  "measuredRun": null,
+  "measuredRun": {
+   "date": "2026-11-30",
+   "method": "cli",
+   "ceiling": {
+    "countedTokens": 19958400,
+    "meaning": "The maximum authorized exposure: the launch command's upper bound for the 36 attempts under the plan in force, which includes the call that can take an attempt past its amended stopping threshold of 128,000 counted tokens. It is no prediction of consumption, no price and no guarantee that the plan allowance covers the run."
+   },
+   "givenBy": "the project owner",
+   "ownerChoice": "Yes, 19,958,400 (answer at 2026-11-30T13:51Z to the question whether the owner authorizes the measured run of the 36 attempts with claude-opus-5-5 at effort medium through Claude Code on the owner's subscription with a ceiling of 19,958,400 counted tokens)",
+   "scope": "C275, the measured run of the frozen C253 comparison (issue 294); the owner's instruction to execute PLAN-20261130-28EBC13D selected the scope",
+   "record": "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
+  },
   "note": "Not given in this scope. The launch command refuses a run with --provider cli until the owner's authorization of the measured run is recorded here, with the following scope's selection."
  },
  "limits": [
