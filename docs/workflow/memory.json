@@ -1479,6 +1479,228 @@
         "applicability": "current",
         "rationale": "RECEIVED.json shows max_tokens 8,000 in every capture with the variable set; EXECUTION-CONTRACT.md records the default."
       }
+    },
+    {
+      "id": "memory-c275-bytecode-in-executing-checkout",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "Importing the C274 runner's modules from the executing checkout without -B (for instance a one-line code-digest check run as python -I -c) writes ignored runner/__pycache__/*.pyc files into a bound path's directory. Git ignores them, so the launch command's clean-tree check and the code digest are unaffected, but the checkout no longer holds only the committed bytes; every helper run there uses -I -B.",
+      "sources": [
+        "docs/engineering/localized-repair-c275/REPORT.md",
+        "docs/engineering/localized-repair-c275/evidence/review-1/REVIEW.md",
+        "docs/engineering/localized-repair-c274/runner/qualify_trial.py"
+      ],
+      "scope": "Local helper commands in a checkout that executes the C274 launch command; observed in C275.",
+      "recorded_at": "2026-11-30",
+      "supersedes": null,
+      "claim_class": "implementation_observation",
+      "limitations": [
+        "Observed once, with CPython 3.12.13; the files were written ten hours before the run and did not affect it"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [
+        "localized-repair-qualification"
+      ],
+      "source_bindings": [
+        {
+          "id": "report",
+          "source_ref": "docs/engineering/localized-repair-c275/REPORT.md",
+          "role": "artifact",
+          "path": "docs/engineering/localized-repair-c275/REPORT.md",
+          "revision": "72a4e629699a53a993cd201e1a2d5c085b8ef24b",
+          "sha256": "59f5c8f1652d0072f93a338f6e2f66996a9e918c88189f0ce004c3ce2e7eda29",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "review",
+          "source_ref": "docs/engineering/localized-repair-c275/evidence/review-1/REVIEW.md",
+          "role": "artifact",
+          "path": "docs/engineering/localized-repair-c275/evidence/review-1/REVIEW.md",
+          "revision": "72a4e629699a53a993cd201e1a2d5c085b8ef24b",
+          "sha256": "1ac9bd0742617ff8b49d0bfddc58cec41d8ed87322beca6c66e3fde2b1f7a39c",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "runner",
+          "source_ref": "docs/engineering/localized-repair-c274/runner/qualify_trial.py",
+          "role": "implementation",
+          "path": "docs/engineering/localized-repair-c274/runner/qualify_trial.py",
+          "revision": "72a4e629699a53a993cd201e1a2d5c085b8ef24b",
+          "sha256": "74c514327e05c25dc6177ab21ebd7901d2f46aa958788bb72410c8f416867cc7",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A helper imports the C274 runner from the executing checkout before or during a measured run"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": [
+          "runner"
+        ]
+      },
+      "origin": {
+        "task": "C275",
+        "work_ref": "docs/workflow/tasks/C275/task.json"
+      },
+      "review": {
+        "reviewed_at": "2026-11-30T14:55:00Z",
+        "reviewer": "C275 Director c275-b06b2c512abb (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "72a4e629699a53a993cd201e1a2d5c085b8ef24b",
+        "record_sha256": "4ee7626bb429061590f624d92e03ef120b4ff19728d4a4a6b6334760cde86eb5",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "The bound sources at the inspected revision state the observation."
+      }
+    },
+    {
+      "id": "memory-c275-scan-self-match",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "A publication scan for host paths, addresses and credentials matches its own pattern definitions, the specification's list of the patterns and its own test fixtures. Requiring a path component after a host-path prefix and putting test samples together at run time lets the scan of an evidence commit pass on real content only, while a probe with real-looking samples still fails.",
+      "sources": [
+        "docs/engineering/localized-repair-c275/analysis/scan.py",
+        "docs/engineering/localized-repair-c275/analysis/test_scan.py"
+      ],
+      "scope": "Scans of files before an evidence commit; observed in C275's scan.",
+      "recorded_at": "2026-11-30",
+      "supersedes": null,
+      "claim_class": "implementation_observation",
+      "limitations": [
+        "Observed once; the patterns cover the kinds they list and no others"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [
+        "localized-repair-qualification"
+      ],
+      "source_bindings": [
+        {
+          "id": "scan",
+          "source_ref": "docs/engineering/localized-repair-c275/analysis/scan.py",
+          "role": "implementation",
+          "path": "docs/engineering/localized-repair-c275/analysis/scan.py",
+          "revision": "72a4e629699a53a993cd201e1a2d5c085b8ef24b",
+          "sha256": "cccb04992c736ed218eb952ed46f4701ea7881b31fa2b052f47ac238546a21c1",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        },
+        {
+          "id": "test",
+          "source_ref": "docs/engineering/localized-repair-c275/analysis/test_scan.py",
+          "role": "test",
+          "path": "docs/engineering/localized-repair-c275/analysis/test_scan.py",
+          "revision": "72a4e629699a53a993cd201e1a2d5c085b8ef24b",
+          "sha256": "71ff44a4357d29fb51021e95423ef1a57b1609bd1e44cf71a0b658d7e76a02e3",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A scope scans its staged files for host paths, addresses or credentials before an evidence commit"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": [
+          "scan"
+        ]
+      },
+      "origin": {
+        "task": "C275",
+        "work_ref": "docs/workflow/tasks/C275/task.json"
+      },
+      "review": {
+        "reviewed_at": "2026-11-30T14:55:00Z",
+        "reviewer": "C275 Director c275-b06b2c512abb (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "72a4e629699a53a993cd201e1a2d5c085b8ef24b",
+        "record_sha256": "568265b84bfc46e055a5b498ea7438786157d8fd3a6b3724334df6cddb2877ed",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "The bound sources at the inspected revision state the observation."
+      }
+    },
+    {
+      "id": "memory-c275-estimate-labels",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "In a token breakdown of a trial, a figure obtained from differences between calls, such as the first request sent again ((N-1) times the first call's input), is an estimate under the trial's reporting rule even when every input is measured, and so is any sum that contains it; the label goes with each such figure. C275's independent review 1 required this (M1), and the provider's cache reads corroborated the figure without making it measured.",
+      "sources": [
+        "docs/engineering/localized-repair-c275/evidence/review-1/REVIEW.md",
+        "docs/engineering/localized-repair-c275/ANALYSIS-SPEC.md"
+      ],
+      "scope": "Reports of token use from attempt records; C253 trials and their successors.",
+      "recorded_at": "2026-11-30",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "One review finding; the rule is the one REQ-017 of TRD-20261129-22EAACD0 states"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [
+        "localized-repair-qualification"
+      ],
+      "source_bindings": [
+        {
+          "id": "review",
+          "source_ref": "docs/engineering/localized-repair-c275/evidence/review-1/REVIEW.md",
+          "role": "artifact",
+          "path": "docs/engineering/localized-repair-c275/evidence/review-1/REVIEW.md",
+          "revision": "72a4e629699a53a993cd201e1a2d5c085b8ef24b",
+          "sha256": "1ac9bd0742617ff8b49d0bfddc58cec41d8ed87322beca6c66e3fde2b1f7a39c",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "spec",
+          "source_ref": "docs/engineering/localized-repair-c275/ANALYSIS-SPEC.md",
+          "role": "specification",
+          "path": "docs/engineering/localized-repair-c275/ANALYSIS-SPEC.md",
+          "revision": "72a4e629699a53a993cd201e1a2d5c085b8ef24b",
+          "sha256": "9d9ab2a9af41f3ccfdc39144754d6a4faea3ac94d2594651c2a3c53a6300f362",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A report divides measured token totals into parts by differences between calls or by bytes"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": [
+          "spec"
+        ]
+      },
+      "origin": {
+        "task": "C275",
+        "work_ref": "docs/workflow/tasks/C275/task.json"
+      },
+      "review": {
+        "reviewed_at": "2026-11-30T14:55:00Z",
+        "reviewer": "C275 Director c275-b06b2c512abb (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "72a4e629699a53a993cd201e1a2d5c085b8ef24b",
+        "record_sha256": "2bb99edd9d457f1abb2404296e724df38a794fcf29c176a231958d6d5a94f5a8",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "The bound sources at the inspected revision state the observation."
+      }
     }
   ]
 }

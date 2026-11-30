@@ -1,0 +1,75 @@
+{
+ "schema": "ontokin.c275.integration/1",
+ "task": "C275",
+ "reviewed_candidate": "57c4efa83c405667467f393c32d5b82217a9c20d",
+ "review": {
+  "rounds": [
+   "evidence/review-1/REVIEW.md (2732c263: four mandatory, ten optional findings; the run, preservation and every recomputed figure hold)",
+   "evidence/review-1/REVIEW-2.md (fa97b5c9: accept; three optional findings)",
+   "evidence/review-1/REVIEW-CONFIRMATION.md (57c4efa8: accept; no finding)"
+  ],
+  "reviewer": "one subagent of the Claude desktop application with fresh context (the owner's private memory index and the project instruction files in its context), in its own worktree c275-review on work/c275-review",
+  "taken_into_the_branch": "by cherry-pick, content unchanged: b8d37abc as 986a7eb7, 845aaa83 as 3c05a5a0, 5cf057bd as 14108e01"
+ },
+ "merged_head": {
+  "commit": "ca2e71aa8d7bcf6dffe19dfc20b2e85b3c14fd5e",
+  "basis": "records only after the confirmed candidate 57c4efa8: the confirmation record, CHECKS.json, the requirements audit, EFFORT, the ledger and the session checkpoint"
+ },
+ "code_final_revision": "57c4efa8 for the scope's scripts; the routine driver ran at 2732c263, and nothing it executes differs from there to the merged head",
+ "lease": {
+  "owner": "c275-b06b2c512abb",
+  "acquired_by": "ba2a3f3f511657bcccd5a7de5b28f1b3052382cf",
+  "acquired_at": "2026-11-30T14:50:16Z",
+  "observed_main": "e4236225d383408f14af79cee5e2f9b7a0f95b9e",
+  "expiry": "2026-11-30T15:20:16Z",
+  "update": "a non-forced push of a commit whose only parent was the observed main; read back with git ls-remote",
+  "released_by": "the closing commit, which carries this record"
+ },
+ "pull_request": {
+  "number": 295,
+  "url": "https://github.com/Omegapy/OntoKin/pull/295",
+  "merge": "gh pr ready 295; gh pr merge 295 --merge --match-head-commit ca2e71aa8d7bcf6dffe19dfc20b2e85b3c14fd5e",
+  "merged_at": "2026-11-30T14:50:46Z",
+  "merge_commit": "72a4e629699a53a993cd201e1a2d5c085b8ef24b",
+  "parents": [
+   "ba2a3f3f511657bcccd5a7de5b28f1b3052382cf",
+   "ca2e71aa8d7bcf6dffe19dfc20b2e85b3c14fd5e"
+  ],
+  "readback": "git ls-remote origin refs/heads/main returned the merge commit",
+  "tree_check": "git diff ca2e71aa..72a4e629 lists only STATUS.md, the lease commit's line"
+ },
+ "resulting_main_checks": {
+  "commit": "72a4e629699a53a993cd201e1a2d5c085b8ef24b",
+  "where": "a clean detached worktree <clone-parent>/OntoKin-worktrees/c275-main with its own environment (python-verification ready)",
+  "started": "2026-11-30T14:51:04Z",
+  "finished": "2026-11-30T14:51:11Z",
+  "documentation_verifier": "passed (29 sources, no failures)",
+  "workflow_check": "passed (19 tasks)",
+  "knowledge_summary_check": "passed (no drift)",
+  "launch_focused_tests": "passed: 20",
+  "analysis_focused_tests": "passed: 27",
+  "code_digest": "6a6d362d41e05f2e67b3302d2b88e86aaafb717fd0804764ae42f9c409fbe9eb (the admitted value)",
+  "not_rerun": "the routine driver: git diff 2732c263..72a4e629 is empty for ontokin/, tools/, tests/, examples/ and pyproject.toml, so its run at 2732c263 (evidence/CHECKS.json) holds for the resulting main; the measured run is never rerun"
+ },
+ "branch_and_worktrees": {
+  "remote": "GitHub deleted work/c275-measured-agent-trial on merge; git ls-remote --heads origin lists only main",
+  "local_branches_deleted": [
+   "work/c275-measured-agent-trial (ca2e71aa, an ancestor of origin/main; git branch -D because the main checkout's local main was behind)",
+   "work/c275-review (5cf057bd; never pushed; its three commits are in main by cherry-pick with identical files, and their original objects are kept in the Git bundle <OntoKin-local>/c275/review-branch-5cf057bd.bundle, SHA-256 19ba5d44b0f83662dca72aff37f24a3eca29f753f60921062dbe1b352cc5208e, verified with git bundle verify)"
+  ],
+  "worktrees_removed": [
+   "c275 (the executing checkout)",
+   "c275-driver",
+   "c275-review"
+  ],
+  "worktree_basis": "each clean (no change and no untracked file outside ignored ones) and its head merged or preserved; removed with git worktree remove",
+  "kept": "c275-main, the integration worktree, removed after this closing commit is read back; the working evidence beside the clone under <OntoKin-local>/c275/ stays",
+  "raw_records_after_removal": "at 2026-11-30T14:52Z the run directory, the archive and its copy on the Mac internal disk verify against evidence/RAW-INVENTORY.json (analysis/preserve.py verify-tree and verify)"
+ },
+ "closeout": {
+  "memory": "updated: three lessons (memory-c275-bytecode-in-executing-checkout, memory-c275-scan-self-match, memory-c275-estimate-labels) and the limits of the capability localized-repair-qualification with C275's measured result, self-reviewed against 72a4e629; memory-subagent-private-memory, memory-c274-claude-cli-output-cap, memory-c274-setup-lock-parallel, memory-local-state-in-checkpoint and memory-c272-ignored-evidence-files stay applicable",
+  "tracker": "PLAN-20261130-28EBC13D stays untracked in the owner's main checkout at revision 3, status ready, as the plan helper shows it; the closing report asks the owner for the one invocation of DEC-004 (retire with the task ledger as the record of what was done), after which, or without which, the tracker and the regenerated indexes are committed by one records-only change under the lease",
+  "owner_decisions": "the authorization with its ceiling, the allowance report, the client's auto-updates switched off for the run (restored), the second copy on the Mac internal disk (task.json owner_decisions); the selection of the next scope stays the owner's"
+ },
+ "statement": "C275's measured run of the frozen C253 comparison, its report, its independent audit and its recommended next scope (X3) are integrated into main. The result is a qualification on one public, previously used family with three cases, one host and one pinned model; it establishes no advantage of either route."
+}

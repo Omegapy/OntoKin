@@ -3,7 +3,7 @@
   "id": "C275",
   "title": "C253 measured agent trial: run, report, audit and next action",
   "intent": "Run the admitted 36-attempt qualification of the frozen C253 comparison once with claude-opus-5-5 on both routes, with nothing frozen or admitted changed, and deliver the measured result, the preserved raw records, a report that accounts for every attempt with its failures and costs, an independent audit of that report against the records, and one justified recommendation for the next scope.",
-  "status": "in_progress",
+  "status": "done",
   "execution_mode": "local",
   "owner": "c275-b06b2c512abb",
   "branch": "work/c275-measured-agent-trial",
@@ -221,8 +221,12 @@
       "id": "REQ-024",
       "description": "The measured result selects one next action",
       "acceptance": "All 5 acceptance criteria of REQ-024 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c275/REQUIREMENTS-AUDIT.md",
+        "docs/engineering/localized-repair-c275/INTEGRATION.json",
+        "docs/workflow/CURRENT.json"
+      ]
     },
     {
       "id": "REQ-025",
@@ -255,8 +259,12 @@
       "id": "REQ-028",
       "description": "The reviewed work is integrated, and the scope closes on the local closing state",
       "acceptance": "All 4 acceptance criteria of REQ-028 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/localized-repair-c275/REQUIREMENTS-AUDIT.md",
+        "docs/engineering/localized-repair-c275/INTEGRATION.json",
+        "docs/workflow/CURRENT.json"
+      ]
     },
     {
       "id": "REQ-029",
@@ -1035,7 +1043,7 @@
       "depends_on": [
         "TASK-028"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c275/INTEGRATION.json",
         "STATUS.md"
@@ -1045,7 +1053,9 @@
         "Read the pull request back with `gh pr view` and compare the merged head with the reviewed candidate.",
         "Run the named checks in a clean detached worktree of the resulting main."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/INTEGRATION.json"
+      ]
     },
     {
       "id": "TASK-030",
@@ -1057,7 +1067,7 @@
       "depends_on": [
         "TASK-029"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c275/INTEGRATION.json"
       ],
@@ -1065,7 +1075,9 @@
         "Run `git merge-base --is-ancestor` for each branch head and `git status --porcelain` in each worktree before removal.",
         "Run the preservation script's verification again after the removal."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/INTEGRATION.json"
+      ]
     },
     {
       "id": "TASK-031",
@@ -1078,20 +1090,27 @@
       "depends_on": [
         "TASK-030"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C275/task.json",
         "docs/workflow/tasks/C275/SESSION.md",
         "docs/workflow/CURRENT.json",
         "STATUS.md",
-        "docs/workflow/memory.json"
+        "docs/workflow/memory.json",
+        "docs/workflow/knowledge.json"
       ],
       "verification": [
         "Run `.venv/bin/python tools/chat_workflow.py check` and `tools/chat_workflow.py knowledge-summary --check` on the closing state.",
         "Run the plan helper's `show` for this plan and compare with what the closing report says.",
         "Read `git ls-remote --heads origin` and the scope issue's state."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/workflow/tasks/C275/SESSION.md",
+        "docs/workflow/CURRENT.json",
+        "STATUS.md",
+        "docs/workflow/memory.json",
+        "docs/engineering/localized-repair-c275/INTEGRATION.json"
+      ]
     }
   ],
   "checks": [
@@ -1150,16 +1169,27 @@
         "docs/engineering/localized-repair-c275/evidence/review-1/REVIEW-2.md",
         "docs/engineering/localized-repair-c275/evidence/review-1/REVIEW-CONFIRMATION.md"
       ]
+    },
+    {
+      "name": "resulting-main checks at 72a4e629 in a clean detached worktree",
+      "command": "documentation verifier; chat_workflow.py check; knowledge-summary --check; focused tests of launch/ (20) and analysis/ (27)",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c275/INTEGRATION.json"
+      ]
     }
   ],
   "completion": {
-    "implementation_commit": null,
-    "merge_commit": null,
+    "implementation_commit": "ca2e71aa8d7bcf6dffe19dfc20b2e85b3c14fd5e",
+    "merge_commit": "72a4e629699a53a993cd201e1a2d5c085b8ef24b",
     "pull_request": "https://github.com/Omegapy/OntoKin/pull/295",
-    "branch_disposition": "active",
-    "evidence": []
+    "branch_disposition": "deleted",
+    "evidence": [
+      "docs/engineering/localized-repair-c275/INTEGRATION.json"
+    ]
   },
-  "next_action": "PHASE-007: TASK-029 integrate under the lease (PR 295 out of draft, lease commit on main, expected-head merge, readback, resulting-main checks); TASK-030 branches and worktrees; TASK-031 learning closeout, CURRENT/STATUS, closing report.",
+  "next_action": "None in C275. Awaiting the owner: (1) the one plan-skill invocation of DEC-004 for PLAN-20261130-28EBC13D, after which, or without which, the tracker and the regenerated indexes are committed records-only under the lease; (2) the selection of the next scope. Recommended: X3, a focused improvement of OntoKin's Agent interface responses measured in a separately admitted comparison.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/294",
   "sources": {
     "requirements": {
@@ -1224,5 +1254,13 @@
   ],
   "blockers": [],
   "owner_waivers": [],
-  "tracker_reports": []
+  "tracker_reports": [
+    {
+      "at_utc": "2026-11-30T14:55Z",
+      "task": "TASK-031",
+      "requirement": "REQ-028",
+      "observed": "The plan helper shows PLAN-20261130-28EBC13D at revision 3, status ready, validation pass (canonical SHA-256 52842474...c438d47), untracked in the owner's main checkout; it was not changed while the plan ran (DEC-004). This ledger is the record of what was done.",
+      "action": "The closing report asks the owner for the one invocation of DEC-004: retire the plan with a reason that names this ledger."
+    }
+  ]
 }

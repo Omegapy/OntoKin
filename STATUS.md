@@ -4,6 +4,28 @@
 
 ## Current workflow and next action
 
+**C275 is complete** ([report](docs/engineering/localized-repair-c275/REPORT.md), [task record](docs/workflow/tasks/C275/task.json), [integration](docs/engineering/localized-repair-c275/INTEGRATION.json), [scope294](https://github.com/Omegapy/OntoKin/issues/294)).
+
+- **What ran.** The frozen C253 comparison, once, with `claude-opus-5-5` at effort `medium` through Claude Code on the owner's subscription, on the OntoKin and direct Blender/Python routes. It ran on 2026-11-30, 13:53Z to 14:08Z, through C274's unchanged launch command.
+  - The owner authorized a ceiling of 19,958,400 counted tokens, the maximum authorized exposure, not a forecast.
+  - Every preflight check passed. All 36 attempts finished, with no halt, interruption or rerun.
+  - The bound identities were measured equal before and after the run.
+- **What it showed.** Final success was 12 of 12 on V1 and V2 on each route, every first submission accepted, and 6 of 6 on N1 on each route. Every N1 success was the model's own refusal; three Blender threads met the route's unit check in a build before refusing.
+  - The run used 836,358 counted tokens: 541,321 on OntoKin and 295,037 on Blender/Python. The median joint-success ratio is 1.98.
+  - On OntoKin, its tool responses with their repetition make about 35% of its tokens and about 77% of the paired difference (estimates by bytes). The largest part on both routes is the first request sent again.
+  - No scoring mismatch was found in either direction. No guardrail violation and no evaluator fault occurred.
+- **Records.**
+  - The owner's efficiency decision and the analysis specification were committed before the launch.
+  - The raw records are preserved outside the repository, inventoried, with an archive and a verified copy on the Mac internal disk.
+  - The 36 accounts of use are published.
+- **Review.** One independent reviewer audited the report against the raw records. Review 1 had four mandatory findings, all labels or wording, all resolved. Review 2 and a confirmation accepted the result.
+- **Checks.** The routine driver failed only by main's known baseline, identical to main's run.
+- **Limits.** One public, previously used family, three cases, one host and one pinned model.
+  - Different exporters on the two routes; the frozen literal form and the lexical refusal rule; no population interval.
+  - No advantage of either route, no result on unseen families, no repeatability of sampling.
+- **Merged.** [PR295](https://github.com/Omegapy/OntoKin/pull/295) merged at `72a4e629`, and the resulting main passed its checks.
+- **Next.** The report recommends **X3**: a focused improvement of OntoKin's Agent interface responses, measured in a separately admitted comparison. The selection is the owner's. The owner's one plan-skill invocation for PLAN-20261130-28EBC13D (DEC-004) is also pending.
+
 **C274 is complete** ([report](docs/engineering/localized-repair-c274/REPORT.md), [task record](docs/workflow/tasks/C274/task.json), [integration](docs/engineering/localized-repair-c274/INTEGRATION.json), [scope292](https://github.com/Omegapy/OntoKin/issues/292)).
 
 - **What it built.** The frozen C253 comparison can now be run by one pinned model on both routes, and it is admitted for that run, which has not started:
@@ -73,7 +95,7 @@ C264 starting inventory: only main/no open PRs; after PR255, `work/c264-required
 
 ## Main integration lease
 
-State: held. Owner: `c275-b06b2c512abb`. Acquired at UTC `2026-11-30T14:50:16Z` by the commit that carries this line, whose only parent is the observed main `e4236225d383408f14af79cee5e2f9b7a0f95b9e`, expiry `2026-11-30T15:20:16Z`, for the merge of [PR295](https://github.com/Omegapy/OntoKin/pull/295), C275's measured C253 agent trial, its report, its independent audit and the recommended next action ([scope294](https://github.com/Omegapy/OntoKin/issues/294)).
+State: released. Previous owner: `c275-b06b2c512abb`. Acquired at UTC `2026-11-30T14:50:16Z` by `ba2a3f3f511657bcccd5a7de5b28f1b3052382cf`, whose only parent is the observed main `e4236225d383408f14af79cee5e2f9b7a0f95b9e`, expiry `2026-11-30T15:20:16Z`, for the merge of [PR295](https://github.com/Omegapy/OntoKin/pull/295), C275's measured C253 agent trial ([scope294](https://github.com/Omegapy/OntoKin/issues/294), [record](docs/engineering/localized-repair-c275/INTEGRATION.json)); merged at `72a4e629699a53a993cd201e1a2d5c085b8ef24b`, whose resulting-main checks passed; GitHub deleted the head branch on merge, and the local branches and three worktrees were removed; released at UTC `2026-11-30T14:54:51Z` by the closing commit, which carries this line. No write is unknown.
 
 Previous lease: released. Previous owner: `c274-records-owner-decision`. Acquired at UTC `2026-11-30T01:34:27Z` by the commit that carries this line, whose only parent is the observed main `aba480849626edd372d03ba30d051977c8135c2c`, for the records-only commit of the owner's decision to keep PLAN-20261129-EA9AD717 retired; released by that commit. No write is unknown.
 

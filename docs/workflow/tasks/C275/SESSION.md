@@ -2,13 +2,14 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-11-30T14:52Z; Director of C275.
+- Checkpoint time and author identity: 2026-11-30T14:56Z; Director of C275 (closing checkpoint).
 - Task, session, and agent or tool identity: C275. One Claude Code session in the Claude
   desktop application (Code tab), model `claude-opus-5-5`, owner token `c275-b06b2c512abb`.
 - Execution mode, and the entry document or record that declared it: `local`, declared by
   [LOCAL-START-HERE](../../../../LOCAL-START-HERE.md) and recorded in `task.json`.
-- Worktree and branch: `../OntoKin-worktrees/c275` on `work/c275-measured-agent-trial`, made
-  from `origin/main` at `e4236225`. This is the executing checkout of the measured run (DEC-005).
+- Worktree and branch: the scope ran in `../OntoKin-worktrees/c275` on `work/c275-measured-agent-trial`,
+  which was the executing checkout (DEC-005); both are removed and deleted after the merge. This
+  closing checkpoint is written in the integration worktree `../OntoKin-worktrees/c275-main`.
 - Current user objective and bounded milestone: execute PLAN-20261130-28EBC13D at revision 3.
   That means running the 36 admitted attempts once, then the report, the independent audit,
   one recommended next scope, integration and closing.
@@ -60,42 +61,42 @@
 
 ## Source
 
-- Starting revision and current code checkpoint: `e4236225d383408f14af79cee5e2f9b7a0f95b9e`.
-  The declaration commit follows this checkpoint.
-- Dirty and untracked state: the new task directory, the scope directory and the committed copy
-  of the TRD, all of which go into the declaration commit. The main checkout keeps its
-  untracked plan tracker and the two regenerated indexes, as DEC-004 says.
-- Actual remote observation, with command and time: `git ls-remote --heads origin` at
-  2026-11-30T03:28Z showed one head, main at `e4236225`. `git fetch --prune` at 03:29Z then
-  removed the stale remote-tracking ref of the deleted C274 branch from the main checkout.
-- Repository, actual main SHA/tree, and observation time: Omegapy/OntoKin, main `e4236225`
-  (tree `162d909b`), 03:28Z.
-- Active branch/head, open PR, and scope issue: `work/c275-measured-agent-trial`. The pushed
-  head is read in the commit history. The draft PR is
-  [295](https://github.com/Omegapy/OntoKin/pull/295) and the scope issue is
-  [294](https://github.com/Omegapy/OntoKin/issues/294).
-- Local checkout identity and unpublished changes: the declaration files listed above.
+- Starting revision and current code checkpoint: base `e4236225`; merged head `ca2e71aa`;
+  merge commit `72a4e629` on main. The closing commit follows it.
+- Dirty and untracked state: none in the integration worktree beyond this closing commit. The
+  owner's main checkout keeps the untracked plan tracker and the two regenerated indexes
+  (DEC-004).
+- Actual remote observation, with command and time: `git ls-remote origin refs/heads/main`
+  returned `72a4e629` at 14:50:47Z. `git ls-remote --heads origin` lists only main.
+- Repository, actual main SHA/tree, and observation time: Omegapy/OntoKin, main `72a4e629`,
+  2026-11-30T14:51Z.
+- Active branch/head, open PR, and scope issue: no work branch. PR 295 is merged. Issue 294 is
+  closed by the closing step.
+- Local checkout identity and unpublished changes: none after the closing commit is pushed.
 
 ## Work
 
-- Requirements completed, incomplete, blocked, and excluded: the requirements are judged at the
-  audit (TASK-027). The records for REQ-001 to REQ-022, REQ-024 and REQ-025 exist. REQ-023,
-  REQ-027 and REQ-028 are open.
-- Completed acceptance items and last completed gate: TASK-001 to TASK-025.
-  - The measured run (13:53:32Z to 14:08:08Z) finished all 36 slots, with no halt, interruption
-    or rerun.
-  - Both measurements found no difference.
-  - The client's settings were restored.
-  - The raw records are preserved with a verified copy on the Mac internal disk.
-  - The tables, token parts, accounts, annotations, report and list of remaining requirements
-    are written. The publication scan passed.
-- Changed artifact paths and exact code/input identities: `docs/engineering/localized-repair-c275/`.
-  The run's `results.json` SHA-256 is recorded in `evidence/run/RUN-SUMMARY.json`; the archive's
-  SHA-256 is `d523e572…6077`. No bound path changed.
-- Decisions made: the owner's four answers at 13:51Z, recorded in `task.json` under
-  `owner_decisions`. The report recommends X3, for the owner's selection.
-- Remaining items: TASK-026 to TASK-031.
-- Learning checkpoint result and capture preference: at closeout (TASK-031).
+- Requirements completed, incomplete, blocked, and excluded: REQ-001 to REQ-029 met
+  ([REQUIREMENTS-AUDIT.md](../../../engineering/localized-repair-c275/REQUIREMENTS-AUDIT.md),
+  self-review; the independent review is REQ-023).
+- Completed acceptance items and last completed gate: TASK-001 to TASK-031. The scope is closed
+  on the local closing state.
+- Changed artifact paths and exact code/input identities: `docs/engineering/localized-repair-c275/`,
+  `docs/workflow/tasks/C275/`, the TRD, `authorization.measuredRun` in TRIAL-ADMISSION.json, and
+  the closing records (CURRENT, STATUS, memory, knowledge, KNOWLEDGE.md's summary). The code
+  digest of the bound paths is unchanged: `6a6d362d…9fbe9eb`.
+- Decisions made: the owner's four answers before the launch (`task.json` `owner_decisions`).
+  The report recommends X3, for the owner's selection.
+- Remaining items:
+  - the owner's one plan-skill invocation for PLAN-20261130-28EBC13D (DEC-004), and then the
+    records-only commit of the tracker and the indexes;
+  - the selection of the next scope.
+- Learning checkpoint result and capture preference: disposition `updated`.
+  - Three lessons added: `memory-c275-bytecode-in-executing-checkout`,
+    `memory-c275-scan-self-match` and `memory-c275-estimate-labels`.
+  - The limits of `localized-repair-qualification` now include C275's measured result. All are
+    self-reviewed against `72a4e629`.
+  - The records recalled at the start stay applicable.
 
 ## Environment
 
@@ -136,52 +137,60 @@
 
 ## Recovery
 
-- Unpublished commits: none.
-- Unique uncommitted files: the declaration files. They are recoverable from the plan tracker
-  and the TRD in the main checkout.
-- Outstanding operations and owned processes: none.
+- Unpublished commits: none after the closing commit is read back.
+- Unique uncommitted files: none of the scope. The plan tracker in the owner's main checkout is
+  the owner's (DEC-004).
+- Outstanding operations and owned processes: none. The integration worktree `c275-main` is
+  removed after the closing commit is read back.
 - Unknown operation: none.
 - Remote readback needed before retrying that operation: not applicable.
 - Current blockers with concrete evidence: none.
-- Unpublished work that must be recovered and its known location: none beyond the above.
-- Actual unpublished recovery payloads and declared external dependencies: none.
+- Unpublished work that must be recovered and its known location: none.
+- Actual unpublished recovery payloads and declared external dependencies: these live beside the
+  clone and are not committed, by DEC-008:
+  - the raw records, the archive and its copy under `<OntoKin-local>/c275/` and on the Mac
+    internal disk;
+  - the review branch's bundle.
 
 ## Coordination
 
 - Active workers and reserved files: none.
-- Actual subagents, assigned scopes, and unresolved worker activity: none.
-- Integration owner, expiry, and latest verified ownership record: none held. STATUS shows the
-  lease released by `c274-records-owner-decision`.
-- Lease status: released.
-- Ownership released, renewed, transferred, or still uncertain: not applicable.
+- Actual subagents, assigned scopes, and unresolved worker activity:
+  - one documentation subagent, for the client's auto-update setting;
+  - one independent reviewer, for review 1, review 2 and the confirmation.
+
+  Both have finished; none is active.
+- Integration owner, expiry, and latest verified ownership record: `c275-b06b2c512abb`, lease
+  acquired by `ba2a3f3f`, expiry 15:20:16Z.
+- Lease status: released by the closing commit.
+- Ownership released, renewed, transferred, or still uncertain: released.
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: PHASE-007.
-  1. TASK-029:
-     - mark PR 295 ready;
-     - observe main;
-     - acquire the lease by a commit on main whose only parent is the observed main;
-     - merge PR 295 with `--match-head-commit` at the branch head;
-     - read it back with `git ls-remote`;
-     - run the documentation, workflow and knowledge-summary checks and the focused tests in a
-       clean detached worktree of the resulting main.
-  2. TASK-030: delete the merged branches and remove the worktrees `c275`, `c275-driver` and
-     `c275-review` after verifying them; verify the raw records again.
-  3. TASK-031: the learning closeout; task.json done; CURRENT with X3 as suggested task; STATUS;
-     the lease released by the closing commit; issue 294 closed; the closing report.
-- The condition that makes that action safe and useful to execute: the independent review has
-  no open finding. The lease in STATUS is released, and main is observed before acquiring it.
+- One exact next action, inputs, acceptance gate, and stopping condition: none in C275. The owner
+  decides two things:
+  1. the plan-skill invocation of DEC-004 for PLAN-20261130-28EBC13D, after which, or without
+     which, the tracker and the regenerated indexes are committed records-only under the lease;
+  2. the next scope. X3 is recommended in
+     [REPORT.md](../../../engineering/localized-repair-c275/REPORT.md), section 14.
+- The condition that makes that action safe and useful to execute: the owner's instruction.
 
 ## Delivery
 
-- Local checkpoint status: in progress.
-- Verified push state, or unconfirmed: pushed. The remote head equals the local head after
-  every commit, as `git ls-remote` showed.
-- Actual merge/resulting-main checks, or remaining integration gate: PHASE-007.
-- Branch retention/deletion evidence, or exact pending cleanup instruction: not applicable yet.
-- Durable evidence references: none yet.
-- Integration state separate from saved-delivery state: not integrated. No ZIP is required in
-  local mode.
-- Published checkpoint revision and readback result: the commit that carries this checkpoint,
-  read back with `git ls-remote`.
+- Local checkpoint status: closed on the local closing state.
+- Verified push state, or unconfirmed: the closing commit is pushed to main and read back with
+  `git ls-remote`, as the closing report states.
+- Actual merge/resulting-main checks, or remaining integration gate: PR 295 merged at `72a4e629`.
+  The documentation verifier, the workflow check, the knowledge-summary check and the focused
+  tests (20 + 27) passed there.
+- Branch retention/deletion evidence, or exact pending cleanup instruction: the remote branch
+  was deleted by GitHub. Both local branches were deleted. The review branch's commits are kept
+  in a verified bundle.
+- Durable evidence references: [INTEGRATION.json](../../../engineering/localized-repair-c275/INTEGRATION.json),
+  [PRESERVATION.json](../../../engineering/localized-repair-c275/evidence/PRESERVATION.json).
+- Integration state separate from saved-delivery state: integrated. No ZIP is required in local
+  mode.
+- Published checkpoint revision and readback result: the closing commit, read back with
+  `git ls-remote`.
+
+No receipt of the receipt: Git reveals the commit that carries this record.
