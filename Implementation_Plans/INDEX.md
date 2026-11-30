@@ -11,3 +11,4 @@
 | `PLAN-20261129-53596DA6` | C253 Blender/Python route and comparison package | `retired` | 5 | 2026-11-30T01:07:49.970857Z | `Plan_c253-blender-python-route-and-comparison-package_2026-11-29_53596DA6` | 9 | 37 | `pass` |
 | `PLAN-20261129-EA9AD717` | C253 agent trial preparation and admission | `retired` | 4 | 2026-11-30T01:07:54.023946Z | `Plan_c253-agent-trial-preparation-and-admission_2026-11-29_EA9AD717` | 11 | 52 | `pass` |
 | `PLAN-20261130-28EBC13D` | C253 measured agent trial: run, report, audit and next action | `retired` | 4 | 2026-11-30T14:59:15.069499Z | `Plan_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-30_28EBC13D` | 7 | 31 | `pass` |
+| `PLAN-20261130-50B5C661` | Authoring loop on the keyed rack and direction adoption | `retired` | 4 | 2026-11-30T23:19:42.924075Z | `Plan_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30_50B5C661` | 11 | 48 | `pass` |
