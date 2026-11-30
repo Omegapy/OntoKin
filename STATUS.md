@@ -1,8 +1,16 @@
 # OntoKin development status
 
-[GOAL](GOAL.md), [C252](docs/engineering/review-integration-c252/DECISION.md), [C210](docs/engineering/semantic-export-c210/DECISION.md), [AGENTS](AGENTS.md): semantic-authoring direction, domain dispositions, preservation.
+[GOAL](GOAL.md), [direction of 2026-11-30](docs/engineering/direction-20261130/DECISION.md), [C252](docs/engineering/review-integration-c252/DECISION.md), [C210](docs/engineering/semantic-export-c210/DECISION.md), [AGENTS](AGENTS.md): semantic-authoring direction, domain dispositions, preservation.
 
 ## Current workflow and next action
+
+**C276 is selected and in progress** in local mode on `work/c276-authoring-loop` ([task record](docs/workflow/tasks/C276/task.json), [scope296](https://github.com/Omegapy/OntoKin/issues/296), draft [PR297](https://github.com/Omegapy/OntoKin/pull/297)). Main holds no result of it.
+
+- **What it is.** Stage 0 and stage 1 of the owner's [direction of 2026-11-30](docs/engineering/direction-20261130/DECISION.md): the dated decision record, then the first authoring loop on the existing keyed rack. A model, through a new concise interface and a production MCP adapter, inspects the rack, makes a valid localized edit, looks at a Blender 5.2.5 preview and makes a second edit from what it saw. Executes PLAN-20261130-50B5C661 against TRD-20261130-430113A4, inside a time box of three working days from 2026-11-30.
+- **X3.** C275's recommended interface engineering is selected as engineering in C276. Its formal remeasurement in a separately admitted comparison is **deferred**: formal comparative trials are paused under the decision record, which states the [resume condition](docs/engineering/direction-20261130/DECISION.md#the-pause-of-formal-comparison-rh-sections-1-2-and-9). C275's result and limits below are unchanged.
+- **Domain dispositions.** The decision record selects four of GOAL's deferred domains in a bounded form (vehicle systems as one original compact car exterior; appearance and textures as a qualified material subset; MCP transport as C276's adapter; live-engine behavior as the Unreal trial) and keeps every other deferred domain deferred ([table](docs/engineering/direction-20261130/DECISION.md#goals-deferred-domains)). GOAL.md's wording awaits the owner's approval.
+- **Not started.** Stages 2 to 5 (geometry and basic materials, the static exterior, detail and authored motion, bounded engine simulation). The parallel Unreal feasibility trial (stage 1U, Unreal Engine 5.8.4) is a separate scope that awaits the owner's selection.
+- **Next.** The GOAL.md draft for the owner's approval; the concise interface, the adapter and the preview.
 
 **C275 is complete** ([report](docs/engineering/localized-repair-c275/REPORT.md), [task record](docs/workflow/tasks/C275/task.json), [integration](docs/engineering/localized-repair-c275/INTEGRATION.json), [scope294](https://github.com/Omegapy/OntoKin/issues/294)).
 
@@ -75,7 +83,7 @@ Reference package **0.4.0**; released profiles retain named evidence. Experiment
 
 C255 inert checks, C256 geometry/pose, C257 ownership, C258 explicit-follow readers: bounded; saved handoffs complete. C260 contract delivery complete. C261 reads raw GLB hinge fields/JSON pointers; source/program claims untrusted. [Results](docs/engineering/localized-repair-c261/RESULTS.md)/[integration](docs/engineering/localized-repair-c261/INTEGRATION.md): PR250/`f2c175e22ce5f17f063b6de6d7ea9da7788b9040`; source integration/C262 delivery complete. C265 independently derives finite hinge declarations/ordered site associations from supplied source bytes; byte witnesses/literal numbers certify neither site poses nor full source validity. C266 binds retained source/program/object provenance only. C267 adds finite field/set/ordered-endpoint agreement after that binding. C268 admits only the exact original historical source/GLB bytes before that comparison; this establishes no accepted-revision authority.
 
-Unqualified: complete C260 H groups, site/world behavior, authentic revisions, invalid-edit atomicity qualification, clean rebuilds, native routes, comparative trials. General authoring advantage unestablished. C251 native sampling, C201 native admission, C209 job/0.2 compatibility deferred; C199/C200 schedules closed. Existing geometry/material/source-edit/export profiles supported; GOAL retains all deferred domains/superseded world-engine completion criterion.
+Unqualified: complete C260 H groups, site/world behavior, authentic revisions, invalid-edit atomicity qualification, clean rebuilds, native routes, comparative trials. General authoring advantage unestablished. C251 native sampling, C201 native admission, C209 job/0.2 compatibility deferred; C199/C200 schedules closed. Existing geometry/material/source-edit/export profiles supported; GOAL retains all deferred domains/superseded world-engine completion criterion. The [direction of 2026-11-30](docs/engineering/direction-20261130/DECISION.md#goals-deferred-domains) selects four of them in a bounded form for later stages (vehicle exterior, appearance and textures, MCP transport, live-engine behavior); none is implemented by that selection, and the others stay deferred.
 
 ## Verification and remaining limits
 
