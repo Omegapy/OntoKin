@@ -1,0 +1,55 @@
+{
+  "schema": "ontokin.c276.import-inspection/1",
+  "revision": "c107d44066b8a9b0de77d61d197c66c3d988d769",
+  "command": "C276_RENDER_OUT=<OntoKin-local>/c276/checks/render-1 .venv/bin/python -B -m unittest discover -s docs/engineering/authoring-loop-c276/checks -p test_render.py -v",
+  "result": "OK",
+  "renderer": "Blender 5.2.5 LTS, executable sha256:80e4b0ef...595a",
+  "location_label": "../OntoKin-local/c276/checks/render-1/",
+  "observations_sha256": "b5180670237ff01e40deb133a3e9b04dd215507e34cc3bd53147208456e6ccdc",
+  "import_check": {
+    "rack": {
+      "check": "import-delivered",
+      "exit_status": 0,
+      "passed": true,
+      "max_coordinate_difference_m": 0.0,
+      "failures": [],
+      "objects_checked": 18,
+      "normals": {
+        "method": "each imported corner normal against the GLB NORMAL values at the same vertex position; the smallest angle per corner, the largest over all corners",
+        "corners_compared": 23400,
+        "max_angle_deg": 0.0
+      }
+    },
+    "control_with_one_moved_vertex": {
+      "check": "import-moved-vertex",
+      "exit_status": 1,
+      "passed": false,
+      "max_coordinate_difference_m": 0.000999998301267624,
+      "failures": [
+        "first: an imported vertex lies 1.000e-03 m from every GLB vertex"
+      ],
+      "objects_checked": 18,
+      "normals": {
+        "method": "each imported corner normal against the GLB NORMAL values at the same vertex position; the smallest angle per corner, the largest over all corners",
+        "corners_compared": 23398,
+        "max_angle_deg": 0.0
+      }
+    },
+    "method": "Inside Blender after import with merge_vertices=False: for each imported mesh object, its node's GLB mesh positions converted Y-up to Z-up ((x, y, z) -> (x, -z, y)) are compared with the imported vertices as sorted lists; tolerance 1e-6 m. On a failure the distance from the worst imported vertex to the nearest GLB vertex is reported. The control moves one POSITION value of the first mesh by 0.001 in a copy of the GLB and imports that copy while comparing with the delivered GLB."
+  },
+  "normals": {
+    "method": "each imported corner normal against the GLB NORMAL values at the same vertex position; the smallest angle per corner, the largest over all corners",
+    "rack_result": {
+      "method": "each imported corner normal against the GLB NORMAL values at the same vertex position; the smallest angle per corner, the largest over all corners",
+      "corners_compared": 23400,
+      "max_angle_deg": 0.0
+    },
+    "finding": "On the keyed rack every compared imported corner normal equals a GLB NORMAL value at the same position (largest angle 0.0 degrees over 23,400 corners). This concerns Blender's import of this GLB only; it is no evidence about the strict-normal failure that STATUS keeps as failed, and no render is cited as evidence about normals."
+  },
+  "silhouettes": {
+    "method": "Visual inspection of the four views of the compact and large sheets of the rack before and after V1 by the Director, on 2026-11-30.",
+    "finding": "Front and rear views show the two racks (0.1 m square posts, 1.8 m and 3.0 m tall) with three and five horizontal fingers (0.08 m section) and pivot spheres; the first rack's middle finger is visibly longer after V1. The side view looks along +X, so the taller second rack hides the first. The three-quarter view shows the same parts with ground shadows. No silhouette differs from the source's declared boxes and spheres; nothing appears merged, smoothed or reshaped.",
+    "limit": "A human look at four views; not a measurement of every edge."
+  },
+  "rendering_changes_nothing": "The studio script applies no modifier, merge, normal recalculation or mesh edit (a test reads the script for the calls that would); the rendered geometry is the delivered GLB of the accepted revision, obtained through the service's export; no second export path exists."
+}

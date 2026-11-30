@@ -235,5 +235,117 @@
       "resource-read"
     ]
   },
-  "render_cases": "The failure cases of a render are run by docs/engineering/authoring-loop-c276/checks/test_render.py and recorded in this file's render section when they have run."
+  "render": {
+    "revision": "c107d44066b8a9b0de77d61d197c66c3d988d769",
+    "command": "C276_RENDER_OUT=<OntoKin-local>/c276/checks/render-1 .venv/bin/python -B -m unittest discover -s docs/engineering/authoring-loop-c276/checks -p test_render.py -v",
+    "result": "OK",
+    "renderer": "Blender 5.2.5 LTS, executable sha256:80e4b0ef...595a",
+    "location_label": "../OntoKin-local/c276/checks/render-1/",
+    "observations_sha256": "b5180670237ff01e40deb133a3e9b04dd215507e34cc3bd53147208456e6ccdc",
+    "cases": {
+      "adapter-preview": {
+        "check": "adapter-preview",
+        "image_bytes": 331662,
+        "envelope_bytes": 446359,
+        "result_bytes": 1922,
+        "pixels": [
+          1024,
+          768
+        ],
+        "session_code_in_text": false
+      },
+      "candidate-refused": {
+        "check": "candidate-refused",
+        "code": "not_found"
+      },
+      "failed-render-earlier-image": {
+        "check": "failed-render-earlier-image",
+        "error_code": "render_failed",
+        "reason": "timeout",
+        "latest_preview": {
+          "revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+          "state": "stale",
+          "note": "An earlier preview; it is not the result of this request."
+        },
+        "previews_registered": 1
+      },
+      "determinism": {
+        "check": "determinism",
+        "same_camera": true,
+        "same_dimensions": true,
+        "compact_bytes_identical": true,
+        "large_bytes_identical": true
+      },
+      "render-failure-cancelled": {
+        "check": "render-failure-cancelled",
+        "error": null,
+        "accepted_unchanged": true,
+        "resources_unchanged": true,
+        "no_partial_files": true,
+        "latest_preview_in_state": null,
+        "cancel": {
+          "cancelled": true,
+          "response_for_cancelled_id": false
+        }
+      },
+      "render-failure-missing-executable": {
+        "check": "render-failure-missing-executable",
+        "error": {
+          "code": "renderer_unavailable",
+          "message": "The renderer Blender is missing.",
+          "latest_preview": null,
+          "accepted_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+          "next": "Ask the host to check the pinned renderer."
+        },
+        "accepted_unchanged": true,
+        "resources_unchanged": true,
+        "no_partial_files": true,
+        "latest_preview_in_state": null
+      },
+      "render-failure-script-abort": {
+        "check": "render-failure-script-abort",
+        "error": {
+          "code": "render_failed",
+          "message": "Blender ended with status 1: render aborted by the job's declared fault (executed failure case)",
+          "reason": "blender_exit",
+          "latest_preview": null,
+          "accepted_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+          "next": "Nothing was registered and the accepted revision is unchanged; call preview again or ask the host to check the renderer."
+        },
+        "accepted_unchanged": true,
+        "resources_unchanged": true,
+        "no_partial_files": true,
+        "latest_preview_in_state": null
+      },
+      "render-failure-time-limit": {
+        "check": "render-failure-time-limit",
+        "error": {
+          "code": "render_failed",
+          "message": "The render passed its time limit of 3 s and was stopped.",
+          "reason": "timeout",
+          "latest_preview": null,
+          "accepted_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+          "next": "Nothing was registered and the accepted revision is unchanged; call preview again or ask the host to check the renderer."
+        },
+        "accepted_unchanged": true,
+        "resources_unchanged": true,
+        "no_partial_files": true,
+        "latest_preview_in_state": null
+      },
+      "render-failure-wrong-executable": {
+        "check": "render-failure-wrong-executable",
+        "error": {
+          "code": "renderer_unavailable",
+          "message": "The renderer's SHA-256 differs from the pinned Blender 5.2.5; nothing was rendered.",
+          "latest_preview": null,
+          "accepted_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+          "next": "Ask the host to check the pinned renderer."
+        },
+        "accepted_unchanged": true,
+        "resources_unchanged": true,
+        "no_partial_files": true,
+        "latest_preview_in_state": null
+      }
+    }
+  }
 }
