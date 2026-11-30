@@ -1,0 +1,78 @@
+{
+ "schema": "ontokin.c274.integration/1",
+ "task": "C274",
+ "reviewed_candidate": "5133e27cdd7d2a972da518e0b1f1e4f2d5a8f972",
+ "review": {
+  "rounds": [
+   "evidence/review-1/REVIEW.md (a98d3cf5: six mandatory findings)",
+   "evidence/review-2/REVIEW.md (5dd94bb1: M7)",
+   "evidence/review-3/REVIEW.md (5133e27c: no mandatory finding; E1 to E8 established)"
+  ]
+ },
+ "merged_head": {
+  "commit": "ce77ed7152d90ab073b2ed5400726eee72fe612b",
+  "basis": "records only after the reviewed candidate: review 3's record, the admission's reviewed revision, the requirement states"
+ },
+ "code_final_revision": "baca68bb",
+ "lease": {
+  "owner": "c274-4ca489dc9669",
+  "acquired_by": "38fc8ec7eb568b5861a0586011a4733e825753a9",
+  "acquired_at": "2026-11-30T00:39:18Z",
+  "observed_main": "a538296090391531f891ecb0c75dbcb2c0deccbd",
+  "expiry": "2026-11-30T01:09:18Z",
+  "update": "a non-forced push of a commit whose only parent was the observed main; read back with git ls-remote",
+  "released_by": "the closing commit, which carries this record"
+ },
+ "pull_request": {
+  "number": 293,
+  "url": "https://github.com/Omegapy/OntoKin/pull/293",
+  "merge": "gh pr ready 293; gh pr merge 293 --merge --match-head-commit ce77ed7152d90ab073b2ed5400726eee72fe612b",
+  "merged_at": "2026-11-30T00:39:33Z",
+  "merge_commit": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+  "parents": [
+   "38fc8ec7eb568b5861a0586011a4733e825753a9",
+   "ce77ed7152d90ab073b2ed5400726eee72fe612b"
+  ],
+  "readback": "git ls-remote origin refs/heads/main returned the merge commit",
+  "tree_check": "git diff ce77ed71..f0c46dcb lists only STATUS.md, the lease commit's line"
+ },
+ "resulting_main_checks": {
+  "commit": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+  "where": "a clean detached worktree <parent>/OntoKin-worktrees/c274-main with its own environment (python-verification ready)",
+  "started": "2026-11-30T00:40:05Z",
+  "finished": "2026-11-30T00:48:22Z",
+  "documentation_verifier": "passed (29 sources, no failures)",
+  "workflow_check": "passed (18 tasks)",
+  "knowledge_summary_check": "passed (no drift)",
+  "runner_focused_tests": "passed: 40",
+  "checks_focused_tests": "passed: 79",
+  "not_rerun": "the controls, the schedule test, C273's package and the routine driver: git diff baca68bb..f0c46dcb is empty for the runner, the checks, the inputs, ontokin/, tools/, tests/, examples/ and pyproject.toml, so their runs at baca68bb (CONTROLS.md, evidence/CHECKS.json) and the driver's at ade58e69 hold for the resulting main",
+  "kept_at": "<OntoKin-local>/c274/main-checks-f0c46dcb"
+ },
+ "branch_and_worktrees": {
+  "remote": "GitHub deleted work/c274-agent-trial-preparation on merge; git ls-remote --heads origin lists no c274 branch",
+  "local_branches_deleted": [
+   "work/c274-agent-trial-preparation (ce77ed71)",
+   "work/c274-inputs (271495ad)",
+   "work/c274-checks (89264335)",
+   "work/c274-review (9f4aebb0)",
+   "work/c274-review-2 (efff921c)",
+   "work/c274-review-3 (00453fcb)"
+  ],
+  "deletion_basis": "each head an ancestor of origin/main (git merge-base --is-ancestor); `git branch -D` for the five whose heads the main checkout's older local main does not contain",
+  "worktrees_removed": [
+   "c274",
+   "c274-inputs",
+   "c274-checks",
+   "c274-review",
+   "c274-driver"
+  ],
+  "worktree_basis": "each clean (git status --porcelain empty) and its head merged; removed with git worktree remove",
+  "kept": "c274-main, the integration worktree, removed after this closing commit is read back; the working evidence beside the clone under <OntoKin-local>/c274/ stays"
+ },
+ "closeout": {
+  "memory": "updated: four lessons (memory-c274-thread-code-confinement, memory-c274-control-under-plan-in-force, memory-c274-setup-lock-parallel, memory-c274-claude-cli-output-cap) and the limits of the capability localized-repair-qualification, self-reviewed against f0c46dcb; memory-subagent-private-memory stays applicable, confirmed again by the context sections of reviews 1 to 3",
+  "trackers": "PLAN-20261129-53596DA6 (C273) still reads ready and PLAN-20261129-EA9AD717 (this plan) is unchanged in the main checkout; their reconciliation waits for the owner's invocations of the plan skill (DEC-004, DEC-014), and REQ-035 stays open until then"
+ },
+ "statement": "C274's preparation and admission of the C253 agent trial is integrated into main. No model has worked on any case; the run of the 36 attempts is the following scope."
+}

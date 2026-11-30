@@ -2,11 +2,11 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-11-30T00:30Z, during PHASE-010; Director `c274-4ca489dc9669` (Claude Code, desktop application, Code tab).
+- Checkpoint time and author identity: 2026-11-30T00:51Z, at closing (TASK-052); Director `c274-4ca489dc9669` (Claude Code, desktop application, Code tab).
 - Task, session, and agent or tool identity: C274; one Director session and its actual subagents: an Investigator of the execution facts (returned 17:14Z), the inputs worker (returned 17:28Z, `271495ad`, merged at `02838116`), the checking worker (returned 18:13Z, `c82e0a10`, merged at `96af9561`; resumed four times for readings 12 to 15 and its version 2, last `89264335`, merged at `1154af1f`), an auditing helper (two read-only passes, 19:40Z to 20:08Z and 20:46Z to about 21:00Z). The independent reviewer follows (TASK-049).
 - Execution mode, and the entry document or record that declared it: `local`, declared by [LOCAL-START-HERE](../../../../LOCAL-START-HERE.md) in the owner's persistent clone (CLAUDE.md names it for persistent local development).
 - Worktree and branch: `../OntoKin-worktrees/c274` on `work/c274-agent-trial-preparation`.
-- Current user objective and bounded milestone: execute PLAN-20261129-EA9AD717, the preparation and admission of the C253 agent trial. PHASE-001 to PHASE-009 are done; in PHASE-010 TASK-046 to TASK-048 are done and TASK-049, the independent review, is next; PHASE-011 follows.
+- Current user objective and bounded milestone: PLAN-20261129-EA9AD717 executed through PHASE-011: the preparation and admission of the C253 agent trial is integrated into main (PR293, merge `f0c46dcb`). Owner decisions remain (task.json blockers).
 - Task, requirements, and plan paths: [task.json](task.json), [REQUIREMENTS.md](REQUIREMENTS.md), [PLAN.md](PLAN.md); TRD at `TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md`.
 
 ## Context loaded
@@ -22,22 +22,22 @@
 
 ## Source
 
-- Starting revision and current code checkpoint: base `a538296090391531f891ecb0c75dbcb2c0deccbd`; code-final `1154af1f`; candidate head `b06ba8fc` (records only after `1154af1f`).
+- Starting revision and current code checkpoint: base `a538296090391531f891ecb0c75dbcb2c0deccbd`; code-final `baca68bb`; merged head `ce77ed71`; main `f0c46dcb` and this closing commit.
 - Dirty and untracked state: the declaration's files only. The main checkout keeps the owner's 17 uncommitted files (plan tracker, TRD and two indexes) in place, listed with SHA-256 in START-STATE.json.
 - Actual remote observation, with command and time, or offline and stale: `git ls-remote --heads origin` at 2026-11-29T16:47Z showed only `main` at `a5382960`.
 - Repository, actual main SHA/tree, and observation time: Omegapy/OntoKin, `a538296090391531f891ecb0c75dbcb2c0deccbd` (tree `36e52318…`), 16:47Z.
 - Active branch/head, open PR, and scope issue: `work/c274-agent-trial-preparation` at `8fc98603` (remote readback equal, 16:58Z); [issue 292](https://github.com/Omegapy/OntoKin/issues/292); draft [PR 293](https://github.com/Omegapy/OntoKin/pull/293), base main.
-- Local checkout identity and unpublished changes, if a workspace exists: the worktree above; every commit is pushed. Worker worktrees `c274-inputs` and `c274-checks` and the driver's `c274-driver` stay until PHASE-011.
+- Local checkout identity and unpublished changes, if a workspace exists: the closing commit is made in the integration worktree `c274-main`, removed after its readback; every other worktree and branch of the scope is removed (INTEGRATION.json). The main checkout keeps the owner's uncommitted tracker files untouched.
 
 ## Work
 
-- Requirements completed, incomplete, blocked, and excluded: per REQUIREMENTS-AUDIT.md at `6839228c`, 141 of 162 acceptance lines met, 17 pending (the independent review and closing), 4 unmet (three recorded limits; one link closed by `b06ba8fc`). None blocked.
-- Completed acceptance items and last completed gate: TASK-001 to TASK-048. Last gate: the requirements audit (TASK-048) and the checks (TASK-046: the routine driver failed only by main's known baseline; every focused check passed).
+- Requirements completed, incomplete, blocked, and excluded: 40 of 44 done; REQ-012, REQ-013 and REQ-025 wait for the owner's acceptance of named limits; REQ-035 waits for the owner's invocation of the plan skill.
+- Completed acceptance items and last completed gate: TASK-001 to TASK-052; last gate: integration and the resulting main's checks.
 - Changed artifact paths and exact code/input identities: `docs/engineering/localized-repair-c274/` (contracts, inputs version 2, runner, checks version 2, evidence, CONTROLS.md, TRIAL-ADMISSION.json, REPORT.md, REQUIREMENTS-AUDIT.md), this task directory, the TRD revision 4 under TRDs/, README.md (the owner's note). TRIAL-ADMISSION.json binds the code digest of `1154af1f`.
 - Decisions made: the names of DEC-002 were free and are used unchanged. The owner chose, and approved, a markup-only TRD revision through to-trd, because revision 2's quoted link `[task.json](task.json)` failed the documentation verifier (deviation recorded in PLAN.md).
-- Remaining items: TASK-049 review 3 (confirmation of M7, N12 to N14 at code-final `baca68bb`); TASK-050 to TASK-052.
+- Remaining items: the owner's decisions; then the run of the 36 attempts as a scope of its own.
 - Owner decisions so far: TRD revision 3; the subscription method with `claude-opus-5-5` at effort medium; the no-cost capture and one toy call; the neutral counting calls; the account email as a named limit; the token limit amended to 128,000; and the README note that the project trains no AI model (task.json `owner_decisions`).
-- Learning checkpoint result and capture preference: not yet; at closing (TASK-052).
+- Learning checkpoint result and capture preference: closeout disposition `updated` (four lessons and the capability's limits; INTEGRATION.json closeout).
 
 ## Environment
 
@@ -57,7 +57,7 @@
 - Durable logs, review findings, and evidence links: `docs/engineering/localized-repair-c274/evidence/`; run output under `../OntoKin-local/c274/`.
 - Evidence locations and hashes: evidence/CHECKS.json, evidence/schedule-run/SCHEDULE-RUN.json (its `resultsSha256`), evidence/c273-package/PACKAGE-RUN.json, TRIAL-ADMISSION.json.
 - Relevant validation/CI results and source revisions: hosted CI is manual-only and not used.
-- Current review eligibility and any changes since review: review 2 of `5dd94bb1` found M7; fixed at code-final `baca68bb`; eligible for review 3.
+- Current review eligibility and any changes since review: review 3 of `5133e27c` found no mandatory finding; records only since.
 
 ## Recovery
 
@@ -80,8 +80,8 @@
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: start the independent reviewer (a fresh-context subagent) on the exact candidate `b06ba8fc` per WORKER-REVIEW.md; it works in a detached review worktree `../OntoKin-worktrees/c274-review` and commits `evidence/review-1/REVIEW.md` on `work/c274-review`. Resolve its mandatory findings, obtain a re-review where they change the candidate, then PHASE-011.
-- The condition that makes that action safe and useful to execute: the candidate is pushed and clean; the reviewer built none of it.
+- One exact next action, inputs, acceptance gate, and stopping condition: the owner decides the open items (task.json blockers); a new scope then runs the 36 attempts with `qualify_trial.py run --provider cli` after the owner's recorded authorization and ceiling.
+- The condition that makes that action safe and useful to execute: the owner's own selection and authorization.
 
 ## Delivery
 

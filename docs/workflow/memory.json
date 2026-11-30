@@ -1134,6 +1134,351 @@
         "applicability": "current",
         "rationale": "PROBE.json records two runs of each sphere construction with Blender 4.3.2: the bmesh variant's GLB digests differ between runs, the explicit-list variant's agree; CONTRACT.md section 3 states the rule and the design follows it; the probe script shows both constructions. It applies while the route's Blender dependency record, the input bound here, names the same Blender."
       }
+    },
+    {
+      "id": "memory-c274-thread-code-confinement",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "When a trial route's tool runs code that the thread wrote (the Blender route's build and submit), access tests of path arguments and a scan of what returns to the thread do not establish the access boundary: in C274's review 1 such code read an answer file and the evaluator through a build response while both passed. The build must be confined (C274: a macOS sandbox profile around the unchanged command) and probed with the thread's own code that tries to read, write, connect and start programs, with a control showing that the probe reaches its targets without the confinement.",
+      "sources": [
+        "docs/engineering/localized-repair-c274/evidence/review-1/REVIEW.md",
+        "docs/engineering/localized-repair-c274/runner/blender.sb",
+        "docs/engineering/localized-repair-c274/runner/test_confinement.py",
+        "docs/engineering/localized-repair-c274/TRIAL-CONTRACT.md"
+      ],
+      "scope": "Agent trials whose route executes code that the thread writes; observed in C274 on the Blender/Python route on the owner's Mac.",
+      "recorded_at": "2026-11-30",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "Observed on one route and one host, with macOS's sandbox-exec",
+        "The probes cover the ways out they list; they do not show that no other exists"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [
+        "localized-repair-qualification"
+      ],
+      "source_bindings": [
+        {
+          "id": "review",
+          "source_ref": "docs/engineering/localized-repair-c274/evidence/review-1/REVIEW.md",
+          "role": "artifact",
+          "path": "docs/engineering/localized-repair-c274/evidence/review-1/REVIEW.md",
+          "revision": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+          "sha256": "c3fa58e0b9c560a0eb6598b85a6de7c69084d117ce14ea3e34c6b5280e4ec39b",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "profile",
+          "source_ref": "docs/engineering/localized-repair-c274/runner/blender.sb",
+          "role": "implementation",
+          "path": "docs/engineering/localized-repair-c274/runner/blender.sb",
+          "revision": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+          "sha256": "d090eaeb5ab10390a85ae2e666ecbe0c832d9045f771a74fa95b0bdce24452f9",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        },
+        {
+          "id": "test",
+          "source_ref": "docs/engineering/localized-repair-c274/runner/test_confinement.py",
+          "role": "test",
+          "path": "docs/engineering/localized-repair-c274/runner/test_confinement.py",
+          "revision": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+          "sha256": "ecac048304cacb37274578e9cbd8af248ea486ca5dbb8b53142d29c962cf8427",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        },
+        {
+          "id": "contract",
+          "source_ref": "docs/engineering/localized-repair-c274/TRIAL-CONTRACT.md",
+          "role": "specification",
+          "path": "docs/engineering/localized-repair-c274/TRIAL-CONTRACT.md",
+          "revision": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+          "sha256": "5a47f3c2b0c256a10dd82ecead8061037e6aac93ec424e7f417eff5603b39baa",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A trial route's tool runs code that the thread wrote"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": [
+          "profile",
+          "test",
+          "contract"
+        ]
+      },
+      "origin": {
+        "task": "C274",
+        "work_ref": "docs/workflow/tasks/C274/task.json"
+      },
+      "review": {
+        "reviewed_at": "2026-11-30T00:49:23Z",
+        "reviewer": "C274 Director c274-4ca489dc9669 (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+        "record_sha256": "7bc3cf0dee30a9d23a9168ee3e8332cb7044e3be7d4d0b32e89133674ebb0d99",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "REVIEW.md M1 states the probe's result; blender.sb and test_confinement.py at the inspected revision hold the fix and its control."
+      }
+    },
+    {
+      "id": "memory-c274-control-under-plan-in-force",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "Controls that ran only under the frozen run plan hid a defect of the checks in reading the owner's amendment of a limit, which then quarantined every attempt of the first complete schedule test with the fake provider. A control under the plan in force (C274's L1b) shows the amended limit enforced.",
+      "sources": [
+        "docs/engineering/localized-repair-c274/REPORT.md",
+        "docs/engineering/localized-repair-c274/runner/controls.py",
+        "docs/engineering/localized-repair-c274/checks/usage_check.py"
+      ],
+      "scope": "Trial runners and checks that read a run plan and a reviewed amendment beside it; observed in C274.",
+      "recorded_at": "2026-11-30",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "Observed once, on one amendment that changes one limit"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [
+        "localized-repair-qualification"
+      ],
+      "source_bindings": [
+        {
+          "id": "report",
+          "source_ref": "docs/engineering/localized-repair-c274/REPORT.md",
+          "role": "artifact",
+          "path": "docs/engineering/localized-repair-c274/REPORT.md",
+          "revision": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+          "sha256": "023aef52a2beb181fbdff330cfcc6a5f2459d98c72a4caf830017f1f74ac268a",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "controls",
+          "source_ref": "docs/engineering/localized-repair-c274/runner/controls.py",
+          "role": "implementation",
+          "path": "docs/engineering/localized-repair-c274/runner/controls.py",
+          "revision": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+          "sha256": "a8d197465ffedd7f8c80964448c02e8636b448e4feb853281c726e36dd8d686e",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        },
+        {
+          "id": "usage",
+          "source_ref": "docs/engineering/localized-repair-c274/checks/usage_check.py",
+          "role": "implementation",
+          "path": "docs/engineering/localized-repair-c274/checks/usage_check.py",
+          "revision": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+          "sha256": "e477afab4b81668f415a6bb34538f877773410f773a1763171bf475627bbe984",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A run plan is amended beside itself and the controls use control plans"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": [
+          "controls",
+          "usage"
+        ]
+      },
+      "origin": {
+        "task": "C274",
+        "work_ref": "docs/workflow/tasks/C274/task.json"
+      },
+      "review": {
+        "reviewed_at": "2026-11-30T00:49:23Z",
+        "reviewer": "C274 Director c274-4ca489dc9669 (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+        "record_sha256": "aa9670213e141e48a403b2ac2e000d433ec341c7267f1faf129f1a1a87881ec7",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "REPORT.md's table of defects records the quarantine and its fix; controls.py holds L1b."
+      }
+    },
+    {
+      "id": "memory-c274-setup-lock-parallel",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "Two preparations of a C272 rebuild environment at the same time in one checkout meet at the setup tool's lock (ontokin-bootstrap.lock in the checkout's Git directory): one is refused with exit status 3 and the command that needed it fails. Commands that prepare a rebuild environment (C274's tests, controls, launch command; C273's package) run one after the other in one checkout.",
+      "sources": [
+        "docs/engineering/localized-repair-c274/CONTROLS.md",
+        "docs/engineering/localized-repair-c274/evidence/CHECKS.json",
+        "tools/bootstrap_local.py"
+      ],
+      "scope": "Local runs in one checkout or worktree; observed in C274 when its runner tests ran beside its schedule test.",
+      "recorded_at": "2026-11-30",
+      "supersedes": null,
+      "claim_class": "implementation_observation",
+      "limitations": [
+        "Observed once; the refusal is the lock's intended behaviour"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [
+        "localized-repair-qualification"
+      ],
+      "source_bindings": [
+        {
+          "id": "controls",
+          "source_ref": "docs/engineering/localized-repair-c274/CONTROLS.md",
+          "role": "artifact",
+          "path": "docs/engineering/localized-repair-c274/CONTROLS.md",
+          "revision": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+          "sha256": "9f9e6d76bda230d41fc476cfa90aba0aae09768106292d20414b5bea5d491226",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "checks",
+          "source_ref": "docs/engineering/localized-repair-c274/evidence/CHECKS.json",
+          "role": "artifact",
+          "path": "docs/engineering/localized-repair-c274/evidence/CHECKS.json",
+          "revision": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+          "sha256": "6db57648765fee860cea9e99f64587f746339243cb4022c9b317eea77ac00b1a",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "bootstrap",
+          "source_ref": "tools/bootstrap_local.py",
+          "role": "implementation",
+          "path": "tools/bootstrap_local.py",
+          "revision": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+          "sha256": "9fa6b6f3d83ecc3613613f8e9e2a8dbc17322d074ef0013ed2f80c2e4ba3d013",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "Two local commands that each prepare a rebuild environment run at once in one checkout"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": [
+          "bootstrap"
+        ]
+      },
+      "origin": {
+        "task": "C274",
+        "work_ref": "docs/workflow/tasks/C274/task.json"
+      },
+      "review": {
+        "reviewed_at": "2026-11-30T00:49:23Z",
+        "reviewer": "C274 Director c274-4ca489dc9669 (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+        "record_sha256": "e147187b936b3335a5149f233218f269d7e387fbef58a5f83f497881e505eeaa",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "CONTROLS.md's times and CHECKS.json's runner-tests row record the refusal and the run alone that passed."
+      }
+    },
+    {
+      "id": "memory-c274-claude-cli-output-cap",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "In non-interactive mode the Claude Code client sends max_tokens 128,000 on every model call unless CLAUDE_CODE_MAX_OUTPUT_TOKENS is set; with it, the client sends the set value. Observed against a local recorder with client 2.1.332; C274's runner sets it to the attempt's output limit.",
+      "sources": [
+        "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md",
+        "docs/engineering/localized-repair-c274/evidence/received-information/RECEIVED.json",
+        "docs/engineering/localized-repair-c274/runner/adapter.py"
+      ],
+      "scope": "Runners that start the Claude Code client per attempt; observed in C274 without any model call.",
+      "recorded_at": "2026-11-30",
+      "supersedes": null,
+      "claim_class": "implementation_observation",
+      "limitations": [
+        "Observed with one client version against a local recorder; a later client may behave otherwise"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [
+        "localized-repair-qualification"
+      ],
+      "source_bindings": [
+        {
+          "id": "contract",
+          "source_ref": "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md",
+          "role": "specification",
+          "path": "docs/engineering/localized-repair-c274/EXECUTION-CONTRACT.md",
+          "revision": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+          "sha256": "d323d53a70ff22e890092382ca355d410fb04d97e860829ed567604184065686",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        },
+        {
+          "id": "received",
+          "source_ref": "docs/engineering/localized-repair-c274/evidence/received-information/RECEIVED.json",
+          "role": "artifact",
+          "path": "docs/engineering/localized-repair-c274/evidence/received-information/RECEIVED.json",
+          "revision": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+          "sha256": "998bb18ec14b9c274d88338867cbef4d225f0b674ace90dfc183fdea7c16bef0",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "adapter",
+          "source_ref": "docs/engineering/localized-repair-c274/runner/adapter.py",
+          "role": "implementation",
+          "path": "docs/engineering/localized-repair-c274/runner/adapter.py",
+          "revision": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+          "sha256": "8f8fb21ffe0871d62da97e404e498c4d8f305350507bb0825a8e60693a148668",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "The Claude Code client is started by a runner with a per-attempt output limit"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": [
+          "contract",
+          "adapter"
+        ]
+      },
+      "origin": {
+        "task": "C274",
+        "work_ref": "docs/workflow/tasks/C274/task.json"
+      },
+      "review": {
+        "reviewed_at": "2026-11-30T00:49:23Z",
+        "reviewer": "C274 Director c274-4ca489dc9669 (Claude Code session); a self-review of sources, not the independent review of the task",
+        "inspected_revision": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
+        "record_sha256": "41aea193ad66684963295cc0ff5a217ff7e79e71bdfb974ddd0e12356e5ce4d9",
+        "support": "supported",
+        "applicability": "current",
+        "rationale": "RECEIVED.json shows max_tokens 8,000 in every capture with the variable set; EXECUTION-CONTRACT.md records the default."
+      }
     }
   ]
 }

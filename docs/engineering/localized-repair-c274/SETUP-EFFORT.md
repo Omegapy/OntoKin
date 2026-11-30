@@ -58,12 +58,13 @@ scope runs none.
 | TASK-030 to TASK-035, TASK-037 (final) | shared | The final run at `1154af1f`: focused tests, 54 runner controls, parity, access boundary with the feedback scan, boundary controls, the received-information check; CONTROLS.md and the published evidence | 20:29:59 | 20:58 | about 28 min, mostly machine time | no model: the received-information check points the client at the local recorder |
 | TASK-044, TASK-045 | records | The admission record, written by `runner/admission.py` from the committed evidence; the remaining requirements | 20:56 | 20:58 | about 2 min | unavailable |
 | TASK-046 (second part) | records | Documentation verifier, workflow check, the three workflow test modules (278 tests), knowledge-summary check at the candidate; the record of checks | 20:57 | 21:00 | about 3 min | no model |
-| TASK-047 | records | This record closed; the report | 21:01 | — | entered in the report | unavailable |
+| TASK-047 | records | This record closed; the report | 21:01 | 21:02 | about 1 min | unavailable |
 | TASK-049 (review 1) | records | The independent reviewer, a fresh-context subagent: its own worktree and environment, the focused tests, the schedule test, the outcome controls, the access boundary and a probe of code run by the Blender build | 21:18 | 21:45 | about 27 min (worker) | 362,177 tokens and 119 tool uses, as the application reported |
 | After review 1 | shared | M1 to M6 and N1 fixed (the confined Blender build and its probes, the output cap and the true bound, the wall limit at the client's start, the interpreter's binding, reconcile and continue); the trial contract's version 5; the records; three complete runs of everything (`2e1321df` and `664c470f`, one stopped) | 21:46 | 23:15 | about 90 min, mostly machine time for the runs | unavailable |
 
 | TASK-049 (review 2) | records | The reviewer, resumed: review 2 of `5dd94bb1`, with its own probes and two interrupted runs | 23:19 | 23:42 | about 23 min (worker) | 446,017 tokens and 45 tool uses, as the application reported |
 | After review 2 | shared | M7, N12, N13 and N14 fixed; the trial contract's version 6; everything run again at `baca68bb` | 23:43 | 00:27 | about 44 min, mostly machine time for the runs | unavailable |
+| TASK-050 to TASK-052 | records | Review 3 retained; the lease, the merge of PR293, the resulting main's checks, branches and worktrees, the memory closeout and the closing records | 00:37 | 00:51 | about 14 min | unavailable |
 
 ## Per route and shared
 

@@ -3,7 +3,7 @@
   "id": "C274",
   "title": "C253 agent trial preparation and admission",
   "intent": "Make the frozen C253 comparison executable by one pinned model on both admitted routes and admit it for execution without executing it: the smallest trial runner with fixed inputs, enforced limits and complete attempt records, the open controls closed, one documented launch command and a reviewed admission record beside the unchanged run plan.",
-  "status": "in_progress",
+  "status": "blocked",
   "execution_mode": "local",
   "owner": "c274-4ca489dc9669",
   "branch": "work/c274-agent-trial-preparation",
@@ -397,7 +397,7 @@
       "acceptance": "All 3 acceptance criteria of REQ-040 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
       "status": "done",
       "evidence": [
-        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+        "docs/engineering/localized-repair-c274/INTEGRATION.json"
       ]
     },
     {
@@ -1830,14 +1830,16 @@
       "depends_on": [
         "TASK-049"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
-        "Merged pull request of the scope",
         "docs/engineering/localized-repair-c274/INTEGRATION.json"
       ],
       "verification": [
         "Run `git ls-remote --heads origin` before and after the merge.",
         "Run the applicable checks on the resulting main and record them."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/INTEGRATION.json"
       ]
     },
     {
@@ -1850,12 +1852,15 @@
       "depends_on": [
         "TASK-050"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "Record of the disposition of branches and worktrees in docs/engineering/localized-repair-c274/INTEGRATION.json"
+        "docs/engineering/localized-repair-c274/INTEGRATION.json"
       ],
       "verification": [
         "Run `git worktree list`, `git branch -a` and `git ls-remote --heads origin`."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/INTEGRATION.json"
       ]
     },
     {
@@ -1871,26 +1876,29 @@
       "depends_on": [
         "TASK-051"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "Closing report in the session's reply to the owner",
-        "docs/workflow/tasks/C274/SESSION.md",
-        "STATUS.md and docs/workflow/CURRENT.json on main"
+        "docs/engineering/localized-repair-c274/INTEGRATION.json"
       ],
       "verification": [
         "Run `.venv/bin/python tools/chat_workflow.py check` and the knowledge summary's drift check on the resulting main.",
         "Run the plan helper's `show` for both plans and compare the result with the closing report.",
         "Search the scope's records for an attempt of a real model on a frozen case."
+      ],
+      "evidence": [
+        "docs/engineering/localized-repair-c274/INTEGRATION.json"
       ]
     }
   ],
   "checks": [],
   "completion": {
-    "implementation_commit": null,
-    "merge_commit": null,
+    "implementation_commit": "ce77ed7152d90ab073b2ed5400726eee72fe612b",
+    "merge_commit": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
     "pull_request": "https://github.com/Omegapy/OntoKin/pull/293",
-    "branch_disposition": "active",
-    "evidence": []
+    "branch_disposition": "deleted",
+    "evidence": [
+      "docs/engineering/localized-repair-c274/INTEGRATION.json"
+    ]
   },
   "owner_decisions": [
     {
@@ -1957,8 +1965,12 @@
       "record": "docs/engineering/localized-repair-c274/PLAN-DECISION.md"
     }
   ],
-  "next_action": "Obtain review 3 of the candidate after review 2's fixes (TASK-049); then PHASE-011.",
-  "blockers": [],
+  "next_action": "Awaiting the owner: the decisions in blockers; then the run of the 36 attempts as a scope of its own, with the owner's authorization of the measured run and its ceiling (at least 19,958,400 counted tokens).",
+  "blockers": [
+    "REQ-035: the owner's invocation of the plan skill to retire PLAN-20261129-53596DA6 (DEC-014) and the records-only commit of the tracker indexes (DEC-004)",
+    "REQ-012, REQ-013, REQ-025: the owner's acceptance of the named limits (the client's exact bytes, per-case token counts, the OntoKin time tolerance B-O3)",
+    "The owner's confirmation of the reading of REQ-009's third line (review 1, N11) and the decision on the refusal rule's terms (N5)"
+  ],
   "owner_waivers": [],
   "tracker_reports": [
     {
