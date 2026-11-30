@@ -1,0 +1,239 @@
+{
+  "schema": "ontokin.c276.protocol-cases/1",
+  "revision": "d4ec97913191f701c8e8820d17dcd31e4ce4a273",
+  "entry_point": "python -B -m ontokin.authoring serve --store <tmp> --project rack --outputs <tmp> [--fault-plan F] [--tool-timeout S], started by the scripted client with an environment holding only PATH",
+  "client": "ontokin.authoring.mcp_client.StdioClient: scripted, no model; these cases are not model sessions",
+  "command": "C276_CASES_OUT=<OntoKin-local>/c276/protocol-cases/run-2 .venv/bin/python -B -m unittest discover -s tests -p test_authoring_mcp_cases.py -v",
+  "interpreter": "CPython 3.12.13",
+  "platform": "macOS-26.6.2-arm64",
+  "result": "13 tests passed",
+  "tests": [
+    "test_a_request_over_the_message_bound_is_refused_and_changes_nothing (test_authoring_mcp_cases.BoundCases.test_a_request_over_the_message_bound_is_refused_and_changes_nothing) ... ok",
+    "test_a_tool_result_over_its_bound_is_an_error_naming_the_bound (test_authoring_mcp_cases.BoundCases.test_a_tool_result_over_its_bound_is_an_error_naming_the_bound) ... ok",
+    "test_a_call_past_its_time_limit_is_an_unknown_outcome_reconciled_by_identity (test_authoring_mcp_cases.OutcomeCases.test_a_call_past_its_time_limit_is_an_unknown_outcome_reconciled_by_identity) ... ok",
+    "test_a_cancelled_call_gets_no_response_and_its_edit_is_reconciled (test_authoring_mcp_cases.OutcomeCases.test_a_cancelled_call_gets_no_response_and_its_edit_is_reconciled) ... ok",
+    "test_a_lost_response_is_an_unknown_outcome_reconciled_by_identity (test_authoring_mcp_cases.OutcomeCases.test_a_lost_response_is_an_unknown_outcome_reconciled_by_identity) ... ok",
+    "test_v1_sizes_of_result_and_envelope (test_authoring_mcp_cases.OutcomeCases.test_v1_sizes_of_result_and_envelope) ... ok",
+    "test_an_artifact_is_read_as_a_resource_without_a_path (test_authoring_mcp_cases.ResourceCases.test_an_artifact_is_read_as_a_resource_without_a_path) ... ok",
+    "test_json_rpc_errors (test_authoring_mcp_cases.SchemaCases.test_json_rpc_errors) ... ok",
+    "test_missing_extra_and_wrongly_typed_arguments_are_refused_before_the_service (test_authoring_mcp_cases.SchemaCases.test_missing_extra_and_wrongly_typed_arguments_are_refused_before_the_service) ... ok",
+    "test_a_per_request_version_that_is_not_supported_is_an_error_listing_the_supported (test_authoring_mcp_cases.VersionCases.test_a_per_request_version_that_is_not_supported_is_an_error_listing_the_supported) ... ok",
+    "test_a_supported_version_is_confirmed (test_authoring_mcp_cases.VersionCases.test_a_supported_version_is_confirmed) ... ok",
+    "test_an_unsupported_version_is_answered_with_the_implemented_one (test_authoring_mcp_cases.VersionCases.test_an_unsupported_version_is_answered_with_the_implemented_one) ... ok",
+    "test_the_specifications_worked_examples_run_through_the_adapter (test_authoring_mcp_cases.WorkedExampleCases.test_the_specifications_worked_examples_run_through_the_adapter) ... ok"
+  ],
+  "location_label": "../OntoKin-local/c276/protocol-cases/run-2/ (cases.jsonl, unittest.txt)",
+  "cases_jsonl_sha256": "93fddad268d5d4e886d3883f66c00d96099d1d0a15017925d16e1cc203bfbcfc",
+  "observed": [
+    {
+      "case": "request-over-bound",
+      "error": {
+        "code": -32600,
+        "message": "The message exceeds the bound of 262144 bytes.",
+        "data": {
+          "bound": 262144
+        }
+      }
+    },
+    {
+      "case": "result-over-bound",
+      "error": {
+        "code": "result_too_large",
+        "message": "The result would be 135968 bytes.",
+        "bound": 16384,
+        "accepted_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+        "next": "Ask for fewer items or field groups, or a narrower selector.",
+        "suggested_limit": 1
+      },
+      "envelope_bytes": 812
+    },
+    {
+      "case": "timeout-unknown-reconciled",
+      "waited_s": 1.19,
+      "first": "unknown",
+      "reconciled": "accepted",
+      "retry_same_identity": "unknown"
+    },
+    {
+      "case": "cancelled-call",
+      "response_for_cancelled_id": false,
+      "reconciled": "accepted",
+      "accepted_changed": true
+    },
+    {
+      "case": "lost-response-reconciled",
+      "first": "unknown",
+      "reconciled": "accepted",
+      "new_request_against_old_base": "stale_revision"
+    },
+    {
+      "case": "v1-sizes",
+      "result_bytes": 1390,
+      "envelope_bytes": 3043,
+      "outcome": "accepted"
+    },
+    {
+      "case": "resource-read",
+      "bytes": 185276,
+      "envelope_bytes": 247227
+    },
+    {
+      "case": "json-rpc-errors",
+      "codes": [
+        {
+          "code": -32700,
+          "message": "Parse error: the line is not JSON."
+        },
+        {
+          "code": -32601,
+          "message": "Method not found: tools/destroy"
+        },
+        {
+          "code": -32602,
+          "message": "Unknown tool: delete",
+          "data": {
+            "tools": [
+              "artifact",
+              "cancel",
+              "card",
+              "changes",
+              "discover",
+              "edit",
+              "help",
+              "inspect",
+              "preview",
+              "reconcile",
+              "state"
+            ]
+          }
+        },
+        {
+          "code": -32602,
+          "message": "Resource not found: ontokin-author://rack/glb/0000000000000000000000000000000000000000000000000000000000000000",
+          "data": {
+            "uri": "ontokin-author://rack/glb/0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      ]
+    },
+    {
+      "case": "schema-missing",
+      "error": {
+        "code": "invalid_arguments",
+        "message": "arguments.set: expected a required argument",
+        "argument": "arguments.set",
+        "expected": "a required argument",
+        "accepted_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+        "next": "Correct the argument and call again."
+      }
+    },
+    {
+      "case": "schema-extra",
+      "error": {
+        "code": "invalid_arguments",
+        "message": "arguments.force: expected no such argument; allowed: budgets, expected_revision, request_id, set",
+        "argument": "arguments.force",
+        "expected": "no such argument; allowed: budgets, expected_revision, request_id, set",
+        "accepted_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+        "next": "Correct the argument and call again."
+      }
+    },
+    {
+      "case": "schema-wrong-type",
+      "error": {
+        "code": "invalid_arguments",
+        "message": "arguments.expected_revision: expected a value of type string",
+        "argument": "arguments.expected_revision",
+        "expected": "a value of type string",
+        "accepted_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+        "next": "Correct the argument and call again."
+      }
+    },
+    {
+      "case": "version-unsupported-meta",
+      "error": {
+        "code": -32022,
+        "message": "Unsupported protocol version",
+        "data": {
+          "supported": [
+            "2025-11-25"
+          ],
+          "requested": "2026-07-28"
+        }
+      }
+    },
+    {
+      "case": "not-initialized",
+      "error": {
+        "code": -32600,
+        "message": "Not initialized: send initialize with protocolVersion 2025-11-25 first."
+      }
+    },
+    {
+      "case": "version-supported",
+      "requested": "2025-11-25",
+      "answered": "2025-11-25"
+    },
+    {
+      "case": "version-unsupported-initialize",
+      "requested": "2024-11-05",
+      "answered": "2025-11-25"
+    },
+    {
+      "case": "version-unsupported-initialize",
+      "requested": "2026-07-28",
+      "answered": "2025-11-25"
+    },
+    {
+      "case": "version-unsupported-initialize",
+      "requested": "1900-01-01",
+      "answered": "2025-11-25"
+    },
+    {
+      "case": "worked-examples",
+      "result_bytes": {
+        "card": 1859,
+        "help": 609,
+        "state": 471,
+        "discover": 1772,
+        "inspect": 1012,
+        "edit": 1402,
+        "changes": 373,
+        "reconcile": 1221,
+        "cancel": 1369,
+        "artifact": 579
+      }
+    }
+  ],
+  "req_019_lines": {
+    "version negotiation": [
+      "version-supported",
+      "version-unsupported-initialize",
+      "version-unsupported-meta",
+      "not-initialized"
+    ],
+    "bounded messages": [
+      "request-over-bound",
+      "result-over-bound"
+    ],
+    "schema validation": [
+      "schema-missing",
+      "schema-extra",
+      "schema-wrong-type"
+    ],
+    "actionable errors": [
+      "schema-*",
+      "result-over-bound",
+      "json-rpc-errors"
+    ],
+    "timeouts and cancellation": [
+      "timeout-unknown-reconciled",
+      "lost-response-reconciled",
+      "cancelled-call"
+    ],
+    "resources": [
+      "resource-read"
+    ]
+  },
+  "render_cases": "The failure cases of a render are run by docs/engineering/authoring-loop-c276/checks/test_render.py and recorded in this file's render section when they have run."
+}

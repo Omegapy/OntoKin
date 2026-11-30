@@ -64,6 +64,10 @@ def main(argv=None) -> int:
     serve.add_argument("--tool-timeout", type=float, default=30.0)
     serve.add_argument("--log", type=Path, help="also append the adapter's log lines to this file")
     serve.add_argument("--fault-plan", type=Path, help="for executed protocol cases only (see fault_transport)")
+    smoke = sub.add_parser("smoke", help="first-use check: start the adapter, initialize, list tools, read state")
+    smoke.add_argument("--store", required=True, type=Path)
+    smoke.add_argument("--project", required=True)
+    smoke.add_argument("--outputs", required=True, type=Path)
     sub.add_parser("card", help="print the card")
     docs = sub.add_parser("docs", help="write or check the generated card and help topics")
     docs.add_argument("directory", type=Path)
@@ -75,6 +79,8 @@ def main(argv=None) -> int:
         return 0
     if args.command == "docs":
         return docs_command(args.directory, check=args.check)
+    if args.command == "smoke":
+        return smoke_command(args)
     from .interface import AuthoringInterface
     if args.command == "create":
         bundle = json.loads(args.bundle.read_text(encoding="utf-8"))
@@ -96,6 +102,24 @@ def main(argv=None) -> int:
         if log is not None:
             log.close()
     return 0
+
+
+def smoke_command(args) -> int:
+    """Start the adapter as a client would, and print what it answers (no model, no effect)."""
+    import os
+    from .mcp_client import StdioClient
+    client = StdioClient.start(store=args.store, project=args.project, outputs=args.outputs,
+                               env={"PATH": os.environ.get("PATH", "/usr/bin:/bin")}, cwd=Path.cwd())
+    try:
+        version = client.initialize()["result"]["protocolVersion"]
+        tools = [tool["name"] for tool in client.request("tools/list")[0]["result"]["tools"]]
+        state = client.tool("state", {})["structured"]
+        print(json.dumps({"protocolVersion": version, "tools": tools, "accepted_revision": state.get("accepted_revision"),
+                          "parts": state.get("parts"), "interface": state.get("interface")}, indent=2))
+        ok = version == "2025-11-25" and state.get("accepted_revision") is not None
+    finally:
+        client.close()
+    return 0 if ok else 1
 
 
 def generated_docs() -> dict[str, str]:

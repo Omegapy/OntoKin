@@ -2,8 +2,8 @@
 
 **State: experimental.** Delivered by C276 as integrated development under OK-ENG-009, not as a
 release. Decision: [direction of 2026-11-30](../direction-20261130/DECISION.md), stage 1.
-Entry document: `docs/user-guide/authoring-interface.md`. Card and help topics are generated
-from the registry into `CARD.md` and `help/` beside this file.
+Entry document: [authoring-interface.md](../../user-guide/authoring-interface.md). Card and help
+topics are generated from the registry: [CARD.md](CARD.md) and the files in `help/`.
 
 ## Identity and what it serves
 
