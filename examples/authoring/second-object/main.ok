@@ -1,0 +1,108 @@
+ontokin "0.2";
+module WallCabinet @ "wall-cabinet";
+profile "construction-0.1";
+
+// C276 second object: a small wall cabinet, a new assembly (not a variant of the keyed rack),
+// written from the kinds of geometry, sites, keyed parts, follows and hinge joints that the
+// keyed rack's modules use.
+
+public class Shelf @ "shelf" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param mount_offset @ "mount-offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param width @ "width": Length = 0.76[m];
+    public param depth @ "depth": Length = 0.26[m];
+    geometry = box(vec3(self.width, 0.02[m], self.depth));
+    appearance = rgba(0.85, 0.82, 0.75, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.mount_offset, quat(1, 0, 0, 0));
+    }
+}
+
+private class Door @ "door" {
+    public param width @ "width": Length = 0.4[m];
+    public param height @ "height": Length = 0.7[m];
+    public param tint @ "tint": Color = rgba(0.7, 0.45, 0.25, 1);
+    geometry = box(vec3(self.width, self.height, 0.02[m]));
+    appearance = self.tint;
+    public site edge @ "edge" {
+        pose = pose(self.frame, vec3(-self.width / 2, 0[m], 0[m]), quat(1, 0, 0, 0));
+        interface = "hinged.part";
+        size = 0[m];
+    }
+}
+
+public class Cabinet @ "cabinet" {
+    public param width @ "width": Length = 0.8[m];
+    public param height @ "height": Length = 0.7[m];
+    public param depth @ "depth": Length = 0.3[m];
+    public param shelf_heights @ "shelf-heights": Keyed<Vec3<Length>> = keyed<Vec3<Length>> {
+        "low": vec3(0[m], -0.15[m], 0[m]),
+        "high": vec3(0[m], 0.15[m], 0[m])
+    };
+    public param door_tint @ "door-tint": Color = rgba(0.7, 0.45, 0.25, 1);
+    geometry = box(vec3(self.width, self.height, self.depth));
+    appearance = rgba(0.92, 0.92, 0.9, 1);
+    public parts shelves @ "shelves": Shelf for (key, offset) in self.shelf_heights {
+        parent_frame = self.frame;
+        mount_offset = offset;
+        width = self.width - 0.04[m];
+        depth = self.depth - 0.04[m];
+    }
+    public site hinge_left @ "hinge-left" {
+        pose = pose(self.frame, vec3(-self.width / 2, 0[m], self.depth / 2 + 0.02[m]), quat(1, 0, 0, 0));
+        interface = "hinged.part";
+        size = 0[m];
+    }
+    public site handle @ "handle" {
+        pose = pose(self.frame, vec3(0[m], self.height / 2, 0[m]), quat(1, 0, 0, 0));
+        interface = "mount.point";
+        size = 0[m];
+    }
+    private part door @ "door": Door {
+        width = self.width;
+        height = self.height;
+        tint = self.door_tint;
+    }
+    private part knob @ "knob": Knob {
+        parent_frame = self.frame;
+        mount_offset = vec3(self.width / 2 - 0.05[m], 0[m], self.depth / 2 + 0.05[m]);
+    }
+    public joint swing @ "swing": hinge {
+        parent = self.hinge_left;
+        child = self.door.edge;
+        axis = vec3(0, 1, 0);
+        limits = range(-110[deg], 0[deg]);
+        initial = 0[rad];
+    }
+    public method open_to @ "open-to"(angle: Angle, duration: Time) -> Action {
+        return tween(self.swing, angle, duration);
+    }
+}
+
+private class Knob @ "knob" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param mount_offset @ "mount-offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    geometry = sphere(0.025[m]);
+    appearance = rgba(0.75, 0.75, 0.78, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.mount_offset, quat(1, 0, 0, 0));
+    }
+}
+
+scene Kitchen @ "kitchen" {
+    duration = 2[s];
+    gravity = vector(world, 0[m/s^2], 0[m/s^2], 0[m/s^2]);
+    object cabinet @ "cabinet": Cabinet {
+        placement = pose(world, vec3(0[m], 1.2[m], 0[m]), quat(1, 0, 0, 0));
+        width = 0.8[m];
+        height = 0.7[m];
+    }
+    action open @ "open" = cabinet.open_to(-60[deg], 1[s]);
+    at 0[s] sequence {
+        start open;
+    }
+}
