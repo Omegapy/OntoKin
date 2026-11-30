@@ -2,7 +2,8 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-11-30T03:36Z; Director of C275.
+- Checkpoint time and author identity: 2026-11-30T13:53Z; Director of C275. (Earlier checkpoint
+  03:36Z; the owner answered the pre-launch questions at about 13:51Z.)
 - Task, session, and agent or tool identity: C275. One Claude Code session in the Claude
   desktop application (Code tab), model `claude-opus-5-5`, owner token `c275-b06b2c512abb`.
 - Execution mode, and the entry document or record that declared it: `local`, declared by
@@ -70,22 +71,26 @@
   removed the stale remote-tracking ref of the deleted C274 branch from the main checkout.
 - Repository, actual main SHA/tree, and observation time: Omegapy/OntoKin, main `e4236225`
   (tree `162d909b`), 03:28Z.
-- Active branch/head, open PR, and scope issue: `work/c275-measured-agent-trial` at
-  `e4236225`, not yet pushed. No PR and no issue yet; TASK-004 creates them.
+- Active branch/head, open PR, and scope issue: `work/c275-measured-agent-trial`. The pushed
+  head is read in the commit history. The draft PR is
+  [295](https://github.com/Omegapy/OntoKin/pull/295) and the scope issue is
+  [294](https://github.com/Omegapy/OntoKin/issues/294).
 - Local checkout identity and unpublished changes: the declaration files listed above.
 
 ## Work
 
-- Requirements completed, incomplete, blocked, and excluded: none completed yet. REQ-001 is
-  in progress.
-- Completed acceptance items and last completed gate: TASK-001 (startup report given) and
-  TASK-002 (worktree and environment).
+- Requirements completed, incomplete, blocked, and excluded: none closed yet. The requirements
+  are judged at the audit (TASK-027). REQ-001, REQ-004 and REQ-007 have their records.
+- Completed acceptance items and last completed gate: TASK-001 to TASK-010. That covers the
+  declaration, the issue and draft PR, the recall, the efficiency decision, the analysis
+  specification, the launch helpers, the owner's authorization and answers, and the launch
+  record.
 - Changed artifact paths and exact code/input identities: the task directory, the scope's
   README and EFFORT, and the TRD copy, which has SHA-256 `00b3b5cd…eb83`.
 - Decisions made: none beyond the plan. Two adjustments of `task.json` to the workflow
   check's rules, both stated in PLAN.md: repository paths as artifacts, and REQ-001 on
   TASK-005.
-- Remaining items: TASK-003 (commit) to TASK-031.
+- Remaining items: TASK-011 (measurement before the launch) to TASK-031.
 - Learning checkpoint result and capture preference: not yet; done at closeout.
 
 ## Environment
@@ -138,20 +143,31 @@
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: commit the declaration
-  (TASK-003), push it, and open the scope issue and a draft pull request (TASK-004). Then write
-  the decision record, the analysis specification and the launch helpers (TASK-006 to
-  TASK-008). Stop for the owner's answers of TASK-009 before the launch.
-- The condition that makes that action safe and useful to execute: the workflow check and the
-  documentation verifier pass with the new task.
+- One exact next action, inputs, acceptance gate, and stopping condition: TASK-011. Run
+  `launch/measure_bindings.py` in `../OntoKin-worktrees/c275` against the admission record,
+  with output to `../../OntoKin-local/c275/launch/bindings-before.json`, and expect no
+  difference. Then launch with the exact command line of
+  [LAUNCH-RECORD.md](../../../engineering/localized-repair-c275/LAUNCH-RECORD.md) as a
+  background job, and wait for it. If the session ends while the run executes, the next
+  session inspects `run-state.json`, the processes and the attempt records before anything
+  else. It closes or continues the run only with `qualify_trial.py reconcile` or `continue`
+  (TASK-014). After the run comes the measurement `bindings-after.json` (TASK-015). After
+  that, the client's settings file is restored from the backup beside the run's output and its
+  SHA-256 is compared with `58d6fc87…08d4`.
+- The condition that makes that action safe and useful to execute: the tree is clean at the
+  pushed head, and no other session writes to this worktree. The client's user settings file
+  carries `DISABLE_AUTOUPDATER` until it is restored. Its backup lies in the working output
+  beside the clone, `c275/launch/client-settings.orig.json`.
 
 ## Delivery
 
 - Local checkpoint status: in progress.
-- Verified push state, or unconfirmed: not pushed yet.
+- Verified push state, or unconfirmed: pushed. The remote head equals the local head after
+  every commit, as `git ls-remote` showed.
 - Actual merge/resulting-main checks, or remaining integration gate: PHASE-007.
 - Branch retention/deletion evidence, or exact pending cleanup instruction: not applicable yet.
 - Durable evidence references: none yet.
 - Integration state separate from saved-delivery state: not integrated. No ZIP is required in
   local mode.
-- Published checkpoint revision and readback result: not yet.
+- Published checkpoint revision and readback result: the commit that carries this checkpoint,
+  read back with `git ls-remote`.

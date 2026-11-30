@@ -436,7 +436,7 @@
       "depends_on": [
         "TASK-004"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c274/TRIAL-ADMISSION.json",
         "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
@@ -446,7 +446,10 @@
         "Call the launch command's ceiling check on the recorded entry through the measuring script and expect no problem.",
         "Read the launch record against B1 to B4 of the requirements document."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c274/TRIAL-ADMISSION.json",
+        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
+      ]
     },
     {
       "id": "TASK-010",
@@ -464,7 +467,7 @@
         "TASK-008",
         "TASK-009"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C275/SESSION.md"
       ],
@@ -473,7 +476,10 @@
         "Run `.venv/bin/python -I -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py` and `.venv/bin/python tools/chat_workflow.py check`.",
         "Run `git push` and compare `git ls-remote --heads origin` with the local head."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/workflow/tasks/C275/SESSION.md",
+        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
+      ]
     },
     {
       "id": "TASK-011",
@@ -994,7 +1000,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-009: put the one pre-launch message to the owner (authorization with its ceiling, allowance, client auto-updates, place of the second copy, notices); then TASK-010 commit and TASK-011 measurement.",
+  "next_action": "TASK-011: measure the bindings before the launch in the executing worktree (outside-checkout output), report go or no-go; then TASK-012 launch with the exact command line of LAUNCH-RECORD.md.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/294",
   "sources": {
     "requirements": {
@@ -1027,6 +1033,34 @@
       "answer": "Yes, as the recommendation words it: \"A meaningful efficiency improvement at comparable verified success may justify a larger study and, if confirmed there, further investment.\"",
       "date": "2026-11-29",
       "record": "TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md"
+    },
+    {
+      "decision": "authorization of the measured run with its ceiling (REQ-004)",
+      "asked_at": "TASK-009",
+      "answer": "Yes, 19,958,400: the measured run of the 36 attempts with claude-opus-5-5 at effort medium through Claude Code on the owner's subscription, ceiling 19,958,400 counted tokens (the maximum authorized exposure; no prediction, price or guarantee).",
+      "date": "2026-11-30",
+      "record": "docs/engineering/localized-repair-c274/TRIAL-ADMISSION.json"
+    },
+    {
+      "decision": "the plan allowance observed before the launch (REQ-006)",
+      "asked_at": "TASK-009",
+      "answer": "Plenty left (the owner's own report at about 13:51Z; the session read no figure).",
+      "date": "2026-11-30",
+      "record": "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
+    },
+    {
+      "decision": "the client's automatic updates during the run (DEC-006)",
+      "asked_at": "TASK-009",
+      "answer": "Yes, switch off for the run: env DISABLE_AUTOUPDATER=1 added to the user settings file, to be restored byte for byte after the second measurement.",
+      "date": "2026-11-30",
+      "record": "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
+    },
+    {
+      "decision": "the place of the second copy of the raw records (DEC-008)",
+      "asked_at": "TASK-009",
+      "answer": "Mac internal disk.",
+      "date": "2026-11-30",
+      "record": "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
     }
   ],
   "blockers": [],
