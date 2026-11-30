@@ -24,7 +24,7 @@
   - Different exporters on the two routes; the frozen literal form and the lexical refusal rule; no population interval.
   - No advantage of either route, no result on unseen families, no repeatability of sampling.
 - **Merged.** [PR295](https://github.com/Omegapy/OntoKin/pull/295) merged at `72a4e629`, and the resulting main passed its checks.
-- **Next.** The report recommends **X3**: a focused improvement of OntoKin's Agent interface responses, measured in a separately admitted comparison. The selection is the owner's. The owner's one plan-skill invocation for PLAN-20261130-28EBC13D (DEC-004) is also pending.
+- **Next.** The report recommends **X3**: a focused improvement of OntoKin's Agent interface responses, measured in a separately admitted comparison. The selection is the owner's. On the owner's instruction the plan tracker PLAN-20261130-28EBC13D was retired through the plan skill (revision 4) and committed records-only.
 
 **C274 is complete** ([report](docs/engineering/localized-repair-c274/REPORT.md), [task record](docs/workflow/tasks/C274/task.json), [integration](docs/engineering/localized-repair-c274/INTEGRATION.json), [scope292](https://github.com/Omegapy/OntoKin/issues/292)).
 
@@ -95,7 +95,9 @@ C264 starting inventory: only main/no open PRs; after PR255, `work/c264-required
 
 ## Main integration lease
 
-State: released. Previous owner: `c275-b06b2c512abb`. Acquired at UTC `2026-11-30T14:50:16Z` by `ba2a3f3f511657bcccd5a7de5b28f1b3052382cf`, whose only parent is the observed main `e4236225d383408f14af79cee5e2f9b7a0f95b9e`, expiry `2026-11-30T15:20:16Z`, for the merge of [PR295](https://github.com/Omegapy/OntoKin/pull/295), C275's measured C253 agent trial ([scope294](https://github.com/Omegapy/OntoKin/issues/294), [record](docs/engineering/localized-repair-c275/INTEGRATION.json)); merged at `72a4e629699a53a993cd201e1a2d5c085b8ef24b`, whose resulting-main checks passed; GitHub deleted the head branch on merge, and the local branches and three worktrees were removed; released at UTC `2026-11-30T14:54:51Z` by the closing commit, which carries this line. No write is unknown.
+State: released. Previous owner: `c275-records-retire`. Acquired at UTC `2026-11-30T14:59:45Z` by the commit that carries this line, whose only parent is the observed main `9a6a8bbfa4725db5ee1d90d5e238dfed0e60f261`, for the records-only commit of the retired plan tracker PLAN-20261130-28EBC13D and the regenerated plan and TRD indexes, on the owner's instruction (DEC-004); released by that commit. No write is unknown.
+
+Previous lease: released. Previous owner: `c275-b06b2c512abb`. Acquired at UTC `2026-11-30T14:50:16Z` by `ba2a3f3f511657bcccd5a7de5b28f1b3052382cf`, whose only parent is the observed main `e4236225d383408f14af79cee5e2f9b7a0f95b9e`, expiry `2026-11-30T15:20:16Z`, for the merge of [PR295](https://github.com/Omegapy/OntoKin/pull/295), C275's measured C253 agent trial ([scope294](https://github.com/Omegapy/OntoKin/issues/294), [record](docs/engineering/localized-repair-c275/INTEGRATION.json)); merged at `72a4e629699a53a993cd201e1a2d5c085b8ef24b`, whose resulting-main checks passed; GitHub deleted the head branch on merge, and the local branches and three worktrees were removed; released at UTC `2026-11-30T14:54:51Z` by the closing commit, which carries this line. No write is unknown.
 
 Previous lease: released. Previous owner: `c274-records-owner-decision`. Acquired at UTC `2026-11-30T01:34:27Z` by the commit that carries this line, whose only parent is the observed main `aba480849626edd372d03ba30d051977c8135c2c`, for the records-only commit of the owner's decision to keep PLAN-20261129-EA9AD717 retired; released by that commit. No write is unknown.
 

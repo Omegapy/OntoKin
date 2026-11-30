@@ -87,10 +87,8 @@
   digest of the bound paths is unchanged: `6a6d362d…9fbe9eb`.
 - Decisions made: the owner's four answers before the launch (`task.json` `owner_decisions`).
   The report recommends X3, for the owner's selection.
-- Remaining items:
-  - the owner's one plan-skill invocation for PLAN-20261130-28EBC13D (DEC-004), and then the
-    records-only commit of the tracker and the indexes;
-  - the selection of the next scope.
+- Remaining items: the selection of the next scope. On the owner's instruction the plan tracker
+  PLAN-20261130-28EBC13D was retired (revision 4) and committed records-only with the indexes.
 - Learning checkpoint result and capture preference: disposition `updated`.
   - Three lessons added: `memory-c275-bytecode-in-executing-checkout`,
     `memory-c275-scan-self-match` and `memory-c275-estimate-labels`.
@@ -168,11 +166,8 @@
 ## Continuation
 
 - One exact next action, inputs, acceptance gate, and stopping condition: none in C275. The owner
-  decides two things:
-  1. the plan-skill invocation of DEC-004 for PLAN-20261130-28EBC13D, after which, or without
-     which, the tracker and the regenerated indexes are committed records-only under the lease;
-  2. the next scope. X3 is recommended in
-     [REPORT.md](../../../engineering/localized-repair-c275/REPORT.md), section 14.
+  selects the next scope. X3 is recommended in
+  [REPORT.md](../../../engineering/localized-repair-c275/REPORT.md), section 14.
 - The condition that makes that action safe and useful to execute: the owner's instruction.
 
 ## Delivery

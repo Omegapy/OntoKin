@@ -1189,7 +1189,7 @@
       "docs/engineering/localized-repair-c275/INTEGRATION.json"
     ]
   },
-  "next_action": "None in C275. Awaiting the owner: (1) the one plan-skill invocation of DEC-004 for PLAN-20261130-28EBC13D, after which, or without which, the tracker and the regenerated indexes are committed records-only under the lease; (2) the selection of the next scope. Recommended: X3, a focused improvement of OntoKin's Agent interface responses measured in a separately admitted comparison.",
+  "next_action": "None in C275. Awaiting the owner's selection of the next scope; recommended: X3, a focused improvement of OntoKin's Agent interface responses measured in a separately admitted comparison.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/294",
   "sources": {
     "requirements": {
@@ -1261,6 +1261,13 @@
       "requirement": "REQ-028",
       "observed": "The plan helper shows PLAN-20261130-28EBC13D at revision 3, status ready, validation pass (canonical SHA-256 52842474...c438d47), untracked in the owner's main checkout; it was not changed while the plan ran (DEC-004). This ledger is the record of what was done.",
       "action": "The closing report asks the owner for the one invocation of DEC-004: retire the plan with a reason that names this ledger."
+    },
+    {
+      "at_utc": "2026-11-30T14:59:45Z",
+      "task": "TASK-031",
+      "requirement": "REQ-028",
+      "observed": "On the owner's instruction of 2026-11-30 (\"Retire the plan\"), PLAN-20261130-28EBC13D was retired through the plan skill: revision 4, status retired, reason naming this ledger as the record of what was done; the catalog validates. The tracker and the regenerated plan and TRD indexes are committed records-only under the lease (DEC-004).",
+      "action": "none further"
     }
   ]
 }
