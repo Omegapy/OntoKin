@@ -18,4 +18,10 @@ One OntoKin project through ontokin.agent/0.2 (construction-0.1). Accepted sourc
 | artifact | experimental | A handle to the GLB or the semantic sidecar of a revision (no bytes). | kind |
 | preview | experimental | Render a revision to a contact sheet of four views; the image is returned. | none |
 
+Supported: Set authored literal values of construction-0.1 occurrences; inspect and discover with the service's selectors, filters and cursors; GLB and semantic-sidecar handles; previews with the pinned Blender 5.2.5.
+
+Limits: One project; one source profile; edits replace authored literals only; 20 items per page; 16,384 bytes per result; 30 s per call and 180 s per render; the service's ordinary ceilings.
+
+Known failures: The existing GLB export of a 100-part assembly passes the service's 30,000 ms ceiling on the reference Mac, so its GLB handle and its preview fail; edits and inspection still work.
+
 Help topics: artifacts, edit, inspect, limits, overview, preview, refusals. Call help with one topic.

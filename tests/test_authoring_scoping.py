@@ -72,6 +72,9 @@ class ScopedResultTests(unittest.TestCase):
     def test_filtered_discovery_returns_only_matches_with_a_cursor(self):
         with Project() as project:
             first = project.call("discover", {"filter": "Length", "limit": 2})
+            self.assertEqual(first["interface_state"]["state"], "experimental")
+            for key in ("supported", "limits", "known_failures"):
+                self.assertTrue(first["interface_state"][key])
             self.assertEqual(len(first["items"]), 2)
             self.assertGreater(first["total"], 2)
             self.assertIsNotNone(first["next_cursor"])

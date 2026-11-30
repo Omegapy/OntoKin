@@ -278,4 +278,7 @@ Example `preview`:
   and actions are not listed separately.
 - A preview is a rendering for inspection, not a destination qualification, and no evidence
   about normals. The existing strict-normal failure stays failed.
-- Known failures: none recorded at specification time; the scope's report lists those found.
+- Known failures: the existing GLB export of a 100-part assembly passes the service's 30,000 ms
+  ceiling on the reference Mac, so its GLB handle and its preview fail; edits and inspection still
+  work. `card` and `discover` report the interface's state, supported behavior, limits and known
+  failures from the registry.

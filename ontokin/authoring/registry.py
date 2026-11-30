@@ -109,6 +109,17 @@ FEATURES = {
                        "store": "interface output directory", "artifact": "image/png contact sheet"},
 }
 
+# What discovery and the card report about the interface itself (REQ-010).
+STANDING = {
+    "supported": ("Set authored literal values of construction-0.1 occurrences; inspect and discover with the "
+                  "service's selectors, filters and cursors; GLB and semantic-sidecar handles; previews with the "
+                  "pinned Blender 5.2.5."),
+    "limits": ("One project; one source profile; edits replace authored literals only; 20 items per page; "
+               "16,384 bytes per result; 30 s per call and 180 s per render; the service's ordinary ceilings."),
+    "known_failures": ["The existing GLB export of a 100-part assembly passes the service's 30,000 ms ceiling on the "
+                       "reference Mac, so its GLB handle and its preview fail; edits and inspection still work."],
+}
+
 NOT_COVERED = ("The 21 other historical routes (ontokin.agent/0.1 and 0.3 to 0.22) and their profiles; "
                "creating a project (a host command); module changes; runs, evaluation steps and resets; "
                "surface mesh pages.")
@@ -174,7 +185,9 @@ def card_text() -> str:
     for name, entry in OPERATIONS.items():
         required = ", ".join(entry["schema"]["required"]) or "none"
         lines.append(f"| {name} | {entry['state']} | {entry['purpose']} | {required} |")
-    lines += ["", "Help topics: " + ", ".join(sorted(HELP)) + ". Call help with one topic.", ""]
+    lines += ["", "Supported: " + STANDING["supported"], "", "Limits: " + STANDING["limits"], "",
+              "Known failures: " + " ".join(STANDING["known_failures"]), "",
+              "Help topics: " + ", ".join(sorted(HELP)) + ". Call help with one topic.", ""]
     return "\n".join(lines)
 
 

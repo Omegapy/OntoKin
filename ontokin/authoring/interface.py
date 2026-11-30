@@ -197,7 +197,8 @@ class AuthoringInterface:
         self._raise_unless_succeeded(response, "discovery")
         result = response["result"]
         keep = ("id", "kind", "name", "signature", "description")
-        return {"items": [{k: item.get(k) for k in keep if k in item} for item in result["items"]],
+        return {"interface_state": {"id": INTERFACE_ID, "state": registry.INTERFACE["state"], **registry.STANDING},
+                "items": [{k: item.get(k) for k in keep if k in item} for item in result["items"]],
                 "total": result.get("total"), "next_cursor": response.get("next_cursor")}
 
     def _op_inspect(self, args):

@@ -71,6 +71,12 @@ class RegistryTests(unittest.TestCase):
             self.assertEqual(tool["inputSchema"]["type"], "object")
             self.assertFalse(tool["inputSchema"]["additionalProperties"])
 
+    def test_card_reports_state_supported_behavior_limits_and_known_failures(self):
+        card = registry.card_text()
+        for label in ("(experimental)", "Supported: ", "Limits: ", "Known failures: "):
+            self.assertIn(label, card)
+        self.assertTrue(registry.STANDING["known_failures"])
+
     def test_card_and_help_stay_short(self):
         self.assertLess(len(registry.card_text().encode("utf-8")), 2560)
         for topic in registry.HELP:
