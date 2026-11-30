@@ -73,7 +73,9 @@ C264 starting inventory: only main/no open PRs; after PR255, `work/c264-required
 
 ## Main integration lease
 
-State: released. Previous owner: `c274-records-owner-decision`. Acquired at UTC `2026-11-30T01:34:27Z` by the commit that carries this line, whose only parent is the observed main `aba480849626edd372d03ba30d051977c8135c2c`, for the records-only commit of the owner's decision to keep PLAN-20261129-EA9AD717 retired; released by that commit. No write is unknown.
+State: held. Owner: `c275-b06b2c512abb`. Acquired at UTC `2026-11-30T14:50:16Z` by the commit that carries this line, whose only parent is the observed main `e4236225d383408f14af79cee5e2f9b7a0f95b9e`, expiry `2026-11-30T15:20:16Z`, for the merge of [PR295](https://github.com/Omegapy/OntoKin/pull/295), C275's measured C253 agent trial, its report, its independent audit and the recommended next action ([scope294](https://github.com/Omegapy/OntoKin/issues/294)).
+
+Previous lease: released. Previous owner: `c274-records-owner-decision`. Acquired at UTC `2026-11-30T01:34:27Z` by the commit that carries this line, whose only parent is the observed main `aba480849626edd372d03ba30d051977c8135c2c`, for the records-only commit of the owner's decision to keep PLAN-20261129-EA9AD717 retired; released by that commit. No write is unknown.
 
 Previous lease: released. Previous owner: `c274-records-closing`. Acquired at UTC `2026-11-30T01:09:16Z` by the commit that carries this line, whose only parent is the observed main `b96e670115821c07153525ba2d7d087cd185b720`, for the records-only commit of the retired plan trackers PLAN-20261129-53596DA6 and PLAN-20261129-EA9AD717, the regenerated plan and TRD indexes and C274's closing state after the owner's decisions (DEC-004, DEC-014); released by that commit. No write is unknown.
 
