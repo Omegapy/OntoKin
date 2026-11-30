@@ -171,10 +171,14 @@ def measure_author01(store: Path, inputs: dict, workdir: Path, adapter: bool, fi
         meter.add("edit", edited)
         handle = interface.call("artifact", {"kind": "glb"})
         meter.add("artifact", handle)
-        data = Path(handle["handle"]["path"]).read_bytes()
+        if handle.get("handle", {}).get("state") in ("ready", "stale"):
+            data = Path(handle["handle"]["path"]).read_bytes()
+            glb = {"bytes": len(data), "sha256": sha256(data)}
+        else:  # recorded as it is: the export did not complete inside the service's ceiling
+            glb = {"state": handle.get("handle", {}).get("state"), "handle": handle.get("handle")}
         elapsed = time.perf_counter() - started
         return {"route": "ontokin.author/0.1 in process", "edit": edited, "edit_result_bytes": len(compact(edited)),
-                "glb": {"bytes": len(data), "sha256": sha256(data)}, "elapsed_s": round(elapsed, 3),
+                "glb": glb, "elapsed_s": round(elapsed, 3),
                 "note": "The GLB bytes are read from the handle's path (shared filesystem); no response carries them.",
                 **meter.summary()}
 
