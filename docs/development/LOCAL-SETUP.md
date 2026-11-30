@@ -96,11 +96,18 @@ Node dependencies in yet another way is not recognised, so end such programs by 
 .venv/bin/python tools/check_local.py --timeout 14400 --output-dir ../OntoKin-local/checks/NEW_NAME
 ```
 
-On macOS give the driver a resolved temporary directory. The default one is reached
-through a symbolic link, and tests that refuse symlinked ancestors then do not pass:
+On macOS the default temporary directory is reached through a symbolic link (`/var` to
+`/private/var`), and tests that refuse symlinked ancestors do not pass there. Since C276 the
+driver resolves the directory itself and gives the resolved value to every step, so it needs no
+override; each step's record names the change (`TMPDIR`: `resolved` or `unchanged`). A caller's
+own `TMPDIR` names the directory that is used; a value that is already resolved is passed on
+unchanged.
+
+Commands that run tests outside the driver, such as `python -m unittest` on its own, still need
+the resolved directory on macOS:
 
 ```sh
-TMPDIR="$(cd "$TMPDIR" && pwd -P)/" .venv/bin/python tools/check_local.py --timeout 14400 --output-dir ../OntoKin-local/checks/NEW_NAME
+TMPDIR="$(cd "$TMPDIR" && pwd -P)/" .venv/bin/python -m unittest discover -s tests
 ```
 
 The [baseline record](../engineering/local-migration-20261124/BASELINE-CHECKS.json) shows
@@ -234,7 +241,7 @@ The doctor prints the next exact setup action. The common cases:
 | `Whether a process uses .venv cannot be established` | `ps` or `lsof` is missing, forbidden or failed; the message names the cause | Make them available. Nothing is changed meanwhile |
 | `build/local-environment/.replaced-…` exists | A rebuild did not finish, or the old environment could not be deleted | Inspect it, then delete it |
 | Another setup run is changing this checkout | Two setup runs at once, or a preview beside one | Wait for the first |
-| Many unit tests fail with "symlink", "aliases" or `/private/var` against `/var` | The default macOS temporary directory is a symbolic link | Run with the resolved `TMPDIR` shown above |
+| Many unit tests fail with "symlink", "aliases" or `/private/var` against `/var` | The default macOS temporary directory is a symbolic link | The driver resolves it itself; outside the driver, run with the resolved `TMPDIR` shown above |
 
 Without network access, install from a directory that holds the locked wheels:
 

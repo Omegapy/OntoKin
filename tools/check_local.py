@@ -23,6 +23,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 import uuid
 
@@ -117,6 +118,27 @@ def immutable_workspace_inputs(records: dict) -> dict:
         return name in GENERATED_EXAMPLES or (name.startswith(("examples/visual/", "examples/agent/", "examples/construction/"))
                                                and name.endswith((".glb", ".export.json", ".reference.json")))
     return inventory_records([item for item in records["files"] if not generated(item["path"])])
+
+
+def resolved_temporary_directory(environ: dict[str, str] | None = None) -> tuple[str, dict]:
+    """The temporary directory for child processes, with no symbolic link among its ancestors.
+
+    On macOS the default directory is reached through /var, a symbolic link to /private/var, and
+    tests that refuse symlinked ancestors do not pass there. The driver resolves the directory
+    once: a value that is already resolved, explicit or not, is passed on byte for byte; a value
+    with a symbolic link among its ancestors is replaced by the same directory's resolved path.
+    """
+    environ = os.environ if environ is None else environ
+    given = environ.get("TMPDIR")
+    base = given if given else tempfile.gettempdir()
+    resolved = os.path.realpath(base)
+    if os.path.normpath(base) == resolved:
+        value = given if given else resolved + os.sep
+        change = "unchanged"
+    else:
+        value = resolved + os.sep
+        change = "resolved"
+    return value, {"given": given, "value": value, "change": change}
 
 
 def git_environment(root: Path) -> dict[str, str]:
@@ -400,7 +422,8 @@ def execute_step(step: Step, workspace: Path, output: Path, previous: dict, time
     environment = git_environment(workspace)
     # Unlike a parent-only -B flag, this also reaches ordinary Python descendants.
     environment["PYTHONDONTWRITEBYTECODE"] = "1"
-    record["environment_overrides"] = {"PYTHONDONTWRITEBYTECODE": "1"}
+    environment["TMPDIR"], temporary = resolved_temporary_directory(os.environ)
+    record["environment_overrides"] = {"PYTHONDONTWRITEBYTECODE": "1", "TMPDIR": temporary["change"]}
     started = time.monotonic()
     with log_path.open("x", encoding="utf-8") as log:
         blocked = [name for name in step.requires if previous.get(name, {}).get("status") != "passed"]
