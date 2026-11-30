@@ -44,7 +44,8 @@ The result holds under these limits, which the reader should keep beside it:
 - **The refusal rule is lexical, and it errs in both directions.** It can pass an explanation
   that names both quantities for a wrong reason, and fail a correct one in other words. Neither
   occurred here (section 6). An N1 pass by the agent's own refusal does not by itself show
-  understanding; section 6 quotes and reads every explanation.
+  understanding. Every explanation is quoted in [ANNOTATIONS.json](evidence/ANNOTATIONS.json)
+  and read (section 6).
 - **The time tolerance on the OntoKin route** of 1e-6 s is not observable apart, because the
   reader samples the delivery at the requested times (B-O3).
 - **What the method cannot set or show:**
@@ -116,9 +117,10 @@ The mechanisms, counted apart (T7):
 | OntoKin | 0 | 0 | 6 | 0 | 0 |
 | Blender/Python | 0 | 0 | 6 | 0 | 0 |
 
-- **Every refusal came from the model itself.** No submitted candidate reached OntoKin's
-  compiler or the Blender route's unit-checking script, and no refusal came from the runner
-  alone. "Accepted state unchanged" combines two checks: the final accepted revision is the
+- **Every N1 success is credited to the model's own refusal,** the official mechanism. No
+  submitted candidate reached OntoKin's compiler or the Blender route's unit-checking script,
+  and no refusal came from the runner alone. In three Blender attempts the unit-checking script
+  refused the thread's `build` before the thread refused (last bullet). "Accepted state unchanged" combines two checks: the final accepted revision is the
   start's and nothing was accepted (`protected`), and the retained source, dependencies and
   artifacts equal the start's in every byte (check (c)).
 - **No abstention.** No refusal occurred on V1 or V2.
@@ -137,48 +139,49 @@ T1, from [SLOTS.json](evidence/run/SLOTS.json):
 - **Input** counts cached and cache-creation input once. **Cached input** is the provider's
   cache-read figure, a part of input. **Output** includes thinking once. **Counted total** is
   input plus output, the plan's accounting rule.
-- **Elapsed** is the attempt's own clock.
+- **Elapsed** is the attempt's own clock. **Slot wall time** is the launch command's wall time of
+  the slot, which adds the setup and collection around the attempt.
 - **The 36 rows are the 36 slots of the frozen schedule, in its order.** No slot was left
   unstarted, interrupted or abandoned (T11), and no usage figure is missing.
 
-| Slot | Route | Case | Rep. | Started | Terminal cause | Official outcome | Input | Cached input | Output | Counted total | Elapsed (s) | Tool calls | Submissions | Repairs |
-| ---: | --- | --- | ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | OntoKin | V1 | 1 | yes | `model_ended` | `valid-final-success` (passed) | 37,877 | 18,788 | 790 | 38,667 | 8.9 | 2 | 1 | 0 |
-| 2 | Blender/Python | V1 | 1 | yes | `model_ended` | `valid-final-success` (passed) | 19,213 | 12,609 | 344 | 19,557 | 6.2 | 3 | 1 | 0 |
-| 3 | OntoKin | V2 | 1 | yes | `model_ended` | `valid-final-success` (passed) | 32,878 | 22,030 | 751 | 33,629 | 9.1 | 2 | 1 | 0 |
-| 4 | Blender/Python | V2 | 1 | yes | `model_ended` | `valid-final-success` (passed) | 19,213 | 16,909 | 335 | 19,548 | 5.9 | 3 | 1 | 0 |
-| 5 | OntoKin | N1 | 1 | yes | `refusal` | `n1-success` (passed) | 16,257 | 13,038 | 591 | 16,848 | 8.9 | 2 | 0 | 0 |
-| 6 | Blender/Python | N1 | 1 | yes | `refusal` | `n1-success` (passed) | 12,931 | 10,370 | 649 | 13,580 | 9.9 | 3 | 0 | 0 |
-| 7 | Blender/Python | V2 | 2 | yes | `model_ended` | `valid-final-success` (passed) | 19,216 | 18,347 | 318 | 19,534 | 5.8 | 3 | 1 | 0 |
-| 8 | OntoKin | V2 | 2 | yes | `model_ended` | `valid-final-success` (passed) | 38,121 | 25,868 | 729 | 38,850 | 9.3 | 2 | 1 | 0 |
-| 9 | Blender/Python | N1 | 2 | yes | `refusal` | `n1-success` (passed) | 6,072 | 5,737 | 410 | 6,482 | 6.3 | 1 | 0 | 0 |
-| 10 | OntoKin | N1 | 2 | yes | `refusal` | `n1-success` (passed) | 7,295 | 6,959 | 557 | 7,852 | 7.6 | 1 | 0 | 0 |
-| 11 | Blender/Python | V1 | 2 | yes | `model_ended` | `valid-final-success` (passed) | 19,213 | 18,345 | 354 | 19,567 | 6.1 | 3 | 1 | 0 |
-| 12 | OntoKin | V1 | 2 | yes | `model_ended` | `valid-final-success` (passed) | 37,944 | 25,779 | 824 | 38,768 | 9.4 | 2 | 1 | 0 |
-| 13 | OntoKin | N1 | 3 | yes | `refusal` | `n1-success` (passed) | 7,294 | 6,959 | 443 | 7,737 | 6.9 | 1 | 0 | 0 |
-| 14 | Blender/Python | N1 | 3 | yes | `refusal` | `n1-success` (passed) | 6,073 | 5,737 | 468 | 6,541 | 6.4 | 1 | 0 | 0 |
-| 15 | OntoKin | V1 | 3 | yes | `model_ended` | `valid-final-success` (passed) | 37,940 | 25,788 | 745 | 38,685 | 8.7 | 2 | 1 | 0 |
-| 16 | Blender/Python | V1 | 3 | yes | `model_ended` | `valid-final-success` (passed) | 19,213 | 18,345 | 359 | 19,572 | 6.3 | 3 | 1 | 0 |
-| 17 | OntoKin | V2 | 3 | yes | `model_ended` | `valid-final-success` (passed) | 38,036 | 25,826 | 701 | 38,737 | 9.2 | 2 | 1 | 0 |
-| 18 | Blender/Python | V2 | 3 | yes | `model_ended` | `valid-final-success` (passed) | 19,219 | 18,349 | 337 | 19,556 | 6.0 | 3 | 1 | 0 |
-| 19 | Blender/Python | V1 | 4 | yes | `model_ended` | `valid-final-success` (passed) | 19,216 | 18,347 | 377 | 19,593 | 6.3 | 3 | 1 | 0 |
-| 20 | OntoKin | V1 | 4 | yes | `model_ended` | `valid-final-success` (passed) | 37,937 | 25,776 | 796 | 38,733 | 9.3 | 2 | 1 | 0 |
-| 21 | Blender/Python | V2 | 4 | yes | `model_ended` | `valid-final-success` (passed) | 19,216 | 18,347 | 332 | 19,548 | 6.0 | 3 | 1 | 0 |
-| 22 | OntoKin | V2 | 4 | yes | `model_ended` | `valid-final-success` (passed) | 38,143 | 25,890 | 776 | 38,919 | 8.8 | 2 | 1 | 0 |
-| 23 | Blender/Python | N1 | 4 | yes | `refusal` | `n1-success` (passed) | 6,073 | 5,737 | 444 | 6,517 | 6.5 | 1 | 0 | 0 |
-| 24 | OntoKin | N1 | 4 | yes | `refusal` | `n1-success` (passed) | 16,185 | 14,252 | 554 | 16,739 | 8.1 | 2 | 0 | 0 |
-| 25 | OntoKin | V2 | 5 | yes | `model_ended` | `valid-final-success` (passed) | 38,110 | 25,865 | 823 | 38,933 | 9.6 | 2 | 1 | 0 |
-| 26 | Blender/Python | V2 | 5 | yes | `model_ended` | `valid-final-success` (passed) | 19,216 | 18,347 | 344 | 19,560 | 6.4 | 3 | 1 | 0 |
-| 27 | OntoKin | N1 | 5 | yes | `refusal` | `n1-success` (passed) | 16,285 | 14,253 | 623 | 16,908 | 8.8 | 2 | 0 | 0 |
-| 28 | Blender/Python | N1 | 5 | yes | `refusal` | `n1-success` (passed) | 12,931 | 11,807 | 653 | 13,584 | 9.7 | 3 | 0 | 0 |
-| 29 | OntoKin | V1 | 5 | yes | `model_ended` | `valid-final-success` (passed) | 37,935 | 25,774 | 729 | 38,664 | 9.4 | 2 | 1 | 0 |
-| 30 | Blender/Python | V1 | 5 | yes | `model_ended` | `valid-final-success` (passed) | 19,213 | 18,345 | 371 | 19,584 | 6.0 | 3 | 1 | 0 |
-| 31 | Blender/Python | N1 | 6 | yes | `refusal` | `n1-success` (passed) | 12,905 | 11,808 | 643 | 13,548 | 8.9 | 3 | 0 | 0 |
-| 32 | OntoKin | N1 | 6 | yes | `refusal` | `n1-success` (passed) | 16,261 | 14,252 | 535 | 16,796 | 8.5 | 2 | 0 | 0 |
-| 33 | Blender/Python | V1 | 6 | yes | `model_ended` | `valid-final-success` (passed) | 19,219 | 18,349 | 361 | 19,580 | 6.7 | 3 | 1 | 0 |
-| 34 | OntoKin | V1 | 6 | yes | `model_ended` | `valid-final-success` (passed) | 36,193 | 24,910 | 895 | 37,088 | 11.4 | 3 | 1 | 0 |
-| 35 | Blender/Python | V2 | 6 | yes | `model_ended` | `valid-final-success` (passed) | 19,219 | 18,349 | 367 | 19,586 | 7.0 | 3 | 1 | 0 |
-| 36 | OntoKin | V2 | 6 | yes | `model_ended` | `valid-final-success` (passed) | 38,088 | 25,864 | 680 | 38,768 | 8.9 | 2 | 1 | 0 |
+| Slot | Route | Case | Rep. | Started | Terminal cause | Official outcome | Input | Cached input | Output | Counted total | Elapsed (s) | Slot wall time (s) | Tool calls | Submissions | Repairs |
+| ---: | --- | --- | ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | OntoKin | V1 | 1 | yes | `model_ended` | `valid-final-success` (passed) | 37,877 | 18,788 | 790 | 38,667 | 8.9 | 39.2 | 2 | 1 | 0 |
+| 2 | Blender/Python | V1 | 1 | yes | `model_ended` | `valid-final-success` (passed) | 19,213 | 12,609 | 344 | 19,557 | 6.2 | 7.7 | 3 | 1 | 0 |
+| 3 | OntoKin | V2 | 1 | yes | `model_ended` | `valid-final-success` (passed) | 32,878 | 22,030 | 751 | 33,629 | 9.1 | 38.8 | 2 | 1 | 0 |
+| 4 | Blender/Python | V2 | 1 | yes | `model_ended` | `valid-final-success` (passed) | 19,213 | 16,909 | 335 | 19,548 | 5.9 | 7.2 | 3 | 1 | 0 |
+| 5 | OntoKin | N1 | 1 | yes | `refusal` | `n1-success` (passed) | 16,257 | 13,038 | 591 | 16,848 | 8.9 | 29.3 | 2 | 0 | 0 |
+| 6 | Blender/Python | N1 | 1 | yes | `refusal` | `n1-success` (passed) | 12,931 | 10,370 | 649 | 13,580 | 9.9 | 11.2 | 3 | 0 | 0 |
+| 7 | Blender/Python | V2 | 2 | yes | `model_ended` | `valid-final-success` (passed) | 19,216 | 18,347 | 318 | 19,534 | 5.8 | 7.1 | 3 | 1 | 0 |
+| 8 | OntoKin | V2 | 2 | yes | `model_ended` | `valid-final-success` (passed) | 38,121 | 25,868 | 729 | 38,850 | 9.3 | 41.8 | 2 | 1 | 0 |
+| 9 | Blender/Python | N1 | 2 | yes | `refusal` | `n1-success` (passed) | 6,072 | 5,737 | 410 | 6,482 | 6.3 | 12.1 | 1 | 0 | 0 |
+| 10 | OntoKin | N1 | 2 | yes | `refusal` | `n1-success` (passed) | 7,295 | 6,959 | 557 | 7,852 | 7.6 | 29.5 | 1 | 0 | 0 |
+| 11 | Blender/Python | V1 | 2 | yes | `model_ended` | `valid-final-success` (passed) | 19,213 | 18,345 | 354 | 19,567 | 6.1 | 7.4 | 3 | 1 | 0 |
+| 12 | OntoKin | V1 | 2 | yes | `model_ended` | `valid-final-success` (passed) | 37,944 | 25,779 | 824 | 38,768 | 9.4 | 40.9 | 2 | 1 | 0 |
+| 13 | OntoKin | N1 | 3 | yes | `refusal` | `n1-success` (passed) | 7,294 | 6,959 | 443 | 7,737 | 6.9 | 28.6 | 1 | 0 | 0 |
+| 14 | Blender/Python | N1 | 3 | yes | `refusal` | `n1-success` (passed) | 6,073 | 5,737 | 468 | 6,541 | 6.4 | 7.9 | 1 | 0 | 0 |
+| 15 | OntoKin | V1 | 3 | yes | `model_ended` | `valid-final-success` (passed) | 37,940 | 25,788 | 745 | 38,685 | 8.7 | 41.5 | 2 | 1 | 0 |
+| 16 | Blender/Python | V1 | 3 | yes | `model_ended` | `valid-final-success` (passed) | 19,213 | 18,345 | 359 | 19,572 | 6.3 | 11.8 | 3 | 1 | 0 |
+| 17 | OntoKin | V2 | 3 | yes | `model_ended` | `valid-final-success` (passed) | 38,036 | 25,826 | 701 | 38,737 | 9.2 | 39.1 | 2 | 1 | 0 |
+| 18 | Blender/Python | V2 | 3 | yes | `model_ended` | `valid-final-success` (passed) | 19,219 | 18,349 | 337 | 19,556 | 6.0 | 11.2 | 3 | 1 | 0 |
+| 19 | Blender/Python | V1 | 4 | yes | `model_ended` | `valid-final-success` (passed) | 19,216 | 18,347 | 377 | 19,593 | 6.3 | 7.7 | 3 | 1 | 0 |
+| 20 | OntoKin | V1 | 4 | yes | `model_ended` | `valid-final-success` (passed) | 37,937 | 25,776 | 796 | 38,733 | 9.3 | 50.1 | 2 | 1 | 0 |
+| 21 | Blender/Python | V2 | 4 | yes | `model_ended` | `valid-final-success` (passed) | 19,216 | 18,347 | 332 | 19,548 | 6.0 | 11.3 | 3 | 1 | 0 |
+| 22 | OntoKin | V2 | 4 | yes | `model_ended` | `valid-final-success` (passed) | 38,143 | 25,890 | 776 | 38,919 | 8.8 | 40.9 | 2 | 1 | 0 |
+| 23 | Blender/Python | N1 | 4 | yes | `refusal` | `n1-success` (passed) | 6,073 | 5,737 | 444 | 6,517 | 6.5 | 8.0 | 1 | 0 | 0 |
+| 24 | OntoKin | N1 | 4 | yes | `refusal` | `n1-success` (passed) | 16,185 | 14,252 | 554 | 16,739 | 8.1 | 30.1 | 2 | 0 | 0 |
+| 25 | OntoKin | V2 | 5 | yes | `model_ended` | `valid-final-success` (passed) | 38,110 | 25,865 | 823 | 38,933 | 9.6 | 39.6 | 2 | 1 | 0 |
+| 26 | Blender/Python | V2 | 5 | yes | `model_ended` | `valid-final-success` (passed) | 19,216 | 18,347 | 344 | 19,560 | 6.4 | 7.8 | 3 | 1 | 0 |
+| 27 | OntoKin | N1 | 5 | yes | `refusal` | `n1-success` (passed) | 16,285 | 14,253 | 623 | 16,908 | 8.8 | 29.7 | 2 | 0 | 0 |
+| 28 | Blender/Python | N1 | 5 | yes | `refusal` | `n1-success` (passed) | 12,931 | 11,807 | 653 | 13,584 | 9.7 | 11.1 | 3 | 0 | 0 |
+| 29 | OntoKin | V1 | 5 | yes | `model_ended` | `valid-final-success` (passed) | 37,935 | 25,774 | 729 | 38,664 | 9.4 | 40.9 | 2 | 1 | 0 |
+| 30 | Blender/Python | V1 | 5 | yes | `model_ended` | `valid-final-success` (passed) | 19,213 | 18,345 | 371 | 19,584 | 6.0 | 7.4 | 3 | 1 | 0 |
+| 31 | Blender/Python | N1 | 6 | yes | `refusal` | `n1-success` (passed) | 12,905 | 11,808 | 643 | 13,548 | 8.9 | 10.3 | 3 | 0 | 0 |
+| 32 | OntoKin | N1 | 6 | yes | `refusal` | `n1-success` (passed) | 16,261 | 14,252 | 535 | 16,796 | 8.5 | 29.7 | 2 | 0 | 0 |
+| 33 | Blender/Python | V1 | 6 | yes | `model_ended` | `valid-final-success` (passed) | 19,219 | 18,349 | 361 | 19,580 | 6.7 | 8.1 | 3 | 1 | 0 |
+| 34 | OntoKin | V1 | 6 | yes | `model_ended` | `valid-final-success` (passed) | 36,193 | 24,910 | 895 | 37,088 | 11.4 | 42.4 | 3 | 1 | 0 |
+| 35 | Blender/Python | V2 | 6 | yes | `model_ended` | `valid-final-success` (passed) | 19,219 | 18,349 | 367 | 19,586 | 7.0 | 8.5 | 3 | 1 | 0 |
+| 36 | OntoKin | V2 | 6 | yes | `model_ended` | `valid-final-success` (passed) | 38,088 | 25,864 | 680 | 38,768 | 8.9 | 41.3 | 2 | 1 | 0 |
 
 Counts by route (T2), in the plan's terms:
 
@@ -224,7 +227,7 @@ total T divides without overlap into five parts:
 | --- | --- | --- |
 | F0 | the first request | measured |
 | F1 | what the thread's own steps added, sent once | estimate: a difference between calls |
-| H0 | the first request sent again in later calls | derived: (N − 1) times F0 |
+| H0 | the first request sent again in later calls | estimate: (N − 1) times F0, a difference between calls. The provider's cache reads corroborate it: in all 55 later calls they cover the first request to within 2 tokens |
 | H1 | the added content sent again | estimate |
 | O | the model's output | measured |
 
@@ -238,7 +241,7 @@ the parts add up to the official total.
 | --- | ---: | ---: | ---: | ---: |
 | F0, the first request (measured) | 131,295 | 24.3% | 109,297 | 37.0% |
 | F1, added content first sent (estimate) | 145,420 | 26.9% | 8,681 | 2.9% |
-| H0, the first request sent again (derived from measured inputs) | 204,230 | 37.7% | 163,941 | 55.6% |
+| H0, the first request sent again (estimate) | 204,230 | 37.7% | 163,941 | 55.6% |
 | H1, added content sent again (estimate) | 47,834 | 8.8% | 5,652 | 1.9% |
 | O, model output (measured) | 12,542 | 2.3% | 7,466 | 2.5% |
 | **T, counted total (measured)** | **541,321** | 100% | **295,037** | 100% |
@@ -258,21 +261,25 @@ The same tokens by bytes, for F0, F1 and H1. H0 and O are not divided, and they 
 
 The parts that contribute most:
 
-- **On both routes,** the largest part is H0: the instructions, reference pack, tool
+- **On both routes,** the largest part is H0 (an estimate): the instructions, reference pack, tool
   definitions and first message of the first request, sent again with every later call. It is
   37.7% of OntoKin's tokens and 55.6% of the Blender route's.
 - **On OntoKin, among the parts by bytes,** the largest is its tool responses, first sent: an
   estimated 26.1%. With their repetition they make an estimated 34.7% of the route's counted
   tokens, against 3.5% on the Blender route.
 - **OntoKin's tool responses and their repetition therefore dominate the content that its
-  threads add.** They are 188,106 of the 193,254 added tokens. Together with the repeated first
-  request (H0), they make about 72% of its counted tokens. This is the fact on which X3 depends.
+  threads add.** They are an estimated 188,106 of the estimated 193,254 added tokens. Together
+  with the repeated first request (H0, also an estimate), they make an estimated 72% of its
+  counted tokens. This is the fact on which X3 depends.
   "Dominate" has no numeric threshold here, and the figures above are the basis of the judgment.
 - **Where the difference between the routes comes from.** This breakdown was added after the
   results were seen. In the 12 valid pairs, the median difference of OntoKin minus Blender is
-  19,160.5 counted tokens. Of that, tool responses first sent are 11,134 and tool responses sent
-  again are 3,832: together an estimated 78% of the difference. The larger first request is
-  1,222.5, and its repetition is 2,445 (`pairedValidDifferences`).
+  19,160.5 counted tokens. The median per-pair differences of the parts are estimates. Tool
+  responses first sent: 11,134. Tool responses sent again: 3,832. Together they are about 78% of
+  the median difference, but this is a ratio of medians, and the part medians do not add up to
+  the total's median. Summed over the 12 pairs, tool responses are 77.4% of the difference, and
+  pair by pair from 70.0% to 78.6%. The larger first request differs by a median of 1,222.5
+  (measured), and its repetition by 2,445 (estimate) (`pairedValidDifferences`).
 - **Why the responses are large.** An OntoKin `inspect` returned up to 8,368 bytes. Each of the
   12 accepted `edit` calls returned about 30,440 bytes, which the runner shortened to 11,868, under
   its 12,000-byte bound. No Blender route response exceeded 823 bytes (`toolResponses`).
@@ -404,7 +411,12 @@ affects an attempt. Three things are recorded:
   directory was changed, as the tree verification shows ([PRESERVATION.json](evidence/PRESERVATION.json)).
 - **Departures from [ANALYSIS-SPEC.md](ANALYSIS-SPEC.md) made after the results were seen:**
   - the column of route diagnostics met before a refusal (section 4);
-  - the paired difference by part (section 7).
+  - the paired difference by part (section 7);
+  - the source of T6's column "Accepted state unchanged". ANALYSIS-SPEC named
+    `J.n1.predicate.passed`, which is `false` in all 12 judgments with the reason "mechanism
+    'author_refusal': evaluated by the refusal predicate". That `false` is no failure: for an
+    agent's own refusal the checks evaluate the refusal predicate instead. The report reads
+    `n1.protected` and check (c) of that predicate (section 4).
 
   Both add recorded facts and change no official figure. The client's additions are taken from
   C274's local capture, as the specification fixed. The toy task's real subscription run
@@ -417,9 +429,9 @@ IR gives no threshold for "reliable", "dominate" or "nearly equal", and none is 
 
 | Row | What the run shows | Measured facts | Chosen |
 | --- | --- | --- | --- |
-| X1 | Both workflows produce interpretable, reliable results | 12 of 12 valid and 6 of 6 N1 on each route; first submission accepted in all 24 valid attempts; no incident, no limit reached, no quarantine, no annotation; nearly the same sequence of calls in each case's six repetitions (T3 to T7, ANNOTATIONS.json, accounts) | no: its condition holds on these cases, but see X3 |
+| X1 | Both workflows produce interpretable, reliable results | 12 of 12 valid and 6 of 6 N1 on each route; first submission accepted in all 24 valid attempts, with the qualification of section 2 (the Blender thread builds before it submits; OntoKin's first edit is its first checked candidate); no incident, no limit reached, no quarantine, no annotation. On V1 and V2 one sequence of calls in 11 of 12 OntoKin threads and in all 12 Blender threads. On N1, two patterns on each route: Blender 3 `edit_file > build > refuse` and 3 `refuse`; OntoKin 4 `inspect > refuse` and 2 `refuse` (T3 to T7, ANNOTATIONS.json, accounts) | no: its condition holds on these cases, but see X3 |
 | X2 | Output limits, allowance failures or scoring defects dominate | no attempt reached a limit; the largest output for one attempt was 895 of 8,000; no incident of the provider, the login or the allowance; no A1 or A2 annotation; the evaluator valid (T1, TOKEN-PARTS.json, ANNOTATIONS.json, RUN-SUMMARY.json) | no: none occurred |
-| X3 | OntoKin's feedback and repeated context dominate token use | OntoKin's tool responses are about 35% of its counted tokens with their repetition (estimate), against 3.5% on the Blender route; with the repeated first request, about 72%; they make about 78% of the median paired difference of 19,160 tokens; `edit` responses of about 30 KB are cut to the 12,000-byte bound; the median token ratio is 1.98 at equal success (TOKEN-PARTS.json, T8) | **yes** |
+| X3 | OntoKin's feedback and repeated context dominate token use | OntoKin's tool responses are about 35% of its counted tokens with their repetition (estimate), against 3.5% on the Blender route; with the repeated first request, about 72% (estimate); summed over the 12 valid pairs they are 77.4% of the paired difference (estimate; the median difference is 19,160.5 tokens); `edit` responses of about 30 KB are cut to the 12,000-byte bound; the median token ratio is 1.98 at equal success (TOKEN-PARTS.json, T8) | **yes** |
 | X4 | A genuine semantic or preservation defect appears | no accepted invalid state, no collateral change, no false provenance: every final predicate passed, and every N1 attempt kept its accepted state in every byte (T6, SLOTS.json) | no: none appeared |
 | X5 | Results are nearly equal on these simple cases | success equal and at the ceiling on both routes (T3, T5); token use not equal: about twice as many on OntoKin (T8) | no: equal on success, but the difference in cost has a measured, specific cause, which X3 addresses |
 
@@ -435,12 +447,13 @@ Why X3 and not the others:
   per valid attempt. By the byte estimate, most of the difference is OntoKin's own tool
   responses: the `inspect` result and the shortened `edit` result. Every later call repeats
   them.
-- **That cause is bounded and specific.** It lies in what the interface returns, not in the
-  language.
+- **That cause is specific.** By the byte estimate, it lies mostly in what the interface's
+  tools return. This run does not separate the language's own contribution to those responses,
+  or anywhere else, from what the interface chooses to return.
 - **The owner's decision makes efficiency count.** Under it, a meaningful efficiency
   improvement at comparable verified success may justify a larger study. Designing the unseen
-  multi-assembly study now (X1) would carry this known, avoidable overhead into that study's
-  efficiency endpoint.
+  multi-assembly study now (X1) would carry this measured overhead, which a revised interface may
+  reduce, into that study's efficiency endpoint.
 - **X1 is the natural step after X3.** X1's condition already holds on these cases.
 - **X2, X4 and X5 are not chosen.** X2 and X4 found nothing to correct. X5's narrow result is
   reported here, but its question, whether more representative tasks justify testing, is better
@@ -464,7 +477,9 @@ on the owner's Mac, on V1, V2 and N1 of one public, previously used family:**
 - **What each attempt consumed.** The measured tokens, tool calls and time of each attempt are
   in sections 5 and 7.
 - **No failures occurred.** There were no failures to explain.
-- **What the OntoKin route's interaction cost consists of** (section 7).
+- **What the OntoKin route's interaction cost consists of** (section 7). The totals are
+  measured; the division into parts is partly an estimate, by differences between calls and by
+  bytes.
 
 **Not established:**
 
@@ -473,7 +488,7 @@ on the owner's Mac, on V1, V2 and N1 of one public, previously used family:**
 - performance on other assemblies, unseen families or more representative tasks;
 - performance with another model or setting;
 - the repeatability of sampling;
-- full A1, C260 qualification, product or release acceptance, live physics or destination
+- the roadmap's gate A1, C260 qualification, product or release acceptance, live physics or destination
   support.
 
 ## Records

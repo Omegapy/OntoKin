@@ -30,7 +30,7 @@ and unqualified.
 | --- | --- | --- | --- |
 | T1 | A model-facing trial runner with enforced budgets | met | Used for the measured run; no attempt reached a limit. |
 | T2 | The neutral task sheet | met | Unchanged. |
-| T3 | Matched reference packs | met | Unchanged. Their share of each route's tokens is measured ([REPORT.md](REPORT.md), section 7). |
+| T3 | Matched reference packs | met | Unchanged. Their share of each route's tokens is estimated by bytes ([REPORT.md](REPORT.md), section 7). |
 | T4 | The exact model snapshot | met | As B3. |
 | T5 | The fixed context of each route | met | Unchanged. |
 | T6 | A check of the information that trial agents receive | met, with its named limit | The account's email address still reaches every thread; isolation from the account identity is not established. |
@@ -111,10 +111,11 @@ facts and the reasons.
 - **Why:**
   - in this run OntoKin's tool responses were about 35% of its counted tokens with their
     repetition (estimate);
-  - they make about 78% of the median paired difference of 19,160 tokens per valid attempt;
+  - summed over the 12 valid pairs, they make 77.4% of the paired difference in counted tokens
+    (estimate; from 70.0% to 78.6% pair by pair; the median difference is 19,160.5 tokens);
   - the `edit` response is about 30 KB before shortening.
 - **How it would be measured:** in a separately admitted, separately versioned comparison
   authorized by the owner.
 - **How it bears on the later study:** that study would measure the interface as it stands
-  then. Doing X3 first avoids carrying a known, avoidable cost into that study's efficiency
-  endpoint.
+  then. Doing X3 first avoids carrying a measured overhead, which a revised interface may
+  reduce, into that study's efficiency endpoint.

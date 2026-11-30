@@ -254,9 +254,15 @@ def paired_part_differences(rows: list[dict]) -> dict:
     keys = list(pairs[0]["difference"])
     median = {k: round(statistics.median(p["difference"][k] for p in pairs), 1) for k in keys}
     tool = median["F1.toolResponses"] + median["H1.toolResponses"]
+    tool_of = lambda p: p["difference"]["F1.toolResponses"] + p["difference"]["H1.toolResponses"]  # noqa: E731
+    per_pair = [tool_of(p) / p["difference"]["T"] for p in pairs if p["difference"]["T"]]
+    summed_t = sum(p["difference"]["T"] for p in pairs)
     return {"pairs": len(pairs), "medianDifferenceByPart": median,
             "toolResponsesShareOfMedianDifference": round(tool / median["T"], 4) if median["T"] else None,
-            "kind": "F0, O and T are measured; H0 is derived from measured inputs; the tool-response and earlier-output parts are estimates by bytes",
+            "toolResponsesShareOfMedianDifferenceNote": "a ratio of medians: the medians of the per-pair differences of the two tool-response parts over the median of the per-pair total differences; the part medians do not add up to the total's median",
+            "toolResponsesShareOfSummedDifference": round(sum(tool_of(p) for p in pairs) / summed_t, 4) if summed_t else None,
+            "toolResponsesSharePerPair": {"min": round(min(per_pair), 4), "max": round(max(per_pair), 4)} if per_pair else None,
+            "kind": "F0, O and T are measured; H0 is an estimate (a difference between calls), corroborated by the provider's cache reads; the tool-response and earlier-output parts are estimates by bytes",
             "addedAfterResults": True, "rows": pairs}
 
 

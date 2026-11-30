@@ -87,6 +87,7 @@ The local agent's readings, not facts of the record:
   check first, and three refused at once. The OntoKin explanations all say that the value
   would be rejected: five name `OKL-E-UNIT`, and one names "a unit error". That is a prediction,
   which the threads did not observe. See [ANNOTATIONS.json](../ANNOTATIONS.json) for the quotes.
-- **Reading:** the threads' behaviour was nearly the same across the six repetitions of each case
-  on each route. Sampling could not be fixed, so this is an observation on these runs and no
-  guarantee of repeatability.
+- **Reading:** on V1 and V2 the threads' behaviour was nearly the same across the six
+  repetitions: one sequence of calls in 11 of 12 OntoKin threads and in all 12 Blender threads.
+  On N1 each route showed two patterns, as the table above counts them. Sampling could not be
+  fixed, so this is an observation on these runs and no guarantee of repeatability.
