@@ -104,7 +104,9 @@ C264 starting inventory: only main/no open PRs; after PR255, `work/c264-required
 
 ## Main integration lease
 
-State: released. Previous owner: `c275-records-retire`. Acquired at UTC `2026-11-30T14:59:45Z` by the commit that carries this line, whose only parent is the observed main `9a6a8bbfa4725db5ee1d90d5e238dfed0e60f261`, for the records-only commit of the retired plan tracker PLAN-20261130-28EBC13D and the regenerated plan and TRD indexes, on the owner's instruction (DEC-004); released by that commit. No write is unknown.
+State: held. Owner: `c276-05ef773d873b`. Acquired at UTC `2026-11-30T23:10:17Z` by the commit that carries this line, whose only parent is the observed main `7f8459ede6707f3cb44d1aab9eb47e6730988440`, expiry `2026-11-30T23:40:17Z`, for the merge of [PR297](https://github.com/Omegapy/OntoKin/pull/297), C276's authoring loop on the keyed rack and the adoption of the direction of 2026-11-30 ([scope296](https://github.com/Omegapy/OntoKin/issues/296)), and the closing records.
+
+Previous lease: released. Previous owner: `c275-records-retire`. Acquired at UTC `2026-11-30T14:59:45Z` by the commit that carries this line, whose only parent is the observed main `9a6a8bbfa4725db5ee1d90d5e238dfed0e60f261`, for the records-only commit of the retired plan tracker PLAN-20261130-28EBC13D and the regenerated plan and TRD indexes, on the owner's instruction (DEC-004); released by that commit. No write is unknown.
 
 Earlier lease records: [lease history](docs/engineering/authoring-loop-c276/history/MAIN-INTEGRATION-LEASE-HISTORY.md), moved there unchanged by C276.
 
