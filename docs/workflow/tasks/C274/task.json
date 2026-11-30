@@ -3,7 +3,7 @@
   "id": "C274",
   "title": "C253 agent trial preparation and admission",
   "intent": "Make the frozen C253 comparison executable by one pinned model on both admitted routes and admit it for execution without executing it: the smallest trial runner with fixed inputs, enforced limits and complete attempt records, the open controls closed, one documented launch command and a reviewed admission record beside the unchanged run plan.",
-  "status": "blocked",
+  "status": "done",
   "execution_mode": "local",
   "owner": "c274-4ca489dc9669",
   "branch": "work/c274-agent-trial-preparation",
@@ -139,21 +139,23 @@
       "id": "REQ-012",
       "description": "What a model actually receives is recorded in full and checked",
       "acceptance": "All 4 acceptance criteria of REQ-012 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
-      "status": "not_done",
+      "status": "done",
       "evidence": [
-        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md",
+        "docs/engineering/localized-repair-c274/TRIAL-ADMISSION.json"
       ],
-      "note": "acceptance line 1: with the cli method the record holds what the runner gives the client and everything it emits, not the exact bytes the client sends to the provider (TRIAL-ADMISSION.json limits); the owner decides whether to accept the named limit"
+      "note": "Line 1 is a named limit that the owner accepted on 2026-11-30 (owner_waivers)."
     },
     {
       "id": "REQ-013",
       "description": "The real token and time workload is measured before the limits are judged",
       "acceptance": "All 5 acceptance criteria of REQ-013 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
-      "status": "not_done",
+      "status": "done",
       "evidence": [
-        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md",
+        "docs/engineering/localized-repair-c274/TRIAL-ADMISSION.json"
       ],
-      "note": "acceptance line 1: tokens were counted for V1's composition per route, the other cases estimated from bytes (WORKLOAD.md); the owner decides whether to accept it"
+      "note": "Line 1 is a named limit that the owner accepted on 2026-11-30 (owner_waivers)."
     },
     {
       "id": "REQ-014",
@@ -258,11 +260,12 @@
       "id": "REQ-025",
       "description": "The tolerance boundaries are exercised through the complete checking path",
       "acceptance": "All 3 acceptance criteria of REQ-025 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
-      "status": "not_done",
+      "status": "done",
       "evidence": [
-        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md",
+        "docs/engineering/localized-repair-c274/TRIAL-ADMISSION.json"
       ],
-      "note": "acceptance line 1: on the OntoKin route the 1e-6 s time tolerance is not observable apart (B-O3, CONTROLS.md); the owner decides whether to accept the limit"
+      "note": "Line 1 is a named limit that the owner accepted on 2026-11-30 (owner_waivers)."
     },
     {
       "id": "REQ-026",
@@ -349,11 +352,12 @@
       "id": "REQ-035",
       "description": "The plan tracker of C273 is reconciled through its own workflow",
       "acceptance": "All 2 acceptance criteria of REQ-035 in TRDs/trd_c253-agent-trial-preparation-and-admission_2026-11-29.md (revision 4), which states the requirement in full.",
-      "status": "not_done",
+      "status": "done",
       "evidence": [
-        "docs/engineering/localized-repair-c274/REQUIREMENTS-AUDIT.md"
+        "Implementation_Plans/Plan_c253-blender-python-route-and-comparison-package_2026-11-29_53596DA6/plan.json",
+        "Implementation_Plans/Plan_c253-agent-trial-preparation-and-admission_2026-11-29_EA9AD717/plan.json"
       ],
-      "note": "acceptance line 2 waits for the owner's invocation of the plan skill to retire PLAN-20261129-53596DA6 (DEC-014); the session reported the mismatch and the invocation"
+      "note": "The owner invoked the plan skill on 2026-11-30: PLAN-20261129-53596DA6 retired (revision 5) with the reason that C273 closed under its task ledger; C273's evidence and ledger unchanged and nothing of C273 run again."
     },
     {
       "id": "REQ-036",
@@ -1890,7 +1894,115 @@
       ]
     }
   ],
-  "checks": [],
+  "checks": [
+    {
+      "name": "runner controls (54), parity (6), access boundary (50 with code probes) and boundary controls (6) at the code-final revision baca68bb",
+      "command": ".venv/bin/python -I -B docs/engineering/localized-repair-c274/runner/controls.py --out <new>; runner/parity_through_runner.py; runner/access_boundary.py --scan; checks/boundary_controls.py",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c274/CONTROLS.md",
+        "docs/engineering/localized-repair-c274/evidence/controls/RUNNER-CONTROLS.json",
+        "docs/engineering/localized-repair-c274/evidence/controls/ACCESS-BOUNDARY.json"
+      ]
+    },
+    {
+      "name": "schedule test of the launch command with the fake provider, 36 attempts, at baca68bb",
+      "command": ".venv/bin/python -I -B docs/engineering/localized-repair-c274/runner/qualify_trial.py run --admission <draft> --provider fake --out <new>",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c274/evidence/schedule-run/SCHEDULE-RUN.json",
+        "docs/engineering/localized-repair-c274/evidence/schedule-run/FEEDBACK-SCAN.json"
+      ]
+    },
+    {
+      "name": "C273's scripted package at baca68bb",
+      "command": ".venv/bin/python -I -B docs/engineering/localized-repair-c273/harness/package.py --output-dir <new>",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c274/evidence/c273-package/PACKAGE-RUN.json"
+      ]
+    },
+    {
+      "name": "focused tests of the runner (40) and the checks (79) at baca68bb and on the resulting main f0c46dcb",
+      "command": ".venv/bin/python -m unittest discover -s docs/engineering/localized-repair-c274/runner -p 'test_*.py'; the same for checks",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c274/evidence/CHECKS.json",
+        "docs/engineering/localized-repair-c274/INTEGRATION.json"
+      ]
+    },
+    {
+      "name": "received-information check against the local recorder (no model)",
+      "command": ".venv/bin/python -I -B docs/engineering/localized-repair-c274/runner/received.py --out <new> --toy-bodies <dir> --toy-record <dir>",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c274/evidence/received-information/RECEIVED.json"
+      ]
+    },
+    {
+      "name": "routine driver at ade58e69 (resolved TMPDIR)",
+      "command": "TMPDIR=<resolved>/ .venv/bin/python tools/check_local.py --timeout 14400 --output-dir <new>",
+      "result": "failed",
+      "required": false,
+      "evidence": [
+        "docs/engineering/localized-repair-c274/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "routine driver classified against main's recorded run at 3b723bd4: known baseline only",
+      "command": "comparison of failing test identifiers, failure blocks and skips with main's recorded run",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c274/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "documentation verifier",
+      "command": ".venv/bin/python -I -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c274/evidence/CHECKS.json",
+        "docs/engineering/localized-repair-c274/INTEGRATION.json"
+      ]
+    },
+    {
+      "name": "workflow check and the workflow tests (278)",
+      "command": ".venv/bin/python -B tools/chat_workflow.py check; .venv/bin/python -m unittest tests.test_chat_workflow tests.test_workflow_memory tests.test_doctor_local",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c274/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "knowledge-summary drift check",
+      "command": ".venv/bin/python -B tools/chat_workflow.py knowledge-summary --check",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c274/evidence/CHECKS.json",
+        "docs/engineering/localized-repair-c274/INTEGRATION.json"
+      ]
+    },
+    {
+      "name": "independent review (three rounds; review 3: no mandatory finding, E1 to E8 established)",
+      "command": "a fresh-context subagent per docs/workflow/tasks/C274/WORKER-REVIEW.md",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c274/evidence/review-3/REVIEW.md",
+        "docs/engineering/localized-repair-c274/evidence/review-1/REVIEW.md",
+        "docs/engineering/localized-repair-c274/evidence/review-2/REVIEW.md"
+      ]
+    }
+  ],
   "completion": {
     "implementation_commit": "ce77ed7152d90ab073b2ed5400726eee72fe612b",
     "merge_commit": "f0c46dcb68c2ab3781a55360658b81d3ba45ae42",
@@ -1963,15 +2075,67 @@
       "answer": "Amend: inputPlusOutputTokensPerAttempt 32,000 to 128,000 for both routes; temperature and topP not settable; seed and serving fingerprint null; everything else unchanged",
       "date": "2026-11-29",
       "record": "docs/engineering/localized-repair-c274/PLAN-DECISION.md"
+    },
+    {
+      "decision": "C273's plan tracker and this plan's tracker (REQ-035, DEC-004, DEC-014)",
+      "asked_at": "closing (TASK-052)",
+      "answer": "Use the to-implementation-plan skill: retire PLAN-20261129-53596DA6 (C273 closed under its task ledger) and set PLAN-20261129-EA9AD717 to its finished state, retired per DEC-004; commit the trackers and indexes records-only",
+      "date": "2026-11-30",
+      "record": "Implementation_Plans/Plan_c253-blender-python-route-and-comparison-package_2026-11-29_53596DA6/plan.json"
+    },
+    {
+      "decision": "the named limits of REQ-012, REQ-013 and REQ-025",
+      "asked_at": "closing (TASK-052)",
+      "answer": "Accepted all three for the admission",
+      "date": "2026-11-30",
+      "record": "docs/workflow/tasks/C274/task.json owner_waivers"
+    },
+    {
+      "decision": "the reading of REQ-009's third line (review 1, N11)",
+      "asked_at": "closing (TASK-052)",
+      "answer": "Confirmed: a route's own 'valid' and 'invalid' about a program, and the tool name validate, are permitted native feedback, not marks of the expected outcome (trial contract section 7)",
+      "date": "2026-11-30",
+      "record": "docs/engineering/localized-repair-c274/TRIAL-CONTRACT.md"
+    },
+    {
+      "decision": "the terms of the refusal rule (review 1, N5)",
+      "asked_at": "closing (TASK-052)",
+      "answer": "Keep the frozen terms; the stated limit goes into the following scope's report",
+      "date": "2026-11-30",
+      "record": "docs/engineering/localized-repair-c274/REMAINING-REQUIREMENTS.md"
     }
   ],
-  "next_action": "Awaiting the owner: the decisions in blockers; then the run of the 36 attempts as a scope of its own, with the owner's authorization of the measured run and its ceiling (at least 19,958,400 counted tokens).",
-  "blockers": [
-    "REQ-035: the owner's invocation of the plan skill to retire PLAN-20261129-53596DA6 (DEC-014) and the records-only commit of the tracker indexes (DEC-004)",
-    "REQ-012, REQ-013, REQ-025: the owner's acceptance of the named limits (the client's exact bytes, per-case token counts, the OntoKin time tolerance B-O3)",
-    "The owner's confirmation of the reading of REQ-009's third line (review 1, N11) and the decision on the refusal rule's terms (N5)"
+  "next_action": "None in C274. The following scope, when the owner selects it: the run of the 36 attempts, with the owner's authorization of the measured run and its ceiling (at least 19,958,400 counted tokens).",
+  "blockers": [],
+  "owner_waivers": [
+    {
+      "requirement": "REQ-012",
+      "acceptance_line": 1,
+      "limit": "With the Claude Code method the record holds what the runner gives the client and everything the client emits, not the client's exact bytes to the provider; the client's additions are established by the capture on a local recorder (TRIAL-ADMISSION.json limits).",
+      "decision": "accepted as a named limit for the admission",
+      "by": "the owner",
+      "date": "2026-11-30",
+      "record": "the owner's answer to the closing question in the C274 session; TRIAL-ADMISSION.json limits"
+    },
+    {
+      "requirement": "REQ-013",
+      "acceptance_line": 1,
+      "limit": "Tokens were counted for V1's composition per route and the other cases estimated from bytes, because sending a case's complete first request would ask the model to act on the case (WORKLOAD.md).",
+      "decision": "accepted as a named limit for the admission",
+      "by": "the owner",
+      "date": "2026-11-30",
+      "record": "the owner's answer to the closing question in the C274 session; TRIAL-ADMISSION.json limits"
+    },
+    {
+      "requirement": "REQ-025",
+      "acceptance_line": 1,
+      "limit": "On the OntoKin route the 1e-6 s time tolerance is not observable apart, because the reader samples the delivery at the requested times (B-O3, CONTROLS.md).",
+      "decision": "accepted as a named limit for the admission",
+      "by": "the owner",
+      "date": "2026-11-30",
+      "record": "the owner's answer to the closing question in the C274 session; TRIAL-ADMISSION.json limits"
+    }
   ],
-  "owner_waivers": [],
   "tracker_reports": [
     {
       "at_utc": "2026-11-29T17:00Z",

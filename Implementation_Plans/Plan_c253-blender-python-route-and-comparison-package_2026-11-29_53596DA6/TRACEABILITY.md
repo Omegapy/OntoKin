@@ -5,8 +5,8 @@
 | Field | Value |
 | --- | --- |
 | Plan title | C253 Blender/Python route and comparison package |
-| Plan status | `ready` |
-| Canonical revision | 4 |
+| Plan status | `retired` |
+| Canonical revision | 5 |
 | Validation result | `pass` |
 
 ## Source to requirement

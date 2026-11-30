@@ -31,11 +31,11 @@
 
 ## Work
 
-- Requirements completed, incomplete, blocked, and excluded: 40 of 44 done; REQ-012, REQ-013 and REQ-025 wait for the owner's acceptance of named limits; REQ-035 waits for the owner's invocation of the plan skill.
+- Requirements completed, incomplete, blocked, and excluded: all 44 done; REQ-012, REQ-013 and REQ-025 with the owner's accepted named limits (task.json owner_waivers); REQ-035 by the owner's invocation of the plan skill.
 - Completed acceptance items and last completed gate: TASK-001 to TASK-052; last gate: integration and the resulting main's checks.
 - Changed artifact paths and exact code/input identities: `docs/engineering/localized-repair-c274/` (contracts, inputs version 2, runner, checks version 2, evidence, CONTROLS.md, TRIAL-ADMISSION.json, REPORT.md, REQUIREMENTS-AUDIT.md), this task directory, the TRD revision 4 under TRDs/, README.md (the owner's note). TRIAL-ADMISSION.json binds the code digest of `1154af1f`.
 - Decisions made: the names of DEC-002 were free and are used unchanged. The owner chose, and approved, a markup-only TRD revision through to-trd, because revision 2's quoted link `[task.json](task.json)` failed the documentation verifier (deviation recorded in PLAN.md).
-- Remaining items: the owner's decisions; then the run of the 36 attempts as a scope of its own.
+- Remaining items: none in C274.
 - Owner decisions so far: TRD revision 3; the subscription method with `claude-opus-5-5` at effort medium; the no-cost capture and one toy call; the neutral counting calls; the account email as a named limit; the token limit amended to 128,000; and the README note that the project trains no AI model (task.json `owner_decisions`).
 - Learning checkpoint result and capture preference: closeout disposition `updated` (four lessons and the capability's limits; INTEGRATION.json closeout).
 
@@ -80,7 +80,7 @@
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: the owner decides the open items (task.json blockers); a new scope then runs the 36 attempts with `qualify_trial.py run --provider cli` after the owner's recorded authorization and ceiling.
+- One exact next action, inputs, acceptance gate, and stopping condition: none in C274; a new scope runs the 36 attempts when the owner selects it, with the recorded authorization and ceiling.
 - The condition that makes that action safe and useful to execute: the owner's own selection and authorization.
 
 ## Delivery

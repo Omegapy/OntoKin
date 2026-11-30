@@ -2,12 +2,13 @@
 
 # Task Requirement Documents
 
-Canonical snapshot: 2026-11-28T20:00:35-07:00.
+Canonical snapshot: 2026-11-29T09:56:12-07:00.
 
-draft: 0 | trd_done: 6 | retired: 0
+draft: 0 | trd_done: 7 | retired: 0
 
 | TRD ID | Name | State | Schema compatibility | Created | Updated | Revision |
 | --- | --- | --- | --- | --- | --- | --- |
+| TRD-20261129-85AE43D2 | [C253 agent trial preparation and admission](trd_c253-agent-trial-preparation-and-admission_2026-11-29.md) | trd_done | current | 2026-11-29T08:31:01-07:00 | 2026-11-29T09:56:12-07:00 | 4 |
 | TRD-20261128-8B357632 | [C253 Blender/Python route and comparison package](trd_c253-blender-python-route-and-comparison-package_2026-11-28.md) | trd_done | current | 2026-11-28T19:59:14-07:00 | 2026-11-28T20:00:35-07:00 | 2 |
 | TRD-20261128-54FA8D46 | [Development memory first release: evidence and ranked recall](trd_development-memory-first-release-evidence-and-ranked-recall_2026-11-28.md) | trd_done | current | 2026-11-28T09:23:11-07:00 | 2026-11-28T09:43:06-07:00 | 3 |
 | TRD-20261127-7B80B30A | [C253 fresh edit, animation and clean-rebuild qualification](trd_c253-fresh-edit-animation-and-clean-rebuild-qualification_2026-11-27.md) | trd_done | current | 2026-11-27T20:49:56-07:00 | 2026-11-27T21:02:18-07:00 | 3 |

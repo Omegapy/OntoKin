@@ -7,13 +7,13 @@
 | Field | Value |
 | --- | --- |
 | Plan ID | `PLAN-20261129-53596DA6` |
-| Status | `ready` |
-| Status reason | The owner approved the plan at revision 2 with the decisions DEC-001 to DEC-013 as written, in conversation on 2026-11-28; revision 3 records that approval and changes nothing else. Validation passes with no finding. Execution still needs the owner's separate instruction for this exact plan. |
-| Revision | 4 |
+| Status | `retired` |
+| Status reason | C273 was executed and closed under its task ledger (docs/workflow/tasks/C273/task.json, status done; merge c5ad5636); this tracker was not used during execution, as its plan directed. Retired on the owner's explicit instruction of 2026-11-30 in the C274 closing (REQ-035, DEC-014); no file is deleted. |
+| Revision | 5 |
 | Created | 2026-11-29T03:21:15.825906Z |
-| Updated | 2026-11-29T03:24:10.411947Z |
+| Updated | 2026-11-30T01:07:49.970857Z |
 | Initial record IDs | SRC-001, SRC-002, SRC-003, REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009, REQ-010, REQ-011, REQ-012, REQ-013, REQ-014, REQ-015, REQ-016, REQ-017, REQ-018, REQ-019, REQ-020, REQ-021, REQ-022, REQ-023, REQ-024, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-030, REQ-031, REQ-032, DEC-001, DEC-002, DEC-003, DEC-004, DEC-005, DEC-006, DEC-007, DEC-008, DEC-009, DEC-010, DEC-011, DEC-012, DEC-013, PHASE-001, PHASE-002, PHASE-003, PHASE-004, PHASE-005, PHASE-006, PHASE-007, PHASE-008, PHASE-009, TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-010, TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021, TASK-022, TASK-023, TASK-024, TASK-025, TASK-026, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031, TASK-032, TASK-033, TASK-034, TASK-035, TASK-036, TASK-037 |
-| Canonical SHA-256 | `35097ab6c60a9c1678320fce6d15312899177fb9763ab40a5b02a709ef365086` |
+| Canonical SHA-256 | `6c1670d49277d33e9731207239d05a7fc7c67ec0c376c4f87f0f9bb86b111143` |
 | Managed directory | `Plan_c253-blender-python-route-and-comparison-package_2026-11-29_53596DA6` |
 
 ## Objective
@@ -277,8 +277,8 @@ Inspected: 2026-11-28T20:11:42-07:00
 
 | Field | Value |
 | --- | --- |
-| Checked revision | 4 |
-| Checked at | 2026-11-29T03:24:10.411947Z |
+| Checked revision | 5 |
+| Checked at | 2026-11-30T01:07:49.970857Z |
 | Result | `pass` |
 
 | Finding | Severity | Status | Code | Targets | Message |
@@ -293,3 +293,4 @@ Inspected: 2026-11-28T20:11:42-07:00
 | 2 | 2026-11-29T03:22:21.124472Z | `TO-IP-004` | PLAN-20261129-53596DA6, TASK-019, TASK-025, TASK-026, TASK-032, TASK-033, REQ-010, REQ-018 | draft -> draft | Traceability refinements before presentation: acceptance lines added to TASK-019, TASK-025, TASK-026, TASK-032 and TASK-033 so that every acceptance line of REQ-005, REQ-010, REQ-013, REQ-018, REQ-020 and REQ-031 has a task criterion; REQ-018 mapped to TASK-026 and REQ-010 to TASK-032. | The owner's to-implementation-plan invocation for this plan; a revision of the draft by the planning agent before the plan is presented for approval. |
 | 3 | 2026-11-29T03:23:54.448170Z | `TO-IP-004` | PLAN-20261129-53596DA6, DEC-001, DEC-002, DEC-003, DEC-004, DEC-005, DEC-006, DEC-007, DEC-008, DEC-009, DEC-010, DEC-011, DEC-012, DEC-013 | draft -> draft | Records the owner's approval of the decisions DEC-001 to DEC-013 as written; no other content changes. | The owner's explicit approval in conversation on 2026-11-28 of the draft plan at revision 2 with its 13 decisions as written. |
 | 4 | 2026-11-29T03:24:10.411947Z | `TO-IP-008` | PLAN-20261129-53596DA6 | draft -> ready | The owner approved the plan at revision 2 with the decisions DEC-001 to DEC-013 as written, in conversation on 2026-11-28; revision 3 records that approval and changes nothing else. Validation passes with no finding. Execution still needs the owner's separate instruction for this exact plan. | Current explicit confirmed lifecycle instruction for the exact plan revision. |
+| 5 | 2026-11-30T01:07:49.970857Z | `TO-IP-008` | PLAN-20261129-53596DA6 | ready -> retired | C273 was executed and closed under its task ledger (docs/workflow/tasks/C273/task.json, status done; merge c5ad5636); this tracker was not used during execution, as its plan directed. Retired on the owner's explicit instruction of 2026-11-30 in the C274 closing (REQ-035, DEC-014); no file is deleted. | Current explicit confirmed lifecycle instruction for the exact plan revision. |
