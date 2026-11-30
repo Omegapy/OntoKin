@@ -492,7 +492,7 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c275/evidence/launch/BINDINGS-BEFORE.json",
         "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
@@ -501,7 +501,10 @@
         "Run the measuring script with the worktree's interpreter and read every comparison.",
         "Run `claude auth status` and read `loggedIn`, without recording the account's names."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/evidence/launch/BINDINGS-BEFORE.json",
+        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
+      ]
     },
     {
       "id": "TASK-012",
@@ -516,7 +519,7 @@
       "depends_on": [
         "TASK-011"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md",
         "docs/engineering/localized-repair-c275/evidence/launch/PREFLIGHT.json"
@@ -526,7 +529,11 @@
         "Compare the commit times of the three records with the time of the preflight.",
         "Confirm that the output directory did not exist before and lies under ../OntoKin-local/c275/."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/evidence/launch/PREFLIGHT.json",
+        "docs/engineering/localized-repair-c275/evidence/launch/WATCH.json",
+        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
+      ]
     },
     {
       "id": "TASK-013",
@@ -542,7 +549,7 @@
       "depends_on": [
         "TASK-012"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
       ],
@@ -550,7 +557,9 @@
         "After the run, run `git status --porcelain` and `git rev-parse HEAD` in the worktree and compare with the measurement before the launch.",
         "Read the session's notes and the list of its commands for anything other than waiting and read-only monitoring during the run."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
+      ]
     },
     {
       "id": "TASK-014",
@@ -565,17 +574,18 @@
       "depends_on": [
         "TASK-011"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md",
-        "docs/engineering/localized-repair-c275/REPORT.md"
+        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
       ],
       "verification": [
         "Read run-state.json and the results after every reconcile or continue, and compare the slots that ran with the frozen schedule.",
         "Confirm from the opaque identifiers and the slot numbers that no started slot ran twice.",
         "Read the launch command's own output of each refusal, reconcile and continue."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
+      ]
     },
     {
       "id": "TASK-015",
@@ -589,7 +599,7 @@
         "TASK-013",
         "TASK-014"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c275/evidence/launch/BINDINGS-AFTER.json",
         "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
@@ -598,7 +608,10 @@
         "Run the measuring script and compare its output with the measurement before the launch, field by field.",
         "Read `complete`, the attempts and the slots that did not run in the run's results.json."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/evidence/launch/BINDINGS-AFTER.json",
+        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
+      ]
     },
     {
       "id": "TASK-016",
@@ -610,7 +623,7 @@
       "depends_on": [
         "TASK-015"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c275/analysis/preserve.py",
         "docs/engineering/localized-repair-c275/analysis/test_preserve.py"
@@ -619,7 +632,10 @@
         "Run `.venv/bin/python -m unittest docs/engineering/localized-repair-c275/analysis/test_preserve.py`.",
         "Run the inventory on the earlier test run's directory and confirm that the directory's files keep their modification times and digests."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/analysis/preserve.py",
+        "docs/engineering/localized-repair-c275/analysis/test_preserve.py"
+      ]
     },
     {
       "id": "TASK-017",
@@ -631,7 +647,7 @@
       "depends_on": [
         "TASK-016"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c275/evidence/RAW-INVENTORY.json",
         "docs/engineering/localized-repair-c275/evidence/PRESERVATION.json"
@@ -641,7 +657,10 @@
         "Run `shasum -a 256` on the copy of the archive at its place and compare with the preservation record.",
         "Run the checking path's chain verification on every attempt record and read its result."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/evidence/RAW-INVENTORY.json",
+        "docs/engineering/localized-repair-c275/evidence/PRESERVATION.json"
+      ]
     },
     {
       "id": "TASK-018",
@@ -991,6 +1010,15 @@
         "docs/engineering/localized-repair-c275/launch/test_measure_bindings.py",
         "docs/engineering/localized-repair-c275/launch/test_run_and_watch.py"
       ]
+    },
+    {
+      "name": "preservation script's focused tests (8)",
+      "command": ".venv/bin/python -B -W error::ResourceWarning -m unittest docs/engineering/localized-repair-c275/analysis/test_preserve.py",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/localized-repair-c275/analysis/test_preserve.py"
+      ]
     }
   ],
   "completion": {
@@ -1000,7 +1028,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-011: measure the bindings before the launch in the executing worktree (outside-checkout output), report go or no-go; then TASK-012 launch with the exact command line of LAUNCH-RECORD.md.",
+  "next_action": "PHASE-005: TASK-018 analysis scripts tested on C274's test run, then TASK-019 to TASK-025 on the measured run.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/294",
   "sources": {
     "requirements": {

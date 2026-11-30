@@ -124,3 +124,99 @@ caffeinate -ims .venv/bin/python -I -B docs/engineering/localized-repair-c275/la
 ## After the run
 
 Added after the measurement that follows the last attempt.
+
+### Before the start (TASK-011)
+
+The measurement before the launch was taken in the executing checkout at 13:53Z, at the pushed
+head `e35ff509e76f49680a33144e88043ab0e38fbe43` with a clean tree. It found no difference from
+the admission record:
+
+- the code digest, the plan and its amendment, and the inputs;
+- the Blender executable and its confinement, and the checking path;
+- the interpreter's binary and library;
+- the client's version and SHA-256.
+
+The client reported `loggedIn` true. The measurement is published as
+[evidence/launch/BINDINGS-BEFORE.json](evidence/launch/BINDINGS-BEFORE.json). The session
+reported the go to the owner and started the command line above, unchanged, as a background
+job.
+
+### The launch and the run (TASK-012, TASK-013)
+
+- **Start:** 2026-11-30T13:53:32Z (the wrapper's start). The run's `preflight.json` was written
+  at 13:53:40Z, after 7.5 s. Its 14 checks all passed:
+  - the clean tree and the admitted revision as an ancestor;
+  - the bindings `runner`, `plan`, `inputs`, `tools`, `checks`, `interpreter` and `model`;
+  - the Blender executable;
+  - the decision, and the authorization with its ceiling;
+  - the access boundary, and the null model fields with their reasons.
+
+  It is published as [evidence/launch/PREFLIGHT.json](evidence/launch/PREFLIGHT.json).
+- **Order of commits and preflight:** the decision record and the analysis specification
+  (commit `2081ccaf`, 2026-11-30T03:43:23Z) and the authorization (commit `e35ff509`,
+  13:53:15Z) are earlier than the preflight.
+- **End:** the launch command exited with status 0 at 14:08:08Z, 14 min 36 s after the start.
+  - All 36 slots finished in the frozen order: 24 with the terminal cause `model_ended` and 12
+    with `refusal`.
+  - No slot was interrupted, none was abandoned before its start, and none did not run.
+  - The halt rule did not fire. The wrapper's record is
+    [evidence/launch/WATCH.json](evidence/launch/WATCH.json).
+- **Time:** the slots took 837.2 s by the launch command's own wall time of each slot, and the
+  attempts' own clocks sum to 283.4 s. B4's sum of the attempt limits is 21,600 s.
+- **Tokens:** the counted tokens of the 36 attempts are 836,358 in all, the sum of the official
+  totals.
+  - B1, the threshold for one attempt, is 128,000. No attempt reached a limit.
+  - B2, the ceiling, is 19,958,400.
+  - B3, the planning arithmetic, is about 0.7 to 2.9 million.
+- **Nothing to handle (TASK-014):** no refused launch, no halt, no interruption, no
+  reconciliation, no continuation and no rerun occurred. The report's table of failures
+  therefore has no entry from them.
+
+What the session did while the run executed:
+
+- **The preflight record.** Once, after the start, it read the run's `preflight.json` through a
+  background job that waited for the file.
+- **The console file.** At 13:55Z it read the wrapper's console file, which named three
+  finished attempts.
+- **The wait.** It waited on the wrapper's process: first for 10 min in one blocking command,
+  then for its end, which the application reported.
+- **What it did not do:**
+  - it opened no running attempt's record;
+  - it wrote no file into the executing checkout and committed nothing there;
+  - it ran no check and started no subagent;
+  - it sent nothing to any thread.
+- **Its own model turns during the run:** about five short turns of waiting and reading. Three
+  of them started on the owner's message "continue" or on the application's notices. They drew
+  on the same allowance, and their usage is not reported by the application.
+
+### The measurement after the last attempt (TASK-015)
+
+The measurement after the last attempt was taken at 14:08Z, as the first command after the run.
+It found no difference from the admission record, and its field-by-field comparison with the
+measurement before the launch is empty:
+
+- the same head and the same clean tree;
+- the same client link target, executable SHA-256 and settings digest;
+- the same bindings.
+
+It is published as [evidence/launch/BINDINGS-AFTER.json](evidence/launch/BINDINGS-AFTER.json).
+No attempt needs a flag under REQ-003.
+
+### The client's configuration, put back
+
+At 14:08:22Z the backup was copied back over `~/.claude/settings.json`. Before that, the file's
+SHA-256 still equalled the changed value `a91677ce…b8b1`. Afterwards it is
+`58d6fc87c7452e45bc978d29f1d2da04f413a18aa044c8e4060c2fabf20c08d4`, the value before the
+change, and the file is byte-identical to the backup.
+
+### Preservation (TASK-016, TASK-017)
+
+See [evidence/PRESERVATION.json](evidence/PRESERVATION.json):
+
+- the chains of all 36 attempts verify, and their heads agree with the judgments;
+- the inventory holds 2,110 entries: 2,108 files and 2 links, 75,272,210 bytes;
+- the archive is `c275-run-1-raw-records.tar.gz`: 9,098,826 bytes, SHA-256
+  `d523e572934d61eeaf52416c949c821ae6f273355cdc1a539fe4273d68d76077`, verified against the
+  inventory;
+- its copy on the **Mac internal disk** was verified from the copy itself;
+- the run directory still equals the inventory.
