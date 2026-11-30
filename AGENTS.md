@@ -53,7 +53,7 @@ Follow PROTOCOL §7 for one branch per bounded scope, normally at most three, ch
 - Semantic changes: explicit versioned decision, synchronized grammar/examples/diagnostics, conformance evidence. Never change expectations to pass tests.
 - Preserve product/semantic/foundation/diagram/maintenance history, archive hashes and failed evidence; record new decisions/results separately.
 - Distinguish represented, constructed, evaluated, exported, destination-validated. Expose unsupported behavior, loss, failure, stale results.
-- STATUS retains GOAL's current/deferred/superseded domains. C210/C252 alter priorities, not semantics/history; C252 advances localized-authoring preparation without completing C221. Finite success proves neither whole product nor untested destinations.
+- STATUS retains GOAL's current/deferred/superseded domains. C210/C252 alter priorities, not semantics/history; C252 advances localized-authoring preparation without completing C221. The [2026-11-30 direction](docs/engineering/direction-20261130/DECISION.md) reorders C252's investment; authoring entry point: [authoring interface](docs/user-guide/authoring-interface.md). Finite success proves neither whole product nor untested destinations.
 - Decide runtime dependencies, architecture and limits deliberately. Changing the standard-library reference needs a concrete reason, dependency/provenance review and evidence. Never commit installed dependency directories.
 
 ## Verify the actual change
