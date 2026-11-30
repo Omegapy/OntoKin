@@ -3,7 +3,7 @@
   "id": "C276",
   "title": "Authoring loop on the keyed rack and direction adoption",
   "intent": "Adopt the owner's direction of 2026-11-30 in the repository and deliver its first product result: a concise, explicitly identified authoring interface around the existing services, a production Model Context Protocol adapter and a pinned Blender preview, with which an AI model inspects the existing keyed rack, makes a valid localized edit, looks at a rendered preview and makes a second edit from what it saw, while every historical interface answers as before.",
-  "status": "in_progress",
+  "status": "done",
   "execution_mode": "local",
   "owner": "c276-05ef773d873b",
   "branch": "work/c276-authoring-loop",
@@ -392,8 +392,10 @@
       "id": "REQ-043",
       "description": "The reviewed work is integrated, and the scope closes on the local closing state",
       "acceptance": "All 3 acceptance criteria of REQ-043 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
-      "status": "not_done",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/INTEGRATION.json"
+      ]
     },
     {
       "id": "REQ-044",
@@ -1646,7 +1648,7 @@
         "TASK-009",
         "TASK-045"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C276/SESSION.md",
         "docs/engineering/authoring-loop-c276/INTEGRATION.json",
@@ -1658,7 +1660,9 @@
         "Run `git diff --stat CANDIDATE MERGE -- ontokin tools tests examples pyproject.toml` and read it.",
         "Run the named checks in a clean detached worktree of the resulting main."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/INTEGRATION.json"
+      ]
     },
     {
       "id": "TASK-047",
@@ -1670,7 +1674,7 @@
       "depends_on": [
         "TASK-046"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-loop-c276/INTEGRATION.json"
       ],
@@ -1678,7 +1682,9 @@
         "Run `git worktree list`, `git branch -a` and `git ls-remote --heads origin` and compare with the record.",
         "Run `cmp` on the untracked requirements document and the committed blob before the fast-forward."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/INTEGRATION.json"
+      ]
     },
     {
       "id": "TASK-048",
@@ -1693,7 +1699,7 @@
       "depends_on": [
         "TASK-047"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "STATUS.md",
         "docs/workflow/CURRENT.json",
@@ -1705,7 +1711,9 @@
         "Run the plan helper's `show` and `validate` for this plan and put their result into the closing report.",
         "Read `git ls-remote --heads origin` after the closing commit."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/INTEGRATION.json"
+      ]
     }
   ],
   "checks": [
@@ -1780,16 +1788,27 @@
       "evidence": [
         "docs/engineering/authoring-loop-c276/evidence/review-1/REVIEW-2.md"
       ]
+    },
+    {
+      "name": "resulting main ed310ef5: documentation verifier, workflow check, knowledge-summary check and the focused subset",
+      "command": "in a clean detached worktree c276-main",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/INTEGRATION.json"
+      ]
     }
   ],
   "completion": {
-    "implementation_commit": null,
-    "merge_commit": null,
+    "implementation_commit": "caf2b64975aa9f0e360bc78ba80fb51895f3bfa9",
+    "merge_commit": "ed310ef5c686866319d2a0a821196255758a3f39",
     "pull_request": "https://github.com/Omegapy/OntoKin/pull/297",
-    "branch_disposition": "active",
-    "evidence": []
+    "branch_disposition": "deleted",
+    "evidence": [
+      "docs/engineering/authoring-loop-c276/INTEGRATION.json"
+    ]
   },
-  "next_action": "TASK-046: acquire the main integration lease, merge the lease commit into the branch, merge PR297 against the exact head, verify the resulting main; then TASK-047 and TASK-048.",
+  "next_action": "None in C276. Awaiting the owner's choice of the next stage of the direction of 2026-11-30.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/296",
   "sources": {
     "requirements": {
@@ -1823,7 +1842,8 @@
     "working_days_used": [
       "2026-11-30"
     ],
-    "smaller_result_or_revised_decision": null
+    "smaller_result_or_revised_decision": null,
+    "result": "Inside the box: one working day of three."
   },
   "owner_decisions": [
     {
@@ -1864,5 +1884,14 @@
   ],
   "blockers": [],
   "owner_waivers": [],
-  "tracker_reports": []
+  "tracker_reports": [
+    {
+      "at_utc": "2026-11-30T23:22:06Z",
+      "observed": "PLAN-20261130-50B5C661 retired through the plan skill on the owner's instruction (revision 4, canonical SHA-256 b8074e80c9431badd08e7706fe8893d1d800b6f016563cc37817f132e745e02b, validation pass) and committed records-only at 60a6bb5e. Its task states were not maintained while the plan ran; this ledger is the record (DEC-004)."
+    }
+  ],
+  "learning": {
+    "disposition": "updated",
+    "reason": "three new source-bound records (memory-c276-glb-export-ceiling-at-100-parts, memory-c276-claude-code-mcp-image-content, memory-c276-move-markdown-with-root-links) written through memory-apply; the records bound to the files C276 changed (MEM-001, MEM-002, MEM-006, MEM-007, MEM-008, memory-routine-driver-partial-copy) stay applicable; no capability changed"
+  }
 }

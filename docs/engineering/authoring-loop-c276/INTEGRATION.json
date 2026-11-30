@@ -1,0 +1,66 @@
+{
+ "schema": "ontokin.c276.integration/1",
+ "task": "C276",
+ "state": "integrated development (OK-ENG-009) for the concise interface ontokin.author/0.1, the MCP adapter and the render path; experimental; no release",
+ "base": "7f8459ede6707f3cb44d1aab9eb47e6730988440",
+ "reviewed_candidate": {
+  "code_final": "caf2b64975aa9f0e360bc78ba80fb51895f3bfa9",
+  "records_head": "1d0e81649c67b57efa939d70800cd5400cf690be",
+  "merged_head": "442a54db8ff717ec089173e874a67e56bc99a688",
+  "basis": "records only after caf2b649; 442a54db merges the lease commit b6f28f91 into the branch (STATUS lease section only)"
+ },
+ "review": {
+  "rounds": [
+   "evidence/review-1/REVIEW.md (398080a3: one mandatory finding M1, twelve optional)",
+   "evidence/review-1/REVIEW-2.md (caf2b649: accepted; two optional findings)"
+  ],
+  "reviewer": "one subagent of the Claude desktop application with fresh context (it received the project's instruction files and the owner's private memory index), in its own worktree c276-review on work/c276-review, local only",
+  "taken_into_the_branch": "REVIEW.md (reviewer commit 56f34df0) and REVIEW-2.md (05df54bd) copied unchanged"
+ },
+ "lease": {
+  "owner": "c276-05ef773d873b",
+  "acquired_by": "b6f28f911c4a8f1194c8fc70e4519e383b08f100",
+  "acquired_at": "2026-11-30T23:10:17Z",
+  "observed_main": "7f8459ede6707f3cb44d1aab9eb47e6730988440",
+  "expiry": "2026-11-30T23:40:17Z",
+  "update": "non-forced pushes of commits whose only parent was the observed main, read back with git ls-remote",
+  "released_by": "the closing commit, which carries this record",
+  "released_at": "2026-11-30T23:22:06Z"
+ },
+ "pull_request": {
+  "number": 297,
+  "url": "https://github.com/Omegapy/OntoKin/pull/297",
+  "merge": "gh pr ready 297; gh pr merge 297 --merge --match-head-commit 442a54db8ff717ec089173e874a67e56bc99a688",
+  "merged_at": "2026-11-30T23:10:53Z",
+  "merge_commit": "ed310ef5c686866319d2a0a821196255758a3f39",
+  "parents": [
+   "b6f28f911c4a8f1194c8fc70e4519e383b08f100",
+   "442a54db8ff717ec089173e874a67e56bc99a688"
+  ],
+  "readback": "git ls-remote origin refs/heads/main returned the merge commit",
+  "tree_check": "git diff 442a54db ed310ef5 is empty; git diff caf2b649 ed310ef5 -- ontokin tools tests examples pyproject.toml is empty"
+ },
+ "records_commit_under_the_lease": {
+  "commit": "60a6bb5eb1e081ffe0bea01d6325e7cc52f187c3",
+  "content": "the retired plan tracker PLAN-20261130-50B5C661 (revision 4) and the regenerated plan and TRD indexes, on the owner's instruction (DEC-004)"
+ },
+ "resulting_main_checks": {
+  "commit": "ed310ef5c686866319d2a0a821196255758a3f39",
+  "where": "a clean detached worktree ../OntoKin-worktrees/c276-main with its own environment (python-verification ready)",
+  "documentation_verifier": "passed",
+  "workflow_check": "passed (20 tasks)",
+  "knowledge_summary_check": "passed",
+  "focused_subset_with_protocol_cases_and_render_checks": "passed: interface and adapter 304.1 s (72 tests, the 13 protocol cases among them), render 293.6 s (13 checks); 597.7 s in all",
+  "not_rerun": "the routine driver and C272's qualification: no path that they execute differs between caf2b649, where they ran (CHECKS.json), and ed310ef5",
+  "location_label": "../OntoKin-local/c276/checks/main-ed310ef5/"
+ },
+ "closing_commit_checks": "the documentation verifier, the workflow check and the knowledge-summary check at the closing commit before its push",
+ "branches_and_worktrees": {
+  "remote": "GitHub deleted work/c276-authoring-loop on merge; git ls-remote --heads origin lists only main",
+  "local_branches": "work/c276-authoring-loop deleted (fully merged, was 442a54db); work/c276-review, never published, bundled to ../OntoKin-local/c276/review-branch-05df54bd.bundle (sha256 5b312180...d474, verified) and deleted; its review files are byte-identical on main",
+  "worktrees": "c276-review and c276-check removed (clean, no unpublished commit); c276 and c276-main, detached and clean, were the integration and closing worktrees and are removed after the closing commit is read back",
+  "observed_utc": "2026-11-30T23:22:06Z"
+ },
+ "main_checkout": "The owner's main checkout held the approved TRD untracked, the tracker untracked and the two indexes modified; before it is fast-forwarded, each is compared byte for byte with the committed blob and gives way only when identical (DEC-004).",
+ "limits": "Integration is not release acceptance. See REPORT.md, section 'Limits, in one place'."
+}

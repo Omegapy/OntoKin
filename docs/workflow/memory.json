@@ -1701,6 +1701,185 @@
         "applicability": "current",
         "rationale": "The bound sources at the inspected revision state the observation."
       }
+    },
+    {
+      "id": "memory-c276-glb-export-ceiling-at-100-parts",
+      "kind": "constraint",
+      "status": "current",
+      "summary": "On the owner's Mac the existing ontokin.glb/0.2 export through ontokin.agent/0.2 takes about 5 s for the 18-part keyed rack and 32 to 35 s for a 100-part animated variant (examples/authoring/rack-100), so the service stops the latter at the ordinary 30,000 ms ceiling with OKL-E-RESOURCE; evaluation of the same variant takes under 1 s. A larger assembly, such as a car, may need a faster export or an explicit export budget before its GLB or preview can exist.",
+      "sources": [
+        "docs/engineering/authoring-loop-c276/MEASURES.md",
+        "docs/engineering/authoring-loop-c276/REPORT.md"
+      ],
+      "scope": "GLB delivery of animated construction-0.1 assemblies through ontokin.agent/0.2 on the owner's Mac.",
+      "recorded_at": "2026-11-30",
+      "supersedes": null,
+      "claim_class": "implementation_observation",
+      "limitations": [
+        "Measured on one host with one 100-part fixture; the export time's cause (animation sampling per node) is not established"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "measures",
+          "source_ref": "docs/engineering/authoring-loop-c276/MEASURES.md",
+          "role": "artifact",
+          "path": "docs/engineering/authoring-loop-c276/MEASURES.md",
+          "revision": "ed310ef5c686866319d2a0a821196255758a3f39",
+          "sha256": "96d440c0fbe3c82ed581919033d106ae58b6657d5138a8d287b6fe011728cc0d",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "report",
+          "source_ref": "docs/engineering/authoring-loop-c276/REPORT.md",
+          "role": "artifact",
+          "path": "docs/engineering/authoring-loop-c276/REPORT.md",
+          "revision": "ed310ef5c686866319d2a0a821196255758a3f39",
+          "sha256": "56a4da12fcdc3dc7dd230899b6f413b5bffeb91dd87d00f1045545c98b893c7f",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "An assembly of many animated parts is exported through ontokin.agent/0.2 under the ordinary ceilings"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C276",
+        "work_ref": "docs/workflow/tasks/C276/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c276-claude-code-mcp-image-content",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "Claude Code 2.1.332 run headless (-p, stream-json) with --tools \"\", --strict-mcp-config and one stdio server requested MCP protocol 2025-11-25 in initialize, and passed tool-result image content (image/png, base64) to the model: its event stream records the image item, and claude-opus-5-5 quoted a code printed only in the image. A model session can therefore look at a rendered preview through an MCP tool result.",
+      "sources": [
+        "docs/engineering/authoring-loop-c276/ACCOUNT.md",
+        "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json"
+      ],
+      "scope": "Model sessions through Claude Code with an MCP stdio server; C276's launcher and later stages that show a model rendered images.",
+      "recorded_at": "2026-11-30",
+      "supersedes": null,
+      "claim_class": "implementation_observation",
+      "limitations": [
+        "Three sessions with one client version and one model on one host"
+      ],
+      "tags": [
+        "workflow"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "account",
+          "source_ref": "docs/engineering/authoring-loop-c276/ACCOUNT.md",
+          "role": "artifact",
+          "path": "docs/engineering/authoring-loop-c276/ACCOUNT.md",
+          "revision": "ed310ef5c686866319d2a0a821196255758a3f39",
+          "sha256": "75ddbbce22e3a3f78c91ad6adc423019b2e7eec64a52610d973aacb0272a0ad6",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "sessions",
+          "source_ref": "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json",
+          "role": "artifact",
+          "path": "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json",
+          "revision": "ed310ef5c686866319d2a0a821196255758a3f39",
+          "sha256": "35506a3b77c7783043333bdc02618ef425652b382e6b4f819ca370c08352da96",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A model session is started through Claude Code with an MCP server that returns image content"
+        ],
+        "execution_modes": [
+          "local"
+        ],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C276",
+        "work_ref": "docs/workflow/tasks/C276/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c276-move-markdown-with-root-links",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "Markdown paragraphs whose links are written relative to the repository root (as in STATUS.md) break the documentation verifier when moved byte for byte into a subdirectory. The verifier masks fenced code, so a fenced text block keeps the moved bytes identical without broken links; C276 moved STATUS's 13 old lease paragraphs that way.",
+      "sources": [
+        "docs/engineering/authoring-loop-c276/history/MAIN-INTEGRATION-LEASE-HISTORY.md",
+        "docs/maintenance/reorganization-2026-10-17/verify_reorganization.py"
+      ],
+      "scope": "Moving or archiving text from root-level records such as STATUS.md.",
+      "recorded_at": "2026-11-30",
+      "supersedes": null,
+      "claim_class": "implementation_observation",
+      "limitations": [
+        "Observed with the verifier as of ed310ef5"
+      ],
+      "tags": [
+        "workflow",
+        "evidence-retention"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "history",
+          "source_ref": "docs/engineering/authoring-loop-c276/history/MAIN-INTEGRATION-LEASE-HISTORY.md",
+          "role": "artifact",
+          "path": "docs/engineering/authoring-loop-c276/history/MAIN-INTEGRATION-LEASE-HISTORY.md",
+          "revision": "ed310ef5c686866319d2a0a821196255758a3f39",
+          "sha256": "789cbffeb1c3594bbf696b55ae3edaf05d86d2ec3dea5286a8fd49e75d43530b",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "verifier",
+          "source_ref": "docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+          "role": "specification",
+          "path": "docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+          "revision": "ed310ef5c686866319d2a0a821196255758a3f39",
+          "sha256": "f25feaee2f1263b3508b4118eb41a7c306c92b04eaa97829def92c89c3b6a2e9",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "both"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "Text with repository-root links is moved into a subdirectory and must keep its bytes"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": [
+          "verifier"
+        ]
+      },
+      "origin": {
+        "task": "C276",
+        "work_ref": "docs/workflow/tasks/C276/task.json"
+      },
+      "review": null
     }
   ]
 }
