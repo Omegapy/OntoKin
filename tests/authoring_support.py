@@ -1,0 +1,106 @@
+"""Shared fixtures of the C276 concise-interface tests (ontokin.author/0.1). No model, no renderer."""
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+
+from ontokin.authoring.interface import AuthoringInterface, compact
+from ontokin.program_agent import ProgramAgentService
+
+ROOT = Path(__file__).resolve().parents[1]
+CORPUS = ROOT / "docs/engineering/localized-repair-c253/corpus.json"
+RACK_100 = ROOT / "examples/authoring/rack-100/bundle.json"
+TARGET = 'first.fingers["middle"].length'
+V1_VALUE, N1_VALUE = "0.75[m]", "0.75[kg]"
+SERVICE_IDENTITY = "sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80"
+
+
+def sha256(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+def frozen_bundle() -> dict:
+    """The frozen C253 starting bundle, verified against the corpus."""
+    corpus = json.loads(CORPUS.read_text(encoding="utf-8"))
+    binding = corpus["files"]["bundle_065"]
+    raw = (ROOT / binding["path"]).read_bytes()
+    assert sha256(raw) == binding["sha256"], "the frozen bundle differs from its corpus binding"
+    return json.loads(raw)
+
+
+def rack100_bundle() -> dict:
+    return json.loads(RACK_100.read_text(encoding="utf-8"))
+
+
+class Project:
+    """A temporary program store with one project, reached through the concise interface."""
+
+    def __init__(self, bundle: dict | None = None, **options):
+        self._dir = tempfile.TemporaryDirectory(prefix="c276-author-")
+        self.dir = Path(self._dir.name)
+        self.interface = AuthoringInterface.create_project(self.dir / "store", "rack", bundle or frozen_bundle(),
+                                                           outputs=self.dir / "outputs", **options)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.interface.close()
+        self._dir.cleanup()
+
+    def call(self, operation: str, arguments: dict | None = None) -> dict:
+        result = self.interface.call(operation, arguments or {})
+        json.loads(compact(result))  # every result is whole, valid JSON
+        return result
+
+    def edit(self, request_id: str, value: str, expected: str | None = None, path: str = TARGET, **extra) -> dict:
+        return self.call("edit", {"request_id": request_id, "expected_revision": expected or self.accepted(),
+                                  "set": [{"path": path, "value": value}], **extra})
+
+    def accepted(self) -> str:
+        return self.interface.accepted()
+
+    def snapshot(self) -> dict:
+        """The accepted revision, its source bytes and every stored artifact, read from the store directly."""
+        service = self.interface.service
+        accepted = self.accepted()
+        program = service.read_program("rack", accepted)
+        files = {program.entry.filename: sha256(program.entry.raw)}
+        for module in program.modules:
+            files[module.filename] = sha256(module.raw)
+        with service._store.connection() as db:
+            artifacts = sorted((row[0], row[1]) for row in db.execute(
+                "SELECT id, sha256 FROM artifacts WHERE project_id=?", ("rack",)))
+        return {"accepted": accepted, "files": files, "artifacts": artifacts}
+
+
+def agent02_v1(store: Path) -> dict:
+    """Case V1 through the existing ontokin.agent/0.2 route, as C272's runner sends it."""
+    corpus = json.loads(CORPUS.read_text(encoding="utf-8"))
+    patch = next(t for t in corpus["tasks"] if t["id"] == "V1")["patch"]
+    serial = [0]
+    with ProgramAgentService(store, protocol="ontokin.agent/0.2") as service:
+        def call(operation, **fields):
+            serial[0] += 1
+            return service.handle({"schema_version": "ontokin.agent/0.2", "project_id": "rack",
+                                   "request_id": f"h-{serial[0]}", "operation": operation, **fields})
+        start = call("create", bundle=frozen_bundle(), expected_program_revision=None, requested_level="evaluated")["program_revision"]
+        program = service.read_program("rack", start)
+        target = call("inspect", program_revision=start, selector={"path": TARGET}, fields=["source"],
+                      limit=1)["result"]["items"][0]["source"]["initializer_target"]
+        edited = call("edit", expected_program_revision=start, requested_level="evaluated", patches=[{
+            "source_id": "entry", "source_revision": program.entry.revision, "element_id": target["element_id"],
+            "start_byte": patch["startByte"], "end_byte": patch["endByteExclusive"],
+            "expected_text": patch["expectedText"], "replacement": patch["replacement"]}])
+        revision = edited["accepted_program_revision"]
+        exported = call("export", program_revision=revision, destination="ontokin.glb/0.2", options={"helpers": False})
+        data, offset = bytearray(), 0
+        while offset is not None:
+            chunk = call("artifact", artifact_id=exported["result"]["artifact_id"], offset=offset, max_bytes=65536)
+            data.extend(base64.b64decode(chunk["result"]["data_base64"]))
+            offset = chunk["result"]["next_offset"]
+        accepted = service.read_program("rack", revision)
+        return {"revision": revision, "entry": accepted.entry.raw, "glb": bytes(data), "implementation": service.implementation}
