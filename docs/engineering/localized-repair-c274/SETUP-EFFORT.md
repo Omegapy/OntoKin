@@ -62,6 +62,9 @@ scope runs none.
 | TASK-049 (review 1) | records | The independent reviewer, a fresh-context subagent: its own worktree and environment, the focused tests, the schedule test, the outcome controls, the access boundary and a probe of code run by the Blender build | 21:18 | 21:45 | about 27 min (worker) | 362,177 tokens and 119 tool uses, as the application reported |
 | After review 1 | shared | M1 to M6 and N1 fixed (the confined Blender build and its probes, the output cap and the true bound, the wall limit at the client's start, the interpreter's binding, reconcile and continue); the trial contract's version 5; the records; three complete runs of everything (`2e1321df` and `664c470f`, one stopped) | 21:46 | 23:15 | about 90 min, mostly machine time for the runs | unavailable |
 
+| TASK-049 (review 2) | records | The reviewer, resumed: review 2 of `5dd94bb1`, with its own probes and two interrupted runs | 23:19 | 23:42 | about 23 min (worker) | 446,017 tokens and 45 tool uses, as the application reported |
+| After review 2 | shared | M7, N12, N13 and N14 fixed; the trial contract's version 6; everything run again at `baca68bb` | 23:43 | 00:27 | about 44 min, mostly machine time for the runs | unavailable |
+
 ## Per route and shared
 
 The packs, tools and adapters are listed by route; the runner, the task sheet, the checking path,

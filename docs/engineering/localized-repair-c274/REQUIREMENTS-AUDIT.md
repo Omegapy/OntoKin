@@ -723,3 +723,14 @@ every other line keeps the state given above, with its evidence now at `664c470f
 
 This audit missed M1 because it took the access-boundary tests' scope, tools that take a path, as
 the boundary; review 1 tested what the thread's own code can do. The lesson is recorded at closing.
+
+## 9. After review 2
+
+Review 2 of `5dd94bb1` found M1 to M5 resolved and one new mandatory finding, M7, under REQ-020 and
+E6: an interruption during setup left a record that the new commands could not reconcile. The fix
+(`baca68bb`) frees the slot of an attempt that never started and records it as abandoned before
+its start; `runner/test_launch.py` shows it. N12 narrowed the confinement under REQ-011: the
+Blender build may no longer start another program or ask the services that open applications or
+URLs, which a probe tests. REQ-020 and REQ-011 are met at `baca68bb`; every other line keeps its
+state, with its evidence now at `baca68bb`.
+

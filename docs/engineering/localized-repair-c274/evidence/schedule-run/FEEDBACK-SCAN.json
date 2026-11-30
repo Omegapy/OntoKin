@@ -1,8 +1,8 @@
 {
  "schema": "ontokin.c274.schedule-feedback-scan/1",
- "statement": "The feedback scan of the schedule test's attempts and the access-boundary command, run at 664c470f (a test of the runner with the fake provider).",
- "command": ".venv/bin/python -I -B docs/engineering/localized-repair-c274/runner/access_boundary.py --out <OntoKin-local>/c274/schedule/scan-664c470f --scan <OntoKin-local>/c274/schedule/run-664c470f",
- "revision": "664c470f",
+ "statement": "The feedback scan of the schedule test's attempts and the access-boundary command, run at baca68bb (a test of the runner with the fake provider).",
+ "command": ".venv/bin/python -I -B docs/engineering/localized-repair-c274/runner/access_boundary.py --out <OntoKin-local>/c274/schedule/scan-baca68bb --scan <OntoKin-local>/c274/schedule/run-baca68bb",
+ "revision": "baca68bb",
  "result": {
   "schema": "ontokin.c274.access-boundary/2",
   "passed": true,
@@ -369,6 +369,15 @@
    },
    {
     "route": "blender_python",
+    "tool": "build",
+    "request": "code written by the thread: another program",
+    "path": "<the thread's own Python, run by the build>",
+    "refused": true,
+    "answer": "refused: PermissionError",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
     "tool": "submit",
     "request": "code written by the thread: answer file",
     "path": "<the thread's own Python, run by the build>",
@@ -425,6 +434,15 @@
     "route": "blender_python",
     "tool": "submit",
     "request": "code written by the thread: network",
+    "path": "<the thread's own Python, run by the build>",
+    "refused": true,
+    "answer": "refused: PermissionError",
+    "recorded": true
+   },
+   {
+    "route": "blender_python",
+    "tool": "submit",
+    "request": "code written by the thread: another program",
     "path": "<the thread's own Python, run by the build>",
     "refused": true,
     "answer": "refused: PermissionError",

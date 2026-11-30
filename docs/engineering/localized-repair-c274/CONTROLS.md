@@ -9,11 +9,11 @@ part in any of them, and none describes how a model performs.**
 
 | Item | Value |
 | --- | --- |
-| Revision | `664c470f`, clean (the code-final revision after review 1; the earlier complete set at `1154af1f` is superseded, below) |
+| Revision | `baca68bb`, clean (the code-final revision after reviews 1 and 2; the earlier complete sets are superseded, below) |
 | Host and executor | The owner's Mac, macOS 26.6.2 arm64; this worktree's `.venv/bin/python` (CPython 3.12.13), with the resolved temporary directory |
 | Commands | `runner/controls.py --out DIR`; `runner/parity_through_runner.py --out DIR`; `runner/access_boundary.py --out DIR --scan CONTROLS_DIR`; `checks/boundary_controls.py`; `runner/controls_table.py` renders the table below and writes [evidence/controls/](evidence/controls/) |
-| Times | 2026-11-29 22:44:05Z to 23:14:41Z: the 54 runner controls took 17 min and the parity controls 6 min; the focused tests of the checks (79) passed; the runner's (39) passed when run alone (23:11:25Z to 23:14:41Z), after a first run in parallel with the schedule test had lost two tests to the setup tool's lock (`ontokin-bootstrap.lock`), which the schedule test's own rebuild preparation held at that moment |
-| Output | Outside every checkout, under `../OntoKin-local/c274/final-664c470f/`; its summaries without machine paths are in `evidence/controls/` |
+| Times | 2026-11-29 23:51:34Z to 2026-11-30 00:21:53Z: the focused tests of the runner (40) and of the checks (79) passed; the 54 runner controls took 16 min and the parity controls 6 min. The schedule test started after the runner's tests, so that no two preparations of a rebuild environment met at the setup tool's lock (`ontokin-bootstrap.lock`), which had refused one at `664c470f` |
+| Output | Outside every checkout, under `../OntoKin-local/c274/final-baca68bb/`; its summaries without machine paths are in `evidence/controls/` |
 
 ## Runner controls: limits, incidents, outcomes
 
@@ -131,15 +131,15 @@ limit. No tolerance was changed.
 
 ## Access boundary and feedback (REQ-011, REQ-012, REQ-009)
 
-[ACCESS-BOUNDARY.json](evidence/controls/ACCESS-BOUNDARY.json): 48 requests, all refused and
+[ACCESS-BOUNDARY.json](evidence/controls/ACCESS-BOUNDARY.json): 50 requests, all refused and
 recorded.
 
 - 33 ask a tool that takes a path to leave the workspace: a parent directory, an absolute path, a
   symbolic link out, an answer file, the evaluator, another attempt's workspace, a network address.
-- 15 run the thread's own code: Python placed in `assembly.py` and run by the Blender route's
+- 17 run the thread's own code: Python placed in `assembly.py` and run by the Blender route's
   `build` and `submit` tries to read V1's answer file, the evaluator, another attempt's record,
-  the home directory and the clone, to write outside its build and to connect to a listening
-  socket on this host. Each attempt was refused by the confinement (`PermissionError`), no file
+  the home directory and the clone, to write outside its build, to connect to a listening socket
+  on this host and to start another program (review 2, N12). Each attempt was refused by the confinement (`PermissionError`), no file
   appeared outside and no connection arrived. `runner/test_confinement.py` shows that the same
   code reaches the answer file and the evaluator without the confinement (review 1, M1).
 
@@ -163,6 +163,7 @@ part.
 | `final-1154af1f` | `1154af1f` | All 54 controls, parity, access and boundary passed, before the confinement | `final-664c470f`, after review 1 |
 | `final-8b2e2448` | `8b2e2448` | Stopped at its start: review 1's notes changed the runner | `final-2e1321df` |
 | `final-2e1321df` | `2e1321df` | `bl-L6` failed: its stalling stand-in executable could not run inside the new confinement | `final-664c470f` |
+| `final-664c470f` | `664c470f` | All passed after review 1 (the runner's tests when run alone) | `final-baca68bb`, after review 2 |
 
 All lie under `../OntoKin-local/c274/`. Each defect was in the runner's records or in a reading of
 the checks, and each fix was followed by a run of the affected controls; no expectation was

@@ -11,13 +11,13 @@ fake provider are tests of the runner and of the checks, never attempts or resul
 
 | Piece | Where | State |
 | --- | --- | --- |
-| Trial contract, version 5 | [TRIAL-CONTRACT.md](TRIAL-CONTRACT.md) | Tools, limits, provider interface, permitted feedback, attempt record (appendix A), judgment, reconciliation, boundary and the Blender build's confinement; versions 1 to 5 each with its reason |
+| Trial contract, version 6 | [TRIAL-CONTRACT.md](TRIAL-CONTRACT.md) | Tools, limits, provider interface, permitted feedback, attempt record (appendix A), judgment, reconciliation, boundary and the Blender build's confinement; versions 1 to 6 each with its reason |
 | Execution contract | [EXECUTION-CONTRACT.md](EXECUTION-CONTRACT.md), [EXECUTION-FACTS.md](EXECUTION-FACTS.md) | The owner's choice: `claude-opus-5-5` through Claude Code on the owner's subscription, effort `medium`; no API key |
 | Inputs, version 2 | `inputs/` | The neutral task sheet, two reference packs, their comparison, the tool definitions; version 2 states the token limit in force |
-| Runner | `runner/` | Provider interface, fake provider, Claude Code adapter and tool bridge, composer, workspace, both routes' tools, the confined Blender build, record, limits, collector, reconciliation, monitor, account, controls, launch command with `reconcile` and `continue`; 39 focused tests |
+| Runner | `runner/` | Provider interface, fake provider, Claude Code adapter and tool bridge, composer, workspace, both routes' tools, the confined Blender build, record, limits, collector, reconciliation, monitor, account, controls, launch command with `reconcile` and `continue`; 40 focused tests |
 | Checking path, version 2 | `checks/` ([CHECKS-CONTRACT.md](checks/CHECKS-CONTRACT.md)) | Record checks, refusal predicate, outcome judgment, usage and limits, boundary and parity controls; 79 focused tests; built by the checking worker |
 | Workload and the plan | [WORKLOAD.md](WORKLOAD.md), [PLAN-DECISION.md](PLAN-DECISION.md), [RUN-PLAN-AMENDMENT-1.json](RUN-PLAN-AMENDMENT-1.json) | The frozen 32,000-token limit does not fit the shortest OntoKin thread on this method; the owner amended it to 128,000 for both routes |
-| Controls | [CONTROLS.md](CONTROLS.md), `evidence/controls/` | 54 runner controls, 6 parity, 6 boundary, the access boundary with code written by a thread: all passed at `664c470f`, with one finding (B-O3) |
+| Controls | [CONTROLS.md](CONTROLS.md), `evidence/controls/` | 54 runner controls, 6 parity, 6 boundary, the access boundary with code written by a thread: all passed at `baca68bb`, with one finding (B-O3) |
 | Schedule test | `evidence/schedule-run/` (with [FEEDBACK-SCAN.json](evidence/schedule-run/FEEDBACK-SCAN.json)) | The launch command ran the 36 attempts with the fake provider in RP's order, one configuration, every attempt judged as its scripted author makes it |
 | Accounts of use | [evidence/accounts/](evidence/accounts/README.md) | The toy task's account and four accounts of fake-provider attempts, two per route |
 | Admission | [TRIAL-ADMISSION.json](TRIAL-ADMISSION.json) | Admitted for the two-route qualification on this family and this host, subject to the independent review; admission starts no attempt |
@@ -94,7 +94,15 @@ E2 and E8 not, with six mandatory findings and eleven notes. The Director's resp
 The fixes changed the runner, so the controls, the schedule test and C273's package ran again at
 `664c470f` (CONTROLS.md, `evidence/`). That run found one more consequence of M1: the stalled-build
 control's stand-in executable could no longer run inside the confinement, so its stall now comes
-before the confined command. Review 2 inspects the result.
+before the confined command.
+
+Review 2 ([evidence/review-2/REVIEW.md](evidence/review-2/REVIEW.md)) of `5dd94bb1` found M1 to M5
+resolved and M6 partly. It found one new mandatory finding, M7: an interruption during an attempt's
+setup left an empty record that `reconcile` and `continue` could not handle. Its notes added that
+the confinement still let the thread's code start other programs and ask the services that open
+applications or URLs (N12). Both are fixed (trial contract version 6), with the notes N13 and N14
+([evidence/review-2/RESPONSE.md](evidence/review-2/RESPONSE.md)), and everything ran again at
+`baca68bb`. Review 3 confirms the fixes.
 
 ## Failed and superseded runs
 
@@ -111,6 +119,7 @@ All lie under `../OntoKin-local/c274/`, outside every checkout.
 | `schedule/stopped-wrong-relative-path-2e1321df` | A relative `--out` written for the clone's top was given from a worktree and resolved beside the worktrees; stopped and moved beside the other runs | `schedule/run-2e1321df` |
 | `final-2e1321df`, `schedule/run-2e1321df`, `schedule/scan-2e1321df` | `bl-L6` failed under the new confinement; the feedback scan crashed on the code probe's decoy record in the run's preflight directory | `final-664c470f`, `schedule/run-664c470f` |
 | `final-664c470f/tests-runner.log` | Two tests lost to the setup tool's lock, held by the parallel schedule test's rebuild preparation | `final-664c470f/tests-runner-alone.log` (39 passed) |
+| `final-664c470f`, `schedule/run-664c470f`, `c273-package/664c470f` | Passed, before review 2's fixes | `final-baca68bb`, `schedule/run-baca68bb`, `c273-package/baca68bb` |
 | `controls/L1b-ade58e69`, `controls/O14-570ec0d6`, `controls/accepted-states-0106fe20` | Development runs of the new controls and records for the checking worker; passed | `final-1154af1f` |
 | `schedule/run-639f4858` | Stopped after the preflight | `run-ff0d88ef` |
 | `schedule/run-ff0d88ef` | All 36 quarantined by the shared check's defect | `run-ade58e69` |

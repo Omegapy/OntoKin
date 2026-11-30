@@ -2,9 +2,9 @@
  "schema": "ontokin.c274.checks/1",
  "task": "C274",
  "statement": "The checks that the changed scope requires (AGENTS, DEC-011), run on the owner's Mac. Fake-provider runs named here are tests of the runner and of the checks, never attempts of a model.",
- "candidate_code_revision": "664c470fdb70c722ad042b28412796511490d7c5",
+ "candidate_code_revision": "baca68bb",
  "candidate_code_tree": null,
- "code_identity": "664c470f is the code-final revision after review 1: the runner, the checks and the inputs do not change after it; the commits after it add evidence, records and TRIAL-ADMISSION.json, which binds the code digest of 664c470f at its admitted revision. The routine driver ran at ade58e69: `git diff ade58e69 HEAD` is empty for ontokin/, tools/, tests/, examples/ and pyproject.toml, which are all that its unit, conformance and package steps execute; the steps that read records (the documentation verifier, the workflow tests) ran again at the candidate.",
+ "code_identity": "baca68bb is the code-final revision after reviews 1 and 2: the runner, the checks and the inputs do not change after it; the commits after it add evidence, records and TRIAL-ADMISSION.json, which binds the code digest of baca68bb at its admitted revision. The routine driver ran at ade58e69: `git diff ade58e69 HEAD` is empty for ontokin/, tools/, tests/, examples/ and pyproject.toml, which are all that its unit, conformance and package steps execute; the steps that read records (the documentation verifier, the workflow tests) ran again at the candidate.",
  "executor": {
   "host": "the owner's Mac, macOS 26.6.2 arm64",
   "python": "CPython 3.12.13, each worktree's own .venv (python-verification ready)",
@@ -130,15 +130,15 @@
   "repair_of_baseline": "none; repairing main's known failure is separate work"
  },
  "focused_checks": {
-  "revision": "664c470fdb70c722ad042b28412796511490d7c5",
-  "started": "2026-11-29T22:44:05Z",
-  "finished": "2026-11-29T23:14:41Z",
-  "retained_at": "<OntoKin-local>/c274/final-664c470f",
+  "revision": "baca68bb",
+  "started": "2026-11-29T23:51:34Z",
+  "finished": "2026-11-30T00:26:07Z",
+  "retained_at": "<OntoKin-local>/c274/final-baca68bb",
   "rows": [
    {
     "check": "runner focused tests",
     "command": ".venv/bin/python -m unittest discover -s docs/engineering/localized-repair-c274/runner -p 'test_*.py'",
-    "outcome": "passed: 39 tests, run alone (23:11:25Z to 23:14:41Z); a first run in parallel with the schedule test lost two tests to the setup tool's lock (ontokin-bootstrap.lock), which the schedule test's rebuild preparation held, and is kept as tests-runner.log"
+    "outcome": "passed: 40 tests (23:51:34Z to 23:56:08Z), before the schedule test started, so that no two setup runs met at the setup tool's lock"
    },
    {
     "check": "checks focused tests",
@@ -160,7 +160,7 @@
    {
     "check": "access boundary and feedback scan",
     "command": "runner/access_boundary.py --out DIR --scan CONTROLS_DIR",
-    "outcome": "passed: 48 of 48 refused (33 path requests, 15 code probes through build and submit); no hit in 161 tool responses and 193 requests",
+    "outcome": "passed: 50 of 50 refused (33 path requests, 17 code probes through build and submit); no hit in 161 tool responses and 193 requests",
     "evidence": "evidence/controls/ACCESS-BOUNDARY.json"
    },
    {
@@ -178,22 +178,22 @@
    {
     "check": "schedule test with the fake provider",
     "command": "runner/qualify_trial.py draft-admission; run --provider fake",
-    "outcome": "passed: 36 attempts in RP's order with a relative --out, one configuration, every preflight check passed or not run for the fake method (the interpreter and the confinement among them), every attempt judged as its scripted author makes it, no quarantine; feedback scan: no hit in 108 tool responses and 126 requests",
+    "outcome": "passed: 36 attempts in RP's order with a relative --out, one configuration, every preflight check passed or not run for the fake method (the interpreter and the confinement among them), every attempt judged as its scripted author makes it, no quarantine; feedback scan: no hit in 108 tool responses and 126 requests; 50 of 50 access requests refused",
     "evidence": "evidence/schedule-run/SCHEDULE-RUN.json"
    },
    {
     "check": "C273's scripted package",
     "command": ".venv/bin/python -I -B docs/engineering/localized-repair-c273/harness/package.py --output-dir DIR",
-    "outcome": "passed on both routes with every case and control at 664c470f; 14 fields differ from C273's recorded run, all a revision, a time, a duration or a path",
+    "outcome": "passed on both routes with every case and control at baca68bb; 14 fields differ from C273's recorded run, all a revision, a time, a duration or a path",
     "evidence": "evidence/c273-package/PACKAGE-RUN.json"
    },
    {
     "check": "confinement of the Blender build",
     "command": ".venv/bin/python -m unittest test_confinement (in runner/)",
-    "outcome": "passed: confined, every way out is refused; unconfined, the same probe reaches the answer file and the evaluator"
+    "outcome": "passed: confined, every way out is refused, starting another program included; unconfined, the same probe reaches the answer file and the evaluator"
    }
   ],
-  "superseded": "The same checks at 1154af1f (before review 1) and at 2e1321df (bl-L6 failed under the new confinement; the feedback scan crashed on the code probe's decoy) are superseded; REPORT.md lists them."
+  "superseded": "The same checks at 1154af1f, 2e1321df and 664c470f are superseded; REPORT.md lists them."
  },
  "not_run": [
   {
