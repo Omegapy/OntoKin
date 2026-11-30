@@ -114,6 +114,17 @@ The [baseline record](../engineering/local-migration-20261124/BASELINE-CHECKS.js
 both forms on the unmodified base revision: 307 distinct unit tests do not pass with the
 default directory, and one with the resolved one.
 
+For daily work on the concise authoring interface, a fast focused subset runs its focused tests
+and, when the pinned Blender 5.2.5 is beside the clone, its render checks, and prints its
+duration:
+
+```sh
+.venv/bin/python tools/check_authoring.py
+```
+
+It replaces neither `tools/check_local.py` nor any integration or release check, and says so on
+every run; without the pinned renderer it names the render checks it did not run.
+
 Write driver output **outside the checkout**. The driver retains an isolated copy of
 the source, and the documentation verifier scans every non-dot directory of a
 checkout, including `build/`. Output left under `build/` would be read as project
