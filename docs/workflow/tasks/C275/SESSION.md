@@ -2,8 +2,7 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-11-30T13:53Z; Director of C275. (Earlier checkpoint
-  03:36Z; the owner answered the pre-launch questions at about 13:51Z.)
+- Checkpoint time and author identity: 2026-11-30T14:24Z; Director of C275.
 - Task, session, and agent or tool identity: C275. One Claude Code session in the Claude
   desktop application (Code tab), model `claude-opus-5-5`, owner token `c275-b06b2c512abb`.
 - Execution mode, and the entry document or record that declared it: `local`, declared by
@@ -79,19 +78,24 @@
 
 ## Work
 
-- Requirements completed, incomplete, blocked, and excluded: none closed yet. The requirements
-  are judged at the audit (TASK-027). REQ-001, REQ-004 and REQ-007 have their records.
-- Completed acceptance items and last completed gate: TASK-001 to TASK-010. That covers the
-  declaration, the issue and draft PR, the recall, the efficiency decision, the analysis
-  specification, the launch helpers, the owner's authorization and answers, and the launch
-  record.
-- Changed artifact paths and exact code/input identities: the task directory, the scope's
-  README and EFFORT, and the TRD copy, which has SHA-256 `00b3b5cd…eb83`.
-- Decisions made: none beyond the plan. Two adjustments of `task.json` to the workflow
-  check's rules, both stated in PLAN.md: repository paths as artifacts, and REQ-001 on
-  TASK-005.
-- Remaining items: TASK-011 (measurement before the launch) to TASK-031.
-- Learning checkpoint result and capture preference: not yet; done at closeout.
+- Requirements completed, incomplete, blocked, and excluded: the requirements are judged at the
+  audit (TASK-027). The records for REQ-001 to REQ-022, REQ-024 and REQ-025 exist. REQ-023,
+  REQ-027 and REQ-028 are open.
+- Completed acceptance items and last completed gate: TASK-001 to TASK-025.
+  - The measured run (13:53:32Z to 14:08:08Z) finished all 36 slots, with no halt, interruption
+    or rerun.
+  - Both measurements found no difference.
+  - The client's settings were restored.
+  - The raw records are preserved with a verified copy on the Mac internal disk.
+  - The tables, token parts, accounts, annotations, report and list of remaining requirements
+    are written. The publication scan passed.
+- Changed artifact paths and exact code/input identities: `docs/engineering/localized-repair-c275/`.
+  The run's `results.json` SHA-256 is recorded in `evidence/run/RUN-SUMMARY.json`; the archive's
+  SHA-256 is `d523e572…6077`. No bound path changed.
+- Decisions made: the owner's four answers at 13:51Z, recorded in `task.json` under
+  `owner_decisions`. The report recommends X3, for the owner's selection.
+- Remaining items: TASK-026 to TASK-031.
+- Learning checkpoint result and capture preference: at closeout (TASK-031).
 
 ## Environment
 
@@ -143,21 +147,17 @@
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: TASK-011. Run
-  `launch/measure_bindings.py` in `../OntoKin-worktrees/c275` against the admission record,
-  with output to `../../OntoKin-local/c275/launch/bindings-before.json`, and expect no
-  difference. Then launch with the exact command line of
-  [LAUNCH-RECORD.md](../../../engineering/localized-repair-c275/LAUNCH-RECORD.md) as a
-  background job, and wait for it. If the session ends while the run executes, the next
-  session inspects `run-state.json`, the processes and the attempt records before anything
-  else. It closes or continues the run only with `qualify_trial.py reconcile` or `continue`
-  (TASK-014). After the run comes the measurement `bindings-after.json` (TASK-015). After
-  that, the client's settings file is restored from the backup beside the run's output and its
-  SHA-256 is compared with `58d6fc87…08d4`.
-- The condition that makes that action safe and useful to execute: the tree is clean at the
-  pushed head, and no other session writes to this worktree. The client's user settings file
-  carries `DISABLE_AUTOUPDATER` until it is restored. Its backup lies in the working output
-  beside the clone, `c275/launch/client-settings.orig.json`.
+- One exact next action, inputs, acceptance gate, and stopping condition: TASK-026.
+  1. Run the focused tests, the documentation verifier, the workflow check and
+     `knowledge-summary --check` at the candidate.
+  2. Tell the owner the routine driver's cost (about 21 min of machine time; main's known
+     baseline expected), then run it once in a clean detached worktree with its own
+     environment.
+  3. TASK-027: audit the requirements and changed files.
+  4. TASK-028: the independent review by a separate worker, of the report against the raw
+     records in `../OntoKin-local/c275/measured/run-1`.
+- The condition that makes that action safe and useful to execute: the candidate is pushed. The
+  run directory and the archive verify against `evidence/RAW-INVENTORY.json`.
 
 ## Delivery
 

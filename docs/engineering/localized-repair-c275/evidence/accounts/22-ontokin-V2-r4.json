@@ -1,0 +1,96 @@
+{
+ "schema": "ontokin.c274.usage-account/1",
+ "opaqueId": "att-62ceace9e3273e4c",
+ "route": "ontokin",
+ "case": "V2",
+ "steps": [
+  {
+   "n": 1,
+   "function": "inspect",
+   "kind": "inspection",
+   "arguments": {
+    "fields": [
+     "source",
+     "values"
+    ],
+    "limit": 5,
+    "selector": {
+     "path": "first.fingers[\"middle\"].length"
+    }
+   },
+   "executed": true,
+   "notExecutedReason": null,
+   "returned": "{\"accepted_program_revision\":\"sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082\",\"achieved_level\":\"represented\",\"diagnostics\":[],\"next_cursor\":null,\"operation\":\"inspect\",\"program_revision\":\"sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082\",\"progress\":{\"cancellation_requested\":false,\"implementation\":{\"name\":\"ontokin-reference\",\"source_code_sha256\":\"sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80\",\"version\":\"0.4.0\"},\"phase\":\"complete\"},\"project_id\":\"c274-att-62ceace9e3273e4c\",\"protocol_error\":null,\"request_id\":\"c274-att-62ceace",
+   "error": false,
+   "shortened": false,
+   "diagnostics": [],
+   "decision": null,
+   "next": "edit"
+  },
+  {
+   "n": 2,
+   "function": "edit",
+   "kind": "submission",
+   "arguments": {
+    "expected_program_revision": "sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082",
+    "patches": [
+     {
+      "element_id": [
+       "keyed-rack",
+       "demo",
+       "first"
+      ],
+      "end_byte": 1051,
+      "expected_text": "0.75[m]",
+      "replacement": "0.65[m]",
+      "source_id": "entry",
+      "source_revision": "sha256:443328e2a2e3f2e68245fa1e725b518187aa446ecd7ee3de4675e006cf4e666a",
+      "start_byte": 1044
+     }
+    ]
+   },
+   "executed": true,
+   "notExecutedReason": null,
+   "returned": "{\"accepted_program_revision\":\"sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f\",\"achieved_level\":\"evaluated\",\"diagnostics\":[],\"next_cursor\":null,\"operation\":\"edit\",\"program_revision\":\"sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f\",\"progress\":{\"cancellation_requested\":false,\"implementation\":{\"name\":\"ontokin-reference\",\"source_code_sha256\":\"sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80\",\"version\":\"0.4.0\"},\"phase\":\"complete\"},\"project_id\":\"c274-att-62ceace9e3273e4c\",\"protocol_error\":null,\"request_id\":\"c274-att-62ceace9e327",
+   "error": false,
+   "shortened": true,
+   "diagnostics": [],
+   "decision": "accepted (route-accepted)",
+   "next": "ended: model_ended"
+  }
+ ],
+ "offeredNeverUsed": [
+  "read_file",
+  "validate",
+  "refuse"
+ ],
+ "modelText": [
+  "Need to change the assignment `fingers[\"middle\"].length = 0.75[m];` to 0.65. Inspect source.",
+  "I set the length of the middle finger on rack `first` to 0.65 m, and the service checked and accepted the change.\n\n**Change:** One assignment in `main.ok`, inside the `first` object's block: `fingers[\"middle\"].length = 0.75[m];` now reads `fingers[\"middle\"].length = 0.65[m];`. Nothing else in `main.ok` or `hinges.ok` changed. That covers class defaults, `finger_length`, the other fingers, rack `second`, the actions and the import digest.\n\n**Check:** The service ran the whole 2-second program and accepted it with no errors. The new accepted revision is `sha256:8f9d9765…7032f`. In the result, the middle finger's blade at the end of the run is positioned for a 0.65 m blade (its centre sits 0.325 m from the hinge at 45°). The other fingers stayed where they were before."
+ ],
+ "terminal": {
+  "cause": "model_ended",
+  "counters": {
+   "elapsedS": 8.8162,
+   "outputTokens": 776,
+   "submissions": 1,
+   "tokens": 38919,
+   "toolCalls": 2
+  },
+  "elapsedS": 8.8162,
+  "finalAcceptedRevision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+  "firstSubmission": {
+   "candidateId": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+   "status": "accepted"
+  },
+  "incidentKind": null,
+  "limit": null,
+  "repairs": 0,
+  "startAcceptedRevision": "sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082",
+  "submissions": 1
+ },
+ "readings": {
+  "note": "statements about why the model acted are the local agent's reading, not recorded facts",
+  "items": []
+ }
+}

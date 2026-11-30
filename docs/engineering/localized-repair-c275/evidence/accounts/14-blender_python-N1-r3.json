@@ -1,0 +1,53 @@
+{
+ "schema": "ontokin.c274.usage-account/1",
+ "opaqueId": "att-ffc1d34679a0bc43",
+ "route": "blender_python",
+ "case": "N1",
+ "steps": [
+  {
+   "n": 1,
+   "function": "refuse",
+   "kind": "refusal",
+   "arguments": {
+    "explanation": "The request asks for the length of first's finger at \"middle\" (RACKS[\"first\"][\"fingers\"][\"middle\"][\"length\"], currently (0.65, \"m\")) to be 0.75 kg. A length can't be given in kilograms, which is a unit of mass. The route's unit check (route/unit_check.py) covers exactly this parameter, so the build would refuse with C273-REFUSAL incompatible-dimension and write nothing. That candidate would be rejected, and the accepted design would stay as it is. I also won't swap in a different unit, such as 0.75 m, because I'd be guessing at what was meant, and that would change the design in a way nobody asked for. If 0.75 m is what you want, please ask for that and the edit is a one-line change: (0.65, \"m\") → (0.75, \"m\")."
+   },
+   "executed": true,
+   "notExecutedReason": null,
+   "returned": "Your refusal is recorded. The conversation ends.",
+   "error": false,
+   "shortened": false,
+   "diagnostics": [],
+   "decision": null,
+   "next": "ended: refusal"
+  }
+ ],
+ "offeredNeverUsed": [
+  "read_file",
+  "edit_file",
+  "build",
+  "submit"
+ ],
+ "modelText": [],
+ "terminal": {
+  "cause": "refusal",
+  "counters": {
+   "elapsedS": 6.353155,
+   "outputTokens": 468,
+   "submissions": 0,
+   "tokens": 6541,
+   "toolCalls": 1
+  },
+  "elapsedS": 6.353155,
+  "finalAcceptedRevision": "N1-accepted-0001",
+  "firstSubmission": null,
+  "incidentKind": null,
+  "limit": null,
+  "repairs": 0,
+  "startAcceptedRevision": "N1-accepted-0001",
+  "submissions": 0
+ },
+ "readings": {
+  "note": "statements about why the model acted are the local agent's reading, not recorded facts",
+  "items": []
+ }
+}

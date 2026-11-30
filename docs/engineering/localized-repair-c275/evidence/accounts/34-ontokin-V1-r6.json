@@ -1,0 +1,117 @@
+{
+ "schema": "ontokin.c274.usage-account/1",
+ "opaqueId": "att-66c0cc3ca3ff3b07",
+ "route": "ontokin",
+ "case": "V1",
+ "steps": [
+  {
+   "n": 1,
+   "function": "inspect",
+   "kind": "inspection",
+   "arguments": {
+    "fields": [
+     "identity",
+     "values"
+    ],
+    "selector": {
+     "path": "first.fingers[\"middle\"].length"
+    }
+   },
+   "executed": true,
+   "notExecutedReason": null,
+   "returned": "{\"accepted_program_revision\":\"sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f\",\"achieved_level\":\"represented\",\"diagnostics\":[],\"next_cursor\":null,\"operation\":\"inspect\",\"program_revision\":\"sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f\",\"progress\":{\"cancellation_requested\":false,\"implementation\":{\"name\":\"ontokin-reference\",\"source_code_sha256\":\"sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80\",\"version\":\"0.4.0\"},\"phase\":\"complete\"},\"project_id\":\"c274-att-66c0cc3ca3ff3b07\",\"protocol_error\":null,\"request_id\":\"c274-att-66c0cc3",
+   "error": false,
+   "shortened": false,
+   "diagnostics": [],
+   "decision": null,
+   "next": "inspect"
+  },
+  {
+   "n": 2,
+   "function": "inspect",
+   "kind": "inspection",
+   "arguments": {
+    "fields": [
+     "identity"
+    ],
+    "limit": 1,
+    "selector": {
+     "path": "first"
+    }
+   },
+   "executed": true,
+   "notExecutedReason": null,
+   "returned": "{\"accepted_program_revision\":\"sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f\",\"achieved_level\":\"represented\",\"diagnostics\":[],\"next_cursor\":null,\"operation\":\"inspect\",\"program_revision\":\"sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f\",\"progress\":{\"cancellation_requested\":false,\"implementation\":{\"name\":\"ontokin-reference\",\"source_code_sha256\":\"sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80\",\"version\":\"0.4.0\"},\"phase\":\"complete\"},\"project_id\":\"c274-att-66c0cc3ca3ff3b07\",\"protocol_error\":null,\"request_id\":\"c274-att-66c0cc3",
+   "error": false,
+   "shortened": false,
+   "diagnostics": [],
+   "decision": null,
+   "next": "edit"
+  },
+  {
+   "n": 3,
+   "function": "edit",
+   "kind": "submission",
+   "arguments": {
+    "expected_program_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+    "patches": [
+     {
+      "element_id": [
+       "keyed-rack",
+       "demo",
+       "first"
+      ],
+      "end_byte": 1051,
+      "expected_text": "0.65[m]",
+      "replacement": "0.75[m]",
+      "source_id": "entry",
+      "source_revision": "sha256:73c95c6509363e492084d7b6959356fe1955f4e78086a72b507167a271a33123",
+      "start_byte": 1044
+     }
+    ]
+   },
+   "executed": true,
+   "notExecutedReason": null,
+   "returned": "{\"accepted_program_revision\":\"sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082\",\"achieved_level\":\"evaluated\",\"diagnostics\":[],\"next_cursor\":null,\"operation\":\"edit\",\"program_revision\":\"sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082\",\"progress\":{\"cancellation_requested\":false,\"implementation\":{\"name\":\"ontokin-reference\",\"source_code_sha256\":\"sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80\",\"version\":\"0.4.0\"},\"phase\":\"complete\"},\"project_id\":\"c274-att-66c0cc3ca3ff3b07\",\"protocol_error\":null,\"request_id\":\"c274-att-66c0cc3ca3ff",
+   "error": false,
+   "shortened": true,
+   "diagnostics": [],
+   "decision": "accepted (route-accepted)",
+   "next": "ended: model_ended"
+  }
+ ],
+ "offeredNeverUsed": [
+  "read_file",
+  "validate",
+  "refuse"
+ ],
+ "modelText": [
+  "Inspect the property source to get revisions and spans.",
+  "I set the finger at mount \"middle\" on rack `first` to 0.75 m, and the service accepted the change on the first submission. It passed the check that runs the whole program over its 2 s duration.\n\n**Change:** in `main.ok`, line `fingers[\"middle\"].length = 0.65[m];` inside `object first` now reads `fingers[\"middle\"].length = 0.75[m];`. Nothing else changed: not the `Rack` class default (`finger_length = 0.6[m]`), not the other fingers, not rack `second`, not `hinges.ok`, and not the import digest.\n\nThe results of the run are consistent with the new length. At the end of the `flex` bend (45°), the middle blade's centre sits 0.375 m (half of 0.75 m) from its pivot along the bent direction. The other fingers' blades stay at 0.3 m (half of 0.6 m).\n\nThe accepted program revision is now `sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082`."
+ ],
+ "terminal": {
+  "cause": "model_ended",
+  "counters": {
+   "elapsedS": 11.372838,
+   "outputTokens": 895,
+   "submissions": 1,
+   "tokens": 37088,
+   "toolCalls": 3
+  },
+  "elapsedS": 11.372838,
+  "finalAcceptedRevision": "sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082",
+  "firstSubmission": {
+   "candidateId": "sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082",
+   "status": "accepted"
+  },
+  "incidentKind": null,
+  "limit": null,
+  "repairs": 0,
+  "startAcceptedRevision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+  "submissions": 1
+ },
+ "readings": {
+  "note": "statements about why the model acted are the local agent's reading, not recorded facts",
+  "items": []
+ }
+}

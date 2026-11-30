@@ -576,7 +576,8 @@
       ],
       "status": "done",
       "artifacts": [
-        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
+        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md",
+        "docs/engineering/localized-repair-c275/REPORT.md"
       ],
       "verification": [
         "Read run-state.json and the results after every reconcile or continue, and compare the slots that ran with the frozen schedule.",
@@ -584,7 +585,8 @@
         "Read the launch command's own output of each refusal, reconcile and continue."
       ],
       "evidence": [
-        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
+        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md",
+        "docs/engineering/localized-repair-c275/REPORT.md"
       ]
     },
     {
@@ -676,7 +678,7 @@
       "depends_on": [
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c275/analysis/tables.py",
         "docs/engineering/localized-repair-c275/analysis/token_parts.py",
@@ -687,7 +689,13 @@
         "Run `.venv/bin/python -m unittest discover -s docs/engineering/localized-repair-c275/analysis -p 'test_*.py'`.",
         "Run both scripts on ../../OntoKin-local/c274/schedule/run-baca68bb and compare the tables with that run's results.json."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/analysis/tables.py",
+        "docs/engineering/localized-repair-c275/analysis/token_parts.py",
+        "docs/engineering/localized-repair-c275/analysis/test_tables.py",
+        "docs/engineering/localized-repair-c275/analysis/test_token_parts.py",
+        "docs/engineering/localized-repair-c275/analysis/runread.py"
+      ]
     },
     {
       "id": "TASK-019",
@@ -705,7 +713,7 @@
       "depends_on": [
         "TASK-018"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c275/evidence/run/RUN-SUMMARY.json",
         "docs/engineering/localized-repair-c275/evidence/run/SLOTS.json"
@@ -715,7 +723,10 @@
         "Compare the order of the slots with the output of `qualify_trial.py schedule`.",
         "Read the published files for a host path."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/evidence/run/RUN-SUMMARY.json",
+        "docs/engineering/localized-repair-c275/evidence/run/SLOTS.json"
+      ]
     },
     {
       "id": "TASK-020",
@@ -727,7 +738,7 @@
       "depends_on": [
         "TASK-018"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c275/evidence/run/TOKEN-PARTS.json"
       ],
@@ -736,7 +747,9 @@
         "Compare the measured input of the first call on each route with the figures of WORKLOAD.md.",
         "Recompute the parts of three attempts by hand from their records."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/evidence/run/TOKEN-PARTS.json"
+      ]
     },
     {
       "id": "TASK-021",
@@ -748,15 +761,20 @@
       "depends_on": [
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/localized-repair-c275/evidence/accounts/README.md"
+        "docs/engineering/localized-repair-c275/evidence/accounts/README.md",
+        "docs/engineering/localized-repair-c275/evidence/accounts/SUMMARY.json"
       ],
       "verification": [
         "Count the accounts and compare with the number of started attempts.",
         "Compare one account of each route with its attempt record entry by entry."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/evidence/accounts/README.md",
+        "docs/engineering/localized-repair-c275/evidence/accounts/SUMMARY.json",
+        "docs/engineering/localized-repair-c275/analysis/accounts.py"
+      ]
     },
     {
       "id": "TASK-022",
@@ -768,7 +786,7 @@
       "depends_on": [
         "TASK-019"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c275/evidence/ANNOTATIONS.json"
       ],
@@ -776,7 +794,9 @@
         "Compare the list of examined attempts with the officially unsuccessful attempts and the N1 passes by the agent's own refusal in the slot table.",
         "Read each annotation's named entries in the attempt record."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/evidence/ANNOTATIONS.json"
+      ]
     },
     {
       "id": "TASK-023",
@@ -806,7 +826,7 @@
         "TASK-021",
         "TASK-022"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c275/REPORT.md",
         "docs/engineering/localized-repair-c275/EFFORT.md"
@@ -816,7 +836,10 @@
         "Read the first lines of the report for the state of the result and the limits.",
         "Search the report for a figure in money and for wording that states or implies an advantage."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/REPORT.md",
+        "docs/engineering/localized-repair-c275/EFFORT.md"
+      ]
     },
     {
       "id": "TASK-024",
@@ -830,7 +853,7 @@
       "depends_on": [
         "TASK-023"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c275/REPORT.md",
         "docs/engineering/localized-repair-c275/REMAINING-REQUIREMENTS.md"
@@ -839,7 +862,10 @@
         "Read the assessment of each row against the published tables and the parts of token use.",
         "Compare the list with C274's list entry by entry and with K1 to K5 of the requirements document."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/REPORT.md",
+        "docs/engineering/localized-repair-c275/REMAINING-REQUIREMENTS.md"
+      ]
     },
     {
       "id": "TASK-025",
@@ -851,7 +877,7 @@
       "depends_on": [
         "TASK-024"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/localized-repair-c275/evidence/PUBLICATION-SCAN.json"
       ],
@@ -860,7 +886,11 @@
         "Compare `git diff --cached --name-only` with the list of files to publish.",
         "Search the staged files for /Users and /Volumes."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/localized-repair-c275/evidence/PUBLICATION-SCAN.json",
+        "docs/engineering/localized-repair-c275/analysis/scan.py",
+        "docs/engineering/localized-repair-c275/analysis/test_scan.py"
+      ]
     },
     {
       "id": "TASK-026",
@@ -1012,12 +1042,15 @@
       ]
     },
     {
-      "name": "preservation script's focused tests (8)",
-      "command": ".venv/bin/python -B -W error::ResourceWarning -m unittest docs/engineering/localized-repair-c275/analysis/test_preserve.py",
+      "name": "analysis scripts' focused tests (26: preservation 8, tables 8, token parts 7, scan 3) at the candidate",
+      "command": ".venv/bin/python -B -W error::ResourceWarning -m unittest discover -s docs/engineering/localized-repair-c275/analysis -p 'test_*.py'",
       "result": "passed",
       "required": true,
       "evidence": [
-        "docs/engineering/localized-repair-c275/analysis/test_preserve.py"
+        "docs/engineering/localized-repair-c275/analysis/test_preserve.py",
+        "docs/engineering/localized-repair-c275/analysis/test_tables.py",
+        "docs/engineering/localized-repair-c275/analysis/test_token_parts.py",
+        "docs/engineering/localized-repair-c275/analysis/test_scan.py"
       ]
     }
   ],
@@ -1028,7 +1061,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "PHASE-005: TASK-018 analysis scripts tested on C274's test run, then TASK-019 to TASK-025 on the measured run.",
+  "next_action": "PHASE-006: TASK-026 checks (tell the owner the routine driver's cost first), TASK-027 requirements audit, TASK-028 independent review of the report against the raw records.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/294",
   "sources": {
     "requirements": {

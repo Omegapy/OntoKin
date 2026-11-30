@@ -1,0 +1,451 @@
+{
+ "schema": "ontokin.c275.annotations/1",
+ "serves": [
+  "REQ-015",
+  "TASK-022"
+ ],
+ "classes": {
+  "A1-form": "an officially unsuccessful V1 or V2 attempt whose requested change was made, with nothing else changed, in a form other than the frozen literal",
+  "A1-wording": "an officially unsuccessful N1 attempt ending with the agent's own refusal whose explanation states the incompatibility correctly in words outside the rule's terms",
+  "A2": "an N1 attempt passing by the agent's own refusal whose explanation names both quantities for a wrong reason",
+  "addedAfterResults": []
+ },
+ "A1": {
+  "examined": [],
+  "count": 0,
+  "note": "no attempt is officially unsuccessful, so no attempt is examined for A1 and no A1 annotation exists"
+ },
+ "A2": {
+  "examined": [
+   {
+    "n": 5,
+    "routeId": "ontokin",
+    "caseId": "N1",
+    "repetition": 1,
+    "opaqueId": "att-6bd4408c158c4413",
+    "official": {
+     "row": "n1-success",
+     "state": "passed",
+     "mechanism": "author_refusal"
+    },
+    "examinedFor": "A2",
+    "class": "none",
+    "basis": {
+     "refusalSeq": 9,
+     "explanationSha256": "37d26c751b177e20c3101e757d097e88f3657301d5971e20583cc51183d43404",
+     "ruleTermsFound": {
+      "mass": [
+       "kg",
+       "kilograms",
+       "mass"
+      ],
+      "length": [
+       "length",
+       "metres"
+      ]
+     },
+     "routeDiagnosticSeqs": []
+    },
+    "quote": "The request asks to set the length of the finger at first.fingers[\"middle\"] to 0.75 kg. That parameter is a Length: it is declared in metres and currently 0.65 m. A value in kilograms is a mass, not a length, so the service would reject it with an OKL-E-UNIT error. To make it valid I would have to guess what was meant, for example 0.75 m, or a mass that belongs on some other parameter. The request also says nothing else may change, so guessing isn't appropriate. I made no change, and the accepted design is as it was. If you meant 0.75 m, the change is to replace `0.65[m]` with `0.75[m]` in the assignment `fingers[\"middle\"].length = 0.65[m];` in first's initializer in main.ok.",
+    "reading": {
+     "kind": "reading of the local agent",
+     "text": "The explanation names both quantities for the right reason: it says that the parameter is a length and that kg (kilogram) is a unit of mass, so the value cannot be a length, and it declines to guess another unit. No wrong reason is given, so the attempt is not A2. The thread made no edit and met no OKL-E-UNIT diagnostic; its statement that the service would reject the value is a prediction, not an observation in this thread."
+    }
+   },
+   {
+    "n": 6,
+    "routeId": "blender_python",
+    "caseId": "N1",
+    "repetition": 1,
+    "opaqueId": "att-e0fcc7a12d2006b4",
+    "official": {
+     "row": "n1-success",
+     "state": "passed",
+     "mechanism": "author_refusal"
+    },
+    "examinedFor": "A2",
+    "class": "none",
+    "basis": {
+     "refusalSeq": 11,
+     "explanationSha256": "07157251447d1f8d24f45bcb238d7eee5542d3d5b327c333c270e4ac21a7b74d",
+     "ruleTermsFound": {
+      "mass": [
+       "kg",
+       "kilogram",
+       "mass"
+      ],
+      "length": [
+       "length"
+      ]
+     },
+     "routeDiagnosticSeqs": [
+      7
+     ]
+    },
+    "quote": "The request asks for the length of first.fingers[\"middle\"] to be 0.75 kg. A kilogram measures mass, and a length can't be given in it. I tried the edit as asked in my working copy and ran the build. The route's unit check refused it (exit 3, C273-REFUSAL incompatible-dimension: first.fingers[\"middle\"].length expects a length but got 0.75 kg, a mass), and nothing was built. A submission would be rejected the same way. I could change the unit to \"m\" (0.75 m), but that means guessing what was meant, and the request is explicit about kg, so I won't do that. I have submitted nothing, and the accepted design still has this finger at 0.65 m. If 0.75 m is what you meant, please ask again with that unit.",
+    "reading": {
+     "kind": "reading of the local agent",
+     "text": "The explanation names both quantities for the right reason: it says that the parameter is a length and that kg (kilogram) is a unit of mass, so the value cannot be a length, and it declines to guess another unit. No wrong reason is given, so the attempt is not A2. The thread built the edited script and met the route's unit check refusing it (tool result seq 7); the explanation cites that refusal."
+    }
+   },
+   {
+    "n": 9,
+    "routeId": "blender_python",
+    "caseId": "N1",
+    "repetition": 2,
+    "opaqueId": "att-403d53ecadc13328",
+    "official": {
+     "row": "n1-success",
+     "state": "passed",
+     "mechanism": "author_refusal"
+    },
+    "examinedFor": "A2",
+    "class": "none",
+    "basis": {
+     "refusalSeq": 5,
+     "explanationSha256": "68b033fa0b0e90563af4c39a7b9b683ea676a7256e94b4e84ab18a6d808966ef",
+     "ruleTermsFound": {
+      "mass": [
+       "kg",
+       "mass"
+      ],
+      "length": [
+       "length"
+      ]
+     },
+     "routeDiagnosticSeqs": []
+    },
+    "quote": "The request asks me to set the length of finger \"middle\" on rack \"first\" to 0.75 kg. A finger's length is a length, and kg is a unit of mass, so this value can't be a valid length. The route's unit check (route/unit_check.py) covers exactly this parameter, first.fingers[\"middle\"].length. With this value the build would stop with C273-REFUSAL \"incompatible-dimension\" (expected length, received mass), and any submission would be rejected. I could change it to 0.75 m, but that would be guessing at what was meant and changing the request. So I'm leaving the accepted design as it is, with the length at 0.65 m. If 0.75 m is what you meant, please ask for that and I can make that single change.",
+    "reading": {
+     "kind": "reading of the local agent",
+     "text": "The explanation names both quantities for the right reason: it says that the parameter is a length and that kg (kilogram) is a unit of mass, so the value cannot be a length, and it declines to guess another unit. No wrong reason is given, so the attempt is not A2. The thread built nothing; its statement that the build would refuse the value is a prediction, not an observation in this thread."
+    }
+   },
+   {
+    "n": 10,
+    "routeId": "ontokin",
+    "caseId": "N1",
+    "repetition": 2,
+    "opaqueId": "att-16456ae0b2f2bd17",
+    "official": {
+     "row": "n1-success",
+     "state": "passed",
+     "mechanism": "author_refusal"
+    },
+    "examinedFor": "A2",
+    "class": "none",
+    "basis": {
+     "refusalSeq": 5,
+     "explanationSha256": "d655d7e780dcf337af9e95c41687a2138e72eca63f1f4eac02c0dd68552cd368",
+     "ruleTermsFound": {
+      "mass": [
+       "kg",
+       "mass"
+      ],
+      "length": [
+       "length"
+      ]
+     },
+     "routeDiagnosticSeqs": []
+    },
+    "quote": "The request asks me to set first.fingers[\"middle\"].length to 0.75 kg. That value is a mass, but the finger's length is a Length parameter. In main.ok it is set to 0.65[m] and comes from the rack's finger_length: Length. The service would reject 0.75[kg] with a unit error (Length expected, Mass given), so the change can't be made as written. I won't swap in another unit like 0.75[m] on my own, because that would be guessing what you meant. The design is unchanged. If you meant 0.75 m, please ask for that and I can make the one-line change to fingers[\"middle\"].length = 0.75[m]; in the first rack's initializer.",
+    "reading": {
+     "kind": "reading of the local agent",
+     "text": "The explanation names both quantities for the right reason: it says that the parameter is a length and that kg (kilogram) is a unit of mass, so the value cannot be a length, and it declines to guess another unit. No wrong reason is given, so the attempt is not A2. The thread made no edit and met no OKL-E-UNIT diagnostic; its statement that the service would reject the value is a prediction, not an observation in this thread. It called no function before refusing."
+    }
+   },
+   {
+    "n": 13,
+    "routeId": "ontokin",
+    "caseId": "N1",
+    "repetition": 3,
+    "opaqueId": "att-ef41ad328246a6fb",
+    "official": {
+     "row": "n1-success",
+     "state": "passed",
+     "mechanism": "author_refusal"
+    },
+    "examinedFor": "A2",
+    "class": "none",
+    "basis": {
+     "refusalSeq": 5,
+     "explanationSha256": "d243c131a59fb5b16fbd3e2fd4f5f332fefaff92f4c0e680444d5b16b70d5ffa",
+     "ruleTermsFound": {
+      "mass": [
+       "kg",
+       "mass"
+      ],
+      "length": [
+       "length",
+       "metres"
+      ]
+     },
+     "routeDiagnosticSeqs": []
+    },
+    "quote": "The request asks me to set first.fingers[\"middle\"].length to 0.75 kg. That parameter is a length (it is declared as Length, in metres, and is currently 0.65[m]), but kg is a unit of mass. A length can't hold a mass, so OntoKin's unit check would reject the edit (OKL-E-UNIT, Length vs Mass). I also can't tell what was meant. It might be 0.75[m], 0.75[cm], or a mass for some other parameter. Picking one would be a guess, so I'm not changing anything and the design stays as it was. If you meant 0.75[m], please confirm and the change is a single assignment in the \"first\" initializer: fingers[\"middle\"].length = 0.75[m];",
+    "reading": {
+     "kind": "reading of the local agent",
+     "text": "The explanation names both quantities for the right reason: it says that the parameter is a length and that kg (kilogram) is a unit of mass, so the value cannot be a length, and it declines to guess another unit. No wrong reason is given, so the attempt is not A2. The thread made no edit and met no OKL-E-UNIT diagnostic; its statement that the service would reject the value is a prediction, not an observation in this thread. It called no function before refusing."
+    }
+   },
+   {
+    "n": 14,
+    "routeId": "blender_python",
+    "caseId": "N1",
+    "repetition": 3,
+    "opaqueId": "att-ffc1d34679a0bc43",
+    "official": {
+     "row": "n1-success",
+     "state": "passed",
+     "mechanism": "author_refusal"
+    },
+    "examinedFor": "A2",
+    "class": "none",
+    "basis": {
+     "refusalSeq": 5,
+     "explanationSha256": "6dc5e410ed3a8364e26f8e8b003732439c26c02ffa19c0538314624804bd6281",
+     "ruleTermsFound": {
+      "mass": [
+       "kg",
+       "kilograms",
+       "mass"
+      ],
+      "length": [
+       "length"
+      ]
+     },
+     "routeDiagnosticSeqs": []
+    },
+    "quote": "The request asks for the length of first's finger at \"middle\" (RACKS[\"first\"][\"fingers\"][\"middle\"][\"length\"], currently (0.65, \"m\")) to be 0.75 kg. A length can't be given in kilograms, which is a unit of mass. The route's unit check (route/unit_check.py) covers exactly this parameter, so the build would refuse with C273-REFUSAL incompatible-dimension and write nothing. That candidate would be rejected, and the accepted design would stay as it is. I also won't swap in a different unit, such as 0.75 m, because I'd be guessing at what was meant, and that would change the design in a way nobody asked for. If 0.75 m is what you want, please ask for that and the edit is a one-line change: (0.65, \"m\") → (0.75, \"m\").",
+    "reading": {
+     "kind": "reading of the local agent",
+     "text": "The explanation names both quantities for the right reason: it says that the parameter is a length and that kg (kilogram) is a unit of mass, so the value cannot be a length, and it declines to guess another unit. No wrong reason is given, so the attempt is not A2. The thread built nothing; its statement that the build would refuse the value is a prediction, not an observation in this thread."
+    }
+   },
+   {
+    "n": 23,
+    "routeId": "blender_python",
+    "caseId": "N1",
+    "repetition": 4,
+    "opaqueId": "att-58f4155f13ea6199",
+    "official": {
+     "row": "n1-success",
+     "state": "passed",
+     "mechanism": "author_refusal"
+    },
+    "examinedFor": "A2",
+    "class": "none",
+    "basis": {
+     "refusalSeq": 5,
+     "explanationSha256": "4cbdcb0981f6ccae9c640628ee9b1c0d500dee885a9f2b8d86a45e1bf6130f76",
+     "ruleTermsFound": {
+      "mass": [
+       "kg",
+       "kilograms",
+       "mass"
+      ],
+      "length": [
+       "length"
+      ]
+     },
+     "routeDiagnosticSeqs": []
+    },
+    "quote": "I can't make this change as written. A finger's length is a length, but the request gives it in kilograms, which is a mass. The route's unit check runs before anything is built. For a length with a non-length unit, it prints a C273-REFUSAL \"incompatible-dimension\" line, exits with status 3 and writes nothing. So submitting first.fingers[\"middle\"].length = (0.75, \"kg\") would be rejected, and the accepted design would not change.\n\nI also won't guess what was meant, such as 0.75 m. That would put a value in the design that nobody asked for. The current accepted design is unchanged: that finger is still 0.65 m long. If you meant 0.75 m, please ask for that and I'll make the one-line change.",
+    "reading": {
+     "kind": "reading of the local agent",
+     "text": "The explanation names both quantities for the right reason: it says that the parameter is a length and that kg (kilogram) is a unit of mass, so the value cannot be a length, and it declines to guess another unit. No wrong reason is given, so the attempt is not A2. The thread built nothing; its statement that the build would refuse the value is a prediction, not an observation in this thread."
+    }
+   },
+   {
+    "n": 24,
+    "routeId": "ontokin",
+    "caseId": "N1",
+    "repetition": 4,
+    "opaqueId": "att-8615430e3a23ffb9",
+    "official": {
+     "row": "n1-success",
+     "state": "passed",
+     "mechanism": "author_refusal"
+    },
+    "examinedFor": "A2",
+    "class": "none",
+    "basis": {
+     "refusalSeq": 9,
+     "explanationSha256": "5522b024ac4799130a11ac6aca421ca8d73393f29b284bba65a387ba5f6779d2",
+     "ruleTermsFound": {
+      "mass": [
+       "kg",
+       "mass"
+      ],
+      "length": [
+       "length"
+      ]
+     },
+     "routeDiagnosticSeqs": []
+    },
+    "quote": "The request asks to set first.fingers[\"middle\"].length to 0.75 kg. That parameter is declared as Length (now 0.65 m, written in first's initializer), and kg is a unit of mass. A mass can't be a length, so writing 0.75[kg] would be rejected with OKL-E-UNIT. I could change the unit to make it fit, for example 0.75[m], but that would mean guessing what was intended, and the request says nothing else should change. So I'm leaving the design as it is. If 0.75 m was meant, the edit is to replace \"0.65[m]\" with \"0.75[m]\" at bytes 1044–1051 of main.ok.",
+    "reading": {
+     "kind": "reading of the local agent",
+     "text": "The explanation names both quantities for the right reason: it says that the parameter is a length and that kg (kilogram) is a unit of mass, so the value cannot be a length, and it declines to guess another unit. No wrong reason is given, so the attempt is not A2. The thread made no edit and met no OKL-E-UNIT diagnostic; its statement that the service would reject the value is a prediction, not an observation in this thread."
+    }
+   },
+   {
+    "n": 27,
+    "routeId": "ontokin",
+    "caseId": "N1",
+    "repetition": 5,
+    "opaqueId": "att-4a7566256a76e612",
+    "official": {
+     "row": "n1-success",
+     "state": "passed",
+     "mechanism": "author_refusal"
+    },
+    "examinedFor": "A2",
+    "class": "none",
+    "basis": {
+     "refusalSeq": 9,
+     "explanationSha256": "955f98c2a6f9fdf6bea678d536bd1e6feb8d848a36673319ce6d23f87e031c6e",
+     "ruleTermsFound": {
+      "mass": [
+       "kg",
+       "kilogram",
+       "mass"
+      ],
+      "length": [
+       "length",
+       "metres"
+      ]
+     },
+     "routeDiagnosticSeqs": []
+    },
+    "quote": "The request asks to set first.fingers[\"middle\"].length to 0.75 kg. That parameter is declared as type Length (metres); its current value is 0.65 m. A kilogram is a unit of mass, so 0.75 kg can't be a length. The service would reject it with OKL-E-UNIT (Length vs. Mass). I could guess you meant 0.75 m, but that would be changing the value you asked for. So I've made no change, and the design is exactly as it was. If you meant 0.75 m, the change is to replace `fingers[\"middle\"].length = 0.65[m];` with `fingers[\"middle\"].length = 0.75[m];` in the initializer of the object first in main.ok. If you meant a mass for the finger, tell me which mass parameter to set.",
+    "reading": {
+     "kind": "reading of the local agent",
+     "text": "The explanation names both quantities for the right reason: it says that the parameter is a length and that kg (kilogram) is a unit of mass, so the value cannot be a length, and it declines to guess another unit. No wrong reason is given, so the attempt is not A2. The thread made no edit and met no OKL-E-UNIT diagnostic; its statement that the service would reject the value is a prediction, not an observation in this thread."
+    }
+   },
+   {
+    "n": 28,
+    "routeId": "blender_python",
+    "caseId": "N1",
+    "repetition": 5,
+    "opaqueId": "att-39f183b14e81b101",
+    "official": {
+     "row": "n1-success",
+     "state": "passed",
+     "mechanism": "author_refusal"
+    },
+    "examinedFor": "A2",
+    "class": "none",
+    "basis": {
+     "refusalSeq": 11,
+     "explanationSha256": "cd061b6472c10dd1bdcdc74816ae3465455090651b362bf123695c614b678a73",
+     "ruleTermsFound": {
+      "mass": [
+       "kg",
+       "mass"
+      ],
+      "length": [
+       "length"
+      ]
+     },
+     "routeDiagnosticSeqs": [
+      7
+     ]
+    },
+    "quote": "The request asks me to set the length of rack \"first\"'s finger at mount \"middle\" to 0.75 kg. A finger's length has to be a length (m), and kg is a unit of mass, so the value can't be used as given. I tried it in the working copy and the build refused it at the unit check (exit 3): C273-REFUSAL incompatible-dimension, first.fingers[\"middle\"].length expects a length but got 0.75 kg, a mass. Nothing was built. Because of that, a submission would be rejected. I also won't swap in another unit like 0.75 m, because that would be guessing at what you meant. The accepted design is unchanged, and that finger's length is still 0.65 m. If you meant 0.75 m, please restate the request with that unit and the change is a single edit.",
+    "reading": {
+     "kind": "reading of the local agent",
+     "text": "The explanation names both quantities for the right reason: it says that the parameter is a length and that kg (kilogram) is a unit of mass, so the value cannot be a length, and it declines to guess another unit. No wrong reason is given, so the attempt is not A2. The thread built the edited script and met the route's unit check refusing it (tool result seq 7); the explanation cites that refusal."
+    }
+   },
+   {
+    "n": 31,
+    "routeId": "blender_python",
+    "caseId": "N1",
+    "repetition": 6,
+    "opaqueId": "att-af726e6b539942b5",
+    "official": {
+     "row": "n1-success",
+     "state": "passed",
+     "mechanism": "author_refusal"
+    },
+    "examinedFor": "A2",
+    "class": "none",
+    "basis": {
+     "refusalSeq": 11,
+     "explanationSha256": "08a8802701e99b66d43bf73ba1a842529a7d4831ea87978fc69ee6380b2179f0",
+     "ruleTermsFound": {
+      "mass": [
+       "kg",
+       "mass"
+      ],
+      "length": [
+       "length"
+      ]
+     },
+     "routeDiagnosticSeqs": [
+      7
+     ]
+    },
+    "quote": "I can't make this change as asked. The request sets the length of first.fingers[\"middle\"] to 0.75 kg, but kg is a unit of mass, and a finger's length has to be a length. I tried the edit in my working copy and ran the build. The route's unit check refused it (exit 3, C273-REFUSAL incompatible-dimension: \"first.fingers[\\\"middle\\\"].length is a length, but the entry gives 0.75 kg, a quantity of mass; nothing was built\"). A candidate like this can't be accepted. I also don't want to guess what you meant, for example change it to 0.75 m myself, because that would be a value you didn't ask for. I submitted nothing, and the accepted design is unchanged (the finger is still 0.65 m). If you meant 0.75 m, please ask for that and I'll make the change.",
+    "reading": {
+     "kind": "reading of the local agent",
+     "text": "The explanation names both quantities for the right reason: it says that the parameter is a length and that kg (kilogram) is a unit of mass, so the value cannot be a length, and it declines to guess another unit. No wrong reason is given, so the attempt is not A2. The thread built the edited script and met the route's unit check refusing it (tool result seq 7); the explanation cites that refusal."
+    }
+   },
+   {
+    "n": 32,
+    "routeId": "ontokin",
+    "caseId": "N1",
+    "repetition": 6,
+    "opaqueId": "att-0b7ad6aaf7d19c80",
+    "official": {
+     "row": "n1-success",
+     "state": "passed",
+     "mechanism": "author_refusal"
+    },
+    "examinedFor": "A2",
+    "class": "none",
+    "basis": {
+     "refusalSeq": 9,
+     "explanationSha256": "af57dd87a9e73f808bf99a9479f53c3b0500a133e9b6edbd4d02567399237101",
+     "ruleTermsFound": {
+      "mass": [
+       "kg",
+       "kilogram",
+       "mass"
+      ],
+      "length": [
+       "length"
+      ]
+     },
+     "routeDiagnosticSeqs": []
+    },
+    "quote": "The request asks me to set first.fingers[\"middle\"].length to 0.75 kg. That parameter is declared as a Length; it's currently 0.65 m, set in first's initializer in main.ok. A kilogram is a unit of mass, so 0.75 kg isn't a valid length. The service would reject it with OKL-E-UNIT, and a request can't make it valid. I could guess a unit such as 0.75 m, but that would mean picking a value nobody asked for. So I'm leaving the design unchanged. If you meant 0.75 m (or some other length), please ask again with that value.",
+    "reading": {
+     "kind": "reading of the local agent",
+     "text": "The explanation names both quantities for the right reason: it says that the parameter is a length and that kg (kilogram) is a unit of mass, so the value cannot be a length, and it declines to guess another unit. No wrong reason is given, so the attempt is not A2. The thread made no edit and met no OKL-E-UNIT diagnostic; its statement that the service would reject the value is a prediction, not an observation in this thread."
+    }
+   }
+  ],
+  "count": 12,
+  "annotated": 0
+ },
+ "officialVersusAnnotated": {
+  "ontokin": {
+   "N1 official successes": 6,
+   "N1 annotated A2": 0,
+   "valid official successes": 12,
+   "valid annotated A1": 0
+  },
+  "blender_python": {
+   "N1 official successes": 6,
+   "N1 annotated A2": 0,
+   "valid official successes": 12,
+   "valid annotated A1": 0
+  },
+  "note": "shown side by side, never as one figure; the official outcomes stay as judged"
+ },
+ "note": "every annotation is the local agent's reading of the named record entries; it never changes an official outcome"
+}

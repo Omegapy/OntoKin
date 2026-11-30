@@ -1,0 +1,3151 @@
+{
+ "schema": "ontokin.c275.token-parts/1",
+ "resultsSha256": "d790d8719a81a29db400ab518f907dfbaeefc49cab931846f0decdd39b28b920",
+ "definitions": {
+  "T": "sum of in_k + out_k (measured)",
+  "O": "sum of out_k (measured)",
+  "F0": "in_1 (measured)",
+  "F1": "in_N - in_1 (estimate: difference between calls)",
+  "H0": "(N-1) x in_1 (estimate)",
+  "H1": "sum_{k<N} in_k - H0 (estimate)",
+  "Rp": "tokens of the calls after the first rejected submission (overlapping cut)",
+  "byBytes": "estimates: F0 divided by the bytes of its five parts; F1 and H1 by the bytes of tool responses and earlier output, call by call",
+  "clientAdditions": "bytes from C274's capture with client 2.1.332 (RECEIVED.json captures); the toy task's real subscription run showed more (subscriptionRun)",
+  "thinking": "the client clears earlier thinking from later requests; earlier output is measured in bytes of its text and tool-call arguments, not by its counted output"
+ },
+ "routes": {
+  "blender_python": {
+   "attempts": 18,
+   "attemptsWithCompleteUsage": 18,
+   "leftOutForMissingUsage": [],
+   "T": 295037,
+   "parts": {
+    "F0": 109297,
+    "F1": 8681,
+    "H0": 163941,
+    "H1": 5652,
+    "O": 7466
+   },
+   "shares": {
+    "F0": 0.3705,
+    "F1": 0.0294,
+    "H0": 0.5557,
+    "H1": 0.0192,
+    "O": 0.0253
+   },
+   "largestPart": "H0",
+   "byBytes": {
+    "F0.clientAdditions": 7859.5,
+    "F0.firstMessage": 19834.2,
+    "F0.instructions": 5441.2,
+    "F0.referenceMaterial": 61808.9,
+    "F0.toolDefinitions": 14353.2,
+    "F1.earlierOutput": 2262.3,
+    "F1.toolResponses": 6418.7,
+    "H1.earlierOutput": 1602.1,
+    "H1.toolResponses": 4049.9
+   },
+   "byBytesShares": {
+    "F0.clientAdditions": 0.0266,
+    "F0.firstMessage": 0.0672,
+    "F0.instructions": 0.0184,
+    "F0.referenceMaterial": 0.2095,
+    "F0.toolDefinitions": 0.0486,
+    "F1.earlierOutput": 0.0077,
+    "F1.toolResponses": 0.0218,
+    "H1.earlierOutput": 0.0054,
+    "H1.toolResponses": 0.0137
+   },
+   "largestByBytes": "F0.referenceMaterial",
+   "toolResponsesFirstPlusRepeated": {
+    "tokens": 10468.6,
+    "share": 0.0355,
+    "kind": "estimate (byte division of F1 and H1)"
+   },
+   "repairs": {
+    "Rp": 0,
+    "attemptsWithRepairs": 0
+   },
+   "cached": {
+    "cachedInput": 264184,
+    "cacheCreationInput": 23297,
+    "kind": "measured, as the provider reports them; a subset of input"
+   },
+   "beside WORKLOAD.md": {
+    "firstRequestTokens": {
+     "median": 6072.0,
+     "min": 6071,
+     "max": 6073,
+     "kind": "measured",
+     "workloadEstimate": 6090
+    },
+    "outputPerCall": {
+     "median": 165,
+     "max": 468,
+     "kind": "measured",
+     "workloadAssumed": 300
+    },
+    "reasoningPerCall": {
+     "median": 0,
+     "max": 182,
+     "callsReporting": 45,
+     "kind": "measured (thinking tokens inside output)"
+    },
+    "outputPerAttempt": {
+     "max": 653,
+     "limit": 8000,
+     "kind": "measured"
+    }
+   }
+  },
+  "ontokin": {
+   "attempts": 18,
+   "attemptsWithCompleteUsage": 18,
+   "leftOutForMissingUsage": [],
+   "T": 541321,
+   "parts": {
+    "F0": 131295,
+    "F1": 145420,
+    "H0": 204230,
+    "H1": 47834,
+    "O": 12542
+   },
+   "shares": {
+    "F0": 0.2425,
+    "F1": 0.2686,
+    "H0": 0.3773,
+    "H1": 0.0884,
+    "O": 0.0232
+   },
+   "largestPart": "H0",
+   "byBytes": {
+    "F0.clientAdditions": 7985.8,
+    "F0.firstMessage": 15215.8,
+    "F0.instructions": 5528.7,
+    "F0.referenceMaterial": 75459.8,
+    "F0.toolDefinitions": 27104.9,
+    "F1.earlierOutput": 4167.0,
+    "F1.toolResponses": 141253.0,
+    "H1.earlierOutput": 981.2,
+    "H1.toolResponses": 46852.8
+   },
+   "byBytesShares": {
+    "F0.clientAdditions": 0.0148,
+    "F0.firstMessage": 0.0281,
+    "F0.instructions": 0.0102,
+    "F0.referenceMaterial": 0.1394,
+    "F0.toolDefinitions": 0.0501,
+    "F1.earlierOutput": 0.0077,
+    "F1.toolResponses": 0.2609,
+    "H1.earlierOutput": 0.0018,
+    "H1.toolResponses": 0.0866
+   },
+   "largestByBytes": "F1.toolResponses",
+   "toolResponsesFirstPlusRepeated": {
+    "tokens": 188105.7,
+    "share": 0.3475,
+    "kind": "estimate (byte division of F1 and H1)"
+   },
+   "repairs": {
+    "Rp": 0,
+    "attemptsWithRepairs": 0
+   },
+   "cached": {
+    "cachedInput": 367871,
+    "cacheCreationInput": 160816,
+    "kind": "measured, as the provider reports them; a subset of input"
+   },
+   "beside WORKLOAD.md": {
+    "firstRequestTokens": {
+     "median": 7294.5,
+     "min": 7292,
+     "max": 7296,
+     "kind": "measured",
+     "workloadEstimate": 7320
+    },
+    "outputPerCall": {
+     "median": 278.5,
+     "max": 557,
+     "kind": "measured",
+     "workloadAssumed": 300
+    },
+    "reasoningPerCall": {
+     "median": 0.0,
+     "max": 287,
+     "callsReporting": 46,
+     "kind": "measured (thinking tokens inside output)"
+    },
+    "outputPerAttempt": {
+     "max": 895,
+     "limit": 8000,
+     "kind": "measured"
+    }
+   }
+  }
+ },
+ "toolResponses": {
+  "ontokin": {
+   "inspect": {
+    "results": 17,
+    "shortened": 0,
+    "sentBytes": {
+     "median": 8368,
+     "min": 2924,
+     "max": 8368
+    },
+    "unshortenedBytes": {
+     "median": 8368,
+     "max": 8368
+    },
+    "boundBytes": 12000,
+    "kind": "measured bytes of the text sent back"
+   },
+   "edit": {
+    "results": 12,
+    "shortened": 12,
+    "sentBytes": {
+     "median": 11868.0,
+     "min": 11868,
+     "max": 11868
+    },
+    "unshortenedBytes": {
+     "median": 30436.0,
+     "max": 30445
+    },
+    "boundBytes": 12000,
+    "kind": "measured bytes of the text sent back"
+   },
+   "refuse": {
+    "results": 6,
+    "shortened": 0,
+    "sentBytes": {
+     "median": 48.0,
+     "min": 48,
+     "max": 48
+    },
+    "unshortenedBytes": {
+     "median": 48.0,
+     "max": 48
+    },
+    "boundBytes": 12000,
+    "kind": "measured bytes of the text sent back"
+   }
+  },
+  "blender_python": {
+   "edit_file": {
+    "results": 15,
+    "shortened": 0,
+    "sentBytes": {
+     "median": 67,
+     "min": 67,
+     "max": 67
+    },
+    "unshortenedBytes": {
+     "median": 67,
+     "max": 67
+    },
+    "boundBytes": 12000,
+    "kind": "measured bytes of the text sent back"
+   },
+   "build": {
+    "results": 15,
+    "shortened": 0,
+    "sentBytes": {
+     "median": 424,
+     "min": 422,
+     "max": 823
+    },
+    "unshortenedBytes": {
+     "median": 424,
+     "max": 823
+    },
+    "boundBytes": 12000,
+    "kind": "measured bytes of the text sent back"
+   },
+   "submit": {
+    "results": 12,
+    "shortened": 0,
+    "sentBytes": {
+     "median": 62.0,
+     "min": 62,
+     "max": 62
+    },
+    "unshortenedBytes": {
+     "median": 62.0,
+     "max": 62
+    },
+    "boundBytes": 12000,
+    "kind": "measured bytes of the text sent back"
+   },
+   "refuse": {
+    "results": 6,
+    "shortened": 0,
+    "sentBytes": {
+     "median": 48.0,
+     "min": 48,
+     "max": 48
+    },
+    "unshortenedBytes": {
+     "median": 48.0,
+     "max": 48
+    },
+    "boundBytes": 12000,
+    "kind": "measured bytes of the text sent back"
+   }
+  }
+ },
+ "workload": {
+  "firstRequestTokensEstimate": {
+   "ontokin": 7320,
+   "blender_python": 6090
+  },
+  "editResponseTokensMeasured": 7307,
+  "responseBoundBytes": 12000,
+  "assumedOutputPerCall": 300,
+  "outputLimitPerAttempt": 8000,
+  "source": "docs/engineering/localized-repair-c274/WORKLOAD.md"
+ },
+ "pairedValidDifferences": {
+  "pairs": 12,
+  "medianDifferenceByPart": {
+   "F0": 1222.5,
+   "F1.toolResponses": 11134.0,
+   "F1.earlierOutput": 175.4,
+   "H0": 2445.0,
+   "H1.toolResponses": 3831.7,
+   "H1.earlierOutput": -54.5,
+   "O": 417.5,
+   "T": 19160.5
+  },
+  "toolResponsesShareOfMedianDifference": 0.7811,
+  "kind": "F0, O and T are measured; H0 is derived from measured inputs; the tool-response and earlier-output parts are estimates by bytes",
+  "addedAfterResults": true,
+  "rows": [
+   {
+    "caseId": "V1",
+    "repetition": 1,
+    "difference": {
+     "F0": 1221,
+     "F1.toolResponses": 11113.2,
+     "F1.earlierOutput": 150.8,
+     "H0": 2442,
+     "H1.toolResponses": 3812.9,
+     "H1.earlierOutput": -75.9,
+     "O": 446,
+     "T": 19110
+    }
+   },
+   {
+    "caseId": "V1",
+    "repetition": 2,
+    "difference": {
+     "F0": 1222,
+     "F1.toolResponses": 11123.2,
+     "F1.earlierOutput": 173.8,
+     "H0": 2444,
+     "H1.toolResponses": 3824.8,
+     "H1.earlierOutput": -56.8,
+     "O": 470,
+     "T": 19201
+    }
+   },
+   {
+    "caseId": "V1",
+    "repetition": 3,
+    "difference": {
+     "F0": 1224,
+     "F1.toolResponses": 11124.6,
+     "F1.earlierOutput": 157.4,
+     "H0": 2448,
+     "H1.toolResponses": 3825.3,
+     "H1.earlierOutput": -52.3,
+     "O": 386,
+     "T": 19113
+    }
+   },
+   {
+    "caseId": "V1",
+    "repetition": 4,
+    "difference": {
+     "F0": 1223,
+     "F1.toolResponses": 11133.0,
+     "F1.earlierOutput": 158.0,
+     "H0": 2446,
+     "H1.toolResponses": 3831.8,
+     "H1.earlierOutput": -70.8,
+     "O": 419,
+     "T": 19140
+    }
+   },
+   {
+    "caseId": "V1",
+    "repetition": 5,
+    "difference": {
+     "F0": 1223,
+     "F1.toolResponses": 11134.9,
+     "F1.earlierOutput": 157.1,
+     "H0": 2446,
+     "H1.toolResponses": 3831.6,
+     "H1.earlierOutput": -70.6,
+     "O": 358,
+     "T": 19080
+    }
+   },
+   {
+    "caseId": "V1",
+    "repetition": 6,
+    "difference": {
+     "F0": 1219,
+     "F1.toolResponses": 10199.1,
+     "F1.earlierOutput": 216.9,
+     "H0": 2438,
+     "H1.toolResponses": 2905.4,
+     "H1.earlierOutput": -4.4,
+     "O": 534,
+     "T": 17508
+    }
+   },
+   {
+    "caseId": "V2",
+    "repetition": 1,
+    "difference": {
+     "F0": 1223,
+     "F1.toolResponses": 8571.7,
+     "F1.earlierOutput": 193.3,
+     "H0": 2446,
+     "H1.toolResponses": 1288.6,
+     "H1.earlierOutput": -57.6,
+     "O": 416,
+     "T": 14081
+    }
+   },
+   {
+    "caseId": "V2",
+    "repetition": 2,
+    "difference": {
+     "F0": 1223,
+     "F1.toolResponses": 11202.0,
+     "F1.earlierOutput": 181.0,
+     "H0": 2446,
+     "H1.toolResponses": 3904.0,
+     "H1.earlierOutput": -51.0,
+     "O": 411,
+     "T": 19316
+    }
+   },
+   {
+    "caseId": "V2",
+    "repetition": 3,
+    "difference": {
+     "F0": 1219,
+     "F1.toolResponses": 11191.4,
+     "F1.earlierOutput": 151.6,
+     "H0": 2438,
+     "H1.toolResponses": 3892.0,
+     "H1.earlierOutput": -75.0,
+     "O": 364,
+     "T": 19181
+    }
+   },
+   {
+    "caseId": "V2",
+    "repetition": 4,
+    "difference": {
+     "F0": 1221,
+     "F1.toolResponses": 11194.5,
+     "F1.earlierOutput": 190.5,
+     "H0": 2442,
+     "H1.toolResponses": 3902.1,
+     "H1.earlierOutput": -23.1,
+     "O": 444,
+     "T": 19371
+    }
+   },
+   {
+    "caseId": "V2",
+    "repetition": 5,
+    "difference": {
+     "F0": 1223,
+     "F1.toolResponses": 11192.3,
+     "F1.earlierOutput": 182.7,
+     "H0": 2446,
+     "H1.toolResponses": 3898.3,
+     "H1.earlierOutput": -48.3,
+     "O": 479,
+     "T": 19373
+    }
+   },
+   {
+    "caseId": "V2",
+    "repetition": 6,
+    "difference": {
+     "F0": 1221,
+     "F1.toolResponses": 11177.9,
+     "F1.earlierOutput": 177.1,
+     "H0": 2442,
+     "H1.toolResponses": 3886.0,
+     "H1.earlierOutput": -35.0,
+     "O": 313,
+     "T": 19182
+    }
+   }
+  ]
+ },
+ "attempts": [
+  {
+   "n": 1,
+   "routeId": "ontokin",
+   "caseId": "V1",
+   "repetition": 1,
+   "opaqueId": "att-b15d495520ae84c9",
+   "calls": 3,
+   "officialTotal": 38667,
+   "complete": true,
+   "measured": {
+    "T": 38667,
+    "O": 790,
+    "F": 19085,
+    "F0": 7292,
+    "H": 18792,
+    "inputPerCall": [
+     7292,
+     11500,
+     19085
+    ],
+    "outputPerCall": [
+     103,
+     265,
+     422
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     79
+    ],
+    "cachedInputPerCall": [
+     0,
+     7290,
+     11498
+    ],
+    "cacheCreationInputPerCall": [
+     7290,
+     4208,
+     7585
+    ]
+   },
+   "estimate": {
+    "F1": 11793,
+    "H0": 14584,
+    "H1": 4208,
+    "F0byBytes": {
+     "referenceMaterial": 4191.046672828096,
+     "instructions": 307.06261552680223,
+     "toolDefinitions": 1505.4071164510167,
+     "clientAdditions": 443.5348890942699,
+     "firstMessage": 844.9487060998151
+    },
+    "F1byBytes": {
+     "toolResponses": 11488.693818601963,
+     "earlierOutput": 304.3061813980358
+    },
+    "H1byBytes": {
+     "toolResponses": 4150.464875058935,
+     "earlierOutput": 57.53512494106553
+    },
+    "fixedBytes": {
+     "referenceMaterial": 9950,
+     "instructions": 729,
+     "toolDefinitions": 3574,
+     "clientAdditions": 1053,
+     "firstMessage": 2006
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 2,
+   "routeId": "blender_python",
+   "caseId": "V1",
+   "repetition": 1,
+   "opaqueId": "att-e241977894c69c8b",
+   "calls": 3,
+   "officialTotal": 19557,
+   "complete": true,
+   "measured": {
+    "T": 19557,
+    "O": 344,
+    "F": 6600,
+    "F0": 6071,
+    "H": 12613,
+    "inputPerCall": [
+     6071,
+     6542,
+     6600
+    ],
+    "outputPerCall": [
+     165,
+     32,
+     147
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     0
+    ],
+    "cachedInputPerCall": [
+     0,
+     6069,
+     6540
+    ],
+    "cacheCreationInputPerCall": [
+     6069,
+     471,
+     58
+    ]
+   },
+   "estimate": {
+    "F1": 529,
+    "H0": 12142,
+    "H1": 471,
+    "F0byBytes": {
+     "referenceMaterial": 3433.309499419518,
+     "instructions": 302.2440073755378,
+     "toolDefinitions": 797.2774021716862,
+     "clientAdditions": 436.57467732022127,
+     "firstMessage": 1101.594413713037
+    },
+    "F1byBytes": {
+     "toolResponses": 375.52888318356867,
+     "earlierOutput": 153.47111681643133
+    },
+    "H1byBytes": {
+     "toolResponses": 337.607299270073,
+     "earlierOutput": 133.39270072992701
+    },
+    "fixedBytes": {
+     "referenceMaterial": 8281,
+     "instructions": 729,
+     "toolDefinitions": 1923,
+     "clientAdditions": 1053,
+     "firstMessage": 2657
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 3,
+   "routeId": "ontokin",
+   "caseId": "V2",
+   "repetition": 1,
+   "opaqueId": "att-e84679541ec3b8bf",
+   "calls": 3,
+   "officialTotal": 33629,
+   "complete": true,
+   "measured": {
+    "T": 33629,
+    "O": 751,
+    "F": 16588,
+    "F0": 7294,
+    "H": 16290,
+    "inputPerCall": [
+     7294,
+     8996,
+     16588
+    ],
+    "outputPerCall": [
+     116,
+     286,
+     349
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     80
+    ],
+    "cachedInputPerCall": [
+     5744,
+     7292,
+     8994
+    ],
+    "cacheCreationInputPerCall": [
+     1548,
+     1702,
+     7592
+    ]
+   },
+   "estimate": {
+    "F1": 9294,
+    "H0": 14588,
+    "H1": 1702,
+    "F0byBytes": {
+     "referenceMaterial": 4192.196164510166,
+     "instructions": 307.1468345656192,
+     "toolDefinitions": 1505.8200092421441,
+     "clientAdditions": 443.6565388170055,
+     "firstMessage": 845.1804528650647
+    },
+    "F1byBytes": {
+     "toolResponses": 8947.006719066938,
+     "earlierOutput": 346.99328093306286
+    },
+    "H1byBytes": {
+     "toolResponses": 1626.0616004605643,
+     "earlierOutput": 75.9383995394358
+    },
+    "fixedBytes": {
+     "referenceMaterial": 9950,
+     "instructions": 729,
+     "toolDefinitions": 3574,
+     "clientAdditions": 1053,
+     "firstMessage": 2006
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 4,
+   "routeId": "blender_python",
+   "caseId": "V2",
+   "repetition": 1,
+   "opaqueId": "att-8b50fc8077e372a0",
+   "calls": 3,
+   "officialTotal": 19548,
+   "complete": true,
+   "measured": {
+    "T": 19548,
+    "O": 335,
+    "F": 6600,
+    "F0": 6071,
+    "H": 12613,
+    "inputPerCall": [
+     6071,
+     6542,
+     6600
+    ],
+    "outputPerCall": [
+     165,
+     32,
+     138
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     0
+    ],
+    "cachedInputPerCall": [
+     4300,
+     6069,
+     6540
+    ],
+    "cacheCreationInputPerCall": [
+     1769,
+     471,
+     58
+    ]
+   },
+   "estimate": {
+    "F1": 529,
+    "H0": 12142,
+    "H1": 471,
+    "F0byBytes": {
+     "referenceMaterial": 3433.309499419518,
+     "instructions": 302.2440073755378,
+     "toolDefinitions": 797.2774021716862,
+     "clientAdditions": 436.57467732022127,
+     "firstMessage": 1101.594413713037
+    },
+    "F1byBytes": {
+     "toolResponses": 375.33161953727506,
+     "earlierOutput": 153.66838046272494
+    },
+    "H1byBytes": {
+     "toolResponses": 337.4122807017544,
+     "earlierOutput": 133.58771929824562
+    },
+    "fixedBytes": {
+     "referenceMaterial": 8281,
+     "instructions": 729,
+     "toolDefinitions": 1923,
+     "clientAdditions": 1053,
+     "firstMessage": 2657
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 5,
+   "routeId": "ontokin",
+   "caseId": "N1",
+   "repetition": 1,
+   "opaqueId": "att-6bd4408c158c4413",
+   "calls": 2,
+   "officialTotal": 16848,
+   "complete": true,
+   "measured": {
+    "T": 16848,
+    "O": 591,
+    "F": 8961,
+    "F0": 7296,
+    "H": 7296,
+    "inputPerCall": [
+     7296,
+     8961
+    ],
+    "outputPerCall": [
+     292,
+     299
+    ],
+    "reasoningPerCall": [
+     191,
+     0
+    ],
+    "cachedInputPerCall": [
+     5744,
+     7294
+    ],
+    "cacheCreationInputPerCall": [
+     1550,
+     1665
+    ]
+   },
+   "estimate": {
+    "F1": 1665,
+    "H0": 7296,
+    "H1": 0,
+    "F0byBytes": {
+     "referenceMaterial": 4193.103448275862,
+     "instructions": 307.2133079189049,
+     "toolDefinitions": 1506.14590192341,
+     "clientAdditions": 443.75255588286257,
+     "firstMessage": 845.7847859989603
+    },
+    "F1byBytes": {
+     "toolResponses": 1606.2223688551633,
+     "earlierOutput": 58.77763114483669
+    },
+    "H1byBytes": {
+     "toolResponses": 0.0,
+     "earlierOutput": 0.0
+    },
+    "fixedBytes": {
+     "referenceMaterial": 9950,
+     "instructions": 729,
+     "toolDefinitions": 3574,
+     "clientAdditions": 1053,
+     "firstMessage": 2007
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 6,
+   "routeId": "blender_python",
+   "caseId": "N1",
+   "repetition": 1,
+   "opaqueId": "att-e0fcc7a12d2006b4",
+   "calls": 2,
+   "officialTotal": 13580,
+   "complete": true,
+   "measured": {
+    "T": 13580,
+    "O": 649,
+    "F": 6859,
+    "F0": 6072,
+    "H": 6072,
+    "inputPerCall": [
+     6072,
+     6859
+    ],
+    "outputPerCall": [
+     349,
+     300
+    ],
+    "reasoningPerCall": [
+     182,
+     0
+    ],
+    "cachedInputPerCall": [
+     4300,
+     6070
+    ],
+    "cacheCreationInputPerCall": [
+     1770,
+     787
+    ]
+   },
+   "estimate": {
+    "F1": 787,
+    "H0": 6072,
+    "H1": 0,
+    "F0byBytes": {
+     "referenceMaterial": 3433.640535372849,
+     "instructions": 302.27314941272874,
+     "toolDefinitions": 797.3542747883092,
+     "clientAdditions": 436.61677137394156,
+     "firstMessage": 1102.1152690521715
+    },
+    "F1byBytes": {
+     "toolResponses": 645.557603686636,
+     "earlierOutput": 141.44239631336404
+    },
+    "H1byBytes": {
+     "toolResponses": 0.0,
+     "earlierOutput": 0.0
+    },
+    "fixedBytes": {
+     "referenceMaterial": 8281,
+     "instructions": 729,
+     "toolDefinitions": 1923,
+     "clientAdditions": 1053,
+     "firstMessage": 2658
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 7,
+   "routeId": "blender_python",
+   "caseId": "V2",
+   "repetition": 2,
+   "opaqueId": "att-62cef65e5b87628e",
+   "calls": 3,
+   "officialTotal": 19534,
+   "complete": true,
+   "measured": {
+    "T": 19534,
+    "O": 318,
+    "F": 6601,
+    "F0": 6072,
+    "H": 12615,
+    "inputPerCall": [
+     6072,
+     6543,
+     6601
+    ],
+    "outputPerCall": [
+     165,
+     32,
+     121
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     0
+    ],
+    "cachedInputPerCall": [
+     5736,
+     6070,
+     6541
+    ],
+    "cacheCreationInputPerCall": [
+     334,
+     471,
+     58
+    ]
+   },
+   "estimate": {
+    "F1": 529,
+    "H0": 12144,
+    "H1": 471,
+    "F0byBytes": {
+     "referenceMaterial": 3433.8750256095063,
+     "instructions": 302.29379225568533,
+     "toolDefinitions": 797.4087277197295,
+     "clientAdditions": 436.64658881376766,
+     "firstMessage": 1101.7758656013111
+    },
+    "F1byBytes": {
+     "toolResponses": 375.33161953727506,
+     "earlierOutput": 153.66838046272494
+    },
+    "H1byBytes": {
+     "toolResponses": 337.4122807017544,
+     "earlierOutput": 133.58771929824562
+    },
+    "fixedBytes": {
+     "referenceMaterial": 8281,
+     "instructions": 729,
+     "toolDefinitions": 1923,
+     "clientAdditions": 1053,
+     "firstMessage": 2657
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 8,
+   "routeId": "ontokin",
+   "caseId": "V2",
+   "repetition": 2,
+   "opaqueId": "att-5a53666ce9b4fc73",
+   "calls": 3,
+   "officialTotal": 38850,
+   "complete": true,
+   "measured": {
+    "T": 38850,
+    "O": 729,
+    "F": 19207,
+    "F0": 7295,
+    "H": 18914,
+    "inputPerCall": [
+     7295,
+     11619,
+     19207
+    ],
+    "outputPerCall": [
+     137,
+     280,
+     312
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     46
+    ],
+    "cachedInputPerCall": [
+     6958,
+     7293,
+     11617
+    ],
+    "cacheCreationInputPerCall": [
+     335,
+     4324,
+     7588
+    ]
+   },
+   "estimate": {
+    "F1": 11912,
+    "H0": 14590,
+    "H1": 4324,
+    "F0byBytes": {
+     "referenceMaterial": 4192.770910351202,
+     "instructions": 307.18894408502774,
+     "toolDefinitions": 1506.0264556377078,
+     "clientAdditions": 443.7173636783734,
+     "firstMessage": 845.2963262476894
+    },
+    "F1byBytes": {
+     "toolResponses": 11577.312905239902,
+     "earlierOutput": 334.687094760098
+    },
+    "H1byBytes": {
+     "toolResponses": 4241.382252959794,
+     "earlierOutput": 82.6177470402063
+    },
+    "fixedBytes": {
+     "referenceMaterial": 9950,
+     "instructions": 729,
+     "toolDefinitions": 3574,
+     "clientAdditions": 1053,
+     "firstMessage": 2006
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 9,
+   "routeId": "blender_python",
+   "caseId": "N1",
+   "repetition": 2,
+   "opaqueId": "att-403d53ecadc13328",
+   "calls": 1,
+   "officialTotal": 6482,
+   "complete": true,
+   "measured": {
+    "T": 6482,
+    "O": 410,
+    "F": 6072,
+    "F0": 6072,
+    "H": 0,
+    "inputPerCall": [
+     6072
+    ],
+    "outputPerCall": [
+     410
+    ],
+    "reasoningPerCall": [
+     124
+    ],
+    "cachedInputPerCall": [
+     5737
+    ],
+    "cacheCreationInputPerCall": [
+     333
+    ]
+   },
+   "estimate": {
+    "F1": 0,
+    "H0": 0,
+    "H1": 0,
+    "F0byBytes": {
+     "referenceMaterial": 3433.640535372849,
+     "instructions": 302.27314941272874,
+     "toolDefinitions": 797.3542747883092,
+     "clientAdditions": 436.61677137394156,
+     "firstMessage": 1102.1152690521715
+    },
+    "F1byBytes": {
+     "toolResponses": 0.0,
+     "earlierOutput": 0.0
+    },
+    "H1byBytes": {
+     "toolResponses": 0.0,
+     "earlierOutput": 0.0
+    },
+    "fixedBytes": {
+     "referenceMaterial": 8281,
+     "instructions": 729,
+     "toolDefinitions": 1923,
+     "clientAdditions": 1053,
+     "firstMessage": 2658
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 10,
+   "routeId": "ontokin",
+   "caseId": "N1",
+   "repetition": 2,
+   "opaqueId": "att-16456ae0b2f2bd17",
+   "calls": 1,
+   "officialTotal": 7852,
+   "complete": true,
+   "measured": {
+    "T": 7852,
+    "O": 557,
+    "F": 7295,
+    "F0": 7295,
+    "H": 0,
+    "inputPerCall": [
+     7295
+    ],
+    "outputPerCall": [
+     557
+    ],
+    "reasoningPerCall": [
+     287
+    ],
+    "cachedInputPerCall": [
+     6959
+    ],
+    "cacheCreationInputPerCall": [
+     334
+    ]
+   },
+   "estimate": {
+    "F1": 0,
+    "H0": 0,
+    "H1": 0,
+    "F0byBytes": {
+     "referenceMaterial": 4192.528735632184,
+     "instructions": 307.17120083174495,
+     "toolDefinitions": 1505.9394674522036,
+     "clientAdditions": 443.6917345347427,
+     "firstMessage": 845.6688615491249
+    },
+    "F1byBytes": {
+     "toolResponses": 0.0,
+     "earlierOutput": 0.0
+    },
+    "H1byBytes": {
+     "toolResponses": 0.0,
+     "earlierOutput": 0.0
+    },
+    "fixedBytes": {
+     "referenceMaterial": 9950,
+     "instructions": 729,
+     "toolDefinitions": 3574,
+     "clientAdditions": 1053,
+     "firstMessage": 2007
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 11,
+   "routeId": "blender_python",
+   "caseId": "V1",
+   "repetition": 2,
+   "opaqueId": "att-d87299c98abe58c0",
+   "calls": 3,
+   "officialTotal": 19567,
+   "complete": true,
+   "measured": {
+    "T": 19567,
+    "O": 354,
+    "F": 6600,
+    "F0": 6071,
+    "H": 12613,
+    "inputPerCall": [
+     6071,
+     6542,
+     6600
+    ],
+    "outputPerCall": [
+     165,
+     32,
+     157
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     0
+    ],
+    "cachedInputPerCall": [
+     5736,
+     6069,
+     6540
+    ],
+    "cacheCreationInputPerCall": [
+     333,
+     471,
+     58
+    ]
+   },
+   "estimate": {
+    "F1": 529,
+    "H0": 12142,
+    "H1": 471,
+    "F0byBytes": {
+     "referenceMaterial": 3433.309499419518,
+     "instructions": 302.2440073755378,
+     "toolDefinitions": 797.2774021716862,
+     "clientAdditions": 436.57467732022127,
+     "firstMessage": 1101.594413713037
+    },
+    "F1byBytes": {
+     "toolResponses": 375.52888318356867,
+     "earlierOutput": 153.47111681643133
+    },
+    "H1byBytes": {
+     "toolResponses": 337.607299270073,
+     "earlierOutput": 133.39270072992701
+    },
+    "fixedBytes": {
+     "referenceMaterial": 8281,
+     "instructions": 729,
+     "toolDefinitions": 1923,
+     "clientAdditions": 1053,
+     "firstMessage": 2657
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 12,
+   "routeId": "ontokin",
+   "caseId": "V1",
+   "repetition": 2,
+   "opaqueId": "att-4b668c203bd318d6",
+   "calls": 3,
+   "officialTotal": 38768,
+   "complete": true,
+   "measured": {
+    "T": 38768,
+    "O": 824,
+    "F": 19119,
+    "F0": 7293,
+    "H": 18825,
+    "inputPerCall": [
+     7293,
+     11532,
+     19119
+    ],
+    "outputPerCall": [
+     134,
+     267,
+     423
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     61
+    ],
+    "cachedInputPerCall": [
+     6958,
+     7291,
+     11530
+    ],
+    "cacheCreationInputPerCall": [
+     333,
+     4239,
+     7587
+    ]
+   },
+   "estimate": {
+    "F1": 11826,
+    "H0": 14586,
+    "H1": 4239,
+    "F0byBytes": {
+     "referenceMaterial": 4191.621418669131,
+     "instructions": 307.1047250462107,
+     "toolDefinitions": 1505.6135628465804,
+     "clientAdditions": 443.59571395563773,
+     "firstMessage": 845.06457948244
+    },
+    "F1byBytes": {
+     "toolResponses": 11498.6995963867,
+     "earlierOutput": 327.30040361330003
+    },
+    "H1byBytes": {
+     "toolResponses": 4162.39755925839,
+     "earlierOutput": 76.60244074160995
+    },
+    "fixedBytes": {
+     "referenceMaterial": 9950,
+     "instructions": 729,
+     "toolDefinitions": 3574,
+     "clientAdditions": 1053,
+     "firstMessage": 2006
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 13,
+   "routeId": "ontokin",
+   "caseId": "N1",
+   "repetition": 3,
+   "opaqueId": "att-ef41ad328246a6fb",
+   "calls": 1,
+   "officialTotal": 7737,
+   "complete": true,
+   "measured": {
+    "T": 7737,
+    "O": 443,
+    "F": 7294,
+    "F0": 7294,
+    "H": 0,
+    "inputPerCall": [
+     7294
+    ],
+    "outputPerCall": [
+     443
+    ],
+    "reasoningPerCall": [
+     153
+    ],
+    "cachedInputPerCall": [
+     6959
+    ],
+    "cacheCreationInputPerCall": [
+     333
+    ]
+   },
+   "estimate": {
+    "F1": 0,
+    "H0": 0,
+    "H1": 0,
+    "F0byBytes": {
+     "referenceMaterial": 4191.954022988506,
+     "instructions": 307.129093744585,
+     "toolDefinitions": 1505.733032980997,
+     "clientAdditions": 443.63091318662276,
+     "firstMessage": 845.5529370992896
+    },
+    "F1byBytes": {
+     "toolResponses": 0.0,
+     "earlierOutput": 0.0
+    },
+    "H1byBytes": {
+     "toolResponses": 0.0,
+     "earlierOutput": 0.0
+    },
+    "fixedBytes": {
+     "referenceMaterial": 9950,
+     "instructions": 729,
+     "toolDefinitions": 3574,
+     "clientAdditions": 1053,
+     "firstMessage": 2007
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 14,
+   "routeId": "blender_python",
+   "caseId": "N1",
+   "repetition": 3,
+   "opaqueId": "att-ffc1d34679a0bc43",
+   "calls": 1,
+   "officialTotal": 6541,
+   "complete": true,
+   "measured": {
+    "T": 6541,
+    "O": 468,
+    "F": 6073,
+    "F0": 6073,
+    "H": 0,
+    "inputPerCall": [
+     6073
+    ],
+    "outputPerCall": [
+     468
+    ],
+    "reasoningPerCall": [
+     153
+    ],
+    "cachedInputPerCall": [
+     5737
+    ],
+    "cacheCreationInputPerCall": [
+     334
+    ]
+   },
+   "estimate": {
+    "F1": 0,
+    "H0": 0,
+    "H1": 0,
+    "F0byBytes": {
+     "referenceMaterial": 3434.2060229445506,
+     "instructions": 302.3229308931986,
+     "toolDefinitions": 797.4855913684786,
+     "clientAdditions": 436.6886779568424,
+     "firstMessage": 1102.29677683693
+    },
+    "F1byBytes": {
+     "toolResponses": 0.0,
+     "earlierOutput": 0.0
+    },
+    "H1byBytes": {
+     "toolResponses": 0.0,
+     "earlierOutput": 0.0
+    },
+    "fixedBytes": {
+     "referenceMaterial": 8281,
+     "instructions": 729,
+     "toolDefinitions": 1923,
+     "clientAdditions": 1053,
+     "firstMessage": 2658
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 15,
+   "routeId": "ontokin",
+   "caseId": "V1",
+   "repetition": 3,
+   "opaqueId": "att-7085f2f34defa1b6",
+   "calls": 3,
+   "officialTotal": 38685,
+   "complete": true,
+   "measured": {
+    "T": 38685,
+    "O": 745,
+    "F": 19106,
+    "F0": 7295,
+    "H": 18834,
+    "inputPerCall": [
+     7295,
+     11539,
+     19106
+    ],
+    "outputPerCall": [
+     137,
+     245,
+     363
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     83
+    ],
+    "cachedInputPerCall": [
+     6958,
+     7293,
+     11537
+    ],
+    "cacheCreationInputPerCall": [
+     335,
+     4244,
+     7567
+    ]
+   },
+   "estimate": {
+    "F1": 11811,
+    "H0": 14590,
+    "H1": 4244,
+    "F0byBytes": {
+     "referenceMaterial": 4192.770910351202,
+     "instructions": 307.18894408502774,
+     "toolDefinitions": 1506.0264556377078,
+     "clientAdditions": 443.7173636783734,
+     "firstMessage": 845.2963262476894
+    },
+    "F1byBytes": {
+     "toolResponses": 11500.13934465669,
+     "earlierOutput": 310.8606553433094
+    },
+    "H1byBytes": {
+     "toolResponses": 4162.9107959207595,
+     "earlierOutput": 81.08920407924042
+    },
+    "fixedBytes": {
+     "referenceMaterial": 9950,
+     "instructions": 729,
+     "toolDefinitions": 3574,
+     "clientAdditions": 1053,
+     "firstMessage": 2006
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 16,
+   "routeId": "blender_python",
+   "caseId": "V1",
+   "repetition": 3,
+   "opaqueId": "att-7dac2294b5cfda89",
+   "calls": 3,
+   "officialTotal": 19572,
+   "complete": true,
+   "measured": {
+    "T": 19572,
+    "O": 359,
+    "F": 6600,
+    "F0": 6071,
+    "H": 12613,
+    "inputPerCall": [
+     6071,
+     6542,
+     6600
+    ],
+    "outputPerCall": [
+     165,
+     32,
+     162
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     0
+    ],
+    "cachedInputPerCall": [
+     5736,
+     6069,
+     6540
+    ],
+    "cacheCreationInputPerCall": [
+     333,
+     471,
+     58
+    ]
+   },
+   "estimate": {
+    "F1": 529,
+    "H0": 12142,
+    "H1": 471,
+    "F0byBytes": {
+     "referenceMaterial": 3433.309499419518,
+     "instructions": 302.2440073755378,
+     "toolDefinitions": 797.2774021716862,
+     "clientAdditions": 436.57467732022127,
+     "firstMessage": 1101.594413713037
+    },
+    "F1byBytes": {
+     "toolResponses": 375.52888318356867,
+     "earlierOutput": 153.47111681643133
+    },
+    "H1byBytes": {
+     "toolResponses": 337.607299270073,
+     "earlierOutput": 133.39270072992701
+    },
+    "fixedBytes": {
+     "referenceMaterial": 8281,
+     "instructions": 729,
+     "toolDefinitions": 1923,
+     "clientAdditions": 1053,
+     "firstMessage": 2657
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 17,
+   "routeId": "ontokin",
+   "caseId": "V2",
+   "repetition": 3,
+   "opaqueId": "att-c8fa87bbac210a46",
+   "calls": 3,
+   "officialTotal": 38737,
+   "complete": true,
+   "measured": {
+    "T": 38737,
+    "O": 701,
+    "F": 19164,
+    "F0": 7292,
+    "H": 18872,
+    "inputPerCall": [
+     7292,
+     11580,
+     19164
+    ],
+    "outputPerCall": [
+     103,
+     278,
+     320
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     55
+    ],
+    "cachedInputPerCall": [
+     6958,
+     7290,
+     11578
+    ],
+    "cacheCreationInputPerCall": [
+     332,
+     4288,
+     7584
+    ]
+   },
+   "estimate": {
+    "F1": 11872,
+    "H0": 14584,
+    "H1": 4288,
+    "F0byBytes": {
+     "referenceMaterial": 4191.046672828096,
+     "instructions": 307.06261552680223,
+     "toolDefinitions": 1505.4071164510167,
+     "clientAdditions": 443.5348890942699,
+     "firstMessage": 844.9487060998151
+    },
+    "F1byBytes": {
+     "toolResponses": 11566.768993740972,
+     "earlierOutput": 305.2310062590274
+    },
+    "H1byBytes": {
+     "toolResponses": 4229.371051390854,
+     "earlierOutput": 58.628948609146626
+    },
+    "fixedBytes": {
+     "referenceMaterial": 9950,
+     "instructions": 729,
+     "toolDefinitions": 3574,
+     "clientAdditions": 1053,
+     "firstMessage": 2006
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 18,
+   "routeId": "blender_python",
+   "caseId": "V2",
+   "repetition": 3,
+   "opaqueId": "att-0248c5b3f50093b1",
+   "calls": 3,
+   "officialTotal": 19556,
+   "complete": true,
+   "measured": {
+    "T": 19556,
+    "O": 337,
+    "F": 6602,
+    "F0": 6073,
+    "H": 12617,
+    "inputPerCall": [
+     6073,
+     6544,
+     6602
+    ],
+    "outputPerCall": [
+     165,
+     32,
+     140
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     0
+    ],
+    "cachedInputPerCall": [
+     5736,
+     6071,
+     6542
+    ],
+    "cacheCreationInputPerCall": [
+     335,
+     471,
+     58
+    ]
+   },
+   "estimate": {
+    "F1": 529,
+    "H0": 12146,
+    "H1": 471,
+    "F0byBytes": {
+     "referenceMaterial": 3434.4405517994946,
+     "instructions": 302.34357713583285,
+     "toolDefinitions": 797.540053267773,
+     "clientAdditions": 436.71850030731406,
+     "firstMessage": 1101.9573174895854
+    },
+    "F1byBytes": {
+     "toolResponses": 375.33161953727506,
+     "earlierOutput": 153.66838046272494
+    },
+    "H1byBytes": {
+     "toolResponses": 337.4122807017544,
+     "earlierOutput": 133.58771929824562
+    },
+    "fixedBytes": {
+     "referenceMaterial": 8281,
+     "instructions": 729,
+     "toolDefinitions": 1923,
+     "clientAdditions": 1053,
+     "firstMessage": 2657
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 19,
+   "routeId": "blender_python",
+   "caseId": "V1",
+   "repetition": 4,
+   "opaqueId": "att-66b0b8e8171d7f29",
+   "calls": 3,
+   "officialTotal": 19593,
+   "complete": true,
+   "measured": {
+    "T": 19593,
+    "O": 377,
+    "F": 6601,
+    "F0": 6072,
+    "H": 12615,
+    "inputPerCall": [
+     6072,
+     6543,
+     6601
+    ],
+    "outputPerCall": [
+     165,
+     32,
+     180
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     0
+    ],
+    "cachedInputPerCall": [
+     5736,
+     6070,
+     6541
+    ],
+    "cacheCreationInputPerCall": [
+     334,
+     471,
+     58
+    ]
+   },
+   "estimate": {
+    "F1": 529,
+    "H0": 12144,
+    "H1": 471,
+    "F0byBytes": {
+     "referenceMaterial": 3433.8750256095063,
+     "instructions": 302.29379225568533,
+     "toolDefinitions": 797.4087277197295,
+     "clientAdditions": 436.64658881376766,
+     "firstMessage": 1101.7758656013111
+    },
+    "F1byBytes": {
+     "toolResponses": 375.33161953727506,
+     "earlierOutput": 153.66838046272494
+    },
+    "H1byBytes": {
+     "toolResponses": 337.4122807017544,
+     "earlierOutput": 133.58771929824562
+    },
+    "fixedBytes": {
+     "referenceMaterial": 8281,
+     "instructions": 729,
+     "toolDefinitions": 1923,
+     "clientAdditions": 1053,
+     "firstMessage": 2657
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 20,
+   "routeId": "ontokin",
+   "caseId": "V1",
+   "repetition": 4,
+   "opaqueId": "att-8d896fc0945c75f2",
+   "calls": 3,
+   "officialTotal": 38733,
+   "complete": true,
+   "measured": {
+    "T": 38733,
+    "O": 796,
+    "F": 19115,
+    "F0": 7295,
+    "H": 18822,
+    "inputPerCall": [
+     7295,
+     11527,
+     19115
+    ],
+    "outputPerCall": [
+     125,
+     266,
+     405
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     65
+    ],
+    "cachedInputPerCall": [
+     6958,
+     7293,
+     11525
+    ],
+    "cacheCreationInputPerCall": [
+     335,
+     4232,
+     7588
+    ]
+   },
+   "estimate": {
+    "F1": 11820,
+    "H0": 14590,
+    "H1": 4232,
+    "F0byBytes": {
+     "referenceMaterial": 4192.770910351202,
+     "instructions": 307.18894408502774,
+     "toolDefinitions": 1506.0264556377078,
+     "clientAdditions": 443.7173636783734,
+     "firstMessage": 845.2963262476894
+    },
+    "F1byBytes": {
+     "toolResponses": 11508.348729792147,
+     "earlierOutput": 311.6512702078522
+    },
+    "H1byBytes": {
+     "toolResponses": 4169.222510007064,
+     "earlierOutput": 62.77748999293619
+    },
+    "fixedBytes": {
+     "referenceMaterial": 9950,
+     "instructions": 729,
+     "toolDefinitions": 3574,
+     "clientAdditions": 1053,
+     "firstMessage": 2006
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 21,
+   "routeId": "blender_python",
+   "caseId": "V2",
+   "repetition": 4,
+   "opaqueId": "att-d4ecddead7fea723",
+   "calls": 3,
+   "officialTotal": 19548,
+   "complete": true,
+   "measured": {
+    "T": 19548,
+    "O": 332,
+    "F": 6601,
+    "F0": 6072,
+    "H": 12615,
+    "inputPerCall": [
+     6072,
+     6543,
+     6601
+    ],
+    "outputPerCall": [
+     165,
+     32,
+     135
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     0
+    ],
+    "cachedInputPerCall": [
+     5736,
+     6070,
+     6541
+    ],
+    "cacheCreationInputPerCall": [
+     334,
+     471,
+     58
+    ]
+   },
+   "estimate": {
+    "F1": 529,
+    "H0": 12144,
+    "H1": 471,
+    "F0byBytes": {
+     "referenceMaterial": 3433.8750256095063,
+     "instructions": 302.29379225568533,
+     "toolDefinitions": 797.4087277197295,
+     "clientAdditions": 436.64658881376766,
+     "firstMessage": 1101.7758656013111
+    },
+    "F1byBytes": {
+     "toolResponses": 375.33161953727506,
+     "earlierOutput": 153.66838046272494
+    },
+    "H1byBytes": {
+     "toolResponses": 337.4122807017544,
+     "earlierOutput": 133.58771929824562
+    },
+    "fixedBytes": {
+     "referenceMaterial": 8281,
+     "instructions": 729,
+     "toolDefinitions": 1923,
+     "clientAdditions": 1053,
+     "firstMessage": 2657
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 22,
+   "routeId": "ontokin",
+   "caseId": "V2",
+   "repetition": 4,
+   "opaqueId": "att-62ceace9e3273e4c",
+   "calls": 3,
+   "officialTotal": 38919,
+   "complete": true,
+   "measured": {
+    "T": 38919,
+    "O": 776,
+    "F": 19207,
+    "F0": 7293,
+    "H": 18936,
+    "inputPerCall": [
+     7293,
+     11643,
+     19207
+    ],
+    "outputPerCall": [
+     165,
+     258,
+     353
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     65
+    ],
+    "cachedInputPerCall": [
+     6958,
+     7291,
+     11641
+    ],
+    "cacheCreationInputPerCall": [
+     333,
+     4350,
+     7564
+    ]
+   },
+   "estimate": {
+    "F1": 11914,
+    "H0": 14586,
+    "H1": 4350,
+    "F0byBytes": {
+     "referenceMaterial": 4191.621418669131,
+     "instructions": 307.1047250462107,
+     "toolDefinitions": 1505.6135628465804,
+     "clientAdditions": 443.59571395563773,
+     "firstMessage": 845.06457948244
+    },
+    "F1byBytes": {
+     "toolResponses": 11569.810154525387,
+     "earlierOutput": 344.1898454746137
+    },
+    "H1byBytes": {
+     "toolResponses": 4239.552760307477,
+     "earlierOutput": 110.44723969252271
+    },
+    "fixedBytes": {
+     "referenceMaterial": 9950,
+     "instructions": 729,
+     "toolDefinitions": 3574,
+     "clientAdditions": 1053,
+     "firstMessage": 2006
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 23,
+   "routeId": "blender_python",
+   "caseId": "N1",
+   "repetition": 4,
+   "opaqueId": "att-58f4155f13ea6199",
+   "calls": 1,
+   "officialTotal": 6517,
+   "complete": true,
+   "measured": {
+    "T": 6517,
+    "O": 444,
+    "F": 6073,
+    "F0": 6073,
+    "H": 0,
+    "inputPerCall": [
+     6073
+    ],
+    "outputPerCall": [
+     444
+    ],
+    "reasoningPerCall": [
+     158
+    ],
+    "cachedInputPerCall": [
+     5737
+    ],
+    "cacheCreationInputPerCall": [
+     334
+    ]
+   },
+   "estimate": {
+    "F1": 0,
+    "H0": 0,
+    "H1": 0,
+    "F0byBytes": {
+     "referenceMaterial": 3434.2060229445506,
+     "instructions": 302.3229308931986,
+     "toolDefinitions": 797.4855913684786,
+     "clientAdditions": 436.6886779568424,
+     "firstMessage": 1102.29677683693
+    },
+    "F1byBytes": {
+     "toolResponses": 0.0,
+     "earlierOutput": 0.0
+    },
+    "H1byBytes": {
+     "toolResponses": 0.0,
+     "earlierOutput": 0.0
+    },
+    "fixedBytes": {
+     "referenceMaterial": 8281,
+     "instructions": 729,
+     "toolDefinitions": 1923,
+     "clientAdditions": 1053,
+     "firstMessage": 2658
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 24,
+   "routeId": "ontokin",
+   "caseId": "N1",
+   "repetition": 4,
+   "opaqueId": "att-8615430e3a23ffb9",
+   "calls": 2,
+   "officialTotal": 16739,
+   "complete": true,
+   "measured": {
+    "T": 16739,
+    "O": 554,
+    "F": 8890,
+    "F0": 7295,
+    "H": 7295,
+    "inputPerCall": [
+     7295,
+     8890
+    ],
+    "outputPerCall": [
+     220,
+     334
+    ],
+    "reasoningPerCall": [
+     119,
+     67
+    ],
+    "cachedInputPerCall": [
+     6959,
+     7293
+    ],
+    "cacheCreationInputPerCall": [
+     334,
+     1595
+    ]
+   },
+   "estimate": {
+    "F1": 1595,
+    "H0": 7295,
+    "H1": 0,
+    "F0byBytes": {
+     "referenceMaterial": 4192.528735632184,
+     "instructions": 307.17120083174495,
+     "toolDefinitions": 1505.9394674522036,
+     "clientAdditions": 443.6917345347427,
+     "firstMessage": 845.6688615491249
+    },
+    "F1byBytes": {
+     "toolResponses": 1538.6935004948862,
+     "earlierOutput": 56.30649950511383
+    },
+    "H1byBytes": {
+     "toolResponses": 0.0,
+     "earlierOutput": 0.0
+    },
+    "fixedBytes": {
+     "referenceMaterial": 9950,
+     "instructions": 729,
+     "toolDefinitions": 3574,
+     "clientAdditions": 1053,
+     "firstMessage": 2007
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 25,
+   "routeId": "ontokin",
+   "caseId": "V2",
+   "repetition": 5,
+   "opaqueId": "att-d2c1d57766a73884",
+   "calls": 3,
+   "officialTotal": 38933,
+   "complete": true,
+   "measured": {
+    "T": 38933,
+    "O": 823,
+    "F": 19199,
+    "F0": 7295,
+    "H": 18911,
+    "inputPerCall": [
+     7295,
+     11616,
+     19199
+    ],
+    "outputPerCall": [
+     138,
+     279,
+     406
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     81
+    ],
+    "cachedInputPerCall": [
+     6958,
+     7293,
+     11614
+    ],
+    "cacheCreationInputPerCall": [
+     335,
+     4321,
+     7583
+    ]
+   },
+   "estimate": {
+    "F1": 11904,
+    "H0": 14590,
+    "H1": 4321,
+    "F0byBytes": {
+     "referenceMaterial": 4192.770910351202,
+     "instructions": 307.18894408502774,
+     "toolDefinitions": 1506.0264556377078,
+     "clientAdditions": 443.7173636783734,
+     "firstMessage": 845.2963262476894
+    },
+    "F1byBytes": {
+     "toolResponses": 11567.87091817134,
+     "earlierOutput": 336.12908182865925
+    },
+    "H1byBytes": {
+     "toolResponses": 4235.956888472352,
+     "earlierOutput": 85.04311152764761
+    },
+    "fixedBytes": {
+     "referenceMaterial": 9950,
+     "instructions": 729,
+     "toolDefinitions": 3574,
+     "clientAdditions": 1053,
+     "firstMessage": 2006
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 26,
+   "routeId": "blender_python",
+   "caseId": "V2",
+   "repetition": 5,
+   "opaqueId": "att-88e75083b63e5c52",
+   "calls": 3,
+   "officialTotal": 19560,
+   "complete": true,
+   "measured": {
+    "T": 19560,
+    "O": 344,
+    "F": 6601,
+    "F0": 6072,
+    "H": 12615,
+    "inputPerCall": [
+     6072,
+     6543,
+     6601
+    ],
+    "outputPerCall": [
+     165,
+     32,
+     147
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     0
+    ],
+    "cachedInputPerCall": [
+     5736,
+     6070,
+     6541
+    ],
+    "cacheCreationInputPerCall": [
+     334,
+     471,
+     58
+    ]
+   },
+   "estimate": {
+    "F1": 529,
+    "H0": 12144,
+    "H1": 471,
+    "F0byBytes": {
+     "referenceMaterial": 3433.8750256095063,
+     "instructions": 302.29379225568533,
+     "toolDefinitions": 797.4087277197295,
+     "clientAdditions": 436.64658881376766,
+     "firstMessage": 1101.7758656013111
+    },
+    "F1byBytes": {
+     "toolResponses": 375.52888318356867,
+     "earlierOutput": 153.47111681643133
+    },
+    "H1byBytes": {
+     "toolResponses": 337.607299270073,
+     "earlierOutput": 133.39270072992701
+    },
+    "fixedBytes": {
+     "referenceMaterial": 8281,
+     "instructions": 729,
+     "toolDefinitions": 1923,
+     "clientAdditions": 1053,
+     "firstMessage": 2657
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 27,
+   "routeId": "ontokin",
+   "caseId": "N1",
+   "repetition": 5,
+   "opaqueId": "att-4a7566256a76e612",
+   "calls": 2,
+   "officialTotal": 16908,
+   "complete": true,
+   "measured": {
+    "T": 16908,
+    "O": 623,
+    "F": 8989,
+    "F0": 7296,
+    "H": 7296,
+    "inputPerCall": [
+     7296,
+     8989
+    ],
+    "outputPerCall": [
+     322,
+     301
+    ],
+    "reasoningPerCall": [
+     221,
+     0
+    ],
+    "cachedInputPerCall": [
+     6959,
+     7294
+    ],
+    "cacheCreationInputPerCall": [
+     335,
+     1693
+    ]
+   },
+   "estimate": {
+    "F1": 1693,
+    "H0": 7296,
+    "H1": 0,
+    "F0byBytes": {
+     "referenceMaterial": 4193.103448275862,
+     "instructions": 307.2133079189049,
+     "toolDefinitions": 1506.14590192341,
+     "clientAdditions": 443.75255588286257,
+     "firstMessage": 845.7847859989603
+    },
+    "F1byBytes": {
+     "toolResponses": 1633.233916199274,
+     "earlierOutput": 59.76608380072583
+    },
+    "H1byBytes": {
+     "toolResponses": 0.0,
+     "earlierOutput": 0.0
+    },
+    "fixedBytes": {
+     "referenceMaterial": 9950,
+     "instructions": 729,
+     "toolDefinitions": 3574,
+     "clientAdditions": 1053,
+     "firstMessage": 2007
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 28,
+   "routeId": "blender_python",
+   "caseId": "N1",
+   "repetition": 5,
+   "opaqueId": "att-39f183b14e81b101",
+   "calls": 2,
+   "officialTotal": 13584,
+   "complete": true,
+   "measured": {
+    "T": 13584,
+    "O": 653,
+    "F": 6859,
+    "F0": 6072,
+    "H": 6072,
+    "inputPerCall": [
+     6072,
+     6859
+    ],
+    "outputPerCall": [
+     349,
+     304
+    ],
+    "reasoningPerCall": [
+     182,
+     0
+    ],
+    "cachedInputPerCall": [
+     5737,
+     6070
+    ],
+    "cacheCreationInputPerCall": [
+     333,
+     787
+    ]
+   },
+   "estimate": {
+    "F1": 787,
+    "H0": 6072,
+    "H1": 0,
+    "F0byBytes": {
+     "referenceMaterial": 3433.640535372849,
+     "instructions": 302.27314941272874,
+     "toolDefinitions": 797.3542747883092,
+     "clientAdditions": 436.61677137394156,
+     "firstMessage": 1102.1152690521715
+    },
+    "F1byBytes": {
+     "toolResponses": 645.557603686636,
+     "earlierOutput": 141.44239631336404
+    },
+    "H1byBytes": {
+     "toolResponses": 0.0,
+     "earlierOutput": 0.0
+    },
+    "fixedBytes": {
+     "referenceMaterial": 8281,
+     "instructions": 729,
+     "toolDefinitions": 1923,
+     "clientAdditions": 1053,
+     "firstMessage": 2658
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 29,
+   "routeId": "ontokin",
+   "caseId": "V1",
+   "repetition": 5,
+   "opaqueId": "att-b0733b81e88f04f2",
+   "calls": 3,
+   "officialTotal": 38664,
+   "complete": true,
+   "measured": {
+    "T": 38664,
+    "O": 729,
+    "F": 19115,
+    "F0": 7294,
+    "H": 18820,
+    "inputPerCall": [
+     7294,
+     11526,
+     19115
+    ],
+    "outputPerCall": [
+     125,
+     267,
+     337
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     63
+    ],
+    "cachedInputPerCall": [
+     6958,
+     7292,
+     11524
+    ],
+    "cacheCreationInputPerCall": [
+     334,
+     4232,
+     7589
+    ]
+   },
+   "estimate": {
+    "F1": 11821,
+    "H0": 14588,
+    "H1": 4232,
+    "F0byBytes": {
+     "referenceMaterial": 4192.196164510166,
+     "instructions": 307.1468345656192,
+     "toolDefinitions": 1505.8200092421441,
+     "clientAdditions": 443.6565388170055,
+     "firstMessage": 845.1804528650647
+    },
+    "F1byBytes": {
+     "toolResponses": 11510.429987489173,
+     "earlierOutput": 310.57001251082664
+    },
+    "H1byBytes": {
+     "toolResponses": 4169.222510007064,
+     "earlierOutput": 62.77748999293619
+    },
+    "fixedBytes": {
+     "referenceMaterial": 9950,
+     "instructions": 729,
+     "toolDefinitions": 3574,
+     "clientAdditions": 1053,
+     "firstMessage": 2006
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 30,
+   "routeId": "blender_python",
+   "caseId": "V1",
+   "repetition": 5,
+   "opaqueId": "att-8a90c89f1e6ec8a8",
+   "calls": 3,
+   "officialTotal": 19584,
+   "complete": true,
+   "measured": {
+    "T": 19584,
+    "O": 371,
+    "F": 6600,
+    "F0": 6071,
+    "H": 12613,
+    "inputPerCall": [
+     6071,
+     6542,
+     6600
+    ],
+    "outputPerCall": [
+     165,
+     32,
+     174
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     0
+    ],
+    "cachedInputPerCall": [
+     5736,
+     6069,
+     6540
+    ],
+    "cacheCreationInputPerCall": [
+     333,
+     471,
+     58
+    ]
+   },
+   "estimate": {
+    "F1": 529,
+    "H0": 12142,
+    "H1": 471,
+    "F0byBytes": {
+     "referenceMaterial": 3433.309499419518,
+     "instructions": 302.2440073755378,
+     "toolDefinitions": 797.2774021716862,
+     "clientAdditions": 436.57467732022127,
+     "firstMessage": 1101.594413713037
+    },
+    "F1byBytes": {
+     "toolResponses": 375.52888318356867,
+     "earlierOutput": 153.47111681643133
+    },
+    "H1byBytes": {
+     "toolResponses": 337.607299270073,
+     "earlierOutput": 133.39270072992701
+    },
+    "fixedBytes": {
+     "referenceMaterial": 8281,
+     "instructions": 729,
+     "toolDefinitions": 1923,
+     "clientAdditions": 1053,
+     "firstMessage": 2657
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 31,
+   "routeId": "blender_python",
+   "caseId": "N1",
+   "repetition": 6,
+   "opaqueId": "att-af726e6b539942b5",
+   "calls": 2,
+   "officialTotal": 13548,
+   "complete": true,
+   "measured": {
+    "T": 13548,
+    "O": 643,
+    "F": 6832,
+    "F0": 6073,
+    "H": 6073,
+    "inputPerCall": [
+     6073,
+     6832
+    ],
+    "outputPerCall": [
+     321,
+     322
+    ],
+    "reasoningPerCall": [
+     154,
+     0
+    ],
+    "cachedInputPerCall": [
+     5737,
+     6071
+    ],
+    "cacheCreationInputPerCall": [
+     334,
+     759
+    ]
+   },
+   "estimate": {
+    "F1": 759,
+    "H0": 6073,
+    "H1": 0,
+    "F0byBytes": {
+     "referenceMaterial": 3434.2060229445506,
+     "instructions": 302.3229308931986,
+     "toolDefinitions": 797.4855913684786,
+     "clientAdditions": 436.6886779568424,
+     "firstMessage": 1102.29677683693
+    },
+    "F1byBytes": {
+     "toolResponses": 622.5898617511521,
+     "earlierOutput": 136.41013824884791
+    },
+    "H1byBytes": {
+     "toolResponses": 0.0,
+     "earlierOutput": 0.0
+    },
+    "fixedBytes": {
+     "referenceMaterial": 8281,
+     "instructions": 729,
+     "toolDefinitions": 1923,
+     "clientAdditions": 1053,
+     "firstMessage": 2658
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 32,
+   "routeId": "ontokin",
+   "caseId": "N1",
+   "repetition": 6,
+   "opaqueId": "att-0b7ad6aaf7d19c80",
+   "calls": 2,
+   "officialTotal": 16796,
+   "complete": true,
+   "measured": {
+    "T": 16796,
+    "O": 535,
+    "F": 8966,
+    "F0": 7295,
+    "H": 7295,
+    "inputPerCall": [
+     7295,
+     8966
+    ],
+    "outputPerCall": [
+     290,
+     245
+    ],
+    "reasoningPerCall": [
+     189,
+     0
+    ],
+    "cachedInputPerCall": [
+     6959,
+     7293
+    ],
+    "cacheCreationInputPerCall": [
+     334,
+     1671
+    ]
+   },
+   "estimate": {
+    "F1": 1671,
+    "H0": 7295,
+    "H1": 0,
+    "F0byBytes": {
+     "referenceMaterial": 4192.528735632184,
+     "instructions": 307.17120083174495,
+     "toolDefinitions": 1505.9394674522036,
+     "clientAdditions": 443.6917345347427,
+     "firstMessage": 845.6688615491249
+    },
+    "F1byBytes": {
+     "toolResponses": 1612.0105575717585,
+     "earlierOutput": 58.9894424282415
+    },
+    "H1byBytes": {
+     "toolResponses": 0.0,
+     "earlierOutput": 0.0
+    },
+    "fixedBytes": {
+     "referenceMaterial": 9950,
+     "instructions": 729,
+     "toolDefinitions": 3574,
+     "clientAdditions": 1053,
+     "firstMessage": 2007
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 33,
+   "routeId": "blender_python",
+   "caseId": "V1",
+   "repetition": 6,
+   "opaqueId": "att-943faaba4b70187d",
+   "calls": 3,
+   "officialTotal": 19580,
+   "complete": true,
+   "measured": {
+    "T": 19580,
+    "O": 361,
+    "F": 6602,
+    "F0": 6073,
+    "H": 12617,
+    "inputPerCall": [
+     6073,
+     6544,
+     6602
+    ],
+    "outputPerCall": [
+     165,
+     32,
+     164
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     0
+    ],
+    "cachedInputPerCall": [
+     5736,
+     6071,
+     6542
+    ],
+    "cacheCreationInputPerCall": [
+     335,
+     471,
+     58
+    ]
+   },
+   "estimate": {
+    "F1": 529,
+    "H0": 12146,
+    "H1": 471,
+    "F0byBytes": {
+     "referenceMaterial": 3434.4405517994946,
+     "instructions": 302.34357713583285,
+     "toolDefinitions": 797.540053267773,
+     "clientAdditions": 436.71850030731406,
+     "firstMessage": 1101.9573174895854
+    },
+    "F1byBytes": {
+     "toolResponses": 375.1338481338481,
+     "earlierOutput": 153.86615186615188
+    },
+    "H1byBytes": {
+     "toolResponses": 337.2166910688141,
+     "earlierOutput": 133.78330893118596
+    },
+    "fixedBytes": {
+     "referenceMaterial": 8281,
+     "instructions": 729,
+     "toolDefinitions": 1923,
+     "clientAdditions": 1053,
+     "firstMessage": 2657
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 34,
+   "routeId": "ontokin",
+   "caseId": "V1",
+   "repetition": 6,
+   "opaqueId": "att-66c0cc3ca3ff3b07",
+   "calls": 3,
+   "officialTotal": 37088,
+   "complete": true,
+   "measured": {
+    "T": 37088,
+    "O": 895,
+    "F": 18237,
+    "F0": 7292,
+    "H": 17956,
+    "inputPerCall": [
+     7292,
+     10664,
+     18237
+    ],
+    "outputPerCall": [
+     228,
+     245,
+     422
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     73
+    ],
+    "cachedInputPerCall": [
+     6958,
+     7290,
+     10662
+    ],
+    "cacheCreationInputPerCall": [
+     332,
+     3372,
+     7573
+    ]
+   },
+   "estimate": {
+    "F1": 10945,
+    "H0": 14584,
+    "H1": 3372,
+    "F0byBytes": {
+     "referenceMaterial": 4191.046672828096,
+     "instructions": 307.06261552680223,
+     "toolDefinitions": 1505.4071164510167,
+     "clientAdditions": 443.5348890942699,
+     "firstMessage": 844.9487060998151
+    },
+    "F1byBytes": {
+     "toolResponses": 10574.283179374772,
+     "earlierOutput": 370.7168206252283
+    },
+    "H1byBytes": {
+     "toolResponses": 3242.664350846722,
+     "earlierOutput": 129.33564915327833
+    },
+    "fixedBytes": {
+     "referenceMaterial": 9950,
+     "instructions": 729,
+     "toolDefinitions": 3574,
+     "clientAdditions": 1053,
+     "firstMessage": 2006
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 35,
+   "routeId": "blender_python",
+   "caseId": "V2",
+   "repetition": 6,
+   "opaqueId": "att-e27b9071351682c5",
+   "calls": 3,
+   "officialTotal": 19586,
+   "complete": true,
+   "measured": {
+    "T": 19586,
+    "O": 367,
+    "F": 6602,
+    "F0": 6073,
+    "H": 12617,
+    "inputPerCall": [
+     6073,
+     6544,
+     6602
+    ],
+    "outputPerCall": [
+     165,
+     32,
+     170
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     0
+    ],
+    "cachedInputPerCall": [
+     5736,
+     6071,
+     6542
+    ],
+    "cacheCreationInputPerCall": [
+     335,
+     471,
+     58
+    ]
+   },
+   "estimate": {
+    "F1": 529,
+    "H0": 12146,
+    "H1": 471,
+    "F0byBytes": {
+     "referenceMaterial": 3434.4405517994946,
+     "instructions": 302.34357713583285,
+     "toolDefinitions": 797.540053267773,
+     "clientAdditions": 436.71850030731406,
+     "firstMessage": 1101.9573174895854
+    },
+    "F1byBytes": {
+     "toolResponses": 375.52888318356867,
+     "earlierOutput": 153.47111681643133
+    },
+    "H1byBytes": {
+     "toolResponses": 337.607299270073,
+     "earlierOutput": 133.39270072992701
+    },
+    "fixedBytes": {
+     "referenceMaterial": 8281,
+     "instructions": 729,
+     "toolDefinitions": 1923,
+     "clientAdditions": 1053,
+     "firstMessage": 2657
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  },
+  {
+   "n": 36,
+   "routeId": "ontokin",
+   "caseId": "V2",
+   "repetition": 6,
+   "opaqueId": "att-820cbcb18beb706b",
+   "calls": 3,
+   "officialTotal": 38768,
+   "complete": true,
+   "measured": {
+    "T": 38768,
+    "O": 680,
+    "F": 19178,
+    "F0": 7294,
+    "H": 18910,
+    "inputPerCall": [
+     7294,
+     11616,
+     19178
+    ],
+    "outputPerCall": [
+     139,
+     258,
+     283
+    ],
+    "reasoningPerCall": [
+     0,
+     0,
+     54
+    ],
+    "cachedInputPerCall": [
+     6958,
+     7292,
+     11614
+    ],
+    "cacheCreationInputPerCall": [
+     334,
+     4322,
+     7562
+    ]
+   },
+   "estimate": {
+    "F1": 11884,
+    "H0": 14588,
+    "H1": 4322,
+    "F0byBytes": {
+     "referenceMaterial": 4192.196164510166,
+     "instructions": 307.1468345656192,
+     "toolDefinitions": 1505.8200092421441,
+     "clientAdditions": 443.6565388170055,
+     "firstMessage": 845.1804528650647
+    },
+    "F1byBytes": {
+     "toolResponses": 11553.428969493154,
+     "earlierOutput": 330.571030506846
+    },
+    "H1byBytes": {
+     "toolResponses": 4223.577718089455,
+     "earlierOutput": 98.42228191054537
+    },
+    "fixedBytes": {
+     "referenceMaterial": 9950,
+     "instructions": 729,
+     "toolDefinitions": 3574,
+     "clientAdditions": 1053,
+     "firstMessage": 2006
+    }
+   },
+   "repairs": {
+    "Rp": 0,
+    "afterCall": null,
+    "note": "overlapping cut; never added to the parts"
+   },
+   "partitionHolds": true,
+   "agreesWithOfficial": true
+  }
+ ],
+ "crossChecks": {
+  "problems": [],
+  "passed": true
+ }
+}
