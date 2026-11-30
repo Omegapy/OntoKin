@@ -32,3 +32,15 @@ Section numbers are those of [REPORT.md](../../REPORT.md).
 - **The account-address scan:** recorded in PUBLICATION-SCAN.json and repeated before each
   evidence commit.
 - **Everything else** on that list stays as the review states it.
+
+## After review 2
+
+[Review 2](REVIEW-2.md) inspected `fa97b5c9` and accepted it: every finding of review 1 is
+resolved, and no changed passage is wrong or unsupported. It added three optional findings,
+resolved in the commit that carries this section:
+
+| Finding | Resolution | Where |
+| --- | --- | --- |
+| N1: "Both add recorded facts" after a list of three | Now "All three add recorded facts or name their source" | REPORT.md section 13 |
+| N2: "The median per-pair differences of the parts are estimates" | Now names the tool-response parts only; the first request's difference is measured | REPORT.md section 7 |
+| N3: no focused test of the new fields of `paired_part_differences` | `test_token_parts.PairedDifferenceTests` on two made-up pairs: the ratio of medians, the summed share and the per-pair range; the analysis tests are now 27 and pass | `analysis/test_token_parts.py` |

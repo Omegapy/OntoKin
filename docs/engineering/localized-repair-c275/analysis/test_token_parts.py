@@ -53,6 +53,32 @@ class TestRunParts(unittest.TestCase):
         self.assertNotIn(os.path.expanduser("~") + "/", text)
 
 
+class PairedDifferenceTests(unittest.TestCase):
+    """The paired differences by part (added after the results; review 2, N3), on two made-up pairs."""
+
+    def row(self, route, case, rep, f0, tool1, out1, h0, tool2, out2, o):
+        return {"routeId": route, "caseId": case, "repetition": rep, "complete": True,
+                "measured": {"F0": f0, "O": o, "T": f0 + tool1 + out1 + h0 + tool2 + out2 + o},
+                "estimate": {"H0": h0, "F1byBytes": {"toolResponses": tool1, "earlierOutput": out1},
+                             "H1byBytes": {"toolResponses": tool2, "earlierOutput": out2}}}
+
+    def test_ratio_of_medians_summed_share_and_per_pair_range(self):
+        rows = [self.row("ontokin", "V1", 1, 100, 70, 0, 200, 30, 0, 10),   # T 410
+                self.row("blender_python", "V1", 1, 90, 10, 0, 180, 0, 0, 10),   # T 290; difference T 120, tool 90
+                self.row("ontokin", "V2", 1, 100, 40, 0, 200, 0, 0, 10),    # T 350
+                self.row("blender_python", "V2", 1, 90, 0, 0, 180, 0, 0, 10),    # T 280; difference T 70, tool 40
+                self.row("ontokin", "N1", 1, 100, 0, 0, 0, 0, 0, 10)]       # N1 is not paired
+        d = tp.paired_part_differences(rows)
+        self.assertEqual(d["pairs"], 2)
+        self.assertEqual(d["medianDifferenceByPart"]["T"], 95.0)
+        # medians of the parts: F1.tool (60+40)/2 = 50, H1.tool (30+0)/2 = 15 -> 65 / 95
+        self.assertAlmostEqual(d["toolResponsesShareOfMedianDifference"], round(65 / 95, 4))
+        self.assertAlmostEqual(d["toolResponsesShareOfSummedDifference"], round(130 / 190, 4))
+        self.assertEqual(d["toolResponsesSharePerPair"], {"min": round(40 / 70, 4), "max": 0.75})
+        self.assertIn("estimate", d["kind"])
+        self.assertTrue(d["addedAfterResults"])
+
+
 class PartitionTests(unittest.TestCase):
     def test_three_calls_by_hand(self):
         # in = 100, 160, 230; out = 10, 20, 30 -> T = 550; F0 = 100; F1 = 130; H0 = 200; H1 = 60; O = 60

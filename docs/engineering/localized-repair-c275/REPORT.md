@@ -274,8 +274,8 @@ The parts that contribute most:
   "Dominate" has no numeric threshold here, and the figures above are the basis of the judgment.
 - **Where the difference between the routes comes from.** This breakdown was added after the
   results were seen. In the 12 valid pairs, the median difference of OntoKin minus Blender is
-  19,160.5 counted tokens. The median per-pair differences of the parts are estimates. Tool
-  responses first sent: 11,134. Tool responses sent again: 3,832. Together they are about 78% of
+  19,160.5 counted tokens. The median per-pair differences of the tool-response parts are
+  estimates by bytes. Tool responses first sent: 11,134. Tool responses sent again: 3,832. Together they are about 78% of
   the median difference, but this is a ratio of medians, and the part medians do not add up to
   the total's median. Summed over the 12 pairs, tool responses are 77.4% of the difference, and
   pair by pair from 70.0% to 78.6%. The larger first request differs by a median of 1,222.5
@@ -418,7 +418,7 @@ affects an attempt. Three things are recorded:
     agent's own refusal the checks evaluate the refusal predicate instead. The report reads
     `n1.protected` and check (c) of that predicate (section 4).
 
-  Both add recorded facts and change no official figure. The client's additions are taken from
+  All three add recorded facts or name their source, and none changes an official figure. The client's additions are taken from
   C274's local capture, as the specification fixed. The toy task's real subscription run
   showed 767 bytes more for each thread, so that part's estimate is low by that much.
 
