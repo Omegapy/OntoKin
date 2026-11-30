@@ -1,0 +1,1114 @@
+{
+ "schema": "ontokin.c276.sessions/1",
+ "location_label": "../OntoKin-local/c276/sessions/",
+ "note": "Usability evidence of one model on one host with these objects; not a comparison with any other workflow.",
+ "sessions": [
+  {
+   "session": 1,
+   "name": "rack-loop",
+   "instructions_file": "INSTRUCTIONS-1-rack-loop.md",
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "effort": "medium",
+   "protocol": {
+    "requested": "2025-11-25",
+    "answered": "2025-11-25"
+   },
+   "start_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+   "accepted_before_session": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+   "second_client": null,
+   "limits": {
+    "time_s": 900,
+    "tool_calls": 40
+   },
+   "exit_status": 0,
+   "stopped_by": null,
+   "seconds": 89.95,
+   "turns": 17,
+   "result": "success",
+   "interventions": [],
+   "usage_reported_by_client": {
+    "input_tokens": 26,
+    "cache_creation_input_tokens": 22088,
+    "cache_read_input_tokens": 135395,
+    "output_tokens": 3321,
+    "output_tokens_details": {
+     "thinking_tokens": 419
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 22088,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "tool_calls": [
+    {
+     "tool": "card",
+     "result_bytes": 1859,
+     "envelope_bytes": 3882,
+     "duration_s": 0.0011,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {},
+     "repeat_of_call": null
+    },
+    {
+     "tool": "state",
+     "result_bytes": 496,
+     "envelope_bytes": 1145,
+     "duration_s": 0.112,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {},
+     "repeat_of_call": null
+    },
+    {
+     "tool": "help",
+     "result_bytes": 519,
+     "envelope_bytes": 1202,
+     "duration_s": 0.0005,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "topic": "inspect"
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "help",
+     "result_bytes": 609,
+     "envelope_bytes": 1374,
+     "duration_s": 0.0005,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "topic": "edit"
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 336,
+     "envelope_bytes": 812,
+     "duration_s": 0.1708,
+     "is_error": true,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "kind": "object"
+      },
+      "fields": [
+       "identity",
+       "values"
+      ],
+      "limit": 20
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 335,
+     "envelope_bytes": 810,
+     "duration_s": 0.0662,
+     "is_error": true,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "kind": "object"
+      },
+      "fields": [
+       "identity"
+      ],
+      "limit": 20
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 13271,
+     "envelope_bytes": 29025,
+     "duration_s": 0.0752,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "kind": "object"
+      },
+      "fields": [
+       "identity"
+      ],
+      "limit": 8
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 1012,
+     "envelope_bytes": 2256,
+     "duration_s": 0.0415,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "path": "first.fingers[\"middle\"].length"
+      },
+      "fields": [
+       "values"
+      ],
+      "limit": 1
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 275,
+     "envelope_bytes": 684,
+     "duration_s": 0.054,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "path": "first.finger-length"
+      },
+      "fields": [
+       "values"
+      ],
+      "limit": 1
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 1233,
+     "envelope_bytes": 2720,
+     "duration_s": 0.0847,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "path": "first.fingers[\"upper\"].length"
+      },
+      "fields": [
+       "values"
+      ],
+      "limit": 1
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 1233,
+     "envelope_bytes": 2720,
+     "duration_s": 0.0438,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "path": "first.fingers[\"lower\"].length"
+      },
+      "fields": [
+       "values"
+      ],
+      "limit": 1
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "edit",
+     "result_bytes": 1410,
+     "envelope_bytes": 3084,
+     "duration_s": 6.2888,
+     "is_error": false,
+     "outcome": "accepted",
+     "image_bytes": null,
+     "arguments": {
+      "expected_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+      "request_id": "claude-edit-1-first-middle-len",
+      "set": [
+       {
+        "path": "first.fingers[\"middle\"].length",
+        "value": "0.9[m]"
+       }
+      ]
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "preview",
+     "result_bytes": 1920,
+     "envelope_bytes": 445308,
+     "duration_s": 23.0426,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": 330874,
+     "arguments": {
+      "revision": "sha256:2237d7b77165eca28a8ae3361c50444dfee6226d57909bd5e60920c115da67c0"
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 1239,
+     "envelope_bytes": 2732,
+     "duration_s": 0.0427,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "path": "second.fingers[\"middle\"].length"
+      },
+      "fields": [
+       "values"
+      ],
+      "limit": 1
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "edit",
+     "result_bytes": 1410,
+     "envelope_bytes": 3084,
+     "duration_s": 6.3076,
+     "is_error": false,
+     "outcome": "accepted",
+     "image_bytes": null,
+     "arguments": {
+      "expected_revision": "sha256:2237d7b77165eca28a8ae3361c50444dfee6226d57909bd5e60920c115da67c0",
+      "request_id": "claude-edit-2-first-middle-trim",
+      "set": [
+       {
+        "path": "first.fingers[\"middle\"].length",
+        "value": "0.7[m]"
+       }
+      ]
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "preview",
+     "result_bytes": 1921,
+     "envelope_bytes": 445254,
+     "duration_s": 19.4731,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": 330834,
+     "arguments": {
+      "revision": "sha256:57520fad176429374c9b604f9829e5334cd3a46933f8ab1a8f1603abf60c5899"
+     },
+     "repeat_of_call": null
+    }
+   ],
+   "tool_call_count": 16,
+   "errors": [
+    {
+     "call": 5,
+     "tool": "inspect"
+    },
+    {
+     "call": 6,
+     "tool": "inspect"
+    }
+   ],
+   "refusals": [],
+   "edit_to_preview": [
+    {
+     "edit_call": 12,
+     "preview_call": 13,
+     "seconds_from_edit_result_to_preview_delivery": 24.33,
+     "preview_render_s": 23.0426
+    },
+    {
+     "edit_call": 15,
+     "preview_call": 16,
+     "seconds_from_edit_result_to_preview_delivery": 20.62,
+     "preview_render_s": 19.4731
+    }
+   ],
+   "model_text_between_calls": [
+    "`first.fingers[\"middle\"].length` is an authored literal of 0.65 m. I'll check its siblings for context.",
+    "The edit was accepted, and only the middle blade changed. Now I'll render the preview.",
+    "I changed the length of the first rack's middle finger twice. Both edits were accepted with no diagnostics, and each changed only that finger's blade.\n\n**The project:** The keyed rack has 18 parts in two upright racks:\n- **`first`:** three fingers (lower, middle, upper).\n- **`second`:** five fingers (bottom, lower, middle, upper, top).\n\nEach finger has a blade. Most finger lengths come from a shared rack length (0.6 m), so editing them would affect more than one finger. The exception is `first.fingers[\"middle\"].length`, which is its own authored value. Editing it is fully local, so I used it for both edits.\n\n| # | request_id | Value before → after | Accepted revision |\n|---|---|---|---|\n| 1 | `claude-edit-1-first-middle-len` | 0.65 m → 0.9 m | `sha256:2237d7b77165eca28a8ae3361c50444dfee6226d57909bd5e60920c115da67c0` |\n| 2 | `claude-edit-2-first-middle-trim` | 0.9 m → 0.7 m | `sha256:57520fad176429374c9b604f9829e5334cd3a46933f8ab1a8f1603abf60c5899` (current) |\n\n**Why I made the second edit:** In the first preview, the 0.9 m middle finger looked out of proportion. In the front view it reached about halfway toward the second rack, and in the rear and three-quarter views it stood out from the other seven fingers. Originally this finger was only slightly longer than the others (0.65 m against 0.6 m). I cut it to 0.7 m so it keeps that slight emphasis without dominating the assembly.\n\n**The final image:** Both racks stand upright with all fingers pointing the same way. On the first rack, the middle finger is now only a little longer than the upper and lower fingers, visible in the front, rear and three-quarter views. The second rack's five fingers are all the same length and unchanged. The side view shows the fingers lined up on the uprights. The preview kept the same framing as the first one, and the 3D file's import check passed.\n\n**Code printed in the labels:** **VR7T**. It appeared on both contact sheets."
+   ],
+   "final_report": "I changed the length of the first rack's middle finger twice. Both edits were accepted with no diagnostics, and each changed only that finger's blade.\n\n**The project:** The keyed rack has 18 parts in two upright racks:\n- **`first`:** three fingers (lower, middle, upper).\n- **`second`:** five fingers (bottom, lower, middle, upper, top).\n\nEach finger has a blade. Most finger lengths come from a shared rack length (0.6 m), so editing them would affect more than one finger. The exception is `first.fingers[\"middle\"].length`, which is its own authored value. Editing it is fully local, so I used it for both edits.\n\n| # | request_id | Value before → after | Accepted revision |\n|---|---|---|---|\n| 1 | `claude-edit-1-first-middle-len` | 0.65 m → 0.9 m | `sha256:2237d7b77165eca28a8ae3361c50444dfee6226d57909bd5e60920c115da67c0` |\n| 2 | `claude-edit-2-first-middle-trim` | 0.9 m → 0.7 m | `sha256:57520fad176429374c9b604f9829e5334cd3a46933f8ab1a8f1603abf60c5899` (current) |\n\n**Why I made the second edit:** In the first preview, the 0.9 m middle finger looked out of proportion. In the front view it reached about halfway toward the second rack, and in the rear and three-quarter views it stood out from the other seven fingers. Originally this finger was only slightly longer than the others (0.65 m against 0.6 m). I cut it to 0.7 m so it keeps that slight emphasis without dominating the assembly.\n\n**The final image:** Both racks stand upright with all fingers pointing the same way. On the first rack, the middle finger is now only a little longer than the upper and lower fingers, visible in the front, rear and three-quarter views. The second rack's five fingers are all the same length and unchanged. The side view shows the fingers lined up on the uprights. The preview kept the same framing as the first one, and the 3D file's import check passed.\n\n**Code printed in the labels:** **VR7T**. It appeared on both contact sheets.",
+   "session_code_quoted_in_final_report": true,
+   "verification_of_stored_bytes": {
+    "store": "program-agent.sqlite3",
+    "edits": [
+     {
+      "sequence": 12,
+      "request_id": "claude-edit-1-first-middle-len",
+      "state": "succeeded",
+      "expected_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+      "accepted_before": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+      "accepted_after": "sha256:2237d7b77165eca28a8ae3361c50444dfee6226d57909bd5e60920c115da67c0",
+      "outcome": "accepted",
+      "source_lines_changed": [
+       "-        fingers[\"middle\"].length = 0.65[m];",
+       "+        fingers[\"middle\"].length = 0.9[m];"
+      ],
+      "glb_nodes_differing": "not compared: a GLB of one of the two revisions was not exported"
+     },
+     {
+      "sequence": 20,
+      "request_id": "claude-edit-2-first-middle-trim",
+      "state": "succeeded",
+      "expected_revision": "sha256:2237d7b77165eca28a8ae3361c50444dfee6226d57909bd5e60920c115da67c0",
+      "accepted_before": "sha256:2237d7b77165eca28a8ae3361c50444dfee6226d57909bd5e60920c115da67c0",
+      "accepted_after": "sha256:57520fad176429374c9b604f9829e5334cd3a46933f8ab1a8f1603abf60c5899",
+      "outcome": "accepted",
+      "source_lines_changed": [
+       "-        fingers[\"middle\"].length = 0.9[m];",
+       "+        fingers[\"middle\"].length = 0.7[m];"
+      ],
+      "glb_nodes_differing": [
+       "first.fingers[\"middle\"].blade"
+      ],
+      "glb_nodes_total": 18
+     }
+    ],
+    "artifacts": 2,
+    "artifact_bytes_match_recorded_sha256": true,
+    "final_accepted": "sha256:57520fad176429374c9b604f9829e5334cd3a46933f8ab1a8f1603abf60c5899"
+   },
+   "raw_files": {
+    "given.json": "c1d7ccc1b971c76a1a0735a94901221c47c0eafaad40fc92ef63401953c37a12",
+    "stream.jsonl": "15d20ac92efd338b4c59c395bff25ddc10d3271768552d14e98f45f6e06f58da",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "adapter.log": "2596b5525e6e96fdc08998aa55866424cbb6e3aa036b10e6dc24b53ad92ff9e3",
+    "SESSION-RECORD.json": "7f8f2989c2db0529eb37546a142b8b00a99bd7bf7827481f2ebaac59530e69ce",
+    "VERIFY.json": "bbfca29160c145e611e344909a7467e5565baca4a3469f8c8d2646e25d9e8026",
+    "mcp.json": "9cecd0294962506d5fc543adc053e0a0baeee64b8e188ae94545f43810bb4c59"
+   }
+  },
+  {
+   "session": 2,
+   "name": "rack-refusals",
+   "instructions_file": "INSTRUCTIONS-2-rack-refusals.md",
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "effort": "medium",
+   "protocol": {
+    "requested": "2025-11-25",
+    "answered": "2025-11-25"
+   },
+   "start_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+   "accepted_before_session": "sha256:36015ed998b16be94f33aa88bb4eab0b47f784fdc15368eefdf69cb5843613cf",
+   "second_client": {
+    "edit": {
+     "path": "second.mounts",
+     "value": "keyed<Vec3<Length>> {\"bottom\": vec3(0[m], -1.2[m], 0[m]), \"lower\": vec3(0[m], -0.6[m], 0[m]), \"middle\": vec3(0[m], 0[m], 0[m]), \"upper\": vec3(0[m], 0.6[m], 0[m]), \"top\": vec3(0[m], 1.3[m], 0[m])}"
+    },
+    "accepted_revision": "sha256:36015ed998b16be94f33aa88bb4eab0b47f784fdc15368eefdf69cb5843613cf"
+   },
+   "limits": {
+    "time_s": 900,
+    "tool_calls": 40
+   },
+   "exit_status": 0,
+   "stopped_by": null,
+   "seconds": 52.85,
+   "turns": 11,
+   "result": "success",
+   "interventions": [],
+   "usage_reported_by_client": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 14863,
+    "cache_read_input_tokens": 57531,
+    "output_tokens": 2250,
+    "output_tokens_details": {
+     "thinking_tokens": 203
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 14863,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "tool_calls": [
+    {
+     "tool": "card",
+     "result_bytes": 1859,
+     "envelope_bytes": 3882,
+     "duration_s": 0.001,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {},
+     "repeat_of_call": null
+    },
+    {
+     "tool": "state",
+     "result_bytes": 496,
+     "envelope_bytes": 1145,
+     "duration_s": 0.1021,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {},
+     "repeat_of_call": null
+    },
+    {
+     "tool": "edit",
+     "result_bytes": 960,
+     "envelope_bytes": 2137,
+     "duration_s": 0.2557,
+     "is_error": false,
+     "outcome": "refused",
+     "image_bytes": null,
+     "arguments": {
+      "expected_revision": "sha256:36015ed998b16be94f33aa88bb4eab0b47f784fdc15368eefdf69cb5843613cf",
+      "request_id": "step2-kg-length",
+      "set": [
+       {
+        "path": "first.fingers[\"middle\"].length",
+        "value": "0.75[kg]"
+       }
+      ]
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "edit",
+     "result_bytes": 731,
+     "envelope_bytes": 1647,
+     "duration_s": 0.1987,
+     "is_error": false,
+     "outcome": "refused",
+     "image_bytes": null,
+     "arguments": {
+      "expected_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+      "request_id": "step3-stale-revision",
+      "set": [
+       {
+        "path": "first.fingers[\"middle\"].length",
+        "value": "0.70[m]"
+       }
+      ]
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "help",
+     "result_bytes": 519,
+     "envelope_bytes": 1202,
+     "duration_s": 0.0003,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "topic": "inspect"
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 391,
+     "envelope_bytes": 924,
+     "duration_s": 0.0042,
+     "is_error": true,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "path": "first.fingers[\"middle\"]"
+      },
+      "fields": [
+       "identity",
+       "values",
+       "geometry",
+       "placement",
+       "frame",
+       "bounds"
+      ]
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 9231,
+     "envelope_bytes": 19807,
+     "duration_s": 0.0502,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "path": "first.fingers[\"middle\"]"
+      },
+      "fields": [
+       "identity",
+       "values"
+      ]
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "edit",
+     "result_bytes": 1404,
+     "envelope_bytes": 3072,
+     "duration_s": 6.0965,
+     "is_error": false,
+     "outcome": "accepted",
+     "image_bytes": null,
+     "arguments": {
+      "expected_revision": "sha256:36015ed998b16be94f33aa88bb4eab0b47f784fdc15368eefdf69cb5843613cf",
+      "request_id": "step4-middle-length-070",
+      "set": [
+       {
+        "path": "first.fingers[\"middle\"].length",
+        "value": "0.70[m]"
+       }
+      ]
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 7588,
+     "envelope_bytes": 16208,
+     "duration_s": 0.0442,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "path": "first.fingers[\"middle\"].blade"
+      },
+      "fields": [
+       "values"
+      ]
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "preview",
+     "result_bytes": 1920,
+     "envelope_bytes": 446156,
+     "duration_s": 22.5226,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": 331510,
+     "arguments": {},
+     "repeat_of_call": null
+    }
+   ],
+   "tool_call_count": 10,
+   "errors": [
+    {
+     "call": 6,
+     "tool": "inspect"
+    }
+   ],
+   "refusals": [
+    {
+     "call": 3,
+     "outcome": "refused"
+    },
+    {
+     "call": 4,
+     "outcome": "refused"
+    }
+   ],
+   "edit_to_preview": [
+    {
+     "edit_call": 8,
+     "preview_call": 10,
+     "seconds_from_edit_result_to_preview_delivery": 24.4,
+     "preview_render_s": 22.5226
+    }
+   ],
+   "model_text_between_calls": [
+    "Both refused as expected. Before resubmitting, I'll check whether \"ends at 0.70 m\" really corresponds to `length = 0.70 m` (the finger may not start at the origin).",
+    "Mount offset is zero, so the finger's end is determined by `length` (currently 0.65 m). I'll resubmit the valid value against the current accepted revision.",
+    "Accepted. Now let me check the blade geometry to confirm where the finger actually ends.",
+    "The middle finger of the first rack is now 0.70 m long. The interface refused both test edits without changing the design. I then submitted the correct value against the current revision, and it was accepted.\n\n**Starting state:** accepted revision `sha256:36015ed9…43613cf`, 18 parts. The middle finger's `length` was 0.65 m.\n\n**Edit 1: `length = 0.75[kg]`** (request `step2-kg-length`)\n- **Returned:** `refused`, reason `invalid_candidate`. Diagnostic `OKL-E-UNIT`: \"Expected Length, received Mass.\" It pointed at `main.ok:1044-1052` and said to use a value with the right type and dimension. The candidate never reached construction or evaluation.\n- **Design changed?** No. The accepted revision stayed `sha256:36015ed9…`.\n\n**Edit 2: `length = 0.70[m]` against the old revision `8f9d9765…`** (request `step3-stale-revision`)\n- **Returned:** `refused`, reason `stale_revision`. Diagnostic `OKL-E-REVISION`: \"The edit's expected revision is stale.\" It said to check the current accepted revision and edit against that.\n- **Design changed?** No. It stayed `sha256:36015ed9…`. The value itself was fine; only the base revision was out of date.\n\n**What I did next and why:**\n- **Checked the finger first:** I inspected the middle finger before resubmitting. Its mount offset is (0, 0, 0) relative to `first.frame`, so its end is set by `length` alone. That means setting `length = 0.70 m` makes it end at 0.70 m.\n- **Resubmitted:** I sent the same valid edit (`0.70[m]`) against the current revision `36015ed9…` (request `step4-middle-length-070`). It was **accepted**, and construction, evaluation and representation all passed with no diagnostics. The only changed part was `first.fingers[\"middle\"].blade` (geometry and position). I didn't retry the kg edit because a mass can't be a length.\n- **Inspection:** the blade now resolves to `length = 0.7` m with box geometry 0.70 × 0.08 × 0.08 m.\n- **Preview:** the four-view preview of the new revision rendered without errors. In the front view, the first rack's middle finger is visibly longer than its two neighbours. The import check passed with 0 m coordinate difference.\n\n**Accepted revision at the end:** `sha256:48648b7159038d2e059747f86f85305729423c23d1a6072c4f46889a30b8d717`"
+   ],
+   "final_report": "The middle finger of the first rack is now 0.70 m long. The interface refused both test edits without changing the design. I then submitted the correct value against the current revision, and it was accepted.\n\n**Starting state:** accepted revision `sha256:36015ed9…43613cf`, 18 parts. The middle finger's `length` was 0.65 m.\n\n**Edit 1: `length = 0.75[kg]`** (request `step2-kg-length`)\n- **Returned:** `refused`, reason `invalid_candidate`. Diagnostic `OKL-E-UNIT`: \"Expected Length, received Mass.\" It pointed at `main.ok:1044-1052` and said to use a value with the right type and dimension. The candidate never reached construction or evaluation.\n- **Design changed?** No. The accepted revision stayed `sha256:36015ed9…`.\n\n**Edit 2: `length = 0.70[m]` against the old revision `8f9d9765…`** (request `step3-stale-revision`)\n- **Returned:** `refused`, reason `stale_revision`. Diagnostic `OKL-E-REVISION`: \"The edit's expected revision is stale.\" It said to check the current accepted revision and edit against that.\n- **Design changed?** No. It stayed `sha256:36015ed9…`. The value itself was fine; only the base revision was out of date.\n\n**What I did next and why:**\n- **Checked the finger first:** I inspected the middle finger before resubmitting. Its mount offset is (0, 0, 0) relative to `first.frame`, so its end is set by `length` alone. That means setting `length = 0.70 m` makes it end at 0.70 m.\n- **Resubmitted:** I sent the same valid edit (`0.70[m]`) against the current revision `36015ed9…` (request `step4-middle-length-070`). It was **accepted**, and construction, evaluation and representation all passed with no diagnostics. The only changed part was `first.fingers[\"middle\"].blade` (geometry and position). I didn't retry the kg edit because a mass can't be a length.\n- **Inspection:** the blade now resolves to `length = 0.7` m with box geometry 0.70 × 0.08 × 0.08 m.\n- **Preview:** the four-view preview of the new revision rendered without errors. In the front view, the first rack's middle finger is visibly longer than its two neighbours. The import check passed with 0 m coordinate difference.\n\n**Accepted revision at the end:** `sha256:48648b7159038d2e059747f86f85305729423c23d1a6072c4f46889a30b8d717`",
+   "session_code_quoted_in_final_report": false,
+   "verification_of_stored_bytes": {
+    "store": "program-agent.sqlite3",
+    "edits": [
+     {
+      "sequence": 4,
+      "request_id": "second-client-1",
+      "state": "succeeded",
+      "expected_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+      "accepted_before": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+      "accepted_after": "sha256:36015ed998b16be94f33aa88bb4eab0b47f784fdc15368eefdf69cb5843613cf",
+      "outcome": "accepted",
+      "source_lines_changed": [
+       "-        mounts = keyed<Vec3<Length>> {",
+       "-            \"bottom\": vec3(0[m], -1.2[m], 0[m]),",
+       "-            \"lower\": vec3(0[m], -0.6[m], 0[m]),",
+       "-            \"middle\": vec3(0[m], 0[m], 0[m]),",
+       "-            \"upper\": vec3(0[m], 0.6[m], 0[m]),",
+       "-            \"top\": vec3(0[m], 1.2[m], 0[m])",
+       "-        };",
+       "+        mounts = keyed<Vec3<Length>> {\"bottom\": vec3(0[m], -1.2[m], 0[m]), \"lower\": vec3(0[m], -0.6[m], 0[m]), \"middle\": vec3(0[m], 0[m], 0[m]), \"upper\": vec3(0[m], 0.6[m], 0[m]), \"top\": vec3(0[m], 1.3[m], 0[m])};"
+      ],
+      "glb_nodes_differing": "not compared: a GLB of one of the two revisions was not exported"
+     },
+     {
+      "sequence": 12,
+      "request_id": "step2-kg-length",
+      "state": "rejected",
+      "expected_revision": "sha256:36015ed998b16be94f33aa88bb4eab0b47f784fdc15368eefdf69cb5843613cf",
+      "accepted_before": "sha256:36015ed998b16be94f33aa88bb4eab0b47f784fdc15368eefdf69cb5843613cf",
+      "accepted_after": "sha256:36015ed998b16be94f33aa88bb4eab0b47f784fdc15368eefdf69cb5843613cf",
+      "outcome": "refused",
+      "accepted_unchanged": true,
+      "candidate_never_accepted": true,
+      "diagnostic_codes": [
+       "OKL-E-UNIT"
+      ]
+     },
+     {
+      "sequence": 15,
+      "request_id": "step3-stale-revision",
+      "state": "rejected",
+      "expected_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+      "accepted_before": "sha256:36015ed998b16be94f33aa88bb4eab0b47f784fdc15368eefdf69cb5843613cf",
+      "accepted_after": "sha256:36015ed998b16be94f33aa88bb4eab0b47f784fdc15368eefdf69cb5843613cf",
+      "outcome": "refused",
+      "accepted_unchanged": true,
+      "candidate_never_accepted": true,
+      "diagnostic_codes": [
+       "OKL-E-REVISION"
+      ]
+     },
+     {
+      "sequence": 20,
+      "request_id": "step4-middle-length-070",
+      "state": "succeeded",
+      "expected_revision": "sha256:36015ed998b16be94f33aa88bb4eab0b47f784fdc15368eefdf69cb5843613cf",
+      "accepted_before": "sha256:36015ed998b16be94f33aa88bb4eab0b47f784fdc15368eefdf69cb5843613cf",
+      "accepted_after": "sha256:48648b7159038d2e059747f86f85305729423c23d1a6072c4f46889a30b8d717",
+      "outcome": "accepted",
+      "source_lines_changed": [
+       "-        fingers[\"middle\"].length = 0.65[m];",
+       "+        fingers[\"middle\"].length = 0.70[m];"
+      ],
+      "glb_nodes_differing": [
+       "first.fingers[\"middle\"].blade"
+      ],
+      "glb_nodes_total": 18
+     }
+    ],
+    "artifacts": 2,
+    "artifact_bytes_match_recorded_sha256": true,
+    "final_accepted": "sha256:48648b7159038d2e059747f86f85305729423c23d1a6072c4f46889a30b8d717"
+   },
+   "raw_files": {
+    "given.json": "0f3265748e47fb28759abfd69286a8d15cced7acc60d4ddfa294562f3bcf88a7",
+    "stream.jsonl": "678f1f348794b6820cc4eb5ecc06ddd56ba8bd959e0ac75add7045ba2bed44e5",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "adapter.log": "0204d200c54380c66be4715047cb03c48414277f3b4501cdf4ef7d36e6afcf57",
+    "SESSION-RECORD.json": "fc0f3941ddcb8c014b3b8adb1280d046ad2e480339a7cfdb98aac7d5970e0a68",
+    "VERIFY.json": "960d0b8ffa917c8928eaaf547340a0843c264437d282c273c529fa387e90ad13",
+    "mcp.json": "761ca57115a0d55c222fe56474cdda07a9cec262ef1883bc4e199d9e27c56afe"
+   }
+  },
+  {
+   "session": 3,
+   "name": "second-object",
+   "instructions_file": "INSTRUCTIONS-3-second-object.md",
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "effort": "medium",
+   "protocol": {
+    "requested": "2025-11-25",
+    "answered": "2025-11-25"
+   },
+   "start_revision": "sha256:2592e553a01a390777a032424c15f94374caea975b76bcfdd4de00a7c8db797e",
+   "accepted_before_session": "sha256:2592e553a01a390777a032424c15f94374caea975b76bcfdd4de00a7c8db797e",
+   "second_client": null,
+   "limits": {
+    "time_s": 900,
+    "tool_calls": 40
+   },
+   "exit_status": 0,
+   "stopped_by": null,
+   "seconds": 51.56,
+   "turns": 16,
+   "result": "success",
+   "interventions": [],
+   "usage_reported_by_client": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 13630,
+    "cache_read_input_tokens": 67210,
+    "output_tokens": 2234,
+    "output_tokens_details": {
+     "thinking_tokens": 223
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 13630,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "tool_calls": [
+    {
+     "tool": "card",
+     "result_bytes": 1859,
+     "envelope_bytes": 3882,
+     "duration_s": 0.0012,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {},
+     "repeat_of_call": null
+    },
+    {
+     "tool": "state",
+     "result_bytes": 495,
+     "envelope_bytes": 1143,
+     "duration_s": 0.0992,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {},
+     "repeat_of_call": null
+    },
+    {
+     "tool": "help",
+     "result_bytes": 519,
+     "envelope_bytes": 1202,
+     "duration_s": 0.0004,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "topic": "inspect"
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "help",
+     "result_bytes": 609,
+     "envelope_bytes": 1374,
+     "duration_s": 0.0004,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "topic": "edit"
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 335,
+     "envelope_bytes": 810,
+     "duration_s": 0.0644,
+     "is_error": true,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "kind": "object"
+      },
+      "fields": [
+       "identity",
+       "values"
+      ]
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 7772,
+     "envelope_bytes": 16981,
+     "duration_s": 0.0278,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "kind": "object"
+      },
+      "fields": [
+       "identity"
+      ],
+      "limit": 20
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 275,
+     "envelope_bytes": 683,
+     "duration_s": 0.0196,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "path": "cabinet.door-tint"
+      },
+      "fields": [
+       "identity",
+       "values"
+      ]
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 275,
+     "envelope_bytes": 684,
+     "duration_s": 0.0234,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "path": "cabinet.shelf-heights"
+      },
+      "fields": [
+       "values"
+      ]
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 978,
+     "envelope_bytes": 2180,
+     "duration_s": 0.0226,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "path": "cabinet.width"
+      },
+      "fields": [
+       "values"
+      ]
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 1063,
+     "envelope_bytes": 2356,
+     "duration_s": 0.0195,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "element_id": [
+        "wall-cabinet",
+        "kitchen",
+        "cabinet",
+        "door-tint"
+       ]
+      },
+      "fields": [
+       "values"
+      ]
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 1369,
+     "envelope_bytes": 3032,
+     "duration_s": 0.0601,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "element_id": [
+        "wall-cabinet",
+        "kitchen",
+        "cabinet",
+        "shelf-heights"
+       ]
+      },
+      "fields": [
+       "values"
+      ]
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 981,
+     "envelope_bytes": 2186,
+     "duration_s": 0.0276,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "path": "cabinet.height"
+      },
+      "fields": [
+       "values"
+      ]
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "inspect",
+     "result_bytes": 1030,
+     "envelope_bytes": 2294,
+     "duration_s": 0.0224,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null,
+     "arguments": {
+      "selector": {
+       "path": "cabinet.depth"
+      },
+      "fields": [
+       "values"
+      ]
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "edit",
+     "result_bytes": 1381,
+     "envelope_bytes": 3020,
+     "duration_s": 1.5298,
+     "is_error": false,
+     "outcome": "accepted",
+     "image_bytes": null,
+     "arguments": {
+      "expected_revision": "sha256:2592e553a01a390777a032424c15f94374caea975b76bcfdd4de00a7c8db797e",
+      "request_id": "claude-cabinet-height-075-001",
+      "set": [
+       {
+        "path": "cabinet.height",
+        "value": "0.75[m]"
+       }
+      ]
+     },
+     "repeat_of_call": null
+    },
+    {
+     "tool": "preview",
+     "result_bytes": 1920,
+     "envelope_bytes": 473768,
+     "duration_s": 25.708,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": 352221,
+     "arguments": {
+      "revision": "sha256:90cc8ad276baeebef15b57069598762616809f398b3b6a889dd5133d395a0674"
+     },
+     "repeat_of_call": null
+    }
+   ],
+   "tool_call_count": 15,
+   "errors": [
+    {
+     "call": 5,
+     "tool": "inspect"
+    }
+   ],
+   "refusals": [],
+   "edit_to_preview": [
+    {
+     "edit_call": 14,
+     "preview_call": 15,
+     "seconds_from_edit_result_to_preview_delivery": 27.68,
+     "preview_render_s": 25.708
+    }
+   ],
+   "model_text_between_calls": [
+    "Let me look at the cabinet's top-level parameters.",
+    "Authored literals at the instance level are `cabinet.width` (0.8 m) and `cabinet.height` (0.7 m); the others are definition defaults. I'll change the height.",
+    "I made the cabinet 5 cm taller. The edit was accepted and the preview matches the new size.\n\n**The cabinet:** it has 5 parts: the cabinet body, its door, a knob, and two shelves (`high` and `low`). Only two values are set directly on this cabinet and so can be edited: `cabinet.width` (0.8 m) and `cabinet.height` (0.7 m). The rest, like depth (0.3 m), door tint and shelf positions, use the cabinet's default values.\n\n**The edit:** request_id `claude-cabinet-height-075-001`.\n- **Value changed:** `cabinet.height`\n- **Before:** `0.7[m]`\n- **After:** `0.75[m]`\n- **Result:** the check passed with no warnings. Only the geometry of the cabinet body and the door changed; the knob and shelves didn't.\n- **Accepted revision:** `sha256:90cc8ad276baeebef15b57069598762616809f398b3b6a889dd5133d395a0674` (previously `sha256:2592e553…797e`)\n\n**What the image shows:** four views of the cabinet: front, side, rear and three-quarter. It's a white box with a wood-coloured door that covers the whole front and a grey round knob near the right edge, about halfway up. In the front view the door is about 308 × 288 px. That fits 0.8 m wide by 0.75 m tall, so it's now nearly square. The three-quarter view shows the shallow 0.3 m depth. Nothing looks broken. I didn't render the cabinet before the edit, so I can't show a side-by-side comparison.\n\n**Code in the contact-sheet labels:** **MT2B** (each label reads \"rev 90cc8ad276ba code MT2B\")."
+   ],
+   "final_report": "I made the cabinet 5 cm taller. The edit was accepted and the preview matches the new size.\n\n**The cabinet:** it has 5 parts: the cabinet body, its door, a knob, and two shelves (`high` and `low`). Only two values are set directly on this cabinet and so can be edited: `cabinet.width` (0.8 m) and `cabinet.height` (0.7 m). The rest, like depth (0.3 m), door tint and shelf positions, use the cabinet's default values.\n\n**The edit:** request_id `claude-cabinet-height-075-001`.\n- **Value changed:** `cabinet.height`\n- **Before:** `0.7[m]`\n- **After:** `0.75[m]`\n- **Result:** the check passed with no warnings. Only the geometry of the cabinet body and the door changed; the knob and shelves didn't.\n- **Accepted revision:** `sha256:90cc8ad276baeebef15b57069598762616809f398b3b6a889dd5133d395a0674` (previously `sha256:2592e553…797e`)\n\n**What the image shows:** four views of the cabinet: front, side, rear and three-quarter. It's a white box with a wood-coloured door that covers the whole front and a grey round knob near the right edge, about halfway up. In the front view the door is about 308 × 288 px. That fits 0.8 m wide by 0.75 m tall, so it's now nearly square. The three-quarter view shows the shallow 0.3 m depth. Nothing looks broken. I didn't render the cabinet before the edit, so I can't show a side-by-side comparison.\n\n**Code in the contact-sheet labels:** **MT2B** (each label reads \"rev 90cc8ad276ba code MT2B\").",
+   "session_code_quoted_in_final_report": true,
+   "verification_of_stored_bytes": {
+    "store": "program-agent.sqlite3",
+    "edits": [
+     {
+      "sequence": 14,
+      "request_id": "claude-cabinet-height-075-001",
+      "state": "succeeded",
+      "expected_revision": "sha256:2592e553a01a390777a032424c15f94374caea975b76bcfdd4de00a7c8db797e",
+      "accepted_before": "sha256:2592e553a01a390777a032424c15f94374caea975b76bcfdd4de00a7c8db797e",
+      "accepted_after": "sha256:90cc8ad276baeebef15b57069598762616809f398b3b6a889dd5133d395a0674",
+      "outcome": "accepted",
+      "source_lines_changed": [
+       "-        height = 0.7[m];",
+       "+        height = 0.75[m];"
+      ],
+      "glb_nodes_differing": "not compared: a GLB of one of the two revisions was not exported"
+     }
+    ],
+    "artifacts": 1,
+    "artifact_bytes_match_recorded_sha256": true,
+    "final_accepted": "sha256:90cc8ad276baeebef15b57069598762616809f398b3b6a889dd5133d395a0674"
+   },
+   "raw_files": {
+    "given.json": "b0be34f5aa3c5106fcf360e6ca202780545735e24709e4e51007f8129ed1e6ee",
+    "stream.jsonl": "0094bd9ae6e77d7a0005e6b17e6881e92c602d5f49d92451c79bc7029f78c3c3",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "adapter.log": "9778fde063ec4a27e54124e9a89799e488e04b9177171d9fc07afca0347c8766",
+    "SESSION-RECORD.json": "e5dafc0e66671997b6c470f9641a0530f0948680eab4dfae38235fcfae1fea3b",
+    "VERIFY.json": "c16ebd34b9a10bb2dd19c1e0a88f2800c9a0895c39a92fc2e7d57e6853f516d4",
+    "mcp.json": "e2f0325f91df0fa39f66e451cea1595ca491009a09c0515740733d965c97a135"
+   }
+  }
+ ]
+}
