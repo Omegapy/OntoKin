@@ -1,0 +1,87 @@
+"""C276 TASK-012: one capability registry generates the card, the help topics and the tool list."""
+from __future__ import annotations
+
+import ast
+from pathlib import Path
+import unittest
+
+from ontokin.authoring import __main__ as entry, registry
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs/engineering/authoring-interface"
+
+
+class RegistryTests(unittest.TestCase):
+    def test_committed_card_and_help_equal_their_regeneration(self):
+        generated = entry.generated_docs()
+        for name, text in generated.items():
+            with self.subTest(name=name):
+                self.assertEqual((DOCS / name).read_text(encoding="utf-8"), text)
+        committed = {p.relative_to(DOCS).as_posix() for p in (DOCS / "help").glob("*.md")} | {"CARD.md"}
+        self.assertEqual(committed, set(generated))
+
+    def test_a_differing_committed_copy_fails_the_check(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary)
+            self.assertEqual(entry.docs_command(target, check=False), 0)
+            self.assertEqual(entry.docs_command(target, check=True), 0)
+            (target / "CARD.md").write_text("changed by hand\n", encoding="utf-8")
+            self.assertEqual(entry.docs_command(target, check=True), 1)
+
+    def test_every_entry_has_exactly_one_state_and_the_interface_is_experimental(self):
+        self.assertEqual(registry.INTERFACE["state"], "experimental")
+        for name, item in {**registry.OPERATIONS, **registry.FEATURES}.items():
+            self.assertIn(item["state"], registry.STATES, name)
+        card = registry.card_text()
+        for name, item in registry.OPERATIONS.items():
+            self.assertIn(f"| {name} | {item['state']} |", card)
+        self.assertIn("(experimental)", card.splitlines()[0])
+
+    def test_card_names_each_operation_with_its_purpose_and_required_arguments(self):
+        card = registry.card_text()
+        for name, item in registry.OPERATIONS.items():
+            required = ", ".join(item["schema"]["required"]) or "none"
+            self.assertIn(f"| {item['purpose']} | {required} |", card)
+
+    def test_help_returns_the_named_topic_only(self):
+        for topic in registry.HELP:
+            text = registry.help_text(topic)
+            self.assertTrue(text.startswith(f"# {topic}\n"))
+            for other in registry.HELP:
+                if other != topic:
+                    self.assertNotIn(registry.HELP[other], text)
+        with self.assertRaises(KeyError):
+            registry.help_text("nothing")
+
+    def test_bindings_are_stated_and_not_derived_from_profile_membership(self):
+        source = (ROOT / "ontokin/authoring/registry.py").read_text(encoding="utf-8")
+        imported = {node.module for node in ast.walk(ast.parse(source)) if isinstance(node, ast.ImportFrom)}
+        imported |= {alias.name for node in ast.walk(ast.parse(source)) if isinstance(node, ast.Import) for alias in node.names}
+        self.assertFalse(any("profile_capabilities" in (name or "") for name in imported))
+        for name, feature in registry.FEATURES.items():
+            for key in ("source_profile", "service_operation", "store", "artifact"):
+                self.assertIn(key, feature, name)
+        self.assertEqual(registry.INTERFACE["service_binding"], "ontokin.agent/0.2")
+
+    def test_one_tool_per_operation_each_with_an_input_schema(self):
+        tools = registry.tool_definitions()
+        self.assertEqual([t["name"] for t in tools], list(registry.OPERATIONS))
+        for tool in tools:
+            self.assertEqual(tool["inputSchema"]["type"], "object")
+            self.assertFalse(tool["inputSchema"]["additionalProperties"])
+
+    def test_card_reports_state_supported_behavior_limits_and_known_failures(self):
+        card = registry.card_text()
+        for label in ("(experimental)", "Supported: ", "Limits: ", "Known failures: "):
+            self.assertIn(label, card)
+        self.assertTrue(registry.STANDING["known_failures"])
+
+    def test_card_and_help_stay_short(self):
+        self.assertLess(len(registry.card_text().encode("utf-8")), 2560)
+        for topic in registry.HELP:
+            self.assertLess(len(registry.help_text(topic).encode("utf-8")), 1024, topic)
+
+
+if __name__ == "__main__":
+    unittest.main()

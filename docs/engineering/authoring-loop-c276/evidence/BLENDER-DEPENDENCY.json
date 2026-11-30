@@ -1,0 +1,109 @@
+{
+  "schema": "ontokin.c276.blender-dependency/1",
+  "recorded_utc": "2026-11-30T19:58:00Z",
+  "approval": "The owner approved the download of blender-5.2.5-macos-arm64.dmg (346,321,744 bytes) from download.blender.org, its check against the published checksum and its placement beside the clone outside every checkout, in this session on 2026-11-30 before the download (OWNER-DECISIONS.md, TASK-005; plan DEC-010).",
+  "source": {
+    "listing": "https://download.blender.org/release/Blender5.2/",
+    "url": "https://download.blender.org/release/Blender5.2/blender-5.2.5-macos-arm64.dmg",
+    "checksum_url": "https://download.blender.org/release/Blender5.2/blender-5.2.5.sha256",
+    "published_sha256": "3703b832f5cb04c404a96bcb3da192b20e26a78d619abc46a6ac4578e76fbdf4",
+    "listing_size_bytes": 346321744,
+    "listing_date": "24-Nov-2026 08:51"
+  },
+  "download": {
+    "bytes": 346321744,
+    "sha256": "3703b832f5cb04c404a96bcb3da192b20e26a78d619abc46a6ac4578e76fbdf4",
+    "matches_published": true,
+    "completed_utc": "2026-11-30T19:52:44Z",
+    "location_label": "../OntoKin-local/c276/downloads/blender-5.2.5-macos-arm64.dmg"
+  },
+  "installation": {
+    "mechanism": "curl download into a new directory; SHA-256 compared with the published value before the image was opened; hdiutil attach -readonly -nobrowse at a temporary mount point; ditto of Blender.app only into ../OntoKin-local/tools/blender-5.2.5-macos-arm64/; hdiutil detach. Nothing placed in /Applications, in a checkout or in the user's configuration; Homebrew not used; no .venv changed and no bpy package installed.",
+    "location_label": "../OntoKin-local/tools/blender-5.2.5-macos-arm64/Blender.app",
+    "committed": false
+  },
+  "executable": {
+    "label": "../OntoKin-local/tools/blender-5.2.5-macos-arm64/Blender.app/Contents/MacOS/Blender",
+    "bytes": 182993744,
+    "sha256": "80e4b0ef3609dfb95b3d350868523458e1e8ac9196d3b9863f9674cf6c6d595a"
+  },
+  "reported_version": {
+    "command": "<executable> --version, in the isolated environment below",
+    "lines": [
+      "Blender 5.2.5 LTS",
+      "build date: 2026-11-24",
+      "build time: 01:31:25",
+      "build commit date: 2026-11-23",
+      "build commit time: 15:02",
+      "build hash: 5f2fd03c4701",
+      "build branch: blender-v5.2-release",
+      "build platform: Darwin"
+    ],
+    "python": "3.13.13",
+    "render_engines_registered": [
+      "BLENDER_EEVEE (scene default)",
+      "CYCLES",
+      "HYDRA"
+    ],
+    "gltf_addon": "io_scene_gltf2 (addons_core)"
+  },
+  "bundle": {
+    "files": 6500,
+    "links": 0,
+    "manifest_sha256": "0c6d4b077a3635c81361fa5dbb16b0076d9570a84719a8ed27de010ff1d1e071",
+    "method": "SHA-256 of the newline-terminated sorted lines 'file REL SIZE SHA256' and 'link REL -> TARGET' over every entry below Blender.app"
+  },
+  "gltf_importer_directory": {
+    "path": "Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2",
+    "files": 128,
+    "manifest_sha256": "ee737be1d3b878041d8c7fc25929398dfbb36eb7f286c65ed8ab03a76d8a0fe1",
+    "method": "SHA-256 of sorted 'REL SHA256' lines of its files, __pycache__ excluded"
+  },
+  "code_signature": {
+    "details": [
+      "Identifier=org.blenderfoundation.blender",
+      "Format=app bundle with Mach-O thin (arm64)",
+      "Timestamp=Nov 23, 2026 at 7:40:01 PM",
+      "TeamIdentifier=68UA947AUU",
+      "Runtime Version=26.1.0"
+    ],
+    "verify_deep_strict_exit": 0,
+    "verify_output": ""
+  },
+  "host": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "mac_ver": "26.6.2"
+  },
+  "invocation": {
+    "flags": [
+      "--background",
+      "--factory-startup",
+      "--offline-mode",
+      "--disable-autoexec",
+      "--python-exit-code",
+      "1"
+    ],
+    "environment": {
+      "BLENDER_USER_CONFIG": "<isolation>/user-config",
+      "BLENDER_USER_DATAFILES": "<isolation>/user-datafiles",
+      "BLENDER_USER_EXTENSIONS": "<isolation>/user-extensions",
+      "BLENDER_USER_RESOURCES": "<isolation>/user-resources",
+      "BLENDER_USER_SCRIPTS": "<isolation>/user-scripts",
+      "HOME": "<isolation>/home",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin",
+      "TMPDIR": "<isolation>/tmp/"
+    },
+    "rule": "Every C276 render runs this executable by explicit path, after checking its SHA-256 against this record, with these flags and a new isolated environment, as C273 ran 4.3.2."
+  },
+  "historical_installation": {
+    "label": "../OntoKin-local/tools/blender-4.3.2-macos-arm64/Blender.app/Contents/MacOS/Blender",
+    "sha256_observed": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753",
+    "sha256_recorded_by_c273": "308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753",
+    "unchanged": true,
+    "record": "docs/engineering/localized-repair-c273/evidence/BLENDER-DEPENDENCY.json"
+  },
+  "python_environment": "The worktree's and the main checkout's .venv keep their interpreter and packages; tools/doctor_local.py reports python-verification ready after the installation, and no bpy package is installed into either."
+}

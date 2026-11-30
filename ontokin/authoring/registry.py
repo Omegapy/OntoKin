@@ -1,0 +1,213 @@
+"""The one capability registry of the concise interface ``ontokin.author/0.1``.
+
+The card, the help topics and the adapter's tool list are generated from the entries below and
+from nothing else. Every binding of an operation or a source feature to a service operation, a
+store or an artifact contract is stated here explicitly; none is derived from the membership
+sets of ``ontokin.profile_capabilities``. Every entry has exactly one state: ``experimental``,
+``implemented`` or ``released``.
+
+This registry covers what the concise interface exposes in C276. It does not catalogue the 22
+historical routes; ``NOT_COVERED`` names what it leaves out.
+"""
+from __future__ import annotations
+
+import json
+
+INTERFACE_ID = "ontokin.author/0.1"
+STATES = ("experimental", "implemented", "released")
+
+INTERFACE = {
+    "id": INTERFACE_ID,
+    "state": "experimental",
+    "service_binding": "ontokin.agent/0.2",
+    "source_profile": "construction-0.1",
+    "store": "program store of ontokin.agent/0.2",
+    "artifact_contracts": ["ontokin.glb/0.2", "semantic sidecar (build_semantic_manifest)"],
+    "renderer": "Blender 5.2.5 LTS, external executable, pinned by hash",
+}
+
+REQUEST_ID = {"type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[A-Za-z0-9._:-]+$"}
+REVISION = {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+LIMIT = {"type": "integer", "minimum": 1, "maximum": 20}
+CURSOR = {"type": "string", "minLength": 1, "maxLength": 65536}
+SELECTOR = {"type": "object", "additionalProperties": False, "properties": {
+    "element_id": {"type": "array", "minItems": 1, "maxItems": 256, "items": {"type": "string", "maxLength": 200}},
+    "kind": {"type": "string", "maxLength": 64}, "path": {"type": "string", "maxLength": 32768},
+    "class_name": {"type": "string", "maxLength": 32768}, "role": {"type": "string", "maxLength": 32768},
+    "relation": {"type": "string", "maxLength": 32768}, "source_id": {"type": "string", "maxLength": 200}}}
+FIELDS = {"type": "array", "minItems": 1, "maxItems": 12, "items": {"type": "string", "maxLength": 64}}
+BUDGETS = {"type": "object", "additionalProperties": False, "properties": {
+    "max_operations": {"type": "integer", "minimum": 1, "maximum": 100000},
+    "max_elapsed_ms": {"type": "integer", "minimum": 1, "maximum": 30000}}}
+
+
+def _schema(required: dict, optional: dict | None = None) -> dict:
+    properties = {**required, **(optional or {})}
+    return {"type": "object", "additionalProperties": False, "properties": properties, "required": sorted(required)}
+
+
+# name: purpose, state, input schema, service operations it uses, help topic
+OPERATIONS = {
+    "card": {"purpose": "Read this card: the operations, their states and how to get help.", "state": "experimental",
+             "schema": _schema({}), "uses": [], "topic": "overview"},
+    "help": {"purpose": "Read one help topic.", "state": "experimental",
+             "schema": _schema({"topic": {"type": "string", "enum": []}}), "uses": [], "topic": "overview"},
+    "state": {"purpose": "The accepted revision, its part count and the states of its artifacts and preview.",
+              "state": "experimental", "schema": _schema({}), "uses": ["inspect"], "topic": "overview"},
+    "discover": {"purpose": "The source profile's catalog, filtered and paged.", "state": "experimental",
+                 "schema": _schema({}, {"filter": {"type": "string", "maxLength": 1024}, "limit": LIMIT, "cursor": CURSOR}),
+                 "uses": ["discover"], "topic": "inspect"},
+    "inspect": {"purpose": "Scoped inspection of the accepted (or a named) revision, paged.", "state": "experimental",
+                "schema": _schema({"selector": SELECTOR, "fields": FIELDS},
+                                  {"revision": REVISION, "limit": LIMIT, "cursor": CURSOR}),
+                "uses": ["inspect"], "topic": "inspect"},
+    "edit": {"purpose": "Set authored values against the accepted revision; returns a short edit result.",
+             "state": "experimental",
+             "schema": _schema({"request_id": REQUEST_ID, "expected_revision": REVISION,
+                                "set": {"type": "array", "minItems": 1, "maxItems": 20, "items": {
+                                    "type": "object", "additionalProperties": False, "required": ["path", "value"],
+                                    "properties": {"path": {"type": "string", "minLength": 1, "maxLength": 32768},
+                                                   "value": {"type": "string", "minLength": 1, "maxLength": 4096}}}}},
+                               {"budgets": BUDGETS}),
+             "uses": ["inspect", "edit", "validate", "export"], "topic": "edit"},
+    "changes": {"purpose": "The next page of an accepted edit's changed parts.", "state": "experimental",
+                "schema": _schema({"request_id": REQUEST_ID, "cursor": CURSOR}), "uses": ["status"], "topic": "edit"},
+    "reconcile": {"purpose": "The recorded outcome of a request_id, or its full diagnostics.", "state": "experimental",
+                  "schema": _schema({"request_id": REQUEST_ID},
+                                    {"view": {"type": "string", "enum": ["outcome", "diagnostics"]}, "cursor": CURSOR}),
+                  "uses": ["status"], "topic": "refusals"},
+    "cancel": {"purpose": "Ask the service to cancel a request_id.", "state": "experimental",
+               "schema": _schema({"request_id": REQUEST_ID}), "uses": ["cancel"], "topic": "refusals"},
+    "artifact": {"purpose": "A handle to the GLB or the semantic sidecar of a revision (no bytes).", "state": "experimental",
+                 "schema": _schema({"kind": {"type": "string", "enum": ["glb", "semantic"]}}, {"revision": REVISION}),
+                 "uses": ["export", "artifact"], "topic": "artifacts"},
+    "preview": {"purpose": "Render a revision to a contact sheet of four views; the image is returned.",
+                "state": "experimental",
+                "schema": _schema({}, {"revision": REVISION, "fresh_framing": {"type": "boolean"}}),
+                "uses": ["export", "artifact"], "topic": "preview"},
+}
+
+# Source features and bindings that the concise interface exposes in this scope.
+FEATURES = {
+    "authored-literal-set": {"state": "experimental", "summary": "Replace an authored literal initializer of a parameter, named by its inspection path.",
+                             "source_profile": "construction-0.1", "service_operation": "ontokin.agent/0.2 edit (byte patch)",
+                             "store": "program store", "artifact": None},
+    "scoped-inspection": {"state": "implemented", "summary": "The service's selector, field groups, limit and cursor, unchanged.",
+                          "source_profile": "construction-0.1", "service_operation": "ontokin.agent/0.2 inspect",
+                          "store": "program store", "artifact": None},
+    "filtered-discovery": {"state": "implemented", "summary": "The service's catalog filter, limit and cursor.",
+                           "source_profile": "construction-0.1", "service_operation": "ontokin.agent/0.2 discover",
+                           "store": None, "artifact": None},
+    "glb-delivery": {"state": "released", "summary": "The GLB of an accepted revision, exported by the service.",
+                     "source_profile": "construction-0.1", "service_operation": "ontokin.agent/0.2 export, artifact",
+                     "store": "program store artifacts", "artifact": "ontokin.glb/0.2"},
+    "semantic-sidecar": {"state": "implemented", "summary": "The sidecar built by build_semantic_manifest from the accepted program and its GLB.",
+                         "source_profile": "construction-0.1", "service_operation": "ontokin.agent/0.2 artifact",
+                         "store": "interface output directory", "artifact": "semantic sidecar"},
+    "preview-render": {"state": "experimental", "summary": "A contact sheet rendered from the accepted revision's GLB by the pinned Blender.",
+                       "source_profile": "construction-0.1", "service_operation": "ontokin.agent/0.2 export, artifact",
+                       "store": "interface output directory", "artifact": "image/png contact sheet"},
+}
+
+# What discovery and the card report about the interface itself (REQ-010).
+STANDING = {
+    "supported": ("Set authored literal values of construction-0.1 occurrences; inspect and discover with the "
+                  "service's selectors, filters and cursors; GLB and semantic-sidecar handles; previews with the "
+                  "pinned Blender 5.2.5."),
+    "limits": ("One project; one source profile; edits replace authored literals only; 20 items per page; "
+               "16,384 bytes per result; 30 s per call and 180 s per render; the service's ordinary ceilings."),
+    "known_failures": ["The existing GLB export of a 100-part assembly passes the service's 30,000 ms ceiling on the "
+                       "reference Mac, so its GLB handle and its preview fail; edits and inspection still work.",
+                       "The three-quarter view can clip the top or bottom of a compact object, and kept framing "
+                       "clips more when an object grows; ask for fresh_framing."],
+}
+
+NOT_COVERED = ("The 21 other historical routes (ontokin.agent/0.1 and 0.3 to 0.22) and their profiles; "
+               "creating a project (a host command); module changes; runs, evaluation steps and resets; "
+               "surface mesh pages.")
+
+HELP = {
+    "overview": (
+        "ontokin.author/0.1 is an experimental, concise interface to one OntoKin project. Accepted .ok source is "
+        "authoritative; every edit names the revision it expects. Results are small: ask for detail with inspect, "
+        "changes or reconcile. Artifacts come as handles, never as bytes in a result."),
+    "inspect": (
+        "inspect takes the service's selector (for example {\"path\": \"first.fingers[\\\"middle\\\"].length\"} or "
+        "{\"kind\": \"object\"}) and field groups (for example [\"identity\", \"values\"]). It returns at most 20 items "
+        "and a cursor for the next page. Use a narrow selector; the full state is available page by page. discover "
+        "lists the language catalog of construction-0.1 with a text filter."),
+    "edit": (
+        "edit sets authored values: {\"request_id\": \"your-unique-id\", \"expected_revision\": <accepted_revision>, "
+        "\"set\": [{\"path\": <inspection path of a parameter>, \"value\": <source text, e.g. 0.75[m]>}]}. The path must "
+        "name a parameter whose value is an authored literal. The result gives the outcome, the accepted revision, "
+        "the source changes, the changed parts (more with changes) and a GLB handle. Use a new request_id for every new "
+        "edit; reuse one only to repeat the same edit safely."),
+    "refusals": (
+        "A refused edit leaves the accepted revision and its artifacts unchanged and names that revision: "
+        "stale_revision means another edit was accepted first (inspect again and edit against accepted_revision); "
+        "invalid_candidate means the new source is not valid (read the diagnostics). outcome unknown means the "
+        "answer did not arrive in time: the edit may or may not have committed; call reconcile with the same "
+        "request_id before doing anything else. cancel asks the service to stop a request."),
+    "artifacts": (
+        "artifact returns a handle {kind, uri, path, revision, sha256, media_type, bytes, state}. state is ready, "
+        "not_ready, failed or stale. Read the bytes from path if you share the filesystem, otherwise read uri as a "
+        "resource."),
+    "preview": (
+        "preview renders the accepted revision (or a named one) with Blender: one contact sheet with the front, side, "
+        "rear and three-quarter views, each labelled. The image is returned to you; a larger copy stays on disk. "
+        "Framing is kept from the project's first preview so that a change of size stays visible; fresh_framing: true "
+        "frames again. Each image names its revision; a preview of an older revision is marked stale. A preview is for "
+        "looking, not proof of geometry."),
+    "limits": (
+        "Bounds: 20 items per page, 20 set entries per edit, 16,384 bytes per result, 30 s per call, 180 s per render, "
+        "100,000 operations and 30,000 ms per service request. One source profile (construction-0.1); edits change "
+        "authored literals only."),
+}
+OPERATIONS["help"]["schema"]["properties"]["topic"]["enum"] = sorted(HELP)
+
+
+def _check() -> None:
+    for name, entry in {**OPERATIONS, **FEATURES}.items():
+        if entry["state"] not in STATES:
+            raise ValueError(f"registry entry {name} has state {entry['state']!r}")
+    for name, entry in OPERATIONS.items():
+        if entry["topic"] not in HELP:
+            raise ValueError(f"operation {name} names an unknown help topic")
+
+
+_check()
+
+
+def card_text() -> str:
+    """The card, generated from the registry only."""
+    lines = [f"# {INTERFACE_ID} ({INTERFACE['state']})", "",
+             f"One OntoKin project through {INTERFACE['service_binding']} ({INTERFACE['source_profile']}). "
+             "Accepted source is authoritative; results are short; artifacts are handles.", "",
+             "| operation | state | purpose | required arguments |", "| --- | --- | --- | --- |"]
+    for name, entry in OPERATIONS.items():
+        required = ", ".join(entry["schema"]["required"]) or "none"
+        lines.append(f"| {name} | {entry['state']} | {entry['purpose']} | {required} |")
+    lines += ["", "Supported: " + STANDING["supported"], "", "Limits: " + STANDING["limits"], "",
+              "Known failures: " + " ".join(STANDING["known_failures"]), "",
+              "Help topics: " + ", ".join(sorted(HELP)) + ". Call help with one topic.", ""]
+    return "\n".join(lines)
+
+
+def help_text(topic: str) -> str:
+    if topic not in HELP:
+        raise KeyError(topic)
+    related = sorted(name for name, entry in OPERATIONS.items() if entry["topic"] == topic)
+    tail = f"\n\nOperations: {', '.join(related)}." if related else ""
+    return f"# {topic}\n\n{HELP[topic]}{tail}\n"
+
+
+def tool_definitions() -> list[dict]:
+    """The adapter's tools, one per operation, each with its input schema."""
+    return [{"name": name, "description": f"[{entry['state']}] {entry['purpose']}",
+             "inputSchema": json.loads(json.dumps(entry["schema"]))} for name, entry in OPERATIONS.items()]
+
+
+def registry_document() -> dict:
+    return {"interface": INTERFACE, "operations": {k: {x: v[x] for x in ("purpose", "state", "uses", "topic")}
+                                                  for k, v in OPERATIONS.items()},
+            "features": FEATURES, "not_covered": NOT_COVERED}

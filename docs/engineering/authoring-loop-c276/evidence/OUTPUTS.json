@@ -1,0 +1,511 @@
+{
+ "schema": "ontokin.c276.outputs/1",
+ "rule": "Generated GLBs, renders and raw model records are kept outside Git, in ../OntoKin-local/c276/ beside the clone; this manifest lists each kept output with its size, SHA-256, source revision and producing command. Nothing is added to .gitattributes or .gitignore and no storage service is used.",
+ "tracked_fixtures_read_by_tests": [
+  {
+   "path": "examples/authoring/rack-100/bundle.json",
+   "bytes": 6254,
+   "sha256": "13742562bc60c16a8f11bfdb3481703a53d649b1f22a0cf39d617ab82afa8110",
+   "kind": "committed source, not a generated output",
+   "read_by": "tests/test_authoring_scoping.py, tests/test_authoring_interface.py"
+  },
+  {
+   "path": "examples/authoring/rack-100/main.ok",
+   "bytes": 3772,
+   "sha256": "e632661b93272eeca4616405c23ed7e00d682c431bcb14969f018c4df83e59fd",
+   "kind": "committed source, not a generated output",
+   "read_by": "tests/test_authoring_scoping.py"
+  },
+  {
+   "path": "examples/authoring/rack-100/hinges.ok",
+   "bytes": 1911,
+   "sha256": "1516e53179a7b9deecf593ab48afdcd72fba8124ea77868327c25a28a654681a",
+   "kind": "committed source, not a generated output",
+   "read_by": "tests/test_authoring_scoping.py"
+  },
+  {
+   "path": "examples/authoring/second-object/bundle.json",
+   "bytes": 4342,
+   "sha256": "ba490be95d51d6afaf18368dd6a396cd88697d8734449c3adf2d2dc01e7ec74e",
+   "kind": "committed source, not a generated output",
+   "read_by": "docs/engineering/authoring-loop-c276/regenerate.py, sessions/launch_session.py"
+  },
+  {
+   "path": "examples/authoring/second-object/main.ok",
+   "bytes": 4032,
+   "sha256": "5be80d0b398d0659575b8e32e9697279d0cfb081669ff266f41623d596996916",
+   "kind": "committed source, not a generated output",
+   "read_by": "the bundle carries it unchanged"
+  }
+ ],
+ "tracked_generated_files_added_by_the_scope": "none (no GLB, image or session record is tracked)",
+ "regenerated": {
+  "command": ".venv/bin/python -B docs/engineering/authoring-loop-c276/regenerate.py --output-dir ../OntoKin-local/c276/regenerate/NEW_NAME",
+  "reference_run": {
+   "location_label": "../OntoKin-local/c276/regenerate/reference/",
+   "revision": "72e46f4fde5f2e13e8935ac631bb0ca23948928a",
+   "clean_tree": true
+  },
+  "chains": {
+   "rack-v1": {
+    "source": "docs/engineering/semantic-export-c210/evidence/proof/before.program.bundle.json",
+    "edits": [
+     [
+      {
+       "path": "first.fingers[\"middle\"].length",
+       "value": "0.75[m]"
+      }
+     ]
+    ],
+    "steps": [
+     {
+      "revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+      "glb_sha256": "d009d9dba6c69bb8e8e6decdfa9d7e1e92f819e3b59013d481cd30101c973534",
+      "glb_bytes": 185276,
+      "compact_sha256": "e78f244f074b11e9ebfbf2b1a10c946620f289481034c2a163e9fb82f0cedf9f",
+      "large_sha256": "6bff0d051f9b2a0ce6dacbb5d42fc0284a3fa1791a53d1945e476c5fe0ab91f8",
+      "camera_sha256": "sha256:21c0b02105db838dfbb52802797ca51cd7649b6fcd8dafc3399e97ace6e06171",
+      "settings_sha256": "sha256:5aad910b292e959e2047dab6801ab801a3f9b9a20f6cc0b880487e48850ed855",
+      "framing": "new"
+     },
+     {
+      "revision": "sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082",
+      "glb_sha256": "05ebe856d3fdb96dce4b6aa55906be5ae67501bcaede9112abc30b703905b5d8",
+      "glb_bytes": 185236,
+      "compact_sha256": "155ed3dd48e4a72fece1331a85b1ad6f803f5ce7407131604f48dc994fb77e78",
+      "large_sha256": "317ab38a49a18d96320ae962b1a9a3cade9a898ac1b056205b43081f75d7ee16",
+      "camera_sha256": "sha256:21c0b02105db838dfbb52802797ca51cd7649b6fcd8dafc3399e97ace6e06171",
+      "settings_sha256": "sha256:5aad910b292e959e2047dab6801ab801a3f9b9a20f6cc0b880487e48850ed855",
+      "framing": "kept"
+     }
+    ]
+   },
+   "session-1": {
+    "source": "docs/engineering/semantic-export-c210/evidence/proof/before.program.bundle.json",
+    "edits": [
+     [
+      {
+       "path": "first.fingers[\"middle\"].length",
+       "value": "0.9[m]"
+      }
+     ],
+     [
+      {
+       "path": "first.fingers[\"middle\"].length",
+       "value": "0.7[m]"
+      }
+     ]
+    ],
+    "steps": [
+     {
+      "revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+      "glb_sha256": "d009d9dba6c69bb8e8e6decdfa9d7e1e92f819e3b59013d481cd30101c973534",
+      "glb_bytes": 185276,
+      "compact_sha256": "e78f244f074b11e9ebfbf2b1a10c946620f289481034c2a163e9fb82f0cedf9f",
+      "large_sha256": "6bff0d051f9b2a0ce6dacbb5d42fc0284a3fa1791a53d1945e476c5fe0ab91f8",
+      "camera_sha256": "sha256:21c0b02105db838dfbb52802797ca51cd7649b6fcd8dafc3399e97ace6e06171",
+      "settings_sha256": "sha256:5aad910b292e959e2047dab6801ab801a3f9b9a20f6cc0b880487e48850ed855",
+      "framing": "new"
+     },
+     {
+      "revision": "sha256:2237d7b77165eca28a8ae3361c50444dfee6226d57909bd5e60920c115da67c0",
+      "glb_sha256": "5229434d959b691fd9cc2dbf90a9df5828b945b2c52ff57ff78f3d950ea5e669",
+      "glb_bytes": 185272,
+      "compact_sha256": "784e3ccfff7562591e26fd21559dfa732ff27311754bec25e4bb2beeacf0048f",
+      "large_sha256": "c34dc7bea17d7fdf6ac78b425d27a76d16f6fb9ca312109dd64c6fa8705eaf53",
+      "camera_sha256": "sha256:21c0b02105db838dfbb52802797ca51cd7649b6fcd8dafc3399e97ace6e06171",
+      "settings_sha256": "sha256:5aad910b292e959e2047dab6801ab801a3f9b9a20f6cc0b880487e48850ed855",
+      "framing": "kept"
+     },
+     {
+      "revision": "sha256:57520fad176429374c9b604f9829e5334cd3a46933f8ab1a8f1603abf60c5899",
+      "glb_sha256": "9b35522065f56f0b5452e01b6b616a58a5950a394152e3e3b475048cc25c2a89",
+      "glb_bytes": 185272,
+      "compact_sha256": "3e3750ef95806535359b3cc030b720b19d43822c1a19a1e622e4f7a5996680cd",
+      "large_sha256": "12f47b0305fa85f00764181398ec5743c65f36d3273ed7f629a009aa6a6c1bce",
+      "camera_sha256": "sha256:21c0b02105db838dfbb52802797ca51cd7649b6fcd8dafc3399e97ace6e06171",
+      "settings_sha256": "sha256:5aad910b292e959e2047dab6801ab801a3f9b9a20f6cc0b880487e48850ed855",
+      "framing": "kept"
+     }
+    ]
+   },
+   "session-2": {
+    "source": "docs/engineering/semantic-export-c210/evidence/proof/before.program.bundle.json",
+    "edits": [
+     [
+      {
+       "path": "second.mounts",
+       "value": "keyed<Vec3<Length>> {\"bottom\": vec3(0[m], -1.2[m], 0[m]), \"lower\": vec3(0[m], -0.6[m], 0[m]), \"middle\": vec3(0[m], 0[m], 0[m]), \"upper\": vec3(0[m], 0.6[m], 0[m]), \"top\": vec3(0[m], 1.3[m], 0[m])}"
+      }
+     ],
+     [
+      {
+       "path": "first.fingers[\"middle\"].length",
+       "value": "0.70[m]"
+      }
+     ]
+    ],
+    "steps": [
+     {
+      "revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+      "glb_sha256": "d009d9dba6c69bb8e8e6decdfa9d7e1e92f819e3b59013d481cd30101c973534",
+      "glb_bytes": 185276,
+      "compact_sha256": "e78f244f074b11e9ebfbf2b1a10c946620f289481034c2a163e9fb82f0cedf9f",
+      "large_sha256": "6bff0d051f9b2a0ce6dacbb5d42fc0284a3fa1791a53d1945e476c5fe0ab91f8",
+      "camera_sha256": "sha256:21c0b02105db838dfbb52802797ca51cd7649b6fcd8dafc3399e97ace6e06171",
+      "settings_sha256": "sha256:5aad910b292e959e2047dab6801ab801a3f9b9a20f6cc0b880487e48850ed855",
+      "framing": "new"
+     },
+     {
+      "revision": "sha256:36015ed998b16be94f33aa88bb4eab0b47f784fdc15368eefdf69cb5843613cf",
+      "glb_sha256": "e76e1c552e096d27c8952b044c048c41ffb2826350562a19876ecb9ab300d12c",
+      "glb_bytes": 185276,
+      "compact_sha256": "29906df1469213362d4e0b5a74af5f457c720a7904338fc40b2e77dbd6efb6bc",
+      "large_sha256": "d7f21c4e7a7530f5f88a32d4f5ac4eb381295feafb772e6f80b1aaae959720fd",
+      "camera_sha256": "sha256:21c0b02105db838dfbb52802797ca51cd7649b6fcd8dafc3399e97ace6e06171",
+      "settings_sha256": "sha256:5aad910b292e959e2047dab6801ab801a3f9b9a20f6cc0b880487e48850ed855",
+      "framing": "kept"
+     },
+     {
+      "revision": "sha256:48648b7159038d2e059747f86f85305729423c23d1a6072c4f46889a30b8d717",
+      "glb_sha256": "6c56367549b723784484873e4008ee58d3197f3ee4306d1fcd312e5880077674",
+      "glb_bytes": 185272,
+      "compact_sha256": "fe95b884778fa820ebb244f25ecf6be22d38ff4d17b5ac3460651b4cad409b4f",
+      "large_sha256": "2ddfe86dcf6559f6c256300776a9e3a71c87a2ff091dc2e7ea69cd85fe2a6843",
+      "camera_sha256": "sha256:21c0b02105db838dfbb52802797ca51cd7649b6fcd8dafc3399e97ace6e06171",
+      "settings_sha256": "sha256:5aad910b292e959e2047dab6801ab801a3f9b9a20f6cc0b880487e48850ed855",
+      "framing": "kept"
+     }
+    ]
+   },
+   "session-3": {
+    "source": "examples/authoring/second-object/bundle.json",
+    "edits": [
+     [
+      {
+       "path": "cabinet.height",
+       "value": "0.75[m]"
+      }
+     ]
+    ],
+    "steps": [
+     {
+      "revision": "sha256:2592e553a01a390777a032424c15f94374caea975b76bcfdd4de00a7c8db797e",
+      "glb_sha256": "692fc782b82d2b0432a53c1a6e2d45fb850a22ab95b9812e12d0e6b1736034ce",
+      "glb_bytes": 70804,
+      "compact_sha256": "1bff5468203d9535c18617bdb7b0134a1555ad53c1df83a2eff3345c47d4861e",
+      "large_sha256": "b6d4d403dbc3e32a6f9ef10792c5bb6f6337e18513c518b42028b88f6b08dc3b",
+      "camera_sha256": "sha256:727bece357b19bb89ee9a86682cda2b5d5ce92ee74e5bf7a8b110608746e287c",
+      "settings_sha256": "sha256:5aad910b292e959e2047dab6801ab801a3f9b9a20f6cc0b880487e48850ed855",
+      "framing": "new"
+     },
+     {
+      "revision": "sha256:90cc8ad276baeebef15b57069598762616809f398b3b6a889dd5133d395a0674",
+      "glb_sha256": "cfe8c7a0ca27d22b220688b74ee17c6f6be1b5752fd7cc9c72ffa90589816e9e",
+      "glb_bytes": 70756,
+      "compact_sha256": "b057017da9385d914b1208106c892ff84757c26eafcd7e851b6deaa7f4f528db",
+      "large_sha256": "34641e58e7b7fc078a44ef07f64fcb872ff8fb2991082615de8aec34acc115b1",
+      "camera_sha256": "sha256:727bece357b19bb89ee9a86682cda2b5d5ce92ee74e5bf7a8b110608746e287c",
+      "settings_sha256": "sha256:5aad910b292e959e2047dab6801ab801a3f9b9a20f6cc0b880487e48850ed855",
+      "framing": "kept"
+     }
+    ]
+   }
+  },
+  "files_in_reference_run": "each chain's outputs/artifacts/<sha256>.glb, .png and .large.png, named by the SHA-256 listed in its steps"
+ },
+ "kept_session_sheets": [
+  {
+   "session": 1,
+   "revision": "sha256:2237d7b77165eca28a8ae3361c50444dfee6226d57909bd5e60920c115da67c0",
+   "compact_sha256": "0e95f2ef2e427ff1115b6941157d258bcbc9ff44337bb198fc6df01f2da340fc",
+   "large_sha256": "9587738e8c0529f41e58e769fae8f4e3e13e1f7952001715f9fe3d11c22e0f3c",
+   "glb_sha256": "5229434d959b691fd9cc2dbf90a9df5828b945b2c52ff57ff78f3d950ea5e669",
+   "camera_sha256": "sha256:21c0b02105db838dfbb52802797ca51cd7649b6fcd8dafc3399e97ace6e06171",
+   "settings_sha256": "sha256:5aad910b292e959e2047dab6801ab801a3f9b9a20f6cc0b880487e48850ed855",
+   "session_code_printed": true,
+   "regenerated_glb_identical": true,
+   "regenerated_camera_identical": true,
+   "regenerated_sheet_identical": false,
+   "location_label": "../OntoKin-local/c276/sessions/session-1/outputs/artifacts/"
+  },
+  {
+   "session": 1,
+   "revision": "sha256:57520fad176429374c9b604f9829e5334cd3a46933f8ab1a8f1603abf60c5899",
+   "compact_sha256": "69fe0ca445d8aa402b4b167ff734876eddbf3f5b924a894628a9b1a9020620d0",
+   "large_sha256": "f0e3caa59f3ea9c90ee57e51acdc1477e59714fd317a5ad3fbf37fc9f51f6c4d",
+   "glb_sha256": "9b35522065f56f0b5452e01b6b616a58a5950a394152e3e3b475048cc25c2a89",
+   "camera_sha256": "sha256:21c0b02105db838dfbb52802797ca51cd7649b6fcd8dafc3399e97ace6e06171",
+   "settings_sha256": "sha256:5aad910b292e959e2047dab6801ab801a3f9b9a20f6cc0b880487e48850ed855",
+   "session_code_printed": true,
+   "regenerated_glb_identical": true,
+   "regenerated_camera_identical": true,
+   "regenerated_sheet_identical": false,
+   "location_label": "../OntoKin-local/c276/sessions/session-1/outputs/artifacts/"
+  },
+  {
+   "session": 2,
+   "revision": "sha256:48648b7159038d2e059747f86f85305729423c23d1a6072c4f46889a30b8d717",
+   "compact_sha256": "10e977b4960ea5488af6de07d972ff2b188290748c51dbe0d045a87b146f9a59",
+   "large_sha256": "44893e535ca6a603ba613489f587f23b5c02eab26647a5d476f62e682c66297d",
+   "glb_sha256": "6c56367549b723784484873e4008ee58d3197f3ee4306d1fcd312e5880077674",
+   "camera_sha256": "sha256:21c0b02105db838dfbb52802797ca51cd7649b6fcd8dafc3399e97ace6e06171",
+   "settings_sha256": "sha256:5aad910b292e959e2047dab6801ab801a3f9b9a20f6cc0b880487e48850ed855",
+   "session_code_printed": true,
+   "regenerated_glb_identical": true,
+   "regenerated_camera_identical": true,
+   "regenerated_sheet_identical": false,
+   "location_label": "../OntoKin-local/c276/sessions/session-2/outputs/artifacts/"
+  },
+  {
+   "session": 3,
+   "revision": "sha256:90cc8ad276baeebef15b57069598762616809f398b3b6a889dd5133d395a0674",
+   "compact_sha256": "babc86f73c5c7edd8aa53462387150146acf308f9f0fec9b0e32e21b94ebd51d",
+   "large_sha256": "fefbb35633d22344b94f8287fa3bf93cd6a80e94c434bf0339dfa3753fefbb00",
+   "glb_sha256": "cfe8c7a0ca27d22b220688b74ee17c6f6be1b5752fd7cc9c72ffa90589816e9e",
+   "camera_sha256": "sha256:a95b88510a8e24f260c1cfe37f80a50593562e2a80bba0a00cc68378ae37d0ea",
+   "settings_sha256": "sha256:5aad910b292e959e2047dab6801ab801a3f9b9a20f6cc0b880487e48850ed855",
+   "session_code_printed": true,
+   "regenerated_glb_identical": true,
+   "regenerated_camera_identical": false,
+   "regenerated_sheet_identical": false,
+   "location_label": "../OntoKin-local/c276/sessions/session-3/outputs/artifacts/",
+   "note": "The camera differs from the regeneration by construction: the regeneration previews the starting cabinet first and keeps that framing; the model previewed only the edited cabinet, so its framing comes from the edited one. The GLB is byte-identical."
+  }
+ ],
+ "raw_session_records": {
+  "archive": "c276-model-sessions-raw-records.tar.gz",
+  "bytes": 11057528,
+  "sha256": "eb57879cfbaca2e8419fbe129196a9197c4e44d33b1e9bc8cbf222cc4e6b2923",
+  "files": 56,
+  "inventory_sha256": "0a92d38f0a39f83bc5eb6696b82f9b20f96dc49d66a2efeaa53e604b378e8651",
+  "verified_against_inventory": true,
+  "places": [
+   {
+    "location_label": "../OntoKin-local/c276/archive/ (the clone's volume)"
+   },
+   {
+    "location_label": "Mac internal disk",
+    "verified_from_the_copy": true,
+    "note": "a directory of its own, apart from the place that holds C275's records"
+   }
+  ],
+  "command": ".venv/bin/python -B docs/engineering/authoring-loop-c276/sessions/preserve_sessions.py --archive-dir <OntoKin-local>/c276/archive --second-place <internal disk place> --forbidden <C275 places> <session-1> <session-2> <session-3>"
+ },
+ "kept_outputs": {
+  "measures": [
+   {
+    "file": "measures/base-agent0.2/MEASURE.json",
+    "bytes": 2726,
+    "sha256": "68056b9b11a0ee6a9b31988e05f98169f87aa190a7dcf16f7f18d8b7785547fc"
+   },
+   {
+    "file": "measures/final-agent0.2/MEASURE.json",
+    "bytes": 2726,
+    "sha256": "a402286b03b291e4d71bdbb48196269dfbf551b0265df8424aa3786063f297a0"
+   },
+   {
+    "file": "measures/final-author0.1-adapter/MEASURE.json",
+    "bytes": 4361,
+    "sha256": "8f1c8e9cf034a2c0dc887fff4264e369facd64cf30f5f5e72d832da8b9092ba6"
+   },
+   {
+    "file": "measures/final-author0.1-adapter-b/MEASURE.json",
+    "bytes": 4363,
+    "sha256": "bd13704511a43a7b3be73b4a5e9287b91b9d998edde65c835344996c9d06f0e4"
+   },
+   {
+    "file": "measures/final-author0.1-inprocess/MEASURE.json",
+    "bytes": 4149,
+    "sha256": "18d51d56fef95ff1a70f561487e9378025da7b18a19d8656e0ca732d6e7e5da5"
+   },
+   {
+    "file": "measures/final-author0.1-inprocess-b/MEASURE.json",
+    "bytes": 4150,
+    "sha256": "f5768200f76565e9eb4e8a47319308f1cd8c9523f7e0cfe81379048ca53995c8"
+   },
+   {
+    "file": "measures/final-author0.1-rack100-b/MEASURE.json",
+    "bytes": 4163,
+    "sha256": "81c6a74d3a0e57c419a1f96779212b599902f38f673fd91ea838d59f8a7e73db"
+   }
+  ],
+  "protocol_cases": [
+   {
+    "file": "protocol-cases/run-2/cases.jsonl",
+    "bytes": 3676,
+    "sha256": "93fddad268d5d4e886d3883f66c00d96099d1d0a15017925d16e1cc203bfbcfc"
+   },
+   {
+    "file": "protocol-cases/run-2/unittest.txt",
+    "bytes": 2274,
+    "sha256": "0611da8f8f84fb8cec6e25fb38d413738ca3d7121943496a57cdae21ecda961d"
+   }
+  ],
+  "render_checks": [
+   {
+    "file": "checks/render-1/rack-after-compact.png",
+    "bytes": 328556,
+    "sha256": "155ed3dd48e4a72fece1331a85b1ad6f803f5ce7407131604f48dc994fb77e78"
+   },
+   {
+    "file": "checks/render-1/rack-after-large.png",
+    "bytes": 1565832,
+    "sha256": "317ab38a49a18d96320ae962b1a9a3cade9a898ac1b056205b43081f75d7ee16"
+   },
+   {
+    "file": "checks/render-1/rack-before-compact.png",
+    "bytes": 329159,
+    "sha256": "e78f244f074b11e9ebfbf2b1a10c946620f289481034c2a163e9fb82f0cedf9f"
+   },
+   {
+    "file": "checks/render-1/rack-before-large.png",
+    "bytes": 1566851,
+    "sha256": "6bff0d051f9b2a0ce6dacbb5d42fc0284a3fa1791a53d1945e476c5fe0ab91f8"
+   },
+   {
+    "file": "checks/render-1/rack-start-compact.png",
+    "bytes": 331301,
+    "sha256": "32e061c93504ac289d716374ffdacd3d16e72a8cfa190b3c428cf6eab2af83ad"
+   },
+   {
+    "file": "checks/render-1/render-checks.jsonl",
+    "bytes": 5758,
+    "sha256": "b5180670237ff01e40deb133a3e9b04dd215507e34cc3bd53147208456e6ccdc"
+   },
+   {
+    "file": "checks/render-1/unittest.txt",
+    "bytes": 1603,
+    "sha256": "0f7244f06f57130dba450f46e6e0c946f1cf7f2b371fc40eded936d6aab105ef"
+   }
+  ],
+  "sessions_records": [
+   {
+    "session": 1,
+    "files": [
+     {
+      "file": "sessions/session-1/SESSION-RECORD.json",
+      "bytes": 12564,
+      "sha256": "7f8f2989c2db0529eb37546a142b8b00a99bd7bf7827481f2ebaac59530e69ce"
+     },
+     {
+      "file": "sessions/session-1/VERIFY.json",
+      "bytes": 1526,
+      "sha256": "bbfca29160c145e611e344909a7467e5565baca4a3469f8c8d2646e25d9e8026"
+     },
+     {
+      "file": "sessions/session-1/given.json",
+      "bytes": 3243,
+      "sha256": "c1d7ccc1b971c76a1a0735a94901221c47c0eafaad40fc92ef63401953c37a12"
+     },
+     {
+      "file": "sessions/session-1/mcp.json",
+      "bytes": 799,
+      "sha256": "9cecd0294962506d5fc543adc053e0a0baeee64b8e188ae94545f43810bb4c59"
+     },
+     {
+      "file": "sessions/session-1/stream.jsonl",
+      "bytes": 1928965,
+      "sha256": "15d20ac92efd338b4c59c395bff25ddc10d3271768552d14e98f45f6e06f58da"
+     },
+     {
+      "file": "sessions/session-1/adapter.log",
+      "bytes": 3703,
+      "sha256": "2596b5525e6e96fdc08998aa55866424cbb6e3aa036b10e6dc24b53ad92ff9e3"
+     },
+     {
+      "file": "sessions/session-1/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    ]
+   },
+   {
+    "session": 2,
+    "files": [
+     {
+      "file": "sessions/session-2/SESSION-RECORD.json",
+      "bytes": 11453,
+      "sha256": "fc0f3941ddcb8c014b3b8adb1280d046ad2e480339a7cfdb98aac7d5970e0a68"
+     },
+     {
+      "file": "sessions/session-2/VERIFY.json",
+      "bytes": 3028,
+      "sha256": "960d0b8ffa917c8928eaaf547340a0843c264437d282c273c529fa387e90ad13"
+     },
+     {
+      "file": "sessions/session-2/given.json",
+      "bytes": 3811,
+      "sha256": "0f3265748e47fb28759abfd69286a8d15cced7acc60d4ddfa294562f3bcf88a7"
+     },
+     {
+      "file": "sessions/session-2/mcp.json",
+      "bytes": 799,
+      "sha256": "761ca57115a0d55c222fe56474cdda07a9cec262ef1883bc4e199d9e27c56afe"
+     },
+     {
+      "file": "sessions/session-2/stream.jsonl",
+      "bytes": 1000448,
+      "sha256": "678f1f348794b6820cc4eb5ecc06ddd56ba8bd959e0ac75add7045ba2bed44e5"
+     },
+     {
+      "file": "sessions/session-2/adapter.log",
+      "bytes": 2496,
+      "sha256": "0204d200c54380c66be4715047cb03c48414277f3b4501cdf4ef7d36e6afcf57"
+     },
+     {
+      "file": "sessions/session-2/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    ]
+   },
+   {
+    "session": 3,
+    "files": [
+     {
+      "file": "sessions/session-3/SESSION-RECORD.json",
+      "bytes": 10958,
+      "sha256": "e5dafc0e66671997b6c470f9641a0530f0948680eab4dfae38235fcfae1fea3b"
+     },
+     {
+      "file": "sessions/session-3/VERIFY.json",
+      "bytes": 825,
+      "sha256": "c16ebd34b9a10bb2dd19c1e0a88f2800c9a0895c39a92fc2e7d57e6853f516d4"
+     },
+     {
+      "file": "sessions/session-3/given.json",
+      "bytes": 2861,
+      "sha256": "b0be34f5aa3c5106fcf360e6ca202780545735e24709e4e51007f8129ed1e6ee"
+     },
+     {
+      "file": "sessions/session-3/mcp.json",
+      "bytes": 799,
+      "sha256": "e2f0325f91df0fa39f66e451cea1595ca491009a09c0515740733d965c97a135"
+     },
+     {
+      "file": "sessions/session-3/stream.jsonl",
+      "bytes": 1047896,
+      "sha256": "0094bd9ae6e77d7a0005e6b17e6881e92c602d5f49d92451c79bc7029f78c3c3"
+     },
+     {
+      "file": "sessions/session-3/adapter.log",
+      "bytes": 3491,
+      "sha256": "9778fde063ec4a27e54124e9a89799e488e04b9177171d9fc07afca0347c8766"
+     },
+     {
+      "file": "sessions/session-3/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    ]
+   }
+  ]
+ },
+ "commands": {
+  "measures": "docs/engineering/authoring-loop-c276/MEASURES.md, section Reproduce",
+  "protocol_cases": "C276_CASES_OUT=<dir> .venv/bin/python -B -m unittest discover -s tests -p test_authoring_mcp_cases.py -v",
+  "render_checks": "C276_RENDER_OUT=<dir> .venv/bin/python -B -m unittest discover -s docs/engineering/authoring-loop-c276/checks -p test_render.py -v",
+  "sessions": "docs/engineering/authoring-loop-c276/MODEL-SESSIONS.md, section How a session is started"
+ }
+}

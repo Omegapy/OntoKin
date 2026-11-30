@@ -1,0 +1,543 @@
+{
+ "schema": "ontokin.c276.checks/1",
+ "task": "C276",
+ "statement": "The checks that C276's changed scope requires (REQ-041, DEC-015), each with its revision, executor, command, result and what was not run; failures classified against main's recorded run on the same host.",
+ "candidate_code_revision": "caf2b64975aa9f0e360bc78ba80fb51895f3bfa9",
+ "owner_cost_notice": "Before the first driver run the owner was told in the session: about 22 minutes of machine time for the routine driver and about 4 for C272's qualification, with main's one known failure expected (2026-11-30, about 21:11Z). The reruns after the code changes of 7b7a14be and caf2b649 have the same cost and were stated in the session.",
+ "routine_driver": {
+  "b4c93eb3": {
+   "revision": "b4c93eb3c58a10f3bcc186b840ec95683ee21dd4",
+   "location_label": "../OntoKin-local/c276/checks/driver-b4c93eb3/",
+   "command": ".venv/bin/python tools/check_local.py --timeout 14400 --output-dir ../../OntoKin-local/c276/checks/driver-b4c93eb3 (no TMPDIR override)",
+   "executor": "clean detached worktree ../OntoKin-worktrees/c276-check with its own .venv (CPython 3.12.13, the committed lock)",
+   "summary_status": "interrupted",
+   "source_unchanged": true,
+   "git_revision_unchanged": true,
+   "steps": {
+    "unit-tests": {
+     "status": "interrupted",
+     "seconds": 613.5,
+     "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "resolved"
+     }
+    }
+   },
+   "unit": {
+    "ran": null,
+    "seconds": null,
+    "status": "interrupted",
+    "not_passing": {
+     "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical": null
+    },
+    "skipped": {},
+    "log_sha256": "38a0bc2b8b5b23dfb1da357232d8a168f6f1fff4c9e55f52c58409d1a8f766d1"
+   },
+   "summary_sha256": "a2d2792d2bc0934fedf63a649e5dcd6f80ef182aa0d0015f5062d40b5e8b348d",
+   "note": "Interrupted on purpose by the Director after 613.5 s of the unit step: 7b7a14be changed the code, so this was no longer the code-final revision. 912 tests had passed; the one failure was main's known baseline."
+  },
+  "398080a3": {
+   "revision": "398080a3371acb8893bef0f2e4f3bb3fee4d915e",
+   "location_label": "../OntoKin-local/c276/checks/driver-398080a3/",
+   "command": ".venv/bin/python tools/check_local.py --timeout 14400 --output-dir ../../OntoKin-local/c276/checks/driver-398080a3 (no TMPDIR override)",
+   "executor": "clean detached worktree ../OntoKin-worktrees/c276-check with its own .venv (CPython 3.12.13, the committed lock)",
+   "summary_status": "failed",
+   "source_unchanged": true,
+   "git_revision_unchanged": true,
+   "steps": {
+    "unit-tests": {
+     "status": "failed",
+     "seconds": 1565.4,
+     "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "resolved"
+     }
+    },
+    "source": {
+     "status": "passed",
+     "seconds": 0.6,
+     "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "resolved"
+     }
+    },
+    "agent": {
+     "status": "passed",
+     "seconds": 0.9,
+     "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "resolved"
+     }
+    },
+    "construction": {
+     "status": "passed",
+     "seconds": 26.3,
+     "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "resolved"
+     }
+    },
+    "surface": {
+     "status": "passed",
+     "seconds": 15.6,
+     "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "resolved"
+     }
+    },
+    "impulse": {
+     "status": "passed",
+     "seconds": 40.1,
+     "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "resolved"
+     }
+    },
+    "documents": {
+     "status": "passed",
+     "seconds": 2.1,
+     "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "resolved"
+     }
+    }
+   },
+   "unit": {
+    "ran": 5157,
+    "seconds": 1562.587,
+    "status": "FAILED (failures=1, skipped=3)",
+    "not_passing": {
+     "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical": "AssertionError: b'{\\n[144269 chars]039565\\n          ],\\n          \"position_m\": [414692 chars]n}\\n' != b'{\\n[144269 chars]039564\\n          ],\\n          \"position_m\": [414692 chars]n}\\n' : acceptance.json"
+    },
+    "skipped": {
+     "test_static_tray_readback_v01.ReadbackCPUControls.test_q01_actual_synthetic_meshes_load_in_both_libraries": "Retained exact Node/readback dependencies are unavailable",
+     "test_static_tray_readback_v01.ReadbackCPUControls.test_q03_actual_synthetic_rotations_load_in_both_libraries": "Retained exact Node/readback dependencies are unavailable",
+     "test_static_tray_readback_v01.ReadbackCPUControls.test_three_rejects_changed_synthetic_reference": "Retained exact Node/readback dependencies are unavailable"
+    },
+    "log_sha256": "c472aaf01d48544500b341c9377cba2c72adfed9c5fe6fcdecc43753c1e5cc87"
+   },
+   "summary_sha256": "460803f48d73d4b07e04bcb73a35d848e828bffa2af61aaccf538412b00e21b0",
+   "classification": {
+    "main_run": {
+     "revision": "3b723bd4f5cc7bc6aa9bc4ef6428f1cc59a2da47",
+     "ran": 5077,
+     "status": "FAILED failures=1, skipped=3",
+     "location_label": "../OntoKin-local/memory-m2/checks/driver-3b723bd4/ (classification-3b723bd4.json)",
+     "same_host": true,
+     "paths_executed_unchanged_since": "ontokin/*.py, tools/ except check_local.py, the existing tests"
+    },
+    "new_or_worsened_failures": {},
+    "known_baseline_same_id_and_reason": {
+     "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical": true
+    },
+    "skips_same_as_main": true,
+    "verdict": "known baseline only"
+   }
+  },
+  "caf2b649": {
+   "revision": "caf2b64975aa9f0e360bc78ba80fb51895f3bfa9",
+   "location_label": "../OntoKin-local/c276/checks/driver-caf2b649/",
+   "command": ".venv/bin/python tools/check_local.py --timeout 14400 --output-dir ../../OntoKin-local/c276/checks/driver-caf2b649 (no TMPDIR override)",
+   "executor": "clean detached worktree ../OntoKin-worktrees/c276-check with its own .venv (CPython 3.12.13, the committed lock)",
+   "summary_status": "failed",
+   "source_unchanged": true,
+   "git_revision_unchanged": true,
+   "steps": {
+    "unit-tests": {
+     "status": "failed",
+     "seconds": 1584.0,
+     "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "resolved"
+     }
+    },
+    "source": {
+     "status": "passed",
+     "seconds": 0.6,
+     "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "resolved"
+     }
+    },
+    "agent": {
+     "status": "passed",
+     "seconds": 0.8,
+     "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "resolved"
+     }
+    },
+    "construction": {
+     "status": "passed",
+     "seconds": 26.3,
+     "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "resolved"
+     }
+    },
+    "surface": {
+     "status": "passed",
+     "seconds": 15.2,
+     "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "resolved"
+     }
+    },
+    "impulse": {
+     "status": "passed",
+     "seconds": 41.0,
+     "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "resolved"
+     }
+    },
+    "documents": {
+     "status": "passed",
+     "seconds": 2.4,
+     "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "resolved"
+     }
+    }
+   },
+   "unit": {
+    "ran": 5159,
+    "seconds": 1580.959,
+    "status": "FAILED (failures=1, skipped=3)",
+    "not_passing": {
+     "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical": "AssertionError: b'{\\n[144269 chars]039565\\n          ],\\n          \"position_m\": [414692 chars]n}\\n' != b'{\\n[144269 chars]039564\\n          ],\\n          \"position_m\": [414692 chars]n}\\n' : acceptance.json"
+    },
+    "skipped": {
+     "test_static_tray_readback_v01.ReadbackCPUControls.test_q01_actual_synthetic_meshes_load_in_both_libraries": "Retained exact Node/readback dependencies are unavailable",
+     "test_static_tray_readback_v01.ReadbackCPUControls.test_q03_actual_synthetic_rotations_load_in_both_libraries": "Retained exact Node/readback dependencies are unavailable",
+     "test_static_tray_readback_v01.ReadbackCPUControls.test_three_rejects_changed_synthetic_reference": "Retained exact Node/readback dependencies are unavailable"
+    },
+    "log_sha256": "f09f44c20d02afa5af8892f0da3b2414c00b356ad099db1cb72ad74c7325c7c8"
+   },
+   "summary_sha256": "4a25c99e254487ed6726da7f1a4832e1abbe48ab1a38a3d9abd13c9ccb997293",
+   "classification": {
+    "main_run": {
+     "revision": "3b723bd4f5cc7bc6aa9bc4ef6428f1cc59a2da47",
+     "ran": 5077,
+     "status": "FAILED failures=1, skipped=3",
+     "location_label": "../OntoKin-local/memory-m2/checks/driver-3b723bd4/ (classification-3b723bd4.json)",
+     "same_host": true,
+     "paths_executed_unchanged_since": "ontokin/*.py, tools/ except check_local.py, the existing tests"
+    },
+    "new_or_worsened_failures": {},
+    "known_baseline_same_id_and_reason": {
+     "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical": true
+    },
+    "skips_same_as_main": true,
+    "verdict": "known baseline only"
+   }
+  }
+ },
+ "c272_qualification": {
+  "c272-398080a3": {
+   "location_label": "../OntoKin-local/c276/checks/c272-398080a3/",
+   "results_sha256": "d692bab2963ebb02759dd871c3e4b402113d9132c1c2a4a9686fb732518a192c",
+   "summary": {
+    "cases_passed": [
+     "V1",
+     "V2",
+     "N1"
+    ],
+    "cases_failed": [],
+    "controls_passed": 24,
+    "controls_total": 24,
+    "controls_failed": [],
+    "seconds": 203.0
+   },
+   "revision": "398080a3371acb8893bef0f2e4f3bb3fee4d915e",
+   "passed": true,
+   "wheel_contains_ontokin_authoring": true
+  },
+  "c272-caf2b649": {
+   "location_label": "../OntoKin-local/c276/checks/c272-caf2b649/",
+   "results_sha256": "dc30182935a661ac7f6dcf9e3f3ba9f8d33605112a0b9a9515f638106c9b2295",
+   "summary": {
+    "cases_passed": [
+     "V1",
+     "V2",
+     "N1"
+    ],
+    "cases_failed": [],
+    "controls_passed": 24,
+    "controls_total": 24,
+    "controls_failed": [],
+    "seconds": 205.2
+   },
+   "revision": "caf2b64975aa9f0e360bc78ba80fb51895f3bfa9",
+   "passed": true,
+   "wheel_contains_ontokin_authoring": true
+  }
+ },
+ "protocol_cases": {
+  "revision": "caf2b64975aa9f0e360bc78ba80fb51895f3bfa9",
+  "result": "13 passed",
+  "record": "evidence/PROTOCOL-CASES.json",
+  "earlier_runs": [
+   "d4ec9791 (13 passed)",
+   "398080a3 (13 passed, ../OntoKin-local/c276/protocol-cases/run-398080a3/)"
+  ]
+ },
+ "render_checks": {
+  "revision": "caf2b64975aa9f0e360bc78ba80fb51895f3bfa9",
+  "result": "13 passed (inside the focused subset)",
+  "location_label": "../OntoKin-local/c276/checks/render-caf2b649/",
+  "observations": [
+   {
+    "check": "adapter-preview",
+    "image_bytes": 331662,
+    "envelope_bytes": 446359,
+    "result_bytes": 1922,
+    "pixels": [
+     1024,
+     768
+    ],
+    "session_code_in_text": false
+   },
+   {
+    "check": "stray-cancel-then-preview",
+    "preview_state": "current"
+   },
+   {
+    "check": "candidate-refused",
+    "code": "not_found"
+   },
+   {
+    "check": "failed-render-earlier-image",
+    "error_code": "render_failed",
+    "reason": "timeout",
+    "latest_preview": {
+     "revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+     "state": "stale",
+     "note": "An earlier preview; it is not the result of this request."
+    },
+    "previews_registered": 1
+   },
+   {
+    "check": "contact-sheet",
+    "seconds": 22.86,
+    "compact_bytes": 331301,
+    "large_bytes": 1572070,
+    "views": [
+     "front",
+     "side",
+     "rear",
+     "three-quarter"
+    ],
+    "binding": {
+     "glb_sha256": "sha256:d009d9dba6c69bb8e8e6decdfa9d7e1e92f819e3b59013d481cd30101c973534",
+     "renderer": {
+      "name": "Blender",
+      "version": "5.2.5 LTS",
+      "executable_sha256": "sha256:80e4b0ef3609dfb95b3d350868523458e1e8ac9196d3b9863f9674cf6c6d595a"
+     },
+     "settings_sha256": "sha256:5aad910b292e959e2047dab6801ab801a3f9b9a20f6cc0b880487e48850ed855",
+     "camera_sha256": "sha256:21c0b02105db838dfbb52802797ca51cd7649b6fcd8dafc3399e97ace6e06171"
+    }
+   },
+   {
+    "check": "framing-control",
+    "revisions": [
+     "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+     "sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082"
+    ],
+    "camera_sha256": "sha256:21c0b02105db838dfbb52802797ca51cd7649b6fcd8dafc3399e97ace6e06171",
+    "framing": [
+     "new",
+     "kept"
+    ],
+    "middle_finger_width_px": [
+     158,
+     180
+    ],
+    "difference_px": 22,
+    "expected_px": 22.2,
+    "stale_request_state": "stale",
+    "fresh_framing": "fresh"
+   },
+   {
+    "check": "import-delivered",
+    "exit_status": 0,
+    "passed": true,
+    "max_coordinate_difference_m": 0.0,
+    "failures": [],
+    "objects_checked": 18,
+    "normals": {
+     "method": "each imported corner normal against the GLB NORMAL values at the same vertex position; the smallest angle per corner, the largest over all corners",
+     "corners_compared": 23400,
+     "max_angle_deg": 0.0
+    }
+   },
+   {
+    "check": "import-moved-vertex",
+    "exit_status": 1,
+    "passed": false,
+    "max_coordinate_difference_m": 0.000999998301267624,
+    "failures": [
+     "first: an imported vertex lies 1.000e-03 m from every GLB vertex"
+    ],
+    "objects_checked": 18,
+    "normals": {
+     "method": "each imported corner normal against the GLB NORMAL values at the same vertex position; the smallest angle per corner, the largest over all corners",
+     "corners_compared": 23398,
+     "max_angle_deg": 0.0
+    }
+   },
+   {
+    "check": "determinism",
+    "same_camera": true,
+    "same_dimensions": true,
+    "compact_bytes_identical": true,
+    "large_bytes_identical": true
+   },
+   {
+    "check": "render-failure-cancelled",
+    "error": null,
+    "accepted_unchanged": true,
+    "resources_unchanged": true,
+    "no_partial_files": true,
+    "latest_preview_in_state": null,
+    "cancel": {
+     "cancelled": true,
+     "response_for_cancelled_id": false
+    }
+   },
+   {
+    "check": "render-failure-missing-executable",
+    "error": {
+     "code": "renderer_unavailable",
+     "message": "The renderer Blender is missing.",
+     "latest_preview": null,
+     "accepted_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+     "next": "Ask the host to check the pinned renderer."
+    },
+    "accepted_unchanged": true,
+    "resources_unchanged": true,
+    "no_partial_files": true,
+    "latest_preview_in_state": null
+   },
+   {
+    "check": "render-failure-script-abort",
+    "error": {
+     "code": "render_failed",
+     "message": "Blender ended with status 1: render aborted by the job's declared fault (executed failure case)",
+     "reason": "blender_exit",
+     "latest_preview": null,
+     "accepted_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+     "next": "Nothing was registered and the accepted revision is unchanged; call preview again or ask the host to check the renderer."
+    },
+    "accepted_unchanged": true,
+    "resources_unchanged": true,
+    "no_partial_files": true,
+    "latest_preview_in_state": null
+   },
+   {
+    "check": "render-failure-time-limit",
+    "error": {
+     "code": "render_failed",
+     "message": "The render passed its time limit of 3 s and was stopped.",
+     "reason": "timeout",
+     "latest_preview": null,
+     "accepted_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+     "next": "Nothing was registered and the accepted revision is unchanged; call preview again or ask the host to check the renderer."
+    },
+    "accepted_unchanged": true,
+    "resources_unchanged": true,
+    "no_partial_files": true,
+    "latest_preview_in_state": null
+   },
+   {
+    "check": "render-failure-wrong-executable",
+    "error": {
+     "code": "renderer_unavailable",
+     "message": "The renderer's SHA-256 differs from the pinned Blender 5.2.5; nothing was rendered.",
+     "latest_preview": null,
+     "accepted_revision": "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+     "next": "Ask the host to check the pinned renderer."
+    },
+    "accepted_unchanged": true,
+    "resources_unchanged": true,
+    "no_partial_files": true,
+    "latest_preview_in_state": null
+   }
+  ],
+  "earlier_runs": [
+   "c107d440 (12 passed, checks/render-1; the evidence of FRAMING-CONTROL.json and IMPORT-INSPECTION.json)"
+  ]
+ },
+ "focused_subset": {
+  "runs": [
+   {
+    "revision": "398080a3",
+    "command": ".venv/bin/python -B tools/check_authoring.py",
+    "result_lines": [
+     "interface-and-adapter: passed in 297.1 s",
+     "render: passed in 242.7 s",
+     "Focused subset: passed in 539.8 s"
+    ],
+    "output_sha256": "90c8764a59864d021424110b40150c7d58221a5108fb50e6db2147ce8299f45f",
+    "note": "run while independent review 1 used the same Mac"
+   },
+   {
+    "revision": "caf2b649",
+    "command": ".venv/bin/python -B tools/check_authoring.py",
+    "result_lines": [
+     "interface-and-adapter: passed in 300.3 s",
+     "render: passed in 261.8 s",
+     "Focused subset: passed in 562.1 s"
+    ],
+    "output_sha256": "dcede9096745260a1d0befde25e1e65c195c0c71a0c93b8658b023f2b15118e5",
+    "note": "run alone"
+   }
+  ],
+  "duration_beside_the_driver": "focused subset 562.1 s at caf2b649; routine driver about 1,670 s at caf2b649 (unit step 1,584.0 s)",
+  "replaces_no_required_check": true
+ },
+ "regeneration": {
+  "398080a3": {
+   "revision": "398080a3371acb8893bef0f2e4f3bb3fee4d915e",
+   "clean_tree": true,
+   "all_byte_identical": true,
+   "location_label": "../OntoKin-local/c276/regenerate/check-398080a3/",
+   "comparison_sha256": "3746781e6279b0eefc5e95b0777cc5ca16971eeb1bfba8709a18c8a8724ed442",
+   "command": ".venv/bin/python -B docs/engineering/authoring-loop-c276/regenerate.py --output-dir ../../OntoKin-local/c276/regenerate/check-398080a3",
+   "executor": "clean detached worktree ../OntoKin-worktrees/c276-check (a fresh checkout of the revision) with its own .venv and the pinned Blender"
+  },
+  "caf2b649": {
+   "revision": "caf2b64975aa9f0e360bc78ba80fb51895f3bfa9",
+   "clean_tree": true,
+   "all_byte_identical": true,
+   "location_label": "../OntoKin-local/c276/regenerate/check-caf2b649/",
+   "comparison_sha256": "3746781e6279b0eefc5e95b0777cc5ca16971eeb1bfba8709a18c8a8724ed442",
+   "command": ".venv/bin/python -B docs/engineering/authoring-loop-c276/regenerate.py --output-dir ../../OntoKin-local/c276/regenerate/check-caf2b649",
+   "executor": "clean detached worktree ../OntoKin-worktrees/c276-check (a fresh checkout of the revision) with its own .venv and the pinned Blender"
+  }
+ },
+ "documentation_and_workflow": {
+  "commands": [
+   ".venv/bin/python -I -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+   ".venv/bin/python -B tools/chat_workflow.py check",
+   ".venv/bin/python -B tools/chat_workflow.py knowledge-summary --check"
+  ],
+  "at_398080a3": "all three passed (../OntoKin-local/c276/checks/light-398080a3/)",
+  "at_every_commit": "the documentation verifier and the workflow check were run before each commit of the scope; the driver's documents step passed at 398080a3 and caf2b649",
+  "focused_tool_tests": "tests/test_local_checks.py (37 passed with a resolved directory; inside the driver's unit step) and tests/test_check_authoring.py (5 passed)"
+ },
+ "measurements": {
+  "record": "evidence/MEASURES.json",
+  "revisions": [
+   "baf1d7c9 (base product tree)",
+   "30bb8d9c",
+   "caf2b649"
+  ]
+ },
+ "not_applicable": {
+  "agent_0_5_cohort": "No file of the Agent/0.5 route, its tools or its pins changed (ontokin/*.py, tools/force-agent-*, the force tests are unchanged); AGENTS ties the cohort to Agent/0.5 changes.",
+  "exporter_viewer_checks": "No exporter or viewer file changed; GLBs come from the unchanged ontokin.glb/0.2 exporter. The preview renders them in Blender for inspection and is not a destination qualification.",
+  "hosted_ci": "Manual-only under OK-ENG-006; not triggered."
+ }
+}

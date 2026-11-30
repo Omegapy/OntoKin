@@ -1,0 +1,63 @@
+"""Committed settings of the concise interface's preview: the renderer pin, the studio and the sheet.
+
+A request cannot change any of these; it may only name a revision and ask for a fresh framing.
+The settings' SHA-256 (canonical JSON) is part of every image's binding.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+
+RENDERER = {
+    "name": "Blender",
+    "version": "5.2.5",
+    "label": "../OntoKin-local/tools/blender-5.2.5-macos-arm64/Blender.app/Contents/MacOS/Blender",
+    "executable_sha256": "80e4b0ef3609dfb95b3d350868523458e1e8ac9196d3b9863f9674cf6c6d595a",
+    "flags": ["--background", "--factory-startup", "--offline-mode", "--disable-autoexec", "--python-exit-code", "1"],
+    "record": "docs/engineering/authoring-loop-c276/evidence/BLENDER-DEPENDENCY.json",
+}
+
+SETTINGS = {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 24,
+    "seed": 276,
+    "denoise": True,
+    "view_transform": "Standard",
+    "view_pixels": [1024, 768],
+    "compact_pixels": [1024, 768],
+    "compact_max_bytes": 524288,
+    "large_pixels": [2048, 1536],
+    "png_compression": 100,
+    "stamp_font_size": 22,
+    "framing_margin": 1.15,
+    "pose": "frame 0 of the delivered animation (time 0)",
+    "world_rgba": [0.62, 0.64, 0.68, 1.0],
+    "world_strength": 0.45,
+    "ground_rgba": [0.42, 0.42, 0.44, 1.0],
+    "ground_roughness": 0.85,
+    "lights": [
+        {"name": "key", "direction": [-0.6, -1.0, 1.1], "watts": 70.0, "size_factor": 0.5},
+        {"name": "fill", "direction": [1.0, -0.4, 0.5], "watts": 25.0, "size_factor": 0.8},
+        {"name": "rim", "direction": [0.2, 1.0, 0.9], "watts": 35.0, "size_factor": 0.4},
+    ],
+    "views": [
+        {"name": "front", "label": "FRONT", "direction": [0.0, -1.0, 0.0]},
+        {"name": "side", "label": "SIDE", "direction": [1.0, 0.0, 0.0]},
+        {"name": "rear", "label": "REAR", "direction": [0.0, 1.0, 0.0]},
+        {"name": "three-quarter", "label": "THREE-QUARTER", "direction": [1.0, -1.0, 0.7]},
+    ],
+    "camera": "orthographic; one scale for all four views; the first preview of a project fixes the framing",
+    "import": {"importer": "io_scene_gltf2 (Blender's own)", "merge_vertices": False, "import_shading": "NORMALS"},
+    "import_tolerance_m": 0.000001,
+    "material_realization": (
+        "The GLB's materials as Blender's glTF importer realizes them (base color, metallic, roughness), unchanged. "
+        "Added: a ground plane with a grey rough material, three area lights (key, fill, rim) and a uniform grey world. "
+        "No modifier, merge, normal recalculation or other mesh edit is applied to an imported object."),
+    "render_timeout_s": 180,
+}
+
+
+def settings_sha256() -> str:
+    raw = json.dumps(SETTINGS, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return "sha256:" + hashlib.sha256(raw).hexdigest()

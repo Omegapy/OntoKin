@@ -503,5 +503,53 @@ class LocalChecksTests(unittest.TestCase):
         self.assertFalse(any("install" in s["argv"] or "ci" in s["argv"] for s in plan["steps"]))
 
 
+class TemporaryDirectoryTests(unittest.TestCase):
+    """C276 REQ-034: the driver resolves the temporary directory for its child processes."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.real = Path(os.path.realpath(self.temporary.name))
+        (self.real / "tmp").mkdir()
+        (self.real / "alias").symlink_to(self.real, target_is_directory=True)
+
+    def test_a_symlinked_default_directory_is_resolved(self):
+        value, record = checks.resolved_temporary_directory({"TMPDIR": str(self.real / "alias" / "tmp") + "/"})
+        self.assertEqual(value, str(self.real / "tmp") + os.sep)
+        self.assertEqual(record["change"], "resolved")
+        self.assertEqual(os.path.realpath(value), os.path.normpath(value))
+
+    def test_an_already_resolved_directory_is_passed_on_byte_for_byte(self):
+        given = str(self.real / "tmp") + "/"
+        value, record = checks.resolved_temporary_directory({"TMPDIR": given})
+        self.assertEqual((value, record["change"]), (given, "unchanged"))
+
+    def test_an_explicit_value_of_the_caller_names_the_same_directory(self):
+        for given in (str(self.real / "tmp"), str(self.real / "alias" / "tmp")):
+            value, _ = checks.resolved_temporary_directory({"TMPDIR": given})
+            self.assertTrue(os.path.samefile(value, given))
+
+    def test_without_tmpdir_the_system_default_is_resolved(self):
+        value, record = checks.resolved_temporary_directory({})
+        self.assertEqual(os.path.realpath(value), os.path.normpath(value))
+        self.assertIsNone(record["given"])
+
+    def test_child_steps_receive_the_resolved_directory(self):
+        root = self.real / "source"
+        for name in ("ontokin", "tools", "tests", "docs"):
+            (root / name).mkdir(parents=True)
+        (root / "ontokin/__init__.py").write_text("", encoding="utf-8")
+        output = self.real / "evidence"
+        program = ("import os,tempfile; d=tempfile.gettempdir(); "
+                   "assert os.path.realpath(d)==os.path.normpath(d), d")
+        step = checks.Step("tmpdir", (sys.executable, "-c", program), (), ())
+        with patch.dict(os.environ, {"TMPDIR": str(self.real / "alias" / "tmp") + "/"}), \
+                patch.object(checks, "build_plan", return_value=[step]), redirect_stdout(io.StringIO()):
+            code = checks.run(root, output, False, 10)
+        summary = json.loads((output / "summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(code, 0, summary)
+        self.assertEqual(summary["steps"][0]["environment_overrides"]["TMPDIR"], "resolved")
+
+
 if __name__ == "__main__":
     unittest.main()

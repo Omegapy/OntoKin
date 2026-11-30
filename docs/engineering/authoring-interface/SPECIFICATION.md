@@ -1,0 +1,291 @@
+# Concise authoring interface `ontokin.author/0.1`
+
+**State: experimental.** Delivered by C276 as integrated development under OK-ENG-009, not as a
+release. Decision: [direction of 2026-11-30](../direction-20261130/DECISION.md), stage 1.
+Entry document: [authoring-interface.md](../../user-guide/authoring-interface.md). Card and help
+topics are generated from the registry: [CARD.md](CARD.md) and the files in `help/`.
+
+## Identity and what it serves
+
+- Identifier and version: **`ontokin.author/0.1`**, distinct from the 22 historical routes
+  `ontokin.agent/0.1` to `ontokin.agent/0.22`. It is entered only by a client that names it:
+  the module `python -m ontokin.authoring` or the MCP adapter it starts. A request that names a
+  historical route is answered by that route exactly as before; the command line default stays
+  `ontokin.agent/0.1`.
+- It is a wrapper around the existing program service bound to **`ontokin.agent/0.2`**: source
+  profile **construction-0.1**, the existing program store, GLB contract **`ontokin.glb/0.2`**
+  and the semantic sidecar built with the product's own `build_semantic_manifest`. It adds no
+  source profile, no `ontokin.agent/0.N` route, no store schema and no GLB contract version.
+- Request identities, revision checks, receipts, `status` and `cancel` are the service's own.
+  The interface keeps no second store of request identities.
+- Code identity: `interface_code_sha256`, a SHA-256 over the names and bytes of the Python
+  files of `ontokin/authoring/`, reported by `card` and `state` beside the service's own
+  implementation identity, which the interface does not change.
+- Ceilings: every service request runs under the service's host policy, ordinarily **100,000
+  operations and 30,000 ms**. An optional `budgets` object may lower them; it can never raise
+  them.
+
+## Declared bounds
+
+Each bound is fixed here before the test that checks it.
+
+| Bound | Value |
+| --- | --- |
+| Request message (one JSON-RPC line) | 262,144 bytes |
+| Text of one tool result (serialized JSON of its structured result) | 16,384 bytes |
+| Routine one-object edit result (engineering acceptance target, RH) | 2,048 bytes |
+| Entries in one page of a change list, of discovery items and of inspection items | 20 |
+| Entries in one page of diagnostics | 20 |
+| Diagnostics carried in an edit result before the handle is used | 3 |
+| `set` entries in one edit | 20 |
+| `request_id` | 1 to 120 characters of `A-Z a-z 0-9 . _ : -` |
+| Time limit of a tool call that renders nothing | 30 s |
+| Wait for the GLB inside an accepted edit (the export then continues; see below) | 10 s |
+| Time limit of a render | 180 s |
+| Compact preview | 1,024 by 768 pixels, at most 524,288 bytes (PNG) |
+| Larger preview | 2,048 by 1,536 pixels, written to disk only |
+| Import check tolerance (render path) | 0.000001 m |
+
+## Operations
+
+Every call is a JSON object of arguments; every result is one JSON object with the field
+`interface: "ontokin.author/0.1"` and the field `operation`. No result is cut in the middle: a
+result that would exceed the text bound is replaced by the error `result_too_large`.
+
+| Operation | Purpose | Required arguments | Optional arguments |
+| --- | --- | --- | --- |
+| `card` | The short card: operations, states, how to get help | none | none |
+| `help` | One help topic | `topic` | none |
+| `state` | The accepted revision, part count, artifact and preview states | none | none |
+| `discover` | The source profile's catalog, filtered and paged | none | `filter`, `limit`, `cursor` |
+| `inspect` | Scoped inspection of a revision, paged | `selector`, `fields` | `revision`, `limit`, `cursor` |
+| `edit` | Set authored values; returns the concise edit result | `request_id`, `expected_revision`, `set` | `budgets` |
+| `changes` | The next page of an accepted edit's changed parts | `request_id`, `cursor` | none |
+| `reconcile` | The outcome of a request identity, or its full diagnostics | `request_id` | `view`, `cursor` |
+| `cancel` | Ask the service to cancel a request identity | `request_id` | none |
+| `artifact` | A handle to the GLB or the semantic sidecar of a revision | `kind` | `revision` |
+| `preview` | Render a revision to a contact sheet of four views | none | `revision`, `fresh_framing` |
+
+`selector` and `fields` are those of the service's `inspect` (selector keys `element_id`,
+`kind`, `path`, `class_name`, `role`, `relation`, `source_id`; field groups such as `identity`,
+`source`, `values`). `filter` is the service's discovery filter (a string or an object with
+`kind`, `name`, `capability`). `revision` defaults to the accepted revision. `limit` is 1 to 20.
+
+### The edit and its result
+
+`set` is a list of `{"path": P, "value": V}`. `P` names one authored parameter as the service's
+inspection names it, for example `first.fingers["middle"].length`; `V` is the replacement source
+text, for example `0.75[m]`. For each entry the interface inspects `P` at `expected_revision`
+through the service, finds the authored literal that initializes it (`values.*.origin` with
+category `authored`), and builds the byte patch that `ontokin.agent/0.2` accepts. It submits one
+service `edit` at level `evaluated` under the client's `request_id`. When the edit is accepted
+it computes the changed parts by comparing the evaluated objects of the base revision (validated
+under the identity `REQUEST_ID#base`) and the accepted revision, and it exports the GLB through
+the service's `export` under the identity `export:` followed by the first 40 hexadecimal digits
+of the revision. It waits at most 10 s for that export; when the export is slower (the existing
+exporter takes about 5 s for the 18-part rack and more than 30 s for 100 parts on the owner's
+Mac), the GLB handle says `not_ready` and the export continues, and `artifact` and `preview`
+wait on the same service request. This bound was added during implementation, before its test,
+when the 100-part edit was observed to pass the 30 s limit inside the export.
+
+The edit result has these fields:
+
+| Field | Meaning |
+| --- | --- |
+| `request_id` | The client's identity, as the service recorded it |
+| `outcome` | `accepted`, `refused`, `failed`, `cancelled` or `unknown` |
+| `reason` | For a refusal or failure: `stale_revision`, `invalid_candidate`, `not_editable`, `request_id_reused`, `limit` or `service_error`; for `unknown`: `timeout`, `lost` or `in_progress`; otherwise `null` |
+| `base_revision` | `expected_revision` |
+| `edit_revision` | For an accepted edit: the revision that this edit produced (added after review 1, M1) |
+| `accepted_revision` | The project's accepted revision when the result is made; for a refusal, the unchanged one. It differs from `edit_revision` when a later edit was accepted before a reconciliation |
+| `candidate_revision` | For a refused candidate, its revision; otherwise absent |
+| `validation` | The level reached and the state of each stage |
+| `source_changes` | For each `set` entry: `path`, `from`, `to` |
+| `changed_parts` | `items` (each `{part, fields}`), `total`, `cursor` for `changes` when more than 20 |
+| `diagnostics` | `items` (at most 3, each `{code, message, path?, repair?}`), `total`, `complete`; when not complete, `more` names `reconcile` with `view: diagnostics` |
+| `handles` | `inspect`: the call that inspects the first changed parameter; `glb`: the GLB handle of the accepted revision (or its absence) |
+| `next` | One suggested next action |
+
+The result carries no evaluated state of an unchanged part and no artifact bytes.
+
+### Refusals, unknown outcomes and reconciliation
+
+- An invalid candidate is refused: `outcome: refused`, `reason: invalid_candidate`, the
+  unchanged `accepted_revision`, the candidate's revision and the first diagnostics, each saying
+  what is wrong and, where the service gives one, what a valid value needs. The accepted source
+  and every stored artifact keep their bytes.
+- An edit against a revision that is no longer accepted is refused with `reason:
+  stale_revision`, naming the current `accepted_revision`.
+- When the service has not answered within the time limit, or the response is lost, the result
+  is `outcome: unknown`: it names the `request_id` and says to call `reconcile`. It never says
+  that the edit failed or did not commit.
+- `reconcile` returns the service's recorded outcome for the identity, in the same form as an
+  edit result. For an identity the store does not know it returns `outcome: not_found` with the
+  accepted revision: no request with that identity reached the store, and sending the same edit
+  again is safe.
+- Sending the same edit again with the same `request_id` applies it at most once: the service
+  returns its stored response. A different edit under the same `request_id` is refused by the
+  service.
+- `cancel` passes the service's disposition (`cancelled`, `cancellation_requested`,
+  `already_completed`, `unknown_identity`) and the target's concise outcome.
+
+### Errors
+
+An error result has `error: {code, message, accepted_revision?, next}`. Codes:
+`invalid_arguments` (with `argument` and `expected`), `unknown_operation`, `unknown_topic`,
+`result_too_large` (with `bound`), `request_too_large` (with `bound`), `no_project`,
+`not_found`, `timeout`, `render_failed`, `renderer_unavailable`, `service_error`.
+
+### Handles
+
+A handle names an artifact without its bytes:
+`{kind, uri, path, revision, sha256, media_type, bytes, state}`. `state` is `ready`,
+`not_ready`, `failed` or `stale` (its revision is no longer the accepted one). `path` is a file
+that the interface wrote under its output directory, outside every checkout, for a client that
+shares the filesystem; `uri` (`ontokin-author://PROJECT/KIND/SHA256`) is readable through the
+adapter's `resources/read` for a client that does not. The historical chunked retrieval of
+`ontokin.agent/0.2` stays as it is.
+
+### The render request
+
+`preview` renders the GLB of an accepted revision with the pinned Blender 5.2.5 as an external
+executable, in a procedural studio from committed settings, and returns a handle to a contact
+sheet with the front, side, rear and three-quarter views. The compact image is delivered to the
+client as image content; the larger one stays on disk behind its handle. The request accepts
+only `revision` and `fresh_framing`; it cannot name a script, a path or an argument of the
+executable. Each image is bound to its source revision, the GLB's hash, the camera setup, the
+renderer's version and hash and the settings; a preview of an earlier revision is reported
+`stale` once a later edit is accepted. The first preview of a project stores its framing and
+later previews reuse it unless `fresh_framing` is true. A failed, timed-out or cancelled render
+registers no image and changes nothing; the previous preview is returned only with its own
+revision and state.
+
+## MCP adapter
+
+`python -m ontokin.authoring serve --store DIR --project ID --outputs DIR` speaks the Model
+Context Protocol over standard input and output: UTF-8 JSON-RPC 2.0, one message per line, no
+embedded newlines, logs to standard error only
+([transports, 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)).
+It runs in one process with the service and uses the standard library alone.
+
+- **Supported revision: `2025-11-25`**, with its `initialize` handshake and
+  `notifications/initialized`
+  ([lifecycle, 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle)).
+  A client that names another revision in `initialize` receives `2025-11-25`, the version the
+  adapter implements, as that page requires; it never receives a confirmation of the other one.
+  A request that carries a protocol revision in `_meta` (`io.modelcontextprotocol/protocolVersion`,
+  the 2026-07-28 form) other than `2025-11-25` is answered with the error `-32022`, "Unsupported
+  protocol version", with `data: {supported: ["2025-11-25"], requested}`
+  ([versioning](https://modelcontextprotocol.io/specification/versioning),
+  [changelog 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog)).
+  The client's actual request is recorded in the adapter's log at each model session.
+- Methods: `initialize`, `notifications/initialized`, `ping`, `tools/list`, `tools/call`,
+  `resources/list`, `resources/read`, `notifications/cancelled`
+  ([tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools),
+  [resources](https://modelcontextprotocol.io/specification/2025-11-25/server/resources),
+  [cancellation](https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/cancellation)).
+- Tools are the operations above, listed from the registry, each with an `inputSchema`.
+  A `tools/call` result has `structuredContent` (the operation's result) and one text content
+  item with the same JSON; `preview` adds one `image` item (`data` in base64, `mimeType`
+  `image/png`). An operation's own error is a result with `isError: true`.
+- Arguments are validated against the tool's schema before the service is called: a missing,
+  extra or wrongly typed argument is refused with `invalid_arguments`, naming the argument and
+  what is expected.
+- JSON-RPC errors: `-32700` parse error, `-32600` invalid request (also a request over the
+  message bound), `-32601` unknown method, `-32602` invalid params (unknown tool, unknown
+  resource), `-32022` unsupported protocol version. Each carries one next action in `data.next`.
+- `notifications/cancelled` for a running `tools/call` stops the wait and sends no response for
+  it, as the cancellation page says; an edit that was in flight is asked to cancel through the
+  service, and its outcome is then reconciled by its `request_id`.
+
+## Worked examples
+
+Revision identities are written `<accepted>`; a test substitutes the actual values. Each block
+is a call: `{"operation": ..., "arguments": ...}`.
+
+Example `card`:
+
+```json
+{"operation": "card", "arguments": {}}
+```
+
+Example `help`:
+
+```json
+{"operation": "help", "arguments": {"topic": "edit"}}
+```
+
+Example `state`:
+
+```json
+{"operation": "state", "arguments": {}}
+```
+
+Example `discover`:
+
+```json
+{"operation": "discover", "arguments": {"filter": "Length", "limit": 5}}
+```
+
+Example `inspect`:
+
+```json
+{"operation": "inspect", "arguments": {"selector": {"path": "first.fingers[\"middle\"].length"}, "fields": ["values"], "limit": 1}}
+```
+
+Example `edit`:
+
+```json
+{"operation": "edit", "arguments": {"request_id": "example-edit-1", "expected_revision": "<accepted>", "set": [{"path": "first.fingers[\"middle\"].length", "value": "0.75[m]"}]}}
+```
+
+Example `changes`:
+
+```json
+{"operation": "changes", "arguments": {"request_id": "example-edit-1", "cursor": "0"}}
+```
+
+Example `reconcile`:
+
+```json
+{"operation": "reconcile", "arguments": {"request_id": "example-edit-1"}}
+```
+
+Example `cancel`:
+
+```json
+{"operation": "cancel", "arguments": {"request_id": "example-edit-1"}}
+```
+
+Example `artifact`:
+
+```json
+{"operation": "artifact", "arguments": {"kind": "glb"}}
+```
+
+Example `preview`:
+
+```json
+{"operation": "preview", "arguments": {}}
+```
+
+## Limits and known failures
+
+- Experimental: one source profile (construction-0.1) through one service binding
+  (`ontokin.agent/0.2`); no other historical route is reachable through it.
+- Edits set authored literal initializers only; a parameter without an authored literal is
+  refused as `not_editable`. Creating a project is a host command, not an operation.
+- Changed parts compare the evaluated objects at the end of the validation run; joints, frames
+  and actions are not listed separately.
+- A preview is a rendering for inspection, not a destination qualification, and no evidence
+  about normals. The existing strict-normal failure stays failed.
+- Known failures: the existing GLB export of a 100-part assembly passes the service's 30,000 ms
+  ceiling on the reference Mac, so its GLB handle and its preview fail; edits and inspection still
+  work. The three-quarter view can clip the top or bottom of a compact object (its orthographic
+  scale fits the bounding diagonal to the frame's width, not its height), and kept framing clips
+  more when an object grows; `fresh_framing` frames again (independent review 1, O8; a fix changes
+  every image's binding and is left to a later scope). `card` and `discover` report the
+  interface's state, supported behavior, limits and known failures from the registry.
+- A preview waits at most min(150 s, the render limit) for its GLB and then the render limit; the
+  adapter waits for both and a 15 s margin. A render limit set on the command line is recorded in
+  the preview's binding record (`render_timeout_s`); the settings declare 180 s.

@@ -1,0 +1,40 @@
+{
+  "schema": "ontokin.c276.framing-control/1",
+  "revision": "c107d44066b8a9b0de77d61d197c66c3d988d769",
+  "command": "C276_RENDER_OUT=<OntoKin-local>/c276/checks/render-1 .venv/bin/python -B -m unittest discover -s docs/engineering/authoring-loop-c276/checks -p test_render.py -v",
+  "result": "OK",
+  "renderer": "Blender 5.2.5 LTS, executable sha256:80e4b0ef...595a",
+  "location_label": "../OntoKin-local/c276/checks/render-1/",
+  "observations_sha256": "b5180670237ff01e40deb133a3e9b04dd215507e34cc3bd53147208456e6ccdc",
+  "control": "Two accepted revisions of the keyed rack that differ only in first.fingers[\"middle\"].length (0.65 m, then 0.75 m: case V1). The second preview follows the first in one project, so it reuses the first render's stored camera setup.",
+  "observed": {
+    "check": "framing-control",
+    "revisions": [
+      "sha256:8f9d976568e2a9fa39573e3fb90f616529097241a098b21d4eb22eabe4b7032f",
+      "sha256:c77d102a4b201d3c3cce6cbdc73c38eedf0bb1dfca7c9843a92d697cc0c7e082"
+    ],
+    "camera_sha256": "sha256:21c0b02105db838dfbb52802797ca51cd7649b6fcd8dafc3399e97ace6e06171",
+    "framing": [
+      "new",
+      "kept"
+    ],
+    "middle_finger_width_px": [
+      158,
+      180
+    ],
+    "difference_px": 22,
+    "expected_px": 22.2,
+    "stale_request_state": "stale",
+    "fresh_framing": "fresh"
+  },
+  "method": "Front view (top-left quadrant) of each large sheet; width in pixels of finger-blue pixels (b > r + 40 and b > 110) in the left half and the rows 45% to 55% of the view, where the first rack's middle finger lies.",
+  "finding": "The camera setups are identical (camera sha256 sha256:21c0b02105db838dfbb52802797ca51cd7649b6fcd8dafc3399e97ace6e06171), framing 'new' then 'kept'. The middle finger's width grows from 158 to 180 px, a difference of 22 px against an expected 22.2 px for 0.1 m at the stored orthographic scale. The change is visible from the two images alone, so the dimensions are not displayed on the sheet.",
+  "staleness": {
+    "request_for_the_earlier_revision": "stale",
+    "fresh_framing_request": "fresh"
+  },
+  "images": {
+    "before_compact": "../OntoKin-local/c276/checks/render-1/rack-before-compact.png",
+    "after_compact": "../OntoKin-local/c276/checks/render-1/rack-after-compact.png"
+  }
+}

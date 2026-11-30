@@ -1,0 +1,1868 @@
+{
+  "schema_version": 1,
+  "id": "C276",
+  "title": "Authoring loop on the keyed rack and direction adoption",
+  "intent": "Adopt the owner's direction of 2026-11-30 in the repository and deliver its first product result: a concise, explicitly identified authoring interface around the existing services, a production Model Context Protocol adapter and a pinned Blender preview, with which an AI model inspects the existing keyed rack, makes a valid localized edit, looks at a rendered preview and makes a second edit from what it saw, while every historical interface answers as before.",
+  "status": "in_progress",
+  "execution_mode": "local",
+  "owner": "c276-05ef773d873b",
+  "branch": "work/c276-authoring-loop",
+  "base_sha": "7f8459ede6707f3cb44d1aab9eb47e6730988440",
+  "base_observation": "Observed with git ls-remote --heads origin at 2026-11-30T19:46Z as the only remote head; it equals the local main, the head at which PLAN-20261130-50B5C661 was made and the revision that RH reviewed. The branch was made from origin/main at that revision after git fetch.",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "description": "Work starts in local mode, after the owner has selected the scope",
+      "acceptance": "All 3 acceptance criteria of REQ-001 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "description": "One short decision record adopts the direction",
+      "acceptance": "All 5 acceptance criteria of REQ-002 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-003",
+      "description": "The decision record carries the four decisions, the stages and the conditions of the pause",
+      "acceptance": "All 5 acceptance criteria of REQ-003 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-004",
+      "description": "GOAL.md states the new priority in wording that the owner approved",
+      "acceptance": "All 3 acceptance criteria of REQ-004 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-005",
+      "description": "STATUS.md and CURRENT.json name the scope and describe the remeasurement as deferred",
+      "acceptance": "All 4 acceptance criteria of REQ-005 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-006",
+      "description": "docs/README.md and AGENTS.md link the decision and the entry point",
+      "acceptance": "All 2 acceptance criteria of REQ-006 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-007",
+      "description": "README.md leads with the loop as it is actually delivered",
+      "acceptance": "All 3 acceptance criteria of REQ-007 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-008",
+      "description": "C221's dispositions are cross-referenced, and earlier decisions keep their text",
+      "acceptance": "All 3 acceptance criteria of REQ-008 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-009",
+      "description": "The completed comparison and its runner are preserved, and the old admission is not maintained",
+      "acceptance": "All 4 acceptance criteria of REQ-009 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-010",
+      "description": "The concise interface is explicitly identified, and every historical route answers as before",
+      "acceptance": "All 4 acceptance criteria of REQ-010 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-011",
+      "description": "An ordinary edit result carries what the next action needs, without bulk",
+      "acceptance": "All 4 acceptance criteria of REQ-011 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-012",
+      "description": "The routine rack edit returns at most 2,048 bytes, and both sizes are recorded",
+      "acceptance": "All 4 acceptance criteria of REQ-012 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-013",
+      "description": "A one-part edit does not return the scene, at 18 parts and at 100 parts",
+      "acceptance": "All 4 acceptance criteria of REQ-013 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-014",
+      "description": "A refusal names the unchanged accepted revision",
+      "acceptance": "All 3 acceptance criteria of REQ-014 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-015",
+      "description": "A timeout is an unknown outcome until it is reconciled",
+      "acceptance": "All 4 acceptance criteria of REQ-015 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-016",
+      "description": "Artifacts are delivered as handles",
+      "acceptance": "All 4 acceptance criteria of REQ-016 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-017",
+      "description": "One card and topic help come from one capability registry",
+      "acceptance": "All 5 acceptance criteria of REQ-017 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-018",
+      "description": "The production adapter stands outside the trial tree and calls the product service directly",
+      "acceptance": "All 4 acceptance criteria of REQ-018 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-019",
+      "description": "The adapter's protocol behavior is shown by executed cases",
+      "acceptance": "All 6 acceptance criteria of REQ-019 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-020",
+      "description": "Blender 5.2.5 LTS is a separate, pinned external executable",
+      "acceptance": "All 4 acceptance criteria of REQ-020 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-021",
+      "description": "A procedural studio with fixed views produces a contact sheet",
+      "acceptance": "All 4 acceptance criteria of REQ-021 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-022",
+      "description": "The model receives a compact image, and a person a larger one",
+      "acceptance": "All 4 acceptance criteria of REQ-022 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-023",
+      "description": "Framing does not hide a change of scale",
+      "acceptance": "All 3 acceptance criteria of REQ-023 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-024",
+      "description": "Every image is bound to what produced it, and becomes stale after an edit",
+      "acceptance": "All 3 acceptance criteria of REQ-024 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-025",
+      "description": "A failed render changes nothing and presents nothing as fresh",
+      "acceptance": "All 3 acceptance criteria of REQ-025 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-026",
+      "description": "Rendering neither repairs nor reshapes the authored object",
+      "acceptance": "All 5 acceptance criteria of REQ-026 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-027",
+      "description": "A model performs the loop on the keyed rack through the ordinary interface",
+      "acceptance": "All 5 acceptance criteria of REQ-027 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-028",
+      "description": "The model's sessions include an invalid edit and a stale-revision attempt",
+      "acceptance": "All 4 acceptance criteria of REQ-028 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-029",
+      "description": "The interface is exercised on a second, small object",
+      "acceptance": "All 3 acceptance criteria of REQ-029 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-030",
+      "description": "The owner names and authorizes the model before its first session",
+      "acceptance": "All 3 acceptance criteria of REQ-030 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-031",
+      "description": "A short account records how the model used the interface",
+      "acceptance": "All 4 acceptance criteria of REQ-031 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-032",
+      "description": "Sizes and round trips are measured before and after on the same fixture",
+      "acceptance": "All 4 acceptance criteria of REQ-032 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-033",
+      "description": "Generated outputs stay outside Git and can be regenerated",
+      "acceptance": "All 4 acceptance criteria of REQ-033 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-034",
+      "description": "The routine driver resolves the macOS temporary directory itself",
+      "acceptance": "All 4 acceptance criteria of REQ-034 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-035",
+      "description": "The visual-verification environment is rechecked and prepared with Node.js 22",
+      "acceptance": "All 4 acceptance criteria of REQ-035 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-036",
+      "description": "A fast focused subset serves daily work without replacing a required check",
+      "acceptance": "All 2 acceptance criteria of REQ-036 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-037",
+      "description": "Obsolete lease narratives move from STATUS.md into preserved history",
+      "acceptance": "All 3 acceptance criteria of REQ-037 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-038",
+      "description": "The increment is delivered in the experimental lane",
+      "acceptance": "All 4 acceptance criteria of REQ-038 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-039",
+      "description": "Contracts are versioned by compatibility, and no new family is created",
+      "acceptance": "All 3 acceptance criteria of REQ-039 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-040",
+      "description": "GOAL's invariants and the ordinary ceilings hold through the new interface",
+      "acceptance": "All 3 acceptance criteria of REQ-040 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-041",
+      "description": "The checks that the changed scope requires are run, and main's known failures are classified",
+      "acceptance": "All 4 acceptance criteria of REQ-041 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-042",
+      "description": "An independent reviewer accepts the exact candidate",
+      "acceptance": "All 3 acceptance criteria of REQ-042 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-043",
+      "description": "The reviewed work is integrated, and the scope closes on the local closing state",
+      "acceptance": "All 3 acceptance criteria of REQ-043 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-044",
+      "description": "Results are described within their limits",
+      "acceptance": "All 2 acceptance criteria of REQ-044 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-045",
+      "description": "The scope stays small and inside its time box",
+      "acceptance": "All 4 acceptance criteria of REQ-045 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-046",
+      "description": "Nothing of a later stage is started",
+      "acceptance": "All 2 acceptance criteria of REQ-046 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "REQ-047",
+      "description": "Failures stay visible",
+      "acceptance": "All 2 acceptance criteria of REQ-047 in TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md (revision 2), which states the requirement in full.",
+      "status": "done",
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "id": "TASK-001",
+      "phase": "PHASE-001",
+      "title": "Reconcile the starting state and report it",
+      "requirements": [
+        "REQ-001"
+      ],
+      "depends_on": [],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C276/SESSION.md"
+      ],
+      "verification": [
+        "Run `git status --short --branch`, `git worktree list`, `git branch -vv`, `git stash list` and `git ls-remote --heads origin`, and compare the report with their output.",
+        "Run `.venv/bin/python tools/doctor_local.py` and `.venv/bin/python tools/chat_workflow.py check` and record their outcomes.",
+        "Run the plan helper's `show` and `validate` for this plan and compare the revision and the SHA-256 with the approved ones."
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C276/SESSION.md"
+      ]
+    },
+    {
+      "id": "TASK-002",
+      "phase": "PHASE-001",
+      "title": "Create the branch, the worktree and its environment",
+      "requirements": [
+        "REQ-001"
+      ],
+      "depends_on": [
+        "TASK-001"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C276/SESSION.md"
+      ],
+      "verification": [
+        "Run `git worktree add --no-track -b work/c276-authoring-loop ../OntoKin-worktrees/c276 origin/main` and read `git worktree list`.",
+        "In the worktree run `python3.12 tools/bootstrap_local.py --preview`, then `python3.12 tools/bootstrap_local.py`, then `.venv/bin/python tools/doctor_local.py`.",
+        "Run `git status --porcelain` in the worktree and expect no output."
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C276/SESSION.md"
+      ]
+    },
+    {
+      "id": "TASK-003",
+      "phase": "PHASE-001",
+      "title": "Create the task record and the declaration commit, and publish them",
+      "requirements": [
+        "REQ-001",
+        "REQ-005",
+        "REQ-045"
+      ],
+      "depends_on": [
+        "TASK-002"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C276/REQUIREMENTS.md",
+        "docs/workflow/tasks/C276/PLAN.md",
+        "docs/workflow/tasks/C276/task.json",
+        "docs/workflow/tasks/C276/SESSION.md",
+        "docs/workflow/CURRENT.json",
+        "TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/chat_workflow.py check` on the new records.",
+        "Run `shasum -a 256` on the committed requirements document and compare with ee145328a759bfc4d846554eb4de0fc2472659026b0105f68cd74ddf45bd0f4c.",
+        "Run `git show --stat` on the declaration commit and read the list of its paths.",
+        "Read `git ls-remote --heads origin` and `gh issue view` after publishing."
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C276/REQUIREMENTS.md",
+        "docs/workflow/tasks/C276/SESSION.md"
+      ]
+    },
+    {
+      "id": "TASK-004",
+      "phase": "PHASE-001",
+      "title": "Recall memory and review the records the work relies on",
+      "requirements": [
+        "REQ-001"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C276/SESSION.md"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/chat_workflow.py lookup QUERY --mode ranked --execution-mode local` with words of the interface, of the Blender installation and of the review, and record the queries.",
+        "Run `.venv/bin/python tools/chat_workflow.py memory-audit --path STATUS.md`, and the same for GOAL.md, AGENTS.md and tools/check_local.py, before these files are edited."
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C276/SESSION.md"
+      ]
+    },
+    {
+      "id": "TASK-005",
+      "phase": "PHASE-001",
+      "title": "Put the scope's owner decisions to the owner in one message",
+      "requirements": [
+        "REQ-020",
+        "REQ-030",
+        "REQ-033",
+        "REQ-035"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md"
+      ],
+      "verification": [
+        "Read the official release listing and the checksum file of Blender 5.2 without downloading the application, and compare the message with them.",
+        "Run `which -a node`, `node --version` and the version of every other Node installation found, and compare the message with the output.",
+        "Compare OWNER-DECISIONS.md with the owner's words in the session."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md"
+      ]
+    },
+    {
+      "id": "TASK-006",
+      "phase": "PHASE-002",
+      "title": "Write and commit the decision record",
+      "requirements": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-008",
+        "REQ-009"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/direction-20261130/DECISION.md"
+      ],
+      "verification": [
+        "Compare every quotation of the record with the requirements document's section 'Captured user intent'.",
+        "Read GOAL.md's deferral list and check that the record gives a disposition for each of its entries.",
+        "Run `git merge-base --is-ancestor` with the record's commit and the first commit that touches `ontokin/` or `pyproject.toml`.",
+        "Run the documentation verifier."
+      ],
+      "evidence": [
+        "docs/engineering/direction-20261130/DECISION.md"
+      ]
+    },
+    {
+      "id": "TASK-007",
+      "phase": "PHASE-002",
+      "title": "Update STATUS.md and CURRENT.json for the selected scope",
+      "requirements": [
+        "REQ-005",
+        "REQ-046"
+      ],
+      "depends_on": [
+        "TASK-006"
+      ],
+      "status": "done",
+      "artifacts": [
+        "STATUS.md",
+        "docs/workflow/CURRENT.json"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/chat_workflow.py check` and the documentation verifier.",
+        "Compare the unresolved failures that STATUS lists at the base revision with the changed file, one by one."
+      ],
+      "evidence": [
+        "STATUS.md",
+        "docs/workflow/CURRENT.json"
+      ]
+    },
+    {
+      "id": "TASK-008",
+      "phase": "PHASE-003",
+      "title": "Draft the GOAL.md change and show the owner the exact wording",
+      "requirements": [
+        "REQ-004"
+      ],
+      "depends_on": [
+        "TASK-006"
+      ],
+      "status": "done",
+      "artifacts": [
+        "GOAL.md",
+        "docs/workflow/tasks/C276/SESSION.md"
+      ],
+      "verification": [
+        "Run `git diff 7f8459ed -- GOAL.md` and show its output to the owner.",
+        "Compare the bytes of GOAL.md from the heading 'Invariants, budgets and completion' to the end of the file with the base revision.",
+        "Run the documentation verifier."
+      ],
+      "evidence": [
+        "GOAL.md",
+        "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md"
+      ]
+    },
+    {
+      "id": "TASK-009",
+      "phase": "PHASE-003",
+      "title": "Record the owner's approval of GOAL's wording and commit the approved text",
+      "requirements": [
+        "REQ-004",
+        "REQ-002"
+      ],
+      "depends_on": [
+        "TASK-008"
+      ],
+      "status": "done",
+      "artifacts": [
+        "GOAL.md",
+        "docs/engineering/direction-20261130/DECISION.md",
+        "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md"
+      ],
+      "verification": [
+        "Compare the approved text in OWNER-DECISIONS.md with `git diff 7f8459ed -- GOAL.md`.",
+        "Compare the bytes of GOAL.md from the heading 'Invariants, budgets and completion' to the end of the file with the base revision.",
+        "Run the documentation verifier."
+      ],
+      "evidence": [
+        "GOAL.md",
+        "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md",
+        "docs/engineering/direction-20261130/DECISION.md"
+      ]
+    },
+    {
+      "id": "TASK-010",
+      "phase": "PHASE-004",
+      "title": "Measure the existing route at the base revision",
+      "requirements": [
+        "REQ-032"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/authoring-loop-c276/measure/measure_routes.py",
+        "docs/engineering/authoring-loop-c276/measure/test_measure_routes.py",
+        "docs/engineering/authoring-loop-c276/evidence/MEASURES.json",
+        "docs/engineering/authoring-loop-c276/evidence/OUTPUTS.json"
+      ],
+      "verification": [
+        "Run the script's focused tests.",
+        "Run `git rev-parse 7f8459ed:ontokin HEAD:ontokin` and compare the two tree identities, and run `git diff 7f8459ed HEAD -- pyproject.toml` and expect no output.",
+        "Compare the starting source's SHA-256 with the corpus.",
+        "Compare the measured size of the `edit` response with the size that C275's report gives, and record a difference if there is one."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/MEASURES.json"
+      ]
+    },
+    {
+      "id": "TASK-011",
+      "phase": "PHASE-004",
+      "title": "Write the short specification with its declared bounds",
+      "requirements": [
+        "REQ-010",
+        "REQ-011",
+        "REQ-038",
+        "REQ-039"
+      ],
+      "depends_on": [
+        "TASK-006"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/authoring-interface/SPECIFICATION.md"
+      ],
+      "verification": [
+        "Read the specification against REQ-011 to REQ-017 and REQ-021 to REQ-025 and list each named field and bound.",
+        "Compare the commit of each bound with the commit of the test that checks it.",
+        "Run the documentation verifier."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-interface/SPECIFICATION.md"
+      ]
+    },
+    {
+      "id": "TASK-012",
+      "phase": "PHASE-004",
+      "title": "Build the capability registry and generate the card and the topic help",
+      "requirements": [
+        "REQ-017"
+      ],
+      "depends_on": [
+        "TASK-011"
+      ],
+      "status": "done",
+      "artifacts": [
+        "ontokin/authoring/registry.py",
+        "docs/engineering/authoring-interface/CARD.md",
+        "docs/engineering/authoring-interface/help/edit.md",
+        "tests/test_authoring_registry.py"
+      ],
+      "verification": [
+        "Run the registry's focused tests, the regeneration test among them.",
+        "Read the registry module's imports and confirm that no binding is computed from the membership sets of `ontokin/profile_capabilities.py`.",
+        "Measure the byte sizes of the card and of each help topic."
+      ],
+      "evidence": [
+        "tests/test_authoring_registry.py",
+        "docs/engineering/authoring-interface/CARD.md"
+      ]
+    },
+    {
+      "id": "TASK-013",
+      "phase": "PHASE-004",
+      "title": "Implement the identified interface and the concise edit result",
+      "requirements": [
+        "REQ-010",
+        "REQ-011",
+        "REQ-012",
+        "REQ-039",
+        "REQ-040"
+      ],
+      "depends_on": [
+        "TASK-010",
+        "TASK-011"
+      ],
+      "status": "done",
+      "artifacts": [
+        "ontokin/authoring/__init__.py",
+        "ontokin/authoring/interface.py",
+        "ontokin/authoring/__main__.py",
+        "pyproject.toml",
+        "tests/test_authoring_interface.py"
+      ],
+      "verification": [
+        "Run the interface's focused tests.",
+        "Run `git diff --stat 7f8459ed -- 'ontokin/*.py'` and expect no output, or list each changed file.",
+        "Run the existing tests `tests/test_program_agent.py`, `tests/test_program_protocol.py`, `tests/test_program_transactions.py` and `tests/test_agent_cli.py`.",
+        "Compare the historical service's implementation identity with sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80.",
+        "Read pyproject.toml's package list for the entry of the new subpackage; the built wheel itself is checked in TASK-042."
+      ],
+      "evidence": [
+        "tests/test_authoring_interface.py",
+        "docs/engineering/authoring-loop-c276/MEASURES.md"
+      ]
+    },
+    {
+      "id": "TASK-014",
+      "phase": "PHASE-004",
+      "title": "Add the 100-part fixture and keep results scoped and paged",
+      "requirements": [
+        "REQ-013"
+      ],
+      "depends_on": [
+        "TASK-013"
+      ],
+      "status": "done",
+      "artifacts": [
+        "examples/authoring/rack-100/bundle.json",
+        "tests/test_authoring_scoping.py"
+      ],
+      "verification": [
+        "Run the focused tests of the two fixtures.",
+        "Count the fixture's source objects through the existing inspection and expect 100.",
+        "Read the interface's code for a filter, a selector walk or a cursor of its own."
+      ],
+      "evidence": [
+        "tests/test_authoring_scoping.py",
+        "examples/authoring/rack-100/bundle.json"
+      ]
+    },
+    {
+      "id": "TASK-015",
+      "phase": "PHASE-004",
+      "title": "Implement refusals, unknown outcomes and reconciliation",
+      "requirements": [
+        "REQ-014",
+        "REQ-015"
+      ],
+      "depends_on": [
+        "TASK-013"
+      ],
+      "status": "done",
+      "artifacts": [
+        "ontokin/authoring/interface.py",
+        "tests/test_authoring_refusals.py"
+      ],
+      "verification": [
+        "Run the focused tests of the refusal and reconciliation cases.",
+        "After each refusal, read the store's accepted source and artifact bytes directly and compare their SHA-256 with the values before.",
+        "Read the code and confirm that reconciliation and cancellation go through the service's own `status` and `cancel` operations and that no second store of request identities is added."
+      ],
+      "evidence": [
+        "tests/test_authoring_refusals.py"
+      ]
+    },
+    {
+      "id": "TASK-016",
+      "phase": "PHASE-004",
+      "title": "Deliver artifacts as handles",
+      "requirements": [
+        "REQ-016"
+      ],
+      "depends_on": [
+        "TASK-013"
+      ],
+      "status": "done",
+      "artifacts": [
+        "ontokin/authoring/handles.py",
+        "tests/test_authoring_handles.py"
+      ],
+      "verification": [
+        "Run the focused tests of the handles.",
+        "Fetch the same accepted revision's GLB through the handle and through the `artifact` operation of `ontokin.agent/0.2`, and compare the SHA-256 of the two byte strings."
+      ],
+      "evidence": [
+        "tests/test_authoring_handles.py"
+      ]
+    },
+    {
+      "id": "TASK-017",
+      "phase": "PHASE-005",
+      "title": "Pin the protocol revisions and write the adapter",
+      "requirements": [
+        "REQ-018"
+      ],
+      "depends_on": [
+        "TASK-012",
+        "TASK-013"
+      ],
+      "status": "done",
+      "artifacts": [
+        "ontokin/authoring/mcp_server.py",
+        "docs/engineering/authoring-interface/SPECIFICATION.md",
+        "tests/test_authoring_mcp.py"
+      ],
+      "verification": [
+        "Start the adapter with an environment that holds only `PATH` and list its tools with a scripted client.",
+        "Run `git diff --stat 7f8459ed -- docs/engineering/localized-repair-c274` and expect no output.",
+        "Read `pyproject.toml` and the adapter's imports.",
+        "Count the adapter's files and lines."
+      ],
+      "evidence": [
+        "tests/test_authoring_mcp.py",
+        "docs/engineering/authoring-interface/SPECIFICATION.md"
+      ]
+    },
+    {
+      "id": "TASK-018",
+      "phase": "PHASE-005",
+      "title": "Execute the protocol cases against the running adapter",
+      "requirements": [
+        "REQ-012",
+        "REQ-015",
+        "REQ-016",
+        "REQ-019",
+        "REQ-038"
+      ],
+      "depends_on": [
+        "TASK-015",
+        "TASK-016",
+        "TASK-017"
+      ],
+      "status": "done",
+      "artifacts": [
+        "tests/test_authoring_mcp_cases.py",
+        "docs/engineering/authoring-loop-c276/evidence/PROTOCOL-CASES.json",
+        "docs/engineering/authoring-loop-c276/evidence/OUTPUTS.json"
+      ],
+      "verification": [
+        "Run the protocol cases with the scripted client over standard input and output and keep the exchange record outside the checkout.",
+        "After each refused or failed case, compare the store's accepted revision and artifact hashes with the values before.",
+        "Compare the list of cases in the evidence file with REQ-019's lines."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/PROTOCOL-CASES.json"
+      ]
+    },
+    {
+      "id": "TASK-019",
+      "phase": "PHASE-005",
+      "title": "Write the entry document",
+      "requirements": [
+        "REQ-018",
+        "REQ-010"
+      ],
+      "depends_on": [
+        "TASK-017"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/user-guide/authoring-interface.md"
+      ],
+      "verification": [
+        "Run each command of the entry document as written.",
+        "Run the documentation verifier."
+      ],
+      "evidence": [
+        "docs/user-guide/authoring-interface.md"
+      ]
+    },
+    {
+      "id": "TASK-020",
+      "phase": "PHASE-006",
+      "title": "Obtain the pinned Blender and record the dependency",
+      "requirements": [
+        "REQ-020"
+      ],
+      "depends_on": [
+        "TASK-005"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C276/SESSION.md",
+        "docs/engineering/authoring-loop-c276/evidence/BLENDER-DEPENDENCY.json"
+      ],
+      "verification": [
+        "Compare the SHA-256 of the downloaded image with the published value before the image is opened.",
+        "Run the executable with `--version` in an isolated environment and record what it reports.",
+        "Run `shasum -a 256` on the 4.3.2 executable and compare with 308713d52dfc2856d5099e66187f029d4c7435a0c07e95af1c3dbf98af18a753.",
+        "Run `.venv/bin/python tools/doctor_local.py` and `.venv/bin/python -m pip list` before and after, and compare."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/BLENDER-DEPENDENCY.json"
+      ]
+    },
+    {
+      "id": "TASK-021",
+      "phase": "PHASE-006",
+      "title": "Write the render script and its settings",
+      "requirements": [
+        "REQ-021",
+        "REQ-026"
+      ],
+      "depends_on": [
+        "TASK-006",
+        "TASK-020"
+      ],
+      "status": "done",
+      "artifacts": [
+        "ontokin/authoring/blender_studio.py",
+        "ontokin/authoring/preview_settings.py",
+        "tests/test_authoring_preview.py",
+        "docs/engineering/authoring-loop-c276/checks/test_render.py"
+      ],
+      "verification": [
+        "Render the frozen rack's GLB twice and compare the camera setups, the image dimensions and the image hashes.",
+        "Run the focused tests of the request's validation with a request that carries a path, a script and an extra argument.",
+        "Read the script for every call that changes mesh data.",
+        "View the contact sheet."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/PROTOCOL-CASES.json",
+        "docs/engineering/authoring-loop-c276/checks/test_render.py"
+      ]
+    },
+    {
+      "id": "TASK-022",
+      "phase": "PHASE-006",
+      "title": "Offer the preview through the interface",
+      "requirements": [
+        "REQ-022",
+        "REQ-038"
+      ],
+      "depends_on": [
+        "TASK-016",
+        "TASK-017",
+        "TASK-021"
+      ],
+      "status": "done",
+      "artifacts": [
+        "ontokin/authoring/preview.py",
+        "tests/test_authoring_preview.py"
+      ],
+      "verification": [
+        "Request a preview with the scripted client and check the content type, the pixel dimensions and the byte size of what the adapter returns.",
+        "Read an edit result and a card request and confirm that neither holds image content."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/PROTOCOL-CASES.json"
+      ]
+    },
+    {
+      "id": "TASK-023",
+      "phase": "PHASE-006",
+      "title": "Bind every image and keep the framing across revisions",
+      "requirements": [
+        "REQ-023",
+        "REQ-024"
+      ],
+      "depends_on": [
+        "TASK-022"
+      ],
+      "status": "done",
+      "artifacts": [
+        "ontokin/authoring/preview.py",
+        "docs/engineering/authoring-loop-c276/checks/test_render.py",
+        "docs/engineering/authoring-loop-c276/evidence/FRAMING-CONTROL.json"
+      ],
+      "verification": [
+        "Run the control with the two revisions of case V1 and compare the two images' camera records and the pixel extent of the changed finger.",
+        "Run the focused tests of staleness and of a preview request that names a candidate revision.",
+        "Recompute the GLB hash of a stored image's binding and compare it with the store."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/FRAMING-CONTROL.json"
+      ]
+    },
+    {
+      "id": "TASK-024",
+      "phase": "PHASE-006",
+      "title": "Make a failed render change nothing",
+      "requirements": [
+        "REQ-025"
+      ],
+      "depends_on": [
+        "TASK-022"
+      ],
+      "status": "done",
+      "artifacts": [
+        "ontokin/authoring/preview.py",
+        "docs/engineering/authoring-loop-c276/checks/test_render.py",
+        "docs/engineering/authoring-loop-c276/evidence/PROTOCOL-CASES.json"
+      ],
+      "verification": [
+        "Run the four failure cases through the adapter.",
+        "After each case, compare the store's accepted revision and artifact hashes with the values before, and list the preview directory for a partial file."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/PROTOCOL-CASES.json"
+      ]
+    },
+    {
+      "id": "TASK-025",
+      "phase": "PHASE-006",
+      "title": "Check the import and inspect normals and silhouettes",
+      "requirements": [
+        "REQ-026"
+      ],
+      "depends_on": [
+        "TASK-021"
+      ],
+      "status": "done",
+      "artifacts": [
+        "ontokin/authoring/blender_studio.py",
+        "docs/engineering/authoring-loop-c276/evidence/IMPORT-INSPECTION.json"
+      ],
+      "verification": [
+        "Run the import check on the rack's GLB and, as a control, on a copy with one moved vertex, and expect the control to fail.",
+        "Read the inspection record against the four views."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/IMPORT-INSPECTION.json"
+      ]
+    },
+    {
+      "id": "TASK-026",
+      "phase": "PHASE-007",
+      "title": "Record the owner's choice of model and client before the first session",
+      "requirements": [
+        "REQ-030"
+      ],
+      "depends_on": [
+        "TASK-005"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/authoring-loop-c276/MODEL-SESSIONS.md"
+      ],
+      "verification": [
+        "Compare the time of the record's commit with the start of the first session in its raw record.",
+        "Read the client's version without a model call and compare it with the record.",
+        "Compare the record with the owner's words in OWNER-DECISIONS.md."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/MODEL-SESSIONS.md"
+      ]
+    },
+    {
+      "id": "TASK-027",
+      "phase": "PHASE-007",
+      "title": "Prepare the second object as committed source",
+      "requirements": [
+        "REQ-029"
+      ],
+      "depends_on": [
+        "TASK-018",
+        "TASK-022"
+      ],
+      "status": "done",
+      "artifacts": [
+        "examples/authoring/second-object/bundle.json"
+      ],
+      "verification": [
+        "Read `git log` for the order of the object's commit and the tests' commits.",
+        "Validate and export the object through the existing `ontokin.agent/0.2` route with a scripted client.",
+        "Run `git diff --stat` between the object's commit and its parent and expect only paths under examples/authoring/second-object/."
+      ],
+      "evidence": [
+        "examples/authoring/second-object/bundle.json"
+      ]
+    },
+    {
+      "id": "TASK-028",
+      "phase": "PHASE-007",
+      "title": "Write the session instructions and the session launcher",
+      "requirements": [
+        "REQ-027",
+        "REQ-028",
+        "REQ-029",
+        "REQ-031"
+      ],
+      "depends_on": [
+        "TASK-022",
+        "TASK-026"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/authoring-loop-c276/sessions/INSTRUCTIONS-1-rack-loop.md",
+        "docs/engineering/authoring-loop-c276/sessions/INSTRUCTIONS-2-rack-refusals.md",
+        "docs/engineering/authoring-loop-c276/sessions/INSTRUCTIONS-3-second-object.md",
+        "docs/engineering/authoring-loop-c276/sessions/launch_session.py",
+        "docs/engineering/authoring-loop-c276/sessions/test_launch_session.py"
+      ],
+      "verification": [
+        "Run the launcher's focused tests.",
+        "Read the tool list that the client reports for the launcher's configuration, without a model call where the client permits it.",
+        "Read the instructions of the first session and confirm that they name no second edit."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/sessions/launch_session.py",
+        "docs/engineering/authoring-loop-c276/sessions/test_launch_session.py"
+      ]
+    },
+    {
+      "id": "TASK-029",
+      "phase": "PHASE-007",
+      "title": "Run the model's loop on the keyed rack",
+      "requirements": [
+        "REQ-027",
+        "REQ-022"
+      ],
+      "depends_on": [
+        "TASK-018",
+        "TASK-023",
+        "TASK-024",
+        "TASK-025",
+        "TASK-028"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/authoring-loop-c276/evidence/OUTPUTS.json",
+        "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json"
+      ],
+      "verification": [
+        "Read the raw session record for the order of the tool calls and for every message that is not the model's.",
+        "Compare the stored accepted source before and after each accepted edit and expect a difference in one parameter only.",
+        "Compare the session code that the contact sheet prints with the code that the model quotes (DEC-012).",
+        "View the contact sheets of the rack before and after the model's edits."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json",
+        "docs/engineering/authoring-loop-c276/ACCOUNT.md"
+      ]
+    },
+    {
+      "id": "TASK-030",
+      "phase": "PHASE-007",
+      "title": "Run the invalid edit and the stale-revision attempt in a model session",
+      "requirements": [
+        "REQ-028"
+      ],
+      "depends_on": [
+        "TASK-029"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/authoring-loop-c276/evidence/OUTPUTS.json",
+        "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json"
+      ],
+      "verification": [
+        "Read the raw session record for the two refusals and for the model's next call after each.",
+        "Compare the SHA-256 of the stored accepted source and of every stored artifact before and after each refusal."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json",
+        "docs/engineering/authoring-loop-c276/ACCOUNT.md"
+      ]
+    },
+    {
+      "id": "TASK-031",
+      "phase": "PHASE-007",
+      "title": "Run the model session on the second object",
+      "requirements": [
+        "REQ-029"
+      ],
+      "depends_on": [
+        "TASK-027",
+        "TASK-029"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/authoring-loop-c276/evidence/OUTPUTS.json",
+        "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json"
+      ],
+      "verification": [
+        "Read the raw session record for the inspection, the accepted edit and the delivered preview.",
+        "Search ontokin/authoring/ for the names and identifiers of the rack and of the second object, and expect no match outside examples and tests."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json",
+        "docs/engineering/authoring-loop-c276/ACCOUNT.md"
+      ]
+    },
+    {
+      "id": "TASK-032",
+      "phase": "PHASE-007",
+      "title": "Measure the concise interface and build the before and after table",
+      "requirements": [
+        "REQ-032",
+        "REQ-012",
+        "REQ-013"
+      ],
+      "depends_on": [
+        "TASK-010",
+        "TASK-014",
+        "TASK-018"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/authoring-loop-c276/evidence/MEASURES.json",
+        "docs/engineering/authoring-loop-c276/MEASURES.md",
+        "docs/engineering/authoring-loop-c276/evidence/OUTPUTS.json"
+      ],
+      "verification": [
+        "Run the measurement script at the code-final revision with the command that the table names, and compare its output with the table.",
+        "Compare the starting source's SHA-256 of both runs."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/MEASURES.md",
+        "docs/engineering/authoring-loop-c276/evidence/MEASURES.json"
+      ]
+    },
+    {
+      "id": "TASK-033",
+      "phase": "PHASE-007",
+      "title": "Write the account of how the model used the interface",
+      "requirements": [
+        "REQ-031",
+        "REQ-047"
+      ],
+      "depends_on": [
+        "TASK-029",
+        "TASK-030",
+        "TASK-031"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/authoring-loop-c276/ACCOUNT.md",
+        "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json"
+      ],
+      "verification": [
+        "Compare the account's list of tool calls and bytes with the raw session records.",
+        "Scan the committed account and SESSIONS.json for an email address, an account identifier and a home-directory path."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/ACCOUNT.md",
+        "docs/engineering/authoring-loop-c276/evidence/SESSIONS.json"
+      ]
+    },
+    {
+      "id": "TASK-034",
+      "phase": "PHASE-007",
+      "title": "Record the outputs: manifest, second copy and regeneration",
+      "requirements": [
+        "REQ-033"
+      ],
+      "depends_on": [
+        "TASK-031",
+        "TASK-032"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/authoring-loop-c276/evidence/OUTPUTS.json",
+        "docs/engineering/authoring-loop-c276/regenerate.py",
+        "docs/workflow/tasks/C276/SESSION.md"
+      ],
+      "verification": [
+        "Run `git ls-files` for GLB and image files and compare the result with the manifest's list of tracked fixtures.",
+        "Run the regeneration command in a clean detached worktree of the candidate and compare its result with the manifest.",
+        "Compute the SHA-256 of the archive at both places and compare with the manifest.",
+        "Run `git diff 7f8459ed -- .gitattributes .gitignore` and expect no output."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/OUTPUTS.json"
+      ]
+    },
+    {
+      "id": "TASK-035",
+      "phase": "PHASE-008",
+      "title": "Resolve the temporary directory in the routine driver",
+      "requirements": [
+        "REQ-034"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "done",
+      "artifacts": [
+        "tools/check_local.py",
+        "tests/test_local_checks.py",
+        "docs/development/LOCAL-SETUP.md"
+      ],
+      "verification": [
+        "Run `.venv/bin/python -B -m unittest tests.test_local_checks`.",
+        "Read the unit step's result of the driver run of TASK-042, which is started without the override, and compare its failing test IDs with main's recorded run.",
+        "Run the documentation verifier on the changed LOCAL-SETUP."
+      ],
+      "evidence": [
+        "tests/test_local_checks.py",
+        "docs/development/LOCAL-SETUP.md"
+      ]
+    },
+    {
+      "id": "TASK-036",
+      "phase": "PHASE-008",
+      "title": "Recheck Node and prepare the visual-verification profile",
+      "requirements": [
+        "REQ-035"
+      ],
+      "depends_on": [
+        "TASK-005"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/authoring-loop-c276/evidence/NODE.json",
+        "docs/workflow/tasks/C276/SESSION.md"
+      ],
+      "verification": [
+        "Run `which -a node` and the version of each Node found, and compare with the record.",
+        "Run `python3.12 tools/bootstrap_local.py --profile visual-verification --node NODE22 --preview` and read it before the setup runs.",
+        "Run `.venv/bin/python tools/doctor_local.py --profile visual-verification --node NODE22` and expect exit status 0.",
+        "Run `git status --porcelain` in the persistent clone before and after, and expect no new tracked change."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/NODE.json"
+      ]
+    },
+    {
+      "id": "TASK-037",
+      "phase": "PHASE-008",
+      "title": "Move the obsolete lease narratives into preserved history",
+      "requirements": [
+        "REQ-037"
+      ],
+      "depends_on": [
+        "TASK-007"
+      ],
+      "status": "done",
+      "artifacts": [
+        "STATUS.md",
+        "docs/engineering/authoring-loop-c276/history/MAIN-INTEGRATION-LEASE-HISTORY.md"
+      ],
+      "verification": [
+        "Compare each moved paragraph byte for byte with the same paragraph of STATUS.md at the base revision.",
+        "Run `git show --stat` on the commit and expect exactly the two files.",
+        "Run the documentation verifier and `.venv/bin/python tools/chat_workflow.py check` at that commit."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/history/MAIN-INTEGRATION-LEASE-HISTORY.md"
+      ]
+    },
+    {
+      "id": "TASK-038",
+      "phase": "PHASE-008",
+      "title": "Add the fast focused subset",
+      "requirements": [
+        "REQ-036"
+      ],
+      "depends_on": [
+        "TASK-018",
+        "TASK-024"
+      ],
+      "status": "done",
+      "artifacts": [
+        "tools/check_authoring.py",
+        "tests/test_check_authoring.py",
+        "docs/development/LOCAL-SETUP.md"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/check_authoring.py` and record its duration and its output.",
+        "Run the command's own focused test.",
+        "Read the scope's integration record and checks record for any citation of the subset in place of a required check."
+      ],
+      "evidence": [
+        "tests/test_check_authoring.py"
+      ]
+    },
+    {
+      "id": "TASK-039",
+      "phase": "PHASE-009",
+      "title": "Link the decision and the entry point from docs/README.md and AGENTS.md",
+      "requirements": [
+        "REQ-006"
+      ],
+      "depends_on": [
+        "TASK-006",
+        "TASK-019"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/README.md",
+        "AGENTS.md"
+      ],
+      "verification": [
+        "Run the documentation verifier.",
+        "Run `git diff 7f8459ed -- docs/README.md AGENTS.md` and read that it adds links only."
+      ],
+      "evidence": [
+        "docs/README.md",
+        "AGENTS.md"
+      ]
+    },
+    {
+      "id": "TASK-040",
+      "phase": "PHASE-009",
+      "title": "Rewrite README's opening from the delivered loop",
+      "requirements": [
+        "REQ-007"
+      ],
+      "depends_on": [
+        "TASK-029",
+        "TASK-034"
+      ],
+      "status": "done",
+      "artifacts": [
+        "README.md"
+      ],
+      "verification": [
+        "Compare each statement of the new opening with the evidence that it links.",
+        "Search README.md for the words of the later stages and read each match.",
+        "Run the documentation verifier."
+      ],
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "id": "TASK-041",
+      "phase": "PHASE-009",
+      "title": "Write the scope's report with its limits",
+      "requirements": [
+        "REQ-009",
+        "REQ-012",
+        "REQ-018",
+        "REQ-026",
+        "REQ-038",
+        "REQ-039",
+        "REQ-044",
+        "REQ-047"
+      ],
+      "depends_on": [
+        "TASK-025",
+        "TASK-032",
+        "TASK-033",
+        "TASK-034"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/authoring-loop-c276/REPORT.md",
+        "docs/engineering/authoring-loop-c276/README.md"
+      ],
+      "verification": [
+        "Read the report against REQ-044 and REQ-047, line by line.",
+        "Search every file that the branch changes for the phrases that REQ-044 excludes, and read each match.",
+        "Follow each link of the report to its record or image."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REPORT.md"
+      ]
+    },
+    {
+      "id": "TASK-042",
+      "phase": "PHASE-010",
+      "title": "Run the checks that the changed scope requires",
+      "requirements": [
+        "REQ-010",
+        "REQ-034",
+        "REQ-040",
+        "REQ-041",
+        "REQ-045"
+      ],
+      "depends_on": [
+        "TASK-035",
+        "TASK-038",
+        "TASK-039",
+        "TASK-040",
+        "TASK-041"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/authoring-loop-c276/evidence/CHECKS.json",
+        "docs/engineering/authoring-loop-c276/evidence/OUTPUTS.json"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/check_local.py --timeout 14400 --output-dir ../OntoKin-local/c276/checks/NEW_NAME` in a clean detached worktree of the code-final revision, without a `TMPDIR` override.",
+        "Compare the failing test IDs, the failure blocks, the skips and the test count of the unit step with main's recorded run at 3b723bd4.",
+        "Run `.venv/bin/python docs/engineering/localized-repair-c272/qualify.py --output-dir ../OntoKin-local/c276/checks/NEW_NAME` and read RESULTS.json.",
+        "List the wheel that C272's qualification built, or import the subpackage with the interpreter of its installation environment, and confirm that the installed package holds ontokin/authoring.",
+        "Run the protocol cases, the documentation verifier, `.venv/bin/python tools/chat_workflow.py check`, `.venv/bin/python tools/chat_workflow.py knowledge-summary --check` and the focused tests of the driver and of the new tool.",
+        "Run `git diff --stat 7f8459ed -- tests docs/language-design examples` and read every changed path for an expectation or fixture of a historical route."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "id": "TASK-043",
+      "phase": "PHASE-010",
+      "title": "Compare the preserved paths with the base revision",
+      "requirements": [
+        "REQ-004",
+        "REQ-008",
+        "REQ-009",
+        "REQ-020",
+        "REQ-033",
+        "REQ-046"
+      ],
+      "depends_on": [
+        "TASK-041"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/authoring-loop-c276/evidence/PRESERVATION.json"
+      ],
+      "verification": [
+        "Run `git diff --stat 7f8459ed HEAD` for the preserved paths of this plan and expect no output.",
+        "Run `shasum -a 256` on the 4.3.2 executable and compare with BD.",
+        "List the places of C275's raw records for a file newer than the scope's first commit.",
+        "Run `git diff --stat 7f8459ed HEAD -- docs/language-design 'ontokin/*.py' pyproject.toml` and read every changed path."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/PRESERVATION.json"
+      ]
+    },
+    {
+      "id": "TASK-044",
+      "phase": "PHASE-010",
+      "title": "Audit every requirement and every changed file",
+      "requirements": [
+        "REQ-038",
+        "REQ-039",
+        "REQ-044",
+        "REQ-045",
+        "REQ-046",
+        "REQ-047"
+      ],
+      "depends_on": [
+        "TASK-042",
+        "TASK-043"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md",
+        "docs/workflow/tasks/C276/task.json"
+      ],
+      "verification": [
+        "Run `git diff --name-status 7f8459ed HEAD` and compare the list with the audit.",
+        "Read the audit's evidence for each acceptance line and open each cited record.",
+        "Read the task record's working days against the session checkpoints."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/REQUIREMENTS-AUDIT.md"
+      ]
+    },
+    {
+      "id": "TASK-045",
+      "phase": "PHASE-010",
+      "title": "Obtain the independent review of the exact candidate",
+      "requirements": [
+        "REQ-042"
+      ],
+      "depends_on": [
+        "TASK-044"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/authoring-loop-c276/evidence/review-1/REVIEW.md",
+        "docs/engineering/authoring-loop-c276/evidence/review-1/RESPONSE.md"
+      ],
+      "verification": [
+        "Read the review record against the candidate's commit and against the requirements' list.",
+        "Read `git log` and confirm that the reviewer wrote no file of the candidate other than its review.",
+        "After a fix, run the checks that the changed files affect and read the re-review."
+      ],
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/review-1/REVIEW.md",
+        "docs/engineering/authoring-loop-c276/evidence/review-1/REVIEW-2.md",
+        "docs/engineering/authoring-loop-c276/evidence/review-1/RESPONSE.md"
+      ]
+    },
+    {
+      "id": "TASK-046",
+      "phase": "PHASE-011",
+      "title": "Integrate under the lease and verify the resulting main",
+      "requirements": [
+        "REQ-004",
+        "REQ-038",
+        "REQ-041",
+        "REQ-043"
+      ],
+      "depends_on": [
+        "TASK-009",
+        "TASK-045"
+      ],
+      "status": "in_progress",
+      "artifacts": [
+        "docs/workflow/tasks/C276/SESSION.md",
+        "docs/engineering/authoring-loop-c276/INTEGRATION.json",
+        "STATUS.md"
+      ],
+      "verification": [
+        "Read `git ls-remote origin refs/heads/main` after the merge and compare with the merge commit.",
+        "Read the pull request back with `gh pr view` and compare the merged head with the reviewed candidate.",
+        "Run `git diff --stat CANDIDATE MERGE -- ontokin tools tests examples pyproject.toml` and read it.",
+        "Run the named checks in a clean detached worktree of the resulting main."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-047",
+      "phase": "PHASE-011",
+      "title": "Resolve the branches and the worktrees",
+      "requirements": [
+        "REQ-043"
+      ],
+      "depends_on": [
+        "TASK-046"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/authoring-loop-c276/INTEGRATION.json"
+      ],
+      "verification": [
+        "Run `git worktree list`, `git branch -a` and `git ls-remote --heads origin` and compare with the record.",
+        "Run `cmp` on the untracked requirements document and the committed blob before the fast-forward."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-048",
+      "phase": "PHASE-011",
+      "title": "Close the scope: status, learning, time box and closing report",
+      "requirements": [
+        "REQ-005",
+        "REQ-043",
+        "REQ-045",
+        "REQ-046"
+      ],
+      "depends_on": [
+        "TASK-047"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "STATUS.md",
+        "docs/workflow/CURRENT.json",
+        "docs/workflow/tasks/C276/task.json",
+        "docs/workflow/tasks/C276/SESSION.md"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/chat_workflow.py check` and `.venv/bin/python tools/chat_workflow.py knowledge-summary --check`.",
+        "Run the plan helper's `show` and `validate` for this plan and put their result into the closing report.",
+        "Read `git ls-remote --heads origin` after the closing commit."
+      ],
+      "evidence": []
+    }
+  ],
+  "checks": [
+    {
+      "name": "routine driver at caf2b649 (no TMPDIR override), clean detached worktree",
+      "command": ".venv/bin/python tools/check_local.py --timeout 14400 --output-dir <OntoKin-local>/c276/checks/driver-caf2b649",
+      "result": "failed",
+      "required": false,
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "routine driver at caf2b649, classified against main's run at 3b723bd4: known baseline only",
+      "command": "comparison of failing test IDs, reasons and skips (CHECKS.json classification)",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "C272 qualification at caf2b649 (V1, V2, N1; 24 controls)",
+      "command": ".venv/bin/python -B docs/engineering/localized-repair-c272/qualify.py --output-dir <OntoKin-local>/c276/checks/c272-caf2b649",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "executed protocol cases at caf2b649",
+      "command": "C276_CASES_OUT=<dir> .venv/bin/python -B -m unittest discover -s tests -p test_authoring_mcp_cases.py -v",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/PROTOCOL-CASES.json"
+      ]
+    },
+    {
+      "name": "render checks and focused subset at caf2b649",
+      "command": ".venv/bin/python -B tools/check_authoring.py",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "regeneration in a fresh checkout of caf2b649 compared with the manifest",
+      "command": ".venv/bin/python -B docs/engineering/authoring-loop-c276/regenerate.py --output-dir <OntoKin-local>/c276/regenerate/check-caf2b649",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "documentation verifier, workflow check and knowledge-summary check",
+      "command": "verify_reorganization.py; chat_workflow.py check; chat_workflow.py knowledge-summary --check",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "independent review of caf2b649 (review 1 and re-review)",
+      "command": "a separate subagent with fresh context in its own worktree c276-review",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/authoring-loop-c276/evidence/review-1/REVIEW-2.md"
+      ]
+    }
+  ],
+  "completion": {
+    "implementation_commit": null,
+    "merge_commit": null,
+    "pull_request": "https://github.com/Omegapy/OntoKin/pull/297",
+    "branch_disposition": "active",
+    "evidence": []
+  },
+  "next_action": "TASK-046: acquire the main integration lease, merge the lease commit into the branch, merge PR297 against the exact head, verify the resulting main; then TASK-047 and TASK-048.",
+  "scope_issue": "https://github.com/Omegapy/OntoKin/issues/296",
+  "sources": {
+    "requirements": {
+      "id": "TRD-20261130-430113A4",
+      "revision": 2,
+      "approved_content_revision": 1,
+      "path": "TRDs/trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md",
+      "sha256": "ee145328a759bfc4d846554eb4de0fc2472659026b0105f68cd74ddf45bd0f4c",
+      "history": "The owner approved the content of revision 1 in conversation on 2026-11-30; revision 2 is its trd_done record and differs only in its metadata block."
+    },
+    "plan": {
+      "id": "PLAN-20261130-50B5C661",
+      "approved_revision": 3,
+      "canonical_sha256": "de460b6d88b9a6077e5ef8fbc0b68e7d3321912805d7d6d65cd0a4fc6f89c8fa",
+      "location": "Untracked plan tracker in the owner's main checkout; not committed while the plan runs (DEC-004). This record is the acceptance ledger; a mismatch is reported, not synchronized."
+    },
+    "authority": "Owner instruction of 2026-11-30 (about 19:40Z) in conversation, given as a session goal: \"execute `Implementation_Plans/Plan_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30_50B5C661\\`\". Under DEC-003 this instruction is the selection of the scope.",
+    "recommendation_base": "7f8459ede6707f3cb44d1aab9eb47e6730988440",
+    "decisions_after_base": [
+      "2026-11-30: the owner approved TRD-20261130-430113A4, revision 1 (recorded as revision 2, state trd_done).",
+      "2026-11-30: the owner approved DEC-001 to DEC-017 of PLAN-20261130-50B5C661 as written with the words \"I approve\", and the plan was marked ready (revision 3, 19:37:04Z).",
+      "2026-11-30 (about 19:40Z): the owner instructed execution of that exact ready plan, which selects this scope (DEC-003).",
+      "No commit exists after the base: the observed main equals 7f8459ede6707f3cb44d1aab9eb47e6730988440."
+    ]
+  },
+  "time_box": {
+    "working_days_allowed": 3,
+    "definition": "A working day is a calendar day on which the scope's session worked, as the checkpoints show (DEC-016).",
+    "first_working_day": "2026-11-30",
+    "inspectable_result": "The working loop: the adapter that the owner can start, the contact sheets of the rack before and after a model's edits, the measured size of the routine edit, and the account.",
+    "working_days_used": [
+      "2026-11-30"
+    ],
+    "smaller_result_or_revised_decision": null
+  },
+  "owner_decisions": [
+    {
+      "decision": "Blender 5.2.5 download (REQ-020)",
+      "asked_at": "TASK-005",
+      "answer": "Approve download",
+      "date": "2026-11-30",
+      "record": "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md"
+    },
+    {
+      "decision": "model, client and authorization (REQ-030)",
+      "asked_at": "TASK-005",
+      "answer": "Approve as proposed (claude-opus-5-5, effort medium, Claude Code on the subscription, at most six sessions)",
+      "date": "2026-11-30",
+      "record": "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md"
+    },
+    {
+      "decision": "visual profile preparation (REQ-035, DEC-014)",
+      "asked_at": "TASK-005",
+      "answer": "Approve both steps",
+      "date": "2026-11-30",
+      "record": "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md"
+    },
+    {
+      "decision": "second copy of the raw session records (DEC-013)",
+      "asked_at": "TASK-005",
+      "answer": "Mac internal disk",
+      "date": "2026-11-30",
+      "record": "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md"
+    },
+    {
+      "decision": "GOAL.md's exact wording (REQ-004)",
+      "asked_at": "TASK-009",
+      "answer": "Approve as drafted",
+      "date": "2026-11-30",
+      "record": "docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md"
+    }
+  ],
+  "blockers": [],
+  "owner_waivers": [],
+  "tracker_reports": []
+}
