@@ -1,0 +1,46 @@
+# C275 effort
+
+This record serves REQ-020 and REQ-029. It lists the working time and the model usage of this
+scope's own steps while the work is done, and it is extended at each task boundary. It keeps
+the effort of the scope apart from what an attempt of the measured run consumes. Per-attempt
+consumption is in the run's official results and the report's tables, and the setup effort of
+the routes is in C273's and C274's records, which the report cites.
+
+## How each quantity is taken
+
+As in [C274's effort record](../localized-repair-c274/SETUP-EFFORT.md):
+
+- **Working time** is measured. It is the elapsed wall-clock interval between two timestamps
+  that the session's own commands printed (`date -u`) or that a tool reported, at the start
+  and at the end of the work that an entry names. Time between two entries is not attributed
+  to either of them. It is the elapsed time of one agent session on this host, waiting for
+  tools included. It is not the effort of a person and not a count of active minutes. For a
+  worker it is the interval between its assignment and its return as the Director observed
+  them.
+- **Model usage of development:** the Claude desktop application reports no cumulative token
+  count for a session, a task or a worker. It is therefore entered as **unavailable**. Whatever
+  the application reports about a worker's usage when the worker returns is recorded as
+  reported.
+- **Model usage of the measured run** is the run's own, taken from the provider's usage
+  figures in the attempt records. It is reported in the report's tables and is not entered
+  here.
+- **Measured** values come from observed timestamps or tool output. **Estimates** are labelled
+  as such. No cost is divided over an assumed number of future tasks, and no figure in money
+  is given.
+- **Category** is one of:
+  - **records:** task records, decision and launch records, the report;
+  - **launch:** the launch helpers, the measurements, the launch and the following of the run;
+  - **preservation:** the inventory, the archive and its copy;
+  - **analysis:** the scripts, tables, token parts, accounts and annotations;
+  - **checks;**
+  - **review;**
+  - **environment;**
+  - **integration.**
+
+## Entries
+
+| Task | Category | What was done | Start (UTC) | End (UTC) | Working time (measured) | Model usage |
+| --- | --- | --- | --- | --- | --- | --- |
+| TASK-001 | records | Startup reads (entry document, AGENTS, GOAL, STATUS, ROLE, registry, CURRENT, PROTOCOL, the plan and its phases, the TRD), state reconciliation, doctor and workflow check, plan helper `show` and `validate`, client identity, startup report | about 03:25 (the instruction; first printed timestamp 03:28:35) | 03:29 | about 4 min | unavailable |
+| TASK-002 | environment | Fetch, branch and worktree from `origin/main` at `e4236225`, setup preview and setup of the worktree's `.venv`, doctor, interpreter digests | 03:29 | 03:30 | about 1 min | unavailable |
+| TASK-003 | records | Task record (requirements, plan, ledger generated from the plan tracker, session checkpoint), the scope's README and this record, the TRD copied and compared byte for byte | 03:30 | 03:35 | about 5 min | unavailable |

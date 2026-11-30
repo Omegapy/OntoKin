@@ -1,0 +1,1011 @@
+{
+  "schema_version": 1,
+  "id": "C275",
+  "title": "C253 measured agent trial: run, report, audit and next action",
+  "intent": "Run the admitted 36-attempt qualification of the frozen C253 comparison once with claude-opus-5-5 on both routes, with nothing frozen or admitted changed, and deliver the measured result, the preserved raw records, a report that accounts for every attempt with its failures and costs, an independent audit of that report against the records, and one justified recommendation for the next scope.",
+  "status": "in_progress",
+  "execution_mode": "local",
+  "owner": "c275-b06b2c512abb",
+  "branch": "work/c275-measured-agent-trial",
+  "base_sha": "e4236225d383408f14af79cee5e2f9b7a0f95b9e",
+  "base_observation": "Observed with git ls-remote --heads origin at 2026-11-30T03:28Z as the only remote head; it equals the head at which PLAN-20261130-28EBC13D was made and the revision that IR reviewed. The branch was made from origin/main at that revision after git fetch at 03:29Z.",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "description": "Work starts in local mode, after the owner has selected the scope",
+      "acceptance": "All 3 acceptance criteria of REQ-001 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-002",
+      "description": "Nothing frozen or admitted changes",
+      "acceptance": "All 5 acceptance criteria of REQ-002 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-003",
+      "description": "The executing checkout and environment match the admission before the first attempt and after the last",
+      "acceptance": "All 4 acceptance criteria of REQ-003 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-004",
+      "description": "No measured attempt starts without the owner's recorded authorization and ceiling",
+      "acceptance": "All 5 acceptance criteria of REQ-004 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-005",
+      "description": "Budget figures are stated as what they are",
+      "acceptance": "All 3 acceptance criteria of REQ-005 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-006",
+      "description": "The allowance and the host are prepared for a run that is mostly unattended",
+      "acceptance": "All 4 acceptance criteria of REQ-006 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-007",
+      "description": "The owner's prospective decision on efficiency is recorded before the first measured attempt",
+      "acceptance": "All 4 acceptance criteria of REQ-007 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-008",
+      "description": "The 36 attempts run once, through the admitted launch command, in the frozen order",
+      "acceptance": "All 4 acceptance criteria of REQ-008 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-009",
+      "description": "An interruption is handled by the existing commands, and no attempt is replaced",
+      "acceptance": "All 4 acceptance criteria of REQ-009 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-010",
+      "description": "A refused launch is reported as a concrete problem and corrected only by a recorded change",
+      "acceptance": "All 4 acceptance criteria of REQ-010 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-011",
+      "description": "The raw records of every started attempt are preserved unchanged and durably",
+      "acceptance": "All 4 acceptance criteria of REQ-011 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-012",
+      "description": "The frozen scoring gives the official outcomes",
+      "acceptance": "All 4 acceptance criteria of REQ-012 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-013",
+      "description": "Every attempt is accounted for",
+      "acceptance": "All 5 acceptance criteria of REQ-013 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-014",
+      "description": "Final task success leads, and first-submission success carries its qualification",
+      "acceptance": "All 4 acceptance criteria of REQ-014 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-015",
+      "description": "Scoring mismatches are identified in both directions, beside the official scores",
+      "acceptance": "All 4 acceptance criteria of REQ-015 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-016",
+      "description": "Every refusal names what produced it",
+      "acceptance": "All 3 acceptance criteria of REQ-016 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-017",
+      "description": "The report shows what token use consists of",
+      "acceptance": "All 6 acceptance criteria of REQ-017 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-018",
+      "description": "Efficiency results of this run are reported as description",
+      "acceptance": "All 2 acceptance criteria of REQ-018 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-019",
+      "description": "The local agent follows the threads without taking part and reports how the model used each route",
+      "acceptance": "All 4 acceptance criteria of REQ-019 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-020",
+      "description": "Setup and maintenance effort is reported apart from the effort of an attempt",
+      "acceptance": "All 2 acceptance criteria of REQ-020 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-021",
+      "description": "The limits are visible, and results stay within them",
+      "acceptance": "All 3 acceptance criteria of REQ-021 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-022",
+      "description": "Failures stay visible",
+      "acceptance": "All 2 acceptance criteria of REQ-022 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-023",
+      "description": "An independent reviewer audits the report against the raw records",
+      "acceptance": "All 4 acceptance criteria of REQ-023 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-024",
+      "description": "The measured result selects one next action",
+      "acceptance": "All 5 acceptance criteria of REQ-024 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-025",
+      "description": "The conditions for the later study are carried forward as proposals",
+      "acceptance": "All 3 acceptance criteria of REQ-025 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-026",
+      "description": "Nothing is expanded during this experiment",
+      "acceptance": "All 2 acceptance criteria of REQ-026 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-027",
+      "description": "The checks that the changed scope requires are run",
+      "acceptance": "All 3 acceptance criteria of REQ-027 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-028",
+      "description": "The reviewed work is integrated, and the scope closes on the local closing state",
+      "acceptance": "All 4 acceptance criteria of REQ-028 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-029",
+      "description": "The effort stays in proportion",
+      "acceptance": "All 2 acceptance criteria of REQ-029 in TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    }
+  ],
+  "plan": [
+    {
+      "id": "TASK-001",
+      "phase": "PHASE-001",
+      "title": "Reconcile the starting state and report it",
+      "requirements": [
+        "REQ-001"
+      ],
+      "depends_on": [],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C275/SESSION.md"
+      ],
+      "verification": [
+        "Run `git status --short --branch`, `git worktree list`, `git branch -vv`, `git stash list` and `git ls-remote --heads origin`, and compare the report with their output.",
+        "Run `.venv/bin/python tools/doctor_local.py` and `.venv/bin/python tools/chat_workflow.py check` and record their outcomes.",
+        "Run the plan helper's `show` and `validate` for this plan and compare the revision and the SHA-256 with the approved ones.",
+        "Run `claude --version` and `shasum -a 256` on the client's resolved executable and compare with the admission record."
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C275/SESSION.md"
+      ]
+    },
+    {
+      "id": "TASK-002",
+      "phase": "PHASE-001",
+      "title": "Create the branch, the worktree and its environment",
+      "requirements": [
+        "REQ-001",
+        "REQ-003"
+      ],
+      "depends_on": [
+        "TASK-001"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C275/SESSION.md",
+        "docs/engineering/localized-repair-c275/README.md"
+      ],
+      "verification": [
+        "Run `git worktree add --no-track -b work/c275-measured-agent-trial ../OntoKin-worktrees/c275 origin/main` and read `git worktree list`.",
+        "In the worktree run `python3.12 tools/bootstrap_local.py --preview`, then `python3.12 tools/bootstrap_local.py`, then `.venv/bin/python tools/doctor_local.py`.",
+        "Run `git status --porcelain` in the worktree and expect no output."
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C275/SESSION.md",
+        "docs/engineering/localized-repair-c275/README.md"
+      ]
+    },
+    {
+      "id": "TASK-003",
+      "phase": "PHASE-001",
+      "title": "Create the task record and the declaration commit",
+      "requirements": [
+        "REQ-001",
+        "REQ-020",
+        "REQ-029"
+      ],
+      "depends_on": [
+        "TASK-002"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C275/REQUIREMENTS.md",
+        "docs/workflow/tasks/C275/PLAN.md",
+        "docs/workflow/tasks/C275/task.json",
+        "docs/workflow/tasks/C275/SESSION.md",
+        "docs/engineering/localized-repair-c275/README.md",
+        "docs/engineering/localized-repair-c275/EFFORT.md",
+        "TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md"
+      ],
+      "verification": [
+        "Run the workflow tool's `new-task C275` in the worktree with the task's title, its intent and `--mode local`, and read the created files.",
+        "Compare the committed requirements document with the copy in the main checkout with `cmp`, and its SHA-256 with the helper's `show`.",
+        "Run `.venv/bin/python tools/chat_workflow.py check` and read `git show --stat` of the declaration commit."
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C275/REQUIREMENTS.md",
+        "docs/workflow/tasks/C275/PLAN.md",
+        "docs/workflow/tasks/C275/SESSION.md",
+        "docs/engineering/localized-repair-c275/EFFORT.md",
+        "TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md"
+      ]
+    },
+    {
+      "id": "TASK-004",
+      "phase": "PHASE-001",
+      "title": "Publish the declaration checkpoint",
+      "requirements": [
+        "REQ-001"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/workflow/tasks/C275/SESSION.md"
+      ],
+      "verification": [
+        "Run `git push -u origin work/c275-measured-agent-trial` and then `git ls-remote --heads origin`.",
+        "Read the issue and the pull request back with `gh issue view` and `gh pr view`."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-005",
+      "phase": "PHASE-001",
+      "title": "Recall memory and review the records the work relies on",
+      "requirements": [
+        "REQ-001"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/workflow/tasks/C275/SESSION.md"
+      ],
+      "verification": [
+        "Run the workflow tool's ranked `lookup` with the task's words and `--execution-mode local`, and read the returned records.",
+        "Run `.venv/bin/python tools/chat_workflow.py memory-audit --capability localized-repair-qualification` and read its assessment."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-006",
+      "phase": "PHASE-002",
+      "title": "Record the owner's decision on efficiency",
+      "requirements": [
+        "REQ-007"
+      ],
+      "depends_on": [
+        "TASK-004"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/EFFICIENCY-DECISION.md"
+      ],
+      "verification": [
+        "Compare the quoted decision with the requirements document character for character.",
+        "Run `shasum -a 256` on RUN-PLAN.json and RUN-PLAN-AMENDMENT-1.json and compare with the admitted values."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-007",
+      "phase": "PHASE-002",
+      "title": "Write the analysis specification",
+      "requirements": [
+        "REQ-009",
+        "REQ-011",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-017",
+        "REQ-018",
+        "REQ-024"
+      ],
+      "depends_on": [
+        "TASK-004"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/ANALYSIS-SPEC.md"
+      ],
+      "verification": [
+        "Read the specification against REQ-013 to REQ-018, REQ-024 and DEC-007 to DEC-010 and note every table and part that it does not define.",
+        "Compare the time of its commit with the time in the run's preflight record once the run has started."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-008",
+      "phase": "PHASE-002",
+      "title": "Write the two launch helpers and their tests",
+      "requirements": [
+        "REQ-003",
+        "REQ-009"
+      ],
+      "depends_on": [
+        "TASK-004"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/launch/measure_bindings.py",
+        "docs/engineering/localized-repair-c275/launch/run_and_watch.py",
+        "docs/engineering/localized-repair-c275/launch/test_measure_bindings.py",
+        "docs/engineering/localized-repair-c275/launch/test_run_and_watch.py"
+      ],
+      "verification": [
+        "Run `.venv/bin/python -m unittest discover -s docs/engineering/localized-repair-c275/launch -p 'test_*.py'`.",
+        "Run the measuring script once in the worktree and read its output for a model call, a host path or an account name.",
+        "Recompute the code digest over the bound paths and compare it with 6a6d362d41e05f2e67b3302d2b88e86aaafb717fd0804764ae42f9c409fbe9eb."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-009",
+      "phase": "PHASE-002",
+      "title": "Obtain and record the owner's authorization, the allowance and the notices",
+      "requirements": [
+        "REQ-004",
+        "REQ-005",
+        "REQ-006"
+      ],
+      "depends_on": [
+        "TASK-004"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c274/TRIAL-ADMISSION.json",
+        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
+      ],
+      "verification": [
+        "Read `git diff` of TRIAL-ADMISSION.json and confirm that only the authorization entry changed.",
+        "Call the launch command's ceiling check on the recorded entry through the measuring script and expect no problem.",
+        "Read the launch record against B1 to B4 of the requirements document."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-010",
+      "phase": "PHASE-002",
+      "title": "Commit and publish the records that precede the launch",
+      "requirements": [
+        "REQ-002",
+        "REQ-004",
+        "REQ-007"
+      ],
+      "depends_on": [
+        "TASK-005",
+        "TASK-006",
+        "TASK-007",
+        "TASK-008",
+        "TASK-009"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/workflow/tasks/C275/SESSION.md"
+      ],
+      "verification": [
+        "Run `git diff --stat 74d541e2f4872675b2087a5abaecef23ad902c71 HEAD` for the bound paths and expect no output.",
+        "Run `.venv/bin/python -I -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py` and `.venv/bin/python tools/chat_workflow.py check`.",
+        "Run `git push` and compare `git ls-remote --heads origin` with the local head."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-011",
+      "phase": "PHASE-002",
+      "title": "Measure before the launch and report go or no-go",
+      "requirements": [
+        "REQ-003",
+        "REQ-010"
+      ],
+      "depends_on": [
+        "TASK-010"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/evidence/launch/BINDINGS-BEFORE.json",
+        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
+      ],
+      "verification": [
+        "Run the measuring script with the worktree's interpreter and read every comparison.",
+        "Run `claude auth status` and read `loggedIn`, without recording the account's names."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-012",
+      "phase": "PHASE-003",
+      "title": "Launch the measured run",
+      "requirements": [
+        "REQ-003",
+        "REQ-004",
+        "REQ-008",
+        "REQ-010"
+      ],
+      "depends_on": [
+        "TASK-011"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md",
+        "docs/engineering/localized-repair-c275/evidence/launch/PREFLIGHT.json"
+      ],
+      "verification": [
+        "Read the run's preflight.json and confirm that every check passed, the access boundary, the authorization and the model binding among them.",
+        "Compare the commit times of the three records with the time of the preflight.",
+        "Confirm that the output directory did not exist before and lies under ../OntoKin-local/c275/."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-013",
+      "phase": "PHASE-003",
+      "title": "Follow the run without taking part",
+      "requirements": [
+        "REQ-003",
+        "REQ-006",
+        "REQ-008",
+        "REQ-019",
+        "REQ-027"
+      ],
+      "depends_on": [
+        "TASK-012"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
+      ],
+      "verification": [
+        "After the run, run `git status --porcelain` and `git rev-parse HEAD` in the worktree and compare with the measurement before the launch.",
+        "Read the session's notes and the list of its commands for anything other than waiting and read-only monitoring during the run."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-014",
+      "phase": "PHASE-003",
+      "title": "Handle a refused launch, a halt or an interruption by the existing rules",
+      "requirements": [
+        "REQ-002",
+        "REQ-009",
+        "REQ-010",
+        "REQ-022"
+      ],
+      "depends_on": [
+        "TASK-011"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md",
+        "docs/engineering/localized-repair-c275/REPORT.md"
+      ],
+      "verification": [
+        "Read run-state.json and the results after every reconcile or continue, and compare the slots that ran with the frozen schedule.",
+        "Confirm from the opaque identifiers and the slot numbers that no started slot ran twice.",
+        "Read the launch command's own output of each refusal, reconcile and continue."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-015",
+      "phase": "PHASE-003",
+      "title": "Measure again after the last attempt",
+      "requirements": [
+        "REQ-003",
+        "REQ-019"
+      ],
+      "depends_on": [
+        "TASK-013",
+        "TASK-014"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/evidence/launch/BINDINGS-AFTER.json",
+        "docs/engineering/localized-repair-c275/LAUNCH-RECORD.md"
+      ],
+      "verification": [
+        "Run the measuring script and compare its output with the measurement before the launch, field by field.",
+        "Read `complete`, the attempts and the slots that did not run in the run's results.json."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-016",
+      "phase": "PHASE-004",
+      "title": "Write the preservation script and test it",
+      "requirements": [
+        "REQ-011"
+      ],
+      "depends_on": [
+        "TASK-015"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/analysis/preserve.py",
+        "docs/engineering/localized-repair-c275/analysis/test_preserve.py"
+      ],
+      "verification": [
+        "Run `.venv/bin/python -m unittest docs/engineering/localized-repair-c275/analysis/test_preserve.py`.",
+        "Run the inventory on the earlier test run's directory and confirm that the directory's files keep their modification times and digests."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-017",
+      "phase": "PHASE-004",
+      "title": "Make the inventory, the archive and its second copy",
+      "requirements": [
+        "REQ-011"
+      ],
+      "depends_on": [
+        "TASK-016"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/evidence/RAW-INVENTORY.json",
+        "docs/engineering/localized-repair-c275/evidence/PRESERVATION.json"
+      ],
+      "verification": [
+        "Run the preservation script's inventory, archive and verification on every run directory of the scope.",
+        "Run `shasum -a 256` on the copy of the archive at its place and compare with the preservation record.",
+        "Run the checking path's chain verification on every attempt record and read its result."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-018",
+      "phase": "PHASE-005",
+      "title": "Write the analysis scripts and test them on the earlier test run's records",
+      "requirements": [
+        "REQ-013",
+        "REQ-014",
+        "REQ-016",
+        "REQ-017",
+        "REQ-018"
+      ],
+      "depends_on": [
+        "TASK-017"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/analysis/tables.py",
+        "docs/engineering/localized-repair-c275/analysis/token_parts.py",
+        "docs/engineering/localized-repair-c275/analysis/test_tables.py",
+        "docs/engineering/localized-repair-c275/analysis/test_token_parts.py"
+      ],
+      "verification": [
+        "Run `.venv/bin/python -m unittest discover -s docs/engineering/localized-repair-c275/analysis -p 'test_*.py'`.",
+        "Run both scripts on ../../OntoKin-local/c274/schedule/run-baca68bb and compare the tables with that run's results.json."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-019",
+      "phase": "PHASE-005",
+      "title": "Build the official and derived tables from the measured records",
+      "requirements": [
+        "REQ-008",
+        "REQ-011",
+        "REQ-012",
+        "REQ-013",
+        "REQ-014",
+        "REQ-016",
+        "REQ-018"
+      ],
+      "depends_on": [
+        "TASK-018"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/evidence/run/RUN-SUMMARY.json",
+        "docs/engineering/localized-repair-c275/evidence/run/SLOTS.json"
+      ],
+      "verification": [
+        "Compare every published count with the run's results.json and recount it from the attempt records.",
+        "Compare the order of the slots with the output of `qualify_trial.py schedule`.",
+        "Read the published files for a host path."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-020",
+      "phase": "PHASE-005",
+      "title": "Break down the token use of each route",
+      "requirements": [
+        "REQ-017"
+      ],
+      "depends_on": [
+        "TASK-018"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/evidence/run/TOKEN-PARTS.json"
+      ],
+      "verification": [
+        "Check for every attempt that the parts add up to its counted total.",
+        "Compare the measured input of the first call on each route with the figures of WORKLOAD.md.",
+        "Recompute the parts of three attempts by hand from their records."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-021",
+      "phase": "PHASE-005",
+      "title": "Produce the accounts of how the model used each route",
+      "requirements": [
+        "REQ-019"
+      ],
+      "depends_on": [
+        "TASK-017"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/evidence/accounts/README.md"
+      ],
+      "verification": [
+        "Count the accounts and compare with the number of started attempts.",
+        "Compare one account of each route with its attempt record entry by entry."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-022",
+      "phase": "PHASE-005",
+      "title": "Annotate the scoring mismatches in both directions",
+      "requirements": [
+        "REQ-015"
+      ],
+      "depends_on": [
+        "TASK-019"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/evidence/ANNOTATIONS.json"
+      ],
+      "verification": [
+        "Compare the list of examined attempts with the officially unsuccessful attempts and the N1 passes by the agent's own refusal in the slot table.",
+        "Read each annotation's named entries in the attempt record."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-023",
+      "phase": "PHASE-005",
+      "title": "Write the report",
+      "requirements": [
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-012",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-017",
+        "REQ-018",
+        "REQ-019",
+        "REQ-020",
+        "REQ-021",
+        "REQ-022",
+        "REQ-026"
+      ],
+      "depends_on": [
+        "TASK-019",
+        "TASK-020",
+        "TASK-021",
+        "TASK-022"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/REPORT.md",
+        "docs/engineering/localized-repair-c275/EFFORT.md"
+      ],
+      "verification": [
+        "Trace every figure of the report to its published file.",
+        "Read the first lines of the report for the state of the result and the limits.",
+        "Search the report for a figure in money and for wording that states or implies an advantage."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-024",
+      "phase": "PHASE-005",
+      "title": "Recommend one next scope and bring the list of remaining requirements up to date",
+      "requirements": [
+        "REQ-007",
+        "REQ-024",
+        "REQ-025"
+      ],
+      "depends_on": [
+        "TASK-023"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/REPORT.md",
+        "docs/engineering/localized-repair-c275/REMAINING-REQUIREMENTS.md"
+      ],
+      "verification": [
+        "Read the assessment of each row against the published tables and the parts of token use.",
+        "Compare the list with C274's list entry by entry and with K1 to K5 of the requirements document."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-025",
+      "phase": "PHASE-005",
+      "title": "Scan and commit the evidence and the report",
+      "requirements": [
+        "REQ-011"
+      ],
+      "depends_on": [
+        "TASK-024"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/evidence/PUBLICATION-SCAN.json"
+      ],
+      "verification": [
+        "Run the scan over every staged file and read its record.",
+        "Compare `git diff --cached --name-only` with the list of files to publish.",
+        "Search the staged files for /Users and /Volumes."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-026",
+      "phase": "PHASE-006",
+      "title": "Run the checks that the changed scope requires",
+      "requirements": [
+        "REQ-027"
+      ],
+      "depends_on": [
+        "TASK-025"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/evidence/CHECKS.json"
+      ],
+      "verification": [
+        "Run the focused tests of the launch and analysis directories with `.venv/bin/python -m unittest discover`.",
+        "Run the documentation verifier, `tools/chat_workflow.py check` and `tools/chat_workflow.py knowledge-summary --check`.",
+        "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python tools/check_local.py --timeout 14400 --output-dir` with a new directory outside the checkout, in a clean detached worktree with its own environment.",
+        "Compare every failure, error and skip with C274's record of main's known baseline by test identifier and reason."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-027",
+      "phase": "PHASE-006",
+      "title": "Audit every requirement and every changed file",
+      "requirements": [
+        "REQ-002",
+        "REQ-021",
+        "REQ-025",
+        "REQ-026",
+        "REQ-029"
+      ],
+      "depends_on": [
+        "TASK-026"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/REQUIREMENTS-AUDIT.md"
+      ],
+      "verification": [
+        "Read `git diff --stat` between the base and the candidate and match every file with the audit.",
+        "Recompute the code digest and the SHA-256 of the frozen files and compare with the base revision.",
+        "Search the report and the records for a claim beyond the limits of REQ-021."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-028",
+      "phase": "PHASE-006",
+      "title": "Obtain the independent audit of the report against the raw records",
+      "requirements": [
+        "REQ-023"
+      ],
+      "depends_on": [
+        "TASK-027"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/evidence/review-1/REVIEW.md",
+        "docs/engineering/localized-repair-c275/evidence/review-1/RESPONSE.md"
+      ],
+      "verification": [
+        "Read the review record against the candidate's revision and the checks that REQ-023 lists.",
+        "Confirm from the task record that the reviewer wrote no file of the candidate other than its review."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-029",
+      "phase": "PHASE-007",
+      "title": "Integrate under the lease and verify the resulting main",
+      "requirements": [
+        "REQ-027",
+        "REQ-028"
+      ],
+      "depends_on": [
+        "TASK-028"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/INTEGRATION.json",
+        "STATUS.md"
+      ],
+      "verification": [
+        "Read `git ls-remote origin refs/heads/main` after the merge and compare with the merge commit.",
+        "Read the pull request back with `gh pr view` and compare the merged head with the reviewed candidate.",
+        "Run the named checks in a clean detached worktree of the resulting main."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-030",
+      "phase": "PHASE-007",
+      "title": "Resolve the branches and the worktrees",
+      "requirements": [
+        "REQ-028"
+      ],
+      "depends_on": [
+        "TASK-029"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/localized-repair-c275/INTEGRATION.json"
+      ],
+      "verification": [
+        "Run `git merge-base --is-ancestor` for each branch head and `git status --porcelain` in each worktree before removal.",
+        "Run the preservation script's verification again after the removal."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TASK-031",
+      "phase": "PHASE-007",
+      "title": "Close the scope: learning, records, tracker readback and closing report",
+      "requirements": [
+        "REQ-024",
+        "REQ-028"
+      ],
+      "depends_on": [
+        "TASK-030"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/workflow/tasks/C275/task.json",
+        "docs/workflow/tasks/C275/SESSION.md",
+        "docs/workflow/CURRENT.json",
+        "STATUS.md",
+        "docs/workflow/memory.json"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/chat_workflow.py check` and `tools/chat_workflow.py knowledge-summary --check` on the closing state.",
+        "Run the plan helper's `show` for this plan and compare with what the closing report says.",
+        "Read `git ls-remote --heads origin` and the scope issue's state."
+      ],
+      "evidence": []
+    }
+  ],
+  "checks": [],
+  "completion": {
+    "implementation_commit": null,
+    "merge_commit": null,
+    "pull_request": null,
+    "branch_disposition": "active",
+    "evidence": []
+  },
+  "next_action": "TASK-004: push the branch and open the scope issue and a draft pull request; TASK-005 recall is recorded in SESSION.md; then PHASE-002 before the launch.",
+  "scope_issue": null,
+  "sources": {
+    "requirements": {
+      "id": "TRD-20261129-22EAACD0",
+      "revision": 2,
+      "approved_content_revision": 1,
+      "path": "TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md",
+      "sha256": "00b3b5cd4ec94bd614b025b51e44300724c7985a5366a6879aea147f55abeb83",
+      "history": "The owner approved the content of revision 1 in conversation on 2026-11-29 with the words \"I approve\"; revision 2 is its trd_done record and differs only in its metadata block."
+    },
+    "plan": {
+      "id": "PLAN-20261130-28EBC13D",
+      "approved_revision": 3,
+      "canonical_sha256": "52842474f773ecae750d6366b6e142639cc4477197ab32942f9168125c438d47",
+      "location": "Untracked plan tracker in the owner's main checkout; not committed while the plan runs (DEC-004). This record is the acceptance ledger; a mismatch is reported, not synchronized."
+    },
+    "authority": "Owner instruction of 2026-11-29 (about 03:25Z on 2026-11-30) in conversation, given as a session goal: \"execute Implementation_Plans/Plan_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-30_28EBC13D/\". Under DEC-003 this instruction is the selection of the scope.",
+    "recommendation_base": "e4236225d383408f14af79cee5e2f9b7a0f95b9e",
+    "decisions_after_base": [
+      "2026-11-29: the owner approved TRD-20261129-22EAACD0, revision 1 (recorded as revision 2, state trd_done), and decided U02 during its capture.",
+      "2026-11-29: the owner approved DEC-001 to DEC-014 of PLAN-20261130-28EBC13D as written and the plan as ready (revision 3, 03:24:59Z on 2026-11-30).",
+      "2026-11-29 (about 03:25Z on 2026-11-30): the owner instructed execution of that exact ready plan, which selects this scope (DEC-003).",
+      "No commit exists after the base: the observed main equals e4236225d383408f14af79cee5e2f9b7a0f95b9e."
+    ]
+  },
+  "owner_decisions": [
+    {
+      "decision": "efficiency (U02, REQ-007)",
+      "asked_at": "TRD capture",
+      "answer": "Yes, as the recommendation words it: \"A meaningful efficiency improvement at comparable verified success may justify a larger study and, if confirmed there, further investment.\"",
+      "date": "2026-11-29",
+      "record": "TRDs/trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md"
+    }
+  ],
+  "blockers": [],
+  "owner_waivers": [],
+  "tracker_reports": []
+}
