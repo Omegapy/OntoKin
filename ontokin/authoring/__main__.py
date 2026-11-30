@@ -10,11 +10,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 import time
 
 from . import INTERFACE_ID, registry
+
+FAULT_SWITCH = "ONTOKIN_AUTHOR_EXECUTED_CASES"
 
 
 def fault_transport(service, plan: dict):
@@ -89,6 +92,8 @@ def main(argv=None) -> int:
         with AuthoringInterface.create_project(args.store, args.project, bundle, outputs=args.outputs) as interface:
             print(json.dumps({"project": args.project, "accepted_revision": interface.accepted()}))
         return 0
+    if (args.fault_plan or args.render_fault) and os.environ.get(FAULT_SWITCH) != "1":
+        parser.error(f"--fault-plan and --render-fault are for executed protocol cases only; set {FAULT_SWITCH}=1")
     from .mcp_server import serve_stdio
     # Each service request inside a tool call waits less than the call's own limit, so that the
     # interface can still answer with a structured unknown outcome.

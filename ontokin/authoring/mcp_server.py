@@ -37,6 +37,9 @@ class Server:
         self._lock = threading.Lock()
         self._running: dict = {}  # JSON-RPC id -> {"cancelled": bool, "arguments": dict, "tool": str}
 
+    def preview_wait(self) -> float:
+        return self.render_timeout + min(150.0, self.render_timeout) + 15.0
+
     # -- output and log -------------------------------------------------------------------------
     def log(self, event: str, **fields) -> None:
         line = json.dumps({"t": round(time.time(), 6), "event": event, **fields}, ensure_ascii=False, default=str)
@@ -52,10 +55,15 @@ class Server:
             self._out.flush()
         return len(raw)
 
+    NEXT = {-32700: "Send one JSON-RPC object per line, without embedded newlines.",
+            -32600: "Send a JSON-RPC 2.0 request within the bound, after initialize.",
+            -32601: "Call tools/list or resources/list for what this server offers.",
+            -32602: "Check the tool name, the arguments or the resource uri; call tools/list or resources/list.",
+            -32022: "Retry with protocolVersion 2025-11-25."}
+
     def error(self, ident, code: int, message: str, data=None) -> int:
-        body = {"code": code, "message": message}
-        if data is not None:
-            body["data"] = data
+        body = {"code": code, "message": message,
+                "data": {**(data or {}), "next": self.NEXT.get(code, "Call tools/list.")}}
         return self.send({"jsonrpc": "2.0", "id": ident, "error": body})
 
     def reply(self, ident, result) -> int:
@@ -165,16 +173,17 @@ class Server:
         def run():
             worker = threading.Thread(target=work, name=f"tool-{name}", daemon=True)
             worker.start()
-            # A preview first obtains its GLB, then the previewer enforces the render's own limit;
-            # the adapter waits that limit plus a margin so that the previewer's answer arrives.
-            worker.join(self.render_timeout + 15.0 if name == "preview" else self.tool_timeout)
+            # A preview first waits for its GLB (at most min(150 s, the render limit)), then the
+            # previewer enforces the render's own limit; the adapter waits both plus a margin so that
+            # the previewer's answer arrives (review 1, O10).
+            worker.join(self.preview_wait() if name == "preview" else self.tool_timeout)
             if entry["cancelled"]:
                 self.log("tool-cancelled", id=ident, tool=name)
                 return
             if worker.is_alive():
                 result = {"interface": INTERFACE_ID, "operation": name,
                           "error": {"code": "timeout", "message": "The call passed its time limit.",
-                                    "bound_s": self.render_timeout + 15.0 if name == "preview" else self.tool_timeout,
+                                    "bound_s": self.preview_wait() if name == "preview" else self.tool_timeout,
                                     "next": "Call state; for an edit call reconcile with its request_id."}}
                 if name == "edit":
                     result.update(outcome="unknown", request_id=arguments.get("request_id"),

@@ -11,7 +11,7 @@ from authoring_support import (N1_VALUE, ROOT, SERVICE_IDENTITY, TARGET, V1_VALU
 from ontokin.authoring import INTERFACE_ID, interface_code_sha256
 from ontokin.authoring.interface import EDIT_DIAGNOSTICS, MAX_RESULT_BYTES, PAGE, compact
 
-EDIT_FIELDS = {"request_id", "outcome", "base_revision", "accepted_revision", "validation", "source_changes",
+EDIT_FIELDS = {"request_id", "outcome", "base_revision", "edit_revision", "accepted_revision", "validation", "source_changes",
                "changed_parts", "diagnostics", "handles", "next"}
 BULK = ("last_valid_state", "run_state", "data_base64", "frames", "joints", "source_manifest")
 

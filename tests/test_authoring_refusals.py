@@ -108,6 +108,20 @@ class RefusalTests(unittest.TestCase):
             project.interface.call_timeout = 30
             self.assertEqual(project.call("reconcile", {"request_id": "slow"})["outcome"], "accepted")
 
+    def test_a_reconcile_after_a_later_edit_names_the_edits_own_revision(self):
+        # Review 1, M1: a late reconciliation must say which revision the reconciled edit produced.
+        with Project() as project:
+            first = project.edit("early", V1_VALUE)
+            later = project.edit("later", "0.85[m]", expected=first["edit_revision"])
+            self.assertEqual(first["edit_revision"], first["accepted_revision"])
+            reconciled = project.call("reconcile", {"request_id": "early"})
+            self.assertEqual(reconciled["outcome"], "accepted")
+            self.assertEqual(reconciled["edit_revision"], first["edit_revision"])
+            self.assertEqual(reconciled["accepted_revision"], later["edit_revision"])
+            self.assertNotEqual(reconciled["edit_revision"], reconciled["accepted_revision"])
+            self.assertIn("later edit", reconciled["next"])
+            self.assertEqual(reconciled["handles"]["glb"]["revision"], first["edit_revision"])
+
     def test_a_cancelled_queued_edit_leaves_the_accepted_revision_unchanged(self):
         with Project() as project:
             before = project.snapshot()

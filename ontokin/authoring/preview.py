@@ -101,6 +101,8 @@ class Previewer:
     # -- the request -----------------------------------------------------------------------------
     def preview(self, interface, revision: str, fresh_framing: bool) -> dict:
         from .interface import AuthoringError
+        with self._lock:
+            self._cancelled = False  # a cancel belongs to the request it was sent for (review 1, O3)
         accepted = interface.accepted()
         index = self._index(interface)
         settings_digest = settings_sha256()
@@ -218,7 +220,7 @@ class Previewer:
                      "renderer": binding["renderer"], "settings_sha256": binding["settings_sha256"],
                      "framing_state": "fresh" if fresh else record["framing_state"], "views": record["views"],
                      "import_check": record["import_check"], "seconds": round(time.monotonic() - started, 3),
-                     "session_code_printed": bool(self.session_code),
+                     "session_code_printed": bool(self.session_code), "render_timeout_s": self.render_timeout,
                      "compact_sha256": interface.files.write("preview", compact_raw),
                      "large_sha256": interface.files.write("preview-large", large_raw),
                      "recorded_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}

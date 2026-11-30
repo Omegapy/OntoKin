@@ -50,7 +50,8 @@ class HandleTests(unittest.TestCase):
             handle = result["handle"]
             self.assertEqual((handle["state"], handle["media_type"]), ("ready", "application/json"))
             sidecar = json.loads(Path(handle["path"]).read_bytes())
-            self.assertEqual(sidecar.get("program", {}).get("program_revision", project.accepted()), project.accepted())
+            self.assertIn(project.accepted(), json.dumps(sidecar))
+            self.assertEqual(handle["revision"], project.accepted())
             self.assertLess(len(compact(result)), 2048)
 
     def test_a_handle_of_an_earlier_revision_is_stale(self):

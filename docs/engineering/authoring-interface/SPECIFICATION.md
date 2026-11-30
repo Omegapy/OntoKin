@@ -96,7 +96,8 @@ The edit result has these fields:
 | `outcome` | `accepted`, `refused`, `failed`, `cancelled` or `unknown` |
 | `reason` | For a refusal or failure: `stale_revision`, `invalid_candidate`, `not_editable`, `request_id_reused`, `limit` or `service_error`; for `unknown`: `timeout`, `lost` or `in_progress`; otherwise `null` |
 | `base_revision` | `expected_revision` |
-| `accepted_revision` | The project's accepted revision after the call; for a refusal, the unchanged one |
+| `edit_revision` | For an accepted edit: the revision that this edit produced (added after review 1, M1) |
+| `accepted_revision` | The project's accepted revision when the result is made; for a refusal, the unchanged one. It differs from `edit_revision` when a later edit was accepted before a reconciliation |
 | `candidate_revision` | For a refused candidate, its revision; otherwise absent |
 | `validation` | The level reached and the state of each stage |
 | `source_changes` | For each `set` entry: `path`, `from`, `to` |
@@ -192,7 +193,7 @@ It runs in one process with the service and uses the standard library alone.
   what is expected.
 - JSON-RPC errors: `-32700` parse error, `-32600` invalid request (also a request over the
   message bound), `-32601` unknown method, `-32602` invalid params (unknown tool, unknown
-  resource), `-32022` unsupported protocol version.
+  resource), `-32022` unsupported protocol version. Each carries one next action in `data.next`.
 - `notifications/cancelled` for a running `tools/call` stops the wait and sends no response for
   it, as the cancellation page says; an edit that was in flight is asked to cancel through the
   service, and its outcome is then reconciled by its `request_id`.
@@ -280,5 +281,11 @@ Example `preview`:
   about normals. The existing strict-normal failure stays failed.
 - Known failures: the existing GLB export of a 100-part assembly passes the service's 30,000 ms
   ceiling on the reference Mac, so its GLB handle and its preview fail; edits and inspection still
-  work. `card` and `discover` report the interface's state, supported behavior, limits and known
-  failures from the registry.
+  work. The three-quarter view can clip the top or bottom of a compact object (its orthographic
+  scale fits the bounding diagonal to the frame's width, not its height), and kept framing clips
+  more when an object grows; `fresh_framing` frames again (independent review 1, O8; a fix changes
+  every image's binding and is left to a later scope). `card` and `discover` report the
+  interface's state, supported behavior, limits and known failures from the registry.
+- A preview waits at most min(150 s, the render limit) for its GLB and then the render limit; the
+  adapter waits for both and a 15 s margin. A render limit set on the command line is recorded in
+  the preview's binding record (`render_timeout_s`); the settings declare 180 s.

@@ -41,7 +41,7 @@ class Adapter:
         if tool_timeout is not None:
             extra += ["--tool-timeout", str(tool_timeout)]
         self.client = StdioClient.start(store=self.base / "store", project="rack", outputs=self.base / "out",
-                                        extra=extra, env={"PATH": "/usr/bin:/bin"}, cwd=ROOT)
+                                        extra=extra, env={"PATH": "/usr/bin:/bin", "ONTOKIN_AUTHOR_EXECUTED_CASES": "1"}, cwd=ROOT)
 
     def __enter__(self):
         self.client.initialize()
@@ -85,7 +85,9 @@ class VersionCases(unittest.TestCase):
         try:
             reply, _ = adapter.client.request("tools/list", {"_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28"}})
             self.assertEqual(reply["error"]["code"], -32022)
-            self.assertEqual(reply["error"]["data"], {"supported": ["2025-11-25"], "requested": "2026-07-28"})
+            self.assertEqual(reply["error"]["data"]["supported"], ["2025-11-25"])
+            self.assertEqual(reply["error"]["data"]["requested"], "2026-07-28")
+            self.assertIn("2025-11-25", reply["error"]["data"]["next"])
             record("version-unsupported-meta", error=reply["error"])
             reply, _ = adapter.client.request("tools/list")
             self.assertEqual(reply["error"]["code"], -32600)
@@ -151,6 +153,8 @@ class SchemaCases(unittest.TestCase):
             self.assertEqual([parse["error"]["code"], unknown_method["error"]["code"], unknown_tool["error"]["code"],
                               unknown_resource["error"]["code"]], [-32700, -32601, -32602, -32602])
             self.assertEqual(ping["result"], {})
+            for reply in (parse, unknown_method, unknown_tool, unknown_resource):
+                self.assertTrue(reply["error"]["data"]["next"])  # review 1, O5
             record("json-rpc-errors", codes=[parse["error"], unknown_method["error"], unknown_tool["error"],
                                              unknown_resource["error"]])
 

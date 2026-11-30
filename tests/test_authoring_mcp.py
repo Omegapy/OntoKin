@@ -62,6 +62,18 @@ class AdapterStructureTests(unittest.TestCase):
             finally:
                 self.assertEqual(client.close(), 0)
 
+    def test_fault_flags_need_the_explicit_switch(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as temporary:
+            plan = Path(temporary) / "faults.json"
+            plan.write_text("{}", encoding="utf-8")
+            run = subprocess.run([sys.executable, "-B", "-m", "ontokin.authoring", "serve", "--store", temporary,
+                                  "--project", "rack", "--outputs", temporary, "--fault-plan", str(plan)],
+                                 cwd=ROOT, env={"PATH": "/usr/bin:/bin"}, capture_output=True, text=True,
+                                 stdin=subprocess.DEVNULL, timeout=60)
+            self.assertEqual(run.returncode, 2)
+            self.assertIn("ONTOKIN_AUTHOR_EXECUTED_CASES", run.stderr)
+
     def test_size_of_the_adapter(self):
         lines = {p.name: len(p.read_text(encoding="utf-8").splitlines()) for p in PACKAGE.glob("mcp_*.py")}
         self.assertLess(lines["mcp_server.py"], 400)

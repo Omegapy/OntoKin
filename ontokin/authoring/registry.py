@@ -117,7 +117,9 @@ STANDING = {
     "limits": ("One project; one source profile; edits replace authored literals only; 20 items per page; "
                "16,384 bytes per result; 30 s per call and 180 s per render; the service's ordinary ceilings."),
     "known_failures": ["The existing GLB export of a 100-part assembly passes the service's 30,000 ms ceiling on the "
-                       "reference Mac, so its GLB handle and its preview fail; edits and inspection still work."],
+                       "reference Mac, so its GLB handle and its preview fail; edits and inspection still work.",
+                       "The three-quarter view can clip the top or bottom of a compact object, and kept framing "
+                       "clips more when an object grows; ask for fresh_framing."],
 }
 
 NOT_COVERED = ("The 21 other historical routes (ontokin.agent/0.1 and 0.3 to 0.22) and their profiles; "

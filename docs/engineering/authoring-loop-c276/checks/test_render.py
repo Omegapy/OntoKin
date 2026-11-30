@@ -141,6 +141,14 @@ class RenderChecks(unittest.TestCase):
             record("failed-render-earlier-image", error_code=failed["error"]["code"], reason=failed["error"]["reason"],
                    latest_preview=latest, previews_registered=len(index))
 
+    def test_a_cancel_with_nothing_running_does_not_refuse_the_next_preview(self):
+        # Review 1, O3: a cancel belongs to the request it was sent for.
+        with self.project() as project:
+            self.assertFalse(project.interface.previewer.cancel())
+            result = project.call("preview", {})
+            self.assertNotIn("error", result, result.get("error"))
+            record("stray-cancel-then-preview", preview_state=result["state"])
+
     def test_a_candidate_revision_is_never_rendered(self):
         with self.project() as project:
             refused = project.edit("n1", N1_VALUE)
@@ -197,7 +205,7 @@ class AdapterPreviewCase(unittest.TestCase):
             AuthoringInterface.create_project(base / "store", "rack", frozen_bundle(), outputs=base / "out").close()
             client = StdioClient.start(store=base / "store", project="rack", outputs=base / "out",
                                        extra=["--blender", str(BLENDER), "--session-code", "ZX81"],
-                                       env={"PATH": "/usr/bin:/bin"}, cwd=ROOT)
+                                       env={"PATH": "/usr/bin:/bin", "ONTOKIN_AUTHOR_EXECUTED_CASES": "1"}, cwd=ROOT)
             try:
                 client.initialize()
                 result = client.tool(example["operation"], example["arguments"])
@@ -228,7 +236,7 @@ class RenderFailureCases(unittest.TestCase):
             base = Path(temporary)
             AuthoringInterface.create_project(base / "store", "rack", frozen_bundle(), outputs=base / "out").close()
             client = StdioClient.start(store=base / "store", project="rack", outputs=base / "out", extra=extra,
-                                       env={"PATH": "/usr/bin:/bin"}, cwd=ROOT)
+                                       env={"PATH": "/usr/bin:/bin", "ONTOKIN_AUTHOR_EXECUTED_CASES": "1"}, cwd=ROOT)
             try:
                 client.initialize()
                 accepted = client.tool("state", {})["structured"]["accepted_revision"]

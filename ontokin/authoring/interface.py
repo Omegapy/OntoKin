@@ -299,7 +299,9 @@ class AuthoringInterface:
         all_diagnostics = response.get("diagnostics", [])
         result = {"request_id": request_id, "base_revision": base, "accepted_revision": accepted}
         if status == "succeeded" and response.get("accepted_program_revision") == candidate:
-            result.update(outcome="accepted", reason=None)
+            # The revision this edit produced; accepted_revision is the project's revision now,
+            # which differs when a later edit was accepted before this answer (review 1, M1).
+            result.update(outcome="accepted", reason=None, edit_revision=candidate)
         elif status in ("queued", "running"):
             result.update(outcome="unknown", reason="in_progress",
                           note="The service is still working on this request.",
@@ -344,7 +346,8 @@ class AuthoringInterface:
             if changes:
                 result["handles"]["inspect"] = {"operation": "inspect", "selector": {"path": changes[0]["path"]},
                                                 "fields": ["values"]}
-            result["next"] = "Call preview to look at the result, or inspect a changed part."
+            result["next"] = ("Call preview to look at the result, or inspect a changed part." if candidate == accepted else
+                              "This edit was accepted as edit_revision; a later edit is now accepted_revision.")
         elif result["outcome"] == "refused" and result["reason"] == "stale_revision":
             result["next"] = "Inspect the accepted revision and edit against accepted_revision."
         elif result["outcome"] == "refused":

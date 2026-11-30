@@ -204,7 +204,10 @@ def main(argv_list=None) -> int:
     first = (HERE / prepared["spec"]["instructions"]).read_text(encoding="utf-8")
     command = argv(client, system, out, prepared["allowed_tools"])
     version = subprocess.run([client, "--version"], capture_output=True, text=True, timeout=60).stdout.strip()
+    from ontokin.authoring import interface_code_sha256
+    revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     given = {"session": args.session, "name": prepared["spec"]["name"], "client": Path(client).name,
+             "repository_revision": revision, "interface_code_sha256": interface_code_sha256(),
              "client_version": version, "model": MODEL, "effort": EFFORT,
              "system_text_file": "SYSTEM.md", "instructions_file": prepared["spec"]["instructions"],
              "first_message": first, "system_text": system, "allowed_tools": prepared["allowed_tools"],
