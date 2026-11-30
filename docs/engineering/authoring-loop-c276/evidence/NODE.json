@@ -1,0 +1,47 @@
+{
+  "schema": "ontokin.c276.node/1",
+  "recorded_utc": "2026-11-30T20:00:00Z",
+  "requirement": "REQ-035 (TASK-036)",
+  "observed_before": {
+    "commands": [
+      "which -a node",
+      "node --version",
+      "/opt/homebrew/opt/node@22/bin/node --version",
+      "ls /opt/homebrew/opt | grep -i node"
+    ],
+    "first_on_path": {
+      "label": "Homebrew node (default formula)",
+      "version": "v26.13.1"
+    },
+    "other_installations": [
+      {
+        "label": "Homebrew keg node@22 (not on PATH), resolved to Cellar/node@22/22.23.5_2",
+        "version": "v22.23.5"
+      }
+    ],
+    "homebrew_opt_entries": [
+      "node",
+      "node.js",
+      "node@22",
+      "node@26",
+      "nodejs"
+    ],
+    "tools_node_modules": "absent in the main checkout",
+    "doctor_visual_profile": "mismatch: Node.js v26.13.1 on PATH against the target 22; npm dependencies missing; browser not checked"
+  },
+  "installation_of_node": "None. Node.js 22 was already present as the Homebrew keg node@22, so no installation was made and none was asked for (DEC-014); no other Node installation was removed or replaced.",
+  "owner_approval": "The owner approved both preparation steps (npm ci of the committed lock and Playwright's browser) on 2026-11-30 at about 19:52Z (OWNER-DECISIONS.md).",
+  "preparation": {
+    "where": "the owner's main checkout (persistent clone), where the profile outlives the scope's worktree",
+    "preview": "python3.12 tools/bootstrap_local.py --profile visual-verification --node <Cellar/node@22/22.23.5_2/bin/node> --preview: would do install-node-dependencies (npm ci) and install-chromium",
+    "command": "python3.12 tools/bootstrap_local.py --profile visual-verification --node <Cellar/node@22/22.23.5_2/bin/node>",
+    "result": "exit 0; done install-node-dependencies (status 0, 0.77 s) and install-chromium (status 0, 0.64 s); smoke capabilities and check passed. The short durations indicate that the npm cache and Playwright's browser cache already held the pinned items; nothing was observed to be downloaded or not downloaded.",
+    "tools_node_modules_replaced": "No: none existed before."
+  },
+  "observed_after": {
+    "doctor": ".venv/bin/python tools/doctor_local.py --profile visual-verification --node <Cellar/node@22/22.23.5_2/bin/node>: exit 0, visual-verification ready; Node.js v22.23.5 (target 22), npm 10.9.9; esbuild 0.25.10, gltf-validator 2.0.0-dev.3.10, playwright 1.56.1, three 0.180.0 at their adopted versions; browser present in the Playwright cache.",
+    "doctor_without_node_argument": "visual-verification mismatch, because Node v26.13.1 stays first on PATH; the profile is ready when the doctor and the visual job are given Node 22.",
+    "git_status_main_checkout": "unchanged before and after (the same four entries: two modified indexes and two untracked items of the plan and the TRD); tools/node_modules is ignored by tools/.gitignore"
+  },
+  "limits": "Environment readiness only. No visual check has run on this profile in C276."
+}
