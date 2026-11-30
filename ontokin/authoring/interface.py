@@ -185,7 +185,7 @@ class AuthoringInterface:
         parts = counted["result"].get("total") if counted["status"] == "succeeded" else None
         result = {"project": self.project, "accepted_revision": accepted, "parts": parts}
         if self.previewer is not None:
-            result["latest_preview"] = self.previewer.latest_summary(accepted)
+            result["latest_preview"] = self.previewer.latest_summary(self, accepted)
         return {**result, **self.identity()}
 
     def _op_discover(self, args):

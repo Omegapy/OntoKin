@@ -165,14 +165,16 @@ class Server:
         def run():
             worker = threading.Thread(target=work, name=f"tool-{name}", daemon=True)
             worker.start()
-            worker.join(self.render_timeout if name == "preview" else self.tool_timeout)
+            # A preview first obtains its GLB, then the previewer enforces the render's own limit;
+            # the adapter waits that limit plus a margin so that the previewer's answer arrives.
+            worker.join(self.render_timeout + 15.0 if name == "preview" else self.tool_timeout)
             if entry["cancelled"]:
                 self.log("tool-cancelled", id=ident, tool=name)
                 return
             if worker.is_alive():
                 result = {"interface": INTERFACE_ID, "operation": name,
                           "error": {"code": "timeout", "message": "The call passed its time limit.",
-                                    "bound_s": self.render_timeout if name == "preview" else self.tool_timeout,
+                                    "bound_s": self.render_timeout + 15.0 if name == "preview" else self.tool_timeout,
                                     "next": "Call state; for an edit call reconcile with its request_id."}}
                 if name == "edit":
                     result.update(outcome="unknown", request_id=arguments.get("request_id"),
@@ -208,6 +210,8 @@ class Server:
         if entry is None:
             return
         entry["cancelled"] = True
+        if entry["tool"] == "preview" and self.interface.previewer is not None:
+            self.interface.previewer.cancel()
         if entry["tool"] == "edit" and isinstance(entry["arguments"].get("request_id"), str):
             try:
                 self.interface.call("cancel", {"request_id": entry["arguments"]["request_id"]})

@@ -1,0 +1,310 @@
+"""Blender-side render script of the concise interface's preview (run by the pinned Blender only).
+
+Usage (by ontokin.authoring.preview, never by a caller): Blender --background --factory-startup
+--offline-mode --disable-autoexec --python-exit-code 1 --python blender_studio.py -- JOB.json
+
+The job file names the GLB, the output directory, the committed settings and, when the project
+already has one, the camera setup to reuse. The script builds a procedural studio (ground plane,
+three area lights, a grey world), imports the GLB with the importer's options that keep the
+delivered data (no vertex merge), checks the imported meshes against the GLB's own accessors
+under the declared coordinate conversion, inspects the imported normals, renders four fixed
+orthographic views with a stamped label, and composes them into a 2 by 2 contact sheet. It applies
+no modifier, no merge, no normal recalculation and no other mesh edit to an imported object. It
+writes only into the job's output directory, under temporary names until it has finished.
+
+Blender's bundled Python and bpy only; nothing of OntoKin is imported here.
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import struct
+import sys
+import time
+
+import bpy  # noqa: provided by Blender
+from mathutils import Vector
+
+
+def job_from_argv():
+    path = sys.argv[sys.argv.index("--") + 1]
+    with open(path, encoding="utf-8") as stream:
+        return json.load(stream)
+
+
+# -- the GLB's own data (for the import check) ------------------------------------------------------
+COMPONENTS = {5126: ("f", 4), 5123: ("H", 2), 5125: ("I", 4), 5121: ("B", 1)}
+WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
+
+
+def read_glb(path):
+    with open(path, "rb") as stream:
+        data = stream.read()
+    magic, _version, _length = struct.unpack_from("<III", data, 0)
+    if magic != 0x46546C67:
+        raise ValueError("not a GLB")
+    offset, doc, binary = 12, None, b""
+    while offset < len(data):
+        size, kind = struct.unpack_from("<II", data, offset)
+        chunk = data[offset + 8: offset + 8 + size]
+        if kind == 0x4E4F534A:
+            doc = json.loads(chunk)
+        elif kind == 0x004E4942:
+            binary = chunk
+        offset += 8 + size
+    return doc, binary
+
+
+def accessor(doc, binary, index):
+    acc = doc["accessors"][index]
+    view = doc["bufferViews"][acc["bufferView"]]
+    fmt, size = COMPONENTS[acc["componentType"]]
+    width = WIDTH[acc["type"]]
+    stride = view.get("byteStride") or size * width
+    start = view.get("byteOffset", 0) + acc.get("byteOffset", 0)
+    return [struct.unpack_from("<" + fmt * width, binary, start + i * stride) for i in range(acc["count"])]
+
+
+def glb_meshes(doc, binary):
+    """Per glTF mesh: the converted positions and normals of all its primitives (Y-up to Z-up)."""
+    meshes = {}
+    for index, mesh in enumerate(doc.get("meshes", [])):
+        positions, normals = [], []
+        for primitive in mesh["primitives"]:
+            attributes = primitive["attributes"]
+            positions += [(x, -z, y) for x, y, z in accessor(doc, binary, attributes["POSITION"])]
+            if "NORMAL" in attributes:
+                normals += [(x, -z, y) for x, y, z in accessor(doc, binary, attributes["NORMAL"])]
+        meshes[index] = {"name": mesh.get("name"), "positions": positions, "normals": normals}
+    return meshes
+
+
+def import_check(doc, binary, tolerance):
+    """Compare every imported mesh object's vertices with the GLB mesh of its node; inspect its normals.
+
+    The importer names each object after its glTF node; the node names its mesh. Positions are
+    compared as sorted lists (the importer may reorder vertices but must not add, drop or move
+    them beyond the declared tolerance).
+    """
+    expected = glb_meshes(doc, binary)
+    nodes = {node.get("name"): node for node in doc.get("nodes", []) if "mesh" in node}
+    meshes, worst, failures, normal_worst, corners = [], 0.0, [], 0.0, 0
+    for obj in bpy.data.objects:
+        if obj.type != "MESH" or obj.name.startswith("studio-"):
+            continue
+        node = nodes.get(obj.name) or nodes.get(obj.name.rsplit(".", 1)[0])
+        if node is None:
+            failures.append(f"{obj.name}: no GLB node of this name")
+            continue
+        reference = expected[node["mesh"]]
+        data = obj.data
+        got = sorted(tuple(v.co) for v in data.vertices)
+        want = sorted(reference["positions"])
+        if len(got) != len(want):
+            failures.append(f"{obj.name}: {len(got)} vertices imported, {len(want)} in the GLB")
+            continue
+        difference = max((abs(a - b) for g, w in zip(got, want) for a, b in zip(g, w)), default=0.0)
+        if difference > tolerance:
+            # The sorted comparison failed; report the largest distance from an imported vertex to
+            # the nearest GLB vertex, which names the size of the actual displacement.
+            difference = max(min(max(abs(a - b) for a, b in zip(g, w)) for w in want) for g in got)
+            failures.append(f"{obj.name}: an imported vertex lies {difference:.3e} m from every GLB vertex")
+        worst = max(worst, difference)
+        if reference["normals"]:
+            lookup = {}
+            for position, normal in zip(reference["positions"], reference["normals"]):
+                lookup.setdefault(tuple(round(c, 6) for c in position), []).append(normal)
+            normals = data.corner_normals if hasattr(data, "corner_normals") else None
+            for loop in data.loops:
+                options = lookup.get(tuple(round(c, 6) for c in data.vertices[loop.vertex_index].co))
+                if not options:
+                    continue
+                n = Vector(normals[loop.index].vector) if normals is not None else Vector(loop.normal)
+                normal_worst = max(normal_worst, min(n.angle(Vector(o), math.pi) for o in options))
+                corners += 1
+        meshes.append({"object": obj.name, "vertices": len(got), "max_coordinate_difference_m": difference})
+    return {"tolerance_m": tolerance, "objects_checked": len(meshes), "max_coordinate_difference_m": worst,
+            "failures": failures, "passed": not failures and bool(meshes),
+            "normals": {"method": "each imported corner normal against the GLB NORMAL values at the same vertex position; the smallest angle per corner, the largest over all corners",
+                        "corners_compared": corners, "max_angle_deg": round(math.degrees(normal_worst), 6)},
+            "detail": meshes}
+
+
+# -- the studio --------------------------------------------------------------------------------------
+def reset():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+
+
+def bounds(objects):
+    low, high = Vector((math.inf,) * 3), Vector((-math.inf,) * 3)
+    for obj in objects:
+        for corner in obj.bound_box:
+            world = obj.matrix_world @ Vector(corner)
+            low = Vector(map(min, low, world))
+            high = Vector(map(max, high, world))
+    return low, high
+
+
+def framing_from_bounds(low, high, settings):
+    center = (low + high) / 2
+    extent = high - low
+    radius = max(extent.length / 2, 1e-3)
+    return {"center": list(center), "ortho_scale": round(radius * 2 * settings["framing_margin"], 6),
+            "distance": round(radius * 4, 6), "ground_z": low.z, "extent_m": list(extent),
+            "source": "bounding box of the imported meshes at frame 0"}
+
+
+def studio(settings, framing):
+    scene = bpy.context.scene
+    world = bpy.data.worlds.new("studio-world")
+    if hasattr(world, 'use_nodes') and not world.use_nodes:
+        world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs[0].default_value = settings["world_rgba"]
+    world.node_tree.nodes["Background"].inputs[1].default_value = settings["world_strength"]
+    scene.world = world
+    size = max(framing["ortho_scale"] * 4, 1.0)
+    bpy.ops.mesh.primitive_plane_add(size=size, location=(framing["center"][0], framing["center"][1], framing["ground_z"] - 0.001))
+    ground = bpy.context.object
+    ground.name = "studio-ground"
+    material = bpy.data.materials.new("studio-ground")
+    if hasattr(material, 'use_nodes') and not material.use_nodes:
+        material.use_nodes = True
+    bsdf = material.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = settings["ground_rgba"]
+    bsdf.inputs["Roughness"].default_value = settings["ground_roughness"]
+    ground.data.materials.append(material)
+    center = Vector(framing["center"])
+    for light in settings["lights"]:
+        direction = Vector(light["direction"]).normalized()
+        data = bpy.data.lights.new(light["name"], type="AREA")
+        data.energy = light["watts"] * (framing["distance"] ** 2) / 16.0
+        data.size = framing["ortho_scale"] * light["size_factor"]
+        obj = bpy.data.objects.new(light["name"], data)
+        obj.location = center + direction * framing["distance"]
+        obj.rotation_euler = (-direction).to_track_quat("-Z", "Y").to_euler()
+        scene.collection.objects.link(obj)
+
+
+def render_view(view, settings, framing, job, index):
+    scene = bpy.context.scene
+    camera_data = bpy.data.cameras.new("camera-" + view["name"])
+    camera_data.type = "ORTHO"
+    camera_data.ortho_scale = framing["ortho_scale"]
+    camera_data.clip_end = framing["distance"] * 10
+    camera = bpy.data.objects.new("camera-" + view["name"], camera_data)
+    direction = Vector(view["direction"]).normalized()
+    camera.location = Vector(framing["center"]) + direction * framing["distance"]
+    camera.rotation_euler = (-direction).to_track_quat("-Z", "Y").to_euler()
+    scene.collection.objects.link(camera)
+    scene.camera = camera
+    render = scene.render
+    render.resolution_x, render.resolution_y = settings["view_pixels"]
+    render.resolution_percentage = 100
+    render.use_stamp = True
+    for flag in ("use_stamp_date", "use_stamp_time", "use_stamp_render_time", "use_stamp_frame", "use_stamp_frame_range",
+                 "use_stamp_memory", "use_stamp_hostname", "use_stamp_camera", "use_stamp_lens", "use_stamp_scene",
+                 "use_stamp_marker", "use_stamp_filename", "use_stamp_sequencer_strip", "use_stamp_compositing_time"):
+        if hasattr(render, flag):
+            setattr(render, flag, False)
+    render.use_stamp_note = True
+    note = f"{view['label']}  rev {job['revision_label']}"
+    if job.get("session_code"):
+        note += f"  code {job['session_code']}"
+    render.stamp_note_text = note
+    render.stamp_font_size = settings["stamp_font_size"]
+    target = os.path.join(job["output_dir"], f".view-{index}.partial.png")
+    render.filepath = target
+    bpy.ops.render.render(write_still=True)
+    bpy.data.objects.remove(camera)
+    return target, {"name": view["name"], "direction": list(direction), "location": list(camera.location) if False else None}
+
+
+def compose(paths, settings, job):
+    """A 2 by 2 sheet: front, side / rear, three-quarter. Pixels are copied, not resampled."""
+    import numpy
+    vw, vh = settings["view_pixels"]
+    sheet = numpy.zeros((vh * 2, vw * 2, 4), dtype=numpy.float32)
+    for index, path in enumerate(paths):
+        image = bpy.data.images.load(path)
+        pixels = numpy.array(image.pixels[:], dtype=numpy.float32).reshape(vh, vw, 4)
+        row, col = divmod(index, 2)
+        # Blender stores pixels bottom-up: the first row of the sheet is its bottom.
+        sheet[(1 - row) * vh:(2 - row) * vh, col * vw:(col + 1) * vw] = pixels
+        bpy.data.images.remove(image)
+    large = bpy.data.images.new("sheet-large", vw * 2, vh * 2, alpha=True)
+    large.pixels.foreach_set(sheet.ravel())
+    return large
+
+
+def downsample(large, settings):
+    """The compact sheet: the large sheet averaged over 2 by 2 pixel blocks."""
+    import numpy
+    width, height = large.size
+    cw, ch = settings["compact_pixels"]
+    if (width, height) != (cw * 2, ch * 2):
+        raise SystemExit("the compact size must be half the large size")
+    pixels = numpy.array(large.pixels[:], dtype=numpy.float32).reshape(height, width, 4)
+    small = pixels.reshape(ch, 2, cw, 2, 4).mean(axis=(1, 3))
+    compact = bpy.data.images.new("sheet-compact", cw, ch, alpha=True)
+    compact.pixels.foreach_set(small.ravel())
+    return compact
+
+
+def save_png(image, path, settings):
+    scene = bpy.context.scene
+    image.filepath_raw = path
+    image.file_format = "PNG"
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGB"
+    scene.render.image_settings.compression = settings["png_compression"]
+    image.save_render(path, scene=scene)
+
+
+def main():
+    started = time.monotonic()
+    job = job_from_argv()
+    settings = job["settings"]
+    if job.get("fault") == "abort":
+        raise SystemExit("render aborted by the job's declared fault (executed failure case)")
+    reset()
+    scene = bpy.context.scene
+    scene.render.engine = settings["engine"]
+    if settings["engine"] == "CYCLES":
+        scene.cycles.device = "CPU"
+        scene.cycles.samples = settings["samples"]
+        scene.cycles.seed = settings["seed"]
+        scene.cycles.use_denoising = settings["denoise"]
+    scene.view_settings.view_transform = settings["view_transform"]
+    bpy.ops.import_scene.gltf(filepath=job["glb"], merge_vertices=False, import_shading="NORMALS")
+    scene.frame_set(0)
+    imported = [obj for obj in scene.objects if obj.type == "MESH"]
+    # The import check compares with the delivered GLB; only the import control names another reference.
+    doc, binary = read_glb(job.get("reference_glb") or job["glb"])
+    check = import_check(doc, binary, settings["import_tolerance_m"])
+    framing = job.get("framing") or framing_from_bounds(*bounds(imported), settings)
+    framing_state = "kept" if job.get("framing") else "new"
+    studio(settings, framing)
+    paths, views = [], []
+    for index, view in enumerate(settings["views"]):
+        path, record = render_view(view, settings, framing, job, index)
+        paths.append(path)
+        views.append(record)
+    large = compose(paths, settings, job)
+    large_path = os.path.join(job["output_dir"], ".sheet-large.partial.png")
+    save_png(large, large_path, settings)
+    compact = downsample(large, settings)
+    compact_path = os.path.join(job["output_dir"], ".sheet-compact.partial.png")
+    save_png(compact, compact_path, settings)
+    for path in paths:
+        os.remove(path)
+    record = {"blender_version": bpy.app.version_string, "engine": settings["engine"], "framing": framing,
+              "framing_state": framing_state, "views": [v["name"] for v in views], "import_check": check,
+              "objects_rendered": len(imported), "seconds": round(time.monotonic() - started, 3)}
+    with open(os.path.join(job["output_dir"], ".record.partial.json"), "w", encoding="utf-8") as stream:
+        json.dump(record, stream, indent=1)
+    if not check["passed"]:
+        raise SystemExit("the import check failed: " + "; ".join(check["failures"][:3]))
+
+
+main()

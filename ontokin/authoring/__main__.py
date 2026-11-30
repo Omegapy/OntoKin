@@ -42,7 +42,8 @@ def make_previewer(args):
     if not getattr(args, "blender", None):
         return None
     from .preview import Previewer
-    return Previewer(Path(args.blender), session_code=args.session_code, render_timeout=args.render_timeout)
+    return Previewer(Path(args.blender), session_code=args.session_code, render_timeout=args.render_timeout,
+                     fault=getattr(args, "render_fault", None))
 
 
 def main(argv=None) -> int:
@@ -64,6 +65,7 @@ def main(argv=None) -> int:
     serve.add_argument("--tool-timeout", type=float, default=30.0)
     serve.add_argument("--log", type=Path, help="also append the adapter's log lines to this file")
     serve.add_argument("--fault-plan", type=Path, help="for executed protocol cases only (see fault_transport)")
+    serve.add_argument("--render-fault", choices=("abort",), help="for executed render cases only: the script aborts")
     smoke = sub.add_parser("smoke", help="first-use check: start the adapter, initialize, list tools, read state")
     smoke.add_argument("--store", required=True, type=Path)
     smoke.add_argument("--project", required=True)
