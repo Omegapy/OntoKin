@@ -390,8 +390,15 @@ These are measured times, apart from the sum of the attempt limits.
 | Failed, timed-out, limit-exhausted or incident attempt | no | — | T1 |
 
 **No defect was found** in the runner, the checks, the inputs, OntoKin or either route that
-affects an attempt. Two things are recorded:
+affects an attempt. Three things are recorded:
 
+- **Bytecode files in the executing checkout.** Python bytecode files
+  (`runner/__pycache__/*.pyc` of C274) lie in the executing checkout. They were written at
+  2026-11-30T03:42:58Z by one of the session's own code-digest checks, which ran without `-B`.
+  That was ten hours before the measurement that preceded the launch. Git ignores them, so the
+  launch command's clean-tree check and the code digest are unaffected. They are compiled from
+  the unchanged bound sources. No file was written into the checkout between the two
+  measurements.
 - **The preservation command.** The command that first made the inventory failed because the
   shell did not split its list of files. It was run again with an array. Nothing in the run
   directory was changed, as the tree verification shows ([PRESERVATION.json](evidence/PRESERVATION.json)).
