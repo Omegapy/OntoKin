@@ -133,7 +133,11 @@ def s_setup():
             comp.set_collision_enabled(unreal.CollisionEnabled.QUERY_AND_PHYSICS)
             state["simulated"].append(key)
         else:
-            comp.set_mobility(unreal.ComponentMobility.STATIC)
+            # Not simulated, and Movable: Take Recorder records no key at all for a Static actor
+            # (run falling-box-run-2, the floor). A Movable body that does not simulate is
+            # kinematic and as immovable in a contact as a static one.
+            comp.set_mobility(unreal.ComponentMobility.MOVABLE)
+            comp.set_simulate_physics(False)
             comp.set_collision_enabled(unreal.CollisionEnabled.QUERY_AND_PHYSICS)
         entry["body_editor"] = scene.read_body(comp)
         setup["bodies"][key] = entry
