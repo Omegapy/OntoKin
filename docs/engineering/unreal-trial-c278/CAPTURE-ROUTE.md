@@ -108,6 +108,14 @@ wrong.
   and the first moving frame, although key reduction is off. A part that does not move may
   therefore have fewer samples than one that does.
 
+**A take must not stop by itself.** In run `falling-box-run-1` the take stopped one tick after
+it reached STARTED. The editor's timecode estimator logged a backward step ("could be because of
+timecode rollover"), and the user parameter `stop_on_rollover`, left at its default, ended the
+recording. That parameter is now set to false. While the motion is recorded, the case scripts
+check every tick that the recorder still reports STARTED. A take that stops early fails the run.
+The two judged route-test runs were not affected: their takes ran until the scripts stopped
+them.
+
 **The mapping from now on.** W_s is the world time read in the first callback in which the
 recorder reports STARTED. The motion starts at W_0, three ticks later. The simulation time of a
 key at take time τ is

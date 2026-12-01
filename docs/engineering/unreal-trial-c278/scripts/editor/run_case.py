@@ -251,6 +251,8 @@ def s_physics_on():
 
 
 def s_wait_end():
+    if state["recorder"].get_state() != unreal.TakeRecorderState.STARTED:
+        raise RuntimeError(f"the take stopped before the script stopped it: {state['recorder'].get_state()!r} at {cap.world_time(state['world'])}")
     return cap.world_time(state["world"]) >= setup["W_0"] + setup["duration_s"] + EXTRA_S
 
 

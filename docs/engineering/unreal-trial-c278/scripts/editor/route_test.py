@@ -175,6 +175,8 @@ def s_motion():
 
 
 def s_wait_end():
+    if state["recorder"].get_state() != unreal.TakeRecorderState.STARTED:
+        raise RuntimeError(f"the take stopped before the script stopped it: {state['recorder'].get_state()!r}")
     return cap.world_time(state["world"]) >= info["W_0"] + RECORD_S + 0.05
 
 

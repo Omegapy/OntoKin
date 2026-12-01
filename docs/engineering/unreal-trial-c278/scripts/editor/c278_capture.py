@@ -74,6 +74,9 @@ def start_take(actors_by_key, log):
     user.set_editor_property("engine_time_dilation", 1.0)
     user.set_editor_property("auto_lock", False)
     user.set_editor_property("stop_at_playback_end", False)
+    # The timecode estimator can report a backward step when the game thread runs late, and a take
+    # then stops as on a timecode rollover (run falling-box-run-1, one tick after STARTED).
+    user.set_editor_property("stop_on_rollover", False)
     params.set_editor_property("user", user)
     project = params.get_editor_property("project")
     project.set_editor_property("record_to_possessable", True)
@@ -111,7 +114,7 @@ def start_take(actors_by_key, log):
     sequence.set_display_rate(unreal.FrameRate(60, 1))
     recorder = unreal.TakeRecorderBlueprintLibrary.start_recording(sequence, sources, meta, params)
     used = {"user": settings_of(user, ["countdown_seconds", "save_recorded_assets", "maximize_viewport", "engine_time_dilation",
-                                       "auto_lock", "stop_at_playback_end", "reduce_keys_tolerance"]),
+                                       "auto_lock", "stop_at_playback_end", "stop_on_rollover", "reduce_keys_tolerance"]),
             "project": settings_of(project, ["record_to_possessable", "start_at_current_timecode", "show_notifications",
                                              "record_sources_into_sub_sequences", "recording_clock_source", "take_save_dir",
                                              "root_take_save_dir"]),
