@@ -619,7 +619,7 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/parametric-geometry/DEVIATION-BOUND.md",
         "tools/parametric_deviation_bound.py",
@@ -634,6 +634,11 @@
         "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_deviation_bound.py'`.",
         "Search the checker's imports for a module of ontokin/parametric/ and expect none.",
         "Read the document for what it proves and what it does not."
+      ],
+      "evidence": [
+        "docs/engineering/parametric-geometry/DEVIATION-BOUND.md",
+        "tools/parametric_deviation_bound.py",
+        "tests/test_parametric_deviation_bound.py"
       ]
     },
     {
@@ -1907,6 +1912,15 @@
       "evidence": [
         "docs/engineering/stage2-geometry-c277/INTEGRATION.json"
       ]
+    },
+    {
+      "name": "focused tests of the deviation-bound checker",
+      "command": "TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_deviation_bound.py'",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "tests/test_parametric_deviation_bound.py"
+      ]
     }
   ],
   "completion": {
@@ -1916,7 +1930,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-011: DEVIATION-BOUND.md, tools/parametric_deviation_bound.py and its focused tests; then PHASE-004 and PHASE-005.",
+  "next_action": "PHASE-004 (TASK-012: phase timing of the unchanged animated rack at the base; TASK-013/014: preview framing) and PHASE-005 (TASK-015 to TASK-018: the operations, tessellation, delivery and validity in ontokin/parametric/).",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/298",
   "sources": {
     "requirements": {

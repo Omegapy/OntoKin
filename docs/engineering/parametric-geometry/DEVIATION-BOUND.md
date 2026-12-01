@@ -109,8 +109,8 @@ for three coordinates, about `8.3e-7 m`. Evaluation in binary64 contributes erro
 
 A profile whose knots are all sharp and all at the same `x = R` is a straight line parallel to
 the axis: `Mtt = 0`, `Mtθ = 0`, `Mθθ = R`. Its revolution, a cylinder, has the bound
-`R hθ² / 8`, which equals the sagitta `R (1 - cos(hθ / 2))` up to the relative term `hθ² / 48`
-(the bound is the larger). At `R = 315.95 mm` and 40 angular steps the sagitta is 0.97397 mm and
+`R hθ² / 8`, which exceeds the sagitta `R (1 - cos(hθ / 2))` by a relative difference of about
+`hθ² / 48`. At `R = 315.95 mm` and 40 angular steps the sagitta is 0.97397 mm and
 the bound 0.97447 mm; at 64 steps they are 0.38058 mm and 0.38065 mm.
 
 ## 6. What the argument proves and what it does not
