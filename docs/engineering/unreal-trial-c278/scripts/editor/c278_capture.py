@@ -142,19 +142,39 @@ def export_take(sequence):
     display = sequence.get_display_rate()
     out = {"tick_resolution": [rate.numerator, rate.denominator], "display_rate": [display.numerator, display.denominator],
            "sequence": sequence.get_path_name(), "bindings": {}}
+    out["defaults"] = {}
     for binding in sequence.get_bindings():
         name = str(binding.get_display_name())
-        channels = {}
+        channels, defaults = {}, {}
         for track in binding.get_tracks():
             if not isinstance(track, unreal.MovieScene3DTransformTrack):
                 continue
             for section in track.get_sections():
                 for channel in section.get_all_channels():
                     keys = channel.get_keys()
-                    channels[str(channel.get_name())] = [
+                    cname = str(channel.get_name())
+                    channels[cname] = [
                         [frame_time_seconds(k.get_time(unreal.MovieSceneTimeUnit.TICK_RESOLUTION), rate), k.get_value()] for k in keys]
+                    # The recorder adds a key only when the transform changes, and keeps the pose of a
+                    # part that never moves as the section's default (MovieScene3DTransformTrackRecorder.h:
+                    # ShouldAddNewKey, DefaultTransform).
+                    defaults[cname] = channel.get_default() if channel.has_default() else None
         out["bindings"][name] = channels
+        out["defaults"][name] = defaults
     return out
+
+
+def sample_from_defaults(defaults):
+    """The constant pose of a part that never moved, from its transform channels' default values."""
+    names = {"x": "Location.X", "y": "Location.Y", "z": "Location.Z", "roll": "Rotation.X", "pitch": "Rotation.Y", "yaw": "Rotation.Z"}
+    values = {}
+    for short, full in names.items():
+        match = [c for c in defaults if c == full or c.startswith(full + "_")]
+        if len(match) != 1 or defaults[match[0]] is None:
+            return None
+        values[short] = defaults[match[0]]
+    q = unreal.Rotator(roll=values["roll"], pitch=values["pitch"], yaw=values["yaw"]).quaternion()
+    return {"p": [values["x"], values["y"], values["z"]], "q": [q.x, q.y, q.z, q.w]}
 
 
 def samples_from_channels(channels):

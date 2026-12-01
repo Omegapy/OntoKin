@@ -291,8 +291,15 @@ def s_export():
         kept = [dict(s, t=max(s["t"], 0.0) if s["t"] > -1e-6 else s["t"]) for s in samples if s["t"] > -1e-6]
         if not kept:
             before = [s for s in samples if s["t"] <= -1e-6]
-            kept = before[-1:]
-            notes[key] = "no key at t >= 0: the part did not move; its last key before t = 0 is kept"
+            if before:
+                kept = before[-1:]
+                notes[key] = "no key at t >= 0: the part did not move; its last key before t = 0 is kept"
+            else:
+                constant = cap.sample_from_defaults(raw["defaults"].get(state["labels"][key], {}))
+                if constant is None:
+                    raise RuntimeError(f"{key}: neither keys nor default values in the take")
+                kept = [dict(constant, t=0.0)]
+                notes[key] = "no key in the take: the part never moved, and its pose is the take's default transform, given at t = 0"
         tracks[key] = {"engine_object": state["paths"][key], "samples": kept}
     taus = sorted({round(s["tau"], 9) for key in setup["tracked"] for s in cap.samples_from_channels(raw["bindings"][state["labels"][key]])})
     steps = sorted(b - a for a, b in zip(taus, taus[1:]))

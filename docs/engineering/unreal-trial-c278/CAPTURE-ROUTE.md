@@ -118,8 +118,14 @@ them.
 
 **A part that never moves.** In runs `falling-box-run-2` and `pendulum-run-1` the take kept no
 key at all for the floor and for the pendulum's anchor, which never move. That held whether the
-part was Static or Movable. The user parameter `remove_redundant_tracks` is now set to false, so
-that a constant pose stays in the take. Run `falling-box-run-2` passed its check of the crate,
+part was Static or Movable. The user parameter `remove_redundant_tracks` is now set to false.
+That alone did not help (run `pendulum-run-2`). The shipped header
+`MovieScene3DTransformTrackRecorder.h` shows why: the recorder adds a key only when the
+transform changes (`ShouldAddNewKey`), and it keeps the pose of a part that never moves as the
+section's default transform (`DefaultTransform`). The export therefore also reads each channel's
+default value. A part with no key in the take gets one sample at t = 0, taken from those default
+values and marked as such in the capture's notes. That sample is still the recording route's
+output. Run `falling-box-run-2` passed its check of the crate,
 and it is kept with its empty floor track. Run `pendulum-run-1` could not be checked without the
 anchor.
 
