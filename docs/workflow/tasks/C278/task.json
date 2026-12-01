@@ -527,7 +527,7 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/declarations/calibration.json",
         "docs/engineering/unreal-trial-c278/declarations/falling-box.json",
@@ -545,7 +545,7 @@
         "Read the mapping table for a value without an origin and for a value that both the sidecar and the declaration state.",
         "Run `git diff --stat BASE HEAD -- ontokin` and expect no output."
       ],
-      "note": "The declared side (the three declarations and the declared rows of MAPPING.json) was committed in 4972db7d, before TASK-012 and TASK-013 used it; the engine-setting side of MAPPING.json is written at TASK-014 in the installed build, so the step stays in progress."
+      "note": "The declared side (the three declarations and the declared rows of MAPPING.json) was committed in 4972db7d, before TASK-012 and TASK-013 used it; the engine-setting side of MAPPING.json is written at TASK-014 in the installed build, so the step stays in progress. Engine side recorded at TASK-014 (MAPPING.json engine_settings, run settings-2): gravity corrected to a per-case override of -981 cm/s^2, damping and inertia conditioning set by the case scripts, the frame rate checked from the captures."
     },
     {
       "id": "TASK-012",
@@ -613,7 +613,7 @@
         "TASK-009",
         "TASK-011"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/scripts/README.md",
         "docs/engineering/unreal-trial-c278/RERUN.md",
@@ -630,7 +630,8 @@
         "Run `git status --porcelain --ignored` in the worktree and `git ls-files` for a file of the engine, of the project, of a cache, of a capture or of a render, and expect none tracked.",
         "Recreate the project in a new directory by the documented steps and compare its listing with the first.",
         "List the packages of the editor's interpreter before and after the scripts ran and expect no change; run `.venv/bin/python tools/doctor_local.py`."
-      ]
+      ],
+      "verification_result": "2026-12-01T16:27:45Z to 16:30Z: git ls-files holds no file of the engine, the project, a cache, a capture or a render (strict pattern, count 0), and git status --porcelain --ignored shows only .venv/ and build/ ignored; make_project.py wrote project trial-1 and a second project whose SHA-256 listing is identical; the editor interpreter's pip list is identical before and after the settings runs (pip 24.0, setuptools 65.5.0); settings.py (run settings-2) read the engine settings into MAPPING.json; RERUN.md documents the steps. tools/doctor_local.py exited 0 at 16:24Z with the same readiness."
     },
     {
       "id": "TASK-015",
@@ -1190,7 +1191,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-014: create the trial project from committed scripts outside the checkout, record the engine side of MAPPING.json and RERUN.md; then TASK-015, the import of the calibration object with IMPORT.json, IDENTITY-LOOKUP.json, fixed-view renders and the mirror control. Editor runs use scripts/host/run_editor.py with --expect and --allow-shutdown-crash.",
+  "next_action": "TASK-015: write scripts/editor/import_case.py (Interchange import_scene of the delivered calibration GLB into a new level, measurement of each part's transform, mesh vertices, normals and material values, identity tags and IDENTITY-LOOKUP, fixed-view scene-capture renders), run it with run_editor.py, then compare/compare.py import with and without --mirrored, and record IMPORT.json and IDENTITY-LOOKUP.json.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/299",
   "sources": {
     "requirements": {
@@ -1320,7 +1321,9 @@
       "box_prepared_environment_days": 2,
       "inspectable_result": "The table of the five results (import, physical reconstruction, capture, identity, replay) for the three runs, with the result record.",
       "named_smaller_result": "The import and identity result alone.",
-      "prepared_environment_days_used": [],
+      "prepared_environment_days_used": [
+        "2026-12-01"
+      ],
       "smaller_result_or_revised_decision": null
     }
   },

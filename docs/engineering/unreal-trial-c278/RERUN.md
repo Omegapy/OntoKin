@@ -1,0 +1,79 @@
+# C278: how to run the trial again
+
+REQ-007 and REQ-024, TASK-014 (TASK-025 completes it). These steps recreate every output of the
+trial from committed scripts and inputs. Nothing of the engine, the project, its caches, its
+captures or its renders is tracked by Git. Every output lies under `OntoKin-local/` beside the
+clone, and [OUTPUTS.json](evidence/OUTPUTS.json) lists each one with its size, its SHA-256 and
+the command that made it.
+
+All commands run from a checkout of `work/c278-unreal-trial`, or of main once the result is
+integrated, with OntoKin's prepared environment (`.venv/bin/python`). Paths in `OntoKin-local/`
+are written here as location labels. Give them to the scripts as absolute paths: a relative path
+resolves against the current checkout, which may be a worktree.
+
+## What must be present
+
+- **Unreal Engine 5.8.4**, changelist 58902052, Core Components only, in
+  `OntoKin-local/tools/unreal-engine-5.8.4/UE_5.8`. Its pin is checked by the SHA-256 of
+  `Engine/Binaries/Mac/UnrealEditor.app/Contents/MacOS/UnrealEditor`, recorded in
+  [UNREAL-DEPENDENCY.json](evidence/UNREAL-DEPENDENCY.json) and in each run's `run.json`.
+- **Xcode** with its Metal Toolchain, selected with `xcode-select` or found through
+  `DEVELOPER_DIR`. The trial ran with Xcode 27.2 (27B52) and Metal Toolchain 27B47. Epic states
+  a range of 26.0 to 26.3 for 5.8. Without Xcode the editor stops at its Metal renderer
+  (blocker B2, [BLOCKERS.md](BLOCKERS.md)).
+- **The delivered inputs**, made again by OntoKin's own route:
+
+  ```bash
+  .venv/bin/python -B docs/engineering/unreal-trial-c278/scripts/host/deliver_inputs.py \
+      --out OntoKin-local/c278/inputs/NAME \
+      --check docs/engineering/unreal-trial-c278/evidence/INPUTS.json
+  ```
+
+  The check exits 1 if any GLB, sidecar or binding differs from the committed record.
+
+## The project
+
+```bash
+.venv/bin/python -B docs/engineering/unreal-trial-c278/scripts/host/make_project.py \
+    --out OntoKin-local/c278/project/NAME
+```
+
+The project holds no content of its own: four text files, whose SHA-256 listing is kept in
+`OntoKin-local/c278/logs/project-trial-1-listing.txt`. A second project written by the same
+command gave an identical listing. Every engine setting the trial depends on is in those files or
+is set by the case scripts, and [MAPPING.json](evidence/MAPPING.json) records how the installed
+build reports it.
+
+## Editor runs
+
+Every editor step runs through one command form:
+
+```bash
+.venv/bin/python -B docs/engineering/unreal-trial-c278/scripts/host/run_editor.py \
+    --project OntoKin-local/c278/project/NAME/C278Trial.uproject \
+    --script docs/engineering/unreal-trial-c278/scripts/editor/SCRIPT.py \
+    --run-dir OntoKin-local/c278/runs/RUN \
+    --expect RESULT.json --allow-shutdown-crash
+```
+
+- The run directory must not exist yet. It receives the editor's output, `run.json` and the
+  script's own result.
+- The derived-data cache goes to `OntoKin-local/c278/ddc` through the engine's own override.
+- The installed editor crashes in its teardown after it logs "LogExit: Exiting.", and then exits
+  with 1. `--allow-shutdown-crash` accepts only that case, and only when the expected files
+  exist. `run.json` records it either way.
+
+| Step | Script | Result | Task |
+| --- | --- | --- | --- |
+| First start | `scripts/editor/probe.py` | `probe.json` | TASK-009 |
+| Engine settings | `scripts/editor/settings.py` | `settings.json` | TASK-014 |
+
+The import, the collision check, the capture route, the three cases and the replay are added
+here as their scripts are committed and run.
+
+## Where the engine writes outside OntoKin-local
+
+The editor and the launcher also write in the user's Library and home folder. They write logs,
+user settings, crash reports, the Zen server's executables and a trace-server folder, but no
+trial result. [UNREAL-DEPENDENCY.json](evidence/UNREAL-DEPENDENCY.json) lists these locations
+with their sizes.
