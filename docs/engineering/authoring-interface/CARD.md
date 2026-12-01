@@ -22,6 +22,6 @@ Supported: Set authored literal values of construction-0.1 or parametric-0.1 occ
 
 Limits: One project; one source profile for each project; edits replace authored literals only; 20 items per page; 16,384 bytes per result; 30 s per call and 180 s per render; the service's ordinary ceilings.
 
-Known failures: The existing GLB export of a 100-part assembly passes the service's 30,000 ms ceiling on the reference Mac, so its GLB handle and its preview fail; edits and inspection still work. A part's whole values can pass the 16,384-byte result bound for parametric geometry; inspect one property's path instead.
+Known failures: The existing GLB export of a 100-part assembly passes the service's 30,000 ms ceiling on the reference Mac, so its GLB handle and its preview fail; edits and inspection still work. A part's whole values can pass the 16,384-byte result bound for parametric geometry; inspect one property's path instead. Parametric tessellation is charged per vertex and triangle of every instance to the 100,000-operation ceiling, so many curved instances can be refused (103 parts: about 291,834).
 
 Help topics: artifacts, edit, inspect, limits, overview, parametric, preview, refusals. Call help with one topic.

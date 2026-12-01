@@ -129,7 +129,9 @@ STANDING = {
     "known_failures": ["The existing GLB export of a 100-part assembly passes the service's 30,000 ms ceiling on the "
                        "reference Mac, so its GLB handle and its preview fail; edits and inspection still work.",
                        "A part's whole values can pass the 16,384-byte result bound for parametric geometry; inspect "
-                       "one property's path instead."],
+                       "one property's path instead.",
+                       "Parametric tessellation is charged per vertex and triangle of every instance to the "
+                       "100,000-operation ceiling, so many curved instances can be refused (103 parts: about 291,834)."],
 }
 
 NOT_COVERED = ("The 21 other historical routes (ontokin.agent/0.1 and 0.3 to 0.22) and their profiles; "

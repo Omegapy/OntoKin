@@ -305,7 +305,10 @@ Example `preview`:
 - Known failures: the existing GLB export of a 100-part assembly passes the service's 30,000 ms
   ceiling on the reference Mac, so its GLB handle and its preview fail; edits and inspection still
   work. For parametric geometry, a part's whole values can pass the 16,384-byte result bound;
-  inspect one property's path instead. `card` and `discover` report the interface's state,
+  inspect one property's path instead. Parametric tessellation is charged to the ordinary
+  100,000-operation ceiling, one unit per vertex and per triangle for every instance, so an
+  assembly with many curved instances can be refused while it is constructed (C277's 103-part
+  static assembly needs about 291,834). `card` and `discover` report the interface's state,
   supported behavior, limits and known failures from the registry. The clipping of C276 (the
   three-quarter view's scale fitted the bounding diagonal to the width only) is corrected by
   C277's framing rule above.

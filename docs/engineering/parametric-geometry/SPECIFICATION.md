@@ -281,7 +281,17 @@ its contract; a request for it on a source of this profile is refused with
 - Not supported: Boolean operations of solids, trimming by arbitrary curves, closed thin solids,
   textures, normal maps, clearcoat, transparency, authored motion in delivery, revolutions that
   reach the axis, and a profile point outside 8 m.
-- Known failures: none recorded yet. The checks of C277 record what they find.
+- Known failures and limits found at C277's checkpoint (EXIT-DECISION.md of
+  `docs/engineering/stage2-geometry-c277/`):
+  - Tessellation is charged to the ordinary 100,000-operation ceiling, one unit per vertex and
+    per triangle for every instance, so an assembly with many curved instances can be refused
+    while it is constructed: the 103-part static assembly needs about 291,834 operations. No
+    ceiling is raised; reuse of one tessellation for identical recipes is the planned remedy.
+  - The tangent rule of section 4.1 overshoots next to a smooth knot whose neighbours lie at one
+    height; on a curved panel this shows as small waves in the highlights (about 5 mm). The
+    geometry is as specified and passes its checks; explicit tangents are not supported.
+  - A part's whole evaluated values can pass the interface's 16,384-byte result bound; one
+    property's path is inspected instead.
 
 ## Changes
 
@@ -292,3 +302,6 @@ its contract; a request for it on a source of this profile is refused with
   name. Section 4.5 states the orientation of normals, the double-sided material of open
   surfaces and the names of caps, reflected regions and seams exactly; nothing that a source
   denotes changed. Found by the first focused tests of TASK-015.
+- **2026-11-30 (America/Denver), after the checkpoint's exit decision.** Section 11 lists the
+  known failures and limits that the checkpoint found, in place of "none recorded yet". Nothing
+  that a source denotes changed.
