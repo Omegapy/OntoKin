@@ -67,5 +67,34 @@ that revision.
 
 ## Tolerances (REQ-010, DEC-008)
 
-Reserved for TASK-018. The rows are committed here before any commit that implements the
-geometry they judge.
+Committed by TASK-018 on 2026-12-01 (America/Denver), before any commit that adds body-section
+or shell geometry. The rows E1, E2, B1, B2 and S1 are the starting values of DEC-008. They are
+engineering targets that this scope declares, not manufacturing tolerances. A later change of a
+value is a dated entry below the table with its reason, made before the implementation that it
+judges is committed. No value is loosened after a failure in order to pass.
+
+Unless a row says otherwise, the rows of this scope are judged on the **independent evaluation of
+the source-defined curve or surface** (`tools/parametric_shape_check.py`), which uses none of the
+product's tessellation. They are never judged on the delivered mesh, and no record says that a
+shape is right because its mesh bound holds.
+
+| Row | Kind | What is judged | Value |
+| --- | --- | --- | --- |
+| E1 | envelope (shape intent) | Each overall extent of the source-defined body surface (overall length, body width, overall height) equals its named parameter, and the body's lowest point equals the ground clearance | within `0.5 mm` |
+| E2 | envelope (shape intent) | Along a run that the source declares level or bounded, the surface does not leave the declared level or bound | by at most `0.5 mm` |
+| B1 | boundary | Along a shared boundary, the two regions' delivered positions are identical value for value where the representation shares the samples; otherwise they agree | within `0.01 mm` (T6's local vertex limit) |
+| B2 | boundary (wheel arch) | The arch's centre lies at the axle position in the side plane; the radial clearance between the arch boundary and the tire's nominal radius is nowhere below its declared minimum, and equals its declared value at the arch's crown | centre within `0.5 mm`; crown clearance within `0.5 mm` of its declared value |
+| S1 | symmetry | Mirrored positions are identical after reflection where the representation mirrors; otherwise they agree | within `0.01 mm` |
+
+C277's rows T1 to T10 apply unchanged
+([C277's requirements](../C277/REQUIREMENTS.md#tolerances-req-013-dec-009)). T2, the mesh
+approximation, stays at `1.0 mm` on the independent checker's bound. Wheel placement is judged by
+T3 (`0.001 m`). Smooth and sharp transitions are judged by T8 (`0.01°` within a smooth region or
+across a boundary declared smooth) and T9 (`> 0.01°` across a declared sharp edge).
+
+**Visual quality** has no number in this table. RUBRIC.md judges it in the fixed views and the
+highlight-line view.
+
+### Dated changes of this table
+
+None.
