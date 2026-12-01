@@ -215,7 +215,8 @@ def s_export():
     track = []
     for s in samples:
         t = info["W_s"] + s["tau"] - info["W_0"]
-        if t >= -1e-9:
+        # float32 world times put the t = 0 key at -3.7e-9 s (route-physics-judged-1); -1e-6 s is far below a step.
+        if t > -1e-6:
             track.append({"t": round(max(t, 0.0), 9), "p": s["p"], "q": s["q"]})
     capture = {"schema": "ontokin.c278.capture/1", "case": f"route-test-{MODE}", "run": os.path.basename(RUN_DIR),
                "engine": {"version": unreal.SystemLibrary.get_engine_version()}, "route": "take-recorder/1",
