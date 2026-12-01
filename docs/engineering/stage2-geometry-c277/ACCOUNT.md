@@ -369,4 +369,5 @@ My first attempt to add the ring (`add-aux-ring-1`) was refused because I wrote 
   parameter; values must be written in the source's unit syntax (`0.008[m]`), which the model
   learned from a refusal.
 - Four sessions of one model on four small objects on one host. Nothing here measures speed, cost
-  or quality against another model or workflow.
+  or quality against another model or workflow.- `model_refused_inspection`: Call 4, an inspect, was refused by the service ('fields requires distinct supported field groups', OKA-E-REQUEST); the model read the help next and inspected with valid field groups (call 6). It is the model's own invalid request.
+

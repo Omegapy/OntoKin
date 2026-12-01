@@ -23,6 +23,6 @@ Supported: Edit authored literals; add placeable parts (instantiate); scoped ins
 
 Limits: One project and one source profile; edits replace authored literals; 20 items per page; 16,384 bytes per result; 30 s per call, 180 s per render; the service's ordinary ceilings.
 
-Known failures: The animated 100-part rack's GLB export passes the 30,000 ms ceiling, so its GLB and preview fail (an owned limitation for stage 4); edits and inspection work. A parametric part's whole values can pass the result bound; inspect one property's path. Smooth knots can overshoot beside level ones (the curved panel: about 14 mm). Many distinct curved recipes can pass the tessellation budget.
+Known failures: The animated 100-part rack's GLB export passes the 30,000 ms ceiling (an owned limitation for stage 4). A parametric part's whole values can pass the result bound; inspect one property's path. Smooth knots can overshoot (the curved panel: about 14 mm). Large curved scenes can exceed the tessellation budget; editing the 103-part static assembly exceeds the operation ceiling.
 
 Help topics: artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals. Call help with one topic.

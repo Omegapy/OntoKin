@@ -139,11 +139,12 @@ STANDING = {
                   "service's selectors and cursors; GLB and sidecar handles; previews in the pinned Blender 5.2.5."),
     "limits": ("One project and one source profile; edits replace authored literals; 20 items per page; 16,384 bytes "
                "per result; 30 s per call, 180 s per render; the service's ordinary ceilings."),
-    "known_failures": ["The animated 100-part rack's GLB export passes the 30,000 ms ceiling, so its GLB and preview "
-                       "fail (an owned limitation for stage 4); edits and inspection work.",
+    "known_failures": ["The animated 100-part rack's GLB export passes the 30,000 ms ceiling (an owned limitation "
+                       "for stage 4).",
                        "A parametric part's whole values can pass the result bound; inspect one property's path.",
-                       "Smooth knots can overshoot beside level ones (the curved panel: about 14 mm).",
-                       "Many distinct curved recipes can pass the tessellation budget."],
+                       "Smooth knots can overshoot (the curved panel: about 14 mm).",
+                       "Large curved scenes can exceed the tessellation budget; editing the 103-part static "
+                       "assembly exceeds the operation ceiling."],
 }
 
 NOT_COVERED = ("The 21 other historical routes (ontokin.agent/0.1 and 0.3 to 0.22) and their profiles; "
@@ -208,7 +209,8 @@ HELP = {
         "public class of the project's entry with parameters parent_frame (FrameRef) and offset (Vec3<Length>); the "
         "assembly's class must be in the entry and have one object. The new part is \"<assembly>.<name>\" with its own "
         "identity; then inspect and edit it like any part. A duplicate name, another kind, a stale revision or an "
-        "invalid candidate is refused and changes nothing."),
+        "invalid candidate is refused and changes nothing. Afterwards edit the new part's offset and the values set "
+        "with instantiate; its other parameters keep their class defaults."),
     "materials": (
         "In a parametric-0.1 project the materials rubber, paint and chrome are three opaque factors each: a base "
         "color rgba(r, g, b, 1) and metallic and roughness between 0 and 1. Inspect and edit them like any parameter, "

@@ -394,6 +394,9 @@ class AuthoringInterface:
                 raise AuthoringError("not_instantiable", f"{name!r} is not a parameter that instantiate can set on "
                                      f"{args['component']!r}.", "Set public parameters of the component, each once, "
                                      "other than parent_frame and offset.", param=name)
+            if any(marker in item["value"] for marker in ("//", "/*", "*/")):
+                raise AuthoringError("invalid_arguments", f"The value of {name!r} contains a comment marker.",
+                                     "Give a source expression without // or /* */.", param=name)
             seen.add(name)
             values.append((name, item["value"]))
         members = {m.data.get("name") for m in assembly_class.data["members"]}

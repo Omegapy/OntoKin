@@ -320,6 +320,10 @@ its contract; a request for it on a source of this profile is refused with
     geometry is as specified and passes its checks; explicit tangents are not supported.
   - A part's whole evaluated values can pass the interface's 16,384-byte result bound; one
     property's path is inspected instead.
+  - An edit of a scene as large as C277's 103-part static assembly passes the ordinary operation
+    ceiling in the agent service's identity gate, which inspects the whole candidate revision again
+    and measures every record, parametric geometry values included; the assembly is exported and
+    inspected within the ceilings (review 2, M1). Stage 3's exterior meets this first.
 
 ## Changes
 
@@ -350,3 +354,7 @@ its contract; a request for it on a source of this profile is refused with
   the static assembly fits the ceiling only at a quality whose door bound is 1.17 mm; at any
   quality where every bound holds, distinct recipes at the specimens' quality pass it (evidence in
   OPTIMIZATION.json). Nothing that a source denotes changed.
+- **2026-12-01 (America/Denver), review 2.** Section 11 records that an edit of the 103-part
+  static assembly passes the operation ceiling in the service's identity gate. Every region of a
+  declared open surface is now delivered double-sided as section 8 states; a capped loft with an
+  opening had been delivered single-sided. Nothing that a source denotes changed.

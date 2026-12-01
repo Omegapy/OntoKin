@@ -80,6 +80,9 @@ class Construction(unittest.TestCase):
                             "not_instantiable", before)
         self.assert_refused(self.instantiate("frame", set=[{"param": "parent_frame", "value": "world"}]),
                             "not_instantiable", before)
+        comment = self.instantiate("comment", set=[{"param": "outer_radius", "value": "12[mm] // x"}])
+        self.assertEqual((comment["outcome"], comment["reason"]), ("refused", "invalid_arguments"), comment)
+        self.assertEqual(snapshot(self.project), before)
         for name, value in (("name", "Dial"), ("component", "bezel"), ("offset", [0, 0, 9])):
             with self.subTest(name):
                 result = self.instantiate("bad-" + name, **{name: value})

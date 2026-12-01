@@ -137,7 +137,10 @@ stays a host command.
   stable key is the name with `_` written as `-`. `offset`: three numbers in metres, each from -8
   to 8, the part's position in the assembly's frame. `set`: at most 8 entries `{"param", "value"}`
   naming public parameters of the component other than `parent_frame` and `offset`, each value a
-  source expression of at most 96 characters without `;`, `{`, `}` or a line break.
+  source expression of at most 96 characters without `;`, `{`, `}`, a line break or a comment
+  marker (`//`, `/*`, `*/`). Placeable components are found by this structural rule, which the
+  registry states, rather than by a list of class names: DEC-012's "the registry lists as
+  instantiable" is met by the registry's rule, so that no specimen's class is named in the code.
 - **What it does.** It makes one edit of the service with two insertions in the entry unit:
   before the closing brace of the assembly's class, with the class definition's identity and its
   writable span, the declaration
@@ -378,7 +381,12 @@ Example `preview`:
   (4,000,000 units, 2,000,000 triangles, 256 MiB of meshes, a 256 MiB GLB; the parametric
   specification, section 5), not to the ordinary operation ceiling, and a repeated recipe reuses
   its mesh; a scene of many distinct curved recipes can still pass that budget and is refused with
-  the limit named. Smooth parametric knots can overshoot beside level
+  the limit named. An edit or a construction of C277's 103-part static assembly fails at the
+  ordinary 100,000-operation ceiling: after the candidate is validated, the service's identity
+  gate inspects the whole revision again (a second compilation and a JSON size measure of every
+  record, whose parametric geometry values are large); export and inspection of the assembly work.
+  The parametric profile's import check of a preview fails, and registers no image, when an imported
+  corner normal differs by more than 0.1 degrees from the GLB's. Smooth parametric knots can overshoot beside level
   neighbours: about 14 mm on the curved panel. `card` and `discover` report the interface's state,
   supported behavior, limits and known failures from the registry. The clipping of C276 (the
   three-quarter view's scale fitted the bounding diagonal to the width only) is corrected by
@@ -396,9 +404,14 @@ Example `preview`:
   dimensions and discloses a change of framing (above). The generated card and help follow; the
   operations, their arguments and their bounds are unchanged. C276's records keep the earlier
   version's words.
-- **C277 completion (2026-12-01, America/Denver).** The help gains the topic `materials`; the
+- **C277 completion (2026-12-01, America/Denver).** Added, all additive: the operation
+  `instantiate` (above) with the help topic `construction`; the help topic `materials`; the
   preview's import check compares normals by face and corner correspondence under the new setting
-  `normal_check` (above), which changes the settings hash, so earlier images are reported stale
-  for the accepted revision. The interface reads a source's profile from its lexed header (review 1
-  of the checkpoint, M2). The operations, their arguments and their bounds are unchanged, so the
-  identifier stays `ontokin.author/0.2`.
+  `normal_check`, which changes the settings hash (earlier images are reported stale for the
+  accepted revision) and makes the import check fail for a parametric GLB beyond 0.1 degrees; the
+  interface reads a source's profile from its lexed header (review 1 of the checkpoint, M2); the
+  schema validator accepts the type `number`; the known failures name the tessellation budget and
+  the static assembly's edit at the operation ceiling. No existing argument, result field or
+  outcome changes meaning and a 0.2 client keeps working, so the identifier stays
+  `ontokin.author/0.2` (REQ-033: a version follows compatibility). This entry replaces the
+  wording of `cd14b57c`, which called the operations unchanged (review 2, M2).

@@ -69,6 +69,7 @@ class Limits(unittest.TestCase):
             self.assertEqual(result["outcome"], "accepted", result)
             handle = result["handles"]["glb"]
             self.assertNotEqual(handle["state"], "ready", handle)
+            self.assertIn("glb_bytes", json.dumps(handle))  # the failure names the limit (review 2, O4)
             artifact = self.project.ui.call("artifact", {"kind": "glb"})
             self.assertNotEqual((artifact.get("handle") or {}).get("state"), "ready", artifact)
         self.assertEqual(artifacts(self.project), self.stored)

@@ -215,8 +215,9 @@ No model session failed, and no run was interrupted except the void one above.
   gate is RH2's proposed scaling gate for stage 2 on one assembly, not a limit or a promise for
   larger ones. 1.0 mm is RH2's engineering target, not a manufacturing tolerance.
 - **What stays failed or open.** The animated `rack-100` export (an owned limitation for stage 4);
-  the historical strict-normal failure; the curved panel's overshoot of about 14 mm; the
-  findings listed below.
+  an edit or a construction of the 103-part static assembly through the interface, which fails at
+  the operation ceiling in the service's identity gate (review 2, M1); the historical
+  strict-normal failure; the curved panel's overshoot of about 14 mm; the findings listed below.
 
 ### What the completion delivered
 
@@ -241,10 +242,10 @@ At `2b5caab4` the 103-part static assembly exports through the service in **2.02
 ordinary 30,000 ms ceiling, with 17,744 ordinary operations, 89,159 tessellation units, 161,464
 triangles (99.3 % curved), a 4,368,172-byte GLB and a peak resident memory of 102 MB for the
 measuring process; every deviation bound is at most 0.749 mm and the delivered GLB passes the mesh,
-normal and Khronos checks. Getting there took two steps on the measured cause: reuse alone brought
-the assembly under the ceiling only at a quality whose door bound was 5.85 mm, and at any quality
-where every bound holds the tessellation of distinct recipes at the specimens' quality passed the
-operation ceiling; the tessellation budget, which the direction anticipates for stage 2, moved that
+normal and Khronos checks. Getting there took two steps on the measured cause: with reuse alone the
+assembly fitted the ceiling at the checkpoint's quality (door bound 5.85 mm) and at 16 by 16 and
+10 by 10 (98,906 operations, door bound 1.17 mm), but at no quality where every bound holds, because
+the tessellation of distinct recipes at the specimens' quality passed the operation ceiling; the tessellation budget, which the direction anticipates for stage 2, moved that
 work to explicit limits of its own, declared before it was built and exercised by executed cases.
 No ordinary ceiling was raised. The unchanged animated `rack-100` still fails at 32.8 s, its time in
 the historical exporter's validation and motion sampling; it is kept as an owned limitation for the
@@ -269,6 +270,14 @@ revision is recorded in [CHECKS.json](evidence/CHECKS.json).
 
 ### Findings carried into stage 3 and later
 
+- **Editing a large assembly (first for stage 3):** an edit of the 103-part static assembly fails at
+  the ordinary 100,000-operation ceiling. After the candidate's validation, the agent service's
+  identity gate inspects the whole revision again: a second compilation and a JSON size measure of
+  every record, whose parametric geometry values are large. In a counted run the gate alone had
+  used at least 54,670 checks when the ceiling stopped the request, after 20,454 for preparing the
+  candidate and 16,937 for compiling it. Export and inspection of the assembly work. The gate is
+  shared machinery of every route, so this scope records it rather than change it; stage 3's
+  exterior needs it addressed before a model can edit it through the interface (review 2, M1).
 - **Shaping control:** the tangent rules' overshoot of about 14 mm (checkpoint finding 1).
 - **Changed parts of a material edit:** a material-only change of a parametric part is listed as
   `geometry`, because the material is part of the geometry recipe (session 2).

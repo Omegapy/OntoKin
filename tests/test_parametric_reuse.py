@@ -70,5 +70,21 @@ class Reuse(unittest.TestCase):
         self.assertLess(compiler.tessellation_budget.units, 4_000_000)
 
 
+class RecipeKeys(unittest.TestCase):
+    def test_recipes_hold_only_json_values(self):
+        """Review 2, O10: the reuse key's premise; a value without a JSON form would raise here."""
+        from ontokin.bundle import load_bundle
+        from ontokin import program_runtime
+        from ontokin.parametric.entry import recipe_key
+        for name in ("wheel-tire", "curved-panel", "instrument-housing", "static-assembly", "material-set"):
+            b = load_bundle(json.loads((ROOT / "examples/authoring" / name / "bundle.json").read_text(encoding="utf-8")))
+            compiler = program_runtime.compile_program(b, profile="parametric-0.1")
+            for path, obj in compiler.model.objects.items():
+                if isinstance(obj.geometry, dict) and obj.geometry.get("kind") == "parametric":
+                    with self.subTest(path=path):
+                        json.dumps(obj.geometry)
+                        self.assertNotIn(" at 0x", recipe_key(obj.geometry))
+
+
 if __name__ == "__main__":
     unittest.main()
