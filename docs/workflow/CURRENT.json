@@ -1,27 +1,44 @@
 {
   "schema_version": 2,
   "project": "Omegapy/OntoKin",
-  "latest_task": "C276",
-  "active_task": null,
-  "execution_mode": null,
-  "observed_main": "60a6bb5eb1e081ffe0bea01d6325e7cc52f187c3",
-  "snapshot_date": "2026-11-30T23:22:06Z",
+  "latest_task": "C277",
+  "active_task": "C277",
+  "execution_mode": "local",
+  "observed_main": "d9b167fad654cf0a381e4970f193adda1cbaaf97",
+  "snapshot_date": "2026-12-01T03:06:26Z",
   "next_action": {
-    "status": "awaiting_user_direction",
-    "summary": "C276 is complete: the owner's direction of 2026-11-30 is adopted (docs/engineering/direction-20261130/DECISION.md; GOAL wording approved), and the experimental concise authoring interface ontokin.author/0.1 with its MCP adapter and a pinned Blender 5.2.5 preview is integrated (PR297, ed310ef5). In three sessions claude-opus-5-5 performed the edit, preview and revise loop on the keyed rack, met the two refusals with nothing changed, and edited a second object; the routine V1 edit returns about 1.5 KB against 30.4 KB. One model, one host, two objects; no comparison and no advantage. Formal comparative trials are paused until stage 3 passes.",
-    "suggested_task": "The owner's choice of the next stage of the direction (DECISION.md, Stages): stage 2, geometry and basic materials (a wheel and tire, a restricted body patch with an opening, a small non-car example), or the parallel stage 1U, the Unreal Engine 5.8.4 feasibility trial. Each needs its own requirements and the owner's selection; the export ceiling observed at 100 parts bears on stage 3.",
+    "status": "ready",
+    "summary": "C277 (stage 2, geometry and basic materials) is in progress in local mode on work/c277-stage2-geometry; its opening records and the shared Unreal approval record are integrated (PR300, d9b167fa). Next is the feasibility checkpoint: the tolerance table, the entry-boundary probe and the contract of the representation (PHASE-003), the export diagnosis and the preview framing (PHASE-004), then the operations, the three specimens and the exit decision. C278 (stage 1U) runs in its own session and is listed under unfinished.",
+    "suggested_task": "Continue C277 at TASK-008 to TASK-011 (PHASE-003) as the session checkpoint docs/workflow/tasks/C277/SESSION.md names.",
     "sources": [
-      "docs/engineering/authoring-loop-c276/REPORT.md",
-      "docs/engineering/authoring-loop-c276/INTEGRATION.json",
-      "docs/engineering/direction-20261130/DECISION.md",
-      "docs/workflow/tasks/C276/task.json"
+      "docs/workflow/tasks/C277/task.json",
+      "docs/workflow/tasks/C277/SESSION.md",
+      "docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md",
+      "docs/engineering/stage2-geometry-c277/OWNER-DECISIONS.md"
     ]
   },
   "checkpoint": {
-    "record": "docs/workflow/tasks/C276/task.json",
-    "session": "docs/workflow/tasks/C276/SESSION.md"
+    "record": "docs/workflow/tasks/C277/task.json",
+    "session": "docs/workflow/tasks/C277/SESSION.md"
   },
-  "unfinished": [],
+  "unfinished": [
+    {
+      "task": "C278",
+      "status": "in_progress",
+      "mode": "local",
+      "branch": "work/c278-unreal-trial",
+      "observed_head": "bbb4edc986fbf271d42b0620fd9c30a21f041640",
+      "observed_at": "2026-12-01T03:06:26Z",
+      "scope_issue": "https://github.com/Omegapy/OntoKin/issues/299",
+      "open_gates": [
+        "its opening records (task record and TRD) are not yet on main",
+        "the download of Unreal Engine 5.8.4 waits for the approval record on main, which is there from d9b167fa",
+        "the trial, its result, its boundary document, review and integration"
+      ],
+      "record": "https://github.com/Omegapy/OntoKin/blob/work/c278-unreal-trial/docs/workflow/tasks/C278/task.json",
+      "note": "Stage 1U runs in its own session, worktree and branch (DEC-006 of PLAN-20261201-74587994); its task record lives on its branch until its opening integration."
+    }
+  ],
   "boundaries": [
     "C263 changes repository development workflow only.",
     "C261 raw GLB hinge observations are untrusted artifact claims, not independent source truth.",
@@ -36,7 +53,8 @@
     "C273 qualified the direct Blender/Python route of C253 beside the OntoKin route on the frozen cases V1, V2 and N1 of one public, previously used family, with a scripted client on the owner's macOS arm64 host: one package runs both routes at one revision, an independent reader and a reviewed extension of the unchanged C255 checker judge the Blender route, and an admission record admits both routes for that scripted qualification only. It establishes no model trial, trial runner, unseen-family result, advantage of either route, destination support, live physics, full A1, C260 qualification or product acceptance.",
     "C274 prepared and admitted the frozen C253 comparison for one pinned model, claude-opus-5-5 through Claude Code on the owner's subscription, on the OntoKin and Blender/Python routes of one public, previously used family on the owner's Mac: a trial runner with enforced limits and confined Blender builds, a neutral task sheet, matched packs, a checking path and one launch command, qualified with a fake provider only. No model has worked on any case; it establishes no model performance, advantage of either route or readiness beyond that family and host.",
     "C275 ran the admitted C253 comparison once with claude-opus-5-5 through Claude Code on the owner's subscription, on the OntoKin and Blender/Python routes of one public, previously used family on the owner's Mac: 36 attempts, every final and N1 attempt successful on both routes, every N1 success by the model's own refusal, about twice the counted tokens on the OntoKin route. It establishes no advantage of either route, no effect of OntoKin's syntax apart from the workflow, no result on unseen families or other models and no repeatability of sampling.",
-    "C276 adopted the direction of 2026-11-30 and integrated the experimental concise authoring interface ontokin.author/0.1 (a wrapper around ontokin.agent/0.2), its MCP adapter and a Blender 5.2.5 preview, exercised by one model in three sessions on the keyed rack and one wall cabinet on the owner's Mac. It establishes no comparative advantage, no destination support, no release and nothing of the later stages."
+    "C276 adopted the direction of 2026-11-30 and integrated the experimental concise authoring interface ontokin.author/0.1 (a wrapper around ontokin.agent/0.2), its MCP adapter and a Blender 5.2.5 preview, exercised by one model in three sessions on the keyed rack and one wall cabinet on the owner's Mac. It establishes no comparative advantage, no destination support, no release and nothing of the later stages.",
+    "C277 and C278 run beside each other as separate scopes (stage 2 and stage 1U of the direction of 2026-11-30). The Unreal approval record is the owner's approval as RH2 reports it and settles nothing beyond the engine, its installation components and Epic's installer or launcher; no installation, trial or geometry result exists from it."
   ],
   "delivery_policy": {
     "local": {
