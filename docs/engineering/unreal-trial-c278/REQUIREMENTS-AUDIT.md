@@ -20,11 +20,11 @@ commit whose tree they checked.
 
 | Verdict | Meaning | Rows |
 | --- | --- | --- |
-| `met` | The record shows the line as written | 104 |
+| `met` | The record shows the line as written | 110 |
 | `met with a recorded departure` | Met, with a departure from the plan or the procedure that a record names | 9 |
 | `not met` | The records do not show the line as written | 0 |
 | `pending: integration` | Can only be shown after the merge into main (TASK-030 to TASK-032) | 7 |
-| `pending: review` | Rests on review 1 (TASK-029) or on the check record, which review 1 inspects | 6 |
+| `pending: review` | Rests on review 1 (TASK-029) or on the check record, which review 1 inspects | 0 |
 
 ## REQ-001 — Work starts in local mode, after the owner has selected the scope
 
@@ -265,18 +265,18 @@ commit whose tree they checked.
 
 | Acceptance line | Verdict | Evidence |
 | --- | --- | --- |
-| The documentation verifier and the workflow check run; the full set only if the product package changes | pending: review | [CHECKS.json][checks] (TASK-027): both passed on the candidate, and no product file changed. Twice earlier, commits were made with a failing workflow check (Departures, 10) |
+| The documentation verifier and the workflow check run; the full set only if the product package changes | met | [CHECKS.json][checks] (TASK-027): both passed on `39b8cd51`, and no product file changed; review 1 ran them again on `7cf09b9e` and `6ef82958` ([REVIEW.md][review1], [REVIEW-2.md][review1-2]). Twice earlier, commits were made with a failing workflow check (Departures, 10) |
 | The comparison code has focused tests, including an altered capture that fails | met | [test_compare.py][test-compare] (for example `test_control_altered_beyond_tolerance_fails`, `Replay.test_identical_passes_and_altered_fails`); [compare/README.md][compare] |
-| A required check that also fails on main is compared by test ID and reason | pending: review | [CHECKS.json][checks] `main_known_failures`: not applicable, no required check fails |
-| Each check names revision, interpreter, command, result and what was not run; no hosted CI; costly checks reported first | pending: review | [CHECKS.json][checks] `candidate`, `executor`, `checks`, `not_run` |
+| A required check that also fails on main is compared by test ID and reason | met | [CHECKS.json][checks] `main_known_failures`: not applicable, no required check fails |
+| Each check names revision, interpreter, command, result and what was not run; no hosted CI; costly checks reported first | met | [CHECKS.json][checks] `candidate`, `executor`, `checks`, `not_run`, `earlier_runs` |
 
 ## REQ-027 — An independent reviewer accepts the exact candidate and its evidence
 
 | Acceptance line | Verdict | Evidence |
 | --- | --- | --- |
-| The review names reviewer, commit, evidence manifest and a verdict per requirement | pending: review | Review 1 (TASK-029) has not run; its [assignment][review1-assignment] is committed with the candidate |
-| The reviewer recomputes the falling box and one replay, checks identities, views images, reads the boundary | pending: review | Review 1 has not run |
-| Mandatory findings closed and re-reviewed; a self-review does not count | pending: review | Review 0 did this for the opening records ([REVIEW-3.md][review0-3]); review 1 of the result has not run |
+| The review names reviewer, commit, evidence manifest and a verdict per requirement | met | [REVIEW.md][review1]: a general-purpose subagent, commit `7cf09b9e`, OUTPUTS.json checked by `verify_outputs.py`, a verdict for each of REQ-001 to REQ-030; [REVIEW-2.md][review1-2] for `6ef82958` |
+| The reviewer recomputes the falling box and one replay, checks identities, views images, reads the boundary | met | [REVIEW.md][review1] "Recomputations from the recorded captures" (falling box, pendulum, three replays, identity in 13 files), "Images viewed" and "Boundary document" |
+| Mandatory findings closed and re-reviewed; a self-review does not count | met | M1 to M4 fixed in `39b8cd51` ([RESPONSE.md][review1-response]) and closed by the same independent reviewer in round 2, which accepted `6ef82958` for integration ([REVIEW-2.md][review1-2]); its optional N1 and N2 were taken in the next commit |
 
 ## REQ-028 — The result is integrated, and the scope closes with what later stages can rely on
 
@@ -292,7 +292,7 @@ commit whose tree they checked.
 | --- | --- | --- |
 | Limits in one place: one host, one build, three objects and three runs, unattended editor, rigid bodies and one hinge, the scope's tolerances | met | [REPORT.md][report] "Limits" and [RESULTS.md][results] "Limits": one host, one build, three objects and three judged runs of each case, the unattended editor, plain rigid bodies with one hinge, and the tolerances as the scope's own |
 | No claim of destination support, general execution of semantics, a wheel, axle or car, or accuracy beyond the checks | met | A search of the scope's documents for support, accurate, wheel, axle and car finds limits and negations only: [RESULTS.md][results], [BOUNDARY.md][boundary], [REPORT.md][report] |
-| A statement not observed in the installed build is marked as documentation or inference | met | [REFERENCE-AND-TOLERANCES.md][tolerances] "Basis of the declaration"; [BOUNDARY.md][boundary] marks what was not tested. "Epic states a range of 26.0 to 26.3" ([RESULTS.md][results], [BOUNDARY.md][boundary]) is derived from Epic's minimum 26.0 and its note that 26.4 is not compatible ([HOST-INSPECTION.md][host-md]) |
+| A statement not observed in the installed build is marked as documentation or inference | met | [REFERENCE-AND-TOLERANCES.md][tolerances] "Basis of the declaration"; [BOUNDARY.md][boundary] marks what was not tested. Since review 1 (O3) [RESULTS.md][results] and [BOUNDARY.md][boundary] say that the range 26.0 to 26.3 is derived from Epic's minimum 26.0 and its note that 26.4 is not compatible ([HOST-INSPECTION.md][host-md]); the engine's stepping as the cause of the pendulum's loss is marked as an inference (O2) |
 
 ## REQ-030 — Failures stay visible
 
@@ -426,6 +426,8 @@ The first draft's other observations were answered too:
 [fresh-rerun]: evidence/FRESH-RERUN.json
 [review1-assignment]: evidence/review-1/ASSIGNMENT.md
 [review1-response]: evidence/review-1/RESPONSE.md
+[review1]: evidence/review-1/REVIEW.md
+[review1-2]: evidence/review-1/REVIEW-2.md
 [renders]: evidence/RENDERS.json
 [review0-1]: evidence/review-0/REVIEW.md
 [review0-2]: evidence/review-0/REVIEW-2.md

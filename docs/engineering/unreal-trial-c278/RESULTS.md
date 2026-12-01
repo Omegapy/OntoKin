@@ -13,7 +13,7 @@ comes from an evidence file named beside it. Those files name the runs, and
   conversion is also what the shipped glTF source states, and the mirror control fails as it should. Identity holds through import, simulation, capture and
   replay in every run.
 - **Stage 5 (physics, capture and replay): no-go at the trial's declared settings.** The capture
-  route, the replay and the falling box pass in all three runs. The pendulum fails in all three runs
+  route test, the replay and the falling box pass in all three runs. The pendulum fails in all three runs
   on one check: its angle over time departs from the reference by 0.228 rad, against 0.05 rad. The
   engine's hinge holds its geometry exactly but loses amplitude, from 0.524 rad to 0.299 rad in two
   periods, with damping 0. This is a precise and reproducible finding at a 1/60 s step without

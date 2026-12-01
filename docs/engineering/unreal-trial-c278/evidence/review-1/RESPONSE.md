@@ -60,3 +60,23 @@ which is copied here unchanged from the review worktree (SHA-256 `0b7949d1…`).
 The review asks for a second look at the changed records. The same reviewer is asked to re-review
 the commit that carries this response, in the same review worktree. Its result goes into
 `REVIEW-2.md`.
+
+## Round 2
+
+[REVIEW-2.md](REVIEW-2.md) is the same reviewer's second pass, on `6ef82958`. It is copied here
+unchanged (SHA-256 `3da8d5c9…`).
+
+- **Request:** this session asked for the round with SendMessage, which resumed the same
+  subagent.
+- **Verdict:** accepted for integration. M1 to M4 are closed, each checked against the run outputs
+  on disk.
+- **Optional N1, taken:**
+  - the audit's row on statements not observed in the build quotes the derived range correctly;
+  - task.json gives the period difference as 0.92 %, and says that collision stays on in the
+    simulation world during replays;
+  - TASK-028 carries the counts after review 1 and its round 2.
+
+  The docstring of `render_case.py` stays as the render runs used it, because changing it would
+  change the script hash that their `run.json` records. CAPTURE-ROUTE.md describes the collision
+  state during a sequence-driven replay, and the renders drive their parts in the same way.
+- **Optional N2, taken:** RESULTS.md "Outcome" now names "the capture route test".

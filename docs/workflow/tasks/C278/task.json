@@ -789,7 +789,7 @@
         "Read the engine's report of the constraint's frames and axis against the declared sites and joint under the recorded conversion.",
         "Run the comparison code on the capture and read each declared check with its measured value and its tolerance."
       ],
-      "verification_result": "Constraint frames in the simulation world equal the declared sites and axis (errors <= 3.8e-8 m, 0 rad). Three judged runs pendulum-final-1 to 3 (regular timelines, identical captures): separation 2.3e-5 m (<= 0.002), axis 0 (<= 0.01), period 1.2796 s vs 1.2916 s (0.94 %, <= 1 %) pass; angle over time FAILS: 0.228 rad > 0.05 rad, the amplitude falls from 0.524 to 0.299 rad after two periods with damping 0 (PENDULUM.json). The tolerance is not changed.",
+      "verification_result": "Constraint frames in the simulation world equal the declared sites and axis (errors <= 3.8e-8 m, 0 rad). Three judged runs pendulum-final-1 to 3 (regular timelines, identical captures): separation 2.3e-5 m (<= 0.002), axis 0 (<= 0.01), period 1.2796 s vs 1.2916 s (0.92 %, <= 1 %) pass; angle over time FAILS: 0.228 rad > 0.05 rad, the amplitude falls from 0.524 to 0.299 rad after two periods with damping 0 (PENDULUM.json). The tolerance is not changed.",
       "note": "Scene images from the judged capture: render-pendulum-final-1 (RENDERS.json); the engine's joint-solver defaults left in place are in SOLVER-SETTINGS.json."
     },
     {
@@ -818,7 +818,7 @@
         "Run the replay by its command and read the record for the route and for the state of the physics during it.",
         "Run the comparison code on the replayed and the captured transforms at the recorded times and read the largest difference against the tolerance."
       ],
-      "verification_result": "Six replays (2026-12-01, commit d3c7d4a6), one per judged capture, physics and collision off on every part: compare.py replay passed for all, worst 2.1e-7 m and 3.4e-7 rad against 0.001 m and 0.001 rad (REPLAY.json)."
+      "verification_result": "Six replays (2026-12-01, commit d3c7d4a6), one per judged capture, physics off on every part (collision off in the editor world; the simulation world's copies keep collision on, as review 1 found, O7): compare.py replay passed for all, worst 2.1e-7 m and 3.4e-7 rad against 0.001 m and 0.001 rad (REPLAY.json)."
     },
     {
       "id": "TASK-021",
@@ -1046,7 +1046,7 @@
         "Run `git diff --name-status BASE HEAD` and compare the list with the audit.",
         "Read the audit's evidence for each acceptance line and open each cited record."
       ],
-      "verification_result": "REQUIREMENTS-AUDIT.md, first drafted at fe91e1e3 (about 17:50Z) by a subagent of the Director, which found seven acceptance lines not met; each was answered before the review (runs solver-settings-2, import-calibration-5 and 6, render-falling-box-final-1 and render-pendulum-final-1; REPORT.md times and limits; REPLAY.json failed_runs, which existed only from review 1's finding M2 on), and the audit was updated between 18:17Z and 18:20Z for the review candidate: 126 rows, 105 met, 7 met with a recorded departure, 0 not met, 7 pending integration, 7 pending review; the stage 5 no-go stays the trial's recorded outcome. PRESERVATION.json names the commit it compared: preserved paths unchanged, two permitted changes outside the owned paths."
+      "verification_result": "REQUIREMENTS-AUDIT.md, first drafted at fe91e1e3 (about 17:50Z) by a subagent of the Director, which found seven acceptance lines not met; each was answered before the review (runs solver-settings-2, import-calibration-5 and 6, render-falling-box-final-1 and render-pendulum-final-1; REPORT.md times and limits; REPLAY.json failed_runs, which existed only from review 1's finding M2 on), and the audit was updated between 18:17Z and 18:20Z for the review candidate: 126 rows, 105 met, 7 met with a recorded departure, 0 not met, 7 pending integration, 7 pending review; after review 1 and its round 2: 110 met, 9 met with a recorded departure, 0 not met, 7 pending integration, 0 pending review; the stage 5 no-go stays the trial's recorded outcome. PRESERVATION.json names the commit it compared: preserved paths unchanged, two permitted changes outside the owned paths."
     },
     {
       "id": "TASK-029",
@@ -1058,7 +1058,7 @@
       "depends_on": [
         "TASK-028"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/evidence/review-1/ASSIGNMENT.md",
         "docs/engineering/unreal-trial-c278/evidence/review-1/REVIEW.md",
@@ -1073,7 +1073,8 @@
         "Read the review record against the candidate's commit, the manifest and the list of requirements.",
         "Read `git log` and confirm that the reviewer wrote no file of the candidate other than its review.",
         "After a fix, run the checks that the changed files affect and read the re-review."
-      ]
+      ],
+      "verification_result": "Review 1 by a separate general-purpose subagent in ../OntoKin-worktrees/c278-review: REVIEW.md accepted 7cf09b9e with mandatory fixes M1 to M4 and twelve optional findings (about 18:23Z to 18:40Z). RESPONSE.md: M1 to M4 fixed in 39b8cd51, including a rerun from a fresh checkout (FRESH-RERUN.json); eleven optional findings taken, O12 deferred to TASK-031. REVIEW-2.md (round 2, the same reviewer, on 6ef82958): M1 to M4 closed, each checked against the run outputs; accepted for integration; optional N1 and N2 taken in the next commit. The reviewer wrote only its two records and started no editor."
     },
     {
       "id": "TASK-030",
