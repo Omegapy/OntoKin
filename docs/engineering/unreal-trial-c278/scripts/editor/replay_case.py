@@ -106,6 +106,7 @@ def s_setup():
     seq_actor = sub.spawn_actor_from_class(unreal.LevelSequenceActor, unreal.Vector(0, 0, 0))
     seq_actor.set_sequence(seq)
     state["seq_actor_label"] = seq_actor.get_actor_label()
+    state["seq"] = seq
     state["duration"] = last / FPS
     log(f"sequence of {last + 1} frames for {state['keys']}")
 
@@ -128,7 +129,19 @@ def s_wait_world():
     seq_actor = next((a for a in cap.actors_in(world) if a.get_actor_label() == state["seq_actor_label"]), None)
     if seq_actor is None:
         return False
-    state["world"], state["actors"], state["player"] = world, actors, seq_actor.get_sequence_player()
+    # LevelSequenceActor.get_sequence_player is not exposed to Python in this build (run
+    # replay-falling-box-final-1); the actor's sequence_player property is read instead, or a player
+    # is created in the simulation world.
+    player = None
+    try:
+        player = seq_actor.get_editor_property("sequence_player")
+        setup["player_source"] = "LevelSequenceActor.sequence_player"
+    except Exception as exc:  # noqa: BLE001
+        log(f"sequence_player unavailable: {exc}")
+    if player is None:
+        player, _actor = unreal.LevelSequencePlayer.create_level_sequence_player(world, state["seq"], unreal.MovieSceneSequencePlaybackSettings())
+        setup["player_source"] = "LevelSequencePlayer.create_level_sequence_player in the simulation world"
+    state["world"], state["actors"], state["player"] = world, actors, player
     state["labels"] = {k: a.get_actor_label() for k, a in actors.items()}
     state["paths"] = {k: a.get_path_name() for k, a in actors.items()}
     return True
