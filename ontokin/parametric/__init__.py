@@ -1,0 +1,34 @@
+"""Experimental parametric geometry, source profile ``parametric-0.1`` (C277, stage 2).
+
+The contract is docs/engineering/parametric-geometry/SPECIFICATION.md; the entry boundary, the
+two gated hooks in ``ontokin/syntax02.py`` and ``ontokin/construction.py`` and the backend
+boundary are fixed in docs/engineering/parametric-geometry/ENTRY-BOUNDARY.md. Standard library
+only.
+"""
+from __future__ import annotations
+
+PROFILE = "parametric-0.1"
+DESTINATION = "ontokin.parametric-glb/0.1"
+SIDECAR_CONTRACT = "ontokin.semantic-export/0.2"
+
+MAX_COORDINATE_M = 8.0
+MIN_KNOT_SPACING_M = 1e-4
+MIN_REVOLVE_RADIUS_M = 1e-3
+MAX_KNOTS = 64
+MAX_SECTIONS = 32
+MAX_OPENINGS = 8
+ANGULAR_STEPS = (8, 512)
+DIVISIONS = (1, 64)
+MAX_TRIANGLES_PER_GEOMETRY = 200_000
+MAX_TRIANGLES_PER_SCENE = 2_000_000
+QUANTIZATION_TERM_M = 1e-6
+NORMAL_SMOOTH_DEG = 0.01     # tolerance T8 and T9 of C277's requirements
+MIN_TRIANGLE_AREA_M2 = 1e-12
+
+
+class ParametricError(Exception):
+    """A refusal of the parametric representation with its diagnostic code and details."""
+
+    def __init__(self, code: str, message: str, **details):
+        super().__init__(message)
+        self.code, self.message, self.details = code, message, details

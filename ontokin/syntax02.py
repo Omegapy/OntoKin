@@ -360,6 +360,11 @@ def parse_source_unit(unit: SourceUnit, *, check: Callable[[], None] | None = No
             result = Parser04(tokens, unit.source_id, callback).program()
         else:
             version, profile = ("0.3", "surface-0.1") if declared == "0.3" else (VERSION, PROFILE)
+            if declared == VERSION:
+                # A 0.2 unit enters the parametric representation only by naming its profile.
+                from .parametric.entry import declared_profile
+                if declared_profile(tokens) == "parametric-0.1":
+                    profile = "parametric-0.1"
             result = Parser02(tokens, unit.source_id, callback,
                               expected_version=version, expected_profile=profile).program()
         result.data["filename"] = unit.filename

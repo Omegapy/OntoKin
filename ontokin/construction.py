@@ -2182,6 +2182,10 @@ class ConstructionCompiler(Validator):
         if (name in SURFACE_CALLS and self.linked.modules[node.source_id].ast.profile in SURFACE_PROFILES
                 and name not in ctx.locals):
             return Value(Type("BuiltinCallable"), name)
+        if self.linked.modules[node.source_id].ast.profile == "parametric-0.1" and name not in ctx.locals:
+            from .parametric.entry import CALLS as PARAMETRIC_CALLS
+            if name in PARAMETRIC_CALLS:
+                return Value(Type("BuiltinCallable"), name)
         if name == "self" and not ctx.abstract and ctx.self_path is not None:
             value = super().name(name, ctx, node)
             self.budget.charge_value(value, node)
@@ -2805,6 +2809,10 @@ class ConstructionCompiler(Validator):
                 fail("OKL-E-CAPABILITY-UNSUPPORTED", "Surface constructors need the surface-0.1 profile.",
                      node, phase="support")
             return surface_builtin(self, name, args, node, ctx)
+        if self.linked.modules[node.source_id].ast.profile == "parametric-0.1":
+            from .parametric.entry import CALLS as PARAMETRIC_CALLS, builtin as parametric_builtin
+            if name in PARAMETRIC_CALLS:
+                return parametric_builtin(self, name, args, node, ctx)
         if name != "len":
             return super().builtin(name, args, node, ctx)
         if len(args) != 1 or args[0].type.kind != "Keyed":
@@ -3190,6 +3198,10 @@ class ConstructionCompiler(Validator):
                 "source_id": surface["source_id"], "element_id": obj.element_id,
                 "object_path": path,
             }
+
+        if self.model.profile == "parametric-0.1":
+            from .parametric.entry import materialize
+            materialize(self)
 
     def scene_fields(self) -> None:
         fields = {}

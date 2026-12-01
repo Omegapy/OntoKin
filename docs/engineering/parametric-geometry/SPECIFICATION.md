@@ -42,11 +42,11 @@ The object's placement and follows position that frame in the world as in constr
 | Type | Made by | Holds | Storable in a parameter |
 | --- | --- | --- | --- |
 | `Knot` | `knot(...)` | a name, a point in the profile plane, a joint kind | no |
-| `Profile` | `profile(...)` | a closure and an ordered list of knots | no |
+| `CubicProfile` | `cubic_profile(...)` | a closure and an ordered list of knots | no |
 | `Section` | `section(...)` | a name, a station and a profile | no |
 | `Opening` | `opening(...)` | a name and four bounding names | no |
 | `Material` | `material(...)` | a name, a base color, a metallic and a roughness factor | no |
-| `Geometry` | `revolve(...)`, `loft(...)`, `mirror(...)` | an evaluated, validated recipe | as in construction-0.1, through `geometry = ...` |
+| `Geometry` | `revolve(...)`, `section_loft(...)`, `mirror(...)` | an evaluated, validated recipe | as in construction-0.1, through `geometry = ...` |
 
 The new values are written inline in a `geometry = ...` expression. Dimensions that a client edits
 are ordinary `Length`, `Real`, `Int` and `Color` parameters whose authored literals the
@@ -60,13 +60,13 @@ starting with a letter. All counts below are inclusive.
 | Constructor | Parameters | Limits | Diagnostics |
 | --- | --- | --- | --- |
 | `knot(name, position, joint)` | `String`, `Vec3<Length>`, `String` | `position` has `z = 0`; `abs(x)`, `abs(y)` at most 8 m; `joint` is `"smooth"` or `"sharp"` | `OKL-E-PARAMETRIC-KNOT` |
-| `profile(closure, k1, k2, ...)` | `String`, then `Knot` arguments in order | `closure` is `"open"` (2 to 64 knots) or `"closed"` (3 to 64 knots); names unique; consecutive knots at least 0.1 mm apart (and the last from the first when closed) | `OKL-E-PARAMETRIC-PROFILE` |
-| `section(name, station, profile)` | `String`, `Length`, `Profile` | `abs(station)` at most 8 m | `OKL-E-PARAMETRIC-SECTION` |
+| `cubic_profile(closure, k1, k2, ...)` | `String`, then `Knot` arguments in order | `closure` is `"open"` (2 to 64 knots) or `"closed"` (3 to 64 knots); names unique; consecutive knots at least 0.1 mm apart (and the last from the first when closed) | `OKL-E-PARAMETRIC-PROFILE` |
+| `section(name, station, profile)` | `String`, `Length`, `CubicProfile` | `abs(station)` at most 8 m | `OKL-E-PARAMETRIC-SECTION` |
 | `opening(name, first_section, last_section, first_knot, last_knot)` | five `String` | names of a loft's sections and knots, see section 4.3 | `OKL-E-PARAMETRIC-OPENING` |
 | `material(name, base_color, metallic, roughness)` | `String`, `Color`, `Real`, `Real` | `metallic` and `roughness` in [0, 1]; color components in [0, 1]; alpha is 1 (opaque) | `OKL-E-PARAMETRIC-MATERIAL` |
-| `revolve(name, kind, profile, angular_steps, segment_divisions, material)` | `String`, `String`, `Profile`, `Int`, `Int`, `Material` | `kind` is `"closed_solid"` (closed profile) or `"open_surface"` (open profile); every knot has `x` at least 1 mm; `angular_steps` 8 to 512; `segment_divisions` 1 to 64 | `OKL-E-PARAMETRIC-REVOLVE`, `OKL-E-PARAMETRIC-KIND`, `OKL-E-PARAMETRIC-QUALITY`, `OKL-E-PARAMETRIC-VALIDITY` |
-| `loft(name, kind, caps, segment_divisions, section_divisions, material, s1, s2, ..., o1, ...)` | `String`, `String`, `String`, `Int`, `Int`, `Material`, then 2 to 32 `Section` arguments followed by 0 to 8 `Opening` arguments | `kind` is `"closed_solid"` or `"open_surface"`; `caps` is `"none"`, `"first"`, `"last"` or `"both"`; divisions 1 to 64 each; see section 4.3 | `OKL-E-PARAMETRIC-LOFT`, `-SECTION`, `-OPENING`, `-KIND`, `-QUALITY`, `-VALIDITY` |
-| `mirror(name, geometry, plane, boundary, join)` | `String`, `Geometry` (a `loft`), `String`, `String`, `String` | `plane` is `"yz"`, `"xz"` or `"xy"` (through the local origin); `boundary` names an outer boundary of the loft that lies in the plane; `join` is `"smooth"` or `"sharp"` | `OKL-E-PARAMETRIC-MIRROR` |
+| `revolve(name, kind, profile, angular_steps, segment_divisions, material)` | `String`, `String`, `CubicProfile`, `Int`, `Int`, `Material` | `kind` is `"closed_solid"` (closed profile) or `"open_surface"` (open profile); every knot has `x` at least 1 mm; `angular_steps` 8 to 512; `segment_divisions` 1 to 64 | `OKL-E-PARAMETRIC-REVOLVE`, `OKL-E-PARAMETRIC-KIND`, `OKL-E-PARAMETRIC-QUALITY`, `OKL-E-PARAMETRIC-VALIDITY` |
+| `section_loft(name, kind, caps, segment_divisions, section_divisions, material, s1, s2, ..., o1, ...)` | `String`, `String`, `String`, `Int`, `Int`, `Material`, then 2 to 32 `Section` arguments followed by 0 to 8 `Opening` arguments | `kind` is `"closed_solid"` or `"open_surface"`; `caps` is `"none"`, `"first"`, `"last"` or `"both"`; divisions 1 to 64 each; see section 4.3 | `OKL-E-PARAMETRIC-LOFT`, `-SECTION`, `-OPENING`, `-KIND`, `-QUALITY`, `-VALIDITY` |
+| `mirror(name, geometry, plane, boundary, join)` | `String`, `Geometry` (a `section_loft`), `String`, `String`, `String` | `plane` is `"yz"`, `"xz"` or `"xy"` (through the local origin); `boundary` names an outer boundary of the loft that lies in the plane; `join` is `"smooth"` or `"sharp"` | `OKL-E-PARAMETRIC-MIRROR` |
 
 A wrong argument count or type is `OKL-E-TYPE`. A geometry whose delivered mesh would pass
 200,000 triangles, or a scene whose parametric meshes together would pass 2,000,000 triangles,
@@ -118,7 +118,7 @@ curve never reaches the axis.
 The seam is the half-plane `θ = 0`. It is delivered with duplicated vertices of identical
 positions; the closure check of section 6 welds exactly equal positions.
 
-### 4.3 Section loft
+### 4.3 Section loft (`section_loft`)
 
 The sections are given in strictly increasing station order. All their profiles have the same
 closure, the same number of knots, the same knot names in the same order and the same joint
@@ -167,10 +167,18 @@ declaration.
 
 A region is smooth except across its declared sharp edges: the iso-curves of sharp knots
 (revolution circles and loft curves), the cap boundaries, and a mirror boundary declared
-`"sharp"`. Vertex normals are the analytic surface normals `Su × Sv` (normalized, oriented
-outward for a closed solid and toward `+Su × +Sv` of the first half for an open surface), not
-averages of triangle normals. A vertex on a sharp edge is duplicated, once for each side, with
-that side's one-sided normal.
+`"sharp"`. Vertex normals are the analytic surface normals `Su × Sv`, normalized, not averages of
+triangle normals. For a closed profile they point away from the area that the profile encloses
+(outward); for an open profile they point along `+Su × +Sv`, with `u` along the profile and `v`
+across the sections or around the axis. A loft cap's normal points away from the loft (`-Z` at the
+first section, `+Z` at the last); a reflected half carries the reflected normals. A vertex on a
+sharp edge is duplicated, once for each side, with that side's one-sided normal. A region of an
+open surface is delivered with a double-sided material, so that it shows from both sides.
+
+**Names.** A loft's or a revolution's side region carries the geometry's name; a cap is
+`NAME:cap-first` or `NAME:cap-last`; a reflected region adds `:mirror`; the seam of a closed
+profile is the curve `NAME:seam`. The constructor names of section 3 are reserved inside a unit
+of this profile.
 
 ## 5. Tessellation
 
@@ -277,4 +285,10 @@ its contract; a request for it on a source of this profile is refused with
 
 ## Changes
 
-None.
+- **2026-11-30 (America/Denver), before any specimen was judged.** Two constructor names changed:
+  `profile(...)` is `cubic_profile(...)`, because `profile` is a keyword of the language, and
+  `loft(...)` is `section_loft(...)`, because `loft` is the surface-0.1 constructor and the
+  compiler resolves that family's names first; a distinct name also keeps one meaning for each
+  name. Section 4.5 states the orientation of normals, the double-sided material of open
+  surfaces and the names of caps, reflected regions and seams exactly; nothing that a source
+  denotes changed. Found by the first focused tests of TASK-015.
