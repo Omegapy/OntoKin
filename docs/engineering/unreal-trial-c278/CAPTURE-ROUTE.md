@@ -116,6 +116,13 @@ check every tick that the recorder still reports STARTED. A take that stops earl
 The two judged route-test runs were not affected: their takes ran until the scripts stopped
 them.
 
+**A part that never moves.** In runs `falling-box-run-2` and `pendulum-run-1` the take kept no
+key at all for the floor and for the pendulum's anchor, which never move. That held whether the
+part was Static or Movable. The user parameter `remove_redundant_tracks` is now set to false, so
+that a constant pose stays in the take. Run `falling-box-run-2` passed its check of the crate,
+and it is kept with its empty floor track. Run `pendulum-run-1` could not be checked without the
+anchor.
+
 **The mapping from now on.** W_s is the world time read in the first callback in which the
 recorder reports STARTED. The motion starts at W_0, three ticks later. The simulation time of a
 key at take time τ is
