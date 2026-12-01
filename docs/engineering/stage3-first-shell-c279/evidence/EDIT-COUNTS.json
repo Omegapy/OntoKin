@@ -1,0 +1,1012 @@
+{
+ "schema": "ontokin.c279.edit-counts/1",
+ "host": {
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.12.13"
+ },
+ "sections": {
+  "base": {
+   "runs": [
+    {
+     "output": {
+      "file": "OntoKin-local/c279/measures/base-cbcd5189-ordinary-1.json",
+      "sha256": "ebfbfa54328f3915ab4c6e6d17fedefce71b5c816431d27b21a7e480c311054e",
+      "bytes": 7413
+     },
+     "mode": "ordinary",
+     "label": "ordinary ceilings (100,000 operations, 30,000 ms)",
+     "revision": "cbcd5189bc4d3111c15f3dea563ffd39192333d8",
+     "product_tree_clean": true,
+     "implementation_source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8",
+     "requests": {
+      "edit": [
+       {
+        "request_id": "create",
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 20175,
+        "elapsed_s": 0.6991,
+        "tessellation_units_total": 89159,
+        "phases": {
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.6427,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0564,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       },
+       {
+        "request_id": "edit",
+        "operation": "edit",
+        "status": "failed",
+        "operations_total": 100001,
+        "elapsed_s": 1.9262,
+        "tessellation_units_total": 356636,
+        "phases": {
+         "prepare": {
+          "operations": 21845,
+          "seconds": 0.4334,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.578,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "comparison": {
+          "operations": 57982,
+          "seconds": 0.9052,
+          "tessellation_units": 178318,
+          "compilations": 2,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 1,
+         "seconds": 0.0096,
+         "tessellation_units": 0,
+         "compilations": 0
+        },
+        "diagnostics": [
+         {
+          "code": "OKL-E-RESOURCE",
+          "category": "resource_limit",
+          "message": "The request exhausted max_operations.",
+          "details": {
+           "budget": "max_operations",
+           "consumed": 100001,
+           "limit": 100000
+          }
+         }
+        ]
+       },
+       {
+        "request_id": "edit-export-base",
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 37939,
+        "elapsed_s": 1.2227,
+        "tessellation_units_total": 178318,
+        "phases": {
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.5765,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "deliver": {
+          "operations": 17764,
+          "seconds": 0.5822,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.064,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       }
+      ],
+      "instantiate": [
+       {
+        "request_id": "create",
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 20175,
+        "elapsed_s": 0.6577,
+        "tessellation_units_total": 89159,
+        "phases": {
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.6017,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.056,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       },
+       {
+        "request_id": "instantiate",
+        "operation": "edit",
+        "status": "failed",
+        "operations_total": 100001,
+        "elapsed_s": 1.8711,
+        "tessellation_units_total": 356636,
+        "phases": {
+         "prepare": {
+          "operations": 21847,
+          "seconds": 0.4318,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "validate": {
+          "operations": 20312,
+          "seconds": 0.5828,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "comparison": {
+          "operations": 57841,
+          "seconds": 0.8465,
+          "tessellation_units": 178318,
+          "compilations": 2,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 1,
+         "seconds": 0.01,
+         "tessellation_units": 0,
+         "compilations": 0
+        },
+        "diagnostics": [
+         {
+          "code": "OKL-E-RESOURCE",
+          "category": "resource_limit",
+          "message": "The request exhausted max_operations.",
+          "details": {
+           "budget": "max_operations",
+           "consumed": 100001,
+           "limit": 100000
+          }
+         }
+        ]
+       },
+       {
+        "request_id": "instantiate-export-base",
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 37939,
+        "elapsed_s": 1.2193,
+        "tessellation_units_total": 178318,
+        "phases": {
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.5744,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "deliver": {
+          "operations": 17764,
+          "seconds": 0.5823,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0626,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       }
+      ]
+     }
+    },
+    {
+     "output": {
+      "file": "OntoKin-local/c279/measures/base-cbcd5189-ordinary-2.json",
+      "sha256": "5aa88c980a12dac31e68205f899be0c2d2d6211443cd1d0d535ab303f8076c48",
+      "bytes": 7416
+     },
+     "mode": "ordinary",
+     "label": "ordinary ceilings (100,000 operations, 30,000 ms)",
+     "revision": "cbcd5189bc4d3111c15f3dea563ffd39192333d8",
+     "product_tree_clean": true,
+     "implementation_source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8",
+     "requests": {
+      "edit": [
+       {
+        "request_id": "create",
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 20175,
+        "elapsed_s": 0.6843,
+        "tessellation_units_total": 89159,
+        "phases": {
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.6284,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0559,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       },
+       {
+        "request_id": "edit",
+        "operation": "edit",
+        "status": "failed",
+        "operations_total": 100001,
+        "elapsed_s": 1.9253,
+        "tessellation_units_total": 356636,
+        "phases": {
+         "prepare": {
+          "operations": 21845,
+          "seconds": 0.4349,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.5738,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "comparison": {
+          "operations": 57982,
+          "seconds": 0.9073,
+          "tessellation_units": 178318,
+          "compilations": 2,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 1,
+         "seconds": 0.0093,
+         "tessellation_units": 0,
+         "compilations": 0
+        },
+        "diagnostics": [
+         {
+          "code": "OKL-E-RESOURCE",
+          "category": "resource_limit",
+          "message": "The request exhausted max_operations.",
+          "details": {
+           "budget": "max_operations",
+           "consumed": 100001,
+           "limit": 100000
+          }
+         }
+        ]
+       },
+       {
+        "request_id": "edit-export-base",
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 37939,
+        "elapsed_s": 1.218,
+        "tessellation_units_total": 178318,
+        "phases": {
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.5744,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "deliver": {
+          "operations": 17764,
+          "seconds": 0.5803,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0633,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       }
+      ],
+      "instantiate": [
+       {
+        "request_id": "create",
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 20175,
+        "elapsed_s": 0.6331,
+        "tessellation_units_total": 89159,
+        "phases": {
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.577,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0561,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       },
+       {
+        "request_id": "instantiate",
+        "operation": "edit",
+        "status": "failed",
+        "operations_total": 100001,
+        "elapsed_s": 1.8691,
+        "tessellation_units_total": 356636,
+        "phases": {
+         "prepare": {
+          "operations": 21847,
+          "seconds": 0.4316,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "validate": {
+          "operations": 20312,
+          "seconds": 0.5805,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "comparison": {
+          "operations": 57841,
+          "seconds": 0.8471,
+          "tessellation_units": 178318,
+          "compilations": 2,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 1,
+         "seconds": 0.0099,
+         "tessellation_units": 0,
+         "compilations": 0
+        },
+        "diagnostics": [
+         {
+          "code": "OKL-E-RESOURCE",
+          "category": "resource_limit",
+          "message": "The request exhausted max_operations.",
+          "details": {
+           "budget": "max_operations",
+           "consumed": 100001,
+           "limit": 100000
+          }
+         }
+        ]
+       },
+       {
+        "request_id": "instantiate-export-base",
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 37939,
+        "elapsed_s": 1.2165,
+        "tessellation_units_total": 178318,
+        "phases": {
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.5758,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "deliver": {
+          "operations": 17764,
+          "seconds": 0.5779,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0628,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       }
+      ]
+     }
+    },
+    {
+     "output": {
+      "file": "OntoKin-local/c279/measures/base-cbcd5189-diagnosis-1.json",
+      "sha256": "6d35373e058e74e535680bc027efb49cc1f816b9fd85ef666e7fd8e0efe76ab2",
+      "bytes": 9000
+     },
+     "mode": "diagnosis",
+     "label": "DIAGNOSIS: the service's operation and time ceilings set to 10**9 in this process; not a completed request",
+     "revision": "cbcd5189bc4d3111c15f3dea563ffd39192333d8",
+     "product_tree_clean": true,
+     "implementation_source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8",
+     "requests": {
+      "edit": [
+       {
+        "request_id": "create",
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 20175,
+        "elapsed_s": 0.6926,
+        "tessellation_units_total": 89159,
+        "phases": {
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.6363,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0563,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       },
+       {
+        "request_id": "edit",
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 122422,
+        "elapsed_s": 2.1248,
+        "tessellation_units_total": 356636,
+        "phases": {
+         "prepare": {
+          "operations": 21845,
+          "seconds": 0.4356,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.5753,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "comparison": {
+          "operations": 80402,
+          "seconds": 1.0606,
+          "tessellation_units": 178318,
+          "compilations": 2,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0533,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       },
+       {
+        "request_id": "edit-follow-up",
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 122422,
+        "elapsed_s": 2.1591,
+        "tessellation_units_total": 356636,
+        "phases": {
+         "prepare": {
+          "operations": 21845,
+          "seconds": 0.4656,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.5747,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "comparison": {
+          "operations": 80402,
+          "seconds": 1.0645,
+          "tessellation_units": 178318,
+          "compilations": 2,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0543,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       },
+       {
+        "request_id": "edit-export",
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 37939,
+        "elapsed_s": 1.2312,
+        "tessellation_units_total": 178318,
+        "phases": {
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.5789,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "deliver": {
+          "operations": 17764,
+          "seconds": 0.5894,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0629,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       }
+      ],
+      "instantiate": [
+       {
+        "request_id": "create",
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 20175,
+        "elapsed_s": 0.6349,
+        "tessellation_units_total": 89159,
+        "phases": {
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.5766,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0583,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       },
+       {
+        "request_id": "instantiate",
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 122852,
+        "elapsed_s": 2.1265,
+        "tessellation_units_total": 356636,
+        "phases": {
+         "prepare": {
+          "operations": 21847,
+          "seconds": 0.4318,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "validate": {
+          "operations": 20312,
+          "seconds": 0.5773,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "comparison": {
+          "operations": 80691,
+          "seconds": 1.0633,
+          "tessellation_units": 178318,
+          "compilations": 2,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0541,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       },
+       {
+        "request_id": "instantiate-follow-up",
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 123290,
+        "elapsed_s": 2.1407,
+        "tessellation_units_total": 356636,
+        "phases": {
+         "prepare": {
+          "operations": 21996,
+          "seconds": 0.4394,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "validate": {
+          "operations": 20312,
+          "seconds": 0.5794,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "comparison": {
+          "operations": 80980,
+          "seconds": 1.068,
+          "tessellation_units": 178318,
+          "compilations": 2,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0539,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       },
+       {
+        "request_id": "instantiate-export",
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 38198,
+        "elapsed_s": 1.2232,
+        "tessellation_units_total": 178318,
+        "phases": {
+         "validate": {
+          "operations": 20312,
+          "seconds": 0.5807,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "deliver": {
+          "operations": 17884,
+          "seconds": 0.58,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0625,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "note": "Main cbcd5189 (product code equal to RH3's dfe923ca). Two ordinary runs agree exactly; the diagnosis run lifts the service's ceilings in the measuring process only and is not a completed request.",
+   "c277_comparison": "C277 counted 20,454 preparing, 16,937 compiling and at least 54,670 in the comparison when the ceiling stopped its edit; here 21,845 preparing, 20,173 validating (compilation plus evaluation of the fresh horizon) and at least 57,982 in the comparison. C277's edit is not recorded, and its compile count excludes evaluation; the comparison's full cost under diagnosis is 80,402."
+  },
+  "probe": {
+   "runs": [
+    {
+     "output": {
+      "file": "OntoKin-local/c279/measures/probe-binding-two-compiles.json",
+      "sha256": "a7c6b26e96bf2681efcb2c9e72d441d7caa4418fbc2b661f4ebbd2302a99d349",
+      "bytes": 8939
+     },
+     "mode": "ordinary",
+     "label": "ordinary ceilings (100,000 operations, 30,000 ms)",
+     "revision": "cbcd5189bc4d3111c15f3dea563ffd39192333d8",
+     "product_tree_clean": true,
+     "implementation_source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8",
+     "requests": {
+      "edit": [
+       {
+        "request_id": "create",
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 20175,
+        "elapsed_s": 0.6958,
+        "tessellation_units_total": 89159,
+        "phases": {
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.6395,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0563,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       },
+       {
+        "request_id": "edit",
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 77760,
+        "elapsed_s": 1.8058,
+        "tessellation_units_total": 356636,
+        "phases": {
+         "prepare": {
+          "operations": 21845,
+          "seconds": 0.4324,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.5755,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "comparison": {
+          "operations": 35740,
+          "seconds": 0.7447,
+          "tessellation_units": 178318,
+          "compilations": 2,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0532,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       },
+       {
+        "request_id": "edit-follow-up",
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 77760,
+        "elapsed_s": 1.9605,
+        "tessellation_units_total": 356636,
+        "phases": {
+         "prepare": {
+          "operations": 21845,
+          "seconds": 0.4714,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.6071,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "comparison": {
+          "operations": 35740,
+          "seconds": 0.8234,
+          "tessellation_units": 178318,
+          "compilations": 2,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0586,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       },
+       {
+        "request_id": "edit-export",
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 37939,
+        "elapsed_s": 1.3031,
+        "tessellation_units_total": 178318,
+        "phases": {
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.6524,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "deliver": {
+          "operations": 17764,
+          "seconds": 0.5859,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0648,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       }
+      ],
+      "instantiate": [
+       {
+        "request_id": "create",
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 20175,
+        "elapsed_s": 0.6324,
+        "tessellation_units_total": 89159,
+        "phases": {
+         "validate": {
+          "operations": 20173,
+          "seconds": 0.5757,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0567,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       },
+       {
+        "request_id": "instantiate",
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 78022,
+        "elapsed_s": 1.9461,
+        "tessellation_units_total": 356636,
+        "phases": {
+         "prepare": {
+          "operations": 21847,
+          "seconds": 0.4306,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "validate": {
+          "operations": 20312,
+          "seconds": 0.6519,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "comparison": {
+          "operations": 35861,
+          "seconds": 0.8051,
+          "tessellation_units": 178318,
+          "compilations": 2,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0585,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       },
+       {
+        "request_id": "instantiate-follow-up",
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 78292,
+        "elapsed_s": 1.8476,
+        "tessellation_units_total": 356636,
+        "phases": {
+         "prepare": {
+          "operations": 21996,
+          "seconds": 0.4404,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "validate": {
+          "operations": 20312,
+          "seconds": 0.5995,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "comparison": {
+          "operations": 35982,
+          "seconds": 0.7537,
+          "tessellation_units": 178318,
+          "compilations": 2,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.054,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       },
+       {
+        "request_id": "instantiate-export",
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 38198,
+        "elapsed_s": 1.2551,
+        "tessellation_units_total": 178318,
+        "phases": {
+         "validate": {
+          "operations": 20312,
+          "seconds": 0.593,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         },
+         "deliver": {
+          "operations": 17884,
+          "seconds": 0.5946,
+          "tessellation_units": 89159,
+          "compilations": 1,
+          "calls": 1
+         }
+        },
+        "other": {
+         "operations": 2,
+         "seconds": 0.0675,
+         "tessellation_units": 0,
+         "compilations": 0
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "note": "TASK-010's probe: a throwaway replacement of ParametricService._identity_gate in the measuring process (outside the checkout), the binding-level design with the candidate compiled once more; product files unchanged."
+  }
+ },
+ "fixture": "examples/authoring/static-assembly/bundle.json (C277's 103-part assembly)",
+ "command": ".venv/bin/python -B docs/engineering/stage3-first-shell-c279/measure/measure_edit.py --bundle examples/authoring/static-assembly/bundle.json --output ../OntoKin-local/c279/measures/NAME.json [--mode diagnosis]",
+ "ceilings": "ordinary: 100,000 operations and 30,000 ms per service request; the tessellation budget's limits unchanged"
+}
