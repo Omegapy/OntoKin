@@ -231,7 +231,7 @@
         "REQ-003"
       ],
       "depends_on": [],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C278/SESSION.md"
       ],
@@ -256,7 +256,7 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C278/SESSION.md"
       ],
@@ -283,7 +283,7 @@
       "depends_on": [
         "TASK-002"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C278/REQUIREMENTS.md",
         "docs/workflow/tasks/C278/PLAN.md",
@@ -317,7 +317,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C278/SESSION.md"
       ],
@@ -398,7 +398,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/evidence/HOST-INSPECTION.json",
         "docs/engineering/unreal-trial-c278/HOST-INSPECTION.md"
@@ -1143,7 +1143,7 @@
     "evidence": []
   },
   "next_action": "TASK-005: verify the record of REQ-002 that C277 wrote (docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md at 1b6d7ae67d56e9e4bd33e60ed65694aee54a9803) against this TRD's REQ-002 acceptance lines; meanwhile TASK-007 (host inspection) and PHASE-004 (engine-free inputs). The download waits until the record is on main.",
-  "scope_issue": null,
+  "scope_issue": "https://github.com/Omegapy/OntoKin/issues/299",
   "sources": {
     "requirements": {
       "id": "TRD-20261130-E9091DAD",
@@ -1214,9 +1214,15 @@
   "time_tallies": {
     "definition": "DEC-008. Preparation is the host inspection, the download, the installation and the first start of the editor; it has no box, and no duration of it is derived from the trial's box. The time that the session waited for the owner's steps is noted apart. Engine-free work (PHASE-004: inputs, declarations, reference calculations) is a third line of its own. The trial in the prepared environment starts once the installed editor has started (TASK-014) and is planned against a box of at most two prepared-environment days; a prepared-environment day is a calendar day on which the session worked on PHASE-005 to PHASE-007. The box and the estimates are scope-control proposals, not measured durations.",
     "preparation": {
-      "started_at": null,
+      "started_at": "2026-12-01T02:52:39Z",
       "ended_at": null,
-      "intervals": [],
+      "intervals": [
+        {
+          "from": "2026-12-01T02:52Z",
+          "to": "2026-12-01T03:05Z",
+          "what": "TASK-007 host inspection and the reading of Epic's 5.8 pages"
+        }
+      ],
       "owner_wait": []
     },
     "engine_free_inputs": {

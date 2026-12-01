@@ -1,0 +1,197 @@
+{
+  "schema": "ontokin.c278.host-inspection/1",
+  "task": "C278",
+  "requirement": "REQ-004",
+  "plan_task": "TASK-007",
+  "observed_at_utc": "2026-12-01T02:52:39Z",
+  "observed_at_local": "2026-11-30T19:52:39-07:00",
+  "made_before_download": true,
+  "commands": [
+    "date -u; sw_vers; uname -m",
+    "sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize hw.perflevel0.physicalcpu hw.perflevel1.physicalcpu",
+    "system_profiler SPDisplaysDataType (Chipset, Total Number of Cores, Metal Support)",
+    "df -k on the root volume, the data volume and the clone's volume; diskutil info on the clone's volume and the root volume",
+    "xcode-select -p; xcodebuild -version; pkgutil --pkg-info=com.apple.pkg.CLTools_Executables; xcrun --find metal",
+    "ls /Applications (filtered for Epic, Unreal, Xcode); ls -d of the usual Epic directories; mdfind for UnrealEditor.app, Epic Games Launcher.app and com.apple.dt.Xcode; ps -axo comm (filtered for Epic, Unreal)",
+    "vm_stat; sysctl -n vm.loadavg; top -l 1 -n 0"
+  ],
+  "operating_system": {
+    "product": "macOS",
+    "version": "26.6.2",
+    "build": "25G83",
+    "architecture": "arm64"
+  },
+  "processor": {
+    "brand": "Apple M3 Ultra",
+    "logical_cpus": 28,
+    "performance_cores": 20,
+    "efficiency_cores": 8
+  },
+  "gpu": {
+    "chipset": "Apple M3 Ultra",
+    "cores": 60,
+    "metal_support": "Metal 4"
+  },
+  "memory": {
+    "bytes": 103079215104,
+    "gib": 96
+  },
+  "load_at_inspection": {
+    "loadavg_1_5_15": [
+      3.29,
+      5.56,
+      5.79
+    ],
+    "physmem": "73G used (5236M wired, 1011M compressor), 22G unused",
+    "cpu_idle_percent": 84.58,
+    "note": "C277's session works on the same host; the load is shared."
+  },
+  "volumes": [
+    {
+      "label": "clone's volume (external, PCI-Express, solid state, APFS)",
+      "used_for": [
+        "engine under ../OntoKin-local/tools/",
+        "project, derived data, caches, captures, logs, renders under ../OntoKin-local/c278/"
+      ],
+      "kib_total": 3906813744,
+      "kib_available": 2722475480,
+      "approx_available": "2.54 TiB"
+    },
+    {
+      "label": "internal disk (Macintosh HD data volume, APFS, solid state)",
+      "used_for": [
+        "the launcher application and its support files, which the installer places under /Applications and the user's Library",
+        "the editor's per-user settings and caches if it writes any outside the project",
+        "proposed place of the second copy of the captures (DEC-013), subject to the owner's answer"
+      ],
+      "kib_total": 971350180,
+      "kib_available": 512520956,
+      "approx_available": "489 GiB"
+    }
+  ],
+  "toolchain": {
+    "xcode_installed": false,
+    "active_developer_directory": "/Library/Developer/CommandLineTools",
+    "xcodebuild": "xcode-select: error: tool 'xcodebuild' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance",
+    "command_line_tools_package": "com.apple.pkg.CLTools_Executables 26.6.0.0.1781586589",
+    "metal_compiler": "xcrun: error: unable to find utility \"metal\", not a developer tool or in PATH",
+    "spotlight_xcode": "no result for kMDItemCFBundleIdentifier == com.apple.dt.Xcode"
+  },
+  "existing_unreal_or_launcher": {
+    "applications": "no application with Epic, Unreal or Xcode in its name in /Applications",
+    "directories_absent": [
+      "/Users/Shared/Epic Games",
+      "/Users/Shared/UnrealEngine",
+      "the user's Library/Application Support/Epic",
+      "the user's Library/Application Support/Epic Games"
+    ],
+    "spotlight": "no UnrealEditor.app and no Epic Games Launcher.app",
+    "processes": "no process whose executable name starts with Epic or Unreal",
+    "conclusion": "No Unreal Engine and no Epic Games Launcher is installed."
+  },
+  "tools_beside_clone": {
+    "../OntoKin-local/tools/": [
+      "blender-4.3.2-macos-arm64 (835 MB)",
+      "blender-5.2.5-macos-arm64 (907 MB)"
+    ],
+    "unreal_engine": "absent"
+  },
+  "epic_sources_read": [
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine?application_version=5.8",
+      "header": "Unreal Engine 5.8 Documentation",
+      "read_at_utc": "2026-12-01T02:58Z",
+      "method": "the Claude desktop application's built-in browser, page text; also a page-fetching subagent, which returned the same 5.8 row and the same unversioned page with the 5.9 header"
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/hardware-and-software-specifications-for-unreal-engine?application_version=5.8",
+      "header": "Unreal Engine 5.8 Documentation",
+      "read_at_utc": "2026-12-01T02:57Z",
+      "method": "built-in browser; its macOS entry links to the macOS requirements page above; the page itself shows the Windows view and states no disk space"
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/install-unreal-engine?application_version=5.8",
+      "header": "Unreal Engine 5.8 Documentation",
+      "read_at_utc": "2026-12-01T02:55Z",
+      "method": "built-in browser, page text"
+    },
+    {
+      "url": "https://www.unrealengine.com/en-US/download",
+      "read_at_utc": "2026-12-01T02:56Z",
+      "method": "built-in browser, link targets",
+      "launcher_download_link": "https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncher.dmg?productName=unrealEngine"
+    }
+  ],
+  "comparison": [
+    {
+      "requirement": "Minimum operating system for running the engine or editor (5.8)",
+      "epic": "Sonoma 14.5",
+      "host": "macOS 26.6.2",
+      "verdict": "meets"
+    },
+    {
+      "requirement": "Recommended operating system (5.8)",
+      "epic": "'Latest macOS Sequoia 15' in the version row; 'Latest macOS Sequoia 14' in the hardware table (the page is inconsistent)",
+      "host": "macOS 26.6.2, newer than both",
+      "verdict": "page_does_not_say",
+      "note": "The page names no macOS newer than Sequoia; whether 5.8.4 runs on macOS 26 is open. The first start of the installed editor is its test."
+    },
+    {
+      "requirement": "Recommended processor",
+      "epic": "Apple Silicon M3 (minimum M1 or M2 depending on rendering features)",
+      "host": "Apple M3 Ultra",
+      "verdict": "meets"
+    },
+    {
+      "requirement": "Recommended memory",
+      "epic": "32 GB or more (minimum 16 GB)",
+      "host": "96 GiB",
+      "verdict": "meets"
+    },
+    {
+      "requirement": "Video card",
+      "epic": "Metal 1.2 Compatible Graphics Card",
+      "host": "Apple M3 Ultra GPU, Metal 4",
+      "verdict": "meets"
+    },
+    {
+      "requirement": "Disk space",
+      "epic": "not stated on the pages read; the install page says the installation options dialog displays the storage space required for the selected components",
+      "host": "about 2.54 TiB free on the clone's volume, about 489 GiB on the internal disk",
+      "verdict": "page_does_not_say",
+      "note": "The sizes that the launcher shows are added to this record by the owner's report or by a reading of the dialog before the download starts (TASK-008)."
+    },
+    {
+      "requirement": "Xcode (listed under 'Developing with the Engine', the requirements for programmers)",
+      "epic": "minimum Xcode 26.0, recommended Xcode 26.1.1; 'Xcode 26.4 is not compatible with Unreal Engine.'",
+      "host": "no Xcode; Command Line Tools 26.6.0 only; no Metal compiler on the path",
+      "verdict": "does_not_meet_for_development; page_does_not_say_for_running",
+      "note": "'Running the Engine' lists only the minimum operating system. No page read says whether the launcher-installed editor runs without Xcode or without an offline Metal shader compiler. This is open; the first start of the installed editor is its test (REQ-004, D05). Xcode is not installed under the approval; a confirmed need is reported to the owner as a blocker with the versions above (REQ-006)."
+    },
+    {
+      "requirement": "UE5 rendering features (Nanite and Virtual Shadow Maps: Apple Silicon M2+ beta; Lumen hardware ray tracing and MegaLights: M2+ experimental)",
+      "epic": "as quoted",
+      "host": "M3 Ultra",
+      "verdict": "meets",
+      "note": "The trial needs none of these features."
+    },
+    {
+      "requirement": "Installation route",
+      "epic": "'To install Unreal Engine, you only need the Epic Games Launcher.' 'You must be signed in to download Unreal Engine.' The install dialog asks to accept the Unreal Engine pricing options and the End User License Agreement: 'You must accept both agreements in order to download Unreal Engine.'",
+      "host": "no launcher installed",
+      "verdict": "owner_steps_required",
+      "note": "Signing in and accepting both agreements are the owner's in person (REQ-006, DEC-007)."
+    },
+    {
+      "requirement": "Install location and components",
+      "epic": "'Browse' in the 'Choose install location' dialog; 'Options' opens the installation options: Core Components (Required), Starter Content, Templates and Feature Packs, Engine Source, Editor symbols for debugging, Target Platform",
+      "host": "the location beside the clone is on the clone's volume",
+      "verdict": "page_supports_choice"
+    }
+  ],
+  "open_points_tested_by_first_start": [
+    "macOS 26.6.2, newer than any version that Epic's 5.8 row names",
+    "no Xcode and no offline Metal shader compiler"
+  ],
+  "not_used_in_place_of_this_inspection": "The requirements document's observations of 2026-11-30 (its label G) were not used; every value above was observed at the time stated."
+}
