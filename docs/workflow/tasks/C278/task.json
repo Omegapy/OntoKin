@@ -1189,7 +1189,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "B2: when the owner has decided on Xcode, follow the decision: after a compatible Xcode (26.0 to 26.3) is installed, opened and its license accepted, repeat TASK-009 with scripts/host/run_editor.py --expect probe.json on a new project from scripts/host/make_project.py; if the owner allows a route without a renderer, record that decision and its smaller result first, then test that route; if the owner closes the trial, write the result with its go/no-go (TASK-023).",
+  "next_action": "B2, option 1: when the owner has downloaded Xcode 26.1.1's .xip into ../OntoKin-local/c278/downloads/xcode-1/ (or reports it in Downloads), check its Apple signature, record its size and SHA-256, expand it with xip into ../OntoKin-local/tools/xcode-26.1.1/ and record its version; then the owner opens it once, decides on Apple's license, installs its components and gets the Metal Toolchain (OWNER-STEPS.md steps 3 and 4); then check xcrun --find metal with DEVELOPER_DIR and repeat TASK-009 with scripts/host/run_editor.py --expect probe.json on a new project.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/299",
   "sources": {
     "requirements": {
@@ -1291,8 +1291,13 @@
         },
         {
           "from": "2026-12-01T15:25Z",
+          "to": "2026-12-01T15:24:03Z",
+          "what": "B2: the owner's decision on Xcode; decided at 15:24:03Z (Xcode 26.1.1)"
+        },
+        {
+          "from": "2026-12-01T15:24:03Z",
           "to": null,
-          "what": "B2: the owner's decision on Xcode"
+          "what": "B2: the owner's Xcode 26.1.1 download (OWNER-STEPS.md step 1)"
         }
       ]
     },
@@ -1333,6 +1338,15 @@
       "permits": "the acceptance of both agreements, clicked by the C277 Director at 14:56:15Z and 14:56:41Z at the owner's direction; this session accepted nothing",
       "record": "docs/engineering/unreal-trial-c278/OWNER-STEPS.md#what-the-owner-reported",
       "departure": "The plan has the owner click; a session clicked on the owner's direction."
+    },
+    {
+      "item": "Xcode for the editor's Metal shaders (REQ-006, blocker B2)",
+      "asked": "By the C277 Director on 2026-12-01 at 15:22:02Z: \"How should C278 get past the Xcode blocker (B2)?\", offered answers \"Install Xcode 26.1.1\" and \"Run without renderer\"; the message before it also named closing the trial",
+      "answer": "\"Install Xcode 26.1.1\"",
+      "answered_at": "2026-12-01T15:24:03Z",
+      "source": "the C277 Director's session transcript on the owner's machine, read by this session; relayed to this session by the C277 Director",
+      "permits": "Xcode 26.1.1 beside the clone for the trial's editor, with its first-launch components and its Metal Toolchain component; no other version, platform component or software",
+      "record": "docs/engineering/unreal-trial-c278/OWNER-DECISIONS.md#xcode-for-the-editors-metal-shaders-req-006-blocker-b2"
     }
   ],
   "blockers": [
@@ -1353,8 +1367,9 @@
       "reported_at": "2026-12-01T15:25Z",
       "state": "open",
       "record": "docs/engineering/unreal-trial-c278/BLOCKERS.md#b2-the-editor-requires-xcode-to-compile-its-metal-shaders-reported-2026-12-01-at-about-1525z",
-      "action": "The owner decides (REQ-006, DEC-008): install Xcode 26.0 to 26.3 (26.1.1 recommended by Epic), open it once and accept its license; or allow the trial's editor steps without a renderer, with a smaller result; or close the trial at this blocker.",
-      "who": "the owner"
+      "action": "OWNER-STEPS.md, 'Xcode 26.1.1 (blocker B2)': the owner downloads Xcode 26.1.1's .xip with the owner's Apple Account and moves it into OntoKin-local/c278/downloads/xcode-1/; the session verifies and expands it into OntoKin-local/tools/xcode-26.1.1/; the owner opens it once, decides on Apple's license, enters the administrator password for its components and gets the Metal Toolchain; the session checks the Metal compiler and repeats TASK-009 with DEVELOPER_DIR set for the editor only.",
+      "who": "the owner for the Apple Account, the license and the administrator password; the session for the rest",
+      "decision": "option 1, Xcode 26.1.1, chosen by the owner at 15:24:03Z"
     }
   ],
   "owner_waivers": [],

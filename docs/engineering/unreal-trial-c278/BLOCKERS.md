@@ -45,8 +45,13 @@ settles it.
   tearing down its user interface and exited with code 1. The probe's output was complete by
   then. This shows that the editor and its Python work on this host without Xcode. It does not
   show that Simulate In Editor, the hinge constraint or Take Recorder work without a renderer.
-- **The one action that removes it, and who can take it:** the owner's decision (REQ-006,
-  DEC-008), one of:
+- **Decision:** the owner chose option 1, "Install Xcode 26.1.1", at 15:24:03Z
+  ([OWNER-DECISIONS.md](OWNER-DECISIONS.md#xcode-for-the-editors-metal-shaders-req-006-blocker-b2)).
+  B2 stays open until the editor starts with its renderer. The steps, divided between the owner
+  and the session, are in [OWNER-STEPS.md](OWNER-STEPS.md#xcode-2611-blocker-b2). The next one is
+  the owner's: download Xcode 26.1.1 from Apple's developer downloads with the owner's Apple
+  Account.
+- **The options that were put to the owner** (REQ-006, DEC-008):
   1. Install Xcode in a version from 26.0 to 26.3, preferably 26.1.1, open it once and accept
      its license agreement. If Xcode asks to download its Metal toolchain, accept that too. The
      session then repeats TASK-009. Signing in to Apple and accepting Apple's terms are the
@@ -56,8 +61,8 @@ settles it.
      import (TASK-015) would not be produced, which makes the result smaller (DEC-008).
   3. Close the trial at this blocker: the result records the route as not feasible on this
      host without Xcode, with its go/no-go.
-- **Meanwhile:** nothing that starts the editor proceeds. The records of TASK-008 and TASK-009
-  continue. C277 is not affected.
+- **Meanwhile:** nothing that starts the editor with its renderer proceeds. The records of
+  TASK-008 and TASK-009 continue. C277 is not affected.
 
 ## Removed
 

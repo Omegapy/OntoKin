@@ -86,3 +86,53 @@ time below is that transcript's timestamp.
   Components alone, which shows that they were unticked.
 - **Step 7, start:** the installation started at about 14:57Z. At 14:58:42Z, 12 GB of it were in
   the launcher's staging folder `UE_5.8/.egstore`, and the external volume had 2.5 TiB free.
+
+## Xcode 26.1.1 (blocker B2)
+
+The owner chose Xcode 26.1.1 on 2026-12-01 at 15:24:03Z
+([OWNER-DECISIONS.md](OWNER-DECISIONS.md#xcode-for-the-editors-metal-shaders-req-006-blocker-b2)).
+The steps below divide the work. The owner takes every step that needs the owner's Apple Account,
+an administrator password or the acceptance of Apple's terms. The session takes the others.
+
+**How the editor finds Xcode.** The installed engine's libraries call
+`/usr/bin/xcode-select --print-path`, `/usr/bin/xcrun` and `/usr/bin/xcodebuild`. This session
+read those calls from the libraries' own strings on 2026-12-01 between 15:25:39Z and 15:28:20Z
+(after commit `0e6b6e32`). It also tested that `xcode-select --print-path` and `xcrun` follow the
+environment variable `DEVELOPER_DIR` for a single process. The editor can therefore be pointed at Xcode for its own process only:
+`run_editor.py` passes `DEVELOPER_DIR`. The machine's selected developer directory stays the
+Command Line Tools, and no `sudo xcode-select` is needed.
+
+**Where Xcode goes.** `tools/xcode-26.1.1/Xcode.app` beside the clone, under the convention of
+REQ-007. That keeps the pinned version apart from `/Applications/Xcode.app`, which the App Store
+would update to its current version, outside Epic's range.
+
+1. **Owner:** sign in at Apple's developer downloads (`https://developer.apple.com/download/all/`)
+   with the owner's Apple Account, search for "Xcode 26.1.1", and download its `.xip` (about
+   3 GB). Then move the file in Finder into `OntoKin-local/c278/downloads/xcode-1/` beside the
+   clone, which the session created empty. Moving it there spares the session a macOS prompt for
+   access to the Downloads folder. If the file stays in Downloads and macOS asks to allow access,
+   answering is the owner's step.
+2. **Session:** check the archive's Apple signature (`pkgutil --check-signature`), record its
+   size and SHA-256, and expand it with `xip --expand` into `tools/xcode-26.1.1/`. The session
+   then records the version and build that Xcode's own files report.
+3. **Owner:** open `tools/xcode-26.1.1/Xcode.app` once from Finder. macOS may ask to confirm
+   opening an application downloaded from the internet. Read Apple's Xcode license and decide
+   whether to agree. If Xcode then asks to install additional components, enter the administrator
+   password. If it offers platforms to download, keep macOS only and skip iOS, tvOS, watchOS and
+   visionOS.
+4. **Owner, in the same window:** in Xcode, choose Settings, then Components, and get the
+   **Metal Toolchain**. Xcode 26 keeps its Metal compiler in this separate component. If the
+   session can fetch it without an administrator password, with
+   `xcodebuild -downloadComponent MetalToolchain` and `DEVELOPER_DIR` set, the session does so
+   instead and says so. Then quit Xcode.
+5. **Session:** check that `xcrun --find metal` finds the compiler with `DEVELOPER_DIR` set, and
+   record the Metal compiler's version. Then repeat the editor's first start (TASK-009) with
+   `DEVELOPER_DIR` set for the editor only, on a new project.
+
+**Not known yet:** whether Xcode 26.1.1 starts on macOS 26.6.2, and whether its Metal Toolchain
+downloads here. Forum reports describe failed toolchain downloads on other Macs. Either would be
+recorded as a new finding under B2, and nothing else would be installed without the owner.
+
+### What the owner reported (Xcode)
+
+Nothing yet.

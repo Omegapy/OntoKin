@@ -14,6 +14,8 @@ so that `../OntoKin-local/...` names the same place from every checkout. The eng
 installation `OntoKin-local/tools/unreal-engine-5.8.4/UE_5.8`. The derived-data cache is kept in
 `OntoKin-local/c278/ddc` through the engine's own override `UE-LocalDataCachePath` (environment)
 and `-LocalDataCachePath` (command line), both read from the engine's BaseEngine.ini.
+When Xcode 26.1.1 is present in `OntoKin-local/tools/xcode-26.1.1`, the editor process gets
+`DEVELOPER_DIR` pointing at it (unless --no-xcode); nothing else on the machine changes.
 
 The run directory receives the editor's standard output (`editor-stdout.log`) and `run.json`:
 the exact command, the environment overrides, the start and end times, the exit code, and the
@@ -52,6 +54,10 @@ LOCAL = BASE / "OntoKin-local"
 ENGINE = LOCAL / "tools" / "unreal-engine-5.8.4" / "UE_5.8"
 EDITOR = ENGINE / "Engine" / "Binaries" / "Mac" / "UnrealEditor.app" / "Contents" / "MacOS" / "UnrealEditor"
 DDC = LOCAL / "c278" / "ddc"
+# Xcode 26.1.1 beside the clone (OWNER-STEPS.md, blocker B2). The engine finds Xcode through
+# /usr/bin/xcode-select --print-path and /usr/bin/xcrun, which follow DEVELOPER_DIR, so the
+# editor is pointed at it for its own process only; the machine's selection is not changed.
+XCODE_DEVELOPER = LOCAL / "tools" / "xcode-26.1.1" / "Xcode.app" / "Contents" / "Developer"
 FLAGS = ["-unattended", "-nosplash", "-nosound", "-stdout", "-FullStdOutLogOutput", "-NoLogTimes"]
 
 
@@ -75,6 +81,7 @@ def main() -> int:
     parser.add_argument("--env", action="append", default=[], help="KEY=VALUE passed to the editor")
     parser.add_argument("--extra-arg", action="append", default=[], help="an additional editor argument, such as -nullrhi")
     parser.add_argument("--expect", action="append", default=[], help="a file that the editor script must write into the run directory")
+    parser.add_argument("--no-xcode", action="store_true", help="do not set DEVELOPER_DIR even if Xcode 26.1.1 is present")
     parser.add_argument("--timeout-s", type=float, default=5400.0)
     args = parser.parse_args()
 
@@ -92,6 +99,8 @@ def main() -> int:
     DDC.mkdir(parents=True, exist_ok=True)
 
     overrides = {"UE-LocalDataCachePath": str(DDC), "C278_RUN_DIR": str(run_dir)}
+    if XCODE_DEVELOPER.is_dir() and not args.no_xcode:
+        overrides["DEVELOPER_DIR"] = str(XCODE_DEVELOPER)
     for item in args.env:
         key, _, value = item.partition("=")
         overrides[key] = value

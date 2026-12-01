@@ -35,12 +35,28 @@ in-person steps are kept in [OWNER-STEPS.md](OWNER-STEPS.md).
   click, so the click by a session is recorded as a departure, in
   [OWNER-STEPS.md](OWNER-STEPS.md#what-the-owner-reported).
 
+## Xcode for the editor's Metal shaders (REQ-006, blocker B2)
+
+- **Asked:** on 2026-12-01 at 15:22:02Z, by the C277 Director, after this session reported B2:
+  > "How should C278 get past the Xcode blocker (B2)?"
+
+  The offered answers were "Install Xcode 26.1.1" and "Run without renderer". The message
+  before it also named a third option, closing the trial at the blocker.
+- **Answer:** "Install Xcode 26.1.1", at 15:24:03Z, read in that session's own transcript. The
+  C277 Director relayed it to this session.
+- **Permits:** Xcode 26.1.1 on this Mac for the trial's editor, with what Xcode itself needs for
+  that purpose: its first-launch components and its Metal Toolchain component. It permits no
+  other Xcode version, no other platform component (iOS, tvOS, visionOS and the like) and no
+  other software. The steps, and which of them stay with the owner, are in
+  [OWNER-STEPS.md](OWNER-STEPS.md#xcode-2611-blocker-b2).
+- **Not chosen:** the route without a renderer, and closing the trial at B2.
+
 ## Still open
 
 These are asked only if the situation arises:
 
-- What follows a confirmed need for software that the approval does not name, such as Xcode
-  (REQ-006).
+- What follows a further confirmed need for software that neither the approval nor the Xcode
+  decision names (REQ-006).
 - A smaller result, or a revised technical decision, if the box of two prepared-environment days
   is passed (DEC-008).
 - The use of another engine or engine family. RH2 excludes it, and it would need a new decision
