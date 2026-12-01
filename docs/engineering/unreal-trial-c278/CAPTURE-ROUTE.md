@@ -170,8 +170,8 @@ advance exactly with the simulation under load, although the clock source was th
 
 From now on:
 
-- **Clock.** The recording clock source is `PLAY_EVERY_FRAME`, which advances the take exactly one
-  frame per engine tick. With the engine's fixed 60 Hz frame, that is one physics step.
+- **Clock (tried, then withdrawn; see below).** The recording clock source `PLAY_EVERY_FRAME`,
+  which should advance the take exactly one frame per engine tick.
 - **Validity rule.** A case run is valid only if `scripts/host/check_timeline.py` finds each
   simulated part's samples regular over the judged interval: one sample at every step, with no gap
   and no unchanged step. The judged interval is 0 to 0.40 s for the falling box, and 0 to 3.0 s for
@@ -179,6 +179,13 @@ From now on:
   under this rule.
 - **Route test again.** The judged route test is repeated with this clock before any further case
   run.
+
+**The clock did not work.** In the repeated route tests (`route-kinematic-judged-2`,
+`route-physics-judged-2`) the take's clock did not advance during Simulate In Editor: all 66 keys
+lay at τ = 0, and the captures held no sample. The clock source therefore returns to the engine
+tick, which is the best of this build's clock sources for the purpose. The validity rule stays, and
+it detects a jump such as that of run `pendulum-run-6`. The judged route test is repeated with the
+tick clock before any further case run.
 
 The runs before this revision keep their results under their own settings.
 
