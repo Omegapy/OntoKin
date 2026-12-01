@@ -685,7 +685,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/blender_studio.py",
         "ontokin/authoring/preview_settings.py",
@@ -708,6 +708,10 @@
         "Run the new render checks with the pinned Blender 5.2.5 and read the projected bounds of each of the four views in the three cases.",
         "Run C276's render checks at the base revision and at the changed revision and compare the two records.",
         "Look at the contact sheets of the three cases."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/FRAMING.json",
+        "docs/engineering/stage2-geometry-c277/checks/test_render_framing.py"
       ]
     },
     {
@@ -720,7 +724,7 @@
       "depends_on": [
         "TASK-013"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/preview.py",
         "ontokin/authoring/blender_studio.py",
@@ -739,6 +743,10 @@
         "Run the case of an edit that still fits and read the framing state and the pixel control.",
         "Run the case of an edit that outgrows the frame and read the result for the disclosed change and the fresh overview.",
         "Read the handle of each image for the source revision, the GLB's hash, the renderer and its version, the camera and settings and the framing state."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/FRAMING.json",
+        "docs/engineering/stage2-geometry-c277/checks/test_render_framing.py"
       ]
     },
     {
@@ -1218,7 +1226,7 @@
         "TASK-012",
         "TASK-023"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "examples/authoring/static-assembly/main.ok",
         "docs/engineering/stage2-geometry-c277/evidence/EXPORT-PHASES.json",
@@ -1232,6 +1240,11 @@
       "verification": [
         "Run the harness on examples/authoring/static-assembly/bundle.json with its output outside the checkout and read the phase times.",
         "Count the parts with delivered geometry and the repeated instances in the decoded GLB and compare with the recorded composition."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/EXPORT-PHASES.json",
+        "docs/engineering/stage2-geometry-c277/evidence/EXPORT-PHASES.md",
+        "examples/authoring/static-assembly/main.ok"
       ]
     },
     {
@@ -1246,7 +1259,7 @@
         "TASK-028",
         "TASK-029"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json",
         "docs/engineering/stage2-geometry-c277/regenerate.py"

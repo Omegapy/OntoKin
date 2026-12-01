@@ -110,6 +110,176 @@
   },
   "harness_overhead_s": 0.5618664990179241,
   "c276_observation": "C276 recorded one animated 100-part fixture on one host whose export through the service failed at the ordinary 30,000 ms ceiling after about 32 to 35 s (docs/engineering/authoring-loop-c276/MEASURES.md). It is one fixture on one host, not a limit at 100 parts.",
-  "reading": "Through ontokin.agent/0.2's export request with its ordinary budgets the export failed again with OKL-E-RESOURCE (max_elapsed_ms) after 31.5 s, beside C276's 32 to 35 s. Called directly outside the service's limit, the same export succeeded in 32.5 s (31.9 s without timers). Of the direct run, validation of the decoded GLB took 26.0 s (80 %) and motion sampling 5.9 s (18 %); compilation and evaluation 0.16 s, scene assembly 0.33 s, encoding 0.11 s and tessellation of the boxes 0.0004 s. Times are exclusive; 'other' is the remainder of the total."
+  "reading": "Through ontokin.agent/0.2's export request with its ordinary budgets the export failed again with OKL-E-RESOURCE (max_elapsed_ms) after 31.5 s, beside C276's 32 to 35 s. Called directly outside the service's limit, the same export succeeded in 32.5 s (31.9 s without timers). Of the direct run, validation of the decoded GLB took 26.0 s (80 %) and motion sampling 5.9 s (18 %); compilation and evaluation 0.16 s, scene assembly 0.33 s, encoding 0.11 s and tessellation of the boxes 0.0004 s. Times are exclusive; 'other' is the remainder of the total.",
+  "note": "Measured at the base tree (c83b8e7e); exported again at completion (TASK-046)."
+ },
+ "static_assembly": {
+  "fixture": "examples/authoring/static-assembly",
+  "bundle_sha256": "b62fabb19e417f746f6e7a0c14a0fbd6c9e3ae00490b241ae038c0fffed05762",
+  "revision": "7c91e23a6d9b4b930a6c79bef363a3d3509b3fb5",
+  "profile": "parametric-0.1",
+  "python": "3.12.13",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "host": "the owner's Mac (Apple M3 Ultra, macOS 26.6.2, arm64)",
+  "command": ".venv/bin/python -B docs/engineering/stage2-geometry-c277/measure/measure_export.py --bundle examples/authoring/static-assembly/bundle.json --output-dir ../OntoKin-local/c277/measures/static-assembly-7c91e23a",
+  "output": {
+   "location_label": "OntoKin-local/c277/measures/static-assembly-7c91e23a/export-phases.json",
+   "sha256": "a2638570f75769aa7dcf0a08195f7eb888828a897617fc66143107a85fe9fd8e",
+   "bytes": 3183
+  },
+  "composition": {
+   "parts_with_delivered_geometry": 103,
+   "by_kind": {
+    "box": 90,
+    "empty": 5,
+    "parametric loft door": 4,
+    "parametric mirror roof": 1,
+    "parametric revolve tire": 4,
+    "parametric revolve wheel": 4
+   },
+   "instances_by_class": {
+    "block": 90,
+    "door-panel": 4,
+    "exterior-parts": 1,
+    "roof-panel": 1,
+    "wheel-set": 4,
+    "tire": 4,
+    "wheel": 4
+   },
+   "triangles": {
+    "parametric": 127872,
+    "box": 1080,
+    "sphere": 0
+   },
+   "curved_share_of_triangles": 0.9916,
+   "construction_operations_unbounded": 291834
+  },
+  "runs": {
+   "diagnosis": {
+    "construction_operations": 291834,
+    "glb_bytes": 3553180,
+    "glb_sha256": "3d9cd563e6e2b807b150ec0c0eaa832f8aaea7b50ce3599eede04580798c060a",
+    "label": "a diagnosis outside the ordinary ceilings: the compiler's operation and time ceilings lifted in this measuring process only, to time the phases after the stop; no service ceiling is changed",
+    "outcome": "succeeded",
+    "parametric_objects": 13,
+    "phases": {
+     "compile_evaluate": {
+      "calls": 2,
+      "seconds": 0.239734
+     },
+     "encode": {
+      "calls": 1,
+      "seconds": 0.002386
+     },
+     "other": {
+      "seconds": 0.105358
+     },
+     "render": {
+      "status": "absent"
+     },
+     "sample_motion": {
+      "status": "absent"
+     },
+     "scene_other": {
+      "status": "absent"
+     },
+     "tessellate": {
+      "calls": 13,
+      "seconds": 0.133815
+     },
+     "validate": {
+      "calls": 13,
+      "seconds": 0.498114
+     }
+    },
+    "total_s": 0.9794071250362322,
+    "triangles": 127872,
+    "vertices": 73116
+   },
+   "direct": {
+    "code": "OKL-E-RESOURCE",
+    "details": {
+     "budget": "max_operations",
+     "consumed": 100050,
+     "limit": 100000,
+     "profile": "construction-0.1"
+    },
+    "label": "the product's functions called directly with the ordinary budgets",
+    "message": "Construction exceeded max_operations.",
+    "outcome": "failed",
+    "phases": {
+     "compile_evaluate": {
+      "calls": 1,
+      "seconds": 0.147884
+     },
+     "encode": {
+      "status": "absent"
+     },
+     "other": {
+      "seconds": 0.031932
+     },
+     "render": {
+      "status": "absent"
+     },
+     "sample_motion": {
+      "status": "absent"
+     },
+     "scene_other": {
+      "status": "absent"
+     },
+     "tessellate": {
+      "calls": 8,
+      "seconds": 0.063398
+     },
+     "validate": {
+      "calls": 7,
+      "seconds": 0.139428
+     }
+    },
+    "total_s": 0.382641667034477
+   },
+   "service": {
+    "diagnostics": [
+     {
+      "category": "resource_limit",
+      "code": "OKL-E-RESOURCE",
+      "message": "Construction exceeded max_operations."
+     }
+    ],
+    "label": "through the parametric binding of ontokin.agent/0.2 (create and export) with its ordinary budgets",
+    "outcome": "create_failed",
+    "phases": {
+     "compile_evaluate": {
+      "status": "absent"
+     },
+     "encode": {
+      "status": "absent"
+     },
+     "other": {
+      "seconds": 0.116963
+     },
+     "render": {
+      "status": "absent"
+     },
+     "sample_motion": {
+      "status": "absent"
+     },
+     "scene_other": {
+      "status": "absent"
+     },
+     "tessellate": {
+      "calls": 8,
+      "seconds": 0.068026
+     },
+     "validate": {
+      "calls": 7,
+      "seconds": 0.136381
+     }
+    },
+    "total_s": 0.32136958301998675
+   }
+  },
+  "why_representative": "Stage 3's static exterior is dominated in triangles by curved, repeated components (four wheels and tires, door and roof panels with openings) beside many small simple parts; this assembly holds 103 parts with delivered geometry in that proportion (13 curved instances of four definitions carry 99.2 % of the triangles; 90 boxes of one definition stand for sills, bumpers, grille bars, lamps, mirror pods and trim strips), without authored motion.",
+  "reading": "At the checkpoint the static assembly is refused by the ordinary ceiling of 100,000 operations during construction, before any export: through the parametric binding the create request answers OKL-E-RESOURCE 'Construction exceeded max_operations.' after 0.32 s, and so does the direct run with the ordinary budgets (0.38 s). The diagnosis run outside the ordinary ceilings, labelled as such, builds and delivers the whole assembly in 0.98 s: 291,834 construction operations, 127,872 triangles (73,116 vertices), a 3,553,180-byte GLB; validation 0.50 s, construction and evaluation 0.24 s, tessellation 0.13 s, encoding 0.002 s. The measurement shows that time is not the binding limit for this assembly on this host; the operation count is, and it is carried by charging the tessellation of 13 curved instances of four definitions one unit per vertex and per triangle. The gate of REQ-027 is judged at completion (TASK-045)."
  }
 }

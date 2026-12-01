@@ -1,0 +1,333 @@
+{
+ "schema": "ontokin.c277.framing/1",
+ "rule": "ontokin/authoring/preview_settings.py SETTINGS['framing_rule'] (C277, REQ-030, REQ-031, DEC-017)",
+ "settings_sha256": {
+  "c276": "sha256:5aad910b292e959e2047dab6801ab801a3f9b9a20f6cc0b880487e48850ed855",
+  "c277": "sha256:621981432774384a86876c6dbcf2cdfab6d0c9b3514b181f0b9608064193a8ce"
+ },
+ "c276_render_checks": {
+  "file": "docs/engineering/authoring-loop-c276/checks/test_render.py (its bytes unchanged)",
+  "before": {
+   "revision": "2d411825",
+   "where": "a clean detached worktree of 2d411825",
+   "location_label": "OntoKin-local/c277/checks/c276-render-before-clean-2d411825/run.log",
+   "passed": 13,
+   "failed": 0,
+   "ran": "13",
+   "exit": "exit 0",
+   "log": {
+    "sha256": "4ca2c3804eee854c936ea3dbc0c090416c034c69a82b381470b12938b70dceb5",
+    "bytes": 1780
+   }
+  },
+  "after": {
+   "revision": "5e64728a working tree (the framing change, committed as 5e64728a)",
+   "location_label": "OntoKin-local/c277/checks/c276-render-after/run.log",
+   "passed": 13,
+   "failed": 0,
+   "ran": "13",
+   "exit": "exit 0",
+   "log": {
+    "sha256": "95a04ff7c4301821b62d93476a8aad1fa59a1b5202a0a0b84315d70d2bd485ab",
+    "bytes": 1780
+   }
+  },
+  "void_run": {
+   "location_label": "OntoKin-local/c277/checks/c276-render-before-2d411825/run.log",
+   "reason": "stopped and void: blender_studio.py was edited in the same worktree while it ran; replaced by the clean run above",
+   "log": {
+    "sha256": "8939ab3eb4f4f3913d34714a10772f92b1c52b2ba262c5e77af8ea1a94a09b36",
+    "bytes": 789
+   }
+  },
+  "reading": "Before and after the framing change, all 13 of C276's render checks pass; none encodes the earlier fit in a way that fails under the corrected one (the V1 edit of the rack still fits its kept framing)."
+ },
+ "c277_framing_checks": {
+  "file": "docs/engineering/stage2-geometry-c277/checks/test_render_framing.py",
+  "revision": "5e64728a",
+  "location_label": "OntoKin-local/c277/checks/render-framing-5e64728a/",
+  "passed": 5,
+  "failed": 0,
+  "ran": "5",
+  "exit": "exit 0",
+  "log": {
+   "sha256": "e728a5808b3392df471a81352799e6090f138410cc147fe236429a584db1f139",
+   "bytes": 866
+  },
+  "observations": {
+   "sha256": "76e4084b0a94aedcfe687f00d2eb58e9455ab2e3fc83e8e523d9fc5d29549bd2",
+   "bytes": 6985
+  },
+  "cases": [
+   {
+    "case": "grows",
+    "first": [
+     {
+      "view": "front",
+      "width_m": 0.7999999523162842,
+      "height_m": 0.699999988079071,
+      "frame_width_m": 1.527087,
+      "frame_height_m": 1.1453152500000001,
+      "inside_with_margin": true
+     },
+     {
+      "view": "side",
+      "width_m": 0.3749999403953552,
+      "height_m": 0.699999988079071,
+      "frame_width_m": 1.527087,
+      "frame_height_m": 1.1453152500000001,
+      "inside_with_margin": true
+     },
+     {
+      "view": "rear",
+      "width_m": 0.800000058013346,
+      "height_m": 0.7000001088756989,
+      "frame_width_m": 1.527087,
+      "frame_height_m": 1.1453152500000001,
+      "inside_with_margin": true
+     },
+     {
+      "view": "three-quarter",
+      "width_m": 0.8308505445718808,
+      "height_m": 0.9959260299801826,
+      "frame_width_m": 1.527087,
+      "frame_height_m": 1.1453152500000001,
+      "inside_with_margin": true
+     }
+    ],
+    "grown": [
+     {
+      "view": "front",
+      "width_m": 0.7999999523162842,
+      "height_m": 1.5999999046325684,
+      "frame_width_m": 2.763873,
+      "frame_height_m": 2.0729047499999997,
+      "inside_with_margin": true
+     },
+     {
+      "view": "side",
+      "width_m": 0.3749999403953552,
+      "height_m": 1.5999997854232788,
+      "frame_width_m": 2.763873,
+      "frame_height_m": 2.0729047499999997,
+      "inside_with_margin": true
+     },
+     {
+      "view": "rear",
+      "width_m": 0.8000001939095398,
+      "height_m": 1.6000000254291962,
+      "frame_width_m": 2.763873,
+      "frame_height_m": 2.0729047499999997,
+      "inside_with_margin": true
+     },
+     {
+      "view": "three-quarter",
+      "width_m": 0.8308506250381527,
+      "height_m": 1.8025252297520638,
+      "frame_width_m": 2.763873,
+      "frame_height_m": 2.0729047499999997,
+      "inside_with_margin": true
+     }
+    ],
+    "kept": [
+     {
+      "view": "front",
+      "width_m": 0.7599999308586121,
+      "height_m": 1.5999999046325684,
+      "frame_width_m": 2.763873,
+      "frame_height_m": 2.0729047499999997,
+      "inside_with_margin": true
+     },
+     {
+      "view": "side",
+      "width_m": 0.3749999403953552,
+      "height_m": 1.5999997854232788,
+      "frame_width_m": 2.763873,
+      "frame_height_m": 2.0729047499999997,
+      "inside_with_margin": true
+     },
+     {
+      "view": "rear",
+      "width_m": 0.7600001724518677,
+      "height_m": 1.6000000193893626,
+      "frame_width_m": 2.763873,
+      "frame_height_m": 2.0729047499999997,
+      "inside_with_margin": true
+     },
+     {
+      "view": "three-quarter",
+      "width_m": 0.802566313743597,
+      "height_m": 1.7899781093001366,
+      "frame_width_m": 2.763873,
+      "frame_height_m": 2.0729047499999997,
+      "inside_with_margin": true
+     }
+    ],
+    "reason": "The object no longer fits the stored framing with the margin 1.15; this image frames the whole object afresh.",
+    "keep": {
+     "grows-before.png": "/private/var/folders/2k/jj9s1zzs5sxdb_7g557y533c0000gn/T/c277-framing-growing-r210egml/out/artifacts/a1029207f3f4ef0546757eaea931745b416b89d08627e26a9f1bb47810811ff0.large.png",
+     "grows-after.png": "/private/var/folders/2k/jj9s1zzs5sxdb_7g557y533c0000gn/T/c277-framing-growing-r210egml/out/artifacts/33bbb66281c9f1d45655e69c2d441966e519f14191611f1a49f3297e828b7ae3.large.png"
+    }
+   },
+   {
+    "case": "compact",
+    "report": [
+     {
+      "view": "front",
+      "width_m": 0.7999999523162842,
+      "height_m": 0.699999988079071,
+      "frame_width_m": 1.527087,
+      "frame_height_m": 1.1453152500000001,
+      "inside_with_margin": true
+     },
+     {
+      "view": "side",
+      "width_m": 0.3749999403953552,
+      "height_m": 0.699999988079071,
+      "frame_width_m": 1.527087,
+      "frame_height_m": 1.1453152500000001,
+      "inside_with_margin": true
+     },
+     {
+      "view": "rear",
+      "width_m": 0.800000058013346,
+      "height_m": 0.7000001088756989,
+      "frame_width_m": 1.527087,
+      "frame_height_m": 1.1453152500000001,
+      "inside_with_margin": true
+     },
+     {
+      "view": "three-quarter",
+      "width_m": 0.8308505445718808,
+      "height_m": 0.9959260299801826,
+      "frame_width_m": 1.527087,
+      "frame_height_m": 1.1453152500000001,
+      "inside_with_margin": true
+     }
+    ],
+    "camera": {
+     "center": [
+      0.0,
+      -0.03750000149011612,
+      1.2000000476837158
+     ],
+     "ortho_scale": 1.527087,
+     "distance": 2.25444,
+     "ground_z": 0.8500000238418579,
+     "extent_m": [
+      0.800000011920929,
+      0.375,
+      0.7000000476837158
+     ],
+     "rule": "C277: the bounding box of the imported meshes at frame 0 is projected into each view; one orthographic scale fits the widest projection to the image width and the tallest to the image height, each with the margin. A stored framing is kept while the object's projection fits it with the margin and the object stays above its ground plane; otherwise the framing is fitted again and the result says that it changed and why.",
+     "source": "bounding box of the imported meshes at frame 0"
+    },
+    "keep": {
+     "compact-cabinet.png": "/private/var/folders/2k/jj9s1zzs5sxdb_7g557y533c0000gn/T/c277-framing-cabinet-42l4ar7_/out/artifacts/a1029207f3f4ef0546757eaea931745b416b89d08627e26a9f1bb47810811ff0.large.png"
+    }
+   },
+   {
+    "case": "long-panel",
+    "report": [
+     {
+      "view": "front",
+      "width_m": 2.999999761581421,
+      "height_m": 0.34999996423721313,
+      "frame_width_m": 3.45,
+      "frame_height_m": 2.5875000000000004,
+      "inside_with_margin": true
+     },
+     {
+      "view": "side",
+      "width_m": 0.019999997690320015,
+      "height_m": 0.34999996423721313,
+      "frame_width_m": 3.45,
+      "frame_height_m": 2.5875000000000004,
+      "inside_with_margin": true
+     },
+     {
+      "view": "rear",
+      "width_m": 2.9999998144299447,
+      "height_m": 0.3500004172245781,
+      "frame_width_m": 3.45,
+      "frame_height_m": 2.5875000000000004,
+      "inside_with_margin": true
+     },
+     {
+      "view": "three-quarter",
+      "width_m": 2.135462413169442,
+      "height_m": 1.260983627755195,
+      "frame_width_m": 3.45,
+      "frame_height_m": 2.5875000000000004,
+      "inside_with_margin": true
+     }
+    ],
+    "camera": {
+     "center": [
+      0.0,
+      0.0,
+      0.20000000298023224
+     ],
+     "ortho_scale": 3.45,
+     "distance": 6.040828,
+     "ground_z": 0.025000005960464478,
+     "extent_m": [
+      3.0,
+      0.019999999552965164,
+      0.3499999940395355
+     ],
+     "rule": "C277: the bounding box of the imported meshes at frame 0 is projected into each view; one orthographic scale fits the widest projection to the image width and the tallest to the image height, each with the margin. A stored framing is kept while the object's projection fits it with the margin and the object stays above its ground plane; otherwise the framing is fitted again and the result says that it changed and why.",
+     "source": "bounding box of the imported meshes at frame 0"
+    },
+    "keep": {
+     "long-panel.png": "/private/var/folders/2k/jj9s1zzs5sxdb_7g557y533c0000gn/T/c277-framing-long-panel-14qonl7c/out/artifacts/65eccf222e97be7161841ab7cb3f3546b1c27492aa3cb895818171b26710d013.large.png"
+    }
+   },
+   {
+    "case": "wheel-tire",
+    "report": [
+     {
+      "view": "front",
+      "width_m": 0.20605088770389557,
+      "height_m": 0.6319000720977783,
+      "frame_width_m": 1.271392,
+      "frame_height_m": 0.9535440000000001,
+      "inside_with_margin": true
+     },
+     {
+      "view": "side",
+      "width_m": 0.6318999528884888,
+      "height_m": 0.6319000720977783,
+      "frame_width_m": 1.271392,
+      "frame_height_m": 0.9535440000000001,
+      "inside_with_margin": true
+     },
+     {
+      "view": "rear",
+      "width_m": 0.2060509831181534,
+      "height_m": 0.6319001032105973,
+      "frame_width_m": 1.271392,
+      "frame_height_m": 0.9535440000000001,
+      "inside_with_margin": true
+     },
+     {
+      "view": "three-quarter",
+      "width_m": 0.5925207852035896,
+      "height_m": 0.8291686698794365,
+      "frame_width_m": 1.271392,
+      "frame_height_m": 0.9535440000000001,
+      "inside_with_margin": true
+     }
+    ],
+    "import_check": {
+     "passed": true,
+     "max_coordinate_difference_m": 0.0
+    },
+    "keep": {
+     "wheel-tire.png": "/private/var/folders/2k/jj9s1zzs5sxdb_7g557y533c0000gn/T/c277-framing-wheel-tire-6oxgzt4e/out/artifacts/c0d4b18211ceca4162abdb3bd4bf6b181fe8f027610c1f4e29c5e0dead936517.large.png"
+    }
+   }
+  ]
+ },
+ "reading": "In the compact cabinet, the 3 m long panel, the growing cabinet and the parametric wheel and tire, every view's projected width and height times the margin 1.15 lie inside the frame. When the cabinet grew from 0.7 m to 1.6 m the framing changed with its reason, and a following narrower edit kept it with the same camera."
+}
