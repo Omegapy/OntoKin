@@ -3,7 +3,7 @@
   "id": "C278",
   "title": "Stage 1U: Unreal Engine 5.8.4 feasibility trial",
   "intent": "Deliver stage 1U of the direction of 2026-11-30: install Unreal Engine 5.8.4 on the owner's Mac under the owner's recorded approval, and show by actual engine execution whether a GLB with its revision-bound semantic sidecar is imported with correct scale, axes, placement, pivots, part correspondence and materials; whether a falling box and a pendulum can be built from declared collision, physical properties and constraint frames and then simulated; whether the simulated transforms are recorded automatically against stable part identities and can be replayed; and how much three runs differ. The trial ends with a bounded pass or a precise reproducible blocker, with its go or no-go given separately for stage 3's delivery assumptions and for stage 5, and with a new Unreal editor boundary document. It runs beside stage 2 (C277) and holds none of it back.",
-  "status": "in_progress",
+  "status": "blocked",
   "execution_mode": "local",
   "owner": "c278-05a668fb02fb",
   "branch": "work/c278-unreal-trial",
@@ -432,7 +432,7 @@
         "TASK-006",
         "TASK-007"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/evidence/UNREAL-DEPENDENCY.json",
         "docs/engineering/unreal-trial-c278/OWNER-STEPS.md",
@@ -449,7 +449,8 @@
         "Compare the dependency record's components and sizes with what the installer showed, and its locations with listings of the named directories and their sizes.",
         "Read OWNER-STEPS.md and BLOCKERS.md against the session's messages to the owner and expect each blocker to be reported once."
       ],
-      "note": "Started before its listed dependency TASK-006: the plan's entry condition for the download, the TRD's REQ-002 (line 5) and PLAN.md need only the record of REQ-002 on main, which held from d9b167fa (2026-12-01T03:05:35Z); the launcher was downloaded at 03:16:17Z. TASK-006 integrates this scope's own opening records and is not a condition of the download. Recorded as a departure from depends_on (review 0, P2)."
+      "note": "Started before its listed dependency TASK-006: the plan's entry condition for the download, the TRD's REQ-002 (line 5) and PLAN.md need only the record of REQ-002 on main, which held from d9b167fa (2026-12-01T03:05:35Z); the launcher was downloaded at 03:16:17Z. TASK-006 integrates this scope's own opening records and is not a condition of the download. Recorded as a departure from depends_on (review 0, P2).",
+      "verification_result": "2026-12-01T15:14Z to 15:18Z: the record of REQ-002 was on main from d9b167fa (03:05:35Z) before the launcher's download (03:16:17Z) and the engine's (about 14:57Z). The components and sizes in UNREAL-DEPENDENCY.json equal both screenshots of the installer's dialog, which this session viewed and hashed; the locations equal the listings of UE_5.8 and of the user's Library, with sizes from du -sk. B1 was recorded once in BLOCKERS.md and removed at about 14:57Z; OWNER-STEPS.md records the owner's words as read in the C277 session's transcript. Installed: 5.8.4, changelist 58902052, completed at about 15:02Z."
     },
     {
       "id": "TASK-009",
@@ -464,7 +465,7 @@
       "depends_on": [
         "TASK-008"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/evidence/UNREAL-DEPENDENCY.json",
         "docs/workflow/tasks/C278/task.json"
@@ -477,7 +478,8 @@
         "Start the editor by its command with a script that prints its version and build and the version of its interpreter, and compare the dependency record with the output.",
         "Run `shasum -a 256` on the editor's main executable and compare with the record.",
         "Run `.venv/bin/python tools/doctor_local.py` in the worktree and in the main checkout and expect the same readiness as before the installation."
-      ]
+      ],
+      "note": "First start 2026-12-01T15:16:43Z to 15:18:28Z: the editor stopped at the Metal renderer for want of Xcode (B2). A diagnostic start without a renderer (15:19:46Z to 15:22:53Z) ran the probe: version 5.8.4-58902052, Python 3.11.8, every planned API present. The doctor exited 0 in both checkouts before and after. TASK-009 stays in progress until the editor starts as the plan requires, or the owner decides otherwise."
     },
     {
       "id": "TASK-010",
@@ -1187,7 +1189,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-008: follow the installation into ../OntoKin-local/tools/unreal-engine-5.8.4/UE_5.8 until the launcher lists it as installed, record the installed size, the build and the launcher's support files with sizes, and complete UNREAL-DEPENDENCY.json; then TASK-009: the first start of the editor with scripts/editor/probe.py on a project written by scripts/host/make_project.py, as the test of macOS 26.6.2 without Xcode.",
+  "next_action": "B2: when the owner has decided on Xcode, follow the decision: after a compatible Xcode (26.0 to 26.3) is installed, opened and its license accepted, repeat TASK-009 with scripts/host/run_editor.py --expect probe.json on a new project from scripts/host/make_project.py; if the owner allows a route without a renderer, record that decision and its smaller result first, then test that route; if the owner closes the trial, write the result with its go/no-go (TASK-023).",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/299",
   "sources": {
     "requirements": {
@@ -1277,8 +1279,8 @@
         },
         {
           "from": "2026-12-01T14:58Z",
-          "to": null,
-          "what": "TASK-008: the installation followed to completion, then TASK-009"
+          "to": "2026-12-01T15:25Z",
+          "what": "TASK-008: the installation followed to completion (about 15:02Z) and recorded; TASK-009: the first start (15:16:43Z to 15:18:28Z), stopped by B2, and a diagnostic start without a renderer (15:19:46Z to 15:22:53Z)"
         }
       ],
       "owner_wait": [
@@ -1286,6 +1288,11 @@
           "from": "2026-12-01T03:17Z",
           "to": "2026-12-01T14:57Z",
           "what": "B1: the owner's sign-in, agreements and launcher steps; ended when the installation started"
+        },
+        {
+          "from": "2026-12-01T15:25Z",
+          "to": null,
+          "what": "B2: the owner's decision on Xcode"
         }
       ]
     },
@@ -1339,6 +1346,15 @@
       "who": "the owner, in person",
       "removed_at": "about 2026-12-01T14:57Z",
       "removed_by": "the owner: signed in (\"I am sign in\", 14:51:14Z), directed the C277 Director to take the launcher's steps with computer use (14:52:14Z) and answered \"Accept\" to Epic's two agreements (14:56:06Z); the installation started at about 14:57Z (OWNER-STEPS.md, 'What the owner reported')"
+    },
+    {
+      "id": "B2",
+      "step": "TASK-009",
+      "reported_at": "2026-12-01T15:25Z",
+      "state": "open",
+      "record": "docs/engineering/unreal-trial-c278/BLOCKERS.md#b2-the-editor-requires-xcode-to-compile-its-metal-shaders-reported-2026-12-01-at-about-1525z",
+      "action": "The owner decides (REQ-006, DEC-008): install Xcode 26.0 to 26.3 (26.1.1 recommended by Epic), open it once and accept its license; or allow the trial's editor steps without a renderer, with a smaller result; or close the trial at this blocker.",
+      "who": "the owner"
     }
   ],
   "owner_waivers": [],

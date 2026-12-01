@@ -34,6 +34,8 @@ UPROJECT = {
 }
 
 # Fixed 60 Hz frame and physics step, no substepping, no asynchronous physics (REFERENCE-AND-TOLERANCES.md).
+# The engine's default startup map is the World Partition template OpenWorld (BaseEngine.ini); the
+# trial opens the small template level Template_Default instead, which the installed engine carries.
 DEFAULT_ENGINE = """\
 [/Script/Engine.Engine]
 bUseFixedFrameRate=True
@@ -46,7 +48,8 @@ bTickPhysicsAsync=False
 MaxPhysicsDeltaTime=0.033333
 
 [/Script/EngineSettings.GameMapsSettings]
-GameDefaultMap=/Engine/Maps/Templates/OpenWorld
+EditorStartupMap=/Engine/Maps/Templates/Template_Default
+GameDefaultMap=/Engine/Maps/Templates/Template_Default
 
 [/Script/UnrealEd.EditorLoadingSavingSettings]
 bAutoSaveEnable=False
@@ -55,6 +58,13 @@ bAutoSaveEnable=False
 DEFAULT_EDITOR_PER_PROJECT = """\
 [/Script/UnrealEd.EditorPerProjectUserSettings]
 bThrottleCPUWhenNotForeground=False
+"""
+
+# The engine sends usage data to Epic by default (BaseEditorSettings.ini, bSendUsageData=True).
+# The trial's project turns it off for itself; the owner's global editor settings are not touched.
+DEFAULT_EDITOR_SETTINGS = """\
+[/Script/UnrealEd.AnalyticsPrivacySettings]
+bSendUsageData=False
 """
 
 
@@ -72,6 +82,7 @@ def main() -> int:
     (out / f"{PROJECT}.uproject").write_text(json.dumps(UPROJECT, indent=1) + "\n", encoding="utf-8")
     (out / "Config" / "DefaultEngine.ini").write_text(DEFAULT_ENGINE, encoding="utf-8")
     (out / "Config" / "DefaultEditorPerProjectUserSettings.ini").write_text(DEFAULT_EDITOR_PER_PROJECT, encoding="utf-8")
+    (out / "Config" / "DefaultEditorSettings.ini").write_text(DEFAULT_EDITOR_SETTINGS, encoding="utf-8")
     print(json.dumps({"project": str(out / f"{PROJECT}.uproject")}))
     return 0
 

@@ -1,0 +1,138 @@
+"""Run the installed Unreal editor unattended with one editor script (TASK-009 onward, REQ-007, REQ-009).
+
+Runs in OntoKin's environment; it starts the editor as a separate process and never imports
+anything of the engine:
+
+    .venv/bin/python -B docs/engineering/unreal-trial-c278/scripts/host/run_editor.py \
+        --project ../OntoKin-local/c278/project/NAME/C278Trial.uproject \
+        --script docs/engineering/unreal-trial-c278/scripts/editor/probe.py \
+        --run-dir ../OntoKin-local/c278/runs/NAME [--env KEY=VALUE ...] [--extra-arg=-FLAG ...] \
+        [--expect FILE ...] [--timeout-s 5400]
+
+Relative paths are resolved against the main clone's parent directory, never against a worktree,
+so that `../OntoKin-local/...` names the same place from every checkout. The engine is the pinned
+installation `OntoKin-local/tools/unreal-engine-5.8.4/UE_5.8`. The derived-data cache is kept in
+`OntoKin-local/c278/ddc` through the engine's own override `UE-LocalDataCachePath` (environment)
+and `-LocalDataCachePath` (command line), both read from the engine's BaseEngine.ini.
+
+The run directory receives the editor's standard output (`editor-stdout.log`) and `run.json`:
+the exact command, the environment overrides, the start and end times, the exit code, and the
+SHA-256 of the script that was run. C278_RUN_DIR is passed to the editor script; an editor
+script writes its own results there. The run directory must not exist yet.
+
+The editor's exit code alone does not show that the script ran: at the first start the editor
+stopped before any script, after RequestExit(1), and the process still exited with 0. A run
+therefore succeeds only if the process exits with 0 and every file named by --expect exists in
+the run directory afterwards.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[5]
+
+
+def clone_parent() -> Path:
+    """The directory that holds the main clone and OntoKin-local, found from Git's common directory."""
+    common = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                            check=True, capture_output=True, text=True).stdout.strip()
+    return Path(common).parent.parent
+
+
+BASE = clone_parent()
+LOCAL = BASE / "OntoKin-local"
+ENGINE = LOCAL / "tools" / "unreal-engine-5.8.4" / "UE_5.8"
+EDITOR = ENGINE / "Engine" / "Binaries" / "Mac" / "UnrealEditor.app" / "Contents" / "MacOS" / "UnrealEditor"
+DDC = LOCAL / "c278" / "ddc"
+FLAGS = ["-unattended", "-nosplash", "-nosound", "-stdout", "-FullStdOutLogOutput", "-NoLogTimes"]
+
+
+def resolve(path: Path) -> Path:
+    return path if path.is_absolute() else (BASE / "OntoKin" / path).resolve()
+
+
+def utc() -> str:
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--project", type=Path, required=True)
+    parser.add_argument("--script", type=Path, required=True)
+    parser.add_argument("--run-dir", type=Path, required=True)
+    parser.add_argument("--env", action="append", default=[], help="KEY=VALUE passed to the editor")
+    parser.add_argument("--extra-arg", action="append", default=[], help="an additional editor argument, such as -nullrhi")
+    parser.add_argument("--expect", action="append", default=[], help="a file that the editor script must write into the run directory")
+    parser.add_argument("--timeout-s", type=float, default=5400.0)
+    args = parser.parse_args()
+
+    project = resolve(args.project)
+    script = (ROOT / args.script).resolve() if not args.script.is_absolute() else args.script
+    run_dir = resolve(args.run_dir)
+    for p in (project, run_dir):
+        if p.is_relative_to(ROOT) or p.is_relative_to(BASE / "OntoKin"):
+            raise SystemExit(f"{p} lies inside a checkout")
+    if run_dir.exists():
+        raise SystemExit(f"{run_dir} exists; each run gets a new directory")
+    if not EDITOR.is_file():
+        raise SystemExit(f"no editor at {EDITOR}")
+    run_dir.mkdir(parents=True)
+    DDC.mkdir(parents=True, exist_ok=True)
+
+    overrides = {"UE-LocalDataCachePath": str(DDC), "C278_RUN_DIR": str(run_dir)}
+    for item in args.env:
+        key, _, value = item.partition("=")
+        overrides[key] = value
+    env = dict(os.environ)
+    env.update(overrides)
+    command = [str(EDITOR), str(project), f"-ExecutePythonScript={script}", f"-LocalDataCachePath={DDC}", *FLAGS,
+               *args.extra_arg]
+
+    record = {
+        "schema": "ontokin.c278.editor-run/1",
+        "command": command,
+        "environment_overrides": overrides,
+        "script_sha256": sha256(script),
+        "editor_sha256": sha256(EDITOR),
+        "started_at_utc": utc(),
+    }
+    t0 = time.monotonic()
+    with open(run_dir / "editor-stdout.log", "wb") as log:
+        proc = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, env=env, cwd=run_dir)
+        try:
+            code = proc.wait(timeout=args.timeout_s)
+            record["timed_out"] = False
+        except subprocess.TimeoutExpired:
+            proc.terminate()
+            try:
+                code = proc.wait(timeout=60)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                code = proc.wait()
+            record["timed_out"] = True
+    record["ended_at_utc"] = utc()
+    record["duration_s"] = round(time.monotonic() - t0, 1)
+    record["exit_code"] = code
+    record["expected_files"] = {name: (run_dir / name).is_file() for name in args.expect}
+    record["files_after_run"] = sorted(p.name for p in run_dir.iterdir())
+    record["succeeded"] = code == 0 and not record["timed_out"] and all(record["expected_files"].values())
+    (run_dir / "run.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({k: record[k] for k in ("started_at_utc", "ended_at_utc", "duration_s", "exit_code", "timed_out",
+                                             "expected_files", "succeeded")}))
+    return 0 if record["succeeded"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

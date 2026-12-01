@@ -15,7 +15,49 @@ settles it.
 
 ## Open
 
-None.
+### B2: the editor requires Xcode to compile its Metal shaders (reported 2026-12-01 at about 15:25Z)
+
+- **Step:** TASK-009, the first start of the installed editor, and with it every later step that
+  starts the editor with its renderer (PHASE-005 to PHASE-007).
+- **What was found** (run `first-start-1`, 15:16:43Z to 15:18:28Z; its log and record are listed
+  in [OUTPUTS.json](evidence/OUTPUTS.json)):
+  - On macOS 26.6.2 the editor loaded its modules and initialised Chaos physics, then logged
+    "No Xcode installed".
+  - When it loaded the Metal renderer it showed a message titled "Xcode Not Found": "Unreal
+    Engine requires Xcode to compile shaders for Metal. To continue, install Xcode and open it to
+    accept the license agreement." It then requested its exit with code 1.
+  - The probe did not run. The process still exited with code 0, so `run_editor.py` now
+    requires each expected output file as well.
+  - The Command Line Tools 26.6 are installed. They do not satisfy the engine's check, and they
+    hold no Metal compiler.
+- **What it requires:** Xcode. Epic's macOS requirements for 5.8, read at TASK-007, give a
+  minimum of 26.0, recommend 26.1.1, and say: "Xcode 26.4 is not compatible with Unreal Engine."
+  Xcode is not covered by the approval (REQ-006), so this session installs nothing.
+- **What is known about a version** (web search, 2026-12-01 at about 15:20Z; not verified in the
+  App Store): third-party trackers list Xcode 27.2 as Apple's current release, which lies
+  outside Epic's stated range. A version from 26.0 to 26.3 would then come from Apple's developer
+  downloads, which need the owner's Apple Account. Whether such a version starts on macOS 26.6.2
+  is not known here.
+- **Diagnostic, not a route** (run `diagnostic-nullrhi-1`, 15:19:46Z to 15:22:53Z): the same
+  editor with `-nullrhi`, which loads no renderer, started without the Xcode check in 182
+  seconds. The probe ran: engine 5.8.4-58902052, embedded Python 3.11.8, and every engine API
+  that the trial plans to use is present. After the editor logged "Exiting.", it crashed while
+  tearing down its user interface and exited with code 1. The probe's output was complete by
+  then. This shows that the editor and its Python work on this host without Xcode. It does not
+  show that Simulate In Editor, the hinge constraint or Take Recorder work without a renderer.
+- **The one action that removes it, and who can take it:** the owner's decision (REQ-006,
+  DEC-008), one of:
+  1. Install Xcode in a version from 26.0 to 26.3, preferably 26.1.1, open it once and accept
+     its license agreement. If Xcode asks to download its Metal toolchain, accept that too. The
+     session then repeats TASK-009. Signing in to Apple and accepting Apple's terms are the
+     owner's steps.
+  2. Allow a revised technical decision: run the trial's editor steps without a renderer, if the
+     diagnostic above shows that this works. The fixed-view renders and the visual check of the
+     import (TASK-015) would not be produced, which makes the result smaller (DEC-008).
+  3. Close the trial at this blocker: the result records the route as not feasible on this
+     host without Xcode, with its go/no-go.
+- **Meanwhile:** nothing that starts the editor proceeds. The records of TASK-008 and TASK-009
+  continue. C277 is not affected.
 
 ## Removed
 

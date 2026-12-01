@@ -4,7 +4,8 @@ Run unattended inside the Unreal editor, never in OntoKin's environment:
 
     UnrealEditor PROJECT.uproject -ExecutePythonScript=".../probe.py" -unattended -nosplash -nosound -stdout
 
-The output path comes from the environment variable C278_OUT (a file outside every checkout).
+The output path comes from the environment variable C278_OUT, or else is probe.json in C278_RUN_DIR,
+which scripts/host/run_editor.py sets (a directory outside every checkout).
 It records the engine version and build, the embedded Python, and whether each engine API that the
 trial's scripts plan to use exists in this build, then quits the editor. It changes nothing.
 """
@@ -63,6 +64,8 @@ except Exception:  # noqa: BLE001
     out["ok"] = False
     out["error"] = traceback.format_exc()
 path = os.environ.get("C278_OUT")
+if not path and os.environ.get("C278_RUN_DIR"):
+    path = os.path.join(os.environ["C278_RUN_DIR"], "probe.json")
 if path:
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2)

@@ -2,9 +2,14 @@
 
 There are two kinds of script, and they never share an interpreter (REQ-009).
 
-- **`host/`** runs in OntoKin's own environment (`.venv/bin/python -B`). `deliver_inputs.py`
-  delivers the three trial objects through `ontokin.author/0.1` and checks each sidecar's
-  binding.
+- **`host/`** runs in OntoKin's own environment (`.venv/bin/python -B`).
+  - `deliver_inputs.py` delivers the three trial objects through `ontokin.author/0.1` and checks
+    each sidecar's binding.
+  - `make_project.py` writes the trial's project, which holds no content of its own, into a new
+    directory outside every checkout.
+  - `run_editor.py` starts the pinned editor unattended with one editor script, as a separate
+    process. It keeps the derived-data cache in `OntoKin-local/c278/ddc` through the engine's own
+    override, and writes the editor's output and a `run.json` record into a new run directory.
 - **`editor/`** runs inside the Unreal Engine 5.8.4 editor, in its embedded Python, and uses only
   what the engine ships. These scripts set up and orchestrate the scene. They do not record
   motion: an engine-side route records it ([CAPTURE-ROUTE.md](../CAPTURE-ROUTE.md)). They are
