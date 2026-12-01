@@ -14,6 +14,10 @@ There are two kinds of script, and they never share an interpreter (REQ-009).
     the import check.
   - `record_outputs.py` adds the files of one run directory to `evidence/OUTPUTS.json`.
   - `route_prescription.py` builds the route test's prescription at the captured times.
+  - `check_timeline.py` checks that a capture's timeline is regular where its simulated parts
+    move. A case run is valid only if it is.
+  - `case_evidence.py` assembles COLLISION.json, FALLING-BOX.json and PENDULUM.json from the
+    judged runs.
 - **`editor/`** runs inside the Unreal Engine 5.8.4 editor, in its embedded Python, and uses only
   what the engine ships. These scripts set up and orchestrate the scene. They do not record
   motion: an engine-side route records it ([CAPTURE-ROUTE.md](../CAPTURE-ROUTE.md)).
@@ -26,6 +30,8 @@ There are two kinds of script, and they never share an interpreter (REQ-009).
     editor tick and is started with `--launch exec-cmds`.
   - `route_test.py` runs the capture route test (TASK-017) on the falling box's crate, with
     engine-driven or simulated motion.
+  - `run_case.py` builds, simulates and records the falling box or the pendulum from the sidecar
+    and the declaration (TASK-016, TASK-018, TASK-019), with an optional control gravity.
   - `c278_capture.py` holds Simulate In Editor and the Take Recorder route, `c278_scene.py` the
     import, identity, collision and body settings, `c278_convert.py` the declared conversions,
     and `c278_editor.py` the first shared helpers.

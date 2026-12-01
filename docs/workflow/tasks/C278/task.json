@@ -679,7 +679,7 @@
       "depends_on": [
         "TASK-014"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/evidence/COLLISION.json",
         "docs/engineering/unreal-trial-c278/evidence/OUTPUTS.json"
@@ -691,7 +691,8 @@
       "verification": [
         "Run the executed case and read the collision settings of each simulated body as the editor reports them.",
         "Compare each proxy's shape and dimensions with its declaration and with the dimensions of the visual mesh."
-      ]
+      ],
+      "verification_result": "Runs falling-box-final-1 and pendulum-final-1 (2026-12-01, commit 3018e96d): each body's collision as the editor reports it is one box element, equal to its declared proxy and to its visual mesh within 4e-6 cm (COLLISION.json); the crate's and the bar's mass and inertia equal the declaration under the axis mapping."
     },
     {
       "id": "TASK-017",
@@ -738,7 +739,7 @@
         "TASK-016",
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/scripts/README.md",
         "docs/engineering/unreal-trial-c278/evidence/FALLING-BOX.json",
@@ -754,7 +755,8 @@
         "Read the engine's report of the box's mass, of its collision shape with its dimensions and of gravity against the declaration under the recorded conversion.",
         "Run the comparison code on the capture and read the largest difference before contact against the tolerance.",
         "Run the control with a different declared gravity and compare the change of the captured motion with what the reference predicts."
-      ]
+      ],
+      "verification_result": "Three judged runs falling-box-final-1 to 3 (regular timelines, identical captures): compare.py falling-box passed, worst height error 0.0327 m = 0.970 of the bound, drift 0, rotation 1e-8 rad; engine report: 2.000 kg, box 30 x 25 x 20 cm, gravity -981 cm/s^2. Control falling-box-control-final-1 (4.905 m/s^2) passed its formula and differs from the 9.81 reference at 0.40 s by 0.376 m (bound 0.034 m); captured difference 0.409 m = predicted 0.392 m + stepping term 0.016 m (FALLING-BOX.json)."
     },
     {
       "id": "TASK-019",
@@ -770,7 +772,7 @@
         "TASK-016",
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/scripts/README.md",
         "docs/engineering/unreal-trial-c278/evidence/PENDULUM.json",
@@ -785,7 +787,8 @@
       "verification": [
         "Read the engine's report of the constraint's frames and axis against the declared sites and joint under the recorded conversion.",
         "Run the comparison code on the capture and read each declared check with its measured value and its tolerance."
-      ]
+      ],
+      "verification_result": "Constraint frames in the simulation world equal the declared sites and axis (errors <= 3.8e-8 m, 0 rad). Three judged runs pendulum-final-1 to 3 (regular timelines, identical captures): separation 2.3e-5 m (<= 0.002), axis 0 (<= 0.01), period 1.2796 s vs 1.2916 s (0.94 %, <= 1 %) pass; angle over time FAILS: 0.228 rad > 0.05 rad, the amplitude falls from 0.524 to 0.299 rad after two periods with damping 0 (PENDULUM.json). The tolerance is not changed."
     },
     {
       "id": "TASK-020",
@@ -1194,7 +1197,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-016 and TASK-018: scripts/editor/run_case.py builds the falling box from its sidecar and declaration (box collision proxies, mass, damping 0, inertia conditioning off, gravity -981 cm/s^2), reads back each body's collision, mass and inertia into COLLISION.json, records it with the route of CAPTURE-ROUTE.md, and compare.py falling-box judges it; then the control gravity run, then the pendulum (TASK-019).",
+  "next_action": "TASK-020: replay each judged capture by driving the same bodies from a level sequence built from the capture's samples, recorded by the same route with physics off, and compare.py replay; then TASK-021 identity, TASK-022 RUNS.json and RESULTS.md, TASK-023 RESULT.json.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/299",
   "sources": {
     "requirements": {
