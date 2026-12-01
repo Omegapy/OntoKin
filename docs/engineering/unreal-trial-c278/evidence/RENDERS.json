@@ -1,0 +1,60 @@
+{
+  "schema": "ontokin.c278.renders/1",
+  "task": "REQ-024 (audit)",
+  "script": "scripts/editor/render_case.py",
+  "what": "fixed views of the simulated scenes, drawn by the engine from the judged captures falling-box-final-1 and pendulum-final-1 by a level sequence held at each chosen frame; side and three-quarter views, unlit and lit, 1280 x 720; images for visual inspection, not measurements",
+  "runs": {
+    "render-falling-box-final-1": {
+      "capture": "falling-box-final-1",
+      "times_s": [
+        0.0,
+        0.2,
+        0.4,
+        0.5,
+        0.7,
+        1.0
+      ],
+      "images": 24,
+      "location": "../OntoKin-local/c278/runs/render-falling-box-final-1/renders",
+      "outcome": "all 24 images written; afterwards, while Simulate In Editor ended, the editor crashed in Chaos (FPBDRigidsEvolutionBase::UpdateExternalAccelerationStructure_External, SIGBUS), after a Chaos ensure during setup; render.json was not written and the image list comes from the run's log; the crash started a crash reporter (ENGINE-SIDE-EFFECTS.json)"
+    },
+    "render-pendulum-final-1": {
+      "capture": "pendulum-final-1",
+      "times_s": [
+        0.0,
+        0.32,
+        0.64,
+        0.96,
+        1.28,
+        2.56
+      ],
+      "images": 24,
+      "location": "../OntoKin-local/c278/runs/render-pendulum-final-1/renders",
+      "outcome": "completed, exit 0",
+      "framing": {
+        "center_cm": [
+          0.9068588590783921,
+          2.022725168159598e-09,
+          132.49893216015755
+        ],
+        "extent_cm": 120.0,
+        "distance_cm": 360.0,
+        "views": {
+          "side": [
+            0,
+            -1,
+            0
+          ],
+          "three-quarter": [
+            -1,
+            -1,
+            0.6
+          ]
+        },
+        "fov_deg": 30.0
+      }
+    }
+  },
+  "inspection": "viewed by this session on 2026-12-01: the crate falls level above the floor and rests on it from t = 1.0 s; the pendulum's bar hangs from the anchor at its initial angle at t = 0 and has swung to the other side at t = 0.64 s, as the captures say",
+  "planned_targets": "the plan named renders/falling-box/ and renders/pendulum/; the images stay in their runs' folders, as for the calibration import (Departures in REQUIREMENTS-AUDIT.md)"
+}

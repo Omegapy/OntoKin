@@ -1,7 +1,7 @@
 {
   "schema": "ontokin.c278.engine-side-effects/1",
   "date": "2026-12-01",
-  "summary": "Every editor run that ended in a crash, or that hit a Chaos ensure, started Unreal's crash reporter (CrashReportClient / CrashReportClientEditor). The reporter then crashed on its own exit (SIGSEGV in FOutputDeviceRedirector::IsRedirectingTo under ~FScheduler at exit()) and macOS showed the owner its crash dialog. 23 such reports carry 'claude' as the responsible process.",
+  "summary": "Every editor run that ended in a crash, or that hit a Chaos ensure, started Unreal's crash reporter (CrashReportClient / CrashReportClientEditor). The reporter then crashed on its own exit (SIGSEGV in FOutputDeviceRedirector::IsRedirectingTo under ~FScheduler at exit()) and macOS showed the owner its crash dialog. 25 such reports were written on 2026-12-01 (crash_reporter_crash_logs). 21 name 'claude', the application that ran this session, as the responsible process; four name none (15:23:35Z, 15:23:50Z, 16:25:47Z, 17:38:48Z). The count was corrected after 18:17Z; an earlier version gave 23 as the number naming 'claude' (recounted from each report's responsibleProc field).",
   "owner_reports": [
     {
       "file": "../OntoKin-local/c278/owner-reports/editor-crash-stack-1624Z.txt",
@@ -34,7 +34,7 @@
     }
   ],
   "crash_reporter_crash_logs": {
-    "count": 23,
+    "count": 25,
     "where": "the user's Library, Logs/DiagnosticReports, CrashReportClient*.ips",
     "times_utc": {
       "15:23:05Z": "diagnostic-nullrhi-1 (shutdown crash)",
@@ -59,13 +59,16 @@
       "17:14:13Z": "route-kinematic-judged-2 (Chaos ensure)",
       "17:15:26Z": "route-kinematic-judged-3 (Chaos ensure)",
       "17:34:42Z": "first-start-3-nocrashreports (shutdown crash)",
-      "17:36:08Z": "first-start-4-no-bug-reports (shutdown crash)"
+      "17:36:08Z": "first-start-4-no-bug-reports (shutdown crash)",
+      "17:38:48Z": "not attributed: its report names no responsible process, and no run of this scope ran then (first-start-5-exec-cmds ended at 17:36:56Z, solver-settings-1 started at 18:05:29Z)",
+      "18:11:13Z": "render-falling-box-final-1 (Chaos ensure during setup, then a crash in Chaos as Simulate In Editor ended)"
     }
   },
   "causes": {
     "shutdown_crash": "With -ExecutePythonScript, a script that quits the editor makes it crash in its teardown (Slate async-task notification under ~FTSTicker at exit), with any renderer and with the project file fixed (first-start-3, first-start-4). Through -ExecCmds the same probe exits with 0 (first-start-5-exec-cmds).",
     "chaos_ensure": "Every kinematic route-test run logs 'Ensure condition failed: SpatialData.SyncTimestamp < MarshallingManager.GetExternalTimestamp_External() || SpatialData.Operation != EPendingSpatialDataOperation::Delete' in Chaos::FPhysicsSolverBase::UpdateParticleInAccelerationStructure_External; physics-mode route runs and all case and replay runs log none.",
-    "error_exits": "import-calibration-1 (crash in SaveWorld) and route-kinematic-3 (script error, exit 1)."
+    "error_exits": "import-calibration-1 (crash in SaveWorld) and route-kinematic-3 (script error, exit 1).",
+    "render_crash": "render-falling-box-final-1 set collision off on parts that had collision, tripped the Chaos ensure, and crashed in Chaos's acceleration-structure update as Simulate In Editor ended; its 24 images were written before the crash, and the run was not repeated, so as not to cause another dialog"
   },
   "changes": {
     "launch": "scripts/host/run_editor.py now defaults to --launch exec-cmds (verified: first-start-5-exec-cmds exited 0 and no crash reporter process appeared).",

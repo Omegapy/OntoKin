@@ -25,6 +25,22 @@ REPLAYS = {"falling-box-final-1": "replay-falling-box-final-1b", "falling-box-fi
            "falling-box-final-3": "replay-falling-box-final-3", "pendulum-final-1": "replay-pendulum-final-1",
            "pendulum-final-2": "replay-pendulum-final-2", "pendulum-final-3": "replay-pendulum-final-3"}
 CONTROL = "falling-box-control-final-1"
+# The k-th judged run of each case is paired with the k-th judged calibration import (REQ-021).
+IMPORTS = ["import-calibration-4", "import-calibration-5", "import-calibration-6"]
+EARLIER = {
+    "falling-box-run-1": "invalid: the take stopped itself on a timecode rollover one tick after it started",
+    "falling-box-run-2": "passed its check; the Static floor recorded no key (fixed by making non-simulated parts Movable)",
+    "falling-box-run-3": "passed; the floor still had no key (fixed by reading the take's default transform)",
+    "falling-box-run-4": "passed; the same script version as falling-box-run-3",
+    "falling-box-run-5": "passed; the same script version as falling-box-run-3",
+    "falling-box-control-1": "passed its formula; superseded by falling-box-control-final-1 from the judged commit",
+    "pendulum-run-1": "not checkable: the anchor recorded no key",
+    "pendulum-run-2": "not checkable: the anchor recorded no key with redundant-track removal off",
+    "pendulum-run-3": "failed: the hinge was not connected in the simulation world, and the bar fell freely",
+    "pendulum-run-4": "hinge held; failed on angle (0.228 rad); equal to the judged runs",
+    "pendulum-run-5": "hinge held; failed on angle; equal to pendulum-run-4",
+    "pendulum-run-6": "invalid: the take's timeline jumped seven frames ahead of the identical simulation under load",
+}
 
 
 def load(path: Path):
@@ -65,14 +81,22 @@ def main(argv=None) -> int:
     pe = {r["run"]: r for r in ev["PENDULUM"]["runs"]}
     collision_ok = all(b.get("one_box_only") for b in ev["COLLISION"]["bodies"].values())
     table = []
+    imports = {}
+    for k, name in enumerate(IMPORTS):
+        if name == "import-calibration-4":
+            imports[name] = ev["IMPORT"]["check"]["passed"] and ev["IMPORT"]["mirror_control"]["passed"] is False
+        else:
+            rep = next(r for r in ev["IMPORT"]["repeat_runs"]["runs"] if r["run"] == name)
+            imports[name] = rep["check_passed"] and rep["mirror_control_passed"] is False
     for case, names in CASES.items():
-        for name in names:
+        for k, name in enumerate(names):
             rec = fb.get(name) or pe.get(name)
             physical = (rec["check"]["passed"] and collision_ok and
                         (ev["PENDULUM"]["engine_report"]["constraint_frames"]["passed"] if case == "pendulum" else True))
             table.append({"case": case, "run": name, "started_at_utc": rec["started_at_utc"], "editor_sha256": rec["editor_sha256"],
                           "build_equals_dependency_record": rec["editor_sha256"] == ev["UNREAL-DEPENDENCY"]["engine"]["editor_executable_sha256"],
-                          "results": {"import": identity["captures"][name]["passed"] and ev["IMPORT"]["check"]["passed"],
+                          "calibration_import": IMPORTS[k],
+                          "results": {"import": identity["captures"][name]["passed"] and imports[IMPORTS[k]],
                                       "physical_reconstruction": physical,
                                       "capture": rec["timeline"]["regular"],
                                       "identity": identity["captures"][name]["passed"] and identity["replays"][REPLAYS[name]]["passed"],
@@ -80,12 +104,14 @@ def main(argv=None) -> int:
                           "check": {k: rec["check"].get(k) for k in ("passed", "worst", "period_s", "period_ref_s", "observed_amplitude_after_two_periods_rad")},
                           "tracks_sha256": rec["tracks_sha256"]})
     runs_record = {"schema": "ontokin.c278.runs/1", "task": "TASK-022",
-                   "meaning": {"import": "the calibration import passed (IMPORT.json) and the case's parts were found and tracked by identity",
+                   "meaning": {"import": "the run's own judged calibration import passed with its mirror control failing (IMPORT.json: import-calibration-4, 5 or 6), and the case's parts were found and tracked by identity",
                                "physical_reconstruction": "the engine's report of collision, mass, gravity and (pendulum) constraint equals the declaration, and the case's judged check passed",
                                "capture": "the route recorded the case with a regular timeline (check_timeline.py)",
                                "identity": "the capture and its replay pass the identity check",
                                "replay": "the replay equals the capture within 0.001 m and 0.001 rad"},
+                   "classification_note": "These records count the pendulum's motion checks (angle, period) under physical reconstruction. TRD D10 and REQ-015 count motion checks under capture. Under D10 the pendulum's capture result fails and its reconstruction (frames, mass, inertia) passes. The stage 5 no-go is the same either way, because stage 5 needs both.",
                    "rows": table,
+                   "earlier_case_runs": EARLIER,
                    "repeatability": {"falling_box_identical_tracks": ev["FALLING-BOX"]["identical_tracks"], "pendulum_identical_tracks": ev["PENDULUM"]["identical_tracks"],
                                      "largest_difference_between_runs": "0 for every compared quantity: the three captures of each case are identical"},
                    "control": {k: ev["FALLING-BOX"]["control"][k] for k in ("run", "exceeds_bound", "captured_difference_m", "predicted_difference_m", "stepping_term_m")},

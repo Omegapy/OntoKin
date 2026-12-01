@@ -263,9 +263,57 @@
         "worst_rotation_rad": 1.1838304809052082e-05
       },
       "outcome": "passed"
+    },
+    {
+      "run": "route-kinematic-judged-2",
+      "outcome": "judged under the clock PLAY_EVERY_FRAME: FAILED, every key at tau = 0, no sample; the clock was withdrawn"
+    },
+    {
+      "run": "route-physics-judged-2",
+      "outcome": "the same: FAILED, no sample"
+    },
+    {
+      "run": "route-kinematic-judged-3",
+      "mode": "kinematic",
+      "started_at_utc": "2026-12-01T17:15:03Z",
+      "script_sha256": "cfb0d20e6a0588c35ebf885d560dac2828b20f594f769f36b60320bdc27f29d1",
+      "W_s": 0.10000000149011612,
+      "W_0": 0.1666666716337204,
+      "keys": 66,
+      "clock": "<UpdateClockSource.TICK: 0>",
+      "check": {
+        "passed": true,
+        "compared_samples": 65,
+        "missing": [],
+        "missing_count": 0,
+        "worst_position_m": 1.3586802726697313e-08,
+        "worst_rotation_rad": 4.6051555457893314e-08
+      },
+      "timeline_regular": true,
+      "outcome": "passed, repeated on the tick clock with the t = 0 sample kept"
+    },
+    {
+      "run": "route-physics-judged-3",
+      "mode": "physics",
+      "started_at_utc": "2026-12-01T17:15:25Z",
+      "script_sha256": "cfb0d20e6a0588c35ebf885d560dac2828b20f594f769f36b60320bdc27f29d1",
+      "W_s": 0.10000000149011612,
+      "W_0": 0.1666666716337204,
+      "keys": 66,
+      "clock": "<UpdateClockSource.TICK: 0>",
+      "check": {
+        "passed": true,
+        "compared_samples": 65,
+        "missing": [],
+        "missing_count": 0,
+        "worst_position_m": 1.3586802726697313e-08,
+        "worst_rotation_rad": 1.1838304809052082e-05
+      },
+      "timeline_regular": true,
+      "outcome": "passed, repeated on the tick clock with the t = 0 sample kept"
     }
   ],
-  "result": "The route passes both judged tests under the revised mapping: engine-driven kinematic motion and a simulated body in zero gravity, 64 samples each from t = 1/60 s to 1.0667 s, worst 1.4e-8 m and 1.2e-5 rad against 0.001 m and 0.001 rad. One step of offset would give 3.8 mm and 0.013 rad, so the test can see it.",
+  "result": "The route passes both judged tests under the revised mapping: engine-driven kinematic motion and a simulated body in zero gravity, 64 samples each from t = 1/60 s to 1.0667 s, worst 1.4e-8 m and 1.2e-5 rad against 0.001 m and 0.001 rad. One step of offset would give 3.8 mm and 0.013 rad, so the test can see it. Repeated on the tick clock after the clock revision (judged-3): 65 samples each, the same worst errors; the play-every-frame repeat (judged-2) produced no sample.",
   "limits": [
     "The judged captures start at t = 1/60 s: the key at t = 0 lay 3.7e-9 s below zero from the float32 world times and was left out by a threshold of -1e-9 s; the case scripts use -1e-6 s.",
     "A part that does not move gets no keys while it rests, although key reduction is off.",

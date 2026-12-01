@@ -9,7 +9,7 @@ comes from an evidence file named beside it. Those files name the runs, and
 ## Outcome
 
 - **Stage 3 (import and boundary): go.** The calibration object imports exactly, by Interchange,
-  under the declared conversion. That conversion is also what the shipped glTF source states, and
+  under the declared conversion, in three judged imports with identical measurements. That conversion is also what the shipped glTF source states, and
   the mirror control fails as it should. Identity holds through import, simulation, capture and
   replay in every run.
 - **Stage 5 (physics, capture and replay): no-go at the trial's declared settings.** The capture
@@ -46,7 +46,13 @@ run's timeline was regular, and every run's editor SHA-256 equals the dependency
 | Pendulum | `pendulum-final-3` | pass | **fail** (angle) | pass | pass | pass |
 
 **Repeatability.** The three captures of each case are identical: the largest difference between
-runs is 0 for every compared quantity.
+runs is 0 for every compared quantity. Each run is paired with its own judged calibration import
+(`import-calibration-4`, `5` and `6`), and the three import measurements are identical.
+
+**Classification.** This table counts the pendulum's motion checks (angle, period) under physical
+reconstruction. TRD D10 and REQ-015 count motion checks under capture. Under D10 the pendulum's
+capture fails and its reconstruction passes. The stage 5 no-go is the same, because stage 5 needs
+both ([RUNS.json](evidence/RUNS.json), `classification_note`).
 
 ### Import ([IMPORT.json](evidence/IMPORT.json), [IDENTITY-LOOKUP.json](evidence/IDENTITY-LOOKUP.json))
 
@@ -59,6 +65,8 @@ runs is 0 for every compared quantity.
   as the record asks. That is recorded as a departure.
 - Fixed-view renders, unlit and lit, show the source's colors, sizes and arrangement. They are
   pixel-identical between two passes.
+- Two more judged imports (`import-calibration-5`, `6`) with the same script give identical
+  measurements, and their mirror controls fail too (IMPORT.json, `repeat_runs`).
 
 ### Physical reconstruction
 
@@ -89,6 +97,16 @@ runs, 0.409 m, is the predicted 0.392 m plus the expected stepping term of 0.016
 
 The amplitude after two periods is 0.299 rad, where the reference keeps 0.524 rad. The tolerances
 are unchanged.
+
+**The engine's defaults that the runs left in place** ([SOLVER-SETTINGS.json](evidence/SOLVER-SETTINGS.json)):
+
+- the bodies' solver iterations: 8 position, 2 velocity and 1 projection;
+- the constraint's projection and mass conditioning, both on;
+- the constraint's soft limits and drives, at their defaults;
+- friction 0.7 and restitution 0.3 from the default physical material, combined by average.
+
+**Scene images.** Fixed views of the falling box and the pendulum, drawn from their judged captures
+at six times each, show the motion that the captures record ([RENDERS.json](evidence/RENDERS.json)).
 
 ### Capture ([CAPTURE-ROUTE.md](CAPTURE-ROUTE.md), [CAPTURE-ROUTE.json](evidence/CAPTURE-ROUTE.json))
 
@@ -173,7 +191,11 @@ stage 5's engine work, which would be a semantic change with its own versioned d
 - The editor ran unattended, with a window, in Simulate In Editor. Fully headless operation was not
   tested.
 - Plain rigid bodies and one hinge were tested. No Chaos Vehicles, no wheel and axle, no car.
-- Renders were made for the calibration object only.
+- Three objects and three judged runs of each case. Images were made of the calibration import and
+  of the two simulated scenes, from the captures.
+- The tolerances are the scope's own, declared before the runs in
+  [REFERENCE-AND-TOLERANCES.md](REFERENCE-AND-TOLERANCES.md). They are not a measure of the engine's
+  accuracy in general.
 - The diagnostics are single runs, and are not judged.
 - This trial is not destination support, and it makes no claim about other engines, UEFN or Verse.
 

@@ -1,0 +1,64 @@
+{
+  "schema": "ontokin.c278.preservation/1",
+  "task": "TASK-028",
+  "candidate": "fe91e1e3b396ea4915cf018d85721fce245290ec",
+  "main": "8b489fc212c33e6d8a0849dcec6a95c0be0d44e6",
+  "changed_files": 66,
+  "changed_outside_owned_paths": [
+    "docs/README.md",
+    "docs/engineering/semantic-export-c210/UNREAL-INTEROP.md"
+  ],
+  "owned_paths": [
+    "docs/engineering/unreal-trial-c278/",
+    "docs/engineering/unreal-editor-boundary/",
+    "examples/unreal-trial/",
+    "docs/workflow/tasks/C278/",
+    "one link in docs/engineering/semantic-export-c210/UNREAL-INTEROP.md (DEC-006)"
+  ],
+  "docs_readme": "one added row in docs/README.md, the index link that REQ-023 and TASK-024 ask for",
+  "preserved_paths_unchanged": {
+    "ontokin": true,
+    "tests": true,
+    "tools": true,
+    "pyproject.toml": true,
+    "GOAL.md": true,
+    "AGENTS.md": true,
+    "CLAUDE.md": true,
+    "ROLE.md": true,
+    "STATUS.md": true,
+    "docs/workflow/CURRENT.json": true,
+    "docs/workflow/PROTOCOL.md": true,
+    "docs/engineering/direction-20261130": true,
+    "docs/engineering/semantic-export-c210/README.md": true,
+    "docs/engineering/semantic-export-c210/DECISION.md": true,
+    "TRDs": true,
+    "Implementation_Plans": true
+  },
+  "unreal_interop": {
+    "added_lines": [
+      "+The executed Unreal Engine 5.8.4 editor boundary of C278 is [unreal-editor-boundary/BOUNDARY.md](../unreal-editor-boundary/BOUNDARY.md).",
+      "+"
+    ],
+    "removed_lines": [],
+    "verdict": "keeps its text; the link and a blank line are the only change"
+  },
+  "docs_readme_diff": {
+    "added_lines": [
+      "+| [C278 Unreal editor boundary](engineering/unreal-editor-boundary/BOUNDARY.md) and [trial results](engineering/unreal-trial-c278/RESULTS.md) | Unreal Engine 5.8.4 editor feasibility trial on one hos"
+    ],
+    "removed_lines": []
+  },
+  "failed_and_diagnostic_evidence_kept": {
+    "count_of_listed_files": 241,
+    "verified": "verify_outputs.py: every listed file exists with its recorded size and SHA-256 (CHECKS.json)",
+    "examples": [
+      "runs/import-calibration-1 (crash in SaveWorld)",
+      "runs/route-kinematic-6 (failed judged route test)",
+      "runs/pendulum-run-6 (invalid timeline)",
+      "runs/invalid-invocations-1",
+      "runs/pendulum-diagnostic-substeps-4 and -8 (diagnostics)"
+    ]
+  },
+  "review_0": "docs/engineering/unreal-trial-c278/evidence/review-0/ unchanged since its last record (REVIEW-3.md, added in c4b9fdae): git diff c4b9fdae HEAD on that folder is empty",
+  "engine_installation": "left in place: ../OntoKin-local/tools/unreal-engine-5.8.4/UE_5.8 (location label); the editor executable's SHA-256 is checked at TASK-031"
+}

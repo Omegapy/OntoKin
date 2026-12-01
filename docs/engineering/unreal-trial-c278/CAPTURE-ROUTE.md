@@ -215,6 +215,12 @@ Both judged runs pass under the revised mapping ([CAPTURE-ROUTE.json](evidence/C
 | --- | --- | --- | --- | --- |
 | `route-kinematic-judged-1` | engine-driven, not simulated | 64 | 1.4e-8 m | 4.6e-8 rad |
 | `route-physics-judged-1` | simulated, gravity off, set velocities | 64 | 1.4e-8 m | 1.2e-5 rad |
+| `route-kinematic-judged-3` | engine-driven, after the clock revision | 65 | 1.4e-8 m | 4.6e-8 rad |
+| `route-physics-judged-3` | simulated, after the clock revision | 65 | 1.4e-8 m | 1.2e-5 rad |
+
+The `judged-2` repeats on the play-every-frame clock produced no sample and failed. The `judged-3`
+repeats, on the tick clock and keeping their t = 0 sample, are the route tests of the settings that
+the cases use.
 
 Both runs are judged against tolerances of 0.001 m and 0.001 rad. One step of offset would give
 3.8 mm and 0.013 rad. The route that the cases use is therefore Take Recorder, with the settings

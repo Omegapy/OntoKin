@@ -2,12 +2,13 @@
   "schema": "ontokin.c278.runs/1",
   "task": "TASK-022",
   "meaning": {
-    "import": "the calibration import passed (IMPORT.json) and the case's parts were found and tracked by identity",
+    "import": "the run's own judged calibration import passed with its mirror control failing (IMPORT.json: import-calibration-4, 5 or 6), and the case's parts were found and tracked by identity",
     "physical_reconstruction": "the engine's report of collision, mass, gravity and (pendulum) constraint equals the declaration, and the case's judged check passed",
     "capture": "the route recorded the case with a regular timeline (check_timeline.py)",
     "identity": "the capture and its replay pass the identity check",
     "replay": "the replay equals the capture within 0.001 m and 0.001 rad"
   },
+  "classification_note": "These records count the pendulum's motion checks (angle, period) under physical reconstruction. TRD D10 and REQ-015 count motion checks under capture. Under D10 the pendulum's capture result fails and its reconstruction (frames, mass, inertia) passes. The stage 5 no-go is the same either way, because stage 5 needs both.",
   "rows": [
     {
       "case": "falling-box",
@@ -15,6 +16,7 @@
       "started_at_utc": "2026-12-01T17:16:02Z",
       "editor_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
       "build_equals_dependency_record": true,
+      "calibration_import": "import-calibration-4",
       "results": {
         "import": true,
         "physical_reconstruction": true,
@@ -42,6 +44,7 @@
       "started_at_utc": "2026-12-01T17:16:24Z",
       "editor_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
       "build_equals_dependency_record": true,
+      "calibration_import": "import-calibration-5",
       "results": {
         "import": true,
         "physical_reconstruction": true,
@@ -69,6 +72,7 @@
       "started_at_utc": "2026-12-01T17:16:46Z",
       "editor_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
       "build_equals_dependency_record": true,
+      "calibration_import": "import-calibration-6",
       "results": {
         "import": true,
         "physical_reconstruction": true,
@@ -96,6 +100,7 @@
       "started_at_utc": "2026-12-01T17:17:08Z",
       "editor_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
       "build_equals_dependency_record": true,
+      "calibration_import": "import-calibration-4",
       "results": {
         "import": true,
         "physical_reconstruction": false,
@@ -122,6 +127,7 @@
       "started_at_utc": "2026-12-01T17:17:31Z",
       "editor_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
       "build_equals_dependency_record": true,
+      "calibration_import": "import-calibration-5",
       "results": {
         "import": true,
         "physical_reconstruction": false,
@@ -148,6 +154,7 @@
       "started_at_utc": "2026-12-01T17:17:55Z",
       "editor_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
       "build_equals_dependency_record": true,
+      "calibration_import": "import-calibration-6",
       "results": {
         "import": true,
         "physical_reconstruction": false,
@@ -169,6 +176,20 @@
       "tracks_sha256": "f332d546cde6bf422f79174822d604f9534969b2e23facd1cdf2b2678bcd3c8c"
     }
   ],
+  "earlier_case_runs": {
+    "falling-box-run-1": "invalid: the take stopped itself on a timecode rollover one tick after it started",
+    "falling-box-run-2": "passed its check; the Static floor recorded no key (fixed by making non-simulated parts Movable)",
+    "falling-box-run-3": "passed; the floor still had no key (fixed by reading the take's default transform)",
+    "falling-box-run-4": "passed; the same script version as falling-box-run-3",
+    "falling-box-run-5": "passed; the same script version as falling-box-run-3",
+    "falling-box-control-1": "passed its formula; superseded by falling-box-control-final-1 from the judged commit",
+    "pendulum-run-1": "not checkable: the anchor recorded no key",
+    "pendulum-run-2": "not checkable: the anchor recorded no key with redundant-track removal off",
+    "pendulum-run-3": "failed: the hinge was not connected in the simulation world, and the bar fell freely",
+    "pendulum-run-4": "hinge held; failed on angle (0.228 rad); equal to the judged runs",
+    "pendulum-run-5": "hinge held; failed on angle; equal to pendulum-run-4",
+    "pendulum-run-6": "invalid: the take's timeline jumped seven frames ahead of the identical simulation under load"
+  },
   "repeatability": {
     "falling_box_identical_tracks": true,
     "pendulum_identical_tracks": true,
@@ -408,6 +429,54 @@
         "worst_rotation_rad": 1.1838304809052082e-05
       },
       "outcome": "passed"
+    },
+    {
+      "run": "route-kinematic-judged-2",
+      "outcome": "judged under the clock PLAY_EVERY_FRAME: FAILED, every key at tau = 0, no sample; the clock was withdrawn"
+    },
+    {
+      "run": "route-physics-judged-2",
+      "outcome": "the same: FAILED, no sample"
+    },
+    {
+      "run": "route-kinematic-judged-3",
+      "mode": "kinematic",
+      "started_at_utc": "2026-12-01T17:15:03Z",
+      "script_sha256": "cfb0d20e6a0588c35ebf885d560dac2828b20f594f769f36b60320bdc27f29d1",
+      "W_s": 0.10000000149011612,
+      "W_0": 0.1666666716337204,
+      "keys": 66,
+      "clock": "<UpdateClockSource.TICK: 0>",
+      "check": {
+        "passed": true,
+        "compared_samples": 65,
+        "missing": [],
+        "missing_count": 0,
+        "worst_position_m": 1.3586802726697313e-08,
+        "worst_rotation_rad": 4.6051555457893314e-08
+      },
+      "timeline_regular": true,
+      "outcome": "passed, repeated on the tick clock with the t = 0 sample kept"
+    },
+    {
+      "run": "route-physics-judged-3",
+      "mode": "physics",
+      "started_at_utc": "2026-12-01T17:15:25Z",
+      "script_sha256": "cfb0d20e6a0588c35ebf885d560dac2828b20f594f769f36b60320bdc27f29d1",
+      "W_s": 0.10000000149011612,
+      "W_0": 0.1666666716337204,
+      "keys": 66,
+      "clock": "<UpdateClockSource.TICK: 0>",
+      "check": {
+        "passed": true,
+        "compared_samples": 65,
+        "missing": [],
+        "missing_count": 0,
+        "worst_position_m": 1.3586802726697313e-08,
+        "worst_rotation_rad": 1.1838304809052082e-05
+      },
+      "timeline_regular": true,
+      "outcome": "passed, repeated on the tick clock with the t = 0 sample kept"
     }
   ],
   "passed_in_all_three": {

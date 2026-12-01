@@ -722,7 +722,7 @@
         "Run the control with the prescribed motion and compare the capture with what was prescribed within the declared tolerance.",
         "Read CAPTURE-ROUTE.md for the routes that were tried before the chosen one and why each was left."
       ],
-      "verification_result": "2026-12-01T16:55:03Z to 16:55:50Z: the judged route tests route-kinematic-judged-1 (engine-driven motion) and route-physics-judged-1 (simulated body, the dated entry of 2026-12-01) ran by their documented command without intervention; each capture holds 64 samples keyed by the crate's element ID with the run's settings, and compare.py route-test passed (worst 1.4e-8 m, 4.6e-8 and 1.2e-5 rad against 0.001 m and 0.001 rad). CAPTURE-ROUTE.md records the development runs, the failed judged run route-kinematic-6, the two diagnostics and the revised mapping, committed before the judged runs (5650b000)."
+      "verification_result": "2026-12-01T16:55:03Z to 16:55:50Z: the judged route tests route-kinematic-judged-1 (engine-driven motion) and route-physics-judged-1 (simulated body, the dated entry of 2026-12-01) ran by their documented command without intervention; each capture holds 64 samples keyed by the crate's element ID with the run's settings, and compare.py route-test passed (worst 1.4e-8 m, 4.6e-8 and 1.2e-5 rad against 0.001 m and 0.001 rad). CAPTURE-ROUTE.md records the development runs, the failed judged run route-kinematic-6, the two diagnostics and the revised mapping, committed before the judged runs (5650b000). Repeated after the clock revision: route-kinematic-judged-3 and route-physics-judged-3 (65 samples each, same worst errors); the judged-2 repeats on the play-every-frame clock failed with no sample (CAPTURE-ROUTE.json)."
     },
     {
       "id": "TASK-018",
@@ -756,7 +756,8 @@
         "Run the comparison code on the capture and read the largest difference before contact against the tolerance.",
         "Run the control with a different declared gravity and compare the change of the captured motion with what the reference predicts."
       ],
-      "verification_result": "Three judged runs falling-box-final-1 to 3 (regular timelines, identical captures): compare.py falling-box passed, worst height error 0.0327 m = 0.970 of the bound, drift 0, rotation 1e-8 rad; engine report: 2.000 kg, box 30 x 25 x 20 cm, gravity -981 cm/s^2. Control falling-box-control-final-1 (4.905 m/s^2) passed its formula and differs from the 9.81 reference at 0.40 s by 0.376 m (bound 0.034 m); captured difference 0.409 m = predicted 0.392 m + stepping term 0.016 m (FALLING-BOX.json)."
+      "verification_result": "Three judged runs falling-box-final-1 to 3 (regular timelines, identical captures): compare.py falling-box passed, worst height error 0.0327 m = 0.970 of the bound, drift 0, rotation 1e-8 rad; engine report: 2.000 kg, box 30 x 25 x 20 cm, gravity -981 cm/s^2. Control falling-box-control-final-1 (4.905 m/s^2) passed its formula and differs from the 9.81 reference at 0.40 s by 0.376 m (bound 0.034 m); captured difference 0.409 m = predicted 0.392 m + stepping term 0.016 m (FALLING-BOX.json).",
+      "note": "Scene images from the judged capture: render-falling-box-final-1 (RENDERS.json); they and the captures stay in the runs' folders instead of renders/falling-box/ and captures/falling-box/."
     },
     {
       "id": "TASK-019",
@@ -788,7 +789,8 @@
         "Read the engine's report of the constraint's frames and axis against the declared sites and joint under the recorded conversion.",
         "Run the comparison code on the capture and read each declared check with its measured value and its tolerance."
       ],
-      "verification_result": "Constraint frames in the simulation world equal the declared sites and axis (errors <= 3.8e-8 m, 0 rad). Three judged runs pendulum-final-1 to 3 (regular timelines, identical captures): separation 2.3e-5 m (<= 0.002), axis 0 (<= 0.01), period 1.2796 s vs 1.2916 s (0.94 %, <= 1 %) pass; angle over time FAILS: 0.228 rad > 0.05 rad, the amplitude falls from 0.524 to 0.299 rad after two periods with damping 0 (PENDULUM.json). The tolerance is not changed."
+      "verification_result": "Constraint frames in the simulation world equal the declared sites and axis (errors <= 3.8e-8 m, 0 rad). Three judged runs pendulum-final-1 to 3 (regular timelines, identical captures): separation 2.3e-5 m (<= 0.002), axis 0 (<= 0.01), period 1.2796 s vs 1.2916 s (0.94 %, <= 1 %) pass; angle over time FAILS: 0.228 rad > 0.05 rad, the amplitude falls from 0.524 to 0.299 rad after two periods with damping 0 (PENDULUM.json). The tolerance is not changed.",
+      "note": "Scene images from the judged capture: render-pendulum-final-1 (RENDERS.json); the engine's joint-solver defaults left in place are in SOLVER-SETTINGS.json."
     },
     {
       "id": "TASK-020",
@@ -871,7 +873,7 @@
         "Compare the three captures with one another and read the largest difference of each compared quantity.",
         "Compare the build in each run's record with the dependency record."
       ],
-      "verification_result": "RUNS.json: three runs of each case from commit 3018e96d with the documented command and a recreated scene each time (every run imports again into a blank map); the three captures of each case are identical (largest difference 0); every run's editor SHA-256 equals the dependency record. Five results: import, capture, identity and replay passed in all three runs of both cases; physical reconstruction passed for the falling box and failed for the pendulum (angle over time)."
+      "verification_result": "RUNS.json: three runs of each case from commit 3018e96d with the documented command and a recreated scene each time (every run imports again into a blank map); the three captures of each case are identical (largest difference 0); every run's editor SHA-256 equals the dependency record. Five results: import, capture, identity and replay passed in all three runs of both cases; physical reconstruction passed for the falling box and failed for the pendulum (angle over time). Each judged run is paired with its own judged calibration import (import-calibration-4, 5, 6; identical measurements)."
     },
     {
       "id": "TASK-023",
@@ -974,7 +976,7 @@
         "TASK-024",
         "TASK-025"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/REPORT.md"
       ],
@@ -985,7 +987,8 @@
         "Read each statement of the report against the record that it cites.",
         "Search the report and the other documents of the scope for the words supported, accurate, wheel and car and read every match.",
         "Compare the report's list of failures with BLOCKERS.md, RUNS.json and the engine's logs."
-      ]
+      ],
+      "verification_result": "REPORT.md written 2026-12-01; each statement cites RESULTS.md or an evidence record; a search of the scope's documents for supported, support, accurate, accuracy, wheel and car found only limits and negations; its failure list covers BLOCKERS.md (B1, B2), RUNS.json (the pendulum's angle), CAPTURE-ROUTE.json and ENGINE-SIDE-EFFECTS.json."
     },
     {
       "id": "TASK-027",
@@ -997,7 +1000,7 @@
       "depends_on": [
         "TASK-026"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/evidence/CHECKS.json",
         "docs/engineering/unreal-trial-c278/evidence/OUTPUTS.json"
@@ -1010,7 +1013,8 @@
         "Run `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py`, `.venv/bin/python tools/chat_workflow.py check` and `.venv/bin/python tools/chat_workflow.py knowledge-summary --check`.",
         "Run the focused tests under docs/engineering/unreal-trial-c278/compare and docs/engineering/unreal-trial-c278/reference with the resolved temporary directory.",
         "Run `git diff --name-status BASE HEAD -- ontokin pyproject.toml tests tools` and read the result."
-      ]
+      ],
+      "verification_result": "CHECKS.json, candidate fe91e1e3, 2026-12-01T17:47:21Z to 17:47:24Z: documentation verifier, workflow check, knowledge-summary drift, focused tests (22, 10, 4), the REQ-002 check and verify_outputs.py (427 entries, second copy 129) all passed; git diff --name-status 8b489fc2...HEAD -- ontokin pyproject.toml tests tools is empty."
     },
     {
       "id": "TASK-028",
@@ -1026,7 +1030,7 @@
       "depends_on": [
         "TASK-027"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/evidence/PRESERVATION.json",
         "docs/engineering/unreal-trial-c278/REQUIREMENTS-AUDIT.md",
@@ -1041,7 +1045,8 @@
         "Run `git diff --stat BASE HEAD` for the preserved paths of this plan and expect no output.",
         "Run `git diff --name-status BASE HEAD` and compare the list with the audit.",
         "Read the audit's evidence for each acceptance line and open each cited record."
-      ]
+      ],
+      "verification_result": "REQUIREMENTS-AUDIT.md, first drafted at fe91e1e3 (about 17:50Z) by a subagent of the Director, which found seven acceptance lines not met; each was answered before the review (runs solver-settings-2, import-calibration-5 and 6, render-falling-box-final-1 and render-pendulum-final-1; REPORT.md times and limits; REPLAY.json failed_runs), and the audit was updated between 18:17Z and 18:20Z for the review candidate: 126 rows, 105 met, 7 met with a recorded departure, 0 not met, 7 pending integration, 7 pending review; the stage 5 no-go stays the trial's recorded outcome. PRESERVATION.json names the commit it compared: preserved paths unchanged, two permitted changes outside the owned paths."
     },
     {
       "id": "TASK-029",
@@ -1203,7 +1208,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "PHASE-008: REPORT.md, CHECKS.json, REQUIREMENTS-AUDIT.md and PRESERVATION.json; review 1 by a separate subagent in ../OntoKin-worktrees/c278-review (including a rerun of one judged case from a clean worktree); fix Q1 and Q2 were taken up; then PHASE-009 integration under the lease. Report the stage 5 decision to the owner once: adopt substepping (or another revised setting) for new judged runs, or close with the no-go.",
+  "next_action": "TASK-029: review 1 of the candidate by a separate subagent in ../OntoKin-worktrees/c278-review, then RESPONSE.md and any fixes; then PHASE-009: integration under the lease (TASK-030), branch and worktree disposition (TASK-031) and closing (TASK-032), with the tracker invocation of DEC-004 asked of the owner at the end. The owner decided the stage 5 question at 17:44:56Z: close with the no-go at the declared settings.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/299",
   "sources": {
     "requirements": {
@@ -1309,9 +1314,9 @@
           "what": "B1: the owner's sign-in, agreements and launcher steps; ended when the installation started"
         },
         {
-          "from": "2026-12-01T15:25Z",
+          "from": "2026-12-01T15:18:28Z",
           "to": "2026-12-01T15:24:03Z",
-          "what": "B2: the owner's decision on Xcode; decided at 15:24:03Z (Xcode 26.1.1)"
+          "what": "B2: from the end of the first start (15:18:28Z) to the owner's decision on Xcode (15:24:03Z); the blocker was reported at about 15:25Z, after the C277 Director had already asked the owner"
         },
         {
           "from": "2026-12-01T15:24:03Z",
@@ -1337,7 +1342,7 @@
         "2026-12-01"
       ],
       "smaller_result_or_revised_decision": null,
-      "note": "PHASE-005 to PHASE-007 ran on 2026-12-01 from 16:24:37Z (end of preparation) to about 17:31Z: one prepared-environment day of the box of two."
+      "note": "PHASE-005 to PHASE-007 ran on 2026-12-01 from 16:24:37Z (end of preparation) to about 17:31Z, and the runs that answer the requirements audit from 17:46Z to 18:12Z: one prepared-environment day of the box of two."
     }
   },
   "owner_decisions": [
