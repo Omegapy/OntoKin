@@ -7,14 +7,15 @@ writes no second one (DEC-005). This check extracts every quotation of the recor
 quote lines, quoted spans in straight double quotes, and the body rows of each table whose header
 row also occurs in a requirements document. It looks for each one byte for byte in the section
 "Captured user intent" of this scope's TRD (stage 1U), then in the sibling TRD (stage 2), and,
-for one named span, in DECISION.md. Two quoted spans are names of sections ("Captured user
-intent", "Installation approval to record"); they are counted as heading names, and the sections are
-searched without their heading line, so that no quotation matches a heading by itself. It prints
-where each quotation was found and exits 1 if any is missing.
+for one named span, in DECISION.md. The sections are searched without their own heading line, and
+the one quoted span that names the TRD's own section ("Captured user intent") is counted apart as a
+section name; every other span, RH2's heading "Installation approval to record" among them, is
+searched like any quotation. It prints where each quotation was found and exits 1 if any is missing.
 
-Two controls (review 0, finding O7): the approval sentence altered by one character is absent from
-this TRD; and, for every quotation in turn, a copy of the record with that quotation altered by one
-character makes the extractor report the altered quotation missing.
+Two controls (review 0, findings O7 and N1): the approval sentence altered by one character is
+absent from this TRD; and, for every one of the record's quotations in turn, the section name
+included, a copy of the record with that quotation altered by one character makes the extractor
+report a missing quotation. Every alteration is executed; none is credited without being run.
 """
 from __future__ import annotations
 
@@ -37,7 +38,7 @@ def section(text: str, heading: str) -> str:
     return text[start:text.index("\n## ", start)]
 
 
-HEADING_NAMES = ("Captured user intent", "Installation approval to record")
+HEADING_NAMES = ("Captured user intent",)
 
 
 def quotations(record: str, haystacks: list[str]) -> list[tuple[str, str]]:
@@ -74,7 +75,7 @@ def quotations(record: str, haystacks: list[str]) -> list[tuple[str, str]]:
 
 def locate(text: str, mine: str, sibling: str, decision: str) -> str:
     if text in HEADING_NAMES:
-        return "heading name"
+        return "section name"
     if text in mine:
         return "this TRD"
     if text in sibling:
@@ -97,7 +98,7 @@ def main() -> int:
     mine = section(MINE.read_text(encoding="utf-8"), "Captured user intent")
     sibling = section(SIBLING.read_text(encoding="utf-8"), "Captured user intent")
     decision = DECISION.read_text(encoding="utf-8")
-    counts = {"this TRD": 0, "sibling TRD only": 0, "DECISION.md": 0, "heading name": 0, "missing": 0}
+    counts = {"this TRD": 0, "sibling TRD only": 0, "DECISION.md": 0, "section name": 0, "missing": 0}
     found = quotations(record, [mine, sibling])
     for kind, text in found:
         where = locate(text, mine, sibling, decision)
@@ -106,9 +107,6 @@ def main() -> int:
     control_sentence = APPROVAL in record and APPROVAL in mine and APPROVAL.replace("5.8.4", "5.8.3") not in mine
     caught = 0
     for kind, text in found:
-        if text in HEADING_NAMES:
-            caught += 1
-            continue
         # a quoted span may wrap across lines in the record: match its spaces as any whitespace
         pattern = re.escape(text).replace("\\ ", r"\s+")
         altered_record = re.sub(pattern, lambda m: alter(text), record, count=1)
@@ -118,7 +116,7 @@ def main() -> int:
     control_extraction = caught == len(found)
     print(f"counts: {counts}")
     print(f"control 1 (approval sentence present, altered sentence absent): {control_sentence}")
-    print(f"control 2 (each quotation altered in a copy of the record is reported missing): {caught} of {len(found)}")
+    print(f"control 2 (alterations executed: {len(found)}; each reported missing): {caught} of {len(found)}")
     return 0 if counts["missing"] == 0 and control_sentence and control_extraction else 1
 
 

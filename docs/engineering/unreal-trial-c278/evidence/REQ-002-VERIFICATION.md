@@ -18,19 +18,19 @@ requirements document,
 ## The quotation check
 
 [`checks/verify_req002_record.py`](../checks/verify_req002_record.py) found all 28 of the
-record's quotations, with none missing. These are the counts of its revision after review 0, whose finding O7 it answers: section headings are no longer searched, so the two quoted section names count apart.
+record's quotations, with none missing. These are the counts of its revision after review 0 (findings O7 and N1): sections are searched without their heading line, and only the quoted name of the TRD's own section counts apart.
 
 | Where found | Count |
 | --- | --- |
-| This scope's TRD, "Captured user intent" | 10, among them the approval sentence, the question 1 row and "This permission is settled. …" |
-| Names of sections ("Captured user intent", "Installation approval to record") | 2 |
+| This scope's TRD, "Captured user intent" | 11, among them the approval sentence, the question 1 row, "This permission is settled. …" and RH2's heading "Installation approval to record" |
+| The name of the TRD's own section ("Captured user intent") | 1 |
 | The sibling TRD only | 15: questions 2 to 4 and the car's design targets, which only the sibling document reproduces |
 | `DECISION.md` | 1 |
 
 It has two controls. The first alters the approval sentence (5.8.4 to 5.8.3) and finds that the
-altered sentence is not in this TRD. The second alters each of the 28 quotations in turn, by one
-character in a copy of the record, and the extractor reports each altered quotation missing: 28 of
-28.
+altered sentence is not in this TRD. The second executes 28 alterations, one per quotation
+with the section name included, each by one character in a copy of the record, and the extractor
+reports a missing quotation for each: 28 of 28.
 
 ## REQ-002 acceptance lines
 

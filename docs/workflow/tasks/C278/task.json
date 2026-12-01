@@ -343,7 +343,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md",
         "docs/engineering/direction-20261130/DECISION.md",
@@ -448,7 +448,8 @@
         "Read `git log origin/main` for the record's commit before the download starts.",
         "Compare the dependency record's components and sizes with what the installer showed, and its locations with listings of the named directories and their sizes.",
         "Read OWNER-STEPS.md and BLOCKERS.md against the session's messages to the owner and expect each blocker to be reported once."
-      ]
+      ],
+      "note": "Started before its listed dependency TASK-006: the plan's entry condition for the download, the TRD's REQ-002 (line 5) and PLAN.md need only the record of REQ-002 on main, which held from d9b167fa (2026-12-01T03:05:35Z); the launcher was downloaded at 03:16:17Z. TASK-006 integrates this scope's own opening records and is not a condition of the download. Recorded as a departure from depends_on (review 0, P2)."
     },
     {
       "id": "TASK-009",
@@ -540,7 +541,8 @@
         "Compare each declaration's revision and GLB hash with INPUTS.json.",
         "Read the mapping table for a value without an origin and for a value that both the sidecar and the declaration state.",
         "Run `git diff --stat BASE HEAD -- ontokin` and expect no output."
-      ]
+      ],
+      "note": "The declared side (the three declarations and the declared rows of MAPPING.json) was committed in 4972db7d, before TASK-012 and TASK-013 used it; the engine-setting side of MAPPING.json is written at TASK-014 in the installed build, so the step stays in progress."
     },
     {
       "id": "TASK-012",
@@ -1148,7 +1150,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "Two waits, independent of each other. (1) Review 0 of the opening candidate 6192532c on work/c278-opening, by a separate subagent writing docs/engineering/unreal-trial-c278/evidence/review-0/REVIEW.md in ../OntoKin-worktrees/c278-review: take the review into work/c278-opening, resolve mandatory findings, then acquire the lease, merge the documentation-only opening records (TASK-006) and release it. (2) Blocker B1: when the owner has signed in and started the 5.8.4 installation in the launcher, record the component sizes and follow the installation into ../OntoKin-local/tools/unreal-engine-5.8.4/, then TASK-009 (first start with scripts/editor/probe.py).",
+  "next_action": "TASK-006: take round 2 of review 0 and its answers (N1 to N3, P1 to P5) into work/c278-opening as its third candidate, have the changes re-reviewed, and once accepted acquire the lease, merge the documentation-only opening records, update C278's entry under 'unfinished' in CURRENT and its line in STATUS, and release the lease. In parallel, B1: when the owner has started the 5.8.4 installation, record the component sizes and follow it into ../OntoKin-local/tools/unreal-engine-5.8.4/, then TASK-009.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/299",
   "sources": {
     "requirements": {
@@ -1232,14 +1234,14 @@
           "what": "TASK-007 host inspection and the reading of Epic's 5.8 pages (record committed at 02:56:08Z)"
         },
         {
-          "from": "2026-12-01T03:15Z",
-          "to": "2026-12-01T03:20Z",
-          "what": "TASK-008: launcher download, checks, installation and start; blocker B1 reported"
+          "from": "2026-12-01T03:16Z",
+          "to": "2026-12-01T03:18Z",
+          "what": "TASK-008: launcher download (03:16:17Z), checks, installation (03:16:55Z) and start (03:17:10Z); blocker B1 reported to the owner at about 03:17Z (records committed at 03:17:54Z)"
         }
       ],
       "owner_wait": [
         {
-          "from": "2026-12-01T03:20Z",
+          "from": "2026-12-01T03:17Z",
           "to": null,
           "what": "B1: the owner's sign-in, agreements and launcher steps"
         }
@@ -1278,9 +1280,9 @@
     {
       "id": "B1",
       "step": "TASK-008",
-      "reported_at": "2026-12-01T03:20Z",
+      "reported_at": "2026-12-01T03:17Z",
       "state": "open",
-      "record": "docs/engineering/unreal-trial-c278/BLOCKERS.md#b1-the-owners-sign-in-and-epics-agreements-in-the-launcher-reported-2026-12-01-at-about-0320z",
+      "record": "docs/engineering/unreal-trial-c278/BLOCKERS.md#b1-the-owners-sign-in-and-epics-agreements-in-the-launcher-reported-2026-12-01-at-about-0317z",
       "action": "The owner signs in to the Epic Games Launcher, adds 5.8.4, decides on the pricing options and the EULA, chooses tools/unreal-engine-5.8.4 beside the clone, selects Core Components only, notes the sizes and installs (OWNER-STEPS.md steps 2 to 7).",
       "who": "the owner, in person"
     }
@@ -1303,7 +1305,7 @@
       "start": "bbb4edc986fbf271d42b0620fd9c30a21f041640 (the host-inspection commit of work/c278-unreal-trial), with main 209d56bb merged in at 11f656d9",
       "reason": "Keeps the opening integration documentation-only while PHASE-004's sources, scripts and code are on work/c278-unreal-trial; a separate scope of one integration, which depends only on main and on the shared REQ-002 record (OK-ENG-009 section 4).",
       "reconciliation": "After its merge, work/c278-unreal-trial merges the resulting main; where both branches changed the same record, the work branch's version, which carries the same fixes and its later state, is kept.",
-      "disposition": "deleted by GitHub on merge (delete_branch_on_merge); its worktree ../OntoKin-worktrees/c278-opening is removed after the merge once it holds nothing unpublished"
+      "disposition": "planned: deleted by GitHub on merge (delete_branch_on_merge), then the worktree removed once it holds nothing unpublished; recorded as observed after the merge"
     },
     {
       "name": "work/c278-review",
