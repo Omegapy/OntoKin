@@ -148,6 +148,7 @@ class Previewer:
         large = interface.files.handle("preview-large", entry["large_sha256"], entry["revision"], accepted)
         return {"revision": entry["revision"], "accepted_revision": accepted, "state": state,
                 "image": compact, "large": large, "framing": entry["framing_state"], "reused": reused,
+                **({"framing_reason": entry["framing_reason"]} if entry.get("framing_reason") else {}),
                 "views": entry["views"],
                 "binding": {"glb_sha256": "sha256:" + entry["glb_sha256"], "renderer": entry["renderer"],
                             "settings_sha256": entry["settings_sha256"], "camera_sha256": entry["camera_sha256"]},
@@ -218,7 +219,9 @@ class Previewer:
                                               f"{SETTINGS['compact_max_bytes']}.")
             entry = {"revision": revision, "glb_sha256": glb_digest, "camera": camera, "camera_sha256": camera_digest,
                      "renderer": binding["renderer"], "settings_sha256": binding["settings_sha256"],
-                     "framing_state": "fresh" if fresh else record["framing_state"], "views": record["views"],
+                     "framing_state": "fresh" if fresh else record["framing_state"],
+                     "framing_reason": record.get("framing_reason"), "frame_report": record.get("frame_report"),
+                     "views": record["views"],
                      "import_check": record["import_check"], "seconds": round(time.monotonic() - started, 3),
                      "session_code_printed": bool(self.session_code), "render_timeout_s": self.render_timeout,
                      "compact_sha256": interface.files.write("preview", compact_raw),
@@ -226,7 +229,7 @@ class Previewer:
                      "recorded_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
             (root / f"{entry['compact_sha256']}.binding.json").write_text(json.dumps({**binding, **entry}, indent=1),
                                                                           encoding="utf-8")
-            if framing is None:
+            if framing is None or record["framing_state"] == "changed":
                 (root / "framing.json").write_text(json.dumps(camera, sort_keys=True), encoding="utf-8")
             with (root / "index.jsonl").open("a", encoding="utf-8") as stream:
                 stream.write(json.dumps(entry, sort_keys=True) + "\n")

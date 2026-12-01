@@ -128,8 +128,8 @@ STANDING = {
                "16,384 bytes per result; 30 s per call and 180 s per render; the service's ordinary ceilings."),
     "known_failures": ["The existing GLB export of a 100-part assembly passes the service's 30,000 ms ceiling on the "
                        "reference Mac, so its GLB handle and its preview fail; edits and inspection still work.",
-                       "The three-quarter view can clip the top or bottom of a compact object, and kept framing "
-                       "clips more when an object grows; ask for fresh_framing."],
+                       "A part's whole values can pass the 16,384-byte result bound for parametric geometry; inspect "
+                       "one property's path instead."],
 }
 
 NOT_COVERED = ("The 21 other historical routes (ontokin.agent/0.1 and 0.3 to 0.22) and their profiles; "
@@ -165,9 +165,11 @@ HELP = {
     "preview": (
         "preview renders the accepted revision (or a named one) with Blender: one contact sheet with the front, side, "
         "rear and three-quarter views, each labelled. The image is returned to you; a larger copy stays on disk. "
-        "Framing is kept from the project's first preview so that a change of size stays visible; fresh_framing: true "
-        "frames again. Each image names its revision; a preview of an older revision is marked stale. A preview is for "
-        "looking, not proof of geometry."),
+        "The framing fits the object's projected bounds to both image dimensions with a margin. It is kept between "
+        "previews while the object still fits it, so that a change of size stays visible; when the object no longer "
+        "fits, the result says framing: changed with the reason and frames the whole object afresh. fresh_framing: true "
+        "frames again on request. Each image names its revision; a preview of an older revision is marked stale. A "
+        "preview is for looking, not proof of geometry."),
     "limits": (
         "Bounds: 20 items per page, 20 set entries per edit, 16,384 bytes per result, 30 s per call, 180 s per render, "
         "100,000 operations and 30,000 ms per service request. One source profile for each project (construction-0.1 "

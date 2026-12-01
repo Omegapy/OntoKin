@@ -31,6 +31,11 @@ SETTINGS = {
     "png_compression": 100,
     "stamp_font_size": 22,
     "framing_margin": 1.15,
+    "framing_rule": ("C277: the bounding box of the imported meshes at frame 0 is projected into each view; one "
+                     "orthographic scale fits the widest projection to the image width and the tallest to the image "
+                     "height, each with the margin. A stored framing is kept while the object's projection fits it "
+                     "with the margin and the object stays above its ground plane; otherwise the framing is fitted "
+                     "again and the result says that it changed and why."),
     "pose": "frame 0 of the delivered animation (time 0)",
     "world_rgba": [0.62, 0.64, 0.68, 1.0],
     "world_strength": 0.45,
@@ -47,7 +52,7 @@ SETTINGS = {
         {"name": "rear", "label": "REAR", "direction": [0.0, 1.0, 0.0]},
         {"name": "three-quarter", "label": "THREE-QUARTER", "direction": [1.0, -1.0, 0.7]},
     ],
-    "camera": "orthographic; one scale for all four views; the first preview of a project fixes the framing",
+    "camera": "orthographic; one scale for all four views; framing kept while the object fits it (framing_rule)",
     "import": {"importer": "io_scene_gltf2 (Blender's own)", "merge_vertices": False, "import_shading": "NORMALS"},
     "import_tolerance_m": 0.000001,
     "material_realization": (

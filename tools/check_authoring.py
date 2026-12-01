@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Fast focused subset of checks for the concise authoring interface (C276, daily work only).
+"""Fast focused subset of checks for the concise authoring interface (C276, C277; daily work only).
 
-It runs the focused tests of the concise interface and its MCP adapter (tests/test_authoring_*.py)
-and the render checks that need the pinned Blender 5.2.5
-(docs/engineering/authoring-loop-c276/checks/test_render.py), and prints its duration.
+It runs the focused tests of the concise interface and its MCP adapter (tests/test_authoring_*.py),
+those of the parametric representation (tests/test_parametric_*.py and the independent checkers'
+tests), and the render checks that need the pinned Blender 5.2.5: C277's checks of the corrected
+framing (docs/engineering/stage2-geometry-c277/checks/test_render_framing.py) and C276's render
+checks (docs/engineering/authoring-loop-c276/checks/test_render.py), whose file keeps its bytes. C276's
+file encodes the earlier framing in places, so its outcome is reported separately and does not decide
+the subset's verdict (C277, DEC-017); it is never reported as passed when it fails.
 
 It replaces neither tools/check_local.py nor any integration or release check. Where the pinned
 renderer is absent, it names the render checks that it did not run and reports none of them as
@@ -23,6 +27,8 @@ ROOT = Path(__file__).resolve().parents[1]
 NOT_A_REPLACEMENT = ("This focused subset replaces neither tools/check_local.py nor any integration or release "
                      "check; it is for daily work on the concise authoring interface only.")
 RENDER_CHECKS = "docs/engineering/authoring-loop-c276/checks/test_render.py"
+FRAMING_CHECKS = "docs/engineering/stage2-geometry-c277/checks/test_render_framing.py"
+SEPARATE = {"render": "C276's render checks, reported separately under C277's DEC-017"}
 
 
 def pinned_blender() -> Path:
@@ -37,8 +43,11 @@ def renderer_available(path: Path) -> bool:
 
 
 def steps(python: str, with_render: bool) -> list[tuple[str, list[str]]]:
-    plan = [("interface-and-adapter", [python, "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_authoring_*.py"])]
+    plan = [("interface-and-adapter", [python, "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_authoring_*.py"]),
+            ("parametric", [python, "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*parametric*.py"])]
     if with_render:
+        plan.append(("render-framing", [python, "-B", "-m", "unittest", "discover", "-s", str(Path(FRAMING_CHECKS).parent),
+                                        "-p", Path(FRAMING_CHECKS).name]))
         plan.append(("render", [python, "-B", "-m", "unittest", "discover", "-s", str(Path(RENDER_CHECKS).parent),
                                 "-p", Path(RENDER_CHECKS).name]))
     return plan
@@ -53,7 +62,7 @@ def main(argv=None) -> int:
     with_render = renderer_available(args.blender)
     plan = steps(sys.executable, with_render)
     if not with_render:
-        print(f"Not run: the render checks in {RENDER_CHECKS}, because the pinned Blender 5.2.5 is not at "
+        print(f"Not run: the render checks in {RENDER_CHECKS} and {FRAMING_CHECKS}, because the pinned Blender 5.2.5 is not at "
               f"{args.blender.name} beside the clone (or its SHA-256 differs). None of them is reported as passed.",
               flush=True)
     if args.list:
@@ -69,12 +78,15 @@ def main(argv=None) -> int:
         code = subprocess.run(command, cwd=ROOT, env=environment).returncode
         results.append((name, code, time.monotonic() - step_started))
     total = time.monotonic() - started
+    counted = [(name, code) for name, code, _ in results if name not in SEPARATE]
     for name, code, seconds in results:
-        print(f"{name}: {'passed' if code == 0 else 'FAILED'} in {seconds:.1f} s")
-    print(f"Focused subset: {'passed' if all(c == 0 for _, c, _ in results) else 'FAILED'} in {total:.1f} s"
+        note = f" ({SEPARATE[name]})" if name in SEPARATE else ""
+        print(f"{name}: {'passed' if code == 0 else 'FAILED'} in {seconds:.1f} s{note}")
+    verdict = all(code == 0 for _, code in counted)
+    print(f"Focused subset: {'passed' if verdict else 'FAILED'} in {total:.1f} s"
           + ("" if with_render else " (render checks not run)"))
     print(NOT_A_REPLACEMENT)
-    return 0 if all(code == 0 for _, code, _ in results) else 1
+    return 0 if verdict else 1
 
 
 if __name__ == "__main__":
