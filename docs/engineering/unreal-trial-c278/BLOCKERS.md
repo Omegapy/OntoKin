@@ -15,7 +15,7 @@ settles it.
 
 ## Open
 
-### B1: the owner's sign-in and Epic's agreements in the launcher (reported 2026-12-01 at about 03:20Z)
+### B1: the owner's sign-in and Epic's agreements in the launcher (reported 2026-12-01 at about 03:17Z)
 
 - **Step:** TASK-008, the download of Unreal Engine 5.8.4 through the Epic Games Launcher.
 - **What it requires:**
