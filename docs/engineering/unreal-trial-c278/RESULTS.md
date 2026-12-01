@@ -19,9 +19,11 @@ comes from an evidence file named beside it. Those files name the runs, and
   periods, with damping 0. This is a precise and reproducible finding of the engine at a 1/60 s
   step without substeps, not a fault of the route or of the setup.
 - **Diagnostic, not judged:** with the engine's physics substepping on, one pendulum run passed
-  every check at 8 substeps per frame (480 Hz) and failed at 4. Adopting substepping is a revised
-  technical decision that belongs to the owner (DEC-008). Under it, the cases would have to be run
-  and judged again three times.
+  every check at 8 substeps per frame (480 Hz) and failed at 4.
+- **Owner's decision** (2026-12-01 at 17:44:56Z, [OWNER-DECISIONS.md](OWNER-DECISIONS.md)): close
+  with stage 5 a no-go at the declared settings. The substepping runs stay diagnostics, and DEC-008
+  is unchanged. Stage 5, and the separate wheel-and-axle qualification, would declare their physics
+  step and substepping in their own requirements.
 
 The trial used Unreal Engine 5.8.4 (changelist 58902052) with the owner's Xcode 27.2. Epic states
 a range of 26.0 to 26.3 for 5.8. This result shows what ran with 27.2 on this Mac. It does not show
@@ -179,7 +181,7 @@ stage 5's engine work, which would be a semantic change with its own versioned d
 
 - **Stage 3** can rely on the import route, the declared conversion and the identity lookup that are
   recorded here and in [BOUNDARY.md](../unreal-editor-boundary/BOUNDARY.md).
-- **Stage 5** cannot rely on a hinge at a 1/60 s step without substeps. Before stage 5, the owner
-  decides whether to adopt substepping, or another revised setting, for the judged runs. Separately,
-  RH2 asks for one wheel and axle to be qualified before the car is simulated, and that
-  qualification needs its own selection (D15).
+- **Stage 5** cannot rely on a hinge at a 1/60 s step without substeps. The owner closed the trial
+  with that no-go. Stage 5's own requirements, and the separate qualification of one wheel and axle
+  that RH2 asks for before the car is simulated, would declare the physics step and substepping.
+  Each needs its own selection (D15).

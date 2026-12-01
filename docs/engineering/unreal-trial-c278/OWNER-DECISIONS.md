@@ -68,6 +68,21 @@ in-person steps are kept in [OWNER-STEPS.md](OWNER-STEPS.md).
   27.2 itself names. Whether Unreal Engine 5.8.4 works with it is a finding of TASK-009, recorded
   as observed. Nothing else is installed under it.
 
+## Stage 5 at the declared settings (DEC-008)
+
+- **Asked:** on 2026-12-01 at 17:39:58Z, by the C277 Director, after this session reported the
+  trial's result:
+  > "Should C278 close the trial with the stage 5 no-go, or adopt 8 substeps and re-run?"
+
+  The Director recommended closing. The owner asked: "do you recommend no-go?" (17:44:36Z). The
+  Director answered yes. Its reasons: the declared settings stand, the 8-substep run stays a
+  diagnostic and is not judged, and stage 5 and the wheel-and-axle qualification would declare
+  substepping in their own requirements.
+- **Answer:** "ok", at 17:44:56Z. All three messages were read in that session's own transcript.
+- **Decided:** the trial closes with **stage 3: go** and **stage 5: no-go at the declared settings**
+  (a fixed 1/60 s step, no substeps). The 4-substep and 8-substep pendulum runs stay diagnostics and
+  are not judged. DEC-008 is unchanged, and no revised technical decision is adopted.
+
 ## Still open
 
 These are asked only if the situation arises:
@@ -75,7 +90,8 @@ These are asked only if the situation arises:
 - What follows a further confirmed need for software that neither the approval nor the Xcode
   decision names (REQ-006).
 - A smaller result, or a revised technical decision, if the box of two prepared-environment days
-  is passed (DEC-008).
+  is passed (DEC-008). Not needed: the trial ran in one day, and the owner kept the declared
+  settings.
 - The use of another engine or engine family. RH2 excludes it, and it would need a new decision
   (REQ-022).
 
