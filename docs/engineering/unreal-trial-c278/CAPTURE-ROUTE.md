@@ -46,13 +46,61 @@ recorded.
 
 ## Route
 
-Not yet executed. The route is chosen as DEC-012 orders it:
+The route is chosen as DEC-012 orders it:
 
 1. a recording facility that the editor ships;
 2. a Blueprint asset created by a committed editor script;
-3. a small compiled runtime component. The Mac has no toolchain for it, so this option would be
-   reported as a blocker, not built.
+3. a small compiled runtime component. A C++ toolchain would be needed, which this scope does not
+   install, so this option would be reported as a blocker, not built.
+
+**First route tried: Take Recorder**, which the editor ships in its Takes plugin. The probe found
+all of its functions in the installed build (TASK-009, TASK-014). The settings below were fixed
+on 2026-12-01 before the first route-test run:
+
+- The case runs in Simulate In Editor (`LevelEditorSubsystem.editor_play_simulate`). The bodies
+  are configured in the editor world with physics off. In the simulation world they are found by
+  their tags `ontokin:<element-id>`.
+- One `TakeRecorderActorSource` per tracked part, targeting the part's actor in the simulation
+  world, with `reduce_keys` false.
+- Project parameters: `record_to_possessable` true, `start_at_current_timecode` false, the
+  clock source `recording_clock_source` set to the engine tick, notifications off.
+- User parameters: countdown 0, `save_recorded_assets` false, so nothing is written to the
+  project; engine time dilation 1.
+- The recorded transform track of each binding is read from the take's level sequence after
+  recording stops: Location X, Y and Z in centimeters, Rotation as roll, pitch and yaw in degrees,
+  each key with its time in the take's tick resolution. The editor turns each rotation into an
+  engine quaternion (`Rotator.quaternion()`).
+- Python acts only in Slate post-tick callbacks, which run between engine frames. There it starts
+  and stops the recording, starts the motion, and reads the simulation world's time
+  (`GameplayStatics.get_time_seconds`). It never reads or writes a tracked transform while the
+  simulation runs.
+
+**Time of a sample.** Let W_r be the simulation world's time read in the callback that started
+the recording. Let W_0 be the time read in the callback that started the motion: physics turned
+on, or the movement components added. The state at W_0 is the state at t = 0. A key at take time
+τ is taken to hold the state at world time W_r + τ, so its simulation time is
+
+    t = W_r + τ - W_0.
+
+Samples with t < 0 are kept in the raw export and left out of the capture. The route test judges
+this mapping.
 
 ## Route test
 
-Not yet executed.
+Two runs, on the falling box's crate, keyed by its element ID
+`unreal-falling-box/drop/crate`:
+
+1. **Prescribed motion, not simulated** (REFERENCE-AND-TOLERANCES.md, "Capture route test"). Physics
+   stays off. In the callback at W_0 the editor script adds a `ProjectileMovementComponent` (gravity
+   scale 0, a constant velocity) and a `RotatingMovementComponent` (a constant yaw rate) to the
+   crate's actor in the simulation world. The engine then moves the crate each frame. The
+   prescription is p(t) = p_0 + v t and q(t) = q_z(ω t) q_0, built on the host from the logged
+   p_0, q_0, v and ω at every captured time.
+2. **Time alignment of a simulated body**, added as the dated entry of 2026-12-01 in
+   REFERENCE-AND-TOLERANCES.md. The crate simulates with gravity off on its body, damping 0 and no
+   collision. In the callback at W_0 physics is turned on and the body gets a linear velocity v and
+   an angular velocity ω about one of its principal axes. The prescription is the same as in run 1.
+
+Velocities are chosen so that one step of offset, 1/60 s, moves the crate by more than 3 mm and
+turns it by more than 0.01 rad, ten times the tolerances. A capture whose times are off by one
+step therefore fails.

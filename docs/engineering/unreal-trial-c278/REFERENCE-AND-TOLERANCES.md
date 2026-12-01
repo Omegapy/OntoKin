@@ -166,4 +166,25 @@ between the three runs, and whether the three captures are identical.
 
 ## Dated entries
 
-None.
+### 2026-12-01: time alignment of a simulated body
+
+Added before any route-test or case run in the engine, after the calibration import. The capture
+route test above prescribes a motion that is not simulated. It shows what a sample's time means
+for engine-driven kinematic motion. It does not show that for a simulated body, whose state is
+advanced by the physics step. The falling box and the pendulum are simulated bodies. A second
+route-test run is therefore added:
+
+- The crate simulates with gravity off on its own body, damping 0, inertia conditioning off and
+  no collision.
+- In one editor tick physics is turned on and the crate gets the linear velocity v and an
+  angular velocity ω about one of its principal axes.
+- Torque-free rotation about a principal axis keeps that axis and rate. The motion is therefore
+  p(t) = p_0 + v t and q(t) = q_axis(ω t) q_0.
+- **Tolerance:** every sample within 0.001 m and 0.001 rad, the same as the capture route test,
+  with t from the mapping in CAPTURE-ROUTE.md.
+- **Reason:** without this check a one-step offset between the route's times and the physics
+  states would shift the falling box by up to g Δt t (0.065 m at 0.40 s). That is larger than its
+  tolerance, and the shift would be attributed to the engine's physics instead of to the
+  recording.
+
+No existing tolerance changes.
