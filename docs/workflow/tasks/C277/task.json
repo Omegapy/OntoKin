@@ -491,7 +491,7 @@
       "depends_on": [
         "TASK-006"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/INTEGRATION.json",
         "STATUS.md",
@@ -508,6 +508,10 @@
         "Run `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py` and `.venv/bin/python tools/chat_workflow.py check` on the candidate and in a clean detached worktree of the resulting main.",
         "Read `git ls-remote origin refs/heads/main` after the merge and compare with the merge commit; read the pull request back with `gh pr view`.",
         "Run `git diff --stat BASE MERGE -- ontokin tools tests examples pyproject.toml` and expect no output."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/INTEGRATION.json",
+        "docs/engineering/stage2-geometry-c277/evidence/review-0/REVIEW-2.md"
       ]
     },
     {
@@ -521,7 +525,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/workflow/tasks/C277/REQUIREMENTS.md"
       ],
@@ -1885,6 +1889,15 @@
         "docs/engineering/stage2-geometry-c277/evidence/review-0/REVIEW-2.md",
         "docs/engineering/stage2-geometry-c277/evidence/review-0/RESPONSE.md"
       ]
+    },
+    {
+      "name": "documentation verifier and workflow check on the resulting main 209d56bb",
+      "command": ".venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py; .venv/bin/python tools/chat_workflow.py check (clean detached worktree)",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/INTEGRATION.json"
+      ]
     }
   ],
   "completion": {
@@ -1894,7 +1907,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-007: re-review of the fixes of review 0 (M1, M2), then the lease, the documentation-only merge of the opening records and the scope's lines in STATUS and CURRENT.",
+  "next_action": "PHASE-003: TASK-008 (tolerance table), TASK-009 (entry-boundary probe and ENTRY-BOUNDARY.md), TASK-010 (specification), TASK-011 (deviation-bound method and checker).",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/298",
   "sources": {
     "requirements": {

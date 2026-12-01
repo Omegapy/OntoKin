@@ -1,0 +1,61 @@
+{
+ "schema": "ontokin.c277.integration/1",
+ "task": "C277",
+ "integrations": [
+  {
+   "name": "opening records",
+   "state": "integrated, documentation only (DEC-005, TASK-007)",
+   "base": "95892ba5da8017b620b0c0cee13e5984041234b7",
+   "reviewed_candidate": {
+    "head": "5bfb182ffe27e64403d7794ea0799fbdbe9edf41",
+    "records_head": "0eb0df16e6d875a909913f6e2bfd3b957856f6fc",
+    "merged_head": "75f3fc4e54a21b6d78e33c39212ce53e41ac11d7",
+    "basis": "0eb0df16 adds only the copied review record REVIEW-2.md, its response and the ledger's check result after the accepted 5bfb182f; 75f3fc4e merges the lease commit c2b8864a into the branch (STATUS lease section only)"
+   },
+   "review": {
+    "rounds": [
+     "evidence/review-0/REVIEW.md (1b6d7ae6: two mandatory findings M1, M2; five optional)",
+     "evidence/review-0/REVIEW-2.md (5bfb182f: accepted; two optional findings N1, N2)"
+    ],
+    "reviewer": "one subagent of the Claude desktop application with fresh context (it received the project's instruction files and the owner's private memory index), in its own worktree c277-review on work/c277-review, local only",
+    "taken_into_the_branch": "REVIEW.md (reviewer commit 812f1b36) and REVIEW-2.md (c1ef6840) copied unchanged"
+   },
+   "lease": {
+    "owner": "c277-36f7503bdca7",
+    "acquired_by": "c2b8864a61838cc0aa854d50768ca5add768e8f4",
+    "acquired_at": "2026-12-01T03:05:19Z (the time the lease line records)",
+    "observed_main": "95892ba5da8017b620b0c0cee13e5984041234b7",
+    "update": "non-forced pushes of commits whose only parent was the observed main, read back with git ls-remote",
+    "released_by": "209d56bb676fe78d691939b6ca98c25cb2432321",
+    "released_at": "the time its lease line records"
+   },
+   "pull_request": {
+    "number": 300,
+    "url": "https://github.com/Omegapy/OntoKin/pull/300",
+    "merge": "gh pr ready 300; gh pr merge 300 --merge --match-head-commit 75f3fc4e54a21b6d78e33c39212ce53e41ac11d7",
+    "merged_at": "2026-12-01T03:05:35Z",
+    "merge_commit": "d9b167fad654cf0a381e4970f193adda1cbaaf97",
+    "parents": [
+     "c2b8864a61838cc0aa854d50768ca5add768e8f4",
+     "75f3fc4e54a21b6d78e33c39212ce53e41ac11d7"
+    ],
+    "readback": "git ls-remote origin refs/heads/main returned the merge commit",
+    "tree_check": "git diff 75f3fc4e d9b167fa is empty; git diff 95892ba5 209d56bb -- ontokin tools tests examples pyproject.toml is empty",
+    "branch": "GitHub deleted the head branch on merge (delete_branch_on_merge is true); the scope continues on it, pushed again at 75f3fc4e"
+   },
+   "shared_records_commit": {
+    "commit": "209d56bb676fe78d691939b6ca98c25cb2432321",
+    "parent": "d9b167fad654cf0a381e4970f193adda1cbaaf97",
+    "content": "STATUS.md: entries for C277 and C278 and the lease released; docs/workflow/CURRENT.json: C277 active in local mode, C278 under unfinished with its branch, head bbb4edc9, issue #299 and open gates"
+   },
+   "resulting_main_checks": {
+    "revision": "209d56bb676fe78d691939b6ca98c25cb2432321",
+    "where": "a clean detached worktree of main (../OntoKin-worktrees/c277-main)",
+    "documentation_verifier": "passed (no failures)",
+    "workflow_check": "passed (21 tasks)"
+   },
+   "main_checkout": "The owner's main checkout was fast-forwarded to 209d56bb after its untracked copy of the stage 2 TRD was compared with the committed blob (cmp: identical; SHA-256 f6c0b5a4...) and removed (DEC-004); the plan trackers, the indexes and the stage 1U TRD stayed as they were.",
+   "notified": "The C278 session was told that the record is on main at d9b167fa and that main is 209d56bb."
+  }
+ ]
+}
