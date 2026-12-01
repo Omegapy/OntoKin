@@ -289,6 +289,19 @@ sidecar stays `ontokin.semantic-export/0.2`, byte for byte.
   tessellated again; each such reuse is charged one unit of the tessellation budget. Every
   instance's triangles still count toward the scene's triangle limit, and the delivered GLB is the
   same as without reuse.
+- **Reuse across compilations in one process (C279).** One process, such as an adapter's service,
+  compiles the same revision several times for one edit: to find the edit's target, to validate
+  it, to compare identities and to deliver it. It may therefore keep, in its own memory, the local
+  mesh and the validity result of a recipe that it has already tessellated:
+  - the key is the recipe in every field except the source locations;
+  - at most 64 recipes and 2,000,000 triangles are kept, and the least recently used are dropped
+    first;
+  - nothing is kept on disk or shared between processes, and a failed tessellation is not kept.
+
+  A kept recipe is charged exactly as if it were tessellated again: the same tessellation units, in
+  the same steps with the same polling of the deadline and of cancellation, the same memory and the
+  same validity units. Every count, limit, diagnostic and delivered byte is therefore the same as
+  without it; only the time differs.
 
 ## 6. Validity (REQ-015)
 
@@ -439,3 +452,8 @@ its contract; a request for it on a source of this profile is refused with
   [compatibility decision](../stage3-first-shell-c279/COMPATIBILITY.md). The profile stays
   `parametric-0.1`, the delivery `ontokin.parametric-glb/0.1`. A sidecar whose recipes name the
   joint is `ontokin.semantic-export/0.3`. Nothing that an existing source denotes changed.
+- **2026-12-01 (America/Denver), C279, before its implementation.** Section 5 allows a process to keep
+  the meshes of recipes it has tessellated across compilations, charged exactly as without the memo.
+  An interactive edit of the shell compiles one revision about six times, and tessellation is 96 % of
+  each compilation (3.1 of 3.2 s for 610,660 triangles). Nothing that a source denotes, no count
+  and no delivered byte changes.
