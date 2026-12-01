@@ -1,0 +1,140 @@
+{
+ "schema": "ontokin.c279.protocol-cases/1",
+ "test": "tests/test_authoring_mcp_cases_large_assembly.py",
+ "adapter": "python -m ontokin.authoring serve (the production MCP adapter of ontokin.author/0.2) as a child process, a scripted client (StdioClient), no model",
+ "command": "C279_CASES_OUT=DIR TMPDIR=<resolved> PYTHONPATH=. .venv/bin/python -B -m unittest discover -s tests -p test_authoring_mcp_cases_large_assembly.py",
+ "candidate": {
+  "revision": "550a6173a34aa9e010850727decd804f8b931c21",
+  "result": "5 tests, all passed",
+  "output": {
+   "file": "OntoKin-local/c279/cases/protocol-candidate-550a6173/unittest.log",
+   "sha256": "cecdd23e3fa177b80bb81e6a18bf5bae07489a1e25829cfb4757fd743ba06f4f",
+   "bytes": 104
+  },
+  "cases": [
+   {
+    "case": "timeout",
+    "first": "unknown",
+    "reconciled": "accepted"
+   },
+   {
+    "case": "lost-response",
+    "first": "unknown",
+    "reconciled": "accepted",
+    "repeated_same_identity": "unknown"
+   },
+   {
+    "case": "repeat-and-reuse",
+    "first": "accepted",
+    "repeated": "accepted",
+    "repeated_revision_equal": true,
+    "reused": [
+     "refused",
+     "request_id_reused"
+    ]
+   },
+   {
+    "case": "edit-follow-up-delivery",
+    "first": "accepted",
+    "first_elapsed_s": 6.4,
+    "changed_parts": [
+     "exterior.wheels[\"front-left\"].tire",
+     "exterior.wheels[\"front-right\"].tire",
+     "exterior.wheels[\"rear-left\"].tire",
+     "exterior.wheels[\"rear-right\"].tire"
+    ],
+    "follow_up": "accepted",
+    "final_revision": "sha256:6e0de0a8ae069686ace13c2912bcb6aae1e4a557ba3d3204acfcf5f43c859aa8",
+    "delivery": {
+     "glb": "ready",
+     "semantic": "ready",
+     "shell.glb": "2ac89aeb2d0475994baa95b814c95340add16b4341397877a5c5afcc7a498fdc",
+     "shell.semantic.json": "6fe129c77895d29ee30ba5877d898359543067d6d30c8f781dd3e571c7d4a7e7"
+    },
+    "parts": 108,
+    "unaddressed_kept": true
+   },
+   {
+    "case": "instantiate-follow-up-delivery",
+    "instantiate": "accepted",
+    "elapsed_s": 5.743,
+    "follow_up": "accepted",
+    "final_revision": "sha256:a31fb4c2973330e3cdaf8f1b416b37b7510f755d9f3dd56a8cb2c64638ee794e",
+    "delivery": {
+     "glb": "ready",
+     "semantic": "ready",
+     "shell.glb": "91fdc500527a0378a12bcf202a14c64ce793558714f0bfae34f26e4d7aa8115a",
+     "shell.semantic.json": "2b8160bdc301f07598b007c545c02869bb53ea1445caba258b8f1e2acee487cf"
+    },
+    "parts": 109,
+    "unaddressed_kept": true
+   }
+  ]
+ },
+ "old_code": {
+  "revision": "cbcd5189 (base service.py)",
+  "result": "FAILED (failures=5)",
+  "output": {
+   "file": "OntoKin-local/c279/cases/protocol-base-cbcd5189/unittest.log",
+   "sha256": "0d6ee4b10d59ae873fb288a6db7e2d52f750e4d1e2264c39f8089610beb2466d",
+   "bytes": 5143
+  },
+  "why": "Every case's edit or instantiate is answered 'failed' (OKL-E-RESOURCE, max_operations) at the base. The reconciliation by identity of the lost and the delayed request reports that recorded outcome ('failed'), and a reused identity is refused before any work: the protocol mechanics behave alike; only the edit's own outcome differs."
+ },
+ "fresh_delivery_checks": {
+  "command": ".venv/bin/python -B docs/engineering/stage3-first-shell-c279/checks/check_delivery.py DIR/edit DIR/instantiate --node /opt/homebrew/opt/node@22/bin/node --tools ../c279/tools --output FILE",
+  "output": {
+   "file": "OntoKin-local/c279/checks/repair-delivery-550a6173.json",
+   "sha256": "883e52e327276817dafcc450fc1bd88bad5a5d9f92f52740824e1f4a680e195c",
+   "bytes": 154992
+  },
+  "node": "v22.23.5",
+  "results": [
+   {
+    "directory": "edit",
+    "glb": {
+     "file": "shell.glb",
+     "sha256": "2ac89aeb2d0475994baa95b814c95340add16b4341397877a5c5afcc7a498fdc",
+     "bytes": 4368180
+    },
+    "sidecar": {
+     "file": "shell.semantic.json",
+     "sha256": "6fe129c77895d29ee30ba5877d898359543067d6d30c8f781dd3e571c7d4a7e7",
+     "bytes": 96392
+    },
+    "verdicts": {
+     "structure": true,
+     "normals": true,
+     "deviation": true,
+     "khronos": true,
+     "sidecar_names_glb": true
+    },
+    "passed": true
+   },
+   {
+    "directory": "instantiate",
+    "glb": {
+     "file": "shell.glb",
+     "sha256": "91fdc500527a0378a12bcf202a14c64ce793558714f0bfae34f26e4d7aa8115a",
+     "bytes": 4369984
+    },
+    "sidecar": {
+     "file": "shell.semantic.json",
+     "sha256": "2b8160bdc301f07598b007c545c02869bb53ea1445caba258b8f1e2acee487cf",
+     "bytes": 96858
+    },
+    "verdicts": {
+     "structure": true,
+     "normals": true,
+     "deviation": true,
+     "khronos": true,
+     "sidecar_names_glb": true
+    },
+    "passed": true
+   }
+  ],
+  "passed": true,
+  "applied_as": "C277's static gate: the independent GLB checker (structure, normals), the independent deviation bound against 1.0 mm, the Khronos validator 2.0.0-dev.3.10 with Three.js r180 (C277's verify_three.mjs executed unchanged)"
+ },
+ "counts": "EDIT-COUNTS.json, section candidate"
+}
