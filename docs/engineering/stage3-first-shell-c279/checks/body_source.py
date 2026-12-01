@@ -6,8 +6,10 @@ Writes, from the tables below:
 
 - ``examples/authoring/body-section/main.ok``: step 2's body section, the front body with its wheel arch
   and a strip of the cabin above and behind it, as parts of one assembly object;
-- ``examples/authoring/compact-car-shell/body.ok``: the module ``ontokin.compact-car-body`` with the
-  three reusable components ``FrontBody``, ``Cabin`` and ``RearBody`` of the prepared starting project.
+- ``examples/authoring/compact-car-shell/main.ok``: the prepared starting project of the shell's sessions,
+  whose entry unit declares the three reusable body components ``FrontBody``, ``Cabin`` and ``RearBody``
+  as placeable classes (``instantiate`` adds placeable classes of the entry unit only), the named
+  dimensions, the four wheel and tire references, and one assembly object with no body component.
 
 Each component is a ``section_loft`` of an open half cross-section, mirrored about the car's centre
 plane. Its profile runs from the top centre line down the side and back along the floor to the centre
@@ -26,14 +28,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 SECTION_FILE = ROOT / "examples/authoring/body-section/main.ok"
-BODY_FILE = ROOT / "examples/authoring/compact-car-shell/body.ok"
+SHELL_FILE = ROOT / "examples/authoring/compact-car-shell/main.ok"
 
 KNOTS = ("top-centre", "top-edge", "shoulder", "side", "arch", "rocker", "floor-outer", "floor-centre")
 # The shape-control means: knot placement alone uses the existing joints (section 4.1).
-JOINTS = {"placement": {}}
-ARCH_ANGLES = (-70, -48, -24, 0, 24, 48, 70)
+JOINTS = {"placement": {}, "bounded": {k: "bounded" for k in KNOTS}}
+SECTION_JOINT = {"placement": None, "bounded": "bounded"}   # the across-section joint (section 4.6)
+ARCH_ANGLES = (-72, -45, 0, 45, 72)
 CLAY = 'material("clay", rgba(0.62, 0.6, 0.57, 1), 0.0, 0.55)'
-QUALITY = (12, 12)
+QUALITY = (29, 29)
 
 
 def mm(value: float) -> str:
@@ -51,7 +54,7 @@ def lower(top: float, top_inset: float, shoulder_y: float, arch_y: str = None) -
     return {"top-centre": ("0[m]", mm(top)), "top-edge": (x_in(top_inset), mm(top)),
             "shoulder": (x_in(0.035), mm(shoulder_y)), "side": (x_in(0), mm(0.72)),
             "arch": (x_in(0.004), arch_y or mm(0.34)), "rocker": (x_in(0.025), mm(0.22)),
-            "floor-outer": (x_in(0.22), "self.ground_clearance"), "floor-centre": ("0.2[mm]", "self.ground_clearance")}
+            "floor-outer": (x_in(0.25), "self.ground_clearance"), "floor-centre": ("0.2[mm]", "self.ground_clearance")}
 
 
 def cabin(fraction_of_greenhouse: float, top_inset: float) -> dict:
@@ -65,11 +68,17 @@ def cabin(fraction_of_greenhouse: float, top_inset: float) -> dict:
 
 
 def end(top: float, shoulder: float, side: float, arch: float, rocker: float, floor: float) -> dict:
-    """The closing end of the body: every knot but the top centre 0.2 mm from the centre plane."""
-    slot = "0.2[mm]"
-    return {"top-centre": ("0[m]", mm(top)), "top-edge": (slot, mm(top)), "shoulder": (slot, mm(shoulder)),
-            "side": (slot, mm(side)), "arch": (slot, mm(arch)), "rocker": (slot, mm(rocker)),
-            "floor-outer": (slot, mm(floor + 0.002)), "floor-centre": (slot, mm(floor))}
+    """The closing end of the body: a thin profile a fraction of a millimetre from the centre plane.
+
+    The offsets differ from knot to knot (0.2 to 0.5 mm), so that no knot of the end is at an extreme in
+    both coordinates at once: under the bounded joint such a knot would have a zero tangent there and an
+    undefined surface normal.
+    """
+    def at(offset_mm):
+        return f"{offset_mm}[mm]"
+    return {"top-centre": ("0[m]", mm(top)), "top-edge": (at(0.2), mm(top)), "shoulder": (at(0.4), mm(shoulder)),
+            "side": (at(0.5), mm(side)), "arch": (at(0.4), mm(arch)), "rocker": (at(0.3), mm(rocker)),
+            "floor-outer": (at(0.25), mm(floor + 0.002)), "floor-centre": (at(0.2), mm(floor))}
 
 
 def narrowed(section: dict, factor: float) -> dict:
@@ -96,20 +105,20 @@ def front_stations():
     for name, z, _, y in arch_stations(a, "front-arch-"):
         rows.append((name, z, None, y))
     rows += [("bumper", f"{a} + self.front_overhang - 300[mm]", lower(0.82, 0.16, 0.80), None),
-             ("nose", f"{a} + self.front_overhang - 90[mm]", narrowed(lower(0.78, 0.18, 0.75), 0.93), None),
+             ("nose", f"{a} + self.front_overhang - 120[mm]", narrowed(lower(0.78, 0.18, 0.75), 0.93), None),
              ("front", f"{a} + self.front_overhang", end(0.74, 0.71, 0.56, 0.36, 0.27, 0.22), None)]
     out = []
     for name, z, section, arch_y in rows:
         if section is None:   # an arch station: the hood above, the arch knot on the arch's circle
             section = lower(0.86, 0.15, 0.835, arch_y)
         out.append((name, z, section))
-    return out, ("front-arch", "front-arch-0", "front-arch-6")
+    return out, ("front-arch", "front-arch-0", "front-arch-4")
 
 
 def rear_stations():
     a = "self.rear_axle_station"
     rows = [("rear", "0[m]", end(0.84, 0.81, 0.60, 0.38, 0.29, 0.24), None),
-            ("tail", "90[mm]", narrowed(lower(0.90, 0.16, 0.86), 0.93), None),
+            ("tail", "120[mm]", narrowed(lower(0.90, 0.16, 0.86), 0.93), None),
             ("rear-bumper", "300[mm]", lower(0.94, 0.15, 0.90), None)]
     for name, z, _, y in arch_stations(a, "rear-arch-"):
         rows.append((name, z, None, y))
@@ -119,7 +128,7 @@ def rear_stations():
         if section is None:
             section = lower(0.95, 0.14, 0.91, arch_y)
         out.append((name, z, section))
-    return out, ("rear-arch", "rear-arch-0", "rear-arch-6")
+    return out, ("rear-arch", "rear-arch-0", "rear-arch-4")
 
 
 CABIN = [  # name, fraction of the cabin's length from the rear joint, fraction of the greenhouse, top inset
@@ -152,13 +161,14 @@ def cabin_stations(names=None):
     return out
 
 
-def loft_text(name: str, stations, opening, joints: dict, indent="        ") -> str:
+def loft_text(name: str, stations, opening, joints: dict, indent="        ", section_joint=None) -> str:
     lines = [f'section_loft("{name}", "open_surface", "none", {QUALITY[0]}, {QUALITY[1]},', f"{indent}{CLAY},"]
     for i, (sname, z, section) in enumerate(stations):
         knots = ",\n".join(f'{indent}        knot("{k}", vec3({section[k][0]}, {section[k][1]}, 0[m]), "{joints.get(k, "smooth")}")'
                            for k in KNOTS)
         tail = "," if i < len(stations) - 1 or opening else ""
-        lines.append(f'{indent}section("{sname}", {z}, cubic_profile("open",\n{knots})){tail}')
+        joint = f', "{section_joint}"' if section_joint else ""
+        lines.append(f'{indent}section("{sname}", {z}, cubic_profile("open",\n{knots}){joint}){tail}')
     if opening:
         oname, first, last = opening
         lines.append(f'{indent}opening("{oname}", "{first}", "{last}", "arch", "floor-outer")')
@@ -183,7 +193,7 @@ USES = {
 }
 
 
-def component(cls: str, key: str, what: str, joints: dict) -> str:
+def component(cls: str, key: str, what: str, joints: dict, section_joint=None) -> str:
     if cls == "FrontBody":
         stations, opening = front_stations()
     elif cls == "RearBody":
@@ -193,7 +203,7 @@ def component(cls: str, key: str, what: str, joints: dict) -> str:
     else:
         stations, opening = cabin_stations({"roof-rear", "roof-front", "windshield-high", "windshield-low", "cowl"}), None
     params = "\n".join(f'    public param {p} @ "{PARAMS[p][0]}": {PARAMS[p][1]} = {PARAMS[p][2]};' for p in USES[cls])
-    loft = loft_text(key, stations, opening, joints)
+    loft = loft_text(key, stations, opening, joints, section_joint=section_joint)
     return f'''// {what}
 public class {cls} @ "{key}" {{
     public param parent_frame @ "parent-frame": FrameRef = world;
@@ -270,25 +280,137 @@ scene BodySection @ "body-section" {{
 
 
 def body_section(means: str, wheelbase="2600[mm]", height="1450[mm]") -> str:
-    joints = JOINTS[means]
+    joints, section_joint = JOINTS[means], SECTION_JOINT[means]
     return (HEADER_SECTION.replace("{means}", means)
-            + component("FrontBody", "front-body", "The front body: hood, fenders, the front wheel arch and the nose.", joints)
-            + "\n" + component("CabinStrip", "cabin-strip", "A strip of the cabin: roof, windshield and cowl.", joints)
+            + component("FrontBody", "front-body", "The front body: hood, fenders, the front wheel arch and the nose.",
+                        joints, section_joint)
+            + "\n" + component("CabinStrip", "cabin-strip", "A strip of the cabin: roof, windshield and cowl.",
+                                joints, section_joint)
             + SCENE_SECTION.format(wheelbase=wheelbase, height=height))
+
+
+HEADER_SHELL = '''ontokin "0.2";
+module CompactCarShell @ "compact-car-shell";
+profile "parametric-0.1";
+import dims @ "dimensions" from "ontokin.compact-car-dimensions" version "0.1.0"
+    digest "sha256:PIN";
+import comp @ "components" from "ontokin.wheel-tire-components" version "0.1.0"
+    digest "sha256:PIN";
+
+// C279 (TASK-029, REQ-017): the prepared starting project of the first body shell of an original
+// compact passenger car, exterior only. The host supplies: three reusable body components (placeable
+// classes: a public parent_frame and offset), the named dimensions of the object `car` (the design
+// targets, with the body's derived dimensions of ontokin.compact-car-dimensions), and four wheel and
+// tire references at the axles, made of the existing Wheel and Tire. The assembly holds no body
+// component: the model adds them with instantiate, binding each component's dimension parameters to
+// the assembly's named dimensions (for example `car.front_axle_station`). Each component is a bounded
+// section loft (SPECIFICATION section 4.6) of a half cross-section, mirrored about the centre plane.
+// Written by docs/engineering/stage3-first-shell-c279/checks/body_source.py. Not a production vehicle.
+
+'''
+
+WHEELS = '''
+// A wheel and tire reference: the existing components about one axle frame at `offset`, turned so that
+// their axis is the car's X axis. No wheel detail is added.
+public class WheelSet @ "wheel-set" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param rim_radius @ "rim-radius": Length = 203.2[mm];
+    public param outer_radius @ "outer-radius": Length = 315.95[mm];
+    public param section_width @ "section-width": Length = 205[mm];
+    geometry = empty();
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset, quat(0.7071067811865476, 0, 0, -0.7071067811865476));
+    }
+    public part wheel @ "wheel": comp.Wheel {
+        axle_frame = self.frame;
+        rim_radius = self.rim_radius;
+    }
+    public part tire @ "tire": comp.Tire {
+        axle_frame = self.frame;
+        inner_radius = self.rim_radius;
+        outer_radius = self.outer_radius;
+        section_width = self.section_width;
+    }
+}
+'''
+
+ASSEMBLY = '''
+// The assembly: the named dimensions and the four wheel references. The model adds the body.
+public class CarShell @ "car-shell" extends dims.CompactCarDimensions {
+{wheels}
+}
+
+scene CompactCarShell @ "compact-car-shell" {
+    duration = 1[s];
+    gravity = vector(world, 0[m/s^2], 0[m/s^2], 0[m/s^2]);
+    object car @ "car": CarShell {
+        placement = pose(world, vec3(0[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        wheelbase = 2600[mm];
+        front_overhang = 850[mm];
+        rear_overhang = 850[mm];
+        body_width = 1800[mm];
+        overall_height = 1450[mm];
+        front_track = 1550[mm];
+        rear_track = 1550[mm];
+        ground_clearance = 140[mm];
+        tire_section_width = 205[mm];
+        tire_aspect_ratio = 0.55;
+        rim_diameter_inches = 16;
+        arch_crown_clearance = 45[mm];
+        arch_minimum_clearance = 20[mm];
+    }
+}
+'''
+
+
+def wheel_parts() -> str:
+    out = []
+    for key, side, station, offset in (("front-left", "", "front_axle_station", "front_wheel_offset"),
+                                       ("front-right", "-", "front_axle_station", "front_wheel_offset"),
+                                       ("rear-left", "", "rear_axle_station", "rear_wheel_offset"),
+                                       ("rear-right", "-", "rear_axle_station", "rear_wheel_offset")):
+        name = "wheel_" + key.replace("-", "_")
+        out.append(f'''    public part {name} @ "wheel-{key}": WheelSet {{
+        parent_frame = self.frame;
+        offset = vec3({side}self.{offset}, self.hub_height, self.{station});
+        rim_radius = self.rim_diameter / 2;
+        outer_radius = self.tire_radius;
+        section_width = self.tire_section_width;
+    }}''')
+    return "\n".join(out)
+
+
+def shell(means: str = "bounded") -> str:
+    joints, section_joint = JOINTS[means], SECTION_JOINT[means]
+    return (HEADER_SHELL
+            + component("RearBody", "rear-body", "The rear body: tail, deck, the rear wheel arch and the rear bumper.",
+                        joints, section_joint)
+            + "\n" + component("Cabin", "cabin", "The cabin: rear window, roof, windshield, from the rear joint to the cowl.",
+                                joints, section_joint)
+            + "\n" + component("FrontBody", "front-body", "The front body: cowl, hood, fenders, the front wheel arch and the nose.",
+                                joints, section_joint)
+            + WHEELS + ASSEMBLY.replace("{wheels}", wheel_parts()))
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--means", default="placement", choices=sorted(JOINTS))
     parser.add_argument("--print", action="store_true")
+    parser.add_argument("--shell", action="store_true", help="also write the shell's starting project (bounded)")
     args = parser.parse_args(argv)
-    text = body_section(args.means)
-    if args.print:
-        print(text)
-        return 0
-    SECTION_FILE.parent.mkdir(parents=True, exist_ok=True)
-    SECTION_FILE.write_text(text, encoding="utf-8")
-    print("wrote", SECTION_FILE.relative_to(ROOT))
+    outputs = {SECTION_FILE: body_section(args.means)}
+    if args.shell:
+        outputs[SHELL_FILE] = shell("bounded")
+    for path, text in outputs.items():
+        if args.print:
+            print(text)
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        print("wrote", path.relative_to(ROOT))
     return 0
 
 

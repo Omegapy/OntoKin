@@ -1,0 +1,157 @@
+{
+ "schema": "ontokin.c279.wheel-arch/1",
+ "means": "the first of the requirements document's three: a shaped boundary with the existing operations. The arch is a loft opening between the knots 'arch' and 'floor-outer' over five sections; the half profile runs back along the floor, so neither knot is an end knot and the opening touches no outer boundary (section 4.3). No extension of the representation and no closed-solid Boolean is needed; Manifold is not proposed.",
+ "follows": "the arch's stations are front_axle_station + arch_radius x sin(phi) and its knot stands at hub_height + arch_radius x cos(phi), arch_radius = tire_radius + arch_crown_clearance; the wheelbase edit moves it with the axle (the 'wheelbase' and 'both' sets)",
+ "geometry_absent": "the delivered mesh has no triangle inside the opening; its four boundary curves are free edges on named curves, accepted by the product's validity check and by the independent GLB checker (verify_parametric_glb passed at every set)",
+ "B2_rows": [
+  {
+   "set": "base",
+   "rows": [
+    {
+     "row": "B2",
+     "name": "front arch: centre (leg midpoint) at the axle station",
+     "measured": 3.45,
+     "expected": 3.45,
+     "departure": 0.0,
+     "passed": true
+    },
+    {
+     "row": "B2",
+     "name": "front arch: crown above the axle station",
+     "measured": 3.45,
+     "expected": 3.45,
+     "departure": 0.0,
+     "passed": true
+    },
+    {
+     "row": "B2",
+     "name": "front arch: clearance at the crown",
+     "measured": 0.04500000000000004,
+     "expected": 0.045,
+     "departure": 4.163336342344337e-17,
+     "passed": true
+    },
+    {
+     "row": "B2",
+     "name": "front arch: clearance everywhere at least its minimum",
+     "measured": 0.02516441861752161,
+     "expected": 0.02,
+     "departure": -0.005164418617521611,
+     "passed": true
+    }
+   ]
+  },
+  {
+   "set": "wheelbase",
+   "rows": [
+    {
+     "row": "B2",
+     "name": "front arch: centre (leg midpoint) at the axle station",
+     "measured": 3.5500000000000003,
+     "expected": 3.5500000000000003,
+     "departure": 0.0,
+     "passed": true
+    },
+    {
+     "row": "B2",
+     "name": "front arch: crown above the axle station",
+     "measured": 3.5500000000000003,
+     "expected": 3.5500000000000003,
+     "departure": 0.0,
+     "passed": true
+    },
+    {
+     "row": "B2",
+     "name": "front arch: clearance at the crown",
+     "measured": 0.04500000000000004,
+     "expected": 0.045,
+     "departure": 4.163336342344337e-17,
+     "passed": true
+    },
+    {
+     "row": "B2",
+     "name": "front arch: clearance everywhere at least its minimum",
+     "measured": 0.025164418617521223,
+     "expected": 0.02,
+     "departure": -0.005164418617521222,
+     "passed": true
+    }
+   ]
+  },
+  {
+   "set": "height",
+   "rows": [
+    {
+     "row": "B2",
+     "name": "front arch: centre (leg midpoint) at the axle station",
+     "measured": 3.45,
+     "expected": 3.45,
+     "departure": 0.0,
+     "passed": true
+    },
+    {
+     "row": "B2",
+     "name": "front arch: crown above the axle station",
+     "measured": 3.45,
+     "expected": 3.45,
+     "departure": 0.0,
+     "passed": true
+    },
+    {
+     "row": "B2",
+     "name": "front arch: clearance at the crown",
+     "measured": 0.04500000000000004,
+     "expected": 0.045,
+     "departure": 4.163336342344337e-17,
+     "passed": true
+    },
+    {
+     "row": "B2",
+     "name": "front arch: clearance everywhere at least its minimum",
+     "measured": 0.02516441861752161,
+     "expected": 0.02,
+     "departure": -0.005164418617521611,
+     "passed": true
+    }
+   ]
+  },
+  {
+   "set": "both",
+   "rows": [
+    {
+     "row": "B2",
+     "name": "front arch: centre (leg midpoint) at the axle station",
+     "measured": 3.5500000000000003,
+     "expected": 3.5500000000000003,
+     "departure": 0.0,
+     "passed": true
+    },
+    {
+     "row": "B2",
+     "name": "front arch: crown above the axle station",
+     "measured": 3.5500000000000003,
+     "expected": 3.5500000000000003,
+     "departure": 0.0,
+     "passed": true
+    },
+    {
+     "row": "B2",
+     "name": "front arch: clearance at the crown",
+     "measured": 0.04500000000000004,
+     "expected": 0.045,
+     "departure": 4.163336342344337e-17,
+     "passed": true
+    },
+    {
+     "row": "B2",
+     "name": "front arch: clearance everywhere at least its minimum",
+     "measured": 0.025164418617521223,
+     "expected": 0.02,
+     "departure": -0.005164418617521222,
+     "passed": true
+    }
+   ]
+  }
+ ],
+ "control": "the axle declared 2 mm forward fails the centre row at every set (BODY-SECTION-BOUNDARIES.json)"
+}

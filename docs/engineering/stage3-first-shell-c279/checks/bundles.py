@@ -18,11 +18,10 @@ EXAMPLES = ROOT / "examples/authoring"
 TARGETS = ("ontokin.compact-car-targets", "0.1.0", EXAMPLES / "design-targets/targets.ok")
 COMPONENTS = ("ontokin.wheel-tire-components", "0.1.0", EXAMPLES / "wheel-tire/components.ok")
 DIMENSIONS = ("ontokin.compact-car-dimensions", "0.1.0", EXAMPLES / "compact-car-shell/dimensions.ok")
-BODY = ("ontokin.compact-car-body", "0.1.0", EXAMPLES / "compact-car-shell/body.ok")
 # project directory -> the modules of its bundle, in dependency order
 PROJECTS = {
     "body-section": [TARGETS, DIMENSIONS],
-    "compact-car-shell": [TARGETS, COMPONENTS, DIMENSIONS, BODY],
+    "compact-car-shell": [TARGETS, COMPONENTS, DIMENSIONS],
 }
 PIN = re.compile(r'(import \w+ @ "[^"]+" from "(?P<package>[^"]+)" version "[^"]+"\s+digest ")(sha256:[0-9a-f]{64}|sha256:PIN|PIN)(";)')
 

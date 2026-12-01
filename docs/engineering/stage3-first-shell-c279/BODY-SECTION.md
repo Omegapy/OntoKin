@@ -40,13 +40,14 @@ The floor stops 0.2 mm short of the centre plane. If the two halves' floor edges
 the delivery's closure check would weld them into a seam that is not declared, and it refused that
 form (`OKL-E-PARAMETRIC-VALIDITY`, "A declared boundary or opening … is not free in the mesh").
 
-The **wheel arch** is a loft opening between the knots `arch` and `floor-outer`, over the seven
-sections `front-arch-0` to `front-arch-6`. Neither of those knots is an end knot of the profile,
-so the opening touches no outer boundary, as section 4.3 requires. The arch's sections stand at
-`front_axle_station + R sin φ` for φ = −70°, −48°, −24°, 0°, 24°, 48° and 70°, where
-`R = arch_radius = tire_radius + arch_crown_clearance`. On those sections the knot `arch` stands at
-`hub_height + R cos φ`. The arch therefore follows the axle, and it follows the tire's nominal
-diameter.
+The **wheel arch** is a loft opening between the knots `arch` and `floor-outer`. Neither is an end
+knot of the profile, so the opening touches no outer boundary, as section 4.3 requires.
+
+- **In the final form** the opening spans the five sections `front-arch-0` to `front-arch-4`, which
+  stand at `front_axle_station + R sin φ` for φ = −72°, −45°, 0°, 45° and 72°. The first form used
+  seven sections, at −70°, −48°, −24°, 0°, 24°, 48° and 70°.
+- `R = arch_radius = tire_radius + arch_crown_clearance`. On the arch's sections the knot `arch`
+  stands at `hub_height + R cos φ`, so the arch follows the axle and the tire's nominal diameter.
 
 ## Shape control (TASK-021, TASK-022, DEC-009)
 
@@ -116,3 +117,79 @@ source-defined surface, which the independent shape evaluation measures without 
 The deviation bound (4.3 mm at 12 by 12 divisions) and the normals' back-facing triangles are a
 separate finding of this form: quality is set with the second form, and the normals are judged
 again on it.
+
+### The second form: the bounded joint
+
+The specification's section 4.6 was committed first (`4b376134`, corrected in `935bc95a`), then the
+implementation (`a47d5e99`). The body section names `bounded` on every interior knot and every
+section. The form changed three times on the way, and every form is in
+[evidence/BODY-SECTION-SHAPE.json](evidence/BODY-SECTION-SHAPE.json):
+
+1. **Limiting each section's control points on its own** broke the continuity of the first
+   derivative along the knots' iso-curves. Validity refused that form: corner normals were 4.3°
+   apart inside a smooth region. The section rule therefore became one factor per coordinate,
+   common to all of a section's control points.
+2. **At 12 by 12 divisions** every shape row passed, but the deviation bound was 5.6 mm. Raising
+   the quality is a setting, not a change of shape. The bound is driven by the nose's closing span
+   and the windshield's roof edge.
+3. **With five arch stations at 35° spacing**, 29 by 29 divisions fit the triangle limit and the
+   bound passed (0.963 mm). The arch's least clearance, though, was 19.82 mm against its 20 mm row.
+   The stations moved to ±45° and ±72°; the row was not changed.
+
+**The final form passes every row at the four dimension sets.** E1, E2, B1, B2 and S1 hold with
+departures of 0.0 mm within rounding. The roof is level at 1,450 or 1,500 mm, the width is
+exactly 1,800 mm and the lowest point is exactly 140 mm. The arch keeps at least 25.16 mm of
+clearance against its 20 mm minimum and exactly 45 mm at its crown. The deviation bound is at most
+0.963 mm, and the GLB structure and the normals pass. The highlight-line view of the final form
+shows the bands running evenly over the hood, the roof and the windshield
+([evidence/HIGHLIGHT-CONTROL.json](evidence/HIGHLIGHT-CONTROL.json)); the same view of C277's
+curved panel shows its wave.
+
+**Existing sources keep their bytes.** All six existing parametric examples, the 103-part assembly
+among them, deliver byte-identical GLB and sidecar files at the base `e499cdef` and the candidate
+`a47d5e99` ([evidence/BYTE-IDENTITY.json](evidence/BYTE-IDENTITY.json)). The option's tests
+(`tests/test_parametric_shape_control.py`) fail on the old code in 7 of 10 cases, as expected, and
+pass at the candidate.
+
+## The wheel arch (TASK-024)
+
+The means is the first of the three: **a shaped boundary with the existing operations**. The arch is
+a loft opening between `arch` and `floor-outer` over five sections centred on the axle. Inside the
+arch's boundary the mesh has no triangle. The boundary's four curves are free edges on named curves,
+which the product's validity check and the independent GLB checker both accept. The arch's place
+and size are expressions of the axle station, the hub height and the tire's nominal radius, so the
+wheelbase edit moves it with the axle. Row B2 holds at the four sets, and a control with the axle
+declared 2 mm forward fails ([evidence/WHEEL-ARCH.json](evidence/WHEEL-ARCH.json)).
+
+**No closed-solid Boolean is needed, and Manifold is not proposed.** `pyproject.toml` keeps
+`dependencies = []`, and no geometry package is added.
+
+## Shared boundaries, transitions and symmetry (TASK-025)
+
+The rows hold at the four sets ([evidence/BODY-SECTION-BOUNDARIES.json](evidence/BODY-SECTION-BOUNDARIES.json)):
+
+- **B1 at the cowl.** The two components' positions agree exactly.
+- **Mirrors.** Each mirror boundary lies in the centre plane, and the reflected halves are exact
+  reflections (B1, S1). The extents are symmetric (S1).
+- **Normals.** Smooth regions agree within 0.01° (T8). The section declares no sharp edge.
+- **Controls.** A cabin moved 0.1 mm at the cowl fails B1, and a mirror boundary moved 0.1 mm off
+  the plane fails.
+
+**The cowl is declared a panel joint.** Each loft ends there with its own one-sided across tangent,
+so the two components meet with a crease across the top (about 29°, the windshield's base meeting
+the hood). They meet with a tangent break of at most 3.6° on the sides and 2.3° on the floor. The
+shell's components meet the same way at the rear joint. The views judge how this reads
+([RUBRIC.md](RUBRIC.md), shared boundaries).
+
+## Settlement of the three subjects (TASK-026, 2026-12-01)
+
+1. **Control of the source-defined shape: settled**, by the bounded joint. Knot placement alone does
+   not hold.
+2. **Shared boundaries: settled.** Positions agree exactly at component boundaries and at mirror
+   boundaries, and a component boundary is a declared panel joint.
+3. **A genuine wheel arch: settled**, by a loft opening between non-end knots of a half profile that
+   runs back along the floor. It follows the axle and the tire.
+
+No concrete representation limit was met, so decision 4 of the direction stands as RH3 gives it.
+The shell is built from these constructions: three components, a rear body, a cabin and a front
+body, each a bounded, mirrored loft of this profile (DEC-011).
