@@ -406,5 +406,14 @@
     "command": "deliver_inputs.py --out ../OntoKin-local/c278/scratch/reproduce-1 --check evidence/INPUTS.json",
     "result": "reproduced: true (every GLB, sidecar and binding byte-identical)",
     "at_utc": "2026-12-01T03:01:16Z"
-  }
+  },
+  "later_reproduction_checks": [
+    {
+      "command": "deliver_inputs.py --out ../OntoKin-local/c278/scratch/reproduce-2 --check evidence/INPUTS.json",
+      "branch_commit": "0670eb65ccc1a575d21938797ddb1420dd546637",
+      "reason": "main at 504d2ff0 changed ontokin/ (C277's parametric profile, PR302); the trial's declarations are bound to these GLB hashes",
+      "result": "reproduced: true (every GLB, sidecar and binding byte-identical)",
+      "at_utc": "between 2026-12-01T06:27:56Z and 06:28:02Z"
+    }
+  ]
 }
