@@ -15,7 +15,12 @@ CORPUS = ROOT / "docs/engineering/localized-repair-c253/corpus.json"
 RACK_100 = ROOT / "examples/authoring/rack-100/bundle.json"
 TARGET = 'first.fingers["middle"].length'
 V1_VALUE, N1_VALUE = "0.75[m]", "0.75[kg]"
-SERVICE_IDENTITY = "sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80"
+# The implementation identity hashes every Python file directly in ontokin/. C276 recorded
+# sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80. C277 changes two of those
+# files by gated blocks (docs/engineering/parametric-geometry/ENTRY-BOUNDARY.md), which changes the
+# identity of every route by design under DEC-006 of PLAN-20261201-1DEE3381; the value below is the
+# identity after that recorded change, and the routes' other answers stay as they were.
+SERVICE_IDENTITY = "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8"
 
 
 def sha256(raw: bytes) -> str:

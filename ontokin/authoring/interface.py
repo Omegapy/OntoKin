@@ -1,4 +1,8 @@
-"""The concise authoring interface ``ontokin.author/0.1`` around the program service at ``ontokin.agent/0.2``.
+"""The concise authoring interface ``ontokin.author/0.2`` around the program service at ``ontokin.agent/0.2``.
+
+A project of profile ``construction-0.1`` uses the service's own binding; a project of profile
+``parametric-0.1`` uses its parametric binding (``ontokin/parametric/service.py``), with the same
+envelope, store, request identities and expected-revision check (C277, ENTRY-BOUNDARY.md).
 
 Every effect goes through the existing service: its request identities and receipts, its
 expected-revision check, its validation, its store and its exporter. The interface builds the
@@ -11,6 +15,7 @@ from __future__ import annotations
 import base64
 import json
 from pathlib import Path
+import re
 import threading
 import uuid
 
@@ -21,6 +26,9 @@ from .schema import SchemaViolation, validate
 SERVICE_PROTOCOL = "ontokin.agent/0.2"
 SOURCE_PROFILE = "construction-0.1"
 DESTINATION = "ontokin.glb/0.2"
+PARAMETRIC_PROFILE = "parametric-0.1"
+DESTINATIONS = {SOURCE_PROFILE: DESTINATION, PARAMETRIC_PROFILE: "ontokin.parametric-glb/0.1"}
+_PROFILE_LINE = re.compile(r'^\s*profile\s+"([^"]+)"\s*;', re.MULTILINE)
 EXPORT_OPTIONS = {"helpers": False}
 SIDECAR_FEATURES = ("stable_identities", "dimensions_units_frames")
 
@@ -53,6 +61,27 @@ def compact(value) -> bytes:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
 
 
+def source_profile(text: str) -> str:
+    """The profile that an entry source names in its header (construction-0.1 when it names none)."""
+    match = _PROFILE_LINE.search(text[:4096])
+    return match.group(1) if match else SOURCE_PROFILE
+
+
+def _stored_profile(store: Path, project: str) -> str | None:
+    if not Path(store).exists():
+        return None
+    from ..program_agent import ProgramAgentService
+    service = ProgramAgentService(Path(store), protocol=SERVICE_PROTOCOL)
+    try:
+        accepted = service.accepted_revision(project)
+        if accepted is None:
+            return None
+        program = service.read_program(project, accepted)
+        return source_profile(program.sources[program.entry.source_id].raw.decode("utf-8"))
+    finally:
+        service.close()
+
+
 def _short(text, limit: int = 200):
     if not isinstance(text, str):
         return text
@@ -63,9 +92,18 @@ class AuthoringInterface:
     """One project in one program store, reached only through the service."""
 
     def __init__(self, store: Path, project: str, outputs: Path, *, transport=None, call_timeout: float = CALL_TIMEOUT_S,
-                 previewer=None):
-        from ..program_agent import ProgramAgentService
-        self.service = ProgramAgentService(Path(store), protocol=SERVICE_PROTOCOL)
+                 previewer=None, profile: str | None = None):
+        self.profile = profile or _stored_profile(Path(store), project) or SOURCE_PROFILE
+        if self.profile not in DESTINATIONS:
+            raise AuthoringError("unsupported_profile", f"The interface does not serve profile {self.profile!r}.",
+                                 "Use a source of profile construction-0.1 or parametric-0.1.")
+        self.destination = DESTINATIONS[self.profile]
+        if self.profile == PARAMETRIC_PROFILE:
+            from ..parametric.service import ParametricService
+            self.service = ParametricService(Path(store))
+        else:
+            from ..program_agent import ProgramAgentService
+            self.service = ProgramAgentService(Path(store), protocol=SERVICE_PROTOCOL)
         self.project = project
         self.outputs = Path(outputs).resolve()
         self.files = ArtifactFiles(self.outputs, project)
@@ -79,6 +117,8 @@ class AuthoringInterface:
     def create_project(cls, store: Path, project: str, bundle: dict, outputs: Path | None = None, **options):
         """Host command: create the project from a bundle (not an operation of the interface)."""
         outputs = Path(outputs) if outputs is not None else Path(store).parent / "outputs"
+        entry = bundle.get("entry", {}) if isinstance(bundle, dict) else {}
+        options.setdefault("profile", _stored_profile(Path(store), project) or source_profile(entry.get("source", "")))
         interface = cls(store, project, outputs, **options)
         if interface.accepted() is None:
             response = interface.service.handle({"schema_version": SERVICE_PROTOCOL, "project_id": project,
@@ -104,7 +144,8 @@ class AuthoringInterface:
 
     def identity(self) -> dict:
         return {"interface": INTERFACE_ID, "interface_code_sha256": interface_code_sha256(),
-                "service": SERVICE_PROTOCOL, "service_implementation": self.service.implementation}
+                "service": SERVICE_PROTOCOL, "profile": self.profile, "destination": self.destination,
+                "service_implementation": self.service.implementation}
 
     # -- the service, with a time limit ------------------------------------------------------
     def _send(self, operation: str, request_id: str, timeout: float | None = None, **fields) -> dict:
@@ -189,7 +230,7 @@ class AuthoringInterface:
         return {**result, **self.identity()}
 
     def _op_discover(self, args):
-        fields = {"profile": SOURCE_PROFILE, "limit": args.get("limit", 10), "program_revision": self.accepted()}
+        fields = {"profile": self.profile, "limit": args.get("limit", 10), "program_revision": self.accepted()}
         for key in ("filter", "cursor"):
             if key in args:
                 fields[key] = args[key]
@@ -497,7 +538,9 @@ class AuthoringInterface:
         under a new identity.
         """
         request_id = f"export:{revision.split(':', 1)[1][:40]}"
-        fields = {"program_revision": revision, "destination": DESTINATION, "options": dict(EXPORT_OPTIONS)}
+        fields = {"program_revision": revision, "destination": self.destination}
+        if self.profile == SOURCE_PROFILE:
+            fields["options"] = dict(EXPORT_OPTIONS)
         response = self._send("export", request_id, timeout=timeout, **fields)
         if response["status"] == "unknown_outcome":
             response = self._send("export", f"{request_id}:{uuid.uuid4().hex[:8]}", timeout=timeout, **fields)
@@ -529,11 +572,16 @@ class AuthoringInterface:
         glb = self._glb_handle(revision, exported)
         if args["kind"] == "glb" or glb["state"] not in ("ready", "stale"):
             return {"handle": glb}
-        from ..semantic_export import build_semantic_manifest, canonical_bytes
         program = self.service.read_program(self.project, revision)
         raw_glb = Path(glb["path"]).read_bytes()
-        sidecar = canonical_bytes(build_semantic_manifest(program, raw_glb, accepted_program_revision=revision,
-                                                          required_features=list(SIDECAR_FEATURES)))
+        if self.profile == PARAMETRIC_PROFILE:
+            from ..parametric.delivery import build_sidecar
+            compiler = self.service._runtime.compile_program(program)
+            sidecar = build_sidecar(compiler, program_revision=revision, glb_sha256=sha256(raw_glb))
+        else:
+            from ..semantic_export import build_semantic_manifest, canonical_bytes
+            sidecar = canonical_bytes(build_semantic_manifest(program, raw_glb, accepted_program_revision=revision,
+                                                              required_features=list(SIDECAR_FEATURES)))
         digest = self.files.write("semantic", sidecar)
         return {"handle": self.files.handle("semantic", digest, revision, self.accepted())}
 

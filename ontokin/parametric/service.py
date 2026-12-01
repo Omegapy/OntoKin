@@ -48,6 +48,54 @@ class ParametricService(ProgramAgentService):
         self._profile, self._destination = PROFILE, DESTINATION
         self._runtime = ParametricRuntime()
 
+    def _discover(self, task, check=None):
+        """``ProgramAgentService._discover`` with this profile's catalog (``catalog.py``), stated here in full."""
+        from ..agent_store import dumps
+        from ..bundle import load_bundle
+        from ..json_limits import measure_json
+        from ..linker import link_program
+        from .catalog import catalog
+        request = task.request
+        if request["profile"] != self._profile:
+            raise ProtocolError("OKL-E-CAPABILITY-UNSUPPORTED", "This binding requires " + self._profile + ".",
+                                available_profiles=[self._profile])
+        if request["limit"] > request.get("budgets", {}).get("max_result_items", 1000):
+            raise ProtocolError("OKA-E-RESOURCE", "Discovery limit exceeds its requested result-item budget.")
+        linked = None
+        if "bundle" in request:
+            task.source = load_bundle(request["bundle"])
+        elif "program_revision" in request:
+            task.source = self.read_program(request["project_id"], request["program_revision"])
+        if task.source is not None:
+            task.response["program_revision"] = task.source.program_revision
+            linked = link_program(task.source, check=check)
+            if linked.entry.ast.profile != self._profile:
+                raise ProtocolError("OKL-E-CAPABILITY-UNSUPPORTED", "Discovery entry does not match this program binding.",
+                                    required_profile=self._profile, actual_profile=linked.entry.ast.profile)
+        result = catalog(linked_program=linked, check=check)
+        context = {"project_id": request["project_id"], "operation": "discover", "catalog_revision": result["revision"],
+                   "program_revision": None if task.source is None else task.source.program_revision,
+                   "profile": request["profile"], "filter": request.get("filter"), **self._context_binding()}
+        offset = self._offset(request.get("cursor"), context)
+        items = result["items"]
+        filter_ = request.get("filter")
+        if isinstance(filter_, str):
+            selected = []
+            for item in items:
+                if check is not None:
+                    check()
+                measure_json(item)
+                if filter_.lower() in dumps(item).lower():
+                    selected.append(item)
+            items = selected
+        elif isinstance(filter_, dict):
+            items = [item for item in items if all(item.get(key) == value for key, value in filter_.items())]
+        total = len(items)
+        result.update(items=items[offset:offset + request["limit"]], total=total, offset=offset)
+        next_offset = offset + len(result["items"]) if offset + len(result["items"]) < total else None
+        task.response.update(status="succeeded", result=result, truncated=next_offset is not None,
+                             next_cursor=None if next_offset is None else self._cursor(context, next_offset))
+
     def _context_binding(self):
         return {**super()._context_binding(), "entry_profile": PROFILE, "destination": DESTINATION}
 

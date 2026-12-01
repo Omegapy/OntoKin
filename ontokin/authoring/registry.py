@@ -1,4 +1,4 @@
-"""The one capability registry of the concise interface ``ontokin.author/0.1``.
+"""The one capability registry of the concise interface ``ontokin.author/0.2``.
 
 The card, the help topics and the adapter's tool list are generated from the entries below and
 from nothing else. Every binding of an operation or a source feature to a service operation, a
@@ -6,23 +6,26 @@ store or an artifact contract is stated here explicitly; none is derived from th
 sets of ``ontokin.profile_capabilities``. Every entry has exactly one state: ``experimental``,
 ``implemented`` or ``released``.
 
-This registry covers what the concise interface exposes in C276. It does not catalogue the 22
+This registry covers what the concise interface exposes in C276 and C277 (stage 2: the
+parametric-0.1 profile). It does not catalogue the 22
 historical routes; ``NOT_COVERED`` names what it leaves out.
 """
 from __future__ import annotations
 
 import json
 
-INTERFACE_ID = "ontokin.author/0.1"
+INTERFACE_ID = "ontokin.author/0.2"
 STATES = ("experimental", "implemented", "released")
 
 INTERFACE = {
     "id": INTERFACE_ID,
     "state": "experimental",
     "service_binding": "ontokin.agent/0.2",
-    "source_profile": "construction-0.1",
+    "parametric_binding": "the parametric-0.1 binding of ontokin.agent/0.2 (ontokin/parametric/service.py)",
+    "source_profile": "construction-0.1 or parametric-0.1, one for each project",
     "store": "program store of ontokin.agent/0.2",
-    "artifact_contracts": ["ontokin.glb/0.2", "semantic sidecar (build_semantic_manifest)"],
+    "artifact_contracts": ["ontokin.glb/0.2 and the semantic sidecar 0.1 (construction-0.1)",
+                           "ontokin.parametric-glb/0.1 and ontokin.semantic-export/0.2 (parametric-0.1)"],
     "renderer": "Blender 5.2.5 LTS, external executable, pinned by hash",
 }
 
@@ -107,14 +110,21 @@ FEATURES = {
     "preview-render": {"state": "experimental", "summary": "A contact sheet rendered from the accepted revision's GLB by the pinned Blender.",
                        "source_profile": "construction-0.1", "service_operation": "ontokin.agent/0.2 export, artifact",
                        "store": "interface output directory", "artifact": "image/png contact sheet"},
+    "parametric-geometry": {"state": "experimental",
+                            "summary": ("Curved geometry of parametric-0.1 (revolutions, section lofts with caps and "
+                                        "openings, mirror, three-factor materials) through the same operations; its "
+                                        "dimensions are parameters with authored literals."),
+                            "source_profile": "parametric-0.1",
+                            "service_operation": "the parametric-0.1 binding of ontokin.agent/0.2 (inspect, edit, export, artifact)",
+                            "store": "program store", "artifact": "ontokin.parametric-glb/0.1, ontokin.semantic-export/0.2"},
 }
 
 # What discovery and the card report about the interface itself (REQ-010).
 STANDING = {
-    "supported": ("Set authored literal values of construction-0.1 occurrences; inspect and discover with the "
+    "supported": ("Set authored literal values of construction-0.1 or parametric-0.1 occurrences; inspect and discover with the "
                   "service's selectors, filters and cursors; GLB and semantic-sidecar handles; previews with the "
                   "pinned Blender 5.2.5."),
-    "limits": ("One project; one source profile; edits replace authored literals only; 20 items per page; "
+    "limits": ("One project; one source profile for each project; edits replace authored literals only; 20 items per page; "
                "16,384 bytes per result; 30 s per call and 180 s per render; the service's ordinary ceilings."),
     "known_failures": ["The existing GLB export of a 100-part assembly passes the service's 30,000 ms ceiling on the "
                        "reference Mac, so its GLB handle and its preview fail; edits and inspection still work.",
@@ -128,14 +138,14 @@ NOT_COVERED = ("The 21 other historical routes (ontokin.agent/0.1 and 0.3 to 0.2
 
 HELP = {
     "overview": (
-        "ontokin.author/0.1 is an experimental, concise interface to one OntoKin project. Accepted .ok source is "
+        "ontokin.author/0.2 is an experimental, concise interface to one OntoKin project. Accepted .ok source is "
         "authoritative; every edit names the revision it expects. Results are small: ask for detail with inspect, "
         "changes or reconcile. Artifacts come as handles, never as bytes in a result."),
     "inspect": (
         "inspect takes the service's selector (for example {\"path\": \"first.fingers[\\\"middle\\\"].length\"} or "
         "{\"kind\": \"object\"}) and field groups (for example [\"identity\", \"values\"]). It returns at most 20 items "
         "and a cursor for the next page. Use a narrow selector; the full state is available page by page. discover "
-        "lists the language catalog of construction-0.1 with a text filter."),
+        "lists the language catalog of the project's source profile with a text filter."),
     "edit": (
         "edit sets authored values: {\"request_id\": \"your-unique-id\", \"expected_revision\": <accepted_revision>, "
         "\"set\": [{\"path\": <inspection path of a parameter>, \"value\": <source text, e.g. 0.75[m]>}]}. The path must "
@@ -160,8 +170,16 @@ HELP = {
         "looking, not proof of geometry."),
     "limits": (
         "Bounds: 20 items per page, 20 set entries per edit, 16,384 bytes per result, 30 s per call, 180 s per render, "
-        "100,000 operations and 30,000 ms per service request. One source profile (construction-0.1); edits change "
-        "authored literals only."),
+        "100,000 operations and 30,000 ms per service request. One source profile for each project (construction-0.1 "
+        "or parametric-0.1); edits change authored literals only."),
+    "parametric": (
+        "A project whose source names profile parametric-0.1 has curved geometry: revolve (a profile turned about the "
+        "part's +Y axis), section_loft (cubic sections along +Z, with flat caps and window openings) and mirror, each "
+        "with a material of base color, metallic and roughness. Its dimensions, materials and quality are ordinary "
+        "parameters: inspect a part with fields [\"values\"] to find them, then edit their authored literals. state "
+        "and artifact name the profile; the GLB is ontokin.parametric-glb/0.1 and the sidecar ontokin.semantic-export/0.2. "
+        "An edit that would make the geometry invalid (a profile crossing itself, a closed solid that is not closed, a "
+        "zero thickness) is refused like any invalid candidate."),
 }
 OPERATIONS["help"]["schema"]["properties"]["topic"]["enum"] = sorted(HELP)
 
