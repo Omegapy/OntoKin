@@ -1,0 +1,48 @@
+{
+  "schema": "ontokin.c278.integration/1",
+  "task": "C278",
+  "scope_issue": {
+    "url": "https://github.com/Omegapy/OntoKin/issues/299",
+    "opened_at_utc": "2026-12-01T02:51:38Z",
+    "state_observed": "open"
+  },
+  "branch": {
+    "name": "work/c278-unreal-trial",
+    "base": "95892ba5da8017b620b0c0cee13e5984041234b7",
+    "declaration_commit": "cbc29979c982b4888a7bcb47fdae4b4b05ac3f46",
+    "published_readback": "git ls-remote --heads origin showed refs/heads/work/c278-unreal-trial at cbc29979c982b4888a7bcb47fdae4b4b05ac3f46 at about 2026-12-01T02:51Z"
+  },
+  "integrations": [
+    {
+      "name": "opening records",
+      "plan_task": "TASK-006",
+      "state": "accepted; integration under the lease",
+      "gate": "The record of REQ-002 (written by C277) is on main; a short independent review of this scope's opening records; the lease.",
+      "branch": "work/c278-opening",
+      "owner": "c278-05a668fb02fb",
+      "start": "bbb4edc986fbf271d42b0620fd9c30a21f041640, with main 209d56bb676fe78d691939b6ca98c25cb2432321 merged in at 11f656d9c2b30debf840c4374b19d8a877950932",
+      "reason": "documentation-only opening records while PHASE-004's inputs stay on work/c278-unreal-trial (DEC-005)",
+      "candidates": [
+        {
+          "commit": "6192532c26904e833b543934d0fe07460d705ff7",
+          "review": "evidence/review-0/REVIEW.md: REQ-002 accepted; REQ-001 not yet; mandatory M1 to M3"
+        },
+        {
+          "commit": "64d49d746177e388b5594d70643b037342797779",
+          "review": "evidence/review-0/REVIEW-2.md: REQ-001 and REQ-002 accepted on their lines; candidate not yet accepted; mandatory N1 to N3"
+        },
+        {
+          "commit": "14d2a98eb7190ef4b137c1ec65acc5efc1c501e0",
+          "review": "evidence/review-0/REVIEW-3.md: REQ-001 and REQ-002 accepted; N1 to N3 and P1 to P5 closed; accepted for integration; optional Q1 and Q2 left to the work branch, where review 1 of the result sees them"
+        }
+      ],
+      "reconciliation_after_merge": "work/c278-unreal-trial merges the resulting main and keeps its own versions of the records that both branches changed",
+      "branch_disposition_planned": "deleted by GitHub on merge; worktree removed once it holds nothing unpublished"
+    },
+    {
+      "name": "result",
+      "plan_task": "TASK-030",
+      "state": "pending"
+    }
+  ]
+}

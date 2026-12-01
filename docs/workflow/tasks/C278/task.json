@@ -1,0 +1,1322 @@
+{
+  "schema_version": 1,
+  "id": "C278",
+  "title": "Stage 1U: Unreal Engine 5.8.4 feasibility trial",
+  "intent": "Deliver stage 1U of the direction of 2026-11-30: install Unreal Engine 5.8.4 on the owner's Mac under the owner's recorded approval, and show by actual engine execution whether a GLB with its revision-bound semantic sidecar is imported with correct scale, axes, placement, pivots, part correspondence and materials; whether a falling box and a pendulum can be built from declared collision, physical properties and constraint frames and then simulated; whether the simulated transforms are recorded automatically against stable part identities and can be replayed; and how much three runs differ. The trial ends with a bounded pass or a precise reproducible blocker, with its go or no-go given separately for stage 3's delivery assumptions and for stage 5, and with a new Unreal editor boundary document. It runs beside stage 2 (C277) and holds none of it back.",
+  "status": "in_progress",
+  "execution_mode": "local",
+  "owner": "c278-05a668fb02fb",
+  "branch": "work/c278-unreal-trial",
+  "base_sha": "95892ba5da8017b620b0c0cee13e5984041234b7",
+  "base_observation": "Observed with git ls-remote --heads origin at 2026-12-01T02:45Z (2026-11-30 19:45 MST): main at this revision and work/c277-stage2-geometry at 1b6d7ae67d56e9e4bd33e60ed65694aee54a9803. At that time it equalled the local main, the head at which PLAN-20261201-74587994 was made and the revision that RH2 reviewed, and no later commit of main existed. The branch was made from origin/main at that revision after git fetch. Main later moved through c2b8864a, d9b167fa and 209d56bb (C277's opening integration); this scope's branches merged main 209d56bb676fe78d691939b6ca98c25cb2432321 at 1f6e99a2 (work/c278-unreal-trial) and 11f656d9 (work/c278-opening).",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "description": "Work starts in local mode, after the owner has selected the scope",
+      "acceptance": "All 6 acceptance criteria of REQ-001 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-002",
+      "description": "One dated record holds the owner's Unreal approval and the reaffirmed four answers",
+      "acceptance": "All 5 acceptance criteria of REQ-002 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": [
+        "docs/engineering/unreal-trial-c278/evidence/REQ-002-VERIFICATION.md",
+        "docs/engineering/unreal-trial-c278/checks/verify_req002_record.py",
+        "docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md"
+      ]
+    },
+    {
+      "id": "REQ-003",
+      "description": "The trial and stage 2 run beside each other without blocking or racing",
+      "acceptance": "All 5 acceptance criteria of REQ-003 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-004",
+      "description": "The host is inspected before the installation, against Epic's requirements for the version",
+      "acceptance": "All 4 acceptance criteria of REQ-004 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-005",
+      "description": "Unreal Engine 5.8.4 is installed under the recorded approval, and its build and location are recorded",
+      "acceptance": "All 5 acceptance criteria of REQ-005 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-006",
+      "description": "A sign-in, missing space or an incompatible toolchain is a specific technical blocker, and the owner's own steps stay the owner's",
+      "acceptance": "All 5 acceptance criteria of REQ-006 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-007",
+      "description": "The engine, the project and their outputs lie outside every checkout, and the installation is reused",
+      "acceptance": "All 5 acceptance criteria of REQ-007 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-008",
+      "description": "Preparation time is recorded apart from trial time, and the trial is boxed at two prepared-environment days",
+      "acceptance": "All 4 acceptance criteria of REQ-008 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-009",
+      "description": "Unreal's interpreter and OntoKin's environment stay separate",
+      "acceptance": "All 4 acceptance criteria of REQ-009 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-010",
+      "description": "The trial's objects reach the engine as GLB files with their revision-bound sidecars",
+      "acceptance": "All 3 acceptance criteria of REQ-010 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-011",
+      "description": "Every physical value that the engine uses is declared and bound to the source revision",
+      "acceptance": "All 7 acceptance criteria of REQ-011 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-012",
+      "description": "Reference conditions and tolerances are declared before the runs",
+      "acceptance": "All 4 acceptance criteria of REQ-012 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-013",
+      "description": "An asymmetric, dimensioned object is imported and checked",
+      "acceptance": "All 6 acceptance criteria of REQ-013 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-014",
+      "description": "A falling box is built from its declarations, simulated and recorded",
+      "acceptance": "All 4 acceptance criteria of REQ-014 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-015",
+      "description": "A pendulum is reconstructed from its declared anchor and constraint frames and measured",
+      "acceptance": "All 4 acceptance criteria of REQ-015 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-016",
+      "description": "Collision proxies are simple or convex and are chosen apart from the visual mesh",
+      "acceptance": "All 4 acceptance criteria of REQ-016 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-017",
+      "description": "The recorded motion is simulated by the engine, not replayed from the GLB",
+      "acceptance": "All 3 acceptance criteria of REQ-017 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-018",
+      "description": "Simulated transforms are recorded automatically by a tested engine-side route",
+      "acceptance": "All 5 acceptance criteria of REQ-018 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-019",
+      "description": "The captured motion is replayed and compared",
+      "acceptance": "All 3 acceptance criteria of REQ-019 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-020",
+      "description": "Stable part identities survive import, simulation, capture and replay",
+      "acceptance": "All 3 acceptance criteria of REQ-020 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-021",
+      "description": "The bounded case runs three times on the same host, with separate results and observed variability",
+      "acceptance": "All 4 acceptance criteria of REQ-021 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-022",
+      "description": "The trial ends with a bounded pass or a precise reproducible blocker",
+      "acceptance": "All 5 acceptance criteria of REQ-022 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-023",
+      "description": "A new Unreal editor boundary document pins the build, the tested mapping, the capture route and the limits",
+      "acceptance": "All 4 acceptance criteria of REQ-023 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-024",
+      "description": "The evidence is actual engine execution, kept outside the checkout with committed manifests",
+      "acceptance": "All 5 acceptance criteria of REQ-024 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-025",
+      "description": "The trial stays within the 5.8.x editor with ordinary rigid bodies and constraints",
+      "acceptance": "All 3 acceptance criteria of REQ-025 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-026",
+      "description": "The checks that the changed scope requires are run, and main's known failures are classified",
+      "acceptance": "All 4 acceptance criteria of REQ-026 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-027",
+      "description": "An independent reviewer accepts the exact candidate and its evidence",
+      "acceptance": "All 3 acceptance criteria of REQ-027 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-028",
+      "description": "The result is integrated, and the scope closes with what later stages can rely on",
+      "acceptance": "All 3 acceptance criteria of REQ-028 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-029",
+      "description": "Results are described within their limits",
+      "acceptance": "All 3 acceptance criteria of REQ-029 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-030",
+      "description": "Failures stay visible",
+      "acceptance": "All 3 acceptance criteria of REQ-030 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    }
+  ],
+  "plan": [
+    {
+      "id": "TASK-001",
+      "phase": "PHASE-001",
+      "title": "Reconcile the starting state and report it",
+      "requirements": [
+        "REQ-001",
+        "REQ-003"
+      ],
+      "depends_on": [],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C278/SESSION.md"
+      ],
+      "planned_targets": [
+        "Startup report in the session's reply to the owner"
+      ],
+      "verification": [
+        "Run `git status --short --branch`, `git worktree list`, `git branch -vv`, `git stash list` and `git ls-remote --heads origin`, and compare the report with their output.",
+        "Run `.venv/bin/python tools/doctor_local.py` and `.venv/bin/python tools/chat_workflow.py check` and record their outcomes.",
+        "Run the plan helper's `show` and `validate` for this plan and compare the revision and the SHA-256 with the approved ones.",
+        "Read `docs/workflow/CURRENT.json` and the lease lines of `STATUS.md` on the observed main for an open scope of stage 2."
+      ]
+    },
+    {
+      "id": "TASK-002",
+      "phase": "PHASE-001",
+      "title": "Choose the task identifier and create the branch, the worktree and its environment",
+      "requirements": [
+        "REQ-001",
+        "REQ-003"
+      ],
+      "depends_on": [
+        "TASK-001"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C278/SESSION.md"
+      ],
+      "planned_targets": [
+        "Branch work/c278-unreal-trial",
+        "Worktree ../OntoKin-worktrees/c278 with its own .venv"
+      ],
+      "verification": [
+        "Run `ls docs/workflow/tasks`, `git branch -a --list '*c278*'`, `git ls-remote --heads origin` and a search of `docs/workflow/registry.json` and the tracked Markdown and JSON files for the label, and expect no use of it.",
+        "Run `git worktree add --no-track -b work/c278-unreal-trial ../OntoKin-worktrees/c278 origin/main` and read `git worktree list`.",
+        "In the worktree run `python3.12 tools/bootstrap_local.py --preview`, then `python3.12 tools/bootstrap_local.py`, then `.venv/bin/python tools/doctor_local.py`.",
+        "Run `git status --porcelain` in the worktree and expect no output."
+      ]
+    },
+    {
+      "id": "TASK-003",
+      "phase": "PHASE-001",
+      "title": "Create the task record with its time tallies and the declaration commit, and publish the branch",
+      "requirements": [
+        "REQ-001",
+        "REQ-003",
+        "REQ-008"
+      ],
+      "depends_on": [
+        "TASK-002"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C278/REQUIREMENTS.md",
+        "docs/workflow/tasks/C278/PLAN.md",
+        "docs/workflow/tasks/C278/task.json",
+        "docs/workflow/tasks/C278/SESSION.md",
+        "TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md",
+        "docs/engineering/unreal-trial-c278/INTEGRATION.json"
+      ],
+      "planned_targets": [
+        "docs/workflow/tasks/C278/REQUIREMENTS.md",
+        "docs/workflow/tasks/C278/PLAN.md",
+        "docs/workflow/tasks/C278/task.json",
+        "docs/workflow/tasks/C278/SESSION.md",
+        "TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md",
+        "Scope issue and the published branch"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/chat_workflow.py check` on the new records.",
+        "Run `shasum -a 256` on the committed requirements document and compare with aedbac11979e11567c666ce411d2b080a3532e81f12adacbc481e62ff61fff88.",
+        "Run `git show --stat` on the declaration commit and read the list of its paths.",
+        "Read `git ls-remote --heads origin` and `gh issue view` after publishing."
+      ]
+    },
+    {
+      "id": "TASK-004",
+      "phase": "PHASE-001",
+      "title": "Recall memory and review the records the work relies on",
+      "requirements": [
+        "REQ-001"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/workflow/tasks/C278/SESSION.md"
+      ],
+      "planned_targets": [
+        "docs/workflow/tasks/C278/SESSION.md, the recall line"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/chat_workflow.py lookup QUERY --mode ranked --execution-mode local` with words of the installation, of the engine, of the sidecar and of the review, and record the queries.",
+        "Run `.venv/bin/python tools/chat_workflow.py memory-audit --path STATUS.md`, and the same for docs/engineering/semantic-export-c210/UNREAL-INTEROP.md, before these files are edited."
+      ]
+    },
+    {
+      "id": "TASK-005",
+      "phase": "PHASE-002",
+      "title": "Write the record of the approval and the reaffirmed answers, or take it from main",
+      "requirements": [
+        "REQ-002"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md",
+        "docs/engineering/direction-20261130/DECISION.md",
+        "docs/README.md",
+        "docs/engineering/unreal-trial-c278/evidence/REQ-002-VERIFICATION.md",
+        "docs/engineering/unreal-trial-c278/checks/verify_req002_record.py"
+      ],
+      "planned_targets": [
+        "docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md",
+        "docs/engineering/direction-20261130/DECISION.md, one added link",
+        "docs/README.md, the link to the record"
+      ],
+      "verification": [
+        "Compare every quotation of the record with the section 'Captured user intent' of the two requirements documents by a script.",
+        "Run `git diff` on docs/engineering/direction-20261130/DECISION.md and expect only the added link.",
+        "Run the documentation verifier, `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py`."
+      ]
+    },
+    {
+      "id": "TASK-006",
+      "phase": "PHASE-002",
+      "title": "Integrate the opening records on their own and name the scope in the shared records",
+      "requirements": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-026",
+        "REQ-027",
+        "REQ-028"
+      ],
+      "depends_on": [
+        "TASK-005"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/INTEGRATION.json",
+        "STATUS.md",
+        "docs/engineering/unreal-trial-c278/evidence/review-0/REVIEW.md"
+      ],
+      "planned_targets": [
+        "Pull request and merge commit of the opening records",
+        "STATUS.md and docs/workflow/CURRENT.json, the lines of the scope and of the lease",
+        "docs/engineering/unreal-trial-c278/INTEGRATION.json, the entry of the opening records",
+        "docs/engineering/unreal-trial-c278/evidence/review-0/REVIEW.md"
+      ],
+      "verification": [
+        "Run `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py` and `.venv/bin/python tools/chat_workflow.py check` on the candidate and in a clean detached worktree of the resulting main.",
+        "Read `git ls-remote origin refs/heads/main` after the merge and compare with the merge commit; read the pull request back with `gh pr view`.",
+        "Run `git diff --stat BASE MERGE -- ontokin tools tests examples pyproject.toml` and expect no output."
+      ]
+    },
+    {
+      "id": "TASK-007",
+      "phase": "PHASE-003",
+      "title": "Inspect the host and compare it with Epic's requirements",
+      "requirements": [
+        "REQ-004"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/evidence/HOST-INSPECTION.json",
+        "docs/engineering/unreal-trial-c278/HOST-INSPECTION.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/evidence/HOST-INSPECTION.json",
+        "docs/engineering/unreal-trial-c278/HOST-INSPECTION.md"
+      ],
+      "verification": [
+        "Run `sw_vers`, `sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize`, `df -h` for every volume that the engine, its caches and the project will use, `xcode-select -p`, `xcodebuild -version`, and listings of /Applications and of the usual Epic directories, and compare the record with their output.",
+        "Read Epic's requirements page for the 5.8 line and compare each row of the record with it.",
+        "Compare the record's date with the date of the download."
+      ]
+    },
+    {
+      "id": "TASK-008",
+      "phase": "PHASE-003",
+      "title": "Obtain and install Unreal Engine 5.8.4 with the required components",
+      "requirements": [
+        "REQ-005",
+        "REQ-006",
+        "REQ-007"
+      ],
+      "depends_on": [
+        "TASK-006",
+        "TASK-007"
+      ],
+      "status": "in_progress",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/evidence/UNREAL-DEPENDENCY.json",
+        "docs/engineering/unreal-trial-c278/OWNER-STEPS.md",
+        "docs/engineering/unreal-trial-c278/BLOCKERS.md"
+      ],
+      "planned_targets": [
+        "The installed engine under ../OntoKin-local/tools/",
+        "docs/engineering/unreal-trial-c278/evidence/UNREAL-DEPENDENCY.json, the route, the components and the locations",
+        "docs/engineering/unreal-trial-c278/OWNER-STEPS.md",
+        "docs/engineering/unreal-trial-c278/BLOCKERS.md"
+      ],
+      "verification": [
+        "Read `git log origin/main` for the record's commit before the download starts.",
+        "Compare the dependency record's components and sizes with what the installer showed, and its locations with listings of the named directories and their sizes.",
+        "Read OWNER-STEPS.md and BLOCKERS.md against the session's messages to the owner and expect each blocker to be reported once."
+      ],
+      "note": "Started before its listed dependency TASK-006: the plan's entry condition for the download, the TRD's REQ-002 (line 5) and PLAN.md need only the record of REQ-002 on main, which held from d9b167fa (2026-12-01T03:05:35Z); the launcher was downloaded at 03:16:17Z. TASK-006 integrates this scope's own opening records and is not a condition of the download. Recorded as a departure from depends_on (review 0, P2)."
+    },
+    {
+      "id": "TASK-009",
+      "phase": "PHASE-003",
+      "title": "Start the installed editor and record the build, the pin and the embedded interpreter",
+      "requirements": [
+        "REQ-004",
+        "REQ-005",
+        "REQ-008",
+        "REQ-009"
+      ],
+      "depends_on": [
+        "TASK-008"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/evidence/UNREAL-DEPENDENCY.json",
+        "docs/workflow/tasks/C278/task.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/evidence/UNREAL-DEPENDENCY.json, the build, the pin, the executable's hash and the interpreter",
+        "docs/workflow/tasks/C278/task.json, the end of the preparation tally"
+      ],
+      "verification": [
+        "Start the editor by its command with a script that prints its version and build and the version of its interpreter, and compare the dependency record with the output.",
+        "Run `shasum -a 256` on the editor's main executable and compare with the record.",
+        "Run `.venv/bin/python tools/doctor_local.py` in the worktree and in the main checkout and expect the same readiness as before the installation."
+      ]
+    },
+    {
+      "id": "TASK-010",
+      "phase": "PHASE-004",
+      "title": "Write the three trial objects as source and deliver their GLBs with sidecars",
+      "requirements": [
+        "REQ-010",
+        "REQ-013",
+        "REQ-017"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "in_progress",
+      "artifacts": [
+        "examples/unreal-trial/calibration/main.ok",
+        "examples/unreal-trial/falling-box/main.ok",
+        "examples/unreal-trial/pendulum/main.ok",
+        "docs/engineering/unreal-trial-c278/evidence/INPUTS.json",
+        "docs/engineering/unreal-trial-c278/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "examples/unreal-trial/calibration/",
+        "examples/unreal-trial/falling-box/",
+        "examples/unreal-trial/pendulum/",
+        "docs/engineering/unreal-trial-c278/evidence/INPUTS.json",
+        "../OntoKin-local/c278/inputs/"
+      ],
+      "verification": [
+        "Create each project with `python -m ontokin.authoring create` from its bundle and read the accepted revision, the GLB handle and the sidecar handle.",
+        "Recompute the SHA-256 of each GLB and compare it and the revision with each sidecar's binding.",
+        "Decode each GLB and list its animations and the nodes that they target.",
+        "Run `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py` and `.venv/bin/python tools/chat_workflow.py check` after the new directory is added."
+      ],
+      "note": "On work/c278-unreal-trial this step is done (commits 9aba16f4 (sources), its delivery record and 72b78c20 (OUTPUTS.json)). Its files stay on that branch and are integrated with the result (DEC-005); this documentation-only copy of the record does not carry them, so the step cannot be marked done here."
+    },
+    {
+      "id": "TASK-011",
+      "phase": "PHASE-004",
+      "title": "Write the trial declarations and the mapping table",
+      "requirements": [
+        "REQ-011",
+        "REQ-016"
+      ],
+      "depends_on": [
+        "TASK-010"
+      ],
+      "status": "in_progress",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/declarations/calibration.json",
+        "docs/engineering/unreal-trial-c278/declarations/falling-box.json",
+        "docs/engineering/unreal-trial-c278/declarations/pendulum.json",
+        "docs/engineering/unreal-trial-c278/evidence/MAPPING.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/declarations/calibration.json",
+        "docs/engineering/unreal-trial-c278/declarations/falling-box.json",
+        "docs/engineering/unreal-trial-c278/declarations/pendulum.json",
+        "docs/engineering/unreal-trial-c278/evidence/MAPPING.json, the declared side"
+      ],
+      "verification": [
+        "Compare each declaration's revision and GLB hash with INPUTS.json.",
+        "Read the mapping table for a value without an origin and for a value that both the sidecar and the declaration state.",
+        "Run `git diff --stat BASE HEAD -- ontokin` and expect no output."
+      ],
+      "note": "On work/c278-unreal-trial this step is in_progress (commits 4972db7d (the declared side)). Its files stay on that branch and are integrated with the result (DEC-005); this documentation-only copy of the record does not carry them, so the step cannot be marked done here."
+    },
+    {
+      "id": "TASK-012",
+      "phase": "PHASE-004",
+      "title": "Declare the reference conditions and tolerances before the runs",
+      "requirements": [
+        "REQ-012"
+      ],
+      "depends_on": [
+        "TASK-011"
+      ],
+      "status": "in_progress",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/REFERENCE-AND-TOLERANCES.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/REFERENCE-AND-TOLERANCES.md"
+      ],
+      "verification": [
+        "Compare the commit time of the record with the time of the first simulation in the engine's logs.",
+        "Read the record for each of the four cases and for the written justification wherever a point-mass formula appears."
+      ],
+      "note": "On work/c278-unreal-trial this step is done (commits 4972db7d). Its files stay on that branch and are integrated with the result (DEC-005); this documentation-only copy of the record does not carry them, so the step cannot be marked done here."
+    },
+    {
+      "id": "TASK-013",
+      "phase": "PHASE-004",
+      "title": "Write the reference calculations and the comparison code with focused tests",
+      "requirements": [
+        "REQ-012",
+        "REQ-017",
+        "REQ-026"
+      ],
+      "depends_on": [
+        "TASK-012"
+      ],
+      "status": "in_progress",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/reference/README.md",
+        "docs/engineering/unreal-trial-c278/compare/README.md",
+        "docs/engineering/unreal-trial-c278/compare/test_compare.py",
+        "docs/engineering/unreal-trial-c278/reference/test_reference.py"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/reference/",
+        "docs/engineering/unreal-trial-c278/compare/",
+        "docs/engineering/unreal-trial-c278/compare/test_compare.py",
+        "docs/engineering/unreal-trial-c278/reference/test_reference.py"
+      ],
+      "verification": [
+        "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s docs/engineering/unreal-trial-c278/compare -p 'test_*.py'` and the same for docs/engineering/unreal-trial-c278/reference.",
+        "Run the control with a capture altered beyond its tolerance and expect the comparison to fail."
+      ],
+      "note": "On work/c278-unreal-trial this step is done (commits 4972db7d). Its files stay on that branch and are integrated with the result (DEC-005); this documentation-only copy of the record does not carry them, so the step cannot be marked done here."
+    },
+    {
+      "id": "TASK-014",
+      "phase": "PHASE-005",
+      "title": "Create the trial project from committed scripts, outside every checkout",
+      "requirements": [
+        "REQ-007",
+        "REQ-009",
+        "REQ-011",
+        "REQ-025"
+      ],
+      "depends_on": [
+        "TASK-009",
+        "TASK-011"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/scripts/README.md",
+        "docs/engineering/unreal-trial-c278/RERUN.md",
+        "docs/engineering/unreal-trial-c278/evidence/OUTPUTS.json",
+        "docs/engineering/unreal-trial-c278/evidence/MAPPING.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/scripts/",
+        "docs/engineering/unreal-trial-c278/RERUN.md, the steps that recreate the project",
+        "../OntoKin-local/c278/project/",
+        "docs/engineering/unreal-trial-c278/evidence/MAPPING.json, the engine settings"
+      ],
+      "verification": [
+        "Run `git status --porcelain --ignored` in the worktree and `git ls-files` for a file of the engine, of the project, of a cache, of a capture or of a render, and expect none tracked.",
+        "Recreate the project in a new directory by the documented steps and compare its listing with the first.",
+        "List the packages of the editor's interpreter before and after the scripts ran and expect no change; run `.venv/bin/python tools/doctor_local.py`."
+      ]
+    },
+    {
+      "id": "TASK-015",
+      "phase": "PHASE-005",
+      "title": "Import the calibration object and check it",
+      "requirements": [
+        "REQ-010",
+        "REQ-013",
+        "REQ-020"
+      ],
+      "depends_on": [
+        "TASK-010",
+        "TASK-012",
+        "TASK-014"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/scripts/README.md",
+        "docs/engineering/unreal-trial-c278/evidence/IMPORT.json",
+        "docs/engineering/unreal-trial-c278/evidence/IDENTITY-LOOKUP.json",
+        "docs/engineering/unreal-trial-c278/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/scripts/, the import script",
+        "docs/engineering/unreal-trial-c278/evidence/IMPORT.json",
+        "docs/engineering/unreal-trial-c278/evidence/IDENTITY-LOOKUP.json",
+        "../OntoKin-local/c278/renders/calibration/",
+        "../OntoKin-local/c278/logs/"
+      ],
+      "verification": [
+        "Run the import by its one command and read the measured dimensions, positions, orientations and pivots of each part against the source values and the tolerances of the record.",
+        "Run the control with a mirrored axis and expect the check to fail.",
+        "Compare the count and the identities of the imported objects with the source parts of the sidecar, and look at the fixed-view images."
+      ]
+    },
+    {
+      "id": "TASK-016",
+      "phase": "PHASE-005",
+      "title": "Verify the collision configuration in the installed build",
+      "requirements": [
+        "REQ-016"
+      ],
+      "depends_on": [
+        "TASK-014"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/evidence/COLLISION.json",
+        "docs/engineering/unreal-trial-c278/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/evidence/COLLISION.json",
+        "../OntoKin-local/c278/logs/"
+      ],
+      "verification": [
+        "Run the executed case and read the collision settings of each simulated body as the editor reports them.",
+        "Compare each proxy's shape and dimensions with its declaration and with the dimensions of the visual mesh."
+      ]
+    },
+    {
+      "id": "TASK-017",
+      "phase": "PHASE-005",
+      "title": "Establish and test the engine-side recording route",
+      "requirements": [
+        "REQ-018"
+      ],
+      "depends_on": [
+        "TASK-014"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/scripts/README.md",
+        "docs/engineering/unreal-trial-c278/CAPTURE-ROUTE.md",
+        "docs/engineering/unreal-trial-c278/evidence/CAPTURE-ROUTE.json",
+        "docs/engineering/unreal-trial-c278/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/scripts/, the orchestration and the recording route",
+        "docs/engineering/unreal-trial-c278/CAPTURE-ROUTE.md",
+        "docs/engineering/unreal-trial-c278/evidence/CAPTURE-ROUTE.json",
+        "../OntoKin-local/c278/captures/route-test/"
+      ],
+      "verification": [
+        "Run the documented command without touching the machine until the capture is written, and read the capture for the simulation times, the transforms against stable part IDs and the settings of the run.",
+        "Run the control with the prescribed motion and compare the capture with what was prescribed within the declared tolerance.",
+        "Read CAPTURE-ROUTE.md for the routes that were tried before the chosen one and why each was left."
+      ]
+    },
+    {
+      "id": "TASK-018",
+      "phase": "PHASE-006",
+      "title": "Build, simulate and record the falling box",
+      "requirements": [
+        "REQ-011",
+        "REQ-014",
+        "REQ-017"
+      ],
+      "depends_on": [
+        "TASK-013",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/scripts/README.md",
+        "docs/engineering/unreal-trial-c278/evidence/FALLING-BOX.json",
+        "docs/engineering/unreal-trial-c278/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/scripts/, the falling-box case",
+        "docs/engineering/unreal-trial-c278/evidence/FALLING-BOX.json",
+        "../OntoKin-local/c278/captures/falling-box/",
+        "../OntoKin-local/c278/renders/falling-box/"
+      ],
+      "verification": [
+        "Read the engine's report of the box's mass, of its collision shape with its dimensions and of gravity against the declaration under the recorded conversion.",
+        "Run the comparison code on the capture and read the largest difference before contact against the tolerance.",
+        "Run the control with a different declared gravity and compare the change of the captured motion with what the reference predicts."
+      ]
+    },
+    {
+      "id": "TASK-019",
+      "phase": "PHASE-006",
+      "title": "Reconstruct, simulate and measure the pendulum",
+      "requirements": [
+        "REQ-011",
+        "REQ-015"
+      ],
+      "depends_on": [
+        "TASK-013",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/scripts/README.md",
+        "docs/engineering/unreal-trial-c278/evidence/PENDULUM.json",
+        "docs/engineering/unreal-trial-c278/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/scripts/, the pendulum case",
+        "docs/engineering/unreal-trial-c278/evidence/PENDULUM.json",
+        "../OntoKin-local/c278/captures/pendulum/",
+        "../OntoKin-local/c278/renders/pendulum/"
+      ],
+      "verification": [
+        "Read the engine's report of the constraint's frames and axis against the declared sites and joint under the recorded conversion.",
+        "Run the comparison code on the capture and read each declared check with its measured value and its tolerance."
+      ]
+    },
+    {
+      "id": "TASK-020",
+      "phase": "PHASE-006",
+      "title": "Replay the captures and compare them",
+      "requirements": [
+        "REQ-019"
+      ],
+      "depends_on": [
+        "TASK-018",
+        "TASK-019"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/scripts/README.md",
+        "docs/engineering/unreal-trial-c278/evidence/REPLAY.json",
+        "docs/engineering/unreal-trial-c278/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/scripts/, the replay",
+        "docs/engineering/unreal-trial-c278/evidence/REPLAY.json",
+        "../OntoKin-local/c278/captures/replay/"
+      ],
+      "verification": [
+        "Run the replay by its command and read the record for the route and for the state of the physics during it.",
+        "Run the comparison code on the replayed and the captured transforms at the recorded times and read the largest difference against the tolerance."
+      ]
+    },
+    {
+      "id": "TASK-021",
+      "phase": "PHASE-006",
+      "title": "Check the identities through import, simulation, capture and replay",
+      "requirements": [
+        "REQ-020"
+      ],
+      "depends_on": [
+        "TASK-020"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/compare/README.md",
+        "docs/engineering/unreal-trial-c278/evidence/IDENTITY.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/compare/, the identity check",
+        "docs/engineering/unreal-trial-c278/evidence/IDENTITY.json"
+      ],
+      "verification": [
+        "Run the identity check on each capture and each replay and read the result.",
+        "Run the identity check's focused test."
+      ]
+    },
+    {
+      "id": "TASK-022",
+      "phase": "PHASE-007",
+      "title": "Run the bounded case three times and tabulate the five results",
+      "requirements": [
+        "REQ-005",
+        "REQ-021"
+      ],
+      "depends_on": [
+        "TASK-021"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/evidence/RUNS.json",
+        "docs/engineering/unreal-trial-c278/RESULTS.md",
+        "docs/engineering/unreal-trial-c278/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/evidence/RUNS.json",
+        "docs/engineering/unreal-trial-c278/RESULTS.md, the table of the three runs",
+        "../OntoKin-local/c278/captures/run-1/, run-2/ and run-3/",
+        "../OntoKin-local/c278/logs/"
+      ],
+      "verification": [
+        "Run the documented command three times from a recreated starting state and read the five results of each run.",
+        "Compare the three captures with one another and read the largest difference of each compared quantity.",
+        "Compare the build in each run's record with the dependency record."
+      ]
+    },
+    {
+      "id": "TASK-023",
+      "phase": "PHASE-007",
+      "title": "Record the result: a bounded pass or a precise blocker",
+      "requirements": [
+        "REQ-008",
+        "REQ-011",
+        "REQ-022"
+      ],
+      "depends_on": [
+        "TASK-022"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/RESULTS.md",
+        "docs/engineering/unreal-trial-c278/evidence/RESULT.json",
+        "docs/workflow/tasks/C278/task.json",
+        "docs/workflow/tasks/C278/SESSION.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/RESULTS.md",
+        "docs/engineering/unreal-trial-c278/evidence/RESULT.json",
+        "docs/workflow/tasks/C278/task.json, the two tallies and the box",
+        "The result in the session's reply to the owner"
+      ],
+      "verification": [
+        "Read the result record against RUNS.json, IMPORT.json, FALLING-BOX.json, PENDULUM.json, REPLAY.json and IDENTITY.json.",
+        "Read the task record's tallies against the session checkpoints.",
+        "When the outcome is a blocker, follow the recorded steps and expect the same observation."
+      ]
+    },
+    {
+      "id": "TASK-024",
+      "phase": "PHASE-007",
+      "title": "Write the new Unreal editor boundary document",
+      "requirements": [
+        "REQ-023"
+      ],
+      "depends_on": [
+        "TASK-023"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-editor-boundary/BOUNDARY.md",
+        "docs/engineering/semantic-export-c210/UNREAL-INTEROP.md",
+        "docs/README.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-editor-boundary/BOUNDARY.md",
+        "docs/engineering/semantic-export-c210/UNREAL-INTEROP.md, one added link",
+        "docs/README.md, the link to the new document"
+      ],
+      "verification": [
+        "Read each statement of the document for its reference to an executed case or its mark that it was not tested.",
+        "Run `git diff` on docs/engineering/semantic-export-c210/UNREAL-INTEROP.md and expect only the added link.",
+        "Run the documentation verifier, `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py`."
+      ]
+    },
+    {
+      "id": "TASK-025",
+      "phase": "PHASE-007",
+      "title": "Write the evidence manifest, keep the second copy and document the rerun",
+      "requirements": [
+        "REQ-024"
+      ],
+      "depends_on": [
+        "TASK-022"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/evidence/OUTPUTS.json",
+        "docs/engineering/unreal-trial-c278/RERUN.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/evidence/OUTPUTS.json",
+        "docs/engineering/unreal-trial-c278/RERUN.md",
+        "The second copy of the captures on another disk"
+      ],
+      "verification": [
+        "Recompute the size and the SHA-256 of each listed output and compare with the manifest.",
+        "Compare the SHA-256 of the captures beside the clone with the SHA-256 of their second copy.",
+        "Follow RERUN.md from a clean detached worktree with the pinned engine present and read what it reproduces."
+      ]
+    },
+    {
+      "id": "TASK-026",
+      "phase": "PHASE-008",
+      "title": "Write the report with its limits and its failures",
+      "requirements": [
+        "REQ-008",
+        "REQ-029",
+        "REQ-030"
+      ],
+      "depends_on": [
+        "TASK-023",
+        "TASK-024",
+        "TASK-025"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/REPORT.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/REPORT.md"
+      ],
+      "verification": [
+        "Read each statement of the report against the record that it cites.",
+        "Search the report and the other documents of the scope for the words supported, accurate, wheel and car and read every match.",
+        "Compare the report's list of failures with BLOCKERS.md, RUNS.json and the engine's logs."
+      ]
+    },
+    {
+      "id": "TASK-027",
+      "phase": "PHASE-008",
+      "title": "Run the checks that the changed scope requires",
+      "requirements": [
+        "REQ-026"
+      ],
+      "depends_on": [
+        "TASK-026"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/evidence/CHECKS.json",
+        "docs/engineering/unreal-trial-c278/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/evidence/CHECKS.json",
+        "../OntoKin-local/c278/checks/"
+      ],
+      "verification": [
+        "Run `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py`, `.venv/bin/python tools/chat_workflow.py check` and `.venv/bin/python tools/chat_workflow.py knowledge-summary --check`.",
+        "Run the focused tests under docs/engineering/unreal-trial-c278/compare and docs/engineering/unreal-trial-c278/reference with the resolved temporary directory.",
+        "Run `git diff --name-status BASE HEAD -- ontokin pyproject.toml tests tools` and read the result."
+      ]
+    },
+    {
+      "id": "TASK-028",
+      "phase": "PHASE-008",
+      "title": "Audit every requirement and every changed file, and compare the preserved paths",
+      "requirements": [
+        "REQ-003",
+        "REQ-006",
+        "REQ-011",
+        "REQ-025",
+        "REQ-030"
+      ],
+      "depends_on": [
+        "TASK-027"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/evidence/PRESERVATION.json",
+        "docs/engineering/unreal-trial-c278/REQUIREMENTS-AUDIT.md",
+        "docs/workflow/tasks/C278/task.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/evidence/PRESERVATION.json",
+        "docs/engineering/unreal-trial-c278/REQUIREMENTS-AUDIT.md",
+        "docs/workflow/tasks/C278/task.json"
+      ],
+      "verification": [
+        "Run `git diff --stat BASE HEAD` for the preserved paths of this plan and expect no output.",
+        "Run `git diff --name-status BASE HEAD` and compare the list with the audit.",
+        "Read the audit's evidence for each acceptance line and open each cited record."
+      ]
+    },
+    {
+      "id": "TASK-029",
+      "phase": "PHASE-008",
+      "title": "Obtain the independent review of the exact candidate and its evidence",
+      "requirements": [
+        "REQ-027"
+      ],
+      "depends_on": [
+        "TASK-028"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/evidence/review-1/ASSIGNMENT.md",
+        "docs/engineering/unreal-trial-c278/evidence/review-1/REVIEW.md",
+        "docs/engineering/unreal-trial-c278/evidence/review-1/RESPONSE.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/evidence/review-1/ASSIGNMENT.md",
+        "docs/engineering/unreal-trial-c278/evidence/review-1/REVIEW.md",
+        "docs/engineering/unreal-trial-c278/evidence/review-1/RESPONSE.md"
+      ],
+      "verification": [
+        "Read the review record against the candidate's commit, the manifest and the list of requirements.",
+        "Read `git log` and confirm that the reviewer wrote no file of the candidate other than its review.",
+        "After a fix, run the checks that the changed files affect and read the re-review."
+      ]
+    },
+    {
+      "id": "TASK-030",
+      "phase": "PHASE-009",
+      "title": "Integrate under the lease and verify the resulting main",
+      "requirements": [
+        "REQ-003",
+        "REQ-028"
+      ],
+      "depends_on": [
+        "TASK-006",
+        "TASK-029"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/INTEGRATION.json",
+        "STATUS.md"
+      ],
+      "planned_targets": [
+        "Merge commit of the result on main",
+        "docs/engineering/unreal-trial-c278/INTEGRATION.json",
+        "STATUS.md and docs/workflow/CURRENT.json, the lines of the lease"
+      ],
+      "verification": [
+        "Read `git ls-remote origin refs/heads/main` after the merge and compare with the merge commit.",
+        "Read the pull request back with `gh pr view` and compare the merged head with the reviewed candidate.",
+        "Run the named checks in a clean detached worktree of the resulting main."
+      ]
+    },
+    {
+      "id": "TASK-031",
+      "phase": "PHASE-009",
+      "title": "Resolve the branch and the worktree, and leave the installation in place",
+      "requirements": [
+        "REQ-007",
+        "REQ-028"
+      ],
+      "depends_on": [
+        "TASK-030"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/unreal-trial-c278/INTEGRATION.json",
+        "docs/engineering/unreal-trial-c278/evidence/UNREAL-DEPENDENCY.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/unreal-trial-c278/INTEGRATION.json, the branch and worktree disposition",
+        "docs/engineering/unreal-trial-c278/evidence/UNREAL-DEPENDENCY.json, the closing location and the verification of the pin"
+      ],
+      "verification": [
+        "Run `git worktree list`, `git branch -a` and `git ls-remote --heads origin` and compare with the record.",
+        "Run `shasum -a 256` on the editor's main executable and compare with the dependency record.",
+        "Run `cmp` on the untracked requirements document and the committed blob before the fast-forward."
+      ]
+    },
+    {
+      "id": "TASK-032",
+      "phase": "PHASE-009",
+      "title": "Close the scope: what later stages can rely on, status, learning and the closing report",
+      "requirements": [
+        "REQ-008",
+        "REQ-022",
+        "REQ-025",
+        "REQ-028"
+      ],
+      "depends_on": [
+        "TASK-031"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "STATUS.md",
+        "docs/workflow/CURRENT.json",
+        "docs/workflow/tasks/C278/task.json",
+        "docs/workflow/tasks/C278/SESSION.md"
+      ],
+      "planned_targets": [
+        "STATUS.md",
+        "docs/workflow/CURRENT.json",
+        "docs/workflow/tasks/C278/task.json",
+        "docs/workflow/tasks/C278/SESSION.md",
+        "Closing report in the session's reply to the owner"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/chat_workflow.py check` and `.venv/bin/python tools/chat_workflow.py knowledge-summary --check`.",
+        "Run the plan helper's `show` and `validate` for this plan and put their result into the closing report.",
+        "Read `git ls-remote --heads origin` after the closing commit."
+      ]
+    }
+  ],
+  "checks": [],
+  "completion": {
+    "implementation_commit": null,
+    "merge_commit": null,
+    "pull_request": null,
+    "branch_disposition": "active",
+    "evidence": []
+  },
+  "next_action": "TASK-006: take round 2 of review 0 and its answers (N1 to N3, P1 to P5) into work/c278-opening as its third candidate, have the changes re-reviewed, and once accepted acquire the lease, merge the documentation-only opening records, update C278's entry under 'unfinished' in CURRENT and its line in STATUS, and release the lease. In parallel, B1: when the owner has started the 5.8.4 installation, record the component sizes and follow it into ../OntoKin-local/tools/unreal-engine-5.8.4/, then TASK-009.",
+  "scope_issue": "https://github.com/Omegapy/OntoKin/issues/299",
+  "sources": {
+    "requirements": {
+      "id": "TRD-20261130-E9091DAD",
+      "revision": 3,
+      "path": "TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md",
+      "sha256": "aedbac11979e11567c666ce411d2b080a3532e81f12adacbc481e62ff61fff88",
+      "history": "The owner approved the presented revision 2 in conversation on 2026-11-30; revision 3 is its trd_done record."
+    },
+    "plan": {
+      "id": "PLAN-20261201-74587994",
+      "approved_revision": 3,
+      "canonical_sha256": "121912376eaeae7a2b51e9342e2685a5d72816c06cf2378cae0d6901704bdf38",
+      "location": "Untracked in the owner's main checkout, Implementation_Plans/Plan_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-12-01_74587994/ (DEC-004); not changed while the plan runs."
+    },
+    "sibling": {
+      "task": "C277",
+      "plan": "PLAN-20261201-1DEE3381",
+      "requirements": "TRD-20261130-6B197D3A",
+      "branch": "work/c277-stage2-geometry",
+      "owned_paths": [
+        "ontokin/parametric/",
+        "ontokin/authoring/",
+        "ontokin/semantic_export.py and the export (only if C277's entry-boundary probe requires it)",
+        "examples/authoring/",
+        "docs/engineering/parametric-geometry/",
+        "docs/engineering/authoring-interface/",
+        "docs/user-guide/authoring-interface.md",
+        "docs/engineering/stage2-geometry-c277/",
+        "docs/workflow/tasks/C277/",
+        "docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md and its one link in DECISION.md",
+        "tools/verify_parametric_glb.py",
+        "tools/parametric_deviation_bound.py",
+        "tools/check_authoring.py",
+        "tests/test_parametric_*.py",
+        "tests/test_authoring_*.py"
+      ],
+      "owned_paths_source": "docs/workflow/tasks/C277/task.json on work/c277-stage2-geometry at 1b6d7ae67d56e9e4bd33e60ed65694aee54a9803"
+    },
+    "reviewed_base": "95892ba5da8017b620b0c0cee13e5984041234b7",
+    "decisions_after_base": [
+      "The owner's approval of TRD-20261130-E9091DAD (presented revision 2; trd_done record revision 3) in conversation on 2026-11-30.",
+      "The owner's approval of PLAN-20261201-74587994 at revision 1 with its decisions DEC-001 to DEC-015 as written, with the words \"I approve\", on 2026-11-30; recorded at revision 2 and marked ready at revision 3 (canonical SHA-256 121912376eaeae7a2b51e9342e2685a5d72816c06cf2378cae0d6901704bdf38).",
+      "The owner's approval of the sibling plan PLAN-20261201-1DEE3381 (stage 2) on 2026-11-30, whose DEC-018 states the same coordination rule as DEC-006 here.",
+      "The owner's instruction of 2026-11-30, given at 2026-12-01T02:35Z as a session goal in the C277 Director's Claude Code session: 'execute:' followed by a table naming PLAN-20261201-1DEE3381 (ready, revision 3, canonical SHA-256 5ecb19b879f718fcc98ace8551195925e0af9243bf19ce978fa3a51716ba0e2c) and PLAN-20261201-74587994 (ready, revision 3, canonical SHA-256 121912376eaeae7a2b51e9342e2685a5d72816c06cf2378cae0d6901704bdf38). Under DEC-003 this is the selection of this scope; the C277 Director started this session for it (DEC-006).",
+      "The record of REQ-002, docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md, written by C277, which started first (1b6d7ae67d56e9e4bd33e60ed65694aee54a9803), revised after C277's review 0 in 5bfb182ffe27e64403d7794ea0799fbdbe9edf41, and on main since the merge of PR300 at d9b167fad654cf0a381e4970f193adda1cbaaf97: blob f4e90cb694e90c75ca47865ad8ebc0b9689c08cf, SHA-256 18fc5a8ee0ad13479a4c47fc885bdb2a3853aefdab867aa6d44e5db0897259a4. This is the version relied on: it states that the approval covers the installer or launcher that Epic's distribution requires, under which TASK-008 obtained the launcher. DEC-005: this scope writes no second record.",
+      "The owner's answer on the place of the second copy of the captures (DEC-013), 'Mac internal disk (Recommended)', asked by the C277 session at about 02:58Z on 2026-12-01 and relayed to this scope (docs/engineering/unreal-trial-c278/OWNER-DECISIONS.md)."
+    ],
+    "relied_on_at_base": [
+      "C276's owner-decisions record, docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md (at the base 95892ba5): GOAL's wording is approved; nothing is reopened because of the earlier sentence in the C276 report."
+    ]
+  },
+  "ownership": {
+    "owned_paths": [
+      "docs/engineering/unreal-trial-c278/",
+      "docs/engineering/unreal-editor-boundary/",
+      "examples/unreal-trial/",
+      "docs/workflow/tasks/C278/",
+      "docs/engineering/semantic-export-c210/UNREAL-INTEROP.md (one added link only)",
+      "TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (committed unchanged, DEC-004)"
+    ],
+    "integrator_only": [
+      "STATUS.md",
+      "docs/workflow/CURRENT.json",
+      "main"
+    ],
+    "shared_contracts": "The semantic sidecar contract ontokin.semantic-export/0.1 and the export belong to C277; this scope changes nothing in ontokin/ and no product contract, and takes the sidecar and the export from main as they are (both task records state this).",
+    "machine_load_rule": "When the machine's load makes the two scopes interfere, C277's checkpoint is completed first and the trial runs after it; if that happens, this record says so under machine_load_events.",
+    "trial_independence": "No step of C277 waits for this trial; a blocker of this trial is recorded here and holds back no step of C277. Once selected, this scope waits for no result of C277; only the machine's load, recorded as above, places the trial after C277's checkpoint.",
+    "machine_load_events": []
+  },
+  "time_tallies": {
+    "definition": "DEC-008. Preparation is the host inspection, the download, the installation and the first start of the editor; it has no box, and no duration of it is derived from the trial's box. The time that the session waited for the owner's steps is noted apart. Engine-free work (PHASE-004: inputs, declarations, reference calculations) is a third line of its own. The trial in the prepared environment starts once the installed editor has started (TASK-014) and is planned against a box of at most two prepared-environment days; a prepared-environment day is a calendar day on which the session worked on PHASE-005 to PHASE-007. The box and the estimates are scope-control proposals, not measured durations.",
+    "preparation": {
+      "started_at": "2026-12-01T02:52:39Z",
+      "ended_at": null,
+      "intervals": [
+        {
+          "from": "2026-12-01T02:52Z",
+          "to": "2026-12-01T02:56Z",
+          "what": "TASK-007 host inspection and the reading of Epic's 5.8 pages (record committed at 02:56:08Z)"
+        },
+        {
+          "from": "2026-12-01T03:16Z",
+          "to": "2026-12-01T03:18Z",
+          "what": "TASK-008: launcher download (03:16:17Z), checks, installation (03:16:55Z) and start (03:17:10Z); blocker B1 reported to the owner at about 03:17Z (records committed at 03:17:54Z)"
+        }
+      ],
+      "owner_wait": [
+        {
+          "from": "2026-12-01T03:17Z",
+          "to": null,
+          "what": "B1: the owner's sign-in, agreements and launcher steps"
+        }
+      ]
+    },
+    "engine_free_inputs": {
+      "intervals": [
+        {
+          "from": "2026-12-01T02:56Z",
+          "to": "2026-12-01T03:10Z",
+          "what": "PHASE-004: sources, delivery, declarations, reference and tolerances, reference and comparison code with tests"
+        }
+      ]
+    },
+    "trial": {
+      "box_prepared_environment_days": 2,
+      "inspectable_result": "The table of the five results (import, physical reconstruction, capture, identity, replay) for the three runs, with the result record.",
+      "named_smaller_result": "The import and identity result alone.",
+      "prepared_environment_days_used": [],
+      "smaller_result_or_revised_decision": null
+    }
+  },
+  "owner_decisions": [
+    {
+      "item": "Place of the second copy of the captures (DEC-013)",
+      "asked": "By the C277 session on 2026-11-30 (America/Denver), at about 02:58Z on 2026-12-01, in one message: \"Where should the second copy go of Stage 2's raw model-session records and Stage 1U's Unreal captures (archived, hash-verified; repo records only a location label)?\"",
+      "answer": "\"Mac internal disk (Recommended)\", described as \"A new directory of its own on the Mac's internal disk, apart from C275's and C276's copies; label 'Mac internal disk'.\"",
+      "answered_at": "about 2026-12-01T02:58Z",
+      "source": "docs/engineering/stage2-geometry-c277/OWNER-DECISIONS.md on main at d9b167fad654cf0a381e4970f193adda1cbaaf97, which states that the same answer was relayed to scope C278 for its captures",
+      "permits": "TASK-025: the second copy of the three runs' captures in a new directory of its own on the Mac's internal disk, labelled 'Mac internal disk'",
+      "record": "docs/engineering/unreal-trial-c278/OWNER-DECISIONS.md",
+      "relayed_by": "the C277 Director, by a message to this session on 2026-12-01"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "B1",
+      "step": "TASK-008",
+      "reported_at": "2026-12-01T03:17Z",
+      "state": "open",
+      "record": "docs/engineering/unreal-trial-c278/BLOCKERS.md#b1-the-owners-sign-in-and-epics-agreements-in-the-launcher-reported-2026-12-01-at-about-0317z",
+      "action": "The owner signs in to the Epic Games Launcher, adds 5.8.4, decides on the pricing options and the EULA, chooses tools/unreal-engine-5.8.4 beside the clone, selects Core Components only, notes the sizes and installs (OWNER-STEPS.md steps 2 to 7).",
+      "who": "the owner, in person"
+    }
+  ],
+  "owner_waivers": [],
+  "tracker_reports": [],
+  "learning": null,
+  "branches": [
+    {
+      "name": "work/c278-unreal-trial",
+      "owner": "c278-05a668fb02fb",
+      "role": "the scope's work branch (DEC-002)",
+      "start": "95892ba5da8017b620b0c0cee13e5984041234b7",
+      "disposition": "active; integrated with the result (TASK-030)"
+    },
+    {
+      "name": "work/c278-opening",
+      "owner": "c278-05a668fb02fb",
+      "role": "the documentation-only candidate of the opening records (DEC-005, TASK-006)",
+      "start": "bbb4edc986fbf271d42b0620fd9c30a21f041640 (the host-inspection commit of work/c278-unreal-trial), with main 209d56bb merged in at 11f656d9",
+      "reason": "Keeps the opening integration documentation-only while PHASE-004's sources, scripts and code are on work/c278-unreal-trial; a separate scope of one integration, which depends only on main and on the shared REQ-002 record (OK-ENG-009 section 4).",
+      "reconciliation": "After its merge, work/c278-unreal-trial merges the resulting main; where both branches changed the same record, the work branch's version, which carries the same fixes and its later state, is kept.",
+      "disposition": "planned: deleted by GitHub on merge (delete_branch_on_merge), then the worktree removed once it holds nothing unpublished; recorded as observed after the merge"
+    },
+    {
+      "name": "work/c278-review",
+      "owner": "the review subagent of review 0, under c278-05a668fb02fb",
+      "role": "the review worktree's local branch at the candidate (DEC-015)",
+      "start": "6192532c26904e833b543934d0fe07460d705ff7",
+      "reason": "A reviewer works in its own worktree and writes only its review record.",
+      "disposition": "local only, never pushed; its REVIEW.md is copied into the candidate; reset to each later candidate for a re-review, and removed at closing"
+    }
+  ]
+}
