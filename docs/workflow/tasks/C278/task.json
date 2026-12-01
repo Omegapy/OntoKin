@@ -376,7 +376,7 @@
       "depends_on": [
         "TASK-005"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/INTEGRATION.json",
         "STATUS.md",
@@ -1142,7 +1142,44 @@
       ]
     }
   ],
-  "checks": [],
+  "checks": [
+    {
+      "name": "documentation verifier (resulting main 4581ee02)",
+      "command": "python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/unreal-trial-c278/INTEGRATION.json"
+      ]
+    },
+    {
+      "name": "workflow check (resulting main 4581ee02)",
+      "command": "python tools/chat_workflow.py check",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/unreal-trial-c278/INTEGRATION.json"
+      ]
+    },
+    {
+      "name": "knowledge-summary drift (resulting main 4581ee02)",
+      "command": "python tools/chat_workflow.py knowledge-summary --check",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/unreal-trial-c278/INTEGRATION.json"
+      ]
+    },
+    {
+      "name": "REQ-002 quotation check (resulting main 4581ee02)",
+      "command": "python docs/engineering/unreal-trial-c278/checks/verify_req002_record.py",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/unreal-trial-c278/evidence/REQ-002-VERIFICATION.md"
+      ]
+    }
+  ],
   "completion": {
     "implementation_commit": null,
     "merge_commit": null,
@@ -1150,7 +1187,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-006: take round 2 of review 0 and its answers (N1 to N3, P1 to P5) into work/c278-opening as its third candidate, have the changes re-reviewed, and once accepted acquire the lease, merge the documentation-only opening records, update C278's entry under 'unfinished' in CURRENT and its line in STATUS, and release the lease. In parallel, B1: when the owner has started the 5.8.4 installation, record the component sizes and follow it into ../OntoKin-local/tools/unreal-engine-5.8.4/, then TASK-009.",
+  "next_action": "B1: when the owner has signed in and started the 5.8.4 installation in the launcher, record the component sizes the dialog showed, follow the installation into ../OntoKin-local/tools/unreal-engine-5.8.4/, complete UNREAL-DEPENDENCY.json, then TASK-009: the first start of the editor with scripts/editor/probe.py on a project written by scripts/host/make_project.py, as the test of macOS 26.6.2 without Xcode.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/299",
   "sources": {
     "requirements": {
@@ -1305,7 +1342,7 @@
       "start": "bbb4edc986fbf271d42b0620fd9c30a21f041640 (the host-inspection commit of work/c278-unreal-trial), with main 209d56bb merged in at 11f656d9",
       "reason": "Keeps the opening integration documentation-only while PHASE-004's sources, scripts and code are on work/c278-unreal-trial; a separate scope of one integration, which depends only on main and on the shared REQ-002 record (OK-ENG-009 section 4).",
       "reconciliation": "After its merge, work/c278-unreal-trial merges the resulting main; where both branches changed the same record, the work branch's version, which carries the same fixes and its later state, is kept.",
-      "disposition": "planned: deleted by GitHub on merge (delete_branch_on_merge), then the worktree removed once it holds nothing unpublished; recorded as observed after the merge"
+      "disposition": "merged by PR301 at 4581ee02; GitHub deleted the remote branch on merge (observed absent at 2026-12-01T03:41Z); the local branch and its worktree were removed after the merge"
     },
     {
       "name": "work/c278-review",
@@ -1313,7 +1350,16 @@
       "role": "the review worktree's local branch at the candidate (DEC-015)",
       "start": "6192532c26904e833b543934d0fe07460d705ff7",
       "reason": "A reviewer works in its own worktree and writes only its review record.",
-      "disposition": "local only, never pushed; its REVIEW.md is copied into the candidate; reset to each later candidate for a re-review, and removed at closing"
+      "disposition": "local only, never pushed; kept for review 1 of the result, then removed at closing"
+    }
+  ],
+  "integrations": [
+    {
+      "name": "opening records",
+      "pull_request": "https://github.com/Omegapy/OntoKin/pull/301",
+      "merge_commit": "4581ee02cb066caf3c5b254fb9536c5dab26b096",
+      "lease": "acquired ef4ed862, released 3be43f89",
+      "record": "docs/engineering/unreal-trial-c278/INTEGRATION.json"
     }
   ]
 }

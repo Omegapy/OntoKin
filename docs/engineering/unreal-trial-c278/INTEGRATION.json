@@ -16,7 +16,7 @@
     {
       "name": "opening records",
       "plan_task": "TASK-006",
-      "state": "in review",
+      "state": "integrated",
       "gate": "The record of REQ-002 (written by C277) is on main; a short independent review of this scope's opening records; the lease.",
       "branch": "work/c278-opening",
       "owner": "c278-05a668fb02fb",
@@ -30,10 +30,46 @@
         {
           "commit": "64d49d746177e388b5594d70643b037342797779",
           "review": "evidence/review-0/REVIEW-2.md: REQ-001 and REQ-002 accepted on their lines; candidate not yet accepted; mandatory N1 to N3"
+        },
+        {
+          "commit": "14d2a98eb7190ef4b137c1ec65acc5efc1c501e0",
+          "review": "evidence/review-0/REVIEW-3.md: REQ-001 and REQ-002 accepted; N1 to N3 and P1 to P5 closed; accepted for integration; optional Q1 and Q2 left to the work branch, where review 1 of the result sees them"
         }
       ],
       "reconciliation_after_merge": "work/c278-unreal-trial merges the resulting main and keeps its own versions of the records that both branches changed",
-      "branch_disposition_planned": "deleted by GitHub on merge; worktree removed once it holds nothing unpublished"
+      "branch_disposition_planned": "deleted by GitHub on merge; worktree removed once it holds nothing unpublished",
+      "pull_request": "https://github.com/Omegapy/OntoKin/pull/301",
+      "base_observed": "209d56bb676fe78d691939b6ca98c25cb2432321",
+      "lease": {
+        "owner": "c278-05a668fb02fb",
+        "acquired_at_utc": "2026-12-01T03:39:16Z",
+        "acquired_by": "ef4ed862774416fb9456b9adcaa696a936d1b9be (only parent 209d56bb, pushed without force and read back)",
+        "expiry_utc": "2026-12-01T04:09:16Z",
+        "released_at_utc": "2026-12-01T03:40:18Z (time written into STATUS)",
+        "released_by": "3be43f8997e52a388e201555df1d9709710d3d73 (only parent 4581ee02, pushed without force and read back as main)",
+        "unknown_writes": "none"
+      },
+      "merged_head": "6dc2e928db4e95dafa5c7496a981a6c84182140c (14d2a98e with review 0 round 3 taken in at c4b9fdae and main ef4ed862 merged in)",
+      "merge_commit": "4581ee02cb066caf3c5b254fb9536c5dab26b096",
+      "merged_at_utc": "2026-12-01T03:39:33Z",
+      "merge_method": "gh pr merge --merge --match-head-commit 6dc2e928 (expected-head merge)",
+      "resulting_main_checks": {
+        "tree": "4581ee02 in a clean detached worktree",
+        "interpreter": "the work worktree's .venv/bin/python (CPython 3.12.13)",
+        "results": {
+          "documentation verifier": "passed, no failures",
+          "tools/chat_workflow.py check": "passed (22 tasks)",
+          "knowledge-summary --check": "passed, no drift",
+          "checks/verify_req002_record.py": "28 of 28 found; both controls pass"
+        },
+        "not_run": "the focused tests of reference/, compare/ and scripts/editor/: those files are not on main yet (they come with the result); the routine driver, unit suite, conformance and source-to-GLB validation: no product file changed (DEC-014)",
+        "diff_check": "git diff --stat 209d56bb 4581ee02 -- ontokin tools tests examples pyproject.toml: empty"
+      },
+      "branch_disposition_observed": {
+        "remote": "refs/heads/work/c278-opening absent after the merge (git ls-remote at 2026-12-01T03:41Z): GitHub deleted it on merge",
+        "local": "branch and worktree ../OntoKin-worktrees/c278-opening removed after the merge (nothing unpublished: its head 6dc2e928 is in main)"
+      },
+      "work_branch_reconciliation": "work/c278-unreal-trial merged main 3be43f89; INTEGRATION.json taken from main, task.json kept from the work branch (both carried the same answers to review 0); every other C278 record was byte-identical on both sides"
     },
     {
       "name": "result",
