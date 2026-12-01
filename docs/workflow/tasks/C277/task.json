@@ -2021,9 +2021,18 @@
       ]
     },
     {
-      "name": "routine driver --full --force-agent at the reviewed candidate 96c6c342",
-      "command": "PATH=<node@22>:$PATH .venv/bin/python tools/check_local.py --full --force-agent --timeout 14400 --output-dir ../OntoKin-local/c277/checks/driver-96c6c342",
-      "result": "passed by the baseline rule: one unit failure and three skips, all main's known baseline; every other step passed; historical routes' answers equal the base's apart from the implementation identity",
+      "name": "routine driver --full --force-agent at 96c6c342, clean detached worktree",
+      "command": "PATH=<node@22>:$PATH .venv/bin/python tools/check_local.py --full --force-agent --timeout 14400 --output-dir <OntoKin-local>/c277/checks/driver-96c6c342",
+      "result": "failed",
+      "required": false,
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "routine driver at 96c6c342, classified against main's recorded run at caf2b649: known baseline only; historical routes' answers equal the base's apart from the implementation identity",
+      "command": "docs/engineering/stage2-geometry-c277/checks/compare_driver.py (CHECKS.json classification_96c6c342)",
+      "result": "passed",
       "required": true,
       "evidence": [
         "docs/engineering/stage2-geometry-c277/evidence/CHECKS.json"
