@@ -40,3 +40,10 @@ recorded in the report and corrected when the specimens are regenerated in the c
 The routine driver with `--full --force-agent`, the specimens built from source, the protocol
 cases and the focused subset are run again at the commit that carries this file and recorded in
 [CHECKS.json](../CHECKS.json).
+
+## Round 2
+
+The reviewer accepted `96c6c342` ([REVIEW-2.md](REVIEW-2.md), reviewer commit `b8c9cb3e`, copied
+unchanged): M1 and M2 closed, the optional dispositions and V1's deferral accepted. Its one new
+optional finding, **P1** (the audit said that the ring refusals name the parameter; they name the
+geometry and the separation), is corrected in the audit's line for REQ-015.
