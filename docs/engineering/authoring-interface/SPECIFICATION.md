@@ -361,6 +361,62 @@ Example `preview`:
 {"operation": "preview", "arguments": {}}
 ```
 
+## The highlight-line diagnostic (C279)
+
+Added on 2026-12-01 (America/Denver) by C279 (DEC-014 of PLAN-20261201-C5F03166), before its
+implementation. It is a **host diagnostic**, not an operation of the interface:
+
+- the adapter's tool list, every operation and every result are unchanged;
+- its images are not artifacts of the interface, so no `ontokin-author://` URI names them, the adapter
+  lists none, and the model does not receive them.
+
+**The command.** It is run on the host, never by a client:
+
+```text
+python -m ontokin.authoring highlight --store STORE --project PROJECT --outputs OUTPUTS \
+    --blender PINNED_BLENDER --directory HOST_DIRECTORY [--revision ACCEPTED] [--framing-of IMAGE]
+```
+
+**Input.** It renders the GLB of one accepted revision (by default the accepted one). The GLB is
+obtained through the service, as for a preview, and is not exported a second way. A revision that was
+never accepted is refused, and so is a renderer whose SHA-256 differs from the pin (Blender 5.2.5).
+The command takes no script, path or renderer argument from a client. Its settings are committed in
+`ontokin/authoring/preview_settings.py` as `HIGHLIGHT_SETTINGS`, and no request can change them.
+
+**The studio.** The preview's renderer, framing rule and import check apply, with three differences:
+
+- for this view only, every imported material is replaced by one polished metal (base color 0.9,
+  metallic 1, roughness 0.02);
+- there is no ground and there are no lamps;
+- the world is a regular pattern of bright and dark bands of elevation, 9 bands with a threshold of
+  0.55.
+
+A smooth region then reflects evenly running lines, while an unintended wave, kink or crease
+disturbs them. A declared sharp edge or an opening shows as a deliberate break.
+
+**Views.** The sheet holds four views: side, front three-quarter, rear three-quarter, and a top
+three-quarter, each labelled with the revision.
+
+**Comparable pairs.** For a before-and-after pair, `--framing-of` keeps the framing of an earlier view.
+If the object no longer fits that framing, the view reports `framing_state: changed`, and a second
+pair is rendered under the later framing for both revisions.
+
+**The record.** Each view is written, only after Blender has ended with success and its record and
+image verify, to the host directory as `SHA256.png` with `SHA256.binding.json` and a line of
+`index.jsonl`. The binding names:
+
+- the source revision and the GLB's SHA-256;
+- the camera (framing) and the pattern settings;
+- the renderer's version and pinned hash;
+- the settings' SHA-256.
+
+The PNG carries the same binding in a text chunk. A view is current only for the accepted revision
+under the committed settings, and a later accepted revision makes it stale.
+
+**Failure.** A missing or changed renderer, a Blender failure, a passed time limit (300 s by default)
+or a failed import check writes nothing to the directory. The revision and its artifacts stay as
+they were.
+
 ## Limits and known failures
 
 - Experimental: one source profile for each project, construction-0.1 or parametric-0.1, through
@@ -423,3 +479,8 @@ Example `preview`:
   failures and the card no longer list them. The rule, the refusal (`OKL-E-ID`, LANG-007) and
   every argument, result field and outcome keep their meaning, so the identifier stays
   `ontokin.author/0.2`.
+- **2026-12-01 (America/Denver), C279, before its implementation.** The section "The highlight-line
+  diagnostic" adds a host command that renders a band-reflection view of an accepted revision's GLB
+  (DEC-014). The adapter's tools, operations and results are unchanged, so the identifier stays
+  `ontokin.author/0.2`. The discovery catalog and the parametric help name the bounded joint of the
+  parametric specification's section 4.6.
