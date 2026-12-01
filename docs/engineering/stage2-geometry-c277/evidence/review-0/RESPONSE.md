@@ -14,3 +14,14 @@
 | O5: no record stated GOAL's wording as treated approved | optional, taken | `task.json` `sources.goal_wording` and SESSION.md state it, citing C276's OWNER-DECISIONS. |
 
 The changed files are re-reviewed by the same reviewer (REVIEW-2.md).
+
+## Round 2
+
+[REVIEW-2.md](REVIEW-2.md), copied unchanged from the reviewer's commit `c1ef6840` on
+`work/c277-review`, inspected `5bfb182f` and **accepts** the opening records for integration:
+M1, M2 and O1 to O5 resolved. Two new optional findings:
+
+| Finding | Kind | Disposition |
+| --- | --- | --- |
+| N1: the quotation check compares block quotes and table rows as substrings and does not check that a table is complete | optional, not taken now | The record is correct by two independent comparisons (the reviewer's own and the script's). The script is a helper for later edits of the record, not the acceptance evidence; a stricter form (whole-line equality and table completeness) is left for any later change of the record. |
+| N2: the four controls of round 1 have no durable log | optional, not taken now | The controls were run on scratch copies outside the repository and are described in the table above; the reviewer re-ran its own controls in round 2. No later step depends on them. |
