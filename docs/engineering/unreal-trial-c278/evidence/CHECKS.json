@@ -1,0 +1,109 @@
+{
+  "schema": "ontokin.c278.checks/1",
+  "task": "TASK-027",
+  "candidate": "39b8cd51a5d3526668c5f2dbccda40ceaf285c45",
+  "ran_utc": {
+    "from": "2026-12-01T18:50:30Z",
+    "to": "2026-12-01T18:50:37Z"
+  },
+  "executor": "the owner's prepared environment, the worktree's .venv/bin/python (CPython 3.12.13), macOS 26.6.2 arm64",
+  "checks": [
+    {
+      "name": "documentation verifier",
+      "command": ".venv/bin/python -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+      "exit_code": 0,
+      "result": "passed, failures []"
+    },
+    {
+      "name": "workflow check",
+      "command": ".venv/bin/python -B tools/chat_workflow.py check",
+      "exit_code": 0,
+      "result": "Workflow structure passed (22 tasks)"
+    },
+    {
+      "name": "knowledge-summary drift",
+      "command": ".venv/bin/python -B tools/chat_workflow.py knowledge-summary --check",
+      "exit_code": 0,
+      "result": "passed, drift false"
+    },
+    {
+      "name": "focused tests: compare",
+      "command": "TMPDIR=<resolved> .venv/bin/python -B -m unittest discover -s docs/engineering/unreal-trial-c278/compare -v",
+      "exit_code": 0,
+      "result": "Ran 22 tests, OK"
+    },
+    {
+      "name": "focused tests: reference",
+      "command": "TMPDIR=<resolved> .venv/bin/python -B -m unittest discover -s docs/engineering/unreal-trial-c278/reference -v",
+      "exit_code": 0,
+      "result": "Ran 10 tests, OK"
+    },
+    {
+      "name": "focused tests: editor conversions",
+      "command": ".venv/bin/python -B -m unittest discover -s docs/engineering/unreal-trial-c278/scripts/editor -v",
+      "exit_code": 0,
+      "result": "Ran 4 tests, OK"
+    },
+    {
+      "name": "REQ-002 quotation check",
+      "command": ".venv/bin/python -B docs/engineering/unreal-trial-c278/checks/verify_req002_record.py",
+      "exit_code": 0,
+      "result": "0 missing; control 1 True; control 2 28 of 28"
+    },
+    {
+      "name": "outputs manifest",
+      "command": ".venv/bin/python -B docs/engineering/unreal-trial-c278/scripts/host/verify_outputs.py --base <directory holding OntoKin-local> --second-copy <second copy>",
+      "exit_code": 0,
+      "result": "571 listed, 571 checked, 0 problems; second copy 129 checked, 0 problems, none missing"
+    },
+    {
+      "name": "input reproduction on the candidate",
+      "command": ".venv/bin/python -B docs/engineering/unreal-trial-c278/scripts/host/deliver_inputs.py --out <OntoKin-local>/c278/scratch/reproduce-7 --check docs/engineering/unreal-trial-c278/evidence/INPUTS.json",
+      "exit_code": 0,
+      "result": "reproduced: true"
+    },
+    {
+      "name": "no product change by the scope",
+      "command": "git diff --name-status 8b489fc2...HEAD -- ontokin pyproject.toml tests tools",
+      "exit_code": 0,
+      "result": "no output: the scope changes nothing there"
+    },
+    {
+      "name": "the scope's whole change",
+      "command": "git diff --name-status 8b489fc2...HEAD",
+      "exit_code": 0,
+      "result": "78 files: docs/engineering/unreal-trial-c278 (66), examples/unreal-trial (7), docs/workflow/tasks/C278 (2), docs/engineering/unreal-editor-boundary/BOUNDARY.md, one link in docs/engineering/semantic-export-c210/UNREAL-INTEROP.md, one row in docs/README.md"
+    }
+  ],
+  "base_diff_note": "git diff --name-status 95892ba5 HEAD -- ontokin pyproject.toml tests tools lists 42 entries; all come from main (C277's PR300, PR302 and PR303) merged into the work branch, none from this scope (the three-dot diff above is empty).",
+  "not_run": [
+    {
+      "check": "tools/check_local.py (routine driver)",
+      "reason": "DEC-014 names the checks for this scope; the scope changes no product code, test or tool, and nothing in tests, tools or the package sweeps over examples/ (searched 2026-12-01)"
+    },
+    {
+      "check": "the unit test suite and conformance",
+      "reason": "no runtime or semantic change"
+    },
+    {
+      "check": "hosted CI",
+      "reason": "not used (OK-ENG-006)"
+    }
+  ],
+  "main_known_failures": "not applicable: no check that the scope requires fails on the candidate",
+  "resulting_main": "pending: run in a clean detached worktree of the resulting main at TASK-030",
+  "candidate_note": "the checks ran on a clean checkout of this commit (git status empty before and after); the commit that adds this record changes only CHECKS.json, PRESERVATION.json, task.json and SESSION.md",
+  "earlier_runs": [
+    {
+      "candidate": "945c300238a03ad012ac3c190abd5c93030407a8",
+      "ran_utc": "2026-12-01T18:20:57Z to 2026-12-01T18:21:04Z",
+      "result": "the same checks passed; verify_outputs.py then listed 537 entries (the candidate of review 1)"
+    },
+    {
+      "candidate": "fe91e1e3b396ea4915cf018d85721fce245290ec",
+      "ran_utc": "2026-12-01T17:47:21Z to 17:47:24Z",
+      "result": "the same checks passed; verify_outputs.py then listed 427 entries"
+    }
+  ],
+  "fresh_checkout_rerun": "FRESH-RERUN.json: RERUN.md followed from a clean detached worktree of 7cf09b9e with the pinned engine, 2026-12-01 18:41:39Z to 18:42:46Z; both cases' tracks equal the judged runs'"
+}

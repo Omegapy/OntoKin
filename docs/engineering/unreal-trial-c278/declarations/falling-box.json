@@ -1,0 +1,228 @@
+{
+  "schema": "ontokin.c278.trial-declaration/1",
+  "status": "Trial declaration (REQ-011, DEC-010). Values marked origin 'trial' are supplied by this trial because construction-0.1 and ontokin.semantic-export/0.1 cannot state them; they are not source meaning. Values marked origin 'sidecar' are read from the revision-bound sidecar by the committed editor scripts.",
+  "units": {
+    "length": "m",
+    "mass": "kg",
+    "time": "s",
+    "angle": "rad",
+    "inertia": "kg m^2",
+    "frames": "source frames: right-handed, +Y up (sidecar coordinates)"
+  },
+  "object": "falling-box",
+  "binding": {
+    "source": "examples/unreal-trial/falling-box/main.ok",
+    "source_sha256": "sha256:0a197cd30f3d6faa28542b47ead74d53e0b25bcd5d122fb97067bab179592768",
+    "accepted_revision": "sha256:48db56e69cebf3f39397eaf149acfb8298f29d2414f545c44fff01e99dae4f40",
+    "glb_sha256": "sha256:af3f05aa9ad44c03715c79ea20bce2fecd256f9e0ab2ea3eb806bf02990754d3",
+    "glb_bytes": 24104,
+    "sidecar_sha256": "sha256:babd68bb588d69229848e5c909c24c7cffaa249263a1a87ceb14ecd1baba8d95",
+    "source_commit": "9aba16f46745f2a8769bcd06ec7de141373793e5"
+  },
+  "simulated": true,
+  "values": [
+    {
+      "value": "parts, identities, GLB nodes, world placements at t=0, box sizes, sites",
+      "origin": "sidecar",
+      "where": "objects[], sites[]"
+    },
+    {
+      "value": "gravity",
+      "origin": "sidecar",
+      "where": "scene.gravity_m_per_s2",
+      "declared": [
+        0.0,
+        -9.81,
+        0.0
+      ],
+      "unit": "m/s^2",
+      "frame": "world"
+    },
+    {
+      "value": "duration of the case",
+      "origin": "sidecar",
+      "where": "scene.duration_seconds",
+      "declared": 2.0,
+      "unit": "s"
+    },
+    {
+      "part": "crate",
+      "element_id": "unreal-falling-box/drop/crate",
+      "value": "simulated dynamically (rigid body)",
+      "origin": "trial",
+      "declared": true
+    },
+    {
+      "part": "crate",
+      "element_id": "unreal-falling-box/drop/crate",
+      "value": "mass",
+      "origin": "trial",
+      "declared": 2.0,
+      "unit": "kg"
+    },
+    {
+      "part": "crate",
+      "element_id": "unreal-falling-box/drop/crate",
+      "value": "center of mass",
+      "origin": "trial",
+      "declared": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit": "m",
+      "frame": "crate.frame (the part frame; the box's center)"
+    },
+    {
+      "part": "crate",
+      "element_id": "unreal-falling-box/drop/crate",
+      "value": "principal inertia about the center of mass, a uniform solid box of the proxy's size",
+      "origin": "trial",
+      "declared": [
+        0.017083333333333332,
+        0.025416666666666664,
+        0.021666666666666667
+      ],
+      "unit": "kg m^2",
+      "frame": "crate.frame axes (x, y, z)",
+      "derivation": "I = m/12 (b^2+c^2, a^2+c^2, a^2+b^2) with a, b, c = 0.30, 0.20, 0.25 m and m = 2.0 kg"
+    },
+    {
+      "part": "crate",
+      "element_id": "unreal-falling-box/drop/crate",
+      "value": "collision proxy",
+      "origin": "trial",
+      "declared": {
+        "shape": "box",
+        "size": [
+          0.3,
+          0.2,
+          0.25
+        ],
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "unit": "m",
+      "frame": "crate.frame",
+      "visual_mesh": {
+        "shape": "box",
+        "size": [
+          0.3,
+          0.2,
+          0.25
+        ]
+      },
+      "use_complex_as_simple": false
+    },
+    {
+      "part": "crate",
+      "element_id": "unreal-falling-box/drop/crate",
+      "value": "initial linear and angular velocity",
+      "origin": "trial",
+      "declared": {
+        "linear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "unit": "m/s, rad/s",
+      "frame": "world",
+      "note": "equal to the sidecar's prescribed initial values, which describe prescribed motion and not a dynamic state"
+    },
+    {
+      "part": "crate",
+      "element_id": "unreal-falling-box/drop/crate",
+      "value": "linear and angular damping",
+      "origin": "trial",
+      "declared": {
+        "linear": 0.0,
+        "angular": 0.0
+      },
+      "unit": "1/s",
+      "note": "overrides the engine's default linear damping so that the motion before contact is free fall"
+    },
+    {
+      "part": "floor",
+      "element_id": "unreal-falling-box/drop/floor",
+      "value": "static (not simulated), collides",
+      "origin": "trial",
+      "declared": true
+    },
+    {
+      "part": "floor",
+      "element_id": "unreal-falling-box/drop/floor",
+      "value": "collision proxy",
+      "origin": "trial",
+      "declared": {
+        "shape": "box",
+        "size": [
+          3.0,
+          0.1,
+          3.0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "unit": "m",
+      "frame": "floor.frame",
+      "visual_mesh": {
+        "shape": "box",
+        "size": [
+          3.0,
+          0.1,
+          3.0
+        ]
+      },
+      "use_complex_as_simple": false
+    },
+    {
+      "value": "control gravity for REQ-017 (control run only)",
+      "origin": "trial",
+      "declared": [
+        0.0,
+        -4.905,
+        0.0
+      ],
+      "unit": "m/s^2",
+      "frame": "world"
+    },
+    {
+      "value": "friction, restitution and contact parameters",
+      "origin": "engine default",
+      "declared": null,
+      "note": "Not declared: the motion after contact is observed, not judged. The engine's values are recorded among the run's settings (REQ-011)."
+    }
+  ],
+  "parts": {
+    "crate": {
+      "element_id": "unreal-falling-box/drop/crate"
+    },
+    "floor": {
+      "element_id": "unreal-falling-box/drop/floor"
+    }
+  }
+}

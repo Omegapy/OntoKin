@@ -1,0 +1,34 @@
+ontokin "0.2";
+module UnrealFallingBox @ "unreal-falling-box";
+profile "construction-0.1";
+
+// C278 falling box for the Unreal Engine 5.8.4 feasibility trial (REQ-014, DEC-009): a box above
+// a floor. It authors no motion. This profile cannot declare a box body, an enabled collision or
+// a dynamic body; the trial declaration docs/engineering/unreal-trial-c278/declarations/
+// falling-box.json supplies them for this source revision and GLB (REQ-011).
+
+private class Slab @ "slab" {
+    geometry = box(vec3(3.0[m], 0.10[m], 3.0[m]));
+    appearance = rgba(0.55, 0.55, 0.55, 1);
+}
+
+private class Crate @ "crate" {
+    geometry = box(vec3(0.30[m], 0.20[m], 0.25[m]));
+    appearance = rgba(0.85, 0.55, 0.15, 1);
+    public site bottom @ "bottom" {
+        pose = pose(self.frame, vec3(0[m], -0.10[m], 0[m]), quat(1, 0, 0, 0));
+        interface = "mount.point";
+        size = 0[m];
+    }
+}
+
+scene Drop @ "drop" {
+    duration = 2[s];
+    gravity = vector(world, 0[m/s^2], -9.81[m/s^2], 0[m/s^2]);
+    object floor @ "floor": Slab {
+        placement = pose(world, vec3(0[m], -0.05[m], 0[m]), quat(1, 0, 0, 0));
+    }
+    object crate @ "crate": Crate {
+        placement = pose(world, vec3(0[m], 1.10[m], 0[m]), quat(0.984807753012208, 0, 0.17364817766693, 0));
+    }
+}

@@ -1,0 +1,361 @@
+{
+  "schema": "ontokin.c278.falling-box/1",
+  "task": "TASK-018",
+  "engine_report": {
+    "mass_kg": 1.9999998807907104,
+    "inertia_kg_cm2": [
+      170.8333282470703,
+      216.6666717529297,
+      254.1666717529297
+    ],
+    "collision": {
+      "static_mesh": "/Game/C278/falling_box/Imported/falling-box/StaticMeshes/box1.box1",
+      "boxes": [
+        {
+          "center_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": {
+            "roll": 0.0,
+            "pitch": 0.0,
+            "yaw": 0.0
+          },
+          "size_cm": [
+            30.000001907348633,
+            25.0,
+            20.0
+          ]
+        }
+      ],
+      "element_counts": {
+        "box_elems": 1,
+        "sphere_elems": 0,
+        "sphyl_elems": 0,
+        "convex_elems": 0
+      },
+      "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+    },
+    "world_gravity_simulation": {
+      "global_gravity_set": true,
+      "global_gravity_z_cm_s2": -981.0
+    },
+    "declared": {
+      "mass_kg": 2.0,
+      "inertia_kg_cm2_engine_axes": [
+        170.8333,
+        216.6667,
+        254.1667
+      ],
+      "proxy_cm": [
+        30.0,
+        25.0,
+        20.0
+      ],
+      "gravity_cm_s2": -981.0
+    }
+  },
+  "runs": [
+    {
+      "run": "falling-box-final-1",
+      "location": "../OntoKin-local/c278/runs/falling-box-final-1",
+      "started_at_utc": "2026-12-01T17:16:02Z",
+      "ended_at_utc": "2026-12-01T17:16:24Z",
+      "script_sha256": "6a94db95c938fc835d80ee00810e9b1d6fd61c6536efc179a69b67a3e713bb2f",
+      "editor_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
+      "developer_tools": {
+        "xcode_select_print_path": "/Applications/Xcode.app/Contents/Developer",
+        "xcodebuild_version": "Xcode 27.2\nBuild version 27B52",
+        "metal_version": [
+          "Apple metal version 32023.922 (metalfe-32023.922.4)"
+        ]
+      },
+      "W_r": 0.03333333134651184,
+      "W_s": 0.10000000149011612,
+      "W_0": 0.1666666716337204,
+      "W_stop": 2.2833334486931562,
+      "physics_step_s": 0.01666666699999997,
+      "samples": {
+        "unreal-falling-box/drop/crate": 63,
+        "unreal-falling-box/drop/floor": 1
+      },
+      "capture_notes": {
+        "unreal-falling-box/drop/floor": "no key in the take: the part never moved, and its pose is the take's default transform, given at t = 0"
+      },
+      "tracks_sha256": "bec80c4b1370fa4c66081a630dfc0a7c1b26976aad9d20f93c502ac56d058e76",
+      "timeline": {
+        "physics_step_s": 0.01666666699999997,
+        "parts": {
+          "unreal-falling-box/drop/crate": {
+            "samples_in_window": 25,
+            "expected": 25,
+            "gaps": [],
+            "gap_count": 0,
+            "unchanged_steps": [],
+            "unchanged_count": 0,
+            "regular": true
+          }
+        },
+        "regular": true,
+        "until_s": 0.4
+      },
+      "check": {
+        "passed": true,
+        "samples_judged": 24,
+        "window_s": 0.4,
+        "gravity": 9.81,
+        "physics_step_s": 0.01666666699999997,
+        "worst": {
+          "height": 0.03270016787284452,
+          "height_ratio": 0.9703313791163689,
+          "drift": 0.0,
+          "rotation": 9.882248408477068e-09
+        },
+        "observed": {
+          "first_departure_from_free_fall_s": 0.466666663,
+          "predicted_contact_s": 0.4515236463683121,
+          "lowest_corner_m": -0.0012228005772657036,
+          "penetration_m": 0.0012228005772657036,
+          "final": {
+            "t": 1.03333333,
+            "position_m": [
+              -0.03083325937129598,
+              0.09999459860126367,
+              0.009511225134961597
+            ]
+          },
+          "max_speed_last_0.5_s_m_per_s": 0.713916357178224
+        }
+      }
+    },
+    {
+      "run": "falling-box-final-2",
+      "location": "../OntoKin-local/c278/runs/falling-box-final-2",
+      "started_at_utc": "2026-12-01T17:16:24Z",
+      "ended_at_utc": "2026-12-01T17:16:46Z",
+      "script_sha256": "6a94db95c938fc835d80ee00810e9b1d6fd61c6536efc179a69b67a3e713bb2f",
+      "editor_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
+      "developer_tools": {
+        "xcode_select_print_path": "/Applications/Xcode.app/Contents/Developer",
+        "xcodebuild_version": "Xcode 27.2\nBuild version 27B52",
+        "metal_version": [
+          "Apple metal version 32023.922 (metalfe-32023.922.4)"
+        ]
+      },
+      "W_r": 0.03333333134651184,
+      "W_s": 0.10000000149011612,
+      "W_0": 0.1666666716337204,
+      "W_stop": 2.2833334486931562,
+      "physics_step_s": 0.01666666699999997,
+      "samples": {
+        "unreal-falling-box/drop/crate": 63,
+        "unreal-falling-box/drop/floor": 1
+      },
+      "capture_notes": {
+        "unreal-falling-box/drop/floor": "no key in the take: the part never moved, and its pose is the take's default transform, given at t = 0"
+      },
+      "tracks_sha256": "bec80c4b1370fa4c66081a630dfc0a7c1b26976aad9d20f93c502ac56d058e76",
+      "timeline": {
+        "physics_step_s": 0.01666666699999997,
+        "parts": {
+          "unreal-falling-box/drop/crate": {
+            "samples_in_window": 25,
+            "expected": 25,
+            "gaps": [],
+            "gap_count": 0,
+            "unchanged_steps": [],
+            "unchanged_count": 0,
+            "regular": true
+          }
+        },
+        "regular": true,
+        "until_s": 0.4
+      },
+      "check": {
+        "passed": true,
+        "samples_judged": 24,
+        "window_s": 0.4,
+        "gravity": 9.81,
+        "physics_step_s": 0.01666666699999997,
+        "worst": {
+          "height": 0.03270016787284452,
+          "height_ratio": 0.9703313791163689,
+          "drift": 0.0,
+          "rotation": 9.882248408477068e-09
+        },
+        "observed": {
+          "first_departure_from_free_fall_s": 0.466666663,
+          "predicted_contact_s": 0.4515236463683121,
+          "lowest_corner_m": -0.0012228005772657036,
+          "penetration_m": 0.0012228005772657036,
+          "final": {
+            "t": 1.03333333,
+            "position_m": [
+              -0.03083325937129598,
+              0.09999459860126367,
+              0.009511225134961597
+            ]
+          },
+          "max_speed_last_0.5_s_m_per_s": 0.713916357178224
+        }
+      }
+    },
+    {
+      "run": "falling-box-final-3",
+      "location": "../OntoKin-local/c278/runs/falling-box-final-3",
+      "started_at_utc": "2026-12-01T17:16:46Z",
+      "ended_at_utc": "2026-12-01T17:17:08Z",
+      "script_sha256": "6a94db95c938fc835d80ee00810e9b1d6fd61c6536efc179a69b67a3e713bb2f",
+      "editor_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
+      "developer_tools": {
+        "xcode_select_print_path": "/Applications/Xcode.app/Contents/Developer",
+        "xcodebuild_version": "Xcode 27.2\nBuild version 27B52",
+        "metal_version": [
+          "Apple metal version 32023.922 (metalfe-32023.922.4)"
+        ]
+      },
+      "W_r": 0.03333333134651184,
+      "W_s": 0.10000000149011612,
+      "W_0": 0.1666666716337204,
+      "W_stop": 2.2833334486931562,
+      "physics_step_s": 0.01666666699999997,
+      "samples": {
+        "unreal-falling-box/drop/crate": 63,
+        "unreal-falling-box/drop/floor": 1
+      },
+      "capture_notes": {
+        "unreal-falling-box/drop/floor": "no key in the take: the part never moved, and its pose is the take's default transform, given at t = 0"
+      },
+      "tracks_sha256": "bec80c4b1370fa4c66081a630dfc0a7c1b26976aad9d20f93c502ac56d058e76",
+      "timeline": {
+        "physics_step_s": 0.01666666699999997,
+        "parts": {
+          "unreal-falling-box/drop/crate": {
+            "samples_in_window": 25,
+            "expected": 25,
+            "gaps": [],
+            "gap_count": 0,
+            "unchanged_steps": [],
+            "unchanged_count": 0,
+            "regular": true
+          }
+        },
+        "regular": true,
+        "until_s": 0.4
+      },
+      "check": {
+        "passed": true,
+        "samples_judged": 24,
+        "window_s": 0.4,
+        "gravity": 9.81,
+        "physics_step_s": 0.01666666699999997,
+        "worst": {
+          "height": 0.03270016787284452,
+          "height_ratio": 0.9703313791163689,
+          "drift": 0.0,
+          "rotation": 9.882248408477068e-09
+        },
+        "observed": {
+          "first_departure_from_free_fall_s": 0.466666663,
+          "predicted_contact_s": 0.4515236463683121,
+          "lowest_corner_m": -0.0012228005772657036,
+          "penetration_m": 0.0012228005772657036,
+          "final": {
+            "t": 1.03333333,
+            "position_m": [
+              -0.03083325937129598,
+              0.09999459860126367,
+              0.009511225134961597
+            ]
+          },
+          "max_speed_last_0.5_s_m_per_s": 0.713916357178224
+        }
+      }
+    }
+  ],
+  "identical_tracks": true,
+  "control": {
+    "run": "falling-box-control-final-1",
+    "location": "../OntoKin-local/c278/runs/falling-box-control-final-1",
+    "started_at_utc": "2026-12-01T17:18:18Z",
+    "ended_at_utc": "2026-12-01T17:18:40Z",
+    "script_sha256": "6a94db95c938fc835d80ee00810e9b1d6fd61c6536efc179a69b67a3e713bb2f",
+    "editor_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
+    "developer_tools": {
+      "xcode_select_print_path": "/Applications/Xcode.app/Contents/Developer",
+      "xcodebuild_version": "Xcode 27.2\nBuild version 27B52",
+      "metal_version": [
+        "Apple metal version 32023.922 (metalfe-32023.922.4)"
+      ]
+    },
+    "W_r": 0.03333333134651184,
+    "W_s": 0.10000000149011612,
+    "W_0": 0.1666666716337204,
+    "W_stop": 2.2833334486931562,
+    "physics_step_s": 0.01666666699999997,
+    "samples": {
+      "unreal-falling-box/drop/crate": 85,
+      "unreal-falling-box/drop/floor": 1
+    },
+    "capture_notes": {
+      "unreal-falling-box/drop/floor": "no key in the take: the part never moved, and its pose is the take's default transform, given at t = 0"
+    },
+    "tracks_sha256": "e4c434d4c8e1986549c5b70d0e2f728e3fc34724de61907230a53b7943e8deb3",
+    "timeline": {
+      "physics_step_s": 0.01666666699999997,
+      "parts": {
+        "unreal-falling-box/drop/crate": {
+          "samples_in_window": 25,
+          "expected": 25,
+          "gaps": [],
+          "gap_count": 0,
+          "unchanged_steps": [],
+          "unchanged_count": 0,
+          "regular": true
+        }
+      },
+      "regular": true,
+      "until_s": 0.4
+    },
+    "check": {
+      "passed": true,
+      "samples_judged": 24,
+      "window_s": 0.4,
+      "gravity": 4.905,
+      "physics_step_s": 0.01666666699999997,
+      "worst": {
+        "height": 0.016350083936422344,
+        "height_ratio": 0.9423679391254136,
+        "drift": 0.0,
+        "rotation": 9.882248408477068e-09
+      },
+      "observed": {
+        "first_departure_from_free_fall_s": 0.649999997,
+        "predicted_contact_s": 0.6385508644262202,
+        "lowest_corner_m": -0.0006428296401617406,
+        "penetration_m": 0.0006428296401617406,
+        "final": {
+          "t": 1.399999997,
+          "position_m": [
+            -0.028917820598381758,
+            0.09999983617246755,
+            0.015397114929686859
+          ]
+        },
+        "max_speed_last_0.5_s_m_per_s": 0.5611779798358902
+      }
+    },
+    "requirement": "at t = 0.40 s the control differs from the 9.81 reference by more than the bound; predicted difference 0.392 m",
+    "y_control_m": 0.6912499457914355,
+    "y_normal_m": 0.28249986774101327,
+    "ref_9_81_m": 0.3151999999999999,
+    "control_minus_ref_9_81_m": 0.3760499457914356,
+    "bound_m": 0.0337,
+    "exceeds_bound": true,
+    "captured_difference_m": 0.40875007805042224,
+    "predicted_difference_m": 0.3924000000000001,
+    "stepping_term_m": 0.01635
+  },
+  "result": "passed"
+}

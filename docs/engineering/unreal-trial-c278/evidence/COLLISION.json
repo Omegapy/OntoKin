@@ -1,0 +1,353 @@
+{
+  "schema": "ontokin.c278.collision/1",
+  "task": "TASK-016",
+  "source_runs": [
+    "falling-box-final-1",
+    "pendulum-final-1"
+  ],
+  "bodies": {
+    "unreal-falling-box/drop/crate": {
+      "case": "falling-box",
+      "engine_report": {
+        "static_mesh": "/Game/C278/falling_box/Imported/falling-box/StaticMeshes/box1.box1",
+        "boxes": [
+          {
+            "center_cm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation_deg": {
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "size_cm": [
+              30.000001907348633,
+              25.0,
+              20.0
+            ]
+          }
+        ],
+        "element_counts": {
+          "box_elems": 1,
+          "sphere_elems": 0,
+          "sphyl_elems": 0,
+          "convex_elems": 0
+        },
+        "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+      },
+      "declared_proxy_cm": {
+        "size": [
+          30.0,
+          25.0,
+          20.0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visual_mesh_size_cm": [
+        30.0,
+        25.0,
+        20.0
+      ],
+      "body_in_editor": {
+        "simulate_physics": false,
+        "enable_gravity": true,
+        "linear_damping": 0.0,
+        "angular_damping": 0.0,
+        "inertia_conditioning": false,
+        "override_mass": true,
+        "mass_in_kg_override": 2.0,
+        "use_ccd": false,
+        "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+        "mobility": "<ComponentMobility.MOVABLE: 2>"
+      },
+      "body_at_W0": {
+        "body": {
+          "simulate_physics": true,
+          "enable_gravity": true,
+          "linear_damping": 0.0,
+          "angular_damping": 0.0,
+          "inertia_conditioning": false,
+          "override_mass": true,
+          "mass_in_kg_override": 2.0,
+          "use_ccd": false,
+          "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "mobility": "<ComponentMobility.MOVABLE: 2>"
+        },
+        "mass_kg": 1.9999998807907104,
+        "inertia_kg_cm2": [
+          170.8333282470703,
+          216.6666717529297,
+          254.1666717529297
+        ],
+        "center_of_mass_cm": [
+          0.0,
+          0.0,
+          110.00000238418579
+        ],
+        "linear_velocity_cm_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity_deg_s": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "proxy_vs_visual_max_cm": 1.9073486328125e-06,
+      "proxy_vs_declared_max_cm": 1.9073486328125e-06,
+      "one_box_only": true
+    },
+    "unreal-falling-box/drop/floor": {
+      "case": "falling-box",
+      "engine_report": {
+        "static_mesh": "/Game/C278/falling_box/Imported/falling-box/StaticMeshes/box.box",
+        "boxes": [
+          {
+            "center_cm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation_deg": {
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "size_cm": [
+              300.0,
+              300.0,
+              10.0
+            ]
+          }
+        ],
+        "element_counts": {
+          "box_elems": 1,
+          "sphere_elems": 0,
+          "sphyl_elems": 0,
+          "convex_elems": 0
+        },
+        "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+      },
+      "declared_proxy_cm": {
+        "size": [
+          300.0,
+          300.0,
+          10.0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visual_mesh_size_cm": [
+        300.0,
+        300.0,
+        10.0
+      ],
+      "body_in_editor": {
+        "simulate_physics": false,
+        "enable_gravity": true,
+        "linear_damping": 0.009999999776482582,
+        "angular_damping": 0.0,
+        "inertia_conditioning": true,
+        "override_mass": false,
+        "mass_in_kg_override": 100.0,
+        "use_ccd": false,
+        "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+        "mobility": "<ComponentMobility.MOVABLE: 2>"
+      },
+      "body_at_W0": {
+        "body": {
+          "simulate_physics": false,
+          "enable_gravity": true,
+          "linear_damping": 0.009999999776482582,
+          "angular_damping": 0.0,
+          "inertia_conditioning": true,
+          "override_mass": false,
+          "mass_in_kg_override": 100.0,
+          "use_ccd": false,
+          "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "mobility": "<ComponentMobility.MOVABLE: 2>"
+        }
+      },
+      "proxy_vs_visual_max_cm": 0.0,
+      "proxy_vs_declared_max_cm": 0.0,
+      "one_box_only": true
+    },
+    "unreal-pendulum/swing/pendulum": {
+      "case": "pendulum",
+      "engine_report": {
+        "static_mesh": "/Game/C278/pendulum/Imported/pendulum/StaticMeshes/box.box",
+        "boxes": [
+          {
+            "center_cm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation_deg": {
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "size_cm": [
+              10.0,
+              10.0,
+              10.0
+            ]
+          }
+        ],
+        "element_counts": {
+          "box_elems": 1,
+          "sphere_elems": 0,
+          "sphyl_elems": 0,
+          "convex_elems": 0
+        },
+        "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+      },
+      "declared_proxy_cm": null,
+      "visual_mesh_size_cm": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "body_in_editor": {
+        "simulate_physics": false,
+        "enable_gravity": true,
+        "linear_damping": 0.009999999776482582,
+        "angular_damping": 0.0,
+        "inertia_conditioning": true,
+        "override_mass": false,
+        "mass_in_kg_override": 100.0,
+        "use_ccd": false,
+        "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+        "mobility": "<ComponentMobility.MOVABLE: 2>"
+      },
+      "body_at_W0": {
+        "body": {
+          "simulate_physics": false,
+          "enable_gravity": true,
+          "linear_damping": 0.009999999776482582,
+          "angular_damping": 0.0,
+          "inertia_conditioning": true,
+          "override_mass": false,
+          "mass_in_kg_override": 100.0,
+          "use_ccd": false,
+          "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "mobility": "<ComponentMobility.MOVABLE: 2>"
+        }
+      },
+      "proxy_vs_visual_max_cm": 0.0,
+      "one_box_only": true,
+      "note": "the anchor has no declared proxy; a box fitted to its mesh gives the constraint a body, and the constraint disables collision with the bar"
+    },
+    "unreal-pendulum/swing/pendulum/bar": {
+      "case": "pendulum",
+      "engine_report": {
+        "static_mesh": "/Game/C278/pendulum/Imported/pendulum/StaticMeshes/box1.box1",
+        "boxes": [
+          {
+            "center_cm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation_deg": {
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "size_cm": [
+              4.0,
+              4.0,
+              60.000003814697266
+            ]
+          }
+        ],
+        "element_counts": {
+          "box_elems": 1,
+          "sphere_elems": 0,
+          "sphyl_elems": 0,
+          "convex_elems": 0
+        },
+        "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+      },
+      "declared_proxy_cm": {
+        "size": [
+          4.0,
+          4.0,
+          60.0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visual_mesh_size_cm": [
+        4.0,
+        4.0,
+        60.0
+      ],
+      "body_in_editor": {
+        "simulate_physics": false,
+        "enable_gravity": true,
+        "linear_damping": 0.0,
+        "angular_damping": 0.0,
+        "inertia_conditioning": false,
+        "override_mass": true,
+        "mass_in_kg_override": 1.0,
+        "use_ccd": false,
+        "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+        "mobility": "<ComponentMobility.MOVABLE: 2>"
+      },
+      "body_at_W0": {
+        "body": {
+          "simulate_physics": true,
+          "enable_gravity": true,
+          "linear_damping": 0.0,
+          "angular_damping": 0.0,
+          "inertia_conditioning": false,
+          "override_mass": true,
+          "mass_in_kg_override": 1.0,
+          "use_ccd": false,
+          "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "mobility": "<ComponentMobility.MOVABLE: 2>"
+        },
+        "mass_kg": 0.9999999403953552,
+        "inertia_kg_cm2": [
+          301.3333740234375,
+          301.3333740234375,
+          2.6666665077209473
+        ],
+        "center_of_mass_cm": [
+          15.000000596046448,
+          0.0,
+          119.01923418045044
+        ],
+        "linear_velocity_cm_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity_deg_s": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "proxy_vs_visual_max_cm": 3.814697265625e-06,
+      "proxy_vs_declared_max_cm": 3.814697265625e-06,
+      "one_box_only": true
+    }
+  }
+}

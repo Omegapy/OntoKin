@@ -376,7 +376,7 @@
       "depends_on": [
         "TASK-005"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/INTEGRATION.json",
         "STATUS.md",
@@ -432,7 +432,7 @@
         "TASK-006",
         "TASK-007"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/evidence/UNREAL-DEPENDENCY.json",
         "docs/engineering/unreal-trial-c278/OWNER-STEPS.md",
@@ -449,7 +449,8 @@
         "Compare the dependency record's components and sizes with what the installer showed, and its locations with listings of the named directories and their sizes.",
         "Read OWNER-STEPS.md and BLOCKERS.md against the session's messages to the owner and expect each blocker to be reported once."
       ],
-      "note": "Started before its listed dependency TASK-006: the plan's entry condition for the download, the TRD's REQ-002 (line 5) and PLAN.md need only the record of REQ-002 on main, which held from d9b167fa (2026-12-01T03:05:35Z); the launcher was downloaded at 03:16:17Z. TASK-006 integrates this scope's own opening records and is not a condition of the download. Recorded as a departure from depends_on (review 0, P2)."
+      "note": "Started before its listed dependency TASK-006: the plan's entry condition for the download, the TRD's REQ-002 (line 5) and PLAN.md need only the record of REQ-002 on main, which held from d9b167fa (2026-12-01T03:05:35Z); the launcher was downloaded at 03:16:17Z. TASK-006 integrates this scope's own opening records and is not a condition of the download. Recorded as a departure from depends_on (review 0, P2).",
+      "verification_result": "2026-12-01T15:14Z to 15:18Z: the record of REQ-002 was on main from d9b167fa (03:05:35Z) before the launcher's download (03:16:17Z) and the engine's (about 14:57Z). The components and sizes in UNREAL-DEPENDENCY.json equal both screenshots of the installer's dialog, which this session viewed and hashed; the locations equal the listings of UE_5.8 and of the user's Library, with sizes from du -sk. B1 was recorded once in BLOCKERS.md and removed at about 14:57Z; OWNER-STEPS.md records the owner's words as read in the C277 session's transcript. Installed: 5.8.4, changelist 58902052, completed at about 15:02Z."
     },
     {
       "id": "TASK-009",
@@ -464,7 +465,7 @@
       "depends_on": [
         "TASK-008"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/evidence/UNREAL-DEPENDENCY.json",
         "docs/workflow/tasks/C278/task.json"
@@ -477,7 +478,9 @@
         "Start the editor by its command with a script that prints its version and build and the version of its interpreter, and compare the dependency record with the output.",
         "Run `shasum -a 256` on the editor's main executable and compare with the record.",
         "Run `.venv/bin/python tools/doctor_local.py` in the worktree and in the main checkout and expect the same readiness as before the installation."
-      ]
+      ],
+      "note": "First start 2026-12-01T15:16:43Z to 15:18:28Z: the editor stopped at the Metal renderer for want of Xcode (B2). A diagnostic start without a renderer (15:19:46Z to 15:22:53Z) ran the probe: version 5.8.4-58902052, Python 3.11.8, every planned API present. The doctor exited 0 in both checkouts before and after. TASK-009 stays in progress until the editor starts as the plan requires, or the owner decides otherwise.",
+      "verification_result": "2026-12-01T16:22:42Z to 16:24:37Z, run first-start-2: the editor started with its Metal renderer (SM6) with Xcode 27.2 and the Metal Toolchain 27B47; probe.py reported engine 5.8.4-58902052+++UE5+Release-5.8, build ++UE5+Release-5.8-CL-58902052 and embedded Python 3.11.8, equal to UNREAL-DEPENDENCY.json; shasum -a 256 of the editor executable equals the record (029ddb22…, also in run.json); tools/doctor_local.py exited 0 in both checkouts with the same readiness as before the installation. The process exited with 1 from a crash after 'LogExit: Exiting.', recorded."
     },
     {
       "id": "TASK-010",
@@ -491,7 +494,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "examples/unreal-trial/calibration/main.ok",
         "examples/unreal-trial/falling-box/main.ok",
@@ -511,8 +514,7 @@
         "Recompute the SHA-256 of each GLB and compare it and the revision with each sidecar's binding.",
         "Decode each GLB and list its animations and the nodes that they target.",
         "Run `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py` and `.venv/bin/python tools/chat_workflow.py check` after the new directory is added."
-      ],
-      "note": "On work/c278-unreal-trial this step is done (commits 9aba16f4 (sources), its delivery record and 72b78c20 (OUTPUTS.json)). Its files stay on that branch and are integrated with the result (DEC-005); this documentation-only copy of the record does not carry them, so the step cannot be marked done here."
+      ]
     },
     {
       "id": "TASK-011",
@@ -525,7 +527,7 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/declarations/calibration.json",
         "docs/engineering/unreal-trial-c278/declarations/falling-box.json",
@@ -543,7 +545,7 @@
         "Read the mapping table for a value without an origin and for a value that both the sidecar and the declaration state.",
         "Run `git diff --stat BASE HEAD -- ontokin` and expect no output."
       ],
-      "note": "On work/c278-unreal-trial this step is in_progress (commits 4972db7d (the declared side)). Its files stay on that branch and are integrated with the result (DEC-005); this documentation-only copy of the record does not carry them, so the step cannot be marked done here."
+      "note": "The declared side (the three declarations and the declared rows of MAPPING.json) was committed in 4972db7d, before TASK-012 and TASK-013 used it; the engine-setting side of MAPPING.json is written at TASK-014 in the installed build, so the step stays in progress. Engine side recorded at TASK-014 (MAPPING.json engine_settings, run settings-2): gravity corrected to a per-case override of -981 cm/s^2, damping and inertia conditioning set by the case scripts, the frame rate checked from the captures."
     },
     {
       "id": "TASK-012",
@@ -555,7 +557,7 @@
       "depends_on": [
         "TASK-011"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/REFERENCE-AND-TOLERANCES.md"
       ],
@@ -565,8 +567,7 @@
       "verification": [
         "Compare the commit time of the record with the time of the first simulation in the engine's logs.",
         "Read the record for each of the four cases and for the written justification wherever a point-mass formula appears."
-      ],
-      "note": "On work/c278-unreal-trial this step is done (commits 4972db7d). Its files stay on that branch and are integrated with the result (DEC-005); this documentation-only copy of the record does not carry them, so the step cannot be marked done here."
+      ]
     },
     {
       "id": "TASK-013",
@@ -580,7 +581,7 @@
       "depends_on": [
         "TASK-012"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/reference/README.md",
         "docs/engineering/unreal-trial-c278/compare/README.md",
@@ -596,8 +597,7 @@
       "verification": [
         "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s docs/engineering/unreal-trial-c278/compare -p 'test_*.py'` and the same for docs/engineering/unreal-trial-c278/reference.",
         "Run the control with a capture altered beyond its tolerance and expect the comparison to fail."
-      ],
-      "note": "On work/c278-unreal-trial this step is done (commits 4972db7d). Its files stay on that branch and are integrated with the result (DEC-005); this documentation-only copy of the record does not carry them, so the step cannot be marked done here."
+      ]
     },
     {
       "id": "TASK-014",
@@ -613,7 +613,7 @@
         "TASK-009",
         "TASK-011"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/scripts/README.md",
         "docs/engineering/unreal-trial-c278/RERUN.md",
@@ -630,7 +630,8 @@
         "Run `git status --porcelain --ignored` in the worktree and `git ls-files` for a file of the engine, of the project, of a cache, of a capture or of a render, and expect none tracked.",
         "Recreate the project in a new directory by the documented steps and compare its listing with the first.",
         "List the packages of the editor's interpreter before and after the scripts ran and expect no change; run `.venv/bin/python tools/doctor_local.py`."
-      ]
+      ],
+      "verification_result": "2026-12-01T16:27:45Z to 16:30Z: git ls-files holds no file of the engine, the project, a cache, a capture or a render (strict pattern, count 0), and git status --porcelain --ignored shows only .venv/ and build/ ignored; make_project.py wrote project trial-1 and a second project whose SHA-256 listing is identical; the editor interpreter's pip list is identical before and after the settings runs (pip 24.0, setuptools 65.5.0); settings.py (run settings-2) read the engine settings into MAPPING.json; RERUN.md documents the steps. tools/doctor_local.py exited 0 at 16:24Z with the same readiness."
     },
     {
       "id": "TASK-015",
@@ -646,7 +647,7 @@
         "TASK-012",
         "TASK-014"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/scripts/README.md",
         "docs/engineering/unreal-trial-c278/evidence/IMPORT.json",
@@ -664,7 +665,9 @@
         "Run the import by its one command and read the measured dimensions, positions, orientations and pivots of each part against the source values and the tolerances of the record.",
         "Run the control with a mirrored axis and expect the check to fail.",
         "Compare the count and the identities of the imported objects with the source parts of the sidecar, and look at the fixed-view images."
-      ]
+      ],
+      "verification_result": "2026-12-01T16:37:28Z to 16:38:46Z, run import-calibration-4: compare.py import passed for all three parts (position and rotation error 0, size, vertex and normal errors at most 1.9e-8 m and 1.5e-8 rad, pivot sites exact, materials equal, revision equal); the mirrored control failed (position errors 0.70 to 0.81 m); identity: three source parts, three actors, no problem; the fixed-view renders were viewed and show the source's colors, sizes and arrangement, and are pixel-identical between two passes. Earlier runs 1 to 3 found three engine behaviours, recorded in IMPORT.json.",
+      "note": "Renders stay in the run's own folder runs/import-calibration-4/renders instead of the planned renders/calibration/, so that each image stays beside the run that made it."
     },
     {
       "id": "TASK-016",
@@ -676,7 +679,7 @@
       "depends_on": [
         "TASK-014"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/evidence/COLLISION.json",
         "docs/engineering/unreal-trial-c278/evidence/OUTPUTS.json"
@@ -688,7 +691,8 @@
       "verification": [
         "Run the executed case and read the collision settings of each simulated body as the editor reports them.",
         "Compare each proxy's shape and dimensions with its declaration and with the dimensions of the visual mesh."
-      ]
+      ],
+      "verification_result": "Runs falling-box-final-1 and pendulum-final-1 (2026-12-01, commit 3018e96d): each body's collision as the editor reports it is one box element, equal to its declared proxy and to its visual mesh within 4e-6 cm (COLLISION.json); the crate's and the bar's mass and inertia equal the declaration under the axis mapping."
     },
     {
       "id": "TASK-017",
@@ -700,7 +704,7 @@
       "depends_on": [
         "TASK-014"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/scripts/README.md",
         "docs/engineering/unreal-trial-c278/CAPTURE-ROUTE.md",
@@ -717,7 +721,8 @@
         "Run the documented command without touching the machine until the capture is written, and read the capture for the simulation times, the transforms against stable part IDs and the settings of the run.",
         "Run the control with the prescribed motion and compare the capture with what was prescribed within the declared tolerance.",
         "Read CAPTURE-ROUTE.md for the routes that were tried before the chosen one and why each was left."
-      ]
+      ],
+      "verification_result": "2026-12-01T16:55:03Z to 16:55:50Z: the judged route tests route-kinematic-judged-1 (engine-driven motion) and route-physics-judged-1 (simulated body, the dated entry of 2026-12-01) ran by their documented command without intervention; each capture holds 64 samples keyed by the crate's element ID with the run's settings, and compare.py route-test passed (worst 1.4e-8 m, 4.6e-8 and 1.2e-5 rad against 0.001 m and 0.001 rad). CAPTURE-ROUTE.md records the development runs, the failed judged run route-kinematic-6, the two diagnostics and the revised mapping, committed before the judged runs (5650b000). Repeated after the clock revision: route-kinematic-judged-3 and route-physics-judged-3 (65 samples each, same worst errors); the judged-2 repeats on the play-every-frame clock failed with no sample (CAPTURE-ROUTE.json)."
     },
     {
       "id": "TASK-018",
@@ -734,7 +739,7 @@
         "TASK-016",
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/scripts/README.md",
         "docs/engineering/unreal-trial-c278/evidence/FALLING-BOX.json",
@@ -750,7 +755,9 @@
         "Read the engine's report of the box's mass, of its collision shape with its dimensions and of gravity against the declaration under the recorded conversion.",
         "Run the comparison code on the capture and read the largest difference before contact against the tolerance.",
         "Run the control with a different declared gravity and compare the change of the captured motion with what the reference predicts."
-      ]
+      ],
+      "verification_result": "Three judged runs falling-box-final-1 to 3 (regular timelines, identical captures): compare.py falling-box passed, worst height error 0.0327 m = 0.970 of the bound, drift 0, rotation 1e-8 rad; engine report: 2.000 kg, box 30 x 25 x 20 cm, gravity -981 cm/s^2. Control falling-box-control-final-1 (4.905 m/s^2) passed its formula and differs from the 9.81 reference at 0.40 s by 0.376 m (bound 0.034 m); captured difference 0.409 m = predicted 0.392 m + stepping term 0.016 m (FALLING-BOX.json).",
+      "note": "Scene images from the judged capture: render-falling-box-final-1 (RENDERS.json); they and the captures stay in the runs' folders instead of renders/falling-box/ and captures/falling-box/."
     },
     {
       "id": "TASK-019",
@@ -766,7 +773,7 @@
         "TASK-016",
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/scripts/README.md",
         "docs/engineering/unreal-trial-c278/evidence/PENDULUM.json",
@@ -781,7 +788,9 @@
       "verification": [
         "Read the engine's report of the constraint's frames and axis against the declared sites and joint under the recorded conversion.",
         "Run the comparison code on the capture and read each declared check with its measured value and its tolerance."
-      ]
+      ],
+      "verification_result": "Constraint frames in the simulation world equal the declared sites and axis (errors <= 3.8e-8 m, 0 rad). Three judged runs pendulum-final-1 to 3 (regular timelines, identical captures): separation 2.3e-5 m (<= 0.002), axis 0 (<= 0.01), period 1.2796 s vs 1.2916 s (0.92 %, <= 1 %) pass; angle over time FAILS: 0.228 rad > 0.05 rad, the amplitude falls from 0.524 to 0.299 rad after two periods with damping 0 (PENDULUM.json). The tolerance is not changed.",
+      "note": "Scene images from the judged capture: render-pendulum-final-1 (RENDERS.json); the engine's joint-solver defaults left in place are in SOLVER-SETTINGS.json."
     },
     {
       "id": "TASK-020",
@@ -794,7 +803,7 @@
         "TASK-018",
         "TASK-019"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/scripts/README.md",
         "docs/engineering/unreal-trial-c278/evidence/REPLAY.json",
@@ -808,7 +817,8 @@
       "verification": [
         "Run the replay by its command and read the record for the route and for the state of the physics during it.",
         "Run the comparison code on the replayed and the captured transforms at the recorded times and read the largest difference against the tolerance."
-      ]
+      ],
+      "verification_result": "Six replays (2026-12-01, commit d3c7d4a6), one per judged capture, physics off on every part (collision off in the editor world; the simulation world's copies keep collision on, as review 1 found, O7): compare.py replay passed for all, worst 2.1e-7 m and 3.4e-7 rad against 0.001 m and 0.001 rad (REPLAY.json)."
     },
     {
       "id": "TASK-021",
@@ -820,7 +830,7 @@
       "depends_on": [
         "TASK-020"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/compare/README.md",
         "docs/engineering/unreal-trial-c278/evidence/IDENTITY.json"
@@ -832,7 +842,8 @@
       "verification": [
         "Run the identity check on each capture and each replay and read the result.",
         "Run the identity check's focused test."
-      ]
+      ],
+      "verification_result": "The identity check passed on the import (import-calibration-4), on the seven judged captures and on the six replays; compare/test_compare.py Identity.test_cases passed (IDENTITY.json)."
     },
     {
       "id": "TASK-022",
@@ -845,7 +856,7 @@
       "depends_on": [
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/evidence/RUNS.json",
         "docs/engineering/unreal-trial-c278/RESULTS.md",
@@ -861,7 +872,8 @@
         "Run the documented command three times from a recreated starting state and read the five results of each run.",
         "Compare the three captures with one another and read the largest difference of each compared quantity.",
         "Compare the build in each run's record with the dependency record."
-      ]
+      ],
+      "verification_result": "RUNS.json: three runs of each case from commit 3018e96d with the documented command and a recreated scene each time (every run imports again into a blank map); the three captures of each case are identical (largest difference 0); every run's editor SHA-256 equals the dependency record. Five results, tabulated as TRD D10 defines them since review 1 (M1): import, physical reconstruction, identity and replay passed in all three runs of both cases; capture passed for the falling box and failed for the pendulum (its angle check). Until review 1 the angle failure was counted under physical reconstruction, with the same stage 5 no-go. Each judged run is paired with its own judged calibration import (import-calibration-4, 5, 6; identical measurements)."
     },
     {
       "id": "TASK-023",
@@ -875,7 +887,7 @@
       "depends_on": [
         "TASK-022"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/RESULTS.md",
         "docs/engineering/unreal-trial-c278/evidence/RESULT.json",
@@ -892,7 +904,8 @@
         "Read the result record against RUNS.json, IMPORT.json, FALLING-BOX.json, PENDULUM.json, REPLAY.json and IDENTITY.json.",
         "Read the task record's tallies against the session checkpoints.",
         "When the outcome is a blocker, follow the recorded steps and expect the same observation."
-      ]
+      ],
+      "verification_result": "RESULTS.md and RESULT.json read against RUNS.json, IMPORT.json, FALLING-BOX.json, PENDULUM.json, REPLAY.json and IDENTITY.json: stage 3 go; stage 5 no-go at the declared settings (pendulum angle 0.228 rad > 0.05 rad in all three runs), with two diagnostic runs (4 and 8 substeps) recorded as not judged. No blocker is open; the stage 5 decision on a revised setting is the owner's (DEC-008)."
     },
     {
       "id": "TASK-024",
@@ -904,7 +917,7 @@
       "depends_on": [
         "TASK-023"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-editor-boundary/BOUNDARY.md",
         "docs/engineering/semantic-export-c210/UNREAL-INTEROP.md",
@@ -919,7 +932,8 @@
         "Read each statement of the document for its reference to an executed case or its mark that it was not tested.",
         "Run `git diff` on docs/engineering/semantic-export-c210/UNREAL-INTEROP.md and expect only the added link.",
         "Run the documentation verifier, `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py`."
-      ]
+      ],
+      "verification_result": "docs/engineering/unreal-editor-boundary/BOUNDARY.md: every statement cites evidence or says 'not tested'; git diff of UNREAL-INTEROP.md adds only the link (and its blank line); docs/README.md gains one index row; the documentation verifier passed."
     },
     {
       "id": "TASK-025",
@@ -931,7 +945,7 @@
       "depends_on": [
         "TASK-022"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/evidence/OUTPUTS.json",
         "docs/engineering/unreal-trial-c278/RERUN.md"
@@ -945,7 +959,8 @@
         "Recompute the size and the SHA-256 of each listed output and compare with the manifest.",
         "Compare the SHA-256 of the captures beside the clone with the SHA-256 of their second copy.",
         "Follow RERUN.md from a clean detached worktree with the pinned engine present and read what it reproduces."
-      ]
+      ],
+      "verification_result": "verify_outputs.py recomputed every listed output (571 after the rerun, 0 problems) and the second copy on the Mac internal disk (129 files) equals its originals by SHA-256, a missing copy now counting as a problem (review 1, O8). RERUN.md was followed from a clean detached worktree of 7cf09b9e (../OntoKin-worktrees/c278-rerun) on 2026-12-01 from 18:41:39Z to 18:42:46Z: the inputs reproduced, a new project was written, and one run of each simulated case reproduced the judged tracks exactly (FRESH-RERUN.json). The step had been left to review 1, which could not start an editor; review 1 recorded it as unexecuted (M4), and it was run afterwards."
     },
     {
       "id": "TASK-026",
@@ -961,7 +976,7 @@
         "TASK-024",
         "TASK-025"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/REPORT.md"
       ],
@@ -972,7 +987,8 @@
         "Read each statement of the report against the record that it cites.",
         "Search the report and the other documents of the scope for the words supported, accurate, wheel and car and read every match.",
         "Compare the report's list of failures with BLOCKERS.md, RUNS.json and the engine's logs."
-      ]
+      ],
+      "verification_result": "REPORT.md written 2026-12-01; each statement cites RESULTS.md or an evidence record; a search of the scope's documents for supported, support, accurate, accuracy, wheel and car found only limits and negations; its failure list covers BLOCKERS.md (B1, B2), RUNS.json (the pendulum's angle), CAPTURE-ROUTE.json and ENGINE-SIDE-EFFECTS.json."
     },
     {
       "id": "TASK-027",
@@ -984,7 +1000,7 @@
       "depends_on": [
         "TASK-026"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/evidence/CHECKS.json",
         "docs/engineering/unreal-trial-c278/evidence/OUTPUTS.json"
@@ -997,7 +1013,8 @@
         "Run `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py`, `.venv/bin/python tools/chat_workflow.py check` and `.venv/bin/python tools/chat_workflow.py knowledge-summary --check`.",
         "Run the focused tests under docs/engineering/unreal-trial-c278/compare and docs/engineering/unreal-trial-c278/reference with the resolved temporary directory.",
         "Run `git diff --name-status BASE HEAD -- ontokin pyproject.toml tests tools` and read the result."
-      ]
+      ],
+      "verification_result": "CHECKS.json, candidate 39b8cd51, 2026-12-01T18:50:30Z to 18:50:37Z on a clean checkout: documentation verifier, workflow check, knowledge-summary drift, focused tests (22, 10, 4), the REQ-002 check, verify_outputs.py (571 entries, second copy 129, none missing) and the input reproduction all passed; git diff --name-status 8b489fc2...HEAD -- ontokin pyproject.toml tests tools is empty. The same checks had passed on fe91e1e3 (17:47Z) and on 945c3002 (18:20Z)."
     },
     {
       "id": "TASK-028",
@@ -1013,7 +1030,7 @@
       "depends_on": [
         "TASK-027"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/evidence/PRESERVATION.json",
         "docs/engineering/unreal-trial-c278/REQUIREMENTS-AUDIT.md",
@@ -1028,7 +1045,8 @@
         "Run `git diff --stat BASE HEAD` for the preserved paths of this plan and expect no output.",
         "Run `git diff --name-status BASE HEAD` and compare the list with the audit.",
         "Read the audit's evidence for each acceptance line and open each cited record."
-      ]
+      ],
+      "verification_result": "REQUIREMENTS-AUDIT.md, first drafted at fe91e1e3 (about 17:50Z) by a subagent of the Director, which found seven acceptance lines not met; each was answered before the review (runs solver-settings-2, import-calibration-5 and 6, render-falling-box-final-1 and render-pendulum-final-1; REPORT.md times and limits; REPLAY.json failed_runs, which existed only from review 1's finding M2 on), and the audit was updated between 18:17Z and 18:20Z for the review candidate: 126 rows, 105 met, 7 met with a recorded departure, 0 not met, 7 pending integration, 7 pending review; after review 1 and its round 2: 110 met, 9 met with a recorded departure, 0 not met, 7 pending integration, 0 pending review; the stage 5 no-go stays the trial's recorded outcome. PRESERVATION.json names the commit it compared: preserved paths unchanged, two permitted changes outside the owned paths."
     },
     {
       "id": "TASK-029",
@@ -1040,7 +1058,7 @@
       "depends_on": [
         "TASK-028"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/evidence/review-1/ASSIGNMENT.md",
         "docs/engineering/unreal-trial-c278/evidence/review-1/REVIEW.md",
@@ -1055,7 +1073,8 @@
         "Read the review record against the candidate's commit, the manifest and the list of requirements.",
         "Read `git log` and confirm that the reviewer wrote no file of the candidate other than its review.",
         "After a fix, run the checks that the changed files affect and read the re-review."
-      ]
+      ],
+      "verification_result": "Review 1 by a separate general-purpose subagent in ../OntoKin-worktrees/c278-review: REVIEW.md accepted 7cf09b9e with mandatory fixes M1 to M4 and twelve optional findings (about 18:23Z to 18:40Z). RESPONSE.md: M1 to M4 fixed in 39b8cd51, including a rerun from a fresh checkout (FRESH-RERUN.json); eleven optional findings taken, O12 deferred to TASK-031. REVIEW-2.md (round 2, the same reviewer, on 6ef82958): M1 to M4 closed, each checked against the run outputs; accepted for integration; optional N1 and N2 taken in the next commit. The reviewer wrote only its two records and started no editor."
     },
     {
       "id": "TASK-030",
@@ -1145,7 +1164,44 @@
       ]
     }
   ],
-  "checks": [],
+  "checks": [
+    {
+      "name": "documentation verifier (resulting main 4581ee02)",
+      "command": "python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/unreal-trial-c278/INTEGRATION.json"
+      ]
+    },
+    {
+      "name": "workflow check (resulting main 4581ee02)",
+      "command": "python tools/chat_workflow.py check",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/unreal-trial-c278/INTEGRATION.json"
+      ]
+    },
+    {
+      "name": "knowledge-summary drift (resulting main 4581ee02)",
+      "command": "python tools/chat_workflow.py knowledge-summary --check",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/unreal-trial-c278/INTEGRATION.json"
+      ]
+    },
+    {
+      "name": "REQ-002 quotation check (resulting main 4581ee02)",
+      "command": "python docs/engineering/unreal-trial-c278/checks/verify_req002_record.py",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/unreal-trial-c278/evidence/REQ-002-VERIFICATION.md"
+      ]
+    }
+  ],
   "completion": {
     "implementation_commit": null,
     "merge_commit": null,
@@ -1153,7 +1209,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-006: take round 2 of review 0 and its answers (N1 to N3, P1 to P5) into work/c278-opening as its third candidate, have the changes re-reviewed, and once accepted acquire the lease, merge the documentation-only opening records, update C278's entry under 'unfinished' in CURRENT and its line in STATUS, and release the lease. In parallel, B1: when the owner has started the 5.8.4 installation, record the component sizes and follow it into ../OntoKin-local/tools/unreal-engine-5.8.4/, then TASK-009.",
+  "next_action": "TASK-029: review 1 round 2 of the fixes by the same reviewer in ../OntoKin-worktrees/c278-review (REVIEW-2.md); then PHASE-009: integration under the lease (TASK-030), branch and worktree disposition with the final sizes of the project and the cache (TASK-031) and closing (TASK-032), with the tracker invocation of DEC-004 asked of the owner at the end. The owner decided the stage 5 question at 17:44:56Z: close with the no-go at the declared settings.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/299",
   "sources": {
     "requirements": {
@@ -1229,7 +1285,7 @@
     "definition": "DEC-008. Preparation is the host inspection, the download, the installation and the first start of the editor; it has no box, and no duration of it is derived from the trial's box. The time that the session waited for the owner's steps is noted apart. Engine-free work (PHASE-004: inputs, declarations, reference calculations) is a third line of its own. The trial in the prepared environment starts once the installed editor has started (TASK-014) and is planned against a box of at most two prepared-environment days; a prepared-environment day is a calendar day on which the session worked on PHASE-005 to PHASE-007. The box and the estimates are scope-control proposals, not measured durations.",
     "preparation": {
       "started_at": "2026-12-01T02:52:39Z",
-      "ended_at": null,
+      "ended_at": "2026-12-01T16:24:37Z",
       "intervals": [
         {
           "from": "2026-12-01T02:52Z",
@@ -1240,13 +1296,33 @@
           "from": "2026-12-01T03:16Z",
           "to": "2026-12-01T03:18Z",
           "what": "TASK-008: launcher download (03:16:17Z), checks, installation (03:16:55Z) and start (03:17:10Z); blocker B1 reported to the owner at about 03:17Z (records committed at 03:17:54Z)"
+        },
+        {
+          "from": "2026-12-01T14:58Z",
+          "to": "2026-12-01T15:25Z",
+          "what": "TASK-008: the installation followed to completion (about 15:02Z) and recorded; TASK-009: the first start (15:16:43Z to 15:18:28Z), stopped by B2, and a diagnostic start without a renderer (15:19:46Z to 15:22:53Z)"
+        },
+        {
+          "from": "2026-12-01T16:21Z",
+          "to": "2026-12-01T16:24:37Z",
+          "what": "B2: Xcode 27.2 observed, Metal Toolchain installed (16:22:00Z to 16:22:18Z), TASK-009 repeated with the renderer (16:22:42Z to 16:23:40Z) and verified"
         }
       ],
       "owner_wait": [
         {
           "from": "2026-12-01T03:17Z",
-          "to": null,
-          "what": "B1: the owner's sign-in, agreements and launcher steps"
+          "to": "2026-12-01T14:57Z",
+          "what": "B1: the owner's sign-in, agreements and launcher steps; ended when the installation started"
+        },
+        {
+          "from": "2026-12-01T15:18:28Z",
+          "to": "2026-12-01T15:24:03Z",
+          "what": "B2: from the end of the first start (15:18:28Z) to the owner's decision on Xcode (15:24:03Z); the blocker was reported at about 15:25Z, after the C277 Director had already asked the owner"
+        },
+        {
+          "from": "2026-12-01T15:24:03Z",
+          "to": "2026-12-01T16:20:39Z",
+          "what": "B2: the owner's Xcode installation (26.1.1 chosen; 27.2 installed from the Mac App Store)"
         }
       ]
     },
@@ -1263,8 +1339,11 @@
       "box_prepared_environment_days": 2,
       "inspectable_result": "The table of the five results (import, physical reconstruction, capture, identity, replay) for the three runs, with the result record.",
       "named_smaller_result": "The import and identity result alone.",
-      "prepared_environment_days_used": [],
-      "smaller_result_or_revised_decision": null
+      "prepared_environment_days_used": [
+        "2026-12-01"
+      ],
+      "smaller_result_or_revised_decision": null,
+      "note": "PHASE-005 to PHASE-007 ran on 2026-12-01 from 16:24:37Z (end of preparation) to about 17:31Z, and the runs that answer the requirements audit from 17:46Z to 18:12Z: one prepared-environment day of the box of two."
     }
   },
   "owner_decisions": [
@@ -1277,6 +1356,44 @@
       "permits": "TASK-025: the second copy of the three runs' captures in a new directory of its own on the Mac's internal disk, labelled 'Mac internal disk'",
       "record": "docs/engineering/unreal-trial-c278/OWNER-DECISIONS.md",
       "relayed_by": "the C277 Director, by a message to this session on 2026-12-01"
+    },
+    {
+      "item": "Epic's Unreal Engine pricing options and End User License Agreement (REQ-006, OWNER-STEPS step 4)",
+      "asked": "By the C277 Director on 2026-12-01 at the launcher's pricing screen: \"Do you accept Epic's pricing options and licence agreement: will you click Accept yourself, or should I accept both for you?\"",
+      "answer": "\"Accept\"",
+      "answered_at": "2026-12-01T14:56:06Z",
+      "source": "the C277 Director's session transcript on the owner's machine, read by this session; relayed to this session at 14:58:23Z",
+      "permits": "the acceptance of both agreements, clicked by the C277 Director at 14:56:15Z and 14:56:41Z at the owner's direction; this session accepted nothing",
+      "record": "docs/engineering/unreal-trial-c278/OWNER-STEPS.md#what-the-owner-reported",
+      "departure": "The plan has the owner click; a session clicked on the owner's direction."
+    },
+    {
+      "item": "Xcode for the editor's Metal shaders (REQ-006, blocker B2)",
+      "asked": "By the C277 Director on 2026-12-01 at 15:22:02Z: \"How should C278 get past the Xcode blocker (B2)?\", offered answers \"Install Xcode 26.1.1\" and \"Run without renderer\"; the message before it also named closing the trial",
+      "answer": "\"Install Xcode 26.1.1\"",
+      "answered_at": "2026-12-01T15:24:03Z",
+      "source": "the C277 Director's session transcript on the owner's machine, read by this session; relayed to this session by the C277 Director",
+      "permits": "Xcode 26.1.1 beside the clone for the trial's editor, with its first-launch components and its Metal Toolchain component; no other version, platform component or software",
+      "record": "docs/engineering/unreal-trial-c278/OWNER-DECISIONS.md#xcode-for-the-editors-metal-shaders-req-006-blocker-b2"
+    },
+    {
+      "item": "Xcode 27.2 instead of 26.1.1 (REQ-006, blocker B2)",
+      "asked": "not asked: the owner acted, after choosing Xcode 26.1.1 at 15:24:03Z",
+      "answer": "the owner installed Xcode 27.2 from the Mac App Store and wrote \"i install Xcode continue with goal\"; earlier, at 15:33:55Z, \"Use computer use to fix any issue please\"",
+      "answered_at": "2026-12-01T16:20:39Z",
+      "source": "the C277 Director's session transcript on the owner's machine, read by this session; relayed by the C277 Director",
+      "permits": "continuing with Xcode 27.2 and the Metal Toolchain that it names; the outcome with Unreal Engine 5.8.4 is recorded as observed",
+      "departure": "not the chosen 26.1.1; outside Epic's stated range for 5.8; in /Applications, not beside the clone (the App Store installs only there)",
+      "record": "docs/engineering/unreal-trial-c278/OWNER-DECISIONS.md#xcode-272-installed-by-the-owner-b2"
+    },
+    {
+      "item": "Stage 5 at the declared settings (DEC-008)",
+      "asked": "By the C277 Director on 2026-12-01 at 17:39:58Z: \"Should C278 close the trial with the stage 5 no-go, or adopt 8 substeps and re-run?\"; the Director recommended closing; the owner asked \"do you recommend no-go?\" (17:44:36Z) and the Director answered yes",
+      "answer": "\"ok\"",
+      "answered_at": "2026-12-01T17:44:56Z",
+      "source": "the C277 Director's session transcript on the owner's machine, read by this session; relayed by the C277 Director",
+      "permits": "closing the trial with stage 3 go and stage 5 no-go at the declared settings; the 4- and 8-substep runs stay diagnostics; DEC-008 unchanged",
+      "record": "docs/engineering/unreal-trial-c278/OWNER-DECISIONS.md#stage-5-at-the-declared-settings-dec-008"
     }
   ],
   "blockers": [
@@ -1284,10 +1401,24 @@
       "id": "B1",
       "step": "TASK-008",
       "reported_at": "2026-12-01T03:17Z",
-      "state": "open",
-      "record": "docs/engineering/unreal-trial-c278/BLOCKERS.md#b1-the-owners-sign-in-and-epics-agreements-in-the-launcher-reported-2026-12-01-at-about-0317z",
+      "state": "removed",
+      "record": "docs/engineering/unreal-trial-c278/BLOCKERS.md#b1-the-owners-sign-in-and-epics-agreements-in-the-launcher-reported-2026-12-01-at-about-0317z-removed-at-about-1457z",
       "action": "The owner signs in to the Epic Games Launcher, adds 5.8.4, decides on the pricing options and the EULA, chooses tools/unreal-engine-5.8.4 beside the clone, selects Core Components only, notes the sizes and installs (OWNER-STEPS.md steps 2 to 7).",
-      "who": "the owner, in person"
+      "who": "the owner, in person",
+      "removed_at": "about 2026-12-01T14:57Z",
+      "removed_by": "the owner: signed in (\"I am sign in\", 14:51:14Z), directed the C277 Director to take the launcher's steps with computer use (14:52:14Z) and answered \"Accept\" to Epic's two agreements (14:56:06Z); the installation started at about 14:57Z (OWNER-STEPS.md, 'What the owner reported')"
+    },
+    {
+      "id": "B2",
+      "step": "TASK-009",
+      "reported_at": "2026-12-01T15:25Z",
+      "state": "removed",
+      "record": "docs/engineering/unreal-trial-c278/BLOCKERS.md#b2-the-editor-requires-xcode-to-compile-its-metal-shaders-reported-2026-12-01-at-about-1525z-removed-at-162340z",
+      "action": "TASK-009 with Xcode 27.2 and its Metal Toolchain (installed by the session at 16:22:18Z without administrator rights): B2 is removed if the editor starts with its renderer and the probe runs; otherwise its failure is recorded and the next decision goes to the owner once.",
+      "who": "the owner for the Apple Account, the license and the administrator password; the session for the rest",
+      "decision": "option 1, Xcode 26.1.1, chosen by the owner at 15:24:03Z; the owner then installed Xcode 27.2 instead and asked to continue (16:20:39Z)",
+      "removed_at": "2026-12-01T16:23:40Z",
+      "removed_by": "the owner's Xcode 27.2 and the Metal Toolchain 27B47 that the session installed; run first-start-2 started the editor with its renderer and ran the probe"
     }
   ],
   "owner_waivers": [],
@@ -1299,7 +1430,37 @@
       "owner": "c278-05a668fb02fb",
       "role": "the scope's work branch (DEC-002)",
       "start": "95892ba5da8017b620b0c0cee13e5984041234b7",
-      "disposition": "active; integrated with the result (TASK-030)"
+      "disposition": "active; integrated with the result (TASK-030)",
+      "main_merges": [
+        {
+          "main": "209d56bb676fe78d691939b6ca98c25cb2432321",
+          "merge_commit": "1f6e99a2",
+          "at_utc": "2026-12-01T03:09:21Z",
+          "reason": "the shared REQ-002 record on main (PR300 at d9b167fa)"
+        },
+        {
+          "main": "3be43f8997e52a388e201555df1d9709710d3d73",
+          "merge_commit": "b0acd136262a48ad0cb817b6036f6bb2ca86d26a",
+          "at_utc": "2026-12-01T03:41:46Z",
+          "reason": "the opening integration (PR301 at 4581ee02) and the released lease"
+        },
+        {
+          "main": "504d2ff0922c0db2ba7659b1b53ac833b76728cb",
+          "merge_commit": "0670eb65ccc1a575d21938797ddb1420dd546637",
+          "at_utc": "2026-12-01T06:27:41Z",
+          "reason": "C277's feasibility checkpoint (PR302 at 2c9606aa), at C277's notice",
+          "changed_owned_paths": "none; the merge had no conflict",
+          "checks_after_merge": "between 2026-12-01T06:27:56Z and 06:28:02Z on 0670eb65: documentation verifier, workflow check, knowledge-summary drift, the REQ-002 quotation check (28 of 28; controls 1 and 2 pass), the focused tests (10 reference, 22 compare, 4 conversion) and the input reproduction check (reproduced: true) all passed; the full output of each was read"
+        },
+        {
+          "main": "8b489fc212c33e6d8a0849dcec6a95c0be0d44e6",
+          "merge_commit": "fe91e1e3b396ea4915cf018d85721fce245290ec",
+          "at_utc": "2026-12-01T17:46:06Z",
+          "reason": "C277's completion and closing (PR303 at 1364c961, closing at 8b489fc2) before the result's review",
+          "changed_owned_paths": "none; the merge had no conflict, and none of its 69 changed files lies in the scope's owned paths",
+          "checks_after_merge": "CHECKS.json's earlier run on fe91e1e3, 2026-12-01T17:47:21Z to 17:47:24Z, and the input reproduction at 17:46:16Z: all passed; recorded in this list after review 1 began, at 7cf09b9e, where it was missing"
+        }
+      ]
     },
     {
       "name": "work/c278-opening",
@@ -1308,7 +1469,7 @@
       "start": "bbb4edc986fbf271d42b0620fd9c30a21f041640 (the host-inspection commit of work/c278-unreal-trial), with main 209d56bb merged in at 11f656d9",
       "reason": "Keeps the opening integration documentation-only while PHASE-004's sources, scripts and code are on work/c278-unreal-trial; a separate scope of one integration, which depends only on main and on the shared REQ-002 record (OK-ENG-009 section 4).",
       "reconciliation": "After its merge, work/c278-unreal-trial merges the resulting main; where both branches changed the same record, the work branch's version, which carries the same fixes and its later state, is kept.",
-      "disposition": "planned: deleted by GitHub on merge (delete_branch_on_merge), then the worktree removed once it holds nothing unpublished; recorded as observed after the merge"
+      "disposition": "merged by PR301 at 4581ee02; GitHub deleted the remote branch on merge (observed absent at 2026-12-01T03:41Z); the local branch and its worktree were removed after the merge"
     },
     {
       "name": "work/c278-review",
@@ -1316,7 +1477,16 @@
       "role": "the review worktree's local branch at the candidate (DEC-015)",
       "start": "6192532c26904e833b543934d0fe07460d705ff7",
       "reason": "A reviewer works in its own worktree and writes only its review record.",
-      "disposition": "local only, never pushed; its REVIEW.md is copied into the candidate; reset to each later candidate for a re-review, and removed at closing"
+      "disposition": "local only, never pushed; kept for review 1 of the result, then removed at closing"
+    }
+  ],
+  "integrations": [
+    {
+      "name": "opening records",
+      "pull_request": "https://github.com/Omegapy/OntoKin/pull/301",
+      "merge_commit": "4581ee02cb066caf3c5b254fb9536c5dab26b096",
+      "lease": "acquired ef4ed862, released 3be43f89",
+      "record": "docs/engineering/unreal-trial-c278/INTEGRATION.json"
     }
   ]
 }

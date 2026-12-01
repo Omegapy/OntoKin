@@ -1,6 +1,6 @@
 {
   "schema": "ontokin.c278.unreal-dependency/1",
-  "status": "incomplete: the launcher is installed; the engine is not yet installed (blocker B1, the owner's sign-in and agreements)",
+  "status": "installed and started: Unreal Engine 5.8.4 (changelist 58902052), Core Components only, in ../OntoKin-local/tools/unreal-engine-5.8.4/UE_5.8; the editor starts with its Metal renderer with the owner's Xcode 27.2 and its Metal Toolchain (TASK-009, run first-start-2)",
   "approval": {
     "record": "docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md",
     "on_main_since": "d9b167fad654cf0a381e4970f193adda1cbaaf97",
@@ -41,9 +41,38 @@
       },
       "shared_dependencies": "none changed: a self-contained application bundle; no package manager was used (memory-c272-homebrew-shared-dependency)",
       "started_at_utc": "2026-12-01T03:17:10Z",
-      "location_reason": "Chosen, not forced: the image is a drag-to-install image whose own link points to /Applications, the usual place of a per-machine application; the launcher would also run from another place. The convention beside the clone (REQ-007) is applied to the engine, whose location the launcher lets the owner choose; the launcher itself is recorded here as placed elsewhere on the machine."
+      "location_reason": "Chosen, not forced: the image is a drag-to-install image whose own link points to /Applications, the usual place of a per-machine application; that the launcher would also run from another place is expected but was not tried. The convention beside the clone (REQ-007) is applied to the engine, whose location the launcher lets the owner choose; the launcher itself is recorded here as placed elsewhere on the machine."
     },
-    "elsewhere_on_the_machine": "The launcher keeps its support files and caches in the user's Library (Application Support and Caches under Epic); they are listed with their sizes once the installation is complete."
+    "elsewhere_on_the_machine": {
+      "note": "Locations in the user's Library, named relative to it; sizes measured with du -sk at 2026-12-01T15:15Z, after the installation and before the editor's first start",
+      "Application Support/Epic": {
+        "kib": 82512,
+        "of_which": {
+          "EpicGamesLauncher": 82500,
+          "UnrealEngine": 4,
+          "UnrealEngineLauncher": 4,
+          "Epic Games": 4,
+          "NotAllowedUnattendedBugReports": 0
+        }
+      },
+      "Caches/com.epicgames.EpicGamesLauncher": {
+        "kib": 28472
+      },
+      "Logs/Unreal Engine (the launcher's logs)": {
+        "kib": 115836
+      },
+      "HTTPStorages/com.epicgames.EpicGamesLauncher": {
+        "kib": 296
+      },
+      "Services/UnrealEditorServices.app": {
+        "kib": 36168,
+        "bundle": "com.epicgames.UnrealEditorServices 5.5.4",
+        "placed_at_utc": "2026-12-01T14:49:58Z (modification time)",
+        "running_since_utc": "2026-12-01T14:50:01Z",
+        "note": "placed and started by the launcher; a launcher component, not an engine file"
+      },
+      "reason": "The launcher places these itself and offers no other location (REQ-007)."
+    }
   },
   "engine": {
     "requested_version": "5.8.4",
@@ -59,13 +88,214 @@
         "Editor symbols for debugging",
         "every Target Platform"
       ],
-      "reasons": "HOST-INSPECTION.md, 'The installation route'"
+      "reasons": "HOST-INSPECTION.md, 'The installation route'",
+      "offered_by_the_5_8_4_dialog": "The dialog offered no Starter Content row. It offered MetaHuman Creator Core Data, which was not ticked. Templates and Feature Packs and Engine Source were ticked by default and were unticked (OWNER-STEPS.md)."
     },
-    "component_sizes_shown": null,
-    "reported_version": null,
-    "reported_build": null,
-    "editor_executable_sha256": null,
-    "embedded_python": null,
-    "installed_at": null
+    "component_sizes_shown": {
+      "source": "the launcher's Installation Options dialog, two screenshots kept under ../OntoKin-local/c278-owner-steps/ (options-before.jpg sha256 7977ec2005eea0bddb5041034d41d3a70c8c320e07cb410efa88a8637770ddbe, options-after.jpg sha256 2a7231ff566c4f3dd3b613f60b9c1550d097b6e29a09e21c89748f25fcbc306c)",
+      "Core Components (Required)": "43.721 GB",
+      "Templates and Feature Packs": "975.75 MB",
+      "Engine Source": "579.117 MB",
+      "MetaHuman Creator Core Data": "6.177 GB",
+      "Editor symbols for debugging": "146.882 GB",
+      "Target Platforms": {
+        "Android": "10.077 GB",
+        "IOS": "4.203 GB",
+        "TVOS (requires IOS)": "7.755 GB",
+        "VisionOS (requires IOS)": "5.569 GB"
+      },
+      "totals_as_first_shown": {
+        "download": "16.681 GB",
+        "required_storage": "45.275 GB"
+      },
+      "totals_after_apply": {
+        "download": "15.867 GB",
+        "required_storage": "43.721 GB"
+      }
+    },
+    "reported_version": "5.8.4-58902052+++UE5+Release-5.8 (unreal.SystemLibrary.get_engine_version, in the diagnostic start without a renderer)",
+    "reported_build": "++UE5+Release-5.8-CL-58902052 (unreal.SystemLibrary.get_build_version, same run)",
+    "editor_executable_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
+    "embedded_python": {
+      "version": "3.11.8 (main, Feb 13 2024, 20:13:17) [Clang 15.0.0 (clang-1500.1.0.2.5)]",
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "reported_by": "probe.py inside the editor, diagnostic start without a renderer; equal to the installed interpreter's own report"
+    },
+    "installed_at": "started at about 2026-12-01T14:57Z; the Engine folder's modification time is 15:02:14Z and the launcher's installation record's is 15:02:46Z",
+    "installed_location": "../OntoKin-local/tools/unreal-engine-5.8.4/UE_5.8 (location label): the owner's chosen folder, to which the launcher appends UE_5.8",
+    "installed_size": {
+      "total_kib": 43569256,
+      "engine_kib": 43499364,
+      "launcher_staging_egstore_kib": 36484,
+      "zen_manifest_json_kib": 33400,
+      "files": 220847,
+      "measured_with": "du -sk and find -type f, at 2026-12-01T15:14Z to 15:15Z"
+    },
+    "launcher_installation_record": {
+      "app_name": "UE_5.8",
+      "app_version": "5.8.4-58902052+++UE5+Release-5.8-Mac",
+      "namespace": "ue",
+      "file": "LauncherInstalled.dat in the launcher's Application Support folder in the user's Library"
+    },
+    "build_version_file": {
+      "path": "Engine/Build/Build.version",
+      "MajorVersion": 5,
+      "MinorVersion": 8,
+      "PatchVersion": 4,
+      "Changelist": 58902052,
+      "CompatibleChangelist": 55116800,
+      "IsLicenseeVersion": 0,
+      "IsPromotedBuild": 1,
+      "BranchName": "++UE5+Release-5.8"
+    },
+    "editor_executable": {
+      "path": "Engine/Binaries/Mac/UnrealEditor.app/Contents/MacOS/UnrealEditor",
+      "bytes": 1538496,
+      "sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
+      "bundle": {
+        "identifier": "com.epicgames.UnrealEditor",
+        "short_version": "5.8.4",
+        "version": "58902052.0.2",
+        "minimum_macos": "14.00"
+      },
+      "signature": "ad hoc (no Team Identifier); spctl -a -t exec rejects the bundle with 'nested code is modified or invalid'; the bundle carries no com.apple.quarantine attribute, only com.apple.provenance, so Gatekeeper's first-open check does not apply to it. Recorded, not altered."
+    },
+    "embedded_python_installed": {
+      "path": "Engine/Binaries/ThirdParty/Python3/Mac",
+      "version": "3.11.8 (main, Feb 13 2024, 20:13:17) [Clang 15.0.0 (clang-1500.1.0.2.5)]",
+      "read_by": "running its bin/python3 with -I for its version only, at 2026-12-01T15:15Z; the editor's own report follows from the probe"
+    },
+    "host_developer_tools": {
+      "command_line_tools": "installed, package com.apple.pkg.CLTools_Executables 26.6.0.0.1781586589, xcode-select path /Library/Developer/CommandLineTools",
+      "xcode_application": "absent",
+      "metal_compiler": "absent: 'xcrun --find metal' answers 'unable to find utility \"metal\", not a developer tool or in PATH'",
+      "observed_at": "2026-12-01T15:15Z",
+      "note_after_b2": "Superseded on 2026-12-01 at about 16:04Z by the owner's Xcode 27.2; see 'xcode'."
+    },
+    "derived_data_cache": {
+      "engine_defaults": "BaseEngine.ini: [Zen.AutoLaunch] DataPath=%ENGINEVERSIONAGNOSTICINSTALLEDUSERDIR%Zen/Data, and InstalledLocal Path=%ENGINEVERSIONAGNOSTICUSERDIR%DerivedDataCache, both in the user's Library; both honour the override UE-LocalDataCachePath (environment) and -LocalDataCachePath (command line)",
+      "trial_setting": "../OntoKin-local/c278/ddc (location label), set by scripts/host/run_editor.py through both overrides",
+      "observed": "After the diagnostic start, ../OntoKin-local/c278/ddc held 9240 KiB, with the Zen server's data in its Zen folder: the override governs both caches."
+    },
+    "first_start": {
+      "task": "TASK-009",
+      "run": "../OntoKin-local/c278/runs/first-start-1 (location label); log and run record listed in OUTPUTS.json",
+      "command": "scripts/host/run_editor.py with scripts/editor/probe.py on a project written by scripts/host/make_project.py",
+      "editor_arguments": [
+        "<project>.uproject",
+        "-ExecutePythonScript=<probe.py>",
+        "-LocalDataCachePath=<OntoKin-local/c278/ddc>",
+        "-unattended",
+        "-nosplash",
+        "-nosound",
+        "-stdout",
+        "-FullStdOutLogOutput",
+        "-NoLogTimes"
+      ],
+      "environment_overrides": [
+        "UE-LocalDataCachePath=<OntoKin-local/c278/ddc>",
+        "C278_RUN_DIR=<run directory>"
+      ],
+      "started_at_utc": "2026-12-01T15:16:43Z",
+      "ended_at_utc": "2026-12-01T15:18:28Z",
+      "duration_s": 105.6,
+      "process_exit_code": 0,
+      "outcome": "stopped before any script ran: blocker B2 (BLOCKERS.md)",
+      "reached": "On macOS 26.6.2 (25G83), Apple M3 Ultra, the editor loaded its modules and initialised Chaos physics; the first part of a minute went to the first loading of its libraries.",
+      "log_lines": [
+        "LogInit: No Xcode installed",
+        "Message dialog closed, result: Ok, title: Xcode Not Found, text: Unreal Engine requires Xcode to compile shaders for Metal. To continue, install Xcode and open it to accept the license agreement. If you install Xcode to any location other than Applications/Xcode, also run the xcode-select command-line tool to specify its location.",
+        "LogMac: FPlatformMisc::RequestExit(1, <NoCallSiteInfo>)"
+      ],
+      "probe_written": false,
+      "written_outside_OntoKin_local": {
+        "user Library, Logs/Unreal Engine/C278TrialEditor": "C278Trial.log 68 KiB, AutoSDKInfo.json 12 KiB, AutoSDKInfo.txt 4 KiB",
+        "user Library, Application Support/Epic/UnrealEngine": "5.8/Saved/Config/MacEditor/Manifest.ini and Intermediate/Build/UnrealBuildTool.Env.BuildConfiguration.xml; folder 4 KiB before, 12 KiB after",
+        "user Library, Application Support/Epic/UnrealBuildTool": "4 KiB, new",
+        "user Library, Caches/com.epicgames.UnrealEditor": "0 KiB, new",
+        "home folder, UnrealEngine/UnrealTrace": "4 KiB, new: the trace server's Server_1.log and an empty store, written by UnrealTraceServer, which the editor starts and which exited with it",
+        "measured": "du -sk at 15:15Z before and 15:19Z after the run"
+      },
+      "derived_data_cache_after": "../OntoKin-local/c278/ddc stayed empty (0 KiB at 15:19Z)",
+      "doctor": "tools/doctor_local.py exited 0 in the work worktree and the main checkout before (15:16Z) and after (15:19Z); the main checkout's output is identical, the worktree's differs only in its list of this session's uncommitted edits"
+    },
+    "diagnostic_start_without_renderer": {
+      "purpose": "to inform the owner's decision on B2; not a route of the trial",
+      "run": "../OntoKin-local/c278/runs/diagnostic-nullrhi-1 (location label); files listed in OUTPUTS.json",
+      "extra_argument": "-nullrhi",
+      "started_at_utc": "2026-12-01T15:19:46Z",
+      "ended_at_utc": "2026-12-01T15:22:53Z",
+      "duration_s": 187.6,
+      "editor_startup": "'Total Editor Startup Time, took 182.445' (seconds); 'Engine is initialized'; no Xcode check failed, because the Metal renderer is not loaded",
+      "probe": "ran and wrote probe.json with ok true: every engine API that the trial plans to use exists (Interchange, Take Recorder, the editor subsystems, PhysicsConstraintComponent with twist, swing and linear limits, BodyInstance, KBoxElem, ChaosCacheManager, LevelSequence, MaterialEditingLibrary)",
+      "body_instance_defaults": {
+        "linear_damping": 0.01,
+        "angular_damping": 0.0,
+        "inertia_conditioning": true,
+        "override_mass": false,
+        "enable_gravity": true,
+        "use_ccd": false
+      },
+      "process_exit_code": 1,
+      "exit_cause": "after 'LogExit: Exiting.', a crash during static teardown (Slate text layout, ICU BiDi close, in the system allocator); the crash reporter wrote a report in the user's Library (Application Support/Epic/UnrealEngine/5.8/Saved/Crashes), marked Unattended; the probe's output was complete before it",
+      "not_shown": "whether Simulate In Editor, the physics constraint and Take Recorder work without a renderer; a route without a renderer would need its own route test"
+    },
+    "written_by_the_engine_elsewhere": {
+      "user Library, Application Support/Epic/UnrealEngine/Common/Zen/Install": "106676 KiB in Common/Zen after the diagnostic start: the Zen storage server's executables, which the editor copies there and starts (zenserver); its data stays in OntoKin-local/c278/ddc",
+      "user Library, Application Support/Epic/UnrealEngine/Common/Analytics": "4 KiB",
+      "user Library, Application Support/Epic/UnrealEngine/5.8/Saved": "user configuration and the crash report of the diagnostic start",
+      "home folder, UnrealEngine/UnrealTrace": "the trace server's log and an empty store",
+      "usage_data": "BaseEditorSettings.ini sets [/Script/UnrealEd.AnalyticsPrivacySettings] bSendUsageData=True. The diagnostic start logged 'Sent summary session report' for UEEditor.Rocket.Release and a crash reporter analytics session with Epic's data router. The trial's project sets bSendUsageData=False from make_project.py's next project on; its effect is checked in the next run's log."
+    },
+    "first_start_with_renderer": {
+      "task": "TASK-009",
+      "run": "../OntoKin-local/c278/runs/first-start-2 on a new project ../OntoKin-local/c278/project/first-start-2 (location labels); files listed in OUTPUTS.json",
+      "started_at_utc": "2026-12-01T16:22:42Z",
+      "ended_at_utc": "2026-12-01T16:23:40Z",
+      "duration_s": 58.1,
+      "developer_tools_found": {
+        "xcode_select_print_path": "/Applications/Xcode.app/Contents/Developer",
+        "xcodebuild_version": "Xcode 27.2, Build version 27B52",
+        "metal_version": "Apple metal version 32023.922 (metalfe-32023.922.4)"
+      },
+      "editor_log": [
+        "LogInit: Xcode developer folder path: /Applications/Xcode.app/Contents/Developer, version 27.2.0",
+        "rhiname=\"Metal\", rhifeaturelevel=\"SM6\", shaderplatform=\"METAL_SM6\", gpu=\"Apple M3 Ultra\"",
+        "LogInit: Display: Engine is initialized. Leaving FEngineLoop::Init()",
+        "LogUnrealEdMisc: Total Editor Startup Time, took 32.394",
+        "LogPython: C278 probe: {\"engine_version\": \"5.8.4-58902052+++UE5+Release-5.8\", \"ok\": true}"
+      ],
+      "shaders": "The editor found no cached shader maps for four default engine materials on METAL_SM6 (among them WorldGridMaterial) and compiled them with 14 local workers before 'Engine is initialized'; no shader compile error was logged. The derived-data cache grew from 9240 KiB to 94788 KiB. This shows that Xcode 27.2's Metal compiler compiled these shaders for 5.8.4; it is not yet a rendered image (TASK-015).",
+      "probe": "ok true; the same engine APIs present as in the diagnostic start; version 5.8.4-58902052+++UE5+Release-5.8, build ++UE5+Release-5.8-CL-58902052",
+      "process_exit_code": 1,
+      "exit_cause": "the same crash in static teardown after 'LogExit: Exiting.' as in the diagnostic start (Slate text layout, ICU ubidi_close, system allocator); a crash report is written to the user's Library at each such exit (2 reports, 2388 KiB, at 16:24Z)",
+      "usage_data": "the project's bSendUsageData=False took effect: no 'Sent summary session report' line; the crash reporter still opens an analytics session with Epic's data router after the crash",
+      "doctor": "tools/doctor_local.py exited 0 in both checkouts at 16:24Z; the main checkout's output is identical to its output before the installation, the worktree's differs only in its head, tree and list of edits",
+      "against_epic_range": "Epic states that Xcode 26.4 is not compatible with 5.8. With Xcode 27.2 this start, its shader compilation and its probe worked; later steps test rendering, import and simulation. Nothing here claims Epic support for 27.2."
+    }
+  },
+  "xcode": {
+    "decision": "The owner chose Xcode 26.1.1 (15:24:03Z), then installed Xcode 27.2 from the Mac App Store and wrote \"i install Xcode continue with goal\" (16:20:39Z); OWNER-DECISIONS.md records both and the departures",
+    "application": "/Applications/Xcode.app",
+    "version": "27.2",
+    "build": "27B52",
+    "bundle_version": "25400.63.5",
+    "size_kib": 3914440,
+    "modified_utc": "2026-12-01T16:04:12Z",
+    "source": "Mac App Store (Gatekeeper: accepted, source=Mac App Store; App Store metadata attributes present)",
+    "selected_developer_directory": "/Applications/Xcode.app/Contents/Developer (xcode-select -p); changed from /Library/Developer/CommandLineTools by the owner",
+    "first_launch": "xcodebuild -checkFirstLaunchStatus exits 0",
+    "epic_range_for_5_8": "minimum 26.0, recommended 26.1.1; 'Xcode 26.4 is not compatible with Unreal Engine' (HOST-INSPECTION.md); 27.2 lies outside it",
+    "metal_toolchain": {
+      "command": "xcodebuild -downloadComponent MetalToolchain (no administrator rights)",
+      "downloaded": "2026-12-01T16:22:00Z to 16:22:18Z, 838.9 MB",
+      "build": "27B47",
+      "toolchain_identifier": "com.apple.dt.toolchain.Metal.32023.922.4",
+      "metal_version": "Apple metal version 32023.922 (metalfe-32023.922.4)",
+      "asset_location": "/System/Library/AssetsV2/com_apple_MobileAsset_MetalToolchain (a system asset, mounted by macOS)",
+      "log": "../OntoKin-local/c278/downloads/metal-toolchain-1/download.log (location label)"
+    },
+    "observed_at": "2026-12-01T16:21:41Z to 16:22:34Z",
+    "how_the_editor_finds_it": "the engine calls /usr/bin/xcode-select --print-path, /usr/bin/xcrun and /usr/bin/xcodebuild; with Xcode 27.2 selected, run_editor.py sets no DEVELOPER_DIR (it sets one only if tools/xcode-26.1.1 exists) and records the tools it finds in each run.json"
   }
 }

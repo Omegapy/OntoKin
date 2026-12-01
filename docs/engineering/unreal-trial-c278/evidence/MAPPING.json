@@ -1,0 +1,210 @@
+{
+  "schema": "ontokin.c278.mapping/1",
+  "status": "declared side committed in 4972db7d before any run; engine side read back in the installed build at TASK-014 (run settings-2); rows are confirmed or corrected below, and each run records its own settings",
+  "declared": [
+    {
+      "value": "length",
+      "origin": "sidecar coordinates.length = m",
+      "engine": "engine units (cm)",
+      "conversion": "x 100"
+    },
+    {
+      "value": "axes and handedness",
+      "origin": "sidecar coordinates: right-handed, +Y up",
+      "engine": "left-handed, +Z up",
+      "conversion": "p_engine = 100 P p_source (P swaps Y and Z); R_engine = P R P; quaternion (w,x,y,z) -> (w,-x,-z,-y)"
+    },
+    {
+      "value": "part world pose at t=0",
+      "origin": "sidecar objects[].motion_binding.initial_world_pose",
+      "engine": "the imported actor's transform (location, rotation)",
+      "conversion": "as above"
+    },
+    {
+      "value": "part identity",
+      "origin": "sidecar objects[].element_id",
+      "engine": "an actor tag 'ontokin:<element-id>' written at import, and the identity lookup evidence/IDENTITY-LOOKUP.json",
+      "conversion": "none"
+    },
+    {
+      "value": "gravity",
+      "origin": "sidecar scene.gravity_m_per_s2 (or the declaration's control value)",
+      "engine": "World Settings: override global gravity, GlobalGravityZ",
+      "conversion": "(0, -g, 0) m/s^2 -> GlobalGravityZ = -100 g cm/s^2"
+    },
+    {
+      "value": "simulated dynamically",
+      "origin": "trial declaration",
+      "engine": "PrimitiveComponent SimulatePhysics = true, Mobility = Movable",
+      "conversion": "none"
+    },
+    {
+      "value": "static body",
+      "origin": "trial declaration",
+      "engine": "SimulatePhysics = false",
+      "conversion": "none"
+    },
+    {
+      "value": "mass",
+      "origin": "trial declaration",
+      "engine": "BodyInstance mass override (SetMassOverrideInKg)",
+      "conversion": "kg -> kg"
+    },
+    {
+      "value": "center of mass",
+      "origin": "trial declaration",
+      "engine": "BodyInstance COMNudge relative to the body's computed center of mass, which is the box proxy's center for a box proxy at the part origin",
+      "conversion": "m -> cm with P"
+    },
+    {
+      "value": "inertia",
+      "origin": "trial declaration",
+      "engine": "computed by the engine from the box proxy and the mass; compared with the declaration through the engine's own report of the inertia tensor; inertia conditioning disabled",
+      "conversion": "kg m^2 -> kg cm^2 (x 10^4), axes permuted by P"
+    },
+    {
+      "value": "collision proxy (box)",
+      "origin": "trial declaration",
+      "engine": "the static mesh body setup's simple collision: one box element (KBoxElem) with the declared size at the declared center; collision trace flag not 'use complex as simple'",
+      "conversion": "size (a, b, c) m -> (100 a, 100 c, 100 b) cm"
+    },
+    {
+      "value": "damping",
+      "origin": "trial declaration",
+      "engine": "BodyInstance LinearDamping, AngularDamping",
+      "conversion": "none"
+    },
+    {
+      "value": "initial velocities",
+      "origin": "trial declaration",
+      "engine": "none set (bodies start at rest); the engine's reported velocity at the first sample is recorded",
+      "conversion": "none"
+    },
+    {
+      "value": "hinge: parent and child sites",
+      "origin": "sidecar sites[] and joints[]",
+      "engine": "PhysicsConstraintComponent reference frames (positions and orientations) on the anchor and on the bar",
+      "conversion": "site positions m -> cm with P; axes with P"
+    },
+    {
+      "value": "hinge: axis",
+      "origin": "sidecar joints[].axis_in_parent_site",
+      "engine": "the constraint's single free or limited angular degree of freedom, with the frame's corresponding axis along the mapped hinge axis; the other two angular and all linear degrees locked",
+      "conversion": "axis with P"
+    },
+    {
+      "value": "hinge: limits",
+      "origin": "sidecar joints[].limits_rad",
+      "engine": "the angular limit of that degree of freedom",
+      "conversion": "rad -> deg; a symmetric limit of pi/2 maps to 90 degrees"
+    },
+    {
+      "value": "hinge: initial angle",
+      "origin": "sidecar joints[].initial_rad",
+      "engine": "implicit in the bar's imported pose at t=0 relative to the constraint frames",
+      "conversion": "none"
+    },
+    {
+      "value": "hinge enforced dynamically",
+      "origin": "trial declaration",
+      "engine": "the constraint is active during the simulation; collision between the constrained bodies disabled",
+      "conversion": "none"
+    },
+    {
+      "value": "physics step",
+      "origin": "trial (REFERENCE-AND-TOLERANCES.md)",
+      "engine": "fixed frame rate 60 Hz, no substepping, no asynchronous physics",
+      "conversion": "none"
+    }
+  ],
+  "engine_settings": {
+    "read_by": "scripts/editor/settings.py in run ../OntoKin-local/c278/runs/settings-2 (location label), 2026-12-01T16:28:30Z to 16:28:48Z, on the project ../OntoKin-local/c278/project/trial-1 written by scripts/host/make_project.py",
+    "engine_version": "5.8.4-58902052+++UE5+Release-5.8",
+    "physics_settings_reported": {
+      "default_gravity_z": -980.0,
+      "substepping": false,
+      "substepping_async": false,
+      "tick_physics_async": false,
+      "async_fixed_time_step_size": 0.03333333507180214,
+      "max_physics_delta_time": 0.03333299979567528,
+      "max_substep_delta_time": 0.01666666753590107,
+      "max_substeps": 6,
+      "enable_enhanced_determinism": false,
+      "bounce_threshold_velocity": 200.0,
+      "friction_combine_mode": "<FrictionCombineMode.AVERAGE: 0>",
+      "restitution_combine_mode": "<FrictionCombineMode.AVERAGE: 0>",
+      "max_angular_velocity": 3600.0,
+      "max_depenetration_velocity": 0.0,
+      "contact_offset_multiplier": 0.019999999552965164,
+      "min_contact_offset": 2.0,
+      "max_contact_offset": 8.0,
+      "simulate_anim_physics_after_reset": false,
+      "default_shape_complexity": "<CollisionTraceFlag.CTF_USE_SIMPLE_AND_COMPLEX: 1>",
+      "enable_shape_sharing": false,
+      "enable_pcm": true,
+      "enable_stabilization": false,
+      "warn_missing_locks": true,
+      "enable_2d_physics": "unavailable: Exception",
+      "solver_options": "<Struct 'ChaosSolverConfiguration' (0xafa1e8b8da8) {}>"
+    },
+    "frame_rate": {
+      "configured": "Config/DefaultEngine.ini: bUseFixedFrameRate=True, FixedFrameRate=60.000000, bSmoothFrameRate=False",
+      "read_back": "not readable through Python in this build: get_editor_property raised for use_fixed_frame_rate and fixed_frame_rate on the editor engine object /Engine/Transient.UnrealEdEngine_0",
+      "consequence": "the physics step of each run is taken from its capture's sample spacing and from the engine's own report where available, and recorded with the run"
+    },
+    "editor_world_at_start": {
+      "path": "/Temp/Untitled_1.Untitled_1",
+      "global_gravity_set": false,
+      "global_gravity_z": 0.0,
+      "note": "the unattended editor opened an untitled level, not the configured startup map; each case creates and saves its own level"
+    },
+    "rows": [
+      {
+        "value": "length",
+        "state": "confirmed by the import measurement (TASK-015)",
+        "engine": "cm"
+      },
+      {
+        "value": "gravity",
+        "state": "corrected",
+        "engine": "the engine's default is DefaultGravityZ = -980.0 cm/s^2, not -981; each case sets World Settings global_gravity_set = true and global_gravity_z = -100 g from the sidecar's g (-981.0 for 9.81 m/s^2), and the control run its own value; both properties exist on the world settings in this build"
+      },
+      {
+        "value": "physics step",
+        "state": "confirmed where readable",
+        "engine": "substepping false, substepping_async false, tick_physics_async false, max_physics_delta_time 0.033333 (a 1/60 s frame is not clamped); the fixed 60 Hz frame is configured and checked from the captures"
+      },
+      {
+        "value": "damping",
+        "state": "engine default differs from the declaration",
+        "engine": "a new BodyInstance reports linear_damping 0.01 and angular_damping 0.0 (probe); the trial sets both to 0.0 on each simulated body"
+      },
+      {
+        "value": "inertia",
+        "state": "engine default differs from the declaration",
+        "engine": "a new BodyInstance reports inertia_conditioning True (probe); the trial turns it off; PrimitiveComponent.get_inertia_tensor reports kg cm^2 in local component space"
+      },
+      {
+        "value": "mass",
+        "state": "confirmed available",
+        "engine": "PrimitiveComponent.set_mass_override_in_kg(bone_name, mass_in_kg, override_mass)"
+      },
+      {
+        "value": "collision proxy (box)",
+        "state": "confirmed available",
+        "engine": "BodySetup aggregate geometry box_elems, KBoxElem center, rotation and extents; the engine's default shape complexity is CTF_USE_SIMPLE_AND_COMPLEX"
+      },
+      {
+        "value": "hinge",
+        "state": "confirmed available",
+        "engine": "PhysicsConstraintComponent.set_constrained_components, set_angular_twist_limit(constraint_type, degrees), swing and linear limit setters, get_current_twist"
+      },
+      {
+        "value": "bounce and friction",
+        "state": "engine defaults recorded",
+        "engine": "friction and restitution combine mode AVERAGE; bounce_threshold_velocity 200 cm/s; enable_pcm True; enable_stabilization False; max_depenetration_velocity 0.0 (no limit)"
+      }
+    ],
+    "solver_and_contact_defaults": "Read in run solver-settings-2 and recorded in SOLVER-SETTINGS.json: body solver iterations 8 position, 2 velocity, 1 projection; constraint projection and mass conditioning on, soft limits and drives at their defaults; default physical material friction 0.7, restitution 0.3, combined by average."
+  }
+}

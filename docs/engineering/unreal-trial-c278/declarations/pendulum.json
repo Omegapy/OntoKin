@@ -1,0 +1,207 @@
+{
+  "schema": "ontokin.c278.trial-declaration/1",
+  "status": "Trial declaration (REQ-011, DEC-010). Values marked origin 'trial' are supplied by this trial because construction-0.1 and ontokin.semantic-export/0.1 cannot state them; they are not source meaning. Values marked origin 'sidecar' are read from the revision-bound sidecar by the committed editor scripts.",
+  "units": {
+    "length": "m",
+    "mass": "kg",
+    "time": "s",
+    "angle": "rad",
+    "inertia": "kg m^2",
+    "frames": "source frames: right-handed, +Y up (sidecar coordinates)"
+  },
+  "object": "pendulum",
+  "binding": {
+    "source": "examples/unreal-trial/pendulum/main.ok",
+    "source_sha256": "sha256:8229d492f4ea370c8f1fd5756b436c36a3aca63488d5bff6907fcbfe70698cd5",
+    "accepted_revision": "sha256:725df94931fa7b60b158e6c1adc6cc8d6228f40b0035d22ec847faf91ea2e9d3",
+    "glb_sha256": "sha256:c9f63cbda44c68ea5c8b7e150e158b07902328d91504c18681e0ba6abff96d73",
+    "glb_bytes": 32128,
+    "sidecar_sha256": "sha256:57eb8a1e4f01ab3fcbbe7676c79bbe309c6f0f18ba8622990350770c6d9916c0",
+    "source_commit": "9aba16f46745f2a8769bcd06ec7de141373793e5"
+  },
+  "simulated": true,
+  "values": [
+    {
+      "value": "parts, identities, GLB nodes, world placements at t=0 (the bar at the initial angle), box sizes",
+      "origin": "sidecar",
+      "where": "objects[]"
+    },
+    {
+      "value": "anchor site (parent) and bar site (child) of the hinge",
+      "origin": "sidecar",
+      "where": "sites[] pendulum.pivot (anchor frame, [0, -0.05, 0]) and pendulum.bar.top (bar frame, [0, 0.30, 0])"
+    },
+    {
+      "value": "hinge axis in the parent site, limits, initial angle",
+      "origin": "sidecar",
+      "where": "joints[] pendulum.swing",
+      "declared": {
+        "axis_in_parent_site": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "limits_rad": [
+          -1.5707963267948966,
+          1.5707963267948966
+        ],
+        "initial_rad": 0.5235987755982988
+      }
+    },
+    {
+      "value": "gravity",
+      "origin": "sidecar",
+      "where": "scene.gravity_m_per_s2",
+      "declared": [
+        0.0,
+        -9.81,
+        0.0
+      ],
+      "unit": "m/s^2",
+      "frame": "world"
+    },
+    {
+      "value": "duration of the case",
+      "origin": "sidecar",
+      "where": "scene.duration_seconds",
+      "declared": 3.0,
+      "unit": "s"
+    },
+    {
+      "value": "the hinge is enforced as a dynamic constraint in the engine",
+      "origin": "trial",
+      "declared": true,
+      "note": "The sidecar preserves the hinge as metadata, not as a destination constraint; enforcing it is the trial's mapping."
+    },
+    {
+      "part": "pendulum (anchor)",
+      "element_id": "unreal-pendulum/swing/pendulum",
+      "value": "static (not simulated); no collision with the bar",
+      "origin": "trial",
+      "declared": true
+    },
+    {
+      "part": "pendulum.bar",
+      "element_id": "unreal-pendulum/swing/pendulum/bar",
+      "value": "simulated dynamically (rigid body)",
+      "origin": "trial",
+      "declared": true
+    },
+    {
+      "part": "pendulum.bar",
+      "element_id": "unreal-pendulum/swing/pendulum/bar",
+      "value": "mass",
+      "origin": "trial",
+      "declared": 1.0,
+      "unit": "kg"
+    },
+    {
+      "part": "pendulum.bar",
+      "element_id": "unreal-pendulum/swing/pendulum/bar",
+      "value": "center of mass",
+      "origin": "trial",
+      "declared": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit": "m",
+      "frame": "pendulum.bar.frame (the bar's center)"
+    },
+    {
+      "part": "pendulum.bar",
+      "element_id": "unreal-pendulum/swing/pendulum/bar",
+      "value": "principal inertia about the center of mass, a uniform solid box of the proxy's size",
+      "origin": "trial",
+      "declared": [
+        0.03013333333333333,
+        0.0002666666666666667,
+        0.03013333333333333
+      ],
+      "unit": "kg m^2",
+      "frame": "pendulum.bar.frame axes (x, y, z)",
+      "derivation": "I = m/12 (b^2+c^2, a^2+c^2, a^2+b^2) with a, b, c = 0.04, 0.60, 0.04 m and m = 1.0 kg"
+    },
+    {
+      "part": "pendulum.bar",
+      "element_id": "unreal-pendulum/swing/pendulum/bar",
+      "value": "collision proxy",
+      "origin": "trial",
+      "declared": {
+        "shape": "box",
+        "size": [
+          0.04,
+          0.6,
+          0.04
+        ],
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "unit": "m",
+      "frame": "pendulum.bar.frame",
+      "visual_mesh": {
+        "shape": "box",
+        "size": [
+          0.04,
+          0.6,
+          0.04
+        ]
+      },
+      "use_complex_as_simple": false
+    },
+    {
+      "part": "pendulum.bar",
+      "element_id": "unreal-pendulum/swing/pendulum/bar",
+      "value": "initial angular velocity about the hinge and initial linear velocity",
+      "origin": "trial",
+      "declared": {
+        "linear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "unit": "m/s, rad/s",
+      "frame": "world"
+    },
+    {
+      "part": "pendulum.bar",
+      "element_id": "unreal-pendulum/swing/pendulum/bar",
+      "value": "linear and angular damping",
+      "origin": "trial",
+      "declared": {
+        "linear": 0.0,
+        "angular": 0.0
+      },
+      "unit": "1/s"
+    },
+    {
+      "value": "joint solver parameters (iterations, projection, stiffness)",
+      "origin": "engine default",
+      "declared": null,
+      "note": "Not declared; recorded among the run's settings (REQ-011)."
+    }
+  ],
+  "parts": {
+    "pendulum": {
+      "element_id": "unreal-pendulum/swing/pendulum"
+    },
+    "pendulum.bar": {
+      "element_id": "unreal-pendulum/swing/pendulum/bar"
+    }
+  }
+}

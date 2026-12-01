@@ -1,0 +1,46 @@
+ontokin "0.2";
+module UnrealPendulum @ "unreal-pendulum";
+profile "construction-0.1";
+
+// C278 pendulum for the Unreal Engine 5.8.4 feasibility trial (REQ-015, DEC-009): an anchor and
+// one bar-shaped rigid body joined by a hinge between two declared sites, with an axis, limits
+// and an initial angle. It authors no motion. The bar's mass and inertia, its collision proxy and
+// that it is simulated dynamically come from the trial declaration
+// docs/engineering/unreal-trial-c278/declarations/pendulum.json (REQ-011).
+
+private class Bar @ "bar" {
+    geometry = box(vec3(0.04[m], 0.60[m], 0.04[m]));
+    appearance = rgba(0.20, 0.45, 0.85, 1);
+    public site top @ "top" {
+        pose = pose(self.frame, vec3(0[m], 0.30[m], 0[m]), quat(1, 0, 0, 0));
+        interface = "hinged.part";
+        size = 0[m];
+    }
+}
+
+public class Pendulum @ "pendulum" {
+    geometry = box(vec3(0.10[m], 0.10[m], 0.10[m]));
+    appearance = rgba(0.30, 0.30, 0.35, 1);
+    public site pivot @ "pivot" {
+        pose = pose(self.frame, vec3(0[m], -0.05[m], 0[m]), quat(1, 0, 0, 0));
+        interface = "hinged.part";
+        size = 0[m];
+    }
+    private part bar @ "bar": Bar {
+    }
+    public joint swing @ "swing": hinge {
+        parent = self.pivot;
+        child = self.bar.top;
+        axis = vec3(0, 0, 1);
+        limits = range(-90[deg], 90[deg]);
+        initial = 30[deg];
+    }
+}
+
+scene Swing @ "swing" {
+    duration = 3[s];
+    gravity = vector(world, 0[m/s^2], -9.81[m/s^2], 0[m/s^2]);
+    object pendulum @ "pendulum": Pendulum {
+        placement = pose(world, vec3(0[m], 1.50[m], 0[m]), quat(1, 0, 0, 0));
+    }
+}

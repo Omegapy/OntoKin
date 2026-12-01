@@ -1,0 +1,323 @@
+{
+  "schema": "ontokin.c278.capture-route/1",
+  "task": "TASK-017",
+  "route": "take-recorder/1",
+  "record": "CAPTURE-ROUTE.md (route, settings, time mapping and its revision of 2026-12-01)",
+  "settings_fixed_before_runs": "commit 9ecfa971 (route and first mapping), commit 5650b000 (revised mapping and 60 fps)",
+  "runs": [
+    {
+      "run": "route-kinematic-1",
+      "outcome": "failed: start_recording needs a base level sequence and a slate"
+    },
+    {
+      "run": "route-kinematic-2",
+      "outcome": "failed: the take's root folder was empty ('/Game/ is not a valid asset path')"
+    },
+    {
+      "run": "route-kinematic-3",
+      "outcome": "failed: Python cannot add components to an actor in the simulation world"
+    },
+    {
+      "run": "route-kinematic-4",
+      "outcome": "failed: keys read in the tick after stop_recording were empty"
+    },
+    {
+      "run": "route-kinematic-5",
+      "outcome": "failed: stop_recording pumped re-entrant ticks; the export ran after the simulation ended"
+    },
+    {
+      "run": "route-kinematic-6",
+      "outcome": "judged under t = W_r + tau - W_0: FAILED, every sample off by 0.03819 m (four take frames at 24 fps)"
+    },
+    {
+      "run": "route-kinematic-7-diagnostic",
+      "outcome": "diagnostic, not judged: the take's timeline begins at the first tick reporting STARTED; 24 fps from the timecode provider"
+    },
+    {
+      "run": "route-kinematic-8-diagnostic",
+      "outcome": "diagnostic, not judged: 60 fps once the frame rate is not taken from timecode; the revised mapping fits"
+    },
+    {
+      "run": "route-kinematic-judged-1",
+      "mode": "kinematic",
+      "started_at_utc": "2026-12-01T16:55:03Z",
+      "ended_at_utc": "2026-12-01T16:55:25Z",
+      "script_sha256": "502c0ca1725b30c9f55e21887b6a426bd2e1c2e5b3b13d80965a36665b3f0ceb",
+      "W_r": 0.03333333134651184,
+      "W_s": 0.10000000149011612,
+      "W_0": 0.1666666716337204,
+      "W_stop": 1.2333333939313889,
+      "keys": 66,
+      "key_interval_s": {
+        "min": 0.016666665999999886,
+        "median": 0.01666666699999997,
+        "max": 0.066666667
+      },
+      "velocity_cm_s": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "yaw_rate_deg_s": 45.0,
+      "take_settings": {
+        "user": {
+          "countdown_seconds": 0.0,
+          "save_recorded_assets": false,
+          "maximize_viewport": false,
+          "engine_time_dilation": 1.0,
+          "auto_lock": false,
+          "stop_at_playback_end": false,
+          "reduce_keys_tolerance": 9.999999747378752e-05
+        },
+        "project": {
+          "record_to_possessable": true,
+          "start_at_current_timecode": false,
+          "show_notifications": false,
+          "record_sources_into_sub_sequences": false,
+          "recording_clock_source": "<UpdateClockSource.TICK: 0>",
+          "take_save_dir": "{slate}_{take}",
+          "root_take_save_dir": "<Struct 'DirectoryPath' (0x98196ca9078) {path: \"/Game/C278/Takes\"}>"
+        },
+        "reduce_keys": false,
+        "clock_sources_available": [
+          "AUDIO",
+          "CUSTOM",
+          "PLATFORM",
+          "PLAY_EVERY_FRAME",
+          "RELATIVE_TIMECODE",
+          "TICK",
+          "TIMECODE"
+        ],
+        "base_sequence": "/Game/C278/Takes/C278TakeBase.C278TakeBase",
+        "meta_data": {
+          "slate": "C278",
+          "take_number": 1,
+          "frame_rate": [
+            60,
+            1
+          ],
+          "frame_rate_from_timecode": false
+        }
+      },
+      "body_in_simulation": null,
+      "engine_mass_kg": null,
+      "engine_inertia_kg_cm2": null,
+      "collision": {
+        "static_mesh": "/Game/C278/falling_box/Imported/falling-box/StaticMeshes/box1.box1",
+        "boxes": [
+          {
+            "center_cm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation_deg": {
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "size_cm": [
+              30.000001907348633,
+              25.0,
+              20.0
+            ]
+          }
+        ],
+        "element_counts": {
+          "box_elems": 1,
+          "sphere_elems": 0,
+          "sphyl_elems": 0,
+          "convex_elems": 0
+        },
+        "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+      },
+      "check": {
+        "command": "scripts/host/route_prescription.py RUN; compare/compare.py route-test RUN/capture.json RUN/prescription.json",
+        "exit_code": 0,
+        "passed": true,
+        "compared_samples": 64,
+        "missing": [],
+        "missing_count": 0,
+        "worst_position_m": 1.3586802726697313e-08,
+        "worst_rotation_rad": 4.6051555457893314e-08
+      },
+      "outcome": "passed"
+    },
+    {
+      "run": "route-physics-judged-1",
+      "mode": "physics",
+      "started_at_utc": "2026-12-01T16:55:26Z",
+      "ended_at_utc": "2026-12-01T16:55:50Z",
+      "script_sha256": "502c0ca1725b30c9f55e21887b6a426bd2e1c2e5b3b13d80965a36665b3f0ceb",
+      "W_r": 0.03333333134651184,
+      "W_s": 0.10000000149011612,
+      "W_0": 0.1666666716337204,
+      "W_stop": 1.2333333939313889,
+      "keys": 66,
+      "key_interval_s": {
+        "min": 0.016666665999999886,
+        "median": 0.01666666699999997,
+        "max": 0.066666667
+      },
+      "velocity_cm_s": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "yaw_rate_deg_s": 45.0,
+      "take_settings": {
+        "user": {
+          "countdown_seconds": 0.0,
+          "save_recorded_assets": false,
+          "maximize_viewport": false,
+          "engine_time_dilation": 1.0,
+          "auto_lock": false,
+          "stop_at_playback_end": false,
+          "reduce_keys_tolerance": 9.999999747378752e-05
+        },
+        "project": {
+          "record_to_possessable": true,
+          "start_at_current_timecode": false,
+          "show_notifications": false,
+          "record_sources_into_sub_sequences": false,
+          "recording_clock_source": "<UpdateClockSource.TICK: 0>",
+          "take_save_dir": "{slate}_{take}",
+          "root_take_save_dir": "<Struct 'DirectoryPath' (0x73c69037e18) {path: \"/Game/C278/Takes\"}>"
+        },
+        "reduce_keys": false,
+        "clock_sources_available": [
+          "AUDIO",
+          "CUSTOM",
+          "PLATFORM",
+          "PLAY_EVERY_FRAME",
+          "RELATIVE_TIMECODE",
+          "TICK",
+          "TIMECODE"
+        ],
+        "base_sequence": "/Game/C278/Takes/C278TakeBase.C278TakeBase",
+        "meta_data": {
+          "slate": "C278",
+          "take_number": 1,
+          "frame_rate": [
+            60,
+            1
+          ],
+          "frame_rate_from_timecode": false
+        }
+      },
+      "body_in_simulation": {
+        "simulate_physics": true,
+        "enable_gravity": false,
+        "linear_damping": 0.0,
+        "angular_damping": 0.0,
+        "inertia_conditioning": false,
+        "override_mass": true,
+        "mass_in_kg_override": 2.0,
+        "use_ccd": false,
+        "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+        "mobility": "<ComponentMobility.MOVABLE: 2>"
+      },
+      "engine_mass_kg": 1.9999998807907104,
+      "engine_inertia_kg_cm2": [
+        170.8333282470703,
+        216.6666717529297,
+        254.1666717529297
+      ],
+      "collision": {
+        "static_mesh": "/Game/C278/falling_box/Imported/falling-box/StaticMeshes/box1.box1",
+        "boxes": [
+          {
+            "center_cm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation_deg": {
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "size_cm": [
+              30.000001907348633,
+              25.0,
+              20.0
+            ]
+          }
+        ],
+        "element_counts": {
+          "box_elems": 1,
+          "sphere_elems": 0,
+          "sphyl_elems": 0,
+          "convex_elems": 0
+        },
+        "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+      },
+      "check": {
+        "command": "scripts/host/route_prescription.py RUN; compare/compare.py route-test RUN/capture.json RUN/prescription.json",
+        "exit_code": 0,
+        "passed": true,
+        "compared_samples": 64,
+        "missing": [],
+        "missing_count": 0,
+        "worst_position_m": 1.3586802726697313e-08,
+        "worst_rotation_rad": 1.1838304809052082e-05
+      },
+      "outcome": "passed"
+    },
+    {
+      "run": "route-kinematic-judged-2",
+      "outcome": "judged under the clock PLAY_EVERY_FRAME: FAILED, every key at tau = 0, no sample; the clock was withdrawn"
+    },
+    {
+      "run": "route-physics-judged-2",
+      "outcome": "the same: FAILED, no sample"
+    },
+    {
+      "run": "route-kinematic-judged-3",
+      "mode": "kinematic",
+      "started_at_utc": "2026-12-01T17:15:03Z",
+      "script_sha256": "cfb0d20e6a0588c35ebf885d560dac2828b20f594f769f36b60320bdc27f29d1",
+      "W_s": 0.10000000149011612,
+      "W_0": 0.1666666716337204,
+      "keys": 66,
+      "clock": "<UpdateClockSource.TICK: 0>",
+      "check": {
+        "passed": true,
+        "compared_samples": 65,
+        "missing": [],
+        "missing_count": 0,
+        "worst_position_m": 1.3586802726697313e-08,
+        "worst_rotation_rad": 4.6051555457893314e-08
+      },
+      "timeline_regular": true,
+      "outcome": "passed, repeated on the tick clock with the t = 0 sample kept"
+    },
+    {
+      "run": "route-physics-judged-3",
+      "mode": "physics",
+      "started_at_utc": "2026-12-01T17:15:25Z",
+      "script_sha256": "cfb0d20e6a0588c35ebf885d560dac2828b20f594f769f36b60320bdc27f29d1",
+      "W_s": 0.10000000149011612,
+      "W_0": 0.1666666716337204,
+      "keys": 66,
+      "clock": "<UpdateClockSource.TICK: 0>",
+      "check": {
+        "passed": true,
+        "compared_samples": 65,
+        "missing": [],
+        "missing_count": 0,
+        "worst_position_m": 1.3586802726697313e-08,
+        "worst_rotation_rad": 1.1838304809052082e-05
+      },
+      "timeline_regular": true,
+      "outcome": "passed, repeated on the tick clock with the t = 0 sample kept"
+    }
+  ],
+  "result": "The route passes both judged tests under the revised mapping: engine-driven kinematic motion and a simulated body in zero gravity, 64 samples each from t = 1/60 s to 1.0667 s, worst 1.4e-8 m and 1.2e-5 rad against 0.001 m and 0.001 rad. One step of offset would give 3.8 mm and 0.013 rad, so the test can see it. Repeated on the tick clock after the clock revision (judged-3): 65 samples each, the same worst errors; the play-every-frame repeat (judged-2) produced no sample.",
+  "limits": [
+    "The judged captures start at t = 1/60 s: the key at t = 0 lay 3.7e-9 s below zero from the float32 world times and was left out by a threshold of -1e-9 s; the case scripts use -1e-6 s.",
+    "A part that does not move gets no keys while it rests, although key reduction is off.",
+    "Take Recorder steps the simulation at the take's frame rate while it records (24 fps unless set; 60 fps here)."
+  ],
+  "engine_inertia_check": "route-physics-judged-1: the engine reports 2.000 kg and (170.83, 216.67, 254.17) kg cm^2 for the crate, equal to the declaration's (0.017083, 0.025417, 0.021667) kg m^2 under the declared axis permutation"
+}

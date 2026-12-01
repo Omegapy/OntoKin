@@ -1,0 +1,186 @@
+{
+  "schema": "ontokin.c278.identity/1",
+  "task": "TASK-021",
+  "rule": "every track belongs to exactly one source part and every tracked source part has exactly one track; tracks are keyed by the element ID (REFERENCE-AND-TOLERANCES.md, Identity)",
+  "import": {
+    "run": "import-calibration-4",
+    "lookup": "evidence/IDENTITY-LOOKUP.json",
+    "passed": true
+  },
+  "case_imports": "each case run imports its GLB and finds every source part exactly once by its Interchange label and its delivered location before it simulates (c278_scene.find_parts raises otherwise)",
+  "captures": {
+    "falling-box-final-1": {
+      "passed": true,
+      "tracks": [
+        "unreal-falling-box/drop/crate",
+        "unreal-falling-box/drop/floor"
+      ],
+      "duplicates": [],
+      "missing": [],
+      "unknown": [],
+      "exchanged": [],
+      "engine_objects_with_two_keys": [],
+      "tracked_not_in_sidecar": []
+    },
+    "falling-box-final-2": {
+      "passed": true,
+      "tracks": [
+        "unreal-falling-box/drop/crate",
+        "unreal-falling-box/drop/floor"
+      ],
+      "duplicates": [],
+      "missing": [],
+      "unknown": [],
+      "exchanged": [],
+      "engine_objects_with_two_keys": [],
+      "tracked_not_in_sidecar": []
+    },
+    "falling-box-final-3": {
+      "passed": true,
+      "tracks": [
+        "unreal-falling-box/drop/crate",
+        "unreal-falling-box/drop/floor"
+      ],
+      "duplicates": [],
+      "missing": [],
+      "unknown": [],
+      "exchanged": [],
+      "engine_objects_with_two_keys": [],
+      "tracked_not_in_sidecar": []
+    },
+    "falling-box-control-final-1": {
+      "passed": true,
+      "tracks": [
+        "unreal-falling-box/drop/crate",
+        "unreal-falling-box/drop/floor"
+      ],
+      "duplicates": [],
+      "missing": [],
+      "unknown": [],
+      "exchanged": [],
+      "engine_objects_with_two_keys": [],
+      "tracked_not_in_sidecar": []
+    },
+    "pendulum-final-1": {
+      "passed": true,
+      "tracks": [
+        "unreal-pendulum/swing/pendulum",
+        "unreal-pendulum/swing/pendulum/bar"
+      ],
+      "duplicates": [],
+      "missing": [],
+      "unknown": [],
+      "exchanged": [],
+      "engine_objects_with_two_keys": [],
+      "tracked_not_in_sidecar": []
+    },
+    "pendulum-final-2": {
+      "passed": true,
+      "tracks": [
+        "unreal-pendulum/swing/pendulum",
+        "unreal-pendulum/swing/pendulum/bar"
+      ],
+      "duplicates": [],
+      "missing": [],
+      "unknown": [],
+      "exchanged": [],
+      "engine_objects_with_two_keys": [],
+      "tracked_not_in_sidecar": []
+    },
+    "pendulum-final-3": {
+      "passed": true,
+      "tracks": [
+        "unreal-pendulum/swing/pendulum",
+        "unreal-pendulum/swing/pendulum/bar"
+      ],
+      "duplicates": [],
+      "missing": [],
+      "unknown": [],
+      "exchanged": [],
+      "engine_objects_with_two_keys": [],
+      "tracked_not_in_sidecar": []
+    }
+  },
+  "replays": {
+    "replay-falling-box-final-1b": {
+      "passed": true,
+      "tracks": [
+        "unreal-falling-box/drop/crate",
+        "unreal-falling-box/drop/floor"
+      ],
+      "duplicates": [],
+      "missing": [],
+      "unknown": [],
+      "exchanged": [],
+      "engine_objects_with_two_keys": [],
+      "tracked_not_in_sidecar": []
+    },
+    "replay-falling-box-final-2": {
+      "passed": true,
+      "tracks": [
+        "unreal-falling-box/drop/crate",
+        "unreal-falling-box/drop/floor"
+      ],
+      "duplicates": [],
+      "missing": [],
+      "unknown": [],
+      "exchanged": [],
+      "engine_objects_with_two_keys": [],
+      "tracked_not_in_sidecar": []
+    },
+    "replay-falling-box-final-3": {
+      "passed": true,
+      "tracks": [
+        "unreal-falling-box/drop/crate",
+        "unreal-falling-box/drop/floor"
+      ],
+      "duplicates": [],
+      "missing": [],
+      "unknown": [],
+      "exchanged": [],
+      "engine_objects_with_two_keys": [],
+      "tracked_not_in_sidecar": []
+    },
+    "replay-pendulum-final-1": {
+      "passed": true,
+      "tracks": [
+        "unreal-pendulum/swing/pendulum",
+        "unreal-pendulum/swing/pendulum/bar"
+      ],
+      "duplicates": [],
+      "missing": [],
+      "unknown": [],
+      "exchanged": [],
+      "engine_objects_with_two_keys": [],
+      "tracked_not_in_sidecar": []
+    },
+    "replay-pendulum-final-2": {
+      "passed": true,
+      "tracks": [
+        "unreal-pendulum/swing/pendulum",
+        "unreal-pendulum/swing/pendulum/bar"
+      ],
+      "duplicates": [],
+      "missing": [],
+      "unknown": [],
+      "exchanged": [],
+      "engine_objects_with_two_keys": [],
+      "tracked_not_in_sidecar": []
+    },
+    "replay-pendulum-final-3": {
+      "passed": true,
+      "tracks": [
+        "unreal-pendulum/swing/pendulum",
+        "unreal-pendulum/swing/pendulum/bar"
+      ],
+      "duplicates": [],
+      "missing": [],
+      "unknown": [],
+      "exchanged": [],
+      "engine_objects_with_two_keys": [],
+      "tracked_not_in_sidecar": []
+    }
+  },
+  "focused_test": "compare/test_compare.py Identity.test_cases",
+  "passed": true
+}

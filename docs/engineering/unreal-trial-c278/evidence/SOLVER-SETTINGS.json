@@ -1,0 +1,207 @@
+{
+  "schema": "ontokin.c278.solver-settings/1",
+  "task": "REQ-011 (audit)",
+  "run": "../OntoKin-local/c278/runs/solver-settings-2",
+  "started_at_utc": "2026-12-01T18:06:08Z",
+  "script_sha256": "3b6da090c91ed99c6425ac09cac388ed3c1f914bfdb2d72fe588e542d5d894d3",
+  "meaning": "the engine's defaults that the judged runs left in place, read in the same build and project (trial-1) from a newly spawned PhysicsConstraintActor, a new BodyInstance, the physics settings and the engine's default physical material; run_case.py changes only the values listed under 'set_by_the_trial'",
+  "set_by_the_trial": {
+    "constraint": "twist limited to the declared limit (90 degrees), swing1 and swing2 locked, linear x, y and z locked, disable_collision true",
+    "bodies": "mass override, linear and angular damping 0, inertia conditioning off, gravity on (simulated) or off (route test), collision QUERY_AND_PHYSICS",
+    "world": "global gravity -100 g cm/s^2"
+  },
+  "constraint_profile_defaults": {
+    "enable_projection": true,
+    "projection_linear_tolerance": 5.0,
+    "projection_angular_tolerance": 180.0,
+    "projection_linear_alpha": 1.0,
+    "projection_angular_alpha": 0.0,
+    "enable_shock_propagation": false,
+    "shock_propagation_alpha": 0.30000001192092896,
+    "enable_mass_conditioning": true,
+    "parent_dominates": false,
+    "linear_breakable": false,
+    "linear_break_threshold": 300.0,
+    "angular_breakable": false,
+    "angular_break_threshold": 500.0,
+    "contact_transfer_scale": 0.0
+  },
+  "constraint_limit_defaults": {
+    "twist_limit": {
+      "contact_distance": 1.0,
+      "damping": 5.0,
+      "restitution": 0.0,
+      "soft_constraint": true,
+      "stiffness": 50.0,
+      "twist_limit_degrees": 45.0,
+      "twist_motion": "ACM_FREE"
+    },
+    "cone_limit": {
+      "contact_distance": 1.0,
+      "damping": 5.0,
+      "restitution": 0.0,
+      "soft_constraint": true,
+      "stiffness": 50.0,
+      "swing1_limit_degrees": 45.0,
+      "swing1_motion": "ACM_FREE",
+      "swing2_limit_degrees": 45.0,
+      "swing2_motion": "ACM_FREE"
+    },
+    "linear_limit": {
+      "contact_distance": 5.0,
+      "damping": 0.0,
+      "limit": 0.0,
+      "restitution": 0.0,
+      "soft_constraint": false,
+      "stiffness": 0.0,
+      "x_motion": "LCM_LOCKED",
+      "y_motion": "LCM_LOCKED",
+      "z_motion": "LCM_LOCKED"
+    }
+  },
+  "constraint_drive_defaults": {
+    "angular_drive": {
+      "acceleration_mode": true,
+      "angular_drive_mode": "SLERP",
+      "angular_velocity_target": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "limit_violation_response": "NONE",
+      "orientation_target": {
+        "pitch": 0.0,
+        "roll": 0.0,
+        "yaw": 0.0
+      },
+      "slerp_drive": {
+        "damping": 1.0,
+        "enable_position_drive": false,
+        "enable_velocity_drive": false,
+        "max_force": 0.0,
+        "stiffness": 50.0
+      },
+      "swing_drive": {
+        "damping": 1.0,
+        "enable_position_drive": false,
+        "enable_velocity_drive": false,
+        "max_force": 0.0,
+        "stiffness": 50.0
+      },
+      "twist_drive": {
+        "damping": 1.0,
+        "enable_position_drive": false,
+        "enable_velocity_drive": false,
+        "max_force": 0.0,
+        "stiffness": 50.0
+      }
+    },
+    "linear_drive": {
+      "acceleration_mode": true,
+      "enable_position_drive": "unavailable: DeprecationWarning",
+      "position_target": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "velocity_target": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "x_drive": {
+        "damping": 1.0,
+        "enable_position_drive": false,
+        "enable_velocity_drive": false,
+        "max_force": 0.0,
+        "stiffness": 50.0
+      },
+      "y_drive": {
+        "damping": 1.0,
+        "enable_position_drive": false,
+        "enable_velocity_drive": false,
+        "max_force": 0.0,
+        "stiffness": 50.0
+      },
+      "z_drive": {
+        "damping": 1.0,
+        "enable_position_drive": false,
+        "enable_velocity_drive": false,
+        "max_force": 0.0,
+        "stiffness": 50.0
+      }
+    }
+  },
+  "body_solver_defaults": {
+    "position_solver_iteration_count": 8,
+    "velocity_solver_iteration_count": 2,
+    "projection_solver_iteration_count": 1,
+    "override_solver_async_delta_time": false,
+    "solver_async_delta_time": 0.01666666753590107
+  },
+  "solver_configuration": {
+    "breaking_filter_settings": {
+      "filter_enabled": false,
+      "min_mass": 0.0,
+      "min_speed": 0.0,
+      "min_volume": 0.0
+    },
+    "cluster_connection_factor": 1.0,
+    "cluster_union_connection_type": "DELAUNAY_TRIANGULATION",
+    "collision_cull_distance": 3.0,
+    "collision_filter_settings": {
+      "filter_enabled": false,
+      "min_impulse": 0.0,
+      "min_mass": 0.0,
+      "min_speed": 0.0
+    },
+    "collision_initial_overlap_depenetration_velocity": -1.0,
+    "collision_margin_fraction": 0.05000000074505806,
+    "collision_margin_max": 10.0,
+    "collision_max_push_out_velocity": 1000.0,
+    "destruction_settings": {
+      "clustering_particle_release_throttling_max_count": -1,
+      "clustering_particle_release_throttling_min_count": -1,
+      "optimize_for_runtime_memory": false,
+      "per_advance_breaks_allowed": 2147483647,
+      "per_advance_breaks_reschedule_limit": 2147483647
+    },
+    "generate_break_data": false,
+    "generate_collision_data": false,
+    "generate_trailing_data": false,
+    "position_iterations": 8,
+    "projection_iterations": 1,
+    "trailing_filter_settings": {
+      "filter_enabled": false,
+      "min_mass": 0.0,
+      "min_speed": 0.0,
+      "min_volume": 0.0
+    },
+    "velocity_iterations": 2
+  },
+  "contact_defaults": {
+    "default_physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+    "friction": 0.699999988079071,
+    "static_friction": 0.0,
+    "restitution": 0.30000001192092896,
+    "density": 1.0,
+    "friction_combine_mode": "AVERAGE",
+    "restitution_combine_mode": "AVERAGE",
+    "override_friction_combine_mode": false,
+    "override_restitution_combine_mode": false,
+    "physics_settings": {
+      "default_shape_complexity": "CTF_USE_SIMPLE_AND_COMPLEX",
+      "friction_combine_mode": "AVERAGE",
+      "restitution_combine_mode": "AVERAGE",
+      "bounce_threshold_velocity": 200.0,
+      "contact_offset_multiplier": 0.019999999552965164,
+      "min_contact_offset": 2.0,
+      "max_contact_offset": 8.0,
+      "enable_pcm": true,
+      "enable_stabilization": false,
+      "max_depenetration_velocity": 0.0,
+      "max_angular_velocity": 3600.0
+    }
+  },
+  "full_record": "../OntoKin-local/c278/runs/solver-settings-2/solver-settings.json (OUTPUTS.json)"
+}

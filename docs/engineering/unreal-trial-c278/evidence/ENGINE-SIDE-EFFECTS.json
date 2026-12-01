@@ -1,0 +1,122 @@
+{
+  "schema": "ontokin.c278.engine-side-effects/1",
+  "date": "2026-12-01",
+  "summary": "Every editor run that ended in a crash, or that hit a Chaos ensure, started Unreal's crash reporter (CrashReportClient / CrashReportClientEditor). The reporter then crashed on its own exit (SIGSEGV in FOutputDeviceRedirector::IsRedirectingTo under ~FScheduler at exit()) and macOS showed the owner its crash dialog. 25 such reports were written on 2026-12-01 (crash_reporter_crash_logs). 21 name 'claude', the application that ran this session, as the responsible process; four name none (15:23:35Z, 15:23:50Z, 16:25:47Z, 17:38:48Z). The count was corrected after 18:17Z; an earlier version gave 23 as the number naming 'claude' (recounted from each report's responsibleProc field).",
+  "owner_reports": [
+    {
+      "file": "../OntoKin-local/c278/owner-reports/editor-crash-stack-1624Z.txt",
+      "sha256": "4a6eb42be57d077c3a92b6ce9ea12773a078387dcdcb19378640f6b4dff768a9",
+      "what": "the editor's crash dialog, pasted by the owner at about 16:24Z (Epic account identifiers removed by the C277 Director)",
+      "run": "first-start-2: the shutdown crash after 'LogExit: Exiting.' recorded in UNREAL-DEPENDENCY.json; same stack as its crash report (Slate text layout, ICU ubidi_close, FSlateAsyncTaskNotificationImpl under ~FTSTicker at exit)",
+      "probe_completed": true
+    },
+    {
+      "file": "../OntoKin-local/c278/owner-reports/crashreportclient-crash-1628Z.txt",
+      "sha256": "a30b3c153496b4b4909e618ee273c6b7fb71b27e4757faab246df5b92998647f",
+      "what": "the crash reporter's own crash (pid 60691), launched 16:28:48Z",
+      "run": "settings-2"
+    },
+    {
+      "file": "(relayed by the C277 Director; no copy)",
+      "what": "the crash reporter's own crash (pid 61685), launched 16:33:05.8Z",
+      "run": "import-calibration-1"
+    },
+    {
+      "file": "(relayed by the C277 Director; no copy)",
+      "what": "the crash reporter's own crash (pid 72640), launched 17:14:04.8Z, reported by the owner at about 17:24Z: 'it is still crashing'",
+      "run": "route-kinematic-judged-2 (a Chaos ensure; the run itself exited with 0)"
+    },
+    {
+      "file": "../OntoKin-local/c278/owner-reports/uproject-update-1700Z.diff",
+      "sha256": "2325c5c5a9eb0518e5ff50366d13eeef09e1c8ac67c59a1f15366ed221fc8cf7",
+      "what": "the owner's observation 'the project is out of date and it needs to be updated' and the owner's update of the owner-view copy at about 17:01Z",
+      "run": "every run on project trial-1"
+    }
+  ],
+  "crash_reporter_crash_logs": {
+    "count": 25,
+    "where": "the user's Library, Logs/DiagnosticReports, CrashReportClient*.ips",
+    "times_utc": {
+      "15:23:05Z": "diagnostic-nullrhi-1 (shutdown crash)",
+      "15:23:35Z": "diagnostic-nullrhi-1 (shutdown crash)",
+      "15:23:50Z": "diagnostic-nullrhi-1 (shutdown crash)",
+      "16:23:50Z": "first-start-2 (shutdown crash)",
+      "16:25:47Z": "not matched to a run of this scope",
+      "16:28:15Z": "settings-1 (shutdown crash)",
+      "16:28:55Z": "settings-2 (shutdown crash)",
+      "16:33:12Z": "import-calibration-1 (crash in SaveWorld)",
+      "16:44:17Z": "an exploratory documentation dump in the session's scratchpad (shutdown crash)",
+      "16:48:16Z": "route-kinematic-1 (Chaos ensure)",
+      "16:48:51Z": "route-kinematic-2 (Chaos ensure)",
+      "16:49:23Z": "route-kinematic-3 (error exit)",
+      "16:49:25Z": "route-kinematic-3 (error exit)",
+      "16:50:14Z": "route-kinematic-4 (Chaos ensure)",
+      "16:51:06Z": "route-kinematic-5 (Chaos ensure)",
+      "16:51:50Z": "route-kinematic-6 (Chaos ensure)",
+      "16:53:25Z": "route-kinematic-7-diagnostic (Chaos ensure)",
+      "16:54:29Z": "route-kinematic-8-diagnostic (Chaos ensure)",
+      "16:55:29Z": "route-kinematic-judged-1 (Chaos ensure)",
+      "17:14:13Z": "route-kinematic-judged-2 (Chaos ensure)",
+      "17:15:26Z": "route-kinematic-judged-3 (Chaos ensure)",
+      "17:34:42Z": "first-start-3-nocrashreports (shutdown crash)",
+      "17:36:08Z": "first-start-4-no-bug-reports (shutdown crash)",
+      "17:38:48Z": "not attributed: its report names no responsible process, and no run of this scope ran then (first-start-5-exec-cmds ended at 17:36:56Z, solver-settings-1 started at 18:05:29Z)",
+      "18:11:13Z": "render-falling-box-final-1 (Chaos ensure during setup, then a crash in Chaos as Simulate In Editor ended)"
+    }
+  },
+  "causes": {
+    "shutdown_crash": "With -ExecutePythonScript, a script that quits the editor makes it crash in its teardown (Slate async-task notification under ~FTSTicker at exit), with any renderer and with the project file fixed (first-start-3, first-start-4). Through -ExecCmds the same probe exits with 0 (first-start-5-exec-cmds).",
+    "chaos_ensure": "Every kinematic route-test run logs 'Ensure condition failed: SpatialData.SyncTimestamp < MarshallingManager.GetExternalTimestamp_External() || SpatialData.Operation != EPendingSpatialDataOperation::Delete' in Chaos::FPhysicsSolverBase::UpdateParticleInAccelerationStructure_External; physics-mode route runs and all case and replay runs log none.",
+    "error_exits": "import-calibration-1 (crash in SaveWorld) and route-kinematic-3 (script error, exit 1).",
+    "render_crash": "render-falling-box-final-1 set collision off on parts that had collision, tripped the Chaos ensure, and crashed in Chaos's acceleration-structure update as Simulate In Editor ended; its 24 images were written before the crash, and the run was not repeated, so as not to cause another dialog"
+  },
+  "changes": {
+    "launch": "scripts/host/run_editor.py now defaults to --launch exec-cmds (verified: first-start-5-exec-cmds exited 0 and no crash reporter process appeared).",
+    "nocrashreports": "-nocrashreports is named in this build's libUnrealEditor-Core and is passed in every run, but did not stop the crash reporter on this Mac (first-start-3-nocrashreports).",
+    "unattended_bug_reports": "the project sets [/Script/UnrealEd.CrashReportsPrivacySettings] bSendUnattendedBugReports=False, which keeps unattended crash reports from being sent to Epic; it did not stop the crash reporter from starting (first-start-4-no-bug-reports).",
+    "remaining": "A kinematic route-test run would still trip the Chaos ensure and start a reporter; none is planned. An editor crash would still start one."
+  },
+  "project_out_of_date": {
+    "cause": "the first start's log: 'Project C278Trial requires update. Plugin Interchange SupportedTargetPlatforms value in project descriptor () differs from value in plugin descriptor (Win64, Linux, Mac)', and the same for InterchangeEditor; the installed .uplugin files declare SupportedTargetPlatforms Win64, Linux, Mac",
+    "fix": "make_project.py writes those SupportedTargetPlatforms for both plugin references (commit efe02b86)",
+    "verified": "projects trial-2 and trial-3: no 'requires update' line in the log, and the .uproject's SHA-256 is unchanged after a run (b3b7f47c\u2026)",
+    "accepted_by_any_run": "yes, in effect, and not recorded until review 1 found it (finding M3): project/trial-1's descriptor was rewritten at 17:05:31Z, during the unjudged run pendulum-run-3 (17:05:13Z to 17:05:36Z), the last run whose log holds 'Project C278Trial requires update'. The new descriptor (dd2145da\u2026) is in the engine's own formatting and is byte-identical to the owner-view copy that the owner updated at 17:00:56Z. What made the write is unknown: no line of that run's log records it, the run's script does not write the descriptor, and no person's action during the run is recorded. An earlier version of this record said that no run accepted the update and that the descriptor still hashed to b5966aad\u2026; both were wrong from 17:05:31Z on.",
+    "relation_to_the_shutdown_crash": "none found: with the project fixed, the -ExecutePythonScript probe still crashed in its teardown (first-start-3, first-start-4); the destroyed notification belongs to FSlateAsyncTaskNotificationImpl (an asynchronous task's notification), not to the project-update prompt",
+    "judged_runs": "every judged case run, the judged route tests 3, the replays, the diagnostics, imports 5 and 6, the solver-settings runs and the renders ran after 17:05:31Z on the rewritten descriptor, and none of their logs shows the prompt. import-calibration-4 and route test 1 ran under the original descriptor with the prompt pending. No effect on the results was found: falling-box-run-2 (17:01Z, before the rewrite) has the same crate track as falling-box-final-1, imports 4, 5 and 6 measure identically, and the fresh-checkout reruns on a new project reproduce the judged tracks exactly (FRESH-RERUN.json).",
+    "project_states": [
+      {
+        "state": "as written",
+        "at_utc": "2026-12-01T16:27:41Z",
+        "by": "scripts/host/make_project.py at its version before efe02b86",
+        "sha256": {
+          "C278Trial.uproject": "b5966aad087e332e8fdd5b4387f9e0609fb77d5a7e1812ae1808b2b51b96834a",
+          "Config/DefaultEditorPerProjectUserSettings.ini": "d42699c76bf5bf0a01a76a08aa66f03b5c216a2429363c11bcaa9bb61bc128dd",
+          "Config/DefaultEditorSettings.ini": "f4df43b0ee93416555ab65facc65bb82a0b2947acb9ad06c9b23599cfcd63858",
+          "Config/DefaultEngine.ini": "be4e6b6e5f6702565d0f0c746d549104bd6ece951fe9825acd088db7893e11b8"
+        },
+        "listing": "../OntoKin-local/c278/logs/project-trial-1-listing.txt"
+      },
+      {
+        "state": "after the first start",
+        "at_utc": "2026-12-01T16:27:59Z and 16:28:01Z",
+        "by": "the editor during settings-1",
+        "sha256": {
+          "Config/DefaultEngine.ini": "76f79469ae84\u2026 (a section with a per-project security token added)",
+          "Config/DefaultInput.ini": "e1b7a60e4da1\u2026 (written)"
+        },
+        "note": "the editor writes the same two files on the first start of every project (trial-2, trial-3, rerun-1); the token differs per project"
+      },
+      {
+        "state": "descriptor rewritten",
+        "at_utc": "2026-12-01T17:05:31Z",
+        "by": "unknown (see accepted_by_any_run)",
+        "sha256": {
+          "C278Trial.uproject": "dd2145da6138c2de\u2026"
+        },
+        "note": "same JSON content as the current writer's descriptor b3b7f47c\u2026 (with the plugins' SupportedTargetPlatforms), in the engine's formatting: tabs and no final newline; the state that the judged runs used"
+      }
+    ],
+    "current_writer": "make_project.py since aada5b44 writes the descriptor b3b7f47c\u2026 and DefaultEditorSettings.ini 5056e8f7\u2026 (with the crash-report privacy setting); the engine leaves that descriptor unchanged (trial-2, trial-3, rerun-1)"
+  },
+  "owner_processes_left_alone": "the owner's editors (pid 60111 from the launcher; pids 66513 and 67979 on the owner-view copy) were not signalled; the crash reporters that this scope's runs left open (pids 65023 and 77133) were ended with SIGTERM"
+}

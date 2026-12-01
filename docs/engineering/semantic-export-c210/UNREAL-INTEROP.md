@@ -2,6 +2,8 @@
 
 Evidence checked: 2026-11-11 (America/Denver). This is the C210 conceptual boundary; it does not report destination execution.
 
+The executed Unreal Engine 5.8.4 editor boundary of C278 is [unreal-editor-boundary/BOUNDARY.md](../unreal-editor-boundary/BOUNDARY.md).
+
 ## Implemented boundary
 
 OntoKin's semantic export is experimental and engine-neutral. The current milestone produces source-bound semantic records and exact GLB references. It does not implement an Unreal/UEFN importer, a Verse generator, or a running Unreal object.

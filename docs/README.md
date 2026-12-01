@@ -25,6 +25,7 @@ Start with the [user guides](user-guide/README.md), [GOAL](../GOAL.md), [STATUS 
 | Evidence or work | Current interpretation |
 | --- | --- |
 | [C210 semantic proof](engineering/semantic-export-c210/README.md) | Finite existing source/edit/artifact evidence, not a comparative benefit claim. |
+| [C278 Unreal editor boundary](engineering/unreal-editor-boundary/BOUNDARY.md) and [trial results](engineering/unreal-trial-c278/RESULTS.md) | Unreal Engine 5.8.4 editor feasibility trial on one host: stage 3 import and identity go; stage 5 physics no-go at a 1/60 s step without substeps. Not destination support. |
 | [C219 Blender acceptance](engineering/receiving-decision-c219/DECISION.md) | A finite promise with measured normal loss and verified persistence; original strict normal failure retained. |
 | [C244 capture-hook adoption](engineering/second-target-c244/ADOPTION.md) and [C251 experimental source](engineering/second-target-c251/README.md) | Source integrated; current C251 authority binding fails on stale AGENTS/GOAL pins. GDScript/native execution and R07 acceptance remain pending. |
 | [C233 default aggregate](engineering/aggregate-regression-c233/RESULTS.md) | Historical selected Linux/CPython pass; broader release and external roles remain separate. |

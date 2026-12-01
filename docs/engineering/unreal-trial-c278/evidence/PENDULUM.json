@@ -1,0 +1,288 @@
+{
+  "schema": "ontokin.c278.pendulum/1",
+  "task": "TASK-019",
+  "engine_report": {
+    "bar_mass_kg": 0.9999999403953552,
+    "bar_inertia_kg_cm2": [
+      301.3333740234375,
+      301.3333740234375,
+      2.6666665077209473
+    ],
+    "constraint_frames": {
+      "declared_pos1_cm": [
+        0.0,
+        0.0,
+        -5.0
+      ],
+      "engine_pos1_cm": [
+        0.0,
+        0.0,
+        -5.0
+      ],
+      "pos1_error_m": 0.0,
+      "declared_pos2_cm": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "engine_pos2_cm": [
+        1.462539043650679e-06,
+        0.0,
+        30.00000350752757
+      ],
+      "pos2_error_m": 3.8002329016226664e-08,
+      "declared_axis_engine": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "engine_pri_axis1": [
+        9.809730805443451e-11,
+        1.0,
+        0.0
+      ],
+      "engine_pri_axis2": [
+        8.495476061245796e-11,
+        1.0,
+        -4.904865438324055e-11
+      ],
+      "axis1_error_rad": 0.0,
+      "axis2_note": "pri_axis2 is in the bar's frame; the bar is turned 30 degrees about the hinge axis, which leaves that axis unchanged",
+      "axis2_error_rad": 0.0,
+      "limits": {
+        "twist": {
+          "motion": "<AngularConstraintMotion.ACM_LIMITED: 1>",
+          "limit_deg": 90.0
+        },
+        "swing1": {
+          "motion": "<AngularConstraintMotion.ACM_LOCKED: 2>",
+          "limit_deg": 0.0
+        },
+        "swing2": {
+          "motion": "<AngularConstraintMotion.ACM_LOCKED: 2>",
+          "limit_deg": 0.0
+        },
+        "linear": {
+          "x_motion": "<LinearConstraintMotion.LCM_LOCKED: 2>",
+          "y_motion": "<LinearConstraintMotion.LCM_LOCKED: 2>",
+          "z_motion": "<LinearConstraintMotion.LCM_LOCKED: 2>"
+        }
+      },
+      "disable_collision": true,
+      "tolerance": {
+        "m": 0.001,
+        "rad": 0.001
+      },
+      "passed": true
+    },
+    "hinge": {
+      "pivot_source_m": [
+        0.0,
+        1.45,
+        0.0
+      ],
+      "axis_source": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pivot_engine_cm": [
+        0.0,
+        0.0,
+        145.0
+      ],
+      "axis_engine": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limit_deg": 90.0,
+      "initial_angle_rad": 0.5235987755982988
+    },
+    "world_gravity_simulation": {
+      "global_gravity_set": true,
+      "global_gravity_z_cm_s2": -981.0
+    }
+  },
+  "runs": [
+    {
+      "run": "pendulum-final-1",
+      "location": "../OntoKin-local/c278/runs/pendulum-final-1",
+      "started_at_utc": "2026-12-01T17:17:08Z",
+      "ended_at_utc": "2026-12-01T17:17:31Z",
+      "script_sha256": "6a94db95c938fc835d80ee00810e9b1d6fd61c6536efc179a69b67a3e713bb2f",
+      "editor_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
+      "developer_tools": {
+        "xcode_select_print_path": "/Applications/Xcode.app/Contents/Developer",
+        "xcodebuild_version": "Xcode 27.2\nBuild version 27B52",
+        "metal_version": [
+          "Apple metal version 32023.922 (metalfe-32023.922.4)"
+        ]
+      },
+      "W_r": 0.03333333134651184,
+      "W_s": 0.10000000149011612,
+      "W_0": 0.1666666716337204,
+      "W_stop": 3.2833335008472204,
+      "physics_step_s": 0.01666666699999997,
+      "samples": {
+        "unreal-pendulum/swing/pendulum": 1,
+        "unreal-pendulum/swing/pendulum/bar": 188
+      },
+      "capture_notes": {
+        "unreal-pendulum/swing/pendulum": "no key in the take: the part never moved, and its pose is the take's default transform, given at t = 0"
+      },
+      "tracks_sha256": "f332d546cde6bf422f79174822d604f9534969b2e23facd1cdf2b2678bcd3c8c",
+      "timeline": {
+        "physics_step_s": 0.01666666699999997,
+        "parts": {
+          "unreal-pendulum/swing/pendulum/bar": {
+            "samples_in_window": 181,
+            "expected": 181,
+            "gaps": [],
+            "gap_count": 0,
+            "unchanged_steps": [],
+            "unchanged_count": 0,
+            "regular": true
+          }
+        },
+        "regular": true,
+        "until_s": 3.0
+      },
+      "check": {
+        "passed": false,
+        "samples": 181,
+        "duration_s": 3.0,
+        "worst": {
+          "separation": 2.3392005832439243e-05,
+          "axis": 0.0,
+          "angle": 0.2282779082118787
+        },
+        "period_s": 1.2796120073800343,
+        "period_ref_s": 1.2915522781068547,
+        "period_ok": true,
+        "small_angle_period_s": 1.2694526341413885,
+        "observed_amplitude_after_two_periods_rad": 0.29927006433656433
+      }
+    },
+    {
+      "run": "pendulum-final-2",
+      "location": "../OntoKin-local/c278/runs/pendulum-final-2",
+      "started_at_utc": "2026-12-01T17:17:31Z",
+      "ended_at_utc": "2026-12-01T17:17:55Z",
+      "script_sha256": "6a94db95c938fc835d80ee00810e9b1d6fd61c6536efc179a69b67a3e713bb2f",
+      "editor_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
+      "developer_tools": {
+        "xcode_select_print_path": "/Applications/Xcode.app/Contents/Developer",
+        "xcodebuild_version": "Xcode 27.2\nBuild version 27B52",
+        "metal_version": [
+          "Apple metal version 32023.922 (metalfe-32023.922.4)"
+        ]
+      },
+      "W_r": 0.03333333134651184,
+      "W_s": 0.10000000149011612,
+      "W_0": 0.1666666716337204,
+      "W_stop": 3.2833335008472204,
+      "physics_step_s": 0.01666666699999997,
+      "samples": {
+        "unreal-pendulum/swing/pendulum": 1,
+        "unreal-pendulum/swing/pendulum/bar": 188
+      },
+      "capture_notes": {
+        "unreal-pendulum/swing/pendulum": "no key in the take: the part never moved, and its pose is the take's default transform, given at t = 0"
+      },
+      "tracks_sha256": "f332d546cde6bf422f79174822d604f9534969b2e23facd1cdf2b2678bcd3c8c",
+      "timeline": {
+        "physics_step_s": 0.01666666699999997,
+        "parts": {
+          "unreal-pendulum/swing/pendulum/bar": {
+            "samples_in_window": 181,
+            "expected": 181,
+            "gaps": [],
+            "gap_count": 0,
+            "unchanged_steps": [],
+            "unchanged_count": 0,
+            "regular": true
+          }
+        },
+        "regular": true,
+        "until_s": 3.0
+      },
+      "check": {
+        "passed": false,
+        "samples": 181,
+        "duration_s": 3.0,
+        "worst": {
+          "separation": 2.3392005832439243e-05,
+          "axis": 0.0,
+          "angle": 0.2282779082118787
+        },
+        "period_s": 1.2796120073800343,
+        "period_ref_s": 1.2915522781068547,
+        "period_ok": true,
+        "small_angle_period_s": 1.2694526341413885,
+        "observed_amplitude_after_two_periods_rad": 0.29927006433656433
+      }
+    },
+    {
+      "run": "pendulum-final-3",
+      "location": "../OntoKin-local/c278/runs/pendulum-final-3",
+      "started_at_utc": "2026-12-01T17:17:55Z",
+      "ended_at_utc": "2026-12-01T17:18:18Z",
+      "script_sha256": "6a94db95c938fc835d80ee00810e9b1d6fd61c6536efc179a69b67a3e713bb2f",
+      "editor_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
+      "developer_tools": {
+        "xcode_select_print_path": "/Applications/Xcode.app/Contents/Developer",
+        "xcodebuild_version": "Xcode 27.2\nBuild version 27B52",
+        "metal_version": [
+          "Apple metal version 32023.922 (metalfe-32023.922.4)"
+        ]
+      },
+      "W_r": 0.03333333134651184,
+      "W_s": 0.10000000149011612,
+      "W_0": 0.1666666716337204,
+      "W_stop": 3.2833335008472204,
+      "physics_step_s": 0.01666666699999997,
+      "samples": {
+        "unreal-pendulum/swing/pendulum": 1,
+        "unreal-pendulum/swing/pendulum/bar": 188
+      },
+      "capture_notes": {
+        "unreal-pendulum/swing/pendulum": "no key in the take: the part never moved, and its pose is the take's default transform, given at t = 0"
+      },
+      "tracks_sha256": "f332d546cde6bf422f79174822d604f9534969b2e23facd1cdf2b2678bcd3c8c",
+      "timeline": {
+        "physics_step_s": 0.01666666699999997,
+        "parts": {
+          "unreal-pendulum/swing/pendulum/bar": {
+            "samples_in_window": 181,
+            "expected": 181,
+            "gaps": [],
+            "gap_count": 0,
+            "unchanged_steps": [],
+            "unchanged_count": 0,
+            "regular": true
+          }
+        },
+        "regular": true,
+        "until_s": 3.0
+      },
+      "check": {
+        "passed": false,
+        "samples": 181,
+        "duration_s": 3.0,
+        "worst": {
+          "separation": 2.3392005832439243e-05,
+          "axis": 0.0,
+          "angle": 0.2282779082118787
+        },
+        "period_s": 1.2796120073800343,
+        "period_ref_s": 1.2915522781068547,
+        "period_ok": true,
+        "small_angle_period_s": 1.2694526341413885,
+        "observed_amplitude_after_two_periods_rad": 0.29927006433656433
+      }
+    }
+  ],
+  "identical_tracks": true,
+  "result": "failed"
+}
