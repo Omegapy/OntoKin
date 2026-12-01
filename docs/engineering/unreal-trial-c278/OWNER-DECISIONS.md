@@ -24,6 +24,17 @@ in-person steps are kept in [OWNER-STEPS.md](OWNER-STEPS.md).
   labelled "Mac internal disk". The repository records the label, sizes and hashes, never a
   machine path.
 
+## Epic's pricing options and End User License Agreement (REQ-006)
+
+- **Asked:** on 2026-12-01, by the C277 Director, at the launcher's pricing screen:
+  > "Do you accept Epic's pricing options and licence agreement: will you click Accept yourself,
+  > or should I accept both for you?"
+- **Answer:** "Accept", at 14:56:06Z, read in that session's own transcript.
+- **Permits:** the acceptance of both agreements, which the C277 Director clicked at 14:56:15Z
+  and 14:56:41Z at the owner's direction. This session accepted nothing. The plan has the owner
+  click, so the click by a session is recorded as a departure, in
+  [OWNER-STEPS.md](OWNER-STEPS.md#what-the-owner-reported).
+
 ## Still open
 
 These are asked only if the situation arises:

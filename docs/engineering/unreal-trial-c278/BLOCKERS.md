@@ -15,7 +15,19 @@ settles it.
 
 ## Open
 
-### B1: the owner's sign-in and Epic's agreements in the launcher (reported 2026-12-01 at about 03:17Z)
+None.
+
+## Removed
+
+### B1: the owner's sign-in and Epic's agreements in the launcher (reported 2026-12-01 at about 03:17Z, removed at about 14:57Z)
+
+- **Removed by:** the owner, on 2026-12-01. The owner signed in at about 14:51Z, answered
+  "Accept" to Epic's two agreements at 14:56:06Z, and had the C277 Director take the launcher's
+  steps with computer use. The installation started at about 14:57Z. The details, the departure
+  from the plan's text on who clicks, and the sizes are in
+  [OWNER-STEPS.md](OWNER-STEPS.md#what-the-owner-reported).
+
+The blocker as it was reported at about 03:17Z, unchanged:
 
 - **Step:** TASK-008, the download of Unreal Engine 5.8.4 through the Epic Games Launcher.
 - **What it requires:**
@@ -36,7 +48,3 @@ settles it.
 - **Not a blocker:** the approval to download and install, which is settled.
 - **Meanwhile:** the opening records' integration (TASK-006) and the drafts of the editor scripts
   continue. C277 is not affected.
-
-## Removed
-
-None yet.

@@ -34,4 +34,55 @@ Epic's 5.8 page "Install Unreal Engine", read in
 
 ## What the owner reported
 
-Nothing yet.
+The owner took these steps on 2026-12-01 in the C277 Director's session, which relayed them to
+this session at 14:58:23Z. This session then read the owner's words and the clicks in that
+session's own transcript, which is kept on the owner's machine and not in the repository. Every
+time below is that transcript's timestamp.
+
+- **Step 2, sign-in:** the owner signed in themselves and wrote "I am sign in" (14:51:14Z). No
+  session entered a credential.
+- **Steps 3 to 6, the launcher's window:** the owner wrote "Can you use computer use and do it"
+  (14:52:14Z). The C277 Director then drove the launcher with computer use: it added the 5.8.4
+  tile under Library, ENGINE VERSIONS, and clicked Install.
+- **Step 4, Epic's two agreements:** the C277 Director stopped at the pricing options and asked
+  the owner: "Do you accept Epic's pricing options and licence agreement: will you click Accept
+  yourself, or should I accept both for you?" The owner answered "Accept" (14:56:06Z). On that
+  answer the C277 Director clicked Accept on the pricing options (14:56:15Z), then ticked "I have
+  read and agree" and clicked Accept on the End User License Agreement (14:56:41Z).
+  - The decision is the owner's. This plan wrote that the owner would click as well, and the
+    click was made by a session at the owner's direction. That is a departure from the plan's
+    text and is recorded here. This session (C278) accepted nothing.
+  - The C277 Director told the owner that the agreement contains a class-action waiver with a
+    time-limited opt-out. Whether to opt out is the owner's matter, outside this scope.
+- **Step 5, location:** the Folder field was set to `tools/unreal-engine-5.8.4` beside the
+  clone. The launcher adds a folder `UE_5.8` of its own, so the engine is installed in
+  `tools/unreal-engine-5.8.4/UE_5.8`.
+- **Step 6, components:** the dialog offered no Starter Content row. Templates and Feature Packs
+  and Engine Source were ticked by default and were unticked. MetaHuman Creator Core Data, the
+  editor symbols and every target platform stayed unticked. Two screenshots of the dialog are kept
+  outside the repository, under `../OntoKin-local/c278-owner-steps/`. This session viewed both
+  and checked their SHA-256 values against the relayed ones at 14:58:42Z.
+
+  | Item in the dialog | Size shown | Choice |
+  | --- | --- | --- |
+  | Core Components (required) | 43.721 GB | kept |
+  | Templates and Feature Packs | 975.75 MB | unticked |
+  | Engine Source | 579.117 MB | unticked |
+  | MetaHuman Creator Core Data | 6.177 GB | not ticked |
+  | Editor symbols for debugging | 146.882 GB | not ticked |
+  | Target platform Android | 10.077 GB | not ticked |
+  | Target platform IOS | 4.203 GB | not ticked |
+  | Target platform TVOS (requires IOS) | 7.755 GB | not ticked |
+  | Target platform VisionOS (requires IOS) | 5.569 GB | not ticked |
+  | Totals as first shown | download 16.681 GB, storage 45.275 GB | |
+  | Totals after Apply | download 15.867 GB, storage 43.721 GB | Core Components only |
+
+  | Screenshot | SHA-256 |
+  | --- | --- |
+  | `options-before.jpg`, the dialog as first shown | `7977ec2005eea0bddb5041034d41d3a70c8c320e07cb410efa88a8637770ddbe` |
+  | `options-after.jpg`, scrolled to the symbols, the platforms and the totals after Apply | `2a7231ff566c4f3dd3b613f60b9c1550d097b6e29a09e21c89748f25fcbc306c` |
+
+  The second screenshot does not show the two unticked rows. Its storage total equals Core
+  Components alone, which shows that they were unticked.
+- **Step 7, start:** the installation started at about 14:57Z. At 14:58:42Z, 12 GB of it were in
+  the launcher's staging folder `UE_5.8/.egstore`, and the external volume had 2.5 TiB free.
