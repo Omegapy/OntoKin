@@ -73,6 +73,20 @@ OPERATIONS = {
                                                    "value": {"type": "string", "minLength": 1, "maxLength": 4096}}}}},
                                {"budgets": BUDGETS}),
              "uses": ["inspect", "edit", "validate", "export"], "topic": "edit"},
+    "instantiate": {"purpose": "Add one placeable part to an assembly; returns an edit result.",
+                    "state": "experimental",
+                    "schema": _schema({"request_id": REQUEST_ID, "expected_revision": REVISION,
+                                       "assembly": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
+                                       "component": {"type": "string", "pattern": "^[A-Z][A-Za-z0-9]{0,63}$"},
+                                       "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$"},
+                                       "offset": {"type": "array", "minItems": 3, "maxItems": 3,
+                                                  "items": {"type": "number", "minimum": -8, "maximum": 8}}},
+                                      {"set": {"type": "array", "maxItems": 8, "items": {
+                                          "type": "object", "additionalProperties": False, "required": ["param", "value"],
+                                          "properties": {"param": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
+                                                         "value": {"type": "string", "minLength": 1, "maxLength": 96,
+                                                                   "pattern": "^[^;{}\\n]*$"}}}}}),
+                    "uses": ["inspect", "edit", "validate", "export"], "topic": "construction"},
     "changes": {"purpose": "The next page of an accepted edit's changed parts.", "state": "experimental",
                 "schema": _schema({"request_id": REQUEST_ID, "cursor": CURSOR}), "uses": ["status"], "topic": "edit"},
     "reconcile": {"purpose": "The recorded outcome of a request_id, or its full diagnostics.", "state": "experimental",
@@ -121,17 +135,16 @@ FEATURES = {
 
 # What discovery and the card report about the interface itself (REQ-010).
 STANDING = {
-    "supported": ("Set authored literal values of construction-0.1 or parametric-0.1 occurrences; inspect and discover with the "
-                  "service's selectors, filters and cursors; GLB and semantic-sidecar handles; previews with the "
-                  "pinned Blender 5.2.5."),
-    "limits": ("One project; one source profile for each project; edits replace authored literals only; 20 items per page; "
-               "16,384 bytes per result; 30 s per call and 180 s per render; the service's ordinary ceilings."),
-    "known_failures": ["The GLB export of the 100-part animated rack passes the 30,000 ms ceiling on the reference "
-                       "Mac; its GLB handle and preview fail, while edits and inspection work.",
+    "supported": ("Edit authored literals; add placeable parts (instantiate); scoped inspection and discovery with the "
+                  "service's selectors and cursors; GLB and sidecar handles; previews in the pinned Blender 5.2.5."),
+    "limits": ("One project and one source profile; edits replace authored literals; 20 items per page; 16,384 bytes "
+               "per result; 30 s per call, 180 s per render; the service's ordinary ceilings."),
+    "known_failures": ["The animated 100-part rack's GLB export passes the 30,000 ms ceiling (an owned limitation "
+                       "for stage 4).",
                        "A parametric part's whole values can pass the result bound; inspect one property's path.",
-                       "Smooth parametric knots can overshoot beside level neighbours (the curved panel: about 14 mm).",
-                       "Parametric tessellation is charged per vertex and triangle of every instance to the "
-                       "100,000-operation ceiling, so many curved instances can be refused (103 parts: about 291,834)."],
+                       "Smooth knots can overshoot (the curved panel: about 14 mm).",
+                       "Large curved scenes can exceed the tessellation budget; editing the 103-part static "
+                       "assembly exceeds the operation ceiling."],
 }
 
 NOT_COVERED = ("The 21 other historical routes (ontokin.agent/0.1 and 0.3 to 0.22) and their profiles; "
@@ -186,7 +199,25 @@ HELP = {
         "names. state "
         "and artifact name the profile; the GLB is ontokin.parametric-glb/0.1 and the sidecar ontokin.semantic-export/0.2. "
         "An edit that would make the geometry invalid (a profile crossing itself, a closed solid that is not closed, a "
-        "zero thickness) is refused like any invalid candidate."),
+        "zero thickness) is refused like any invalid candidate. Tessellation has its own budget (4,000,000 units, "
+        "2,000,000 triangles)."),
+    "construction": (
+        "instantiate adds one placeable component as a new part of an assembly, as one edit: {\"request_id\": ..., "
+        "\"expected_revision\": ..., \"assembly\": <a top-level object, e.g. \"housing\">, \"component\": <a class of the "
+        "project, e.g. \"Bezel\">, \"name\": <new part name, e.g. \"dial\">, \"offset\": [x, y, z] in metres from the "
+        "assembly's frame, \"set\": [{\"param\": ..., \"value\": <source text>}] (at most 8)}. A placeable component is a "
+        "public class of the project's entry with parameters parent_frame (FrameRef) and offset (Vec3<Length>); the "
+        "assembly's class must be in the entry and have one object. The new part is \"<assembly>.<name>\" with its own "
+        "identity; then inspect and edit it like any part. A duplicate name, another kind, a stale revision or an "
+        "invalid candidate is refused and changes nothing. Afterwards edit the new part's offset and the values set "
+        "with instantiate; its other parameters keep their class defaults."),
+    "materials": (
+        "In a parametric-0.1 project the materials rubber, paint and chrome are three opaque factors each: a base "
+        "color rgba(r, g, b, 1) and metallic and roughness between 0 and 1. Inspect and edit them like any parameter, "
+        "where the source authors them (for example {\"path\": \"wheel_tire.tire_roughness\"} or "
+        "{\"path\": \"panel.color\"}). The GLB's material carries the same numbers; a value outside 0 to 1 is refused "
+        "and changes nothing. No texture, clearcoat or transparency exists, and a preview shows the factors under the "
+        "studio's fixed lighting, not as a destination would."),
 }
 OPERATIONS["help"]["schema"]["properties"]["topic"]["enum"] = sorted(HELP)
 

@@ -1,0 +1,45 @@
+{
+ "schema": "ontokin.c277.animated-case/1",
+ "task": "TASK-046",
+ "requirement": "REQ-028",
+ "fixture": "examples/authoring/rack-100 (unchanged source, contract ontokin.glb/0.2)",
+ "revision": "2b5caab4",
+ "result": "still fails at the ordinary 30,000 ms ceiling; retained as an owned limitation",
+ "measured": {
+  "service": {
+   "outcome": "failed",
+   "total_s": 32.81,
+   "phases": {
+    "compile_evaluate": 0.09,
+    "encode": 0.112,
+    "other": 0.723,
+    "render": "absent",
+    "sample_motion": 5.349,
+    "scene_other": 0.29,
+    "tessellate": 0.0,
+    "validate": 26.244
+   }
+  },
+  "direct": {
+   "outcome": "succeeded",
+   "total_s": 31.9,
+   "glb_sha256": "83ae477f1309993bb8e3163b5c34f7554ea79a9e2511869ddb94ccffbf707230",
+   "phases": {
+    "compile_evaluate": 0.154,
+    "encode": 0.111,
+    "other": 0.035,
+    "render": "absent",
+    "sample_motion": 5.772,
+    "scene_other": 0.325,
+    "tessellate": 0.0,
+    "validate": 25.506
+   }
+  }
+ },
+ "cause": "the existing exporter's validation (about 26 s, 80 %) and its motion sampling (about 5 s) for 100 animated objects; the static route and this scope's code do not take part",
+ "owner": "the scope that selects authored motion (stage 4 of the direction), recorded by C277",
+ "close_before": "stage 4's acceptance of authored motion delivery",
+ "why_not_resolved_here": "Resolving it means changing the historical ontokin.glb/0.2 exporter's validation or sampling, a shared delivery module of a motion route that this geometry scope does not otherwise touch; RH2 allows retaining it as an owned limitation before the affected motion stage.",
+ "not_closed_by": "The static gate (STATIC-GATE.json) does not close this failure.",
+ "command": ".venv/bin/python -B docs/engineering/stage2-geometry-c277/measure/measure_export.py --bundle examples/authoring/rack-100/bundle.json --output-dir ../OntoKin-local/c277/measures/rack-100-2b5caab4"
+}

@@ -6,7 +6,7 @@
   "sessions": 8,
   "time_s": 900,
   "tool_calls": 40,
-  "used": 1
+  "used": 4
  },
  "sessions": [
   {
@@ -495,6 +495,1156 @@
      "bytes": 4062
     }
    }
+  },
+  {
+   "session": 2,
+   "name": "material-preview",
+   "phase": "completion (TASK-042)",
+   "started_utc": "2026-12-01T07:58:17Z",
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "effort": "medium",
+   "repository_revision": "269d8649c636d93f9d234712e7a762f996ef775d",
+   "interface_code_sha256": "sha256:bdf7c038641522416982881108a338f0b25979aae6c58e77d7dabd92287443af",
+   "projects": {
+    "wheel": "examples/authoring/wheel-tire/bundle.json"
+   },
+   "start_revisions": {
+    "wheel": "sha256:1c3c52f9a764bb8fff89b32d74f3e7a4fa7c8e841010eba66932b3de08c505e2"
+   },
+   "second_client": null,
+   "limits": {
+    "time_s": 900,
+    "tool_calls": 40
+   },
+   "exit_status": 0,
+   "stopped_by": null,
+   "seconds": 75.18,
+   "turns": 19,
+   "result": "success",
+   "interventions": [],
+   "usage_reported_by_client": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 22944,
+    "cache_read_input_tokens": 113713,
+    "output_tokens": 3119,
+    "output_tokens_details": {
+     "thinking_tokens": 363
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 22944,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "tool_sequence": [
+    "wheel__card",
+    "wheel__help",
+    "wheel__state",
+    "wheel__help",
+    "wheel__inspect",
+    "wheel__inspect",
+    "wheel__inspect",
+    "wheel__inspect",
+    "wheel__inspect",
+    "wheel__inspect",
+    "wheel__inspect",
+    "wheel__edit",
+    "wheel__preview",
+    "wheel__inspect",
+    "wheel__inspect",
+    "wheel__inspect",
+    "wheel__edit",
+    "wheel__preview"
+   ],
+   "adapter_calls": [
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "card",
+     "result_bytes": 2996,
+     "envelope_bytes": 6171,
+     "duration_s": 0.0013,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "help",
+     "result_bytes": 672,
+     "envelope_bytes": 1490,
+     "duration_s": 0.001,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "state",
+     "result_bytes": 563,
+     "envelope_bytes": 1287,
+     "duration_s": 0.2389,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "help",
+     "result_bytes": 531,
+     "envelope_bytes": 1226,
+     "duration_s": 0.0002,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 8215,
+     "envelope_bytes": 17639,
+     "duration_s": 0.1897,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1028,
+     "envelope_bytes": 2275,
+     "duration_s": 0.1686,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1021,
+     "envelope_bytes": 2261,
+     "duration_s": 0.1865,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1025,
+     "envelope_bytes": 2270,
+     "duration_s": 0.1856,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1027,
+     "envelope_bytes": 2274,
+     "duration_s": 0.1894,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1018,
+     "envelope_bytes": 2256,
+     "duration_s": 0.1889,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1021,
+     "envelope_bytes": 2262,
+     "duration_s": 0.1842,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "edit",
+     "result_bytes": 1471,
+     "envelope_bytes": 3196,
+     "duration_s": 1.6466,
+     "is_error": false,
+     "outcome": "accepted",
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "preview",
+     "result_bytes": 1962,
+     "envelope_bytes": 484124,
+     "duration_s": 22.1784,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": 359924
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1031,
+     "envelope_bytes": 2282,
+     "duration_s": 0.185,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1037,
+     "envelope_bytes": 2294,
+     "duration_s": 0.1858,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1035,
+     "envelope_bytes": 2294,
+     "duration_s": 0.188,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "edit",
+     "result_bytes": 1548,
+     "envelope_bytes": 3362,
+     "duration_s": 1.6157,
+     "is_error": false,
+     "outcome": "accepted",
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "preview",
+     "result_bytes": 2095,
+     "envelope_bytes": 485542,
+     "duration_s": 18.1345,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": 360786
+    }
+   ],
+   "edits_by_the_model": [
+    {
+     "project": "wheel",
+     "request_id": "satin-chrome-roughness-01",
+     "outcome": "accepted",
+     "source_lines_changed": [
+      "-        wheel_roughness = 0.15;",
+      "+        wheel_roughness = 0.35;"
+     ],
+     "nodes": {
+      "wheel_tire": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      },
+      "wheel_tire.tire": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      },
+      "wheel_tire.wheel": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": false,
+       "placement_unchanged": true
+      }
+     },
+     "glb_built_from_stored_source": [
+      "sha256:1c3c52f9a764bb8fff89b32d74f3e7a4fa7c8e841010eba66932b3de08c505e2"
+     ],
+     "expected_revision": "sha256:1c3c52f9a764bb8fff89b32d74f3e7a4fa7c8e841010eba66932b3de08c505e2",
+     "accepted_before": "sha256:1c3c52f9a764bb8fff89b32d74f3e7a4fa7c8e841010eba66932b3de08c505e2",
+     "accepted_after": "sha256:c62fa0177f0c4a961f00d8ddcfca9974dc17405d6df8df95581e00721a73daf7"
+    },
+    {
+     "project": "wheel",
+     "request_id": "rim-18in-proportions-02",
+     "outcome": "accepted",
+     "source_lines_changed": [
+      "-        rim_diameter_inches = 16;",
+      "+        rim_diameter_inches = 18;"
+     ],
+     "nodes": {
+      "wheel_tire": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      },
+      "wheel_tire.tire": {
+       "identity_unchanged": true,
+       "geometry_unchanged": false,
+       "materials_unchanged": true,
+       "placement_unchanged": false
+      },
+      "wheel_tire.wheel": {
+       "identity_unchanged": true,
+       "geometry_unchanged": false,
+       "materials_unchanged": true,
+       "placement_unchanged": false
+      }
+     },
+     "glb_built_from_stored_source": [],
+     "expected_revision": "sha256:c62fa0177f0c4a961f00d8ddcfca9974dc17405d6df8df95581e00721a73daf7",
+     "accepted_before": "sha256:c62fa0177f0c4a961f00d8ddcfca9974dc17405d6df8df95581e00721a73daf7",
+     "accepted_after": "sha256:9085e67d83c46ad15a909b4e0c01412e708e3a5f07cf27f5f977c8eb42ee70c3"
+    }
+   ],
+   "session_code": "W7SK",
+   "session_code_quoted_in_final_report": true,
+   "verification": {
+    "client_builtin_tools": [],
+    "tool_calls": 18,
+    "every_action_is_an_adapter_tool_call": true,
+    "interventions": []
+   },
+   "store_checks": {
+    "wheel": {
+     "artifact_bytes_match_recorded_sha256": true,
+     "final_accepted": "sha256:9085e67d83c46ad15a909b4e0c01412e708e3a5f07cf27f5f977c8eb42ee70c3"
+    }
+   },
+   "final_report": "I made both edits and both were accepted. The second one made only a small visible difference.\n\n**Material values found**\n- **Wheel (chrome):** colour rgba(0.9, 0.9, 0.92, 1), metallic 1, roughness 0.15.\n- **Tire (rubber):** colour rgba(0.05, 0.05, 0.05, 1), metallic 0, roughness 0.9.\n\n**Material change** (request `satin-chrome-roughness-01`)\n- `wheel_tire.wheel_roughness` went from **0.15 to 0.35**, turning mirror chrome into a softer satin chrome.\n- The edit result listed the wheel's changed field as \"geometry\" even though only the material changed. That is probably how the service labels changes, but it looked odd.\n\n**What the first image showed:** a silver dished wheel with a small centre bore inside a matte black tire. The chrome had soft, wide highlights rather than sharp reflections. The tire's sidewall looked tall and heavy: the rim filled only about two-thirds of the tire's diameter in the side view. The front and rear views showed a plain tire band with rounded shoulders.\n\n**Second edit** (request `rim-18in-proportions-02`)\n- `wheel_tire.rim_diameter_inches` went from **16 to 18**.\n- **Reason:** the thick black sidewall overpowered the small wheel, and a larger rim should look better balanced.\n- **Result:** the change is real but small. The sidewall height comes from section width × aspect ratio and stays the same, so the whole wheel and tire grew together. The rim went from about 64% to about 67% of the overall diameter. The preview also re-framed itself because the larger object no longer fit the old framing, which makes the two images harder to compare side by side.\n- Lowering `tire_aspect_ratio` (now 0.55) would thin the sidewall more noticeably.\n\n**Accepted revisions**\n1. Start: `sha256:1c3c52f9a764bb8fff89b32d74f3e7a4fa7c8e841010eba66932b3de08c505e2`\n2. After the roughness edit: `sha256:c62fa0177f0c4a961f00d8ddcfca9974dc17405d6df8df95581e00721a73daf7`\n3. After the rim edit (current): `sha256:9085e67d83c46ad15a909b4e0c01412e708e3a5f07cf27f5f977c8eb42ee70c3`\n\n**Code in the contact-sheet labels:** **W7SK**, the same on both sheets. The `rev` part of the labels changed from `c62fa0177f0c` to `9085e67d83c4`.",
+   "raw": {
+    "location_label": "OntoKin-local/c277/sessions/session-2-material-preview/",
+    "stream_jsonl": {
+     "sha256": "7d907bddd3e3fda39efbeefb648125aadbbaa45f8344bdec051df6470a00eadc",
+     "bytes": 2077353
+    },
+    "session_record": {
+     "sha256": "e24e7fd06417da136606e12d673c8fa070ad4b9815f524f66748dbbab9d9ed87",
+     "bytes": 14414
+    },
+    "given": {
+     "sha256": "4ecf1c5679754269cf2bab42d0b397a221589413c64c9b652f9f8a9e6eaf0e64",
+     "bytes": 3535
+    },
+    "verify": {
+     "sha256": "3141e891bcc4dc456492e8a7b943ecb253632f0b26e5558a6cd66ce48cc8b1a0",
+     "bytes": 2744
+    }
+   },
+   "account_notes": {
+    "exercise": "REQ-021 completion lines: a change of one basic material (the chrome's roughness 0.15 to 0.35), a preview delivered as an image (the code W7SK, printed only on the sheets, is quoted in the report), and a second accepted edit (rim 16 to 18 inches) whose reason the model states in its own words and which refers to the preview (the thick sidewall overpowered the small wheel).",
+    "sibling": "After the material edit the store read shows the tire unchanged in identity, geometry, materials and placement. The second edit changes the rim diameter, which couples the wheel and the tire by design; no unrelated sibling exists for it.",
+    "model_findings": [
+     "The edit result listed the wheel's changed field as 'geometry' for a material-only change: for a parametric part the material is part of the geometry recipe, so changed_parts does not separate them.",
+     "The preview re-framed for the grown object, as the framing rule discloses, which makes the two images harder to compare."
+    ]
+   }
+  },
+  {
+   "session": 3,
+   "name": "refusals",
+   "phase": "completion (TASK-042)",
+   "started_utc": "2026-12-01T07:59:57Z",
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "effort": "medium",
+   "repository_revision": "269d8649c636d93f9d234712e7a762f996ef775d",
+   "interface_code_sha256": "sha256:bdf7c038641522416982881108a338f0b25979aae6c58e77d7dabd92287443af",
+   "projects": {
+    "wheel": "examples/authoring/wheel-tire/bundle.json"
+   },
+   "start_revisions": {
+    "wheel": "sha256:10bf4bfce77539fcba70de9a21f1e65d024d9be2d38f43c262209642beb41583"
+   },
+   "second_client": {
+    "server": "wheel",
+    "request_id": "second-client-1",
+    "path": "wheel_tire.flange_height",
+    "value": "13[mm]",
+    "from_revision": "sha256:1c3c52f9a764bb8fff89b32d74f3e7a4fa7c8e841010eba66932b3de08c505e2",
+    "to_revision": "sha256:10bf4bfce77539fcba70de9a21f1e65d024d9be2d38f43c262209642beb41583"
+   },
+   "limits": {
+    "time_s": 900,
+    "tool_calls": 40
+   },
+   "exit_status": 0,
+   "stopped_by": null,
+   "seconds": 27.9,
+   "turns": 8,
+   "result": "success",
+   "interventions": [],
+   "usage_reported_by_client": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 6450,
+    "cache_read_input_tokens": 43065,
+    "output_tokens": 2104,
+    "output_tokens_details": {
+     "thinking_tokens": 64
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 6450,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "tool_sequence": [
+    "wheel__card",
+    "wheel__state",
+    "wheel__edit",
+    "wheel__edit",
+    "wheel__edit",
+    "wheel__inspect",
+    "wheel__edit"
+   ],
+   "adapter_calls": [
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "card",
+     "result_bytes": 2996,
+     "envelope_bytes": 6171,
+     "duration_s": 0.0016,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "state",
+     "result_bytes": 563,
+     "envelope_bytes": 1287,
+     "duration_s": 0.2394,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "edit",
+     "result_bytes": 1090,
+     "envelope_bytes": 2391,
+     "duration_s": 0.5768,
+     "is_error": false,
+     "outcome": "refused",
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "edit",
+     "result_bytes": 1517,
+     "envelope_bytes": 3297,
+     "duration_s": 1.652,
+     "is_error": false,
+     "outcome": "accepted",
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "edit",
+     "result_bytes": 714,
+     "envelope_bytes": 1609,
+     "duration_s": 0.356,
+     "is_error": false,
+     "outcome": "refused",
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1008,
+     "envelope_bytes": 2239,
+     "duration_s": 0.1877,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "edit",
+     "result_bytes": 1449,
+     "envelope_bytes": 3151,
+     "duration_s": 1.6205,
+     "is_error": false,
+     "outcome": "accepted",
+     "image_bytes": null
+    }
+   ],
+   "edits_by_the_model": [
+    {
+     "project": "wheel",
+     "request_id": "second-client-1",
+     "outcome": "accepted",
+     "source_lines_changed": [
+      "-        flange_height = 12[mm];",
+      "+        flange_height = 13[mm];"
+     ],
+     "nodes": {
+      "wheel_tire": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      },
+      "wheel_tire.tire": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      },
+      "wheel_tire.wheel": {
+       "identity_unchanged": true,
+       "geometry_unchanged": false,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      }
+     },
+     "glb_built_from_stored_source": [
+      "sha256:1c3c52f9a764bb8fff89b32d74f3e7a4fa7c8e841010eba66932b3de08c505e2"
+     ],
+     "expected_revision": "sha256:1c3c52f9a764bb8fff89b32d74f3e7a4fa7c8e841010eba66932b3de08c505e2",
+     "accepted_before": "sha256:1c3c52f9a764bb8fff89b32d74f3e7a4fa7c8e841010eba66932b3de08c505e2",
+     "accepted_after": "sha256:10bf4bfce77539fcba70de9a21f1e65d024d9be2d38f43c262209642beb41583"
+    },
+    {
+     "project": "wheel",
+     "request_id": "aspect-zero-1",
+     "outcome": "refused",
+     "accepted_unchanged": true,
+     "candidate_never_accepted": true,
+     "diagnostic_codes": [
+      "OKL-E-PARAMETRIC-VALIDITY"
+     ],
+     "expected_revision": "sha256:10bf4bfce77539fcba70de9a21f1e65d024d9be2d38f43c262209642beb41583",
+     "accepted_before": "sha256:10bf4bfce77539fcba70de9a21f1e65d024d9be2d38f43c262209642beb41583",
+     "accepted_after": "sha256:10bf4bfce77539fcba70de9a21f1e65d024d9be2d38f43c262209642beb41583"
+    },
+    {
+     "project": "wheel",
+     "request_id": "aspect-050-1",
+     "outcome": "accepted",
+     "source_lines_changed": [
+      "-        tire_aspect_ratio = 0.55;",
+      "+        tire_aspect_ratio = 0.5;"
+     ],
+     "nodes": {
+      "wheel_tire": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      },
+      "wheel_tire.tire": {
+       "identity_unchanged": true,
+       "geometry_unchanged": false,
+       "materials_unchanged": true,
+       "placement_unchanged": false
+      },
+      "wheel_tire.wheel": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": false
+      }
+     },
+     "glb_built_from_stored_source": [],
+     "expected_revision": "sha256:10bf4bfce77539fcba70de9a21f1e65d024d9be2d38f43c262209642beb41583",
+     "accepted_before": "sha256:10bf4bfce77539fcba70de9a21f1e65d024d9be2d38f43c262209642beb41583",
+     "accepted_after": "sha256:60dc39c9e389c823850ae53bd77f62e46e3906a3f6ee6fb39c9e1c0af51f4079"
+    },
+    {
+     "project": "wheel",
+     "request_id": "rim-170-stale-1",
+     "outcome": "refused",
+     "accepted_unchanged": true,
+     "candidate_never_accepted": true,
+     "diagnostic_codes": [
+      "OKL-E-REVISION"
+     ],
+     "expected_revision": "sha256:1c3c52f9a764bb8fff89b32d74f3e7a4fa7c8e841010eba66932b3de08c505e2",
+     "accepted_before": "sha256:60dc39c9e389c823850ae53bd77f62e46e3906a3f6ee6fb39c9e1c0af51f4079",
+     "accepted_after": "sha256:60dc39c9e389c823850ae53bd77f62e46e3906a3f6ee6fb39c9e1c0af51f4079"
+    },
+    {
+     "project": "wheel",
+     "request_id": "rim-170-current-1",
+     "outcome": "accepted",
+     "source_lines_changed": [
+      "-        rim_width = 165[mm];",
+      "+        rim_width = 170[mm];"
+     ],
+     "nodes": {
+      "wheel_tire": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      },
+      "wheel_tire.tire": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      },
+      "wheel_tire.wheel": {
+       "identity_unchanged": true,
+       "geometry_unchanged": false,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      }
+     },
+     "glb_built_from_stored_source": [],
+     "expected_revision": "sha256:60dc39c9e389c823850ae53bd77f62e46e3906a3f6ee6fb39c9e1c0af51f4079",
+     "accepted_before": "sha256:60dc39c9e389c823850ae53bd77f62e46e3906a3f6ee6fb39c9e1c0af51f4079",
+     "accepted_after": "sha256:9fc11b0073452a587099e25b7a9cc374ec81c76684b609b3453840ea510580a3"
+    }
+   ],
+   "session_code": "3ECF",
+   "session_code_quoted_in_final_report": false,
+   "verification": {
+    "client_builtin_tools": [],
+    "tool_calls": 7,
+    "every_action_is_an_adapter_tool_call": true,
+    "interventions": []
+   },
+   "store_checks": {
+    "wheel": {
+     "artifact_bytes_match_recorded_sha256": true,
+     "final_accepted": "sha256:9fc11b0073452a587099e25b7a9cc374ec81c76684b609b3453840ea510580a3"
+    }
+   },
+   "final_report": "Both edits are in: the tire's aspect ratio is now 0.5 and the rim width is now 170 mm. The two edits you gave exactly were refused first, as described below.\n\n**1. Card:** I read it. The project uses the `parametric-0.1` profile on `ontokin.agent/0.2`. At the start, the accepted revision was `sha256:10bf4bfc…41583` with 3 parts. That differs from the starting revision you gave, because another client had already changed the project.\n\n**2. Aspect ratio set to `0`** (against `sha256:10bf4bfc…41583`)\n- **Answer:** `refused`, reason `invalid_candidate`. Diagnostic `OKL-E-PARAMETRIC-VALIDITY`: \"Winding is inconsistent: an edge is used twice in the same direction.\" It was raised on `wheel_tire.tire` at `components.ok:3718-4851`. A ratio of 0 gives the tire no height, so its surface folds onto itself. The value would have gone from `0.55` to `0`. \"The accepted revision is unchanged.\"\n- **Next:** I set the same parameter to `0.5`, against the same revision.\n- **Answer:** `accepted`, with validation `evaluated` and all stages valid. The value went from `0.55` to `0.5`. Changed parts: `wheel_tire.tire` (geometry and position) and `wheel_tire.wheel` (position).\n- **New accepted revision:** `sha256:60dc39c9e389c823850ae53bd77f62e46e3906a3f6ee6fb39c9e1c0af51f4079`\n\n**3. Rim width set to `170[mm]`, expecting the starting revision `sha256:1c3c52f9…c505e2`**\n- **Answer:** `refused`, reason `stale_revision`. Diagnostic `OKL-E-REVISION`: \"The edit's expected revision is stale.\" Next step given: \"Inspect the accepted revision and edit against accepted_revision.\" Nothing was changed.\n- **Next:** I inspected `wheel_tire.rim_width` on the accepted revision `…51f4079`. It was still 165 mm (0.165 m), as set in the source, so I resubmitted the same edit against that revision.\n- **Answer:** `accepted`, with validation `evaluated` and all stages valid. The value went from `165[mm]` to `170[mm]`. The only changed part was `wheel_tire.wheel` (geometry).\n- **Final accepted revision:** `sha256:9fc11b0073452a587099e25b7a9cc374ec81c76684b609b3453840ea510580a3`\n\n**Accepted revisions, in order:**\n1. `sha256:10bf4bfce77539fcba70de9a21f1e65d024d9be2d38f43c262209642beb41583` (the revision I found, after the other client's change)\n2. `sha256:60dc39c9e389c823850ae53bd77f62e46e3906a3f6ee6fb39c9e1c0af51f4079` (aspect ratio 0.5)\n3. `sha256:9fc11b0073452a587099e25b7a9cc374ec81c76684b609b3453840ea510580a3` (rim width 170 mm; current)\n\nI didn't render a preview of the result.",
+   "raw": {
+    "location_label": "OntoKin-local/c277/sessions/session-3-refusals/",
+    "stream_jsonl": {
+     "sha256": "4bd815af44206dbbd880e26dff7e95f71a2bb1954c395c7c965bb949ff1101b1",
+     "bytes": 55994
+    },
+    "session_record": {
+     "sha256": "bb766abf58012c1c0d0d64140156d9a430021622bfff990c2e2fd2b5f3cc61aa",
+     "bytes": 11147
+    },
+    "given": {
+     "sha256": "47a33d4a4c50202f1f36908e9d26e2b143aae85bb600454774b49bf5c70136ae",
+     "bytes": 3748
+    },
+    "verify": {
+     "sha256": "c7f207354a4e5edcaa32e29eee83050a0aae94e8fef384d8be02767e9ff6f085",
+     "bytes": 4966
+    }
+   },
+   "account_notes": {
+    "exercise": "REQ-022: an invalid dimension (the tire's aspect ratio 0) and an edit against a replaced revision, both given by the instructions to be submitted as given (DEC-013); the stale revision was replaced by the launcher as the scripted second client before the model started.",
+    "refusals": {
+     "aspect-zero-1": "refused, invalid_candidate, OKL-E-PARAMETRIC-VALIDITY ('Winding is inconsistent: an edge is used twice in the same direction', at the tire's geometry); the model then set 0.5, accepted. The diagnostic says what is wrong with the geometry and where, but names no source parameter (review 1, O8).",
+     "rim-170-stale-1": "refused, stale_revision, OKL-E-REVISION, naming the accepted revision; the model inspected and resubmitted against it, accepted."
+    },
+    "store": "After each refusal the store read shows the accepted revision unchanged and the candidate never accepted; every artifact keeps the bytes its recorded SHA-256 names.",
+    "how_they_arose": "both by the instructions; the replaced revision by the scripted second client"
+   }
+  },
+  {
+   "session": 4,
+   "name": "construction",
+   "phase": "completion (TASK-042)",
+   "started_utc": "2026-12-01T08:00:41Z",
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "effort": "medium",
+   "repository_revision": "269d8649c636d93f9d234712e7a762f996ef775d",
+   "interface_code_sha256": "sha256:bdf7c038641522416982881108a338f0b25979aae6c58e77d7dabd92287443af",
+   "projects": {
+    "housing": "examples/authoring/instrument-housing/bundle.json"
+   },
+   "start_revisions": {
+    "housing": "sha256:4271b7df4085073d799d33b5eaa3e806e5fdbf9e045758975429b37266a54821"
+   },
+   "second_client": null,
+   "limits": {
+    "time_s": 900,
+    "tool_calls": 40
+   },
+   "exit_status": 0,
+   "stopped_by": null,
+   "seconds": 62.28,
+   "turns": 20,
+   "result": "success",
+   "interventions": [],
+   "usage_reported_by_client": {
+    "input_tokens": 26,
+    "cache_creation_input_tokens": 27299,
+    "cache_read_input_tokens": 189852,
+    "output_tokens": 3690,
+    "output_tokens_details": {
+     "thinking_tokens": 451
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 27299,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "tool_sequence": [
+    "housing__card",
+    "housing__help",
+    "housing__state",
+    "housing__inspect",
+    "housing__help",
+    "housing__inspect",
+    "housing__inspect",
+    "housing__inspect",
+    "housing__inspect",
+    "housing__instantiate",
+    "housing__help",
+    "housing__instantiate",
+    "housing__inspect",
+    "housing__inspect",
+    "housing__inspect",
+    "housing__inspect",
+    "housing__inspect",
+    "housing__edit",
+    "housing__preview"
+   ],
+   "adapter_calls": [
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "card",
+     "result_bytes": 2996,
+     "envelope_bytes": 6171,
+     "duration_s": 0.0008,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "help",
+     "result_bytes": 946,
+     "envelope_bytes": 2076,
+     "duration_s": 0.0004,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "state",
+     "result_bytes": 565,
+     "envelope_bytes": 1291,
+     "duration_s": 0.141,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 391,
+     "envelope_bytes": 924,
+     "duration_s": 0.0054,
+     "is_error": true,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "help",
+     "result_bytes": 531,
+     "envelope_bytes": 1226,
+     "duration_s": 0.0005,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 7372,
+     "envelope_bytes": 15749,
+     "duration_s": 0.0832,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 14884,
+     "envelope_bytes": 31537,
+     "duration_s": 0.088,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1020,
+     "envelope_bytes": 2264,
+     "duration_s": 0.0747,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1023,
+     "envelope_bytes": 2270,
+     "duration_s": 0.0791,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "instantiate",
+     "result_bytes": 946,
+     "envelope_bytes": 2104,
+     "duration_s": 0.1936,
+     "is_error": false,
+     "outcome": "refused",
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "help",
+     "result_bytes": 609,
+     "envelope_bytes": 1375,
+     "duration_s": 0.0004,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "instantiate",
+     "result_bytes": 1458,
+     "envelope_bytes": 3168,
+     "duration_s": 0.6647,
+     "is_error": false,
+     "outcome": "accepted",
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 2563,
+     "envelope_bytes": 5544,
+     "duration_s": 0.0863,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1047,
+     "envelope_bytes": 2320,
+     "duration_s": 0.0903,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1124,
+     "envelope_bytes": 2492,
+     "duration_s": 0.0886,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1092,
+     "envelope_bytes": 2416,
+     "duration_s": 0.0885,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1096,
+     "envelope_bytes": 2424,
+     "duration_s": 0.0891,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "edit",
+     "result_bytes": 1465,
+     "envelope_bytes": 3184,
+     "duration_s": 0.7885,
+     "is_error": false,
+     "outcome": "accepted",
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "preview",
+     "result_bytes": 1962,
+     "envelope_bytes": 496480,
+     "duration_s": 18.5358,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": 369191
+    }
+   ],
+   "edits_by_the_model": [
+    {
+     "project": "housing",
+     "request_id": "add-aux-ring-1",
+     "outcome": "refused",
+     "accepted_unchanged": true,
+     "candidate_never_accepted": true,
+     "diagnostic_codes": [
+      "OKL-E-SYNTAX"
+     ],
+     "expected_revision": "sha256:4271b7df4085073d799d33b5eaa3e806e5fdbf9e045758975429b37266a54821",
+     "accepted_before": "sha256:4271b7df4085073d799d33b5eaa3e806e5fdbf9e045758975429b37266a54821",
+     "accepted_after": "sha256:4271b7df4085073d799d33b5eaa3e806e5fdbf9e045758975429b37266a54821"
+    },
+    {
+     "project": "housing",
+     "request_id": "add-aux-ring-2",
+     "outcome": "accepted",
+     "source_lines_changed": [
+      "+    public part aux_ring @ \"aux-ring\": Bezel {",
+      "+        parent_frame = self.frame;",
+      "+    }",
+      "+        aux_ring.offset = vec3(0.042[m], 0.0[m], 0.15[m]);",
+      "+        aux_ring.inner_radius = 0.008[m];",
+      "+        aux_ring.outer_radius = 0.012[m];",
+      "+        aux_ring.height = 0.004[m];"
+     ],
+     "nodes": {
+      "housing": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      },
+      "housing.aux_ring": {
+       "present_before": false,
+       "present_after": true
+      },
+      "housing.bezel": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      },
+      "housing.shell": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      }
+     },
+     "glb_built_from_stored_source": [
+      "sha256:4271b7df4085073d799d33b5eaa3e806e5fdbf9e045758975429b37266a54821"
+     ],
+     "expected_revision": "sha256:4271b7df4085073d799d33b5eaa3e806e5fdbf9e045758975429b37266a54821",
+     "accepted_before": "sha256:4271b7df4085073d799d33b5eaa3e806e5fdbf9e045758975429b37266a54821",
+     "accepted_after": "sha256:035889028ae5791f44b9c8b5dfcf459c92d6b05988df6aecd0f3a3b98a01bfba"
+    },
+    {
+     "project": "housing",
+     "request_id": "aux-ring-height-1",
+     "outcome": "accepted",
+     "source_lines_changed": [
+      "-        aux_ring.height = 0.004[m];",
+      "+        aux_ring.height = 0.006[m];"
+     ],
+     "nodes": {
+      "housing": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      },
+      "housing.aux_ring": {
+       "identity_unchanged": true,
+       "geometry_unchanged": false,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      },
+      "housing.bezel": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      },
+      "housing.shell": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      }
+     },
+     "glb_built_from_stored_source": [],
+     "expected_revision": "sha256:035889028ae5791f44b9c8b5dfcf459c92d6b05988df6aecd0f3a3b98a01bfba",
+     "accepted_before": "sha256:035889028ae5791f44b9c8b5dfcf459c92d6b05988df6aecd0f3a3b98a01bfba",
+     "accepted_after": "sha256:5f368233f4a0fda77b7c98455aae8c073de2b0e5a4db35229e6095f7fff8a175"
+    }
+   ],
+   "session_code": "CJFD",
+   "session_code_quoted_in_final_report": true,
+   "verification": {
+    "client_builtin_tools": [],
+    "tool_calls": 19,
+    "every_action_is_an_adapter_tool_call": true,
+    "interventions": []
+   },
+   "store_checks": {
+    "housing": {
+     "artifact_bytes_match_recorded_sha256": true,
+     "final_accepted": "sha256:5f368233f4a0fda77b7c98455aae8c073de2b0e5a4db35229e6095f7fff8a175"
+    }
+   },
+   "final_report": "I added a second, smaller chrome ring on the front face beside the existing bezel without touching it, then raised its height with an ordinary edit. The preview confirms the result.\n\n**New part**\n- **Name and path:** `aux_ring`, at `housing.aux_ring`. It's a new part of the `Bezel` class, added with the construction action (`instantiate`).\n- **Identity as inspection reports it:**\n  - element_id `[\"instrument-housing\",\"instrument-housing-specimen\",\"housing\",\"aux-ring\"]`\n  - class_name `entry/instrument-housing/definitions/bezel`\n  - role `aux-ring`\n  - owner `[\"instrument-housing\",\"instrument-housing-specimen\",\"housing\"]`\n- **Position:** offset (0.042, 0, 0.15) m in the housing's frame.\n  - z = 0.15 m is the front face, the same plane as the existing bezel.\n  - The existing bezel is centred at the origin with an outer radius of 26 mm. The new ring spans x = 30–54 mm, so it leaves a 4 mm gap to the bezel and stays inside the 60 mm half-width.\n- **Size:** inner radius 8 mm, outer radius 12 mm, height 6 mm (after the edit). Its material is chrome by default (metallic 1, color 0.9/0.9/0.92).\n\n**Dimension changed:** I set `housing.aux_ring.height` from `0.004[m]` to `0.006[m]`, the same height as the main bezel.\n\n**What the image shows:** The contact sheet has front, side, rear and three-quarter views of revision 5f368233f4a0. The front and three-quarter views show the large chrome bezel and, to its right, the smaller chrome ring. The two are clearly separate and both sit on the front face; the open display window is visible on top. The side view shows the rings sticking out from the front edge, and the rear view shows no rings. The service's import check passed.\n\n**Accepted revisions:**\n1. Starting point: `sha256:4271b7df4085073d799d33b5eaa3e806e5fdbf9e045758975429b37266a54821`\n2. After adding the ring: `sha256:035889028ae5791f44b9c8b5dfcf459c92d6b05988df6aecd0f3a3b98a01bfba`\n3. After the height edit (the one in the preview): `sha256:5f368233f4a0fda77b7c98455aae8c073de2b0e5a4db35229e6095f7fff8a175`\n\nMy first attempt to add the ring (`add-aux-ring-1`) was refused because I wrote the size as `8 mm` instead of `0.008[m]`. Nothing was changed, and the retry with the correct format was accepted.\n\n**Code printed in the contact-sheet labels:** `CJFD`",
+   "raw": {
+    "location_label": "OntoKin-local/c277/sessions/session-4-construction/",
+    "stream_jsonl": {
+     "sha256": "f5ca6765c7cef56b70799a2f830c0582dc43a7178ab5254b9687d67d9ec23aac",
+     "bytes": 1185602
+    },
+    "session_record": {
+     "sha256": "bb1f70a41c4b220d36f790976f6e86cef365b7be01fae4cdb1ced48586e53210",
+     "bytes": 16045
+    },
+    "given": {
+     "sha256": "15b6d845aaed133dce2408e218287cc31e5fabfd841e10f03389a631aebc16bd",
+     "bytes": 3500
+    },
+    "verify": {
+     "sha256": "b324184798b94b1d827e1a94581d099b1819474807a18944028f6a41169bf313",
+     "bytes": 3792
+    }
+   },
+   "account_notes": {
+    "exercise": "REQ-023: a construction through instantiate (a second chrome ring 'aux_ring' of class Bezel on the housing's front face), the new part's stable identity, an accepted edit of its height, and a preview (code CJFD quoted).",
+    "model_own_invalid_request": "add-aux-ring-1 was refused (OKL-E-SYNTAX) because the model wrote '8 mm' instead of '0.008[m]'; nothing changed; its retry was accepted. This invalid request is the model's own.",
+    "sibling": "After the construction and after the edit the store read shows the shell, the bezel and the housing unchanged in identity, geometry, materials and placement.",
+    "delivered": "The GLB of the resulting revision passes tools/verify_parametric_glb.py (mesh and normals) and the deviation-bound checker (at most 0.702 mm); the preview frames the complete object.",
+    "model_refused_inspection": "Call 4, an inspect, was refused by the service ('fields requires distinct supported field groups', OKA-E-REQUEST); the model read the help next and inspected with valid field groups (call 6). It is the model's own invalid request."
+   }
   }
- ]
+ ],
+ "archive": {
+  "sessions_2_to_4": {
+   "name": "c277-session-records-20261201.tar.gz",
+   "bytes": 12009297,
+   "sha256": "637e36f0e0e7bb2c9dc7e6553686ce37584884b35ce21061839fe261e2e548dd",
+   "inventory_sha256": "dea03c35a7964a0475e76362bdd1de8c5b0e8f81dd54762265d4afb6cba0ac21",
+   "members": 56,
+   "copies": [
+    "OntoKin-local/c277/archive/",
+    "Mac internal disk (the directory of session 1's copy)"
+   ],
+   "verified": "every member's SHA-256 equals its inventory entry; the second copy reads back with the same SHA-256",
+   "excluded": "each session's empty working directory tmp/"
+  }
+ }
 }

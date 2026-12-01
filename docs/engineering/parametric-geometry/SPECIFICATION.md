@@ -197,9 +197,32 @@ of this profile.
 - **Serialization.** The GLB's JSON is written with sorted keys and no insignificant
   whitespace, padded to 4 bytes with spaces; the binary chunk with zeros. Equal source, quality
   and implementation give byte-identical GLB and sidecar files.
-- **Ceilings.** Tessellation runs inside the compiler's construction step and is charged to its
-  ordinary work budget (one unit per vertex and per triangle) under the ordinary ceilings of
-  100,000 operations and 30,000 ms. No separate tessellation or asset-processing work exists.
+- **Ceilings of source evaluation.** The ordinary ceilings of 100,000 operations and 30,000 ms
+  stay as they are and bound the request's source evaluation; materializing a parametric object
+  charges one operation to them.
+- **The tessellation budget (C277, TASK-044, REQ-029).** Tessellation and the validity check are
+  asset processing with their own explicit limits for each request, separate from the operation
+  ceiling, as the direction of 2026-11-30 allows for stage 2. They run at the end of object
+  resolution in the request's compiler:
+  - *Work:* at most 4,000,000 units for the scene, one for each vertex and each triangle that is
+    tessellated and one for each vertex that the validity check reads.
+  - *Triangles:* at most 2,000,000 delivered triangles for the scene, every instance counted.
+  - *Memory:* the meshes that the request holds, estimated as 24 bytes for each vertex (position
+    and normal, binary32) and 12 bytes for each triangle, at most 268,435,456 bytes (256 MiB).
+  - *Output size:* the GLB at most 268,435,456 bytes, checked before an artifact is registered.
+  - *Time and cancellation:* the request's ordinary deadline (30,000 ms by default) covers
+    tessellation, which polls it and the request's cancellation at least every 4,096 units.
+  A request that passes a limit fails with `OKL-E-RESOURCE`, whose details name the limit
+  (`tessellation_units`, `triangles`, `tessellation_memory_bytes` or `glb_bytes`) and its value; a
+  passed deadline or a cancellation ends it as for any request. **Atomic publication:** meshes exist
+  only inside the request's compiler, and the GLB and the sidecar are registered only after the
+  whole delivery succeeded, so a failed or cancelled request registers no artifact, presents no
+  handle as ready, and leaves the accepted revision's artifacts with their bytes and states.
+- **Reuse.** Within one scene, an object whose recipe equals an earlier object's recipe in every
+  field except the source locations receives the same local mesh and validity result without being
+  tessellated again; each such reuse is charged one unit of the tessellation budget. Every
+  instance's triangles still count toward the scene's triangle limit, and the delivered GLB is the
+  same as without reuse.
 
 ## 6. Validity (REQ-015)
 
@@ -235,7 +258,9 @@ A glTF 2.0 GLB with:
   at the evaluated initial state, and `extras.ontokin.element_id`;
 - one mesh per object with one primitive per region, each with `POSITION`, `NORMAL` and
   indices, and one material per region whose `pbrMetallicRoughness` holds the region's base
-  color, metallic and roughness factors; box, sphere and empty geometry of construction-0.1 are
+  color, metallic and roughness factors, written as JSON numbers whose binary64 values equal the
+  evaluated source values (the shortest representation that reads back to the same binary64 number),
+  with `doubleSided` true for a region of an open surface; box, sphere and empty geometry of construction-0.1 are
   delivered as their existing meshes with the object's appearance color, metallic 0 and
   roughness 0.7, as the construction exporter does;
 - document `extras.ontokin`: the contract, the profile, the program revision, the entry
@@ -283,10 +308,11 @@ its contract; a request for it on a source of this profile is refused with
   reach the axis, and a profile point outside 8 m.
 - Known failures and limits found at C277's checkpoint (EXIT-DECISION.md of
   `docs/engineering/stage2-geometry-c277/`):
-  - Tessellation is charged to the ordinary 100,000-operation ceiling, one unit per vertex and
-    per triangle for every instance, so an assembly with many curved instances can be refused
-    while it is constructed: the 103-part static assembly needs about 291,834 operations. No
-    ceiling is raised; reuse of one tessellation for identical recipes is the planned remedy.
+  - Tessellation was charged to the ordinary 100,000-operation ceiling for every instance, so the
+    103-part static assembly needed about 291,834 operations and was refused. With reuse alone it
+    needed 87,597, and at a quality at which every bound holds it was still refused, because
+    distinct curved recipes at the specimens' quality cost most of the ceiling. Since TASK-044
+    tessellation has its own budget (section 5); the ordinary ceilings are not raised.
   - The tangent rules of sections 4.1 and 4.3 overshoot next to a smooth knot or section whose
     neighbours lie at one height. On the curved panel the surface reaches 494.0 mm against a
     highest knot of 480 mm: about 5 mm across the sections and about 9 mm more along the length
@@ -294,6 +320,10 @@ its contract; a request for it on a source of this profile is refused with
     geometry is as specified and passes its checks; explicit tangents are not supported.
   - A part's whole evaluated values can pass the interface's 16,384-byte result bound; one
     property's path is inspected instead.
+  - An edit of a scene as large as C277's 103-part static assembly passes the ordinary operation
+    ceiling in the agent service's identity gate, which inspects the whole candidate revision again
+    and measures every record, parametric geometry values included; the assembly is exported and
+    inspected within the ceilings (review 2, M1). Stage 3's exterior meets this first.
 
 ## Changes
 
@@ -310,3 +340,21 @@ its contract; a request for it on a source of this profile is refused with
 - **2026-11-30 (America/Denver), review 1 of the checkpoint (O2).** The overshoot in section 11
   was understated as "about 5 mm"; it is about 14 mm in both directions together, as measured
   with the independent checker's evaluation of the panel's declared surface.
+- **2026-12-01 (America/Denver), TASK-036.** Section 8 states how material factors are written
+  (as JSON numbers equal to the evaluated binary64 values) and that a region of an open surface is
+  double-sided, as the exporter has done since the checkpoint; nothing that a source denotes
+  changed.
+- **2026-12-01 (America/Denver), TASK-044.** Section 5 adds the reuse of one tessellation for
+  equal recipes within a scene, charged one unit for each reuse; section 11 records the effect.
+  Delivered bytes do not change; nothing that a source denotes changed.
+- **2026-12-01 (America/Denver), TASK-044, before its implementation.** Section 5 declares the
+  tessellation budget and its limits: tessellation and the validity check leave the ordinary
+  operation ceiling for a separate budget of explicit limits (work, triangles, memory, output size,
+  the request's deadline and cancellation) with atomic publication. Measured reason: with reuse,
+  the static assembly fits the ceiling only at a quality whose door bound is 1.17 mm; at any
+  quality where every bound holds, distinct recipes at the specimens' quality pass it (evidence in
+  OPTIMIZATION.json). Nothing that a source denotes changed.
+- **2026-12-01 (America/Denver), review 2.** Section 11 records that an edit of the 103-part
+  static assembly passes the operation ceiling in the service's identity gate. Every region of a
+  declared open surface is now delivered double-sided as section 8 states; a capped loft with an
+  opening had been delivered single-sided. Nothing that a source denotes changed.

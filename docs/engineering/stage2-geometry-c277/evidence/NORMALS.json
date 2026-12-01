@@ -1,0 +1,91 @@
+{
+ "schema": "ontokin.c277.normals/1",
+ "task": "TASK-038",
+ "requirement": "REQ-018",
+ "statement": "The render path's import check compares the normals that the pinned Blender 5.2.5 imported with the GLB's own, by face and corner correspondence: polygon k with its corners in order is GLB triangle k, and each imported corner normal is compared with the GLB NORMAL of that corner. Where the importer did not keep the order, the nearest normal at the same position is used and the record says so. For ontokin.parametric-glb/0.1 a largest angle above T10 (0.1 degrees) fails the check.",
+ "design_probe": {
+  "location_label": "OntoKin-local/c277/probe/normals-correspondence-6433a50c/",
+  "finding": "With merge_vertices off, the pinned importer keeps every triangle and corner in order for all three specimens (polygon count equals triangle count; every corner position matches)."
+ },
+ "revision": "ce9d842b",
+ "command": "C277_NORMALS_OUT=../OntoKin-local/c277/normals/run-ce9d842b .venv/bin/python -B -m unittest -v docs/engineering/stage2-geometry-c277/checks/test_render_normals.py",
+ "result": "passed",
+ "log_sha256": "302e2bf708af4e248a7b75ffe556fd6f2d0c95c65233439b631578bcadc2cc57",
+ "tolerance_deg": 0.1,
+ "setting": "ontokin/authoring/preview_settings.py SETTINGS['normal_check'] (part of the settings hash)",
+ "specimens": {
+  "wheel-tire": {
+   "method": "face and corner correspondence: each imported corner normal against the GLB NORMAL of the same triangle corner",
+   "correspondence": true,
+   "corners_compared": 92160,
+   "max_angle_deg": 0.0,
+   "objects": [
+    {
+     "object": "wheel_tire.tire",
+     "max_normal_angle_deg": 0.0
+    },
+    {
+     "object": "wheel_tire.wheel",
+     "max_normal_angle_deg": 0.0
+    }
+   ]
+  },
+  "curved-panel": {
+   "method": "face and corner correspondence: each imported corner normal against the GLB NORMAL of the same triangle corner",
+   "correspondence": true,
+   "corners_compared": 47040,
+   "max_angle_deg": 0.039565,
+   "objects": [
+    {
+     "object": "panel",
+     "max_normal_angle_deg": 0.039565
+    }
+   ]
+  },
+  "instrument-housing": {
+   "method": "face and corner correspondence: each imported corner normal against the GLB NORMAL of the same triangle corner",
+   "correspondence": true,
+   "corners_compared": 17568,
+   "max_angle_deg": 0.027976,
+   "objects": [
+    {
+     "object": "housing.bezel",
+     "max_normal_angle_deg": 0.019782
+    },
+    {
+     "object": "housing.shell",
+     "max_normal_angle_deg": 0.027976
+    }
+   ]
+  }
+ },
+ "controls": {
+  "control-seam": {
+   "where": {
+    "object": "wheel_tire.tire",
+    "curve": "tire:seam",
+    "vertex": 3976
+   },
+   "exit_status": 1,
+   "passed": false,
+   "max_angle_deg": 1.001515
+  },
+  "control-sharp_edge": {
+   "where": {
+    "object": "wheel_tire.tire",
+    "curve": "bead-rear",
+    "vertex": 0
+   },
+   "exit_status": 1,
+   "passed": false,
+   "max_angle_deg": 0.567173
+  }
+ },
+ "focused_subset": {
+  "revision": "ce9d842b",
+  "result": "passed in 852.4 s, with the step render-normals and C276's 13 render checks",
+  "output_sha256": "c5ea1f1bb2c64967281ba09485cd327488091b6645058ccf5ab3d4ffe5022383"
+ },
+ "strict_normal_failure": "The historical strict-normal failure stays failed in STATUS and the report; no render and no passing comparison here is cited as evidence that normals are preserved in general.",
+ "limits": "Three specimens on one host with one importer version; a passing comparison says that the importer kept the delivered normals within 0.1 degrees, not that a destination shades them identically."
+}

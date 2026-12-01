@@ -4,7 +4,8 @@
 It runs the focused tests of the concise interface and its MCP adapter (tests/test_authoring_*.py),
 those of the parametric representation (tests/test_parametric_*.py and the independent checkers'
 tests), and the render checks that need the pinned Blender 5.2.5: C277's checks of the corrected
-framing (docs/engineering/stage2-geometry-c277/checks/test_render_framing.py) and C276's render
+framing (docs/engineering/stage2-geometry-c277/checks/test_render_framing.py), C277's normal comparison
+by face and corner (test_render_normals.py) and C276's render
 checks (docs/engineering/authoring-loop-c276/checks/test_render.py), whose file keeps its bytes. All
 13 of C276's render checks pass under the corrected framing, so they decide the subset's verdict like
 every other step (C277 review 1, O1; DEC-017 allowed reporting them apart, which proved unnecessary).
@@ -28,6 +29,7 @@ NOT_A_REPLACEMENT = ("This focused subset replaces neither tools/check_local.py 
                      "check; it is for daily work on the concise authoring interface only.")
 RENDER_CHECKS = "docs/engineering/authoring-loop-c276/checks/test_render.py"
 FRAMING_CHECKS = "docs/engineering/stage2-geometry-c277/checks/test_render_framing.py"
+NORMAL_CHECKS = "docs/engineering/stage2-geometry-c277/checks/test_render_normals.py"
 SEPARATE: dict = {}  # steps reported apart from the verdict; none since review 1, O1
 
 
@@ -48,6 +50,8 @@ def steps(python: str, with_render: bool) -> list[tuple[str, list[str]]]:
     if with_render:
         plan.append(("render-framing", [python, "-B", "-m", "unittest", "discover", "-s", str(Path(FRAMING_CHECKS).parent),
                                         "-p", Path(FRAMING_CHECKS).name]))
+        plan.append(("render-normals", [python, "-B", "-m", "unittest", "discover", "-s", str(Path(NORMAL_CHECKS).parent),
+                                        "-p", Path(NORMAL_CHECKS).name]))
         plan.append(("render", [python, "-B", "-m", "unittest", "discover", "-s", str(Path(RENDER_CHECKS).parent),
                                 "-p", Path(RENDER_CHECKS).name]))
     return plan

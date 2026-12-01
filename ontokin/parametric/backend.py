@@ -99,7 +99,8 @@ class NativeBackend:
         n = recipe["quality"]["segment_divisions"]
         name = recipe["name"]
         sign = (-1.0 if signed_area(points) > 0 else 1.0) if closed else 1.0
-        region = Region(name, recipe["material"], double_sided=not closed)
+        # Every region of a declared open surface is double-sided (SPECIFICATION section 8).
+        region = Region(name, recipe["material"], double_sided=recipe["declared_kind"] == "open_surface")
         trig = [(math.cos(2 * math.pi * b / steps), math.sin(2 * math.pi * b / steps)) for b in range(steps)]
         trig.append(trig[0])                    # the seam reuses the first column's values
         ht, hth = 1 / n, 2 * math.pi / steps
@@ -183,7 +184,9 @@ class NativeBackend:
             removed |= {(span, seg) for span in range(s0, s1) for seg in range(k0, k1)}
         tangents = [[across([controls[s][seg][i] for s in range(len(sections))]) for i in range(4)]
                     for seg in range(seg_count)]                              # [segment][i][section]
-        region = Region(name, recipe["material"], double_sided=not closed or recipe["caps"] != "both")
+        # Every region of a declared open surface is double-sided, a capped loft with an opening
+        # included (review 2, M3; SPECIFICATION section 8).
+        region = Region(name, recipe["material"], double_sided=recipe["declared_kind"] == "open_surface")
         blocks = {}                                                           # (span, seg) -> row starts
         bound = 0.0
         for seg in range(seg_count):
@@ -285,7 +288,8 @@ class NativeBackend:
                 boundary += line if seg == 0 else line[1:]
             boundary = boundary[:-1]            # the closing vertex repeats the first position
             positions = [region.positions[i] for i in boundary]
-            cap = Region(f"{name}:cap-{which}", recipe["material"], double_sided=False)
+            cap = Region(f"{name}:cap-{which}", recipe["material"],
+                         double_sided=recipe["declared_kind"] == "open_surface")
             center = scale(tuple(sum(p[k] for p in positions) for k in range(3)), 1 / len(positions))
             normal = (0.0, 0.0, direction)
             c = cap.vertex(center, normal)

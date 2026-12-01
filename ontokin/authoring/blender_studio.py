@@ -80,16 +80,57 @@ def glb_meshes(doc, binary):
     return meshes
 
 
-def import_check(doc, binary, tolerance):
-    """Compare every imported mesh object's vertices with the GLB mesh of its node; inspect its normals.
+def glb_triangles(doc, binary, mesh_index):
+    """The GLB mesh's triangles in primitive order: each as three converted positions and normals."""
+    triangles = []
+    for primitive in doc["meshes"][mesh_index]["primitives"]:
+        attributes = primitive["attributes"]
+        positions = [(x, -z, y) for x, y, z in accessor(doc, binary, attributes["POSITION"])]
+        normals = ([(x, -z, y) for x, y, z in accessor(doc, binary, attributes["NORMAL"])]
+                   if "NORMAL" in attributes else None)
+        indices = ([i[0] for i in accessor(doc, binary, primitive["indices"])] if "indices" in primitive
+                   else list(range(len(positions))))
+        for t in range(0, len(indices) - 2, 3):
+            corners = indices[t:t + 3]
+            triangles.append(([positions[i] for i in corners], [normals[i] for i in corners] if normals else None))
+    return triangles
+
+
+def corner_correspondence(data, triangles, tolerance):
+    """True when polygon k of the imported mesh is GLB triangle k with its corners in the same order."""
+    if len(data.polygons) != len(triangles):
+        return False
+    for polygon, (positions, _) in zip(data.polygons, triangles):
+        loops = list(polygon.loop_indices)
+        if len(loops) != 3:
+            return False
+        for loop, want in zip(loops, positions):
+            got = data.vertices[data.loops[loop].vertex_index].co
+            if max(abs(a - b) for a, b in zip(got, want)) > tolerance:
+                return False
+    return True
+
+
+def import_check(doc, binary, tolerance, normal_check=None):
+    """Compare every imported mesh object's vertices with the GLB mesh of its node; compare its normals.
 
     The importer names each object after its glTF node; the node names its mesh. Positions are
     compared as sorted lists (the importer may reorder vertices but must not add, drop or move
-    them beyond the declared tolerance).
+    them beyond the declared tolerance). Normals are compared by face and corner correspondence
+    (C277, REQ-018): polygon k with its corners in order is GLB triangle k, and each imported corner
+    normal is compared with the GLB's NORMAL of that corner. Where the importer did not keep that
+    order, the weaker comparison against the GLB normals at the same position is reported instead,
+    and the report says so. For ``ontokin.parametric-glb/0.1`` a largest angle above the settings'
+    tolerance fails the check; for other contracts the angle is reported only.
     """
     expected = glb_meshes(doc, binary)
     nodes = {node.get("name"): node for node in doc.get("nodes", []) if "mesh" in node}
+    contract = (doc.get("extras") or {}).get("ontokin", {}).get("contract")
+    rule = normal_check or {}
+    enforced = contract in rule.get("enforced_for", [])
+    limit = rule.get("tolerance_deg")
     meshes, worst, failures, normal_worst, corners = [], 0.0, [], 0.0, 0
+    methods = set()
     for obj in bpy.data.objects:
         if obj.type != "MESH" or obj.name.startswith("studio-"):
             continue
@@ -111,23 +152,45 @@ def import_check(doc, binary, tolerance):
             difference = max(min(max(abs(a - b) for a, b in zip(g, w)) for w in want) for g in got)
             failures.append(f"{obj.name}: an imported vertex lies {difference:.3e} m from every GLB vertex")
         worst = max(worst, difference)
+        object_worst = 0.0
         if reference["normals"]:
-            lookup = {}
-            for position, normal in zip(reference["positions"], reference["normals"]):
-                lookup.setdefault(tuple(round(c, 6) for c in position), []).append(normal)
             normals = data.corner_normals if hasattr(data, "corner_normals") else None
-            for loop in data.loops:
-                options = lookup.get(tuple(round(c, 6) for c in data.vertices[loop.vertex_index].co))
-                if not options:
-                    continue
-                n = Vector(normals[loop.index].vector) if normals is not None else Vector(loop.normal)
-                normal_worst = max(normal_worst, min(n.angle(Vector(o), math.pi) for o in options))
-                corners += 1
-        meshes.append({"object": obj.name, "vertices": len(got), "max_coordinate_difference_m": difference})
+            triangles = glb_triangles(doc, binary, node["mesh"])
+            if corner_correspondence(data, triangles, tolerance):
+                methods.add("correspondence")
+                for polygon, (_, tri_normals) in zip(data.polygons, triangles):
+                    for loop, want_normal in zip(polygon.loop_indices, tri_normals):
+                        n = Vector(normals[loop].vector) if normals is not None else Vector(data.loops[loop].normal)
+                        object_worst = max(object_worst, n.angle(Vector(want_normal), math.pi))
+                        corners += 1
+            else:
+                methods.add("position")
+                lookup = {}
+                for position, normal in zip(reference["positions"], reference["normals"]):
+                    lookup.setdefault(tuple(round(c, 6) for c in position), []).append(normal)
+                for loop in data.loops:
+                    options = lookup.get(tuple(round(c, 6) for c in data.vertices[loop.vertex_index].co))
+                    if not options:
+                        continue
+                    n = Vector(normals[loop.index].vector) if normals is not None else Vector(loop.normal)
+                    object_worst = max(object_worst, min(n.angle(Vector(o), math.pi) for o in options))
+                    corners += 1
+        normal_worst = max(normal_worst, object_worst)
+        if enforced and limit is not None and math.degrees(object_worst) > limit:
+            failures.append(f"{obj.name}: an imported corner normal differs by {math.degrees(object_worst):.6f} degrees "
+                            f"from the GLB's (tolerance {limit})")
+        meshes.append({"object": obj.name, "vertices": len(got), "max_coordinate_difference_m": difference,
+                       "max_normal_angle_deg": round(math.degrees(object_worst), 6)})
+    method = ("face and corner correspondence: each imported corner normal against the GLB NORMAL of the same "
+              "triangle corner" if methods == {"correspondence"} else
+              "the nearest GLB NORMAL at the same vertex position, because the importer did not keep the triangle and "
+              "corner order for every object; this weaker comparison cannot see a normal moved to another corner at "
+              "one position" if methods else "no normals to compare")
     return {"tolerance_m": tolerance, "objects_checked": len(meshes), "max_coordinate_difference_m": worst,
             "failures": failures, "passed": not failures and bool(meshes),
-            "normals": {"method": "each imported corner normal against the GLB NORMAL values at the same vertex position; the smallest angle per corner, the largest over all corners",
-                        "corners_compared": corners, "max_angle_deg": round(math.degrees(normal_worst), 6)},
+            "normals": {"method": method, "correspondence": methods == {"correspondence"},
+                        "corners_compared": corners, "max_angle_deg": round(math.degrees(normal_worst), 6),
+                        "tolerance_deg": limit, "enforced": enforced, "contract": contract},
             "detail": meshes}
 
 
@@ -333,7 +396,7 @@ def main():
     imported = [obj for obj in scene.objects if obj.type == "MESH"]
     # The import check compares with the delivered GLB; only the import control names another reference.
     doc, binary = read_glb(job.get("reference_glb") or job["glb"])
-    check = import_check(doc, binary, settings["import_tolerance_m"])
+    check = import_check(doc, binary, settings["import_tolerance_m"], settings.get("normal_check"))
     low, high = bounds(imported)
     stored = job.get("framing")
     framing_reason = None

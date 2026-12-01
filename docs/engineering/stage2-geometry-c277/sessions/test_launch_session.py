@@ -77,6 +77,36 @@ class Launcher(unittest.TestCase):
             self.assertNotIn(forbidden, text)
         self.assertIn("card", text)
 
+    def test_completion_instructions_contain_no_tool_call_and_supply_no_second_edit(self):
+        for session in (2, 3, 4):
+            with self.subTest(session):
+                text = (HERE / launcher.SESSIONS[session]["instructions"]).read_text(encoding="utf-8")
+                for forbidden in ("mcp__", '"set"', "request_id\":", "{\""):
+                    self.assertNotIn(forbidden, text)
+                self.assertIn("card", text)
+        for session in (2, 4):
+            text = (HERE / launcher.SESSIONS[session]["instructions"]).read_text(encoding="utf-8")
+            for forbidden in ("expected revision", "sha256:", "[mm]", "[m]"):
+                self.assertNotIn(forbidden, text)
+        # DEC-013: session 3's invalid value and replaced revision are given, to be submitted as given.
+        text = (HERE / launcher.SESSIONS[3]["instructions"]).read_text(encoding="utf-8")
+        from ontokin.bundle import load_bundle
+        start = load_bundle(json.loads((launcher.ROOT / launcher.SESSIONS[3]["projects"]["wheel"]).read_text(
+            encoding="utf-8"))).program_revision
+        self.assertIn(start, text)
+
+    def test_session_3_starts_after_a_recorded_second_client_edit(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            out = Path(temporary) / "s3"
+            launcher.main(["--session", "3", "--output-dir", str(out), "--client", "/usr/bin/true", "--dry-run"])
+            given = json.loads((out / "given.json").read_text(encoding="utf-8"))
+            second = given["second_client"]
+            self.assertEqual(second["path"], "wheel_tire.flange_height")
+            self.assertNotEqual(second["from_revision"], second["to_revision"])
+            self.assertEqual(given["start_revisions"]["wheel"], second["to_revision"])
+            text = (HERE / launcher.SESSIONS[3]["instructions"]).read_text(encoding="utf-8")
+            self.assertIn(second["from_revision"], text)
+
     def test_limits_above_the_owners_authorization_are_refused(self):
         with tempfile.TemporaryDirectory() as temporary:
             with self.assertRaises(SystemExit):

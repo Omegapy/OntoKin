@@ -1,7 +1,8 @@
 # The concise authoring interface (experimental)
 
 `ontokin.author/0.2` lets an AI model's client inspect one OntoKin project, set authored values,
-read small results, fetch artifacts by handle and look at a rendered preview. It is
+add a placeable component as a new part of an assembly (`instantiate`), read small results,
+fetch artifacts by handle and look at a rendered preview. It is
 **experimental**: integrated development, not a release. It serves construction-0.1 source
 through the existing `ontokin.agent/0.2` service and its store, delivering `ontokin.glb/0.2`
 with the semantic sidecar, and, since C277, sources of the experimental curved-geometry profile
