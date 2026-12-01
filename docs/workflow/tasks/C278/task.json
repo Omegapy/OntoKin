@@ -8,7 +8,7 @@
   "owner": "c278-05a668fb02fb",
   "branch": "work/c278-unreal-trial",
   "base_sha": "95892ba5da8017b620b0c0cee13e5984041234b7",
-  "base_observation": "Observed with git ls-remote --heads origin at 2026-12-01T02:45Z (2026-11-30 19:45 MST): main at this revision and work/c277-stage2-geometry at 1b6d7ae67d56e9e4bd33e60ed65694aee54a9803. It equals the local main, the head at which PLAN-20261201-74587994 was made and the revision that RH2 reviewed. The branch was made from origin/main at that revision after git fetch.",
+  "base_observation": "Observed with git ls-remote --heads origin at 2026-12-01T02:45Z (2026-11-30 19:45 MST): main at this revision and work/c277-stage2-geometry at 1b6d7ae67d56e9e4bd33e60ed65694aee54a9803. At that time it equalled the local main, the head at which PLAN-20261201-74587994 was made and the revision that RH2 reviewed, and no later commit of main existed. The branch was made from origin/main at that revision after git fetch. Main later moved through c2b8864a, d9b167fa and 209d56bb (C277's opening integration); this scope's branches merged main 209d56bb676fe78d691939b6ca98c25cb2432321 at 1f6e99a2 (work/c278-unreal-trial) and 11f656d9 (work/c278-opening).",
   "requirements": [
     {
       "id": "REQ-001",
@@ -22,7 +22,11 @@
       "description": "One dated record holds the owner's Unreal approval and the reaffirmed four answers",
       "acceptance": "All 5 acceptance criteria of REQ-002 in TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md (revision 3), which states the requirement in full.",
       "status": "not_done",
-      "evidence": []
+      "evidence": [
+        "docs/engineering/unreal-trial-c278/evidence/REQ-002-VERIFICATION.md",
+        "docs/engineering/unreal-trial-c278/checks/verify_req002_record.py",
+        "docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md"
+      ]
     },
     {
       "id": "REQ-003",
@@ -343,7 +347,9 @@
       "artifacts": [
         "docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md",
         "docs/engineering/direction-20261130/DECISION.md",
-        "docs/README.md"
+        "docs/README.md",
+        "docs/engineering/unreal-trial-c278/evidence/REQ-002-VERIFICATION.md",
+        "docs/engineering/unreal-trial-c278/checks/verify_req002_record.py"
       ],
       "planned_targets": [
         "docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md",
@@ -1188,8 +1194,11 @@
       "The owner's approval of PLAN-20261201-74587994 at revision 1 with its decisions DEC-001 to DEC-015 as written, with the words \"I approve\", on 2026-11-30; recorded at revision 2 and marked ready at revision 3 (canonical SHA-256 121912376eaeae7a2b51e9342e2685a5d72816c06cf2378cae0d6901704bdf38).",
       "The owner's approval of the sibling plan PLAN-20261201-1DEE3381 (stage 2) on 2026-11-30, whose DEC-018 states the same coordination rule as DEC-006 here.",
       "The owner's instruction of 2026-11-30, given at 2026-12-01T02:35Z as a session goal in the C277 Director's Claude Code session: 'execute:' followed by a table naming PLAN-20261201-1DEE3381 (ready, revision 3, canonical SHA-256 5ecb19b879f718fcc98ace8551195925e0af9243bf19ce978fa3a51716ba0e2c) and PLAN-20261201-74587994 (ready, revision 3, canonical SHA-256 121912376eaeae7a2b51e9342e2685a5d72816c06cf2378cae0d6901704bdf38). Under DEC-003 this is the selection of this scope; the C277 Director started this session for it (DEC-006).",
-      "The record of REQ-002, docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md, written by C277, which started first, at 1b6d7ae67d56e9e4bd33e60ed65694aee54a9803 (DEC-005: this scope writes no second one).",
-      "C276's owner-decisions record, docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md: GOAL's wording is approved; nothing is reopened because of the earlier sentence in the C276 report."
+      "The record of REQ-002, docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md, written by C277, which started first (1b6d7ae67d56e9e4bd33e60ed65694aee54a9803), revised after C277's review 0 in 5bfb182ffe27e64403d7794ea0799fbdbe9edf41, and on main since the merge of PR300 at d9b167fad654cf0a381e4970f193adda1cbaaf97: blob f4e90cb694e90c75ca47865ad8ebc0b9689c08cf, SHA-256 18fc5a8ee0ad13479a4c47fc885bdb2a3853aefdab867aa6d44e5db0897259a4. This is the version relied on: it states that the approval covers the installer or launcher that Epic's distribution requires, under which TASK-008 obtained the launcher. DEC-005: this scope writes no second record.",
+      "The owner's answer on the place of the second copy of the captures (DEC-013), 'Mac internal disk (Recommended)', asked by the C277 session at about 02:58Z on 2026-12-01 and relayed to this scope (docs/engineering/unreal-trial-c278/OWNER-DECISIONS.md)."
+    ],
+    "relied_on_at_base": [
+      "C276's owner-decisions record, docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md (at the base 95892ba5): GOAL's wording is approved; nothing is reopened because of the earlier sentence in the C276 report."
     ]
   },
   "ownership": {
@@ -1278,5 +1287,31 @@
   ],
   "owner_waivers": [],
   "tracker_reports": [],
-  "learning": null
+  "learning": null,
+  "branches": [
+    {
+      "name": "work/c278-unreal-trial",
+      "owner": "c278-05a668fb02fb",
+      "role": "the scope's work branch (DEC-002)",
+      "start": "95892ba5da8017b620b0c0cee13e5984041234b7",
+      "disposition": "active; integrated with the result (TASK-030)"
+    },
+    {
+      "name": "work/c278-opening",
+      "owner": "c278-05a668fb02fb",
+      "role": "the documentation-only candidate of the opening records (DEC-005, TASK-006)",
+      "start": "bbb4edc986fbf271d42b0620fd9c30a21f041640 (the host-inspection commit of work/c278-unreal-trial), with main 209d56bb merged in at 11f656d9",
+      "reason": "Keeps the opening integration documentation-only while PHASE-004's sources, scripts and code are on work/c278-unreal-trial; a separate scope of one integration, which depends only on main and on the shared REQ-002 record (OK-ENG-009 section 4).",
+      "reconciliation": "After its merge, work/c278-unreal-trial merges the resulting main; where both branches changed the same record, the work branch's version, which carries the same fixes and its later state, is kept.",
+      "disposition": "deleted by GitHub on merge (delete_branch_on_merge); its worktree ../OntoKin-worktrees/c278-opening is removed after the merge once it holds nothing unpublished"
+    },
+    {
+      "name": "work/c278-review",
+      "owner": "the review subagent of review 0, under c278-05a668fb02fb",
+      "role": "the review worktree's local branch at the candidate (DEC-015)",
+      "start": "6192532c26904e833b543934d0fe07460d705ff7",
+      "reason": "A reviewer works in its own worktree and writes only its review record.",
+      "disposition": "local only, never pushed; its REVIEW.md is copied into the candidate; reset to each later candidate for a re-review, and removed at closing"
+    }
+  ]
 }

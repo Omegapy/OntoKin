@@ -11,23 +11,26 @@ requirements document,
 | --- | --- |
 | Path | [docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md](../../direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md) |
 | Written in | C277, commit `1b6d7ae67d56e9e4bd33e60ed65694aee54a9803`, revised after its independent review in `5bfb182ffe27e64403d7794ea0799fbdbe9edf41` |
-| On main | Since the merge of PR300 at `d9b167fad654cf0a381e4970f193adda1cbaaf97`, read from main at `209d56bb676fe78d691939b6ca98c25cb2432321` on 2026-12-01 at about 03:12Z |
+| On main | Since the merge of PR300 at `d9b167fad654cf0a381e4970f193adda1cbaaf97`, read from main at `209d56bb676fe78d691939b6ca98c25cb2432321` on 2026-12-01 between 03:06:36Z (that commit) and 03:10:40Z (its merge into this scope's branch) |
 | Blob | `f4e90cb694e90c75ca47865ad8ebc0b9689c08cf`; SHA-256 of its bytes `18fc5a8ee0ad13479a4c47fc885bdb2a3853aefdab867aa6d44e5db0897259a4` |
 | Link from the direction record | `DECISION.md` gains exactly two added lines between `95892ba5` and main: the link and a blank line. No other line changes |
 
 ## The quotation check
 
 [`checks/verify_req002_record.py`](../checks/verify_req002_record.py) found all 28 of the
-record's quotations, with none missing:
+record's quotations, with none missing. These are the counts of its revision after review 0, whose finding O7 it answers: section headings are no longer searched, so the two quoted section names count apart.
 
 | Where found | Count |
 | --- | --- |
-| This scope's TRD, "Captured user intent" | 12, among them the approval sentence, the question 1 row and "This permission is settled. …" |
+| This scope's TRD, "Captured user intent" | 10, among them the approval sentence, the question 1 row and "This permission is settled. …" |
+| Names of sections ("Captured user intent", "Installation approval to record") | 2 |
 | The sibling TRD only | 15: questions 2 to 4 and the car's design targets, which only the sibling document reproduces |
 | `DECISION.md` | 1 |
 
-Its control alters the approval sentence (5.8.4 to 5.8.3) and finds that the altered sentence is
-not in this TRD.
+It has two controls. The first alters the approval sentence (5.8.4 to 5.8.3) and finds that the
+altered sentence is not in this TRD. The second alters each of the 28 quotations in turn, by one
+character in a copy of the record, and the extractor reports each altered quotation missing: 28 of
+28.
 
 ## REQ-002 acceptance lines
 

@@ -2,7 +2,8 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-12-01T03:25Z (2026-11-30 20:25 MST); first checkpoint at about 02:50Z. Written by the
+- Checkpoint time and author identity: 2026-12-01T03:45Z (2026-11-30 20:45 MST); earlier checkpoints at
+  about 02:50Z and 03:25Z. Written by the
   Director's Claude Code session (`claude-opus-5-5`) in the owner's Claude desktop application.
   The C277 Director started this session for this scope.
 - Task, session, and agent or tool identity: C278, Stage 1U: Unreal Engine 5.8.4 feasibility
@@ -11,7 +12,9 @@
   [LOCAL-START-HERE](../../../../LOCAL-START-HERE.md). This session started from that document in
   the owner's persistent clone.
 - Worktree and branch: `../OntoKin-worktrees/c278` on `work/c278-unreal-trial`, with its own
-  `.venv`.
+  `.venv`. The documentation-only opening candidate is on `work/c278-opening`, in
+  `../OntoKin-worktrees/c278-opening`. Review 0 worked in `../OntoKin-worktrees/c278-review` on
+  the local branch `work/c278-review`. `task.json` lists all three under `branches`.
 - Current user objective and bounded milestone:
   - The objective is the owner's session goal "execute:", which names PLAN-20261201-74587994
     (this scope) and PLAN-20261201-1DEE3381 (C277, in its own session).
@@ -60,56 +63,64 @@
 
 ## Source
 
-- Starting revision and current code checkpoint: `95892ba5da8017b620b0c0cee13e5984041234b7`. The
-  declaration commit follows this record.
-- Dirty and untracked state: the worktree holds only this scope's new records and the TRD. The
-  main checkout keeps the untracked approved TRDs and plan trackers and the modified indexes,
-  untouched.
-- Actual remote observation, with command and time, or offline and stale: `git ls-remote --heads
-  origin` at about 2026-12-01T02:45Z showed main at `95892ba5` and `work/c277-stage2-geometry`
-  at `1b6d7ae6`.
-- Repository, actual main SHA/tree, and observation time: Omegapy/OntoKin, main `95892ba5`, at
-  the time above.
-- Active branch/head, open PR, and scope issue:
-  - The branch is `work/c278-unreal-trial`. No pull request is open, and the scope issue is
-    opened at publication.
-  - Observed open issues: #298 (C277) and #296 (C276's scope issue, outside this scope; reported
-    to the owner).
-- Local checkout identity and unpublished changes, if a workspace exists: the declaration commit
-  is published with this record.
+- Starting revision and current code checkpoint:
+  - The base is `95892ba5da8017b620b0c0cee13e5984041234b7`.
+  - `work/c278-unreal-trial` merged main `209d56bb` at `1f6e99a2`.
+  - The opening candidate on `work/c278-opening` started from `bbb4edc9`, merged main `209d56bb`
+    at `11f656d9`, and was first reviewed at `6192532c`.
+- Dirty and untracked state: none after each commit. The main checkout keeps the untracked
+  approved TRDs, the plan trackers and the modified indexes, untouched. Its untracked copy of this
+  scope's TRD equals the committed blob byte for byte (`cmp`, about 03:20Z).
+- Actual remote observation, with command and time, or offline and stale:
+  - `git ls-remote --heads origin` at about 02:45Z showed main `95892ba5` and
+    `work/c277-stage2-geometry` `1b6d7ae6`.
+  - At about 03:10Z it showed main `209d56bb`, after C277's opening integration (PR300 at
+    `d9b167fa`) and the release of the lease at 03:06:26Z.
+- Repository, actual main SHA/tree, and observation time: Omegapy/OntoKin, main `209d56bb` at
+  about 03:30Z.
+- Active branch/head, open PR, and scope issue: no pull request yet; scope issue #299, opened at
+  02:51:38Z.
+- Label: the C277 Director first wrote C278, its branch name and its owned paths, in `8614922e` at
+  02:41:07Z, as plan DEC-002 proposes. This session's reconciliation at about 02:45Z then
+  confirmed the label unused on main, in the registry, among the branches and on the remote
+  (review 0, O6).
 
 ## Work
 
-- Requirements completed, incomplete, blocked, and excluded: none is closed yet; their
-  evidence is collected in `task.json`. REQ-002 is verified against the shared record
-  ([REQ-002-VERIFICATION.md](../../../engineering/unreal-trial-c278/evidence/REQ-002-VERIFICATION.md)).
-  REQ-005 is blocked by B1.
+- Requirements completed, incomplete, blocked, and excluded:
+  - None is closed yet; their evidence is collected in `task.json`.
+  - REQ-002 is verified against the shared record and was accepted by review 0.
+  - REQ-005 is blocked by B1.
 - Completed acceptance items and last completed gate:
-  - TASK-001 to TASK-005 and TASK-007 are done.
-  - TASK-010 to TASK-013 are done: the sources, the delivery (reproduced byte for byte), the
-    declarations, REFERENCE-AND-TOLERANCES.md (committed in `4972db7d` before any simulation),
-    the reference and comparison code, and 36 focused tests. The engine-setting side of
-    MAPPING.json follows at TASK-014.
-- Changed artifact paths and exact code/input identities:
-  - `docs/engineering/unreal-trial-c278/`, `examples/unreal-trial/`, `docs/workflow/tasks/C278/`
-    and the TRD.
-  - Inputs: [INPUTS.json](../../../engineering/unreal-trial-c278/evidence/INPUTS.json), sources at
-    `9aba16f4`.
+  - TASK-001 to TASK-005 and TASK-007 are done. TASK-005 verified the record of REQ-002 on main
+    ([REQ-002-VERIFICATION.md](../../../engineering/unreal-trial-c278/evidence/REQ-002-VERIFICATION.md)).
+  - Review 0 of the opening candidate `6192532c` accepted REQ-002 and raised three mandatory
+    findings on this scope's own records (M1 to M3) and seven optional ones. M1 to M3, O1 to O5 and
+    O7 are answered in the next candidate. This checkpoint answers M3 and O6.
+  - On the work branch, TASK-010 to TASK-013 are done: the sources, the delivery (reproduced byte
+    for byte), the declarations, REFERENCE-AND-TOLERANCES.md (committed in `4972db7d` before any
+    simulation), the reference and comparison code, and their focused tests.
+  - TASK-008 is in progress. The Epic Games Launcher 20.3.3 is installed and verified, and B1
+    waits for the owner.
+- Changed artifact paths and exact code/input identities: `docs/engineering/unreal-trial-c278/`,
+  `examples/unreal-trial/`, `docs/workflow/tasks/C278/` and the TRD. The inputs are recorded in
+  `docs/engineering/unreal-trial-c278/evidence/INPUTS.json` on the work branch; the sources are at
+  `9aba16f4`.
 - Decisions made:
   - TASK-004 is carried under REQ-001.
-  - The opening integration uses a separate documentation-only branch, `work/c278-opening`,
-    made from `bbb4edc9` with the corrections and the REQ-002 verification. The work branch
-    continues.
-  - The period check uses all zero crossings: the first five span two periods inside the 3 s
-    case. This was decided before any run.
-- Remaining items: TASK-006, TASK-008 (B1), TASK-009, then PHASE-005 to PHASE-009.
+  - The opening integration uses its own documentation-only branch (see `branches` in
+    `task.json`).
+  - The period check uses all zero crossings, decided before any run.
+  - The owner's answer on the second copy of the captures ("Mac internal disk") is recorded in
+    [OWNER-DECISIONS.md](../../../engineering/unreal-trial-c278/OWNER-DECISIONS.md).
+- Remaining items: TASK-006 (re-review, then the integration under the lease), TASK-008 (B1),
+  TASK-009, and PHASE-005 to PHASE-009.
 - Learning checkpoint result and capture preference: at closing.
 - Corrected slips:
   - A relative `--out` path resolved against the worktree and briefly created an empty
     `OntoKin-worktrees/OntoKin-local/`. Its contents were moved to `../OntoKin-local/c278/scratch/`
-    and the stray folder was removed within minutes.
-  - Estimated timestamps in the first records were replaced by actual command, commit and issue
-    times.
+    within minutes.
+  - Estimated timestamps in the first records were replaced by actual times.
 
 ## Environment
 
@@ -130,25 +141,31 @@
 ## Verification
 
 - Commands actually executed and observed outcomes:
-  - `tools/doctor_local.py` exited 0, both in the main checkout and in the worktree.
-  - `tools/chat_workflow.py check` passed: 20 tasks on main, 21 with this record.
-  - The plan helper's `validate` returned `pass`, at revision 3 with the approved SHA-256.
-  - `cmp` and `shasum -a 256` matched the TRD with its approved copy.
-- Failures: none.
-- Pending and not-run checks: the documentation verifier, which runs before integration.
-- Durable logs, review findings, and evidence links: none yet.
-- Evidence locations and hashes: none yet.
+  - `tools/doctor_local.py` exited 0 in the main checkout, the work worktree and the review
+    worktree.
+  - `tools/chat_workflow.py check` and the documentation verifier passed at each commit.
+  - `checks/verify_req002_record.py`: 28 of 28 quotations found; both controls pass.
+  - The focused tests of `reference/`, `compare/` and `scripts/editor/` pass on the work branch.
+- Failures:
+  - Review 0's three mandatory findings, now answered.
+  - The first version of the revised check's second control caught 22 of 28 alterations. It was
+    repaired before any commit.
+- Pending and not-run checks:
+  - Review 0's re-review of the next opening candidate.
+  - The checks on the resulting main after the opening integration.
+- Durable logs, review findings, and evidence links:
+  `docs/engineering/unreal-trial-c278/evidence/review-0/` (ASSIGNMENT.md, REVIEW.md).
+- Evidence locations and hashes: under `../OntoKin-local/c278/`, recorded in the evidence files.
 - Relevant validation/CI results and source revisions: no hosted CI is used.
-- Current review eligibility and any changes since review: not reviewed.
+- Current review eligibility and any changes since review: the opening candidate changes after
+  review 0; a re-review of the changed records is required before the integration.
 
 ## Recovery
 
 - Unpublished commits: none. `work/c278-unreal-trial` and `work/c278-opening` are pushed.
-- Unique uncommitted files: the review worktree `../OntoKin-worktrees/c278-review` will hold
-  `REVIEW.md` once the reviewer writes it.
-- Outstanding operations and owned processes:
-  - the review subagent (review 0), running;
-  - the Epic Games Launcher, started for the owner's steps.
+- Unique uncommitted files: none. Review 0's `REVIEW.md` is copied into the opening candidate.
+- Outstanding operations and owned processes: the Epic Games Launcher, started for the owner's
+  steps. Review 0's subagent has finished.
 - Unknown operation and its intended parent/tree/commit or request identity: none.
 - Remote readback needed before retrying that operation: not applicable.
 - Current blockers with concrete evidence: B1 in
@@ -161,12 +178,14 @@
 
 ## Coordination
 
-- Active workers and reserved files: C277's Director, in its own worktree, owns the paths that
-  C277's record names. This session owns the paths in REQUIREMENTS.md.
-- Actual subagents, assigned scopes, and unresolved worker activity: none so far.
-- Integration owner, expiry, and latest verified ownership record: none. The lease is released,
-  as STATUS at `95892ba5` shows.
-- Lease status: released (C276 released it at 2026-11-30T23:22:06Z).
+- Active workers and reserved files:
+  - C277's Director, in its own worktree, owns the paths that C277's record names.
+  - This session owns the paths in REQUIREMENTS.md.
+- Actual subagents, assigned scopes, and unresolved worker activity: review 0 by a separate
+  subagent, finished. A re-review of the next opening candidate follows.
+- Integration owner, expiry, and latest verified ownership record: none held. The lease in
+  STATUS on main `209d56bb` is released (C277 released it at 03:06:26Z).
+- Lease status: released. It is read again before acquisition.
 - Ownership released, renewed, transferred, or still uncertain: not applicable.
 
 ## Continuation
