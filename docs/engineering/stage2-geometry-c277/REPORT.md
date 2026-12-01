@@ -312,3 +312,96 @@ revision is recorded in [CHECKS.json](evidence/CHECKS.json).
 | Routine driver at the completion's code-final revision | see [CHECKS.json](evidence/CHECKS.json) | |
 
 No model session failed or was interrupted, and none was replaced.
+
+## Closing (2026-12-01, America/Denver)
+
+### The five handover conditions (REQ-038)
+
+RH2 hands stage 2 over to stage 3 "when the three specimens are reproducible from accepted source,
+the model can construct/instantiate and revise supported components through documented public
+tools, geometry/material checks pass at declared bounds, previews frame the complete objects, and
+a representative static assembly meets the export gate". Each condition, read against the record it
+cites:
+
+| Condition | Holds | Evidence |
+| --- | --- | --- |
+| The three specimens are reproducible from accepted source (REQ-035) | yes | `regenerate.py` in a clean worktree of `9a376952`: every GLB, sidecar and preview of the wheel and tire, the curved panel and the instrument housing matched the manifest's current entries (the final run at `71fab1c8`) byte for byte ([OUTPUTS.json](evidence/OUTPUTS.json) `regeneration_completion`); 171 outputs listed, none tracked. |
+| A model constructs and revises supported components through documented public tools (REQ-021, REQ-023) | yes | Sessions 1 and 2 revised the specimens; in session 4 the model added `aux_ring` with `instantiate` and then edited its height; every action a tool call of the production adapter, no intervention ([ACCOUNT](ACCOUNT.md), [SESSIONS.json](evidence/SESSIONS.json)). `instantiate` is in the interface's specification, card and help topic `construction`. |
+| Geometry and material checks pass at their declared bounds (REQ-014, REQ-015, REQ-017, REQ-018) | yes | Deviation bounds at most 0.880 mm (panel), 0.702 mm (housing) and 0.503 mm (tire) against 1.0 mm, from the independent checker; the validity checks with their controls ([SPECIMEN-CHECKS.json](evidence/SPECIMEN-CHECKS.json)); decoded material factors equal to the source's and the material set in Blender and the web view ([MATERIAL-SET.json](evidence/MATERIAL-SET.json)); imported normals within 0.040 degrees against 0.1 ([NORMALS.json](evidence/NORMALS.json)). The historical strict-normal check stays failed; it is not one of these bounds. |
+| Previews frame the complete objects (REQ-030) | yes | Each view's projected bounds against both image dimensions with the margin 1.15 ([FRAMING.json](evidence/FRAMING.json), `checks/test_render_framing.py`); the previews that the model saw framed the grown wheel of session 2 and the constructed housing of session 4 (audit, REQ-023 and REQ-031). |
+| A representative static assembly meets the export gate (REQ-027) | yes | The 103-part assembly exports through the service in 2.02 s under the unchanged 30,000 ms ceiling, every bound at most 0.749 mm, the mesh, normal and Khronos checks passed ([STATIC-GATE.json](evidence/STATIC-GATE.json)). |
+
+All five hold, so stage 2 meets RH2's condition for the handover to stage 3. The remaining
+animated-export limitation is recorded as RH2 asks: the animated `examples/authoring/rack-100`
+export still fails at the 30,000 ms ceiling (32.8 s), an owned limitation for stage 4
+([ANIMATED-CASE.json](evidence/ANIMATED-CASE.json)); the static gate does not close it. Two
+conditions travel with the handover: an edit of the 103-part assembly passes the operation ceiling
+in the service's identity gate (review 2, M1), which stage 3 needs addressed before a model edits an
+exterior at that scale; and the curved panel's overshoot of about 14 mm.
+
+### Every requirement
+
+Every requirement of TRD-20261130-6B197D3A is met, line by line in Part 2 of the
+[requirements audit](REQUIREMENTS-AUDIT.md); REQ-038 is met with these closing records. No
+requirement is not met. Two lines are met by saying what does not exist: REQ-017 makes no statement
+about Unreal, and REQ-041 names the Unreal trial's import and boundary result as wanted before
+stage 3 commits to substantial full-car delivery assumptions. **That result does not exist at
+closing**, and neither does any Unreal evidence of material mapping: C278 is held at its blocker
+B1, the owner's sign-in, Epic's agreements and the installation steps in the Epic Games Launcher
+(C278's `OWNER-STEPS.md`, steps 2 to 7). The statement on review 2's M1 for REQ-004, REQ-006 and
+REQ-039 is the one in the audit (P2).
+
+### The next unmet gate
+
+- **Stage 3** (the static exterior) is not started. It needs its own requirements and the owner's
+  selection. Its first finding from this scope is the identity gate's cost at assembly scale; the
+  others are under "Findings carried into stage 3 and later".
+- **C278's import and boundary result**, wanted before stage 3 commits to substantial full-car
+  delivery assumptions; it waits for the owner's launcher steps.
+- **The animated `rack-100` export**, owned by the scope that selects authored motion and to close
+  before stage 4 accepts motion delivery.
+
+### The time box and the time used
+
+The box of three working days applied to the checkpoint, which was reached on its first working day,
+2026-11-30. The whole scope worked on two calendar days in America/Denver, 2026-11-30 and
+2026-12-01: about seven hours of the Director session's wall-clock time from the declaration commit
+(19:41) to this closing (about 02:55), of which PHASE-008 to PHASE-013 took about five and a half
+hours after the exit decision (21:29). [ESTIMATE.md](ESTIMATE.md) had put PHASE-008 to PHASE-013 at
+21 to 32 hours; the estimate is kept as it was, and the time used is no promise for a later stage.
+Model sessions: four of the eight authorized, each within 900 s and 40 tool calls.
+
+### Learning closeout
+
+Disposition: **updated**. Through `memory-apply` with its digest guards, three records were added,
+`memory-c277-identity-gate-edit-cost-at-assembly-scale`,
+`memory-c277-blender-import-keeps-corner-order` and `memory-c277-run-new-tests-on-the-old-code`,
+and the limitations and sources of `memory-c276-glb-export-ceiling-at-100-parts` were updated: the
+static assembly now exports inside the ceiling, and the animated case still does not. The knowledge
+summary did not change; the workflow check passed; `memory-audit --task C277` lists the three new
+records as `review_required`, as for every record that no one has reviewed yet.
+
+### The plan tracker (DEC-004)
+
+`plan_state.py validate` and `show PLAN-20261201-1DEE3381` report: status ok, plan status
+`ready`, revision 3, canonical SHA-256 `5ecb19b879f718fcc98ace8551195925e0af9243bf19ce978fa3a51716ba0e2c`,
+validation pass, canonical not committed. The tracker stays untracked and unchanged in the owner's
+main checkout. **The owner is asked for one invocation** of the plan skill that retires this plan,
+with a reason naming the task ledger, `docs/workflow/tasks/C277/task.json`, as the record of what
+was done; the tracker and the regenerated indexes then go to main in one records-only change under
+the lease, which DEC-004's approval covers.
+
+### Scope issues
+
+C276's scope issue [#296](https://github.com/Omegapy/OntoKin/issues/296) was observed open when this
+plan was made and is still open; it belongs to C276 and this scope leaves it as it is. This scope's
+issue [#298](https://github.com/Omegapy/OntoKin/issues/298) is closed after the closing commit is
+read back, with a comment naming the result.
+
+### Branch and worktrees
+
+As [INTEGRATION.json](INTEGRATION.json) `closing` records: the remote branch was deleted on
+merge; the unpublished review branch is bundled outside the checkout and deleted, its review files
+byte-identical on main; the disposable worktrees are removed, the probe's edits preserved byte for
+byte beforehand; the scope's own worktree, the closing worktree and the merged local branch go after
+the closing commit is read back.
