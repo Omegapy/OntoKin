@@ -231,7 +231,26 @@ def s_wait_started():
     return False
 
 
+def connect_hinge_in_simulation():
+    """set_constrained_components in the editor world does not carry into the simulation world's copy:
+    the bar fell freely there and the constraint's frames lay at the world pivot (run pendulum-run-3).
+    The copy is connected again to the simulation-world anchor and bar, before physics turns on,
+    while the bar still holds its delivered pose, so that the frames are computed from that pose."""
+    constraint = next((a for a in cap.actors_in(state["world"]) if a.get_actor_label() == state["constraint_actor_label"]), None)
+    if constraint is None:
+        raise RuntimeError("the constraint actor is missing in the simulation world")
+    comp = constraint.get_component_by_class(unreal.PhysicsConstraintComponent)
+    keys = {o["path"]: "/".join(o["element_id"]) for o in state["sidecar"]["objects"]}
+    anchor = scene.mesh_of(state["actors"][keys["pendulum"]])
+    bar = scene.mesh_of(state["actors"][keys["pendulum.bar"]])
+    comp.set_constrained_components(anchor, "", bar, "")
+    return comp
+
+
 def s_physics_on():
+    if CASE == "pendulum":
+        state["constraint_comp"] = connect_hinge_in_simulation()
+        setup["hinge"]["simulation_report_before_physics"] = constraint_report(state["constraint_comp"])
     for key in state["simulated"]:
         comp = scene.mesh_of(state["actors"][key])
         comp.set_simulate_physics(True)
@@ -249,8 +268,7 @@ def s_physics_on():
         report[key] = entry
     setup["simulation_report_at_W0"] = report
     if CASE == "pendulum":
-        constraint = next((a for a in cap.actors_in(state["world"]) if a.get_actor_label() == state["constraint_actor_label"]), None)
-        setup["hinge"]["simulation_report"] = constraint_report(constraint.get_component_by_class(unreal.PhysicsConstraintComponent)) if constraint else None
+        setup["hinge"]["simulation_report"] = constraint_report(state["constraint_comp"])
     log(f"physics on at W_0 = {setup['W_0']}")
 
 
