@@ -801,7 +801,7 @@
         "TASK-018",
         "TASK-019"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/scripts/README.md",
         "docs/engineering/unreal-trial-c278/evidence/REPLAY.json",
@@ -815,7 +815,8 @@
       "verification": [
         "Run the replay by its command and read the record for the route and for the state of the physics during it.",
         "Run the comparison code on the replayed and the captured transforms at the recorded times and read the largest difference against the tolerance."
-      ]
+      ],
+      "verification_result": "Six replays (2026-12-01, commit d3c7d4a6), one per judged capture, physics and collision off on every part: compare.py replay passed for all, worst 2.1e-7 m and 3.4e-7 rad against 0.001 m and 0.001 rad (REPLAY.json)."
     },
     {
       "id": "TASK-021",
@@ -827,7 +828,7 @@
       "depends_on": [
         "TASK-020"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/compare/README.md",
         "docs/engineering/unreal-trial-c278/evidence/IDENTITY.json"
@@ -839,7 +840,8 @@
       "verification": [
         "Run the identity check on each capture and each replay and read the result.",
         "Run the identity check's focused test."
-      ]
+      ],
+      "verification_result": "The identity check passed on the import (import-calibration-4), on the seven judged captures and on the six replays; compare/test_compare.py Identity.test_cases passed (IDENTITY.json)."
     },
     {
       "id": "TASK-022",
@@ -852,7 +854,7 @@
       "depends_on": [
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/evidence/RUNS.json",
         "docs/engineering/unreal-trial-c278/RESULTS.md",
@@ -868,7 +870,8 @@
         "Run the documented command three times from a recreated starting state and read the five results of each run.",
         "Compare the three captures with one another and read the largest difference of each compared quantity.",
         "Compare the build in each run's record with the dependency record."
-      ]
+      ],
+      "verification_result": "RUNS.json: three runs of each case from commit 3018e96d with the documented command and a recreated scene each time (every run imports again into a blank map); the three captures of each case are identical (largest difference 0); every run's editor SHA-256 equals the dependency record. Five results: import, capture, identity and replay passed in all three runs of both cases; physical reconstruction passed for the falling box and failed for the pendulum (angle over time)."
     },
     {
       "id": "TASK-023",
@@ -1197,7 +1200,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-020: replay each judged capture by driving the same bodies from a level sequence built from the capture's samples, recorded by the same route with physics off, and compare.py replay; then TASK-021 identity, TASK-022 RUNS.json and RESULTS.md, TASK-023 RESULT.json.",
+  "next_action": "TASK-023: RESULTS.md and RESULT.json with the go/no-go for stage 3 (go) and stage 5 (no-go at the trial's settings: the hinge loses amplitude); then TASK-024 BOUNDARY.md, TASK-025 OUTPUTS, second copy and RERUN.md, then review 1.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/299",
   "sources": {
     "requirements": {
