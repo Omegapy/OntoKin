@@ -137,3 +137,21 @@ Two runs, on the falling box's crate, keyed by its element ID
 Velocities are chosen so that one step of offset, 1/60 s, moves the crate by more than 3 mm and
 turns it by more than 0.01 rad, ten times the tolerances. A capture whose times are off by one
 step therefore fails.
+
+### Results of the route test
+
+Both judged runs pass under the revised mapping ([CAPTURE-ROUTE.json](evidence/CAPTURE-ROUTE.json)).
+
+| Run | Motion | Samples | Worst position | Worst rotation |
+| --- | --- | --- | --- | --- |
+| `route-kinematic-judged-1` | engine-driven, not simulated | 64 | 1.4e-8 m | 4.6e-8 rad |
+| `route-physics-judged-1` | simulated, gravity off, set velocities | 64 | 1.4e-8 m | 1.2e-5 rad |
+
+Both runs are judged against tolerances of 0.001 m and 0.001 rad. One step of offset would give
+3.8 mm and 0.013 rad. The route that the cases use is therefore Take Recorder, with the settings
+and the mapping above. The routes after it in DEC-012's order were not needed.
+
+Five earlier runs failed on the way to a working recording, one judged run failed on the mapping,
+and two diagnostic runs established the revision. [CAPTURE-ROUTE.json](evidence/CAPTURE-ROUTE.json)
+lists them all.
+

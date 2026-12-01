@@ -703,7 +703,7 @@
       "depends_on": [
         "TASK-014"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/scripts/README.md",
         "docs/engineering/unreal-trial-c278/CAPTURE-ROUTE.md",
@@ -720,7 +720,8 @@
         "Run the documented command without touching the machine until the capture is written, and read the capture for the simulation times, the transforms against stable part IDs and the settings of the run.",
         "Run the control with the prescribed motion and compare the capture with what was prescribed within the declared tolerance.",
         "Read CAPTURE-ROUTE.md for the routes that were tried before the chosen one and why each was left."
-      ]
+      ],
+      "verification_result": "2026-12-01T16:55:03Z to 16:55:50Z: the judged route tests route-kinematic-judged-1 (engine-driven motion) and route-physics-judged-1 (simulated body, the dated entry of 2026-12-01) ran by their documented command without intervention; each capture holds 64 samples keyed by the crate's element ID with the run's settings, and compare.py route-test passed (worst 1.4e-8 m, 4.6e-8 and 1.2e-5 rad against 0.001 m and 0.001 rad). CAPTURE-ROUTE.md records the development runs, the failed judged run route-kinematic-6, the two diagnostics and the revised mapping, committed before the judged runs (5650b000)."
     },
     {
       "id": "TASK-018",
@@ -1193,7 +1194,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-016: give the falling box and the pendulum their declared box collision proxies, masses, damping and inertia settings in the editor, read back each body's collision and mass properties into COLLISION.json; then TASK-017, the recording route (Take Recorder first) and its test with a prescribed motion.",
+  "next_action": "TASK-016 and TASK-018: scripts/editor/run_case.py builds the falling box from its sidecar and declaration (box collision proxies, mass, damping 0, inertia conditioning off, gravity -981 cm/s^2), reads back each body's collision, mass and inertia into COLLISION.json, records it with the route of CAPTURE-ROUTE.md, and compare.py falling-box judges it; then the control gravity run, then the pendulum (TASK-019).",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/299",
   "sources": {
     "requirements": {
