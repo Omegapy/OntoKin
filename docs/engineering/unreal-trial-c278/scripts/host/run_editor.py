@@ -24,8 +24,13 @@ script writes its own results there. The run directory must not exist yet.
 
 The editor's exit code alone does not show that the script ran: at the first start the editor
 stopped before any script, after RequestExit(1), and the process still exited with 0. A run
-therefore succeeds only if the process exits with 0 and every file named by --expect exists in
-the run directory afterwards.
+therefore succeeds only if every file named by --expect exists in the run directory afterwards,
+and the process exits with 0.
+
+The installed 5.8.4 editor also crashes in its static teardown after it logs "LogExit: Exiting."
+(Slate text layout, ICU BiDi close), with any renderer, and then exits with 1. With
+--allow-shutdown-crash, such an exit counts as a success when the log shows "LogExit: Exiting."
+and the expected files exist; run.json records it as shutdown_crash_after_exit_log either way.
 """
 from __future__ import annotations
 
@@ -97,6 +102,8 @@ def main() -> int:
     parser.add_argument("--extra-arg", action="append", default=[], help="an additional editor argument, such as -nullrhi")
     parser.add_argument("--expect", action="append", default=[], help="a file that the editor script must write into the run directory")
     parser.add_argument("--no-xcode", action="store_true", help="do not set DEVELOPER_DIR even if Xcode 26.1.1 is present")
+    parser.add_argument("--allow-shutdown-crash", action="store_true",
+                        help="count a non-zero exit after 'LogExit: Exiting.' as a success when the expected files exist")
     parser.add_argument("--timeout-s", type=float, default=5400.0)
     args = parser.parse_args()
 
@@ -152,10 +159,14 @@ def main() -> int:
     record["exit_code"] = code
     record["expected_files"] = {name: (run_dir / name).is_file() for name in args.expect}
     record["files_after_run"] = sorted(p.name for p in run_dir.iterdir())
-    record["succeeded"] = code == 0 and not record["timed_out"] and all(record["expected_files"].values())
+    log_text = (run_dir / "editor-stdout.log").read_text(encoding="utf-8", errors="replace")
+    record["shutdown_crash_after_exit_log"] = code != 0 and "LogExit: Exiting." in log_text
+    exit_ok = code == 0 or (args.allow_shutdown_crash and record["shutdown_crash_after_exit_log"])
+    record["allow_shutdown_crash"] = args.allow_shutdown_crash
+    record["succeeded"] = exit_ok and not record["timed_out"] and all(record["expected_files"].values())
     (run_dir / "run.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: record[k] for k in ("started_at_utc", "ended_at_utc", "duration_s", "exit_code", "timed_out",
-                                             "expected_files", "succeeded")}))
+                                             "shutdown_crash_after_exit_log", "expected_files", "succeeded")}))
     return 0 if record["succeeded"] else 1
 
 

@@ -1,6 +1,6 @@
 {
   "schema": "ontokin.c278.unreal-dependency/1",
-  "status": "installed: Unreal Engine 5.8.4 (changelist 58902052), Core Components only, in ../OntoKin-local/tools/unreal-engine-5.8.4/UE_5.8; the first start stopped at the Metal renderer for want of Xcode (blocker B2)",
+  "status": "installed and started: Unreal Engine 5.8.4 (changelist 58902052), Core Components only, in ../OntoKin-local/tools/unreal-engine-5.8.4/UE_5.8; the editor starts with its Metal renderer with the owner's Xcode 27.2 and its Metal Toolchain (TASK-009, run first-start-2)",
   "approval": {
     "record": "docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md",
     "on_main_since": "d9b167fad654cf0a381e4970f193adda1cbaaf97",
@@ -246,6 +246,32 @@
       "user Library, Application Support/Epic/UnrealEngine/5.8/Saved": "user configuration and the crash report of the diagnostic start",
       "home folder, UnrealEngine/UnrealTrace": "the trace server's log and an empty store",
       "usage_data": "BaseEditorSettings.ini sets [/Script/UnrealEd.AnalyticsPrivacySettings] bSendUsageData=True. The diagnostic start logged 'Sent summary session report' for UEEditor.Rocket.Release and a crash reporter analytics session with Epic's data router. The trial's project sets bSendUsageData=False from make_project.py's next project on; its effect is checked in the next run's log."
+    },
+    "first_start_with_renderer": {
+      "task": "TASK-009",
+      "run": "../OntoKin-local/c278/runs/first-start-2 on a new project ../OntoKin-local/c278/project/first-start-2 (location labels); files listed in OUTPUTS.json",
+      "started_at_utc": "2026-12-01T16:22:42Z",
+      "ended_at_utc": "2026-12-01T16:23:40Z",
+      "duration_s": 58.1,
+      "developer_tools_found": {
+        "xcode_select_print_path": "/Applications/Xcode.app/Contents/Developer",
+        "xcodebuild_version": "Xcode 27.2, Build version 27B52",
+        "metal_version": "Apple metal version 32023.922 (metalfe-32023.922.4)"
+      },
+      "editor_log": [
+        "LogInit: Xcode developer folder path: /Applications/Xcode.app/Contents/Developer, version 27.2.0",
+        "rhiname=\"Metal\", rhifeaturelevel=\"SM6\", shaderplatform=\"METAL_SM6\", gpu=\"Apple M3 Ultra\"",
+        "LogInit: Display: Engine is initialized. Leaving FEngineLoop::Init()",
+        "LogUnrealEdMisc: Total Editor Startup Time, took 32.394",
+        "LogPython: C278 probe: {\"engine_version\": \"5.8.4-58902052+++UE5+Release-5.8\", \"ok\": true}"
+      ],
+      "shaders": "The editor found no cached shader maps for four default engine materials on METAL_SM6 (among them WorldGridMaterial) and compiled them with 14 local workers before 'Engine is initialized'; no shader compile error was logged. The derived-data cache grew from 9240 KiB to 94788 KiB. This shows that Xcode 27.2's Metal compiler compiled these shaders for 5.8.4; it is not yet a rendered image (TASK-015).",
+      "probe": "ok true; the same engine APIs present as in the diagnostic start; version 5.8.4-58902052+++UE5+Release-5.8, build ++UE5+Release-5.8-CL-58902052",
+      "process_exit_code": 1,
+      "exit_cause": "the same crash in static teardown after 'LogExit: Exiting.' as in the diagnostic start (Slate text layout, ICU ubidi_close, system allocator); a crash report is written to the user's Library at each such exit (2 reports, 2388 KiB, at 16:24Z)",
+      "usage_data": "the project's bSendUsageData=False took effect: no 'Sent summary session report' line; the crash reporter still opens an analytics session with Epic's data router after the crash",
+      "doctor": "tools/doctor_local.py exited 0 in both checkouts at 16:24Z; the main checkout's output is identical to its output before the installation, the worktree's differs only in its head, tree and list of edits",
+      "against_epic_range": "Epic states that Xcode 26.4 is not compatible with 5.8. With Xcode 27.2 this start, its shader compilation and its probe worked; later steps test rendering, import and simulation. Nothing here claims Epic support for 27.2."
     }
   },
   "xcode": {

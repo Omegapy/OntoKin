@@ -5,12 +5,12 @@ carries this record is later than every time in it.
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-12-01T15:25Z (2026-12-01 08:25 MST).
+- Checkpoint time and author identity: 2026-12-01T16:25Z (2026-12-01 09:25 MST).
   - Written by the Director's Claude Code session (`claude-opus-5-5`) in the owner's Claude
     desktop application. The C277 Director started this session for this scope.
   - Earlier checkpoints are in the commits `cbc29979` (02:51:19Z), `21dfef3c` (03:18:24Z),
-    `72b78c20` (03:35:04Z, the checkpoint of 03:34Z) and `9f19fe8a` (06:31:00Z, the checkpoint
-    of 06:29Z).
+    `72b78c20` (03:35:04Z, the checkpoint of 03:34Z), `9f19fe8a` (06:31:00Z, the checkpoint
+    of 06:29Z) and `0e6b6e32` (15:25:36Z, the checkpoint of 15:25Z).
 - Task, session, and agent or tool identity: C278, Stage 1U: Unreal Engine 5.8.4 feasibility
   trial. Owner token `c278-05a668fb02fb`, which serves as both Director and integration owner.
 - Execution mode, and the entry document or record that declared it: `local`, declared by
@@ -26,9 +26,10 @@ carries this record is later than every time in it.
 - Current user objective and bounded milestone:
   - The objective is the owner's session goal "execute:", which names PLAN-20261201-74587994
     (this scope) and PLAN-20261201-1DEE3381 (C277, in its own session).
-  - The opening integration (TASK-006) and the engine's installation (TASK-008) are complete.
-    The milestone now is the editor's first start (TASK-009), which is stopped by B2: the editor
-    requires Xcode, which the approval does not cover.
+  - The opening integration (TASK-006), the engine's installation (TASK-008) and the editor's
+    first start (TASK-009) are complete; B2 was removed at 16:23:40Z with the owner's Xcode 27.2.
+    The milestone now is the trial in the prepared environment: TASK-014, then the import
+    (TASK-015).
 - Task, requirements, and plan paths: [task.json](task.json), [REQUIREMENTS.md](REQUIREMENTS.md),
   [PLAN.md](PLAN.md), and the TRD
   `TRDs/trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md`.
@@ -80,7 +81,7 @@ carries this record is later than every time in it.
   - `work/c278-unreal-trial` merged main `209d56bb` at `1f6e99a2`, main `3be43f89` at
     `b0acd136` and main `504d2ff0` at `0670eb65` (`main_merges` in `task.json`). Main has since
     moved to `8b489fc2` (C277 closed); the work branch merges it before its integration. This
-    checkpoint is the first commit after `e917ce94`.
+    checkpoint is the first commit after `4f01dbb9`.
   - `work/c278-opening` started from `bbb4edc9` and merged main `209d56bb` at `11f656d9`. Its
     candidates were `6192532c` (review 0, round 1), `64d49d74` (round 2) and `14d2a98e` (round
     3, accepted); PR301 merged `6dc2e928` at `4581ee02`.
@@ -128,9 +129,11 @@ carries this record is later than every time in it.
   - TASK-008 is done: B1 was removed by the owner at about 14:57Z, and Unreal Engine 5.8.4
     (changelist 58902052, Core Components only) was installed at about 15:02Z. It was started
     before its listed dependency TASK-006; the note on TASK-008 in `task.json` gives the reason.
-  - TASK-009 is in progress and stopped by B2. The first start (15:16:43Z to 15:18:28Z) ended at
-    the Metal renderer: "Unreal Engine requires Xcode to compile shaders for Metal". A diagnostic
-    start without a renderer (15:19:46Z to 15:22:53Z) ran the probe.
+  - TASK-009 is done. The first start (15:16:43Z to 15:18:28Z) ended at the Metal renderer:
+    "Unreal Engine requires Xcode to compile shaders for Metal" (B2). A diagnostic start without a
+    renderer (15:19:46Z to 15:22:53Z) ran the probe. The owner chose Xcode 26.1.1, then installed
+    Xcode 27.2 from the Mac App Store; with it and its Metal Toolchain the editor started with its
+    renderer (16:22:42Z to 16:23:40Z). Every start crashes after it logs "Exiting.".
   - Review 0, round 1, raised M1 to M3 and O1 to O7. Round 2 closed M1, M2 and O1 to O6, and
     raised N1 to N3 (mandatory) and P1 to P5 (optional). Round 3 accepted the candidate
     `14d2a98e` with no mandatory finding open, and left two optional notes, Q1 and Q2. Both are
@@ -156,7 +159,7 @@ carries this record is later than every time in it.
   - The period check uses all zero crossings, decided before any run.
   - The owner's answer on the second copy of the captures ("Mac internal disk") is recorded in
     [OWNER-DECISIONS.md](../../../engineering/unreal-trial-c278/OWNER-DECISIONS.md).
-- Remaining items: TASK-009 (B2), TASK-011's engine side, and PHASE-005 to PHASE-009.
+- Remaining items: TASK-011's engine side, and PHASE-005 to PHASE-009.
 - Learning checkpoint result and capture preference: at closing.
 - Corrected slips:
   - A relative `--out` path resolved against the worktree and created
@@ -184,8 +187,8 @@ carries this record is later than every time in it.
 - Terminal and executed interpreter/platform: zsh, with the worktree's `.venv/bin/python`.
 - Available read/write/conditional-update/merge operations: Git over SSH and the owner's
   authenticated `gh`. Pull-request merge is available; C277 used it for PR300.
-- Missing capabilities and their effect on this milestone: Xcode is absent, and the editor's
-  first start showed that it needs Xcode to compile its Metal shaders (B2).
+- Missing capabilities and their effect on this milestone: none known. Xcode 27.2 (27B52) and its
+  Metal Toolchain 27B47 are installed; Xcode 27.2 lies outside Epic's stated range for 5.8.
 
 ## Verification
 
@@ -240,10 +243,8 @@ carries this record is later than every time in it.
   finished.
 - Unknown operation and its intended parent/tree/commit or request identity: none.
 - Remote readback needed before retrying that operation: not applicable.
-- Current blockers with concrete evidence: B2, in
-  [BLOCKERS.md](../../../engineering/unreal-trial-c278/BLOCKERS.md): the editor requires Xcode,
-  which the approval does not cover. It needs the owner's decision among the three options that
-  BLOCKERS.md lists. B1 was removed at about 14:57Z.
+- Current blockers with concrete evidence: none open. B1 was removed at about 14:57Z and B2 at
+  16:23:40Z ([BLOCKERS.md](../../../engineering/unreal-trial-c278/BLOCKERS.md)).
 - Unpublished work that must be recovered and its known location: none.
 - Actual unpublished recovery payloads and declared external dependencies:
   - the delivered inputs, in `../OntoKin-local/c278/inputs/delivery-1/`;
@@ -266,17 +267,16 @@ carries this record is later than every time in it.
 
 - One exact next action, inputs, acceptance gate, and stopping condition: see `next_action` in
   [task.json](task.json).
-  - Wait for the owner's decision on B2, then follow it: repeat TASK-009 after a compatible
-    Xcode is installed; or record a decision to work without a renderer, with its smaller result,
-    before testing that route; or write the result at this blocker.
+  - TASK-014: the trial project from committed scripts, the engine side of MAPPING.json and
+    RERUN.md; then TASK-015, the import of the calibration object.
 - The condition that makes that action safe and useful to execute:
-  - the owner's decision is recorded in OWNER-DECISIONS.md;
-  - nothing is installed beyond the approval and the owner's decision.
+  - the editor starts with its renderer (TASK-009, done);
+  - nothing is installed beyond the approval and the owner's decisions.
 
 ## Delivery
 
 - Local checkpoint status: committed on `work/c278-unreal-trial`, in the first commit after
-  `e917ce94`.
+  `4f01dbb9`.
 - Verified push state, or unconfirmed: read back from the remote after each push.
 - Actual merge/resulting-main checks, or remaining integration gate: the opening records are
   integrated (PR301 at `4581ee02`, resulting-main checks passed). The result's integration
@@ -289,5 +289,5 @@ carries this record is later than every time in it.
   HOST-INSPECTION.json, REQ-002-VERIFICATION.md and review 0's records.
 - Integration state separate from saved-delivery state: the opening records are integrated; the
   result is not.
-- Published checkpoint revision and readback result: the first commit after `e917ce94` on
+- Published checkpoint revision and readback result: the first commit after `4f01dbb9` on
   `work/c278-unreal-trial`, read back from the remote after its push.

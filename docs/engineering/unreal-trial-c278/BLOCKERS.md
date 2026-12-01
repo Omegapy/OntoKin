@@ -15,7 +15,18 @@ settles it.
 
 ## Open
 
-### B2: the editor requires Xcode to compile its Metal shaders (reported 2026-12-01 at about 15:25Z)
+None.
+
+## Removed
+
+### B2: the editor requires Xcode to compile its Metal shaders (reported 2026-12-01 at about 15:25Z, removed at 16:23:40Z)
+
+- **Removed:** at 16:23:40Z. With the owner's Xcode 27.2 and the Metal Toolchain 27B47, which
+  this session installed without administrator rights, run `first-start-2` started the editor with
+  its Metal renderer (SM6) in 32 seconds, compiled the missing shaders of four default materials
+  and ran the probe ([UNREAL-DEPENDENCY.json](evidence/UNREAL-DEPENDENCY.json),
+  `first_start_with_renderer`). Xcode 27.2 lies outside Epic's stated range; this run shows only
+  what it shows. The editor still crashes after it logs "Exiting.", as without a renderer.
 
 - **Step:** TASK-009, the first start of the installed editor, and with it every later step that
   starts the editor with its renderer (PHASE-005 to PHASE-007).
@@ -68,8 +79,6 @@ settles it.
      host without Xcode, with its go/no-go.
 - **Meanwhile:** nothing that starts the editor with its renderer proceeds. The records of
   TASK-008 and TASK-009 continue. C277 is not affected.
-
-## Removed
 
 ### B1: the owner's sign-in and Epic's agreements in the launcher (reported 2026-12-01 at about 03:17Z, removed at about 14:57Z)
 
