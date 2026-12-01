@@ -69,7 +69,10 @@ DDC = LOCAL / "c278" / "ddc"
 # /usr/bin/xcode-select --print-path and /usr/bin/xcrun, which follow DEVELOPER_DIR, so the
 # editor is pointed at it for its own process only; the machine's selection is not changed.
 XCODE_DEVELOPER = LOCAL / "tools" / "xcode-26.1.1" / "Xcode.app" / "Contents" / "Developer"
-FLAGS = ["-unattended", "-nosplash", "-nosound", "-stdout", "-FullStdOutLogOutput", "-NoLogTimes"]
+# -nocrashreports: the editor starts no CrashReportClient. Without it, a crash reporter started by
+# the trial's runs crashed itself on exit and put dialogs on the owner's screen (four reported on
+# 2026-12-01); a crash stays visible in the exit code, the log and the expected files.
+FLAGS = ["-unattended", "-nosplash", "-nosound", "-nocrashreports", "-stdout", "-FullStdOutLogOutput", "-NoLogTimes"]
 
 
 def resolve(path: Path) -> Path:

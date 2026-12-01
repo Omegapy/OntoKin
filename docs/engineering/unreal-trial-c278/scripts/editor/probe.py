@@ -2,7 +2,8 @@
 
 Run unattended inside the Unreal editor, never in OntoKin's environment:
 
-    UnrealEditor PROJECT.uproject -ExecutePythonScript=".../probe.py" -unattended -nosplash -nosound -stdout
+    UnrealEditor PROJECT.uproject -ExecutePythonScript=".../probe.py" -unattended -nosplash -nosound -nocrashreports -stdout
+    (scripts/host/run_editor.py writes this command)
 
 The output path comes from the environment variable C278_OUT, or else is probe.json in C278_RUN_DIR,
 which scripts/host/run_editor.py sets (a directory outside every checkout).

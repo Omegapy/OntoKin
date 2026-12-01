@@ -28,8 +28,11 @@ UPROJECT = {
         {"Name": "PythonScriptPlugin", "Enabled": True},
         {"Name": "EditorScriptingUtilities", "Enabled": True},
         {"Name": "Takes", "Enabled": True},
-        {"Name": "Interchange", "Enabled": True},
-        {"Name": "InterchangeEditor", "Enabled": True},
+        # The installed Interchange plugins declare these target platforms in their .uplugin files;
+        # without the same list in the project's plugin reference, 5.8.4 reports the project as out of
+        # date and offers to rewrite it (owner's observation and update of a copy, 2026-12-01).
+        {"Name": "Interchange", "Enabled": True, "SupportedTargetPlatforms": ["Win64", "Linux", "Mac"]},
+        {"Name": "InterchangeEditor", "Enabled": True, "SupportedTargetPlatforms": ["Win64", "Linux", "Mac"]},
     ],
 }
 
