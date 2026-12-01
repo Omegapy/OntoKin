@@ -6,6 +6,8 @@ Run unattended through scripts/host/run_editor.py with --launch exec-cmds and th
     C278_INPUTS         the delivery directory holding CASE/CASE.glb and its sidecar
     C278_GRAVITY_M_S2   optional: |g| for the control run (REQ-017); the sidecar's gravity otherwise
     C278_EXTRA_S        optional: seconds recorded after the case's duration (default 0.1)
+    C278_DIAGNOSTIC_SUBSTEPS  optional, diagnostic only (not judged): turn on the engine's physics
+                        substepping with this many substeps of 1/(60 n) s per frame
 
 Everything the case needs comes from the revision-bound sidecar and the committed trial
 declaration (declarations/CASE.json, REQ-011): parts, poses, sizes, sites and the hinge from the
@@ -39,6 +41,7 @@ INPUTS = os.environ["C278_INPUTS"]
 RUN_DIR = os.environ["C278_RUN_DIR"]
 GRAVITY = os.environ.get("C278_GRAVITY_M_S2")
 EXTRA_S = float(os.environ.get("C278_EXTRA_S", "0.1"))
+SUBSTEPS = os.environ.get("C278_DIAGNOSTIC_SUBSTEPS")
 DECLARATION = os.path.join(HERE, "..", "..", "declarations", f"{CASE}.json")
 
 state = {"step": 0, "t0": time.monotonic(), "log": [], "handle": None, "done": False, "ticks_waited": 0}
@@ -86,6 +89,12 @@ def constraint_report(comp):
 
 def s_setup():
     scene.blank_map()
+    if SUBSTEPS:
+        physics = unreal.get_default_object(unreal.PhysicsSettings)
+        physics.set_editor_property("substepping", True)
+        physics.set_editor_property("max_substep_delta_time", 1.0 / (60.0 * int(SUBSTEPS)))
+        physics.set_editor_property("max_substeps", int(SUBSTEPS))
+        setup["diagnostic_substepping"] = {k: physics.get_editor_property(k) for k in ("substepping", "max_substep_delta_time", "max_substeps")}
     glb, sidecar, hashes = scene.load_case(INPUTS, CASE)
     decl_bytes = open(DECLARATION, "rb").read()
     decl = json.loads(decl_bytes)
@@ -322,7 +331,8 @@ def s_export():
     taus = sorted({round(s["tau"], 9) for key in setup["tracked"] for s in cap.samples_from_channels(raw["bindings"][state["labels"][key]])})
     steps = sorted(b - a for a, b in zip(taus, taus[1:]))
     setup["key_interval_s"] = {"min": steps[0], "median": steps[len(steps) // 2], "max": steps[-1]} if steps else None
-    capture = {"schema": "ontokin.c278.capture/1", "case": CASE if GRAVITY is None else f"{CASE}-control",
+    capture = {"schema": "ontokin.c278.capture/1",
+               "case": (CASE if GRAVITY is None else f"{CASE}-control") + (f"-diagnostic-substeps-{SUBSTEPS}" if SUBSTEPS else ""),
                "run": os.path.basename(RUN_DIR), "engine": {"version": unreal.SystemLibrary.get_engine_version()},
                "route": "take-recorder/1", "inputs": setup["inputs"],
                "settings": {"physics_step_s": setup["key_interval_s"]["median"], "gravity_m_s2": setup["gravity_m_s2"],
@@ -331,7 +341,7 @@ def s_export():
                             "W_r": setup["W_r"], "W_s": setup["W_s"], "W_0": setup["W_0"], "W_stop": setup["W_stop"],
                             "take": setup["take_settings"], "bodies": {k: v.get("body_editor") for k, v in setup["bodies"].items()},
                             "fixed_frame_rate": "60 Hz (project config, and the take's frame rate while it records)",
-                            "substepping": False, "async_physics": False},
+                            "substepping": setup.get("diagnostic_substepping", False), "async_physics": False},
                "frame": {"length": "cm", "axes": "engine world: X forward, Y right, Z up, left-handed", "rotation": "quaternion [x, y, z, w]"},
                "time": {"unit": "s", "meaning": "the simulation time of the state that the sample holds; 0 is the state before the first step"},
                "tracked": setup["tracked"], "tracks": tracks, "notes": notes}
