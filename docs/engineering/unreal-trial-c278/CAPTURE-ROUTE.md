@@ -189,6 +189,24 @@ tick clock before any further case run.
 
 The runs before this revision keep their results under their own settings.
 
+### Replay route (TASK-020), fixed before the first replay
+
+A replay drives the same bodies from a level sequence built in memory from a judged capture:
+
+- one possessable binding per tracked part;
+- one transform key per captured sample, at frame round(60 t) of a 60 fps sequence;
+- the engine quaternion turned into the engine's rotator.
+
+Physics and collision are off on every part, so nothing is simulated. The replay is recorded by
+the same route as the cases. W_0 is the world time of the callback that places the sequence at
+frame 0 (a jump) and starts it playing. The replay's times are then t = W_s + τ - W_0, on the
+original capture's timeline.
+
+Because the recorder keys only on change, a part may have no key exactly at t = 0 when its state
+there equals its last key before t = 0. The replay capture then gives that last key as its sample
+at t = 0, and its notes say so. compare/compare.py replay judges the replay against the capture
+at every captured time.
+
 ### Results of the route test
 
 Both judged runs pass under the revised mapping ([CAPTURE-ROUTE.json](evidence/CAPTURE-ROUTE.json)).
