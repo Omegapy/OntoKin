@@ -1,0 +1,1918 @@
+{
+  "schema_version": 1,
+  "id": "C277",
+  "title": "Stage 2: geometry and basic materials",
+  "intent": "Deliver stage 2 of the direction of 2026-11-30: bounded curved geometry with real openings and three basic materials at the scale of the compact car, which a model revises and constructs through the concise authoring interface and whose delivered meshes meet accuracy and validity bounds declared beforehand. The work begins with a feasibility checkpoint boxed at three working days, which ends with three inspectable specimens built from the same reusable operations (a wheel and tire, a curved panel with a real opening and a small non-car object) and a recorded decision to keep, narrow or replace the representation, and it ends with the stage ready to hand over to the static exterior of stage 3.",
+  "status": "in_progress",
+  "execution_mode": "local",
+  "owner": "c277-36f7503bdca7",
+  "branch": "work/c277-stage2-geometry",
+  "base_sha": "95892ba5da8017b620b0c0cee13e5984041234b7",
+  "base_observation": "Observed with git ls-remote --heads origin at 2026-12-01T02:36Z (2026-11-30 19:36 MST) as the only remote head; it equals the local main, the head at which PLAN-20261201-1DEE3381 was made and the revision that RH2 reviewed. The branch was made from origin/main at that revision after git fetch.",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "description": "Work starts in local mode, after the owner has selected the scope",
+      "acceptance": "All 5 acceptance criteria of REQ-001 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-002",
+      "description": "One dated record holds the owner's Unreal approval and the reaffirmed four answers",
+      "acceptance": "All 5 acceptance criteria of REQ-002 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-003",
+      "description": "The stage and the Unreal trial run beside each other without blocking or racing",
+      "acceptance": "All 5 acceptance criteria of REQ-003 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-004",
+      "description": "The checkpoint is boxed at two to three working days and ends with specimens and an exit decision",
+      "acceptance": "All 6 acceptance criteria of REQ-004 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-005",
+      "description": "One small set of reusable operations builds all three specimens",
+      "acceptance": "All 4 acceptance criteria of REQ-005 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-006",
+      "description": "The new parametric representation has an explicit contract",
+      "acceptance": "All 5 acceptance criteria of REQ-006 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-007",
+      "description": "Existing geometry keeps its meaning",
+      "acceptance": "All 3 acceptance criteria of REQ-007 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-008",
+      "description": "The wheel and the tire are distinct components around an explicit axle frame",
+      "acceptance": "All 6 acceptance criteria of REQ-008 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-009",
+      "description": "The curved panel has a real opening and declares its kind",
+      "acceptance": "All 5 acceptance criteria of REQ-009 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-010",
+      "description": "A small non-car object is built from the same operations",
+      "acceptance": "All 4 acceptance criteria of REQ-010 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-011",
+      "description": "Shared boundaries are named and reused, and smooth regions and sharp edges are defined",
+      "acceptance": "All 4 acceptance criteria of REQ-011 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-012",
+      "description": "The car's design targets are named source parameters with declared dependencies",
+      "acceptance": "All 5 acceptance criteria of REQ-012 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-013",
+      "description": "Tolerances are declared before the implementation that they judge, in four kinds",
+      "acceptance": "All 4 acceptance criteria of REQ-013 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-014",
+      "description": "Mesh deviation is at most 1.0 mm, shown by a bound and not by samples alone",
+      "acceptance": "All 5 acceptance criteria of REQ-014 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-015",
+      "description": "Delivered meshes are valid by their declared kind",
+      "acceptance": "All 5 acceptance criteria of REQ-015 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-016",
+      "description": "Part identity does not depend on triangle or vertex numbering",
+      "acceptance": "All 3 acceptance criteria of REQ-016 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-017",
+      "description": "Rubber, basic paint and chrome reuse the existing opaque factors and are checked in a small test set",
+      "acceptance": "All 6 acceptance criteria of REQ-017 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-018",
+      "description": "Normals of smooth geometry are checked by correspondence, and the strict-normal failure stays visible",
+      "acceptance": "All 4 acceptance criteria of REQ-018 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-019",
+      "description": "The new geometry and materials are reachable through the concise interface",
+      "acceptance": "All 6 acceptance criteria of REQ-019 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-020",
+      "description": "A bounded public construction action exists and is documented",
+      "acceptance": "All 5 acceptance criteria of REQ-020 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-021",
+      "description": "A model revises the specimens through the supported route",
+      "acceptance": "All 5 acceptance criteria of REQ-021 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-022",
+      "description": "The model's sessions include an invalid request and a stale revision",
+      "acceptance": "All 4 acceptance criteria of REQ-022 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-023",
+      "description": "A model constructs or instantiates a supported component through the public action",
+      "acceptance": "All 3 acceptance criteria of REQ-023 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-024",
+      "description": "The owner names and authorizes the model, and the sessions are recorded as engineering evidence",
+      "acceptance": "All 5 acceptance criteria of REQ-024 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-025",
+      "description": "The export cost is measured by phase, on the unchanged animated rack and on a static assembly",
+      "acceptance": "All 4 acceptance criteria of REQ-025 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-026",
+      "description": "The measured cause is what is optimized, and no historical contract loses animation data silently",
+      "acceptance": "All 3 acceptance criteria of REQ-026 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-027",
+      "description": "A representative static assembly of at least 100 visual parts exports within 30,000 ms",
+      "acceptance": "All 6 acceptance criteria of REQ-027 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-028",
+      "description": "The animated 100-part case is resolved under its semantics or kept as an owned limitation",
+      "acceptance": "All 3 acceptance criteria of REQ-028 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-029",
+      "description": "The ordinary ceilings stay, and separate tessellation work has explicit limits and atomic publication",
+      "acceptance": "All 4 acceptance criteria of REQ-029 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-030",
+      "description": "The preview fits the object's projected bounds in both image dimensions",
+      "acceptance": "All 4 acceptance criteria of REQ-030 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-031",
+      "description": "Framing stays comparable while the object fits, and a change of framing is disclosed",
+      "acceptance": "All 4 acceptance criteria of REQ-031 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-032",
+      "description": "Geometry is native first, Manifold only for a demonstrated closed-solid Boolean, and OpenCASCADE is not added",
+      "acceptance": "All 5 acceptance criteria of REQ-032 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-033",
+      "description": "Contracts are versioned by compatibility, and no new family is created",
+      "acceptance": "All 4 acceptance criteria of REQ-033 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-034",
+      "description": "GOAL's invariants hold for the new geometry",
+      "acceptance": "All 4 acceptance criteria of REQ-034 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-035",
+      "description": "Generated outputs stay outside the checkout, and the specimens are reproducible from accepted source",
+      "acceptance": "All 4 acceptance criteria of REQ-035 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-036",
+      "description": "The checks that the changed scope requires are run, and main's known failures are classified",
+      "acceptance": "All 5 acceptance criteria of REQ-036 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-037",
+      "description": "An independent reviewer accepts the exact candidate",
+      "acceptance": "All 3 acceptance criteria of REQ-037 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-038",
+      "description": "The reviewed work is integrated, and the stage hands over to stage 3 on the stated conditions",
+      "acceptance": "All 5 acceptance criteria of REQ-038 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-039",
+      "description": "Results are described within their limits",
+      "acceptance": "All 3 acceptance criteria of REQ-039 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-040",
+      "description": "Failures stay visible, and earlier evidence is preserved",
+      "acceptance": "All 3 acceptance criteria of REQ-040 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-041",
+      "description": "Nothing of a later stage is started, and changes stay focused",
+      "acceptance": "All 3 acceptance criteria of REQ-041 in TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md (revision 3), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    }
+  ],
+  "plan": [
+    {
+      "id": "TASK-001",
+      "phase": "PHASE-001",
+      "title": "Reconcile the starting state and report it",
+      "requirements": [
+        "REQ-001",
+        "REQ-003"
+      ],
+      "depends_on": [],
+      "status": "not_done",
+      "artifacts": [
+        "docs/workflow/tasks/C277/SESSION.md"
+      ],
+      "planned_targets": [
+        "Startup report in the session's reply to the owner"
+      ],
+      "verification": [
+        "Run `git status --short --branch`, `git worktree list`, `git branch -vv`, `git stash list` and `git ls-remote --heads origin`, and compare the report with their output.",
+        "Run `.venv/bin/python tools/doctor_local.py` and `.venv/bin/python tools/chat_workflow.py check` and record their outcomes.",
+        "Run the plan helper's `show` and `validate` for this plan and compare the revision and the SHA-256 with the approved ones.",
+        "Read `docs/workflow/CURRENT.json` and the lease lines of `STATUS.md` on the observed main for an open scope of the Unreal trial."
+      ]
+    },
+    {
+      "id": "TASK-002",
+      "phase": "PHASE-001",
+      "title": "Choose the task identifier and create the branch, the worktree and its environment",
+      "requirements": [
+        "REQ-001",
+        "REQ-003"
+      ],
+      "depends_on": [
+        "TASK-001"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/workflow/tasks/C277/SESSION.md"
+      ],
+      "planned_targets": [
+        "Branch work/c277-stage2-geometry",
+        "Worktree ../OntoKin-worktrees/c277 with its own .venv"
+      ],
+      "verification": [
+        "Run `ls docs/workflow/tasks`, `git branch -a --list '*c277*'`, `git ls-remote --heads origin` and a search of `docs/workflow/registry.json` and the tracked Markdown and JSON files for the label, and expect no use of it.",
+        "Run `git worktree add --no-track -b work/c277-stage2-geometry ../OntoKin-worktrees/c277 origin/main` and read `git worktree list`.",
+        "In the worktree run `python3.12 tools/bootstrap_local.py --preview`, then `python3.12 tools/bootstrap_local.py`, then `.venv/bin/python tools/doctor_local.py`.",
+        "Run `git status --porcelain` in the worktree and expect no output."
+      ]
+    },
+    {
+      "id": "TASK-003",
+      "phase": "PHASE-001",
+      "title": "Create the task record and the declaration commit, and publish the branch",
+      "requirements": [
+        "REQ-001",
+        "REQ-003",
+        "REQ-004"
+      ],
+      "depends_on": [
+        "TASK-002"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/workflow/tasks/C277/REQUIREMENTS.md",
+        "docs/workflow/tasks/C277/PLAN.md",
+        "docs/workflow/tasks/C277/task.json",
+        "docs/workflow/tasks/C277/SESSION.md",
+        "TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md"
+      ],
+      "planned_targets": [
+        "docs/workflow/tasks/C277/REQUIREMENTS.md",
+        "docs/workflow/tasks/C277/PLAN.md",
+        "docs/workflow/tasks/C277/task.json",
+        "docs/workflow/tasks/C277/SESSION.md",
+        "TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md",
+        "Scope issue and the published branch"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/chat_workflow.py check` on the new records.",
+        "Run `shasum -a 256` on the committed requirements document and compare with f6c0b5a47d7a4fa8dc1a8576ff31cb44d64f537b80470c739987e9edb86b7dc9.",
+        "Run `git show --stat` on the declaration commit and read the list of its paths.",
+        "Read `git ls-remote --heads origin` and `gh issue view` after publishing."
+      ]
+    },
+    {
+      "id": "TASK-004",
+      "phase": "PHASE-001",
+      "title": "Recall memory and review the records the work relies on",
+      "requirements": [
+        "REQ-001"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/workflow/tasks/C277/SESSION.md"
+      ],
+      "planned_targets": [
+        "docs/workflow/tasks/C277/SESSION.md, the recall line"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/chat_workflow.py lookup QUERY --mode ranked --execution-mode local` with words of the geometry, of the export, of the preview and of the review, and record the queries.",
+        "Run `.venv/bin/python tools/chat_workflow.py memory-audit --path STATUS.md`, and the same for tools/check_authoring.py and pyproject.toml, before these files are edited."
+      ],
+      "requirements_note": "The plan names no requirement for this step; the ledger attaches it to REQ-001, the scope's start under the workflow, because the workflow check needs one, as C276's ledger did for its TASK-004."
+    },
+    {
+      "id": "TASK-005",
+      "phase": "PHASE-001",
+      "title": "Put the scope's owner decisions to the owner in one message",
+      "requirements": [
+        "REQ-017",
+        "REQ-024",
+        "REQ-035"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/OWNER-DECISIONS.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/OWNER-DECISIONS.md"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/doctor_local.py --profile visual-verification` in the main checkout and in the worktree, and `which -a node` with the version of each Node installation found, and compare the message with the output.",
+        "Compare OWNER-DECISIONS.md with the owner's words in the session."
+      ]
+    },
+    {
+      "id": "TASK-006",
+      "phase": "PHASE-002",
+      "title": "Write the record of the approval and the reaffirmed answers, or take it from main",
+      "requirements": [
+        "REQ-002"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md",
+        "docs/engineering/direction-20261130/DECISION.md",
+        "docs/README.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md",
+        "docs/engineering/direction-20261130/DECISION.md, one added link",
+        "docs/README.md, the link to the record"
+      ],
+      "verification": [
+        "Compare every quotation of the record with the requirements document's section 'Captured user intent' by a script.",
+        "Run `git diff` on docs/engineering/direction-20261130/DECISION.md and expect only the added link.",
+        "Run the documentation verifier, `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py`."
+      ]
+    },
+    {
+      "id": "TASK-007",
+      "phase": "PHASE-002",
+      "title": "Integrate the opening records on their own and name the scope in the shared records",
+      "requirements": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-036",
+        "REQ-037",
+        "REQ-038"
+      ],
+      "depends_on": [
+        "TASK-006"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/INTEGRATION.json",
+        "STATUS.md",
+        "docs/workflow/CURRENT.json",
+        "docs/engineering/stage2-geometry-c277/evidence/review-0/REVIEW.md"
+      ],
+      "planned_targets": [
+        "Pull request and merge commit of the opening records",
+        "STATUS.md and docs/workflow/CURRENT.json, the lines of the scope and of the lease",
+        "docs/engineering/stage2-geometry-c277/INTEGRATION.json, the entry of the opening records",
+        "docs/engineering/stage2-geometry-c277/evidence/review-0/REVIEW.md"
+      ],
+      "verification": [
+        "Run `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py` and `.venv/bin/python tools/chat_workflow.py check` on the candidate and in a clean detached worktree of the resulting main.",
+        "Read `git ls-remote origin refs/heads/main` after the merge and compare with the merge commit; read the pull request back with `gh pr view`.",
+        "Run `git diff --stat BASE MERGE -- ontokin tools tests examples pyproject.toml` and expect no output."
+      ]
+    },
+    {
+      "id": "TASK-008",
+      "phase": "PHASE-003",
+      "title": "Commit the tolerance table before the implementation that it judges",
+      "requirements": [
+        "REQ-013",
+        "REQ-014"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/workflow/tasks/C277/REQUIREMENTS.md"
+      ],
+      "planned_targets": [
+        "docs/workflow/tasks/C277/REQUIREMENTS.md, the tolerance table"
+      ],
+      "verification": [
+        "Read the rows for export and import numerical error against OK-ENG-002, OK-ENG-003 and the specification of the concise interface, and the row for source dimensions against OK-ENG-001.",
+        "Run `git merge-base --is-ancestor` with the table's commit and the first commit that adds a file under ontokin/parametric/."
+      ]
+    },
+    {
+      "id": "TASK-009",
+      "phase": "PHASE-003",
+      "title": "Probe the compiler path and fix the entry boundary",
+      "requirements": [
+        "REQ-006",
+        "REQ-007",
+        "REQ-019",
+        "REQ-032",
+        "REQ-033"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/parametric-geometry/ENTRY-BOUNDARY.md",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/parametric-geometry/ENTRY-BOUNDARY.md",
+        "../OntoKin-local/c277/probe/"
+      ],
+      "verification": [
+        "Run the probe on a small source of the new profile and on the keyed rack, and compare the GLB bytes of the keyed rack with an export at the base revision.",
+        "Run `git diff --stat BASE -- 'ontokin/*.py'` on the probe's tree and compare the list with the note.",
+        "Read the note against the criteria of DEC-006."
+      ]
+    },
+    {
+      "id": "TASK-010",
+      "phase": "PHASE-003",
+      "title": "Write and commit the specification of the representation",
+      "requirements": [
+        "REQ-005",
+        "REQ-006",
+        "REQ-011",
+        "REQ-015",
+        "REQ-016",
+        "REQ-029",
+        "REQ-032",
+        "REQ-033",
+        "REQ-034"
+      ],
+      "depends_on": [
+        "TASK-008",
+        "TASK-009"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/parametric-geometry/SPECIFICATION.md",
+        "docs/README.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/parametric-geometry/SPECIFICATION.md",
+        "docs/README.md, the link to the specification"
+      ],
+      "verification": [
+        "Read the specification against each acceptance line of REQ-006 and against the operations of DEC-007.",
+        "Run `git merge-base --is-ancestor` with the specification's commit and the first commit that adds a specimen's source.",
+        "Run the documentation verifier, `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py`."
+      ]
+    },
+    {
+      "id": "TASK-011",
+      "phase": "PHASE-003",
+      "title": "Document the deviation-bound method and build its independent checker",
+      "requirements": [
+        "REQ-014"
+      ],
+      "depends_on": [
+        "TASK-010"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/parametric-geometry/DEVIATION-BOUND.md",
+        "tools/parametric_deviation_bound.py",
+        "tests/test_parametric_deviation_bound.py"
+      ],
+      "planned_targets": [
+        "docs/engineering/parametric-geometry/DEVIATION-BOUND.md",
+        "tools/parametric_deviation_bound.py",
+        "tests/test_parametric_deviation_bound.py"
+      ],
+      "verification": [
+        "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_deviation_bound.py'`.",
+        "Search the checker's imports for a module of ontokin/parametric/ and expect none.",
+        "Read the document for what it proves and what it does not."
+      ]
+    },
+    {
+      "id": "TASK-012",
+      "phase": "PHASE-004",
+      "title": "Export the unchanged animated rack again and time its phases at the base revision",
+      "requirements": [
+        "REQ-025"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/measure/measure_export.py",
+        "docs/engineering/stage2-geometry-c277/measure/test_measure_export.py",
+        "docs/engineering/stage2-geometry-c277/evidence/EXPORT-PHASES.json",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/measure/measure_export.py",
+        "docs/engineering/stage2-geometry-c277/measure/test_measure_export.py",
+        "docs/engineering/stage2-geometry-c277/evidence/EXPORT-PHASES.json, the part for the animated rack",
+        "../OntoKin-local/c277/measures/"
+      ],
+      "verification": [
+        "Run the harness's focused tests.",
+        "Run `git rev-parse 95892ba5:ontokin HEAD:ontokin` and compare the two tree identities, and run `git diff 95892ba5 HEAD -- pyproject.toml` and expect no output.",
+        "Run the harness on examples/authoring/rack-100/bundle.json with its output in ../OntoKin-local/c277/measures/NEW_NAME and read the phase times."
+      ]
+    },
+    {
+      "id": "TASK-013",
+      "phase": "PHASE-004",
+      "title": "Fit the preview to the object's projected bounds in both image dimensions",
+      "requirements": [
+        "REQ-030"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "ontokin/authoring/blender_studio.py",
+        "ontokin/authoring/preview_settings.py",
+        "ontokin/authoring/preview.py",
+        "docs/engineering/stage2-geometry-c277/checks/test_render_framing.py",
+        "docs/engineering/stage2-geometry-c277/evidence/FRAMING.json",
+        "docs/engineering/authoring-interface/SPECIFICATION.md",
+        "tools/check_authoring.py"
+      ],
+      "planned_targets": [
+        "ontokin/authoring/blender_studio.py",
+        "ontokin/authoring/preview_settings.py",
+        "ontokin/authoring/preview.py",
+        "docs/engineering/stage2-geometry-c277/checks/test_render_framing.py",
+        "docs/engineering/stage2-geometry-c277/evidence/FRAMING.json",
+        "docs/engineering/authoring-interface/SPECIFICATION.md, the render request and its known failures",
+        "tools/check_authoring.py"
+      ],
+      "verification": [
+        "Run the new render checks with the pinned Blender 5.2.5 and read the projected bounds of each of the four views in the three cases.",
+        "Run C276's render checks at the base revision and at the changed revision and compare the two records.",
+        "Look at the contact sheets of the three cases."
+      ]
+    },
+    {
+      "id": "TASK-014",
+      "phase": "PHASE-004",
+      "title": "Keep framing comparable and disclose a change of framing",
+      "requirements": [
+        "REQ-031"
+      ],
+      "depends_on": [
+        "TASK-013"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "ontokin/authoring/preview.py",
+        "ontokin/authoring/blender_studio.py",
+        "docs/engineering/stage2-geometry-c277/checks/test_render_framing.py",
+        "docs/engineering/authoring-interface/SPECIFICATION.md",
+        "docs/engineering/stage2-geometry-c277/evidence/FRAMING.json"
+      ],
+      "planned_targets": [
+        "ontokin/authoring/preview.py",
+        "ontokin/authoring/blender_studio.py",
+        "docs/engineering/stage2-geometry-c277/checks/test_render_framing.py",
+        "docs/engineering/authoring-interface/SPECIFICATION.md with the generated help",
+        "docs/engineering/stage2-geometry-c277/evidence/FRAMING.json"
+      ],
+      "verification": [
+        "Run the case of an edit that still fits and read the framing state and the pixel control.",
+        "Run the case of an edit that outgrows the frame and read the result for the disclosed change and the fresh overview.",
+        "Read the handle of each image for the source revision, the GLB's hash, the renderer and its version, the camera and settings and the framing state."
+      ]
+    },
+    {
+      "id": "TASK-015",
+      "phase": "PHASE-005",
+      "title": "Implement the entry boundary and the four operations",
+      "requirements": [
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-029",
+        "REQ-032",
+        "REQ-034"
+      ],
+      "depends_on": [
+        "TASK-010"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "ontokin/parametric/__init__.py",
+        "tests/test_parametric_operations.py",
+        "pyproject.toml",
+        "docs/engineering/parametric-geometry/ENTRY-BOUNDARY.md"
+      ],
+      "planned_targets": [
+        "ontokin/parametric/",
+        "tests/test_parametric_operations.py",
+        "pyproject.toml, the package entry of the subpackage",
+        "The shared modules that ENTRY-BOUNDARY.md names, if any"
+      ],
+      "verification": [
+        "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_*.py'`.",
+        "Export the keyed rack and the wall cabinet and compare their GLB bytes with exports at the base revision.",
+        "Run `git diff --stat BASE HEAD -- 'ontokin/*.py' pyproject.toml` and compare the list with ENTRY-BOUNDARY.md."
+      ]
+    },
+    {
+      "id": "TASK-016",
+      "phase": "PHASE-005",
+      "title": "Tessellate at the declared quality with named boundaries, regions, sharp edges and seams",
+      "requirements": [
+        "REQ-006",
+        "REQ-011",
+        "REQ-016"
+      ],
+      "depends_on": [
+        "TASK-015"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "ontokin/parametric/__init__.py",
+        "tests/test_parametric_tessellation.py"
+      ],
+      "planned_targets": [
+        "ontokin/parametric/, the tessellation",
+        "tests/test_parametric_tessellation.py"
+      ],
+      "verification": [
+        "Run the focused tests of the tessellation at two declared qualities.",
+        "Decode the test meshes and compare the boundary vertices of two adjacent surfaces value for value."
+      ]
+    },
+    {
+      "id": "TASK-017",
+      "phase": "PHASE-005",
+      "title": "Deliver the new geometry as GLB with the versioned sidecar and artifact metadata",
+      "requirements": [
+        "REQ-006",
+        "REQ-016",
+        "REQ-033",
+        "REQ-034"
+      ],
+      "depends_on": [
+        "TASK-016"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "ontokin/parametric/__init__.py",
+        "tests/test_parametric_delivery.py",
+        "docs/engineering/parametric-geometry/SPECIFICATION.md"
+      ],
+      "planned_targets": [
+        "ontokin/parametric/, the delivery and the sidecar",
+        "tests/test_parametric_delivery.py",
+        "docs/engineering/parametric-geometry/SPECIFICATION.md, the section on the sidecar"
+      ],
+      "verification": [
+        "Run the focused tests of the delivery.",
+        "Build the sidecars of the keyed rack and of the wall cabinet and compare their bytes with the base revision.",
+        "Decode the GLB of a test source of the new profile and read its metadata for the tessellation quality, the deviation bound and the number format."
+      ]
+    },
+    {
+      "id": "TASK-018",
+      "phase": "PHASE-005",
+      "title": "Check validity by declared kind and refuse invalid sources",
+      "requirements": [
+        "REQ-015"
+      ],
+      "depends_on": [
+        "TASK-017"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "tools/verify_parametric_glb.py",
+        "tests/test_verify_parametric_glb.py",
+        "ontokin/parametric/__init__.py",
+        "tests/test_parametric_validity.py"
+      ],
+      "planned_targets": [
+        "tools/verify_parametric_glb.py",
+        "tests/test_verify_parametric_glb.py",
+        "ontokin/parametric/, the construction constraints and their diagnostics",
+        "tests/test_parametric_validity.py"
+      ],
+      "verification": [
+        "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_verify_parametric_glb.py'` and the focused tests of the validity refusals.",
+        "Submit a source with zero and with negative thickness through the service and compare the accepted revision and its artifacts before and after."
+      ]
+    },
+    {
+      "id": "TASK-019",
+      "phase": "PHASE-006",
+      "title": "Extend the concise interface to the new geometry",
+      "requirements": [
+        "REQ-006",
+        "REQ-019",
+        "REQ-029",
+        "REQ-033"
+      ],
+      "depends_on": [
+        "TASK-017"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "ontokin/authoring/__init__.py",
+        "tests/test_authoring_parametric.py",
+        "docs/engineering/authoring-interface/SPECIFICATION.md",
+        "docs/user-guide/authoring-interface.md"
+      ],
+      "planned_targets": [
+        "ontokin/authoring/",
+        "tests/test_authoring_parametric.py",
+        "docs/engineering/authoring-interface/SPECIFICATION.md, CARD.md and help/",
+        "docs/user-guide/authoring-interface.md"
+      ],
+      "verification": [
+        "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_authoring_*.py'`.",
+        "Run the documentation command of `python -m ontokin.authoring` in its checking form and expect the generated card and help to agree with the registry.",
+        "Record one inspection, one edit and one export of the keyed rack through ontokin.agent/0.2 at the base revision and at the changed revision and compare the two records field by field."
+      ]
+    },
+    {
+      "id": "TASK-020",
+      "phase": "PHASE-006",
+      "title": "Encode the design targets as named source parameters",
+      "requirements": [
+        "REQ-012"
+      ],
+      "depends_on": [
+        "TASK-015",
+        "TASK-019"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "examples/authoring/design-targets/main.ok",
+        "tests/test_parametric_design_targets.py"
+      ],
+      "planned_targets": [
+        "examples/authoring/design-targets/",
+        "tests/test_parametric_design_targets.py"
+      ],
+      "verification": [
+        "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_design_targets.py'`.",
+        "Through the concise interface edit the rim diameter, the section width and the aspect ratio in turn and read the tire's nominal diameter after each edit.",
+        "Edit one input of each other declared dependency and read the dependent value."
+      ]
+    },
+    {
+      "id": "TASK-021",
+      "phase": "PHASE-006",
+      "title": "Build the wheel and tire specimen",
+      "requirements": [
+        "REQ-005",
+        "REQ-008"
+      ],
+      "depends_on": [
+        "TASK-018",
+        "TASK-019",
+        "TASK-020"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "examples/authoring/wheel-tire/main.ok",
+        "tests/test_parametric_wheel_tire.py",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "examples/authoring/wheel-tire/",
+        "tests/test_parametric_wheel_tire.py",
+        "../OntoKin-local/c277/specimens/wheel-tire/"
+      ],
+      "verification": [
+        "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_wheel_tire.py'`.",
+        "Inspect the specimen through the concise interface and read the two components, their parameters and the axle frame.",
+        "Run tools/verify_parametric_glb.py on the delivered GLB and read the result for the ring and its inner boundary.",
+        "Edit the radius, the width and one profile dimension of each component in turn and compare the other component's identity and values before and after."
+      ]
+    },
+    {
+      "id": "TASK-022",
+      "phase": "PHASE-006",
+      "title": "Build the curved panel with its real opening",
+      "requirements": [
+        "REQ-009",
+        "REQ-032"
+      ],
+      "depends_on": [
+        "TASK-018",
+        "TASK-019",
+        "TASK-020"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "examples/authoring/curved-panel/main.ok",
+        "tests/test_parametric_curved_panel.py",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "examples/authoring/curved-panel/",
+        "tests/test_parametric_curved_panel.py",
+        "../OntoKin-local/c277/specimens/curved-panel/"
+      ],
+      "verification": [
+        "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_curved_panel.py'`.",
+        "Run tools/verify_parametric_glb.py on the delivered GLB and read the result for the faces inside the opening, the edge loops along it and the free boundary edges.",
+        "Edit the opening's dimension through the concise interface and compare the opening in the delivered mesh before and after."
+      ]
+    },
+    {
+      "id": "TASK-023",
+      "phase": "PHASE-006",
+      "title": "Build the non-car object",
+      "requirements": [
+        "REQ-010"
+      ],
+      "depends_on": [
+        "TASK-021",
+        "TASK-022"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "examples/authoring/instrument-housing/main.ok",
+        "tests/test_parametric_instrument_housing.py",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "examples/authoring/instrument-housing/",
+        "tests/test_parametric_instrument_housing.py",
+        "../OntoKin-local/c277/specimens/instrument-housing/"
+      ],
+      "verification": [
+        "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_instrument_housing.py'`.",
+        "Inspect, edit one dimension of, and preview the object through the concise interface, and read the card for any text that names it."
+      ]
+    },
+    {
+      "id": "TASK-024",
+      "phase": "PHASE-006",
+      "title": "Execute the protocol cases on the new geometry",
+      "requirements": [
+        "REQ-019",
+        "REQ-034"
+      ],
+      "depends_on": [
+        "TASK-021"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "tests/test_authoring_mcp_cases_parametric.py",
+        "docs/engineering/stage2-geometry-c277/evidence/PROTOCOL-CASES.json",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "tests/test_authoring_mcp_cases_parametric.py",
+        "docs/engineering/stage2-geometry-c277/evidence/PROTOCOL-CASES.json",
+        "../OntoKin-local/c277/protocol-cases/"
+      ],
+      "verification": [
+        "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_authoring_mcp_cases*.py'`.",
+        "After each refused case compare the stored accepted source and the registered artifacts with their state before."
+      ]
+    },
+    {
+      "id": "TASK-025",
+      "phase": "PHASE-006",
+      "title": "Derive and check the deviation bounds of the specimens, with the control",
+      "requirements": [
+        "REQ-014"
+      ],
+      "depends_on": [
+        "TASK-011",
+        "TASK-023"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/evidence/DEVIATION-BOUNDS.json",
+        "tests/test_parametric_deviation_specimens.py"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/evidence/DEVIATION-BOUNDS.json",
+        "tests/test_parametric_deviation_specimens.py"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/parametric_deviation_bound.py` on each specimen and read the three kinds of bound.",
+        "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_deviation_specimens.py'`."
+      ]
+    },
+    {
+      "id": "TASK-026",
+      "phase": "PHASE-006",
+      "title": "Check boundaries, normals, validity, identity and repeated builds on the delivered specimens",
+      "requirements": [
+        "REQ-005",
+        "REQ-006",
+        "REQ-010",
+        "REQ-011",
+        "REQ-015",
+        "REQ-016",
+        "REQ-019",
+        "REQ-034"
+      ],
+      "depends_on": [
+        "TASK-023"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/checks/test_specimens.py",
+        "docs/engineering/stage2-geometry-c277/evidence/SPECIMEN-CHECKS.json",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/checks/test_specimens.py",
+        "docs/engineering/stage2-geometry-c277/evidence/SPECIMEN-CHECKS.json",
+        "../OntoKin-local/c277/checks/"
+      ],
+      "verification": [
+        "Run the checks of docs/engineering/stage2-geometry-c277/checks/test_specimens.py with the pinned Blender 5.2.5 beside the clone.",
+        "Search ontokin/parametric/, ontokin/authoring/ and the render script for the words wheel, tire, panel and housing and read every match.",
+        "Measure the bytes of the routine one-part edit of each specimen through the adapter and record them beside 1,493 to 1,495 bytes for the rack."
+      ]
+    },
+    {
+      "id": "TASK-027",
+      "phase": "PHASE-007",
+      "title": "Record the owner's choice of model and prepare the instructions and the launcher",
+      "requirements": [
+        "REQ-021",
+        "REQ-024"
+      ],
+      "depends_on": [
+        "TASK-005",
+        "TASK-026"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/MODEL-SESSIONS.md",
+        "docs/engineering/stage2-geometry-c277/sessions/SYSTEM.md",
+        "docs/engineering/stage2-geometry-c277/sessions/launch_session.py"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/MODEL-SESSIONS.md",
+        "docs/engineering/stage2-geometry-c277/sessions/SYSTEM.md and INSTRUCTIONS files",
+        "docs/engineering/stage2-geometry-c277/sessions/launch_session.py with its tests"
+      ],
+      "verification": [
+        "Compare the pre-session record with the owner's answer in OWNER-DECISIONS.md.",
+        "Run the launcher's focused tests with a fake client.",
+        "Read each instruction file for a tool call or a supplied edit."
+      ]
+    },
+    {
+      "id": "TASK-028",
+      "phase": "PHASE-007",
+      "title": "Run the checkpoint's model session on the prepared specimens",
+      "requirements": [
+        "REQ-021",
+        "REQ-024"
+      ],
+      "depends_on": [
+        "TASK-027"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/evidence/SESSIONS.json",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/evidence/SESSIONS.json, the checkpoint's session",
+        "../OntoKin-local/c277/sessions/"
+      ],
+      "verification": [
+        "Run the session verifier on the raw record and expect every action of the model on the project to be a tool call of the adapter.",
+        "After each accepted edit read the stored source and artifacts directly and compare an unrelated sibling component with its state before."
+      ]
+    },
+    {
+      "id": "TASK-029",
+      "phase": "PHASE-007",
+      "title": "Build the static assembly and complete the phase table of both exports",
+      "requirements": [
+        "REQ-025",
+        "REQ-027"
+      ],
+      "depends_on": [
+        "TASK-012",
+        "TASK-023"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "examples/authoring/static-assembly/main.ok",
+        "docs/engineering/stage2-geometry-c277/evidence/EXPORT-PHASES.json",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "examples/authoring/static-assembly/",
+        "docs/engineering/stage2-geometry-c277/evidence/EXPORT-PHASES.json and EXPORT-PHASES.md",
+        "../OntoKin-local/c277/measures/"
+      ],
+      "verification": [
+        "Run the harness on examples/authoring/static-assembly/bundle.json with its output outside the checkout and read the phase times.",
+        "Count the parts with delivered geometry and the repeated instances in the decoded GLB and compare with the recorded composition."
+      ]
+    },
+    {
+      "id": "TASK-030",
+      "phase": "PHASE-007",
+      "title": "Write the checkpoint's outputs manifest and the regeneration command",
+      "requirements": [
+        "REQ-035"
+      ],
+      "depends_on": [
+        "TASK-026",
+        "TASK-028",
+        "TASK-029"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json",
+        "docs/engineering/stage2-geometry-c277/regenerate.py"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json",
+        "docs/engineering/stage2-geometry-c277/regenerate.py with its focused test"
+      ],
+      "verification": [
+        "Run `git ls-files '*.glb' '*.png' '*.jsonl'` and compare the result with the manifest's list of fixtures.",
+        "Run regenerate.py in a clean detached worktree of the checkpoint revision with the pinned Blender present and read its comparison."
+      ]
+    },
+    {
+      "id": "TASK-031",
+      "phase": "PHASE-007",
+      "title": "Record the exit decision and estimate the remaining work",
+      "requirements": [
+        "REQ-004",
+        "REQ-021"
+      ],
+      "depends_on": [
+        "TASK-014",
+        "TASK-025",
+        "TASK-026",
+        "TASK-028",
+        "TASK-029"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/EXIT-DECISION.md",
+        "docs/engineering/stage2-geometry-c277/ESTIMATE.md",
+        "docs/workflow/tasks/C277/task.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/EXIT-DECISION.md",
+        "docs/engineering/stage2-geometry-c277/ESTIMATE.md",
+        "docs/workflow/tasks/C277/task.json, the working days used",
+        "The exit decision in the session's reply to the owner"
+      ],
+      "verification": [
+        "Read the exit decision against DEVIATION-BOUNDS.json, SPECIMEN-CHECKS.json, SESSIONS.json and EXPORT-PHASES.json.",
+        "Read the task record's working days against the session checkpoints.",
+        "Run the plan helper's `show` and `validate` for this plan and put their result into the report to the owner."
+      ]
+    },
+    {
+      "id": "TASK-032",
+      "phase": "PHASE-008",
+      "title": "Run the checks that the checkpoint's change requires",
+      "requirements": [
+        "REQ-007",
+        "REQ-036"
+      ],
+      "depends_on": [
+        "TASK-030",
+        "TASK-031"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/evidence/CHECKS.json",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/evidence/CHECKS.json, the checkpoint's checks",
+        "../OntoKin-local/c277/checks/"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/check_local.py --timeout 14400 --output-dir ../OntoKin-local/c277/checks/NEW_NAME` in a clean detached worktree of the code-final revision.",
+        "Compare the failing test IDs, the failure blocks, the skips and the test count of the unit step with main's recorded run.",
+        "Build the specimens fresh from source and run tools/verify_parametric_glb.py, the Khronos validator and the Three.js viewer check on their GLBs, with Node.js 22 first on PATH, and look at the result.",
+        "Run the protocol cases, `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py`, `.venv/bin/python tools/chat_workflow.py check`, `.venv/bin/python tools/chat_workflow.py knowledge-summary --check` and `.venv/bin/python tools/check_authoring.py`.",
+        "Run `git diff --stat BASE HEAD -- tests docs/language-design examples` and read every changed path for an expectation or fixture of an existing route."
+      ]
+    },
+    {
+      "id": "TASK-033",
+      "phase": "PHASE-008",
+      "title": "Audit the requirements due at the checkpoint, the changed files and the preserved paths",
+      "requirements": [
+        "REQ-039",
+        "REQ-040",
+        "REQ-041"
+      ],
+      "depends_on": [
+        "TASK-032"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/evidence/PRESERVATION.json",
+        "docs/engineering/stage2-geometry-c277/REQUIREMENTS-AUDIT.md",
+        "docs/engineering/stage2-geometry-c277/REPORT.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/evidence/PRESERVATION.json",
+        "docs/engineering/stage2-geometry-c277/REQUIREMENTS-AUDIT.md, the checkpoint's part",
+        "docs/engineering/stage2-geometry-c277/REPORT.md, the checkpoint's section"
+      ],
+      "verification": [
+        "Run `git diff --stat BASE HEAD` for the preserved paths of this plan and expect no output.",
+        "Run `git diff --name-status BASE HEAD` and compare the list with the audit.",
+        "Read the audit's evidence for each acceptance line and open each cited record."
+      ]
+    },
+    {
+      "id": "TASK-034",
+      "phase": "PHASE-008",
+      "title": "Obtain the independent review of the checkpoint candidate",
+      "requirements": [
+        "REQ-037"
+      ],
+      "depends_on": [
+        "TASK-033"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/evidence/review-1/ASSIGNMENT.md",
+        "docs/engineering/stage2-geometry-c277/evidence/review-1/REVIEW.md",
+        "docs/engineering/stage2-geometry-c277/evidence/review-1/RESPONSE.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/evidence/review-1/ASSIGNMENT.md",
+        "docs/engineering/stage2-geometry-c277/evidence/review-1/REVIEW.md",
+        "docs/engineering/stage2-geometry-c277/evidence/review-1/RESPONSE.md"
+      ],
+      "verification": [
+        "Read the review record against the candidate's commit and against the list of requirements due at that point.",
+        "Read `git log` and confirm that the reviewer wrote no file of the candidate other than its review.",
+        "After a fix, run the checks that the changed files affect and read the re-review."
+      ]
+    },
+    {
+      "id": "TASK-035",
+      "phase": "PHASE-008",
+      "title": "Integrate the checkpoint under the lease as integrated development",
+      "requirements": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-038"
+      ],
+      "depends_on": [
+        "TASK-007",
+        "TASK-034"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/INTEGRATION.json",
+        "STATUS.md",
+        "docs/workflow/CURRENT.json"
+      ],
+      "planned_targets": [
+        "Merge commit of the checkpoint on main",
+        "docs/engineering/stage2-geometry-c277/INTEGRATION.json, the checkpoint's entry",
+        "STATUS.md and docs/workflow/CURRENT.json, the lines of the lease and of the checkpoint"
+      ],
+      "verification": [
+        "Read `git ls-remote origin refs/heads/main` after the merge and compare with the merge commit.",
+        "Read the pull request back with `gh pr view` and compare the merged head with the reviewed candidate.",
+        "Run `git diff --stat CANDIDATE MERGE -- ontokin tools tests examples pyproject.toml` and read it.",
+        "Run the named checks in a clean detached worktree of the resulting main."
+      ]
+    },
+    {
+      "id": "TASK-036",
+      "phase": "PHASE-009",
+      "title": "Express rubber, basic paint and chrome and make them reachable",
+      "requirements": [
+        "REQ-017",
+        "REQ-019"
+      ],
+      "depends_on": [
+        "TASK-035"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "ontokin/parametric/__init__.py",
+        "ontokin/authoring/__init__.py",
+        "examples/authoring/wheel-tire/main.ok",
+        "examples/authoring/curved-panel/main.ok",
+        "examples/authoring/instrument-housing/main.ok",
+        "tests/test_parametric_materials.py",
+        "docs/engineering/authoring-interface/SPECIFICATION.md"
+      ],
+      "planned_targets": [
+        "ontokin/parametric/, the materials",
+        "ontokin/authoring/, the registry and the interface",
+        "The sources of the three specimens under examples/authoring/",
+        "tests/test_parametric_materials.py",
+        "docs/engineering/authoring-interface/SPECIFICATION.md, CARD.md and help/"
+      ],
+      "verification": [
+        "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_materials.py'`.",
+        "Through the concise interface change one factor of each material in turn, decode the delivered GLB and compare the three factors with the source values under the documented conversion.",
+        "Export the keyed rack and the wall cabinet and compare their GLB bytes with the base revision."
+      ]
+    },
+    {
+      "id": "TASK-037",
+      "phase": "PHASE-009",
+      "title": "Render the material test set in Blender and check it in the web GLB view",
+      "requirements": [
+        "REQ-017"
+      ],
+      "depends_on": [
+        "TASK-005",
+        "TASK-036"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "examples/authoring/material-set/main.ok",
+        "docs/engineering/stage2-geometry-c277/checks/test_material_set.py",
+        "docs/engineering/stage2-geometry-c277/evidence/MATERIAL-SET.json",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "examples/authoring/material-set/",
+        "docs/engineering/stage2-geometry-c277/checks/test_material_set.py",
+        "docs/engineering/stage2-geometry-c277/evidence/MATERIAL-SET.json",
+        "../OntoKin-local/c277/material-set/"
+      ],
+      "verification": [
+        "Request the preview of the material set through the concise interface and read the binding of its images: revision, GLB, renderer and settings.",
+        "Run the Three.js viewer check of the visual-verification profile on the same GLB with Node.js 22 first on PATH and read the material factors that it reports.",
+        "Look at the images of both destinations and write down what was looked at and what was found."
+      ]
+    },
+    {
+      "id": "TASK-038",
+      "phase": "PHASE-009",
+      "title": "Compare imported normals by face and corner correspondence, with its control",
+      "requirements": [
+        "REQ-018"
+      ],
+      "depends_on": [
+        "TASK-035"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "ontokin/authoring/blender_studio.py",
+        "docs/engineering/stage2-geometry-c277/checks/test_render_normals.py",
+        "docs/engineering/stage2-geometry-c277/evidence/NORMALS.json"
+      ],
+      "planned_targets": [
+        "ontokin/authoring/blender_studio.py, the import check",
+        "docs/engineering/stage2-geometry-c277/checks/test_render_normals.py",
+        "docs/engineering/stage2-geometry-c277/evidence/NORMALS.json"
+      ],
+      "verification": [
+        "Run the normal checks with the pinned Blender 5.2.5 on each specimen and read the largest angular difference.",
+        "Run the control with one changed corner normal at a seam and at a sharp edge and expect the check to fail.",
+        "Read STATUS.md and the report for the strict-normal failure."
+      ]
+    },
+    {
+      "id": "TASK-039",
+      "phase": "PHASE-009",
+      "title": "Assess seams and highlight continuity in fixed views",
+      "requirements": [
+        "REQ-004",
+        "REQ-013",
+        "REQ-018"
+      ],
+      "depends_on": [
+        "TASK-037",
+        "TASK-038"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/evidence/VISUAL-ASSESSMENT.md",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/evidence/VISUAL-ASSESSMENT.md",
+        "../OntoKin-local/c277/previews/"
+      ],
+      "verification": [
+        "Compare the commit time of the criteria with the time of the first assessed image.",
+        "Look at the four fixed views of each specimen at the larger preview size and compare the record with them."
+      ]
+    },
+    {
+      "id": "TASK-040",
+      "phase": "PHASE-010",
+      "title": "Specify and implement the construction action",
+      "requirements": [
+        "REQ-020"
+      ],
+      "depends_on": [
+        "TASK-035"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/authoring-interface/SPECIFICATION.md",
+        "ontokin/authoring/__init__.py",
+        "tests/test_authoring_construction.py"
+      ],
+      "planned_targets": [
+        "docs/engineering/authoring-interface/SPECIFICATION.md, CARD.md and help/",
+        "ontokin/authoring/",
+        "tests/test_authoring_construction.py"
+      ],
+      "verification": [
+        "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_authoring_construction.py'`.",
+        "Read the specification, the card and the help for the action, its arguments, its limits and its refusals, and compare their commit with the commit of the implementation.",
+        "Construct a component in a test project and compare the identities of the existing components before and after."
+      ]
+    },
+    {
+      "id": "TASK-041",
+      "phase": "PHASE-010",
+      "title": "Execute the protocol cases of the construction action",
+      "requirements": [
+        "REQ-019",
+        "REQ-020"
+      ],
+      "depends_on": [
+        "TASK-040"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "tests/test_authoring_mcp_cases_construction.py",
+        "docs/engineering/stage2-geometry-c277/evidence/PROTOCOL-CASES.json"
+      ],
+      "planned_targets": [
+        "tests/test_authoring_mcp_cases_construction.py",
+        "docs/engineering/stage2-geometry-c277/evidence/PROTOCOL-CASES.json, the construction cases"
+      ],
+      "verification": [
+        "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_authoring_mcp_cases*.py'`.",
+        "After each refused case compare the stored accepted source and the registered artifacts with their state before."
+      ]
+    },
+    {
+      "id": "TASK-042",
+      "phase": "PHASE-010",
+      "title": "Run the model's sessions for revision, refusals and construction",
+      "requirements": [
+        "REQ-004",
+        "REQ-021",
+        "REQ-022",
+        "REQ-023"
+      ],
+      "depends_on": [
+        "TASK-014",
+        "TASK-027",
+        "TASK-036",
+        "TASK-041"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/sessions/SYSTEM.md",
+        "docs/engineering/stage2-geometry-c277/evidence/SESSIONS.json",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/sessions/, the instructions of the three sessions",
+        "docs/engineering/stage2-geometry-c277/evidence/SESSIONS.json",
+        "../OntoKin-local/c277/sessions/"
+      ],
+      "verification": [
+        "Run the session verifier on each raw record and expect every action of the model on the project to be a tool call of the adapter.",
+        "Read the second edit's stated reason against the preview that the session received and against the instructions.",
+        "After each accepted edit and after each of the two refusals read the stored source and artifacts directly and compare them with their state before.",
+        "Run tools/verify_parametric_glb.py and the deviation-bound checker on the GLB of the revision that the construction produced, and look at its preview."
+      ]
+    },
+    {
+      "id": "TASK-043",
+      "phase": "PHASE-010",
+      "title": "Write the account of the model sessions and preserve the raw records",
+      "requirements": [
+        "REQ-022",
+        "REQ-024",
+        "REQ-035"
+      ],
+      "depends_on": [
+        "TASK-042"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/ACCOUNT.md",
+        "docs/engineering/stage2-geometry-c277/evidence/SESSIONS.json",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/ACCOUNT.md",
+        "docs/engineering/stage2-geometry-c277/evidence/SESSIONS.json",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json, the entry of the archive",
+        "The archive of the raw session records beside the clone and its second copy on another disk"
+      ],
+      "verification": [
+        "Search the account and SESSIONS.json for an email address, an account identifier and a home-directory path and expect none.",
+        "Compare the SHA-256 of the archive beside the clone with the SHA-256 of its second copy and with the manifest.",
+        "Compare the account with the raw records session by session."
+      ]
+    },
+    {
+      "id": "TASK-044",
+      "phase": "PHASE-011",
+      "title": "Optimize the measured cause",
+      "requirements": [
+        "REQ-026",
+        "REQ-029"
+      ],
+      "depends_on": [
+        "TASK-035"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/evidence/OPTIMIZATION.json"
+      ],
+      "planned_targets": [
+        "The product files that the measurement points to, in ontokin/parametric/ or in the shared modules that ENTRY-BOUNDARY.md names",
+        "docs/engineering/stage2-geometry-c277/evidence/OPTIMIZATION.json",
+        "Focused tests of the optimization"
+      ],
+      "verification": [
+        "Run the harness before and after the optimization on the same fixture and host and read the phase times.",
+        "Export every existing fixture that the harness lists under its historical contract before and after the optimization and compare the GLB bytes.",
+        "Where separate tessellation work exists, run the cases that exceed each declared limit and cancel a job, and read the registered artifacts and their states."
+      ]
+    },
+    {
+      "id": "TASK-045",
+      "phase": "PHASE-011",
+      "title": "Pass the static gate with the 100-part assembly",
+      "requirements": [
+        "REQ-027"
+      ],
+      "depends_on": [
+        "TASK-029",
+        "TASK-044"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/evidence/STATIC-GATE.json",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/evidence/STATIC-GATE.json",
+        "../OntoKin-local/c277/measures/"
+      ],
+      "verification": [
+        "Export examples/authoring/static-assembly through the service with its default ceilings and read the wall time, the peak memory, the triangle count and the output size.",
+        "Run tools/verify_parametric_glb.py and the Khronos validator on the delivered GLB.",
+        "Run the deviation-bound checker at the declared quality and expect each bound at most 1.0 mm."
+      ]
+    },
+    {
+      "id": "TASK-046",
+      "phase": "PHASE-011",
+      "title": "Resolve the animated case or record it as an owned limitation",
+      "requirements": [
+        "REQ-028"
+      ],
+      "depends_on": [
+        "TASK-044"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/evidence/ANIMATED-CASE.json",
+        "docs/engineering/authoring-interface/SPECIFICATION.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/evidence/ANIMATED-CASE.json",
+        "docs/engineering/authoring-interface/SPECIFICATION.md, the interface's known failures"
+      ],
+      "verification": [
+        "Export examples/authoring/rack-100/bundle.json through the service with its default ceilings and read the outcome and the time.",
+        "Run `git diff BASE HEAD -- examples/authoring/rack-100` and expect no output.",
+        "Search the records of the scope for a sentence that joins the static gate with the animated failure."
+      ]
+    },
+    {
+      "id": "TASK-047",
+      "phase": "PHASE-012",
+      "title": "Write the report with its limits, failures and identifiers, and complete the manifest",
+      "requirements": [
+        "REQ-009",
+        "REQ-010",
+        "REQ-014",
+        "REQ-032",
+        "REQ-033",
+        "REQ-035",
+        "REQ-039",
+        "REQ-040"
+      ],
+      "depends_on": [
+        "TASK-039",
+        "TASK-043",
+        "TASK-045",
+        "TASK-046"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/REPORT.md",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json",
+        "docs/engineering/stage2-geometry-c277/regenerate.py"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/REPORT.md",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json",
+        "docs/engineering/stage2-geometry-c277/regenerate.py, its run at the final revision"
+      ],
+      "verification": [
+        "Read each statement of the report against the record that it cites.",
+        "Search the report and the other documents of the scope for the words better, exact, supports and release and read every match.",
+        "Run regenerate.py in a clean detached worktree of the final revision with the pinned Blender present and read its comparison with the manifest."
+      ]
+    },
+    {
+      "id": "TASK-048",
+      "phase": "PHASE-012",
+      "title": "Run the checks that the completed change requires",
+      "requirements": [
+        "REQ-007",
+        "REQ-036"
+      ],
+      "depends_on": [
+        "TASK-047"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/evidence/CHECKS.json",
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/evidence/CHECKS.json",
+        "../OntoKin-local/c277/checks/"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/check_local.py --timeout 14400 --output-dir ../OntoKin-local/c277/checks/NEW_NAME` in a clean detached worktree of the code-final revision, with `--full` and Node.js 22 first on PATH when the visual job applies.",
+        "Compare the failing test IDs, the failure blocks, the skips and the test count of the unit step with main's recorded run.",
+        "Build the specimens, the material set and the static assembly fresh from source and run tools/verify_parametric_glb.py, the Khronos validator and the Three.js viewer check on their GLBs, and look at the result.",
+        "Run the protocol cases, `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py`, `.venv/bin/python tools/chat_workflow.py check`, `.venv/bin/python tools/chat_workflow.py knowledge-summary --check` and `.venv/bin/python tools/check_authoring.py`.",
+        "Run `git diff --stat BASE HEAD -- tests docs/language-design examples` and read every changed path for an expectation or fixture of an existing route."
+      ]
+    },
+    {
+      "id": "TASK-049",
+      "phase": "PHASE-012",
+      "title": "Compare the preserved paths and audit every requirement and every changed file",
+      "requirements": [
+        "REQ-003",
+        "REQ-005",
+        "REQ-040",
+        "REQ-041"
+      ],
+      "depends_on": [
+        "TASK-048"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/evidence/PRESERVATION.json",
+        "docs/engineering/stage2-geometry-c277/REQUIREMENTS-AUDIT.md",
+        "docs/workflow/tasks/C277/task.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/evidence/PRESERVATION.json",
+        "docs/engineering/stage2-geometry-c277/REQUIREMENTS-AUDIT.md",
+        "docs/workflow/tasks/C277/task.json"
+      ],
+      "verification": [
+        "Run `git diff --stat BASE HEAD` for the preserved paths of this plan and expect no output.",
+        "Run `git diff --name-status BASE HEAD` and compare the list with the audit.",
+        "Read the audit's evidence for each acceptance line and open each cited record."
+      ]
+    },
+    {
+      "id": "TASK-050",
+      "phase": "PHASE-012",
+      "title": "Obtain the independent review of the completion candidate",
+      "requirements": [
+        "REQ-037"
+      ],
+      "depends_on": [
+        "TASK-049"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/evidence/review-2/ASSIGNMENT.md",
+        "docs/engineering/stage2-geometry-c277/evidence/review-2/REVIEW.md",
+        "docs/engineering/stage2-geometry-c277/evidence/review-2/RESPONSE.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/evidence/review-2/ASSIGNMENT.md",
+        "docs/engineering/stage2-geometry-c277/evidence/review-2/REVIEW.md",
+        "docs/engineering/stage2-geometry-c277/evidence/review-2/RESPONSE.md"
+      ],
+      "verification": [
+        "Read the review record against the candidate's commit and against the list of requirements due at that point.",
+        "Read `git log` and confirm that the reviewer wrote no file of the candidate other than its review.",
+        "After a fix, run the checks that the changed files affect and read the re-review."
+      ]
+    },
+    {
+      "id": "TASK-051",
+      "phase": "PHASE-013",
+      "title": "Integrate under the lease and verify the resulting main",
+      "requirements": [
+        "REQ-003",
+        "REQ-038"
+      ],
+      "depends_on": [
+        "TASK-050"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/INTEGRATION.json",
+        "STATUS.md",
+        "docs/workflow/CURRENT.json"
+      ],
+      "planned_targets": [
+        "Merge commit of the completion on main",
+        "docs/engineering/stage2-geometry-c277/INTEGRATION.json",
+        "STATUS.md and docs/workflow/CURRENT.json, the lines of the lease"
+      ],
+      "verification": [
+        "Read `git ls-remote origin refs/heads/main` after the merge and compare with the merge commit.",
+        "Read the pull request back with `gh pr view` and compare the merged head with the reviewed candidate.",
+        "Run `git diff --stat CANDIDATE MERGE -- ontokin tools tests examples pyproject.toml` and read it.",
+        "Run the named checks in a clean detached worktree of the resulting main."
+      ]
+    },
+    {
+      "id": "TASK-052",
+      "phase": "PHASE-013",
+      "title": "Resolve the branch and the worktrees",
+      "requirements": [
+        "REQ-038"
+      ],
+      "depends_on": [
+        "TASK-051"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage2-geometry-c277/INTEGRATION.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage2-geometry-c277/INTEGRATION.json, the branch and worktree disposition"
+      ],
+      "verification": [
+        "Run `git worktree list`, `git branch -a` and `git ls-remote --heads origin` and compare with the record.",
+        "Run `cmp` on the untracked requirements document and the committed blob before the fast-forward."
+      ]
+    },
+    {
+      "id": "TASK-053",
+      "phase": "PHASE-013",
+      "title": "Close the scope: handover conditions, status, learning and the closing report",
+      "requirements": [
+        "REQ-004",
+        "REQ-017",
+        "REQ-018",
+        "REQ-028",
+        "REQ-038",
+        "REQ-041"
+      ],
+      "depends_on": [
+        "TASK-052"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "STATUS.md",
+        "docs/workflow/CURRENT.json",
+        "docs/workflow/tasks/C277/task.json",
+        "docs/workflow/tasks/C277/SESSION.md"
+      ],
+      "planned_targets": [
+        "STATUS.md",
+        "docs/workflow/CURRENT.json",
+        "docs/workflow/tasks/C277/task.json",
+        "docs/workflow/tasks/C277/SESSION.md",
+        "Closing report in the session's reply to the owner"
+      ],
+      "verification": [
+        "Run `.venv/bin/python tools/chat_workflow.py check` and `.venv/bin/python tools/chat_workflow.py knowledge-summary --check`.",
+        "Run the plan helper's `show` and `validate` for this plan and put their result into the closing report.",
+        "Read `git ls-remote --heads origin` after the closing commit.",
+        "Read each handover condition of the closing report against the record that it cites."
+      ]
+    }
+  ],
+  "checks": [],
+  "completion": {
+    "implementation_commit": null,
+    "merge_commit": null,
+    "pull_request": null,
+    "branch_disposition": "active",
+    "evidence": []
+  },
+  "next_action": "TASK-006: write docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md from the requirements document's reproduction of RH2, then TASK-007: review, lease and documentation-only integration of the opening records.",
+  "scope_issue": null,
+  "sources": {
+    "requirements": {
+      "id": "TRD-20261130-6B197D3A",
+      "revision": 3,
+      "path": "TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md",
+      "sha256": "f6c0b5a47d7a4fa8dc1a8576ff31cb44d64f537b80470c739987e9edb86b7dc9",
+      "history": "The owner approved the presented revision 2 in conversation on 2026-11-30; revision 3 is its trd_done record."
+    },
+    "plan": {
+      "id": "PLAN-20261201-1DEE3381",
+      "approved_revision": 3,
+      "canonical_sha256": "5ecb19b879f718fcc98ace8551195925e0af9243bf19ce978fa3a51716ba0e2c",
+      "location": "Untracked in the owner's main checkout, Implementation_Plans/Plan_stage-2-geometry-and-basic-materials_2026-12-01_1DEE3381/ (DEC-004); not changed while the plan runs."
+    },
+    "sibling": {
+      "task": "C278",
+      "plan": "PLAN-20261201-74587994",
+      "requirements": "TRD-20261130-E9091DAD",
+      "branch": "work/c278-unreal-trial",
+      "owned_paths": [
+        "docs/engineering/unreal-trial-c278/",
+        "docs/engineering/unreal-editor-boundary/",
+        "examples/unreal-trial/",
+        "docs/workflow/tasks/C278/"
+      ],
+      "shared_link": "docs/engineering/semantic-export-c210/UNREAL-INTEROP.md (one added link)"
+    },
+    "reviewed_base": "95892ba5da8017b620b0c0cee13e5984041234b7",
+    "decisions_after_base": [
+      "The owner's approval of TRD-20261130-6B197D3A (presented revision 2; trd_done record revision 3) in conversation on 2026-11-30.",
+      "The owner's approval of PLAN-20261201-1DEE3381 at revision 1 with its decisions DEC-001 to DEC-021 as written, with the words \"I approve\", on 2026-11-30; recorded at revision 2 and marked ready at revision 3 (canonical SHA-256 5ecb19b879f718fcc98ace8551195925e0af9243bf19ce978fa3a51716ba0e2c).",
+      "The owner's approval of the sibling plan PLAN-20261201-74587994 (stage 1U) on 2026-11-30, whose DEC-006 states the same coordination rule as DEC-018 here.",
+      "The owner's instruction of 2026-11-30, given as a session goal in this Claude Code session at about 02:35Z on 2026-12-01: 'execute:' followed by a table naming PLAN-20261201-1DEE3381 (ready, revision 3, canonical SHA-256 5ecb19b879f718fcc98ace8551195925e0af9243bf19ce978fa3a51716ba0e2c) and PLAN-20261201-74587994 (ready, revision 3, canonical SHA-256 121912376eaeae7a2b51e9342e2685a5d72816c06cf2378cae0d6901704bdf38). Under DEC-003 this is the selection of this scope."
+    ]
+  },
+  "ownership": {
+    "owned_paths": [
+      "ontokin/parametric/",
+      "ontokin/authoring/",
+      "ontokin/semantic_export.py and the export, only if the entry-boundary probe requires it (DEC-006)",
+      "examples/authoring/",
+      "docs/engineering/parametric-geometry/",
+      "docs/engineering/authoring-interface/",
+      "docs/user-guide/authoring-interface.md",
+      "docs/engineering/stage2-geometry-c277/",
+      "docs/workflow/tasks/C277/",
+      "docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md and its one link in DECISION.md (written by this scope, which started first)",
+      "tools/verify_parametric_glb.py",
+      "tools/parametric_deviation_bound.py",
+      "tools/check_authoring.py",
+      "tests/test_parametric_*.py",
+      "tests/test_authoring_*.py"
+    ],
+    "integrator_only": [
+      "STATUS.md",
+      "docs/workflow/CURRENT.json",
+      "main"
+    ],
+    "shared_contracts": "The semantic sidecar contract ontokin.semantic-export/0.1 and the export belong to this scope; the Unreal trial (C278) changes no product contract and takes what it needs from main (both task records state this).",
+    "machine_load_rule": "When the machine's load makes the two scopes interfere, this scope's checkpoint is completed first and the trial runs after it.",
+    "trial_independence": "No requirement here waits for a result of the Unreal trial; a blocker of the trial is recorded in the trial's records and holds back no step here."
+  },
+  "time_box": {
+    "working_days_allowed": 3,
+    "definition": "A working day is a calendar day on which the scope's session worked, as the checkpoints show (DEC-016). The box is a scope-control proposal, not a measured duration and not a promise to finish the stage.",
+    "first_working_day": "2026-11-30",
+    "inspectable_result": "The three specimens as accepted source with their GLBs, sidecars and previews; the committed contract and tolerance table; the derived deviation bounds with their control; the validity, boundary, identity and repeated-build checks; the record of a model's edits of the prepared specimens; the phase table of the two exports; the corrected preview framing; and the dated exit decision with the estimate of the remaining work.",
+    "working_days_used": [
+      "2026-11-30"
+    ],
+    "estimate_after_exit_decision": null,
+    "smaller_result_or_revised_decision": null,
+    "result": null
+  },
+  "owner_decisions": [],
+  "blockers": [],
+  "owner_waivers": [],
+  "tracker_reports": [],
+  "learning": null
+}
