@@ -169,6 +169,16 @@ carries this record is later than every time in it.
   - Times in the records were several times estimated rather than observed: in the first records,
     at round 1 (O3) and at round 2 (N3). Each was replaced by an observed time. From this
     checkpoint on, a time is written only from command output or a commit.
+  - Commit `fb1f1f38` was made with a failing workflow check (TASK-022's artifact RESULTS.md did not
+    yet exist), because the session again read only the first line of the check's output. It was
+    fixed in `811efe61`. The full output is read before every commit.
+  - A shell loop whose arguments zsh did not split started six editor runs with an empty case.
+    They stopped at once and are kept as `runs/invalid-invocations-1`, not as trial runs. Later
+    loops run under bash with explicit arguments.
+  - The trial's editor runs started Unreal's crash reporter, which crashed and put system dialogs on
+    the owner's screen. The owner reported four. The session closed the two reporters its runs had
+    left open, and changed the launch form so that a run exits cleanly
+    (`evidence/ENGINE-SIDE-EFFECTS.json`).
 
 ## Environment
 

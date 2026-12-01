@@ -63,11 +63,17 @@ DEFAULT_EDITOR_PER_PROJECT = """\
 bThrottleCPUWhenNotForeground=False
 """
 
-# The engine sends usage data to Epic by default (BaseEditorSettings.ini, bSendUsageData=True).
-# The trial's project turns it off for itself; the owner's global editor settings are not touched.
+# The engine sends usage data and, when unattended, crash reports to Epic by default
+# (BaseEditorSettings.ini: bSendUsageData=True, bSendUnattendedBugReports=True). The trial's
+# project turns both off for itself; the owner's global editor settings are not touched. The
+# crash reporter that an unattended run started crashed on exit and put dialogs on the owner's
+# screen (2026-12-01); -nocrashreports did not prevent it (run first-start-3-nocrashreports).
 DEFAULT_EDITOR_SETTINGS = """\
 [/Script/UnrealEd.AnalyticsPrivacySettings]
 bSendUsageData=False
+
+[/Script/UnrealEd.CrashReportsPrivacySettings]
+bSendUnattendedBugReports=False
 """
 
 

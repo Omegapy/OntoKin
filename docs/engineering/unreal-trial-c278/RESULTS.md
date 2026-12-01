@@ -151,6 +151,18 @@ stage 5's engine work, which would be a semantic change with its own versioned d
   world's copy. It is connected again there before physics starts.
 - **Usage data.** The engine sends usage data to Epic by default. The trial's project turns that off
   for itself.
+- **Dialogs on the owner's screen.** Every run that crashed, or that hit a Chaos ensure, started Unreal's
+  crash reporter, which crashed on its own exit and showed the owner a macOS dialog.
+  - Twenty-three such reports name this session as responsible. The owner reported four of them.
+  - The kinematic route test trips a Chaos ensure in every run.
+  - Since 17:36Z the editor is launched through `-ExecCmds`, and the probe then exits cleanly
+    and starts no reporter.
+  - `-nocrashreports` and `bSendUnattendedBugReports=False` did not stop the reporter on this Mac.
+  - [ENGINE-SIDE-EFFECTS.json](evidence/ENGINE-SIDE-EFFECTS.json) maps each report to its run.
+- **Project file.** 5.8.4 reported the generated project as out of date because its Interchange plugin
+  references lacked the plugins' `SupportedTargetPlatforms`. No run accepted the update. The project
+  writer now includes them, and the editor leaves the file unchanged. This had no bearing on the
+  shutdown crash (ENGINE-SIDE-EFFECTS.json).
 
 ## Limits
 

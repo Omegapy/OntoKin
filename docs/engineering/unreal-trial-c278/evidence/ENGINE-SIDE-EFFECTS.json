@@ -1,0 +1,85 @@
+{
+  "schema": "ontokin.c278.engine-side-effects/1",
+  "date": "2026-12-01",
+  "summary": "Every editor run that ended in a crash, or that hit a Chaos ensure, started Unreal's crash reporter (CrashReportClient / CrashReportClientEditor). The reporter then crashed on its own exit (SIGSEGV in FOutputDeviceRedirector::IsRedirectingTo under ~FScheduler at exit()) and macOS showed the owner its crash dialog. 23 such reports carry 'claude' as the responsible process.",
+  "owner_reports": [
+    {
+      "file": "../OntoKin-local/c278/owner-reports/editor-crash-stack-1624Z.txt",
+      "sha256": "4a6eb42be57d077c3a92b6ce9ea12773a078387dcdcb19378640f6b4dff768a9",
+      "what": "the editor's crash dialog, pasted by the owner at about 16:24Z (Epic account identifiers removed by the C277 Director)",
+      "run": "first-start-2: the shutdown crash after 'LogExit: Exiting.' recorded in UNREAL-DEPENDENCY.json; same stack as its crash report (Slate text layout, ICU ubidi_close, FSlateAsyncTaskNotificationImpl under ~FTSTicker at exit)",
+      "probe_completed": true
+    },
+    {
+      "file": "../OntoKin-local/c278/owner-reports/crashreportclient-crash-1628Z.txt",
+      "sha256": "a30b3c153496b4b4909e618ee273c6b7fb71b27e4757faab246df5b92998647f",
+      "what": "the crash reporter's own crash (pid 60691), launched 16:28:48Z",
+      "run": "settings-2"
+    },
+    {
+      "file": "(relayed by the C277 Director; no copy)",
+      "what": "the crash reporter's own crash (pid 61685), launched 16:33:05.8Z",
+      "run": "import-calibration-1"
+    },
+    {
+      "file": "(relayed by the C277 Director; no copy)",
+      "what": "the crash reporter's own crash (pid 72640), launched 17:14:04.8Z, reported by the owner at about 17:24Z: 'it is still crashing'",
+      "run": "route-kinematic-judged-2 (a Chaos ensure; the run itself exited with 0)"
+    },
+    {
+      "file": "../OntoKin-local/c278/owner-reports/uproject-update-1700Z.diff",
+      "sha256": "2325c5c5a9eb0518e5ff50366d13eeef09e1c8ac67c59a1f15366ed221fc8cf7",
+      "what": "the owner's observation 'the project is out of date and it needs to be updated' and the owner's update of the owner-view copy at about 17:01Z",
+      "run": "every run on project trial-1"
+    }
+  ],
+  "crash_reporter_crash_logs": {
+    "count": 23,
+    "where": "the user's Library, Logs/DiagnosticReports, CrashReportClient*.ips",
+    "times_utc": {
+      "15:23:05Z": "diagnostic-nullrhi-1 (shutdown crash)",
+      "15:23:35Z": "diagnostic-nullrhi-1 (shutdown crash)",
+      "15:23:50Z": "diagnostic-nullrhi-1 (shutdown crash)",
+      "16:23:50Z": "first-start-2 (shutdown crash)",
+      "16:25:47Z": "not matched to a run of this scope",
+      "16:28:15Z": "settings-1 (shutdown crash)",
+      "16:28:55Z": "settings-2 (shutdown crash)",
+      "16:33:12Z": "import-calibration-1 (crash in SaveWorld)",
+      "16:44:17Z": "an exploratory documentation dump in the session's scratchpad (shutdown crash)",
+      "16:48:16Z": "route-kinematic-1 (Chaos ensure)",
+      "16:48:51Z": "route-kinematic-2 (Chaos ensure)",
+      "16:49:23Z": "route-kinematic-3 (error exit)",
+      "16:49:25Z": "route-kinematic-3 (error exit)",
+      "16:50:14Z": "route-kinematic-4 (Chaos ensure)",
+      "16:51:06Z": "route-kinematic-5 (Chaos ensure)",
+      "16:51:50Z": "route-kinematic-6 (Chaos ensure)",
+      "16:53:25Z": "route-kinematic-7-diagnostic (Chaos ensure)",
+      "16:54:29Z": "route-kinematic-8-diagnostic (Chaos ensure)",
+      "16:55:29Z": "route-kinematic-judged-1 (Chaos ensure)",
+      "17:14:13Z": "route-kinematic-judged-2 (Chaos ensure)",
+      "17:15:26Z": "route-kinematic-judged-3 (Chaos ensure)",
+      "17:34:42Z": "first-start-3-nocrashreports (shutdown crash)",
+      "17:36:08Z": "first-start-4-no-bug-reports (shutdown crash)"
+    }
+  },
+  "causes": {
+    "shutdown_crash": "With -ExecutePythonScript, a script that quits the editor makes it crash in its teardown (Slate async-task notification under ~FTSTicker at exit), with any renderer and with the project file fixed (first-start-3, first-start-4). Through -ExecCmds the same probe exits with 0 (first-start-5-exec-cmds).",
+    "chaos_ensure": "Every kinematic route-test run logs 'Ensure condition failed: SpatialData.SyncTimestamp < MarshallingManager.GetExternalTimestamp_External() || SpatialData.Operation != EPendingSpatialDataOperation::Delete' in Chaos::FPhysicsSolverBase::UpdateParticleInAccelerationStructure_External; physics-mode route runs and all case and replay runs log none.",
+    "error_exits": "import-calibration-1 (crash in SaveWorld) and route-kinematic-3 (script error, exit 1)."
+  },
+  "changes": {
+    "launch": "scripts/host/run_editor.py now defaults to --launch exec-cmds (verified: first-start-5-exec-cmds exited 0 and no crash reporter process appeared).",
+    "nocrashreports": "-nocrashreports is named in this build's libUnrealEditor-Core and is passed in every run, but did not stop the crash reporter on this Mac (first-start-3-nocrashreports).",
+    "unattended_bug_reports": "the project sets [/Script/UnrealEd.CrashReportsPrivacySettings] bSendUnattendedBugReports=False, which keeps unattended crash reports from being sent to Epic; it did not stop the crash reporter from starting (first-start-4-no-bug-reports).",
+    "remaining": "A kinematic route-test run would still trip the Chaos ensure and start a reporter; none is planned. An editor crash would still start one."
+  },
+  "project_out_of_date": {
+    "cause": "the first start's log: 'Project C278Trial requires update. Plugin Interchange SupportedTargetPlatforms value in project descriptor () differs from value in plugin descriptor (Win64, Linux, Mac)', and the same for InterchangeEditor; the installed .uplugin files declare SupportedTargetPlatforms Win64, Linux, Mac",
+    "fix": "make_project.py writes those SupportedTargetPlatforms for both plugin references (commit efe02b86)",
+    "verified": "projects trial-2 and trial-3: no 'requires update' line in the log, and the .uproject's SHA-256 is unchanged after a run (b3b7f47c\u2026)",
+    "accepted_by_any_run": "no: no run of this scope accepted the update; project/trial-1's .uproject still hashes to b5966aad\u2026 (the C277 Director's reading); the owner updated only the owner-view copy",
+    "relation_to_the_shutdown_crash": "none found: with the project fixed, the -ExecutePythonScript probe still crashed in its teardown (first-start-3, first-start-4); the destroyed notification belongs to FSlateAsyncTaskNotificationImpl (an asynchronous task's notification), not to the project-update prompt",
+    "judged_runs": "the judged runs used project trial-1, under which the prompt was pending in the unattended editor; the project descriptor names plugins and platforms only, and nothing in the runs' logs ties it to the physics or the capture"
+  },
+  "owner_processes_left_alone": "the owner's editors (pid 60111 from the launcher; pids 66513 and 67979 on the owner-view copy) were not signalled; the crash reporters that this scope's runs left open (pids 65023 and 77133) were ended with SIGTERM"
+}

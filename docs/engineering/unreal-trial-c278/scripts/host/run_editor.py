@@ -27,11 +27,12 @@ stopped before any script, after RequestExit(1), and the process still exited wi
 therefore succeeds only if every file named by --expect exists in the run directory afterwards,
 and the process exits with 0.
 
-Two launch forms exist. The default, -ExecutePythonScript, suits a script that does its work and
-returns: the Python plugin then issues QUIT_EDITOR by itself once the editor is idle, which cut off
-a tick-driven script after its second step (run import-calibration-2). With --launch exec-cmds the
-script is started by -ExecCmds="py SCRIPT" instead, which does not quit by itself; the script then
-quits the editor when its last step is done, and --timeout-s ends a run that hangs.
+Two launch forms exist. With --launch execute-python-script the Python plugin issues QUIT_EDITOR by
+itself once the script has returned and the editor is idle, which cut off a tick-driven script after
+its second step (run import-calibration-2), and a script that quits the editor itself makes it crash
+in its teardown. The default, --launch exec-cmds, starts the script with -ExecCmds="py SCRIPT",
+which does not quit by itself; the script quits the editor when its last step is done, and
+--timeout-s ends a run that hangs.
 
 The installed 5.8.4 editor also crashes in its static teardown after it logs "LogExit: Exiting."
 (Slate text layout, ICU BiDi close), with any renderer, and then exits with 1. With
@@ -69,9 +70,10 @@ DDC = LOCAL / "c278" / "ddc"
 # /usr/bin/xcode-select --print-path and /usr/bin/xcrun, which follow DEVELOPER_DIR, so the
 # editor is pointed at it for its own process only; the machine's selection is not changed.
 XCODE_DEVELOPER = LOCAL / "tools" / "xcode-26.1.1" / "Xcode.app" / "Contents" / "Developer"
-# -nocrashreports: the editor starts no CrashReportClient. Without it, a crash reporter started by
-# the trial's runs crashed itself on exit and put dialogs on the owner's screen (four reported on
-# 2026-12-01); a crash stays visible in the exit code, the log and the expected files.
+# -nocrashreports is a parameter that this build's libUnrealEditor-Core names, but on this Mac it
+# did not stop the crash reporter (run first-start-3-nocrashreports). The project's
+# bSendUnattendedBugReports=False (make_project.py) is what is meant to stop it; a crash stays
+# visible in the exit code, the log and the expected files.
 FLAGS = ["-unattended", "-nosplash", "-nosound", "-nocrashreports", "-stdout", "-FullStdOutLogOutput", "-NoLogTimes"]
 
 
@@ -113,7 +115,11 @@ def main() -> int:
     parser.add_argument("--no-xcode", action="store_true", help="do not set DEVELOPER_DIR even if Xcode 26.1.1 is present")
     parser.add_argument("--allow-shutdown-crash", action="store_true",
                         help="count a non-zero exit after 'LogExit: Exiting.' as a success when the expected files exist")
-    parser.add_argument("--launch", choices=["execute-python-script", "exec-cmds"], default="execute-python-script")
+    # Default exec-cmds since 2026-12-01 17:36Z: with -ExecutePythonScript the editor crashed in its
+    # teardown after the script quit it, and each crash started a crash reporter that crashed in turn
+    # and showed the owner a dialog; through -ExecCmds the probe exits with 0 and starts none
+    # (runs first-start-4-no-bug-reports and first-start-5-exec-cmds).
+    parser.add_argument("--launch", choices=["execute-python-script", "exec-cmds"], default="exec-cmds")
     parser.add_argument("--timeout-s", type=float, default=5400.0)
     args = parser.parse_args()
 

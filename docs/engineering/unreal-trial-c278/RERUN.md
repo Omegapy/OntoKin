@@ -69,9 +69,11 @@ Every editor step runs through one command form:
 | Engine settings | `scripts/editor/settings.py` | `settings.json` | TASK-014 |
 | Import of one object | `scripts/editor/import_case.py`, with `--launch exec-cmds --env C278_CASE=calibration --env C278_INPUTS=OntoKin-local/c278/inputs/NAME` | `import-measurement.json`, `identity-lookup.json`, `renders/` | TASK-015 |
 
-Tick-driven scripts, which wait for the editor between their steps, are started with
-`--launch exec-cmds`. With the default `-ExecutePythonScript` the Python plugin quits the editor
-by itself once the script file has returned.
+Every editor run uses `--launch exec-cmds`, the default since 2026-12-01 17:36Z. With
+`--launch execute-python-script` the Python plugin quits the editor by itself once the script file
+has returned. A script that quits the editor itself also makes it crash in its teardown, and the
+crash reporter that the crash starts shows a dialog (ENGINE-SIDE-EFFECTS.json). The runs before
+17:36Z record their launch form in `run.json`.
 
 The import is checked on the host:
 

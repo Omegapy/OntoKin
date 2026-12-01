@@ -28,8 +28,15 @@ its go or no-go are in [RESULTS.md](../unreal-trial-c278/RESULTS.md).
 - A script that waits for the editor's ticks is started with `-ExecCmds="py SCRIPT"`. With
   `-ExecutePythonScript`, the editor quits by itself once the script returns (IMPORT.json, engine
   findings).
-- The editor crashes in its teardown after "LogExit: Exiting." when it is quit from Python, and
-  exits with 1. A run's success is therefore judged by its expected files (RERUN.md).
+- Started with `-ExecutePythonScript`, the editor crashes in its teardown after "LogExit: Exiting."
+  when the script quits it, and exits with 1. Started with `-ExecCmds`, the same script exits it
+  cleanly. A run's success is judged by its expected files as well as its exit code (RERUN.md).
+- An editor crash, or a Chaos ensure such as the kinematic route test trips, starts Unreal's crash
+  reporter. On this Mac the reporter crashes on its own exit and shows a system dialog.
+  `-nocrashreports` and `bSendUnattendedBugReports=False` did not stop it (ENGINE-SIDE-EFFECTS.json).
+- A project whose Interchange plugin references lack the plugins' `SupportedTargetPlatforms` is
+  reported as out of date, and the editor offers to rewrite it. With them the file stays unchanged
+  (ENGINE-SIDE-EFFECTS.json).
 - The derived-data cache is redirected with `UE-LocalDataCachePath` and `-LocalDataCachePath`.
   The engine still writes logs, settings, crash reports and its Zen executables in the user's
   Library (UNREAL-DEPENDENCY.json).
