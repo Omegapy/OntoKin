@@ -159,6 +159,29 @@ Velocities are chosen so that one step of offset, 1/60 s, moves the crate by mor
 turns it by more than 0.01 rad, ten times the tolerances. A capture whose times are off by one
 step therefore fails.
 
+### Revision of 2026-12-01: the recording clock, and a validity rule
+
+In run `pendulum-run-6` the simulation was identical to runs `pendulum-run-4` and
+`pendulum-run-5`: the same angles occurred in the same order. After t = 2.53 s, however, the take's
+key times were seven frames later than the states they held. While it recorded, the editor logged
+hundreds of timecode-estimator warnings that the game thread could not keep up. Two editors that
+the owner had opened were running beside it at the time. The take's timeline therefore did not
+advance exactly with the simulation under load, although the clock source was the engine tick.
+
+From now on:
+
+- **Clock.** The recording clock source is `PLAY_EVERY_FRAME`, which advances the take exactly one
+  frame per engine tick. With the engine's fixed 60 Hz frame, that is one physics step.
+- **Validity rule.** A case run is valid only if `scripts/host/check_timeline.py` finds each
+  simulated part's samples regular over the judged interval: one sample at every step, with no gap
+  and no unchanged step. The judged interval is 0 to 0.40 s for the falling box, and 0 to 3.0 s for
+  the pendulum. An invalid run is kept and reported, not judged. Run `pendulum-run-6` is invalid
+  under this rule.
+- **Route test again.** The judged route test is repeated with this clock before any further case
+  run.
+
+The runs before this revision keep their results under their own settings.
+
 ### Results of the route test
 
 Both judged runs pass under the revised mapping ([CAPTURE-ROUTE.json](evidence/CAPTURE-ROUTE.json)).

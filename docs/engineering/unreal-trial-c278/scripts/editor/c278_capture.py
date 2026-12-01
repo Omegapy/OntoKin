@@ -93,8 +93,11 @@ def start_take(actors_by_key, log):
     project.set_editor_property("root_take_save_dir", folder)
     project.set_editor_property("take_save_dir", "{slate}_{take}")
     clock_names = [n for n in dir(unreal.UpdateClockSource) if n.isupper()]
-    if "TICK" in clock_names:
-        project.set_editor_property("recording_clock_source", unreal.UpdateClockSource.TICK)
+    # PLAY_EVERY_FRAME advances the take one frame per engine tick, whatever the wall clock does.
+    # With TICK, the take's timeline jumped seven frames ahead of the simulation under load
+    # (run pendulum-run-6), while the engine's timecode estimator warned that the game thread
+    # could not keep up.
+    project.set_editor_property("recording_clock_source", unreal.UpdateClockSource.PLAY_EVERY_FRAME)
     params.set_editor_property("project", project)
     # start_recording needs a base level sequence and a slate (run route-kinematic-1); the base
     # sequence is created in memory and never saved.
