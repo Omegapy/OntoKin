@@ -27,6 +27,8 @@ OP's words as that document reproduces them.
 | Approval of the requirements document that reproduces OP and RH. | The owner | 2026-11-30 |
 | Approval of PLAN-20261130-50B5C661 and the instruction to execute it, which selects scope C276. | The owner | 2026-11-30 |
 
+[Unreal Engine approval and the four answers reaffirmed (2026-11-30)](UNREAL-APPROVAL-AND-ANSWERS.md)
+
 ## Current priority
 
 The owner approved this wording, RH's suggested wording unchanged, as the wording of GOAL.md on
