@@ -6,7 +6,7 @@ The TRD states each requirement in full: its sources, its acceptance criteria an
 dependencies. This file does not restate them. The titles below are the TRD's own headings, and
 `task.json` records status and evidence. The committed copy of the TRD is byte-identical to
 the approved, untracked copy in the owner's main checkout. This was checked with `cmp` and
-`shasum -a 256` at about 02:55Z on 2026-12-01, before the declaration commit, as DEC-004 requires.
+`shasum -a 256` at about 02:50Z on 2026-12-01, before the declaration commit, as DEC-004 requires.
 
 ## Authority and selection
 
@@ -15,7 +15,7 @@ the approved, untracked copy in the owner's main checkout. This was checked with
 - The owner approved PLAN-20261201-74587994 on 2026-11-30, with its decisions DEC-001 to DEC-015
   as written and the words "I approve". The plan was then marked ready at revision 3, canonical
   SHA-256 `121912376eaeae7a2b51e9342e2685a5d72816c06cf2378cae0d6901704bdf38`. The plan helper's
-  `validate` read it back at 02:50Z on 2026-12-01 as ready, revision 3, that SHA-256, and
+  `validate` read it back at about 02:45Z on 2026-12-01 as ready, revision 3, that SHA-256, and
   validation `pass`.
 - At 2026-12-01T02:35Z the owner gave an instruction as a session goal in the C277 Director's
   Claude Code session: "execute:", followed by a table. The table names

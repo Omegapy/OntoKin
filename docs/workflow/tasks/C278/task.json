@@ -484,7 +484,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "examples/unreal-trial/calibration/main.ok",
         "examples/unreal-trial/falling-box/main.ok",
@@ -517,7 +517,7 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/declarations/calibration.json",
         "docs/engineering/unreal-trial-c278/declarations/falling-box.json",
@@ -546,7 +546,7 @@
       "depends_on": [
         "TASK-011"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/REFERENCE-AND-TOLERANCES.md"
       ],
@@ -570,7 +570,7 @@
       "depends_on": [
         "TASK-012"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/reference/README.md",
         "docs/engineering/unreal-trial-c278/compare/README.md",
@@ -1142,7 +1142,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-005: verify the record of REQ-002 that C277 wrote (docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md at 1b6d7ae67d56e9e4bd33e60ed65694aee54a9803) against this TRD's REQ-002 acceptance lines; meanwhile TASK-007 (host inspection) and PHASE-004 (engine-free inputs). The download waits until the record is on main.",
+  "next_action": "Wait for the record of REQ-002 on main (git ls-remote origin refs/heads/main); then TASK-005 (verify and cite it), TASK-006 (short independent review, lease, documentation-only integration of the opening records), then TASK-008 (download the Epic Games Launcher and report the owner's in-person steps).",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/299",
   "sources": {
     "requirements": {
@@ -1219,14 +1219,20 @@
       "intervals": [
         {
           "from": "2026-12-01T02:52Z",
-          "to": "2026-12-01T03:05Z",
-          "what": "TASK-007 host inspection and the reading of Epic's 5.8 pages"
+          "to": "2026-12-01T02:56Z",
+          "what": "TASK-007 host inspection and the reading of Epic's 5.8 pages (record committed at 02:56:08Z)"
         }
       ],
       "owner_wait": []
     },
     "engine_free_inputs": {
-      "intervals": []
+      "intervals": [
+        {
+          "from": "2026-12-01T02:56Z",
+          "to": "2026-12-01T03:10Z",
+          "what": "PHASE-004: sources, delivery, declarations, reference and tolerances, reference and comparison code with tests"
+        }
+      ]
     },
     "trial": {
       "box_prepared_environment_days": 2,

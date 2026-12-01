@@ -1,0 +1,410 @@
+{
+  "schema": "ontokin.c278.inputs/1",
+  "route": "ontokin.author/0.1 create (host command), then artifact glb and artifact semantic",
+  "interpreter": "OntoKin's .venv; the Unreal editor's interpreter is not used (REQ-009)",
+  "objects": [
+    {
+      "object": "calibration",
+      "source": {
+        "path": "examples/unreal-trial/calibration/main.ok",
+        "sha256": "sha256:e231937ec2cfb3d05b2f456725a98a3019e31c097e85cb5ae699af3f18cfae90",
+        "bytes": 2465
+      },
+      "bundle": {
+        "path": "examples/unreal-trial/calibration/bundle.json",
+        "sha256": "sha256:3cc6ea3e4ecbacf71da4795d5065e5e111fae07f73888c4fb8b45d55fa0dcc6f"
+      },
+      "accepted_revision": "sha256:3526317a654d91a492750835548652ca6d4fac7727631333d042ff9e101c7975",
+      "glb": {
+        "file": "calibration.glb",
+        "sha256": "sha256:c915b70215144bce9f45bc36c75129ccdc912fd1ad5996ee1715050c828f670c",
+        "bytes": 24404,
+        "target_contract": "ontokin.glb/0.2",
+        "generator": "OntoKin reference 0.4.0"
+      },
+      "sidecar": {
+        "file": "calibration.semantic.json",
+        "sha256": "sha256:1f009da5b6ba6ace59a0561aaaf2552c3880544c3b6df862027922ebcb4fdd9f",
+        "bytes": 18639,
+        "schema_version": "ontokin.semantic-export/0.1",
+        "profile": "construction-primitives/0.1"
+      },
+      "binding_checks": {
+        "glb_sha256_equals_handle": true,
+        "sidecar_sha256_equals_handle": true,
+        "binding_artifact_sha256_equals_glb": true,
+        "binding_artifact_bytes_equals_glb": true,
+        "binding_revision_equals_accepted": true,
+        "binding_source_revision_equals_main_ok": true,
+        "sidecar_schema": true,
+        "sidecar_profile": true,
+        "destination_execution_false": true
+      },
+      "parts": [
+        {
+          "path": "rig",
+          "element_id": "unreal-calibration/calibration/rig",
+          "glb_node": 0,
+          "glb_node_name": "rig",
+          "geometry": {
+            "kind": "box",
+            "size": [
+              0.4,
+              0.1,
+              0.25
+            ]
+          },
+          "physical": "no_body",
+          "collision": "disabled",
+          "motion": "prescribed"
+        },
+        {
+          "path": "rig.arm",
+          "element_id": "unreal-calibration/calibration/rig/arm",
+          "glb_node": 2,
+          "glb_node_name": "rig.arm",
+          "geometry": {
+            "kind": "box",
+            "size": [
+              0.22,
+              0.04,
+              0.05
+            ]
+          },
+          "physical": "no_body",
+          "collision": "disabled",
+          "motion": "prescribed"
+        },
+        {
+          "path": "rig.column",
+          "element_id": "unreal-calibration/calibration/rig/column",
+          "glb_node": 1,
+          "glb_node_name": "rig.column",
+          "geometry": {
+            "kind": "box",
+            "size": [
+              0.06,
+              0.3,
+              0.1
+            ]
+          },
+          "physical": "no_body",
+          "collision": "disabled",
+          "motion": "prescribed"
+        }
+      ],
+      "glb_animation": {
+        "channels": [
+          {
+            "animation": 0,
+            "node": 0,
+            "node_name": "rig",
+            "path": "translation",
+            "keys": 61,
+            "constant": true
+          },
+          {
+            "animation": 0,
+            "node": 0,
+            "node_name": "rig",
+            "path": "rotation",
+            "keys": 61,
+            "constant": true
+          },
+          {
+            "animation": 0,
+            "node": 1,
+            "node_name": "rig.column",
+            "path": "translation",
+            "keys": 61,
+            "constant": true
+          },
+          {
+            "animation": 0,
+            "node": 1,
+            "node_name": "rig.column",
+            "path": "rotation",
+            "keys": 61,
+            "constant": true
+          },
+          {
+            "animation": 0,
+            "node": 2,
+            "node_name": "rig.arm",
+            "path": "translation",
+            "keys": 61,
+            "constant": true
+          },
+          {
+            "animation": 0,
+            "node": 2,
+            "node_name": "rig.arm",
+            "path": "rotation",
+            "keys": 61,
+            "constant": true
+          }
+        ],
+        "any_varying": false
+      },
+      "scene": {
+        "name": "Calibration",
+        "duration_seconds": "1",
+        "gravity_m_per_s2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motion_authority": "OntoKin reference evaluator; destination receives baked playback only"
+      }
+    },
+    {
+      "object": "falling-box",
+      "source": {
+        "path": "examples/unreal-trial/falling-box/main.ok",
+        "sha256": "sha256:0a197cd30f3d6faa28542b47ead74d53e0b25bcd5d122fb97067bab179592768",
+        "bytes": 1273
+      },
+      "bundle": {
+        "path": "examples/unreal-trial/falling-box/bundle.json",
+        "sha256": "sha256:48ff30110f0c51588bbb46d18f120f71eabfd50f89b72aaee7150797a98deac3"
+      },
+      "accepted_revision": "sha256:48db56e69cebf3f39397eaf149acfb8298f29d2414f545c44fff01e99dae4f40",
+      "glb": {
+        "file": "falling-box.glb",
+        "sha256": "sha256:af3f05aa9ad44c03715c79ea20bce2fecd256f9e0ab2ea3eb806bf02990754d3",
+        "bytes": 24104,
+        "target_contract": "ontokin.glb/0.2",
+        "generator": "OntoKin reference 0.4.0"
+      },
+      "sidecar": {
+        "file": "falling-box.semantic.json",
+        "sha256": "sha256:babd68bb588d69229848e5c909c24c7cffaa249263a1a87ceb14ecd1baba8d95",
+        "bytes": 12304,
+        "schema_version": "ontokin.semantic-export/0.1",
+        "profile": "construction-primitives/0.1"
+      },
+      "binding_checks": {
+        "glb_sha256_equals_handle": true,
+        "sidecar_sha256_equals_handle": true,
+        "binding_artifact_sha256_equals_glb": true,
+        "binding_artifact_bytes_equals_glb": true,
+        "binding_revision_equals_accepted": true,
+        "binding_source_revision_equals_main_ok": true,
+        "sidecar_schema": true,
+        "sidecar_profile": true,
+        "destination_execution_false": true
+      },
+      "parts": [
+        {
+          "path": "crate",
+          "element_id": "unreal-falling-box/drop/crate",
+          "glb_node": 1,
+          "glb_node_name": "crate",
+          "geometry": {
+            "kind": "box",
+            "size": [
+              0.3,
+              0.2,
+              0.25
+            ]
+          },
+          "physical": "no_body",
+          "collision": "disabled",
+          "motion": "prescribed"
+        },
+        {
+          "path": "floor",
+          "element_id": "unreal-falling-box/drop/floor",
+          "glb_node": 0,
+          "glb_node_name": "floor",
+          "geometry": {
+            "kind": "box",
+            "size": [
+              3.0,
+              0.1,
+              3.0
+            ]
+          },
+          "physical": "no_body",
+          "collision": "disabled",
+          "motion": "prescribed"
+        }
+      ],
+      "glb_animation": {
+        "channels": [
+          {
+            "animation": 0,
+            "node": 0,
+            "node_name": "floor",
+            "path": "translation",
+            "keys": 121,
+            "constant": true
+          },
+          {
+            "animation": 0,
+            "node": 0,
+            "node_name": "floor",
+            "path": "rotation",
+            "keys": 121,
+            "constant": true
+          },
+          {
+            "animation": 0,
+            "node": 1,
+            "node_name": "crate",
+            "path": "translation",
+            "keys": 121,
+            "constant": true
+          },
+          {
+            "animation": 0,
+            "node": 1,
+            "node_name": "crate",
+            "path": "rotation",
+            "keys": 121,
+            "constant": true
+          }
+        ],
+        "any_varying": false
+      },
+      "scene": {
+        "name": "Drop",
+        "duration_seconds": "2",
+        "gravity_m_per_s2": [
+          0.0,
+          -9.81,
+          0.0
+        ],
+        "motion_authority": "OntoKin reference evaluator; destination receives baked playback only"
+      }
+    },
+    {
+      "object": "pendulum",
+      "source": {
+        "path": "examples/unreal-trial/pendulum/main.ok",
+        "sha256": "sha256:8229d492f4ea370c8f1fd5756b436c36a3aca63488d5bff6907fcbfe70698cd5",
+        "bytes": 1622
+      },
+      "bundle": {
+        "path": "examples/unreal-trial/pendulum/bundle.json",
+        "sha256": "sha256:091a24d00325f62d74c67744a2d49fb54961d21934816752c915c52dd5d690f1"
+      },
+      "accepted_revision": "sha256:725df94931fa7b60b158e6c1adc6cc8d6228f40b0035d22ec847faf91ea2e9d3",
+      "glb": {
+        "file": "pendulum.glb",
+        "sha256": "sha256:c9f63cbda44c68ea5c8b7e150e158b07902328d91504c18681e0ba6abff96d73",
+        "bytes": 32128,
+        "target_contract": "ontokin.glb/0.2",
+        "generator": "OntoKin reference 0.4.0"
+      },
+      "sidecar": {
+        "file": "pendulum.semantic.json",
+        "sha256": "sha256:57eb8a1e4f01ab3fcbbe7676c79bbe309c6f0f18ba8622990350770c6d9916c0",
+        "bytes": 13413,
+        "schema_version": "ontokin.semantic-export/0.1",
+        "profile": "construction-primitives/0.1"
+      },
+      "binding_checks": {
+        "glb_sha256_equals_handle": true,
+        "sidecar_sha256_equals_handle": true,
+        "binding_artifact_sha256_equals_glb": true,
+        "binding_artifact_bytes_equals_glb": true,
+        "binding_revision_equals_accepted": true,
+        "binding_source_revision_equals_main_ok": true,
+        "sidecar_schema": true,
+        "sidecar_profile": true,
+        "destination_execution_false": true
+      },
+      "parts": [
+        {
+          "path": "pendulum",
+          "element_id": "unreal-pendulum/swing/pendulum",
+          "glb_node": 0,
+          "glb_node_name": "pendulum",
+          "geometry": {
+            "kind": "box",
+            "size": [
+              0.1,
+              0.1,
+              0.1
+            ]
+          },
+          "physical": "no_body",
+          "collision": "disabled",
+          "motion": "prescribed"
+        },
+        {
+          "path": "pendulum.bar",
+          "element_id": "unreal-pendulum/swing/pendulum/bar",
+          "glb_node": 1,
+          "glb_node_name": "pendulum.bar",
+          "geometry": {
+            "kind": "box",
+            "size": [
+              0.04,
+              0.6,
+              0.04
+            ]
+          },
+          "physical": "no_body",
+          "collision": "disabled",
+          "motion": "prescribed"
+        }
+      ],
+      "glb_animation": {
+        "channels": [
+          {
+            "animation": 0,
+            "node": 0,
+            "node_name": "pendulum",
+            "path": "translation",
+            "keys": 181,
+            "constant": true
+          },
+          {
+            "animation": 0,
+            "node": 0,
+            "node_name": "pendulum",
+            "path": "rotation",
+            "keys": 181,
+            "constant": true
+          },
+          {
+            "animation": 0,
+            "node": 1,
+            "node_name": "pendulum.bar",
+            "path": "translation",
+            "keys": 181,
+            "constant": true
+          },
+          {
+            "animation": 0,
+            "node": 1,
+            "node_name": "pendulum.bar",
+            "path": "rotation",
+            "keys": 181,
+            "constant": true
+          }
+        ],
+        "any_varying": false
+      },
+      "scene": {
+        "name": "Swing",
+        "duration_seconds": "3",
+        "gravity_m_per_s2": [
+          0.0,
+          -9.81,
+          0.0
+        ],
+        "motion_authority": "OntoKin reference evaluator; destination receives baked playback only"
+      }
+    }
+  ],
+  "source_commit": "9aba16f46745f2a8769bcd06ec7de141373793e5",
+  "delivered_to": "../OntoKin-local/c278/inputs/delivery-1/ (location label; outside every checkout)",
+  "reproduction_check": {
+    "command": "deliver_inputs.py --out ../OntoKin-local/c278/scratch/reproduce-1 --check evidence/INPUTS.json",
+    "result": "reproduced: true (every GLB, sidecar and binding byte-identical)",
+    "at_utc": "2026-12-01T03:01:16Z"
+  }
+}

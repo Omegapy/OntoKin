@@ -24,7 +24,7 @@ The requirements document's own observations of 2026-11-30 were not used in its 
 ## Epic's requirements for the 5.8 line, as read then
 
 Epic's [macOS development requirements, 5.8](https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine?application_version=5.8)
-were read on 2026-12-01 at about 02:58Z in the desktop application's built-in browser. A
+were read on 2026-12-01 at about 02:54Z in the desktop application's built-in browser. A
 page-fetching subagent returned the same 5.8 row. The page's header names the 5.8
 documentation; the same page without the version query names 5.9.
 
@@ -57,7 +57,7 @@ The first start of the installed editor (TASK-009) is the test of both points.
 
 Source: [Install Unreal Engine, 5.8](https://dev.epicgames.com/documentation/en-us/unreal-engine/install-unreal-engine?application_version=5.8)
 and [Download Unreal Engine](https://www.unrealengine.com/en-US/download), read on 2026-12-01
-at about 02:55Z.
+at about 02:53Z.
 
 - **Launcher.** "To install Unreal Engine, you only need the Epic Games Launcher." Epic's
   download page links the macOS launcher installer at

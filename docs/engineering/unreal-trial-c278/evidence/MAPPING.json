@@ -1,0 +1,121 @@
+{
+  "schema": "ontokin.c278.mapping/1",
+  "status": "planned; the engine setting is confirmed or corrected in the installed build at TASK-014 and recorded here",
+  "declared": [
+    {
+      "value": "length",
+      "origin": "sidecar coordinates.length = m",
+      "engine": "engine units (cm)",
+      "conversion": "x 100"
+    },
+    {
+      "value": "axes and handedness",
+      "origin": "sidecar coordinates: right-handed, +Y up",
+      "engine": "left-handed, +Z up",
+      "conversion": "p_engine = 100 P p_source (P swaps Y and Z); R_engine = P R P; quaternion (w,x,y,z) -> (w,-x,-z,-y)"
+    },
+    {
+      "value": "part world pose at t=0",
+      "origin": "sidecar objects[].motion_binding.initial_world_pose",
+      "engine": "the imported actor's transform (location, rotation)",
+      "conversion": "as above"
+    },
+    {
+      "value": "part identity",
+      "origin": "sidecar objects[].element_id",
+      "engine": "an actor tag 'ontokin:<element-id>' written at import, and the identity lookup evidence/IDENTITY-LOOKUP.json",
+      "conversion": "none"
+    },
+    {
+      "value": "gravity",
+      "origin": "sidecar scene.gravity_m_per_s2 (or the declaration's control value)",
+      "engine": "World Settings: override global gravity, GlobalGravityZ",
+      "conversion": "(0, -g, 0) m/s^2 -> GlobalGravityZ = -100 g cm/s^2"
+    },
+    {
+      "value": "simulated dynamically",
+      "origin": "trial declaration",
+      "engine": "PrimitiveComponent SimulatePhysics = true, Mobility = Movable",
+      "conversion": "none"
+    },
+    {
+      "value": "static body",
+      "origin": "trial declaration",
+      "engine": "SimulatePhysics = false",
+      "conversion": "none"
+    },
+    {
+      "value": "mass",
+      "origin": "trial declaration",
+      "engine": "BodyInstance mass override (SetMassOverrideInKg)",
+      "conversion": "kg -> kg"
+    },
+    {
+      "value": "center of mass",
+      "origin": "trial declaration",
+      "engine": "BodyInstance COMNudge relative to the body's computed center of mass, which is the box proxy's center for a box proxy at the part origin",
+      "conversion": "m -> cm with P"
+    },
+    {
+      "value": "inertia",
+      "origin": "trial declaration",
+      "engine": "computed by the engine from the box proxy and the mass; compared with the declaration through the engine's own report of the inertia tensor; inertia conditioning disabled",
+      "conversion": "kg m^2 -> kg cm^2 (x 10^4), axes permuted by P"
+    },
+    {
+      "value": "collision proxy (box)",
+      "origin": "trial declaration",
+      "engine": "the static mesh body setup's simple collision: one box element (KBoxElem) with the declared size at the declared center; collision trace flag not 'use complex as simple'",
+      "conversion": "size (a, b, c) m -> (100 a, 100 c, 100 b) cm"
+    },
+    {
+      "value": "damping",
+      "origin": "trial declaration",
+      "engine": "BodyInstance LinearDamping, AngularDamping",
+      "conversion": "none"
+    },
+    {
+      "value": "initial velocities",
+      "origin": "trial declaration",
+      "engine": "none set (bodies start at rest); the engine's reported velocity at the first sample is recorded",
+      "conversion": "none"
+    },
+    {
+      "value": "hinge: parent and child sites",
+      "origin": "sidecar sites[] and joints[]",
+      "engine": "PhysicsConstraintComponent reference frames (positions and orientations) on the anchor and on the bar",
+      "conversion": "site positions m -> cm with P; axes with P"
+    },
+    {
+      "value": "hinge: axis",
+      "origin": "sidecar joints[].axis_in_parent_site",
+      "engine": "the constraint's single free or limited angular degree of freedom, with the frame's corresponding axis along the mapped hinge axis; the other two angular and all linear degrees locked",
+      "conversion": "axis with P"
+    },
+    {
+      "value": "hinge: limits",
+      "origin": "sidecar joints[].limits_rad",
+      "engine": "the angular limit of that degree of freedom",
+      "conversion": "rad -> deg; a symmetric limit of pi/2 maps to 90 degrees"
+    },
+    {
+      "value": "hinge: initial angle",
+      "origin": "sidecar joints[].initial_rad",
+      "engine": "implicit in the bar's imported pose at t=0 relative to the constraint frames",
+      "conversion": "none"
+    },
+    {
+      "value": "hinge enforced dynamically",
+      "origin": "trial declaration",
+      "engine": "the constraint is active during the simulation; collision between the constrained bodies disabled",
+      "conversion": "none"
+    },
+    {
+      "value": "physics step",
+      "origin": "trial (REFERENCE-AND-TOLERANCES.md)",
+      "engine": "fixed frame rate 60 Hz, no substepping, no asynchronous physics",
+      "conversion": "none"
+    }
+  ],
+  "engine_settings": null
+}

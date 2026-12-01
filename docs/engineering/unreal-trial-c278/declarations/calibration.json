@@ -1,0 +1,78 @@
+{
+  "schema": "ontokin.c278.trial-declaration/1",
+  "status": "Trial declaration (REQ-011, DEC-010). Values marked origin 'trial' are supplied by this trial because construction-0.1 and ontokin.semantic-export/0.1 cannot state them; they are not source meaning. Values marked origin 'sidecar' are read from the revision-bound sidecar by the committed editor scripts.",
+  "units": {
+    "length": "m",
+    "mass": "kg",
+    "time": "s",
+    "angle": "rad",
+    "inertia": "kg m^2",
+    "frames": "source frames: right-handed, +Y up (sidecar coordinates)"
+  },
+  "object": "calibration",
+  "binding": {
+    "source": "examples/unreal-trial/calibration/main.ok",
+    "source_sha256": "sha256:e231937ec2cfb3d05b2f456725a98a3019e31c097e85cb5ae699af3f18cfae90",
+    "accepted_revision": "sha256:3526317a654d91a492750835548652ca6d4fac7727631333d042ff9e101c7975",
+    "glb_sha256": "sha256:c915b70215144bce9f45bc36c75129ccdc912fd1ad5996ee1715050c828f670c",
+    "glb_bytes": 24404,
+    "sidecar_sha256": "sha256:1f009da5b6ba6ace59a0561aaaf2552c3880544c3b6df862027922ebcb4fdd9f",
+    "source_commit": "9aba16f46745f2a8769bcd06ec7de141373793e5"
+  },
+  "simulated": false,
+  "values": [
+    {
+      "value": "parts, their stable identities (element_id) and their GLB nodes",
+      "origin": "sidecar",
+      "where": "objects[].element_id, objects[].geometry_binding.node"
+    },
+    {
+      "value": "world placement and orientation of each part at t=0",
+      "origin": "sidecar",
+      "where": "objects[].motion_binding.initial_world_pose (equal to the GLB node transforms)"
+    },
+    {
+      "value": "box size of each part (visual geometry)",
+      "origin": "sidecar",
+      "where": "objects[].geometry.size"
+    },
+    {
+      "value": "pivot sites, one per part, away from the part's center",
+      "origin": "sidecar",
+      "where": "sites[] with path *.pivot, pose in the owning part's frame"
+    },
+    {
+      "value": "material sample: base color, metallic factor, roughness factor per part",
+      "origin": "sidecar",
+      "where": "objects[].geometry_binding.primitives[].material_values"
+    },
+    {
+      "value": "units and coordinate conventions",
+      "origin": "sidecar",
+      "where": "coordinates"
+    },
+    {
+      "value": "no physics: the calibration object is imported and measured, not simulated",
+      "origin": "trial",
+      "unit": null,
+      "frame": null,
+      "declared": {
+        "simulate_physics": false
+      }
+    }
+  ],
+  "parts": {
+    "rig": {
+      "element_id": "unreal-calibration/calibration/rig",
+      "glb_node": 0
+    },
+    "rig.arm": {
+      "element_id": "unreal-calibration/calibration/rig/arm",
+      "glb_node": 2
+    },
+    "rig.column": {
+      "element_id": "unreal-calibration/calibration/rig/column",
+      "glb_node": 1
+    }
+  }
+}
