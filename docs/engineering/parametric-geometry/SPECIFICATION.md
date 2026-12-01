@@ -1,0 +1,280 @@
+# Parametric geometry: profile `parametric-0.1`
+
+Status: **experimental**, C277 (stage 2 of the direction of 2026-11-30). Committed on 2026-11-30
+(America/Denver) before the first specimen is judged. A correction is a dated entry under
+"Changes" with its reason; the tolerance table of
+[C277's requirements](../../workflow/tasks/C277/REQUIREMENTS.md#tolerances-req-013-dec-009) is
+never loosened through it. The entry boundary and the identifiers are fixed in
+[ENTRY-BOUNDARY.md](ENTRY-BOUNDARY.md); the bound's derivation is in
+[DEVIATION-BOUND.md](DEVIATION-BOUND.md).
+
+## 1. What the profile is
+
+`parametric-0.1` is construction-0.1 (language 0.2) plus the constructors of section 3. A source
+unit enters it only by naming it:
+
+```text
+ontokin "0.2";
+module Wheel @ "wheel";
+profile "parametric-0.1";
+```
+
+Classes, parameters, derived values (`derive`), parts, keyed parts, sites, follows, joints,
+methods, functions and scenes keep their construction-0.1 meaning. The constructors of section 3
+resolve only inside a unit that names `parametric-0.1`, and they are evaluated, materialized and
+delivered only when the entry unit names it too; a construction-0.1 entry that reaches one
+through an imported class is refused with `OKL-E-CAPABILITY-UNSUPPORTED`.
+
+**Authority.** The curve or surface that the source denotes (section 4) is authoritative. A
+delivered mesh approximates it at a declared tessellation quality (section 5). The quality is set
+by the integer arguments of `revolve` and `loft` in the source; changing it changes the source
+text and the revision, but not the curve or surface that the source denotes, and no identity,
+name or path depends on it.
+
+**Units and frames.** Lengths are in the language's canonical metre after unit conversion
+(`mm` is allowed). Every geometry is expressed in the local frame of the object that owns it: a
+right-handed frame with axes X, Y, Z. A profile lies in that frame's XY plane. `revolve` turns a
+profile about the local +Y axis. `loft` places each section's profile in the plane `z = station`.
+The object's placement and follows position that frame in the world as in construction-0.1.
+
+## 2. Values
+
+| Type | Made by | Holds | Storable in a parameter |
+| --- | --- | --- | --- |
+| `Knot` | `knot(...)` | a name, a point in the profile plane, a joint kind | no |
+| `Profile` | `profile(...)` | a closure and an ordered list of knots | no |
+| `Section` | `section(...)` | a name, a station and a profile | no |
+| `Opening` | `opening(...)` | a name and four bounding names | no |
+| `Material` | `material(...)` | a name, a base color, a metallic and a roughness factor | no |
+| `Geometry` | `revolve(...)`, `loft(...)`, `mirror(...)` | an evaluated, validated recipe | as in construction-0.1, through `geometry = ...` |
+
+The new values are written inline in a `geometry = ...` expression. Dimensions that a client edits
+are ordinary `Length`, `Real`, `Int` and `Color` parameters whose authored literals the
+expressions use, so an edit is the existing edit of an authored literal.
+
+## 3. Constructors
+
+Arguments are positional. A name is a string of 1 to 64 characters from `a-z`, `0-9` and `-`,
+starting with a letter. All counts below are inclusive.
+
+| Constructor | Parameters | Limits | Diagnostics |
+| --- | --- | --- | --- |
+| `knot(name, position, joint)` | `String`, `Vec3<Length>`, `String` | `position` has `z = 0`; `abs(x)`, `abs(y)` at most 8 m; `joint` is `"smooth"` or `"sharp"` | `OKL-E-PARAMETRIC-KNOT` |
+| `profile(closure, k1, k2, ...)` | `String`, then `Knot` arguments in order | `closure` is `"open"` (2 to 64 knots) or `"closed"` (3 to 64 knots); names unique; consecutive knots at least 0.1 mm apart (and the last from the first when closed) | `OKL-E-PARAMETRIC-PROFILE` |
+| `section(name, station, profile)` | `String`, `Length`, `Profile` | `abs(station)` at most 8 m | `OKL-E-PARAMETRIC-SECTION` |
+| `opening(name, first_section, last_section, first_knot, last_knot)` | five `String` | names of a loft's sections and knots, see section 4.3 | `OKL-E-PARAMETRIC-OPENING` |
+| `material(name, base_color, metallic, roughness)` | `String`, `Color`, `Real`, `Real` | `metallic` and `roughness` in [0, 1]; color components in [0, 1]; alpha is 1 (opaque) | `OKL-E-PARAMETRIC-MATERIAL` |
+| `revolve(name, kind, profile, angular_steps, segment_divisions, material)` | `String`, `String`, `Profile`, `Int`, `Int`, `Material` | `kind` is `"closed_solid"` (closed profile) or `"open_surface"` (open profile); every knot has `x` at least 1 mm; `angular_steps` 8 to 512; `segment_divisions` 1 to 64 | `OKL-E-PARAMETRIC-REVOLVE`, `OKL-E-PARAMETRIC-KIND`, `OKL-E-PARAMETRIC-QUALITY`, `OKL-E-PARAMETRIC-VALIDITY` |
+| `loft(name, kind, caps, segment_divisions, section_divisions, material, s1, s2, ..., o1, ...)` | `String`, `String`, `String`, `Int`, `Int`, `Material`, then 2 to 32 `Section` arguments followed by 0 to 8 `Opening` arguments | `kind` is `"closed_solid"` or `"open_surface"`; `caps` is `"none"`, `"first"`, `"last"` or `"both"`; divisions 1 to 64 each; see section 4.3 | `OKL-E-PARAMETRIC-LOFT`, `-SECTION`, `-OPENING`, `-KIND`, `-QUALITY`, `-VALIDITY` |
+| `mirror(name, geometry, plane, boundary, join)` | `String`, `Geometry` (a `loft`), `String`, `String`, `String` | `plane` is `"yz"`, `"xz"` or `"xy"` (through the local origin); `boundary` names an outer boundary of the loft that lies in the plane; `join` is `"smooth"` or `"sharp"` | `OKL-E-PARAMETRIC-MIRROR` |
+
+A wrong argument count or type is `OKL-E-TYPE`. A geometry whose delivered mesh would pass
+200,000 triangles, or a scene whose parametric meshes together would pass 2,000,000 triangles,
+is refused with `OKL-E-RESOURCE` before any vertex is computed. A source cannot make any
+operation produce an unbounded number of segments, sections, openings or triangles: every count
+that sizes a mesh is bounded above.
+
+## 4. What the constructors denote
+
+### 4.1 The piecewise cubic profile
+
+Let the knots be `P0 ... Pn-1` in argument order (`n` knots). An open profile has the segments
+`Pi -> Pi+1` for `i = 0 ... n-2`; a closed profile also has `Pn-1 -> P0`, and its indices are
+taken modulo `n`.
+
+Each knot has an incoming and an outgoing tangent:
+
+- a **smooth** knot with neighbours on both sides has `Tin = Tout = (Pi+1 - Pi-1) / 2`;
+- a **sharp** knot has `Tin = Pi - Pi-1` and `Tout = Pi+1 - Pi`;
+- the first knot of an open profile has `Tout = P1 - P0`, and the last has `Tin = Pn-1 - Pn-2`,
+  whatever their joint.
+
+Segment `i` is the cubic Bézier curve with control points
+
+```text
+B0 = Pi,   B1 = Pi + Tout(i) / 3,   B2 = Pi+1 - Tin(i+1) / 3,   B3 = Pi+1
+```
+
+over the parameter `t` in [0, 1]. The curve passes through every knot. At a smooth knot it is
+continuous with its first derivative; at a sharp knot only with its position. A segment between
+two sharp knots is the straight line between them.
+
+### 4.2 Revolution
+
+`revolve` denotes the surface `S(t, θ) = (x(t) cos θ, y(t), -x(t) sin θ)` for each profile
+segment `(x(t), y(t))` and `θ` in [0, 2π): the profile turned once about the local +Y axis.
+Every knot has `x ≥ 1 mm`, so every control point does, and by the convex-hull property the
+curve never reaches the axis.
+
+- `kind = "closed_solid"` requires a closed profile. The surface bounds a solid ring (a solid of
+  genus 1, like a tire or a wheel with a bore). Its **positive thickness and absence of
+  self-intersection** are established by two checks: the sampled profile polygon at the declared
+  quality is simple, and its smallest distance between non-adjacent edges exceeds twice the
+  profile's stated chord bound, so the curve itself is simple and encloses an area; and
+  `x ≥ 1 mm` keeps the revolved copies of the profile disjoint.
+- `kind = "open_surface"` requires an open profile. Its free boundaries are the two circles of
+  its first and last knots, named by those knots.
+
+The seam is the half-plane `θ = 0`. It is delivered with duplicated vertices of identical
+positions; the closure check of section 6 welds exactly equal positions.
+
+### 4.3 Section loft
+
+The sections are given in strictly increasing station order. All their profiles have the same
+closure, the same number of knots, the same knot names in the same order and the same joint
+kinds; knot `k` of every section lies on the iso-curve named by knot `k`'s name. Let `Cs(u)` be
+section `s`'s profile, placed at `z = station(s)`, with `u` running over its segments as in 4.1.
+Across the sections the surface interpolates `Cs(u)` with the same cubic rule as 4.1 applied to
+the sections in order, every section treated as smooth: interior section tangents are
+`(Cs+1 - Cs-1) / 2`, and the first and last sections use one-sided tangents. With two sections
+the loft is ruled. Because the rule is linear in its data, the surface is exactly the piecewise
+bicubic Bézier patch net obtained by applying the across-section rule to the sections' Bézier
+control points (DEVIATION-BOUND.md, section 3).
+
+- **Caps.** With a closed profile, `caps` adds the flat region bounded by the first or the last
+  section's curve, or both. A cap requires that the section's sampled curve is star-shaped with
+  respect to its centroid (checked; `OKL-E-PARAMETRIC-VALIDITY` otherwise). The edge between a
+  cap and the side surface is a sharp edge, and it is the **named shared boundary** with the
+  section's name: both surfaces use the same sampled positions.
+- **Openings.** An opening removes the cells whose section span lies between `first_section`
+  and `last_section` and whose knot span lies between `first_knot` and `last_knot`, with
+  `first < last` in both orders; for a closed profile the knot span does not wrap. An opening
+  touches no outer boundary: neither the first or last section, nor, for an open profile, the
+  first or last knot. Two openings are separated by at least one section span or knot span in
+  both directions. The opening's boundary is a closed loop of four named surface curves:
+  `NAME:first_section`, `NAME:last_section`, `NAME:first_knot`, `NAME:last_knot`. No trimming of
+  arbitrary curves exists.
+- `kind = "closed_solid"` requires a closed profile, `caps = "both"` and no opening.
+  `kind = "open_surface"` is any other combination; its free boundaries are exactly its named
+  outer boundaries (the first and last section without a cap, the first and last knot of an
+  open profile) and its openings' loops.
+
+The seam of a closed profile is the iso-curve of its first knot, delivered with duplicated
+vertices of identical positions.
+
+### 4.4 Mirror
+
+`mirror` denotes the union of a loft and its reflection in the plane: `"yz"` reflects `x`,
+`"xz"` reflects `y`, `"xy"` reflects `z`. The named `boundary` is an outer boundary of the loft
+(its first or last section without a cap, or its first or last knot of an open profile) whose
+every control point lies in the plane; it becomes the **named shared boundary** of the two
+halves, which use the same sampled positions along it. The reflected half has its winding
+reversed so that both halves face the same side. `join = "smooth"` declares the boundary inside
+a smooth region and `"sharp"` declares a crease; the normal check of section 6 judges the
+declaration.
+
+### 4.5 Smooth regions and sharp edges
+
+A region is smooth except across its declared sharp edges: the iso-curves of sharp knots
+(revolution circles and loft curves), the cap boundaries, and a mirror boundary declared
+`"sharp"`. Vertex normals are the analytic surface normals `Su × Sv` (normalized, oriented
+outward for a closed solid and toward `+Su × +Sv` of the first half for an open surface), not
+averages of triangle normals. A vertex on a sharp edge is duplicated, once for each side, with
+that side's one-sided normal.
+
+## 5. Tessellation
+
+- **Subdivision rule.** Each cubic segment is divided into `segment_divisions` equal parameter
+  steps; each section span into `section_divisions` equal steps; a revolution into
+  `angular_steps` equal angles `2π k / angular_steps`. Each grid cell gives two triangles split
+  along the diagonal from its lower-left to its upper-right parameter corner. A cap is a fan from
+  the section's centroid (the mean of its sampled boundary points).
+- **Arithmetic.** Source values are converted once to IEEE-754 binary64; every curve and surface
+  point is evaluated in binary64 by the Bernstein form, in a fixed order. Positions and normals
+  are delivered as IEEE-754 binary32 little-endian, indices as unsigned 32-bit integers.
+- **Order of traversal.** Objects in canonical source-path order; within a geometry, regions in
+  the order side, first cap, last cap (and, for a mirror, the original half before the
+  reflected one); vertices row by row along `u`, rows in increasing `v`; triangles cell by cell
+  in the same order.
+- **Serialization.** The GLB's JSON is written with sorted keys and no insignificant
+  whitespace, padded to 4 bytes with spaces; the binary chunk with zeros. Equal source, quality
+  and implementation give byte-identical GLB and sidecar files.
+- **Ceilings.** Tessellation runs inside the compiler's construction step and is charged to its
+  ordinary work budget (one unit per vertex and per triangle) under the ordinary ceilings of
+  100,000 operations and 30,000 ms. No separate tessellation or asset-processing work exists.
+
+## 6. Validity (REQ-015)
+
+Every delivered mesh is checked before it is published; a failure refuses the request with
+`OKL-E-PARAMETRIC-VALIDITY`, and the accepted revision and its artifacts stay as they were.
+
+- Every coordinate and normal component is finite, every normal has length 1 within 1e-6.
+- Every triangle has an area of at least 1e-12 m² (nondegenerate).
+- Winding is consistent: after exactly equal positions are welded, every edge used by two
+  triangles is used once in each direction.
+- A declared **closed solid** is closed: after welding, every edge is used by exactly two
+  triangles, the signed volume is positive, and the welded mesh has Euler characteristic 0 for a
+  ring of revolution and 2 for a capped loft.
+- A declared **open surface** is not rejected for being open: after welding, its edges used by
+  one triangle form exactly the loops and curves of its named outer boundaries and openings, each
+  vertex of which lies on the named curve.
+- Corner normals at one welded position inside a smooth region agree within 0.01° (tolerance T8),
+  and across a declared sharp edge differ by more than 0.01° (T9).
+
+## 7. Identity (REQ-016)
+
+The identities, names and paths of objects, parts, regions, boundaries, sharp edges and
+openings come from the source: object paths and element identities as in construction-0.1, and
+the names given to `revolve`, `loft`, `mirror`, knots, sections and openings. No identity is
+derived from a vertex or triangle index, and a change of quality, which renumbers vertices and
+triangles, changes no identity.
+
+## 8. Delivery: `ontokin.parametric-glb/0.1`
+
+A glTF 2.0 GLB with:
+
+- one node for each object, named by its source path, with its world translation and rotation
+  at the evaluated initial state, and `extras.ontokin.element_id`;
+- one mesh per object with one primitive per region, each with `POSITION`, `NORMAL` and
+  indices, and one material per region whose `pbrMetallicRoughness` holds the region's base
+  color, metallic and roughness factors; box, sphere and empty geometry of construction-0.1 are
+  delivered as their existing meshes with the object's appearance color, metallic 0 and
+  roughness 0.7, as the construction exporter does;
+- document `extras.ontokin`: the contract, the profile, the program revision, the entry
+  source's SHA-256, and for each parametric object its regions, their tessellation quality,
+  their stated deviation bound in metres, its named boundaries, sharp edges, openings and shared
+  boundaries (each as the region and the vertex indices that lie on it), and the number format.
+
+The contract is static: a source of this profile that authors actions or events is refused at
+delivery with `OKL-E-CAPABILITY-UNSUPPORTED`, and joints are delivered at their initial values.
+
+**The stated bound.** The product states, for each region, the bound of DEVIATION-BOUND.md
+computed from its control data and quality, plus a fixed quantization term of 1e-6 m for the
+binary32 positions (coordinates are at most 8 m). The independent checker
+`tools/parametric_deviation_bound.py` computes the bound again without the product's
+tessellation code; its value is the one judged against 1.0 mm (tolerance T2).
+
+## 9. Semantic sidecar: `ontokin.semantic-export/0.2`
+
+A JSON document bound to one program revision and one GLB (by SHA-256): the profile, the units
+(metre, radian), each object's path, element identity, class and world placement, and each
+parametric geometry's evaluated recipe (operation, kind, knots with their names, positions and
+joints, sections with stations, openings, caps, mirror plane and join, quality, material
+factors), its regions and named boundaries. It records data, not meshes. The 0.1 sidecar keeps
+its contract; a request for it on a source of this profile is refused with
+`OKL-E-CAPABILITY-UNSUPPORTED`.
+
+## 10. Public identifiers added or changed
+
+| Identifier | Status | Reason |
+| --- | --- | --- |
+| `parametric-0.1` | new source profile | the entry boundary (ENTRY-BOUNDARY.md) |
+| `ontokin.parametric-glb/0.1` | new destination contract | `ontokin.glb/0.2` admits only empty, box and sphere geometry |
+| `ontokin.semantic-export/0.2` | new sidecar version | the 0.1 admission accepts only box, sphere and empty geometry |
+| `ontokin.author/0.2` | new interface version | the interface's public behavior changes (the new profile is reachable) |
+| `OKL-E-PARAMETRIC-*` | new diagnostic codes | the constructors' own failures |
+
+## 11. Supported behavior, limits and known failures
+
+- Experimental: profile, contract and sidecar may change by versioned decisions.
+- Supported: the constructors above; closed solids of revolution of genus 1; open surfaces of
+  revolution; lofts with caps and cell-aligned openings; one mirror of a loft; three-factor
+  opaque materials; static delivery.
+- Not supported: Boolean operations of solids, trimming by arbitrary curves, closed thin solids,
+  textures, normal maps, clearcoat, transparency, authored motion in delivery, revolutions that
+  reach the axis, and a profile point outside 8 m.
+- Known failures: none recorded yet. The checks of C277 record what they find.
+
+## Changes
+
+None.
