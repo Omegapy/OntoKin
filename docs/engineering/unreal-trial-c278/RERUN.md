@@ -84,8 +84,32 @@ The import is checked on the host:
 
 The same command with `--mirrored` is the control, and it must fail.
 
-The collision check, the capture route, the three cases and the replay are added here as their
-scripts are committed and run.
+### The route test, the cases and the replays
+
+| Step | Script and environment | Result | Then on the host |
+| --- | --- | --- | --- |
+| Route test | `scripts/editor/route_test.py`, `--env C278_MODE=kinematic` or `physics`, `--env C278_INPUTS=...` | `capture.json` | `scripts/host/route_prescription.py RUN`, then `compare/compare.py route-test RUN/capture.json RUN/prescription.json` |
+| Falling box | `scripts/editor/run_case.py`, `--env C278_CASE=falling-box --env C278_INPUTS=...` | `capture.json`, `setup.json` | `scripts/host/check_timeline.py RUN/capture.json --until 0.40 --parts unreal-falling-box/drop/crate`, then `compare/compare.py falling-box RUN/capture.json --inputs ... --rows` |
+| Control | the same with `--env C278_GRAVITY_M_S2=4.905` | the same | the same with `--gravity 4.905` |
+| Pendulum | `scripts/editor/run_case.py`, `--env C278_CASE=pendulum` | the same | `check_timeline.py ... --until 3.0 --parts unreal-pendulum/swing/pendulum/bar`, then `compare/compare.py pendulum ... --rows` |
+| Replay | `scripts/editor/replay_case.py`, `--env C278_CASE=... --env C278_CAPTURE=RUN/capture.json` | `replay.json` | `compare/compare.py replay RUN/capture.json REPLAY/replay.json` |
+| Identity | | | `compare/compare.py identity CAPTURE --sidecar INPUTS/CASE/CASE.semantic.json` for each capture and replay |
+| Diagnostic, not judged | `run_case.py` with `--env C278_DIAGNOSTIC_SUBSTEPS=N` | the same | the same as the case |
+
+All editor steps above use `--launch exec-cmds`. A case run is valid only if its timeline check
+exits 0.
+
+### Evidence
+
+```bash
+.venv/bin/python -B docs/engineering/unreal-trial-c278/scripts/host/case_evidence.py --runs OntoKin-local/c278/runs --inputs OntoKin-local/c278/inputs/NAME
+.venv/bin/python -B docs/engineering/unreal-trial-c278/scripts/host/results_evidence.py --runs OntoKin-local/c278/runs
+.venv/bin/python -B docs/engineering/unreal-trial-c278/scripts/host/record_outputs.py --dir RUN --label ../OntoKin-local/c278/runs/NAME --produced-by ... --source-revision ... --kind ...
+.venv/bin/python -B docs/engineering/unreal-trial-c278/scripts/host/verify_outputs.py --base DIR_HOLDING_OntoKin-local --second-copy SECOND_COPY
+```
+
+The three captures of each case are identical between runs, so a rerun should reproduce each
+capture's tracks exactly (`tracks_sha256` in FALLING-BOX.json and PENDULUM.json).
 
 ## Where the engine writes outside OntoKin-local
 

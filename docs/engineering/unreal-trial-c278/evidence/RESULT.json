@@ -1,0 +1,111 @@
+{
+  "schema": "ontokin.c278.result/1",
+  "task": "TASK-023",
+  "date": "2026-12-01",
+  "engine": {
+    "version": "5.8.4-58902052+++UE5+Release-5.8",
+    "editor_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
+    "xcode": "27.2 (27B52), outside Epic's stated range 26.0 to 26.3",
+    "metal_toolchain": "27B47"
+  },
+  "judged_runs_commit": "3018e96d",
+  "passed_in_all_three": {
+    "falling-box:import": true,
+    "pendulum:import": true,
+    "falling-box:physical_reconstruction": true,
+    "pendulum:physical_reconstruction": false,
+    "falling-box:capture": true,
+    "pendulum:capture": true,
+    "falling-box:identity": true,
+    "pendulum:identity": true,
+    "falling-box:replay": true,
+    "pendulum:replay": true
+  },
+  "go_no_go": {
+    "stage_3": {
+      "decision": "go",
+      "basis": "import and identity passed in every run; the declared conversion equals the shipped Interchange source; the mirror control fails"
+    },
+    "stage_5": {
+      "decision": "no-go at the declared settings (1/60 s, no substeps)",
+      "basis": "physical reconstruction failed for the pendulum in all three runs: angle over time 0.228 rad > 0.05 rad, amplitude 0.524 -> 0.299 rad in two periods with damping 0; capture, replay and the falling box passed",
+      "owner_decision_needed": "whether to adopt physics substepping or another revised setting (DEC-008); one diagnostic run passed every pendulum check at 8 substeps",
+      "separate_gate": "qualification of one wheel and axle before stage 5's car simulation (RH2; D15)"
+    }
+  },
+  "pendulum": {
+    "checks": {
+      "worst": {
+        "separation": 2.3392005832439243e-05,
+        "axis": 0.0,
+        "angle": 0.2282779082118787
+      },
+      "period_s": 1.2796120073800343,
+      "period_ref_s": 1.2915522781068547,
+      "observed_amplitude_after_two_periods_rad": 0.29927006433656433
+    },
+    "identical_tracks": true
+  },
+  "falling_box": {
+    "worst": {
+      "height": 0.03270016787284452,
+      "height_ratio": 0.9703313791163689,
+      "drift": 0.0,
+      "rotation": 9.882248408477068e-09
+    },
+    "control_exceeds_bound": true,
+    "identical_tracks": true
+  },
+  "diagnostics_not_judged": {
+    "pendulum-diagnostic-substeps-4": {
+      "substepping": {
+        "substepping": true,
+        "max_substep_delta_time": 0.004166666883975267,
+        "max_substeps": 4
+      },
+      "timeline_regular": true,
+      "passed": false,
+      "worst": {
+        "separation": 1.5092228407049221e-06,
+        "axis": 0.0,
+        "angle": 0.07137865663031068
+      },
+      "period_s": 1.2879110001834635,
+      "period_ref_s": 1.2915522781068547,
+      "amplitude_after_two_periods_rad": 0.4545682419838727,
+      "judged": false
+    },
+    "pendulum-diagnostic-substeps-8": {
+      "substepping": {
+        "substepping": true,
+        "max_substep_delta_time": 0.0020833334419876337,
+        "max_substeps": 8
+      },
+      "timeline_regular": true,
+      "passed": true,
+      "worst": {
+        "separation": 4.0466390491471813e-07,
+        "axis": 0.0,
+        "angle": 0.037195119826380685
+      },
+      "period_s": 1.2896499726650499,
+      "period_ref_s": 1.2915522781068547,
+      "amplitude_after_two_periods_rad": 0.4877595848341802,
+      "judged": false
+    }
+  },
+  "evidence": [
+    "IMPORT.json",
+    "IDENTITY-LOOKUP.json",
+    "COLLISION.json",
+    "CAPTURE-ROUTE.json",
+    "FALLING-BOX.json",
+    "PENDULUM.json",
+    "REPLAY.json",
+    "IDENTITY.json",
+    "RUNS.json",
+    "UNREAL-DEPENDENCY.json",
+    "OUTPUTS.json"
+  ],
+  "record": "RESULTS.md"
+}

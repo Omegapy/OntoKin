@@ -885,7 +885,7 @@
       "depends_on": [
         "TASK-022"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/RESULTS.md",
         "docs/engineering/unreal-trial-c278/evidence/RESULT.json",
@@ -902,7 +902,8 @@
         "Read the result record against RUNS.json, IMPORT.json, FALLING-BOX.json, PENDULUM.json, REPLAY.json and IDENTITY.json.",
         "Read the task record's tallies against the session checkpoints.",
         "When the outcome is a blocker, follow the recorded steps and expect the same observation."
-      ]
+      ],
+      "verification_result": "RESULTS.md and RESULT.json read against RUNS.json, IMPORT.json, FALLING-BOX.json, PENDULUM.json, REPLAY.json and IDENTITY.json: stage 3 go; stage 5 no-go at the declared settings (pendulum angle 0.228 rad > 0.05 rad in all three runs), with two diagnostic runs (4 and 8 substeps) recorded as not judged. No blocker is open; the stage 5 decision on a revised setting is the owner's (DEC-008)."
     },
     {
       "id": "TASK-024",
@@ -914,7 +915,7 @@
       "depends_on": [
         "TASK-023"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-editor-boundary/BOUNDARY.md",
         "docs/engineering/semantic-export-c210/UNREAL-INTEROP.md",
@@ -929,7 +930,8 @@
         "Read each statement of the document for its reference to an executed case or its mark that it was not tested.",
         "Run `git diff` on docs/engineering/semantic-export-c210/UNREAL-INTEROP.md and expect only the added link.",
         "Run the documentation verifier, `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py`."
-      ]
+      ],
+      "verification_result": "docs/engineering/unreal-editor-boundary/BOUNDARY.md: every statement cites evidence or says 'not tested'; git diff of UNREAL-INTEROP.md adds only the link (and its blank line); docs/README.md gains one index row; the documentation verifier passed."
     },
     {
       "id": "TASK-025",
@@ -941,7 +943,7 @@
       "depends_on": [
         "TASK-022"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/evidence/OUTPUTS.json",
         "docs/engineering/unreal-trial-c278/RERUN.md"
@@ -955,7 +957,8 @@
         "Recompute the size and the SHA-256 of each listed output and compare with the manifest.",
         "Compare the SHA-256 of the captures beside the clone with the SHA-256 of their second copy.",
         "Follow RERUN.md from a clean detached worktree with the pinned engine present and read what it reproduces."
-      ]
+      ],
+      "verification_result": "verify_outputs.py recomputed all 415 listed outputs (0 problems); the second copy on the Mac internal disk (129 files) equals its originals by SHA-256; RERUN.md documents every command. A rerun from a clean detached worktree is left to review 1, which runs in its own worktree."
     },
     {
       "id": "TASK-026",
@@ -1200,7 +1203,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-023: RESULTS.md and RESULT.json with the go/no-go for stage 3 (go) and stage 5 (no-go at the trial's settings: the hinge loses amplitude); then TASK-024 BOUNDARY.md, TASK-025 OUTPUTS, second copy and RERUN.md, then review 1.",
+  "next_action": "PHASE-008: REPORT.md, CHECKS.json, REQUIREMENTS-AUDIT.md and PRESERVATION.json; review 1 by a separate subagent in ../OntoKin-worktrees/c278-review (including a rerun of one judged case from a clean worktree); fix Q1 and Q2 were taken up; then PHASE-009 integration under the lease. Report the stage 5 decision to the owner once: adopt substepping (or another revised setting) for new judged runs, or close with the no-go.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/299",
   "sources": {
     "requirements": {
@@ -1333,7 +1336,8 @@
       "prepared_environment_days_used": [
         "2026-12-01"
       ],
-      "smaller_result_or_revised_decision": null
+      "smaller_result_or_revised_decision": null,
+      "note": "PHASE-005 to PHASE-007 ran on 2026-12-01 from 16:24:37Z (end of preparation) to about 17:31Z: one prepared-environment day of the box of two."
     }
   },
   "owner_decisions": [
