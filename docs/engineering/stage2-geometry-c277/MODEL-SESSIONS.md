@@ -61,7 +61,12 @@ read or write files and cannot run programs.
 | 4 | completion | a project with an instantiable component | construct a component through the public construction action, then edit it |
 
 The instructions of sessions 2 to 4 are written and committed before those sessions, after this
-record. No instructions contain a tool call or supply a second edit. A failed session stays in
+record. **Added on 2026-12-01, before session 2:** they are `sessions/INSTRUCTIONS-2-material-preview.md`,
+`INSTRUCTIONS-3-refusals.md` and `INSTRUCTIONS-4-construction.md`. Session 3's stale revision is the
+project's starting revision, which the launcher, acting as the scripted second client, replaces by
+an edit of `wheel_tire.flange_height` before the model starts; the session record names that edit.
+Session 4 uses the instrument housing, whose `Bezel` is a placeable component of the construction
+action. No instructions contain a tool call or supply a second edit. A failed session stays in
 the record, and no session is replaced silently.
 
 ## Sessions run
