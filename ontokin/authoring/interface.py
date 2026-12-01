@@ -334,6 +334,92 @@ class AuthoringInterface:
             return self._unknown(request_id, base, unknown, submitted=True)
         return self._edit_result(request_id, base, response, changes)
 
+    # -- the construction action (C277, DEC-012; the specification's section on instantiate) -------
+    def _op_instantiate(self, args):
+        request_id, base = args["request_id"], args["expected_revision"]
+        try:
+            program = self.service.read_program(self.project, base)
+        except Exception:
+            raise AuthoringError("not_found", f"The revision {base} is not in this project.",
+                                 "Instantiate against accepted_revision.")
+        try:
+            patches, path = self._construction_patch(program, args)
+        except AuthoringError as exc:
+            return self._refused_before_submission(request_id, base, exc)
+        changes = [{"path": path, "from": None, "to": f"part {args['name']}: {args['component']}"}]
+        try:
+            self._send("validate", f"{request_id}#base", program_revision=base, requested_level="evaluated")
+            response = self._send("edit", request_id, expected_program_revision=base, requested_level="evaluated",
+                                  patches=patches)
+        except _Unknown as unknown:
+            return self._unknown(request_id, base, unknown, submitted=True)
+        return self._edit_result(request_id, base, response, changes)
+
+    @staticmethod
+    def _construction_patch(program, args) -> tuple[list, str]:
+        from ..syntax02 import parse_source_unit
+        entry = program.entry
+        tree = parse_source_unit(entry)
+        classes = {node.data["name"]: node for node in tree.data["classes"]}
+        scene = tree.data.get("scene")
+        objects = [m for m in (scene.data["members"] if scene is not None else []) if m.kind == "object"]
+        found = [o for o in objects if o.data["name"] == args["assembly"]]
+        if len(found) != 1 or found[0].data.get("class_name") not in classes:
+            raise AuthoringError("not_instantiable", f"{args['assembly']!r} is no top-level object whose class the entry "
+                                 "declares.", "Name a top-level object of the entry as the assembly.")
+        assembly_class = classes[found[0].data["class_name"]]
+        if sum(1 for o in objects if o.data.get("class_name") == found[0].data["class_name"]) != 1:
+            raise AuthoringError("not_instantiable", f"The class of {args['assembly']!r} has more than one object.",
+                                 "Name an assembly whose class has one object.")
+        component = classes.get(args["component"])
+        params = {m.data["name"]: m for m in (component.data["members"] if component is not None else [])
+                  if m.kind == "param"}
+
+        def typed(name, type_name, arg=None):
+            node = params.get(name)
+            if node is None or node.data.get("visibility") != "public":
+                return False
+            kind = node.data["type"].data
+            return kind["name"] == type_name and (arg is None or [a.data["name"] for a in kind["args"]] == [arg])
+        if (component is None or component.data.get("visibility") != "public"
+                or not typed("parent_frame", "FrameRef") or not typed("offset", "Vec3", "Length")):
+            raise AuthoringError("not_instantiable", f"{args['component']!r} is no placeable component of the entry.",
+                                 "Name a public class of the entry with parameters parent_frame (FrameRef) and offset "
+                                 "(Vec3<Length>).")
+        values, seen = [], set()
+        for item in args.get("set", []):
+            name = item["param"]
+            if name in ("parent_frame", "offset") or name in seen or params.get(name) is None \
+                    or params[name].data.get("visibility") != "public":
+                raise AuthoringError("not_instantiable", f"{name!r} is not a parameter that instantiate can set on "
+                                     f"{args['component']!r}.", "Set public parameters of the component, each once, "
+                                     "other than parent_frame and offset.", param=name)
+            seen.add(name)
+            values.append((name, item["value"]))
+        members = {m.data.get("name") for m in assembly_class.data["members"]}
+        if args["name"] in members:
+            raise AuthoringError("duplicate_name", f"The assembly's class already has a member {args['name']!r}.",
+                                 "Choose a new name.", name=args["name"])
+        class_end, object_end = assembly_class.end, found[0].end
+        if entry.raw[class_end - 1:class_end] != b"}" or entry.raw[object_end - 1:object_end] != b"}":
+            raise AuthoringError("not_instantiable", "The assembly's class or object does not end with its closing brace.",
+                                 "Ask the host to check the source.")
+        name = args["name"]
+        # The part's declaration goes into the assembly's class; its placement and values go into the
+        # assembly's object as occurrence initializers, which an edit can change afterwards.
+        declaration = "\n".join([f'    public part {name} @ "{name.replace("_", "-")}": {args["component"]} {{',
+                                 "        parent_frame = self.frame;", "    }", ""])
+        x, y, z = (repr(float(v)) for v in args["offset"])
+        assignments = [f"{name}.offset = vec3({x}[m], {y}[m], {z}[m]);"] + [f"{name}.{p} = {v};" for p, v in values]
+        initializers = "    " + "\n        ".join(assignments) + "\n    "
+        base = {"source_id": entry.source_id, "source_revision": entry.revision, "expected_text": ""}
+        patches = [
+            {**base, "element_id": ["entry", tree.data["module_key"], "definitions", assembly_class.data["key"]],
+             "start_byte": class_end - 1, "end_byte": class_end - 1, "replacement": declaration},
+            {**base, "element_id": [tree.data["module_key"], scene.data["key"], found[0].data["key"]],
+             "start_byte": object_end - 1, "end_byte": object_end - 1, "replacement": initializers}]
+        return patches, f"{args['assembly']}.{name}"
+
     def _refused_before_submission(self, request_id, base, error: AuthoringError) -> dict:
         return {"request_id": request_id, "outcome": "refused", "reason": error.code, "base_revision": base,
                 "accepted_revision": self.accepted(), "submitted": False,

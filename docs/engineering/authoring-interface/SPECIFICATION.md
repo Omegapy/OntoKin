@@ -138,22 +138,29 @@ stays a host command.
   to 8, the part's position in the assembly's frame. `set`: at most 8 entries `{"param", "value"}`
   naming public parameters of the component other than `parent_frame` and `offset`, each value a
   source expression of at most 96 characters without `;`, `{`, `}` or a line break.
-- **What it does.** It inserts, before the closing brace of the assembly's class, the declaration
+- **What it does.** It makes one edit of the service with two insertions in the entry unit:
+  before the closing brace of the assembly's class, with the class definition's identity and its
+  writable span, the declaration
 
   ```text
       public part NAME @ "KEY": COMPONENT {
           parent_frame = self.frame;
-          offset = vec3(X[m], Y[m], Z[m]);
-          PARAM = VALUE;
       }
   ```
 
-  as one patch of one edit of the service, with the class definition's identity and its
-  writable span, so the expected-revision check, the request identity, reconciliation and the
-  at-most-once rule are the service's own. The numbers are written with Python's shortest
-  round-trip representation. The result is the concise edit result of an accepted edit, with
-  `source_changes` naming the new part's path (`ASSEMBLY.NAME`); the new part is listed among the
-  changed parts as `added`, and the existing parts keep their identities.
+  and, before the closing brace of the assembly's object, with the object's identity, the part's
+  placement and values as occurrence initializers, which a later `edit` can change:
+
+  ```text
+          NAME.offset = vec3(X[m], Y[m], Z[m]);
+          NAME.PARAM = VALUE;
+  ```
+
+  The expected-revision check, the request identity, reconciliation and the at-most-once rule are
+  the service's own. The numbers are written with Python's shortest round-trip representation.
+  The result is the concise edit result of an accepted edit, with `source_changes` naming the new
+  part's path (`ASSEMBLY.NAME`); the new part is listed among the changed parts as `added`, and the
+  existing parts keep their identities.
 - **Bounds.** One occurrence for each call; placeable components of the entry only; at most 8
   parameter values; the identifier patterns above; the ordinary ceilings and the tessellation
   budget of the profile.
