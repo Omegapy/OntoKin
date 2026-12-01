@@ -7,8 +7,14 @@ writes no second one (DEC-005). This check extracts every quotation of the recor
 quote lines, quoted spans in straight double quotes, and the body rows of each table whose header
 row also occurs in a requirements document. It looks for each one byte for byte in the section
 "Captured user intent" of this scope's TRD (stage 1U), then in the sibling TRD (stage 2), and,
-for one named span, in DECISION.md. It prints where each quotation was found and exits 1 if any
-is missing. A control alters the approval sentence and expects it not to be found.
+for one named span, in DECISION.md. Two quoted spans are names of sections ("Captured user
+intent", "Installation approval to record"); they are counted as heading names, and the sections are
+searched without their heading line, so that no quotation matches a heading by itself. It prints
+where each quotation was found and exits 1 if any is missing.
+
+Two controls (review 0, finding O7): the approval sentence altered by one character is absent from
+this TRD; and, for every quotation in turn, a copy of the record with that quotation altered by one
+character makes the extractor report the altered quotation missing.
 """
 from __future__ import annotations
 
@@ -26,33 +32,64 @@ APPROVAL = ("Alex approves downloading and installing Unreal Engine 5.8.4 on the
 
 
 def section(text: str, heading: str) -> str:
-    start = text.index(f"## {heading}\n")
-    return text[start:text.index("\n## ", start + 1)]
+    """The section's body without its own heading line."""
+    start = text.index(f"## {heading}\n") + len(f"## {heading}\n")
+    return text[start:text.index("\n## ", start)]
+
+
+HEADING_NAMES = ("Captured user intent", "Installation approval to record")
 
 
 def quotations(record: str, haystacks: list[str]) -> list[tuple[str, str]]:
+    """Block quote lines, quoted spans, and every line of each table that quotes a source.
+
+    A table quotes a source when any of its lines (header or body) occurs in a requirements
+    document; the record's own tables, none of whose lines occurs there, are not quotations.
+    """
     found: list[tuple[str, str]] = []
     lines = record.splitlines()
-    table_from_source = False
-    for i, line in enumerate(lines):
+    i = 0
+    while i < len(lines):
+        line = lines[i]
         if line.startswith("> "):
             found.append(("block quote", line[2:]))
+            i += 1
         elif line.startswith("|"):
-            if re.fullmatch(r"\|( --- \|)+", line):
-                continue
-            if i + 1 < len(lines) and re.fullmatch(r"\|( --- \|)+", lines[i + 1]):
-                table_from_source = any(line in h for h in haystacks)
-                if table_from_source:
-                    found.append(("table header", line))
-            elif table_from_source:
-                found.append(("table row", line))
+            table = []
+            while i < len(lines) and lines[i].startswith("|"):
+                table.append(lines[i])
+                i += 1
+            body = [row for row in table if not re.fullmatch(r"\|( --- \|)+", row)]
+            if any(row in h for row in body for h in haystacks):
+                found.append(("table header", body[0]))
+                found.extend(("table row", row) for row in body[1:])
         else:
-            table_from_source = False
+            i += 1
     prose = re.sub(r"\n(?![\n>|])", " ", record)
     for match in re.finditer(r'"([^"]+)"', prose):
         if ("quoted span", match.group(1)) not in found:
             found.append(("quoted span", match.group(1)))
     return found
+
+
+def locate(text: str, mine: str, sibling: str, decision: str) -> str:
+    if text in HEADING_NAMES:
+        return "heading name"
+    if text in mine:
+        return "this TRD"
+    if text in sibling:
+        return "sibling TRD only"
+    if text in decision:
+        return "DECISION.md"
+    return "missing"
+
+
+def alter(text: str) -> str:
+    """Change one character near the middle of a quotation (a letter or digit, else insert one)."""
+    for i in range(len(text) // 2, len(text)):
+        if text[i].isalnum():
+            return text[:i] + ("x" if text[i] != "x" else "y") + text[i + 1:]
+    return text + "x"
 
 
 def main() -> int:
@@ -61,22 +98,28 @@ def main() -> int:
     sibling = section(SIBLING.read_text(encoding="utf-8"), "Captured user intent")
     decision = DECISION.read_text(encoding="utf-8")
     counts = {"this TRD": 0, "sibling TRD only": 0, "DECISION.md": 0, "heading name": 0, "missing": 0}
-    for kind, text in quotations(record, [mine, sibling]):
-        if text in mine:
-            where = "this TRD"
-        elif text in sibling:
-            where = "sibling TRD only"
-        elif text in decision:
-            where = "DECISION.md"
-        elif text in ("Captured user intent", "Installation approval to record"):
-            where = "heading name"
-        else:
-            where = "missing"
+    found = quotations(record, [mine, sibling])
+    for kind, text in found:
+        where = locate(text, mine, sibling, decision)
         counts[where] += 1
         print(f"{where:17} {kind:12} {text[:100]}")
-    control = APPROVAL in record and APPROVAL in mine and APPROVAL.replace("5.8.4", "5.8.3") not in mine
-    print(f"counts: {counts}; control (approval sentence present, altered sentence absent): {control}")
-    return 0 if counts["missing"] == 0 and control else 1
+    control_sentence = APPROVAL in record and APPROVAL in mine and APPROVAL.replace("5.8.4", "5.8.3") not in mine
+    caught = 0
+    for kind, text in found:
+        if text in HEADING_NAMES:
+            caught += 1
+            continue
+        # a quoted span may wrap across lines in the record: match its spaces as any whitespace
+        pattern = re.escape(text).replace("\\ ", r"\s+")
+        altered_record = re.sub(pattern, lambda m: alter(text), record, count=1)
+        reported = [locate(t, mine, sibling, decision) for k, t in quotations(altered_record, [mine, sibling])]
+        if "missing" in reported:
+            caught += 1
+    control_extraction = caught == len(found)
+    print(f"counts: {counts}")
+    print(f"control 1 (approval sentence present, altered sentence absent): {control_sentence}")
+    print(f"control 2 (each quotation altered in a copy of the record is reported missing): {caught} of {len(found)}")
+    return 0 if counts["missing"] == 0 and control_sentence and control_extraction else 1
 
 
 if __name__ == "__main__":

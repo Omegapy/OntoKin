@@ -38,7 +38,8 @@ the approved, untracked copy in the owner's main checkout. This was checked with
   - what follows a confirmed need for software that the approval does not name, such as Xcode
     (REQ-006);
   - the use of another engine or engine family (REQ-022);
-  - the place of the second copy of the captures (DEC-013);
+  - the place of the second copy of the captures (DEC-013), since answered: "Mac internal disk" (see
+    `docs/engineering/unreal-trial-c278/OWNER-DECISIONS.md`);
   - a smaller result when the box of two prepared-environment days is passed (DEC-008);
   - the selection of any following scope.
 
@@ -50,7 +51,8 @@ the approved, untracked copy in the owner's main checkout. This was checked with
 
 RH2 reviewed main `95892ba5da8017b620b0c0cee13e5984041234b7`. The branch starts at the same
 revision. That revision was read from the remote with `git ls-remote --heads origin` at about
-2026-12-01T02:45Z, and no commit of main exists after it. GOAL's wording counts as approved, as
+2026-12-01T02:45Z, and at that time no commit of main existed after it. Main later moved through
+C277's opening integration (`c2b8864a`, `d9b167fa`, `209d56bb`), which this scope's branches merged. GOAL's wording counts as approved, as
 C276's owner-decisions record states. The decisions made after the base on which this scope
 relies are listed in `task.json` under `sources.decisions_after_base`.
 

@@ -14,7 +14,7 @@ The requirements document's own observations of 2026-11-30 were not used in its 
 | Graphics | Apple M3 Ultra, 60 cores, Metal 4 |
 | Memory | 96 GiB |
 | Clone's volume (engine, project, caches, captures, renders) | External solid-state APFS volume; about 2.54 TiB free |
-| Internal disk (launcher and its support files; proposed place of the second copy) | APFS; about 489 GiB free |
+| Internal disk (launcher and its support files; the second copy of the captures, as the owner chose) | APFS; about 489 GiB free |
 | Xcode | Not installed. Active developer directory `/Library/Developer/CommandLineTools`; `xcodebuild` "requires Xcode" |
 | Command line tools | 26.6.0 |
 | Metal shader compiler | Not found: `xcrun --find metal` reports "unable to find utility" |

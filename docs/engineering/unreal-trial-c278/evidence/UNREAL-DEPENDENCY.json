@@ -1,0 +1,70 @@
+{
+  "schema": "ontokin.c278.unreal-dependency/1",
+  "status": "incomplete: the launcher is installed; the engine is not yet installed (blocker B1, the owner's sign-in and agreements)",
+  "approval": {
+    "record": "docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md",
+    "on_main_since": "d9b167fad654cf0a381e4970f193adda1cbaaf97",
+    "note": "The owner's approval covers Unreal Engine 5.8.4 (or a recorded stable 5.8.x patch), the components of its installation and the launcher that Epic's distribution requires; it was not asked again."
+  },
+  "route": "Epic Games Launcher, as Epic's 5.8 page 'Install Unreal Engine' requires ('To install Unreal Engine, you only need the Epic Games Launcher.')",
+  "launcher": {
+    "source_page": "https://www.unrealengine.com/en-US/download",
+    "download_link": "https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncher.dmg?productName=unrealEngine",
+    "redirected_to": "https://epicgames-download1.akamaized.net/Builds/UnrealEngineLauncher/Installers/Mac/EpicInstaller-20.3.3.dmg?launcherfilename=EpicInstaller-20.3.3-unrealEngine.dmg",
+    "downloaded_at_utc": "2026-12-01T03:16:17Z to 03:16:20Z",
+    "file": {
+      "name": "EpicInstaller-20.3.3.dmg",
+      "bytes": 115248384,
+      "sha256": "d25d7344f3759ef820c3b3f27eab10e86bfaba22788f88d5b917f4937a429076",
+      "md5_equals_server_etag": "aaed9a74821cfa12e4239cce30cadb7d",
+      "kept_at": "../OntoKin-local/c278/downloads/launcher-1/ (location label)"
+    },
+    "image_checks": {
+      "software_license_agreement": false,
+      "format": "UDIF read-only compressed (zlib), CRC32 verified on attach",
+      "signature": "Developer ID Application: Epic Games International, S.a.r.l. (96DBZ92D3Y); notarization ticket stapled",
+      "gatekeeper": "accepted, source=Notarized Developer ID"
+    },
+    "installed": {
+      "application": "Epic Games Launcher.app",
+      "location": "/Applications (where the image's own Applications link points; the launcher is not placed beside the clone)",
+      "bundle_identifier": "com.epicgames.EpicGamesLauncher",
+      "version": "20.3.3",
+      "size_kib": 380828,
+      "main_executable": "Contents/MacOS/EpicGamesLauncher-Mac-Shipping",
+      "main_executable_sha256": "37ce9139228b56c2894394df709cbbc2751c492c106ee37cd403e81f53f80d2b",
+      "method": "ditto from the read-only mounted image; the image was then detached",
+      "installed_at_utc": "2026-12-01T03:16:55Z",
+      "verification": {
+        "spctl": "accepted, source=Notarized Developer ID",
+        "codesign_verify_deep_strict": "refused with 'resource fork, Finder information, or similar detritus not allowed': ditto carried the image's com.apple.FinderInfo attribute onto the bundle; the signature itself is accepted by Gatekeeper. Recorded, not repaired."
+      },
+      "shared_dependencies": "none changed: a self-contained application bundle; no package manager was used (memory-c272-homebrew-shared-dependency)",
+      "started_at_utc": "2026-12-01T03:17:10Z"
+    },
+    "elsewhere_on_the_machine": "The launcher keeps its support files and caches in the user's Library (Application Support and Caches under Epic); they are listed with their sizes once the installation is complete."
+  },
+  "engine": {
+    "requested_version": "5.8.4",
+    "location_requested": "../OntoKin-local/tools/unreal-engine-5.8.4/ (created empty at 2026-12-01T03:16Z)",
+    "components_requested": {
+      "selected": [
+        "Core Components (Required)"
+      ],
+      "left_out": [
+        "Starter Content",
+        "Templates and Feature Packs",
+        "Engine Source",
+        "Editor symbols for debugging",
+        "every Target Platform"
+      ],
+      "reasons": "HOST-INSPECTION.md, 'The installation route'"
+    },
+    "component_sizes_shown": null,
+    "reported_version": null,
+    "reported_build": null,
+    "editor_executable_sha256": null,
+    "embedded_python": null,
+    "installed_at": null
+  }
+}
