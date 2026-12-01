@@ -1,0 +1,685 @@
+{
+ "schema": "ontokin.c279.body-section-shape/1",
+ "statement": "The body section evaluated by the independent shape evaluation, the deviation bound and the GLB checker at the four dimension sets (TASK-021, DEC-009). The first form uses documented knot placement alone (every knot 'smooth'; the existing rules of sections 4.1 and 4.3).",
+ "trials": [
+  {
+   "form": "knot placement alone",
+   "source": "docs/engineering/stage3-first-shell-c279/checks/body_source.py --means placement (at the commit that records this trial)",
+   "bundle_sha256": "827aca88b5f6a938e8bbd2f8f7528349acfaafacb9967e70f60594c15bbe4aeb",
+   "command": ".venv/bin/python -B docs/engineering/stage3-first-shell-c279/checks/body_section_eval.py --output-dir ../OntoKin-local/c279/body-section/placement-trial-2",
+   "output": {
+    "file": "OntoKin-local/c279/body-section/placement-trial-2/RESULTS.json",
+    "sha256": "be863cbd73f18c6a447be5837f03ed73a47a3889ebc67e0d6513aed74d1298d3",
+    "bytes": 35621
+   },
+   "sets": [
+    {
+     "set": "base",
+     "wheelbase_m": 2.6,
+     "overall_height_m": 1.45,
+     "edits": [],
+     "glb_sha256": "c0282df4e814a72a4344d6b1ef34d6ae90e755771c8bdc590c3e5e43a1263cba",
+     "sidecar_sha256": "9717e2910c3667b245f412e1a40a9cde4f13a1a4d14b8d7370f5e97527811c6b",
+     "rows": [
+      {
+       "row": "E1",
+       "name": "body_width_m",
+       "measured": 1.847569897620291,
+       "expected": 1.8,
+       "departure": 0.04756989762029096,
+       "passed": false
+      },
+      {
+       "row": "E1",
+       "name": "overall_height_m",
+       "measured": 1.5010659696354933,
+       "expected": 1.45,
+       "departure": 0.05106596963549337,
+       "passed": false
+      },
+      {
+       "row": "E1",
+       "name": "lowest_point_m",
+       "measured": 0.12786277410725144,
+       "expected": 0.14,
+       "departure": -0.012137225892748571,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the roof's centre line is level at the overall height",
+       "departure": 0.01099246662855169,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the cabin strip stays at or below the overall height",
+       "departure": 0.05106596963549337,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the front body stays at or below the hood's highest knot (cowl, 900 mm)",
+       "departure": 0.0018515110015868697,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the floor's edge is level at the ground clearance from the cowl to the bumper",
+       "departure": 0.0,
+       "passed": true
+      },
+      {
+       "row": "E2",
+       "name": "the front body stays within the half width",
+       "departure": 0.02378494881014548,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the front body ends at the overall length",
+       "departure": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B1",
+       "name": "front body and cabin at the cowl",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B1",
+       "name": "car.cabin: mirror boundary 'top-centre' lies in the plane",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "S1",
+       "name": "car.cabin: the reflected half is the reflection of the source half",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B1",
+       "name": "car.front: mirror boundary 'top-centre' lies in the plane",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "S1",
+       "name": "car.front: the reflected half is the reflection of the source half",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B2",
+       "name": "front arch: centre (leg midpoint) at the axle station",
+       "measured": 3.45,
+       "expected": 3.45,
+       "departure": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B2",
+       "name": "front arch: crown above the axle station",
+       "measured": 3.45,
+       "expected": 3.45,
+       "departure": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B2",
+       "name": "front arch: clearance at the crown",
+       "measured": 0.04500000000000004,
+       "expected": 0.045,
+       "departure": 4.163336342344337e-17,
+       "passed": true
+      },
+      {
+       "row": "B2",
+       "name": "front arch: clearance everywhere at least its minimum",
+       "measured": 0.023232201728643653,
+       "expected": 0.02,
+       "departure": -0.003232201728643653,
+       "passed": true
+      },
+      {
+       "row": "S1",
+       "name": "the body's extents about the centre plane",
+       "departure": 0.0,
+       "passed": true
+      }
+     ],
+     "deviation_bound_m": {
+      "cabin-strip": 0.0025020379977695826,
+      "cabin-strip:mirror": 0.0025020379977695826,
+      "front-body": 0.00433475861339184,
+      "front-body:mirror": 0.00433475861339184
+     },
+     "verify_parametric_glb_passed": true,
+     "normals": {
+      "passed": false,
+      "problems": [
+       "146 triangles have a corner normal on their back side"
+      ]
+     },
+     "passed": {
+      "shape": false,
+      "deviation_bound": false,
+      "structure": true,
+      "normals": false
+     }
+    },
+    {
+     "set": "wheelbase",
+     "wheelbase_m": 2.7,
+     "overall_height_m": 1.45,
+     "edits": [
+      {
+       "set": [
+        {
+         "path": "car.wheelbase",
+         "value": "2700[mm]"
+        }
+       ],
+       "outcome": "accepted",
+       "reason": null
+      }
+     ],
+     "glb_sha256": "8277bd97f9a1674eccf26fa305046d4a4b3352db7b7af32dd4249241c6ba93e4",
+     "sidecar_sha256": "4e796b86453522d759efb4861e78510ef519583872a45d4706e5cd68d141e20e",
+     "rows": [
+      {
+       "row": "E1",
+       "name": "body_width_m",
+       "measured": 1.847569897620291,
+       "expected": 1.8,
+       "departure": 0.04756989762029096,
+       "passed": false
+      },
+      {
+       "row": "E1",
+       "name": "overall_height_m",
+       "measured": 1.5010659696354933,
+       "expected": 1.45,
+       "departure": 0.05106596963549337,
+       "passed": false
+      },
+      {
+       "row": "E1",
+       "name": "lowest_point_m",
+       "measured": 0.12786277410725144,
+       "expected": 0.14,
+       "departure": -0.012137225892748571,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the roof's centre line is level at the overall height",
+       "departure": 0.01099246662855169,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the cabin strip stays at or below the overall height",
+       "departure": 0.05106596963549337,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the front body stays at or below the hood's highest knot (cowl, 900 mm)",
+       "departure": 0.0018515110015868697,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the floor's edge is level at the ground clearance from the cowl to the bumper",
+       "departure": 0.0,
+       "passed": true
+      },
+      {
+       "row": "E2",
+       "name": "the front body stays within the half width",
+       "departure": 0.02378494881014548,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the front body ends at the overall length",
+       "departure": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B1",
+       "name": "front body and cabin at the cowl",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B1",
+       "name": "car.cabin: mirror boundary 'top-centre' lies in the plane",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "S1",
+       "name": "car.cabin: the reflected half is the reflection of the source half",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B1",
+       "name": "car.front: mirror boundary 'top-centre' lies in the plane",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "S1",
+       "name": "car.front: the reflected half is the reflection of the source half",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B2",
+       "name": "front arch: centre (leg midpoint) at the axle station",
+       "measured": 3.5500000000000003,
+       "expected": 3.5500000000000003,
+       "departure": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B2",
+       "name": "front arch: crown above the axle station",
+       "measured": 3.5500000000000003,
+       "expected": 3.5500000000000003,
+       "departure": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B2",
+       "name": "front arch: clearance at the crown",
+       "measured": 0.04500000000000004,
+       "expected": 0.045,
+       "departure": 4.163336342344337e-17,
+       "passed": true
+      },
+      {
+       "row": "B2",
+       "name": "front arch: clearance everywhere at least its minimum",
+       "measured": 0.023232201728644097,
+       "expected": 0.02,
+       "departure": -0.003232201728644097,
+       "passed": true
+      },
+      {
+       "row": "S1",
+       "name": "the body's extents about the centre plane",
+       "departure": 0.0,
+       "passed": true
+      }
+     ],
+     "deviation_bound_m": {
+      "cabin-strip": 0.002504065317584199,
+      "cabin-strip:mirror": 0.002504065317584199,
+      "front-body": 0.00433475861339184,
+      "front-body:mirror": 0.00433475861339184
+     },
+     "verify_parametric_glb_passed": true,
+     "normals": {
+      "passed": false,
+      "problems": [
+       "146 triangles have a corner normal on their back side"
+      ]
+     },
+     "passed": {
+      "shape": false,
+      "deviation_bound": false,
+      "structure": true,
+      "normals": false
+     }
+    },
+    {
+     "set": "height",
+     "wheelbase_m": 2.6,
+     "overall_height_m": 1.5,
+     "edits": [
+      {
+       "set": [
+        {
+         "path": "car.wheelbase",
+         "value": "2600[mm]"
+        },
+        {
+         "path": "car.overall_height",
+         "value": "1500[mm]"
+        }
+       ],
+       "outcome": "accepted",
+       "reason": null
+      }
+     ],
+     "glb_sha256": "50305e223ceeb4110063c6cbe1fa07edd69d93b59e37623c0710397d0684cc3e",
+     "sidecar_sha256": "73588d28eb2ef6627066cae88875726e73da4134ca3ad31e27c43170862c8315",
+     "rows": [
+      {
+       "row": "E1",
+       "name": "body_width_m",
+       "measured": 1.847569897620291,
+       "expected": 1.8,
+       "departure": 0.04756989762029096,
+       "passed": false
+      },
+      {
+       "row": "E1",
+       "name": "overall_height_m",
+       "measured": 1.5558835139407288,
+       "expected": 1.5,
+       "departure": 0.05588351394072877,
+       "passed": false
+      },
+      {
+       "row": "E1",
+       "name": "lowest_point_m",
+       "measured": 0.12786277410725144,
+       "expected": 0.14,
+       "departure": -0.012137225892748571,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the roof's centre line is level at the overall height",
+       "departure": 0.012029491782188373,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the cabin strip stays at or below the overall height",
+       "departure": 0.05588351394072877,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the front body stays at or below the hood's highest knot (cowl, 900 mm)",
+       "departure": 0.0018515110015868697,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the floor's edge is level at the ground clearance from the cowl to the bumper",
+       "departure": 0.0,
+       "passed": true
+      },
+      {
+       "row": "E2",
+       "name": "the front body stays within the half width",
+       "departure": 0.02378494881014548,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the front body ends at the overall length",
+       "departure": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B1",
+       "name": "front body and cabin at the cowl",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B1",
+       "name": "car.cabin: mirror boundary 'top-centre' lies in the plane",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "S1",
+       "name": "car.cabin: the reflected half is the reflection of the source half",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B1",
+       "name": "car.front: mirror boundary 'top-centre' lies in the plane",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "S1",
+       "name": "car.front: the reflected half is the reflection of the source half",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B2",
+       "name": "front arch: centre (leg midpoint) at the axle station",
+       "measured": 3.45,
+       "expected": 3.45,
+       "departure": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B2",
+       "name": "front arch: crown above the axle station",
+       "measured": 3.45,
+       "expected": 3.45,
+       "departure": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B2",
+       "name": "front arch: clearance at the crown",
+       "measured": 0.04500000000000004,
+       "expected": 0.045,
+       "departure": 4.163336342344337e-17,
+       "passed": true
+      },
+      {
+       "row": "B2",
+       "name": "front arch: clearance everywhere at least its minimum",
+       "measured": 0.023232201728643653,
+       "expected": 0.02,
+       "departure": -0.003232201728643653,
+       "passed": true
+      },
+      {
+       "row": "S1",
+       "name": "the body's extents about the centre plane",
+       "departure": 0.0,
+       "passed": true
+      }
+     ],
+     "deviation_bound_m": {
+      "cabin-strip": 0.00269623141154573,
+      "cabin-strip:mirror": 0.00269623141154573,
+      "front-body": 0.00433475861339184,
+      "front-body:mirror": 0.00433475861339184
+     },
+     "verify_parametric_glb_passed": true,
+     "normals": {
+      "passed": false,
+      "problems": [
+       "146 triangles have a corner normal on their back side"
+      ]
+     },
+     "passed": {
+      "shape": false,
+      "deviation_bound": false,
+      "structure": true,
+      "normals": false
+     }
+    },
+    {
+     "set": "both",
+     "wheelbase_m": 2.7,
+     "overall_height_m": 1.5,
+     "edits": [
+      {
+       "set": [
+        {
+         "path": "car.wheelbase",
+         "value": "2700[mm]"
+        }
+       ],
+       "outcome": "accepted",
+       "reason": null
+      }
+     ],
+     "glb_sha256": "6a972bfbc9a5d54d0eeb4ff84544c76c236b33b6fb3749fc37c4a047da0a3031",
+     "sidecar_sha256": "14d7aee2c5c656b422035478eb74d6aa8e888393260071c6aa34a59da1e65576",
+     "rows": [
+      {
+       "row": "E1",
+       "name": "body_width_m",
+       "measured": 1.847569897620291,
+       "expected": 1.8,
+       "departure": 0.04756989762029096,
+       "passed": false
+      },
+      {
+       "row": "E1",
+       "name": "overall_height_m",
+       "measured": 1.5558835139407288,
+       "expected": 1.5,
+       "departure": 0.05588351394072877,
+       "passed": false
+      },
+      {
+       "row": "E1",
+       "name": "lowest_point_m",
+       "measured": 0.12786277410725144,
+       "expected": 0.14,
+       "departure": -0.012137225892748571,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the roof's centre line is level at the overall height",
+       "departure": 0.012029491782188373,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the cabin strip stays at or below the overall height",
+       "departure": 0.05588351394072877,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the front body stays at or below the hood's highest knot (cowl, 900 mm)",
+       "departure": 0.0018515110015868697,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the floor's edge is level at the ground clearance from the cowl to the bumper",
+       "departure": 0.0,
+       "passed": true
+      },
+      {
+       "row": "E2",
+       "name": "the front body stays within the half width",
+       "departure": 0.02378494881014548,
+       "passed": false
+      },
+      {
+       "row": "E2",
+       "name": "the front body ends at the overall length",
+       "departure": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B1",
+       "name": "front body and cabin at the cowl",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B1",
+       "name": "car.cabin: mirror boundary 'top-centre' lies in the plane",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "S1",
+       "name": "car.cabin: the reflected half is the reflection of the source half",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B1",
+       "name": "car.front: mirror boundary 'top-centre' lies in the plane",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "S1",
+       "name": "car.front: the reflected half is the reflection of the source half",
+       "max_distance_m": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B2",
+       "name": "front arch: centre (leg midpoint) at the axle station",
+       "measured": 3.5500000000000003,
+       "expected": 3.5500000000000003,
+       "departure": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B2",
+       "name": "front arch: crown above the axle station",
+       "measured": 3.5500000000000003,
+       "expected": 3.5500000000000003,
+       "departure": 0.0,
+       "passed": true
+      },
+      {
+       "row": "B2",
+       "name": "front arch: clearance at the crown",
+       "measured": 0.04500000000000004,
+       "expected": 0.045,
+       "departure": 4.163336342344337e-17,
+       "passed": true
+      },
+      {
+       "row": "B2",
+       "name": "front arch: clearance everywhere at least its minimum",
+       "measured": 0.023232201728644097,
+       "expected": 0.02,
+       "departure": -0.003232201728644097,
+       "passed": true
+      },
+      {
+       "row": "S1",
+       "name": "the body's extents about the centre plane",
+       "departure": 0.0,
+       "passed": true
+      }
+     ],
+     "deviation_bound_m": {
+      "cabin-strip": 0.0026981019338790796,
+      "cabin-strip:mirror": 0.0026981019338790796,
+      "front-body": 0.00433475861339184,
+      "front-body:mirror": 0.00433475861339184
+     },
+     "verify_parametric_glb_passed": true,
+     "normals": {
+      "passed": false,
+      "problems": [
+       "146 triangles have a corner normal on their back side"
+      ]
+     },
+     "passed": {
+      "shape": false,
+      "deviation_bound": false,
+      "structure": true,
+      "normals": false
+     }
+    }
+   ],
+   "result": "fails at every set: E1 width +23.8 mm per side, height +51.1 mm (+55.9 mm at 1,500 mm), lowest point 12.1 mm below the ground clearance; E2 roof line 11.0 to 12.0 mm off level, the front body 1.9 mm above the hood's highest knot; the arch (B2), the shared boundary at the cowl (B1) and the mirror (B1, S1) pass. The deviation bound (4.3 mm at 12 by 12 divisions) and the normals (146 back-facing triangles of the front body) also fail; quality is a separate setting and does not change the source-defined shape."
+  }
+ ]
+}
