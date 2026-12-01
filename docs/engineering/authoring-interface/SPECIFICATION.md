@@ -315,9 +315,12 @@ Example `preview`:
   and actions are not listed separately.
 - A preview is a rendering for inspection, not a destination qualification, and no evidence
   about normals. The existing strict-normal failure stays failed.
-- Known failures: the existing GLB export of a 100-part assembly passes the service's 30,000 ms
-  ceiling on the reference Mac, so its GLB handle and its preview fail; edits and inspection still
-  work. For parametric geometry, a part's whole values can pass the 16,384-byte result bound;
+- Known failures: the existing GLB export of the 100-part animated rack (`examples/authoring/rack-100`,
+  `ontokin.glb/0.2`) passes the service's 30,000 ms ceiling on the reference Mac (32.8 s at C277's
+  `2b5caab4`; the exporter's validation about 26 s and its motion sampling about 5 s), so its GLB
+  handle and its preview fail; edits and inspection still work. It is an owned limitation of the
+  scope that selects authored motion (stage 4), to be closed before that stage accepts motion
+  delivery (C277, ANIMATED-CASE.json). For parametric geometry, a part's whole values can pass the 16,384-byte result bound;
   inspect one property's path instead. Parametric tessellation is charged to its own budget
   (4,000,000 units, 2,000,000 triangles, 256 MiB of meshes, a 256 MiB GLB; the parametric
   specification, section 5), not to the ordinary operation ceiling, and a repeated recipe reuses
