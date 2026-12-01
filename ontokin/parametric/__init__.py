@@ -10,6 +10,8 @@ from __future__ import annotations
 PROFILE = "parametric-0.1"
 DESTINATION = "ontokin.parametric-glb/0.1"
 SIDECAR_CONTRACT = "ontokin.semantic-export/0.2"
+# A sidecar whose recipes name the bounded joint (SPECIFICATION section 4.6; C279 COMPATIBILITY.md).
+SIDECAR_CONTRACT_BOUNDED = "ontokin.semantic-export/0.3"
 
 MAX_COORDINATE_M = 8.0
 MIN_KNOT_SPACING_M = 1e-4

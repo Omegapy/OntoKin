@@ -15,7 +15,7 @@ import struct
 from pathlib import Path
 
 from ..diagnostics import OntoKinError
-from . import DESTINATION, MAX_GLB_BYTES, PROFILE, SIDECAR_CONTRACT
+from . import DESTINATION, MAX_GLB_BYTES, PROFILE, SIDECAR_CONTRACT, SIDECAR_CONTRACT_BOUNDED
 
 DEFAULT_METALLIC, DEFAULT_ROUGHNESS = 0.0, 0.7
 FLOAT, UINT = 5126, 5125
@@ -196,6 +196,14 @@ def _plain_recipe(geometry):
     return clean
 
 
+def _names_bounded(value) -> bool:
+    if isinstance(value, dict):
+        return value.get("joint") == "bounded" or any(_names_bounded(v) for v in value.values())
+    if isinstance(value, list):
+        return any(_names_bounded(v) for v in value)
+    return False
+
+
 def build_sidecar(compiler, *, program_revision: str, glb_sha256: str) -> bytes:
     """The semantic sidecar 0.2: data bound to one revision and one GLB, no meshes."""
     model = compiler.model
@@ -215,7 +223,8 @@ def build_sidecar(compiler, *, program_revision: str, glb_sha256: str) -> bytes:
         else:
             record["geometry"] = {k: (list(v) if isinstance(v, tuple) else v) for k, v in geometry.items()}
         objects.append(record)
-    sidecar = {"contract": SIDECAR_CONTRACT, "profile": PROFILE, "program_revision": program_revision,
+    contract = SIDECAR_CONTRACT_BOUNDED if _names_bounded([o.get("geometry") for o in objects]) else SIDECAR_CONTRACT
+    sidecar = {"contract": contract, "profile": PROFILE, "program_revision": program_revision,
                "glb": {"contract": DESTINATION, "sha256": glb_sha256}, "units": {"length": "m", "angle": "rad"},
                "objects": objects}
     return (json.dumps(sidecar, sort_keys=True, indent=1, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")

@@ -189,27 +189,25 @@ HELP = {
         "100,000 operations and 30,000 ms per service request. One source profile for each project (construction-0.1 "
         "or parametric-0.1); edits change authored literals only."),
     "parametric": (
-        "A project whose source names profile parametric-0.1 has curved geometry: revolve (a profile turned about the "
-        "part's +Y axis), section_loft (cubic sections along +Z, with flat caps and window openings) and mirror, each "
-        "with a material of base color, metallic and roughness. Its dimensions, materials and quality are ordinary "
-        "parameters. A part's values include its whole geometry and can pass the result bound, so inspect a part with "
-        "fields [\"identity\"] to list its properties, then inspect one property's path (for example "
-        "{\"path\": \"wheel_tire.tire.outer_radius\"}) with fields [\"values\"], and edit the authored literal that it "
-        "names. state "
-        "and artifact name the profile; the GLB is ontokin.parametric-glb/0.1 and the sidecar ontokin.semantic-export/0.2. "
-        "An edit that would make the geometry invalid (a profile crossing itself, a closed solid that is not closed, a "
-        "zero thickness) is refused like any invalid candidate. Tessellation has its own budget (4,000,000 units, "
-        "2,000,000 triangles)."),
+        "Profile parametric-0.1 has curved geometry: revolve (a profile turned about the part's +Y axis), section_loft "
+        "(cubic sections along +Z, with caps and window openings) and mirror, each with a material (base color, "
+        "metallic, roughness). Dimensions, materials and quality are ordinary parameters. A part's values hold its "
+        "whole geometry and can pass the result bound: inspect a part with fields [\"identity\"], then one property's "
+        "path (e.g. {\"path\": \"wheel_tire.tire.outer_radius\"}) with fields [\"values\"], and edit the literal it "
+        "names. The GLB is ontokin.parametric-glb/0.1, the sidecar ontokin.semantic-export/0.2. An edit making the "
+        "geometry invalid (a self-crossing profile, an open closed solid, zero thickness) is refused. Tessellation has "
+        "its own budget (4,000,000 units, 2,000,000 triangles). A knot's or a section's joint may be \"bounded\": no "
+        "overshoot beyond its neighbours (sidecar 0.3)."),
     "construction": (
         "instantiate adds one placeable component as a new part of an assembly, as one edit: {\"request_id\": ..., "
-        "\"expected_revision\": ..., \"assembly\": <a top-level object, e.g. \"housing\">, \"component\": <a class of the "
-        "project, e.g. \"Bezel\">, \"name\": <new part name, e.g. \"dial\">, \"offset\": [x, y, z] in metres from the "
-        "assembly's frame, \"set\": [{\"param\": ..., \"value\": <source text>}] (at most 8)}. A placeable component is a "
-        "public class of the project's entry with parameters parent_frame (FrameRef) and offset (Vec3<Length>); the "
-        "assembly's class must be in the entry and have one object. The new part is \"<assembly>.<name>\" with its own "
-        "identity; then inspect and edit it like any part. A duplicate name, another kind, a stale revision or an "
-        "invalid candidate is refused and changes nothing. Afterwards edit the new part's offset and the values set "
-        "with instantiate; its other parameters keep their class defaults."),
+        "\"expected_revision\": ..., \"assembly\": <a top-level object>, \"component\": <a class of the project>, "
+        "\"name\": <new part name>, \"offset\": [x, y, z] in metres from the assembly's frame, \"set\": [{\"param\": "
+        "..., \"value\": <source text>}] (at most 8)}. A placeable component is a public class of the project's entry "
+        "with parameters parent_frame (FrameRef) and offset (Vec3<Length>); the assembly's class is in the entry with "
+        "one object. The new part is \"<assembly>.<name>\" with its own identity; inspect and edit it like any part. A "
+        "value may name a parameter of the assembly's object, \"<object>.<parameter>\", so the part follows its edits. "
+        "A duplicate name, another kind, a stale revision or an invalid candidate is refused and changes nothing. The "
+        "part's other parameters keep their class defaults."),
     "materials": (
         "In a parametric-0.1 project the materials rubber, paint and chrome are three opaque factors each: a base "
         "color rgba(r, g, b, 1) and metallic and roughness between 0 and 1. Inspect and edit them like any parameter, "

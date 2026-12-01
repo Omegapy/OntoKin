@@ -301,6 +301,51 @@ def studio(settings, framing):
         scene.collection.objects.link(obj)
 
 
+def highlight_studio(settings, framing, imported):
+    """The highlight-line studio (C279, DEC-014): a band world, no ground, no lamps, one polished surface."""
+    scene = bpy.context.scene
+    h = settings["highlight"]
+    world = bpy.data.worlds.new("highlight-world")
+    if hasattr(world, 'use_nodes') and not world.use_nodes:
+        world.use_nodes = True
+    nodes, links = world.node_tree.nodes, world.node_tree.links
+    background = nodes["Background"]
+    coords = nodes.new("ShaderNodeTexCoord")
+    separate = nodes.new("ShaderNodeSeparateXYZ")
+    scale = nodes.new("ShaderNodeMath")
+    scale.operation = "MULTIPLY"
+    scale.inputs[1].default_value = 2 * math.pi * h["bands"]
+    wave = nodes.new("ShaderNodeMath")
+    wave.operation = "SINE"
+    step = nodes.new("ShaderNodeMath")
+    step.operation = "GREATER_THAN"
+    step.inputs[1].default_value = h["threshold"]
+    mix = nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.inputs[6].default_value = h["dark_rgba"]
+    mix.inputs[7].default_value = h["bright_rgba"]
+    links.new(coords.outputs["Generated"], separate.inputs[0])
+    links.new(separate.outputs["Z"], scale.inputs[0])
+    links.new(scale.outputs[0], wave.inputs[0])
+    links.new(wave.outputs[0], step.inputs[0])
+    links.new(step.outputs[0], mix.inputs[0])
+    links.new(mix.outputs[2], background.inputs[0])
+    background.inputs[1].default_value = h["strength"]
+    scene.world = world
+    surface = bpy.data.materials.new("highlight-surface")
+    if hasattr(surface, 'use_nodes') and not surface.use_nodes:
+        surface.use_nodes = True
+    bsdf = surface.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = h["surface"]["base_rgba"]
+    bsdf.inputs["Metallic"].default_value = h["surface"]["metallic"]
+    bsdf.inputs["Roughness"].default_value = h["surface"]["roughness"]
+    for obj in imported:
+        for slot in obj.material_slots:
+            slot.material = surface
+        if not obj.material_slots:
+            obj.data.materials.append(surface)
+
+
 def render_view(view, settings, framing, job, index):
     scene = bpy.context.scene
     camera_data = bpy.data.cameras.new("camera-" + view["name"])
@@ -408,7 +453,10 @@ def main():
                           f"{settings['framing_margin']}; this image frames the whole object afresh.")
     else:
         framing, framing_state = framing_from_bounds(low, high, settings), "new"
-    studio(settings, framing)
+    if settings.get("studio") == "highlight":
+        highlight_studio(settings, framing, imported)
+    else:
+        studio(settings, framing)
     paths, views = [], []
     for index, view in enumerate(settings["views"]):
         path, record = render_view(view, settings, framing, job, index)

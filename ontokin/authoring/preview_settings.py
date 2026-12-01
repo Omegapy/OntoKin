@@ -68,6 +68,38 @@ SETTINGS = {
 }
 
 
-def settings_sha256() -> str:
-    raw = json.dumps(SETTINGS, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+# The highlight-line diagnostic (C279, DEC-014): a host view, not an operation of the interface. The same
+# renderer and framing rule; every material replaced, for this view only, by one polished metal; no ground
+# and no lamps; a world of regular bright and dark bands, so that a smooth surface reflects evenly running
+# lines and an unintended wave or kink disturbs them.
+HIGHLIGHT_SETTINGS = {
+    **{k: v for k, v in SETTINGS.items() if k not in ("lights", "views", "material_realization", "normal_check")},
+    "studio": "highlight",
+    "samples": 32,
+    "denoise": False,
+    "highlight": {
+        "pattern": "bands of the world's elevation: bright where sin(2 pi bands z) > threshold, z the up component of the view direction",
+        "bands": 9.0,
+        "threshold": 0.55,
+        "bright_rgba": [1.0, 1.0, 1.0, 1.0],
+        "dark_rgba": [0.02, 0.02, 0.025, 1.0],
+        "strength": 1.0,
+        "surface": {"base_rgba": [0.9, 0.9, 0.9, 1.0], "metallic": 1.0, "roughness": 0.02},
+    },
+    "views": [
+        {"name": "side", "label": "HIGHLIGHT SIDE", "direction": [1.0, 0.0, 0.0]},
+        {"name": "three-quarter", "label": "HIGHLIGHT THREE-QUARTER", "direction": [1.0, -1.0, 0.7]},
+        {"name": "three-quarter-rear", "label": "HIGHLIGHT REAR THREE-QUARTER", "direction": [1.0, 1.0, 0.7]},
+        {"name": "top-three-quarter", "label": "HIGHLIGHT TOP", "direction": [0.6, -0.8, 1.6]},
+    ],
+    "material_realization": ("Every imported material is replaced, for this view only, by one polished metal (the "
+                             "highlight surface); no ground and no lamps; the world is the band pattern. The GLB is not "
+                             "changed and no mesh edit is applied."),
+    "render_timeout_s": 300,
+}
+
+
+def settings_sha256(settings=None) -> str:
+    raw = json.dumps(SETTINGS if settings is None else settings, sort_keys=True, separators=(",", ":"),
+                     ensure_ascii=False).encode("utf-8")
     return "sha256:" + hashlib.sha256(raw).hexdigest()

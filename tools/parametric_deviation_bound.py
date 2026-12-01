@@ -28,6 +28,7 @@ from pathlib import Path
 TOLERANCE_M = 0.001          # tolerance T2 of C277's requirements
 QUANTIZATION_M = 1e-6        # DEVIATION-BOUND.md, section 4
 SIDECAR_CONTRACT = "ontokin.semantic-export/0.2"
+SIDECAR_CONTRACTS = (SIDECAR_CONTRACT, "ontokin.semantic-export/0.3")   # 0.3 adds the bounded joint (C279)
 GLB_CONTRACT = "ontokin.parametric-glb/0.1"
 
 
@@ -57,6 +58,38 @@ def cross(a, b):
 
 
 # -- the specification's piecewise cubic rule (section 4.1), written independently -------------
+
+def limited(tangent, before, after):
+    """Section 4.6 (C279), written independently: per coordinate, zero at a local extreme of the three
+    points, otherwise the smooth tangent limited to three times the shorter neighbouring step."""
+    out = []
+    for t, d0, d1 in zip(tangent, before, after):
+        out.append(0.0 if d0 * d1 <= 0 else math.copysign(min(abs(t), 3 * abs(d0), 3 * abs(d1)), d1))
+    return tuple(out)
+
+def section_factors(columns, joints):
+    """Section 4.6's across rule, written independently: one factor for each coordinate and each interior
+    bounded section, common to all its control points, the largest in [0, 1] that keeps every control
+    point's tangent within the bounded limit (zero when one is at a local extreme in that coordinate)."""
+    n = len(joints)
+    out = [None] * n
+    for j in range(1, n - 1):
+        if joints[j] != "bounded":
+            continue
+        f = [1.0, 1.0, 1.0]
+        for col in columns:
+            for c in range(3):
+                t = (col[j + 1][c] - col[j - 1][c]) / 2
+                d0, d1 = col[j][c] - col[j - 1][c], col[j + 1][c] - col[j][c]
+                if d0 * d1 <= 0:
+                    if t != 0.0:
+                        f[c] = 0.0
+                elif t != 0.0:
+                    f[c] = min(f[c], 3 * abs(d0) / abs(t), 3 * abs(d1) / abs(t))
+        out[j] = f
+    return out
+
+
 def bezier_segments(points, joints, closed):
     """Return one list of four control points for each segment of a profile."""
     n = len(points)
@@ -76,6 +109,8 @@ def bezier_segments(points, joints, closed):
         if joints[i] == "sharp":
             return sub(p, at(i - 1)), sub(at(i + 1), p)
         t = scale(sub(at(i + 1), at(i - 1)), 0.5)
+        if joints[i] == "bounded":
+            t = limited(t, sub(p, at(i - 1)), sub(at(i + 1), p))
         return t, t
 
     segments = []
@@ -127,8 +162,9 @@ def _section_controls(section):
     return bezier_segments(pts, joints, closed)
 
 
-def _across_tangents(columns):
-    """One-sided at the ends, central inside: the across-section rule of section 4.3."""
+def _across_tangents(columns, factors=None):
+    """One-sided at the ends, central inside: the across-section rule of section 4.3; limited at a
+    bounded section (section 4.6)."""
     s = len(columns)
     out = []
     for j in range(s):
@@ -137,7 +173,10 @@ def _across_tangents(columns):
         elif j == s - 1:
             out.append(sub(columns[s - 1], columns[s - 2]))
         else:
-            out.append(scale(sub(columns[j + 1], columns[j - 1]), 0.5))
+            t = scale(sub(columns[j + 1], columns[j - 1]), 0.5)
+            if factors is not None and factors[j] is not None:
+                t = tuple(x * f for x, f in zip(t, factors[j]))
+            out.append(t)
     return out
 
 
@@ -155,9 +194,11 @@ def loft_bounds(recipe, name=None):
         k0, k1 = knot_names.index(o["first_knot"]), knot_names.index(o["last_knot"])
         removed |= {(span, seg) for span in range(s0, s1) for seg in range(k0, k1)}
     segments = len(controls[0])
+    factors = section_factors([[controls[s][seg][i] for s in range(len(sections))] for seg in range(segments)
+                               for i in range(4)], [s.get("joint", "smooth") for s in sections])
     worst = 0.0
     for seg in range(segments):
-        tangents = [_across_tangents([controls[s][seg][i] for s in range(len(sections))]) for i in range(4)]
+        tangents = [_across_tangents([controls[s][seg][i] for s in range(len(sections))], factors) for i in range(4)]
         for span in range(len(sections) - 1):
             if (span, seg) in removed:
                 continue
@@ -198,8 +239,8 @@ def region_bounds(geometry):
 
 
 def stated_bounds(sidecar):
-    if sidecar.get("contract") != SIDECAR_CONTRACT:
-        raise ValueError(f"expected sidecar contract {SIDECAR_CONTRACT}")
+    if sidecar.get("contract") not in SIDECAR_CONTRACTS:
+        raise ValueError(f"expected sidecar contract {' or '.join(SIDECAR_CONTRACTS)}")
     result = {}
     for obj in sidecar["objects"]:
         geometry = obj.get("geometry") or {}
@@ -237,9 +278,11 @@ def loft_samples(recipe, per_cell=2):
         k0, k1 = knot_names.index(o["first_knot"]), knot_names.index(o["last_knot"])
         removed |= {(span, seg) for span in range(s0, s1) for seg in range(k0, k1)}
     n_u, n_v = q["segment_divisions"] * per_cell, q["section_divisions"] * per_cell
+    factors = section_factors([[controls[s][seg][i] for s in range(len(sections))] for seg in range(len(controls[0]))
+                               for i in range(4)], [s.get("joint", "smooth") for s in sections])
     out = []
     for seg in range(len(controls[0])):
-        tangents = [_across_tangents([controls[s][seg][i] for s in range(len(sections))]) for i in range(4)]
+        tangents = [_across_tangents([controls[s][seg][i] for s in range(len(sections))], factors) for i in range(4)]
         for span in range(len(sections) - 1):
             if (span, seg) in removed:
                 continue
@@ -400,7 +443,7 @@ def judge(sidecar, glb=None):
             row["observation_within_bound"] = observed[(path, region)] <= bound
             passed &= row["observation_within_bound"]
         rows.append(row)
-    return {"checker": "tools/parametric_deviation_bound.py", "sidecar_contract": SIDECAR_CONTRACT,
+    return {"checker": "tools/parametric_deviation_bound.py", "sidecar_contract": sidecar.get("contract"),
             "quantization_term_m": QUANTIZATION_M, "regions": rows, "passed": passed}
 
 

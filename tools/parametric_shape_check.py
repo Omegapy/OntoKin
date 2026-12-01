@@ -35,6 +35,7 @@ import sys
 from pathlib import Path
 
 SIDECAR_CONTRACT = "ontokin.semantic-export/0.2"
+SIDECAR_CONTRACTS = (SIDECAR_CONTRACT, "ontokin.semantic-export/0.3")   # 0.3 adds the bounded joint (section 4.6)
 ROWS = {"E1": 0.0005, "E2": 0.0005, "B1": 0.00001, "B2": 0.0005, "S1": 0.00001}
 EXACT = 1e-6          # subdivision stops when the hull is within this of an evaluated point
 CURVE_SAMPLES = 256   # samples of each cubic piece of an iso-curve or a boundary
@@ -71,7 +72,39 @@ def lerp(a, b, t):
     return tuple(x + (y - x) * t for x, y in zip(a, b))
 
 
-# -- section 4.1: the piecewise cubic profile ---------------------------------------------------
+# -- section 4.1: the piecewise cubic profile, and section 4.6: the bounded joint -------------------
+
+def limited(tangent, before, after):
+    """Section 4.6 (C279), written independently: per coordinate, zero at a local extreme of the three
+    points, otherwise the smooth tangent limited to three times the shorter neighbouring step."""
+    out = []
+    for t, d0, d1 in zip(tangent, before, after):
+        out.append(0.0 if d0 * d1 <= 0 else math.copysign(min(abs(t), 3 * abs(d0), 3 * abs(d1)), d1))
+    return tuple(out)
+
+def section_factors(columns, joints):
+    """Section 4.6's across rule, written independently: one factor for each coordinate and each interior
+    bounded section, common to all its control points, the largest in [0, 1] that keeps every control
+    point's tangent within the bounded limit (zero when one is at a local extreme in that coordinate)."""
+    n = len(joints)
+    out = [None] * n
+    for j in range(1, n - 1):
+        if joints[j] != "bounded":
+            continue
+        f = [1.0, 1.0, 1.0]
+        for col in columns:
+            for c in range(3):
+                t = (col[j + 1][c] - col[j - 1][c]) / 2
+                d0, d1 = col[j][c] - col[j - 1][c], col[j + 1][c] - col[j][c]
+                if d0 * d1 <= 0:
+                    if t != 0.0:
+                        f[c] = 0.0
+                elif t != 0.0:
+                    f[c] = min(f[c], 3 * abs(d0) / abs(t), 3 * abs(d1) / abs(t))
+        out[j] = f
+    return out
+
+
 def profile_segments(points, joints, closed):
     """Bézier control points of each segment of a profile: section 4.1's tangent rules."""
     n = len(points)
@@ -90,6 +123,8 @@ def profile_segments(points, joints, closed):
         if joints[i] == "sharp":
             return sub(p, at(i - 1)), sub(at(i + 1), p)
         t = scale(sub(at(i + 1), at(i - 1)), 0.5)
+        if joints[i] == "bounded":
+            t = limited(t, sub(p, at(i - 1)), sub(at(i + 1), p))
         return t, t
 
     count = n if closed else n - 1
@@ -117,8 +152,9 @@ def split(c, t=0.5):
 
 
 # -- section 4.3: the loft as a net of bicubic patches -------------------------------------------
-def _across(columns):
-    """Across-section tangents (section 4.3): one-sided at the ends, central inside."""
+def _across(columns, factors=None):
+    """Across-section tangents (section 4.3): one-sided at the ends, central inside; limited at a
+    bounded section (section 4.6)."""
     n = len(columns)
     out = []
     for j in range(n):
@@ -127,7 +163,10 @@ def _across(columns):
         elif j == n - 1:
             out.append(sub(columns[n - 1], columns[n - 2]))
         else:
-            out.append(scale(sub(columns[j + 1], columns[j - 1]), 0.5))
+            t = scale(sub(columns[j + 1], columns[j - 1]), 0.5)
+            if factors is not None and factors[j] is not None:
+                t = tuple(x * f for x, f in zip(t, factors[j]))
+            out.append(t)
     return out
 
 
@@ -153,8 +192,11 @@ class Loft:
             self.removed |= {(span, seg) for span in range(s0, s1) for seg in range(k0, k1)}
         self.patches = {}
         segments = len(self.curves[0])
+        factors = section_factors([[self.curves[s][seg][i] for s in range(len(self.sections))]
+                                   for seg in range(segments) for i in range(4)],
+                                  [s.get("joint", "smooth") for s in self.sections])
         for seg in range(segments):
-            tangents = [_across([self.curves[s][seg][i] for s in range(len(self.sections))]) for i in range(4)]
+            tangents = [_across([self.curves[s][seg][i] for s in range(len(self.sections))], factors) for i in range(4)]
             for span in range(len(self.sections) - 1):
                 c0, c1 = self.curves[span][seg], self.curves[span + 1][seg]
                 # net[i][j]: i along the profile (u), j across the sections (v)
@@ -395,8 +437,8 @@ def judge_symmetry(objects, decl):
 
 
 def check(sidecar: dict, declaration: dict) -> dict:
-    if sidecar.get("contract") != SIDECAR_CONTRACT:
-        raise ValueError(f"expected sidecar contract {SIDECAR_CONTRACT}")
+    if sidecar.get("contract") not in SIDECAR_CONTRACTS:
+        raise ValueError(f"expected sidecar contract {' or '.join(SIDECAR_CONTRACTS)}")
     objects = [Placed(o) for o in sidecar["objects"] if (o.get("geometry") or {}).get("kind") == "parametric"]
     rows = []
     out = {"checker": "tools/parametric_shape_check.py", "program_revision": sidecar.get("program_revision"),

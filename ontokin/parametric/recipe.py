@@ -24,7 +24,7 @@ KNOT, PROFILE_T, SECTION, OPENING, MATERIAL, GEOMETRY = (
 RESULT = {"knot": KNOT, "cubic_profile": PROFILE_T, "section": SECTION, "opening": OPENING,
           "material": MATERIAL, "revolve": GEOMETRY, "section_loft": GEOMETRY, "mirror": GEOMETRY}
 CALLS = frozenset(RESULT)
-FIXED = {"knot": 3, "section": 3, "opening": 5, "material": 4, "revolve": 6, "mirror": 5}
+FIXED = {"knot": 3, "opening": 5, "material": 4, "revolve": 6, "mirror": 5}
 
 
 def _code(name: str) -> str:
@@ -64,7 +64,11 @@ def build(compiler, name, args, node, ctx):
     elif name == "cubic_profile":
         values = [arg(0, STRING)] + [arg(i, KNOT) for i in range(1, len(args))]
     elif name == "section":
-        values = [arg(0, STRING), arg(1, LENGTH_T), arg(2, PROFILE_T)]
+        # An optional fourth argument names the section's joint (section 4.6, C279).
+        if len(args) not in (3, 4):
+            fail("OKL-E-TYPE", f"'section' requires 3 or 4 positional arguments; received {len(args)}.",
+                 node, phase="type")
+        values = [arg(0, STRING), arg(1, LENGTH_T), arg(2, PROFILE_T)] + ([arg(3, STRING)] if len(args) == 4 else [])
     elif name == "opening":
         values = [arg(i, STRING) for i in range(5)]
     elif name == "material":
@@ -122,8 +126,8 @@ def _knot(values, node, code):
             _err(code, f"Knot '{name}' {axis} is {coordinate} m; the limit is {MAX_COORDINATE_M} m.", node,
                  parameter=f"position.{axis}", value=coordinate, limit=MAX_COORDINATE_M)
     joint = values[2].value
-    if joint not in ("smooth", "sharp"):
-        _err(code, f"Knot '{name}' joint must be 'smooth' or 'sharp'; received '{joint}'.", node,
+    if joint not in ("smooth", "sharp", "bounded"):
+        _err(code, f"Knot '{name}' joint must be 'smooth', 'sharp' or 'bounded'; received '{joint}'.", node,
              parameter="joint", value=joint)
     return {"name": name, "position_m": [x, y], "joint": joint}
 
@@ -156,7 +160,16 @@ def _section(values, node, code):
     if abs(station) > MAX_COORDINATE_M:
         _err(code, f"Section '{name}' station is {station} m; the limit is {MAX_COORDINATE_M} m.", node,
              parameter="station", value=station, limit=MAX_COORDINATE_M)
-    return {"name": name, "station_m": station, "profile": values[2].value}
+    section = {"name": name, "station_m": station, "profile": values[2].value}
+    if len(values) == 4:
+        joint = values[3].value
+        if joint not in ("smooth", "bounded"):
+            _err(code, f"Section '{name}' joint must be 'smooth' or 'bounded'; received '{joint}'.", node,
+                 parameter="joint", value=joint)
+        if joint == "bounded":
+            # Written only when named, so that a source without the option keeps its recipe and bytes.
+            section["joint"] = joint
+    return section
 
 
 def _opening(values, node, code):

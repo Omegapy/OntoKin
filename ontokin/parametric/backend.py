@@ -12,7 +12,7 @@ import math
 from dataclasses import dataclass, field
 
 from . import QUANTIZATION_TERM_M, ParametricError
-from .curves import across, add, cross, derivative, first_bound_x, norm, point, scale, second_bound, segments, signed_area, sub
+from .curves import section_factors, across, add, cross, derivative, first_bound_x, norm, point, scale, second_bound, segments, signed_area, sub
 
 
 @dataclass
@@ -182,7 +182,9 @@ class NativeBackend:
             s0, s1 = section_names.index(o["first_section"]), section_names.index(o["last_section"])
             k0, k1 = knot_names.index(o["first_knot"]), knot_names.index(o["last_knot"])
             removed |= {(span, seg) for span in range(s0, s1) for seg in range(k0, k1)}
-        tangents = [[across([controls[s][seg][i] for s in range(len(sections))]) for i in range(4)]
+        columns = [[controls[s][seg][i] for s in range(len(sections))] for seg in range(seg_count) for i in range(4)]
+        factors = section_factors(columns, lambda j: sections[j].get("joint", "smooth"))
+        tangents = [[across([controls[s][seg][i] for s in range(len(sections))], factors) for i in range(4)]
                     for seg in range(seg_count)]                              # [segment][i][section]
         # Every region of a declared open surface is double-sided, a capped loft with an opening
         # included (review 2, M3; SPECIFICATION section 8).
