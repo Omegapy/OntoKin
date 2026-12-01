@@ -1,0 +1,115 @@
+{
+ "schema": "ontokin.c277.export-phases-evidence/1",
+ "animated_rack": {
+  "fixture": "examples/authoring/rack-100 (unchanged source)",
+  "bundle_sha256": "13742562bc60c16a8f11bfdb3481703a53d649b1f22a0cf39d617ab82afa8110",
+  "revision": "c83b8e7e4b54621e2aa41be9bcb157fbd411719e",
+  "ontokin_tree": "c0446d421457e445755cb4783d084d87f2e06d46",
+  "base_ontokin_tree": "c0446d421457e445755cb4783d084d87f2e06d46",
+  "tree_equals_base": true,
+  "pyproject_unchanged_from_base": true,
+  "host": "the owner's Mac (Apple M3 Ultra, macOS 26.6.2, arm64)",
+  "python": "3.12.13",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "command": ".venv/bin/python -B docs/engineering/stage2-geometry-c277/measure/measure_export.py --bundle examples/authoring/rack-100/bundle.json --output-dir ../OntoKin-local/c277/measures/rack-100-base-c83b8e7e",
+  "output": {
+   "location_label": "OntoKin-local/c277/measures/rack-100-base-c83b8e7e/export-phases.json",
+   "sha256": "fafb26a2404631f4ec7fa3e8ee0f53e65a787c474db712be6ea84809bbf9e1dd",
+   "bytes": 2373
+  },
+  "runs": {
+   "direct": {
+    "glb_bytes": 884900,
+    "glb_sha256": "83ae477f1309993bb8e3163b5c34f7554ea79a9e2511869ddb94ccffbf707230",
+    "label": "outside the service's limit: the product's functions called directly",
+    "outcome": "succeeded",
+    "phases": {
+     "compile_evaluate": {
+      "calls": 1,
+      "seconds": 0.161739
+     },
+     "encode": {
+      "calls": 1,
+      "seconds": 0.110198
+     },
+     "other": {
+      "seconds": 0.028191
+     },
+     "render": {
+      "status": "absent"
+     },
+     "sample_motion": {
+      "calls": 2,
+      "seconds": 5.87113
+     },
+     "scene_other": {
+      "calls": 1,
+      "seconds": 0.330643
+     },
+     "tessellate": {
+      "calls": 5,
+      "seconds": 0.000362
+     },
+     "validate": {
+      "calls": 1,
+      "seconds": 25.994911
+     }
+    },
+    "total_s": 32.4971740830224
+   },
+   "direct_without_timers": {
+    "glb_sha256": "83ae477f1309993bb8e3163b5c34f7554ea79a9e2511869ddb94ccffbf707230",
+    "outcome": "succeeded",
+    "total_s": 31.935307584004477
+   },
+   "service": {
+    "diagnostics": [
+     {
+      "category": "resource_limit",
+      "code": "OKL-E-RESOURCE",
+      "message": "The request exhausted max_elapsed_ms."
+     }
+    ],
+    "label": "through ontokin.agent/0.2's export request with its ordinary budgets",
+    "outcome": "failed",
+    "phases": {
+     "compile_evaluate": {
+      "calls": 1,
+      "seconds": 0.105143
+     },
+     "encode": {
+      "calls": 1,
+      "seconds": 0.104389
+     },
+     "other": {
+      "seconds": 0.737277
+     },
+     "render": {
+      "status": "absent"
+     },
+     "sample_motion": {
+      "calls": 2,
+      "seconds": 5.384962
+     },
+     "scene_other": {
+      "calls": 1,
+      "seconds": 0.314793
+     },
+     "tessellate": {
+      "calls": 5,
+      "seconds": 0.000314
+     },
+     "validate": {
+      "calls": 1,
+      "seconds": 24.861019
+     }
+    },
+    "protocol_error": null,
+    "total_s": 31.50789683300536
+   }
+  },
+  "harness_overhead_s": 0.5618664990179241,
+  "c276_observation": "C276 recorded one animated 100-part fixture on one host whose export through the service failed at the ordinary 30,000 ms ceiling after about 32 to 35 s (docs/engineering/authoring-loop-c276/MEASURES.md). It is one fixture on one host, not a limit at 100 parts.",
+  "reading": "Through ontokin.agent/0.2's export request with its ordinary budgets the export failed again with OKL-E-RESOURCE (max_elapsed_ms) after 31.5 s, beside C276's 32 to 35 s. Called directly outside the service's limit, the same export succeeded in 32.5 s (31.9 s without timers). Of the direct run, validation of the decoded GLB took 26.0 s (80 %) and motion sampling 5.9 s (18 %); compilation and evaluation 0.16 s, scene assembly 0.33 s, encoding 0.11 s and tessellation of the boxes 0.0004 s. Times are exclusive; 'other' is the remainder of the total."
+ }
+}
