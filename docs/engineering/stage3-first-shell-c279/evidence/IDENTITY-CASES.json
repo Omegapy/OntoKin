@@ -1,0 +1,295 @@
+{
+ "schema": "ontokin.c279.identity-cases/1",
+ "test": "tests/test_parametric_identity_comparison.py",
+ "command": "C279_CASES_OUT=DIR TMPDIR=<resolved> .venv/bin/python -B -m unittest tests.test_parametric_identity_comparison",
+ "boundaries": {
+  "B1": "during the base revision's compilation in the comparison",
+  "B2": "during the candidate's compilation, after the base's pairs were taken",
+  "B3": "during the pass over the candidate's occurrences (the check made for each)"
+ },
+ "class_substitution_driver": "The concise interface offers no operation that replaces an occurrence's class, so the case is a raw edit request to the service binding the adapter uses (ParametricService), as the plan's TASK-012 states: RoofPanel to DoorPanel under the key 'roof' of the 103-part assembly, Block to Slab under the key 'right' of the small project.",
+ "cancellation_driver": "cancel_requested set on the running request's row, as the service's cancel operation does for a running request, at the boundary; the check polls it.",
+ "exhaustion_driver": "the request check's max_operations set to its count plus 3 at the boundary, so the next stretch of work exhausts it.",
+ "unchanged_means": "the projects table (accepted revision), every accepted source's bytes and every stored artifact's bytes, read from the store's database directly before and after; no artifact_id in the response",
+ "candidate": {
+  "revision": "550a6173a34aa9e010850727decd804f8b931c21 (committed; product and tests clean)",
+  "result": "7 test methods, all subtests passed (OK)",
+  "output": {
+   "file": "OntoKin-local/c279/cases/identity-candidate-550a6173/unittest.log",
+   "sha256": "0463a6e728713841b7108b01d55c12ca2ce59e6609904db50f859bc2c02abadb",
+   "bytes": 106
+  },
+  "cases": [
+   {
+    "case": "differential",
+    "fixture": "curved-panel",
+    "occurrences": 1,
+    "equal": true,
+    "generic_reading": "one revision on its own ordinary budget, outside a service request"
+   },
+   {
+    "case": "differential",
+    "fixture": "design-targets",
+    "occurrences": 1,
+    "equal": true,
+    "generic_reading": "one revision on its own ordinary budget, outside a service request"
+   },
+   {
+    "case": "differential",
+    "fixture": "instrument-housing",
+    "occurrences": 3,
+    "equal": true,
+    "generic_reading": "one revision on its own ordinary budget, outside a service request"
+   },
+   {
+    "case": "differential",
+    "fixture": "material-set",
+    "occurrences": 3,
+    "equal": true,
+    "generic_reading": "one revision on its own ordinary budget, outside a service request"
+   },
+   {
+    "case": "differential",
+    "fixture": "static-assembly",
+    "occurrences": 108,
+    "equal": true,
+    "generic_reading": "one revision on its own ordinary budget, outside a service request"
+   },
+   {
+    "case": "differential",
+    "fixture": "wheel-tire",
+    "occurrences": 3,
+    "equal": true,
+    "generic_reading": "one revision on its own ordinary budget, outside a service request"
+   },
+   {
+    "case": "cancellation",
+    "project": "small",
+    "boundary": "B1",
+    "status": "cancelled"
+   },
+   {
+    "case": "cancellation",
+    "project": "small",
+    "boundary": "B2",
+    "status": "cancelled"
+   },
+   {
+    "case": "cancellation",
+    "project": "small",
+    "boundary": "B3",
+    "status": "cancelled"
+   },
+   {
+    "case": "cancellation",
+    "project": "assembly",
+    "boundary": "B1",
+    "status": "cancelled"
+   },
+   {
+    "case": "cancellation",
+    "project": "assembly",
+    "boundary": "B2",
+    "status": "cancelled"
+   },
+   {
+    "case": "cancellation",
+    "project": "assembly",
+    "boundary": "B3",
+    "status": "cancelled"
+   },
+   {
+    "case": "class-substitution",
+    "project": "small",
+    "status": "rejected",
+    "code": "OKL-E-ID",
+    "changed": [
+     [
+      "probe",
+      "probe",
+      "pair",
+      "right"
+     ]
+    ]
+   },
+   {
+    "case": "class-substitution",
+    "project": "assembly",
+    "status": "rejected",
+    "code": "OKL-E-ID",
+    "changed": [
+     [
+      "static-assembly",
+      "static-assembly",
+      "exterior",
+      "roof"
+     ]
+    ]
+   },
+   {
+    "case": "stale-revision",
+    "project": "small",
+    "status": "rejected",
+    "codes": [
+     "OKL-E-REVISION"
+    ]
+   },
+   {
+    "case": "stale-revision",
+    "project": "assembly",
+    "status": "rejected",
+    "codes": [
+     "OKL-E-REVISION"
+    ]
+   },
+   {
+    "case": "exhausted-budget",
+    "project": "small",
+    "boundary": "B1",
+    "status": "failed",
+    "code": "OKL-E-RESOURCE"
+   },
+   {
+    "case": "exhausted-budget",
+    "project": "small",
+    "boundary": "B2",
+    "status": "failed",
+    "code": "OKL-E-RESOURCE"
+   },
+   {
+    "case": "exhausted-budget",
+    "project": "small",
+    "boundary": "B3",
+    "status": "failed",
+    "code": "OKL-E-RESOURCE"
+   },
+   {
+    "case": "exhausted-budget",
+    "project": "assembly",
+    "boundary": "B1",
+    "status": "failed",
+    "code": "OKL-E-RESOURCE"
+   },
+   {
+    "case": "exhausted-budget",
+    "project": "assembly",
+    "boundary": "B2",
+    "status": "failed",
+    "code": "OKL-E-RESOURCE"
+   },
+   {
+    "case": "exhausted-budget",
+    "project": "assembly",
+    "boundary": "B3",
+    "status": "failed",
+    "code": "OKL-E-RESOURCE"
+   },
+   {
+    "case": "invalid-candidate",
+    "project": "small",
+    "status": "rejected",
+    "codes": [
+     "OKL-E-UNIT"
+    ]
+   },
+   {
+    "case": "invalid-candidate",
+    "project": "assembly",
+    "status": "rejected",
+    "codes": [
+     "OKL-E-UNIT"
+    ]
+   },
+   {
+    "case": "large-assembly-edit",
+    "status": "succeeded",
+    "elapsed_s": 2.006,
+    "follow_up": "succeeded"
+   },
+   {
+    "case": "large-assembly-instantiate",
+    "status": "succeeded",
+    "elapsed_s": 1.888,
+    "follow_up": "succeeded"
+   }
+  ]
+ },
+ "old_code": {
+  "revision": "cbcd5189 (ontokin/parametric/service.py of the base, the same tests)",
+  "result": "FAILED (failures=13, errors=6)",
+  "output": {
+   "file": "OntoKin-local/c279/cases/identity-base-cbcd5189/unittest.log",
+   "sha256": "5fc0aeb3af9192c261e1ae76eeea8c84a5dc192dd7309065f80bb4d14ed804b6",
+   "bytes": 17468
+  },
+  "why": [
+   "The differential test errors: the base binding has no _occurrence_definitions (6 fixtures).",
+   "The large-assembly edit and instantiate fail: OKL-E-RESOURCE max_operations in the generic comparison.",
+   "Assembly: the stale-revision case cannot make its first accepted edit (ceiling); the class substitution is stopped by the ceiling (OKL-E-RESOURCE) before the comparison can refuse it.",
+   "Cancellation at B1 to B3: the generic comparison never calls compile_program, so the hooks placed at its compilations never fire (6 subtests).",
+   "Exhaustion at B1 to B3 on the small project: the hooks never fire and the edit is accepted, so the snapshot changes (3 subtests); on the assembly the ceiling stops the request anyway (the subtests pass there for that reason).",
+   "Passing on the old code: the small project's invalid candidate, stale revision and class substitution (OKL-E-ID, LANG-007, the same refusal and fields), and the assembly's invalid candidate."
+  ]
+ },
+ "cases_recorded_at_old_code": [
+  {
+   "case": "class-substitution",
+   "project": "small",
+   "status": "rejected",
+   "code": "OKL-E-ID",
+   "changed": [
+    [
+     "probe",
+     "probe",
+     "pair",
+     "right"
+    ]
+   ]
+  },
+  {
+   "case": "stale-revision",
+   "project": "small",
+   "status": "rejected",
+   "codes": [
+    "OKL-E-REVISION"
+   ]
+  },
+  {
+   "case": "exhausted-budget",
+   "project": "assembly",
+   "boundary": "B1",
+   "status": "failed",
+   "code": "OKL-E-RESOURCE"
+  },
+  {
+   "case": "exhausted-budget",
+   "project": "assembly",
+   "boundary": "B2",
+   "status": "failed",
+   "code": "OKL-E-RESOURCE"
+  },
+  {
+   "case": "exhausted-budget",
+   "project": "assembly",
+   "boundary": "B3",
+   "status": "failed",
+   "code": "OKL-E-RESOURCE"
+  },
+  {
+   "case": "invalid-candidate",
+   "project": "small",
+   "status": "rejected",
+   "codes": [
+    "OKL-E-UNIT"
+   ]
+  },
+  {
+   "case": "invalid-candidate",
+   "project": "assembly",
+   "status": "rejected",
+   "codes": [
+    "OKL-E-UNIT"
+   ]
+  }
+ ]
+}

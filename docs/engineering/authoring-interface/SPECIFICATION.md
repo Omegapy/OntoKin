@@ -381,10 +381,10 @@ Example `preview`:
   (4,000,000 units, 2,000,000 triangles, 256 MiB of meshes, a 256 MiB GLB; the parametric
   specification, section 5), not to the ordinary operation ceiling, and a repeated recipe reuses
   its mesh; a scene of many distinct curved recipes can still pass that budget and is refused with
-  the limit named. An edit or a construction of C277's 103-part static assembly fails at the
-  ordinary 100,000-operation ceiling: after the candidate is validated, the service's identity
-  gate inspects the whole revision again (a second compilation and a JSON size measure of every
-  record, whose parametric geometry values are large); export and inspection of the assembly work.
+  the limit named. Since C279 an edit or a construction of C277's 103-part static assembly
+  completes under the ordinary ceilings (about 78,000 counted operations on the reference Mac):
+  the parametric binding compares occurrence identities on compiled programs instead of whole
+  inspections (the stage 3 identity-comparison note); nothing is claimed for larger assemblies.
   The parametric profile's import check of a preview fails, and registers no image, when an imported
   corner normal differs by more than 0.1 degrees from the GLB's. Smooth parametric knots can overshoot beside level
   neighbours: about 14 mm on the curved panel. `card` and `discover` report the interface's state,
@@ -415,3 +415,11 @@ Example `preview`:
   outcome changes meaning and a 0.2 client keeps working, so the identifier stays
   `ontokin.author/0.2` (REQ-033: a version follows compatibility). This entry replaces the
   wording of `cd14b57c`, which called the operations unchanged (review 2, M2).
+- **2026-12-01 (America/Denver), C279, before the repair's pull request.** The parametric
+  binding's identity comparison reads each revision's occurrences from one compilation instead of
+  inspecting it whole (`ontokin/parametric/service.py`;
+  [design note](../stage3-first-shell-c279/IDENTITY-COMPARISON.md)), so an edit and an
+  `instantiate` of the 103-part static assembly complete under the unchanged ceilings; the known
+  failures and the card no longer list them. The rule, the refusal (`OKL-E-ID`, LANG-007) and
+  every argument, result field and outcome keep their meaning, so the identifier stays
+  `ontokin.author/0.2`.

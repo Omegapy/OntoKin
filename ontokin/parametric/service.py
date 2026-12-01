@@ -12,6 +12,7 @@ import hashlib
 
 from .. import program_runtime
 from ..agent_protocol import ProtocolError
+from ..diagnostics import OntoKinError
 from ..program_agent import ProgramAgentService
 from ..program_protocol import ProgramProtocol
 from . import DESTINATION, PROFILE
@@ -99,6 +100,50 @@ class ParametricService(ProgramAgentService):
     def _context_binding(self):
         return {**super()._context_binding(), "entry_profile": PROFILE, "destination": DESTINATION}
 
+    # -- the identity comparison (C279, docs/engineering/stage3-first-shell-c279/IDENTITY-COMPARISON.md) --
+    def _occurrence_definitions(self, program, *, check, budgets):
+        """Every object occurrence of ``program`` with its nominal class definition.
+
+        The pairs the generic gate reads from a whole ``inspect_revision`` (one per object record,
+        ``identity.definition_id``), taken from one compilation of the revision's own bundle by this
+        binding's runtime, inside the request and counted by its check. Nothing is kept for another
+        request. A compilation that fails other than by the request's exhausted budget or its
+        cancellation refuses as the generic gate refuses an invalid inspection.
+        """
+        try:
+            compiler = self._runtime.compile_program(program, budgets=budgets, check=check)
+        except OntoKinError as error:
+            if error.diagnostic.code == "OKL-E-RESOURCE":
+                raise
+            raise _gate_refusal() from error
+        objects = compiler.model.objects
+        if len(objects) > min(1000, (budgets or {}).get("max_result_items", 1000)):
+            raise _gate_refusal()
+        pairs = {}
+        for path, obj in objects.items():
+            check()
+            definition = compiler.occurrence_provenance[path]["definition_id"]
+            pairs[tuple(obj.element_id)] = None if definition is None else list(definition)
+        return pairs
+
+    def _identity_gate(self, before, candidate, check, budgets):
+        """``AgentService._identity_gate``'s rule and refusal, on compiled occurrences, not whole inspections.
+
+        An object occurrence must not silently change its nominal class definition (LANG-007). The
+        generic gate inspects both revisions whole and measures every record; for parametric
+        assemblies that alone exceeded the ordinary ceiling (C277, review 2, M1).
+        """
+        identity = {}
+        for program in (before, candidate):
+            current = self._occurrence_definitions(program, check=check, budgets=budgets)
+            if identity:
+                changed = [key for key in identity.keys() & current.keys() if identity[key] != current[key]]
+                if changed:
+                    raise OntoKinError("OKL-E-ID", "Replacing an occurrence with a different class definition requires a new occurrence key.",
+                                       category="invalid", phase="binding", rule_ids=["LANG-007"],
+                                       details={"changed_occurrences": [list(key) for key in sorted(changed)]})
+            identity = current
+
     def _export(self, task, check, *, compiler=None):
         from .delivery import build_glb
         check()
@@ -113,6 +158,11 @@ class ParametricService(ProgramAgentService):
         task.response["result"].update(artifact_id=artifact_id, report=report,
                                        program_revision=task.source.program_revision, total_bytes=len(data),
                                        sha256="sha256:" + sha, mime_type="model/gltf-binary", destination=DESTINATION)
+
+
+def _gate_refusal():
+    return OntoKinError("OKL-E-RESOURCE", "The edit's identity comparison did not fit its complete object-result budget.",
+                        category="resource_limit", phase="edit")
 
 
 def compile_accepted(service: ParametricService, project_id: str, revision: str, check=None):
