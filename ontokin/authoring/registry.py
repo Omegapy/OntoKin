@@ -130,8 +130,8 @@ STANDING = {
                        "Mac; its GLB handle and preview fail, while edits and inspection work.",
                        "A parametric part's whole values can pass the result bound; inspect one property's path.",
                        "Smooth parametric knots can overshoot beside level neighbours (the curved panel: about 14 mm).",
-                       "Many distinct curved recipes can reach the 100,000-operation ceiling; a repeated recipe costs "
-                       "one unit (the 103-part static assembly: 87,597)."],
+                       "Parametric tessellation has its own budget (4,000,000 units, 2,000,000 triangles, 256 MiB); "
+                       "a scene of many distinct curved recipes can pass it."],
 }
 
 NOT_COVERED = ("The 21 other historical routes (ontokin.agent/0.1 and 0.3 to 0.22) and their profiles; "

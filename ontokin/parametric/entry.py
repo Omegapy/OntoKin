@@ -10,7 +10,8 @@ from __future__ import annotations
 import json
 
 from ..validator import fail
-from . import MAX_TRIANGLES_PER_SCENE, PROFILE, ParametricError
+from . import (BYTES_PER_TRIANGLE, BYTES_PER_VERTEX, MAX_TESSELLATION_MEMORY_BYTES, MAX_TESSELLATION_UNITS,
+               MAX_TRIANGLES_PER_SCENE, POLL_UNITS, PROFILE, ParametricError)
 from .recipe import CALLS, build
 
 __all__ = ["CALLS", "PROFILE", "builtin", "declared_profile", "materialize"]
@@ -47,42 +48,80 @@ def recipe_key(recipe) -> str:
     return json.dumps(strip(recipe), sort_keys=True, separators=(",", ":"), default=repr)
 
 
+class TessellationBudget:
+    """The request's tessellation budget (SPECIFICATION section 5): work, triangles and memory.
+
+    It is separate from the ordinary operation ceiling. Every POLL_UNITS units it polls the
+    request's deadline and cancellation through the compiler's budget, without a debit.
+    """
+
+    def __init__(self, compiler):
+        self.compiler = compiler
+        self.units = 0
+        self.triangles = 0
+        self.memory = 0
+        self._since_poll = 0
+
+    def _limit(self, name, limit, value, location):
+        fail("OKL-E-RESOURCE", f"Tessellation exceeded its {name} limit.", location,
+             details={"budget": name, "limit": limit, "consumed": value})
+
+    def charge(self, location, amount: int) -> None:
+        self.units += amount
+        if self.units > MAX_TESSELLATION_UNITS:
+            self._limit("tessellation_units", MAX_TESSELLATION_UNITS, self.units, location)
+        self._since_poll += amount
+        if self._since_poll >= POLL_UNITS:
+            self._since_poll = 0
+            self.compiler.budget.tick(location, amount=0)
+
+    def hold(self, location, mesh) -> None:
+        self.memory += BYTES_PER_VERTEX * mesh.vertex_count + BYTES_PER_TRIANGLE * mesh.triangle_count
+        if self.memory > MAX_TESSELLATION_MEMORY_BYTES:
+            self._limit("tessellation_memory_bytes", MAX_TESSELLATION_MEMORY_BYTES, self.memory, location)
+
+    def deliver(self, location, mesh) -> None:
+        self.triangles += mesh.triangle_count
+        if self.triangles > MAX_TRIANGLES_PER_SCENE:
+            self._limit("triangles", MAX_TRIANGLES_PER_SCENE, self.triangles, location)
+
+
 def materialize(compiler) -> None:
     """Tessellate and check every parametric geometry of the scene, in canonical path order.
 
-    A recipe that an earlier object of the scene already has is not tessellated again: its local
-    mesh and validity result are reused and the reuse is charged one unit (TASK-044, the measured
-    cause of the static assembly's refusal). Every instance's delivered triangles still count toward
-    the scene's triangle limit, and the first instance is charged as before.
+    Materializing an object charges one operation to the ordinary budget; tessellation and the
+    validity check are charged to the request's tessellation budget (SPECIFICATION section 5). A
+    recipe that an earlier object of the scene already has is not tessellated again: its local mesh
+    and validity result are reused for one unit (TASK-044). Every instance's delivered triangles
+    count toward the scene's triangle limit.
     """
     from .backend import tessellate
     from .validity import check_validity
     compiler.parametric_meshes = {}
     compiler.parametric_checks = {}
     compiler.parametric_reused = 0
+    budget = compiler.tessellation_budget = TessellationBudget(compiler)
     done = {}
-    total = 0
     for path in sorted(compiler.model.objects):
         recipe = compiler.model.objects[path].geometry
         if not isinstance(recipe, dict) or recipe.get("kind") != "parametric":
             continue
         location = _span(recipe)
+        compiler.budget.tick(location, amount=1)
         key = recipe_key(recipe)
         try:
             if key in done:
                 mesh, check = done[key]
-                compiler.budget.tick(location, amount=1)
+                budget.charge(location, 1)
                 compiler.parametric_reused += 1
             else:
-                mesh = tessellate(recipe, charge=lambda amount: compiler.budget.tick(location, amount=amount))
+                mesh = tessellate(recipe, charge=lambda amount: budget.charge(location, amount))
                 check = None
-            total += mesh.triangle_count
-            if total > MAX_TRIANGLES_PER_SCENE:
-                fail("OKL-E-RESOURCE", f"The scene's parametric meshes pass {MAX_TRIANGLES_PER_SCENE} triangles.",
-                     location, details={"triangles": total, "limit": MAX_TRIANGLES_PER_SCENE})
+            budget.deliver(location, mesh)
             if check is None:
+                budget.hold(location, mesh)
                 check = check_validity(mesh)
-                compiler.budget.tick(location, amount=mesh.vertex_count)
+                budget.charge(location, mesh.vertex_count)
                 done[key] = (mesh, check)
             compiler.parametric_checks[path] = check
         except ParametricError as error:

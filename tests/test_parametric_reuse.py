@@ -1,7 +1,7 @@
 """C277 TASK-044 (REQ-026, REQ-029): one tessellation for equal recipes within a scene.
 
 Objects whose recipes are equal except for their source locations share one local mesh; each
-reuse is charged one unit of the ordinary work budget. The delivered GLB is the same with and
+reuse is charged one unit of the tessellation budget. The delivered GLB is the same with and
 without reuse, a recipe that differs in any field is tessellated on its own, and the static
 assembly that the ordinary ceiling refused at the checkpoint is now constructed within it.
 """
@@ -47,7 +47,8 @@ class Reuse(unittest.TestCase):
         self.assertEqual(compiler.parametric_reused, 3)
         self.assertEqual(plain.parametric_reused, 0)
         self.assertEqual(glb, plain_glb)
-        self.assertLess(compiler.budget.operations, plain.budget.operations)
+        self.assertLess(compiler.tessellation_budget.units, plain.tessellation_budget.units)
+        self.assertEqual(compiler.tessellation_budget.triangles, plain.tessellation_budget.triangles)
         meshes = compiler.parametric_meshes
         self.assertIs(meshes["ring1"], meshes["ring0"])
 
@@ -66,6 +67,7 @@ class Reuse(unittest.TestCase):
         self.assertEqual(len(compiler.parametric_meshes), 13)
         self.assertEqual(compiler.parametric_reused, 9)
         self.assertLess(compiler.budget.operations, 100_000)
+        self.assertLess(compiler.tessellation_budget.units, 4_000_000)
 
 
 if __name__ == "__main__":

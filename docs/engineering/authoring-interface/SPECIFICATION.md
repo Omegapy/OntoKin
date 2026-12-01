@@ -318,10 +318,11 @@ Example `preview`:
 - Known failures: the existing GLB export of a 100-part assembly passes the service's 30,000 ms
   ceiling on the reference Mac, so its GLB handle and its preview fail; edits and inspection still
   work. For parametric geometry, a part's whole values can pass the 16,384-byte result bound;
-  inspect one property's path instead. Parametric tessellation is charged to the ordinary
-  100,000-operation ceiling; a repeated recipe reuses its mesh for one unit, so C277's 103-part
-  static assembly needs 87,597 operations, while an assembly with many distinct curved recipes can
-  still be refused while it is constructed. Smooth parametric knots can overshoot beside level
+  inspect one property's path instead. Parametric tessellation is charged to its own budget
+  (4,000,000 units, 2,000,000 triangles, 256 MiB of meshes, a 256 MiB GLB; the parametric
+  specification, section 5), not to the ordinary operation ceiling, and a repeated recipe reuses
+  its mesh; a scene of many distinct curved recipes can still pass that budget and is refused with
+  the limit named. Smooth parametric knots can overshoot beside level
   neighbours: about 14 mm on the curved panel. `card` and `discover` report the interface's state,
   supported behavior, limits and known failures from the registry. The clipping of C276 (the
   three-quarter view's scale fitted the bounding diagonal to the width only) is corrected by
