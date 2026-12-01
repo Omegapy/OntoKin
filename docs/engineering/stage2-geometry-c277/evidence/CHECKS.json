@@ -1,0 +1,349 @@
+{
+ "schema": "ontokin.c277.checks/1",
+ "task": "C277",
+ "statement": "The checks that the checkpoint's change requires (REQ-007, REQ-036, TASK-032), each with its revision, executor, command, result and what was not run; failures classified against main's recorded run on the same host; the historical routes' answers compared with the base revision (DEC-006).",
+ "owner_cost_notice": "Before the first run the owner was told in the session: about 28 minutes of machine time for the routine driver on this Mac, with the expected result a failure only by main's known baseline (one unit test and three skips recorded at caf2b649), and that --full and --force-agent were not planned for that run. The candidate's run adds them (below); its cost was stated in the session before it started.",
+ "base": {
+  "revision": "95892ba5da8017b620b0c0cee13e5984041234b7",
+  "recorded_run_used": "C276's routine driver at caf2b64975aa9f0e360bc78ba80fb51895f3bfa9 (../OntoKin-local/c276/checks/driver-caf2b649/), on the same Mac",
+  "why_that_run": "git diff --name-only caf2b649 95892ba5 -- ontokin tests fixtures examples tools is empty: the product, the tests and the tools of caf2b649 are those of C277's base, so that run is main's recorded run for this comparison (AGENTS: use main's recorded run).",
+  "unit": {
+   "tests_run": 5159,
+   "skipped": 3,
+   "expected_failures": 0,
+   "executed_without_skips": 5156,
+   "complete_regression_passed": false
+  },
+  "summary_status": "failed",
+  "unit_log_sha256": "f09f44c20d02afa5af8892f0da3b2414c00b356ad099db1cb72ad74c7325c7c8"
+ },
+ "routine_driver": {
+  "f624a606": {
+   "revision": "f624a606865eb946cdb8702d0ec65bd5fb2a23b6",
+   "location_label": "../OntoKin-local/c277/checks/driver-f624a606/",
+   "command": ".venv/bin/python tools/check_local.py --timeout 14400 --output-dir ../../OntoKin-local/c277/checks/driver-f624a606 (no TMPDIR override)",
+   "summary_status": "failed",
+   "exit_code": 1,
+   "source_unchanged": true,
+   "git_revision_unchanged": true,
+   "duration_seconds": 1698.217,
+   "steps": {
+    "unit-tests": {
+     "status": "failed",
+     "seconds": 1599.4
+    },
+    "source": {
+     "status": "passed",
+     "seconds": 0.5,
+     "reports": [
+      {
+       "path": "reports/source.json",
+       "outcomes": {
+        "summary": {
+         "passed": 43,
+         "failed": 0,
+         "total": 43,
+         "assertions": 694,
+         "expected_valid": 12,
+         "expected_invalid_or_conflicting": 29,
+         "expected_unsupported": 2
+        }
+       }
+      }
+     ]
+    },
+    "agent": {
+     "status": "passed",
+     "seconds": 0.7,
+     "reports": [
+      {
+       "path": "reports/agent.json",
+       "outcomes": {
+        "summary": {
+         "total": 10,
+         "passed": 10,
+         "failed": 0
+        },
+        "implementation": {
+         "name": "ontokin-reference",
+         "version": "0.4.0",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8"
+        }
+       }
+      }
+     ]
+    },
+    "construction": {
+     "status": "passed",
+     "seconds": 24.4,
+     "reports": [
+      {
+       "path": "reports/construction.json",
+       "outcomes": {
+        "summary": {
+         "total": 20,
+         "passed": 19,
+         "failed": 0,
+         "pending": 1,
+         "all_adopted_cases_selected": true,
+         "case_gate_complete": false
+        },
+        "implementation": {
+         "name": "ontokin-reference",
+         "version": "0.4.0",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8"
+        }
+       }
+      }
+     ]
+    },
+    "surface": {
+     "status": "passed",
+     "seconds": 14.7,
+     "reports": [
+      {
+       "path": "reports/surface.json",
+       "outcomes": {
+        "summary": {
+         "total": 12,
+         "passed": 1,
+         "failed": 0,
+         "pending": 11,
+         "all_adopted_cases_selected": true,
+         "full_gate_complete": false
+        },
+        "implementation": {
+         "name": "ontokin-reference",
+         "version": "0.4.0",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8"
+        }
+       }
+      }
+     ]
+    },
+    "impulse": {
+     "status": "passed",
+     "seconds": 37.8,
+     "reports": [
+      {
+       "path": "reports/impulse.json",
+       "outcomes": {
+        "summary": {
+         "total": 12,
+         "passed": 8,
+         "failed": 0,
+         "pending": 4,
+         "all_adopted_cases_selected": true,
+         "full_gate_complete": false
+        },
+        "implementation": {
+         "name": "ontokin-reference",
+         "version": "0.4.0",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8"
+        }
+       }
+      }
+     ]
+    },
+    "documents": {
+     "status": "passed",
+     "seconds": 1.9
+    }
+   },
+   "unit": {
+    "tests_run": 5244,
+    "skipped": 3,
+    "expected_failures": 0,
+    "executed_without_skips": 5241,
+    "complete_regression_passed": false
+   },
+   "unit_log_sha256": "5967bb5aee49f37ecdfc80b7910ca7008637edeb8f5c6031fb06e42147d39326",
+   "summary_sha256": "36806ecb22672a12a9260494ad6debc5bae1d2b774bc736aef4dfcee2d61a616",
+   "not_executed_steps": [],
+   "pending_external_cases": 16,
+   "executor": "clean detached worktree ../OntoKin-worktrees/c277-check of f624a606 with its own .venv (CPython 3.12.13, the committed lock)",
+   "role": "the checkpoint's first full run; superseded for the candidate by the run below once the code changed at 46a103e9 and 4b1c2ebd"
+  }
+ },
+ "classification": {
+  "unit": {
+   "tests_run": {
+    "base": 5159,
+    "candidate": 5244
+   },
+   "known_baseline": {
+    "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical": {
+     "kind": "FAIL"
+    },
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_q01_actual_synthetic_meshes_load_in_both_libraries": {
+     "kind": "skipped",
+     "reason": "'Retained exact Node/readback dependencies are unavailable'"
+    },
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_q03_actual_synthetic_rotations_load_in_both_libraries": {
+     "kind": "skipped",
+     "reason": "'Retained exact Node/readback dependencies are unavailable'"
+    },
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_three_rejects_changed_synthetic_reference": {
+     "kind": "skipped",
+     "reason": "'Retained exact Node/readback dependencies are unavailable'"
+    }
+   },
+   "new_or_worsened": {},
+   "passing_now": {},
+   "failure_block": "The failure block of test_force_contract...test_original_corpus_and_author_remain_byte_identical is identical in both logs once paths and line numbers are normalized (an acceptance.json byte difference, ...039565 against ...039564).",
+   "reading": "The one failure and the three skips are main's known baseline with the same test IDs and reasons; nothing is new or worsened. The 85 more tests are this scope's new tests."
+  },
+  "steps": {
+   "unit-tests": {
+    "base": "failed",
+    "candidate": "failed"
+   },
+   "source": {
+    "base": "passed",
+    "candidate": "passed"
+   },
+   "agent": {
+    "base": "passed",
+    "candidate": "passed"
+   },
+   "construction": {
+    "base": "passed",
+    "candidate": "passed"
+   },
+   "surface": {
+    "base": "passed",
+    "candidate": "passed"
+   },
+   "impulse": {
+    "base": "passed",
+    "candidate": "passed"
+   },
+   "documents": {
+    "base": "passed",
+    "candidate": "passed"
+   }
+  },
+  "steps_same": true
+ },
+ "historical_routes": {
+  "tool": "docs/engineering/stage2-geometry-c277/checks/compare_driver.py (tests: checks/test_compare_driver.py)",
+  "command": "python3 docs/engineering/stage2-geometry-c277/checks/compare_driver.py --base ../OntoKin-local/c276/checks/driver-caf2b649 --candidate ../OntoKin-local/c277/checks/driver-f624a606 --changed-files ../OntoKin-local/c277/checks/changed-caf2b649-f624a606.txt",
+  "changed_files": {
+   "command": "git diff --name-only caf2b649 f624a606",
+   "count": 132,
+   "location_label": "../OntoKin-local/c277/checks/changed-caf2b649-f624a606.txt",
+   "sha256": "4b7193fde121fd0e56a1d9c94a253d3f1f1bf252a8b794053c828f79b83de880"
+  },
+  "full_comparison": {
+   "location_label": "../OntoKin-local/c277/checks/driver-f624a606-vs-c276-caf2b649.json",
+   "sha256": "f233bed81d24516df868823c1bf2a9e4b9edf362b09184e0b17ad98e13404120",
+   "bytes": 47132
+  },
+  "masked_volatile_fields": [
+   "cursor",
+   "elapsed_seconds",
+   "generated_at_utc",
+   "generated_utc",
+   "next_cursor",
+   "run_id"
+  ],
+  "control": "The same comparison of two C276 runs whose route code was the same (398080a3 and caf2b649) gives the same answers in every report; the volatile fields were learned from that pair. The focused tests show that a changed answer, a changed skip reason and an evidence file outside the changed list each fail.",
+  "routes": {
+   "agent": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 83,
+    "evidence_files_differing": 0,
+    "evidence_files_differing_outside_changed_files": []
+   },
+   "construction": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 2,
+    "evidence_files_differing": 17,
+    "evidence_files_differing_outside_changed_files": []
+   },
+   "impulse": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 2,
+    "evidence_files_differing": 42,
+    "evidence_files_differing_outside_changed_files": []
+   },
+   "source": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 1,
+    "evidence_files_differing": 0,
+    "evidence_files_differing_outside_changed_files": []
+   },
+   "surface": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 2,
+    "evidence_files_differing": 42,
+    "evidence_files_differing_outside_changed_files": []
+   }
+  },
+  "identity": {
+   "base": "sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80",
+   "candidate": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8",
+   "reason": "The implementation identity hashes every Python file directly in ontokin/; ontokin/syntax02.py and ontokin/construction.py changed by gated blocks (DEC-006)."
+  },
+  "reading": "Every historical route (source, agent, construction, surface, impulse) gives the same answers as at the base revision. The only differences are the implementation identity, in every field that carries it, and the digests of evidence files that this scope added or changed."
+ },
+ "candidate": {
+  "revision": "pending: the reviewed candidate",
+  "routine_driver": "pending: .venv/bin/python tools/check_local.py --full --force-agent at the candidate",
+  "specimens": "pending at the candidate (checks/build_specimens.py); last run at 5e64728a (SPECIMEN-CHECKS.json), whose ontokin/parametric/, tools/ and examples/authoring/ specimen sources are those of the candidate",
+  "protocol_cases": "pending at the candidate; 6 of 6 at 5e64728a (PROTOCOL-CASES.json)",
+  "focused_subset": "pending at the candidate (tools/check_authoring.py)"
+ },
+ "other_checks": [
+  {
+   "check": "preservation",
+   "command": "python3 docs/engineering/stage2-geometry-c277/checks/preservation.py 95892ba5 c274abbe",
+   "result": "passed",
+   "record": "evidence/PRESERVATION.json",
+   "control": "against 398080a3 it reports authoring-loop-c276 changed and fails"
+  },
+  {
+   "check": "routine one-part edit sizes",
+   "command": ".venv/bin/python -B docs/engineering/stage2-geometry-c277/checks/edit_sizes.py",
+   "revision": "f624a606 product tree",
+   "result": "passed",
+   "record": "evidence/EDIT-SIZES.json"
+  },
+  {
+   "check": "legacy expectations",
+   "command": "git diff --stat 95892ba5 c274abbe -- tests docs/language-design examples fixtures",
+   "result": "no existing test removed or weakened: three existing test files changed, two only by added tests and one by the pinned implementation identity (DEC-006); docs/language-design, fixtures and every existing example unchanged (PRESERVATION.json)"
+  },
+  {
+   "check": "documentation verifier",
+   "command": ".venv/bin/python -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+   "result": "passed at the candidate commit (run before committing)"
+  },
+  {
+   "check": "workflow records",
+   "command": ".venv/bin/python -B tools/chat_workflow.py check",
+   "result": "passed at the candidate commit; it had failed since TASK-017 was marked done, because three done tasks named test files that were never created (REPORT.md)"
+  },
+  {
+   "check": "knowledge summary drift",
+   "command": ".venv/bin/python -B tools/chat_workflow.py knowledge-summary --check",
+   "result": "passed"
+  },
+  {
+   "check": "focused tests of the changes after f624a606",
+   "command": ".venv/bin/python -B -m unittest discover -s tests -p PATTERN for test_authoring_registry.py, test_authoring_parametric.py, test_check_authoring.py, test_authoring_interface.py, test_authoring_preview.py, test_authoring_handles.py",
+   "result": "passed"
+  }
+ ],
+ "applicability": {
+  "agent_0_5_cohort": "Applies to the candidate's run: the Agent/0.5 route (ontokin/force_conformance.py, ontokin/budget_runtime.py) imports compile_construction from ontokin/construction.py, which this scope changed. Its pinned verification packages are already present in each .venv; nothing is installed.",
+  "visual_job": "Applies to the candidate's run (--full): the construction demo of the visual job compiles through ontokin/construction.py. The visual-verification profile is prepared (DEC-015); Node 22 is put first on PATH.",
+  "exporter_viewer": "The new delivery ontokin.parametric-glb/0.1 is checked by fresh source-to-GLB builds of the specimens with the Khronos validator, the Three.js loader and a look at the previews (checks/build_specimens.py); the existing exporters are unchanged.",
+  "hosted_ci": "Manual-only under OK-ENG-006; not triggered."
+ }
+}

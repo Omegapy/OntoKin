@@ -834,8 +834,8 @@
       ],
       "status": "done",
       "artifacts": [
-        "ontokin/parametric/__init__.py",
-        "tests/test_parametric_delivery.py",
+        "ontokin/parametric/delivery.py",
+        "tests/test_parametric_tessellation.py",
         "docs/engineering/parametric-geometry/SPECIFICATION.md"
       ],
       "planned_targets": [
@@ -868,8 +868,8 @@
       "artifacts": [
         "tools/verify_parametric_glb.py",
         "tests/test_verify_parametric_glb.py",
-        "ontokin/parametric/__init__.py",
-        "tests/test_parametric_validity.py"
+        "ontokin/parametric/validity.py",
+        "tests/test_parametric_tessellation.py"
       ],
       "planned_targets": [
         "tools/verify_parametric_glb.py",
@@ -1098,7 +1098,8 @@
       "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/evidence/DEVIATION-BOUNDS.json",
-        "tests/test_parametric_deviation_specimens.py"
+        "docs/engineering/stage2-geometry-c277/checks/build_specimens.py",
+        "tests/test_parametric_deviation_bound.py"
       ],
       "planned_targets": [
         "docs/engineering/stage2-geometry-c277/evidence/DEVIATION-BOUNDS.json",
@@ -1356,7 +1357,7 @@
       "depends_on": [
         "TASK-032"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/evidence/PRESERVATION.json",
         "docs/engineering/stage2-geometry-c277/REQUIREMENTS-AUDIT.md",
@@ -1383,7 +1384,7 @@
       "depends_on": [
         "TASK-033"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/evidence/review-1/ASSIGNMENT.md",
         "docs/engineering/stage2-geometry-c277/evidence/review-1/REVIEW.md",
@@ -2027,7 +2028,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "PHASE-008: TASK-032 (the routine driver at the checkpoint's code-final revision in a clean detached worktree, after telling the owner its cost), TASK-033 (audit), TASK-034 (independent review), TASK-035 (integration under the lease).",
+  "next_action": "PHASE-008: the candidate's checks (routine driver with --full --force-agent in ../OntoKin-worktrees/c277-check, the specimens, the protocol cases and the focused subset at the candidate) and review 1 by a separate subagent in ../OntoKin-worktrees/c277-review (evidence/review-1/ASSIGNMENT.md); then TASK-035, the checkpoint's integration under the lease.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/298",
   "sources": {
     "requirements": {
