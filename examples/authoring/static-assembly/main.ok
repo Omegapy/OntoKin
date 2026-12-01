@@ -1,0 +1,349 @@
+ontokin "0.2";
+module StaticAssembly @ "static-assembly";
+profile "parametric-0.1";
+import targets @ "targets" from "ontokin.compact-car-targets" version "0.1.0"
+    digest "sha256:0dd8f5785fe2416250412aaeb437f1e46baec1fa62378cef159efc8af240667d";
+import comp @ "components" from "ontokin.wheel-tire-components" version "0.1.0"
+    digest "sha256:8bd1555bb9705a9bd8dc85f47cadb1026121f07abb5e6be8cc36226925dec11b";
+
+// C277 (TASK-029, REQ-027): a representative static assembly for the export measurement. It is
+// no car and no body shell: it places, at the scale of the compact car's design targets, the
+// kinds of parts that stage 3's static exterior will hold, with no authored motion:
+// - four wheel and tire sets, repeated instances of one definition (curved, revolved);
+// - four door panels with a window opening each, repeated instances of one definition (curved,
+//   lofted), and one roof panel mirrored about the centre line;
+// - ninety boxes as the simple parts of an exterior (sills, bumpers, grille bars, lamps, mirror
+//   pods and trim strips), repeated instances of one definition.
+// 103 parts have delivered geometry.
+
+public class WheelSet @ "wheel-set" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param rim_radius @ "rim-radius": Length = 203.2[mm];
+    public param outer_radius @ "outer-radius": Length = 315.95[mm];
+    public param section_width @ "section-width": Length = 205[mm];
+    geometry = empty();
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset, quat(0.7071067811865476, 0, 0, -0.7071067811865476));
+    }
+    public part wheel @ "wheel": comp.Wheel {
+        axle_frame = self.frame;
+        rim_radius = self.rim_radius;
+    }
+    public part tire @ "tire": comp.Tire {
+        axle_frame = self.frame;
+        inner_radius = self.rim_radius;
+        outer_radius = self.outer_radius;
+        section_width = self.section_width;
+    }
+}
+
+public class DoorPanel @ "door-panel" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    geometry = section_loft("door", "open_surface", "none", 6, 8,
+        material("paint", rgba(0.55, 0.08, 0.06, 1), 0.0, 0.45),
+            section("front", 0[m], cubic_profile("open",
+                knot("bottom", vec3(0[m], 0[m], 0[m]), "smooth"),
+                knot("belt", vec3(8[mm], 300[mm], 0[m]), "smooth"),
+                knot("glass-low", vec3(14[mm], 340[mm], 0[m]), "smooth"),
+                knot("glass-high", vec3(-30[mm], 600[mm], 0[m]), "smooth"),
+                knot("top", vec3(-45[mm], 600[mm] + 30[mm], 0[m]), "smooth"))),
+            section("glass-front", 0.12[m], cubic_profile("open",
+                knot("bottom", vec3(0[m], 0[m], 0[m]), "smooth"),
+                knot("belt", vec3(8[mm], 300[mm], 0[m]), "smooth"),
+                knot("glass-low", vec3(14[mm], 340[mm], 0[m]), "smooth"),
+                knot("glass-high", vec3(-30[mm], 620[mm], 0[m]), "smooth"),
+                knot("top", vec3(-45[mm], 620[mm] + 30[mm], 0[m]), "smooth"))),
+            section("glass-rear", 0.78[m], cubic_profile("open",
+                knot("bottom", vec3(0[m], 0[m], 0[m]), "smooth"),
+                knot("belt", vec3(8[mm], 300[mm], 0[m]), "smooth"),
+                knot("glass-low", vec3(14[mm], 340[mm], 0[m]), "smooth"),
+                knot("glass-high", vec3(-30[mm], 620[mm], 0[m]), "smooth"),
+                knot("top", vec3(-45[mm], 620[mm] + 30[mm], 0[m]), "smooth"))),
+            section("rear", 0.9[m], cubic_profile("open",
+                knot("bottom", vec3(0[m], 0[m], 0[m]), "smooth"),
+                knot("belt", vec3(8[mm], 300[mm], 0[m]), "smooth"),
+                knot("glass-low", vec3(14[mm], 340[mm], 0[m]), "smooth"),
+                knot("glass-high", vec3(-30[mm], 600[mm], 0[m]), "smooth"),
+                knot("top", vec3(-45[mm], 600[mm] + 30[mm], 0[m]), "smooth"))),
+        opening("window", "glass-front", "glass-rear", "glass-low", "glass-high"));
+    appearance = rgba(0.55, 0.08, 0.06, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset, quat(1, 0, 0, 0));
+    }
+}
+
+public class RoofPanel @ "roof-panel" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    geometry = mirror("roof", section_loft("half", "open_surface", "none", 6, 8,
+        material("paint", rgba(0.55, 0.08, 0.06, 1), 0.0, 0.45),
+            section("front", 0[m], cubic_profile("open",
+                knot("centre", vec3(0[m], 0[m], 0[m]), "smooth"),
+                knot("crown", vec3(0.25[m], 0[m], 0[m]), "smooth"),
+                knot("edge", vec3(0.62[m], 0[m] - 60[mm], 0[m]), "smooth"))),
+            section("middle", 0.8[m], cubic_profile("open",
+                knot("centre", vec3(0[m], 30[mm], 0[m]), "smooth"),
+                knot("crown", vec3(0.25[m], 30[mm], 0[m]), "smooth"),
+                knot("edge", vec3(0.62[m], 30[mm] - 60[mm], 0[m]), "smooth"))),
+            section("rear", 1.6[m], cubic_profile("open",
+                knot("centre", vec3(0[m], 0[m], 0[m]), "smooth"),
+                knot("crown", vec3(0.25[m], 0[m], 0[m]), "smooth"),
+                knot("edge", vec3(0.62[m], 0[m] - 60[mm], 0[m]), "smooth")))),
+        "yz", "centre", "smooth");
+    appearance = rgba(0.55, 0.08, 0.06, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset, quat(1, 0, 0, 0));
+    }
+}
+
+public class Block @ "block" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param size @ "size": Vec3<Length> = vec3(0.1[m], 0.1[m], 0.1[m]);
+    geometry = box(self.size);
+    appearance = rgba(0.12, 0.12, 0.13, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset, quat(1, 0, 0, 0));
+    }
+}
+
+public class ExteriorParts @ "exterior-parts" extends targets.CompactCarTargets {
+    public param wheel_positions @ "wheel-positions": Keyed<Vec3<Length>> = keyed<Vec3<Length>> {
+        "front-left": vec3(0.775[m], 0.31595[m], 1.3[m]),
+        "front-right": vec3(-0.775[m], 0.31595[m], 1.3[m]),
+        "rear-left": vec3(0.775[m], 0.31595[m], -1.3[m]),
+        "rear-right": vec3(-0.775[m], 0.31595[m], -1.3[m])
+    };
+    public param door_positions @ "door-positions": Keyed<Vec3<Length>> = keyed<Vec3<Length>> {
+        "front-left": vec3(0.84[m], 0.45[m], 0.05[m]),
+        "rear-left": vec3(0.84[m], 0.45[m], -0.9[m]),
+        "front-right": vec3(-0.84[m], 0.45[m], 0.05[m]),
+        "rear-right": vec3(-0.84[m], 0.45[m], -0.9[m])
+    };
+    public param block_positions @ "block-positions": Keyed<Vec3<Length>> = keyed<Vec3<Length>> {
+        "sill-left-00": vec3(0.86[m], 0.22[m], -1.1[m]),
+        "sill-right-00": vec3(-0.86[m], 0.22[m], -1.1[m]),
+        "sill-left-01": vec3(0.86[m], 0.22[m], -0.9[m]),
+        "sill-right-01": vec3(-0.86[m], 0.22[m], -0.9[m]),
+        "sill-left-02": vec3(0.86[m], 0.22[m], -0.7[m]),
+        "sill-right-02": vec3(-0.86[m], 0.22[m], -0.7[m]),
+        "sill-left-03": vec3(0.86[m], 0.22[m], -0.5[m]),
+        "sill-right-03": vec3(-0.86[m], 0.22[m], -0.5[m]),
+        "sill-left-04": vec3(0.86[m], 0.22[m], -0.3[m]),
+        "sill-right-04": vec3(-0.86[m], 0.22[m], -0.3[m]),
+        "sill-left-05": vec3(0.86[m], 0.22[m], -0.1[m]),
+        "sill-right-05": vec3(-0.86[m], 0.22[m], -0.1[m]),
+        "sill-left-06": vec3(0.86[m], 0.22[m], 0.1[m]),
+        "sill-right-06": vec3(-0.86[m], 0.22[m], 0.1[m]),
+        "sill-left-07": vec3(0.86[m], 0.22[m], 0.3[m]),
+        "sill-right-07": vec3(-0.86[m], 0.22[m], 0.3[m]),
+        "sill-left-08": vec3(0.86[m], 0.22[m], 0.5[m]),
+        "sill-right-08": vec3(-0.86[m], 0.22[m], 0.5[m]),
+        "sill-left-09": vec3(0.86[m], 0.22[m], 0.7[m]),
+        "sill-right-09": vec3(-0.86[m], 0.22[m], 0.7[m]),
+        "sill-left-10": vec3(0.86[m], 0.22[m], 0.9[m]),
+        "sill-right-10": vec3(-0.86[m], 0.22[m], 0.9[m]),
+        "sill-left-11": vec3(0.86[m], 0.22[m], 1.1[m]),
+        "sill-right-11": vec3(-0.86[m], 0.22[m], 1.1[m]),
+        "bumper-front-00": vec3(-0.8[m], 0.35[m], 2.12[m]),
+        "bumper-rear-00": vec3(-0.8[m], 0.38[m], -2.12[m]),
+        "bumper-front-01": vec3(-0.6[m], 0.35[m], 2.12[m]),
+        "bumper-rear-01": vec3(-0.6[m], 0.38[m], -2.12[m]),
+        "bumper-front-02": vec3(-0.4[m], 0.35[m], 2.12[m]),
+        "bumper-rear-02": vec3(-0.4[m], 0.38[m], -2.12[m]),
+        "bumper-front-03": vec3(-0.2[m], 0.35[m], 2.12[m]),
+        "bumper-rear-03": vec3(-0.2[m], 0.38[m], -2.12[m]),
+        "bumper-front-04": vec3(0.0[m], 0.35[m], 2.12[m]),
+        "bumper-rear-04": vec3(0.0[m], 0.38[m], -2.12[m]),
+        "bumper-front-05": vec3(0.2[m], 0.35[m], 2.12[m]),
+        "bumper-rear-05": vec3(0.2[m], 0.38[m], -2.12[m]),
+        "bumper-front-06": vec3(0.4[m], 0.35[m], 2.12[m]),
+        "bumper-rear-06": vec3(0.4[m], 0.38[m], -2.12[m]),
+        "bumper-front-07": vec3(0.6[m], 0.35[m], 2.12[m]),
+        "bumper-rear-07": vec3(0.6[m], 0.38[m], -2.12[m]),
+        "bumper-front-08": vec3(0.8[m], 0.35[m], 2.12[m]),
+        "bumper-rear-08": vec3(0.8[m], 0.38[m], -2.12[m]),
+        "grille-00": vec3(-0.39[m], 0.52[m], 2.13[m]),
+        "grille-01": vec3(-0.33[m], 0.52[m], 2.13[m]),
+        "grille-02": vec3(-0.27[m], 0.52[m], 2.13[m]),
+        "grille-03": vec3(-0.21[m], 0.52[m], 2.13[m]),
+        "grille-04": vec3(-0.15[m], 0.52[m], 2.13[m]),
+        "grille-05": vec3(-0.09[m], 0.52[m], 2.13[m]),
+        "grille-06": vec3(-0.03[m], 0.52[m], 2.13[m]),
+        "grille-07": vec3(0.03[m], 0.52[m], 2.13[m]),
+        "grille-08": vec3(0.09[m], 0.52[m], 2.13[m]),
+        "grille-09": vec3(0.15[m], 0.52[m], 2.13[m]),
+        "grille-10": vec3(0.21[m], 0.52[m], 2.13[m]),
+        "grille-11": vec3(0.27[m], 0.52[m], 2.13[m]),
+        "grille-12": vec3(0.33[m], 0.52[m], 2.13[m]),
+        "grille-13": vec3(0.39[m], 0.52[m], 2.13[m]),
+        "lamp-front-left": vec3(0.7[m], 0.62[m], 2.08[m]),
+        "lamp-rear-left": vec3(0.7[m], 0.72[m], -2.1[m]),
+        "mirror-pod-left": vec3(0.924[m], 1.0[m], 0.75[m]),
+        "lamp-front-right": vec3(-0.7[m], 0.62[m], 2.08[m]),
+        "lamp-rear-right": vec3(-0.7[m], 0.72[m], -2.1[m]),
+        "mirror-pod-right": vec3(-0.924[m], 1.0[m], 0.75[m]),
+        "trim-left-00": vec3(0.9[m], 0.95[m], -1.3[m]),
+        "trim-right-00": vec3(-0.9[m], 0.95[m], -1.3[m]),
+        "trim-left-01": vec3(0.9[m], 0.95[m], -1.1[m]),
+        "trim-right-01": vec3(-0.9[m], 0.95[m], -1.1[m]),
+        "trim-left-02": vec3(0.9[m], 0.95[m], -0.9[m]),
+        "trim-right-02": vec3(-0.9[m], 0.95[m], -0.9[m]),
+        "trim-left-03": vec3(0.9[m], 0.95[m], -0.7[m]),
+        "trim-right-03": vec3(-0.9[m], 0.95[m], -0.7[m]),
+        "trim-left-04": vec3(0.9[m], 0.95[m], -0.5[m]),
+        "trim-right-04": vec3(-0.9[m], 0.95[m], -0.5[m]),
+        "trim-left-05": vec3(0.9[m], 0.95[m], -0.3[m]),
+        "trim-right-05": vec3(-0.9[m], 0.95[m], -0.3[m]),
+        "trim-left-06": vec3(0.9[m], 0.95[m], -0.1[m]),
+        "trim-right-06": vec3(-0.9[m], 0.95[m], -0.1[m]),
+        "trim-left-07": vec3(0.9[m], 0.95[m], 0.1[m]),
+        "trim-right-07": vec3(-0.9[m], 0.95[m], 0.1[m]),
+        "trim-left-08": vec3(0.9[m], 0.95[m], 0.3[m]),
+        "trim-right-08": vec3(-0.9[m], 0.95[m], 0.3[m]),
+        "trim-left-09": vec3(0.9[m], 0.95[m], 0.5[m]),
+        "trim-right-09": vec3(-0.9[m], 0.95[m], 0.5[m]),
+        "trim-left-10": vec3(0.9[m], 0.95[m], 0.7[m]),
+        "trim-right-10": vec3(-0.9[m], 0.95[m], 0.7[m]),
+        "trim-left-11": vec3(0.9[m], 0.95[m], 0.9[m]),
+        "trim-right-11": vec3(-0.9[m], 0.95[m], 0.9[m]),
+        "trim-left-12": vec3(0.9[m], 0.95[m], 1.1[m]),
+        "trim-right-12": vec3(-0.9[m], 0.95[m], 1.1[m]),
+        "trim-left-13": vec3(0.9[m], 0.95[m], 1.3[m]),
+        "trim-right-13": vec3(-0.9[m], 0.95[m], 1.3[m])
+    };
+    public param block_sizes @ "block-sizes": Keyed<Vec3<Length>> = keyed<Vec3<Length>> {
+        "sill-left-00": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-right-00": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-left-01": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-right-01": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-left-02": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-right-02": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-left-03": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-right-03": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-left-04": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-right-04": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-left-05": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-right-05": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-left-06": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-right-06": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-left-07": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-right-07": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-left-08": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-right-08": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-left-09": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-right-09": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-left-10": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-right-10": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-left-11": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "sill-right-11": vec3(0.06[m], 0.08[m], 0.19[m]),
+        "bumper-front-00": vec3(0.19[m], 0.16[m], 0.08[m]),
+        "bumper-rear-00": vec3(0.19[m], 0.16[m], 0.08[m]),
+        "bumper-front-01": vec3(0.19[m], 0.16[m], 0.08[m]),
+        "bumper-rear-01": vec3(0.19[m], 0.16[m], 0.08[m]),
+        "bumper-front-02": vec3(0.19[m], 0.16[m], 0.08[m]),
+        "bumper-rear-02": vec3(0.19[m], 0.16[m], 0.08[m]),
+        "bumper-front-03": vec3(0.19[m], 0.16[m], 0.08[m]),
+        "bumper-rear-03": vec3(0.19[m], 0.16[m], 0.08[m]),
+        "bumper-front-04": vec3(0.19[m], 0.16[m], 0.08[m]),
+        "bumper-rear-04": vec3(0.19[m], 0.16[m], 0.08[m]),
+        "bumper-front-05": vec3(0.19[m], 0.16[m], 0.08[m]),
+        "bumper-rear-05": vec3(0.19[m], 0.16[m], 0.08[m]),
+        "bumper-front-06": vec3(0.19[m], 0.16[m], 0.08[m]),
+        "bumper-rear-06": vec3(0.19[m], 0.16[m], 0.08[m]),
+        "bumper-front-07": vec3(0.19[m], 0.16[m], 0.08[m]),
+        "bumper-rear-07": vec3(0.19[m], 0.16[m], 0.08[m]),
+        "bumper-front-08": vec3(0.19[m], 0.16[m], 0.08[m]),
+        "bumper-rear-08": vec3(0.19[m], 0.16[m], 0.08[m]),
+        "grille-00": vec3(0.02[m], 0.18[m], 0.03[m]),
+        "grille-01": vec3(0.02[m], 0.18[m], 0.03[m]),
+        "grille-02": vec3(0.02[m], 0.18[m], 0.03[m]),
+        "grille-03": vec3(0.02[m], 0.18[m], 0.03[m]),
+        "grille-04": vec3(0.02[m], 0.18[m], 0.03[m]),
+        "grille-05": vec3(0.02[m], 0.18[m], 0.03[m]),
+        "grille-06": vec3(0.02[m], 0.18[m], 0.03[m]),
+        "grille-07": vec3(0.02[m], 0.18[m], 0.03[m]),
+        "grille-08": vec3(0.02[m], 0.18[m], 0.03[m]),
+        "grille-09": vec3(0.02[m], 0.18[m], 0.03[m]),
+        "grille-10": vec3(0.02[m], 0.18[m], 0.03[m]),
+        "grille-11": vec3(0.02[m], 0.18[m], 0.03[m]),
+        "grille-12": vec3(0.02[m], 0.18[m], 0.03[m]),
+        "grille-13": vec3(0.02[m], 0.18[m], 0.03[m]),
+        "lamp-front-left": vec3(0.28[m], 0.1[m], 0.06[m]),
+        "lamp-rear-left": vec3(0.26[m], 0.1[m], 0.05[m]),
+        "mirror-pod-left": vec3(0.12[m], 0.08[m], 0.16[m]),
+        "lamp-front-right": vec3(0.28[m], 0.1[m], 0.06[m]),
+        "lamp-rear-right": vec3(0.26[m], 0.1[m], 0.05[m]),
+        "mirror-pod-right": vec3(0.12[m], 0.08[m], 0.16[m]),
+        "trim-left-00": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-right-00": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-left-01": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-right-01": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-left-02": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-right-02": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-left-03": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-right-03": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-left-04": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-right-04": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-left-05": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-right-05": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-left-06": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-right-06": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-left-07": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-right-07": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-left-08": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-right-08": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-left-09": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-right-09": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-left-10": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-right-10": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-left-11": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-right-11": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-left-12": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-right-12": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-left-13": vec3(0.02[m], 0.02[m], 0.19[m]),
+        "trim-right-13": vec3(0.02[m], 0.02[m], 0.19[m])
+    };
+    override geometry = empty();
+    public parts wheels @ "wheels": WheelSet for (key, position) in self.wheel_positions {
+        parent_frame = self.frame;
+        offset = position;
+        rim_radius = self.rim_diameter / 2;
+        outer_radius = self.tire_nominal_diameter / 2;
+        section_width = self.tire_section_width;
+    }
+    public parts doors @ "doors": DoorPanel for (key, position) in self.door_positions {
+        parent_frame = self.frame;
+        offset = position;
+    }
+    public part roof @ "roof": RoofPanel {
+        parent_frame = self.frame;
+        offset = vec3(0[m], 1.25[m], -0.85[m]);
+    }
+    public parts blocks @ "blocks": Block for (key, position) in self.block_positions {
+        parent_frame = self.frame;
+        offset = position;
+        size = self.block_sizes[key];
+    }
+}
+
+scene StaticAssembly @ "static-assembly" {
+    duration = 1[s];
+    gravity = vector(world, 0[m/s^2], -9.81[m/s^2], 0[m/s^2]);
+    object exterior @ "exterior": ExteriorParts {
+        placement = pose(world, vec3(0[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        tire_section_width = 205[mm];
+        tire_aspect_ratio = 0.55;
+        rim_diameter_inches = 16;
+    }
+}

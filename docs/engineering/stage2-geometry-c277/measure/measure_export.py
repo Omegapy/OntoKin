@@ -36,6 +36,7 @@ import hashlib
 import inspect
 import json
 import os
+import re
 import platform
 import subprocess
 import sys
@@ -103,9 +104,9 @@ def installed(timers: Timers | None):
                (gltf, "build_scene", "scene_other"),
                (gltf, "_encode", "encode"), (gltf, "_validate_export", "validate")]
     try:
-        from ontokin.parametric import backend, delivery
+        from ontokin.parametric import backend, delivery, validity
         targets += [(backend, "tessellate", "tessellate"), (delivery, "encode_glb", "encode"),
-                    (delivery, "check_validity", "validate")]
+                    (validity, "check_validity", "validate"), (delivery, "initial_poses", "compile_evaluate")]
     except ImportError:
         pass
     saved = []
@@ -119,6 +120,94 @@ def installed(timers: Timers | None):
     finally:
         for module, name, original in reversed(saved):
             setattr(module, name, original)
+
+
+PROFILE_LINE = re.compile(r'^\s*profile\s+"([^"]+)"\s*;', re.MULTILINE)
+
+
+def profile_of(bundle_data: dict) -> str:
+    match = PROFILE_LINE.search(bundle_data["entry"]["source"][:4096])
+    return match.group(1) if match else "construction-0.1"
+
+
+def failure(error) -> dict:
+    diagnostic = getattr(error, "diagnostic", None)
+    return {"outcome": "failed", "code": getattr(error, "code", type(error).__name__),
+            "message": str(error)[:300], "details": getattr(diagnostic, "details", None)}
+
+
+def run_parametric(bundle_data: dict, timers: Timers | None, *, diagnosis: bool = False) -> dict:
+    """The parametric route: compile and deliver ontokin.parametric-glb/0.1.
+
+    With ``diagnosis`` the compiler's operation and time ceilings are lifted inside this measuring
+    process only, so that the phases after a stop at the ordinary ceilings can be timed. Such a run is
+    labelled as a diagnosis outside the ordinary ceilings; no service ceiling is changed.
+    """
+    from ontokin.bundle import load_bundle
+    from ontokin import program_runtime
+    from ontokin.parametric.delivery import build_glb
+    bundle = load_bundle(bundle_data)
+    start = time.perf_counter()
+    try:
+        with installed(timers):
+            if diagnosis:
+                from ontokin.construction import ConstructionBudget, ConstructionCompiler
+                from ontokin.linker import link_program
+                budget = ConstructionBudget(None)
+                budget.limits["max_operations"] = 10 ** 9
+                budget.limits["max_elapsed_ms"] = 10 ** 9
+                compile_with = timers.wrap("compile_evaluate", lambda: _compile_unbounded(bundle, budget)) if timers else \
+                    (lambda: _compile_unbounded(bundle, budget))
+                compiler = compile_with()
+                operations = budget.operations
+            else:
+                compiler = program_runtime.compile_program(bundle, profile="parametric-0.1")
+                operations = getattr(getattr(compiler, "budget", None), "operations", None)
+            data, _ = build_glb(compiler, program_revision=bundle.program_revision, entry_sha256=bundle.entry.revision)
+    except Exception as error:  # the outcome is recorded, not raised
+        return {**failure(error), "total_s": time.perf_counter() - start}
+    meshes = getattr(compiler, "parametric_meshes", {})
+    return {"outcome": "succeeded", "total_s": time.perf_counter() - start, "glb_bytes": len(data),
+            "glb_sha256": hashlib.sha256(data).hexdigest(), "construction_operations": operations,
+            "parametric_objects": len(meshes), "triangles": sum(m.triangle_count for m in meshes.values()),
+            "vertices": sum(m.vertex_count for m in meshes.values())}
+
+
+def _compile_unbounded(bundle, budget):
+    from ontokin.construction import ConstructionCompiler
+    from ontokin.linker import link_program
+    linked = link_program(bundle, check=budget.tick)
+    compiler = ConstructionCompiler(linked, "represented", budget)
+    compiler.run()
+    return compiler
+
+
+def run_parametric_service(bundle_data: dict, timers: Timers | None, workdir: Path) -> dict:
+    from ontokin.parametric.service import ParametricService
+    from ontokin.parametric import DESTINATION
+    service = ParametricService(workdir / "store.sqlite3")
+    try:
+        start = time.perf_counter()
+        with installed(timers):
+            created = service.handle({"schema_version": "ontokin.agent/0.2", "project_id": "measure",
+                                      "request_id": "measure-create", "operation": "create", "bundle": bundle_data,
+                                      "expected_program_revision": None, "requested_level": "evaluated"})
+            if created["status"] != "succeeded":
+                return {"outcome": "create_" + created["status"], "total_s": time.perf_counter() - start,
+                        "diagnostics": [{k: d.get(k) for k in ("code", "category", "message")}
+                                        for d in created.get("diagnostics") or []]}
+            response = service.handle({"schema_version": "ontokin.agent/0.2", "project_id": "measure",
+                                       "request_id": "measure-export", "operation": "export",
+                                       "program_revision": created["accepted_program_revision"], "destination": DESTINATION})
+        record = {"outcome": response["status"], "total_s": time.perf_counter() - start, "includes": "create and export"}
+        if response["status"] != "succeeded":
+            record["diagnostics"] = [{k: d.get(k) for k in ("code", "category", "message")}
+                                     for d in response.get("diagnostics") or []]
+        else:
+            record["glb_sha256"] = response["result"]["sha256"]
+        return record
+    finally:
+        service.close()
 
 
 def run_direct(bundle_data: dict, timers: Timers | None) -> dict:
@@ -192,17 +281,32 @@ def measure(bundle_path: Path, output_dir: Path, modes=("direct", "service"), re
         "python": platform.python_version(), "platform": platform.platform(), "machine": platform.machine(),
         "runs": {},
     }
+    parametric = profile_of(bundle_data) == "parametric-0.1"
+    record["profile"] = profile_of(bundle_data)
+    if parametric:
+        modes = tuple(modes) + ("diagnosis",)
     for mode in modes:
         timers = Timers()
         with tempfile.TemporaryDirectory(dir=output_dir) as work:
-            result = (run_direct(bundle_data, timers) if mode == "direct" else
-                      run_service(bundle_data, timers, Path(work)))
+            if parametric:
+                result = (run_parametric(bundle_data, timers) if mode == "direct" else
+                          run_parametric(bundle_data, timers, diagnosis=True) if mode == "diagnosis" else
+                          run_parametric_service(bundle_data, timers, Path(work)))
+            else:
+                result = (run_direct(bundle_data, timers) if mode == "direct" else
+                          run_service(bundle_data, timers, Path(work)))
         if "total_s" in result:
             result["phases"] = phase_record(timers, result["total_s"])
-        result["label"] = ("outside the service's limit: the product's functions called directly" if mode == "direct"
-                           else "through ontokin.agent/0.2's export request with its ordinary budgets")
+        result["label"] = {
+            "direct": ("the product's functions called directly with the ordinary budgets" if parametric else
+                       "outside the service's limit: the product's functions called directly"),
+            "service": ("through the parametric binding of ontokin.agent/0.2 (create and export) with its ordinary budgets"
+                        if parametric else "through ontokin.agent/0.2's export request with its ordinary budgets"),
+            "diagnosis": ("a diagnosis outside the ordinary ceilings: the compiler's operation and time ceilings lifted in "
+                          "this measuring process only, to time the phases after the stop; no service ceiling is changed"),
+        }[mode]
         record["runs"][mode] = result
-    if repeat_overhead and "direct" in modes:
+    if repeat_overhead and "direct" in modes and not parametric:
         plain = run_direct(bundle_data, None)
         record["runs"]["direct_without_timers"] = {"outcome": plain["outcome"], "total_s": plain["total_s"],
                                                    "glb_sha256": plain["glb_sha256"]}
