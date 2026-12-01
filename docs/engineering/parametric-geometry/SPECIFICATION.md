@@ -192,22 +192,35 @@ its joint: `section(name, station, profile, joint)` with `joint` either `"smooth
 rule of section 4.3) or `"bounded"`. As with the other joints, every section of a loft has the same
 knot joints, while each section names its own joint.
 
-**The rule.** Let `T = (P[i+1] − P[i−1]) / 2` be the smooth rule's tangent at a knot (section 4.1),
-or the across-section tangent at an interior section (section 4.3, applied to every Bézier control
-point of the section's profile). Let `d0 = P[i] − P[i−1]` and `d1 = P[i+1] − P[i]`. For a bounded
-knot or section, each coordinate `c` of the tangent is limited independently:
+**The rule for a knot.** Let `T = (P[i+1] − P[i−1]) / 2` be the smooth rule's tangent at the knot
+(section 4.1), `d0 = P[i] − P[i−1]` and `d1 = P[i+1] − P[i]`. Each coordinate `c` of the profile
+plane (x, y) is limited on its own:
 
 ```text
 T'[c] = 0                                                  when d0[c] · d1[c] ≤ 0
 T'[c] = sign(d1[c]) · min(|T[c]|, 3 |d0[c]|, 3 |d1[c]|)    otherwise
 ```
 
-The coordinates are those of the object's local frame: x and y in the profile plane for a knot; x,
-y and z for the across-section tangents of a section's control points. The incoming and the outgoing
-tangent are both `T'`, so the curve or surface keeps a continuous first derivative there. A bounded
-knot is a smooth knot for the declaration of sharp edges, the normal check (section 6) and the
-delivery (section 8). The end knots of an open profile and the first and last sections keep their
-one-sided tangents.
+**The rule for a section.** At an interior bounded section `s`, every Bézier control point `C` of the
+section's profile has the across-section tangent `T = (C[s+1] − C[s−1]) / 2` of section 4.3. Each
+coordinate `c` (x, y, z) of every such tangent is multiplied by one factor `f[c]`, which is common to
+all the control points of the section:
+
+- `f[c]` is the largest value in [0, 1] for which every control point's scaled tangent meets the
+  knot rule's limit in that coordinate;
+- `f[c] = 0` when the coordinate of any control point is at a local extreme there, that is, when
+  `d0[c] · d1[c] ≤ 0` while `T[c] ≠ 0`.
+
+The factor is common so that the section's profile keeps its shape between sections: limiting each
+control point on its own would break the continuity of the first derivative along the knots'
+iso-curves.
+
+In both rules the incoming and the outgoing tangent are equal, so the curve or surface keeps a
+continuous first derivative there. A bounded knot is a smooth knot for the declaration of sharp edges,
+the normal check (section 6) and the delivery (section 8). The end knots of an open profile and the
+first and last sections keep their one-sided tangents. A bounded knot that is at an extreme in both
+coordinates at once has a zero tangent, which makes the surface degenerate there; the validity check
+refuses such a surface (`OKL-E-PARAMETRIC-VALIDITY`), so a source avoids that placement.
 
 **What it guarantees.** The Bézier control points of a segment lie within the range of its two end
 points, coordinate by coordinate, when each end of the segment is a bounded knot or section, a sharp
