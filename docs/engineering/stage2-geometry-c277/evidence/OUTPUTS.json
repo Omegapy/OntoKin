@@ -5,7 +5,7 @@
  "tracked_fixtures": [],
  "tracked_fixtures_note": "No GLB, image or raw session record of C277 is tracked; `git ls-files '*.glb' '*.png' '*.jsonl'` lists only earlier scopes' files.",
  "regenerate": "docs/engineering/stage2-geometry-c277/regenerate.py: rebuilds the three specimens' GLBs, sidecars and previews from the committed bundles in a fresh checkout and compares them with the entries that name a specimen",
- "second_copy": "done for session 1 at the checkpoint; later sessions are added at completion (TASK-043)",
+ "second_copy": "done for session 1 at the checkpoint and for sessions 2 to 4 at completion (TASK-043)",
  "outputs": [
   {
    "label": "OntoKin-local/c277/probe/base.json",
@@ -1003,6 +1003,28 @@
    {
     "location_label": "Mac internal disk",
     "note": "a directory of its own, apart from C275's and C276's copies; same SHA-256 read back"
+   }
+  ]
+ },
+ "archive_completion": {
+  "name": "c277-session-records-20261201.tar.gz",
+  "bytes": 12009297,
+  "sha256": "637e36f0e0e7bb2c9dc7e6553686ce37584884b35ce21061839fe261e2e548dd",
+  "inventory": {
+   "name": "c277-session-records-20261201.tar.gz.inventory.json",
+   "sha256": "dea03c35a7964a0475e76362bdd1de8c5b0e8f81dd54762265d4afb6cba0ac21"
+  },
+  "members": 56,
+  "contents": "the raw records of model sessions 2 to 4 (OntoKin-local/c277/sessions/), without each session's empty working directory",
+  "made_with": "Python's tarfile and hashlib (standard library)",
+  "verified": "every member's SHA-256 equals its inventory entry",
+  "copies": [
+   {
+    "location_label": "OntoKin-local/c277/archive/"
+   },
+   {
+    "location_label": "Mac internal disk",
+    "note": "the directory of session 1's copy; same SHA-256 read back"
    }
   ]
  }

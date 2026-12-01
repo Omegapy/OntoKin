@@ -72,3 +72,8 @@ the record, and no session is replaced silently.
 ## Sessions run
 
 None at the time of this record. `evidence/SESSIONS.json` records each session after it ends.
+
+**Added after the sessions (2026-12-01):** four sessions of the eight authorized were run, session 1
+at the checkpoint and sessions 2 to 4 for the completion, each ending normally inside its limits
+and without an intervention. [ACCOUNT](ACCOUNT.md) gives the account and
+[SESSIONS.json](evidence/SESSIONS.json) the records.
