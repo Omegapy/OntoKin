@@ -1,0 +1,63 @@
+ontokin "0.2";
+module WheelTire @ "wheel-tire";
+profile "parametric-0.1";
+import targets @ "targets" from "ontokin.compact-car-targets" version "0.1.0"
+    digest "sha256:0dd8f5785fe2416250412aaeb437f1e46baec1fa62378cef159efc8af240667d";
+import comp @ "components" from "ontokin.wheel-tire-components" version "0.1.0"
+    digest "sha256:8bd1555bb9705a9bd8dc85f47cadb1026121f07abb5e6be8cc36226925dec11b";
+
+// C277 specimen 1: a wheel and a tire, two components revolved about one explicit axle frame, at
+// the scale of the nominal 205/55 R16 tire of the compact car's design targets. The assembly
+// takes the tire's section width, aspect ratio and rim diameter from the targets; the tire's
+// outer radius is half its nominal diameter (a calculated value, not a loaded rolling diameter).
+
+public class WheelAndTire @ "wheel-and-tire" extends targets.CompactCarTargets {
+    public param rim_width @ "rim-width": Length = 165[mm];
+    public param flange_height @ "flange-height": Length = 12[mm];
+    public param dish_depth @ "dish-depth": Length = 18[mm];
+    public param sidewall_bulge @ "sidewall-bulge": Real = 0.45;
+    public param angular_steps @ "angular-steps": Int = 96;
+    public param segment_divisions @ "segment-divisions": Int = 8;
+    override geometry = empty();
+    public site axle @ "axle" {
+        pose = pose(self.frame, vec3(0[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        interface = "axle.frame";
+        size = 0[m];
+    }
+    public part wheel @ "wheel": comp.Wheel {
+        axle_frame = self.frame;
+        rim_radius = self.rim_diameter / 2;
+        rim_width = self.rim_width;
+        flange_height = self.flange_height;
+        dish_depth = self.dish_depth;
+        angular_steps = self.angular_steps;
+        segment_divisions = self.segment_divisions;
+    }
+    public part tire @ "tire": comp.Tire {
+        axle_frame = self.frame;
+        inner_radius = self.rim_diameter / 2;
+        outer_radius = self.tire_nominal_diameter / 2;
+        section_width = self.tire_section_width;
+        sidewall_bulge = self.sidewall_bulge;
+        angular_steps = self.angular_steps;
+        segment_divisions = self.segment_divisions;
+    }
+}
+
+scene WheelTireSpecimen @ "wheel-tire-specimen" {
+    duration = 1[s];
+    gravity = vector(world, 0[m/s^2], -9.81[m/s^2], 0[m/s^2]);
+    // The axle frame turns the components' +Y axis to world +X; the tire stands on the ground.
+    object wheel_tire @ "wheel-tire": WheelAndTire {
+        placement = pose(world, vec3(0[m], 315.95[mm], 0[m]), quat(0.7071067811865476, 0, 0, -0.7071067811865476));
+        tire_section_width = 205[mm];
+        tire_aspect_ratio = 0.55;
+        rim_diameter_inches = 16;
+        rim_width = 165[mm];
+        flange_height = 12[mm];
+        dish_depth = 18[mm];
+        sidewall_bulge = 0.45;
+        angular_steps = 96;
+        segment_divisions = 8;
+    }
+}
