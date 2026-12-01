@@ -2,7 +2,7 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-12-01T04:55Z (2026-11-30 21:55 MST), the Director's
+- Checkpoint time and author identity: 2026-12-01T06:41Z (2026-11-30 23:41 MST), the Director's
   Claude Code session (`claude-opus-5-5`) in the owner's Claude desktop application.
 - Task, session, and agent or tool identity: C277, Stage 2: geometry and basic materials; owner
   token `c277-36f7503bdca7` (Director and integration owner).
@@ -13,7 +13,7 @@
   `.venv`.
 - Current user objective and bounded milestone: the owner's session goal "execute:" naming
   PLAN-20261201-1DEE3381 (this scope) and PLAN-20261201-74587994 (C278, the Unreal trial, in its
-  own session). Milestone now: PHASE-008, the checkpoint's checks, review and integration.
+  own session). Milestone now: the completion, from PHASE-009; the checkpoint is integrated (PR302, `2c9606aa`, records `504d2ff0`).
 - Task, requirements, and plan paths: [task.json](task.json), [REQUIREMENTS.md](REQUIREMENTS.md),
   [PLAN.md](PLAN.md); TRD `TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md`.
 
@@ -141,21 +141,23 @@
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: write CHECKS.json from
-  the driver at `f624a606` and its comparison with C276's `caf2b649`; commit the candidate; start
-  the final driver at the candidate and review 1; record both; then TASK-035.
-- The condition that makes that action safe and useful to execute: the candidate is committed and
-  pushed, and the reviewer's worktree is moved to it.
+- One exact next action, inputs, acceptance gate, and stopping condition: PHASE-009, TASK-036, as
+  task.json's `next_action` states; the specimens' sources change, so their bundles
+  (`specimens/bundles.py`), deviation bounds, specimen checks and outputs manifest are regenerated
+  and the earlier records stay as they were.
+- The condition that makes that action safe and useful to execute: the branch equals main
+  `504d2ff0` plus the integration record; the lease is released.
 
 ## Delivery
 
-- Local checkpoint status: the candidate commit of PHASE-008.
-- Verified push state, or unconfirmed: `f624a606` read back on the remote; later commits are pushed
-  with the candidate.
-- Actual merge/resulting-main checks, or remaining integration gate: the checkpoint's integration
-  (TASK-035).
-- Branch retention/deletion evidence, or exact pending cleanup instruction: branch active.
+- Local checkpoint status: the checkpoint integrated; the branch continues for the completion.
+- Verified push state, or unconfirmed: read back after each push.
+- Actual merge/resulting-main checks, or remaining integration gate: PR302 merged at `2c9606aa`,
+  records `504d2ff0`; resulting-main checks passed (INTEGRATION.json). The completion's integration
+  (PHASE-013) remains.
+- Branch retention/deletion evidence, or exact pending cleanup instruction: GitHub deleted the
+  head branch on merge; it was pushed again for the completion.
 - Durable evidence references: `docs/engineering/stage2-geometry-c277/`.
-- Integration state separate from saved-delivery state: the opening records integrated; the
-  checkpoint not yet.
-- Published checkpoint revision and readback result: pending.
+- Integration state separate from saved-delivery state: the checkpoint is integrated development
+  on main.
+- Published checkpoint revision and readback result: `504d2ff0` on main, read back.
