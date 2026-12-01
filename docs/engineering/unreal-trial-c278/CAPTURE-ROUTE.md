@@ -85,6 +85,39 @@ on, or the movement components added. The state at W_0 is the state at t = 0. A 
 Samples with t < 0 are kept in the raw export and left out of the capture. The route test judges
 this mapping.
 
+### Revision of 2026-12-01: when a take's timeline begins, and its frame rate
+
+The first judged run of the route test failed, and the failure showed that the mapping above was
+wrong.
+
+- **Run `route-kinematic-6`** (kinematic motion, mapping t = W_r + τ - W_0): every sample was off
+  by a constant 0.03819 m. At the prescribed 22.9 cm/s that is 0.1667 s, four take frames.
+- **Two diagnostic runs, not judged**, which logged the recorder's state and the world time at
+  every tick:
+  - **`route-kinematic-7-diagnostic`:** after `start_recording` the recorder passes through
+    PRE_RECORD and TICKING_AFTER_PRE and reaches STARTED some ticks later. The key at τ = 0 holds
+    the state at the world time W_s of the first tick that reports STARTED, not at W_r. W_s + τ
+    equaled the world time of every key's state.
+  - **Frame rate:** the take ran at 24 fps, and while it recorded it also stepped the simulation at
+    1/24 s. The take metadata takes its frame rate from the timecode provider unless
+    `set_frame_rate_from_timecode(False)` is called (`TakeMetaData.h` in the installed plugin).
+  - **`route-kinematic-8-diagnostic`**, with that call and a frame rate of 60: the take recorded
+    at 60 fps, the simulation stepped at 1/60 s, and W_s + τ again equaled the world time of every
+    key's state.
+- **Keys while nothing moves:** while the crate did not move, the take held no keys between τ = 0
+  and the first moving frame, although key reduction is off. A part that does not move may
+  therefore have fewer samples than one that does.
+
+**The mapping from now on.** W_s is the world time read in the first callback in which the
+recorder reports STARTED. The motion starts at W_0, three ticks later. The simulation time of a
+key at take time τ is
+
+    t = W_s + τ - W_0.
+
+The take's metadata is set to 60 fps with the frame rate not taken from timecode. The route test
+below judges this mapping, starting with the next runs. Run `route-kinematic-6` stays a failed
+run.
+
 ## Route test
 
 Two runs, on the falling box's crate, keyed by its element ID
