@@ -1,0 +1,85 @@
+ontokin "0.2";
+module CurvedPanel @ "curved-panel";
+profile "parametric-0.1";
+import targets @ "targets" from "ontokin.compact-car-targets" version "0.1.0"
+    digest "sha256:0dd8f5785fe2416250412aaeb437f1e46baec1fa62378cef159efc8af240667d";
+
+// C277 specimen 2: a curved cabin panel with a real window opening on each side. It is declared an
+// open surface: a half panel from the roof's centre line down to the beltline is lofted through
+// four cubic sections along the length and mirrored about the centre line, which is the two
+// halves' named shared boundary. Each window is the region of whole parameter cells between the
+// sections "window-front" and "window-rear" and the knots "window-top" and "window-bottom"; no
+// trimming and no Boolean operation is used. The panel's half-width comes from the design
+// target's body width; no body shell is built.
+
+public class CabinPanel @ "cabin-panel" extends targets.CompactCarTargets {
+    public param side_inset @ "side-inset": Length = 60[mm];
+    public param length @ "length": Length = 1800[mm];
+    public param front_height @ "front-height": Length = 420[mm];
+    public param crown_height @ "crown-height": Length = 480[mm];
+    public param rear_height @ "rear-height": Length = 400[mm];
+    public param window_front @ "window-front": Length = 450[mm];
+    public param window_rear @ "window-rear": Length = 1350[mm];
+    public param window_top @ "window-top": Length = 330[mm];
+    public param window_bottom @ "window-bottom": Length = 70[mm];
+    public param segment_divisions @ "segment-divisions": Int = 14;
+    public param section_divisions @ "section-divisions": Int = 20;
+    public param color @ "color": Color = rgba(0.55, 0.08, 0.06, 1);
+    public param metallic @ "metallic": Real = 0.0;
+    public param roughness @ "roughness": Real = 0.45;
+    public derive half_width @ "half-width": Length = self.body_width / 2 - self.side_inset;
+    override geometry = mirror("cabin", section_loft("panel", "open_surface", "none",
+        self.segment_divisions, self.section_divisions, material("paint", self.color, self.metallic, self.roughness),
+        section("front", 0[m], cubic_profile("open",
+            knot("centre", vec3(0[m], self.front_height, 0[m]), "smooth"),
+            knot("roof", vec3(0.35 * self.half_width, self.front_height, 0[m]), "smooth"),
+            knot("roof-edge", vec3(0.72 * self.half_width, self.front_height - 70[mm], 0[m]), "smooth"),
+            knot("window-top", vec3(self.half_width - 70[mm], self.window_top, 0[m]), "smooth"),
+            knot("window-bottom", vec3(self.half_width - 15[mm], self.window_bottom, 0[m]), "smooth"),
+            knot("belt", vec3(self.half_width, 0[m], 0[m]), "smooth"))),
+        section("window-front", self.window_front, cubic_profile("open",
+            knot("centre", vec3(0[m], self.crown_height, 0[m]), "smooth"),
+            knot("roof", vec3(0.35 * self.half_width, self.crown_height, 0[m]), "smooth"),
+            knot("roof-edge", vec3(0.72 * self.half_width, self.crown_height - 70[mm], 0[m]), "smooth"),
+            knot("window-top", vec3(self.half_width - 70[mm], self.window_top, 0[m]), "smooth"),
+            knot("window-bottom", vec3(self.half_width - 15[mm], self.window_bottom, 0[m]), "smooth"),
+            knot("belt", vec3(self.half_width, 0[m], 0[m]), "smooth"))),
+        section("window-rear", self.window_rear, cubic_profile("open",
+            knot("centre", vec3(0[m], self.crown_height, 0[m]), "smooth"),
+            knot("roof", vec3(0.35 * self.half_width, self.crown_height, 0[m]), "smooth"),
+            knot("roof-edge", vec3(0.72 * self.half_width, self.crown_height - 70[mm], 0[m]), "smooth"),
+            knot("window-top", vec3(self.half_width - 70[mm], self.window_top, 0[m]), "smooth"),
+            knot("window-bottom", vec3(self.half_width - 15[mm], self.window_bottom, 0[m]), "smooth"),
+            knot("belt", vec3(self.half_width, 0[m], 0[m]), "smooth"))),
+        section("rear", self.length, cubic_profile("open",
+            knot("centre", vec3(0[m], self.rear_height, 0[m]), "smooth"),
+            knot("roof", vec3(0.35 * self.half_width, self.rear_height, 0[m]), "smooth"),
+            knot("roof-edge", vec3(0.72 * self.half_width, self.rear_height - 70[mm], 0[m]), "smooth"),
+            knot("window-top", vec3(self.half_width - 70[mm], self.window_top, 0[m]), "smooth"),
+            knot("window-bottom", vec3(self.half_width - 15[mm], self.window_bottom, 0[m]), "smooth"),
+            knot("belt", vec3(self.half_width, 0[m], 0[m]), "smooth"))),
+        opening("window", "window-front", "window-rear", "window-top", "window-bottom")),
+        "yz", "centre", "smooth");
+    appearance = self.color;
+}
+
+scene CurvedPanelSpecimen @ "curved-panel-specimen" {
+    duration = 1[s];
+    gravity = vector(world, 0[m/s^2], -9.81[m/s^2], 0[m/s^2]);
+    // The panel's length runs along world +Z; its beltline lies 0.9 m above the ground.
+    object panel @ "panel": CabinPanel {
+        placement = pose(world, vec3(0[m], 0.9[m], 0[m]), quat(1, 0, 0, 0));
+        body_width = 1800[mm];
+        side_inset = 60[mm];
+        length = 1800[mm];
+        front_height = 420[mm];
+        crown_height = 480[mm];
+        rear_height = 400[mm];
+        window_front = 450[mm];
+        window_rear = 1350[mm];
+        window_top = 330[mm];
+        window_bottom = 70[mm];
+        segment_divisions = 14;
+        section_divisions = 20;
+    }
+}

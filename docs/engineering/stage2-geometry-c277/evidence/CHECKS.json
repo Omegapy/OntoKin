@@ -1,0 +1,1357 @@
+{
+ "schema": "ontokin.c277.checks/1",
+ "task": "C277",
+ "statement": "The checks that the checkpoint's change requires (REQ-007, REQ-036, TASK-032), each with its revision, executor, command, result and what was not run; failures classified against main's recorded run on the same host; the historical routes' answers compared with the base revision (DEC-006).",
+ "owner_cost_notice": "Before the first run the owner was told in the session: about 28 minutes of machine time for the routine driver on this Mac, with the expected result a failure only by main's known baseline (one unit test and three skips recorded at caf2b649), and that --full and --force-agent were not planned for that run. The candidate's run adds them (below); its cost was stated in the session before it started.",
+ "base": {
+  "revision": "95892ba5da8017b620b0c0cee13e5984041234b7",
+  "recorded_run_used": "C276's routine driver at caf2b64975aa9f0e360bc78ba80fb51895f3bfa9 (../OntoKin-local/c276/checks/driver-caf2b649/), on the same Mac",
+  "why_that_run": "git diff --name-only caf2b649 95892ba5 -- ontokin tests fixtures examples tools is empty: the product, the tests and the tools of caf2b649 are those of C277's base, so that run is main's recorded run for this comparison (AGENTS: use main's recorded run).",
+  "unit": {
+   "tests_run": 5159,
+   "skipped": 3,
+   "expected_failures": 0,
+   "executed_without_skips": 5156,
+   "complete_regression_passed": false
+  },
+  "summary_status": "failed",
+  "unit_log_sha256": "f09f44c20d02afa5af8892f0da3b2414c00b356ad099db1cb72ad74c7325c7c8"
+ },
+ "routine_driver": {
+  "f624a606": {
+   "revision": "f624a606865eb946cdb8702d0ec65bd5fb2a23b6",
+   "location_label": "../OntoKin-local/c277/checks/driver-f624a606/",
+   "command": ".venv/bin/python tools/check_local.py --timeout 14400 --output-dir ../../OntoKin-local/c277/checks/driver-f624a606 (no TMPDIR override)",
+   "summary_status": "failed",
+   "exit_code": 1,
+   "source_unchanged": true,
+   "git_revision_unchanged": true,
+   "duration_seconds": 1698.217,
+   "steps": {
+    "unit-tests": {
+     "status": "failed",
+     "seconds": 1599.4
+    },
+    "source": {
+     "status": "passed",
+     "seconds": 0.5,
+     "reports": [
+      {
+       "path": "reports/source.json",
+       "outcomes": {
+        "summary": {
+         "passed": 43,
+         "failed": 0,
+         "total": 43,
+         "assertions": 694,
+         "expected_valid": 12,
+         "expected_invalid_or_conflicting": 29,
+         "expected_unsupported": 2
+        }
+       }
+      }
+     ]
+    },
+    "agent": {
+     "status": "passed",
+     "seconds": 0.7,
+     "reports": [
+      {
+       "path": "reports/agent.json",
+       "outcomes": {
+        "summary": {
+         "total": 10,
+         "passed": 10,
+         "failed": 0
+        },
+        "implementation": {
+         "name": "ontokin-reference",
+         "version": "0.4.0",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8"
+        }
+       }
+      }
+     ]
+    },
+    "construction": {
+     "status": "passed",
+     "seconds": 24.4,
+     "reports": [
+      {
+       "path": "reports/construction.json",
+       "outcomes": {
+        "summary": {
+         "total": 20,
+         "passed": 19,
+         "failed": 0,
+         "pending": 1,
+         "all_adopted_cases_selected": true,
+         "case_gate_complete": false
+        },
+        "implementation": {
+         "name": "ontokin-reference",
+         "version": "0.4.0",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8"
+        }
+       }
+      }
+     ]
+    },
+    "surface": {
+     "status": "passed",
+     "seconds": 14.7,
+     "reports": [
+      {
+       "path": "reports/surface.json",
+       "outcomes": {
+        "summary": {
+         "total": 12,
+         "passed": 1,
+         "failed": 0,
+         "pending": 11,
+         "all_adopted_cases_selected": true,
+         "full_gate_complete": false
+        },
+        "implementation": {
+         "name": "ontokin-reference",
+         "version": "0.4.0",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8"
+        }
+       }
+      }
+     ]
+    },
+    "impulse": {
+     "status": "passed",
+     "seconds": 37.8,
+     "reports": [
+      {
+       "path": "reports/impulse.json",
+       "outcomes": {
+        "summary": {
+         "total": 12,
+         "passed": 8,
+         "failed": 0,
+         "pending": 4,
+         "all_adopted_cases_selected": true,
+         "full_gate_complete": false
+        },
+        "implementation": {
+         "name": "ontokin-reference",
+         "version": "0.4.0",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8"
+        }
+       }
+      }
+     ]
+    },
+    "documents": {
+     "status": "passed",
+     "seconds": 1.9
+    }
+   },
+   "unit": {
+    "tests_run": 5244,
+    "skipped": 3,
+    "expected_failures": 0,
+    "executed_without_skips": 5241,
+    "complete_regression_passed": false
+   },
+   "unit_log_sha256": "5967bb5aee49f37ecdfc80b7910ca7008637edeb8f5c6031fb06e42147d39326",
+   "summary_sha256": "36806ecb22672a12a9260494ad6debc5bae1d2b774bc736aef4dfcee2d61a616",
+   "not_executed_steps": [],
+   "pending_external_cases": 16,
+   "executor": "clean detached worktree ../OntoKin-worktrees/c277-check of f624a606 with its own .venv (CPython 3.12.13, the committed lock)",
+   "role": "the checkpoint's first full run; superseded for the candidate by the run below once the code changed at 46a103e9 and 4b1c2ebd"
+  },
+  "6433a50c": {
+   "revision": "6433a50c31614a597956994754aa2ea8a7f0ee61",
+   "location_label": "../OntoKin-local/c277/checks/driver-6433a50c/",
+   "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH .venv/bin/python tools/check_local.py --full --force-agent --timeout 14400 --output-dir ../../OntoKin-local/c277/checks/driver-6433a50c",
+   "summary_status": "failed",
+   "exit_code": 1,
+   "source_unchanged": true,
+   "git_revision_unchanged": true,
+   "duration_seconds": 1941.434,
+   "steps": {
+    "force-agent-tools": {
+     "status": "passed",
+     "seconds": 0.2,
+     "reports": [
+      {
+       "path": "reports/force-agent-tools.json",
+       "outcomes": {
+        "status": "passed"
+       }
+      }
+     ]
+    },
+    "unit-tests": {
+     "status": "failed",
+     "seconds": 1674.8
+    },
+    "source": {
+     "status": "passed",
+     "seconds": 0.5,
+     "reports": [
+      {
+       "path": "reports/source.json",
+       "outcomes": {
+        "summary": {
+         "passed": 43,
+         "failed": 0,
+         "total": 43,
+         "assertions": 694,
+         "expected_valid": 12,
+         "expected_invalid_or_conflicting": 29,
+         "expected_unsupported": 2
+        }
+       }
+      }
+     ]
+    },
+    "agent": {
+     "status": "passed",
+     "seconds": 0.7,
+     "reports": [
+      {
+       "path": "reports/agent.json",
+       "outcomes": {
+        "summary": {
+         "total": 10,
+         "passed": 10,
+         "failed": 0
+        },
+        "implementation": {
+         "name": "ontokin-reference",
+         "version": "0.4.0",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8"
+        }
+       }
+      }
+     ]
+    },
+    "construction": {
+     "status": "passed",
+     "seconds": 25.9,
+     "reports": [
+      {
+       "path": "reports/construction.json",
+       "outcomes": {
+        "summary": {
+         "total": 20,
+         "passed": 19,
+         "failed": 0,
+         "pending": 1,
+         "all_adopted_cases_selected": true,
+         "case_gate_complete": false
+        },
+        "implementation": {
+         "name": "ontokin-reference",
+         "version": "0.4.0",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8"
+        }
+       }
+      }
+     ]
+    },
+    "surface": {
+     "status": "passed",
+     "seconds": 15.6,
+     "reports": [
+      {
+       "path": "reports/surface.json",
+       "outcomes": {
+        "summary": {
+         "total": 12,
+         "passed": 1,
+         "failed": 0,
+         "pending": 11,
+         "all_adopted_cases_selected": true,
+         "full_gate_complete": false
+        },
+        "implementation": {
+         "name": "ontokin-reference",
+         "version": "0.4.0",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8"
+        }
+       }
+      }
+     ]
+    },
+    "impulse": {
+     "status": "passed",
+     "seconds": 45.9,
+     "reports": [
+      {
+       "path": "reports/impulse.json",
+       "outcomes": {
+        "summary": {
+         "total": 12,
+         "passed": 8,
+         "failed": 0,
+         "pending": 4,
+         "all_adopted_cases_selected": true,
+         "full_gate_complete": false
+        },
+        "implementation": {
+         "name": "ontokin-reference",
+         "version": "0.4.0",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8"
+        }
+       }
+      }
+     ]
+    },
+    "documents": {
+     "status": "passed",
+     "seconds": 2.3
+    },
+    "force-agent-tests": {
+     "status": "passed",
+     "seconds": 42.0
+    },
+    "force-agent-build": {
+     "status": "passed",
+     "seconds": 7.8,
+     "reports": [
+      {
+       "path": "artifacts/force-agent-workflow/workflow.json",
+       "outcomes": {
+        "status": "recorded",
+        "implementation": {
+         "name": "ontokin-reference",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8",
+         "version": "0.4.0"
+        }
+       }
+      }
+     ]
+    },
+    "force-agent-audit": {
+     "status": "passed",
+     "seconds": 1.0,
+     "reports": [
+      {
+       "path": "reports/force-agent-audit.json",
+       "outcomes": {
+        "status": "passed",
+        "implementation": {
+         "name": "ontokin-reference",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8",
+         "version": "0.4.0"
+        },
+        "full_force_release_complete": false,
+        "destination_validated": false
+       }
+      }
+     ]
+    },
+    "node-tools": {
+     "status": "passed",
+     "seconds": 0.2,
+     "reports": [
+      {
+       "path": "reports/node-tools.json",
+       "outcomes": {}
+      }
+     ]
+    },
+    "browser-ready": {
+     "status": "passed",
+     "seconds": 0.6,
+     "reports": [
+      {
+       "path": "reports/browser-ready.json",
+       "outcomes": {}
+      }
+     ]
+    },
+    "prototype-build": {
+     "status": "passed",
+     "seconds": 0.0
+    },
+    "prototype-format": {
+     "status": "passed",
+     "seconds": 0.2,
+     "reports": [
+      {
+       "path": "reports/surface-prototype.json",
+       "outcomes": {
+        "status": "passed"
+       }
+      }
+     ]
+    },
+    "surface-native-build": {
+     "status": "passed",
+     "seconds": 5.7
+    },
+    "surface-native-format": {
+     "status": "passed",
+     "seconds": 0.4,
+     "reports": [
+      {
+       "path": "reports/surface-native-destination.json",
+       "outcomes": {
+        "status": "passed"
+       }
+      }
+     ]
+    },
+    "surface-agent-build": {
+     "status": "passed",
+     "seconds": 41.4
+    },
+    "surface-agent-format": {
+     "status": "passed",
+     "seconds": 0.5,
+     "reports": [
+      {
+       "path": "reports/surface-agent-destination.json",
+       "outcomes": {
+        "status": "passed"
+       }
+      }
+     ]
+    },
+    "impulse-agent-build": {
+     "status": "passed",
+     "seconds": 11.4
+    },
+    "impulse-agent-format": {
+     "status": "passed",
+     "seconds": 0.3,
+     "reports": [
+      {
+       "path": "reports/impulse-agent-destination.json",
+       "outcomes": {
+        "status": "passed",
+        "implementation": {
+         "name": "ontokin-reference",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8",
+         "version": "0.4.0"
+        }
+       }
+      }
+     ]
+    },
+    "viewer-build": {
+     "status": "passed",
+     "seconds": 0.5
+    },
+    "visual-build": {
+     "status": "passed",
+     "seconds": 5.1
+    },
+    "visual-format": {
+     "status": "passed",
+     "seconds": 0.1,
+     "reports": [
+      {
+       "path": "reports/visual-destination.json",
+       "outcomes": {}
+      }
+     ]
+    },
+    "agent-demo-build": {
+     "status": "passed",
+     "seconds": 4.8
+    },
+    "agent-demo-format": {
+     "status": "passed",
+     "seconds": 0.1,
+     "reports": [
+      {
+       "path": "reports/agent-demo-destination.json",
+       "outcomes": {}
+      }
+     ]
+    },
+    "construction-demo-build": {
+     "status": "passed",
+     "seconds": 7.1
+    },
+    "construction-demo-format": {
+     "status": "passed",
+     "seconds": 0.1,
+     "reports": [
+      {
+       "path": "reports/construction-demo-destination.json",
+       "outcomes": {}
+      }
+     ]
+    },
+    "visual-browser": {
+     "status": "passed",
+     "seconds": 3.2,
+     "reports": [
+      {
+       "path": "artifacts/visual-browser/viewer-results.json",
+       "outcomes": {
+        "status": "passed"
+       }
+      }
+     ]
+    },
+    "agent-demo-browser": {
+     "status": "passed",
+     "seconds": 3.0,
+     "reports": [
+      {
+       "path": "artifacts/agent-demo-browser/viewer-results.json",
+       "outcomes": {
+        "status": "passed"
+       }
+      }
+     ]
+    },
+    "construction-demo-browser": {
+     "status": "passed",
+     "seconds": 3.1,
+     "reports": [
+      {
+       "path": "artifacts/construction-demo-browser/viewer-results.json",
+       "outcomes": {
+        "status": "passed"
+       }
+      }
+     ]
+    },
+    "surface-native-browser": {
+     "status": "passed",
+     "seconds": 2.8,
+     "reports": [
+      {
+       "path": "artifacts/surface-native-browser/browser-results.json",
+       "outcomes": {
+        "status": "passed"
+       }
+      }
+     ]
+    },
+    "surface-agent-browser": {
+     "status": "passed",
+     "seconds": 4.1,
+     "reports": [
+      {
+       "path": "artifacts/surface-agent-browser/browser-results.json",
+       "outcomes": {
+        "status": "passed"
+       }
+      }
+     ]
+    },
+    "impulse-agent-browser": {
+     "status": "passed",
+     "seconds": 4.1,
+     "reports": [
+      {
+       "path": "artifacts/impulse-agent-browser/browser-validation.json",
+       "outcomes": {
+        "status": "passed",
+        "implementation": {
+         "name": "ontokin-reference",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8",
+         "version": "0.4.0"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "unit": {
+    "tests_run": 5245,
+    "skipped": 3,
+    "expected_failures": 0,
+    "executed_without_skips": 5242,
+    "complete_regression_passed": false
+   },
+   "unit_log_sha256": "f6cd58c04c5cf121d5ca2cfb34cd2d6f2d2c6d29a23e874522ccb1a62331f0bd",
+   "summary_sha256": "bb9f71ec9a5a53f1897a99c480a9840255ee9b9e3bc78cae0108be0c0924adda",
+   "not_executed_steps": [],
+   "pending_external_cases": 16,
+   "executor": "clean detached worktree ../OntoKin-worktrees/c277-check of 6433a50c with its own .venv; tools/node_modules there is a copy of the prepared visual-verification packages (package manifests identical to the prepared profile's); Node v22.23.5 first on PATH",
+   "role": "the run at the candidate of review 1, with the visual job and the Agent/0.5 cohort; the fixes of 6d63953f follow it, so the run is repeated at the re-reviewed candidate"
+  },
+  "96c6c342": {
+   "revision": "96c6c3424cbe9672c59c7dae8039752b13f39f42",
+   "location_label": "../OntoKin-local/c277/checks/driver-96c6c342/",
+   "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH .venv/bin/python tools/check_local.py --full --force-agent --timeout 14400 --output-dir ../../OntoKin-local/c277/checks/driver-96c6c342",
+   "summary_status": "failed",
+   "exit_code": 1,
+   "source_unchanged": true,
+   "git_revision_unchanged": true,
+   "duration_seconds": 1924.599,
+   "steps": {
+    "force-agent-tools": {
+     "status": "passed",
+     "seconds": 0.1,
+     "reports": [
+      {
+       "path": "reports/force-agent-tools.json",
+       "outcomes": {
+        "status": "passed"
+       }
+      }
+     ]
+    },
+    "unit-tests": {
+     "status": "failed",
+     "seconds": 1650.8
+    },
+    "source": {
+     "status": "passed",
+     "seconds": 0.5,
+     "reports": [
+      {
+       "path": "reports/source.json",
+       "outcomes": {
+        "summary": {
+         "passed": 43,
+         "failed": 0,
+         "total": 43,
+         "assertions": 694,
+         "expected_valid": 12,
+         "expected_invalid_or_conflicting": 29,
+         "expected_unsupported": 2
+        }
+       }
+      }
+     ]
+    },
+    "agent": {
+     "status": "passed",
+     "seconds": 0.7,
+     "reports": [
+      {
+       "path": "reports/agent.json",
+       "outcomes": {
+        "summary": {
+         "total": 10,
+         "passed": 10,
+         "failed": 0
+        },
+        "implementation": {
+         "name": "ontokin-reference",
+         "version": "0.4.0",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8"
+        }
+       }
+      }
+     ]
+    },
+    "construction": {
+     "status": "passed",
+     "seconds": 26.3,
+     "reports": [
+      {
+       "path": "reports/construction.json",
+       "outcomes": {
+        "summary": {
+         "total": 20,
+         "passed": 19,
+         "failed": 0,
+         "pending": 1,
+         "all_adopted_cases_selected": true,
+         "case_gate_complete": false
+        },
+        "implementation": {
+         "name": "ontokin-reference",
+         "version": "0.4.0",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8"
+        }
+       }
+      }
+     ]
+    },
+    "surface": {
+     "status": "passed",
+     "seconds": 16.1,
+     "reports": [
+      {
+       "path": "reports/surface.json",
+       "outcomes": {
+        "summary": {
+         "total": 12,
+         "passed": 1,
+         "failed": 0,
+         "pending": 11,
+         "all_adopted_cases_selected": true,
+         "full_gate_complete": false
+        },
+        "implementation": {
+         "name": "ontokin-reference",
+         "version": "0.4.0",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8"
+        }
+       }
+      }
+     ]
+    },
+    "impulse": {
+     "status": "passed",
+     "seconds": 46.2,
+     "reports": [
+      {
+       "path": "reports/impulse.json",
+       "outcomes": {
+        "summary": {
+         "total": 12,
+         "passed": 8,
+         "failed": 0,
+         "pending": 4,
+         "all_adopted_cases_selected": true,
+         "full_gate_complete": false
+        },
+        "implementation": {
+         "name": "ontokin-reference",
+         "version": "0.4.0",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8"
+        }
+       }
+      }
+     ]
+    },
+    "documents": {
+     "status": "passed",
+     "seconds": 2.3
+    },
+    "force-agent-tests": {
+     "status": "passed",
+     "seconds": 44.1
+    },
+    "force-agent-build": {
+     "status": "passed",
+     "seconds": 8.4,
+     "reports": [
+      {
+       "path": "artifacts/force-agent-workflow/workflow.json",
+       "outcomes": {
+        "status": "recorded",
+        "implementation": {
+         "name": "ontokin-reference",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8",
+         "version": "0.4.0"
+        }
+       }
+      }
+     ]
+    },
+    "force-agent-audit": {
+     "status": "passed",
+     "seconds": 1.1,
+     "reports": [
+      {
+       "path": "reports/force-agent-audit.json",
+       "outcomes": {
+        "status": "passed",
+        "implementation": {
+         "name": "ontokin-reference",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8",
+         "version": "0.4.0"
+        },
+        "full_force_release_complete": false,
+        "destination_validated": false
+       }
+      }
+     ]
+    },
+    "node-tools": {
+     "status": "passed",
+     "seconds": 0.2,
+     "reports": [
+      {
+       "path": "reports/node-tools.json",
+       "outcomes": {}
+      }
+     ]
+    },
+    "browser-ready": {
+     "status": "passed",
+     "seconds": 0.5,
+     "reports": [
+      {
+       "path": "reports/browser-ready.json",
+       "outcomes": {}
+      }
+     ]
+    },
+    "prototype-build": {
+     "status": "passed",
+     "seconds": 0.0
+    },
+    "prototype-format": {
+     "status": "passed",
+     "seconds": 0.1,
+     "reports": [
+      {
+       "path": "reports/surface-prototype.json",
+       "outcomes": {
+        "status": "passed"
+       }
+      }
+     ]
+    },
+    "surface-native-build": {
+     "status": "passed",
+     "seconds": 8.3
+    },
+    "surface-native-format": {
+     "status": "passed",
+     "seconds": 0.4,
+     "reports": [
+      {
+       "path": "reports/surface-native-destination.json",
+       "outcomes": {
+        "status": "passed"
+       }
+      }
+     ]
+    },
+    "surface-agent-build": {
+     "status": "passed",
+     "seconds": 43.4
+    },
+    "surface-agent-format": {
+     "status": "passed",
+     "seconds": 0.5,
+     "reports": [
+      {
+       "path": "reports/surface-agent-destination.json",
+       "outcomes": {
+        "status": "passed"
+       }
+      }
+     ]
+    },
+    "impulse-agent-build": {
+     "status": "passed",
+     "seconds": 11.9
+    },
+    "impulse-agent-format": {
+     "status": "passed",
+     "seconds": 0.3,
+     "reports": [
+      {
+       "path": "reports/impulse-agent-destination.json",
+       "outcomes": {
+        "status": "passed",
+        "implementation": {
+         "name": "ontokin-reference",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8",
+         "version": "0.4.0"
+        }
+       }
+      }
+     ]
+    },
+    "viewer-build": {
+     "status": "passed",
+     "seconds": 0.2
+    },
+    "visual-build": {
+     "status": "passed",
+     "seconds": 5.5
+    },
+    "visual-format": {
+     "status": "passed",
+     "seconds": 0.1,
+     "reports": [
+      {
+       "path": "reports/visual-destination.json",
+       "outcomes": {}
+      }
+     ]
+    },
+    "agent-demo-build": {
+     "status": "passed",
+     "seconds": 5.1
+    },
+    "agent-demo-format": {
+     "status": "passed",
+     "seconds": 0.2,
+     "reports": [
+      {
+       "path": "reports/agent-demo-destination.json",
+       "outcomes": {}
+      }
+     ]
+    },
+    "construction-demo-build": {
+     "status": "passed",
+     "seconds": 7.5
+    },
+    "construction-demo-format": {
+     "status": "passed",
+     "seconds": 0.1,
+     "reports": [
+      {
+       "path": "reports/construction-demo-destination.json",
+       "outcomes": {}
+      }
+     ]
+    },
+    "visual-browser": {
+     "status": "passed",
+     "seconds": 3.7,
+     "reports": [
+      {
+       "path": "artifacts/visual-browser/viewer-results.json",
+       "outcomes": {
+        "status": "passed"
+       }
+      }
+     ]
+    },
+    "agent-demo-browser": {
+     "status": "passed",
+     "seconds": 3.0,
+     "reports": [
+      {
+       "path": "artifacts/agent-demo-browser/viewer-results.json",
+       "outcomes": {
+        "status": "passed"
+       }
+      }
+     ]
+    },
+    "construction-demo-browser": {
+     "status": "passed",
+     "seconds": 3.1,
+     "reports": [
+      {
+       "path": "artifacts/construction-demo-browser/viewer-results.json",
+       "outcomes": {
+        "status": "passed"
+       }
+      }
+     ]
+    },
+    "surface-native-browser": {
+     "status": "passed",
+     "seconds": 2.8,
+     "reports": [
+      {
+       "path": "artifacts/surface-native-browser/browser-results.json",
+       "outcomes": {
+        "status": "passed"
+       }
+      }
+     ]
+    },
+    "surface-agent-browser": {
+     "status": "passed",
+     "seconds": 4.0,
+     "reports": [
+      {
+       "path": "artifacts/surface-agent-browser/browser-results.json",
+       "outcomes": {
+        "status": "passed"
+       }
+      }
+     ]
+    },
+    "impulse-agent-browser": {
+     "status": "passed",
+     "seconds": 4.1,
+     "reports": [
+      {
+       "path": "artifacts/impulse-agent-browser/browser-validation.json",
+       "outcomes": {
+        "status": "passed",
+        "implementation": {
+         "name": "ontokin-reference",
+         "source_code_sha256": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8",
+         "version": "0.4.0"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "unit": {
+    "tests_run": 5253,
+    "skipped": 3,
+    "expected_failures": 0,
+    "executed_without_skips": 5250,
+    "complete_regression_passed": false
+   },
+   "unit_log_sha256": "df0a4aa4a957b25c906ece1b435977b8f65d33dda74d9e667cca31d45611915d",
+   "summary_sha256": "226a0df73a56ad1f045c455e9e223645b74541f1047facf9337d21748dd96c43",
+   "not_executed_steps": [],
+   "pending_external_cases": 16,
+   "executor": "clean detached worktree ../OntoKin-worktrees/c277-check of 96c6c342 with its own .venv; tools/node_modules there is a copy of the prepared visual-verification packages (package manifests identical to the prepared profile's); Node v22.23.5 first on PATH",
+   "role": "the run at the candidate that review 1 accepted in its second round; the governing run of the checkpoint's integration"
+  }
+ },
+ "classification": {
+  "unit": {
+   "tests_run": {
+    "base": 5159,
+    "candidate": 5244
+   },
+   "known_baseline": {
+    "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical": {
+     "kind": "FAIL"
+    },
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_q01_actual_synthetic_meshes_load_in_both_libraries": {
+     "kind": "skipped",
+     "reason": "'Retained exact Node/readback dependencies are unavailable'"
+    },
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_q03_actual_synthetic_rotations_load_in_both_libraries": {
+     "kind": "skipped",
+     "reason": "'Retained exact Node/readback dependencies are unavailable'"
+    },
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_three_rejects_changed_synthetic_reference": {
+     "kind": "skipped",
+     "reason": "'Retained exact Node/readback dependencies are unavailable'"
+    }
+   },
+   "new_or_worsened": {},
+   "passing_now": {},
+   "failure_block": "The failure block of test_force_contract...test_original_corpus_and_author_remain_byte_identical is identical in both logs once paths and line numbers are normalized (an acceptance.json byte difference, ...039565 against ...039564).",
+   "reading": "The one failure and the three skips are main's known baseline with the same test IDs and reasons; nothing is new or worsened. The 85 more tests are this scope's new tests."
+  },
+  "steps": {
+   "unit-tests": {
+    "base": "failed",
+    "candidate": "failed"
+   },
+   "source": {
+    "base": "passed",
+    "candidate": "passed"
+   },
+   "agent": {
+    "base": "passed",
+    "candidate": "passed"
+   },
+   "construction": {
+    "base": "passed",
+    "candidate": "passed"
+   },
+   "surface": {
+    "base": "passed",
+    "candidate": "passed"
+   },
+   "impulse": {
+    "base": "passed",
+    "candidate": "passed"
+   },
+   "documents": {
+    "base": "passed",
+    "candidate": "passed"
+   }
+  },
+  "steps_same": true
+ },
+ "historical_routes": {
+  "tool": "docs/engineering/stage2-geometry-c277/checks/compare_driver.py (tests: checks/test_compare_driver.py)",
+  "command": "python3 docs/engineering/stage2-geometry-c277/checks/compare_driver.py --base ../OntoKin-local/c276/checks/driver-caf2b649 --candidate ../OntoKin-local/c277/checks/driver-f624a606 --changed-files ../OntoKin-local/c277/checks/changed-caf2b649-f624a606.txt",
+  "changed_files": {
+   "command": "git diff --name-only caf2b649 f624a606",
+   "count": 132,
+   "location_label": "../OntoKin-local/c277/checks/changed-caf2b649-f624a606.txt",
+   "sha256": "4b7193fde121fd0e56a1d9c94a253d3f1f1bf252a8b794053c828f79b83de880"
+  },
+  "full_comparison": {
+   "location_label": "../OntoKin-local/c277/checks/driver-f624a606-vs-c276-caf2b649.json",
+   "sha256": "f233bed81d24516df868823c1bf2a9e4b9edf362b09184e0b17ad98e13404120",
+   "bytes": 47132
+  },
+  "masked_volatile_fields": [
+   "cursor",
+   "elapsed_seconds",
+   "generated_at_utc",
+   "generated_utc",
+   "next_cursor",
+   "run_id"
+  ],
+  "control": "The same comparison of two C276 runs whose route code was the same (398080a3 and caf2b649) gives the same answers in every report; the volatile fields were learned from that pair. The focused tests show that a changed answer, a changed skip reason and an evidence file outside the changed list each fail.",
+  "routes": {
+   "agent": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 83,
+    "evidence_files_differing": 0,
+    "evidence_files_differing_outside_changed_files": []
+   },
+   "construction": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 2,
+    "evidence_files_differing": 17,
+    "evidence_files_differing_outside_changed_files": []
+   },
+   "impulse": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 2,
+    "evidence_files_differing": 42,
+    "evidence_files_differing_outside_changed_files": []
+   },
+   "source": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 1,
+    "evidence_files_differing": 0,
+    "evidence_files_differing_outside_changed_files": []
+   },
+   "surface": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 2,
+    "evidence_files_differing": 42,
+    "evidence_files_differing_outside_changed_files": []
+   }
+  },
+  "identity": {
+   "base": "sha256:920575745f5661c85c64cd6ff172812df82a9808fda3abb8cf55e16d66bb2d80",
+   "candidate": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8",
+   "reason": "The implementation identity hashes every Python file directly in ontokin/; ontokin/syntax02.py and ontokin/construction.py changed by gated blocks (DEC-006)."
+  },
+  "reading": "Every historical route (source, agent, construction, surface, impulse) gives the same answers as at the base revision. The only differences are the implementation identity, in every field that carries it, and the digests of evidence files that this scope added or changed."
+ },
+ "candidate": {
+  "6433a50c": {
+   "routine_driver": "above (routine_driver.6433a50c, classification_6433a50c)",
+   "specimens": {
+    "command": "ONTOKIN_TOOLS=<main checkout>/tools .venv/bin/python -B docs/engineering/stage2-geometry-c277/checks/build_specimens.py --output ../OntoKin-local/c277/specimens/run-6433a50c",
+    "executor": "clean detached worktree ../OntoKin-worktrees/c277-regen",
+    "result": "passed; every GLB, sidecar and preview byte-identical to the run at 5e64728a; Khronos 0 issues; Three.js r180 loads; control fails as intended",
+    "record_sha256": "0add61b25fa6081cbef963e86bd77df5a5503a8944931808c7a24d4f19200e26"
+   },
+   "visual_inspection": "The Director looked at the three compact previews: each object is complete in every view and its openings are see-through; the panel's roof and silhouettes are wavy (the overshoot); the housing's middle is offset diagonally (V1 in review-1/RESPONSE.md).",
+   "protocol_cases": {
+    "command": "C277_CASES_OUT=../OntoKin-local/c277/protocol-cases/run-6433a50c .venv/bin/python -B -m unittest discover -s tests -p test_authoring_mcp_cases_parametric.py -v; and C276's tests/test_authoring_mcp_cases.py",
+    "result": "6 of 6 passed; C276's 13 cases passed",
+    "log_sha256": "381c524663f4d4654e17a02a872139797a6e0776b9fd43e96cb734d6ea4128e0"
+   },
+   "review": "review 1 did not accept 6433a50c (M1, M2); fixed in 6d63953f"
+  },
+  "after_review_1": {
+   "revision": "96c6c3424cbe9672c59c7dae8039752b13f39f42",
+   "routine_driver": "routine_driver.96c6c342 and classification_96c6c342",
+   "specimens": "run at 6d63953f, whose ontokin/, tools/ and examples/ equal 96c6c342's (96c6c342 adds records only): SPECIMEN-CHECKS.json normals_review_1; bytes identical to every earlier run",
+   "protocol_cases": {
+    "result": "6 of 6 passed; C276's 13 cases passed",
+    "log_sha256": "1b0011811e1c2268309bd94fdb7534868e0655881b8467646541b44c2c1e4e95",
+    "location_label": "../OntoKin-local/c277/protocol-cases/run-96c6c342/"
+   },
+   "focused_subset": "see focused_subset_96c6c342",
+   "review": "accepted in round 2 (evidence/review-1/REVIEW-2.md); the reviewer's own runs at the same tree: check_authoring passed (C276's 13 render checks counted), specimens byte-identical, the normal check and its controls"
+  }
+ },
+ "other_checks": [
+  {
+   "check": "preservation",
+   "command": "python3 docs/engineering/stage2-geometry-c277/checks/preservation.py 95892ba5 c274abbe",
+   "result": "passed",
+   "record": "evidence/PRESERVATION.json",
+   "control": "against 398080a3 it reports authoring-loop-c276 changed and fails"
+  },
+  {
+   "check": "routine one-part edit sizes",
+   "command": ".venv/bin/python -B docs/engineering/stage2-geometry-c277/checks/edit_sizes.py",
+   "revision": "f624a606 product tree",
+   "result": "passed",
+   "record": "evidence/EDIT-SIZES.json"
+  },
+  {
+   "check": "legacy expectations",
+   "command": "git diff --stat 95892ba5 c274abbe -- tests docs/language-design examples fixtures",
+   "result": "no existing test removed or weakened: three existing test files changed, two only by added tests and one by the pinned implementation identity (DEC-006); docs/language-design, fixtures and every existing example unchanged (PRESERVATION.json)"
+  },
+  {
+   "check": "documentation verifier",
+   "command": ".venv/bin/python -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+   "result": "passed at the candidate commit (run before committing)"
+  },
+  {
+   "check": "workflow records",
+   "command": ".venv/bin/python -B tools/chat_workflow.py check",
+   "result": "passed at the candidate commit; it had failed since TASK-017 was marked done, because three done tasks named test files that were never created (REPORT.md)"
+  },
+  {
+   "check": "knowledge summary drift",
+   "command": ".venv/bin/python -B tools/chat_workflow.py knowledge-summary --check",
+   "result": "passed"
+  },
+  {
+   "check": "focused tests of the changes after f624a606",
+   "command": ".venv/bin/python -B -m unittest discover -s tests -p PATTERN for test_authoring_registry.py, test_authoring_parametric.py, test_check_authoring.py, test_authoring_interface.py, test_authoring_preview.py, test_authoring_handles.py",
+   "result": "passed"
+  },
+  {
+   "check": "specimens and the decoded-GLB normal check at the fix commit",
+   "command": "build_specimens.py --output ../OntoKin-local/c277/specimens/run-6d63953f",
+   "revision": "6d63953f",
+   "result": "passed; same bytes as before; normals_review_1 in SPECIMEN-CHECKS.json"
+  }
+ ],
+ "applicability": {
+  "agent_0_5_cohort": "Applies to the candidate's run: the Agent/0.5 route (ontokin/force_conformance.py, ontokin/budget_runtime.py) imports compile_construction from ontokin/construction.py, which this scope changed. Its pinned verification packages are already present in each .venv; nothing is installed.",
+  "visual_job": "Applies to the candidate's run (--full): the construction demo of the visual job compiles through ontokin/construction.py. The visual-verification profile is prepared (DEC-015); Node 22 is put first on PATH.",
+  "exporter_viewer": "The new delivery ontokin.parametric-glb/0.1 is checked by fresh source-to-GLB builds of the specimens with the Khronos validator, the Three.js loader and a look at the previews (checks/build_specimens.py); the existing exporters are unchanged.",
+  "hosted_ci": "Manual-only under OK-ENG-006; not triggered."
+ },
+ "classification_6433a50c": {
+  "unit": {
+   "tests_run": {
+    "base": 5159,
+    "candidate": 5245
+   },
+   "known_baseline": {
+    "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical": {
+     "kind": "FAIL"
+    },
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_q01_actual_synthetic_meshes_load_in_both_libraries": {
+     "kind": "skipped",
+     "reason": "'Retained exact Node/readback dependencies are unavailable'"
+    },
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_q03_actual_synthetic_rotations_load_in_both_libraries": {
+     "kind": "skipped",
+     "reason": "'Retained exact Node/readback dependencies are unavailable'"
+    },
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_three_rejects_changed_synthetic_reference": {
+     "kind": "skipped",
+     "reason": "'Retained exact Node/readback dependencies are unavailable'"
+    }
+   },
+   "new_or_worsened": {},
+   "passing_now": {}
+  },
+  "steps_same": true,
+  "added_steps_all_passed": "force-agent-tools, force-agent-tests, force-agent-build, force-agent-audit and the 30 steps of the visual job (builds, formats and browser checks of the visual, agent, construction, surface and impulse demos) passed; C276's base run did not include them",
+  "historical_routes": {
+   "agent": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 83,
+    "evidence_files_differing_outside_changed_files": []
+   },
+   "construction": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 2,
+    "evidence_files_differing_outside_changed_files": []
+   },
+   "impulse": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 2,
+    "evidence_files_differing_outside_changed_files": []
+   },
+   "source": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 1,
+    "evidence_files_differing_outside_changed_files": []
+   },
+   "surface": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 2,
+    "evidence_files_differing_outside_changed_files": []
+   }
+  },
+  "comparison": {
+   "location_label": "../OntoKin-local/c277/checks/driver-6433a50c-vs-c276-caf2b649.json",
+   "sha256": "763f18f42fdd86f740c6a9c1b7a999d19a2703185d0455567359bc67dce06b45",
+   "changed_files": {
+    "command": "git diff --name-only caf2b649 6433a50c",
+    "count": 161,
+    "sha256": "2ff7e4247a1e2b99db2fa302cc919d4aea6c41bb77a7fb5aecead94e76e46d4b"
+   }
+  },
+  "reading": "As at f624a606: the one failure and three skips are main's known baseline, nothing is new or worsened, and every historical route gives the same answers as at the base revision apart from the implementation identity."
+ },
+ "classification_96c6c342": {
+  "unit": {
+   "tests_run": {
+    "base": 5159,
+    "candidate": 5253
+   },
+   "known_baseline": {
+    "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical": {
+     "kind": "FAIL"
+    },
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_q01_actual_synthetic_meshes_load_in_both_libraries": {
+     "kind": "skipped",
+     "reason": "'Retained exact Node/readback dependencies are unavailable'"
+    },
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_q03_actual_synthetic_rotations_load_in_both_libraries": {
+     "kind": "skipped",
+     "reason": "'Retained exact Node/readback dependencies are unavailable'"
+    },
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_three_rejects_changed_synthetic_reference": {
+     "kind": "skipped",
+     "reason": "'Retained exact Node/readback dependencies are unavailable'"
+    }
+   },
+   "new_or_worsened": {},
+   "passing_now": {},
+   "failure_block": "identical to the base run's once paths and line numbers are normalized"
+  },
+  "steps_same": true,
+  "added_steps_all_passed": "the four Agent/0.5 steps and the 29 steps of the visual job passed",
+  "historical_routes": {
+   "agent": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 83,
+    "evidence_files_differing_outside_changed_files": []
+   },
+   "construction": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 2,
+    "evidence_files_differing_outside_changed_files": []
+   },
+   "impulse": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 2,
+    "evidence_files_differing_outside_changed_files": []
+   },
+   "source": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 1,
+    "evidence_files_differing_outside_changed_files": []
+   },
+   "surface": {
+    "same_answers": true,
+    "answer_differences": 0,
+    "identity_fields_changed": 2,
+    "evidence_files_differing_outside_changed_files": []
+   }
+  },
+  "comparison": {
+   "location_label": "../OntoKin-local/c277/checks/driver-96c6c342-vs-c276-caf2b649.json",
+   "sha256": "059cf60e129633675d2c97fd7288c0b578b9fa42a02c5c47b0b9abf2dda58f3d",
+   "changed_files": {
+    "command": "git diff --name-only caf2b649 96c6c342",
+    "count": 163,
+    "sha256": "25b2eee06b7f5385ba90473dacf34ad2df780cb01a84f188ae7ba070ca6e7ef0"
+   }
+  },
+  "reading": "The one failure and three skips are main's known baseline; nothing is new or worsened; every added step passed; every historical route gives the same answers as at the base revision apart from the implementation identity."
+ },
+ "candidate_code_revision": "96c6c3424cbe9672c59c7dae8039752b13f39f42",
+ "focused_subset_96c6c342": {
+  "revision": "96c6c342",
+  "command": "TMPDIR=<resolved> .venv/bin/python -B tools/check_authoring.py",
+  "executor": "clean detached worktree ../OntoKin-worktrees/c277-regen with its own .venv and the pinned Blender 5.2.5",
+  "result_lines": [
+   "interface-and-adapter: passed in 321.7 s",
+   "parametric: passed in 99.6 s",
+   "render-framing: passed in 122.5 s",
+   "render: passed in 251.1 s",
+   "Focused subset: passed in 795.0 s"
+  ],
+  "output_sha256": "585362564b0be81434bf518a2d0927d9556e0868ab471174d529b127d82b2b7c",
+  "location_label": "../OntoKin-local/c277/checks/check-authoring-96c6c342.txt",
+  "note": "C276's 13 render checks count in the verdict again (review 1, O1)."
+ }
+}

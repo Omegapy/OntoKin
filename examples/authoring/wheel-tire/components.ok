@@ -1,0 +1,76 @@
+ontokin "0.2";
+module WheelTireComponents @ "wheel-tire-components";
+profile "parametric-0.1";
+
+// C277 (stage 2): reusable wheel and tire components. Each is a closed solid of revolution about
+// the +Y axis of the frame it follows, which is the assembly's explicit axle frame. Radii are
+// measured from that axis, widths along it.
+
+public class Wheel @ "wheel" {
+    public param axle_frame @ "axle-frame": FrameRef = world;
+    public param rim_radius @ "rim-radius": Length = 203.2[mm];
+    public param rim_width @ "rim-width": Length = 165[mm];
+    public param flange_height @ "flange-height": Length = 12[mm];
+    public param barrel_thickness @ "barrel-thickness": Length = 6[mm];
+    public param bore_radius @ "bore-radius": Length = 30[mm];
+    public param disc_offset @ "disc-offset": Length = 40[mm];
+    public param dish_depth @ "dish-depth": Length = 18[mm];
+    public param angular_steps @ "angular-steps": Int = 96;
+    public param segment_divisions @ "segment-divisions": Int = 8;
+    public param color @ "color": Color = rgba(0.9, 0.9, 0.92, 1);
+    public param metallic @ "metallic": Real = 1.0;
+    public param roughness @ "roughness": Real = 0.15;
+    geometry = revolve("wheel", "closed_solid", cubic_profile("closed",
+        knot("bore-rear", vec3(self.bore_radius, self.disc_offset - 5[mm], 0[m]), "sharp"),
+        knot("disc-rear", vec3(self.rim_radius - self.barrel_thickness, self.disc_offset - 5[mm], 0[m]), "sharp"),
+        knot("barrel-rear", vec3(self.rim_radius - self.barrel_thickness, -self.rim_width / 2, 0[m]), "sharp"),
+        knot("flange-rear", vec3(self.rim_radius + self.flange_height, -self.rim_width / 2, 0[m]), "sharp"),
+        knot("seat-rear", vec3(self.rim_radius, -self.rim_width / 2 + 15[mm], 0[m]), "sharp"),
+        knot("seat-front", vec3(self.rim_radius, self.rim_width / 2 - 15[mm], 0[m]), "sharp"),
+        knot("flange-front", vec3(self.rim_radius + self.flange_height, self.rim_width / 2, 0[m]), "sharp"),
+        knot("barrel-front", vec3(self.rim_radius - self.barrel_thickness, self.rim_width / 2, 0[m]), "sharp"),
+        knot("disc-front", vec3(self.rim_radius - self.barrel_thickness, self.disc_offset + 5[mm], 0[m]), "sharp"),
+        knot("face", vec3(0.55 * self.rim_radius, self.disc_offset + 5[mm] + self.dish_depth, 0[m]), "smooth"),
+        knot("bore-front", vec3(self.bore_radius, self.disc_offset + 5[mm], 0[m]), "sharp")),
+        self.angular_steps, self.segment_divisions, material("chrome", self.color, self.metallic, self.roughness));
+    appearance = self.color;
+    public follow mounting @ "mounting" {
+        parent = self.axle_frame;
+        child = self;
+        offset = pose(self.axle_frame, vec3(0[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+    }
+}
+
+public class Tire @ "tire" {
+    public param axle_frame @ "axle-frame": FrameRef = world;
+    public param inner_radius @ "inner-radius": Length = 203.2[mm];
+    public param outer_radius @ "outer-radius": Length = 315.95[mm];
+    public param section_width @ "section-width": Length = 205[mm];
+    public param bead_width @ "bead-width": Length = 135[mm];
+    public param sidewall_bulge @ "sidewall-bulge": Real = 0.45;
+    public param shoulder_drop @ "shoulder-drop": Length = 14[mm];
+    public param tread_width @ "tread-width": Length = 156[mm];
+    public param angular_steps @ "angular-steps": Int = 96;
+    public param segment_divisions @ "segment-divisions": Int = 8;
+    public param color @ "color": Color = rgba(0.05, 0.05, 0.05, 1);
+    public param metallic @ "metallic": Real = 0.0;
+    public param roughness @ "roughness": Real = 0.9;
+    public derive section_height @ "section-height": Length = self.outer_radius - self.inner_radius;
+    geometry = revolve("tire", "closed_solid", cubic_profile("closed",
+        knot("bead-rear", vec3(self.inner_radius, -self.bead_width / 2, 0[m]), "sharp"),
+        knot("sidewall-rear", vec3(self.inner_radius + self.sidewall_bulge * self.section_height, -self.section_width / 2, 0[m]), "smooth"),
+        knot("shoulder-rear", vec3(self.outer_radius - self.shoulder_drop, -self.tread_width / 2 - 10[mm], 0[m]), "smooth"),
+        knot("tread-rear", vec3(self.outer_radius, -self.tread_width / 2, 0[m]), "sharp"),
+        knot("crown", vec3(self.outer_radius, 0[m], 0[m]), "smooth"),
+        knot("tread-front", vec3(self.outer_radius, self.tread_width / 2, 0[m]), "sharp"),
+        knot("shoulder-front", vec3(self.outer_radius - self.shoulder_drop, self.tread_width / 2 + 10[mm], 0[m]), "smooth"),
+        knot("sidewall-front", vec3(self.inner_radius + self.sidewall_bulge * self.section_height, self.section_width / 2, 0[m]), "smooth"),
+        knot("bead-front", vec3(self.inner_radius, self.bead_width / 2, 0[m]), "sharp")),
+        self.angular_steps, self.segment_divisions, material("rubber", self.color, self.metallic, self.roughness));
+    appearance = self.color;
+    public follow mounting @ "mounting" {
+        parent = self.axle_frame;
+        child = self;
+        offset = pose(self.axle_frame, vec3(0[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+    }
+}

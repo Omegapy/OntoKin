@@ -1,0 +1,28 @@
+ontokin "0.2";
+module DesignTargets @ "design-targets";
+profile "parametric-0.1";
+import targets @ "targets" from "ontokin.compact-car-targets" version "0.1.0"
+    digest "sha256:0dd8f5785fe2416250412aaeb437f1e46baec1fa62378cef159efc8af240667d";
+
+// C277: the compact car's eight design targets as one inspectable, editable object. Every input
+// is authored here; the nominal tire diameter and the overall length are derived values of the
+// module and have no authored literal. Proposals for an original design, not a production vehicle.
+
+scene DesignTargets @ "design-targets" {
+    duration = 1[s];
+    gravity = vector(world, 0[m/s^2], 0[m/s^2], 0[m/s^2]);
+    object targets @ "targets": targets.CompactCarTargets {
+        placement = pose(world, vec3(0[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        wheelbase = 2600[mm];
+        front_overhang = 850[mm];
+        rear_overhang = 850[mm];
+        body_width = 1800[mm];
+        overall_height = 1450[mm];
+        front_track = 1550[mm];
+        rear_track = 1550[mm];
+        ground_clearance = 140[mm];
+        tire_section_width = 205[mm];
+        tire_aspect_ratio = 0.55;
+        rim_diameter_inches = 16;
+    }
+}

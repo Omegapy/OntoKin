@@ -1,0 +1,121 @@
+"""The service binding that the concise interface uses for ``parametric-0.1`` sources.
+
+ENTRY-BOUNDARY.md: the ``ontokin.agent/0.2`` request envelope, request lifecycle, store schema,
+expected-revision check and request identities of ``ProgramAgentService``, bound to entry profile
+``parametric-0.1`` and destination ``ontokin.parametric-glb/0.1``. It is not entered in
+``PROGRAM_BINDINGS``: no new ``ontokin.agent/0.N`` route exists for clients.
+"""
+from __future__ import annotations
+
+import dataclasses
+import hashlib
+
+from .. import program_runtime
+from ..agent_protocol import ProtocolError
+from ..program_agent import ProgramAgentService
+from ..program_protocol import ProgramProtocol
+from . import DESTINATION, PROFILE
+
+ENVELOPE = "ontokin.agent/0.2"
+ENVELOPE_DESTINATION = "ontokin.glb/0.2"
+
+
+class ParametricProtocol(ProgramProtocol):
+    def __init__(self):
+        super().__init__(ENVELOPE)
+        self.definition = dataclasses.replace(self.definition, profile=PROFILE, destination=DESTINATION)
+        self.profile, self.destination = PROFILE, DESTINATION
+
+    def validate_request(self, request):
+        if "destination" in request:
+            if request["destination"] != DESTINATION:
+                raise ProtocolError("OKA-E-REQUEST", "The program destination contract is " + DESTINATION + ".")
+            request = dict(request, destination=ENVELOPE_DESTINATION)
+        return super().validate_request(request)
+
+
+class ParametricRuntime(program_runtime.ProgramRuntime):
+    def __init__(self):
+        self.profile = PROFILE
+
+
+class ParametricService(ProgramAgentService):
+    """``ProgramAgentService`` with the parametric profile, its runtime and its delivery."""
+
+    def __init__(self, store_path):
+        super().__init__(store_path, protocol=ENVELOPE)
+        self._protocol = ParametricProtocol()
+        self._profile, self._destination = PROFILE, DESTINATION
+        self._runtime = ParametricRuntime()
+
+    def _discover(self, task, check=None):
+        """``ProgramAgentService._discover`` with this profile's catalog (``catalog.py``), stated here in full."""
+        from ..agent_store import dumps
+        from ..bundle import load_bundle
+        from ..json_limits import measure_json
+        from ..linker import link_program
+        from .catalog import catalog
+        request = task.request
+        if request["profile"] != self._profile:
+            raise ProtocolError("OKL-E-CAPABILITY-UNSUPPORTED", "This binding requires " + self._profile + ".",
+                                available_profiles=[self._profile])
+        if request["limit"] > request.get("budgets", {}).get("max_result_items", 1000):
+            raise ProtocolError("OKA-E-RESOURCE", "Discovery limit exceeds its requested result-item budget.")
+        linked = None
+        if "bundle" in request:
+            task.source = load_bundle(request["bundle"])
+        elif "program_revision" in request:
+            task.source = self.read_program(request["project_id"], request["program_revision"])
+        if task.source is not None:
+            task.response["program_revision"] = task.source.program_revision
+            linked = link_program(task.source, check=check)
+            if linked.entry.ast.profile != self._profile:
+                raise ProtocolError("OKL-E-CAPABILITY-UNSUPPORTED", "Discovery entry does not match this program binding.",
+                                    required_profile=self._profile, actual_profile=linked.entry.ast.profile)
+        result = catalog(linked_program=linked, check=check)
+        context = {"project_id": request["project_id"], "operation": "discover", "catalog_revision": result["revision"],
+                   "program_revision": None if task.source is None else task.source.program_revision,
+                   "profile": request["profile"], "filter": request.get("filter"), **self._context_binding()}
+        offset = self._offset(request.get("cursor"), context)
+        items = result["items"]
+        filter_ = request.get("filter")
+        if isinstance(filter_, str):
+            selected = []
+            for item in items:
+                if check is not None:
+                    check()
+                measure_json(item)
+                if filter_.lower() in dumps(item).lower():
+                    selected.append(item)
+            items = selected
+        elif isinstance(filter_, dict):
+            items = [item for item in items if all(item.get(key) == value for key, value in filter_.items())]
+        total = len(items)
+        result.update(items=items[offset:offset + request["limit"]], total=total, offset=offset)
+        next_offset = offset + len(result["items"]) if offset + len(result["items"]) < total else None
+        task.response.update(status="succeeded", result=result, truncated=next_offset is not None,
+                             next_cursor=None if next_offset is None else self._cursor(context, next_offset))
+
+    def _context_binding(self):
+        return {**super()._context_binding(), "entry_profile": PROFILE, "destination": DESTINATION}
+
+    def _export(self, task, check, *, compiler=None):
+        from .delivery import build_glb
+        check()
+        if compiler is None:
+            compiler = self._runtime.compile_program(task.source, budgets=task.request.get("budgets"), check=check)
+        data, report = build_glb(compiler, program_revision=task.source.program_revision,
+                                 entry_sha256=task.source.entry.revision)
+        check()
+        sha = hashlib.sha256(data).hexdigest()
+        artifact_id = "artifact:" + sha
+        task.artifact = (data, report, artifact_id)
+        task.response["result"].update(artifact_id=artifact_id, report=report,
+                                       program_revision=task.source.program_revision, total_bytes=len(data),
+                                       sha256="sha256:" + sha, mime_type="model/gltf-binary", destination=DESTINATION)
+
+
+def compile_accepted(service: ParametricService, project_id: str, revision: str, check=None):
+    """The compiler of an accepted revision, for the sidecar and inspection of the delivery."""
+    program = service.read_program(project_id, revision)
+    return program, service._runtime.compile_program(program, check=check)

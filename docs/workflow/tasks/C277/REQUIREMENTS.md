@@ -131,7 +131,37 @@ preview framing; and the dated exit decision with the estimate of the remaining 
 | REQ-040 | Failures stay visible, and earlier evidence is preserved |
 | REQ-041 | Nothing of a later stage is started, and changes stay focused |
 
-## Tolerances
+## Tolerances (REQ-013, DEC-009)
 
-The tolerance table of REQ-013 (DEC-009) is added here by TASK-008, before the implementation
-that it judges.
+Committed by TASK-008 on 2026-11-30 (America/Denver), before any commit that implements the
+geometry these rows judge. A later change of any value is a dated entry below the table with its
+reason, made before the implementation that it judges is committed; no value is loosened after
+a failure in order to pass. Each row names its kind; the four kinds of REQ-013 are kept apart.
+
+| Row | Kind | Value | Source |
+| --- | --- | --- | --- |
+| T1. An evaluated dimension equals its authored or derived value | source dimensions | at most `max(1e-12, 1e-12 × abs(reference))` in the quantity's canonical unit | OK-ENG-001 section on numerical checks ("other scalar error"), the evaluator's tolerance; not looser |
+| T2. Largest distance between the declared parametric curve or surface and its delivered mesh, over surface interiors, opening boundaries and profile curves, at car scale | mesh approximation error | at most `1.0 mm` (`0.001 m`), judged on the bound of the independent checker (DEC-010), not on a sampled maximum | REQ-014 |
+| T3. Exported world position | export and import numerical error | `0.001 m` maximum absolute component error | OK-ENG-002, unchanged |
+| T4. Exported orientation | export and import numerical error | `0.001 rad` | OK-ENG-002, unchanged |
+| T5. A source key time represented in the file | export and import numerical error | `0.000001 s` | OK-ENG-002, unchanged |
+| T6. Local vertex error of a delivered surface vertex against its constructed position (quantization to the file's number format) | export and import numerical error | `0.00001 m`, or the caller's stricter position tolerance | OK-ENG-003, unchanged |
+| T7. The render path's import check (positions imported by Blender against the GLB) | export and import numerical error | `0.000001 m` | the interface's specification, unchanged |
+| T8. Corner normals at one shared position inside a declared smooth region (including along a named shared boundary between two smooth surfaces) agree | declared by the scope (REQ-011) | angle at most `0.01°` | DEC-009 |
+| T9. Corner normals across a declared sharp edge differ | declared by the scope (REQ-011) | angle greater than `0.01°` | DEC-009 |
+| T10. Imported normals compared with the GLB's normals by face and corner correspondence | declared by the scope (REQ-018) | angle at most `0.1°` | DEC-009 |
+
+**Visual quality** has no number in this table. It is judged in fixed views by the criteria that
+REQ-017 and REQ-018 state (proportion, seams, highlight continuity, materials), and no numerical
+tolerance above is reported as a statement about visual quality.
+
+**Settings, entered before the test that checks them** (they are no tolerances):
+
+| Setting | Value | Reason |
+| --- | --- | --- |
+| S1. Tessellation quality | declared in the source of each specimen as a count of subdivisions for each cubic segment and a count of angular steps for each revolution, bounded by the specification's limits; chosen for each specimen so that T2 holds | Under DEC-010 the bound follows from these counts. For a revolution, the chord sagitta `R(1 - cos(π/N))` at the nominal tire radius of 315.95 mm needs `N ≥ 40` steps to stay at or under 1.0 mm (`N = 40` gives about 0.974 mm). |
+| S2. Preview margin | the existing factor `1.15`, applied to the object's projected bounds against both image dimensions | REQ-030, DEC-017 |
+
+### Dated changes of this table
+
+None.

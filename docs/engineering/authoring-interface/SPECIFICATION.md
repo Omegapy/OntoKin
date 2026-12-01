@@ -1,26 +1,37 @@
-# Concise authoring interface `ontokin.author/0.1`
+# Concise authoring interface `ontokin.author/0.2`
 
-**State: experimental.** Delivered by C276 as integrated development under OK-ENG-009, not as a
-release. Decision: [direction of 2026-11-30](../direction-20261130/DECISION.md), stage 1.
+**State: experimental.** Delivered by C276 as `ontokin.author/0.1` and extended by C277 to
+`ontokin.author/0.2` (the changes are listed at the end), as integrated development under
+OK-ENG-009, not as a release. Decision: [direction of 2026-11-30](../direction-20261130/DECISION.md),
+stages 1 and 2.
 Entry document: [authoring-interface.md](../../user-guide/authoring-interface.md). Card and help
 topics are generated from the registry: [CARD.md](CARD.md) and the files in `help/`.
 
 ## Identity and what it serves
 
-- Identifier and version: **`ontokin.author/0.1`**, distinct from the 22 historical routes
+- Identifier and version: **`ontokin.author/0.2`**, distinct from the 22 historical routes
   `ontokin.agent/0.1` to `ontokin.agent/0.22`. It is entered only by a client that names it:
   the module `python -m ontokin.authoring` or the MCP adapter it starts. A request that names a
   historical route is answered by that route exactly as before; the command line default stays
   `ontokin.agent/0.1`.
-- It is a wrapper around the existing program service bound to **`ontokin.agent/0.2`**: source
-  profile **construction-0.1**, the existing program store, GLB contract **`ontokin.glb/0.2`**
-  and the semantic sidecar built with the product's own `build_semantic_manifest`. It adds no
-  source profile, no `ontokin.agent/0.N` route, no store schema and no GLB contract version.
+- It is a wrapper around the existing program service bound to **`ontokin.agent/0.2`**. A project
+  serves one source profile, read from its entry's header:
+  - **construction-0.1**: the service's own binding, the existing program store, GLB contract
+    **`ontokin.glb/0.2`** and the semantic sidecar built with the product's own
+    `build_semantic_manifest`;
+  - **parametric-0.1** (C277): the service's parametric binding (`ontokin/parametric/service.py`)
+    with the same envelope, store schema, request identities and revision checks, GLB contract
+    **`ontokin.parametric-glb/0.1`** and sidecar **`ontokin.semantic-export/0.2`**
+    ([parametric geometry](../parametric-geometry/SPECIFICATION.md)).
+
+  It adds no `ontokin.agent/0.N` route and no store schema. `state` and `card` name the
+  project's profile and destination.
 - Request identities, revision checks, receipts, `status` and `cancel` are the service's own.
   The interface keeps no second store of request identities.
 - Code identity: `interface_code_sha256`, a SHA-256 over the names and bytes of the Python
   files of `ontokin/authoring/`, reported by `card` and `state` beside the service's own
-  implementation identity, which the interface does not change.
+  implementation identity. C277 changed that identity by two gated blocks in shared modules
+  ([entry boundary](../parametric-geometry/ENTRY-BOUNDARY.md)); the interface itself changes none.
 - Ceilings: every service request runs under the service's host policy, ordinarily **100,000
   operations and 30,000 ms**. An optional `budgets` object may lower them; it can never raise
   them.
@@ -155,10 +166,22 @@ client as image content; the larger one stays on disk behind its handle. The req
 only `revision` and `fresh_framing`; it cannot name a script, a path or an argument of the
 executable. Each image is bound to its source revision, the GLB's hash, the camera setup, the
 renderer's version and hash and the settings; a preview of an earlier revision is reported
-`stale` once a later edit is accepted. The first preview of a project stores its framing and
-later previews reuse it unless `fresh_framing` is true. A failed, timed-out or cancelled render
-registers no image and changes nothing; the previous preview is returned only with its own
-revision and state.
+`stale` once a later edit is accepted. A failed, timed-out or cancelled render registers no image
+and changes nothing; the previous preview is returned only with its own revision and state.
+
+**Framing (C277, REQ-030, REQ-031).** After the import and before rendering, the bounding box of
+the imported meshes at frame 0 is projected into each of the four views. One orthographic scale
+fits the widest projection to the image width and the tallest to the image height, each with the
+margin `framing_margin` (1.15); Blender's scale is the horizontal extent of a landscape image, so
+the vertical extent is the scale times 768 / 1024. The rule is the setting `framing_rule`, part of
+every image's settings hash, so images made before C277 are bound to their own settings and are
+never presented as current under the new ones. The project's framing is kept while the edited
+object's projection still fits it with the margin and the object stays above the stored ground
+plane: the result says `framing: kept`. When it does not fit, the image frames the whole object
+afresh, the result says `framing: changed` with a `framing_reason`, and the new framing is stored.
+A first preview says `new`; `fresh_framing: true` frames again and says `fresh`. Each preview's
+binding record holds a `frame_report`: for each view, the projected width and height against the
+frame's width and height.
 
 ## MCP adapter
 
@@ -271,8 +294,8 @@ Example `preview`:
 
 ## Limits and known failures
 
-- Experimental: one source profile (construction-0.1) through one service binding
-  (`ontokin.agent/0.2`); no other historical route is reachable through it.
+- Experimental: one source profile for each project, construction-0.1 or parametric-0.1, through
+  the `ontokin.agent/0.2` envelope; no other historical route is reachable through it.
 - Edits set authored literal initializers only; a parameter without an authored literal is
   refused as `not_editable`. Creating a project is a host command, not an operation.
 - Changed parts compare the evaluated objects at the end of the validation run; joints, frames
@@ -281,11 +304,25 @@ Example `preview`:
   about normals. The existing strict-normal failure stays failed.
 - Known failures: the existing GLB export of a 100-part assembly passes the service's 30,000 ms
   ceiling on the reference Mac, so its GLB handle and its preview fail; edits and inspection still
-  work. The three-quarter view can clip the top or bottom of a compact object (its orthographic
-  scale fits the bounding diagonal to the frame's width, not its height), and kept framing clips
-  more when an object grows; `fresh_framing` frames again (independent review 1, O8; a fix changes
-  every image's binding and is left to a later scope). `card` and `discover` report the
-  interface's state, supported behavior, limits and known failures from the registry.
+  work. For parametric geometry, a part's whole values can pass the 16,384-byte result bound;
+  inspect one property's path instead. Parametric tessellation is charged to the ordinary
+  100,000-operation ceiling, one unit per vertex and per triangle for every instance, so an
+  assembly with many curved instances can be refused while it is constructed (C277's 103-part
+  static assembly needs about 291,834). Smooth parametric knots can overshoot beside level
+  neighbours: about 14 mm on the curved panel. `card` and `discover` report the interface's state,
+  supported behavior, limits and known failures from the registry. The clipping of C276 (the
+  three-quarter view's scale fitted the bounding diagonal to the width only) is corrected by
+  C277's framing rule above.
 - A preview waits at most min(150 s, the render limit) for its GLB and then the render limit; the
   adapter waits for both and a 15 s margin. A render limit set on the command line is recorded in
   the preview's binding record (`render_timeout_s`); the settings declare 180 s.
+
+## Changes
+
+- **C277 (2026-11-30 and 2026-12-01, America/Denver): `ontokin.author/0.1` to `ontokin.author/0.2`.**
+  The interface serves projects of profile parametric-0.1 through the parametric binding, with
+  their destination, sidecar and discovery catalog; results name the profile and the
+  destination; the help gains the topic `parametric`. The preview's framing fits both image
+  dimensions and discloses a change of framing (above). The generated card and help follow; the
+  operations, their arguments and their bounds are unchanged. C276's records keep the earlier
+  version's words.

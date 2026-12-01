@@ -491,7 +491,7 @@
       "depends_on": [
         "TASK-006"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/INTEGRATION.json",
         "STATUS.md",
@@ -508,6 +508,10 @@
         "Run `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py` and `.venv/bin/python tools/chat_workflow.py check` on the candidate and in a clean detached worktree of the resulting main.",
         "Read `git ls-remote origin refs/heads/main` after the merge and compare with the merge commit; read the pull request back with `gh pr view`.",
         "Run `git diff --stat BASE MERGE -- ontokin tools tests examples pyproject.toml` and expect no output."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/INTEGRATION.json",
+        "docs/engineering/stage2-geometry-c277/evidence/review-0/REVIEW-2.md"
       ]
     },
     {
@@ -521,7 +525,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C277/REQUIREMENTS.md"
       ],
@@ -531,6 +535,9 @@
       "verification": [
         "Read the rows for export and import numerical error against OK-ENG-002, OK-ENG-003 and the specification of the concise interface, and the row for source dimensions against OK-ENG-001.",
         "Run `git merge-base --is-ancestor` with the table's commit and the first commit that adds a file under ontokin/parametric/."
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C277/REQUIREMENTS.md"
       ]
     },
     {
@@ -547,7 +554,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/parametric-geometry/ENTRY-BOUNDARY.md",
         "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
@@ -560,6 +567,9 @@
         "Run the probe on a small source of the new profile and on the keyed rack, and compare the GLB bytes of the keyed rack with an export at the base revision.",
         "Run `git diff --stat BASE -- 'ontokin/*.py'` on the probe's tree and compare the list with the note.",
         "Read the note against the criteria of DEC-006."
+      ],
+      "evidence": [
+        "docs/engineering/parametric-geometry/ENTRY-BOUNDARY.md"
       ]
     },
     {
@@ -581,7 +591,7 @@
         "TASK-008",
         "TASK-009"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/parametric-geometry/SPECIFICATION.md",
         "docs/README.md"
@@ -594,6 +604,9 @@
         "Read the specification against each acceptance line of REQ-006 and against the operations of DEC-007.",
         "Run `git merge-base --is-ancestor` with the specification's commit and the first commit that adds a specimen's source.",
         "Run the documentation verifier, `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py`."
+      ],
+      "evidence": [
+        "docs/engineering/parametric-geometry/SPECIFICATION.md"
       ]
     },
     {
@@ -606,7 +619,7 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/parametric-geometry/DEVIATION-BOUND.md",
         "tools/parametric_deviation_bound.py",
@@ -621,6 +634,11 @@
         "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_deviation_bound.py'`.",
         "Search the checker's imports for a module of ontokin/parametric/ and expect none.",
         "Read the document for what it proves and what it does not."
+      ],
+      "evidence": [
+        "docs/engineering/parametric-geometry/DEVIATION-BOUND.md",
+        "tools/parametric_deviation_bound.py",
+        "tests/test_parametric_deviation_bound.py"
       ]
     },
     {
@@ -633,7 +651,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/measure/measure_export.py",
         "docs/engineering/stage2-geometry-c277/measure/test_measure_export.py",
@@ -650,6 +668,11 @@
         "Run the harness's focused tests.",
         "Run `git rev-parse 95892ba5:ontokin HEAD:ontokin` and compare the two tree identities, and run `git diff 95892ba5 HEAD -- pyproject.toml` and expect no output.",
         "Run the harness on examples/authoring/rack-100/bundle.json with its output in ../OntoKin-local/c277/measures/NEW_NAME and read the phase times."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/EXPORT-PHASES.json",
+        "docs/engineering/stage2-geometry-c277/measure/measure_export.py",
+        "docs/engineering/stage2-geometry-c277/measure/test_measure_export.py"
       ]
     },
     {
@@ -662,7 +685,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/blender_studio.py",
         "ontokin/authoring/preview_settings.py",
@@ -685,6 +708,10 @@
         "Run the new render checks with the pinned Blender 5.2.5 and read the projected bounds of each of the four views in the three cases.",
         "Run C276's render checks at the base revision and at the changed revision and compare the two records.",
         "Look at the contact sheets of the three cases."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/FRAMING.json",
+        "docs/engineering/stage2-geometry-c277/checks/test_render_framing.py"
       ]
     },
     {
@@ -697,7 +724,7 @@
       "depends_on": [
         "TASK-013"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/preview.py",
         "ontokin/authoring/blender_studio.py",
@@ -716,6 +743,10 @@
         "Run the case of an edit that still fits and read the framing state and the pixel control.",
         "Run the case of an edit that outgrows the frame and read the result for the disclosed change and the fresh overview.",
         "Read the handle of each image for the source revision, the GLB's hash, the renderer and its version, the camera and settings and the framing state."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/FRAMING.json",
+        "docs/engineering/stage2-geometry-c277/checks/test_render_framing.py"
       ]
     },
     {
@@ -733,7 +764,7 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/parametric/__init__.py",
         "tests/test_parametric_operations.py",
@@ -750,6 +781,11 @@
         "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_*.py'`.",
         "Export the keyed rack and the wall cabinet and compare their GLB bytes with exports at the base revision.",
         "Run `git diff --stat BASE HEAD -- 'ontokin/*.py' pyproject.toml` and compare the list with ENTRY-BOUNDARY.md."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/SPECIMEN-CHECKS.json",
+        "tests/test_parametric_operations.py",
+        "tests/test_parametric_tessellation.py"
       ]
     },
     {
@@ -764,7 +800,7 @@
       "depends_on": [
         "TASK-015"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/parametric/__init__.py",
         "tests/test_parametric_tessellation.py"
@@ -776,6 +812,11 @@
       "verification": [
         "Run the focused tests of the tessellation at two declared qualities.",
         "Decode the test meshes and compare the boundary vertices of two adjacent surfaces value for value."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/SPECIMEN-CHECKS.json",
+        "tests/test_parametric_operations.py",
+        "tests/test_parametric_tessellation.py"
       ]
     },
     {
@@ -791,10 +832,10 @@
       "depends_on": [
         "TASK-016"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "ontokin/parametric/__init__.py",
-        "tests/test_parametric_delivery.py",
+        "ontokin/parametric/delivery.py",
+        "tests/test_parametric_tessellation.py",
         "docs/engineering/parametric-geometry/SPECIFICATION.md"
       ],
       "planned_targets": [
@@ -806,6 +847,11 @@
         "Run the focused tests of the delivery.",
         "Build the sidecars of the keyed rack and of the wall cabinet and compare their bytes with the base revision.",
         "Decode the GLB of a test source of the new profile and read its metadata for the tessellation quality, the deviation bound and the number format."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/SPECIMEN-CHECKS.json",
+        "tests/test_parametric_operations.py",
+        "tests/test_parametric_tessellation.py"
       ]
     },
     {
@@ -818,12 +864,12 @@
       "depends_on": [
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tools/verify_parametric_glb.py",
         "tests/test_verify_parametric_glb.py",
-        "ontokin/parametric/__init__.py",
-        "tests/test_parametric_validity.py"
+        "ontokin/parametric/validity.py",
+        "tests/test_parametric_tessellation.py"
       ],
       "planned_targets": [
         "tools/verify_parametric_glb.py",
@@ -834,6 +880,11 @@
       "verification": [
         "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_verify_parametric_glb.py'` and the focused tests of the validity refusals.",
         "Submit a source with zero and with negative thickness through the service and compare the accepted revision and its artifacts before and after."
+      ],
+      "evidence": [
+        "tools/verify_parametric_glb.py",
+        "tests/test_verify_parametric_glb.py",
+        "tests/test_parametric_tessellation.py"
       ]
     },
     {
@@ -849,7 +900,7 @@
       "depends_on": [
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "ontokin/authoring/__init__.py",
         "tests/test_authoring_parametric.py",
@@ -879,7 +930,7 @@
         "TASK-015",
         "TASK-019"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "examples/authoring/design-targets/main.ok",
         "tests/test_parametric_design_targets.py"
@@ -892,6 +943,11 @@
         "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_design_targets.py'`.",
         "Through the concise interface edit the rim diameter, the section width and the aspect ratio in turn and read the tire's nominal diameter after each edit.",
         "Edit one input of each other declared dependency and read the dependent value."
+      ],
+      "evidence": [
+        "examples/authoring/design-targets/main.ok",
+        "examples/authoring/design-targets/targets.ok",
+        "tests/test_parametric_design_targets.py"
       ]
     },
     {
@@ -907,7 +963,7 @@
         "TASK-019",
         "TASK-020"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "examples/authoring/wheel-tire/main.ok",
         "tests/test_parametric_wheel_tire.py",
@@ -923,6 +979,11 @@
         "Inspect the specimen through the concise interface and read the two components, their parameters and the axle frame.",
         "Run tools/verify_parametric_glb.py on the delivered GLB and read the result for the ring and its inner boundary.",
         "Edit the radius, the width and one profile dimension of each component in turn and compare the other component's identity and values before and after."
+      ],
+      "evidence": [
+        "examples/authoring/wheel-tire/main.ok",
+        "tests/test_parametric_wheel_tire.py",
+        "docs/engineering/stage2-geometry-c277/evidence/SPECIMEN-CHECKS.json"
       ]
     },
     {
@@ -938,7 +999,7 @@
         "TASK-019",
         "TASK-020"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "examples/authoring/curved-panel/main.ok",
         "tests/test_parametric_curved_panel.py",
@@ -953,6 +1014,11 @@
         "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_curved_panel.py'`.",
         "Run tools/verify_parametric_glb.py on the delivered GLB and read the result for the faces inside the opening, the edge loops along it and the free boundary edges.",
         "Edit the opening's dimension through the concise interface and compare the opening in the delivered mesh before and after."
+      ],
+      "evidence": [
+        "examples/authoring/curved-panel/main.ok",
+        "tests/test_parametric_curved_panel.py",
+        "docs/engineering/stage2-geometry-c277/evidence/SPECIMEN-CHECKS.json"
       ]
     },
     {
@@ -966,7 +1032,7 @@
         "TASK-021",
         "TASK-022"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "examples/authoring/instrument-housing/main.ok",
         "tests/test_parametric_instrument_housing.py",
@@ -980,6 +1046,11 @@
       "verification": [
         "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_instrument_housing.py'`.",
         "Inspect, edit one dimension of, and preview the object through the concise interface, and read the card for any text that names it."
+      ],
+      "evidence": [
+        "examples/authoring/instrument-housing/main.ok",
+        "tests/test_parametric_instrument_housing.py",
+        "docs/engineering/stage2-geometry-c277/evidence/SPECIMEN-CHECKS.json"
       ]
     },
     {
@@ -993,7 +1064,7 @@
       "depends_on": [
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tests/test_authoring_mcp_cases_parametric.py",
         "docs/engineering/stage2-geometry-c277/evidence/PROTOCOL-CASES.json",
@@ -1007,6 +1078,10 @@
       "verification": [
         "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_authoring_mcp_cases*.py'`.",
         "After each refused case compare the stored accepted source and the registered artifacts with their state before."
+      ],
+      "evidence": [
+        "tests/test_authoring_mcp_cases_parametric.py",
+        "docs/engineering/stage2-geometry-c277/evidence/PROTOCOL-CASES.json"
       ]
     },
     {
@@ -1020,10 +1095,11 @@
         "TASK-011",
         "TASK-023"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/evidence/DEVIATION-BOUNDS.json",
-        "tests/test_parametric_deviation_specimens.py"
+        "docs/engineering/stage2-geometry-c277/checks/build_specimens.py",
+        "tests/test_parametric_deviation_bound.py"
       ],
       "planned_targets": [
         "docs/engineering/stage2-geometry-c277/evidence/DEVIATION-BOUNDS.json",
@@ -1032,6 +1108,10 @@
       "verification": [
         "Run `.venv/bin/python tools/parametric_deviation_bound.py` on each specimen and read the three kinds of bound.",
         "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_deviation_specimens.py'`."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/DEVIATION-BOUNDS.json",
+        "docs/engineering/stage2-geometry-c277/checks/build_specimens.py"
       ]
     },
     {
@@ -1051,7 +1131,7 @@
       "depends_on": [
         "TASK-023"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/checks/test_specimens.py",
         "docs/engineering/stage2-geometry-c277/evidence/SPECIMEN-CHECKS.json",
@@ -1066,6 +1146,10 @@
         "Run the checks of docs/engineering/stage2-geometry-c277/checks/test_specimens.py with the pinned Blender 5.2.5 beside the clone.",
         "Search ontokin/parametric/, ontokin/authoring/ and the render script for the words wheel, tire, panel and housing and read every match.",
         "Measure the bytes of the routine one-part edit of each specimen through the adapter and record them beside 1,493 to 1,495 bytes for the rack."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/checks/test_specimens.py",
+        "docs/engineering/stage2-geometry-c277/evidence/SPECIMEN-CHECKS.json"
       ]
     },
     {
@@ -1080,7 +1164,7 @@
         "TASK-005",
         "TASK-026"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/MODEL-SESSIONS.md",
         "docs/engineering/stage2-geometry-c277/sessions/SYSTEM.md",
@@ -1095,6 +1179,11 @@
         "Compare the pre-session record with the owner's answer in OWNER-DECISIONS.md.",
         "Run the launcher's focused tests with a fake client.",
         "Read each instruction file for a tool call or a supplied edit."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/MODEL-SESSIONS.md",
+        "docs/engineering/stage2-geometry-c277/sessions/launch_session.py",
+        "docs/engineering/stage2-geometry-c277/sessions/test_launch_session.py"
       ]
     },
     {
@@ -1108,7 +1197,7 @@
       "depends_on": [
         "TASK-027"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/evidence/SESSIONS.json",
         "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
@@ -1120,6 +1209,10 @@
       "verification": [
         "Run the session verifier on the raw record and expect every action of the model on the project to be a tool call of the adapter.",
         "After each accepted edit read the stored source and artifacts directly and compare an unrelated sibling component with its state before."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/SESSIONS.json",
+        "docs/engineering/stage2-geometry-c277/sessions/verify_session.py"
       ]
     },
     {
@@ -1134,7 +1227,7 @@
         "TASK-012",
         "TASK-023"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "examples/authoring/static-assembly/main.ok",
         "docs/engineering/stage2-geometry-c277/evidence/EXPORT-PHASES.json",
@@ -1148,6 +1241,11 @@
       "verification": [
         "Run the harness on examples/authoring/static-assembly/bundle.json with its output outside the checkout and read the phase times.",
         "Count the parts with delivered geometry and the repeated instances in the decoded GLB and compare with the recorded composition."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/EXPORT-PHASES.json",
+        "docs/engineering/stage2-geometry-c277/evidence/EXPORT-PHASES.md",
+        "examples/authoring/static-assembly/main.ok"
       ]
     },
     {
@@ -1162,7 +1260,7 @@
         "TASK-028",
         "TASK-029"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json",
         "docs/engineering/stage2-geometry-c277/regenerate.py"
@@ -1174,6 +1272,11 @@
       "verification": [
         "Run `git ls-files '*.glb' '*.png' '*.jsonl'` and compare the result with the manifest's list of fixtures.",
         "Run regenerate.py in a clean detached worktree of the checkpoint revision with the pinned Blender present and read its comparison."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json",
+        "docs/engineering/stage2-geometry-c277/regenerate.py",
+        "docs/engineering/stage2-geometry-c277/test_regenerate.py"
       ]
     },
     {
@@ -1191,7 +1294,7 @@
         "TASK-028",
         "TASK-029"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/EXIT-DECISION.md",
         "docs/engineering/stage2-geometry-c277/ESTIMATE.md",
@@ -1207,6 +1310,10 @@
         "Read the exit decision against DEVIATION-BOUNDS.json, SPECIMEN-CHECKS.json, SESSIONS.json and EXPORT-PHASES.json.",
         "Read the task record's working days against the session checkpoints.",
         "Run the plan helper's `show` and `validate` for this plan and put their result into the report to the owner."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/EXIT-DECISION.md",
+        "docs/engineering/stage2-geometry-c277/ESTIMATE.md"
       ]
     },
     {
@@ -1221,7 +1328,7 @@
         "TASK-030",
         "TASK-031"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/evidence/CHECKS.json",
         "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
@@ -1250,7 +1357,7 @@
       "depends_on": [
         "TASK-032"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/evidence/PRESERVATION.json",
         "docs/engineering/stage2-geometry-c277/REQUIREMENTS-AUDIT.md",
@@ -1277,7 +1384,7 @@
       "depends_on": [
         "TASK-033"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/evidence/review-1/ASSIGNMENT.md",
         "docs/engineering/stage2-geometry-c277/evidence/review-1/REVIEW.md",
@@ -1885,6 +1992,62 @@
         "docs/engineering/stage2-geometry-c277/evidence/review-0/REVIEW-2.md",
         "docs/engineering/stage2-geometry-c277/evidence/review-0/RESPONSE.md"
       ]
+    },
+    {
+      "name": "documentation verifier and workflow check on the resulting main 209d56bb",
+      "command": ".venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py; .venv/bin/python tools/chat_workflow.py check (clean detached worktree)",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/INTEGRATION.json"
+      ]
+    },
+    {
+      "name": "focused tests of the deviation-bound checker",
+      "command": "TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_deviation_bound.py'",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "tests/test_parametric_deviation_bound.py"
+      ]
+    },
+    {
+      "name": "focused tests of the export phase-timing harness",
+      "command": ".venv/bin/python -B -m unittest docs/engineering/stage2-geometry-c277/measure/test_measure_export.py",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/measure/test_measure_export.py"
+      ]
+    },
+    {
+      "name": "routine driver --full --force-agent at 96c6c342, clean detached worktree",
+      "command": "PATH=<node@22>:$PATH .venv/bin/python tools/check_local.py --full --force-agent --timeout 14400 --output-dir <OntoKin-local>/c277/checks/driver-96c6c342",
+      "result": "failed",
+      "required": false,
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "routine driver at 96c6c342, classified against main's recorded run at caf2b649: known baseline only; historical routes' answers equal the base's apart from the implementation identity",
+      "command": "docs/engineering/stage2-geometry-c277/checks/compare_driver.py (CHECKS.json classification_96c6c342)",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "independent review 1 of the checkpoint",
+      "command": "separate subagent in ../OntoKin-worktrees/c277-review (evidence/review-1/ASSIGNMENT.md); round 1 at 6433a50c (M1, M2), round 2 at 96c6c342 (accepted)",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/review-1/REVIEW.md",
+        "docs/engineering/stage2-geometry-c277/evidence/review-1/REVIEW-2.md",
+        "docs/engineering/stage2-geometry-c277/evidence/review-1/RESPONSE.md"
+      ]
     }
   ],
   "completion": {
@@ -1894,7 +2057,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-007: re-review of the fixes of review 0 (M1, M2), then the lease, the documentation-only merge of the opening records and the scope's lines in STATUS and CURRENT.",
+  "next_action": "TASK-035: integrate the checkpoint under the lease through PR302 (merge against the expected head without force), write STATUS and CURRENT as lease holder, release the lease and check the resulting main; then PHASE-009.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/298",
   "sources": {
     "requirements": {
@@ -1968,9 +2131,9 @@
     "working_days_used": [
       "2026-11-30"
     ],
-    "estimate_after_exit_decision": null,
+    "estimate_after_exit_decision": "docs/engineering/stage2-geometry-c277/ESTIMATE.md: about 21 to 32 hours of session time for PHASE-008 to PHASE-013",
     "smaller_result_or_revised_decision": null,
-    "result": null
+    "result": "The checkpoint's inspectable result was reached on its first working day (2026-11-30); exit decision: continue (EXIT-DECISION.md)."
   },
   "owner_decisions": [
     {

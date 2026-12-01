@@ -1,0 +1,30 @@
+ontokin "0.2";
+module CompactCarTargets @ "compact-car-targets";
+profile "parametric-0.1";
+
+// C277 (stage 2): the eight design targets of an original compact passenger car, exterior only.
+// They are proposed dimensions of an original design (RH2, docs/engineering/direction-20261130/
+// UNREAL-APPROVAL-AND-ANSWERS.md), not measurements of a production vehicle. The specimens take
+// every dimension that has a counterpart here from these parameters; no body shell is built.
+
+public class CompactCarTargets @ "compact-car-targets" {
+    public param wheelbase @ "wheelbase": Length = 2600[mm];
+    public param front_overhang @ "front-overhang": Length = 850[mm];
+    public param rear_overhang @ "rear-overhang": Length = 850[mm];
+    public param body_width @ "body-width": Length = 1800[mm];
+    public param overall_height @ "overall-height": Length = 1450[mm];
+    public param front_track @ "front-track": Length = 1550[mm];
+    public param rear_track @ "rear-track": Length = 1550[mm];
+    public param ground_clearance @ "ground-clearance": Length = 140[mm];
+    // The nominal tire 205/55 R16: section width, aspect ratio and rim diameter in inches.
+    public param tire_section_width @ "tire-section-width": Length = 205[mm];
+    public param tire_aspect_ratio @ "tire-aspect-ratio": Real = 0.55;
+    public param rim_diameter_inches @ "rim-diameter-inches": Real = 16;
+    // Declared dependencies, evaluated from their inputs; they have no authored literal.
+    public derive rim_diameter @ "rim-diameter": Length = self.rim_diameter_inches * 25.4[mm];
+    public derive tire_nominal_diameter @ "tire-nominal-diameter": Length =
+        self.rim_diameter + 2 * self.tire_section_width * self.tire_aspect_ratio;
+    public derive overall_length @ "overall-length": Length =
+        self.wheelbase + self.front_overhang + self.rear_overhang;
+    geometry = empty();
+}
