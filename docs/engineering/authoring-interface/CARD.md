@@ -24,4 +24,4 @@ Limits: One project; one source profile for each project; edits replace authored
 
 Known failures: The GLB export of the 100-part animated rack passes the 30,000 ms ceiling on the reference Mac; its GLB handle and preview fail, while edits and inspection work. A parametric part's whole values can pass the result bound; inspect one property's path. Smooth parametric knots can overshoot beside level neighbours (the curved panel: about 14 mm). Parametric tessellation is charged per vertex and triangle of every instance to the 100,000-operation ceiling, so many curved instances can be refused (103 parts: about 291,834).
 
-Help topics: artifacts, edit, inspect, limits, overview, parametric, preview, refusals. Call help with one topic.
+Help topics: artifacts, edit, inspect, limits, materials, overview, parametric, preview, refusals. Call help with one topic.

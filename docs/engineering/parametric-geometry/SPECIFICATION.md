@@ -235,7 +235,9 @@ A glTF 2.0 GLB with:
   at the evaluated initial state, and `extras.ontokin.element_id`;
 - one mesh per object with one primitive per region, each with `POSITION`, `NORMAL` and
   indices, and one material per region whose `pbrMetallicRoughness` holds the region's base
-  color, metallic and roughness factors; box, sphere and empty geometry of construction-0.1 are
+  color, metallic and roughness factors, written as JSON numbers whose binary64 values equal the
+  evaluated source values (the shortest representation that reads back to the same binary64 number),
+  with `doubleSided` true for a region of an open surface; box, sphere and empty geometry of construction-0.1 are
   delivered as their existing meshes with the object's appearance color, metallic 0 and
   roughness 0.7, as the construction exporter does;
 - document `extras.ontokin`: the contract, the profile, the program revision, the entry
@@ -310,3 +312,7 @@ its contract; a request for it on a source of this profile is refused with
 - **2026-11-30 (America/Denver), review 1 of the checkpoint (O2).** The overshoot in section 11
   was understated as "about 5 mm"; it is about 14 mm in both directions together, as measured
   with the independent checker's evaluation of the panel's declared surface.
+- **2026-12-01 (America/Denver), TASK-036.** Section 8 states how material factors are written
+  (as JSON numbers equal to the evaluated binary64 values) and that a region of an open surface is
+  double-sided, as the exporter has done since the checkpoint; nothing that a source denotes
+  changed.

@@ -187,6 +187,13 @@ HELP = {
         "and artifact name the profile; the GLB is ontokin.parametric-glb/0.1 and the sidecar ontokin.semantic-export/0.2. "
         "An edit that would make the geometry invalid (a profile crossing itself, a closed solid that is not closed, a "
         "zero thickness) is refused like any invalid candidate."),
+    "materials": (
+        "In a parametric-0.1 project the materials rubber, paint and chrome are three opaque factors each: a base "
+        "color rgba(r, g, b, 1) and metallic and roughness between 0 and 1. Inspect and edit them like any parameter, "
+        "where the source authors them (for example {\"path\": \"wheel_tire.tire_roughness\"} or "
+        "{\"path\": \"panel.color\"}). The GLB's material carries the same numbers; a value outside 0 to 1 is refused "
+        "and changes nothing. No texture, clearcoat or transparency exists, and a preview shows the factors under the "
+        "studio's fixed lighting, not as a destination would."),
 }
 OPERATIONS["help"]["schema"]["properties"]["topic"]["enum"] = sorted(HELP)
 
