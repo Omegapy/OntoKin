@@ -72,6 +72,7 @@ result that would exceed the text bound is replaced by the error `result_too_lar
 | `discover` | The source profile's catalog, filtered and paged | none | `filter`, `limit`, `cursor` |
 | `inspect` | Scoped inspection of a revision, paged | `selector`, `fields` | `revision`, `limit`, `cursor` |
 | `edit` | Set authored values; returns the concise edit result | `request_id`, `expected_revision`, `set` | `budgets` |
+| `instantiate` | Add one placeable component as a new part of an assembly; returns the concise edit result | `request_id`, `expected_revision`, `assembly`, `component`, `name`, `offset` | `set` |
 | `changes` | The next page of an accepted edit's changed parts | `request_id`, `cursor` | none |
 | `reconcile` | The outcome of a request identity, or its full diagnostics | `request_id` | `view`, `cursor` |
 | `cancel` | Ask the service to cancel a request identity | `request_id` | none |
@@ -119,6 +120,51 @@ The edit result has these fields:
 | `next` | One suggested next action |
 
 The result carries no evaluated state of an unchanged part and no artifact bytes.
+
+### The construction action `instantiate` (C277, REQ-020, DEC-012)
+
+`instantiate` adds one occurrence of a reusable component class of the accepted project as a new
+part of a named assembly. It is the supported construction path of stage 2; creating a project
+stays a host command.
+
+- **Arguments.** `request_id` and `expected_revision` as for `edit`. `assembly`: the path of a
+  top-level object of the accepted revision (pattern `^[a-z][a-z0-9_]{0,63}$`); its class must be
+  declared in the entry unit and have exactly one object in the scene, so that the insertion adds
+  one occurrence. `component`: the name of a class of the entry unit (pattern
+  `^[A-Z][A-Za-z0-9]{0,63}$`) that is **placeable**: public, with the public parameters
+  `parent_frame` of type `FrameRef` and `offset` of type `Vec3<Length>`. `name`: the new part's
+  name (pattern `^[a-z][a-z0-9_]{0,31}$`), not already a member of the assembly's class; its
+  stable key is the name with `_` written as `-`. `offset`: three numbers in metres, each from -8
+  to 8, the part's position in the assembly's frame. `set`: at most 8 entries `{"param", "value"}`
+  naming public parameters of the component other than `parent_frame` and `offset`, each value a
+  source expression of at most 96 characters without `;`, `{`, `}` or a line break.
+- **What it does.** It inserts, before the closing brace of the assembly's class, the declaration
+
+  ```text
+      public part NAME @ "KEY": COMPONENT {
+          parent_frame = self.frame;
+          offset = vec3(X[m], Y[m], Z[m]);
+          PARAM = VALUE;
+      }
+  ```
+
+  as one patch of one edit of the service, with the class definition's identity and its
+  writable span, so the expected-revision check, the request identity, reconciliation and the
+  at-most-once rule are the service's own. The numbers are written with Python's shortest
+  round-trip representation. The result is the concise edit result of an accepted edit, with
+  `source_changes` naming the new part's path (`ASSEMBLY.NAME`); the new part is listed among the
+  changed parts as `added`, and the existing parts keep their identities.
+- **Bounds.** One occurrence for each call; placeable components of the entry only; at most 8
+  parameter values; the identifier patterns above; the ordinary ceilings and the tessellation
+  budget of the profile.
+- **Refusals.** Before submission, with nothing stored: `invalid_arguments` for a pattern, bound
+  or type outside the schema; `not_instantiable` for an assembly that is no top-level object of
+  the entry with one object, a component that is not placeable, or a parameter that the component
+  does not declare or that the action sets itself; `duplicate_name` for a name that the assembly's
+  class already has; `not_found` for an `expected_revision` that is not in the project. From the
+  service, as for `edit`: `stale_revision`, `invalid_candidate` (for example a value of the wrong
+  dimension or a geometry made invalid), `limit` and `request_id_reused`. Every refusal names the
+  unchanged accepted revision.
 
 ### Refusals, unknown outcomes and reconciliation
 
