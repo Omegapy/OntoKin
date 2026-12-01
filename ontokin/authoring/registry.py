@@ -22,7 +22,7 @@ INTERFACE = {
     "state": "experimental",
     "service_binding": "ontokin.agent/0.2",
     "parametric_binding": "the parametric-0.1 binding of ontokin.agent/0.2 (ontokin/parametric/service.py)",
-    "source_profile": "construction-0.1 or parametric-0.1, one for each project",
+    "source_profile": "construction-0.1 or the experimental parametric-0.1, one for each project",
     "store": "program store of ontokin.agent/0.2",
     "artifact_contracts": ["ontokin.glb/0.2 and the semantic sidecar 0.1 (construction-0.1)",
                            "ontokin.parametric-glb/0.1 and ontokin.semantic-export/0.2 (parametric-0.1)"],
@@ -126,10 +126,10 @@ STANDING = {
                   "pinned Blender 5.2.5."),
     "limits": ("One project; one source profile for each project; edits replace authored literals only; 20 items per page; "
                "16,384 bytes per result; 30 s per call and 180 s per render; the service's ordinary ceilings."),
-    "known_failures": ["The existing GLB export of a 100-part assembly passes the service's 30,000 ms ceiling on the "
-                       "reference Mac, so its GLB handle and its preview fail; edits and inspection still work.",
-                       "A part's whole values can pass the 16,384-byte result bound for parametric geometry; inspect "
-                       "one property's path instead.",
+    "known_failures": ["The GLB export of the 100-part animated rack passes the 30,000 ms ceiling on the reference "
+                       "Mac; its GLB handle and preview fail, while edits and inspection work.",
+                       "A parametric part's whole values can pass the result bound; inspect one property's path.",
+                       "Smooth parametric knots can overshoot beside level neighbours (the curved panel: about 14 mm).",
                        "Parametric tessellation is charged per vertex and triangle of every instance to the "
                        "100,000-operation ceiling, so many curved instances can be refused (103 parts: about 291,834)."],
 }

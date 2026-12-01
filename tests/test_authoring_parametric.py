@@ -98,5 +98,43 @@ class ParametricProject(unittest.TestCase):
         self.assertEqual(self.ui.profile, "parametric-0.1")
 
 
+class ProfileDetection(unittest.TestCase):
+    """Review 1, M2: the interface reads the profile from the lexed header, as the parser does."""
+
+    def commented(self, comment: str) -> dict:
+        from authoring_support import frozen_bundle
+        data = frozen_bundle()
+        text = data["entry"]["source"]
+        self.assertEqual(text.count('profile "construction-0.1";'), 1)
+        data["entry"]["source"] = text.replace('profile "construction-0.1";', comment + '\nprofile "construction-0.1";')
+        return data
+
+    def test_the_header_decides_and_a_comment_does_not(self):
+        from authoring_support import frozen_bundle
+        from ontokin.authoring.interface import source_profile
+        self.assertEqual(source_profile(frozen_bundle()["entry"]["source"]), "construction-0.1")
+        self.assertEqual(source_profile(source(ring_geometry())), "parametric-0.1")
+        for comment in ('/*\n  profile "parametric-0.1";\n*/', '// profile "parametric-0.1";'):
+            with self.subTest(comment):
+                self.assertEqual(source_profile(self.commented(comment)["entry"]["source"]), "construction-0.1")
+
+    def test_a_construction_source_with_a_commented_profile_line_is_served_as_at_the_base(self):
+        from ontokin.authoring.interface import AuthoringInterface
+        with tempfile.TemporaryDirectory(prefix="c277-profile-") as work:
+            ui = AuthoringInterface.create_project(Path(work) / "store.sqlite3", "rack",
+                                                   self.commented('/*\n  profile "parametric-0.1";\n*/'),
+                                                   outputs=Path(work) / "out")
+            try:
+                self.assertEqual(ui.profile, "construction-0.1")
+                self.assertEqual(ui.call("state", {})["parts"], 18)
+            finally:
+                ui.close()
+            reopened = AuthoringInterface(Path(work) / "store.sqlite3", "rack", Path(work) / "out")
+            try:
+                self.assertEqual(reopened.profile, "construction-0.1")
+            finally:
+                reopened.close()
+
+
 if __name__ == "__main__":
     unittest.main()

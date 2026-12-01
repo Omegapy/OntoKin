@@ -8,6 +8,7 @@ from __future__ import annotations
 import ast
 import importlib.util
 import json
+import math
 import struct
 import unittest
 
@@ -149,6 +150,124 @@ class Checker(unittest.TestCase):
     def test_unreadable_input(self):
         with self.assertRaises(self.tool.Unreadable):
             self.tool.read_glb(b"not a glb at all")
+
+
+def product_sidecar(text):
+    from ontokin.bundle import load_bundle
+    from ontokin import program_runtime
+    from ontokin.parametric.delivery import build_glb, build_sidecar
+    b = load_bundle(bundle(text))
+    compiler = program_runtime.compile_program(b, profile="parametric-0.1")
+    glb = build_glb(compiler, program_revision=b.program_revision, entry_sha256=b.entry.revision)[0]
+    import hashlib
+    return json.loads(build_sidecar(compiler, program_revision=b.program_revision,
+                                    glb_sha256="sha256:" + hashlib.sha256(glb).hexdigest()))
+
+
+class NormalChecker(unittest.TestCase):
+    """Review 1, M1: the delivered normals against the declaration, on the decoded GLB, with controls."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tool = load_tool()
+        cls.ring_text = source(ring_geometry())
+        cls.ring = product_glb(cls.ring_text)
+        cls.ring_sidecar = product_sidecar(cls.ring_text)
+        cls.panel = product_glb(source(panel_geometry(WINDOW)))
+
+    def normals(self, data, sidecar=None):
+        document, binary = self.tool.read_glb(data)
+        return self.tool.check_normals(document, binary, sidecar)
+
+    def groups(self, data):
+        """Vertex indices of the first primitive grouped by position, split into smooth and sharp."""
+        document, binary = self.tool.read_glb(data)
+        primitive = document["meshes"][0]["primitives"][0]
+        positions = self.tool.read_accessor(document, binary, primitive["attributes"]["POSITION"], [])
+        entry = document["extras"]["ontokin"]["objects"][0]
+        sharp = {self.tool.bits(positions[i]) for c in entry["curves"] if c["kind"] == "sharp_edge"
+                 for on in c["on"] for i in on["vertices"]}
+        groups = {}
+        for i, p in enumerate(positions):
+            groups.setdefault(self.tool.bits(p), []).append(i)
+        smooth = [g for k, g in groups.items() if len(g) > 1 and k not in sharp]
+        creased = [g for k, g in groups.items() if len(g) > 1 and k in sharp]
+        return document, primitive, smooth, creased
+
+    def set_normal(self, data, vertex, normal):
+        def change(document, binary):
+            primitive = document["meshes"][0]["primitives"][0]
+            offset = Checker.accessor_offset(document, primitive["attributes"]["NORMAL"], vertex)
+            struct.pack_into("<3f", binary, offset, *normal)
+        document, binary = self.tool.read_glb(data)
+        binary = bytearray(binary)
+        change(document, binary)
+        return encode(document, binary)
+
+    def read_normal(self, data, vertex):
+        document, binary = self.tool.read_glb(data)
+        primitive = document["meshes"][0]["primitives"][0]
+        return self.tool.read_accessor(document, binary, primitive["attributes"]["NORMAL"], [])[vertex]
+
+    def test_valid_files_pass_with_their_sharp_edges(self):
+        ring = self.normals(self.ring, self.ring_sidecar)
+        self.assertTrue(ring["passed"], ring)
+        self.assertGreater(ring["objects"][0]["sharp_positions"], 0)
+        self.assertGreater(ring["objects"][0]["sharp_min_deg"], 0.01)
+        self.assertTrue(self.normals(self.panel)["passed"])
+
+    def test_control_a_seam_normal_turned_by_one_degree_fails(self):
+        _, _, smooth, _ = self.groups(self.ring)
+        vertex = smooth[0][0]
+        x, y, z = self.read_normal(self.ring, vertex)
+        a = math.radians(1.0)
+        turned = (x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a), z)
+        result = self.normals(self.set_normal(self.ring, vertex, turned))
+        self.assertFalse(result["passed"])
+        self.assertIn("smooth region", " ".join(result["objects"][0]["problems"]))
+
+    def test_control_a_sharp_edge_without_a_crease_fails(self):
+        _, _, _, creased = self.groups(self.ring)
+        data = self.ring
+        for group in creased:
+            first = self.read_normal(data, group[0])
+            for vertex in group[1:]:
+                data = self.set_normal(data, vertex, first)
+        result = self.normals(data)
+        self.assertFalse(result["passed"])
+        self.assertIn("sharp edge", " ".join(result["objects"][0]["problems"]))
+
+    def test_control_a_normal_on_the_back_side_fails(self):
+        x, y, z = self.read_normal(self.panel, 0)
+        result = self.normals(self.set_normal(self.panel, 0, (-x, -y, -z)))
+        self.assertFalse(result["passed"])
+        self.assertIn("back side", " ".join(result["objects"][0]["problems"]))
+
+    def test_control_a_sidecar_with_another_sharp_knot_fails(self):
+        changed = json.loads(json.dumps(self.ring_sidecar))
+        recipe = next(o["geometry"] for o in changed["objects"] if o["geometry"].get("kind") == "parametric")
+        next(k for k in recipe["profile"]["knots"] if k["joint"] == "smooth")["joint"] = "sharp"
+        result = self.normals(self.ring, changed)
+        self.assertFalse(result["passed"])
+        self.assertIn("sidecar", " ".join(result["objects"][0]["problems"]))
+
+
+class FreeEdgeCurves(unittest.TestCase):
+    """Review 1, O8: a free edge must join two vertices of one declared curve."""
+
+    def test_control_an_edge_between_two_curves_fails(self):
+        tool = load_tool()
+        panel = product_glb(source(panel_geometry(WINDOW)))
+        document, binary = tool.read_glb(panel)
+        self.assertTrue(tool.check(document, binary)["passed"])
+        curves = [c for c in document["extras"]["ontokin"]["objects"][0]["curves"] if c["kind"] == "opening"]
+        first, second = curves[0]["on"][0]["vertices"], curves[1]["on"][0]["vertices"]
+        middle = next(v for v in first[1:-1] if v not in second)
+        first.remove(middle)
+        second.append(middle)
+        result = tool.check(*tool.read_glb(encode(document, binary)))
+        self.assertFalse(result["passed"])
+        self.assertIn("no declared boundary", " ".join(result["objects"][0]["problems"]))
 
 
 if __name__ == "__main__":

@@ -15,7 +15,6 @@ from __future__ import annotations
 import base64
 import json
 from pathlib import Path
-import re
 import threading
 import uuid
 
@@ -28,7 +27,6 @@ SOURCE_PROFILE = "construction-0.1"
 DESTINATION = "ontokin.glb/0.2"
 PARAMETRIC_PROFILE = "parametric-0.1"
 DESTINATIONS = {SOURCE_PROFILE: DESTINATION, PARAMETRIC_PROFILE: "ontokin.parametric-glb/0.1"}
-_PROFILE_LINE = re.compile(r'^\s*profile\s+"([^"]+)"\s*;', re.MULTILINE)
 EXPORT_OPTIONS = {"helpers": False}
 SIDECAR_FEATURES = ("stable_identities", "dimensions_units_frames")
 
@@ -62,9 +60,25 @@ def compact(value) -> bytes:
 
 
 def source_profile(text: str) -> str:
-    """The profile that an entry source names in its header (construction-0.1 when it names none)."""
-    match = _PROFILE_LINE.search(text[:4096])
-    return match.group(1) if match else SOURCE_PROFILE
+    """The profile that an entry source names in its header (construction-0.1 when it names none).
+
+    It reads the header as the parser does (``ontokin/syntax02.py``): the 0.2 lexer, the declared
+    version and the profile line that ``parametric.entry.declared_profile`` finds, so a comment or
+    a string that only looks like a profile line selects nothing (review 1, M2). A source that the
+    lexer refuses keeps the default binding, whose service then reports the error.
+    """
+    from ..parametric.entry import declared_profile
+    from ..syntax import lex
+    from ..syntax02 import RESERVED_02, VERSION
+    try:
+        tokens = lex(text, reserved=RESERVED_02)
+    except Exception:
+        return SOURCE_PROFILE
+    declared = (tokens[1].value if len(tokens) > 2 and tokens[0].kind == "ontokin"
+                and tokens[1].kind == "STRING" else None)
+    if declared == VERSION and declared_profile(tokens) == PARAMETRIC_PROFILE:
+        return PARAMETRIC_PROFILE
+    return SOURCE_PROFILE
 
 
 def _stored_profile(store: Path, project: str) -> str | None:

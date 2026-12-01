@@ -287,8 +287,10 @@ its contract; a request for it on a source of this profile is refused with
     per triangle for every instance, so an assembly with many curved instances can be refused
     while it is constructed: the 103-part static assembly needs about 291,834 operations. No
     ceiling is raised; reuse of one tessellation for identical recipes is the planned remedy.
-  - The tangent rule of section 4.1 overshoots next to a smooth knot whose neighbours lie at one
-    height; on a curved panel this shows as small waves in the highlights (about 5 mm). The
+  - The tangent rules of sections 4.1 and 4.3 overshoot next to a smooth knot or section whose
+    neighbours lie at one height. On the curved panel the surface reaches 494.0 mm against a
+    highest knot of 480 mm: about 5 mm across the sections and about 9 mm more along the length
+    between the two window sections. It shows as waves in the silhouettes and the highlights. The
     geometry is as specified and passes its checks; explicit tangents are not supported.
   - A part's whole evaluated values can pass the interface's 16,384-byte result bound; one
     property's path is inspected instead.
@@ -305,3 +307,6 @@ its contract; a request for it on a source of this profile is refused with
 - **2026-11-30 (America/Denver), after the checkpoint's exit decision.** Section 11 lists the
   known failures and limits that the checkpoint found, in place of "none recorded yet". Nothing
   that a source denotes changed.
+- **2026-11-30 (America/Denver), review 1 of the checkpoint (O2).** The overshoot in section 11
+  was understated as "about 5 mm"; it is about 14 mm in both directions together, as measured
+  with the independent checker's evaluation of the panel's declared surface.

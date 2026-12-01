@@ -10,6 +10,8 @@ identity and repeated builds). For each specimen, in a fresh store outside the c
 - a preview is rendered with the pinned Blender 5.2.5 and its sheets are kept;
 - a second build in another fresh store must give byte-identical GLB and sidecar files;
 - named shared boundaries are compared value for value in the decoded GLB;
+- the delivered normals are checked on the decoded GLB against the declared smooth regions and
+  sharp edges (tools/verify_parametric_glb.py, check_normals; review 1, M1);
 - where the quality is a parameter, an edit of it must change vertex counts and no identity.
 
 The control builds the tire at 32 angular steps, whose bound must exceed 1.0 mm and fail.
@@ -138,9 +140,12 @@ def main(argv=None) -> int:
                 record["khronos_and_three"] = (json.loads(three.stdout) if three.returncode == 0 else
                                                {"failed": three.stderr[-2000:]})
                 record["shared_boundaries"] = shared_boundaries(glb)
-                record["validity"] = glb_document(glb)[0]["extras"]["ontokin"]["objects"]
-                record["validity"] = [{"object": o["path"], "declared_kind": o["declared_kind"], **o["validity"]}
-                                      for o in record["validity"]]
+                # The independent check of the delivered normals on the decoded GLB (review 1, M1).
+                record["normals"] = verify.check_normals(document, binary, json.loads(sidecar_bytes))
+                # The product's own check before encoding, as the GLB's metadata reports it: a
+                # self-report, kept for comparison and not cited as an independent result.
+                record["product_self_check"] = [{"object": o["path"], "declared_kind": o["declared_kind"], **o["validity"]}
+                                                for o in glb_document(glb)[0]["extras"]["ontokin"]["objects"]]
                 if blender is not None:
                     preview = ui.call("preview", {})
                     if "error" in preview:

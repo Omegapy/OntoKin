@@ -5,9 +5,9 @@ It runs the focused tests of the concise interface and its MCP adapter (tests/te
 those of the parametric representation (tests/test_parametric_*.py and the independent checkers'
 tests), and the render checks that need the pinned Blender 5.2.5: C277's checks of the corrected
 framing (docs/engineering/stage2-geometry-c277/checks/test_render_framing.py) and C276's render
-checks (docs/engineering/authoring-loop-c276/checks/test_render.py), whose file keeps its bytes. C276's
-file encodes the earlier framing in places, so its outcome is reported separately and does not decide
-the subset's verdict (C277, DEC-017); it is never reported as passed when it fails.
+checks (docs/engineering/authoring-loop-c276/checks/test_render.py), whose file keeps its bytes. All
+13 of C276's render checks pass under the corrected framing, so they decide the subset's verdict like
+every other step (C277 review 1, O1; DEC-017 allowed reporting them apart, which proved unnecessary).
 
 It replaces neither tools/check_local.py nor any integration or release check. Where the pinned
 renderer is absent, it names the render checks that it did not run and reports none of them as
@@ -28,7 +28,7 @@ NOT_A_REPLACEMENT = ("This focused subset replaces neither tools/check_local.py 
                      "check; it is for daily work on the concise authoring interface only.")
 RENDER_CHECKS = "docs/engineering/authoring-loop-c276/checks/test_render.py"
 FRAMING_CHECKS = "docs/engineering/stage2-geometry-c277/checks/test_render_framing.py"
-SEPARATE = {"render": "C276's render checks, reported separately under C277's DEC-017"}
+SEPARATE: dict = {}  # steps reported apart from the verdict; none since review 1, O1
 
 
 def pinned_blender() -> Path:

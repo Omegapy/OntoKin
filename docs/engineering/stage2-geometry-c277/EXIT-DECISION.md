@@ -60,3 +60,13 @@ with the estimate in [ESTIMATE.md](ESTIMATE.md). The plan tracker PLAN-20261201-
 revision 3 (`ready`, canonical SHA-256 `5ecb19b8…ba0e2c`, validation `pass`); the outcome is to
 continue and the estimate changes no task of the later phases, so no revision of the plan is
 requested (DEC-004).
+
+## Correction after review 1 (2026-11-30)
+
+Finding 1 understated the overshoot (review 1, O2). Evaluated with the independent checker's own
+code, the panel's declared surface reaches 494.0 mm against its highest knot of 480 mm: about
+5 mm across the sections (485.3 mm at the two window sections) and about 9 mm more along the
+length between them (493.9 mm halfway), so about 14 mm in all. It shows in the front, rear and
+three-quarter silhouettes, not only in the highlights. The decision does not change: the geometry
+is as specified and every declared check passes; stage 3's body shell needs explicit tangents or
+knot placement that avoids it, and the completion's visual assessment (PHASE-009) judges it.

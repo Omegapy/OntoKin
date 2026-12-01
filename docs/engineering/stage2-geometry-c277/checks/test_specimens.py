@@ -1,7 +1,8 @@
 """C277 TASK-026: the delivered specimens, built straight from their committed bundles.
 
 Fast and without Blender: for each specimen the GLB and the sidecar are built twice and must be
-byte-identical; both independent checkers must pass; every named shared boundary must have the
+byte-identical; both independent checkers must pass, the normal check on the decoded GLB
+included; every named shared boundary must have the
 same binary32 positions on its two sides. The interface path with previews is
 build_specimens.py. Run from the repository root:
 
@@ -53,8 +54,12 @@ class Specimens(unittest.TestCase):
                 again, sidecar_again = deliver(name)
                 self.assertEqual(glb, again)
                 self.assertEqual(sidecar, sidecar_again)
-                result = self.verify.check(*self.verify.read_glb(glb))
+                document, binary = self.verify.read_glb(glb)
+                result = self.verify.check(document, binary)
                 self.assertTrue(result["passed"], result)
+                normals = self.verify.check_normals(document, binary, json.loads(sidecar))  # review 1, M1
+                self.assertTrue(normals["passed"], normals)
+                self.assertTrue(all(o["sidecar_compared"] for o in normals["objects"]))
                 judged = self.bound.judge(json.loads(sidecar), glb)
                 self.assertTrue(judged["passed"], judged)
                 self.assertTrue(all(row["bound_m"] <= 0.001 for row in judged["regions"]))
