@@ -143,8 +143,7 @@ STANDING = {
                        "for stage 4).",
                        "A parametric part's whole values can pass the result bound; inspect one property's path.",
                        "Smooth knots can overshoot (the curved panel: about 14 mm).",
-                       "Large curved scenes can exceed the tessellation budget; editing the 103-part static "
-                       "assembly exceeds the operation ceiling."],
+                       "Large curved scenes can exceed the tessellation budget."],
 }
 
 NOT_COVERED = ("The 21 other historical routes (ontokin.agent/0.1 and 0.3 to 0.22) and their profiles; "
