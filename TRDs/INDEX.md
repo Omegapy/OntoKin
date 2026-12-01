@@ -2,12 +2,14 @@
 
 # Task Requirement Documents
 
-Canonical snapshot: 2026-11-30T11:40:29-07:00.
+Canonical snapshot: 2026-11-30T18:15:32-07:00.
 
-draft: 0 | trd_done: 9 | retired: 0
+draft: 0 | trd_done: 11 | retired: 0
 
 | TRD ID | Name | State | Schema compatibility | Created | Updated | Revision |
 | --- | --- | --- | --- | --- | --- | --- |
+| TRD-20261130-6B197D3A | [Stage 2: geometry and basic materials](trd_stage-2-geometry-and-basic-materials_2026-11-30.md) | trd_done | current | 2026-11-30T17:28:37-07:00 | 2026-11-30T18:15:32-07:00 | 3 |
+| TRD-20261130-E9091DAD | [Stage 1U: Unreal Engine 5.8.4 feasibility trial](trd_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-11-30.md) | trd_done | current | 2026-11-30T17:28:42-07:00 | 2026-11-30T18:15:32-07:00 | 3 |
 | TRD-20261130-430113A4 | [Authoring loop on the keyed rack and direction adoption](trd_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30.md) | trd_done | current | 2026-11-30T11:31:42-07:00 | 2026-11-30T11:40:29-07:00 | 2 |
 | TRD-20261129-22EAACD0 | [C253 measured agent trial: run, report, audit and next action](trd_c253-measured-agent-trial-run-report-audit-and-next-action_2026-11-29.md) | trd_done | current | 2026-11-29T19:52:30-07:00 | 2026-11-29T19:53:50-07:00 | 2 |
 | TRD-20261129-85AE43D2 | [C253 agent trial preparation and admission](trd_c253-agent-trial-preparation-and-admission_2026-11-29.md) | trd_done | current | 2026-11-29T08:31:01-07:00 | 2026-11-29T09:56:12-07:00 | 4 |

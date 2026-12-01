@@ -79,8 +79,8 @@
 - Decisions made: the unpublished review branch is bundled outside the checkout and deleted, as
   C276 did; the main checkout is not fast-forwarded, because C278's untracked requirements document
   is in the way and is not this scope's.
-- Remaining items: none in C277. The owner's one invocation of DEC-004 retires the plan tracker,
-  and a records-only commit of the tracker and indexes follows under the lease.
+- Remaining items: none in C277. On the owner's instruction ("Retire both") the plan tracker was
+  retired through the plan skill and committed records-only under the lease (DEC-004).
 - Learning checkpoint result and capture preference: disposition `updated` (three new memory
   records, one updated; REPORT, closing).
 
@@ -127,8 +127,8 @@
 
 ## Continuation
 
-- One exact next action: none in C277. The owner decides the DEC-004 invocation and the next
-  scope; stage 3 needs its own requirements and the owner's selection.
+- One exact next action: none in C277. The plan tracker is retired (DEC-004); the owner decides the
+  next scope, and stage 3 needs its own requirements and the owner's selection.
 
 ## Delivery
 

@@ -277,9 +277,9 @@ carries this record is later than every time in it.
 
 ## Continuation
 
-- One exact next action: none in C278. The owner is asked for the one invocation of DEC-004 that
-  retires PLAN-20261201-74587994, and for the selection of the next scope ([task.json](task.json)
-  `next_action`).
+- One exact next action: none in C278. PLAN-20261201-74587994 is retired on the owner's
+  instruction ("Retire both", DEC-004) and committed records-only; the owner selects the next scope
+  ([task.json](task.json) `next_action`).
 - The scope closed with stage 3 a go and stage 5 a no-go at the declared settings, as the owner
   decided at 17:44:56Z.
 
