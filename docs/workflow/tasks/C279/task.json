@@ -368,7 +368,7 @@
       "depends_on": [
         "TASK-002"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C279/REQUIREMENTS.md",
         "docs/workflow/tasks/C279/PLAN.md",
@@ -412,7 +412,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C279/SESSION.md"
       ],
@@ -441,7 +441,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-first-shell-c279/OWNER-DECISIONS.md"
       ],
@@ -471,7 +471,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "README.md"
       ],
@@ -498,7 +498,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C279/task.json"
       ],
@@ -529,7 +529,7 @@
         "TASK-006",
         "TASK-007"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "STATUS.md",
         "docs/workflow/CURRENT.json",
@@ -2071,8 +2071,8 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-003: commit the declaration commit (task record and unchanged TRD), open the scope issue and publish work/c279-first-shell; then TASK-004 recall and TASK-005 owner decisions.",
-  "scope_issue": null,
+  "next_action": "PHASE-002: refresh README's summary (TASK-006), reconcile issue #296 (TASK-007), and integrate the opening records under the lease (TASK-008); in parallel, the repair's worktree (PHASE-003).",
+  "scope_issue": "https://github.com/Omegapy/OntoKin/issues/305",
   "sources": {
     "requirements": {
       "id": "TRD-20261201-B433CF40",
@@ -2122,7 +2122,29 @@
       "2026-12-01"
     ]
   },
-  "owner_decisions": [],
+  "owner_decisions": [
+    {
+      "item": "Model, client, settings and authorization (REQ-023, DEC-013)",
+      "asked": "In one message of TASK-005 on 2026-12-01 (America/Denver), after the declaration commit e050caa0",
+      "answer": "\"Approve as proposed (Recommended)\": claude-opus-5-5 at effort medium through Claude Code 2.1.332 headless on the owner's subscription; at most 8 sessions, the construction session capped at 1,800 s and 80 tool calls, each other at 900 s and 40; the MCP adapter as the only tool source",
+      "answered_at": "about 2026-12-01T21:26Z",
+      "source": "docs/engineering/stage3-first-shell-c279/OWNER-DECISIONS.md"
+    },
+    {
+      "item": "Visual-verification profile in the scope's worktrees (DEC-015)",
+      "asked": "Same message",
+      "answer": "\"Approve (Recommended)\"",
+      "answered_at": "about 2026-12-01T21:26Z",
+      "source": "docs/engineering/stage3-first-shell-c279/OWNER-DECISIONS.md"
+    },
+    {
+      "item": "Place of the second copy of the raw session records (DEC-018)",
+      "asked": "Same message",
+      "answer": "\"Mac internal disk (Recommended)\"",
+      "answered_at": "about 2026-12-01T21:26Z",
+      "source": "docs/engineering/stage3-first-shell-c279/OWNER-DECISIONS.md"
+    }
+  ],
   "blockers": [],
   "owner_waivers": [],
   "tracker_reports": [],
@@ -2136,5 +2158,15 @@
       "disposition": "active"
     }
   ],
-  "integrations": []
+  "integrations": [],
+  "issue_296_reconciliation": {
+    "read": [
+      "docs/workflow/tasks/C276/task.json (status done; all eight required checks passed; PR297 merged at ed310ef5; branch deleted)",
+      "docs/engineering/authoring-loop-c276/INTEGRATION.json (merge, lease c276-05ef773d873b, resulting-main checks)",
+      "STATUS.md entry 'C276 is complete'"
+    ],
+    "gates_shown": "every gate the record names passed; only the issue was open",
+    "action": "closed as completed with a comment citing the records, 2026-12-01T21:27:37Z",
+    "issue": "https://github.com/Omegapy/OntoKin/issues/296"
+  }
 }
