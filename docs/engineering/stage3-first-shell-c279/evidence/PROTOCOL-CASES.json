@@ -136,5 +136,6 @@
   "passed": true,
   "applied_as": "C277's static gate: the independent GLB checker (structure, normals), the independent deviation bound against 1.0 mm, the Khronos validator 2.0.0-dev.3.10 with Three.js r180 (C277's verify_three.mjs executed unchanged)"
  },
- "counts": "EDIT-COUNTS.json, section candidate"
+ "counts": "EDIT-COUNTS.json, section candidate",
+ "note_on_lost_response": "The fault plan loses every response whose request ID is lost-1, so the repeated request under that identity is lost too and reads 'unknown' (review O5); the test does not assert it. That a repeated request is applied once is shown by the separate repeat case. The small parametric cases of C277 (tests/test_authoring_mcp_cases_parametric.py), which pass in both driver runs, show the same mechanics at the base."
 }

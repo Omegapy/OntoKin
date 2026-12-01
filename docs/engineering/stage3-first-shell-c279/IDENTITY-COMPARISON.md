@@ -66,6 +66,13 @@ exactly that: for each of the base revision and the candidate, one
   request's exhausted budget or its cancellation, the gate refuses the same way as the generic
   gate does when its inspection is not valid: `OKL-E-RESOURCE` with that message. Exhaustion and
   cancellation propagate unchanged, as they do in the generic gate.
+  This is stricter than the generic gate in three conditions that the adapter cannot reach (review
+  of the repair, O1): a revision that does not compile with a non-resource error (the generic
+  inspection then returns no object records and its comparison passes); an accepted base that
+  `compile_program`'s support check refuses (the generic inspection makes no such check); and an
+  `OKL-E-RESOURCE` raised by the runtime's own limits, which keeps its own diagnostic here. The
+  adapter sends only the operation and time budgets, and every accepted revision was validated at
+  `evaluated`, so none of the three arises through it.
 - **The same refusal.** A changed definition under a kept key raises `OKL-E-ID`, category
   `invalid`, phase `binding`, rule `LANG-007`, with `changed_occurrences` listing the sorted keys,
   exactly as the generic gate does.
