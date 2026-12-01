@@ -18,7 +18,7 @@ its go or no-go are in [RESULTS.md](../unreal-trial-c278/RESULTS.md).
 | Pin | SHA-256 of `Engine/Binaries/Mac/UnrealEditor.app/Contents/MacOS/UnrealEditor`: `029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b`, recorded in every run | UNREAL-DEPENDENCY.json, OUTPUTS.json |
 | Embedded Python | 3.11.8 | UNREAL-DEPENDENCY.json |
 | Host | macOS 26.6.2 on Apple M3 Ultra; Metal renderer at SM6 | UNREAL-DEPENDENCY.json |
-| Xcode | Required by the editor for its Metal shaders. The trial used 27.2 (27B52) with Metal Toolchain 27B47. Epic states 26.0 to 26.3 for 5.8, so the 27.2 pairing ran here and is not Epic-supported | BLOCKERS.md (B2), UNREAL-DEPENDENCY.json |
+| Xcode | Required by the editor for its Metal shaders. The trial used 27.2 (27B52) with Metal Toolchain 27B47. Epic's page gives a minimum of 26.0, recommends 26.1.1 and calls 26.4 not compatible; 27.2 lies outside the range derived from that, so the pairing ran here without a statement of support from Epic | BLOCKERS.md (B2), UNREAL-DEPENDENCY.json |
 | Other platforms, other 5.8.x patches, other Xcode versions | not tested | |
 
 ## Running the editor from scripts
@@ -47,7 +47,7 @@ its go or no-go are in [RESULTS.md](../unreal-trial-c278/RESULTS.md).
 | --- | --- | --- |
 | Route | Interchange `InterchangeManager.import_scene` with `ImportAssetParameters(is_automated=True)`, on an unsaved blank map (`EditorLoadingAndSavingUtils.new_blank_map`). `LevelEditorSubsystem.new_level` crashed while saving | IMPORT.json |
 | Placed objects | One root Actor named after the GLB scene, at identity. One StaticMeshActor per GLB node, attached to it, whose root component is the static mesh at the node's world pose | IMPORT.json |
-| Labels | The GLB node name, with every character other than a letter, a digit or '_' replaced by '_' | IMPORT.json, IDENTITY-LOOKUP.json |
+| Labels | The GLB node name, with '.' replaced by '_' (the only character other than a letter, a digit or '_' that occurred; the trial's lookup assumes the same for every such character) | IMPORT.json, IDENTITY-LOOKUP.json |
 
 ## Conversion
 
@@ -102,13 +102,16 @@ The source and sidecar do not yet carry these values. A committed trial declarat
     detects it, and the run is then invalid.
   - The play-every-frame clock does not advance in Simulate In Editor.
   - A resting part keeps no key and is read from the section's default transform (CAPTURE-ROUTE.md).
-- **Replay.** A level sequence built from a capture drives the same bodies, with physics and
-  collision off, and is recorded by the same route. It equals the capture within 2.1e-7 m and
+- **Replay.** A level sequence built from a capture drives the same bodies, with physics off (and
+  collision off in the editor world; the simulation world's copies keep collision on, with nothing
+  moving under physics), and is recorded by the same route. It equals the capture within 2.1e-7 m and
   3.4e-7 rad (REPLAY.json).
 
 ## Limits
 
 - **Tested:** plain rigid bodies, one box contact, one hinge, one host and one build.
+- **Collision proxies:** each box was fitted to its visual mesh, and the two are equal here; a
+  declared proxy that differs from the visual mesh, as a wheel's would, was not tested.
 - **Not tested:** Chaos Vehicles, wheels and axles, cars, other joint types, skeletal meshes,
   animation import, textures, headless or packaged runs, and cooking. Also untested: Play In Editor
   as opposed to Simulate In Editor, other engines, UEFN and Verse.

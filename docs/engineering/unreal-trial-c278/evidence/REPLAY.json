@@ -1,7 +1,7 @@
 {
   "schema": "ontokin.c278.replay/1",
   "task": "TASK-020",
-  "route": "a level sequence built from the capture, physics and collision off, recorded by take-recorder/1 (CAPTURE-ROUTE.md, Replay route)",
+  "route": "a level sequence built from the capture, physics off (collision off in the editor world; the simulation world's copies keep collision on), recorded by take-recorder/1 (CAPTURE-ROUTE.md, Replay route)",
   "tolerance": {
     "m": 0.001,
     "rad": 0.001
@@ -272,5 +272,20 @@
       }
     }
   ],
-  "passed": true
+  "passed": true,
+  "failed_runs": [
+    {
+      "run": "replay-falling-box-final-1",
+      "started_at_utc": "2026-12-01T17:22:14Z",
+      "ended_at_utc": "2026-12-01T17:22:31Z",
+      "exit_code": 0,
+      "succeeded": false,
+      "script_sha256": "849a01d2434a55912cc76f113be36dc8a5e659e88d700bad09f50ed63683b1dc",
+      "judged": false,
+      "outcome": "failed before playing: LevelSequenceActor.get_sequence_player is not exposed to Python in this build (AttributeError in replay_case.py's s_wait_world)",
+      "rerun_as": "replay-falling-box-final-1b",
+      "reason": "commit d3c7d4a6 changed only how replay_case.py obtains the player: it reads the actor's sequence_player property, with a player created in the simulation world as a fallback (script sha256 849a01d2... to e623a966...)",
+      "log": "../OntoKin-local/c278/runs/replay-falling-box-final-1/replay-log.json and editor-stdout.log"
+    }
+  ]
 }

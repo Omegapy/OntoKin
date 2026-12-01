@@ -8,7 +8,10 @@ Runs in OntoKin's environment after case_evidence.py:
 It reads the replay runs' replay-setup.json, check-replay.json and check-identity.json, the case
 runs' check-identity.json, and the evidence files written before it (IMPORT.json, COLLISION.json,
 FALLING-BOX.json, PENDULUM.json, CAPTURE-ROUTE.json, UNREAL-DEPENDENCY.json). It tabulates the five
-results of each run: import, physical reconstruction, capture, identity and replay.
+results of each run as TRD D10 defines them: import (REQ-013), physical reconstruction (the setup
+checks of REQ-014 and REQ-015 with REQ-016), capture (REQ-018 with the motion checks of REQ-014 and
+REQ-015), identity (REQ-020) and replay (REQ-019). It also records the failed replay run, which is
+kept and not judged.
 """
 from __future__ import annotations
 
@@ -19,6 +22,19 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 EVIDENCE = HERE.parents[1] / "evidence"
+DECLARATIONS = HERE.parents[1] / "declarations"
+# The simulated body of each case, whose engine report at the start of physics (W_0) is checked.
+SIMULATED = {"falling-box": "unreal-falling-box/drop/crate", "pendulum": "unreal-pendulum/swing/pendulum/bar"}
+# Relative tolerance of the setup checks: the engine reports mass and inertia in single precision.
+SETUP_REL_TOL = 1e-6
+# Replay runs that failed and are kept; each was rerun under another name (REQ-030).
+FAILED_REPLAYS = {
+    "replay-falling-box-final-1": {
+        "outcome": "failed before playing: LevelSequenceActor.get_sequence_player is not exposed to Python in this build (AttributeError in replay_case.py's s_wait_world)",
+        "rerun_as": "replay-falling-box-final-1b",
+        "reason": "commit d3c7d4a6 changed only how replay_case.py obtains the player: it reads the actor's sequence_player property, with a player created in the simulation world as a fallback (script sha256 849a01d2... to e623a966...)",
+        "log": "../OntoKin-local/c278/runs/replay-falling-box-final-1/replay-log.json and editor-stdout.log"},
+}
 CASES = {"falling-box": ["falling-box-final-1", "falling-box-final-2", "falling-box-final-3"],
          "pendulum": ["pendulum-final-1", "pendulum-final-2", "pendulum-final-3"]}
 REPLAYS = {"falling-box-final-1": "replay-falling-box-final-1b", "falling-box-final-2": "replay-falling-box-final-2",
@@ -47,6 +63,33 @@ def load(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def declared(case: str, element: str, value: str):
+    """The declared value of one part from the case's committed declaration."""
+    record = load(DECLARATIONS / f"{case}.json")
+    return next(v["declared"] for v in record["values"] if v.get("element_id") == element and v["value"].startswith(value))
+
+
+def setup_check(case: str, run_dir: Path) -> dict:
+    """The engine's report at W_0 of the simulated body's mass, inertia, damping and the world's gravity,
+    against the declaration under the recorded conversion (inertia axes (x, z, y), kg m^2 to kg cm^2)."""
+    setup = load(run_dir / "setup.json")
+    element = SIMULATED[case]
+    report = setup["simulation_report_at_W0"][element]
+    mass = declared(case, element, "mass")
+    ix, iy, iz = declared(case, element, "principal inertia")
+    inertia = [ix * 1e4, iz * 1e4, iy * 1e4]
+    gravity = [v for v in load(DECLARATIONS / f"{case}.json")["values"] if v["value"] == "gravity"][0]["declared"][1] * 100.0
+    rel = lambda a, b: abs(a - b) <= SETUP_REL_TOL * abs(b)
+    checks = {"mass": rel(report["mass_kg"], mass),
+              "inertia": all(rel(a, b) for a, b in zip(report["inertia_kg_cm2"], inertia)),
+              "damping_zero": report["body"]["linear_damping"] == 0.0 and report["body"]["angular_damping"] == 0.0,
+              "gravity": abs(setup["world_gravity_simulation"]["global_gravity_z_cm_s2"] - gravity) <= 1e-9}
+    return {"element": element, "engine": {"mass_kg": report["mass_kg"], "inertia_kg_cm2": report["inertia_kg_cm2"],
+                                           "gravity_cm_s2": setup["world_gravity_simulation"]["global_gravity_z_cm_s2"]},
+            "declared": {"mass_kg": mass, "inertia_kg_cm2": inertia, "gravity_cm_s2": gravity},
+            "relative_tolerance": SETUP_REL_TOL, "checks": checks, "passed": all(checks.values())}
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--runs", type=Path, required=True)
@@ -54,7 +97,7 @@ def main(argv=None) -> int:
     runs = args.runs
     ev = {name: load(EVIDENCE / f"{name}.json") for name in ("IMPORT", "COLLISION", "FALLING-BOX", "PENDULUM", "CAPTURE-ROUTE", "UNREAL-DEPENDENCY")}
 
-    replay = {"schema": "ontokin.c278.replay/1", "task": "TASK-020", "route": "a level sequence built from the capture, physics and collision off, recorded by take-recorder/1 (CAPTURE-ROUTE.md, Replay route)",
+    replay = {"schema": "ontokin.c278.replay/1", "task": "TASK-020", "route": "a level sequence built from the capture, physics off (collision off in the editor world; the simulation world's copies keep collision on), recorded by take-recorder/1 (CAPTURE-ROUTE.md, Replay route)",
               "tolerance": {"m": 0.001, "rad": 0.001}, "replays": []}
     for case_run, name in REPLAYS.items():
         r = runs / name
@@ -63,6 +106,12 @@ def main(argv=None) -> int:
                                   "player": setup.get("player_source"), "physics_during_replay": setup.get("physics_during_replay"),
                                   "W_s": setup["W_s"], "W_0": setup["W_0"], "sequence_frames": setup["sequence_frames"], "check": check})
     replay["passed"] = all(x["check"]["passed"] for x in replay["replays"])
+    replay["failed_runs"] = []
+    for name, what in FAILED_REPLAYS.items():
+        run = load(runs / name / "run.json")
+        replay["failed_runs"].append({"run": name, "started_at_utc": run["started_at_utc"], "ended_at_utc": run["ended_at_utc"],
+                                      "exit_code": run["exit_code"], "succeeded": run["succeeded"], "script_sha256": run["script_sha256"],
+                                      "judged": False, **what})
     (EVIDENCE / "REPLAY.json").write_text(json.dumps(replay, indent=2) + "\n", encoding="utf-8")
 
     identity = {"schema": "ontokin.c278.identity/1", "task": "TASK-021",
@@ -91,25 +140,27 @@ def main(argv=None) -> int:
     for case, names in CASES.items():
         for k, name in enumerate(names):
             rec = fb.get(name) or pe.get(name)
-            physical = (rec["check"]["passed"] and collision_ok and
-                        (ev["PENDULUM"]["engine_report"]["constraint_frames"]["passed"] if case == "pendulum" else True))
+            setup = setup_check(case, runs / name)
+            frames = ev["PENDULUM"]["engine_report"]["constraint_frames"]["passed"] if case == "pendulum" else None
+            physical = collision_ok and setup["passed"] and (frames is not False)
             table.append({"case": case, "run": name, "started_at_utc": rec["started_at_utc"], "editor_sha256": rec["editor_sha256"],
                           "build_equals_dependency_record": rec["editor_sha256"] == ev["UNREAL-DEPENDENCY"]["engine"]["editor_executable_sha256"],
                           "calibration_import": IMPORTS[k],
                           "results": {"import": identity["captures"][name]["passed"] and imports[IMPORTS[k]],
                                       "physical_reconstruction": physical,
-                                      "capture": rec["timeline"]["regular"],
+                                      "capture": rec["timeline"]["regular"] and rec["check"]["passed"],
                                       "identity": identity["captures"][name]["passed"] and identity["replays"][REPLAYS[name]]["passed"],
                                       "replay": [x for x in replay["replays"] if x["of_capture"] == name][0]["check"]["passed"]},
-                          "check": {k: rec["check"].get(k) for k in ("passed", "worst", "period_s", "period_ref_s", "observed_amplitude_after_two_periods_rad")},
+                          "setup_check": setup, "constraint_frames_passed": frames, "timeline_regular": rec["timeline"]["regular"],
+                          "motion_check": {k: rec["check"].get(k) for k in ("passed", "worst", "period_s", "period_ref_s", "observed_amplitude_after_two_periods_rad")},
                           "tracks_sha256": rec["tracks_sha256"]})
     runs_record = {"schema": "ontokin.c278.runs/1", "task": "TASK-022",
                    "meaning": {"import": "the run's own judged calibration import passed with its mirror control failing (IMPORT.json: import-calibration-4, 5 or 6), and the case's parts were found and tracked by identity",
-                               "physical_reconstruction": "the engine's report of collision, mass, gravity and (pendulum) constraint equals the declaration, and the case's judged check passed",
-                               "capture": "the route recorded the case with a regular timeline (check_timeline.py)",
+                               "physical_reconstruction": "TRD D10: the setup checks of REQ-014 and REQ-015 with REQ-016. One box proxy per body (COLLISION.json); the engine's report at W_0 of the simulated body's mass, inertia and damping and the world's gravity equals the declaration (setup_check); for the pendulum, the engine's report of the constraint's frames and axis (PENDULUM.json engine_report.constraint_frames, REQ-015 line 2)",
+                               "capture": "TRD D10: REQ-018 with the motion checks of REQ-014 and REQ-015. The route recorded the case with a regular timeline (check_timeline.py), and the case's motion check passed (compare.py falling-box or pendulum)",
                                "identity": "the capture and its replay pass the identity check",
                                "replay": "the replay equals the capture within 0.001 m and 0.001 rad"},
-                   "classification_note": "These records count the pendulum's motion checks (angle, period) under physical reconstruction. TRD D10 and REQ-015 count motion checks under capture. Under D10 the pendulum's capture result fails and its reconstruction (frames, mass, inertia) passes. The stage 5 no-go is the same either way, because stage 5 needs both.",
+                   "classification_note": "Tabulated as TRD D10 defines the five results, since review 1 (finding M1). The pendulum's reconstruction passes (proxy, mass, inertia, gravity, constraint frames) and its capture fails, because its angle check fails. The tabulation at 7cf09b9e and before counted the motion checks under physical reconstruction and showed the reverse; the stage 5 no-go is the same either way, because stage 5 needs reconstruction, capture and replay.",
                    "rows": table,
                    "earlier_case_runs": EARLIER,
                    "repeatability": {"falling_box_identical_tracks": ev["FALLING-BOX"]["identical_tracks"], "pendulum_identical_tracks": ev["PENDULUM"]["identical_tracks"],

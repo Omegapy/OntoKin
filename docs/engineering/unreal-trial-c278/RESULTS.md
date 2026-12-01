@@ -9,15 +9,17 @@ comes from an evidence file named beside it. Those files name the runs, and
 ## Outcome
 
 - **Stage 3 (import and boundary): go.** The calibration object imports exactly, by Interchange,
-  under the declared conversion, in three judged imports with identical measurements. That conversion is also what the shipped glTF source states, and
-  the mirror control fails as it should. Identity holds through import, simulation, capture and
+  under the declared conversion, in three judged imports with identical measurements. That
+  conversion is also what the shipped glTF source states, and the mirror control fails as it should. Identity holds through import, simulation, capture and
   replay in every run.
 - **Stage 5 (physics, capture and replay): no-go at the trial's declared settings.** The capture
   route, the replay and the falling box pass in all three runs. The pendulum fails in all three runs
   on one check: its angle over time departs from the reference by 0.228 rad, against 0.05 rad. The
   engine's hinge holds its geometry exactly but loses amplitude, from 0.524 rad to 0.299 rad in two
-  periods, with damping 0. This is a precise and reproducible finding of the engine at a 1/60 s
-  step without substeps, not a fault of the route or of the setup.
+  periods, with damping 0. This is a precise and reproducible finding at a 1/60 s step without
+  substeps. The route and the setup checks pass. That the loss lies in the engine's stepping, not
+  in the setup, is an inference: the diagnostics show that it depends on the step, and the
+  engine's solver defaults (below) were left in place and not varied.
 - **Diagnostic, not judged:** with the engine's physics substepping on, one pendulum run passed
   every check at 8 substeps per frame (480 Hz) and failed at 4.
 - **Owner's decision** (2026-12-01 at 17:44:56Z, [OWNER-DECISIONS.md](OWNER-DECISIONS.md)): close
@@ -25,8 +27,7 @@ comes from an evidence file named beside it. Those files name the runs, and
   is unchanged. Stage 5, and the separate wheel-and-axle qualification, would declare their physics
   step and substepping in their own requirements.
 
-The trial used Unreal Engine 5.8.4 (changelist 58902052) with the owner's Xcode 27.2. Epic states
-a range of 26.0 to 26.3 for 5.8. This result shows what ran with 27.2 on this Mac. It does not show
+The trial used Unreal Engine 5.8.4 (changelist 58902052) with the owner's Xcode 27.2. Epic's page gives a minimum of Xcode 26.0, recommends 26.1.1 and calls 26.4 not compatible; the range 26.0 to 26.3 is derived from those statements. This result shows what ran with 27.2 on this Mac. It does not show
 Epic support for that pairing.
 
 ## The five results of the judged runs
@@ -41,18 +42,27 @@ run's timeline was regular, and every run's editor SHA-256 equals the dependency
 | Falling box | `falling-box-final-1` | pass | pass | pass | pass | pass |
 | Falling box | `falling-box-final-2` | pass | pass | pass | pass | pass |
 | Falling box | `falling-box-final-3` | pass | pass | pass | pass | pass |
-| Pendulum | `pendulum-final-1` | pass | **fail** (angle) | pass | pass | pass |
-| Pendulum | `pendulum-final-2` | pass | **fail** (angle) | pass | pass | pass |
-| Pendulum | `pendulum-final-3` | pass | **fail** (angle) | pass | pass | pass |
+| Pendulum | `pendulum-final-1` | pass | pass | **fail** (angle) | pass | pass |
+| Pendulum | `pendulum-final-2` | pass | pass | **fail** (angle) | pass | pass |
+| Pendulum | `pendulum-final-3` | pass | pass | **fail** (angle) | pass | pass |
 
 **Repeatability.** The three captures of each case are identical: the largest difference between
 runs is 0 for every compared quantity. Each run is paired with its own judged calibration import
-(`import-calibration-4`, `5` and `6`), and the three import measurements are identical.
+(`import-calibration-4`, `5` and `6`), and the three import measurements are identical. The pairing
+is nominal: imports 5 and 6 ran at 18:06Z to 18:09Z, after the case runs and the replays, from a
+later commit with the same import script. A rerun from a fresh checkout on a new project
+reproduced both cases' tracks exactly ([FRESH-RERUN.json](evidence/FRESH-RERUN.json)).
 
-**Classification.** This table counts the pendulum's motion checks (angle, period) under physical
-reconstruction. TRD D10 and REQ-015 count motion checks under capture. Under D10 the pendulum's
-capture fails and its reconstruction passes. The stage 5 no-go is the same, because stage 5 needs
-both ([RUNS.json](evidence/RUNS.json), `classification_note`).
+**Classification.** The table follows TRD D10:
+- **Physical reconstruction** is the setup: one box proxy per body, and the engine's report at the
+  start of physics of mass, inertia, damping and gravity, and of the pendulum's constraint frames
+  and axis, each equal to the declaration (RUNS.json, `setup_check`).
+- **Capture** is the recording route with the case's motion checks.
+
+The pendulum's capture fails because its angle check fails. The table was revised after review 1
+(finding M1); before that it counted the angle failure under physical reconstruction. The stage 5
+no-go is the same either way, because stage 5 needs reconstruction, capture and replay
+([RUNS.json](evidence/RUNS.json), `classification_note`).
 
 ### Import ([IMPORT.json](evidence/IMPORT.json), [IDENTITY-LOOKUP.json](evidence/IDENTITY-LOOKUP.json))
 
@@ -68,7 +78,7 @@ both ([RUNS.json](evidence/RUNS.json), `classification_note`).
 - Two more judged imports (`import-calibration-5`, `6`) with the same script give identical
   measurements, and their mirror controls fail too (IMPORT.json, `repeat_runs`).
 
-### Physical reconstruction
+### Physical reconstruction, and the motion checks that count under capture
 
 | Quantity | Engine's report | Declaration or reference | Evidence |
 | --- | --- | --- | --- |
@@ -81,8 +91,10 @@ both ([RUNS.json](evidence/RUNS.json), `classification_note`).
 **Falling box.** In all three runs the free fall up to 0.40 s stays within the bound
 ½ |g| Δt t + 0.001 m. The worst error is 0.0327 m, 0.970 of the bound, which is what a first-order
 integrator at 1/60 s gives. Drift is 0 and rotation 1e-8 rad. The crate leaves free fall at
-0.467 s (0.452 s predicted for contact), sinks 1.2 mm into the floor and comes to rest at
-y = 0.09999 m. The control run, at 4.905 m/s², passes its own formula and lies 0.376 m from the
+0.467 s (0.452 s predicted for contact), sinks 1.2 mm into the floor, bounces and settles at
+y = 0.09999 m. Its last key is at 1.033 s of the 2.0 s run, so the crate does not move after that;
+the record's `max_speed_last_0.5_s_m_per_s` (0.71 m/s) is taken over the 0.5 s before that last
+key, during the bounce. The control run, at 4.905 m/s², passes its own formula and lies 0.376 m from the
 9.81 reference at 0.40 s, against a bound of 0.034 m. The captured difference between the two
 runs, 0.409 m, is the predicted 0.392 m plus the expected stepping term of 0.016 m.
 
@@ -92,7 +104,7 @@ runs, 0.409 m, is the predicted 0.392 m plus the expected stepping term of 0.016
 | --- | --- | --- | --- |
 | Separation of the constraint points | 2.3e-5 m | 0.002 m | pass |
 | Deviation of the rotation axis | 0 rad | 0.01 rad | pass |
-| Period of the first swings | 1.2796 s against 1.2916 s (0.94 %) | 1 % | pass |
+| Period of the first swings | 1.2796 s against 1.2916 s (0.92 %) | 1 % | pass |
 | Angle over time | 0.228 rad | 0.05 rad | **fail** |
 
 The amplitude after two periods is 0.299 rad, where the reference keeps 0.524 rad. The tolerances
@@ -119,7 +131,8 @@ a simulated body in zero gravity. The worst errors are 1.4e-8 m and 1.2e-5 rad, 
 
 Every track belongs to exactly one source part, and every tracked part has exactly one track. This
 holds at import, in the seven judged captures and in the six replays. Each replay drives the same
-bodies from a sequence built from the capture, with physics off. It equals the capture within
+bodies from a sequence built from the capture, with physics off (collision stays on in the
+simulation world's copies, with nothing moving under physics). It equals the capture within
 2.1e-7 m and 3.4e-7 rad.
 
 ## Diagnostics, not judged
@@ -173,24 +186,30 @@ stage 5's engine work, which would be a semantic change with its own versioned d
   for itself.
 - **Dialogs on the owner's screen.** Every run that crashed, or that hit a Chaos ensure, started Unreal's
   crash reporter, which crashed on its own exit and showed the owner a macOS dialog.
-  - Twenty-three such reports name this session as responsible. The owner reported four of them.
+  - The machine holds 25 such reports from the day; 21 name this session's application as
+    responsible. The owner reported four of them.
   - The kinematic route test trips a Chaos ensure in every run.
   - Since 17:36Z the editor is launched through `-ExecCmds`, and the probe then exits cleanly
     and starts no reporter.
   - `-nocrashreports` and `bSendUnattendedBugReports=False` did not stop the reporter on this Mac.
   - [ENGINE-SIDE-EFFECTS.json](evidence/ENGINE-SIDE-EFFECTS.json) maps each report to its run.
 - **Project file.** 5.8.4 reported the generated project as out of date because its Interchange plugin
-  references lacked the plugins' `SupportedTargetPlatforms`. No run accepted the update. The project
-  writer now includes them, and the editor leaves the file unchanged. This had no bearing on the
+  references lacked the plugins' `SupportedTargetPlatforms`. The descriptor of the judged runs'
+  project was rewritten in the engine's format at 17:05:31Z, during the unjudged run
+  `pendulum-run-3`; what made that write is unknown. Every judged case run ran after it, and no
+  effect on the results was found (ENGINE-SIDE-EFFECTS.json, `project_states`). The project writer
+  now includes the lists, and the editor leaves the file unchanged. This had no bearing on the
   shutdown crash (ENGINE-SIDE-EFFECTS.json).
 
 ## Limits
 
 - One host: a Mac Studio with Apple M3 Ultra, macOS 26.6.2. One engine build, and an Xcode outside
-  Epic's stated range.
+  the range derived from Epic's statements.
 - The editor ran unattended, with a window, in Simulate In Editor. Fully headless operation was not
   tested.
 - Plain rigid bodies and one hinge were tested. No Chaos Vehicles, no wheel and axle, no car.
+- Each collision proxy was fitted to its visual mesh, and the two are equal here. A declared proxy
+  that differs from the visual mesh, as a wheel's would, was not tested.
 - Three objects and three judged runs of each case. Images were made of the calibration import and
   of the two simulated scenes, from the captures.
 - The tolerances are the scope's own, declared before the runs in

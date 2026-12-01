@@ -80,9 +80,43 @@
     "cause": "the first start's log: 'Project C278Trial requires update. Plugin Interchange SupportedTargetPlatforms value in project descriptor () differs from value in plugin descriptor (Win64, Linux, Mac)', and the same for InterchangeEditor; the installed .uplugin files declare SupportedTargetPlatforms Win64, Linux, Mac",
     "fix": "make_project.py writes those SupportedTargetPlatforms for both plugin references (commit efe02b86)",
     "verified": "projects trial-2 and trial-3: no 'requires update' line in the log, and the .uproject's SHA-256 is unchanged after a run (b3b7f47c\u2026)",
-    "accepted_by_any_run": "no: no run of this scope accepted the update; project/trial-1's .uproject still hashes to b5966aad\u2026 (the C277 Director's reading); the owner updated only the owner-view copy",
+    "accepted_by_any_run": "yes, in effect, and not recorded until review 1 found it (finding M3): project/trial-1's descriptor was rewritten at 17:05:31Z, during the unjudged run pendulum-run-3 (17:05:13Z to 17:05:36Z), the last run whose log holds 'Project C278Trial requires update'. The new descriptor (dd2145da\u2026) is in the engine's own formatting and is byte-identical to the owner-view copy that the owner updated at 17:00:56Z. What made the write is unknown: no line of that run's log records it, the run's script does not write the descriptor, and no person's action during the run is recorded. An earlier version of this record said that no run accepted the update and that the descriptor still hashed to b5966aad\u2026; both were wrong from 17:05:31Z on.",
     "relation_to_the_shutdown_crash": "none found: with the project fixed, the -ExecutePythonScript probe still crashed in its teardown (first-start-3, first-start-4); the destroyed notification belongs to FSlateAsyncTaskNotificationImpl (an asynchronous task's notification), not to the project-update prompt",
-    "judged_runs": "the judged runs used project trial-1, under which the prompt was pending in the unattended editor; the project descriptor names plugins and platforms only, and nothing in the runs' logs ties it to the physics or the capture"
+    "judged_runs": "every judged case run, the judged route tests 3, the replays, the diagnostics, imports 5 and 6, the solver-settings runs and the renders ran after 17:05:31Z on the rewritten descriptor, and none of their logs shows the prompt. import-calibration-4 and route test 1 ran under the original descriptor with the prompt pending. No effect on the results was found: falling-box-run-2 (17:01Z, before the rewrite) has the same crate track as falling-box-final-1, imports 4, 5 and 6 measure identically, and the fresh-checkout reruns on a new project reproduce the judged tracks exactly (FRESH-RERUN.json).",
+    "project_states": [
+      {
+        "state": "as written",
+        "at_utc": "2026-12-01T16:27:41Z",
+        "by": "scripts/host/make_project.py at its version before efe02b86",
+        "sha256": {
+          "C278Trial.uproject": "b5966aad087e332e8fdd5b4387f9e0609fb77d5a7e1812ae1808b2b51b96834a",
+          "Config/DefaultEditorPerProjectUserSettings.ini": "d42699c76bf5bf0a01a76a08aa66f03b5c216a2429363c11bcaa9bb61bc128dd",
+          "Config/DefaultEditorSettings.ini": "f4df43b0ee93416555ab65facc65bb82a0b2947acb9ad06c9b23599cfcd63858",
+          "Config/DefaultEngine.ini": "be4e6b6e5f6702565d0f0c746d549104bd6ece951fe9825acd088db7893e11b8"
+        },
+        "listing": "../OntoKin-local/c278/logs/project-trial-1-listing.txt"
+      },
+      {
+        "state": "after the first start",
+        "at_utc": "2026-12-01T16:27:59Z and 16:28:01Z",
+        "by": "the editor during settings-1",
+        "sha256": {
+          "Config/DefaultEngine.ini": "76f79469ae84\u2026 (a section with a per-project security token added)",
+          "Config/DefaultInput.ini": "e1b7a60e4da1\u2026 (written)"
+        },
+        "note": "the editor writes the same two files on the first start of every project (trial-2, trial-3, rerun-1); the token differs per project"
+      },
+      {
+        "state": "descriptor rewritten",
+        "at_utc": "2026-12-01T17:05:31Z",
+        "by": "unknown (see accepted_by_any_run)",
+        "sha256": {
+          "C278Trial.uproject": "dd2145da6138c2de\u2026"
+        },
+        "note": "same JSON content as the current writer's descriptor b3b7f47c\u2026 (with the plugins' SupportedTargetPlatforms), in the engine's formatting: tabs and no final newline; the state that the judged runs used"
+      }
+    ],
+    "current_writer": "make_project.py since aada5b44 writes the descriptor b3b7f47c\u2026 and DefaultEditorSettings.ini 5056e8f7\u2026 (with the crash-report privacy setting); the engine leaves that descriptor unchanged (trial-2, trial-3, rerun-1)"
   },
   "owner_processes_left_alone": "the owner's editors (pid 60111 from the launcher; pids 66513 and 67979 on the owner-view copy) were not signalled; the crash reporters that this scope's runs left open (pids 65023 and 77133) were ended with SIGTERM"
 }

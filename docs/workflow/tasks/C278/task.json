@@ -873,7 +873,7 @@
         "Compare the three captures with one another and read the largest difference of each compared quantity.",
         "Compare the build in each run's record with the dependency record."
       ],
-      "verification_result": "RUNS.json: three runs of each case from commit 3018e96d with the documented command and a recreated scene each time (every run imports again into a blank map); the three captures of each case are identical (largest difference 0); every run's editor SHA-256 equals the dependency record. Five results: import, capture, identity and replay passed in all three runs of both cases; physical reconstruction passed for the falling box and failed for the pendulum (angle over time). Each judged run is paired with its own judged calibration import (import-calibration-4, 5, 6; identical measurements)."
+      "verification_result": "RUNS.json: three runs of each case from commit 3018e96d with the documented command and a recreated scene each time (every run imports again into a blank map); the three captures of each case are identical (largest difference 0); every run's editor SHA-256 equals the dependency record. Five results, tabulated as TRD D10 defines them since review 1 (M1): import, physical reconstruction, identity and replay passed in all three runs of both cases; capture passed for the falling box and failed for the pendulum (its angle check). Until review 1 the angle failure was counted under physical reconstruction, with the same stage 5 no-go. Each judged run is paired with its own judged calibration import (import-calibration-4, 5, 6; identical measurements)."
     },
     {
       "id": "TASK-023",
@@ -960,7 +960,7 @@
         "Compare the SHA-256 of the captures beside the clone with the SHA-256 of their second copy.",
         "Follow RERUN.md from a clean detached worktree with the pinned engine present and read what it reproduces."
       ],
-      "verification_result": "verify_outputs.py recomputed all 415 listed outputs (0 problems); the second copy on the Mac internal disk (129 files) equals its originals by SHA-256; RERUN.md documents every command. A rerun from a clean detached worktree is left to review 1, which runs in its own worktree."
+      "verification_result": "verify_outputs.py recomputed every listed output (571 after the rerun, 0 problems) and the second copy on the Mac internal disk (129 files) equals its originals by SHA-256, a missing copy now counting as a problem (review 1, O8). RERUN.md was followed from a clean detached worktree of 7cf09b9e (../OntoKin-worktrees/c278-rerun) on 2026-12-01 from 18:41:39Z to 18:42:46Z: the inputs reproduced, a new project was written, and one run of each simulated case reproduced the judged tracks exactly (FRESH-RERUN.json). The step had been left to review 1, which could not start an editor; review 1 recorded it as unexecuted (M4), and it was run afterwards."
     },
     {
       "id": "TASK-026",
@@ -1046,7 +1046,7 @@
         "Run `git diff --name-status BASE HEAD` and compare the list with the audit.",
         "Read the audit's evidence for each acceptance line and open each cited record."
       ],
-      "verification_result": "REQUIREMENTS-AUDIT.md, first drafted at fe91e1e3 (about 17:50Z) by a subagent of the Director, which found seven acceptance lines not met; each was answered before the review (runs solver-settings-2, import-calibration-5 and 6, render-falling-box-final-1 and render-pendulum-final-1; REPORT.md times and limits; REPLAY.json failed_runs), and the audit was updated between 18:17Z and 18:20Z for the review candidate: 126 rows, 105 met, 7 met with a recorded departure, 0 not met, 7 pending integration, 7 pending review; the stage 5 no-go stays the trial's recorded outcome. PRESERVATION.json names the commit it compared: preserved paths unchanged, two permitted changes outside the owned paths."
+      "verification_result": "REQUIREMENTS-AUDIT.md, first drafted at fe91e1e3 (about 17:50Z) by a subagent of the Director, which found seven acceptance lines not met; each was answered before the review (runs solver-settings-2, import-calibration-5 and 6, render-falling-box-final-1 and render-pendulum-final-1; REPORT.md times and limits; REPLAY.json failed_runs, which existed only from review 1's finding M2 on), and the audit was updated between 18:17Z and 18:20Z for the review candidate: 126 rows, 105 met, 7 met with a recorded departure, 0 not met, 7 pending integration, 7 pending review; the stage 5 no-go stays the trial's recorded outcome. PRESERVATION.json names the commit it compared: preserved paths unchanged, two permitted changes outside the owned paths."
     },
     {
       "id": "TASK-029",
@@ -1450,6 +1450,14 @@
           "reason": "C277's feasibility checkpoint (PR302 at 2c9606aa), at C277's notice",
           "changed_owned_paths": "none; the merge had no conflict",
           "checks_after_merge": "between 2026-12-01T06:27:56Z and 06:28:02Z on 0670eb65: documentation verifier, workflow check, knowledge-summary drift, the REQ-002 quotation check (28 of 28; controls 1 and 2 pass), the focused tests (10 reference, 22 compare, 4 conversion) and the input reproduction check (reproduced: true) all passed; the full output of each was read"
+        },
+        {
+          "main": "8b489fc212c33e6d8a0849dcec6a95c0be0d44e6",
+          "merge_commit": "fe91e1e3b396ea4915cf018d85721fce245290ec",
+          "at_utc": "2026-12-01T17:46:06Z",
+          "reason": "C277's completion and closing (PR303 at 1364c961, closing at 8b489fc2) before the result's review",
+          "changed_owned_paths": "none; the merge had no conflict, and none of its 69 changed files lies in the scope's owned paths",
+          "checks_after_merge": "CHECKS.json's earlier run on fe91e1e3, 2026-12-01T17:47:21Z to 17:47:24Z, and the input reproduction at 17:46:16Z: all passed; recorded in this list after review 1 began, at 7cf09b9e, where it was missing"
         }
       ]
     },

@@ -10,6 +10,8 @@ committed records.
 - **Audited:** 2026-12-01, first at commit `fe91e1e3` of `work/c278-unreal-trial` (about 17:50Z).
 - **Updated:** 2026-12-01 between 18:17Z and 18:20Z, after the fixes that the first draft asked for, for the
   review candidate: the commit after `dfd387cd` that adds this revision.
+- **Revised after review 1:** 2026-12-01 after 18:40Z, for its findings M1 to M4 and the optional
+  ones taken ([RESPONSE.md][review1-response]); the rows it changed say so.
 
 Each requirement below has one row per acceptance line, 126 rows in all. Every cited file was
 opened in the candidate's tree, and each row says only what the file says. `HEAD` in a row's
@@ -18,11 +20,11 @@ commit whose tree they checked.
 
 | Verdict | Meaning | Rows |
 | --- | --- | --- |
-| `met` | The record shows the line as written | 105 |
-| `met with a recorded departure` | Met, with a departure from the plan or the procedure that a record names | 7 |
+| `met` | The record shows the line as written | 104 |
+| `met with a recorded departure` | Met, with a departure from the plan or the procedure that a record names | 9 |
 | `not met` | The records do not show the line as written | 0 |
 | `pending: integration` | Can only be shown after the merge into main (TASK-030 to TASK-032) | 7 |
-| `pending: review` | Rests on review 1 (TASK-029) or on the check record, which review 1 inspects | 7 |
+| `pending: review` | Rests on review 1 (TASK-029) or on the check record, which review 1 inspects | 6 |
 
 ## REQ-001 — Work starts in local mode, after the owner has selected the scope
 
@@ -91,7 +93,7 @@ commit whose tree they checked.
 | Engine, project, caches, captures and renders in named directories under OntoKin-local, each with its size | met | [UNREAL-DEPENDENCY.json][dependency] `installed_location`, `installed_size` (43,569,256 KiB), `derived_data_cache`; [OUTPUTS.json][outputs] lists every capture, log and render with its bytes. The cache's size is recorded only at the first starts (94,788 KiB after the first start with the renderer), the project only as its four-file listing ([RERUN.md][rerun]) |
 | What the installer places elsewhere is listed; a forced location has its reason | met | [UNREAL-DEPENDENCY.json][dependency] `launcher.installed.location_reason`, `launcher.elsewhere_on_the_machine`, `written_by_the_engine_elsewhere`; Xcode's place and reason in [OWNER-DECISIONS.md][owner-decisions] |
 | No engine file, project binary, cache, capture or render tracked by Git | met | [task.json][task] TASK-014 `verification_result` (count 0); `git ls-files` at the candidate finds none under the scope's paths |
-| The project is recreated from committed scripts and inputs by documented steps; no hand-made asset | met | [RERUN.md][rerun] "The project" (a second project gave an identical listing); no hand-made engine asset is recorded |
+| The project is recreated from committed scripts and inputs by documented steps; no hand-made asset | met with a recorded departure | [RERUN.md][rerun] "The project"; the current writer's project was recreated from a fresh checkout and gave the judged tracks ([FRESH-RERUN.json][fresh-rerun]); no hand-made engine asset. The judged runs' project is not the writer's output as first written: its descriptor was rewritten at 17:05:31Z by an unknown cause, to the same content ([ENGINE-SIDE-EFFECTS.json][side-effects] `project_states`; Departures, 12). The records said otherwise until review 1 (M3) |
 | Installation left in place at closing; closing records say where and how the pin is checked | pending: integration | [RERUN.md][rerun] "What must be present" names the place and the SHA-256 check; TASK-031 and TASK-032 are not done |
 
 ## REQ-008 — Preparation time is recorded apart from trial time, and the trial is boxed at two prepared-environment days
@@ -166,7 +168,7 @@ commit whose tree they checked.
 | Acceptance line | Verdict | Evidence |
 | --- | --- | --- |
 | A committed script builds the anchor, the bar and the hinge from the declared sites and joint, with declared mass and inertia | met | [run_case.py][run-case]; [PENDULUM.json][pendulum] `engine_report` (1.000 kg; 301.33, 301.33 and 2.667 kg cm²) and `hinge` |
-| The engine's report of the constraint frames and axis agrees within tolerance; this is the physical-reconstruction result | met | [PENDULUM.json][pendulum] `engine_report.constraint_frames` (3.8e-8 m, 0 rad, passed). [RESULTS.md][results] and [RUNS.json][runs] count the angle-over-time check under physical reconstruction instead; TRD D10 assigns motion checks to capture. No record names this difference; the stage 5 no-go holds either way |
+| The engine's report of the constraint frames and axis agrees within tolerance; this is the physical-reconstruction result | met | [PENDULUM.json][pendulum] `engine_report.constraint_frames` (3.8e-8 m, 0 rad, passed); [RUNS.json][runs] `rows[].constraint_frames_passed` and `setup_check`. Since review 1 (finding M1) the table counts this as the pendulum's physical-reconstruction result, which passes, and the angle check under capture, as TRD D10 does. At `7cf09b9e` the angle check sat under reconstruction, and this row wrongly said that no record named the difference |
 | The motion is captured against the stable ID; each declared check is reported with its value and tolerance | met | [PENDULUM.json][pendulum] `runs` (188 bar samples, regular timeline, `check`); [RESULTS.md][results] "Pendulum" (angle 0.228 rad against 0.05 rad: fail) |
 | The motion reference is REQ-012's, for the actual body | met | [PENDULUM.json][pendulum] `period_ref_s` (1.2916 s) from the compound-pendulum reference ([reference/README.md][reference]) |
 
@@ -191,7 +193,7 @@ commit whose tree they checked.
 
 | Acceptance line | Verdict | Evidence |
 | --- | --- | --- |
-| One documented command from start to written capture, with no person acting; an unattended session suffices | met | [RERUN.md][rerun] "Editor runs"; the run records in [FALLING-BOX.json][falling-box] and [PENDULUM.json][pendulum] |
+| One documented command from start to written capture, with no person acting; an unattended session suffices | met with a recorded departure | [RERUN.md][rerun] "Editor runs"; the run records in [FALLING-BOX.json][falling-box] and [PENDULUM.json][pendulum]; no action during a judged run is recorded. During the unjudged `pendulum-run-3` the project descriptor was rewritten by an unknown cause, possibly an answer to the update prompt on the screen (Departures, 12) |
 | Setup and orchestration in committed Python; the engine-side route named with the routes tried and why it is the smallest | met | [scripts/README.md][scripts]; [CAPTURE-ROUTE.md][capture-route] "Route" (Take Recorder, first in DEC-012's order; the later options were not needed) |
 | Each sample holds time and transform per tracked part by stable ID; the capture holds the run's settings | met | [CAPTURE-ROUTE.md][capture-route] "Capture format"; per-run `physics_step_s`, `samples`, `W_s` and `W_0` in [FALLING-BOX.json][falling-box] and [PENDULUM.json][pendulum]; collision settings as reported in [COLLISION.json][collision] |
 | The route is tested apart from physics with a prescribed motion, within a declared tolerance | met with a recorded departure | [CAPTURE-ROUTE.md][capture-route] "Results of the route test"; [CAPTURE-ROUTE.json][route]: `route-kinematic-judged-1` and `route-physics-judged-1` (64 samples), and after the clock revision `route-kinematic-judged-3` and `route-physics-judged-3` (65 samples), worst 1.4e-8 m and 1.2e-5 rad. The first judged run failed and the mapping was revised; the `judged-2` repeats on the play-every-frame clock failed (Departures, 6) |
@@ -218,7 +220,7 @@ commit whose tree they checked.
 | Acceptance line | Verdict | Evidence |
 | --- | --- | --- |
 | The whole chain runs three times with the same build, inputs, declarations, settings and scripts, from the same state | met | Each case ran three times from commit `3018e96d`, each run importing its GLB again into a blank map, with equal script and editor SHA-256 ([RUNS.json][runs], [FALLING-BOX.json][falling-box], [PENDULUM.json][pendulum]); each capture was replayed once ([REPLAY.json][replay]). The calibration import was judged three times with the same script, `import-calibration-4`, `5` and `6`, and each judged run is paired with its own ([IMPORT.json][import] `repeat_runs`; [RUNS.json][runs] `calibration_import`). Imports 5 and 6 were added after this audit's first draft found the gap |
-| A table gives the five results for each run; a failing run stays in it | met | [RESULTS.md][results] "The five results of the judged runs"; [RUNS.json][runs] `rows`. Its physical-reconstruction column carries the pendulum's angle check, which TRD D10 places under capture |
+| A table gives the five results for each run; a failing run stays in it | met | [RESULTS.md][results] "The five results of the judged runs"; [RUNS.json][runs] `rows`, tabulated as TRD D10 defines the results since review 1 (M1): the pendulum's capture fails on the angle check in all three runs |
 | Variability: the largest difference per quantity, and whether the captures are identical | met | [RUNS.json][runs] `repeatability` (0 for every compared quantity; identical tracks); [RESULTS.md][results] "Repeatability" |
 | No statement on determinism beyond these three runs on this host | met | [RESULTS.md][results] "Repeatability" and "Limits"; [RERUN.md][rerun] states only what a rerun should reproduce |
 
@@ -228,7 +230,7 @@ commit whose tree they checked.
 | --- | --- | --- |
 | A bounded pass (cases, build, host, limits) or a blocker (step, build, inputs, observation, reproduction) | met | [RESULTS.md][results] "Outcome" and "Limits"; [RESULT.json][result]; reproduction steps in [RERUN.md][rerun] |
 | A go or no-go each for stage 3 and for stage 5 | met | [RESULT.json][result] `go_no_go` (stage 3 go; stage 5 no-go at 1/60 s without substeps) |
-| A result passes only if it passed in all three runs; stage 3 needs import and identity, stage 5 also reconstruction, capture and replay | met | Applied to the recorded table ([RESULT.json][result] `passed_in_all_three`, [RUNS.json][runs]): import and identity passed in each of three runs, each with its own calibration import, so stage 3 is a go; the pendulum failed in all three, so stage 5 is a no-go. Under TRD D10's classification the failure falls under capture instead of reconstruction, with the same outcome ([RUNS.json][runs] `classification_note`) |
+| A result passes only if it passed in all three runs; stage 3 needs import and identity, stage 5 also reconstruction, capture and replay | met | Applied to the recorded table ([RESULT.json][result] `passed_in_all_three`, [RUNS.json][runs]): import and identity passed in each of three runs, each with its own calibration import, so stage 3 is a go; the pendulum's capture failed in all three, so stage 5 is a no-go. Before review 1 the failure was counted under reconstruction, with the same outcome ([RUNS.json][runs] `classification_note`) |
 | A partial result is reported as partial | met | [RESULTS.md][results] "Outcome" and the table; [REPORT.md][report] "Result" |
 | A persisting blocker: what stages 3 and 5 cannot rely on, the risk in STATUS, no other engine | pending: integration | [RESULTS.md][results] "What follows" (stage 5 cannot rely on a hinge at 1/60 s without substeps); no other engine was used. [STATUS.md][status] still shows C278 at blocker B1; the integrator updates it at TASK-030 |
 
@@ -246,9 +248,9 @@ commit whose tree they checked.
 | Acceptance line | Verdict | Evidence |
 | --- | --- | --- |
 | Each case's evidence from execution: capture, log, settings, fixed-view images of the imported object and of the simulated scenes | met with a recorded departure | Captures, logs and settings exist for every run ([OUTPUTS.json][outputs]); the calibration import has fixed-view images ([IMPORT.json][import] `renders`); the falling box and the pendulum have fixed-view images drawn by the engine from their judged captures at six times each ([RENDERS.json][renders]). The images and captures stay in their runs' folders instead of the planned `renders/<case>/` and `captures/<case>/` (Departures, 5). The scene images were added after this audit's first draft found the gap |
-| Outputs outside the checkout; a manifest gives each one's size, SHA-256, source revision, build and command | met | [OUTPUTS.json][outputs]: 537 entries with `bytes`, `sha256`, `source_revision`, `build` and `produced_by`; the project through its SHA-256 listing. Its `verification` field records 537 checked at 18:17:10Z, and [CHECKS.json][checks] records the same check on the candidate |
+| Outputs outside the checkout; a manifest gives each one's size, SHA-256, source revision, build and command | met | [OUTPUTS.json][outputs]: 571 entries with `bytes`, `sha256`, `source_revision`, `build` and `produced_by`, including the fresh-checkout rerun's; the projects through their SHA-256 listings. Its `verification` field records 571 checked at 18:49:54Z, and [CHECKS.json][checks] records the same check on the candidate |
 | Committed: sources, declarations, scripts, references, comparison code, result tables, manifests | met | `examples/unreal-trial/`, [declarations][decl], [scripts][scripts], [reference][reference], [compare][compare], [RESULTS.md][results], [RUNS.json][runs], [INPUTS.json][inputs], [OUTPUTS.json][outputs] |
-| Documented steps recreate the project and rerun from a fresh checkout; the report says what reproduces exactly | pending: review | [RERUN.md][rerun] (the commands; tracks expected to reproduce exactly). The rerun from a clean worktree is left to review 1 ([task.json][task] TASK-025 `verification_result`) |
+| Documented steps recreate the project and rerun from a fresh checkout; the report says what reproduces exactly | met | [FRESH-RERUN.json][fresh-rerun]: RERUN.md followed from a clean detached worktree of `7cf09b9e` on a new project, after review 1 (M4) found the step unexecuted; both cases' tracks equal the judged runs' exactly. [RERUN.md][rerun] "What a rerun reproduces" says what reproduces exactly and what differs; the calibration import, route tests, replays and renders were not rerun |
 | A second copy of the three runs' captures, with both places and one hash; the report gives the installation size and the times of the import and of each run | met | The second copy: "Mac internal disk", 129 files, checked by SHA-256 ([OUTPUTS.json][outputs] `second_copy`). [REPORT.md][report] "Installation and run times" gives the installation size and the start, end and duration of each judged import, case run, replay, route test and render |
 
 ## REQ-025 — The trial stays within the 5.8.x editor with ordinary rigid bodies and constraints
@@ -296,8 +298,8 @@ commit whose tree they checked.
 
 | Acceptance line | Verdict | Evidence |
 | --- | --- | --- |
-| The report lists every failed or interrupted download, install step, editor start, import, simulation, capture and replay, with cause and log | met | [REPORT.md][report] "Failures and blockers, all kept" lists them with causes, including the failed replay `replay-falling-box-final-1`, the play-every-frame route tests, the scene render's crash and the Xcode 26.1.1 download that never arrived; [CAPTURE-ROUTE.json][route], [IMPORT.json][import] `earlier_runs`, [REPLAY.json][replay] `failed_runs`, [RUNS.json][runs] `earlier_case_runs`, [ENGINE-SIDE-EFFECTS.json][side-effects] and [BLOCKERS.md][blockers] hold the details; the logs are in [OUTPUTS.json][outputs] |
-| A failed run is not silently replaced; a rerun is recorded with its reason | met with a recorded departure | `route-kinematic-6` stays failed ([CAPTURE-ROUTE.md][capture-route]); `pendulum-run-6` is kept as invalid; the six invalid invocations are kept apart ([SESSION.md][session]); `import-calibration-1` to `3` are kept ([IMPORT.json][import]); the rerun `replay-falling-box-final-1b` and its reason are in [REPLAY.json][replay] `failed_runs`; the earlier case runs and their outcomes are in [RUNS.json][runs] `earlier_case_runs` (Departures, 6 to 8) |
+| The report lists every failed or interrupted download, install step, editor start, import, simulation, capture and replay, with cause and log | met | [REPORT.md][report] "Failures and blockers, all kept" lists them with causes, including the failed replay `replay-falling-box-final-1`, the play-every-frame route tests, the scene render's crash and the Xcode 26.1.1 download that never arrived; [CAPTURE-ROUTE.json][route], [IMPORT.json][import] `earlier_runs`, [REPLAY.json][replay] `failed_runs` (added after review 1, M2), [RUNS.json][runs] `earlier_case_runs`, [ENGINE-SIDE-EFFECTS.json][side-effects] and [BLOCKERS.md][blockers] hold the details; the logs are in [OUTPUTS.json][outputs] |
+| A failed run is not silently replaced; a rerun is recorded with its reason | met with a recorded departure | `route-kinematic-6` stays failed ([CAPTURE-ROUTE.md][capture-route]); `pendulum-run-6` is kept as invalid; the six invalid invocations are kept apart ([SESSION.md][session]); `import-calibration-1` to `3` are kept ([IMPORT.json][import]); the rerun `replay-falling-box-final-1b` and its reason are in [REPLAY.json][replay] `failed_runs` (added after review 1, M2); the earlier case runs and their outcomes are in [RUNS.json][runs] `earlier_case_runs` (Departures, 6 to 8) |
 | No historical record, expectation or tolerance changed, apart from the two permitted links | met | `git diff --name-only 8b489fc2...HEAD`: outside the owned paths only [UNREAL-INTEROP.md][interop] (one link) and [docs/README.md][docsreadme] (the index row that REQ-023 asks for); [PRESERVATION.json][preservation]; review 0's records unchanged |
 
 ## Departures
@@ -339,6 +341,12 @@ Each was recorded before this audit, where named.
 11. A relative output path briefly created a folder beside the worktrees, moved within minutes;
     several times were first estimated and later replaced by observed ones.
     [SESSION.md][session] "Corrected slips".
+12. The judged runs' project descriptor was rewritten at 17:05:31Z, during the unjudged
+    `pendulum-run-3`, in the engine's format and to the same content as the current writer's; what
+    made the write is unknown, and the records said until review 1 (M3) that no run accepted the
+    update. No effect on the results was found, and the fresh-checkout rerun reproduced the judged
+    tracks. [ENGINE-SIDE-EFFECTS.json][side-effects] `project_out_of_date`;
+    [FRESH-RERUN.json][fresh-rerun].
 
 ## Not met
 
@@ -348,9 +356,9 @@ amplitude falling from 0.524 rad to 0.299 rad in two periods with damping 0. The
 replay and the falling box passed. The owner closed the trial with this no-go at 17:44:56Z
 ([OWNER-DECISIONS.md][owner-decisions]). The 4- and 8-substep pendulum runs are diagnostics and are
 not judged ([RESULT.json][result]). This is the recorded no-go, not a hidden failure
-([RESULTS.md][results], [PENDULUM.json][pendulum]). The records count the failure under physical
-reconstruction; TRD D10 would count it under capture. Stage 5's go needs both, so the outcome is
-the same ([RUNS.json][runs] `classification_note`).
+([RESULTS.md][results], [PENDULUM.json][pendulum]). Under TRD D10, which the records follow since
+review 1 (M1), the failure is the pendulum's capture result; its physical reconstruction passes
+([RUNS.json][runs] `classification_note`).
 
 **Acceptance lines not met.** None remains. The first draft of this audit, at `fe91e1e3`, found
 seven, and each was answered before the review:
@@ -363,7 +371,7 @@ seven, and each was answered before the review:
 | REQ-024 | images of the simulated scenes | runs `render-falling-box-final-1` and `render-pendulum-final-1`, [RENDERS.json][renders] |
 | REQ-024 | installation size and run times in the report | [REPORT.md][report] "Installation and run times" |
 | REQ-029 | three objects, three runs and the scope's tolerances among the limits | [REPORT.md][report] and [RESULTS.md][results] "Limits" |
-| REQ-030 | the failed replay and the Xcode download in the report | [REPORT.md][report] "Failures and blockers, all kept"; [REPLAY.json][replay] `failed_runs` |
+| REQ-030 | the failed replay and the Xcode download in the report | [REPORT.md][report] "Failures and blockers, all kept"; [REPLAY.json][replay] `failed_runs` (added after review 1, M2) |
 
 The first draft's other observations were answered too:
 - the judged-2 and judged-3 route tests are now in [CAPTURE-ROUTE.json][route];
@@ -415,7 +423,9 @@ The first draft's other observations were answered too:
 [checks]: evidence/CHECKS.json
 [preservation]: evidence/PRESERVATION.json
 [solver]: evidence/SOLVER-SETTINGS.json
+[fresh-rerun]: evidence/FRESH-RERUN.json
 [review1-assignment]: evidence/review-1/ASSIGNMENT.md
+[review1-response]: evidence/review-1/RESPONSE.md
 [renders]: evidence/RENDERS.json
 [review0-1]: evidence/review-0/REVIEW.md
 [review0-2]: evidence/review-0/REVIEW-2.md

@@ -5,7 +5,7 @@
   "engine": {
     "version": "5.8.4-58902052+++UE5+Release-5.8",
     "editor_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
-    "xcode": "27.2 (27B52), outside Epic's stated range 26.0 to 26.3",
+    "xcode": "27.2 (27B52), outside the range 26.0 to 26.3 derived from Epic's statements (minimum 26.0, recommended 26.1.1, 26.4 not compatible)",
     "metal_toolchain": "27B47"
   },
   "judged_runs_commit": "3018e96d",
@@ -13,9 +13,9 @@
     "falling-box:import": true,
     "pendulum:import": true,
     "falling-box:physical_reconstruction": true,
-    "pendulum:physical_reconstruction": false,
+    "pendulum:physical_reconstruction": true,
     "falling-box:capture": true,
-    "pendulum:capture": true,
+    "pendulum:capture": false,
     "falling-box:identity": true,
     "pendulum:identity": true,
     "falling-box:replay": true,
@@ -28,7 +28,7 @@
     },
     "stage_5": {
       "decision": "no-go at the declared settings (1/60 s, no substeps)",
-      "basis": "physical reconstruction failed for the pendulum in all three runs: angle over time 0.228 rad > 0.05 rad, amplitude 0.524 -> 0.299 rad in two periods with damping 0; capture, replay and the falling box passed",
+      "basis": "capture failed for the pendulum in all three runs, because its motion check failed: angle over time 0.228 rad > 0.05 rad, amplitude 0.524 -> 0.299 rad in two periods with damping 0. The pendulum's physical reconstruction passed (proxy, mass, inertia, gravity, constraint frames and axis); the falling box, the route test and the replays passed. Results tabulated as TRD D10 defines them since review 1 (M1); the earlier tabulation counted the angle failure under physical reconstruction, with the same no-go.",
       "separate_gate": "qualification of one wheel and axle before stage 5's car simulation (RH2; D15)",
       "owner_decision": "closed with the no-go at the declared settings (2026-12-01T17:44:56Z); the substepping runs stay diagnostics; DEC-008 unchanged"
     }

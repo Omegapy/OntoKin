@@ -3,12 +3,12 @@
   "task": "TASK-022",
   "meaning": {
     "import": "the run's own judged calibration import passed with its mirror control failing (IMPORT.json: import-calibration-4, 5 or 6), and the case's parts were found and tracked by identity",
-    "physical_reconstruction": "the engine's report of collision, mass, gravity and (pendulum) constraint equals the declaration, and the case's judged check passed",
-    "capture": "the route recorded the case with a regular timeline (check_timeline.py)",
+    "physical_reconstruction": "TRD D10: the setup checks of REQ-014 and REQ-015 with REQ-016. One box proxy per body (COLLISION.json); the engine's report at W_0 of the simulated body's mass, inertia and damping and the world's gravity equals the declaration (setup_check); for the pendulum, the engine's report of the constraint's frames and axis (PENDULUM.json engine_report.constraint_frames, REQ-015 line 2)",
+    "capture": "TRD D10: REQ-018 with the motion checks of REQ-014 and REQ-015. The route recorded the case with a regular timeline (check_timeline.py), and the case's motion check passed (compare.py falling-box or pendulum)",
     "identity": "the capture and its replay pass the identity check",
     "replay": "the replay equals the capture within 0.001 m and 0.001 rad"
   },
-  "classification_note": "These records count the pendulum's motion checks (angle, period) under physical reconstruction. TRD D10 and REQ-015 count motion checks under capture. Under D10 the pendulum's capture result fails and its reconstruction (frames, mass, inertia) passes. The stage 5 no-go is the same either way, because stage 5 needs both.",
+  "classification_note": "Tabulated as TRD D10 defines the five results, since review 1 (finding M1). The pendulum's reconstruction passes (proxy, mass, inertia, gravity, constraint frames) and its capture fails, because its angle check fails. The tabulation at 7cf09b9e and before counted the motion checks under physical reconstruction and showed the reverse; the stage 5 no-go is the same either way, because stage 5 needs reconstruction, capture and replay.",
   "rows": [
     {
       "case": "falling-box",
@@ -24,7 +24,38 @@
         "identity": true,
         "replay": true
       },
-      "check": {
+      "setup_check": {
+        "element": "unreal-falling-box/drop/crate",
+        "engine": {
+          "mass_kg": 1.9999998807907104,
+          "inertia_kg_cm2": [
+            170.8333282470703,
+            216.6666717529297,
+            254.1666717529297
+          ],
+          "gravity_cm_s2": -981.0
+        },
+        "declared": {
+          "mass_kg": 2.0,
+          "inertia_kg_cm2": [
+            170.83333333333331,
+            216.66666666666669,
+            254.16666666666663
+          ],
+          "gravity_cm_s2": -981.0
+        },
+        "relative_tolerance": 1e-06,
+        "checks": {
+          "mass": true,
+          "inertia": true,
+          "damping_zero": true,
+          "gravity": true
+        },
+        "passed": true
+      },
+      "constraint_frames_passed": null,
+      "timeline_regular": true,
+      "motion_check": {
         "passed": true,
         "worst": {
           "height": 0.03270016787284452,
@@ -52,7 +83,38 @@
         "identity": true,
         "replay": true
       },
-      "check": {
+      "setup_check": {
+        "element": "unreal-falling-box/drop/crate",
+        "engine": {
+          "mass_kg": 1.9999998807907104,
+          "inertia_kg_cm2": [
+            170.8333282470703,
+            216.6666717529297,
+            254.1666717529297
+          ],
+          "gravity_cm_s2": -981.0
+        },
+        "declared": {
+          "mass_kg": 2.0,
+          "inertia_kg_cm2": [
+            170.83333333333331,
+            216.66666666666669,
+            254.16666666666663
+          ],
+          "gravity_cm_s2": -981.0
+        },
+        "relative_tolerance": 1e-06,
+        "checks": {
+          "mass": true,
+          "inertia": true,
+          "damping_zero": true,
+          "gravity": true
+        },
+        "passed": true
+      },
+      "constraint_frames_passed": null,
+      "timeline_regular": true,
+      "motion_check": {
         "passed": true,
         "worst": {
           "height": 0.03270016787284452,
@@ -80,7 +142,38 @@
         "identity": true,
         "replay": true
       },
-      "check": {
+      "setup_check": {
+        "element": "unreal-falling-box/drop/crate",
+        "engine": {
+          "mass_kg": 1.9999998807907104,
+          "inertia_kg_cm2": [
+            170.8333282470703,
+            216.6666717529297,
+            254.1666717529297
+          ],
+          "gravity_cm_s2": -981.0
+        },
+        "declared": {
+          "mass_kg": 2.0,
+          "inertia_kg_cm2": [
+            170.83333333333331,
+            216.66666666666669,
+            254.16666666666663
+          ],
+          "gravity_cm_s2": -981.0
+        },
+        "relative_tolerance": 1e-06,
+        "checks": {
+          "mass": true,
+          "inertia": true,
+          "damping_zero": true,
+          "gravity": true
+        },
+        "passed": true
+      },
+      "constraint_frames_passed": null,
+      "timeline_regular": true,
+      "motion_check": {
         "passed": true,
         "worst": {
           "height": 0.03270016787284452,
@@ -103,12 +196,43 @@
       "calibration_import": "import-calibration-4",
       "results": {
         "import": true,
-        "physical_reconstruction": false,
-        "capture": true,
+        "physical_reconstruction": true,
+        "capture": false,
         "identity": true,
         "replay": true
       },
-      "check": {
+      "setup_check": {
+        "element": "unreal-pendulum/swing/pendulum/bar",
+        "engine": {
+          "mass_kg": 0.9999999403953552,
+          "inertia_kg_cm2": [
+            301.3333740234375,
+            301.3333740234375,
+            2.6666665077209473
+          ],
+          "gravity_cm_s2": -981.0
+        },
+        "declared": {
+          "mass_kg": 1.0,
+          "inertia_kg_cm2": [
+            301.3333333333333,
+            301.3333333333333,
+            2.666666666666667
+          ],
+          "gravity_cm_s2": -981.0
+        },
+        "relative_tolerance": 1e-06,
+        "checks": {
+          "mass": true,
+          "inertia": true,
+          "damping_zero": true,
+          "gravity": true
+        },
+        "passed": true
+      },
+      "constraint_frames_passed": true,
+      "timeline_regular": true,
+      "motion_check": {
         "passed": false,
         "worst": {
           "separation": 2.3392005832439243e-05,
@@ -130,12 +254,43 @@
       "calibration_import": "import-calibration-5",
       "results": {
         "import": true,
-        "physical_reconstruction": false,
-        "capture": true,
+        "physical_reconstruction": true,
+        "capture": false,
         "identity": true,
         "replay": true
       },
-      "check": {
+      "setup_check": {
+        "element": "unreal-pendulum/swing/pendulum/bar",
+        "engine": {
+          "mass_kg": 0.9999999403953552,
+          "inertia_kg_cm2": [
+            301.3333740234375,
+            301.3333740234375,
+            2.6666665077209473
+          ],
+          "gravity_cm_s2": -981.0
+        },
+        "declared": {
+          "mass_kg": 1.0,
+          "inertia_kg_cm2": [
+            301.3333333333333,
+            301.3333333333333,
+            2.666666666666667
+          ],
+          "gravity_cm_s2": -981.0
+        },
+        "relative_tolerance": 1e-06,
+        "checks": {
+          "mass": true,
+          "inertia": true,
+          "damping_zero": true,
+          "gravity": true
+        },
+        "passed": true
+      },
+      "constraint_frames_passed": true,
+      "timeline_regular": true,
+      "motion_check": {
         "passed": false,
         "worst": {
           "separation": 2.3392005832439243e-05,
@@ -157,12 +312,43 @@
       "calibration_import": "import-calibration-6",
       "results": {
         "import": true,
-        "physical_reconstruction": false,
-        "capture": true,
+        "physical_reconstruction": true,
+        "capture": false,
         "identity": true,
         "replay": true
       },
-      "check": {
+      "setup_check": {
+        "element": "unreal-pendulum/swing/pendulum/bar",
+        "engine": {
+          "mass_kg": 0.9999999403953552,
+          "inertia_kg_cm2": [
+            301.3333740234375,
+            301.3333740234375,
+            2.6666665077209473
+          ],
+          "gravity_cm_s2": -981.0
+        },
+        "declared": {
+          "mass_kg": 1.0,
+          "inertia_kg_cm2": [
+            301.3333333333333,
+            301.3333333333333,
+            2.666666666666667
+          ],
+          "gravity_cm_s2": -981.0
+        },
+        "relative_tolerance": 1e-06,
+        "checks": {
+          "mass": true,
+          "inertia": true,
+          "damping_zero": true,
+          "gravity": true
+        },
+        "passed": true
+      },
+      "constraint_frames_passed": true,
+      "timeline_regular": true,
+      "motion_check": {
         "passed": false,
         "worst": {
           "separation": 2.3392005832439243e-05,
@@ -483,9 +669,9 @@
     "falling-box:import": true,
     "pendulum:import": true,
     "falling-box:physical_reconstruction": true,
-    "pendulum:physical_reconstruction": false,
+    "pendulum:physical_reconstruction": true,
     "falling-box:capture": true,
-    "pendulum:capture": true,
+    "pendulum:capture": false,
     "falling-box:identity": true,
     "pendulum:identity": true,
     "falling-box:replay": true,

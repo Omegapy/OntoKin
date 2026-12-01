@@ -197,7 +197,8 @@ A replay drives the same bodies from a level sequence built in memory from a jud
 - one transform key per captured sample, at frame round(60 t) of a 60 fps sequence;
 - the engine quaternion turned into the engine's rotator.
 
-Physics and collision are off on every part, so nothing is simulated. The replay is recorded by
+Physics is off on every part, so nothing is simulated. Collision is off in the editor world; the
+simulation world's copies keep collision on (replay-setup.json, `physics_during_replay`). The replay is recorded by
 the same route as the cases. W_0 is the world time of the callback that places the sequence at
 frame 0 (a jump) and starts it playing. The replay's times are then t = W_s + τ - W_0, on the
 original capture's timeline.

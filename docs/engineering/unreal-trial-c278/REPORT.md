@@ -34,6 +34,7 @@ stops. The numbers and their evidence are in [RESULTS.md](RESULTS.md); each run'
 | Route | Take Recorder in Simulate In Editor, its time mapping, two judged route tests | [CAPTURE-ROUTE.md](CAPTURE-ROUTE.md), [CAPTURE-ROUTE.json](evidence/CAPTURE-ROUTE.json) |
 | Cases | Falling box, control gravity and pendulum, three runs each from one commit; replays; identity | [RUNS.json](evidence/RUNS.json) and the case files |
 | Records | Result, boundary document, rerun steps, outputs with a second copy | RESULTS.md, [BOUNDARY.md](../unreal-editor-boundary/BOUNDARY.md), [RERUN.md](RERUN.md) |
+| Rerun | RERUN.md followed from a fresh checkout of the review candidate on a new project: both cases' tracks reproduce exactly | [FRESH-RERUN.json](evidence/FRESH-RERUN.json) |
 
 Preparation ran from 02:52Z to 16:24:37Z on 2026-12-01. Most of that was waiting for the owner's
 steps (B1 and B2). The trial itself ran from 16:24:37Z to 18:12Z, one prepared-environment day of
@@ -72,6 +73,8 @@ scene images.
 | `route-physics-judged-3` | 17:15:25Z | 17:15:46Z | 20.7 | 0 |
 | `render-falling-box-final-1` | 18:10:04Z | 18:11:05Z | 60.6 | 1 |
 | `render-pendulum-final-1` | 18:11:05Z | 18:12:04Z | 58.8 | 0 |
+| `rerun-falling-box-1` (fresh checkout, not judged) | 18:41:49Z | 18:42:14Z | 25.4 | 0 |
+| `rerun-pendulum-1` (fresh checkout, not judged) | 18:42:24Z | 18:42:46Z | 21.8 | 0 |
 
 
 ## Failures and blockers, all kept
@@ -114,8 +117,11 @@ scene images.
   day; 21 name this session's application, and the owner reported four. The launch form was
   changed, and runs now exit cleanly. The last dialog, at 18:11:13Z, came from the falling box's
   scene render ([ENGINE-SIDE-EFFECTS.json](evidence/ENGINE-SIDE-EFFECTS.json)).
-- **The out-of-date project prompt** came from missing plugin platform lists. It was fixed, and no
-  run accepted it.
+- **The out-of-date project prompt** came from missing plugin platform lists. The judged runs'
+  project descriptor was rewritten at 17:05:31Z, during the unjudged `pendulum-run-3`, by an
+  unknown cause; the records said until review 1 that no run accepted the update. No effect on the
+  results was found, and the writer now includes the lists
+  ([ENGINE-SIDE-EFFECTS.json](evidence/ENGINE-SIDE-EFFECTS.json), `project_states`).
 - **The session's own slips** are recorded in [SESSION.md](../../workflow/tasks/C278/SESSION.md):
   - estimated times, all replaced by observed ones;
   - a relative output path;
@@ -134,19 +140,26 @@ scene images.
   beside the run that made it, and OUTPUTS.json lists them.
 - The capture mapping and the recording settings were revised before the judged runs, each recorded
   in CAPTURE-ROUTE.md before the run it governs.
+- The judged runs' project descriptor was rewritten at 17:05:31Z by an unknown cause, during an
+  unjudged run, to the same content as the current writer's; review 1 found it (M3).
+- The rerun from a fresh checkout was planned for review 1, which could not start an editor; it was
+  run after review 1 (M4), and it reproduced both cases' tracks exactly.
 
 ## Limits
 
-- One host (Mac Studio, Apple M3 Ultra, macOS 26.6.2), one build, and an Xcode outside Epic's stated
-  range.
+- One host (Mac Studio, Apple M3 Ultra, macOS 26.6.2), one build, and an Xcode outside the range
+  derived from Epic's statements (minimum 26.0, 26.4 not compatible).
 - Three objects (the calibration object, the falling box, the pendulum) and three judged runs of
   each case.
 - The tolerances are the scope's own choices, declared in
   [REFERENCE-AND-TOLERANCES.md](REFERENCE-AND-TOLERANCES.md) before the runs. They are not a measure
   of the engine's accuracy in general.
-- The pendulum's motion checks are counted under physical reconstruction. TRD D10 counts them under
-  capture, and the stage 5 outcome is the same either way ([RUNS.json](evidence/RUNS.json),
+- The five results follow TRD D10: the pendulum's reconstruction passes and its capture fails on
+  the angle check. Until review 1 the records counted that failure under physical reconstruction;
+  the stage 5 outcome is the same either way ([RUNS.json](evidence/RUNS.json),
   `classification_note`).
+- Each collision proxy was fitted to its visual mesh; a proxy that differs from the mesh was not
+  tested.
 - An unattended editor with a window, in Simulate In Editor; fully headless operation was not
   tested.
 - Plain rigid bodies, one box contact and one hinge. No wheel, axle, vehicle or car; no Chaos
