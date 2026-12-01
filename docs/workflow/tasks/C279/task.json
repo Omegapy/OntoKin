@@ -529,7 +529,7 @@
         "TASK-006",
         "TASK-007"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "STATUS.md",
         "docs/workflow/CURRENT.json",
@@ -2063,7 +2063,26 @@
       ]
     }
   ],
-  "checks": [],
+  "checks": [
+    {
+      "name": "documentation verifier (opening candidate 4418ed0e and resulting main cbcd5189)",
+      "command": "python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/stage3-first-shell-c279/INTEGRATION.json"
+      ]
+    },
+    {
+      "name": "workflow check (opening candidate 4418ed0e and resulting main cbcd5189)",
+      "command": "python tools/chat_workflow.py check",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/stage3-first-shell-c279/INTEGRATION.json"
+      ]
+    }
+  ],
   "completion": {
     "implementation_commit": null,
     "merge_commit": null,
@@ -2071,7 +2090,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "PHASE-002: refresh README's summary (TASK-006), reconcile issue #296 (TASK-007), and integrate the opening records under the lease (TASK-008); in parallel, the repair's worktree (PHASE-003).",
+  "next_action": "PHASE-003 on work/c279-identity-comparison in ../OntoKin-worktrees/c279-repair: TASK-009 counting harness and the base revision's counted run on the 103-part assembly; then the design note (TASK-010). Beside it, PHASE-005 on this branch: the tolerance table (TASK-018).",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/305",
   "sources": {
     "requirements": {
@@ -2156,9 +2175,24 @@
       "role": "the scope's first work branch (DEC-002): opening records, geometry, interface, prepared project, sessions' records, checkpoint",
       "start": "dfe923caf2bc5a1c9cfd5b8e8ec2e909de279f29",
       "disposition": "active"
+    },
+    {
+      "name": "work/c279-opening",
+      "owner": "c279-d2e0120f8aa7",
+      "role": "head branch of PR306 only, pushed at 4418ed0e",
+      "start": "4418ed0e551d4626fc5a7777e3bc4888c7be9101",
+      "disposition": "deleted by GitHub on merge"
     }
   ],
-  "integrations": [],
+  "integrations": [
+    {
+      "name": "opening records",
+      "pull_request": "https://github.com/Omegapy/OntoKin/pull/306",
+      "merge_commit": "ccebe0d146e10b3683747cb45bec9a1b94f02098",
+      "lease": "acquired 7757d59b, released cbcd5189",
+      "record": "docs/engineering/stage3-first-shell-c279/INTEGRATION.json"
+    }
+  ],
   "issue_296_reconciliation": {
     "read": [
       "docs/workflow/tasks/C276/task.json (status done; all eight required checks passed; PR297 merged at ed310ef5; branch deleted)",
