@@ -27,6 +27,12 @@ stopped before any script, after RequestExit(1), and the process still exited wi
 therefore succeeds only if every file named by --expect exists in the run directory afterwards,
 and the process exits with 0.
 
+Two launch forms exist. The default, -ExecutePythonScript, suits a script that does its work and
+returns: the Python plugin then issues QUIT_EDITOR by itself once the editor is idle, which cut off
+a tick-driven script after its second step (run import-calibration-2). With --launch exec-cmds the
+script is started by -ExecCmds="py SCRIPT" instead, which does not quit by itself; the script then
+quits the editor when its last step is done, and --timeout-s ends a run that hangs.
+
 The installed 5.8.4 editor also crashes in its static teardown after it logs "LogExit: Exiting."
 (Slate text layout, ICU BiDi close), with any renderer, and then exits with 1. With
 --allow-shutdown-crash, such an exit counts as a success when the log shows "LogExit: Exiting."
@@ -104,6 +110,7 @@ def main() -> int:
     parser.add_argument("--no-xcode", action="store_true", help="do not set DEVELOPER_DIR even if Xcode 26.1.1 is present")
     parser.add_argument("--allow-shutdown-crash", action="store_true",
                         help="count a non-zero exit after 'LogExit: Exiting.' as a success when the expected files exist")
+    parser.add_argument("--launch", choices=["execute-python-script", "exec-cmds"], default="execute-python-script")
     parser.add_argument("--timeout-s", type=float, default=5400.0)
     args = parser.parse_args()
 
@@ -128,13 +135,16 @@ def main() -> int:
         overrides[key] = value
     env = dict(os.environ)
     env.update(overrides)
-    command = [str(EDITOR), str(project), f"-ExecutePythonScript={script}", f"-LocalDataCachePath={DDC}", *FLAGS,
-               *args.extra_arg]
+    if " " in str(script):
+        raise SystemExit("the script path must not contain spaces")
+    launch = f"-ExecutePythonScript={script}" if args.launch == "execute-python-script" else f'-ExecCmds=py {script}'
+    command = [str(EDITOR), str(project), launch, f"-LocalDataCachePath={DDC}", *FLAGS, *args.extra_arg]
 
     record = {
         "schema": "ontokin.c278.editor-run/1",
         "command": command,
         "environment_overrides": overrides,
+        "launch": args.launch,
         "script_sha256": sha256(script),
         "editor_sha256": sha256(EDITOR),
         "developer_tools": developer_tools(env),

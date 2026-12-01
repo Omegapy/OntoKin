@@ -1,0 +1,33 @@
+{
+  "schema": "ontokin.c278.identity-lookup/1",
+  "task": "TASK-015",
+  "case": "calibration",
+  "source": "../OntoKin-local/c278/runs/import-calibration-4/identity-lookup.json (location label)",
+  "source_sha256": "sha256:cf300e0cd01963eb0c09d6c2daddda851c8b8eafb75f09f9147ec72f81a6da60",
+  "rule": "each source part's element ID maps to the only actor that Interchange labelled with the part's GLB node name, confirmed by location within 0.1 cm of the delivered pose; the actor is tagged 'ontokin:<element-id>'",
+  "lookup": {
+    "unreal-calibration/calibration/rig": {
+      "engine_object": "/Temp/Untitled_2.Untitled:PersistentLevel.calibration_node_0",
+      "label": "rig",
+      "glb_node": 0,
+      "glb_node_name": "rig",
+      "matched_by": "the only actor labelled as Interchange labels the GLB node name, confirmed by location within 0.1 cm of the delivered pose"
+    },
+    "unreal-calibration/calibration/rig/arm": {
+      "engine_object": "/Temp/Untitled_2.Untitled:PersistentLevel.calibration_node_2",
+      "label": "rig_arm",
+      "glb_node": 2,
+      "glb_node_name": "rig.arm",
+      "matched_by": "the only actor labelled as Interchange labels the GLB node name, confirmed by location within 0.1 cm of the delivered pose"
+    },
+    "unreal-calibration/calibration/rig/column": {
+      "engine_object": "/Temp/Untitled_2.Untitled:PersistentLevel.calibration_node_1",
+      "label": "rig_column",
+      "glb_node": 1,
+      "glb_node_name": "rig.column",
+      "matched_by": "the only actor labelled as Interchange labels the GLB node name, confirmed by location within 0.1 cm of the delivered pose"
+    }
+  },
+  "problems": [],
+  "note": "engine object paths are for reference within one editor session; every capture and comparison keys tracks by the element ID"
+}

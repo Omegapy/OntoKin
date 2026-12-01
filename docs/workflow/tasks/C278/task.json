@@ -647,7 +647,7 @@
         "TASK-012",
         "TASK-014"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/scripts/README.md",
         "docs/engineering/unreal-trial-c278/evidence/IMPORT.json",
@@ -665,7 +665,9 @@
         "Run the import by its one command and read the measured dimensions, positions, orientations and pivots of each part against the source values and the tolerances of the record.",
         "Run the control with a mirrored axis and expect the check to fail.",
         "Compare the count and the identities of the imported objects with the source parts of the sidecar, and look at the fixed-view images."
-      ]
+      ],
+      "verification_result": "2026-12-01T16:37:28Z to 16:38:46Z, run import-calibration-4: compare.py import passed for all three parts (position and rotation error 0, size, vertex and normal errors at most 1.9e-8 m and 1.5e-8 rad, pivot sites exact, materials equal, revision equal); the mirrored control failed (position errors 0.70 to 0.81 m); identity: three source parts, three actors, no problem; the fixed-view renders were viewed and show the source's colors, sizes and arrangement, and are pixel-identical between two passes. Earlier runs 1 to 3 found three engine behaviours, recorded in IMPORT.json.",
+      "note": "Renders stay in the run's own folder runs/import-calibration-4/renders instead of the planned renders/calibration/, so that each image stays beside the run that made it."
     },
     {
       "id": "TASK-016",
@@ -1191,7 +1193,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-015: write scripts/editor/import_case.py (Interchange import_scene of the delivered calibration GLB into a new level, measurement of each part's transform, mesh vertices, normals and material values, identity tags and IDENTITY-LOOKUP, fixed-view scene-capture renders), run it with run_editor.py, then compare/compare.py import with and without --mirrored, and record IMPORT.json and IDENTITY-LOOKUP.json.",
+  "next_action": "TASK-016: give the falling box and the pendulum their declared box collision proxies, masses, damping and inertia settings in the editor, read back each body's collision and mass properties into COLLISION.json; then TASK-017, the recording route (Take Recorder first) and its test with a prescribed motion.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/299",
   "sources": {
     "requirements": {

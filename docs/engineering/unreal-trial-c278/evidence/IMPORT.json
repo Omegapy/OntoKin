@@ -1,0 +1,256 @@
+{
+  "schema": "ontokin.c278.import/1",
+  "task": "TASK-015",
+  "case": "calibration",
+  "status": "passed",
+  "run": {
+    "location": "../OntoKin-local/c278/runs/import-calibration-4",
+    "started_at_utc": "2026-12-01T16:37:28Z",
+    "ended_at_utc": "2026-12-01T16:38:46Z",
+    "duration_s": 78.5,
+    "exit_code": 0,
+    "launch": "exec-cmds",
+    "script": "scripts/editor/import_case.py",
+    "script_sha256": "72040d1ad027a4294e0f3b14d7dcc6f5c3100ceb58cafd7080df80d9c8729a5e",
+    "editor_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
+    "developer_tools": {
+      "xcode_select_print_path": "/Applications/Xcode.app/Contents/Developer",
+      "xcodebuild_version": "Xcode 27.2\nBuild version 27B52",
+      "metal_version": [
+        "Apple metal version 32023.922 (metalfe-32023.922.4)"
+      ]
+    }
+  },
+  "command": "scripts/host/run_editor.py --project ../OntoKin-local/c278/project/trial-1/C278Trial.uproject --script scripts/editor/import_case.py --run-dir ../OntoKin-local/c278/runs/import-calibration-4 --launch exec-cmds --env C278_CASE=calibration --env C278_INPUTS=../OntoKin-local/c278/inputs/delivery-1 --expect import-measurement.json --expect identity-lookup.json --allow-shutdown-crash --timeout-s 900",
+  "inputs": {
+    "glb_sha256": "sha256:c915b70215144bce9f45bc36c75129ccdc912fd1ad5996ee1715050c828f670c",
+    "sidecar_sha256": "sha256:1f009da5b6ba6ace59a0561aaaf2552c3880544c3b6df862027922ebcb4fdd9f",
+    "accepted_revision": "sha256:3526317a654d91a492750835548652ca6d4fac7727631333d042ff9e101c7975",
+    "checked_in_editor": "the GLB's SHA-256 equals the sidecar's bound artifact before the import"
+  },
+  "engine_route": "Interchange InterchangeManager.import_scene with ImportAssetParameters(is_automated=True) into /Game/C278/calibration/Imported, on a blank map from EditorLoadingAndSavingUtils.new_blank_map that is never saved",
+  "placed": {
+    "root": "one Actor labelled 'Calibration' (the GLB scene's name) at the identity transform",
+    "parts": [
+      {
+        "label": "rig",
+        "class": "StaticMeshActor",
+        "parent": "Calibration",
+        "static_mesh": "/Game/C278/calibration/Imported/calibration/StaticMeshes/box.box"
+      },
+      {
+        "label": "rig_column",
+        "class": "StaticMeshActor",
+        "parent": "Calibration",
+        "static_mesh": "/Game/C278/calibration/Imported/calibration/StaticMeshes/box1.box1"
+      },
+      {
+        "label": "rig_arm",
+        "class": "StaticMeshActor",
+        "parent": "Calibration",
+        "static_mesh": "/Game/C278/calibration/Imported/calibration/StaticMeshes/box2.box2"
+      }
+    ],
+    "materials": "one MaterialInstanceConstant per GLB material, parent /InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+    "labels": "Interchange labels each actor with the GLB node name, every character other than a letter, a digit or '_' replaced by '_' ('rig.arm' becomes 'rig_arm')"
+  },
+  "check": {
+    "command": "compare/compare.py import import-measurement.json --inputs ../OntoKin-local/c278/inputs/delivery-1 --glb-parts glb-parts.json",
+    "exit_code": 0,
+    "glb_parts": "scripts/host/glb_parts.py of the delivered GLB (sha256 c915b70215144bce9f45bc36c75129ccdc912fd1ad5996ee1715050c828f670c)",
+    "tolerances": {
+      "length_m": 0.001,
+      "rotation_rad": 0.001
+    },
+    "passed": true,
+    "identity": {
+      "passed": true,
+      "tracks": [
+        "unreal-calibration/calibration/rig",
+        "unreal-calibration/calibration/rig/arm",
+        "unreal-calibration/calibration/rig/column"
+      ],
+      "duplicates": [],
+      "missing": [],
+      "unknown": [],
+      "exchanged": [],
+      "engine_objects_with_two_keys": []
+    },
+    "revision_equal": true,
+    "parts": {
+      "unreal-calibration/calibration/rig": {
+        "position_error_m": 0.0,
+        "rotation_error_rad": 3.062167764302824e-16,
+        "size_error_m": 1.1102230246251565e-16,
+        "local_origin_offset_m": 8.36453368460804e-18,
+        "pivot_site_error_m": 2.7755575615628914e-17,
+        "vertex_error_m": 3.0719531473598815e-09,
+        "normal_max_angle_rad": 1.4901161193847656e-08,
+        "normal_method": "for each GLB vertex, the smallest angle to an engine normal at a coinciding vertex (1e-4 m), mapped to world; the largest over all vertices is reported",
+        "passed": true,
+        "material": {
+          "source": {
+            "baseColorFactor": [
+              0.8,
+              0.1,
+              0.1,
+              1.0
+            ],
+            "metallicFactor": 0.0,
+            "roughnessFactor": 0.7
+          },
+          "engine": {
+            "baseColorFactor": [
+              0.800000011920929,
+              0.10000000149011612,
+              0.10000000149011612,
+              1.0
+            ],
+            "metallicFactor": 0.0,
+            "roughnessFactor": 0.699999988079071
+          },
+          "differences": {}
+        }
+      },
+      "unreal-calibration/calibration/rig/arm": {
+        "position_error_m": 0.0,
+        "rotation_error_rad": 2.285625729237046e-16,
+        "size_error_m": 1.0408340855860843e-16,
+        "local_origin_offset_m": 0.0,
+        "pivot_site_error_m": 5.551115123125783e-17,
+        "vertex_error_m": 8.330002884107956e-10,
+        "normal_max_angle_rad": 0.0,
+        "normal_method": "for each GLB vertex, the smallest angle to an engine normal at a coinciding vertex (1e-4 m), mapped to world; the largest over all vertices is reported",
+        "passed": true,
+        "material": {
+          "source": {
+            "baseColorFactor": [
+              0.1,
+              0.2,
+              0.8,
+              1.0
+            ],
+            "metallicFactor": 0.0,
+            "roughnessFactor": 0.7
+          },
+          "engine": {
+            "baseColorFactor": [
+              0.10000000149011612,
+              0.20000000298023224,
+              0.800000011920929,
+              1.0
+            ],
+            "metallicFactor": 0.0,
+            "roughnessFactor": 0.699999988079071
+          },
+          "differences": {}
+        }
+      },
+      "unreal-calibration/calibration/rig/column": {
+        "position_error_m": 0.0,
+        "rotation_error_rad": 9.404459151773028e-11,
+        "size_error_m": 1.907348640139972e-08,
+        "local_origin_offset_m": 1.0971354589302191e-17,
+        "pivot_site_error_m": 8.455907995146727e-12,
+        "vertex_error_m": 3.716605885709421e-09,
+        "normal_max_angle_rad": 1.4901161193847656e-08,
+        "normal_method": "for each GLB vertex, the smallest angle to an engine normal at a coinciding vertex (1e-4 m), mapped to world; the largest over all vertices is reported",
+        "passed": true,
+        "material": {
+          "source": {
+            "baseColorFactor": [
+              0.1,
+              0.65,
+              0.2,
+              1.0
+            ],
+            "metallicFactor": 0.0,
+            "roughnessFactor": 0.7
+          },
+          "engine": {
+            "baseColorFactor": [
+              0.10000000149011612,
+              0.6499999761581421,
+              0.20000000298023224,
+              1.0
+            ],
+            "metallicFactor": 0.0,
+            "roughnessFactor": 0.699999988079071
+          },
+          "differences": {}
+        }
+      }
+    }
+  },
+  "mirror_control": {
+    "command": "the same check with --mirrored (engine Y negated)",
+    "exit_code": 1,
+    "passed": false,
+    "parts": {
+      "unreal-calibration/calibration/rig": {
+        "position_error_m": 0.699999988079071,
+        "rotation_error_rad": 0.7227506864619433,
+        "pivot_site_error_m": 0.6222553722754878,
+        "vertex_error_m": 0.7680851727808099,
+        "passed": false
+      },
+      "unreal-calibration/calibration/rig/arm": {
+        "position_error_m": 0.8144567012786865,
+        "rotation_error_rad": 1.9613660674866926,
+        "pivot_site_error_m": 0.6439473936348687,
+        "vertex_error_m": 0.8221740630820226,
+        "passed": false
+      },
+      "unreal-calibration/calibration/rig/column": {
+        "position_error_m": 0.7895663976669312,
+        "rotation_error_rad": 1.656484319161336,
+        "pivot_site_error_m": 0.903794088918388,
+        "vertex_error_m": 0.8336860451137478,
+        "passed": false
+      }
+    },
+    "meaning": "the check fails when the declared conversion is replaced by its mirror, so it can tell the two apart"
+  },
+  "conversion_confirmed": "p_engine = 100 P p_source (P swaps Y and Z); engine quaternion (x, y, z, w) = (-x, -z, -y, w) of the source's; box size (a, b, c) m -> (100 a, 100 c, 100 b) cm; the part origin stays at the mesh's center; material factors unchanged",
+  "renders": {
+    "location": "../OntoKin-local/c278/runs/import-calibration-4/renders (location label); the plan's target folder renders/calibration/ is replaced by the run's own folder, so that each image stays beside the run that made it",
+    "views": [
+      "front",
+      "side",
+      "top",
+      "three-quarter"
+    ],
+    "kinds": {
+      "unlit": "final color with the Lighting show flag off",
+      "lit": "final color under a key light with shadows and a fill light without"
+    },
+    "size_px": [
+      1280,
+      720
+    ],
+    "passes": "two passes 20 s apart, after 40 s: every image is pixel-identical in RGB between the passes (the lit files are byte-identical; the unlit files differ in encoding only)",
+    "inspection": "viewed by this session on 2026-12-01: the red rig box, the green column and the blue arm appear with their source colors, sizes and arrangement in every view; in the lit front view one face of the rig lies in shadow and shows black, and the unlit view shows the whole silhouette"
+  },
+  "engine_findings": [
+    "LevelEditorSubsystem.new_level could not save the new level ('Failed to save the new level') and the editor then crashed with SIGBUS in SaveWorld (run import-calibration-1); the import runs on an unsaved blank map instead",
+    "with -ExecutePythonScript the Python plugin issues QUIT_EDITOR by itself once the script file has returned and the editor is idle, which ended a tick-driven script after its second step (run import-calibration-2); tick-driven scripts are started with -ExecCmds='py SCRIPT'",
+    "Interchange renames GLB node names in actor labels (run import-calibration-3); the identity lookup applies that rule and confirms each match by location",
+    "the scene capture source SCS_BASE_COLOR gave blank white images (run import-calibration-3); the unlit view uses the Lighting show flag instead",
+    "the import logs 'degenerate tangent bases' for each box mesh and sets the Nanite usage flag on each material; neither changes the measured geometry or material values"
+  ],
+  "earlier_runs": [
+    {
+      "run": "import-calibration-1",
+      "outcome": "stopped at new_level (crash in SaveWorld); no measurement"
+    },
+    {
+      "run": "import-calibration-2",
+      "outcome": "the editor quit by itself after the import step; no measurement"
+    },
+    {
+      "run": "import-calibration-3",
+      "outcome": "measured 'rig' only (label rule), base-color renders blank, lit renders framed on one part; kept as evidence of the label rule"
+    }
+  ],
+  "identity_lookup": "evidence/IDENTITY-LOOKUP.json"
+}

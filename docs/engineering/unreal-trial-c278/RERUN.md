@@ -67,9 +67,25 @@ Every editor step runs through one command form:
 | --- | --- | --- | --- |
 | First start | `scripts/editor/probe.py` | `probe.json` | TASK-009 |
 | Engine settings | `scripts/editor/settings.py` | `settings.json` | TASK-014 |
+| Import of one object | `scripts/editor/import_case.py`, with `--launch exec-cmds --env C278_CASE=calibration --env C278_INPUTS=OntoKin-local/c278/inputs/NAME` | `import-measurement.json`, `identity-lookup.json`, `renders/` | TASK-015 |
 
-The import, the collision check, the capture route, the three cases and the replay are added
-here as their scripts are committed and run.
+Tick-driven scripts, which wait for the editor between their steps, are started with
+`--launch exec-cmds`. With the default `-ExecutePythonScript` the Python plugin quits the editor
+by itself once the script file has returned.
+
+The import is checked on the host:
+
+```bash
+.venv/bin/python -B docs/engineering/unreal-trial-c278/scripts/host/glb_parts.py \
+    OntoKin-local/c278/inputs/NAME/calibration/calibration.glb --out RUN/glb-parts.json
+.venv/bin/python -B docs/engineering/unreal-trial-c278/compare/compare.py import \
+    RUN/import-measurement.json --inputs OntoKin-local/c278/inputs/NAME --glb-parts RUN/glb-parts.json
+```
+
+The same command with `--mirrored` is the control, and it must fail.
+
+The collision check, the capture route, the three cases and the replay are added here as their
+scripts are committed and run.
 
 ## Where the engine writes outside OntoKin-local
 

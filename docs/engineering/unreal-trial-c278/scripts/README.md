@@ -10,6 +10,9 @@ There are two kinds of script, and they never share an interpreter (REQ-009).
   - `run_editor.py` starts the pinned editor unattended with one editor script, as a separate
     process. It keeps the derived-data cache in `OntoKin-local/c278/ddc` through the engine's own
     override, and writes the editor's output and a `run.json` record into a new run directory.
+  - `glb_parts.py` reads each part's vertices, normals and node pose from a delivered GLB, for
+    the import check.
+  - `record_outputs.py` adds the files of one run directory to `evidence/OUTPUTS.json`.
 - **`editor/`** runs inside the Unreal Engine 5.8.4 editor, in its embedded Python, and uses only
   what the engine ships. These scripts set up and orchestrate the scene. They do not record
   motion: an engine-side route records it ([CAPTURE-ROUTE.md](../CAPTURE-ROUTE.md)).
@@ -17,6 +20,9 @@ There are two kinds of script, and they never share an interpreter (REQ-009).
     (TASK-009).
   - `settings.py` reads back the project's physics, frame-rate and gravity settings, and the
     signatures of the engine functions that the later scripts call (TASK-014).
+  - `import_case.py` imports one delivered object into an unsaved blank map with Interchange. It
+    measures each part, tags its identity, and renders fixed views (TASK-015). It runs one step per
+    editor tick and is started with `--launch exec-cmds`.
   - `c278_convert.py` holds the declared conversions, and `c278_editor.py` the shared helpers.
 
 [RERUN.md](../RERUN.md) gives the command form for every editor run.
