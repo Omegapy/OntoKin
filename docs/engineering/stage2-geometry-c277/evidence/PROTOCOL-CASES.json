@@ -1,0 +1,62 @@
+{
+ "schema": "ontokin.c277.protocol-cases/1",
+ "revision": "5e64728a",
+ "test": "tests/test_authoring_mcp_cases_parametric.py",
+ "command": "C277_CASES_OUT=../OntoKin-local/c277/protocol-cases/run-5e64728a .venv/bin/python -m unittest discover -s tests -p 'test_authoring_mcp_cases_parametric.py' -v",
+ "through": "python -m ontokin.authoring serve as a child process, a scripted client over standard input and output, no model",
+ "specimen": "examples/authoring/wheel-tire (profile parametric-0.1)",
+ "run": {
+  "location_label": "OntoKin-local/c277/protocol-cases/run-5e64728a",
+  "cases_jsonl": {
+   "sha256": "d202ee9df27e56ae827b29b4277bc44eabca710962d9528739ea3f1e2de1d450",
+   "bytes": 674
+  },
+  "log": {
+   "sha256": "d5e6f18df3f0fe182823eaf861379359d8165f2a3e9464876f464f4d36c9aabf",
+   "bytes": 1140
+  }
+ },
+ "outcome": "6 of 6 passed",
+ "cases": [
+  {
+   "case": "timeout",
+   "first": "unknown",
+   "reconciled": "accepted"
+  },
+  {
+   "case": "lost-response",
+   "first": "unknown",
+   "reconciled": "accepted",
+   "repeated_same_identity": "unknown"
+  },
+  {
+   "case": "stale-revision",
+   "reason": "stale_revision"
+  },
+  {
+   "case": "invalid-dimension",
+   "reason": "invalid_candidate",
+   "codes": [
+    "OKL-E-PARAMETRIC-VALIDITY"
+   ],
+   "accepted_unchanged": true
+  },
+  {
+   "case": "state-and-discovery",
+   "profile": "parametric-0.1",
+   "destination": "ontokin.parametric-glb/0.1",
+   "discovered": [
+    "revolve"
+   ]
+  },
+  {
+   "case": "accepted-edit",
+   "outer_radius_before": 0.31595,
+   "outer_radius_after": 0.3262,
+   "result_bytes": 1527,
+   "glb_bytes": 808536,
+   "sidecar_contract": "ontokin.semantic-export/0.2"
+  }
+ ],
+ "also": "C276's 13 executed protocol cases (tests/test_authoring_mcp_cases.py) pass unchanged in the authoring suite."
+}

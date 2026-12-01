@@ -2,6 +2,6 @@
 
 # inspect
 
-inspect takes the service's selector (for example {"path": "first.fingers[\"middle\"].length"} or {"kind": "object"}) and field groups (for example ["identity", "values"]). It returns at most 20 items and a cursor for the next page. Use a narrow selector; the full state is available page by page. discover lists the language catalog of construction-0.1 with a text filter.
+inspect takes the service's selector (for example {"path": "first.fingers[\"middle\"].length"} or {"kind": "object"}) and field groups (for example ["identity", "values"]). It returns at most 20 items and a cursor for the next page. Use a narrow selector; the full state is available page by page. discover lists the language catalog of the project's source profile with a text filter.
 
 Operations: discover, inspect.

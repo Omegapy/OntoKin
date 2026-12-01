@@ -1,0 +1,131 @@
+ontokin "0.2";
+module InstrumentHousing @ "instrument-housing";
+profile "parametric-0.1";
+
+// C277 specimen 3, the non-car object: a small instrument housing built from the same operations as
+// the car specimens. Its shell is a section loft of four closed, rounded sections along +Z with
+// flat caps at the back and the front and a display window on its top face, the region of whole
+// parameter cells between the sections "window-rear" and "window-front" and the knots "top-right"
+// and "top-left"; with the window it is declared an open surface. A chrome bezel ring, a closed
+// solid of revolution, sits on the front cap. No part of it belongs to the car's design.
+
+public class Shell @ "shell" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param half_width @ "half-width": Length = 60[mm];
+    public param half_height @ "half-height": Length = 40[mm];
+    public param depth @ "depth": Length = 150[mm];
+    public param corner @ "corner": Length = 15[mm];
+    public param belly @ "belly": Length = 6[mm];
+    public param window_rear @ "window-rear": Length = 40[mm];
+    public param window_front @ "window-front": Length = 110[mm];
+    public param color @ "color": Color = rgba(0.12, 0.2, 0.32, 1);
+    public param metallic @ "metallic": Real = 0.0;
+    public param roughness @ "roughness": Real = 0.5;
+    geometry = section_loft("shell", "open_surface", "both", 8, 10,
+        material("paint", self.color, self.metallic, self.roughness),
+        section("back", 0[m], cubic_profile("closed",
+            knot("right-low", vec3(self.half_width, -self.half_height + self.corner, 0[m]), "smooth"),
+            knot("right-high", vec3(self.half_width, self.half_height - self.corner, 0[m]), "smooth"),
+            knot("top-right", vec3(self.half_width - self.corner, self.half_height, 0[m]), "smooth"),
+            knot("top-left", vec3(-self.half_width + self.corner, self.half_height, 0[m]), "smooth"),
+            knot("left-high", vec3(-self.half_width, self.half_height - self.corner, 0[m]), "smooth"),
+            knot("left-low", vec3(-self.half_width, -self.half_height + self.corner, 0[m]), "smooth"),
+            knot("bottom-left", vec3(-self.half_width + self.corner, -self.half_height, 0[m]), "smooth"),
+            knot("bottom-right", vec3(self.half_width - self.corner, -self.half_height, 0[m]), "smooth"))),
+        section("window-rear", self.window_rear, cubic_profile("closed",
+            knot("right-low", vec3(self.half_width + self.belly, -self.half_height + self.belly + self.corner, 0[m]), "smooth"),
+            knot("right-high", vec3(self.half_width + self.belly, self.half_height + self.belly - self.corner, 0[m]), "smooth"),
+            knot("top-right", vec3(self.half_width + self.belly - self.corner, self.half_height + self.belly, 0[m]), "smooth"),
+            knot("top-left", vec3(-self.half_width + self.belly + self.corner, self.half_height + self.belly, 0[m]), "smooth"),
+            knot("left-high", vec3(-self.half_width + self.belly, self.half_height + self.belly - self.corner, 0[m]), "smooth"),
+            knot("left-low", vec3(-self.half_width + self.belly, -self.half_height + self.belly + self.corner, 0[m]), "smooth"),
+            knot("bottom-left", vec3(-self.half_width + self.belly + self.corner, -self.half_height + self.belly, 0[m]), "smooth"),
+            knot("bottom-right", vec3(self.half_width + self.belly - self.corner, -self.half_height + self.belly, 0[m]), "smooth"))),
+        section("window-front", self.window_front, cubic_profile("closed",
+            knot("right-low", vec3(self.half_width + self.belly, -self.half_height + self.belly + self.corner, 0[m]), "smooth"),
+            knot("right-high", vec3(self.half_width + self.belly, self.half_height + self.belly - self.corner, 0[m]), "smooth"),
+            knot("top-right", vec3(self.half_width + self.belly - self.corner, self.half_height + self.belly, 0[m]), "smooth"),
+            knot("top-left", vec3(-self.half_width + self.belly + self.corner, self.half_height + self.belly, 0[m]), "smooth"),
+            knot("left-high", vec3(-self.half_width + self.belly, self.half_height + self.belly - self.corner, 0[m]), "smooth"),
+            knot("left-low", vec3(-self.half_width + self.belly, -self.half_height + self.belly + self.corner, 0[m]), "smooth"),
+            knot("bottom-left", vec3(-self.half_width + self.belly + self.corner, -self.half_height + self.belly, 0[m]), "smooth"),
+            knot("bottom-right", vec3(self.half_width + self.belly - self.corner, -self.half_height + self.belly, 0[m]), "smooth"))),
+        section("front", self.depth, cubic_profile("closed",
+            knot("right-low", vec3(self.half_width, -self.half_height + self.corner, 0[m]), "smooth"),
+            knot("right-high", vec3(self.half_width, self.half_height - self.corner, 0[m]), "smooth"),
+            knot("top-right", vec3(self.half_width - self.corner, self.half_height, 0[m]), "smooth"),
+            knot("top-left", vec3(-self.half_width + self.corner, self.half_height, 0[m]), "smooth"),
+            knot("left-high", vec3(-self.half_width, self.half_height - self.corner, 0[m]), "smooth"),
+            knot("left-low", vec3(-self.half_width, -self.half_height + self.corner, 0[m]), "smooth"),
+            knot("bottom-left", vec3(-self.half_width + self.corner, -self.half_height, 0[m]), "smooth"),
+            knot("bottom-right", vec3(self.half_width - self.corner, -self.half_height, 0[m]), "smooth"))),
+        opening("display", "window-rear", "window-front", "top-right", "top-left"));
+    appearance = self.color;
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, vec3(0[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+    }
+}
+
+public class Bezel @ "bezel" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param inner_radius @ "inner-radius": Length = 18[mm];
+    public param outer_radius @ "outer-radius": Length = 26[mm];
+    public param height @ "height": Length = 6[mm];
+    public param color @ "color": Color = rgba(0.9, 0.9, 0.92, 1);
+    public param metallic @ "metallic": Real = 1.0;
+    public param roughness @ "roughness": Real = 0.15;
+    geometry = revolve("bezel", "closed_solid", cubic_profile("closed",
+        knot("inner-base", vec3(self.inner_radius, 0[m], 0[m]), "sharp"),
+        knot("outer-base", vec3(self.outer_radius, 0[m], 0[m]), "sharp"),
+        knot("outer-top", vec3(self.outer_radius - 2[mm], self.height, 0[m]), "smooth"),
+        knot("inner-top", vec3(self.inner_radius + 1[mm], self.height, 0[m]), "sharp")),
+        64, 4, material("chrome", self.color, self.metallic, self.roughness));
+    appearance = self.color;
+    // The bezel's +Y axis points along the housing's +Z, out of the front cap.
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset, quat(0.7071067811865476, 0.7071067811865476, 0, 0));
+    }
+}
+
+public class Housing @ "housing" {
+    public param half_width @ "half-width": Length = 60[mm];
+    public param half_height @ "half-height": Length = 40[mm];
+    public param depth @ "depth": Length = 150[mm];
+    public param window_rear @ "window-rear": Length = 40[mm];
+    public param window_front @ "window-front": Length = 110[mm];
+    public param bezel_radius @ "bezel-radius": Length = 26[mm];
+    geometry = empty();
+    public part shell @ "shell": Shell {
+        parent_frame = self.frame;
+        half_width = self.half_width;
+        half_height = self.half_height;
+        depth = self.depth;
+        window_rear = self.window_rear;
+        window_front = self.window_front;
+    }
+    public part bezel @ "bezel": Bezel {
+        parent_frame = self.frame;
+        offset = vec3(0[m], 0[m], self.depth);
+        outer_radius = self.bezel_radius;
+        inner_radius = self.bezel_radius - 8[mm];
+    }
+}
+
+scene InstrumentHousingSpecimen @ "instrument-housing-specimen" {
+    duration = 1[s];
+    gravity = vector(world, 0[m/s^2], -9.81[m/s^2], 0[m/s^2]);
+    object housing @ "housing": Housing {
+        placement = pose(world, vec3(0[m], 0.04[m], 0[m]), quat(1, 0, 0, 0));
+        half_width = 60[mm];
+        half_height = 40[mm];
+        depth = 150[mm];
+        window_rear = 40[mm];
+        window_front = 110[mm];
+        bezel_radius = 26[mm];
+    }
+}

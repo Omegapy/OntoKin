@@ -146,13 +146,65 @@ def bounds(objects):
     return low, high
 
 
+def _corners(low, high):
+    return [Vector((x, y, z)) for x in (low.x, high.x) for y in (low.y, high.y) for z in (low.z, high.z)]
+
+
+def _view_axes(view):
+    """The camera's right and up axes for a view, as render_view orients the camera."""
+    rotation = (-Vector(view["direction"]).normalized()).to_track_quat("-Z", "Y")
+    return rotation @ Vector((1.0, 0.0, 0.0)), rotation @ Vector((0.0, 1.0, 0.0))
+
+
+def projected_extents(low, high, center, settings):
+    """For each view, the full width and height of the bounding box's projection about the frame centre."""
+    out = []
+    for view in settings["views"]:
+        right, up = _view_axes(view)
+        corners = [c - Vector(center) for c in _corners(low, high)]
+        out.append({"view": view["name"], "width_m": 2 * max(abs(c.dot(right)) for c in corners),
+                    "height_m": 2 * max(abs(c.dot(up)) for c in corners)})
+    return out
+
+
 def framing_from_bounds(low, high, settings):
+    """The corrected fit (C277, REQ-030): the projected bounds against both image dimensions with the margin.
+
+    Blender's orthographic scale is the image's horizontal extent for a landscape image, so the vertical
+    extent is the scale times height / width. One scale serves all four views.
+    """
     center = (low + high) / 2
     extent = high - low
     radius = max(extent.length / 2, 1e-3)
-    return {"center": list(center), "ortho_scale": round(radius * 2 * settings["framing_margin"], 6),
-            "distance": round(radius * 4, 6), "ground_z": low.z, "extent_m": list(extent),
+    width, height = settings["view_pixels"]
+    margin = settings["framing_margin"]
+    extents = projected_extents(low, high, center, settings)
+    scale = max(max(e["width_m"], e["height_m"] * width / height) * margin for e in extents)
+    # Rounded up to the micrometre, so that the stored scale never falls short of the fit.
+    return {"center": list(center), "ortho_scale": math.ceil(max(scale, 1e-3) * 1e6) / 1e6, "distance": round(radius * 4, 6),
+            "ground_z": low.z, "extent_m": list(extent), "rule": settings["framing_rule"],
             "source": "bounding box of the imported meshes at frame 0"}
+
+
+def fits(framing, low, high, settings) -> bool:
+    """Whether an object's projected bounds fit a stored framing with the margin, above its ground plane."""
+    width, height = settings["view_pixels"]
+    margin = settings["framing_margin"]
+    scale = framing["ortho_scale"]
+    for e in projected_extents(low, high, framing["center"], settings):
+        if e["width_m"] * margin > scale + 1e-9 or e["height_m"] * margin > scale * height / width + 1e-9:
+            return False
+    return low.z >= framing["ground_z"] - 1e-6
+
+
+def frame_report(framing, low, high, settings):
+    """For each view, the object's projected extent against the frame's extent (the record's evidence)."""
+    width, height = settings["view_pixels"]
+    scale = framing["ortho_scale"]
+    return [{**e, "frame_width_m": scale, "frame_height_m": scale * height / width,
+             "inside_with_margin": (e["width_m"] * settings["framing_margin"] <= scale + 1e-9 and
+                                    e["height_m"] * settings["framing_margin"] <= scale * height / width + 1e-9)}
+            for e in projected_extents(low, high, framing["center"], settings)]
 
 
 def studio(settings, framing):
@@ -282,8 +334,17 @@ def main():
     # The import check compares with the delivered GLB; only the import control names another reference.
     doc, binary = read_glb(job.get("reference_glb") or job["glb"])
     check = import_check(doc, binary, settings["import_tolerance_m"])
-    framing = job.get("framing") or framing_from_bounds(*bounds(imported), settings)
-    framing_state = "kept" if job.get("framing") else "new"
+    low, high = bounds(imported)
+    stored = job.get("framing")
+    framing_reason = None
+    if stored is not None and fits(stored, low, high, settings):
+        framing, framing_state = stored, "kept"
+    elif stored is not None:
+        framing, framing_state = framing_from_bounds(low, high, settings), "changed"
+        framing_reason = ("The object no longer fits the stored framing with the margin "
+                          f"{settings['framing_margin']}; this image frames the whole object afresh.")
+    else:
+        framing, framing_state = framing_from_bounds(low, high, settings), "new"
     studio(settings, framing)
     paths, views = [], []
     for index, view in enumerate(settings["views"]):
@@ -299,7 +360,9 @@ def main():
     for path in paths:
         os.remove(path)
     record = {"blender_version": bpy.app.version_string, "engine": settings["engine"], "framing": framing,
-              "framing_state": framing_state, "views": [v["name"] for v in views], "import_check": check,
+              "framing_state": framing_state, "framing_reason": framing_reason,
+              "frame_report": frame_report(framing, low, high, settings),
+              "views": [v["name"] for v in views], "import_check": check,
               "objects_rendered": len(imported), "seconds": round(time.monotonic() - started, 3)}
     with open(os.path.join(job["output_dir"], ".record.partial.json"), "w", encoding="utf-8") as stream:
         json.dump(record, stream, indent=1)

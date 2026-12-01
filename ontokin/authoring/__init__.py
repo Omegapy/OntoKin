@@ -1,4 +1,4 @@
-"""Concise authoring interface ``ontokin.author/0.1`` (experimental, C276).
+"""Concise authoring interface ``ontokin.author/0.2`` (experimental; C276, extended in C277).
 
 A wrapper around the existing program service at ``ontokin.agent/0.2``. It lives in this
 subpackage so that the implementation identity of the historical routes, a hash over the Python
@@ -10,7 +10,7 @@ from functools import lru_cache
 import hashlib
 from pathlib import Path
 
-INTERFACE_ID = "ontokin.author/0.1"
+INTERFACE_ID = "ontokin.author/0.2"
 
 
 @lru_cache(maxsize=1)

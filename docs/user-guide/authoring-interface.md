@@ -1,10 +1,13 @@
 # The concise authoring interface (experimental)
 
-`ontokin.author/0.1` lets an AI model's client inspect one OntoKin project, set authored values,
+`ontokin.author/0.2` lets an AI model's client inspect one OntoKin project, set authored values,
 read small results, fetch artifacts by handle and look at a rendered preview. It is
 **experimental**: integrated development, not a release. It serves construction-0.1 source
-through the existing `ontokin.agent/0.2` service and its store, and delivers `ontokin.glb/0.2`
-with the semantic sidecar. Why it exists: the [direction of 2026-11-30](../engineering/direction-20261130/DECISION.md).
+through the existing `ontokin.agent/0.2` service and its store, delivering `ontokin.glb/0.2`
+with the semantic sidecar, and, since C277, sources of the experimental curved-geometry profile
+[parametric-0.1](../engineering/parametric-geometry/SPECIFICATION.md) through the same envelope,
+delivering `ontokin.parametric-glb/0.1` with the sidecar `ontokin.semantic-export/0.2`. Why it
+exists: the [direction of 2026-11-30](../engineering/direction-20261130/DECISION.md).
 
 - What it does, every bound and every error: [SPECIFICATION](../engineering/authoring-interface/SPECIFICATION.md).
 - The card a model reads first: [CARD](../engineering/authoring-interface/CARD.md).
@@ -57,7 +60,7 @@ adapter writes its log to standard error, and to a file with `--log FILE`.
 
 ## Limits
 
-One project, one source profile (construction-0.1) and one service binding; edits replace
+One project and one source profile for each project (construction-0.1 or parametric-0.1); edits replace
 authored literals only; a preview is a picture for inspection, not a destination qualification
 or evidence about normals; no comparative advantage is claimed. The specification lists the
 known limits and the scope's report lists what was observed.

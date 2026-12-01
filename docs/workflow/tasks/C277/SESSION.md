@@ -2,7 +2,7 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-12-01T03:10Z (2026-11-30 20:10 MST), the Director's
+- Checkpoint time and author identity: 2026-12-01T04:55Z (2026-11-30 21:55 MST), the Director's
   Claude Code session (`claude-opus-5-5`) in the owner's Claude desktop application.
 - Task, session, and agent or tool identity: C277, Stage 2: geometry and basic materials; owner
   token `c277-36f7503bdca7` (Director and integration owner).
@@ -13,7 +13,7 @@
   `.venv`.
 - Current user objective and bounded milestone: the owner's session goal "execute:" naming
   PLAN-20261201-1DEE3381 (this scope) and PLAN-20261201-74587994 (C278, the Unreal trial, in its
-  own session). Milestone now: the opening records (PHASE-001, PHASE-002), then the checkpoint.
+  own session). Milestone now: PHASE-008, the checkpoint's checks, review and integration.
 - Task, requirements, and plan paths: [task.json](task.json), [REQUIREMENTS.md](REQUIREMENTS.md),
   [PLAN.md](PLAN.md); TRD `TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md`.
 
@@ -63,88 +63,99 @@
 
 ## Work
 
-- Requirements completed, incomplete, blocked, and excluded: none completed; REQ-001 to REQ-041
-  open; stage 3 to 5 and the Unreal trial's work excluded.
-- Completed acceptance items and last completed gate: TASK-001 (startup report given to the owner
-  before the first change), TASK-002 (worktree and environment ready, doctor passes, tree clean
-  before these records), TASK-003 (declaration commit `8614922e`, branch published, issue #298),
-  TASK-004 (recall above), TASK-005 (the owner's three answers, OWNER-DECISIONS.md), TASK-006
-  (the approval record, `1b6d7ae6`, corrected after review 0).
-- Changed artifact paths and exact code/input identities: `docs/workflow/tasks/C277/*`; the TRD
-  with SHA-256 `f6c0b5a47d7a4fa8dc1a8576ff31cb44d64f537b80470c739987e9edb86b7dc9`.
-- Decisions made: C277 was unused and is taken; C278 is left for the Unreal trial. This scope
-  started first and therefore writes the record of REQ-002.
-- Remaining items: TASK-007 (re-review, lease, merge of the opening records), PHASE-003 onward.
+- Requirements completed, incomplete, blocked, and excluded: the checkpoint's requirements are
+  met in the self-audit ([REQUIREMENTS-AUDIT](../../../engineering/stage2-geometry-c277/REQUIREMENTS-AUDIT.md)),
+  pending review 1 (REQ-037) and the checks at the candidate (REQ-036); the completion's
+  requirements are open; stages 3 to 5 and the Unreal trial's work excluded.
+- Completed acceptance items and last completed gate: PHASE-001 to PHASE-007 (TASK-001 to
+  TASK-031); the opening records integrated at `d9b167fa` (PR 300); the exit decision "continue"
+  at `f624a606`.
+- Changed artifact paths and exact code/input identities: after `f624a606`, `46a103e9` (the
+  checkpoint's known failures in the registry and both specifications; the driver comparison,
+  preservation and edit-size checks), `4b1c2ebd` (a preview made under other settings is not
+  current), `c274abbe` (merge of main `3be43f89`, C278's opening records).
+- Decisions made: the Agent/0.5 cohort and the visual job apply to the final driver run, because
+  `ontokin/construction.py`, which the Agent/0.5 route and the construction demos import, changed.
+- Remaining items: CHECKS.json and the checks at the candidate; review 1; integration (TASK-035);
+  PHASE-009 to PHASE-013.
 - Learning checkpoint result and capture preference: not yet; at closing.
 
 ## Environment
 
-- Profile and its readiness: python-verification ready in the worktree (doctor exit 0);
-  visual-verification not prepared in the worktree (its preparation is an owner decision, DEC-015);
-  ready in the main checkout with Node 22 from the Homebrew keg `node@22`.
+- Profile and its readiness: python-verification ready in each worktree; visual-verification
+  prepared in `../OntoKin-worktrees/c277/tools` (the owner's approval, DEC-015) and in the main
+  checkout; Node 22.23.5 from the `node@22` keg is put first on PATH for the visual checks.
 - Interpreter, operating system and architecture: `.venv/bin/python` (Python 3.12.13), macOS 26.6.2,
   arm64.
 - Manifest and lock identities: `tools/native-reader-verification-macos-arm64-cp312.lock` (7
-  packages, hash-enforced).
-- Relevant tool versions: Node v26.13.1 first on PATH, v22.23.5 in the `node@22` keg; Blender 4.3.2
-  and 5.2.5 beside the clone.
-- Terminal and executed interpreter/platform: zsh; the worktree's `.venv/bin/python`.
+  packages, hash-enforced); the Agent/0.5 pins of `tools/force-agent-verification-requirements.txt`
+  are present in each `.venv`.
+- Relevant tool versions: Node v26.13.1 first on PATH by default, v22.23.5 in the keg; Blender
+  5.2.5 LTS beside the clone.
+- Terminal and executed interpreter/platform: zsh; each worktree's `.venv/bin/python`.
 - Available read/write/conditional-update/merge operations: authenticated Git and `gh`.
 - Missing capabilities and their effect on this milestone: none observed.
 
 ## Verification
 
-- Commands actually executed and observed outcomes: `tools/doctor_local.py` (main and worktree,
-  exit 0); `tools/chat_workflow.py check` (passed, 21 tasks, with C277); the plan helper's
-  `validate` for both plans (pass, revision 3, SHA-256 as approved).
-- Failures: the visual-verification doctor in the main checkout exits 1 with Node 26 first on PATH
-  and is ready with `--node` pointing at Node 22.
-- Pending and not-run checks: everything after the declaration commit.
-- Durable logs, review findings, and evidence links: none yet.
-- Evidence locations and hashes: none yet.
+- Commands actually executed and observed outcomes: the routine driver at `f624a606` in
+  `../OntoKin-worktrees/c277-check` (output `../OntoKin-local/c277/checks/driver-f624a606`);
+  `checks/compare_driver.py` with its control (two C276 runs: same answers);
+  `checks/preservation.py` at `f624a606` (passed; control failed as it should);
+  `checks/edit_sizes.py` (passed); the documentation verifier, `chat_workflow.py check` (passed
+  after the ledger correction) and the knowledge summary's check (passed).
+- Failures: the workflow check had failed since TASK-017 was marked done (three ledger artifact
+  paths that never existed); corrected. The rest is in REPORT.md's list.
+- Pending and not-run checks: the driver at the candidate with `--full --force-agent`; the
+  specimens, protocol cases and focused subset at the candidate.
+- Durable logs, review findings, and evidence links: `docs/engineering/stage2-geometry-c277/evidence/`.
+- Evidence locations and hashes: OUTPUTS.json; CHECKS.json when written.
 - Relevant validation/CI results and source revisions: no hosted CI is used.
-- Current review eligibility and any changes since review: not yet a candidate.
+- Current review eligibility and any changes since review: the candidate is the commit that adds
+  CHECKS.json and these records; review 1 follows.
 
 ## Recovery
 
-- Unpublished commits: none before the declaration commit.
-- Unique uncommitted files: none beyond these records.
-- Outstanding operations and owned processes: none.
+- Unpublished commits: the branch's commits after `f624a606` until the next push.
+- Unique uncommitted files: none after the candidate commit.
+- Outstanding operations and owned processes: the routine driver run(s) in
+  `../OntoKin-worktrees/c277-check`; the review-1 subagent in `../OntoKin-worktrees/c277-review`.
 - Unknown operation and its intended parent/tree/commit or request identity: none.
 - Remote readback needed before retrying that operation: none.
-- Current blockers with concrete evidence: none.
-- Unpublished work that must be recovered and its known location: none.
+- Current blockers with concrete evidence: none for this scope. C278 waits for the owner to sign in
+  to the Epic launcher and start the installation (C278's BLOCKERS.md).
+- Unpublished work that must be recovered and its known location: the branch in
+  `../OntoKin-worktrees/c277`.
 - Actual unpublished recovery payloads and declared external dependencies: none.
 
 ## Coordination
 
-- Active workers and reserved files: the C278 session (the Unreal trial), started by this Director
-  at about 02:50Z in its own session, which works in its own worktree; it owns `docs/engineering/unreal-trial-c278/`,
-  `docs/engineering/unreal-editor-boundary/`, `examples/unreal-trial/`,
-  `docs/workflow/tasks/C278/` and one link in `docs/engineering/semantic-export-c210/UNREAL-INTEROP.md`.
-- Actual subagents, assigned scopes, and unresolved worker activity: the review-0 subagent in
-  `../OntoKin-worktrees/c277-review` (review commit `812f1b36`), resumed for the re-review.
-- Integration owner, expiry, and latest verified ownership record: none; lease released at
-  `95892ba5`.
+- Active workers and reserved files: the C278 session in its own worktree with its owned paths
+  (C278's task record); the review-1 subagent, which writes only its review record.
+- Actual subagents, assigned scopes, and unresolved worker activity: review 0 done (`812f1b36`,
+  `c1ef6840`); review 1 to be launched.
+- Integration owner, expiry, and latest verified ownership record: none; main at `3be43f89`, lease
+  released by C278.
 - Lease status: released.
 - Ownership released, renewed, transferred, or still uncertain: not applicable.
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: TASK-007, obtain the
-  re-review of the fixes of review 0, then acquire the lease, merge the opening records as a
-  documentation-only change and name the scope in STATUS and CURRENT; tell C278 the record is on
-  main.
-- The condition that makes that action safe and useful to execute: the lease is released and
-  main is still `95892ba5`, both read immediately before acquiring.
+- One exact next action, inputs, acceptance gate, and stopping condition: write CHECKS.json from
+  the driver at `f624a606` and its comparison with C276's `caf2b649`; commit the candidate; start
+  the final driver at the candidate and review 1; record both; then TASK-035.
+- The condition that makes that action safe and useful to execute: the candidate is committed and
+  pushed, and the reviewer's worktree is moved to it.
 
 ## Delivery
 
-- Local checkpoint status: the declaration commit.
-- Verified push state, or unconfirmed: read back after publication.
-- Actual merge/resulting-main checks, or remaining integration gate: the opening records' gate
-  (TASK-007).
+- Local checkpoint status: the candidate commit of PHASE-008.
+- Verified push state, or unconfirmed: `f624a606` read back on the remote; later commits are pushed
+  with the candidate.
+- Actual merge/resulting-main checks, or remaining integration gate: the checkpoint's integration
+  (TASK-035).
 - Branch retention/deletion evidence, or exact pending cleanup instruction: branch active.
-- Durable evidence references: none yet.
-- Integration state separate from saved-delivery state: not integrated.
+- Durable evidence references: `docs/engineering/stage2-geometry-c277/`.
+- Integration state separate from saved-delivery state: the opening records integrated; the
+  checkpoint not yet.
 - Published checkpoint revision and readback result: pending.

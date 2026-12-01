@@ -1,0 +1,801 @@
+{
+ "schema": "ontokin.c277.specimen-checks/1",
+ "revision": "5e64728a806df9efd3d19c9e11fcfc4e7fe5bd2e",
+ "command": ".venv/bin/python -B docs/engineering/stage2-geometry-c277/checks/build_specimens.py --output ../OntoKin-local/c277/specimens/run-5e64728a",
+ "run": {
+  "location_label": "OntoKin-local/c277/specimens/run-5e64728a",
+  "sha256": "f285b8f8efd034e5916ba7a2158d431f7ed1bc7e3f3f94f159289060d6e3733e",
+  "bytes": 20118
+ },
+ "specimens": {
+  "curved-panel": {
+   "accepted_revision": "sha256:2910b652d3541e09b13e88e9daa8f25fbf7c4a5613755003bb3aea39720ed1d8",
+   "glb": {
+    "bytes": 407872,
+    "sha256": "8c07f0331cda6f3d8a38413264a635a9485d2fe4b73c5f8b278d27e77f05c74f"
+   },
+   "sidecar": {
+    "bytes": 7385,
+    "sha256": "acf1312e4cd45de3fd03f34493b8266c109fb11b159590da28f58917d076ac26"
+   },
+   "outputs": {
+    "curved-panel-preview-large.png": {
+     "location_label": "OntoKin-local/c277/specimens/run-5e64728a/curved-panel/curved-panel-preview-large.png",
+     "sha256": "4d1571ea755baea3cd19720cd2c0d7c1e49ee99d9e588d73a8583414939a1900",
+     "bytes": 1510553
+    },
+    "curved-panel-preview.png": {
+     "location_label": "OntoKin-local/c277/specimens/run-5e64728a/curved-panel/curved-panel-preview.png",
+     "sha256": "369e5cca518ff883a404f81c032f7e1303eae82dcb5cedf8cc059d2d10804970",
+     "bytes": 326885
+    },
+    "curved-panel.glb": {
+     "location_label": "OntoKin-local/c277/specimens/run-5e64728a/curved-panel/curved-panel.glb",
+     "sha256": "8c07f0331cda6f3d8a38413264a635a9485d2fe4b73c5f8b278d27e77f05c74f",
+     "bytes": 407872
+    },
+    "curved-panel.semantic.json": {
+     "location_label": "OntoKin-local/c277/specimens/run-5e64728a/curved-panel/curved-panel.semantic.json",
+     "sha256": "acf1312e4cd45de3fd03f34493b8266c109fb11b159590da28f58917d076ac26",
+     "bytes": 7385
+    }
+   },
+   "verify_parametric_glb": {
+    "passed": true,
+    "objects": [
+     {
+      "object": "panel",
+      "declared_kind": "open_surface",
+      "triangles": 15680,
+      "welded_vertices": 8107,
+      "free_edges": 536,
+      "signed_volume_m3": -0.7651247550518806,
+      "problems": []
+     }
+    ]
+   },
+   "khronos_validator": {
+    "validator_version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "hints": 0
+   },
+   "three_js": {
+    "revision": "180",
+    "meshes": [
+     {
+      "node": "panel",
+      "vertices": 4410,
+      "triangles": 7840,
+      "has_normals": true,
+      "box_min": [
+       0,
+       0.9,
+       0
+      ],
+      "box_max": [
+       0.8399999737739563,
+       1.393952065706253,
+       1.7999999523162842
+      ],
+      "material": {
+       "color": [
+        0.55,
+        0.08,
+        0.06
+       ],
+       "metalness": 0,
+       "name": "paint",
+       "roughness": 0.45,
+       "side": 2
+      }
+     },
+     {
+      "node": "panel",
+      "vertices": 4410,
+      "triangles": 7840,
+      "has_normals": true,
+      "box_min": [
+       -0.8399999737739563,
+       0.9,
+       0
+      ],
+      "box_max": [
+       0,
+       1.393952065706253,
+       1.7999999523162842
+      ],
+      "material": {
+       "color": [
+        0.55,
+        0.08,
+        0.06
+       ],
+       "metalness": 0,
+       "name": "paint",
+       "roughness": 0.45,
+       "side": 2
+      }
+     }
+    ]
+   },
+   "product_validity": [
+    {
+     "declared_kind": "open_surface",
+     "edges": 23788,
+     "faces": 15680,
+     "free_edges": 536,
+     "max_smooth_normal_spread_deg": 1.7075472925031877e-06,
+     "min_sharp_normal_spread_deg": null,
+     "object": "panel",
+     "signed_volume_m3": -0.7651247875779711,
+     "vertices_welded": 8107
+    }
+   ],
+   "shared_boundaries": [
+    {
+     "boundary": "centre",
+     "identical": true,
+     "join": "smooth",
+     "object": "panel",
+     "positions": 61,
+     "regions": [
+      "panel",
+      "panel:mirror"
+     ]
+    }
+   ],
+   "repeated_build": {
+    "glb_identical": true,
+    "sidecar_identical": true
+   },
+   "quality_change": {
+    "edit": [
+     "panel.section_divisions",
+     "24"
+    ],
+    "identities_and_names_unchanged": true,
+    "outcome": "accepted",
+    "vertex_counts_after": {
+     "panel": 10500
+    },
+    "vertex_counts_before": {
+     "panel": 8820
+    }
+   },
+   "preview": {
+    "binding": {
+     "camera_sha256": "sha256:8ec2a042e5e3ce3f1f317de97341dbea8774528374c9fd25105b0054155d7306",
+     "glb_sha256": "sha256:8c07f0331cda6f3d8a38413264a635a9485d2fe4b73c5f8b278d27e77f05c74f",
+     "renderer": {
+      "executable_sha256": "sha256:80e4b0ef3609dfb95b3d350868523458e1e8ac9196d3b9863f9674cf6c6d595a",
+      "name": "Blender",
+      "version": "5.2.5 LTS"
+     },
+     "settings_sha256": "sha256:621981432774384a86876c6dbcf2cdfab6d0c9b3514b181f0b9608064193a8ce"
+    },
+    "frame_report": [
+     {
+      "frame_height_m": 2.1223815000000004,
+      "frame_width_m": 2.829842,
+      "height_m": 0.4939520061016083,
+      "inside_with_margin": true,
+      "view": "front",
+      "width_m": 1.679999828338623
+     },
+     {
+      "frame_height_m": 2.1223815000000004,
+      "frame_width_m": 2.829842,
+      "height_m": 0.4939519762992859,
+      "inside_with_margin": true,
+      "view": "side",
+      "width_m": 1.799999713897705
+     },
+     {
+      "frame_height_m": 2.1223815000000004,
+      "frame_width_m": 2.829842,
+      "height_m": 0.49395225977451673,
+      "inside_with_margin": true,
+      "view": "rear",
+      "width_m": 1.6799999029232993
+     },
+     {
+      "frame_height_m": 2.1223815000000004,
+      "frame_width_m": 2.829842,
+      "height_m": 1.5342880487442017,
+      "inside_with_margin": true,
+      "view": "three-quarter",
+      "width_m": 2.46073143130112
+     }
+    ],
+    "framing": "new",
+    "image_sha256": "sha256:369e5cca518ff883a404f81c032f7e1303eae82dcb5cedf8cc059d2d10804970",
+    "import_check": {
+     "max_coordinate_difference_m": 0.0,
+     "passed": true
+    },
+    "large_sha256": "sha256:4d1571ea755baea3cd19720cd2c0d7c1e49ee99d9e588d73a8583414939a1900"
+   },
+   "seconds": 30.54
+  },
+  "instrument-housing": {
+   "accepted_revision": "sha256:243f298ed0fbafa2ae4047e208dfa6e6de97c2c0205e02c3c74dec1af97de8aa",
+   "glb": {
+    "bytes": 169668,
+    "sha256": "3e898a127c3cfa4fb11af27fccaaf8837658fa58881dce4aea67eb9cabd0d6fb"
+   },
+   "sidecar": {
+    "bytes": 9756,
+    "sha256": "b613eb8d4355b851c9e4327860aa0f697a3c906c64384669f5888da0d2ac2564"
+   },
+   "outputs": {
+    "instrument-housing-preview-large.png": {
+     "location_label": "OntoKin-local/c277/specimens/run-5e64728a/instrument-housing/instrument-housing-preview-large.png",
+     "sha256": "306eebe7c708797f52bde540233b67a8c20ff7d4b43298d64e70faee20e0928d",
+     "bytes": 1615270
+    },
+    "instrument-housing-preview.png": {
+     "location_label": "OntoKin-local/c277/specimens/run-5e64728a/instrument-housing/instrument-housing-preview.png",
+     "sha256": "49d290bdfd01c0989eec7f4df6269b65c30716184fa22e610dc755785784a32e",
+     "bytes": 362196
+    },
+    "instrument-housing.glb": {
+     "location_label": "OntoKin-local/c277/specimens/run-5e64728a/instrument-housing/instrument-housing.glb",
+     "sha256": "3e898a127c3cfa4fb11af27fccaaf8837658fa58881dce4aea67eb9cabd0d6fb",
+     "bytes": 169668
+    },
+    "instrument-housing.semantic.json": {
+     "location_label": "OntoKin-local/c277/specimens/run-5e64728a/instrument-housing/instrument-housing.semantic.json",
+     "sha256": "b613eb8d4355b851c9e4327860aa0f697a3c906c64384669f5888da0d2ac2564",
+     "bytes": 9756
+    }
+   },
+   "verify_parametric_glb": {
+    "passed": true,
+    "objects": [
+     {
+      "object": "housing.bezel",
+      "declared_kind": "closed_solid",
+      "triangles": 2048,
+      "welded_vertices": 1024,
+      "free_edges": 0,
+      "signed_volume_m3": 5.670508271545809e-06,
+      "problems": []
+     },
+     {
+      "object": "housing.shell",
+      "declared_kind": "open_surface",
+      "triangles": 3808,
+      "welded_vertices": 1923,
+      "free_edges": 36,
+      "signed_volume_m3": 0.0013697928322277126,
+      "problems": []
+     }
+    ]
+   },
+   "khronos_validator": {
+    "validator_version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "hints": 0
+   },
+   "three_js": {
+    "revision": "180",
+    "meshes": [
+     {
+      "node": "housingbezel",
+      "vertices": 1300,
+      "triangles": 2048,
+      "has_normals": true,
+      "box_min": [
+       -0.026000000536441803,
+       0.013999999463558191,
+       0.15
+      ],
+      "box_max": [
+       0.026000000536441803,
+       0.06600000053644181,
+       0.15642187520861625
+      ],
+      "material": {
+       "color": [
+        0.9,
+        0.9,
+        0.92
+       ],
+       "metalness": 1,
+       "name": "chrome",
+       "roughness": 0.15,
+       "side": 0
+      }
+     },
+     {
+      "node": "housingshell",
+      "vertices": 2277,
+      "triangles": 3680,
+      "has_normals": true,
+      "box_min": [
+       -0.06187500059604645,
+       -0.0018750010430812827,
+       0
+      ],
+      "box_max": [
+       0.06862500309944153,
+       0.08787499830126763,
+       0.15000000596046448
+      ],
+      "material": {
+       "color": [
+        0.12,
+        0.2,
+        0.32
+       ],
+       "metalness": 0,
+       "name": "paint",
+       "roughness": 0.5,
+       "side": 0
+      }
+     },
+     {
+      "node": "housingshell",
+      "vertices": 65,
+      "triangles": 64,
+      "has_normals": true,
+      "box_min": [
+       -0.06187500059604645,
+       -0.0018750010430812827,
+       0
+      ],
+      "box_max": [
+       0.06187500059604645,
+       0.08187500104308129,
+       0
+      ],
+      "material": {
+       "color": [
+        0.12,
+        0.2,
+        0.32
+       ],
+       "metalness": 0,
+       "name": "paint",
+       "roughness": 0.5,
+       "side": 0
+      }
+     },
+     {
+      "node": "housingshell",
+      "vertices": 65,
+      "triangles": 64,
+      "has_normals": true,
+      "box_min": [
+       -0.06187500059604645,
+       -0.0018750010430812827,
+       0.15000000596046448
+      ],
+      "box_max": [
+       0.06187500059604645,
+       0.08187500104308129,
+       0.15000000596046448
+      ],
+      "material": {
+       "color": [
+        0.12,
+        0.2,
+        0.32
+       ],
+       "metalness": 0,
+       "name": "paint",
+       "roughness": 0.5,
+       "side": 0
+      }
+     }
+    ]
+   },
+   "product_validity": [
+    {
+     "declared_kind": "closed_solid",
+     "edges": 3072,
+     "euler_characteristic": 0,
+     "faces": 2048,
+     "free_edges": 0,
+     "max_smooth_normal_spread_deg": 1.2074182697257333e-06,
+     "min_sharp_normal_spread_deg": 80.53767779197435,
+     "object": "housing.bezel",
+     "profile_min_separation_m": 0.001121440767286106,
+     "signed_volume_m3": 5.670508277836364e-06,
+     "vertices_welded": 1024
+    },
+    {
+     "declared_kind": "open_surface",
+     "edges": 5730,
+     "faces": 3808,
+     "free_edges": 36,
+     "max_smooth_normal_spread_deg": 1.4787793334710982e-06,
+     "min_sharp_normal_spread_deg": 78.23271640753657,
+     "object": "housing.shell",
+     "signed_volume_m3": 0.0013697927760117198,
+     "vertices_welded": 1923
+    }
+   ],
+   "shared_boundaries": [
+    {
+     "boundary": "back",
+     "identical": true,
+     "join": null,
+     "object": "housing.shell",
+     "positions": 64,
+     "regions": [
+      "shell",
+      "shell:cap-first"
+     ]
+    },
+    {
+     "boundary": "front",
+     "identical": true,
+     "join": null,
+     "object": "housing.shell",
+     "positions": 64,
+     "regions": [
+      "shell",
+      "shell:cap-last"
+     ]
+    }
+   ],
+   "repeated_build": {
+    "glb_identical": true,
+    "sidecar_identical": true
+   },
+   "quality_change": null,
+   "preview": {
+    "binding": {
+     "camera_sha256": "sha256:0261d5ef596adb4aa680a6a928fce54bccb5dc626f50081f02430ab0d3fa7436",
+     "glb_sha256": "sha256:3e898a127c3cfa4fb11af27fccaaf8837658fa58881dce4aea67eb9cabd0d6fb",
+     "renderer": {
+      "executable_sha256": "sha256:80e4b0ef3609dfb95b3d350868523458e1e8ac9196d3b9863f9674cf6c6d595a",
+      "name": "Blender",
+      "version": "5.2.5 LTS"
+     },
+     "settings_sha256": "sha256:621981432774384a86876c6dbcf2cdfab6d0c9b3514b181f0b9608064193a8ce"
+    },
+    "frame_report": [
+     {
+      "frame_height_m": 0.19600275,
+      "frame_width_m": 0.261337,
+      "height_m": 0.08974999189376831,
+      "inside_with_margin": true,
+      "view": "front",
+      "width_m": 0.13049998879432678
+     },
+     {
+      "frame_height_m": 0.19600275,
+      "frame_width_m": 0.261337,
+      "height_m": 0.08974999189376831,
+      "inside_with_margin": true,
+      "view": "side",
+      "width_m": 0.15642186999320984
+     },
+     {
+      "frame_height_m": 0.19600275,
+      "frame_width_m": 0.261337,
+      "height_m": 0.08975001159871887,
+      "inside_with_margin": true,
+      "view": "rear",
+      "width_m": 0.1305000023461984
+     },
+     {
+      "frame_height_m": 0.19600275,
+      "frame_width_m": 0.261337,
+      "height_m": 0.1704368032515049,
+      "inside_with_margin": true,
+      "view": "three-quarter",
+      "width_m": 0.202884406425059
+     }
+    ],
+    "framing": "new",
+    "image_sha256": "sha256:49d290bdfd01c0989eec7f4df6269b65c30716184fa22e610dc755785784a32e",
+    "import_check": {
+     "max_coordinate_difference_m": 0.0,
+     "passed": true
+    },
+    "large_sha256": "sha256:306eebe7c708797f52bde540233b67a8c20ff7d4b43298d64e70faee20e0928d"
+   },
+   "seconds": 29.06
+  },
+  "wheel-tire": {
+   "accepted_revision": "sha256:f9b20f279b18a2a4d71b888c5559dfebcbbc2f44a6c9391c62f5c01af87e4d9c",
+   "glb": {
+    "bytes": 808536,
+    "sha256": "732342d0d0d6b745cc97595e60c1c6bca580fc60f1e061f0110dea8ee87e995f"
+   },
+   "sidecar": {
+    "bytes": 6748,
+    "sha256": "ede8c88c2bfdfe4b800531b09d81cbd90ad8e08a795ba84cee53dc5616674787"
+   },
+   "outputs": {
+    "wheel-tire-preview-large.png": {
+     "location_label": "OntoKin-local/c277/specimens/run-5e64728a/wheel-tire/wheel-tire-preview-large.png",
+     "sha256": "c0d4b18211ceca4162abdb3bd4bf6b181fe8f027610c1f4e29c5e0dead936517",
+     "bytes": 1626105
+    },
+    "wheel-tire-preview.png": {
+     "location_label": "OntoKin-local/c277/specimens/run-5e64728a/wheel-tire/wheel-tire-preview.png",
+     "sha256": "9c57891a9bf3502b26918f93130d318ed20d9cbc8af7c6538d3c07b19a116c40",
+     "bytes": 360078
+    },
+    "wheel-tire.glb": {
+     "location_label": "OntoKin-local/c277/specimens/run-5e64728a/wheel-tire/wheel-tire.glb",
+     "sha256": "732342d0d0d6b745cc97595e60c1c6bca580fc60f1e061f0110dea8ee87e995f",
+     "bytes": 808536
+    },
+    "wheel-tire.semantic.json": {
+     "location_label": "OntoKin-local/c277/specimens/run-5e64728a/wheel-tire/wheel-tire.semantic.json",
+     "sha256": "ede8c88c2bfdfe4b800531b09d81cbd90ad8e08a795ba84cee53dc5616674787",
+     "bytes": 6748
+    }
+   },
+   "verify_parametric_glb": {
+    "passed": true,
+    "objects": [
+     {
+      "object": "wheel_tire.tire",
+      "declared_kind": "closed_solid",
+      "triangles": 13824,
+      "welded_vertices": 6912,
+      "free_edges": 0,
+      "signed_volume_m3": 0.03364445648917609,
+      "problems": []
+     },
+     {
+      "object": "wheel_tire.wheel",
+      "declared_kind": "closed_solid",
+      "triangles": 16896,
+      "welded_vertices": 8448,
+      "free_edges": 0,
+      "signed_volume_m3": 0.003912924786567777,
+      "problems": []
+     }
+    ]
+   },
+   "khronos_validator": {
+    "validator_version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "hints": 0
+   },
+   "three_js": {
+    "revision": "180",
+    "meshes": [
+     {
+      "node": "wheel_tiretire",
+      "vertices": 7857,
+      "triangles": 13824,
+      "has_normals": true,
+      "box_min": [
+       -0.1030253916978837,
+       -6.246566819356758e-09,
+       -0.3159500062465668
+      ],
+      "box_max": [
+       0.1030253916978837,
+       0.6319000062465668,
+       0.3159500062465668
+      ],
+      "material": {
+       "color": [
+        0.05,
+        0.05,
+        0.05
+       ],
+       "metalness": 0,
+       "name": "rubber",
+       "roughness": 0.9,
+       "side": 0
+      }
+     },
+     {
+      "node": "wheel_tirewheel",
+      "vertices": 9603,
+      "triangles": 16896,
+      "has_normals": true,
+      "box_min": [
+       -0.08250000327825552,
+       0.10074999303817742,
+       -0.2152000069618225
+      ],
+      "box_max": [
+       0.08250000327825552,
+       0.5311500069618226,
+       0.2152000069618225
+      ],
+      "material": {
+       "color": [
+        0.9,
+        0.9,
+        0.92
+       ],
+       "metalness": 1,
+       "name": "chrome",
+       "roughness": 0.15,
+       "side": 0
+      }
+     }
+    ]
+   },
+   "product_validity": [
+    {
+     "declared_kind": "closed_solid",
+     "edges": 20736,
+     "euler_characteristic": 0,
+     "faces": 13824,
+     "free_edges": 0,
+     "max_smooth_normal_spread_deg": 1.7075472925031877e-06,
+     "min_sharp_normal_spread_deg": 54.462322208025576,
+     "object": "wheel_tire.tire",
+     "profile_min_separation_m": 0.001564612941746413,
+     "signed_volume_m3": 0.03364445603684203,
+     "vertices_welded": 6912
+    },
+    {
+     "declared_kind": "closed_solid",
+     "edges": 25344,
+     "euler_characteristic": 0,
+     "faces": 16896,
+     "free_edges": 0,
+     "max_smooth_normal_spread_deg": 1.4787793334710982e-06,
+     "min_sharp_normal_spread_deg": 38.659808254090066,
+     "object": "wheel_tire.wheel",
+     "profile_min_separation_m": 0.0012499999999999942,
+     "signed_volume_m3": 0.003912924423818227,
+     "vertices_welded": 8448
+    }
+   ],
+   "shared_boundaries": [],
+   "repeated_build": {
+    "glb_identical": true,
+    "sidecar_identical": true
+   },
+   "quality_change": {
+    "edit": [
+     "wheel_tire.angular_steps",
+     "128"
+    ],
+    "identities_and_names_unchanged": true,
+    "outcome": "accepted",
+    "vertex_counts_after": {
+     "wheel_tire.tire": 10449,
+     "wheel_tire.wheel": 12771
+    },
+    "vertex_counts_before": {
+     "wheel_tire.tire": 7857,
+     "wheel_tire.wheel": 9603
+    }
+   },
+   "preview": {
+    "binding": {
+     "camera_sha256": "sha256:7532694c0950f9e2dcabdd1843bffd7a05ee42cba8e327f8758364c78681fafd",
+     "glb_sha256": "sha256:732342d0d0d6b745cc97595e60c1c6bca580fc60f1e061f0110dea8ee87e995f",
+     "renderer": {
+      "executable_sha256": "sha256:80e4b0ef3609dfb95b3d350868523458e1e8ac9196d3b9863f9674cf6c6d595a",
+      "name": "Blender",
+      "version": "5.2.5 LTS"
+     },
+     "settings_sha256": "sha256:621981432774384a86876c6dbcf2cdfab6d0c9b3514b181f0b9608064193a8ce"
+    },
+    "frame_report": [
+     {
+      "frame_height_m": 0.9535440000000001,
+      "frame_width_m": 1.271392,
+      "height_m": 0.6319000720977783,
+      "inside_with_margin": true,
+      "view": "front",
+      "width_m": 0.20605088770389557
+     },
+     {
+      "frame_height_m": 0.9535440000000001,
+      "frame_width_m": 1.271392,
+      "height_m": 0.6319000720977783,
+      "inside_with_margin": true,
+      "view": "side",
+      "width_m": 0.6318999528884888
+     },
+     {
+      "frame_height_m": 0.9535440000000001,
+      "frame_width_m": 1.271392,
+      "height_m": 0.6319001032105973,
+      "inside_with_margin": true,
+      "view": "rear",
+      "width_m": 0.2060509831181534
+     },
+     {
+      "frame_height_m": 0.9535440000000001,
+      "frame_width_m": 1.271392,
+      "height_m": 0.8291686698794365,
+      "inside_with_margin": true,
+      "view": "three-quarter",
+      "width_m": 0.5925207852035896
+     }
+    ],
+    "framing": "new",
+    "image_sha256": "sha256:9c57891a9bf3502b26918f93130d318ed20d9cbc8af7c6538d3c07b19a116c40",
+    "import_check": {
+     "max_coordinate_difference_m": 0.0,
+     "passed": true
+    },
+    "large_sha256": "sha256:c0d4b18211ceca4162abdb3bd4bf6b181fe8f027610c1f4e29c5e0dead936517"
+   },
+   "seconds": 57.5
+  }
+ },
+ "reading": "For each specimen the delivered GLB passes the independent checker (closure and positive volume for the closed solids, free edges only on declared boundaries and openings for the open surfaces), the Khronos validator reports no error, warning, info or hint, and Three.js r180 loads every mesh with its material factors. Named shared boundaries (the panel's centre line, the housing's two cap boundaries) have identical binary32 positions on both sides. The figures for normals in this run (smooth within 1.7e-6 degrees, sharp at least 38.7 degrees) come from the product's own check before encoding, which the GLB's metadata reports: a self-report, not a check of the delivered file (review 1, M1); the independent check on the decoded GLB is under normals_review_1. An edit of the declared quality changed vertex counts and no identity or name. Repeated builds in fresh stores gave byte-identical GLB and sidecar files. Each preview's four views lie inside the frame with the margin and its import check found a largest coordinate difference of 0.0 m.",
+ "normals_review_1": {
+  "statement": "The delivered normals checked on the decoded GLB by tools/verify_parametric_glb.py check_normals (review 1, M1): corners at one position inside a smooth region agree within T8 (0.01 degrees); at a declared sharp edge they differ by more than T9; no corner normal lies on its triangle's back side; the declared sharp-edge curves equal the sidecar recipe's sharp knots.",
+  "revision": "6d63953f",
+  "command": "ONTOKIN_TOOLS=<main checkout>/tools .venv/bin/python -B docs/engineering/stage2-geometry-c277/checks/build_specimens.py --output ../OntoKin-local/c277/specimens/run-6d63953f",
+  "run": {
+   "location_label": "OntoKin-local/c277/specimens/run-6d63953f",
+   "record": "OntoKin-local/c277/specimens/run-6d63953f/specimen-checks.json",
+   "sha256": "9fa1d91344d490cf039b6d295a308d6aacd18ad3ea307b94c2522fcc7d4ee9ce",
+   "bytes": 22072
+  },
+  "same_bytes_as_5e64728a": "every GLB, sidecar and preview of this run has the SHA-256 recorded above",
+  "specimens": {
+   "curved-panel": [
+    {
+     "object": "panel",
+     "smooth_max_deg": 1.2074182697257333e-06,
+     "sharp_min_deg": null,
+     "sharp_positions": 0,
+     "back_facing_triangles": 0,
+     "sidecar_compared": true,
+     "problems": []
+    }
+   ],
+   "instrument-housing": [
+    {
+     "object": "housing.bezel",
+     "smooth_max_deg": 1.2074182697257333e-06,
+     "sharp_min_deg": 80.537677656739,
+     "sharp_positions": 192,
+     "back_facing_triangles": 0,
+     "sidecar_compared": true,
+     "problems": []
+    },
+    {
+     "object": "housing.shell",
+     "smooth_max_deg": 1.2074182697257333e-06,
+     "sharp_min_deg": 78.23271608751237,
+     "sharp_positions": 128,
+     "back_facing_triangles": 0,
+     "sidecar_compared": true,
+     "problems": []
+    }
+   ],
+   "wheel-tire": [
+    {
+     "object": "wheel_tire.tire",
+     "smooth_max_deg": 1.2074182697257333e-06,
+     "sharp_min_deg": 54.462320500388856,
+     "sharp_positions": 384,
+     "back_facing_triangles": 0,
+     "sidecar_compared": true,
+     "problems": []
+    },
+    {
+     "object": "wheel_tire.wheel",
+     "smooth_max_deg": 1.2074182697257333e-06,
+     "sharp_min_deg": 38.659808086841906,
+     "sharp_positions": 960,
+     "back_facing_triangles": 0,
+     "sidecar_compared": true,
+     "problems": []
+    }
+   ]
+  },
+  "passed": true,
+  "controls": "tests/test_verify_parametric_glb.py NormalChecker: a seam normal turned by 1 degree, a sharp edge whose normals were made equal, a normal on the back side and a sidecar with one more sharp knot each fail"
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "schema": "ontokin.c277.deviation-bounds/1",
+ "method": "docs/engineering/parametric-geometry/DEVIATION-BOUND.md",
+ "checker": "tools/parametric_deviation_bound.py (standard library only; imports nothing of ontokin/)",
+ "tolerance_m": 0.001,
+ "revision": "5e64728a806df9efd3d19c9e11fcfc4e7fe5bd2e",
+ "run": {
+  "location_label": "OntoKin-local/c277/specimens/run-5e64728a",
+  "record": "OntoKin-local/c277/specimens/run-5e64728a/specimen-checks.json",
+  "sha256": "f285b8f8efd034e5916ba7a2158d431f7ed1bc7e3f3f94f159289060d6e3733e",
+  "bytes": 20118
+ },
+ "specimens": {
+  "curved-panel": {
+   "glb_sha256": "8c07f0331cda6f3d8a38413264a635a9485d2fe4b73c5f8b278d27e77f05c74f",
+   "regions": [
+    {
+     "object": "panel",
+     "region": "panel",
+     "bound_m": 0.0008802329958080805,
+     "observed_max_m": 0.00024319944078699353,
+     "bound_within_tolerance": true,
+     "observation_within_bound": true
+    },
+    {
+     "object": "panel",
+     "region": "panel:mirror",
+     "bound_m": 0.0008802329958080805,
+     "observed_max_m": 0.00024319944078699353,
+     "bound_within_tolerance": true,
+     "observation_within_bound": true
+    }
+   ],
+   "passed": true
+  },
+  "instrument-housing": {
+   "glb_sha256": "3e898a127c3cfa4fb11af27fccaaf8837658fa58881dce4aea67eb9cabd0d6fb",
+   "regions": [
+    {
+     "object": "housing.bezel",
+     "region": "bezel",
+     "bound_m": 0.0001746140435741458,
+     "observed_max_m": 7.563828811220267e-05,
+     "bound_within_tolerance": true,
+     "observation_within_bound": true
+    },
+    {
+     "object": "housing.shell",
+     "region": "shell",
+     "bound_m": 0.0005544274986350391,
+     "observed_max_m": 0.00010166208995893068,
+     "bound_within_tolerance": true,
+     "observation_within_bound": true
+    },
+    {
+     "object": "housing.shell",
+     "region": "shell:cap-first",
+     "bound_m": 0.0004414286048351439,
+     "observed_max_m": null,
+     "bound_within_tolerance": true,
+     "observation_within_bound": null
+    },
+    {
+     "object": "housing.shell",
+     "region": "shell:cap-last",
+     "bound_m": 0.0004414286048351439,
+     "observed_max_m": null,
+     "bound_within_tolerance": true,
+     "observation_within_bound": null
+    }
+   ],
+   "passed": true
+  },
+  "wheel-tire": {
+   "glb_sha256": "732342d0d0d6b745cc97595e60c1c6bca580fc60f1e061f0110dea8ee87e995f",
+   "regions": [
+    {
+     "object": "wheel_tire.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "observed_max_m": 0.00013318851395008782,
+     "bound_within_tolerance": true,
+     "observation_within_bound": true
+    },
+    {
+     "object": "wheel_tire.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "observed_max_m": 9.891174800346913e-05,
+     "bound_within_tolerance": true,
+     "observation_within_bound": true
+    }
+   ],
+   "passed": true
+  }
+ },
+ "control": {
+  "case": "the tire and wheel at 32 angular steps",
+  "expected": "fails: a bound above 1.0 mm",
+  "passed": false,
+  "regions": [
+   {
+    "region": "tire",
+    "bound_m": 0.002056434771636941
+   },
+   {
+    "region": "wheel",
+    "bound_m": 0.001977261305964685
+   }
+  ]
+ },
+ "reading": "Every region's bound, computed by the independent checker from the sidecar's evaluated control data and the declared quality, is at most 1.0 mm (largest 0.880 mm, the curved panel); each sampled observation is below its bound (largest 0.243 mm). The control, the tire and the wheel at 32 angular steps, has bounds of 2.056 and 1.977 mm and fails, as it must. A sampled maximum is an observation, never the bound."
+}

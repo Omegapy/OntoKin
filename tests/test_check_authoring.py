@@ -48,6 +48,22 @@ class CheckAuthoringTests(unittest.TestCase):
         self.assertIn("test_render.py", plan["render"])
         self.assertTrue(Path(check_authoring.ROOT / check_authoring.RENDER_CHECKS).is_file())
 
+    def test_c277_adds_the_parametric_tests_and_the_framing_checks(self):
+        plan = dict(check_authoring.steps("python", True))
+        self.assertIn("test_*parametric*.py", plan["parametric"])
+        self.assertIn("test_render_framing.py", plan["render-framing"])
+        self.assertTrue(Path(check_authoring.ROOT / check_authoring.FRAMING_CHECKS).is_file())
+        self.assertNotIn("render-framing", dict(check_authoring.steps("python", False)))
+
+    def test_a_failing_c276_render_step_fails_the_subset(self):
+        # Review 1, O1: C276's render checks decide the verdict again.
+        plan = [("interface-and-adapter", ["/usr/bin/true"]), ("render", ["/usr/bin/false"])]
+        with patch.object(check_authoring, "steps", return_value=plan):
+            code, text = self.run_main(["--blender", "/nonexistent/Blender"])
+        self.assertEqual(code, 1)
+        self.assertRegex(text, r"render: FAILED in \d+\.\d s\n")
+        self.assertRegex(text, r"Focused subset: FAILED")
+
 
 if __name__ == "__main__":
     unittest.main()

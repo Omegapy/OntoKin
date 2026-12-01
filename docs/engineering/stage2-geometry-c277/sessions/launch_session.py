@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Start one C277 model session: the client with the production adapter as its only tool source.
+
+A session is one headless run of the client that MODEL-SESSIONS.md names (Claude Code on the
+owner's subscription, model claude-opus-5-5 at effort medium; DEC-013 and the owner's decision of
+2026-11-30). The launcher
+
+* creates one new program store for each project of the session, from committed bundles;
+* writes the client's MCP configuration with one server for each project,
+  ``python -m ontokin.authoring serve``, given the pinned Blender and one random session code that
+  the contact sheets print and no text result contains;
+* starts the client with its built-in tools removed, a strict MCP configuration, CLAUDE.md and
+  auto-memory disabled, no session persistence and a new empty working directory outside every
+  checkout, with the committed system text and the session's committed instructions as its only
+  input; nothing is added to the session afterwards;
+* stops the client at the session's time limit or tool-call limit (900 s and 40 by the owner's
+  authorization);
+* records the client's event stream, each adapter's log and a session record in a new directory
+  outside every checkout.
+
+``--dry-run`` prepares everything and prints the command without starting the client (no model
+call). Tests use ``--client`` with a scripted stand-in. Standard library only. C276's launcher keeps
+its bytes; this file is C277's own.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import secrets
+import selectors
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+SESSIONS = {
+    1: {"name": "checkpoint-specimens", "instructions": "INSTRUCTIONS-1-checkpoint-specimens.md",
+        "projects": {"wheel": "examples/authoring/wheel-tire/bundle.json",
+                     "panel": "examples/authoring/curved-panel/bundle.json",
+                     "housing": "examples/authoring/instrument-housing/bundle.json"}},
+}
+MODEL, EFFORT = "claude-opus-5-5", "medium"
+TIME_LIMIT_S, TOOL_CALL_LIMIT, SESSION_CEILING = 900, 40, 8
+SWITCHES = {"CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "ENABLE_TOOL_SEARCH": "false",
+            "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS": "1"}
+CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+
+
+def pinned_blender() -> Path:
+    base = ROOT.parent.parent if ROOT.parent.name == "OntoKin-worktrees" else ROOT.parent
+    return base / "OntoKin-local/tools/blender-5.2.5-macos-arm64/Blender.app/Contents/MacOS/Blender"
+
+
+def prepare(session: int, out: Path, blender: Path, python: str) -> dict:
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from ontokin.authoring import registry
+    from ontokin.authoring.interface import AuthoringInterface
+    spec = SESSIONS[session]
+    code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(4))
+    servers, starts, allowed = {}, {}, []
+    for server, bundle_path in spec["projects"].items():
+        bundle = json.loads((ROOT / bundle_path).read_text(encoding="utf-8"))
+        store, outputs = out / server / "store", out / server / "outputs"
+        with AuthoringInterface.create_project(store, server, bundle, outputs=outputs) as interface:
+            starts[server] = interface.accepted()
+        servers[server] = {"type": "stdio", "command": python,
+                           "args": ["-B", "-m", "ontokin.authoring", "serve", "--store", str(store), "--project", server,
+                                    "--outputs", str(outputs), "--blender", str(blender), "--session-code", code,
+                                    "--log", str(out / server / "adapter.log")],
+                           "env": {"PYTHONPATH": str(ROOT), "PATH": "/usr/bin:/bin"}}
+        allowed += [f"mcp__{server}__{name}" for name in registry.OPERATIONS]
+    (out / "mcp.json").write_text(json.dumps({"mcpServers": servers}, indent=1), encoding="utf-8")
+    return {"session": session, "spec": spec, "start_revisions": starts, "session_code": code, "allowed_tools": allowed}
+
+
+def argv(client: str, system: str, out: Path, allowed: list[str]) -> list[str]:
+    return [client, "-p", "--input-format", "text", "--output-format", "stream-json", "--verbose",
+            "--model", MODEL, "--effort", EFFORT, "--system-prompt", system, "--tools", "",
+            "--strict-mcp-config", "--mcp-config", str(out / "mcp.json"), "--allowedTools", ",".join(allowed),
+            "--permission-prompts", "none", "--restricted", "--settings", json.dumps({"switchModelsOnFlag": False}),
+            "--disable-slash-commands", "--no-session-persistence"]
+
+
+def environment(scratch: Path) -> dict:
+    # HOME, USER and LOGNAME let the client find the owner's own login; their values are never
+    # written to a committed record.
+    return {"HOME": os.environ.get("HOME", str(scratch)), "USER": os.environ.get("USER", ""),
+            "LOGNAME": os.environ.get("LOGNAME", os.environ.get("USER", "")), "PATH": "/usr/bin:/bin",
+            "LANG": "C.UTF-8", "TMPDIR": str(scratch) + "/", **SWITCHES}
+
+
+def run(command: list[str], first_message: str, out: Path, time_limit: float, tool_limit: int) -> dict:
+    cwd = Path(tempfile.mkdtemp(prefix="c277-session-", dir="/private/tmp"))
+    (out / "tmp").mkdir(exist_ok=True)
+    started = time.monotonic()
+    events, tool_calls, stop = [], 0, None
+    with (out / "stream.jsonl").open("wb") as stream, (out / "stderr.log").open("wb") as stderr:
+        process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=stderr,
+                                   cwd=str(cwd), env=environment(out / "tmp"))
+        process.stdin.write(first_message.encode("utf-8"))
+        process.stdin.close()
+        selector = selectors.DefaultSelector()
+        selector.register(process.stdout, selectors.EVENT_READ)
+        buffer = b""
+        while True:
+            if time.monotonic() - started > time_limit:
+                stop = "time_limit"
+                break
+            if not selector.select(timeout=1.0):
+                if process.poll() is not None:
+                    break
+                continue
+            chunk = os.read(process.stdout.fileno(), 65536)
+            if not chunk:
+                break
+            stream.write(chunk)
+            stream.flush()
+            buffer += chunk
+            while b"\n" in buffer:
+                line, buffer = buffer.split(b"\n", 1)
+                try:
+                    event = json.loads(line)
+                except ValueError:
+                    continue
+                events.append(event)
+                if event.get("type") == "assistant":
+                    tool_calls += sum(1 for block in (event.get("message") or {}).get("content", [])
+                                      if block.get("type") == "tool_use")
+                    if tool_calls > tool_limit:
+                        stop = "tool_call_limit"
+            if stop:
+                break
+        if stop:
+            process.kill()
+        code = process.wait(30)
+    return {"exit_status": code, "stopped_by": stop, "seconds": round(time.monotonic() - started, 2),
+            "events": events, "cwd_was_new_and_empty": True}
+
+
+def summarize(events: list[dict], out: Path, servers) -> dict:
+    init = next((e for e in events if e.get("type") == "system" and e.get("subtype") == "init"), {})
+    result = next((e for e in reversed(events) if e.get("type") == "result"), {})
+    models = sorted({(e.get("message") or {}).get("model") for e in events if e.get("type") == "assistant"} - {None})
+    sequence = []
+    for event in events:
+        if event.get("type") == "assistant":
+            for block in (event.get("message") or {}).get("content", []):
+                if block.get("type") == "tool_use":
+                    sequence.append({"tool": block.get("name"), "arguments": block.get("input")})
+                elif block.get("type") == "text" and block.get("text"):
+                    sequence.append({"text": block["text"]})
+    adapters = {}
+    for server in servers:
+        log = out / server / "adapter.log"
+        entries = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()] if log.exists() else []
+        adapters[server] = {"calls": [e for e in entries if e.get("event") in ("tool-call", "resource-read")],
+                            "initialize": next((e for e in entries if e.get("event") == "initialize"), None)}
+    return {"model_reported_by_client": {"init": init.get("model"), "messages": models},
+            "client_tools": init.get("tools"), "mcp_servers": init.get("mcp_servers"),
+            "turns": result.get("num_turns"), "result_subtype": result.get("subtype"),
+            "final_text": result.get("result"), "usage": result.get("usage"),
+            "sequence": sequence, "adapters": adapters}
+
+
+def main(argv_list=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--session", type=int, choices=sorted(SESSIONS), required=True)
+    parser.add_argument("--output-dir", type=Path, required=True, help="a new directory outside every checkout")
+    parser.add_argument("--client", default=None, help="the client executable (default: claude on PATH)")
+    parser.add_argument("--blender", type=Path, default=pinned_blender())
+    parser.add_argument("--python", default=str(ROOT / ".venv/bin/python"))
+    parser.add_argument("--time-limit", type=float, default=TIME_LIMIT_S)
+    parser.add_argument("--tool-call-limit", type=int, default=TOOL_CALL_LIMIT)
+    parser.add_argument("--dry-run", action="store_true", help="prepare and print the command; start no client")
+    args = parser.parse_args(argv_list)
+    if args.time_limit > TIME_LIMIT_S or args.tool_call_limit > TOOL_CALL_LIMIT:
+        parser.error("the owner's authorization caps a session at 900 s and 40 tool calls")
+    out = args.output_dir.resolve()
+    if out.exists():
+        parser.error("the output directory must not exist")
+    if ROOT == out or ROOT in out.parents:
+        parser.error("the output directory must lie outside the checkout")
+    out.mkdir(parents=True)
+    client = args.client or subprocess.run(["/usr/bin/which", "claude"], capture_output=True, text=True,
+                                           env={"PATH": os.environ.get("PATH", "")}).stdout.strip()
+    prepared = prepare(args.session, out, args.blender, args.python)
+    system = (HERE / "SYSTEM.md").read_text(encoding="utf-8").strip()
+    first = (HERE / prepared["spec"]["instructions"]).read_text(encoding="utf-8")
+    command = argv(client, system, out, prepared["allowed_tools"])
+    version = subprocess.run([client, "--version"], capture_output=True, text=True, timeout=60).stdout.strip()
+    from ontokin.authoring import interface_code_sha256
+    revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    given = {"session": args.session, "name": prepared["spec"]["name"], "client": Path(client).name,
+             "repository_revision": revision, "interface_code_sha256": interface_code_sha256(),
+             "client_version": version, "model": MODEL, "effort": EFFORT, "system_text_file": "SYSTEM.md",
+             "instructions_file": prepared["spec"]["instructions"], "first_message": first, "system_text": system,
+             "allowed_tools": prepared["allowed_tools"], "projects": prepared["spec"]["projects"],
+             "start_revisions": prepared["start_revisions"], "time_limit_s": args.time_limit,
+             "tool_call_limit": args.tool_call_limit, "environment_names": sorted(environment(out / "tmp")),
+             "argv": [a if a != system else "<SYSTEM.md>" for a in command]}
+    (out / "given.json").write_text(json.dumps(given, indent=1, ensure_ascii=False), encoding="utf-8")
+    (out / "session-code.txt").write_text(prepared["session_code"] + "\n", encoding="utf-8")
+    if args.dry_run:
+        print(json.dumps({"dry_run": True, "output": str(out), "argv": given["argv"]}, indent=1))
+        return 0
+    started_utc = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    outcome = run(command, first, out, args.time_limit, args.tool_call_limit)
+    summary = summarize(outcome.pop("events"), out, prepared["spec"]["projects"])
+    record = {"schema": "ontokin.c277.session-record/1", "started_utc": started_utc, **{k: given[k] for k in (
+        "session", "name", "client", "client_version", "model", "effort", "projects", "start_revisions", "time_limit_s",
+        "tool_call_limit", "repository_revision", "interface_code_sha256")}, "session_code": prepared["session_code"],
+        "interventions": [], **outcome, **summary}
+    (out / "SESSION-RECORD.json").write_text(json.dumps(record, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps({"session": args.session, "exit_status": outcome["exit_status"], "stopped_by": outcome["stopped_by"],
+                      "seconds": outcome["seconds"], "tool_calls": len([c for c in summary["sequence"] if "tool" in c]),
+                      "result": summary["result_subtype"], "output": str(out)}, indent=1))
+    return 0 if outcome["exit_status"] == 0 and not outcome["stopped_by"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
