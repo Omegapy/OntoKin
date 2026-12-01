@@ -252,5 +252,27 @@
       "outcome": "measured 'rig' only (label rule), base-color renders blank, lit renders framed on one part; kept as evidence of the label rule"
     }
   ],
-  "identity_lookup": "evidence/IDENTITY-LOOKUP.json"
+  "identity_lookup": "evidence/IDENTITY-LOOKUP.json",
+  "conversion_from_shipped_source": {
+    "files": [
+      {
+        "path": "Engine/Plugins/Interchange/Runtime/Source/Parsers/GLTFCore/Private/GLTF/ConversionUtilities.h",
+        "sha256": "a38bf5792d5fe01f9ac4d649ca79a6b00d7e1bb6f75858bcb4a6c94df3254e7c",
+        "reads": [
+          "ConvertVec3 returns {Vec.X, Vec.Z, Vec.Y} (lines 16 to 20; comment: glTF is right-handed with Y up, Unreal left-handed with Z up)",
+          "ConvertQuat returns (-Quat.X, -Quat.Z, -Quat.Y, Quat.W) (lines 32 to 42)"
+        ]
+      },
+      {
+        "path": "Engine/Plugins/Interchange/Runtime/Source/Import/Private/Gltf/InterchangeGltfPrivate.h",
+        "sha256": "3aef77b3d1448766d0a7680802ed624742ed5b4d28d76ee764ccc825700c9b52",
+        "reads": [
+          "GltfUnitConversionMultiplier = 100.f (line 24)"
+        ]
+      }
+    ],
+    "result": "equal to the declared conversion C of REFERENCE-AND-TOLERANCES.md: p_engine = 100 (x, z, y), quaternion (x, y, z, w) -> (-x, -z, -y, w); no dated entry is needed",
+    "read_at": "2026-12-01 between 16:41Z and 16:42:39Z, after commit 9bbdb72e",
+    "departure": "REFERENCE-AND-TOLERANCES.md asks for this reading before the calibration comparison; it was made after the comparison of run import-calibration-4. Because the shipped source states C, the comparison stands under the one conversion; the order is recorded as a departure."
+  }
 }
