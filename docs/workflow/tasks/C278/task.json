@@ -426,7 +426,7 @@
         "TASK-006",
         "TASK-007"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/unreal-trial-c278/evidence/UNREAL-DEPENDENCY.json",
         "docs/engineering/unreal-trial-c278/OWNER-STEPS.md",
@@ -1221,9 +1221,20 @@
           "from": "2026-12-01T02:52Z",
           "to": "2026-12-01T02:56Z",
           "what": "TASK-007 host inspection and the reading of Epic's 5.8 pages (record committed at 02:56:08Z)"
+        },
+        {
+          "from": "2026-12-01T03:15Z",
+          "to": "2026-12-01T03:20Z",
+          "what": "TASK-008: launcher download, checks, installation and start; blocker B1 reported"
         }
       ],
-      "owner_wait": []
+      "owner_wait": [
+        {
+          "from": "2026-12-01T03:20Z",
+          "to": null,
+          "what": "B1: the owner's sign-in, agreements and launcher steps"
+        }
+      ]
     },
     "engine_free_inputs": {
       "intervals": [
@@ -1242,8 +1253,27 @@
       "smaller_result_or_revised_decision": null
     }
   },
-  "owner_decisions": [],
-  "blockers": [],
+  "owner_decisions": [
+    {
+      "item": "Place of the second copy of the captures (DEC-013)",
+      "asked": "By the C277 Director in its one message of TASK-005, together with C277's raw session records: 'A new directory of its own on the Mac's internal disk, apart from C275's and C276's copies; label \"Mac internal disk\".'",
+      "answer": "Mac internal disk (Recommended)",
+      "answered_at": "about 2026-12-01T02:58Z",
+      "source": "docs/engineering/stage2-geometry-c277/OWNER-DECISIONS.md on main at d9b167fad654cf0a381e4970f193adda1cbaaf97, which states that the same answer was relayed to scope C278 for its captures",
+      "permits": "TASK-025: the second copy of the three runs' captures in a new directory of its own on the Mac's internal disk, labelled 'Mac internal disk'"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "B1",
+      "step": "TASK-008",
+      "reported_at": "2026-12-01T03:20Z",
+      "state": "open",
+      "record": "docs/engineering/unreal-trial-c278/BLOCKERS.md#b1-the-owners-sign-in-and-epics-agreements-in-the-launcher-reported-2026-12-01-at-about-0320z",
+      "action": "The owner signs in to the Epic Games Launcher, adds 5.8.4, decides on the pricing options and the EULA, chooses tools/unreal-engine-5.8.4 beside the clone, selects Core Components only, notes the sizes and installs (OWNER-STEPS.md steps 2 to 7).",
+      "who": "the owner, in person"
+    }
+  ],
   "owner_waivers": [],
   "tracker_reports": [],
   "learning": null
