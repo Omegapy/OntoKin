@@ -62,6 +62,21 @@ class RequestTests(unittest.TestCase):
                     self.assertEqual(project.snapshot(), before)
                     self.assertFalse((project.interface.outputs / "previews" / "index.jsonl").exists())
 
+    def test_an_image_made_under_other_settings_is_not_current(self):
+        # C277, REQ-030: previews made before the framing change stay bound to their settings.
+        with Project() as project:
+            previews = project.interface.outputs / "previews"
+            previews.mkdir(parents=True, exist_ok=True)
+            entry = {"revision": project.accepted(), "settings_sha256": "sha256:" + "0" * 64}
+            (previews / "index.jsonl").write_text(json.dumps(entry) + "\n", encoding="utf-8")
+            latest = Previewer(Path("/nonexistent")).latest_summary(project.interface, project.accepted())
+            self.assertEqual((latest["revision"], latest["state"]), (project.accepted(), "stale"))
+            self.assertEqual(latest["settings_sha256"], entry["settings_sha256"])
+            entry["settings_sha256"] = settings_sha256()
+            (previews / "index.jsonl").write_text(json.dumps(entry) + "\n", encoding="utf-8")
+            latest = Previewer(Path("/nonexistent")).latest_summary(project.interface, project.accepted())
+            self.assertEqual(latest["state"], "current")
+
     def test_no_edit_result_and_no_card_carries_an_image(self):
         with Project() as project:
             for result in (project.call("card"), project.edit("v1", V1_VALUE), project.call("state")):

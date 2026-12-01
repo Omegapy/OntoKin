@@ -139,8 +139,16 @@ class Previewer:
         if not index:
             return None
         last = index[-1]
-        return {"revision": last["revision"], "state": "current" if last["revision"] == accepted else "stale",
-                "note": "An earlier preview; it is not the result of this request."}
+        # An image made under other settings (C277 changed the framing rule) is not current for the
+        # accepted revision either: it stays bound to the settings that produced it (REQ-030).
+        same_settings = last.get("settings_sha256") == settings_sha256()
+        result = {"revision": last["revision"],
+                  "state": "current" if last["revision"] == accepted and same_settings else "stale",
+                  "settings_sha256": last.get("settings_sha256"),
+                  "note": "An earlier preview; it is not the result of this request."}
+        if last["revision"] == accepted and not same_settings:
+            result["note"] = "An earlier preview made under other preview settings; preview again for a current image."
+        return result
 
     def _result(self, interface, entry, accepted, *, reused: bool) -> dict:
         state = "current" if entry["revision"] == accepted else "stale"
