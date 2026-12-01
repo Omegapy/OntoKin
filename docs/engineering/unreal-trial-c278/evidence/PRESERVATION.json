@@ -1,9 +1,9 @@
 {
   "schema": "ontokin.c278.preservation/1",
   "task": "TASK-028",
-  "candidate": "945c300238a03ad012ac3c190abd5c93030407a8",
+  "candidate": "39b8cd51a5d3526668c5f2dbccda40ceaf285c45",
   "main": "8b489fc212c33e6d8a0849dcec6a95c0be0d44e6",
-  "changed_files": 75,
+  "changed_files": 78,
   "changed_outside_owned_paths": [
     "docs/README.md",
     "docs/engineering/semantic-export-c210/UNREAL-INTEROP.md"
@@ -49,7 +49,7 @@
     "removed_lines": []
   },
   "failed_and_diagnostic_evidence_kept": {
-    "rule": "every listed file of a run under runs/ other than the judged runs and the runs that a result is computed from: the delivery, the three calibration imports, the judged case runs and control, their replays, the judged route tests 1 and 3, the two scene renders and solver-settings-2. It includes the preparation, development, failed, invalid and diagnostic runs.",
+    "rule": "every listed file of a run under runs/ other than the judged runs and the runs that a result is computed from: the delivery, the three calibration imports, the judged case runs and control, their replays, the judged route tests 1 and 3, the two scene renders, solver-settings-2, and the fresh-checkout rerun's inputs and runs. It includes the preparation, development, failed, invalid and diagnostic runs.",
     "count_of_listed_files": 247,
     "runs": 38,
     "verified": "verify_outputs.py on the candidate: every listed file exists with its recorded size and SHA-256 (CHECKS.json)",
@@ -65,9 +65,16 @@
   },
   "review_0": "docs/engineering/unreal-trial-c278/evidence/review-0/ unchanged since its last record (REVIEW-3.md, added in c4b9fdae): git diff c4b9fdae HEAD on that folder is empty",
   "engine_installation": "left in place: ../OntoKin-local/tools/unreal-engine-5.8.4/UE_5.8 (location label); the editor executable's SHA-256 is checked at TASK-031",
-  "earlier_comparison": {
-    "candidate": "fe91e1e3b396ea4915cf018d85721fce245290ec",
-    "changed_files": 66,
-    "result": "the same preserved paths unchanged"
-  }
+  "earlier_comparison": [
+    {
+      "candidate": "945c300238a03ad012ac3c190abd5c93030407a8",
+      "changed_files": 75,
+      "result": "the same preserved paths unchanged"
+    },
+    {
+      "candidate": "fe91e1e3b396ea4915cf018d85721fce245290ec",
+      "changed_files": 66,
+      "result": "the same preserved paths unchanged"
+    }
+  ]
 }

@@ -5,13 +5,14 @@ carries this record is later than every time in it.
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-12-01T18:21Z (2026-12-01 11:21 MST).
+- Checkpoint time and author identity: 2026-12-01T18:51Z (2026-12-01 11:51 MST).
   - Written by the Director's Claude Code session (`claude-opus-5-5`) in the owner's Claude
     desktop application. The C277 Director started this session for this scope.
   - Earlier checkpoints are in the commits `cbc29979` (02:51:19Z), `21dfef3c` (03:18:24Z),
     `72b78c20` (03:35:04Z, the checkpoint of 03:34Z), `9f19fe8a` (06:31:00Z, the checkpoint
     of 06:29Z), `0e6b6e32` (15:25:36Z), `0680731c` (16:26:02Z, the checkpoint of 16:25Z) and
-    `811efe61` (17:31:48Z, the checkpoint of 17:31Z).
+    `811efe61` (17:31:48Z, the checkpoint of 17:31Z) and `7cf09b9e` (the checkpoint of
+    18:21Z).
 - Task, session, and agent or tool identity: C278, Stage 1U: Unreal Engine 5.8.4 feasibility
   trial. Owner token `c278-05a668fb02fb`, which serves as both Director and integration owner.
 - Execution mode, and the entry document or record that declared it: `local`, declared by
@@ -278,11 +279,12 @@ carries this record is later than every time in it.
 
 - One exact next action, inputs, acceptance gate, and stopping condition: see `next_action` in
   [task.json](task.json).
-  - TASK-029: review 1 of the candidate in `../OntoKin-worktrees/c278-review`, then PHASE-009.
+  - TASK-029: review 1 accepted `7cf09b9e` with mandatory fixes M1 to M4. They are fixed in
+    `39b8cd51`, with a rerun from a fresh checkout (FRESH-RERUN.json); round 2 of the review follows,
+    then PHASE-009.
   - The owner decided the stage 5 question at 17:44:56Z: close with the no-go at the declared
     settings. The requirements audit's not-met lines were answered by runs from 17:46Z to 18:12Z.
-  - The candidate's content is `945c3002`; the checks ran on it from 18:20:57Z to 18:21:04Z and
-    passed (CHECKS.json).
+  - The checks ran on `39b8cd51` from 18:50:30Z to 18:50:37Z and passed (CHECKS.json).
 - The condition that makes that action safe and useful to execute:
   - every judged result is recorded in RESULTS.md, RESULT.json and the evidence files;
   - nothing is installed beyond the approval and the owner's decisions.
@@ -290,7 +292,7 @@ carries this record is later than every time in it.
 ## Delivery
 
 - Local checkpoint status: committed on `work/c278-unreal-trial` with REPORT.md, the requirements
-  audit and the check records (TASK-026 to TASK-028).
+  audit, the check records and the response to review 1 (TASK-026 to TASK-029).
 - Verified push state, or unconfirmed: read back from the remote after each push.
 - Actual merge/resulting-main checks, or remaining integration gate: the opening records are
   integrated (PR301 at `4581ee02`, resulting-main checks passed). The result's integration
