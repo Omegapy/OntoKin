@@ -55,6 +55,11 @@ SETTINGS = {
     "camera": "orthographic; one scale for all four views; framing kept while the object fits it (framing_rule)",
     "import": {"importer": "io_scene_gltf2 (Blender's own)", "merge_vertices": False, "import_shading": "NORMALS"},
     "import_tolerance_m": 0.000001,
+    "normal_check": {
+        "method": "face and corner correspondence where the importer keeps the triangle and corner order (C277, REQ-018)",
+        "tolerance_deg": 0.1,
+        "enforced_for": ["ontokin.parametric-glb/0.1"],
+    },
     "material_realization": (
         "The GLB's materials as Blender's glTF importer realizes them (base color, metallic, roughness), unchanged. "
         "Added: a ground plane with a grey rough material, three area lights (key, fill, rim) and a uniform grey world. "

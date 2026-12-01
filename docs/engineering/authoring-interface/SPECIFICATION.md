@@ -56,6 +56,7 @@ Each bound is fixed here before the test that checks it.
 | Compact preview | 1,024 by 768 pixels, at most 524,288 bytes (PNG) |
 | Larger preview | 2,048 by 1,536 pixels, written to disk only |
 | Import check tolerance (render path) | 0.000001 m |
+| Normal check of the import (render path) | 0.1 degrees, by face and corner correspondence; enforced for `ontokin.parametric-glb/0.1` |
 
 ## Operations
 
@@ -182,6 +183,18 @@ afresh, the result says `framing: changed` with a `framing_reason`, and the new 
 A first preview says `new`; `fresh_framing: true` frames again and says `fresh`. Each preview's
 binding record holds a `frame_report`: for each view, the projected width and height against the
 frame's width and height.
+
+**Normals (C277, REQ-018).** The import check compares the normals that Blender imported with the
+GLB's own: where the importer keeps the triangle and corner order (polygon k is GLB triangle k with
+its corners in order, which the pinned importer does with `merge_vertices` off), each imported
+corner normal is compared with the GLB's NORMAL of that corner; otherwise the nearest GLB normal at
+the same position is used and the record says so, since that weaker comparison cannot see a normal
+moved to another corner at one position. The setting `normal_check` declares the rule and its
+tolerance of 0.1 degrees (T10 of C277) and is part of the settings hash. For a GLB of
+`ontokin.parametric-glb/0.1` a larger angle fails the check and registers no image; for other
+contracts the angle is reported only. The check applies no modifier, merge or normal
+recalculation, and a passing check is no evidence about the historical strict-normal failure,
+which stays failed.
 
 ## MCP adapter
 
@@ -326,3 +339,9 @@ Example `preview`:
   dimensions and discloses a change of framing (above). The generated card and help follow; the
   operations, their arguments and their bounds are unchanged. C276's records keep the earlier
   version's words.
+- **C277 completion (2026-12-01, America/Denver).** The help gains the topic `materials`; the
+  preview's import check compares normals by face and corner correspondence under the new setting
+  `normal_check` (above), which changes the settings hash, so earlier images are reported stale
+  for the accepted revision. The interface reads a source's profile from its lexed header (review 1
+  of the checkpoint, M2). The operations, their arguments and their bounds are unchanged, so the
+  identifier stays `ontokin.author/0.2`.
