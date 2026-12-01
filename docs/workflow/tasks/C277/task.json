@@ -1769,7 +1769,7 @@
         "TASK-045",
         "TASK-046"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/REPORT.md",
         "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json",
@@ -1797,7 +1797,7 @@
       "depends_on": [
         "TASK-047"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/evidence/CHECKS.json",
         "docs/engineering/stage2-geometry-c277/evidence/OUTPUTS.json"
@@ -1827,7 +1827,7 @@
       "depends_on": [
         "TASK-048"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/evidence/PRESERVATION.json",
         "docs/engineering/stage2-geometry-c277/REQUIREMENTS-AUDIT.md",
@@ -1854,7 +1854,7 @@
       "depends_on": [
         "TASK-049"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/evidence/review-2/ASSIGNMENT.md",
         "docs/engineering/stage2-geometry-c277/evidence/review-2/REVIEW.md",
@@ -2063,6 +2063,35 @@
       "evidence": [
         "docs/engineering/stage2-geometry-c277/INTEGRATION.json"
       ]
+    },
+    {
+      "name": "routine driver --full --force-agent at 71fab1c8, clean detached worktree",
+      "command": "PATH=<node@22>:$PATH .venv/bin/python tools/check_local.py --full --force-agent --timeout 14400 --output-dir <OntoKin-local>/c277/checks/driver-71fab1c8",
+      "result": "failed",
+      "required": false,
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "routine driver at 71fab1c8, classified against main's recorded run at caf2b649: known baseline only; historical routes unchanged",
+      "command": "compare_driver.py (CHECKS.json classification_71fab1c8)",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/CHECKS.json"
+      ]
+    },
+    {
+      "name": "independent review 2 of the completion",
+      "command": "separate subagent in ../OntoKin-worktrees/c277-review (evidence/review-2/ASSIGNMENT.md); round 1 at cd14b57c (M1 to M3), round 2 at 69469cd9 (accepted)",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/review-2/REVIEW.md",
+        "docs/engineering/stage2-geometry-c277/evidence/review-2/REVIEW-2.md",
+        "docs/engineering/stage2-geometry-c277/evidence/review-2/RESPONSE.md"
+      ]
     }
   ],
   "completion": {
@@ -2072,7 +2101,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "PHASE-012: the completion's report section, the routine driver again at the completion candidate, the preserved-path comparison, the audit's completion part, and review 2; then PHASE-013 (integration, resulting-main checks, worktree disposition, handover conditions, learning closeout, closing).",
+  "next_action": "PHASE-013: TASK-051 (integrate the completion under the lease, resulting-main checks), TASK-052 (branch and worktrees), TASK-053 (handover conditions, status, learning, closing report; ask the owner for DEC-004's invocation).",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/298",
   "sources": {
     "requirements": {

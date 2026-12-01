@@ -325,6 +325,7 @@ Finish with a short report: the new part's name and path, its identity as inspec
 - add-aux-ring-1 was refused (OKL-E-SYNTAX) because the model wrote '8 mm' instead of '0.008[m]'; nothing changed; its retry was accepted. This invalid request is the model's own.
 - After the construction and after the edit the store read shows the shell, the bezel and the housing unchanged in identity, geometry, materials and placement.
 - The GLB of the resulting revision passes tools/verify_parametric_glb.py (mesh and normals) and the deviation-bound checker (at most 0.702 mm); the preview frames the complete object.
+- Call 4, an `inspect`, was refused by the service ("fields requires distinct supported field groups", `OKA-E-REQUEST`); the model read the help next and inspected with valid field groups (call 6). It is the model's own invalid request.
 
 **The model's final report, as given:**
 
@@ -369,5 +370,4 @@ My first attempt to add the ring (`add-aux-ring-1`) was refused because I wrote 
   parameter; values must be written in the source's unit syntax (`0.008[m]`), which the model
   learned from a refusal.
 - Four sessions of one model on four small objects on one host. Nothing here measures speed, cost
-  or quality against another model or workflow.- `model_refused_inspection`: Call 4, an inspect, was refused by the service ('fields requires distinct supported field groups', OKA-E-REQUEST); the model read the help next and inspected with valid field groups (call 6). It is the model's own invalid request.
-
+  or quality against another model or workflow.

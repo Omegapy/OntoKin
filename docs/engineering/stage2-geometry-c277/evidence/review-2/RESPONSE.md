@@ -27,3 +27,13 @@ are in [CHECKS.json](../CHECKS.json). The re-review judges them.
 | **O8.** The second copy's location label. | **Kept** as "Mac internal disk": a more specific label would name a home directory, which the records do not publish; the archive's SHA-256 is given for both copies. |
 | **O9.** Comment markers in `instantiate` values. | **Refused** before submission (`invalid_arguments`), with a test; the specification says so. |
 | **O10.** `recipe_key` and `default=repr`. | **A test** shows that the recipes of every specimen, the material set and the static assembly hold only JSON values and that no key holds an address. |
+
+## Round 2
+
+The reviewer accepted `69469cd9` ([REVIEW-2.md](REVIEW-2.md), reviewer commit `51dd9be0`, copied
+unchanged): M1 closed as recorded, M2 and M3 fixed, O1 to O10 accepted. The two new optional
+findings are taken: **P1**, the note on session 4's refused `inspect` now sits in session 4's list
+of the account; **P2**, the audit names M1 and its disposition for REQ-004 (5), REQ-006 (5) and
+REQ-039, and the closing report carries the same statement. The routine driver at `71fab1c8`, pending
+during the round, ended with main's known baseline only and every historical route unchanged
+(CHECKS.json `classification_71fab1c8`).
