@@ -33,4 +33,24 @@ and are not statements about visual quality here.
 
 ## Findings
 
-Recorded after the images were made; see below.
+Images: one fresh build of the corrected specimens at `f0089c36` (the commit that carries the
+criteria above), `docs/engineering/stage2-geometry-c277/checks/build_specimens.py --output
+../OntoKin-local/c277/specimens/run-f0089c36`, whose record lies beside the images. Looked at on
+2026-12-01 (America/Denver) by the Director: the three compact sheets, and a full-resolution crop
+of the wheel and tire's side view.
+
+| Specimen | Compact sheet | Large sheet | GLB | Renderer | Settings | Framing |
+| --- | --- | --- | --- | --- | --- | --- |
+| wheel-tire | `a5457b97009b…` | `0ba364b1438f…` | `50e0a2463eb5…` | Blender 5.2.5 LTS | `475b35626c10…` | new |
+| curved-panel | `55c9f009deff…` | `d24cb6a63f2a…` | `67b44aa14548…` | Blender 5.2.5 LTS | `475b35626c10…` | new |
+| instrument-housing | `0f710adc8f71…` | `cddc0bf57e33…` | `1847980c52cf…` | Blender 5.2.5 LTS | `475b35626c10…` | new |
+
+| Specimen | V-C1 | V-C2 | V-C3 | V-C4 | V-C5 | V-C6 | V-C7 | V-C8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Wheel and tire | Complete in all four views. | No line or shading step at either revolution's seam in the side or three-quarter view. | No shared boundary declared. | Tire: smooth shading over the sidewalls and the crown. Wheel: in the crop, the chrome dish reflects the studio's area lights as smooth blobs and the floor and horizon as a continuous dark band; no faceting or banding. | The tread and bead edges read as creases on the tire's outline in the front and rear views; no crease elsewhere. | The bore reads as a hole: background grey through it in the side view. | Rubber dark and matte; chrome a bright mirror. | Proportion as declared: the tire's nominal diameter against the rim; the assembly now stands on its own origin with the axle site at the hub. |
+| Curved panel | Complete in all four views. | No closed-profile seam. | The centre line, declared smooth, shows no line or step in the three-quarter view. | **Waves**: the front and rear silhouettes dip at the centre between two humps, and the roof undulates in the three-quarter view. Explained by the declared shape: the tangent rules' overshoot of about 14 mm (EXIT-DECISION, correction after review 1). Not a tessellation fault. | No crease declared; none seen. | Both windows read as openings, with background through them in the side view and clean, straight edges. | Paint red with a soft highlight. | The waves above are the only departure from the intended shape; they come from the declared tangents, not from a skew or offset. |
+| Instrument housing | Complete in all four views. | No line at the shell's seam (its first knot, at the right side low) in the three-quarter view. | The front and back caps meet the shell at crisp creases, as declared. | Smooth shading over the swell; no banding. | Only the caps' edges read as creases. | The display window reads as an opening into the dark interior in the three-quarter view; in the side view it shows as two small steps in the top silhouette. | Paint blue-grey with a soft highlight; the bezel chrome. | **Corrected.** The front and rear outlines are symmetric and barrel-shaped, and the side view bulges equally at the top and the bottom: the middle sections now swell outward (V1 of review 1 corrected at `33a88b63`). |
+
+**Summary.** No criterion found a fault of the representation or of the delivery. The curved
+panel's waves are a property of the declared tangent rules and remain the shaping finding for
+stage 3. The housing's diagonal offset is corrected.
