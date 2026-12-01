@@ -5,7 +5,7 @@
  "tracked_fixtures": [],
  "tracked_fixtures_note": "No GLB, image or raw session record of C277 is tracked; `git ls-files '*.glb' '*.png' '*.jsonl'` lists only earlier scopes' files.",
  "regenerate": "docs/engineering/stage2-geometry-c277/regenerate.py: rebuilds the three specimens' GLBs, sidecars and previews from the committed bundles in a fresh checkout and compares them with the entries that name a specimen",
- "second_copy": "the raw session records are archived and copied to the Mac internal disk at closing of the checkpoint (DEC-019); see the entry 'archive' when it exists",
+ "second_copy": "done for session 1 at the checkpoint; later sessions are added at completion (TASK-043)",
  "outputs": [
   {
    "label": "OntoKin-local/c277/probe/base.json",
@@ -952,5 +952,58 @@
    "command": "docs/engineering/stage2-geometry-c277/sessions/launch_session.py --session 1 --output-dir ../OntoKin-local/c277/sessions/session-1-checkpoint-specimens",
    "source_revision": "89518b3d"
   }
- ]
+ ],
+ "regeneration": {
+  "command": ".venv/bin/python -B docs/engineering/stage2-geometry-c277/regenerate.py --output ../OntoKin-local/c277/regenerate-4246a9c8",
+  "where": "a clean detached worktree of 4246a9c8 with its own environment and the pinned Blender 5.2.5",
+  "record": {
+   "label": "OntoKin-local/c277/regenerate-4246a9c8/REGENERATE.json",
+   "sha256": "b1bf1dd07da85dbf2aa900ca98201b005a60afc9d41ea2d322db1b98e932b642",
+   "bytes": 1151
+  },
+  "passed": true,
+  "matches": {
+   "wheel-tire": {
+    "wheel-tire.glb": "bytes",
+    "wheel-tire.semantic.json": "bytes",
+    "wheel-tire-preview.png": "bytes",
+    "wheel-tire-preview-large.png": "bytes"
+   },
+   "curved-panel": {
+    "curved-panel.glb": "bytes",
+    "curved-panel.semantic.json": "bytes",
+    "curved-panel-preview.png": "bytes",
+    "curved-panel-preview-large.png": "bytes"
+   },
+   "instrument-housing": {
+    "instrument-housing.glb": "bytes",
+    "instrument-housing.semantic.json": "bytes",
+    "instrument-housing-preview.png": "bytes",
+    "instrument-housing-preview-large.png": "bytes"
+   }
+  },
+  "reading": "Every regenerated GLB, sidecar and preview sheet (compact and large) of the three specimens matched the manifest byte for byte; no output matched only in its binding."
+ },
+ "archive": {
+  "name": "c277-session-records-20261130.tar.gz",
+  "bytes": 9453178,
+  "sha256": "fac60296b011e05cc38889a62dd9207b8d53005b46dc76e3bdb9f3559aedae53",
+  "inventory": {
+   "name": "c277-session-records-20261130.tar.gz.inventory.json",
+   "sha256": "f71aec331cf3539fcc07db86defd42697855ef4fe71ea5a11b22c04b86c2b73d"
+  },
+  "members": 38,
+  "contents": "the raw records of model session 1 (OntoKin-local/c277/sessions/)",
+  "made_with": "Python's tarfile and hashlib (standard library)",
+  "verified": "every member's SHA-256 equals its inventory entry",
+  "copies": [
+   {
+    "location_label": "OntoKin-local/c277/archive/"
+   },
+   {
+    "location_label": "Mac internal disk",
+    "note": "a directory of its own, apart from C275's and C276's copies; same SHA-256 read back"
+   }
+  ]
+ }
 }
