@@ -169,7 +169,8 @@
       "command_line_tools": "installed, package com.apple.pkg.CLTools_Executables 26.6.0.0.1781586589, xcode-select path /Library/Developer/CommandLineTools",
       "xcode_application": "absent",
       "metal_compiler": "absent: 'xcrun --find metal' answers 'unable to find utility \"metal\", not a developer tool or in PATH'",
-      "observed_at": "2026-12-01T15:15Z"
+      "observed_at": "2026-12-01T15:15Z",
+      "note_after_b2": "Superseded on 2026-12-01 at about 16:04Z by the owner's Xcode 27.2; see 'xcode'."
     },
     "derived_data_cache": {
       "engine_defaults": "BaseEngine.ini: [Zen.AutoLaunch] DataPath=%ENGINEVERSIONAGNOSTICINSTALLEDUSERDIR%Zen/Data, and InstalledLocal Path=%ENGINEVERSIONAGNOSTICUSERDIR%DerivedDataCache, both in the user's Library; both honour the override UE-LocalDataCachePath (environment) and -LocalDataCachePath (command line)",
@@ -246,5 +247,29 @@
       "home folder, UnrealEngine/UnrealTrace": "the trace server's log and an empty store",
       "usage_data": "BaseEditorSettings.ini sets [/Script/UnrealEd.AnalyticsPrivacySettings] bSendUsageData=True. The diagnostic start logged 'Sent summary session report' for UEEditor.Rocket.Release and a crash reporter analytics session with Epic's data router. The trial's project sets bSendUsageData=False from make_project.py's next project on; its effect is checked in the next run's log."
     }
+  },
+  "xcode": {
+    "decision": "The owner chose Xcode 26.1.1 (15:24:03Z), then installed Xcode 27.2 from the Mac App Store and wrote \"i install Xcode continue with goal\" (16:20:39Z); OWNER-DECISIONS.md records both and the departures",
+    "application": "/Applications/Xcode.app",
+    "version": "27.2",
+    "build": "27B52",
+    "bundle_version": "25400.63.5",
+    "size_kib": 3914440,
+    "modified_utc": "2026-12-01T16:04:12Z",
+    "source": "Mac App Store (Gatekeeper: accepted, source=Mac App Store; App Store metadata attributes present)",
+    "selected_developer_directory": "/Applications/Xcode.app/Contents/Developer (xcode-select -p); changed from /Library/Developer/CommandLineTools by the owner",
+    "first_launch": "xcodebuild -checkFirstLaunchStatus exits 0",
+    "epic_range_for_5_8": "minimum 26.0, recommended 26.1.1; 'Xcode 26.4 is not compatible with Unreal Engine' (HOST-INSPECTION.md); 27.2 lies outside it",
+    "metal_toolchain": {
+      "command": "xcodebuild -downloadComponent MetalToolchain (no administrator rights)",
+      "downloaded": "2026-12-01T16:22:00Z to 16:22:18Z, 838.9 MB",
+      "build": "27B47",
+      "toolchain_identifier": "com.apple.dt.toolchain.Metal.32023.922.4",
+      "metal_version": "Apple metal version 32023.922 (metalfe-32023.922.4)",
+      "asset_location": "/System/Library/AssetsV2/com_apple_MobileAsset_MetalToolchain (a system asset, mounted by macOS)",
+      "log": "../OntoKin-local/c278/downloads/metal-toolchain-1/download.log (location label)"
+    },
+    "observed_at": "2026-12-01T16:21:41Z to 16:22:34Z",
+    "how_the_editor_finds_it": "the engine calls /usr/bin/xcode-select --print-path, /usr/bin/xcrun and /usr/bin/xcodebuild; with Xcode 27.2 selected, run_editor.py sets no DEVELOPER_DIR (it sets one only if tools/xcode-26.1.1 exists) and records the tools it finds in each run.json"
   }
 }

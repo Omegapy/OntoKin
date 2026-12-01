@@ -51,6 +51,11 @@ settles it.
   and the session, are in [OWNER-STEPS.md](OWNER-STEPS.md#xcode-2611-blocker-b2). The next one is
   the owner's: download Xcode 26.1.1 from Apple's developer downloads with the owner's Apple
   Account.
+- **Then:** no archive of 26.1.1 arrived. The owner installed Xcode 27.2 from the Mac App Store
+  instead, selected it and accepted its license, and wrote "i install Xcode continue with goal"
+  (16:20:39Z). The trial continues with Xcode 27.2, which lies outside Epic's stated range, and
+  records whether 5.8.4 works with it
+  ([OWNER-DECISIONS.md](OWNER-DECISIONS.md#xcode-272-installed-by-the-owner-b2)).
 - **The options that were put to the owner** (REQ-006, DEC-008):
   1. Install Xcode in a version from 26.0 to 26.3, preferably 26.1.1, open it once and accept
      its license agreement. If Xcode asks to download its Metal toolchain, accept that too. The

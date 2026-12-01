@@ -1189,7 +1189,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "B2, option 1: when the owner has downloaded Xcode 26.1.1's .xip into ../OntoKin-local/c278/downloads/xcode-1/ (or reports it in Downloads), check its Apple signature, record its size and SHA-256, expand it with xip into ../OntoKin-local/tools/xcode-26.1.1/ and record its version; then the owner opens it once, decides on Apple's license, installs its components and gets the Metal Toolchain (OWNER-STEPS.md steps 3 and 4); then check xcrun --find metal with DEVELOPER_DIR and repeat TASK-009 with scripts/host/run_editor.py --expect probe.json on a new project.",
+  "next_action": "TASK-009: the repeated first start with the renderer and Xcode 27.2 is running (run directory ../OntoKin-local/c278/runs/first-start-2, project first-start-2); when it ends, record its outcome in UNREAL-DEPENDENCY.json and B2, then continue with TASK-014 if it succeeded, or bring the owner the next decision once if it failed.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/299",
   "sources": {
     "requirements": {
@@ -1281,6 +1281,11 @@
           "from": "2026-12-01T14:58Z",
           "to": "2026-12-01T15:25Z",
           "what": "TASK-008: the installation followed to completion (about 15:02Z) and recorded; TASK-009: the first start (15:16:43Z to 15:18:28Z), stopped by B2, and a diagnostic start without a renderer (15:19:46Z to 15:22:53Z)"
+        },
+        {
+          "from": "2026-12-01T16:21Z",
+          "to": null,
+          "what": "B2: Xcode 27.2 observed, Metal Toolchain installed (16:22:00Z to 16:22:18Z), TASK-009 repeated with the renderer (from 16:22:34Z)"
         }
       ],
       "owner_wait": [
@@ -1296,8 +1301,8 @@
         },
         {
           "from": "2026-12-01T15:24:03Z",
-          "to": null,
-          "what": "B2: the owner's Xcode 26.1.1 download (OWNER-STEPS.md step 1)"
+          "to": "2026-12-01T16:20:39Z",
+          "what": "B2: the owner's Xcode installation (26.1.1 chosen; 27.2 installed from the Mac App Store)"
         }
       ]
     },
@@ -1347,6 +1352,16 @@
       "source": "the C277 Director's session transcript on the owner's machine, read by this session; relayed to this session by the C277 Director",
       "permits": "Xcode 26.1.1 beside the clone for the trial's editor, with its first-launch components and its Metal Toolchain component; no other version, platform component or software",
       "record": "docs/engineering/unreal-trial-c278/OWNER-DECISIONS.md#xcode-for-the-editors-metal-shaders-req-006-blocker-b2"
+    },
+    {
+      "item": "Xcode 27.2 instead of 26.1.1 (REQ-006, blocker B2)",
+      "asked": "not asked: the owner acted, after choosing Xcode 26.1.1 at 15:24:03Z",
+      "answer": "the owner installed Xcode 27.2 from the Mac App Store and wrote \"i install Xcode continue with goal\"; earlier, at 15:33:55Z, \"Use computer use to fix any issue please\"",
+      "answered_at": "2026-12-01T16:20:39Z",
+      "source": "the C277 Director's session transcript on the owner's machine, read by this session; relayed by the C277 Director",
+      "permits": "continuing with Xcode 27.2 and the Metal Toolchain that it names; the outcome with Unreal Engine 5.8.4 is recorded as observed",
+      "departure": "not the chosen 26.1.1; outside Epic's stated range for 5.8; in /Applications, not beside the clone (the App Store installs only there)",
+      "record": "docs/engineering/unreal-trial-c278/OWNER-DECISIONS.md#xcode-272-installed-by-the-owner-b2"
     }
   ],
   "blockers": [
@@ -1367,9 +1382,9 @@
       "reported_at": "2026-12-01T15:25Z",
       "state": "open",
       "record": "docs/engineering/unreal-trial-c278/BLOCKERS.md#b2-the-editor-requires-xcode-to-compile-its-metal-shaders-reported-2026-12-01-at-about-1525z",
-      "action": "OWNER-STEPS.md, 'Xcode 26.1.1 (blocker B2)': the owner downloads Xcode 26.1.1's .xip with the owner's Apple Account and moves it into OntoKin-local/c278/downloads/xcode-1/; the session verifies and expands it into OntoKin-local/tools/xcode-26.1.1/; the owner opens it once, decides on Apple's license, enters the administrator password for its components and gets the Metal Toolchain; the session checks the Metal compiler and repeats TASK-009 with DEVELOPER_DIR set for the editor only.",
+      "action": "TASK-009 with Xcode 27.2 and its Metal Toolchain (installed by the session at 16:22:18Z without administrator rights): B2 is removed if the editor starts with its renderer and the probe runs; otherwise its failure is recorded and the next decision goes to the owner once.",
       "who": "the owner for the Apple Account, the license and the administrator password; the session for the rest",
-      "decision": "option 1, Xcode 26.1.1, chosen by the owner at 15:24:03Z"
+      "decision": "option 1, Xcode 26.1.1, chosen by the owner at 15:24:03Z; the owner then installed Xcode 27.2 instead and asked to continue (16:20:39Z)"
     }
   ],
   "owner_waivers": [],

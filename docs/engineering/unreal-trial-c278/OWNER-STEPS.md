@@ -135,4 +135,19 @@ recorded as a new finding under B2, and nothing else would be installed without 
 
 ### What the owner reported (Xcode)
 
-Nothing yet.
+- At 15:27:56Z the owner wrote "Downloaded". At 15:29:36Z neither the folder `xcode-1` nor
+  Spotlight showed an Xcode archive or an unfinished download, and none appeared later.
+- The owner then installed Xcode 27.2 from the Mac App Store and wrote "i install Xcode continue
+  with goal" (16:20:39Z). Steps 1 to 4 above were not taken for 26.1.1.
+- Observed by this session at 16:21:41Z: `/Applications/Xcode.app` is the only Xcode, version
+  27.2 (build 27B52), 3,914,440 KiB, modified at 16:04:12Z. Gatekeeper accepts it ("source=Mac App
+  Store"). `xcode-select -p` prints `/Applications/Xcode.app/Contents/Developer`: the machine's
+  selection changed from the Command Line Tools, which needs an administrator, so it was the
+  owner's step. `xcodebuild -checkFirstLaunchStatus` exits 0. The Metal Toolchain (build 27B47)
+  was not installed, and `xcrun metal` answered: "cannot execute tool 'metal' due to missing
+  Metal Toolchain; use: xcodebuild -downloadComponent MetalToolchain".
+- The session ran `xcodebuild -downloadComponent MetalToolchain` without administrator rights,
+  from 16:22:00Z to 16:22:18Z. It downloaded Apple's Metal Toolchain 27B47 (838.9 MB) and exited
+  with 0. `xcodebuild -showComponent MetalToolchain` then reported "Status: installed", and
+  `xcrun metal --version` reported "Apple metal version 32023.922 (metalfe-32023.922.4)". The
+  log is kept under `OntoKin-local/c278/downloads/metal-toolchain-1/`. No step needed the owner.

@@ -51,6 +51,23 @@ in-person steps are kept in [OWNER-STEPS.md](OWNER-STEPS.md).
   [OWNER-STEPS.md](OWNER-STEPS.md#xcode-2611-blocker-b2).
 - **Not chosen:** the route without a renderer, and closing the trial at B2.
 
+## Xcode 27.2, installed by the owner (B2)
+
+- **What happened:** after choosing Xcode 26.1.1, the owner wrote "Downloaded" at 15:27:56Z,
+  but no archive of 26.1.1 appeared on this Mac. The owner then installed Xcode 27.2 (build
+  27B52) from the Mac App Store into `/Applications`, selected it as the machine's developer
+  directory and completed its first launch, including Apple's license. The owner wrote:
+  "i install Xcode continue with goal" (16:20:39Z). Earlier the owner had asked, at 15:33:55Z:
+  "Use computer use to fix any issue please". Both are read in the C277 Director's session
+  transcript, which relayed them to this session.
+- **Departures, recorded:** Xcode 27.2 is not the version the owner chose at 15:24:03Z, and it
+  lies outside Epic's stated range for 5.8 (minimum 26.0, recommended 26.1.1, "Xcode 26.4 is not
+  compatible with Unreal Engine"). It is in `/Applications`, not beside the clone, because the
+  App Store installs only there.
+- **Permits:** continuing the trial with Xcode 27.2 and the Metal Toolchain component that Xcode
+  27.2 itself names. Whether Unreal Engine 5.8.4 works with it is a finding of TASK-009, recorded
+  as observed. Nothing else is installed under it.
+
 ## Still open
 
 These are asked only if the situation arises:

@@ -73,6 +73,21 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def developer_tools(env: dict) -> dict:
+    """What the editor will find: the selected developer directory, Xcode's version and the Metal compiler."""
+    def run(*cmd: str) -> str:
+        try:
+            out = subprocess.run(list(cmd), capture_output=True, text=True, env=env, timeout=60)
+            return (out.stdout + out.stderr).strip()
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            return f"unavailable: {exc}"
+    return {
+        "xcode_select_print_path": run("/usr/bin/xcode-select", "--print-path"),
+        "xcodebuild_version": run("/usr/bin/xcodebuild", "-version"),
+        "metal_version": run("/usr/bin/xcrun", "metal", "--version").splitlines()[0:1],
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--project", type=Path, required=True)
@@ -115,6 +130,7 @@ def main() -> int:
         "environment_overrides": overrides,
         "script_sha256": sha256(script),
         "editor_sha256": sha256(EDITOR),
+        "developer_tools": developer_tools(env),
         "started_at_utc": utc(),
     }
     t0 = time.monotonic()
