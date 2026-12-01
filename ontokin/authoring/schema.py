@@ -1,6 +1,6 @@
 """Validation of tool arguments against the registry's JSON Schema subset (standard library only).
 
-Supported keywords: type (object, array, string, integer, boolean), properties, required,
+Supported keywords: type (object, array, string, integer, number, boolean), properties, required,
 additionalProperties false, items, minItems, maxItems, minLength, maxLength, pattern, enum,
 minimum, maximum. The first violation is reported with the argument's path and what is expected.
 """
@@ -21,6 +21,8 @@ _TYPES = {"object": dict, "array": list, "string": str, "boolean": bool}
 def _type_ok(value, name: str) -> bool:
     if name == "integer":
         return type(value) is int
+    if name == "number":  # a finite JSON number; a boolean is not one (C277, instantiate's offset)
+        return type(value) in (int, float) and value == value and value not in (float("inf"), float("-inf"))
     return type(value) is _TYPES[name]
 
 
@@ -56,8 +58,9 @@ def validate(value, schema: dict, path: str = "arguments") -> None:
             raise SchemaViolation(path, f"a string of at most {schema['maxLength']} characters")
         if "pattern" in schema and re.fullmatch(schema["pattern"].strip("^$"), value) is None:
             raise SchemaViolation(path, f"a string matching {schema['pattern']}")
-    elif kind == "integer":
+    elif kind in ("integer", "number"):
+        noun = "an integer" if kind == "integer" else "a number"
         if "minimum" in schema and value < schema["minimum"]:
-            raise SchemaViolation(path, f"an integer of at least {schema['minimum']}")
+            raise SchemaViolation(path, f"{noun} of at least {schema['minimum']}")
         if "maximum" in schema and value > schema["maximum"]:
-            raise SchemaViolation(path, f"an integer of at most {schema['maximum']}")
+            raise SchemaViolation(path, f"{noun} of at most {schema['maximum']}")

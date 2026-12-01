@@ -14,7 +14,10 @@ import comp @ "components" from "ontokin.wheel-tire-components" version "0.1.0"
 //   lofted), and one roof panel mirrored about the centre line;
 // - ninety boxes as the simple parts of an exterior (sills, bumpers, grille bars, lamps, mirror
 //   pods and trim strips), repeated instances of one definition.
-// 103 parts have delivered geometry.
+// 103 parts have delivered geometry. The door and roof panels' divisions (20 by 20, 12 by 12) are
+// the quality at which their deviation bounds hold (at most 1.0 mm, REQ-014); the checkpoint's
+// measurement used 6 by 8, whose door bound is 5.8 mm (C277, TASK-045). The wheels and tires keep
+// the specimens' declared quality.
 
 public class WheelSet @ "wheel-set" {
     public param parent_frame @ "parent-frame": FrameRef = world;
@@ -43,7 +46,7 @@ public class WheelSet @ "wheel-set" {
 public class DoorPanel @ "door-panel" {
     public param parent_frame @ "parent-frame": FrameRef = world;
     public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
-    geometry = section_loft("door", "open_surface", "none", 6, 8,
+    geometry = section_loft("door", "open_surface", "none", 20, 20,
         material("paint", rgba(0.55, 0.08, 0.06, 1), 0.0, 0.45),
             section("front", 0[m], cubic_profile("open",
                 knot("bottom", vec3(0[m], 0[m], 0[m]), "smooth"),
@@ -81,7 +84,7 @@ public class DoorPanel @ "door-panel" {
 public class RoofPanel @ "roof-panel" {
     public param parent_frame @ "parent-frame": FrameRef = world;
     public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
-    geometry = mirror("roof", section_loft("half", "open_surface", "none", 6, 8,
+    geometry = mirror("roof", section_loft("half", "open_surface", "none", 12, 12,
         material("paint", rgba(0.55, 0.08, 0.06, 1), 0.0, 0.45),
             section("front", 0[m], cubic_profile("open",
                 knot("centre", vec3(0[m], 0[m], 0[m]), "smooth"),

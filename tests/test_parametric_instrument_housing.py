@@ -54,5 +54,23 @@ class InstrumentHousing(unittest.TestCase):
             project.close()
 
 
+class OpenSurfaceSides(unittest.TestCase):
+    """Review 2, M3: every region of the shell, a declared open surface, is delivered double-sided."""
+
+    def test_the_shell_and_its_caps_are_double_sided_and_the_bezel_is_not(self):
+        project = SpecimenProject("instrument-housing")
+        try:
+            document, _ = decode(project.glb())
+        finally:
+            project.close()
+        sides = {}
+        for node in document["nodes"]:
+            if "mesh" in node:
+                for primitive in document["meshes"][node["mesh"]]["primitives"]:
+                    sides.setdefault(node["name"], set()).add(document["materials"][primitive["material"]]["doubleSided"])
+        self.assertEqual(sides["housing.shell"], {True})
+        self.assertEqual(sides["housing.bezel"], {False})
+
+
 if __name__ == "__main__":
     unittest.main()

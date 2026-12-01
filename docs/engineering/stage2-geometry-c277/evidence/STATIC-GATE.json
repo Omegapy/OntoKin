@@ -1,0 +1,69 @@
+{
+ "schema": "ontokin.c277.static-gate/1",
+ "task": "TASK-045",
+ "requirement": "REQ-027",
+ "gate": "RH2's proposed scaling gate for stage 2: a representative static assembly of at least 100 visual parts, at the declared tessellation quality, exports within the existing 30,000 ms ceiling on the selected host.",
+ "result": "met on the owner's Mac at 2b5caab4",
+ "revision": "2b5caab4",
+ "fixture": "examples/authoring/static-assembly (committed source, no authored motion)",
+ "composition": {
+  "parts_with_geometry": 103,
+  "curved_parts": 13,
+  "kinds": {
+   "wheel (revolved, one definition)": 4,
+   "tire (revolved, one definition)": 4,
+   "door panel with a window (lofted, one definition)": 4,
+   "roof panel (lofted, mirrored)": 1,
+   "box (one definition)": 90
+  },
+  "repeated_instances": "wheels 4, tires 4, doors 4, boxes 90",
+  "triangles_total": 161464,
+  "triangles_curved": 160384,
+  "curved_share": 0.9933
+ },
+ "why_representative": "Stage 3's static exterior will hold repeated wheel and tire sets, curved panels with openings, a mirrored roof and many simple parts; this mix has those kinds in those relations, with the curved geometry carrying almost all triangles. It sets no size for stage 3.",
+ "quality": "wheels and tires at the specimens' declared quality (96 angular steps, 8 segment divisions); doors 20 by 20 and roof 12 by 12, at which every bound holds",
+ "measured": {
+  "service_export_s": 2.023,
+  "process_wall_s": 2.75,
+  "peak_resident_set_bytes": 102203392,
+  "peak_memory_note": "of the whole measuring process (/usr/bin/time -l), harness included",
+  "glb_bytes": 4368172,
+  "glb_sha256": "655a329a5759111db9a44dddc527407df47d2cf25ef93ae93ab1c0e1883d3e66",
+  "ordinary_operations": 17744,
+  "tessellation_units": 89159,
+  "triangles": 161464
+ },
+ "ceilings": "the ordinary 100,000 operations and 30,000 ms, not raised; the tessellation budget's limits as declared",
+ "known_workload_bounds": "4 distinct curved recipes and 9 reuses; at most 2,000,000 triangles and 4,000,000 tessellation units per scene",
+ "checks": {
+  "verify_parametric_glb": true,
+  "normals": true,
+  "deviation_bound": true,
+  "worst_bound_mm": {
+   "door": 0.749,
+   "half": 0.338,
+   "half:mirror": 0.338,
+   "tire": 0.503,
+   "wheel": 0.449
+  },
+  "khronos": {
+   "errors": 0,
+   "warnings": 0,
+   "infos": 0,
+   "hints": 0
+  },
+  "three_js_revision": "180"
+ },
+ "commands": [
+  "/usr/bin/time -l .venv/bin/python -B docs/engineering/stage2-geometry-c277/measure/measure_export.py --bundle examples/authoring/static-assembly/bundle.json --mode service --output-dir ../OntoKin-local/c277/measures/static-assembly-gate-service-2b5caab4",
+  ".venv/bin/python -B docs/engineering/stage2-geometry-c277/measure/measure_export.py --bundle examples/authoring/static-assembly/bundle.json --output-dir ../OntoKin-local/c277/measures/static-assembly-gate-2b5caab4"
+ ],
+ "failed_runs": "At d72e150b (reuse only) the export passed the ceiling but its delivered GLB failed the gate's checks: the doors' bound 5.846 mm and back-side normals at the fixture's checkpoint quality (OntoKin-local/c277/measures/static-assembly-gate-d72e150b/).",
+ "claims": "One assembly on one host; nothing is claimed for larger assemblies or other hosts.",
+ "editing": {
+  "result": "not supported within the ordinary ceilings",
+  "finding": "review 2, M1",
+  "detail": "An edit or a construction of the assembly through the interface fails at the ordinary 100,000-operation ceiling in the agent service's identity gate (a second inspection of the whole candidate revision, with a JSON size measure of every record); counted: identity gate at least 54,670, candidate preparation 20,454, compilation 16,937 when the ceiling stopped the request. The gate of REQ-027 concerns export, which is met; the edit cost is carried to stage 3."
+ }
+}

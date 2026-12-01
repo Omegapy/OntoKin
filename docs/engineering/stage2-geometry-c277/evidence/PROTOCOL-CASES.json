@@ -58,5 +58,58 @@
    "sidecar_contract": "ontokin.semantic-export/0.2"
   }
  ],
- "also": "C276's 13 executed protocol cases (tests/test_authoring_mcp_cases.py) pass unchanged in the authoring suite."
+ "also": "C276's 13 executed protocol cases (tests/test_authoring_mcp_cases.py) pass unchanged in the authoring suite.",
+ "construction": {
+  "task": "TASK-041",
+  "revision": "18683eca",
+  "test": "tests/test_authoring_mcp_cases_construction.py",
+  "command": "C277_CASES_OUT=../OntoKin-local/c277/protocol-cases/run-18683eca .venv/bin/python -B -m unittest discover -s tests -p 'test_authoring_mcp_cases*.py' -v",
+  "through": "python -m ontokin.authoring serve as a child process, a scripted client over standard input and output, on a store of examples/authoring/instrument-housing",
+  "run": {
+   "location_label": "OntoKin-local/c277/protocol-cases/run-18683eca",
+   "log_sha256": "e40a3c91c79d6009ecbfdd42c1a1633701a7640c600fe3b869594c40d36a0d46",
+   "construction_cases_sha256": "0a8ede200326a65f4d7e18b997425422a208b2d04ac845cc8c442c4d6eb9005b"
+  },
+  "outcome": "4 of 4 passed; in the same run C277's 6 parametric cases and C276's 13 cases passed (23 tests)",
+  "cases": [
+   {
+    "case": "lost-response-and-repeat",
+    "first": "unknown",
+    "reconciled": "accepted",
+    "repeated": "unknown",
+    "applied_once": true
+   },
+   {
+    "case": "outside-declared-kinds",
+    "reason": "not_instantiable",
+    "schema_error": "invalid_arguments",
+    "stored_unchanged": true
+   },
+   {
+    "case": "stale-revision",
+    "reason": "stale_revision",
+    "stored_unchanged": true
+   },
+   {
+    "case": "accepted-construction",
+    "changed_parts": [
+     {
+      "part": "housing.dial",
+      "fields": [
+       "added"
+      ]
+     }
+    ],
+    "new_identity": [
+     "instrument-housing",
+     "instrument-housing-specimen",
+     "housing",
+     "dial"
+    ],
+    "existing_unchanged": true,
+    "follow_up_edit": "accepted",
+    "result_bytes": 1513
+   }
+  ]
+ }
 }

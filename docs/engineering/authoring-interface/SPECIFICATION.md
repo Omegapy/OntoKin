@@ -56,6 +56,7 @@ Each bound is fixed here before the test that checks it.
 | Compact preview | 1,024 by 768 pixels, at most 524,288 bytes (PNG) |
 | Larger preview | 2,048 by 1,536 pixels, written to disk only |
 | Import check tolerance (render path) | 0.000001 m |
+| Normal check of the import (render path) | 0.1 degrees, by face and corner correspondence; enforced for `ontokin.parametric-glb/0.1` |
 
 ## Operations
 
@@ -71,6 +72,7 @@ result that would exceed the text bound is replaced by the error `result_too_lar
 | `discover` | The source profile's catalog, filtered and paged | none | `filter`, `limit`, `cursor` |
 | `inspect` | Scoped inspection of a revision, paged | `selector`, `fields` | `revision`, `limit`, `cursor` |
 | `edit` | Set authored values; returns the concise edit result | `request_id`, `expected_revision`, `set` | `budgets` |
+| `instantiate` | Add one placeable component as a new part of an assembly; returns the concise edit result | `request_id`, `expected_revision`, `assembly`, `component`, `name`, `offset` | `set` |
 | `changes` | The next page of an accepted edit's changed parts | `request_id`, `cursor` | none |
 | `reconcile` | The outcome of a request identity, or its full diagnostics | `request_id` | `view`, `cursor` |
 | `cancel` | Ask the service to cancel a request identity | `request_id` | none |
@@ -118,6 +120,61 @@ The edit result has these fields:
 | `next` | One suggested next action |
 
 The result carries no evaluated state of an unchanged part and no artifact bytes.
+
+### The construction action `instantiate` (C277, REQ-020, DEC-012)
+
+`instantiate` adds one occurrence of a reusable component class of the accepted project as a new
+part of a named assembly. It is the supported construction path of stage 2; creating a project
+stays a host command.
+
+- **Arguments.** `request_id` and `expected_revision` as for `edit`. `assembly`: the path of a
+  top-level object of the accepted revision (pattern `^[a-z][a-z0-9_]{0,63}$`); its class must be
+  declared in the entry unit and have exactly one object in the scene, so that the insertion adds
+  one occurrence. `component`: the name of a class of the entry unit (pattern
+  `^[A-Z][A-Za-z0-9]{0,63}$`) that is **placeable**: public, with the public parameters
+  `parent_frame` of type `FrameRef` and `offset` of type `Vec3<Length>`. `name`: the new part's
+  name (pattern `^[a-z][a-z0-9_]{0,31}$`), not already a member of the assembly's class; its
+  stable key is the name with `_` written as `-`. `offset`: three numbers in metres, each from -8
+  to 8, the part's position in the assembly's frame. `set`: at most 8 entries `{"param", "value"}`
+  naming public parameters of the component other than `parent_frame` and `offset`, each value a
+  source expression of at most 96 characters without `;`, `{`, `}`, a line break or a comment
+  marker (`//`, `/*`, `*/`). Placeable components are found by this structural rule, which the
+  registry states, rather than by a list of class names: DEC-012's "the registry lists as
+  instantiable" is met by the registry's rule, so that no specimen's class is named in the code.
+- **What it does.** It makes one edit of the service with two insertions in the entry unit:
+  before the closing brace of the assembly's class, with the class definition's identity and its
+  writable span, the declaration
+
+  ```text
+      public part NAME @ "KEY": COMPONENT {
+          parent_frame = self.frame;
+      }
+  ```
+
+  and, before the closing brace of the assembly's object, with the object's identity, the part's
+  placement and values as occurrence initializers, which a later `edit` can change:
+
+  ```text
+          NAME.offset = vec3(X[m], Y[m], Z[m]);
+          NAME.PARAM = VALUE;
+  ```
+
+  The expected-revision check, the request identity, reconciliation and the at-most-once rule are
+  the service's own. The numbers are written with Python's shortest round-trip representation.
+  The result is the concise edit result of an accepted edit, with `source_changes` naming the new
+  part's path (`ASSEMBLY.NAME`); the new part is listed among the changed parts as `added`, and the
+  existing parts keep their identities.
+- **Bounds.** One occurrence for each call; placeable components of the entry only; at most 8
+  parameter values; the identifier patterns above; the ordinary ceilings and the tessellation
+  budget of the profile.
+- **Refusals.** Before submission, with nothing stored: `invalid_arguments` for a pattern, bound
+  or type outside the schema; `not_instantiable` for an assembly that is no top-level object of
+  the entry with one object, a component that is not placeable, or a parameter that the component
+  does not declare or that the action sets itself; `duplicate_name` for a name that the assembly's
+  class already has; `not_found` for an `expected_revision` that is not in the project. From the
+  service, as for `edit`: `stale_revision`, `invalid_candidate` (for example a value of the wrong
+  dimension or a geometry made invalid), `limit` and `request_id_reused`. Every refusal names the
+  unchanged accepted revision.
 
 ### Refusals, unknown outcomes and reconciliation
 
@@ -182,6 +239,18 @@ afresh, the result says `framing: changed` with a `framing_reason`, and the new 
 A first preview says `new`; `fresh_framing: true` frames again and says `fresh`. Each preview's
 binding record holds a `frame_report`: for each view, the projected width and height against the
 frame's width and height.
+
+**Normals (C277, REQ-018).** The import check compares the normals that Blender imported with the
+GLB's own: where the importer keeps the triangle and corner order (polygon k is GLB triangle k with
+its corners in order, which the pinned importer does with `merge_vertices` off), each imported
+corner normal is compared with the GLB's NORMAL of that corner; otherwise the nearest GLB normal at
+the same position is used and the record says so, since that weaker comparison cannot see a normal
+moved to another corner at one position. The setting `normal_check` declares the rule and its
+tolerance of 0.1 degrees (T10 of C277) and is part of the settings hash. For a GLB of
+`ontokin.parametric-glb/0.1` a larger angle fails the check and registers no image; for other
+contracts the angle is reported only. The check applies no modifier, merge or normal
+recalculation, and a passing check is no evidence about the historical strict-normal failure,
+which stays failed.
 
 ## MCP adapter
 
@@ -302,13 +371,22 @@ Example `preview`:
   and actions are not listed separately.
 - A preview is a rendering for inspection, not a destination qualification, and no evidence
   about normals. The existing strict-normal failure stays failed.
-- Known failures: the existing GLB export of a 100-part assembly passes the service's 30,000 ms
-  ceiling on the reference Mac, so its GLB handle and its preview fail; edits and inspection still
-  work. For parametric geometry, a part's whole values can pass the 16,384-byte result bound;
-  inspect one property's path instead. Parametric tessellation is charged to the ordinary
-  100,000-operation ceiling, one unit per vertex and per triangle for every instance, so an
-  assembly with many curved instances can be refused while it is constructed (C277's 103-part
-  static assembly needs about 291,834). Smooth parametric knots can overshoot beside level
+- Known failures: the existing GLB export of the 100-part animated rack (`examples/authoring/rack-100`,
+  `ontokin.glb/0.2`) passes the service's 30,000 ms ceiling on the reference Mac (32.8 s at C277's
+  `2b5caab4`; the exporter's validation about 26 s and its motion sampling about 5 s), so its GLB
+  handle and its preview fail; edits and inspection still work. It is an owned limitation of the
+  scope that selects authored motion (stage 4), to be closed before that stage accepts motion
+  delivery (C277, ANIMATED-CASE.json). For parametric geometry, a part's whole values can pass the 16,384-byte result bound;
+  inspect one property's path instead. Parametric tessellation is charged to its own budget
+  (4,000,000 units, 2,000,000 triangles, 256 MiB of meshes, a 256 MiB GLB; the parametric
+  specification, section 5), not to the ordinary operation ceiling, and a repeated recipe reuses
+  its mesh; a scene of many distinct curved recipes can still pass that budget and is refused with
+  the limit named. An edit or a construction of C277's 103-part static assembly fails at the
+  ordinary 100,000-operation ceiling: after the candidate is validated, the service's identity
+  gate inspects the whole revision again (a second compilation and a JSON size measure of every
+  record, whose parametric geometry values are large); export and inspection of the assembly work.
+  The parametric profile's import check of a preview fails, and registers no image, when an imported
+  corner normal differs by more than 0.1 degrees from the GLB's. Smooth parametric knots can overshoot beside level
   neighbours: about 14 mm on the curved panel. `card` and `discover` report the interface's state,
   supported behavior, limits and known failures from the registry. The clipping of C276 (the
   three-quarter view's scale fitted the bounding diagonal to the width only) is corrected by
@@ -326,3 +404,14 @@ Example `preview`:
   dimensions and discloses a change of framing (above). The generated card and help follow; the
   operations, their arguments and their bounds are unchanged. C276's records keep the earlier
   version's words.
+- **C277 completion (2026-12-01, America/Denver).** Added, all additive: the operation
+  `instantiate` (above) with the help topic `construction`; the help topic `materials`; the
+  preview's import check compares normals by face and corner correspondence under the new setting
+  `normal_check`, which changes the settings hash (earlier images are reported stale for the
+  accepted revision) and makes the import check fail for a parametric GLB beyond 0.1 degrees; the
+  interface reads a source's profile from its lexed header (review 1 of the checkpoint, M2); the
+  schema validator accepts the type `number`; the known failures name the tessellation budget and
+  the static assembly's edit at the operation ceiling. No existing argument, result field or
+  outcome changes meaning and a 0.2 client keeps working, so the identifier stays
+  `ontokin.author/0.2` (REQ-033: a version follows compatibility). This entry replaces the
+  wording of `cd14b57c`, which called the operations unchanged (review 2, M2).

@@ -1,0 +1,54 @@
+ontokin "0.2";
+module MaterialSet @ "material-set";
+profile "parametric-0.1";
+
+// C277 TASK-037 (REQ-017): the small material test set. Three identical rounded rings, solids of
+// revolution about +Y lying on the floor, one in each basic material: rubber, paint and chrome,
+// with the factors of the specimens. Each factor is authored on its object, so an edit can change
+// it. Rendered under the preview studio's fixed lighting in Blender and checked in the web GLB view.
+
+public class Swatch @ "swatch" {
+    public param centre_radius @ "centre-radius": Length = 80[mm];
+    public param tube_radius @ "tube-radius": Length = 30[mm];
+    public param material_name @ "material-name": String = "paint";
+    public param color @ "color": Color = rgba(0.55, 0.08, 0.06, 1);
+    public param metallic @ "metallic": Real = 0.0;
+    public param roughness @ "roughness": Real = 0.45;
+    geometry = revolve("swatch", "closed_solid", cubic_profile("closed",
+            knot("outer", vec3(self.centre_radius + 1.000000 * self.tube_radius, self.tube_radius + 0.000000 * self.tube_radius, 0[m]), "smooth"),
+            knot("outer-top", vec3(self.centre_radius + 0.707107 * self.tube_radius, self.tube_radius + 0.707107 * self.tube_radius, 0[m]), "smooth"),
+            knot("top", vec3(self.centre_radius + 0.000000 * self.tube_radius, self.tube_radius + 1.000000 * self.tube_radius, 0[m]), "smooth"),
+            knot("inner-top", vec3(self.centre_radius + -0.707107 * self.tube_radius, self.tube_radius + 0.707107 * self.tube_radius, 0[m]), "smooth"),
+            knot("inner", vec3(self.centre_radius + -1.000000 * self.tube_radius, self.tube_radius + 0.000000 * self.tube_radius, 0[m]), "smooth"),
+            knot("inner-bottom", vec3(self.centre_radius + -0.707107 * self.tube_radius, self.tube_radius + -0.707107 * self.tube_radius, 0[m]), "smooth"),
+            knot("bottom", vec3(self.centre_radius + -0.000000 * self.tube_radius, self.tube_radius + -1.000000 * self.tube_radius, 0[m]), "smooth"),
+            knot("outer-bottom", vec3(self.centre_radius + 0.707107 * self.tube_radius, self.tube_radius + -0.707107 * self.tube_radius, 0[m]), "smooth")),
+        96, 8, material(self.material_name, self.color, self.metallic, self.roughness));
+    appearance = self.color;
+}
+
+scene MaterialSetScene @ "material-set-scene" {
+    duration = 1[s];
+    gravity = vector(world, 0[m/s^2], -9.81[m/s^2], 0[m/s^2]);
+    object rubber @ "rubber": Swatch {
+        placement = pose(world, vec3(-0.3[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        material_name = "rubber";
+        color = rgba(0.05, 0.05, 0.05, 1);
+        metallic = 0.0;
+        roughness = 0.9;
+    }
+    object paint @ "paint": Swatch {
+        placement = pose(world, vec3(0[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        material_name = "paint";
+        color = rgba(0.55, 0.08, 0.06, 1);
+        metallic = 0.0;
+        roughness = 0.45;
+    }
+    object chrome @ "chrome": Swatch {
+        placement = pose(world, vec3(0.3[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        material_name = "chrome";
+        color = rgba(0.9, 0.9, 0.92, 1);
+        metallic = 1.0;
+        roughness = 0.15;
+    }
+}

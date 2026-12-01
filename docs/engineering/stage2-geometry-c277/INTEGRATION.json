@@ -56,6 +56,74 @@
    },
    "main_checkout": "The owner's main checkout was fast-forwarded to 209d56bb after its untracked copy of the stage 2 TRD was compared with the committed blob (cmp: identical; SHA-256 f6c0b5a4...) and removed (DEC-004); the plan trackers, the indexes and the stage 1U TRD stayed as they were.",
    "notified": "The C278 session was told that the record is on main at d9b167fa and that main is 209d56bb."
+  },
+  {
+   "name": "feasibility checkpoint",
+   "state": "integrated development (DEC-005, TASK-035); reported as the checkpoint, not as the completion of stage 2",
+   "base": "95892ba5da8017b620b0c0cee13e5984041234b7",
+   "exit_decision": "continue (EXIT-DECISION.md), which allows the integration",
+   "reviewed_candidate": {
+    "head": "96c6c3424cbe9672c59c7dae8039752b13f39f42",
+    "records_after_review": [
+     "962488a3 (REVIEW-2 copied, P1 in the audit, ledger)",
+     "e0866ad0 and 699afd4a (CHECKS.json at 96c6c342, ledger)"
+    ],
+    "merged_head": "4be0a70a6990a6626e9c0e47015d9e56748236c1",
+    "basis": "git diff --stat 96c6c342 4be0a70a -- ontokin tools tests examples pyproject.toml is empty; the later commits add records only and the lease commit's STATUS lines"
+   },
+   "review": {
+    "rounds": [
+     "evidence/review-1/REVIEW.md (6433a50c: not accepted, M1 and M2 mandatory, O1 to O8 optional)",
+     "evidence/review-1/REVIEW-2.md (96c6c342: accepted; P1 optional, corrected)"
+    ],
+    "reviewer": "one subagent of the Claude desktop application with fresh context (it received the project's instruction files and the owner's private memory index), in its own worktree c277-review on work/c277-review, local only",
+    "taken_into_the_branch": "REVIEW.md (reviewer commit b173e6ab) and REVIEW-2.md (b8c9cb3e) copied unchanged"
+   },
+   "checks_before_merge": "evidence/CHECKS.json: routine driver --full --force-agent at 96c6c342 (known baseline only; historical routes' answers equal the base's apart from the implementation identity), specimens, protocol cases, focused subset",
+   "lease": {
+    "owner": "c277-36f7503bdca7",
+    "acquired_by": "915208b01f51f01378eb3c502d79655476a1c731",
+    "acquired_at": "2026-12-01T06:23:34Z",
+    "observed_main": "3be43f8997e52a388e201555df1d9709710d3d73",
+    "update": "non-forced pushes of commits whose only parent was the observed main, read back with git ls-remote",
+    "released_by": "504d2ff0922c0db2ba7659b1b53ac833b76728cb",
+    "released_at": "2026-12-01T06:24:29Z"
+   },
+   "pull_request": {
+    "number": 302,
+    "url": "https://github.com/Omegapy/OntoKin/pull/302",
+    "merge": "gh pr ready 302; gh pr merge 302 --merge --match-head-commit 4be0a70a6990a6626e9c0e47015d9e56748236c1",
+    "merged_at": "2026-12-01T06:23:58Z",
+    "merge_commit": "2c9606aa90f6c4502792b331f61dd8a98551111c",
+    "parents": [
+     "915208b01f51f01378eb3c502d79655476a1c731",
+     "4be0a70a6990a6626e9c0e47015d9e56748236c1"
+    ],
+    "readback": "git ls-remote origin refs/heads/main returned the merge commit",
+    "tree_check": "git diff 4be0a70a 2c9606aa is empty; git diff 96c6c342 2c9606aa -- ontokin tools tests examples pyproject.toml is empty",
+    "branch": "GitHub deleted the head branch on merge (delete_branch_on_merge is true); the scope continues on it, fast-forwarded to 504d2ff0 and pushed again"
+   },
+   "shared_records_commit": {
+    "commit": "504d2ff0922c0db2ba7659b1b53ac833b76728cb",
+    "parent": "2c9606aa90f6c4502792b331f61dd8a98551111c",
+    "content": "STATUS.md: the checkpoint integrated as integrated development with its checks, review and known limits, the completion as next, stage 3 not started; the lease released. docs/workflow/CURRENT.json: observed main and the next action (PHASE-009)."
+   },
+   "resulting_main_checks": {
+    "revision": "504d2ff0922c0db2ba7659b1b53ac833b76728cb",
+    "where": "a clean detached worktree of main (../OntoKin-worktrees/c277-main), with the interpreter of ../OntoKin-worktrees/c277/.venv",
+    "documentation_verifier": "passed",
+    "workflow_check": "passed (22 tasks)",
+    "knowledge_summary_check": "passed",
+    "protocol_cases": "6 of 6 passed and C276's 13 passed; a first run failed in all 6 cases because the Director had not created the output directory that the case recorder writes into (FileNotFoundError on cases.jsonl); its log is kept as protocol-cases-failed-no-output-dir.log",
+    "focused_subset": {
+     "result": "passed in 802.7 s (interface and adapter, parametric, render-framing, C276's render checks)",
+     "output_sha256": "f5fd2bedba390fcf9892f3bc65180bee1ae58e3da169a7ff93d9285cb12c2bc0"
+    },
+    "routine_driver": "not run again: the merged tree differs from the checked candidate 96c6c342 only in records (docs/engineering/stage2-geometry-c277/, docs/workflow/) and STATUS/CURRENT, no path that the driver executes as code",
+    "location_label": "../OntoKin-local/c277/checks/main-504d2ff0/"
+   },
+   "worktrees": "c277 (the scope's), c277-check, c277-regen, c277-main, c277-review, c277-probe and c277-before remain for the completion; their disposition is PHASE-013's",
+   "notified": "C278's session is told that main is 504d2ff0"
   }
  ]
 }

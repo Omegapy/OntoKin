@@ -1,0 +1,97 @@
+{
+ "schema": "ontokin.c277.material-set/1",
+ "task": "TASK-037",
+ "requirement": "REQ-017",
+ "fixture": "examples/authoring/material-set (three identical rounded rings, solids of revolution lying on the floor: rubber, paint, chrome, with the specimens' factors)",
+ "revision": "71fab1c8",
+ "command": "C277_MATERIAL_OUT=../OntoKin-local/c277/material-set/run-71fab1c8 ONTOKIN_TOOLS=<worktree>/tools .venv/bin/python -B -m unittest -v docs/engineering/stage2-geometry-c277/checks/test_material_set.py",
+ "result": "passed",
+ "location_label": "OntoKin-local/c277/material-set/run-71fab1c8/",
+ "files": {
+  "material-set.glb": {
+   "sha256": "b4b3bbb9dff6eb3d38b0fa37afd9ffb1c27ffa889e4375bf463a951f16422ef5",
+   "bytes": 953120
+  },
+  "blender-preview.png": {
+   "sha256": "beda474e01f9cd48bbe5cf86ce1204826a4a7c0ae257c8e2983b724a436f9d4e",
+   "bytes": 315873
+  },
+  "blender-preview-large.png": {
+   "sha256": "1be9e014819d1a3d9c20c47dde37ac716e8ee26da596b18ddbcffebd24c552f5",
+   "bytes": 1475653
+  },
+  "web-view.png": {
+   "sha256": "b424a83bd5bc71163031c13ba99bd3faa6c76921dbe376a274f1dde7621de785",
+   "bytes": 135901
+  },
+  "material-set.json": {
+   "sha256": "c51c92131d145869e571b65e4bc8145c8a3b3ffed4763026d3308cff574d3559",
+   "bytes": 1931
+  }
+ },
+ "blender": {
+  "binding": {
+   "glb_sha256": "sha256:b4b3bbb9dff6eb3d38b0fa37afd9ffb1c27ffa889e4375bf463a951f16422ef5",
+   "renderer": {
+    "name": "Blender",
+    "version": "5.2.5 LTS",
+    "executable_sha256": "sha256:80e4b0ef3609dfb95b3d350868523458e1e8ac9196d3b9863f9674cf6c6d595a"
+   },
+   "settings_sha256": "sha256:475b35626c102f509fe2ee1a593722f73be55197d17746563a3259fcf3b07abd",
+   "camera_sha256": "sha256:64e76eba1e660082589de0ffbbc28cce63223e9529a52bc9a65572996b223b5f"
+  },
+  "revision": "sha256:d0a693b6b327d645050ad65ac1e5381997a4324a24ad2ec2e24f9126b17a7022",
+  "framing": "new",
+  "import_check": {
+   "passed": true,
+   "max_coordinate_difference_m": 0.0
+  }
+ },
+ "web_view": {
+  "viewer": "examples/visual/viewer.html (hemisphere light and two directional lights, no environment map, no tone mapping)",
+  "three_js_revision": "180",
+  "factors_as_three_js_reads_them": {
+   "chrome": {
+    "color": [
+     0.9,
+     0.9,
+     0.92
+    ],
+    "metalness": 1,
+    "roughness": 0.15
+   },
+   "paint": {
+    "color": [
+     0.55,
+     0.08,
+     0.06
+    ],
+    "metalness": 0,
+    "roughness": 0.45
+   },
+   "rubber": {
+    "color": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "metalness": 0,
+    "roughness": 0.9
+   }
+  },
+  "validator_errors": 0,
+  "page_errors": []
+ },
+ "looked_at": "the compact Blender sheet (four views) and the web viewer's screenshot after Fit, by the Director",
+ "found": {
+  "same_data": "Both destinations receive the same three-factor materials: the Three.js loader reads exactly the source's base color, metallic and roughness for each ring, and Blender's import check finds the positions unchanged.",
+  "blender": "Under the studio's fixed lighting the rubber reads near-black and matte; the paint deep red with a soft highlight; the chrome a bright mirror that reflects the studio, the floor and the red ring. The side view shows only the chrome ring, because the three rings stand in a row along the viewing direction.",
+  "web_view": "The rubber reads mid-grey rather than near-black, the paint a lighter coral red, and the chrome almost black with sharp point highlights; the viewer draws its selection box around the last ring.",
+  "differences": "The differences come from the two destinations' lighting, not from the data: the web viewer has a strong hemisphere light, two directional lights, no environment map and no tone mapping, so a metal has nothing to reflect but the lights and dark colours are lifted; Blender's studio has an environment and its view transform. Neither destination is called correct, and no statement about Unreal's rendering is made: the trial (C278) has supplied no evidence yet."
+ },
+ "earlier_run": {
+  "revision": "378700b1",
+  "location_label": "OntoKin-local/c277/material-set/run-378700b1/",
+  "note": "its Blender images were bound to the settings before normal_check (621981...); review 2, O6. The final run's GLB and web-view screenshot have the same bytes; the Blender images carry the current settings hash."
+ }
+}

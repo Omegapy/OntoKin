@@ -40,8 +40,10 @@ def sha(data: bytes) -> str:
 
 
 def expected_entries(manifest: dict, name: str) -> dict:
-    return {Path(entry["label"]).name: entry for entry in manifest["outputs"]
-            if entry.get("specimen") == name}
+    """The manifest's entries of one specimen: those marked current where any are (the completion's)."""
+    entries = [entry for entry in manifest["outputs"] if entry.get("specimen") == name]
+    current = [entry for entry in entries if entry.get("current")]
+    return {Path(entry["label"]).name: entry for entry in (current or entries)}
 
 
 def regenerate(name: str, work: Path, blender: Path | None) -> dict:

@@ -42,6 +42,16 @@ SESSIONS = {
         "projects": {"wheel": "examples/authoring/wheel-tire/bundle.json",
                      "panel": "examples/authoring/curved-panel/bundle.json",
                      "housing": "examples/authoring/instrument-housing/bundle.json"}},
+    2: {"name": "material-preview", "instructions": "INSTRUCTIONS-2-material-preview.md",
+        "projects": {"wheel": "examples/authoring/wheel-tire/bundle.json"}},
+    # DEC-013: the stale revision of session 3 is one that a scripted second client has already
+    # replaced before the model starts; the launcher is that client and records its edit.
+    3: {"name": "refusals", "instructions": "INSTRUCTIONS-3-refusals.md",
+        "projects": {"wheel": "examples/authoring/wheel-tire/bundle.json"},
+        "second_client": {"server": "wheel", "request_id": "second-client-1", "path": "wheel_tire.flange_height",
+                          "value": "13[mm]"}},
+    4: {"name": "construction", "instructions": "INSTRUCTIONS-4-construction.md",
+        "projects": {"housing": "examples/authoring/instrument-housing/bundle.json"}},
 }
 MODEL, EFFORT = "claude-opus-5-5", "medium"
 TIME_LIMIT_S, TOOL_CALL_LIMIT, SESSION_CEILING = 900, 40, 8
@@ -61,12 +71,21 @@ def prepare(session: int, out: Path, blender: Path, python: str) -> dict:
     from ontokin.authoring import registry
     from ontokin.authoring.interface import AuthoringInterface
     spec = SESSIONS[session]
+    second_record = None
     code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(4))
     servers, starts, allowed = {}, {}, []
     for server, bundle_path in spec["projects"].items():
         bundle = json.loads((ROOT / bundle_path).read_text(encoding="utf-8"))
         store, outputs = out / server / "store", out / server / "outputs"
         with AuthoringInterface.create_project(store, server, bundle, outputs=outputs) as interface:
+            created = interface.accepted()
+            second = spec.get("second_client")
+            if second and second["server"] == server:
+                answer = interface.call("edit", {"request_id": second["request_id"], "expected_revision": created,
+                                                 "set": [{"path": second["path"], "value": second["value"]}]})
+                if answer.get("outcome") != "accepted":
+                    raise SystemExit(f"the scripted second client's edit was not accepted: {answer}")
+                second_record = {**second, "from_revision": created, "to_revision": interface.accepted()}
             starts[server] = interface.accepted()
         servers[server] = {"type": "stdio", "command": python,
                            "args": ["-B", "-m", "ontokin.authoring", "serve", "--store", str(store), "--project", server,
@@ -75,7 +94,8 @@ def prepare(session: int, out: Path, blender: Path, python: str) -> dict:
                            "env": {"PYTHONPATH": str(ROOT), "PATH": "/usr/bin:/bin"}}
         allowed += [f"mcp__{server}__{name}" for name in registry.OPERATIONS]
     (out / "mcp.json").write_text(json.dumps({"mcpServers": servers}, indent=1), encoding="utf-8")
-    return {"session": session, "spec": spec, "start_revisions": starts, "session_code": code, "allowed_tools": allowed}
+    return {"session": session, "spec": spec, "start_revisions": starts, "session_code": code, "allowed_tools": allowed,
+            "second_client": second_record}
 
 
 def argv(client: str, system: str, out: Path, allowed: list[str]) -> list[str]:
@@ -200,7 +220,8 @@ def main(argv_list=None) -> int:
              "client_version": version, "model": MODEL, "effort": EFFORT, "system_text_file": "SYSTEM.md",
              "instructions_file": prepared["spec"]["instructions"], "first_message": first, "system_text": system,
              "allowed_tools": prepared["allowed_tools"], "projects": prepared["spec"]["projects"],
-             "start_revisions": prepared["start_revisions"], "time_limit_s": args.time_limit,
+             "start_revisions": prepared["start_revisions"], "second_client": prepared["second_client"],
+             "time_limit_s": args.time_limit,
              "tool_call_limit": args.tool_call_limit, "environment_names": sorted(environment(out / "tmp")),
              "argv": [a if a != system else "<SYSTEM.md>" for a in command]}
     (out / "given.json").write_text(json.dumps(given, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -213,7 +234,8 @@ def main(argv_list=None) -> int:
     summary = summarize(outcome.pop("events"), out, prepared["spec"]["projects"])
     record = {"schema": "ontokin.c277.session-record/1", "started_utc": started_utc, **{k: given[k] for k in (
         "session", "name", "client", "client_version", "model", "effort", "projects", "start_revisions", "time_limit_s",
-        "tool_call_limit", "repository_revision", "interface_code_sha256")}, "session_code": prepared["session_code"],
+        "tool_call_limit", "repository_revision", "interface_code_sha256", "second_client")},
+        "session_code": prepared["session_code"],
         "interventions": [], **outcome, **summary}
     (out / "SESSION-RECORD.json").write_text(json.dumps(record, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({"session": args.session, "exit_status": outcome["exit_status"], "stopped_by": outcome["stopped_by"],

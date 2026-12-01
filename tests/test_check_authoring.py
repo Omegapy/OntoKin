@@ -52,6 +52,7 @@ class CheckAuthoringTests(unittest.TestCase):
         plan = dict(check_authoring.steps("python", True))
         self.assertIn("test_*parametric*.py", plan["parametric"])
         self.assertIn("test_render_framing.py", plan["render-framing"])
+        self.assertIn("test_render_normals.py", plan["render-normals"])
         self.assertTrue(Path(check_authoring.ROOT / check_authoring.FRAMING_CHECKS).is_file())
         self.assertNotIn("render-framing", dict(check_authoring.steps("python", False)))
 

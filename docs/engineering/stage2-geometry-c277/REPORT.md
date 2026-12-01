@@ -1,8 +1,8 @@
 # C277 report: stage 2, geometry and basic materials
 
 The report of task C277 under TRD-20261130-6B197D3A (revision 3) and PLAN-20261201-1DEE3381
-(revision 3). This file holds the **checkpoint's section**; the completion's section follows it
-at PHASE-012. Everything described here is **integrated development** of an experimental
+(revision 3). This file holds the **checkpoint's section** and, after it, the **completion's
+section**. Everything described here is **integrated development** of an experimental
 capability, not a release (REQ-039).
 
 ## The checkpoint (2026-11-30, America/Denver)
@@ -197,3 +197,118 @@ optional Python package, no Manifold and no OpenCASCADE; `pyproject.toml` keeps
 | Routine driver at `f624a606` | see [CHECKS.json](evidence/CHECKS.json) | |
 
 No model session failed, and no run was interrupted except the void one above.
+
+## The completion (2026-12-01, America/Denver)
+
+### Its limits, in one place
+
+- **Experimental, integrated development, no release.** The profile `parametric-0.1`, its
+  delivery and sidecar, the interface `ontokin.author/0.2` with its construction action, and the
+  render path's normal check are experimental.
+- **One host, one importer, one viewer.** The owner's Mac (Apple M3 Ultra, macOS 26.6.2, arm64,
+  CPython 3.12.13); Blender 5.2.5 LTS for previews and the import check; the repository's offline
+  Three.js r180 viewer for the web view. No destination is qualified, and nothing is claimed for
+  Unreal: C278 has supplied no evidence yet.
+- **One model, four sessions.** `claude-opus-5-5` through Claude Code 2.1.332 in four sessions on
+  four small objects ([ACCOUNT](ACCOUNT.md)); no statement about other models, objects or workflows.
+- **A small corpus.** Three specimens, one material set, one 103-part static assembly; the static
+  gate is RH2's proposed scaling gate for stage 2 on one assembly, not a limit or a promise for
+  larger ones. 1.0 mm is RH2's engineering target, not a manufacturing tolerance.
+- **What stays failed or open.** The animated `rack-100` export (an owned limitation for stage 4);
+  an edit or a construction of the 103-part static assembly through the interface, which fails at
+  the operation ceiling in the service's identity gate (review 2, M1); the historical
+  strict-normal failure; the curved panel's overshoot of about 14 mm; the findings listed below.
+
+### What the completion delivered
+
+| Item | Requirement | Where |
+| --- | --- | --- |
+| Rubber, paint and chrome as three opaque factors, editable through the interface on each specimen; decoded factors equal the source's | REQ-017, REQ-019 | `tests/test_parametric_materials.py`, help topic `materials` |
+| The material test set rendered in Blender and checked in the web GLB view, with the differences reported | REQ-017 | [MATERIAL-SET.json](evidence/MATERIAL-SET.json) |
+| Imported normals compared by face and corner correspondence, with controls at a seam and a sharp edge | REQ-018 | [NORMALS.json](evidence/NORMALS.json), `checks/test_render_normals.py` |
+| The independent normal check of the delivered GLB (review 1, M1) | REQ-011 | `tools/verify_parametric_glb.py` `check_normals` |
+| Seams and highlights assessed in fixed views against criteria committed first | REQ-018 | [VISUAL-ASSESSMENT](evidence/VISUAL-ASSESSMENT.md) |
+| The construction action `instantiate`, specified before it was implemented, with executed protocol cases | REQ-020, REQ-019 | interface [SPECIFICATION](../authoring-interface/SPECIFICATION.md), [PROTOCOL-CASES.json](evidence/PROTOCOL-CASES.json) `construction` |
+| Model sessions 2 to 4: a material change with a preview and a justified second edit; an invalid value and a stale revision; a construction and its edit | REQ-021 to REQ-024 | [ACCOUNT](ACCOUNT.md), [SESSIONS.json](evidence/SESSIONS.json) |
+| Reuse of one tessellation for equal recipes and the tessellation budget with explicit limits | REQ-026, REQ-029 | [OPTIMIZATION.json](evidence/OPTIMIZATION.json), `tests/test_parametric_budget.py` |
+| The static gate, met | REQ-027 | [STATIC-GATE.json](evidence/STATIC-GATE.json) |
+| The animated case, an owned limitation | REQ-028 | [ANIMATED-CASE.json](evidence/ANIMATED-CASE.json) |
+| The specimens corrected: the housing's swell (V1), the wheel and tire bound to the axle site with the derived hub height (O3, O5) | REQ-008, REQ-010 | `examples/authoring/`; [VISUAL-ASSESSMENT](evidence/VISUAL-ASSESSMENT.md) |
+| Outputs manifest with the completion's outputs; regeneration byte for byte | REQ-035 | [OUTPUTS.json](evidence/OUTPUTS.json) |
+
+### The static gate and the animated case
+
+At `2b5caab4` the 103-part static assembly exports through the service in **2.02 s** against the
+ordinary 30,000 ms ceiling, with 17,744 ordinary operations, 89,159 tessellation units, 161,464
+triangles (99.3 % curved), a 4,368,172-byte GLB and a peak resident memory of 102 MB for the
+measuring process; every deviation bound is at most 0.749 mm and the delivered GLB passes the mesh,
+normal and Khronos checks. Getting there took two steps on the measured cause: with reuse alone the
+assembly fitted the ceiling at the checkpoint's quality (door bound 5.85 mm) and at 16 by 16 and
+10 by 10 (98,906 operations, door bound 1.17 mm), but at no quality where every bound holds, because
+the tessellation of distinct recipes at the specimens' quality passed the operation ceiling; the tessellation budget, which the direction anticipates for stage 2, moved that
+work to explicit limits of its own, declared before it was built and exercised by executed cases.
+No ordinary ceiling was raised. The unchanged animated `rack-100` still fails at 32.8 s, its time in
+the historical exporter's validation and motion sampling; it is kept as an owned limitation for the
+stage that selects authored motion. The static gate does not close it.
+
+### Public identifiers (REQ-033)
+
+No identifier was added or renamed at completion. The interface stays `ontokin.author/0.2`: its
+changes are additive (the operation `instantiate`, the help topics `construction` and
+`materials`, fields of the preview's import check, and the settings hash that the normal check's
+setting changes), and no existing argument, result field or outcome changes meaning, so a 0.2
+client keeps working; under REQ-033 a version follows compatibility, not features. The
+specification's *Changes* section records each change. The profile, the delivery contract and the
+sidecar keep their versions; the GLB of every specimen changed only because its source changed.
+
+### Shared code that changed at completion
+
+No shared module changed after the checkpoint: the completion's product changes lie in
+`ontokin/parametric/` and `ontokin/authoring/`. The two gated blocks of `ontokin/syntax02.py` and
+`ontokin/construction.py` are those of the checkpoint. The routine driver at the code-final
+revision is recorded in [CHECKS.json](evidence/CHECKS.json).
+
+### Findings carried into stage 3 and later
+
+- **Editing a large assembly (first for stage 3):** an edit of the 103-part static assembly fails at
+  the ordinary 100,000-operation ceiling. After the candidate's validation, the agent service's
+  identity gate inspects the whole revision again: a second compilation and a JSON size measure of
+  every record, whose parametric geometry values are large. In a counted run the gate alone had
+  used at least 54,670 checks when the ceiling stopped the request, after 20,454 for preparing the
+  candidate and 16,937 for compiling it. Export and inspection of the assembly work. The gate is
+  shared machinery of every route, so this scope records it rather than change it; stage 3's
+  exterior needs it addressed before a model can edit it through the interface (review 2, M1).
+- **Shaping control:** the tangent rules' overshoot of about 14 mm (checkpoint finding 1).
+- **Changed parts of a material edit:** a material-only change of a parametric part is listed as
+  `geometry`, because the material is part of the geometry recipe (session 2).
+- **Validity refusals name no source parameter:** they name the geometry, the location and what is
+  wrong (session 3; review 1, O8).
+- **Unit syntax:** a value must be written in the source's unit syntax (`0.008[m]`); the model
+  learned it from a refusal (session 4).
+- **Coupled targets:** the wheel and tire share the rim diameter, so an edit of it changes both; the
+  tire's widths do not follow the rim width (checkpoint finding 4).
+- **Distinct recipes and the tessellation budget:** a scene of many distinct curved recipes can pass
+  the budget; stage 3 should measure its exterior against it.
+
+### Failed, refused, interrupted and void runs of the completion
+
+| Run | Outcome | Cause |
+| --- | --- | --- |
+| The material-set check, first run (`material-set/run-33a88b63-plus`) | 1 failure | the test compared the renderer's version string `5.2.5 LTS` with `5.2.5`; the test now compares the prefix. Outputs kept. |
+| The edits of material factors before TASK-036 (exploration) | refused, `not_editable` | the factors were class defaults, not occurrence literals; the specimens now author them on their objects |
+| The wheel and tire with `axle_frame = self.axle` (exploration) | refused, `OKL-E-TYPE` | a site is a `SiteRef`; `self.axle.frame` is the frame |
+| The static gate's checks at `d72e150b` | failed | the doors' bound 5.846 mm and back-side normals at the fixture's checkpoint quality |
+| Door and roof qualities above 16 by 16 at `d72e150b` (exploration) | refused, `OKL-E-RESOURCE` (max_operations) | tessellation charged to the ordinary ceiling; resolved by the tessellation budget |
+| `tests/test_parametric_reuse.py` after the budget | 1 failure | it compared ordinary operations, which no longer include tessellation; it compares tessellation units now |
+| `tests/test_parametric_budget.py`, first run | 3 failures | the test expected `refused` where a resource limit ends a request as `failed` with reason `limit`, as for the ordinary ceilings; the test now expects that |
+| `tests/test_authoring_registry.py` during TASK-036 and TASK-040 | failed | the help topic and the card passed their byte bounds; the text was shortened and split, the bounds are unchanged |
+| `instantiate`, first form | a follow-up edit refused (`OKL-E-REVISION`) | values written in the class's part block are owned by the class definition; they are now occurrence initializers in the assembly's object |
+| The construction tests, first form | passed on the old code | the at-most-once test counted declarations before the repeat; it counts them after |
+| `ProfileDetection` (M2), first form | passed on the old code | the comment form did not reproduce the reviewer's case; the multi-line block comment does |
+| The resulting-main protocol cases at `504d2ff0`, first run | 6 errors | the output directory of the case records was not created by the Director; re-run with it, 6 of 6 passed |
+| Model session 3, `aspect-zero-1` and `rim-170-stale-1` | refused | as the instructions asked (DEC-013) |
+| Model session 4, `add-aux-ring-1` | refused, `OKL-E-SYNTAX` | the model's own: `8 mm` instead of `0.008[m]` |
+| The animated `rack-100` export at `2b5caab4` | failed, `OKL-E-RESOURCE` (max_elapsed_ms), 32.8 s | the historical exporter's validation and sampling (an owned limitation) |
+| Routine driver at the completion's code-final revision | see [CHECKS.json](evidence/CHECKS.json) | |
+
+No model session failed or was interrupted, and none was replaced.

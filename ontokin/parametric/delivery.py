@@ -15,7 +15,7 @@ import struct
 from pathlib import Path
 
 from ..diagnostics import OntoKinError
-from . import DESTINATION, PROFILE, SIDECAR_CONTRACT
+from . import DESTINATION, MAX_GLB_BYTES, PROFILE, SIDECAR_CONTRACT
 
 DEFAULT_METALLIC, DEFAULT_ROUGHNESS = 0.0, 0.7
 FLOAT, UINT = 5126, 5125
@@ -167,6 +167,12 @@ def build_glb(compiler, *, program_revision: str, entry_sha256: str) -> tuple[by
         "number_format": {"positions": "binary32", "normals": "binary32", "indices": "uint32"},
         "max_quantization_error_m": quantization, "objects": objects}}
     data = encode_glb(document, builder.binary)
+    if len(data) > MAX_GLB_BYTES:
+        # The output-size limit of the tessellation budget (SPECIFICATION section 5): checked before
+        # any artifact exists, so nothing is registered.
+        raise OntoKinError("OKL-E-RESOURCE", f"The GLB would be {len(data)} bytes, more than its limit.",
+                           category="resource_limit", phase="delivery",
+                           details={"budget": "glb_bytes", "limit": MAX_GLB_BYTES, "consumed": len(data)})
     report = {"exporter": "ontokin.parametric.delivery", "destination": DESTINATION, "outcome": "valid",
               "program_revision": program_revision, "byte_length": len(data),
               "sha256": "sha256:" + hashlib.sha256(data).hexdigest(),

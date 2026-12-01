@@ -10,6 +10,9 @@ import comp @ "components" from "ontokin.wheel-tire-components" version "0.1.0"
 // the scale of the nominal 205/55 R16 tire of the compact car's design targets. The assembly
 // takes the tire's section width, aspect ratio and rim diameter from the targets; the tire's
 // outer radius is half its nominal diameter (a calculated value, not a loaded rolling diameter).
+// Both components follow the named axle site, which stands at the tire's nominal radius above the
+// assembly's origin on the ground and turns the components' +Y axis to world +X; the rubber and the
+// chrome are set on the assembly, so each factor is an authored value that an edit can change.
 
 public class WheelAndTire @ "wheel-and-tire" extends targets.CompactCarTargets {
     public param rim_width @ "rim-width": Length = 165[mm];
@@ -18,14 +21,24 @@ public class WheelAndTire @ "wheel-and-tire" extends targets.CompactCarTargets {
     public param sidewall_bulge @ "sidewall-bulge": Real = 0.45;
     public param angular_steps @ "angular-steps": Int = 96;
     public param segment_divisions @ "segment-divisions": Int = 8;
+    public param wheel_color @ "wheel-color": Color = rgba(0.9, 0.9, 0.92, 1);
+    public param wheel_metallic @ "wheel-metallic": Real = 1.0;
+    public param wheel_roughness @ "wheel-roughness": Real = 0.15;
+    public param tire_color @ "tire-color": Color = rgba(0.05, 0.05, 0.05, 1);
+    public param tire_metallic @ "tire-metallic": Real = 0.0;
+    public param tire_roughness @ "tire-roughness": Real = 0.9;
     override geometry = empty();
     public site axle @ "axle" {
-        pose = pose(self.frame, vec3(0[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        pose = pose(self.frame, vec3(0[m], self.tire_nominal_diameter / 2, 0[m]),
+            quat(0.7071067811865476, 0, 0, -0.7071067811865476));
         interface = "axle.frame";
         size = 0[m];
     }
     public part wheel @ "wheel": comp.Wheel {
-        axle_frame = self.frame;
+        axle_frame = self.axle.frame;
+        color = self.wheel_color;
+        metallic = self.wheel_metallic;
+        roughness = self.wheel_roughness;
         rim_radius = self.rim_diameter / 2;
         rim_width = self.rim_width;
         flange_height = self.flange_height;
@@ -34,7 +47,10 @@ public class WheelAndTire @ "wheel-and-tire" extends targets.CompactCarTargets {
         segment_divisions = self.segment_divisions;
     }
     public part tire @ "tire": comp.Tire {
-        axle_frame = self.frame;
+        axle_frame = self.axle.frame;
+        color = self.tire_color;
+        metallic = self.tire_metallic;
+        roughness = self.tire_roughness;
         inner_radius = self.rim_diameter / 2;
         outer_radius = self.tire_nominal_diameter / 2;
         section_width = self.tire_section_width;
@@ -47,9 +63,9 @@ public class WheelAndTire @ "wheel-and-tire" extends targets.CompactCarTargets {
 scene WheelTireSpecimen @ "wheel-tire-specimen" {
     duration = 1[s];
     gravity = vector(world, 0[m/s^2], -9.81[m/s^2], 0[m/s^2]);
-    // The axle frame turns the components' +Y axis to world +X; the tire stands on the ground.
+    // The assembly's origin lies on the ground; its axle site carries the hub height and the turn.
     object wheel_tire @ "wheel-tire": WheelAndTire {
-        placement = pose(world, vec3(0[m], 315.95[mm], 0[m]), quat(0.7071067811865476, 0, 0, -0.7071067811865476));
+        placement = pose(world, vec3(0[m], 0[m], 0[m]), quat(1, 0, 0, 0));
         tire_section_width = 205[mm];
         tire_aspect_ratio = 0.55;
         rim_diameter_inches = 16;
@@ -59,5 +75,11 @@ scene WheelTireSpecimen @ "wheel-tire-specimen" {
         sidewall_bulge = 0.45;
         angular_steps = 96;
         segment_divisions = 8;
+        wheel_color = rgba(0.9, 0.9, 0.92, 1);
+        wheel_metallic = 1.0;
+        wheel_roughness = 0.15;
+        tire_color = rgba(0.05, 0.05, 0.05, 1);
+        tire_metallic = 0.0;
+        tire_roughness = 0.9;
     }
 }
