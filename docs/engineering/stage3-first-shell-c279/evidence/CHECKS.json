@@ -1,0 +1,106 @@
+{
+ "schema": "ontokin.c279.checks/1",
+ "task": "C279",
+ "repair": {
+  "owner_cost_notice": "Told to the owner in the session before the run, on 2026-12-01 at about 22:29Z: one run of tools/check_local.py at the repair's code-final revision, 28 to 33 minutes of machine time on this Mac in C277's records, expected to fail only by main's known baseline of one unit test and three skips.",
+  "code_final_revision": "3b4503ed71fcd6b96eecfc69794d81a5c58a7eeb (code final at 550a6173; 3b4503ed adds records only)",
+  "executor": "a clean detached worktree ../OntoKin-worktrees/c279-check at 3b4503ed, with its own .venv created in place (python-verification ready); CPython 3.12.13, macOS 26.6.2 arm64",
+  "routine_driver": {
+   "command": ".venv/bin/python tools/check_local.py --timeout 14400 --output-dir ../OntoKin-local/c279/checks/driver-3b4503ed",
+   "started_at": "2026-12-01T22:29:23.004872+00:00",
+   "status": "failed",
+   "steps": {
+    "unit-tests": {
+     "status": "failed",
+     "seconds": 1815.7
+    },
+    "source": {
+     "status": "passed",
+     "seconds": 0.6
+    },
+    "agent": {
+     "status": "passed",
+     "seconds": 0.8
+    },
+    "construction": {
+     "status": "passed",
+     "seconds": 26.2
+    },
+    "surface": {
+     "status": "passed",
+     "seconds": 15.5
+    },
+    "impulse": {
+     "status": "passed",
+     "seconds": 41.2
+    },
+    "documents": {
+     "status": "passed",
+     "seconds": 2.2
+    }
+   },
+   "unit_tests": {
+    "tests_run": 5288,
+    "failures": 1,
+    "skipped": 3,
+    "failing": [
+     "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical"
+    ],
+    "skipped_reason": "'Retained exact Node/readback dependencies are unavailable' (three tests of test_static_tray_readback_v01.ReadbackCPUControls)"
+   },
+   "summary": {
+    "file": "OntoKin-local/c279/checks/driver-3b4503ed/summary.json",
+    "sha256": "118bcdffda6742a6db001595d31dcb291aecf554f694bb8acd4cce34e7a7414a",
+    "bytes": 40024
+   },
+   "unit_log": {
+    "file": "OntoKin-local/c279/checks/driver-3b4503ed/logs/unit-tests.log",
+    "sha256": "875b486f346208a79bc524288f02b9ee610f7aabea0aa7d7a778d44464ba4181",
+    "bytes": 974944
+   },
+   "not_run": [
+    "--full (the visual job): not required for the repair under DEC-015; required at the checkpoint",
+    "--force-agent: applies when a Python file directly in ontokin/ changes; none did (ROUTE-COMPARISON.json)"
+   ]
+  },
+  "baseline": {
+   "recorded_run_used": "C277's routine driver at its code-final revision 71fab1c8 (../OntoKin-local/c277/checks/driver-71fab1c8), on the same Mac",
+   "why_that_run": "DEC-015: the paths the driver executes are those of main since 71fab1c8 apart from seven new files of examples/unreal-trial (git diff --name-only 71fab1c8 cbcd5189 -- ontokin tests fixtures examples tools)"
+  },
+  "classification": {
+   "command": "python3 docs/engineering/stage2-geometry-c277/checks/compare_driver.py --base ../OntoKin-local/c277/checks/driver-71fab1c8 --candidate ../OntoKin-local/c279/checks/driver-3b4503ed --changed-files ../OntoKin-local/c279/checks/changed-71fab1c8-3b4503ed.txt --output ../OntoKin-local/c279/checks/driver-3b4503ed-vs-c277-71fab1c8.json",
+   "output": {
+    "file": "OntoKin-local/c279/checks/driver-3b4503ed-vs-c277-71fab1c8.json",
+    "sha256": "64b97aaa220a9bd0cf5f92939c10ff7e6b1229aa5c691a8cef70254de7ec7030",
+    "bytes": 6692
+   },
+   "unit": "known baseline only: the same one failure and three skips with the same test IDs and reasons; nothing new or worsened; 5,288 tests against C277's 5,276, the twelve added being the repair's own",
+   "steps": "every step that ran has the base run's status; the base run's --full and --force-agent steps were not run here (above)",
+   "historical_routes": "agent, construction, impulse, source and surface give the same answers; their evidence inventories differ only in changed files",
+   "tool_verdict": "passed: false, only because of the steps not run; read as known baseline only",
+   "result": "passed (known baseline only)"
+  },
+  "other_checks": [
+   {
+    "name": "focused tests of the repair at 550a6173",
+    "command": "tests.test_parametric_identity_comparison; tests/test_authoring_mcp_cases_large_assembly.py",
+    "result": "passed",
+    "evidence": "evidence/IDENTITY-CASES.json, evidence/PROTOCOL-CASES.json"
+   },
+   {
+    "name": "C272 V1, V2, N1 at 550a6173",
+    "result": "passed (24 of 24 controls)",
+    "evidence": "evidence/ROUTE-COMPARISON.json"
+   },
+   {
+    "name": "focused subset tools/check_authoring.py on the working tree of the repair",
+    "result": "passed in 895.9 s",
+    "evidence": "OntoKin-local/c279/checks-focused-repair-1.log"
+   },
+   {
+    "name": "documentation verifier and workflow check at 3b4503ed",
+    "result": "passed"
+   }
+  ]
+ }
+}

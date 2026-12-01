@@ -320,10 +320,12 @@ its contract; a request for it on a source of this profile is refused with
     geometry is as specified and passes its checks; explicit tangents are not supported.
   - A part's whole evaluated values can pass the interface's 16,384-byte result bound; one
     property's path is inspected instead.
-  - An edit of a scene as large as C277's 103-part static assembly passes the ordinary operation
-    ceiling in the agent service's identity gate, which inspects the whole candidate revision again
-    and measures every record, parametric geometry values included; the assembly is exported and
-    inspected within the ceilings (review 2, M1). Stage 3's exterior meets this first.
+  - Until C279 an edit of a scene as large as C277's 103-part static assembly passed the ordinary
+    operation ceiling in the agent service's identity gate, which inspected the whole candidate
+    revision again and measured every record (review 2, M1). Since C279 the parametric binding
+    compares occurrence identities on compiled programs, and an edit or a construction of that
+    assembly completes under the ordinary ceilings (about 78,000 counted operations on the
+    reference Mac); nothing is claimed for larger assemblies.
 
 ## Changes
 
@@ -358,3 +360,7 @@ its contract; a request for it on a source of this profile is refused with
   static assembly passes the operation ceiling in the service's identity gate. Every region of a
   declared open surface is now delivered double-sided as section 8 states; a capped loft with an
   opening had been delivered single-sided. Nothing that a source denotes changed.
+- **2026-12-01 (America/Denver), C279.** Section 11's item on editing the 103-part static
+  assembly records the repaired identity comparison of the parametric binding
+  ([design note](../stage3-first-shell-c279/IDENTITY-COMPARISON.md)). Nothing that a source
+  denotes changed.

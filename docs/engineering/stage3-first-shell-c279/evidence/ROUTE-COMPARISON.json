@@ -1,0 +1,43 @@
+{
+ "schema": "ontokin.c279.route-comparison/1",
+ "base": "cbcd5189bc4d3111c15f3dea563ffd39192333d8",
+ "candidate": "550a6173a34aa9e010850727decd804f8b931c21",
+ "changed_product_files": [
+  "ontokin/parametric/service.py",
+  "ontokin/authoring/registry.py (the card's known-failure text only)"
+ ],
+ "files_directly_in_ontokin_changed": [],
+ "implementation_identity": {
+  "base": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8",
+  "candidate": "sha256:e1c9593497e79e324983a0bff2a2755bc6fd8c95f441ac2eb660e987f07440a8",
+  "equal": true,
+  "how": "the hash of implementation_identity recomputed from the Git objects of each revision, and read from the running candidate"
+ },
+ "reach": "ontokin/parametric/service.py is imported only by ontokin/authoring/interface.py (the concise interface for parametric-0.1); ParametricService is entered in no PROGRAM_BINDINGS route and the command line's default stays ontokin.agent/0.1. ontokin/authoring/registry.py is imported only by the authoring package (interface, __main__, mcp_server). No historical route (ontokin.agent/0.1 to 0.6, the budgeted .7 routes) imports either file.",
+ "service_classes": "19 classes; only ParametricService changes (IDENTITY-COMPARISON.md, its class table)",
+ "c272": {
+  "command": ".venv/bin/python docs/engineering/localized-repair-c272/qualify.py --output-dir ../OntoKin-local/c279/c272/candidate-550a6173",
+  "revision": "550a6173a34aa9e010850727decd804f8b931c21",
+  "passed": true,
+  "summary": {
+   "cases_passed": [
+    "V1",
+    "V2",
+    "N1"
+   ],
+   "cases_failed": [],
+   "controls_passed": 24,
+   "controls_total": 24,
+   "controls_failed": [],
+   "seconds": 200.7
+  },
+  "outcomes": "V1 and V2 accepted, N1 refused by the service with OKL-E-UNIT, as C272 recorded; 24 of 24 controls passed",
+  "output": {
+   "file": "OntoKin-local/c279/c272/candidate-550a6173/RESULTS.json",
+   "sha256": "609651cc5fe0a1a9cfeb9ca8bed405b5f93724e660e7450b990aacec4de9694f",
+   "bytes": 25748
+  }
+ },
+ "executed_route_comparison": "The routine driver at 3b4503ed against C277's recorded run at 71fab1c8 (CHECKS.json, repair.classification): the agent, construction, impulse, source and surface routes give the same answers, their evidence inventories differing only in changed files; the unit suite shows only main's known baseline. Not run: the driver's --full and --force-agent steps (CHECKS.json, not_run).",
+ "reach_correction": "mcp_server.py added to the importers of registry.py after the review of the repair (O6); same package, the conclusion stands"
+}
