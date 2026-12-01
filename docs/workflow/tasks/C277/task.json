@@ -756,7 +756,7 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "ontokin/parametric/__init__.py",
         "tests/test_parametric_operations.py",
@@ -773,6 +773,11 @@
         "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_*.py'`.",
         "Export the keyed rack and the wall cabinet and compare their GLB bytes with exports at the base revision.",
         "Run `git diff --stat BASE HEAD -- 'ontokin/*.py' pyproject.toml` and compare the list with ENTRY-BOUNDARY.md."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/SPECIMEN-CHECKS.json",
+        "tests/test_parametric_operations.py",
+        "tests/test_parametric_tessellation.py"
       ]
     },
     {
@@ -787,7 +792,7 @@
       "depends_on": [
         "TASK-015"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/parametric/__init__.py",
         "tests/test_parametric_tessellation.py"
@@ -799,6 +804,11 @@
       "verification": [
         "Run the focused tests of the tessellation at two declared qualities.",
         "Decode the test meshes and compare the boundary vertices of two adjacent surfaces value for value."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/SPECIMEN-CHECKS.json",
+        "tests/test_parametric_operations.py",
+        "tests/test_parametric_tessellation.py"
       ]
     },
     {
@@ -814,7 +824,7 @@
       "depends_on": [
         "TASK-016"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/parametric/__init__.py",
         "tests/test_parametric_delivery.py",
@@ -829,6 +839,11 @@
         "Run the focused tests of the delivery.",
         "Build the sidecars of the keyed rack and of the wall cabinet and compare their bytes with the base revision.",
         "Decode the GLB of a test source of the new profile and read its metadata for the tessellation quality, the deviation bound and the number format."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/SPECIMEN-CHECKS.json",
+        "tests/test_parametric_operations.py",
+        "tests/test_parametric_tessellation.py"
       ]
     },
     {
@@ -841,7 +856,7 @@
       "depends_on": [
         "TASK-017"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "tools/verify_parametric_glb.py",
         "tests/test_verify_parametric_glb.py",
@@ -857,6 +872,11 @@
       "verification": [
         "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_verify_parametric_glb.py'` and the focused tests of the validity refusals.",
         "Submit a source with zero and with negative thickness through the service and compare the accepted revision and its artifacts before and after."
+      ],
+      "evidence": [
+        "tools/verify_parametric_glb.py",
+        "tests/test_verify_parametric_glb.py",
+        "tests/test_parametric_tessellation.py"
       ]
     },
     {
@@ -935,7 +955,7 @@
         "TASK-019",
         "TASK-020"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "examples/authoring/wheel-tire/main.ok",
         "tests/test_parametric_wheel_tire.py",
@@ -951,6 +971,11 @@
         "Inspect the specimen through the concise interface and read the two components, their parameters and the axle frame.",
         "Run tools/verify_parametric_glb.py on the delivered GLB and read the result for the ring and its inner boundary.",
         "Edit the radius, the width and one profile dimension of each component in turn and compare the other component's identity and values before and after."
+      ],
+      "evidence": [
+        "examples/authoring/wheel-tire/main.ok",
+        "tests/test_parametric_wheel_tire.py",
+        "docs/engineering/stage2-geometry-c277/evidence/SPECIMEN-CHECKS.json"
       ]
     },
     {
@@ -966,7 +991,7 @@
         "TASK-019",
         "TASK-020"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "examples/authoring/curved-panel/main.ok",
         "tests/test_parametric_curved_panel.py",
@@ -981,6 +1006,11 @@
         "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_curved_panel.py'`.",
         "Run tools/verify_parametric_glb.py on the delivered GLB and read the result for the faces inside the opening, the edge loops along it and the free boundary edges.",
         "Edit the opening's dimension through the concise interface and compare the opening in the delivered mesh before and after."
+      ],
+      "evidence": [
+        "examples/authoring/curved-panel/main.ok",
+        "tests/test_parametric_curved_panel.py",
+        "docs/engineering/stage2-geometry-c277/evidence/SPECIMEN-CHECKS.json"
       ]
     },
     {
@@ -994,7 +1024,7 @@
         "TASK-021",
         "TASK-022"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "examples/authoring/instrument-housing/main.ok",
         "tests/test_parametric_instrument_housing.py",
@@ -1008,6 +1038,11 @@
       "verification": [
         "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_instrument_housing.py'`.",
         "Inspect, edit one dimension of, and preview the object through the concise interface, and read the card for any text that names it."
+      ],
+      "evidence": [
+        "examples/authoring/instrument-housing/main.ok",
+        "tests/test_parametric_instrument_housing.py",
+        "docs/engineering/stage2-geometry-c277/evidence/SPECIMEN-CHECKS.json"
       ]
     },
     {
@@ -1021,7 +1056,7 @@
       "depends_on": [
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tests/test_authoring_mcp_cases_parametric.py",
         "docs/engineering/stage2-geometry-c277/evidence/PROTOCOL-CASES.json",
@@ -1035,6 +1070,10 @@
       "verification": [
         "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_authoring_mcp_cases*.py'`.",
         "After each refused case compare the stored accepted source and the registered artifacts with their state before."
+      ],
+      "evidence": [
+        "tests/test_authoring_mcp_cases_parametric.py",
+        "docs/engineering/stage2-geometry-c277/evidence/PROTOCOL-CASES.json"
       ]
     },
     {
@@ -1048,7 +1087,7 @@
         "TASK-011",
         "TASK-023"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/evidence/DEVIATION-BOUNDS.json",
         "tests/test_parametric_deviation_specimens.py"
@@ -1060,6 +1099,10 @@
       "verification": [
         "Run `.venv/bin/python tools/parametric_deviation_bound.py` on each specimen and read the three kinds of bound.",
         "Run `TMPDIR=\"$(cd \"$TMPDIR\" && pwd -P)/\" .venv/bin/python -m unittest discover -s tests -p 'test_parametric_deviation_specimens.py'`."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/DEVIATION-BOUNDS.json",
+        "docs/engineering/stage2-geometry-c277/checks/build_specimens.py"
       ]
     },
     {
@@ -1079,7 +1122,7 @@
       "depends_on": [
         "TASK-023"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/checks/test_specimens.py",
         "docs/engineering/stage2-geometry-c277/evidence/SPECIMEN-CHECKS.json",
@@ -1094,6 +1137,10 @@
         "Run the checks of docs/engineering/stage2-geometry-c277/checks/test_specimens.py with the pinned Blender 5.2.5 beside the clone.",
         "Search ontokin/parametric/, ontokin/authoring/ and the render script for the words wheel, tire, panel and housing and read every match.",
         "Measure the bytes of the routine one-part edit of each specimen through the adapter and record them beside 1,493 to 1,495 bytes for the rack."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/checks/test_specimens.py",
+        "docs/engineering/stage2-geometry-c277/evidence/SPECIMEN-CHECKS.json"
       ]
     },
     {
@@ -1108,7 +1155,7 @@
         "TASK-005",
         "TASK-026"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/MODEL-SESSIONS.md",
         "docs/engineering/stage2-geometry-c277/sessions/SYSTEM.md",
@@ -1949,7 +1996,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-023 (instrument housing, after the car specimens' tests pass, committed separately), then TASK-024 to TASK-026 (protocol cases, deviation bounds and checks of the delivered specimens), PHASE-004's preview framing (TASK-013, TASK-014).",
+  "next_action": "TASK-027/028: the model's checkpoint session on the prepared specimens; TASK-029: the static assembly and the phase table; TASK-030: outputs manifest and regenerate.py; TASK-031: exit decision and estimate.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/298",
   "sources": {
     "requirements": {
