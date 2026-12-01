@@ -2,7 +2,7 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-12-01T02:50Z (2026-11-30 19:50 MST). Written by the
+- Checkpoint time and author identity: 2026-12-01T03:25Z (2026-11-30 20:25 MST); first checkpoint at about 02:50Z. Written by the
   Director's Claude Code session (`claude-opus-5-5`) in the owner's Claude desktop application.
   The C277 Director started this session for this scope.
 - Task, session, and agent or tool identity: C278, Stage 1U: Unreal Engine 5.8.4 feasibility
@@ -80,19 +80,36 @@
 
 ## Work
 
-- Requirements completed, incomplete, blocked, and excluded: none completed yet. The TRD's "Out
-  of scope" section lists what is excluded.
+- Requirements completed, incomplete, blocked, and excluded: none is closed yet; their
+  evidence is collected in `task.json`. REQ-002 is verified against the shared record
+  ([REQ-002-VERIFICATION.md](../../../engineering/unreal-trial-c278/evidence/REQ-002-VERIFICATION.md)).
+  REQ-005 is blocked by B1.
 - Completed acceptance items and last completed gate:
-  - The startup report was given to the owner before the first change.
-  - The label C278 was confirmed unused: it is absent from `docs/workflow/tasks/`, the registry,
-    the tracked Markdown and JSON of main, the local and remote branches, and `../OntoKin-local/`.
-  - The worktree and its environment are ready.
-- Changed artifact paths and exact code/input identities: `docs/workflow/tasks/C278/` and the
-  unchanged TRD (SHA-256 `aedbac11…1fff88`).
-- Decisions made: TASK-004, to which the plan assigns no requirement, is carried under REQ-001,
-  because the workflow check needs one requirement per step. C277 does the same.
-- Remaining items: PHASE-002 to PHASE-009.
-- Learning checkpoint result and capture preference: not yet; at closing.
+  - TASK-001 to TASK-005 and TASK-007 are done.
+  - TASK-010 to TASK-013 are done: the sources, the delivery (reproduced byte for byte), the
+    declarations, REFERENCE-AND-TOLERANCES.md (committed in `4972db7d` before any simulation),
+    the reference and comparison code, and 36 focused tests. The engine-setting side of
+    MAPPING.json follows at TASK-014.
+- Changed artifact paths and exact code/input identities:
+  - `docs/engineering/unreal-trial-c278/`, `examples/unreal-trial/`, `docs/workflow/tasks/C278/`
+    and the TRD.
+  - Inputs: [INPUTS.json](../../../engineering/unreal-trial-c278/evidence/INPUTS.json), sources at
+    `9aba16f4`.
+- Decisions made:
+  - TASK-004 is carried under REQ-001.
+  - The opening integration uses a separate documentation-only branch, `work/c278-opening`,
+    made from `bbb4edc9` with the corrections and the REQ-002 verification. The work branch
+    continues.
+  - The period check uses all zero crossings: the first five span two periods inside the 3 s
+    case. This was decided before any run.
+- Remaining items: TASK-006, TASK-008 (B1), TASK-009, then PHASE-005 to PHASE-009.
+- Learning checkpoint result and capture preference: at closing.
+- Corrected slips:
+  - A relative `--out` path resolved against the worktree and briefly created an empty
+    `OntoKin-worktrees/OntoKin-local/`. Its contents were moved to `../OntoKin-local/c278/scratch/`
+    and the stray folder was removed within minutes.
+  - Estimated timestamps in the first records were replaced by actual command, commit and issue
+    times.
 
 ## Environment
 
@@ -126,15 +143,21 @@
 
 ## Recovery
 
-- Unpublished commits: the declaration commit, until it is pushed.
-- Unique uncommitted files: none after the declaration commit.
-- Outstanding operations and owned processes: none.
+- Unpublished commits: none. `work/c278-unreal-trial` and `work/c278-opening` are pushed.
+- Unique uncommitted files: the review worktree `../OntoKin-worktrees/c278-review` will hold
+  `REVIEW.md` once the reviewer writes it.
+- Outstanding operations and owned processes:
+  - the review subagent (review 0), running;
+  - the Epic Games Launcher, started for the owner's steps.
 - Unknown operation and its intended parent/tree/commit or request identity: none.
 - Remote readback needed before retrying that operation: not applicable.
-- Current blockers with concrete evidence: the record of REQ-002 is not on main yet. It is on
-  `work/c277-stage2-geometry` at `1b6d7ae6`, under C277's review, so the download waits for it.
+- Current blockers with concrete evidence: B1 in
+  [BLOCKERS.md](../../../engineering/unreal-trial-c278/BLOCKERS.md). It needs the owner's Epic
+  sign-in, the owner's decision on Epic's pricing options and EULA, and the launcher steps.
 - Unpublished work that must be recovered and its known location: none.
-- Actual unpublished recovery payloads and declared external dependencies: none.
+- Actual unpublished recovery payloads and declared external dependencies:
+  - the delivered inputs, in `../OntoKin-local/c278/inputs/delivery-1/`;
+  - the launcher image, in `../OntoKin-local/c278/downloads/launcher-1/`.
 
 ## Coordination
 
@@ -148,14 +171,14 @@
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition:
-  - **Action:** TASK-007, the host inspection against Epic's requirements for the 5.8 line,
-    together with PHASE-004's engine-free inputs.
-  - **Then:** check `git ls-remote origin refs/heads/main` for the record of REQ-002. Once the
-    record is there, verify it (TASK-005) and integrate the opening records (TASK-006).
-  - **Stop at:** a blocker that needs the owner.
-- The condition that makes that action safe and useful to execute: neither step downloads or
-  installs anything.
+- One exact next action, inputs, acceptance gate, and stopping condition: see `next_action` in
+  [task.json](task.json). Take review 0 into `work/c278-opening`, and integrate it under the lease
+  once it is accepted. At the same time, follow B1 until the owner has started the 5.8.4
+  installation.
+- The condition that makes that action safe and useful to execute:
+  - the lease is released;
+  - main is at `209d56bb` or is reconciled;
+  - the review record names a verdict for REQ-001 and REQ-002 with no open mandatory finding.
 
 ## Delivery
 
