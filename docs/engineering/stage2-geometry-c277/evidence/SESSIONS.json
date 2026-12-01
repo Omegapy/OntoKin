@@ -1,0 +1,500 @@
+{
+ "schema": "ontokin.c277.sessions/1",
+ "location_label": "OntoKin-local/c277/sessions/",
+ "note": "Engineering evidence of one model on one host with these objects; not a comparison with any other workflow.",
+ "ceiling": {
+  "sessions": 8,
+  "time_s": 900,
+  "tool_calls": 40,
+  "used": 1
+ },
+ "sessions": [
+  {
+   "session": 1,
+   "name": "checkpoint-specimens",
+   "phase": "checkpoint (TASK-028)",
+   "started_utc": "2026-12-01T04:20:10Z",
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "effort": "medium",
+   "repository_revision": "89518b3d8423b8cc799324f7d1dc0f32ee498873",
+   "interface_code_sha256": "sha256:b4db7ef802e07815aec62d0adaaef78f85bcd063123ed72272905cf0fd089828",
+   "projects": {
+    "wheel": "examples/authoring/wheel-tire/bundle.json",
+    "panel": "examples/authoring/curved-panel/bundle.json",
+    "housing": "examples/authoring/instrument-housing/bundle.json"
+   },
+   "start_revisions": {
+    "wheel": "sha256:f9b20f279b18a2a4d71b888c5559dfebcbbc2f44a6c9391c62f5c01af87e4d9c",
+    "panel": "sha256:2910b652d3541e09b13e88e9daa8f25fbf7c4a5613755003bb3aea39720ed1d8",
+    "housing": "sha256:243f298ed0fbafa2ae4047e208dfa6e6de97c2c0205e02c3c74dec1af97de8aa"
+   },
+   "limits": {
+    "time_s": 900,
+    "tool_calls": 40
+   },
+   "exit_status": 0,
+   "stopped_by": null,
+   "seconds": 101.98,
+   "turns": 27,
+   "result": "success",
+   "interventions": [],
+   "usage_reported_by_client": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 35369,
+    "cache_read_input_tokens": 144521,
+    "output_tokens": 3731,
+    "output_tokens_details": {
+     "thinking_tokens": 577
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 35369,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "tool_sequence": [
+    "wheel__card",
+    "wheel__help",
+    "wheel__help",
+    "wheel__state",
+    "panel__state",
+    "housing__state",
+    "wheel__inspect",
+    "panel__inspect",
+    "housing__inspect",
+    "wheel__inspect",
+    "panel__inspect",
+    "housing__inspect",
+    "wheel__inspect",
+    "panel__inspect",
+    "panel__inspect",
+    "wheel__inspect",
+    "panel__inspect",
+    "panel__inspect",
+    "housing__inspect",
+    "housing__inspect",
+    "wheel__edit",
+    "panel__edit",
+    "housing__edit",
+    "wheel__preview",
+    "panel__preview",
+    "housing__preview"
+   ],
+   "adapter_calls": [
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "card",
+     "result_bytes": 2754,
+     "envelope_bytes": 5686,
+     "duration_s": 0.0007,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "help",
+     "result_bytes": 531,
+     "envelope_bytes": 1226,
+     "duration_s": 0.0005,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "help",
+     "result_bytes": 609,
+     "envelope_bytes": 1374,
+     "duration_s": 0.0004,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "state",
+     "result_bytes": 563,
+     "envelope_bytes": 1287,
+     "duration_s": 0.276,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 7820,
+     "envelope_bytes": 16801,
+     "duration_s": 0.1757,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 275,
+     "envelope_bytes": 683,
+     "duration_s": 0.1674,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1265,
+     "envelope_bytes": 2777,
+     "duration_s": 0.1715,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1008,
+     "envelope_bytes": 2240,
+     "duration_s": 0.1698,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "edit",
+     "result_bytes": 1467,
+     "envelope_bytes": 3188,
+     "duration_s": 1.6681,
+     "is_error": false,
+     "outcome": "accepted",
+     "image_bytes": null
+    },
+    {
+     "server": "wheel",
+     "event": "tool-call",
+     "tool": "preview",
+     "result_bytes": 1970,
+     "envelope_bytes": 488972,
+     "duration_s": 23.2498,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": 363547
+    },
+    {
+     "server": "panel",
+     "event": "tool-call",
+     "tool": "state",
+     "result_bytes": 563,
+     "envelope_bytes": 1287,
+     "duration_s": 0.1995,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "panel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 3308,
+     "envelope_bytes": 7143,
+     "duration_s": 0.124,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "panel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 275,
+     "envelope_bytes": 683,
+     "duration_s": 0.122,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "panel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1004,
+     "envelope_bytes": 2231,
+     "duration_s": 0.1213,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "panel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1013,
+     "envelope_bytes": 2249,
+     "duration_s": 0.1245,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "panel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1010,
+     "envelope_bytes": 2243,
+     "duration_s": 0.1219,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "panel",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1006,
+     "envelope_bytes": 2235,
+     "duration_s": 0.1193,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "panel",
+     "event": "tool-call",
+     "tool": "edit",
+     "result_bytes": 1449,
+     "envelope_bytes": 3152,
+     "duration_s": 1.1113,
+     "is_error": false,
+     "outcome": "accepted",
+     "image_bytes": null
+    },
+    {
+     "server": "panel",
+     "event": "tool-call",
+     "tool": "preview",
+     "result_bytes": 1970,
+     "envelope_bytes": 444032,
+     "duration_s": 18.9877,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": 329842
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "state",
+     "result_bytes": 565,
+     "envelope_bytes": 1291,
+     "duration_s": 0.1434,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 6896,
+     "envelope_bytes": 14749,
+     "duration_s": 0.0821,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1380,
+     "envelope_bytes": 3023,
+     "duration_s": 0.0782,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1026,
+     "envelope_bytes": 2275,
+     "duration_s": 0.0766,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "inspect",
+     "result_bytes": 1023,
+     "envelope_bytes": 2269,
+     "duration_s": 0.0763,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "edit",
+     "result_bytes": 1502,
+     "envelope_bytes": 3265,
+     "duration_s": 0.6682,
+     "is_error": false,
+     "outcome": "accepted",
+     "image_bytes": null
+    },
+    {
+     "server": "housing",
+     "event": "tool-call",
+     "tool": "preview",
+     "result_bytes": 1978,
+     "envelope_bytes": 492031,
+     "duration_s": 20.5187,
+     "is_error": false,
+     "outcome": null,
+     "image_bytes": 365830
+    }
+   ],
+   "edits_by_the_model": [
+    {
+     "project": "wheel",
+     "request_id": "wheel-rimwidth-0p19-001",
+     "outcome": "accepted",
+     "source_lines_changed": [
+      "-        rim_width = 165[mm];",
+      "+        rim_width = 0.19[m];"
+     ],
+     "nodes": {
+      "wheel_tire": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      },
+      "wheel_tire.tire": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      },
+      "wheel_tire.wheel": {
+       "identity_unchanged": true,
+       "geometry_unchanged": false,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      }
+     },
+     "glb_built_from_stored_source": [
+      "sha256:f9b20f279b18a2a4d71b888c5559dfebcbbc2f44a6c9391c62f5c01af87e4d9c"
+     ]
+    },
+    {
+     "project": "panel",
+     "request_id": "panel-windowtop-0p30-001",
+     "outcome": "accepted",
+     "source_lines_changed": [
+      "-        window_top = 330[mm];",
+      "+        window_top = 0.30[m];"
+     ],
+     "nodes": {
+      "panel": {
+       "identity_unchanged": true,
+       "geometry_unchanged": false,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      }
+     },
+     "glb_built_from_stored_source": [
+      "sha256:2910b652d3541e09b13e88e9daa8f25fbf7c4a5613755003bb3aea39720ed1d8"
+     ]
+    },
+    {
+     "project": "housing",
+     "request_id": "housing-depth-0p18-001",
+     "outcome": "accepted",
+     "source_lines_changed": [
+      "-        depth = 150[mm];",
+      "+        depth = 0.18[m];"
+     ],
+     "nodes": {
+      "housing": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      },
+      "housing.bezel": {
+       "identity_unchanged": true,
+       "geometry_unchanged": true,
+       "materials_unchanged": true,
+       "placement_unchanged": false
+      },
+      "housing.shell": {
+       "identity_unchanged": true,
+       "geometry_unchanged": false,
+       "materials_unchanged": true,
+       "placement_unchanged": true
+      }
+     },
+     "glb_built_from_stored_source": [
+      "sha256:243f298ed0fbafa2ae4047e208dfa6e6de97c2c0205e02c3c74dec1af97de8aa"
+     ]
+    }
+   ],
+   "session_code": "8MZG",
+   "session_code_quoted_in_final_report": true,
+   "verification": {
+    "client_builtin_tools": [],
+    "tool_calls": 26,
+    "every_action_is_an_adapter_tool_call": true,
+    "interventions": []
+   },
+   "final_report": "I made one edit in each project and all three were accepted. Each one changes a single authored value and passed all checks with no diagnostics. All three previews rendered and I looked at each image. The short code printed in the labels is **8MZG** on all three contact sheets.\n\n**Wheel** (request_id `wheel-rimwidth-0p19-001`)\n- **Change:** rim width `wheel_tire.rim_width`, from 165 mm to 190 mm (0.19 m). The wheel takes its own rim width from this value.\n- **Accepted revision:** `sha256:293c1372583fec94438514dfbc8ef8ac68667e7020499d65a9ffec7e4ecf204d`\n- **Image:** a black tire around a silver dished rim with a centre bore, shown from front, side, rear and three-quarter. Only the wheel's geometry changed. The tire's own widths didn't follow the new rim width, and I can't tell from the image whether the wider rim still fits the tire's bead correctly.\n- **Labels:** `rev 293c1372583f  code 8MZG`\n\n**Panel** (request_id `panel-windowtop-0p30-001`)\n- **Change:** top edge of the window opening `panel.window_top`, from 330 mm to 300 mm (0.30 m). The window is now 0.07–0.30 m high instead of 0.07–0.33 m, so it's shorter.\n- **Accepted revision:** `sha256:26e109018978f88f1f1b4b7c20dfc7f661357c4d84eb881d989962dbea2e8912`\n- **Image:** a red curved panel with a crowned top. The side view shows one rectangular window, and the three-quarter view shows the opening in the side wall, now with a wider strip of panel above it.\n- **Labels:** `rev 26e109018978  code 8MZG`\n\n**Housing** (request_id `housing-depth-0p18-001`)\n- **Change:** housing depth `housing.depth`, from 150 mm to 180 mm (0.18 m). The window positions (0.04–0.11 m) still fit inside the deeper shell.\n- **Accepted revision:** `sha256:cb565098ba3f3ce08e538889bccaff283b58baece2862170e12e31489afdba9d`\n- **Image:** a blue-grey housing with rounded corners. The front view shows a silver ring-shaped bezel, the three-quarter view shows the display window as a large opening in the top face, and the side view shows the longer body with a curved underside. The shell's shape changed and the bezel moved to stay at the front.\n- **Labels:** `rev cb565098ba3f  code 8MZG`",
+   "raw": {
+    "stream_jsonl": {
+     "sha256": "f4f44f49a8c3c0086e557485ef36fbea50f410176e79a05f55d9be10731e57e1",
+     "bytes": 3034460
+    },
+    "session_record": {
+     "sha256": "778b6b0cc475dd8fe502a8dabdbaab0165f15722665c596dd0cf941f0b7c5e39",
+     "bytes": 19399
+    },
+    "given": {
+     "sha256": "83843f57e60d4c421c52db5a2e569d5a7107c0188aa517d6c5f3999584bfd87c",
+     "bytes": 4784
+    },
+    "verify": {
+     "sha256": "32842ea916d2cbef6ff5f6e3c14ec377658f34381cf835c3bd9e271e79de828f",
+     "bytes": 4062
+    }
+   }
+  }
+ ]
+}

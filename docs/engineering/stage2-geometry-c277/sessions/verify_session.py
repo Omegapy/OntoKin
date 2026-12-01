@@ -15,7 +15,8 @@ reports:
 
 It also checks the session record: every action of the model on a project is a tool call of
 the adapter (the client's own tools list is empty and every tool_use names an adapter tool).
-Standard library only; writes VERIFY.json into the session directory, outside the checkout.
+A GLB that the session did not export is built from the stored source with the product's own
+delivery and named as such. Writes VERIFY.json into the session directory, outside the checkout.
 """
 from __future__ import annotations
 
@@ -67,6 +68,24 @@ def glb_nodes(data: bytes) -> dict:
     return out
 
 
+def build_from_source(raw: bytes) -> bytes:
+    """The GLB of a stored revision that the session did not export, built from its stored bundle.
+
+    Delivery is deterministic (repeated builds are byte-identical, SPECIMEN-CHECKS.json), so this is
+    the GLB that an export of that revision gives. The record names every revision built this way.
+    """
+    import sys
+    root = Path(__file__).resolve().parents[4]
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    from ontokin.bundle import load_bundle
+    from ontokin import program_runtime
+    from ontokin.parametric.delivery import build_glb
+    bundle = load_bundle(json.loads(raw))
+    compiler = program_runtime.compile_program(bundle, profile="parametric-0.1")
+    return build_glb(compiler, program_revision=bundle.program_revision, entry_sha256=bundle.entry.revision)[0]
+
+
 def compare_nodes(before: dict, after: dict) -> dict:
     report = {}
     for name in sorted(set(before) | set(after)):
@@ -111,10 +130,13 @@ def verify_store(store: Path) -> dict:
                          if line[:1] in "+-" and not line.startswith(("+++", "---"))]
             entry["outcome"] = "accepted"
             entry["source_lines_changed"] = diff
-            if base in glb_by_revision and after in glb_by_revision:
-                entry["nodes"] = compare_nodes(glb_nodes(glb_by_revision[base]), glb_nodes(glb_by_revision[after]))
-            else:
-                entry["nodes"] = "not compared: a GLB of one of the two revisions was not exported"
+            built = []
+            for revision in (base, after):
+                if revision not in glb_by_revision:
+                    glb_by_revision[revision] = build_from_source(sources[revision][0])
+                    built.append(revision)
+            entry["nodes"] = compare_nodes(glb_nodes(glb_by_revision[base]), glb_nodes(glb_by_revision[after]))
+            entry["glb_built_from_stored_source"] = built
             accepted = after
         else:
             entry["outcome"] = "refused" if state == "rejected" else state
