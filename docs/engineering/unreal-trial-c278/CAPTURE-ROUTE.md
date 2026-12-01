@@ -154,4 +154,3 @@ and the mapping above. The routes after it in DEC-012's order were not needed.
 Five earlier runs failed on the way to a working recording, one judged run failed on the mapping,
 and two diagnostic runs established the revision. [CAPTURE-ROUTE.json](evidence/CAPTURE-ROUTE.json)
 lists them all.
-
