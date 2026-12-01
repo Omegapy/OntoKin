@@ -730,5 +730,72 @@
    "seconds": 57.5
   }
  },
- "reading": "For each specimen the delivered GLB passes the independent checker (closure and positive volume for the closed solids, free edges only on declared boundaries and openings for the open surfaces), the Khronos validator reports no error, warning, info or hint, and Three.js r180 loads every mesh with its material factors. Named shared boundaries (the panel's centre line, the housing's two cap boundaries) have identical binary32 positions on both sides. Inside smooth regions corner normals agree within 1.7e-6 degrees (T8: 0.01); across declared sharp edges they differ by at least 38.7 degrees (T9). An edit of the declared quality changed vertex counts and no identity or name. Repeated builds in fresh stores gave byte-identical GLB and sidecar files. Each preview's four views lie inside the frame with the margin and its import check found a largest coordinate difference of 0.0 m."
+ "reading": "For each specimen the delivered GLB passes the independent checker (closure and positive volume for the closed solids, free edges only on declared boundaries and openings for the open surfaces), the Khronos validator reports no error, warning, info or hint, and Three.js r180 loads every mesh with its material factors. Named shared boundaries (the panel's centre line, the housing's two cap boundaries) have identical binary32 positions on both sides. The figures for normals in this run (smooth within 1.7e-6 degrees, sharp at least 38.7 degrees) come from the product's own check before encoding, which the GLB's metadata reports: a self-report, not a check of the delivered file (review 1, M1); the independent check on the decoded GLB is under normals_review_1. An edit of the declared quality changed vertex counts and no identity or name. Repeated builds in fresh stores gave byte-identical GLB and sidecar files. Each preview's four views lie inside the frame with the margin and its import check found a largest coordinate difference of 0.0 m.",
+ "normals_review_1": {
+  "statement": "The delivered normals checked on the decoded GLB by tools/verify_parametric_glb.py check_normals (review 1, M1): corners at one position inside a smooth region agree within T8 (0.01 degrees); at a declared sharp edge they differ by more than T9; no corner normal lies on its triangle's back side; the declared sharp-edge curves equal the sidecar recipe's sharp knots.",
+  "revision": "6d63953f",
+  "command": "ONTOKIN_TOOLS=<main checkout>/tools .venv/bin/python -B docs/engineering/stage2-geometry-c277/checks/build_specimens.py --output ../OntoKin-local/c277/specimens/run-6d63953f",
+  "run": {
+   "location_label": "OntoKin-local/c277/specimens/run-6d63953f",
+   "record": "OntoKin-local/c277/specimens/run-6d63953f/specimen-checks.json",
+   "sha256": "9fa1d91344d490cf039b6d295a308d6aacd18ad3ea307b94c2522fcc7d4ee9ce",
+   "bytes": 22072
+  },
+  "same_bytes_as_5e64728a": "every GLB, sidecar and preview of this run has the SHA-256 recorded above",
+  "specimens": {
+   "curved-panel": [
+    {
+     "object": "panel",
+     "smooth_max_deg": 1.2074182697257333e-06,
+     "sharp_min_deg": null,
+     "sharp_positions": 0,
+     "back_facing_triangles": 0,
+     "sidecar_compared": true,
+     "problems": []
+    }
+   ],
+   "instrument-housing": [
+    {
+     "object": "housing.bezel",
+     "smooth_max_deg": 1.2074182697257333e-06,
+     "sharp_min_deg": 80.537677656739,
+     "sharp_positions": 192,
+     "back_facing_triangles": 0,
+     "sidecar_compared": true,
+     "problems": []
+    },
+    {
+     "object": "housing.shell",
+     "smooth_max_deg": 1.2074182697257333e-06,
+     "sharp_min_deg": 78.23271608751237,
+     "sharp_positions": 128,
+     "back_facing_triangles": 0,
+     "sidecar_compared": true,
+     "problems": []
+    }
+   ],
+   "wheel-tire": [
+    {
+     "object": "wheel_tire.tire",
+     "smooth_max_deg": 1.2074182697257333e-06,
+     "sharp_min_deg": 54.462320500388856,
+     "sharp_positions": 384,
+     "back_facing_triangles": 0,
+     "sidecar_compared": true,
+     "problems": []
+    },
+    {
+     "object": "wheel_tire.wheel",
+     "smooth_max_deg": 1.2074182697257333e-06,
+     "sharp_min_deg": 38.659808086841906,
+     "sharp_positions": 960,
+     "back_facing_triangles": 0,
+     "sidecar_compared": true,
+     "problems": []
+    }
+   ]
+  },
+  "passed": true,
+  "controls": "tests/test_verify_parametric_glb.py NormalChecker: a seam normal turned by 1 degree, a sharp edge whose normals were made equal, a normal on the back side and a sidecar with one more sharp knot each fail"
+ }
 }

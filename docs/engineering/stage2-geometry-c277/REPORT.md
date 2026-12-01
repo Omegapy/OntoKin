@@ -152,6 +152,27 @@ outside the ceiling took 0.98 s and 291,834 operations
 ([EXPORT-PHASES](evidence/EXPORT-PHASES.md)). That is one animated fixture and one static
 assembly on one host, not a limit at 100 parts.
 
+### Findings about the specimens and the representation
+
+These are carried into the completion; [EXIT-DECISION](EXIT-DECISION.md) lists the first ones and
+review 1 ([REVIEW](evidence/review-1/REVIEW.md), [RESPONSE](evidence/review-1/RESPONSE.md)) added
+the rest.
+
+- **Overshoot.** The tangent rules overshoot beside a smooth knot or section whose neighbours lie
+  at one height. On the curved panel the surface reaches 494.0 mm against a highest knot of
+  480 mm: about 5 mm across the sections and about 9 mm more along the length, visible in the
+  silhouettes. The geometry is as specified; stage 3's body shell needs explicit tangents or knot
+  placement that avoids it.
+- **The housing's `belly` is a diagonal offset.** The source adds it to the x and the y of every
+  knot of the two middle sections, so the shell's middle is shifted 6 mm diagonally instead of
+  swelling outward (the Director's visual inspection at `6433a50c`). Corrected in the completion.
+- **The wheel and tire follow the assembly's frame**, not the named axle site, whose local pose is
+  the identity; an edit of the site's pose would not move them. Their placement height of
+  315.95 mm is authored, equal to the derived nominal radius, so an edit of a tire target leaves
+  the tire off the ground. Both are changed in the completion.
+- **Inspection size.** A parametric part's whole values pass the 16,384-byte result bound;
+  property paths work.
+
 ### Tool pins (REQ-035)
 
 CPython 3.12.13 in each worktree's `.venv` from the committed lock; Blender 5.2.5 LTS

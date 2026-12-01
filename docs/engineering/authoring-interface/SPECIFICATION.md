@@ -308,7 +308,8 @@ Example `preview`:
   inspect one property's path instead. Parametric tessellation is charged to the ordinary
   100,000-operation ceiling, one unit per vertex and per triangle for every instance, so an
   assembly with many curved instances can be refused while it is constructed (C277's 103-part
-  static assembly needs about 291,834). `card` and `discover` report the interface's state,
+  static assembly needs about 291,834). Smooth parametric knots can overshoot beside level
+  neighbours: about 14 mm on the curved panel. `card` and `discover` report the interface's state,
   supported behavior, limits and known failures from the registry. The clipping of C276 (the
   three-quarter view's scale fitted the bounding diagonal to the width only) is corrected by
   C277's framing rule above.
