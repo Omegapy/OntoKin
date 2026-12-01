@@ -74,7 +74,51 @@
     {
       "name": "result",
       "plan_task": "TASK-030",
-      "state": "pending"
+      "state": "integrated",
+      "gate": "review 1 accepted for integration (REVIEW-2.md, round 2); the lease",
+      "branch": "work/c278-unreal-trial",
+      "owner": "c278-05a668fb02fb",
+      "base_observed": "8b489fc212c33e6d8a0849dcec6a95c0be0d44e6",
+      "candidates": [
+        {
+          "commit": "7cf09b9eb3284cd271dda608926da9782458961b",
+          "review": "evidence/review-1/REVIEW.md: accepted with mandatory fixes M1 to M4"
+        },
+        {
+          "commit": "6ef82958d3bb310bcfc0f77a23b81be6139f18db",
+          "review": "evidence/review-1/REVIEW-2.md: M1 to M4 closed; accepted for integration; optional N1 and N2"
+        },
+        {
+          "commit": "3cee190c13fb6265c5c8f79399d86d5dd5649d06",
+          "review": "N1 and N2 taken (text and records only); the merged head"
+        }
+      ],
+      "pull_request": "https://github.com/Omegapy/OntoKin/pull/304",
+      "lease": {
+        "owner": "c278-05a668fb02fb",
+        "acquired_at_utc": "2026-12-01T18:59:16Z",
+        "acquired_by": "ec7c67f4b4f04174891acf820faf3531e270ed07 (only parent 8b489fc2, pushed without force and read back as main)",
+        "expiry_utc": "2026-12-01T19:29:16Z",
+        "released_by": "the closing commit, which carries the release in STATUS (only parent 8c5397ca)",
+        "unknown_writes": "none",
+        "released_at_utc": "2026-12-01T19:03:07Z (time written into STATUS)"
+      },
+      "merged_head": "3cee190c13fb6265c5c8f79399d86d5dd5649d06",
+      "merge_commit": "8c5397caf820485eafd8a3e75db09061b0737159",
+      "merged_at_utc": "2026-12-01T18:59:39Z",
+      "merge_method": "gh pr merge 304 --merge --match-head-commit 3cee190c13fb6265c5c8f79399d86d5dd5649d06; the merge's parents are the lease commit ec7c67f4 and the reviewed head; it differs from the head only by STATUS.md (the lease line)",
+      "hosted_checks": "GitGuardian Security Checks passed on PR 304 (an app check, not a paid job); no hosted CI was used (OK-ENG-006)",
+      "readback": "git ls-remote origin refs/heads/main showed 8c5397ca after the merge; gh pr view 304: MERGED, head 3cee190c",
+      "resulting_main_checks": {
+        "commit": "8c5397caf820485eafd8a3e75db09061b0737159",
+        "where": "a clean detached worktree of the resulting main (../OntoKin-worktrees/c278-main), the prepared environment's .venv/bin/python (CPython 3.12.13)",
+        "ran_utc": "2026-12-01T19:00:00Z to 19:00:07Z",
+        "results": "documentation verifier passed (failures []); workflow check passed (22 tasks); knowledge-summary drift false; focused tests 22, 10 and 4 OK; the REQ-002 quotation check (0 missing, controls pass); verify_outputs.py 571 of 571 and the second copy 129 of 129, none missing; the input reproduction reproduced: true. The full output of each was read.",
+        "main_known_failures": "not applicable: no required check failed"
+      },
+      "branch_disposition": "GitHub deleted refs/heads/work/c278-unreal-trial on merge (ls-remote shows no C278 head); the local branches work/c278-unreal-trial (3cee190c) and work/c278-review (6ef82958, never pushed) were deleted after checking that main 8c5397ca contains them; the worktrees c278, c278-review and c278-rerun were removed at about 19:00:39Z, each clean or holding only a file identical to its committed copy; the integration worktree c278-main is removed after this commit's push",
+      "installation": "left in place at ../OntoKin-local/tools/unreal-engine-5.8.4/UE_5.8; the editor executable's SHA-256 is 029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b at closing, equal to UNREAL-DEPENDENCY.json",
+      "main_checkout": "not touched: the owner's clone stays on main at its own position, with the untracked plan, TRD and the two modified indexes it had at the session's start; the untracked TRD equals main's committed blob (cmp); its fast-forward is the owner's"
     }
   ]
 }

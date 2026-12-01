@@ -2069,6 +2069,314 @@
         "work_ref": "docs/workflow/tasks/C277/task.json"
       },
       "review": null
+    },
+    {
+      "id": "memory-c278-chaos-hinge-loses-amplitude-at-60-hz",
+      "kind": "constraint",
+      "status": "current",
+      "summary": "In Unreal Engine 5.8.4 (changelist 58902052) on the owner's Mac, a Chaos hinge (PhysicsConstraintActor, twist limited, swing and linear locked) at a fixed 1/60 s step without substeps holds its frames exactly, but the pendulum loses about 43 % of its amplitude in two periods with damping 0: 0.524 to 0.299 rad, an angle error of 0.228 rad against C278's 0.05 rad tolerance, identically in three runs and in a fresh-checkout rerun. One diagnostic run each at 4 substeps (0.071 rad) and 8 substeps (0.037 rad, passing) shows that the loss depends on the step. Stage 5 and a wheel-and-axle qualification must declare their physics step and substepping.",
+      "sources": [
+        "docs/engineering/unreal-trial-c278/RESULTS.md",
+        "docs/engineering/unreal-trial-c278/evidence/PENDULUM.json",
+        "docs/engineering/unreal-trial-c278/evidence/RESULT.json",
+        "docs/engineering/unreal-trial-c278/evidence/FRESH-RERUN.json"
+      ],
+      "scope": "Engine simulation of jointed rigid bodies in Unreal Engine 5.8.4 for OntoKin's stage 5 and its wheel-and-axle qualification.",
+      "recorded_at": "2026-12-01",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "One pendulum, one host, one build; the engine's solver defaults (iterations 8, 2 and 1, projection and mass conditioning on) were left in place and not varied, so the cause is inferred, not isolated",
+        "The substep runs are single diagnostics and were not judged; no other step size, solver setting or joint type was tried"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "results",
+          "source_ref": "docs/engineering/unreal-trial-c278/RESULTS.md",
+          "role": "artifact",
+          "path": "docs/engineering/unreal-trial-c278/RESULTS.md",
+          "revision": "3cee190c13fb6265c5c8f79399d86d5dd5649d06",
+          "sha256": "a8d34e1def553b5ed2863970c9d25d32c352ac50512595d7c7b48442e8349787",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "pendulum",
+          "source_ref": "docs/engineering/unreal-trial-c278/evidence/PENDULUM.json",
+          "role": "artifact",
+          "path": "docs/engineering/unreal-trial-c278/evidence/PENDULUM.json",
+          "revision": "3cee190c13fb6265c5c8f79399d86d5dd5649d06",
+          "sha256": "1eae8d8f5c91b7fa47b26de38818995b487f560c405dee46198230445da077ab",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "result",
+          "source_ref": "docs/engineering/unreal-trial-c278/evidence/RESULT.json",
+          "role": "artifact",
+          "path": "docs/engineering/unreal-trial-c278/evidence/RESULT.json",
+          "revision": "3cee190c13fb6265c5c8f79399d86d5dd5649d06",
+          "sha256": "9ddb396f50db84b8711e37ebd24def76f58d44b3ec8029dc1068e3cc30a30c97",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "fresh-rerun",
+          "source_ref": "docs/engineering/unreal-trial-c278/evidence/FRESH-RERUN.json",
+          "role": "artifact",
+          "path": "docs/engineering/unreal-trial-c278/evidence/FRESH-RERUN.json",
+          "revision": "3cee190c13fb6265c5c8f79399d86d5dd5649d06",
+          "sha256": "91c7ceb2a52d64d2efdb13aa2efa342678029564ca8459fe307282d7d3a1ec34",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A scope simulates a hinge or another joint in Unreal Engine 5.8.x and judges its motion against a reference"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C278",
+        "work_ref": "docs/workflow/tasks/C278/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c278-unreal-editor-python-launch-and-crash-dialogs",
+      "kind": "constraint",
+      "status": "current",
+      "summary": "On the owner's Mac, Unreal Engine 5.8.4 started with -ExecutePythonScript quits by itself once the script returns, and an editor quit from Python that way crashes in its teardown. Each crash, and each Chaos ensure, started Unreal's crash reporter, which crashed in turn and put a macOS dialog on the owner's screen: 25 reports on 2026-12-01, the owner noticing four. Neither -nocrashreports nor bSendUnattendedBugReports=False stopped it. A tick-callback script started with -ExecCmds=\"py SCRIPT\" ran and exited with 0 and started no reporter. Unattended editor runs are therefore not invisible to the owner: launch through -ExecCmds, avoid paths that trip ensures, and never kill the owner's own editors.",
+      "sources": [
+        "docs/engineering/unreal-trial-c278/evidence/ENGINE-SIDE-EFFECTS.json",
+        "docs/engineering/unreal-trial-c278/RESULTS.md",
+        "docs/engineering/unreal-trial-c278/RERUN.md"
+      ],
+      "scope": "Unattended Unreal Engine 5.8.4 editor runs driven by Python on the owner's Mac.",
+      "recorded_at": "2026-12-01",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "One host (macOS 26.6.2) and one build with Xcode 27.2; the reporter's own crash was not diagnosed",
+        "Kinematic route-test runs and one render run still tripped a Chaos ensure under -ExecCmds and started the reporter"
+      ],
+      "tags": [
+        "local-environment",
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "side-effects",
+          "source_ref": "docs/engineering/unreal-trial-c278/evidence/ENGINE-SIDE-EFFECTS.json",
+          "role": "artifact",
+          "path": "docs/engineering/unreal-trial-c278/evidence/ENGINE-SIDE-EFFECTS.json",
+          "revision": "3cee190c13fb6265c5c8f79399d86d5dd5649d06",
+          "sha256": "4d5b932b136b9e3949713b3d62c0f74328a30c2476d79cb7f3559185f21a82ae",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "results",
+          "source_ref": "docs/engineering/unreal-trial-c278/RESULTS.md",
+          "role": "artifact",
+          "path": "docs/engineering/unreal-trial-c278/RESULTS.md",
+          "revision": "3cee190c13fb6265c5c8f79399d86d5dd5649d06",
+          "sha256": "a8d34e1def553b5ed2863970c9d25d32c352ac50512595d7c7b48442e8349787",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "rerun",
+          "source_ref": "docs/engineering/unreal-trial-c278/RERUN.md",
+          "role": "artifact",
+          "path": "docs/engineering/unreal-trial-c278/RERUN.md",
+          "revision": "3cee190c13fb6265c5c8f79399d86d5dd5649d06",
+          "sha256": "66f031b41319f8e4d632073c95657638b7d1d54c8f32722d61d5300b66b11e59",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A session starts the Unreal editor unattended on the owner's machine"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C278",
+        "work_ref": "docs/workflow/tasks/C278/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c278-test-capture-route-before-judged-runs",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "C278 tested its Take Recorder capture route apart from physics, with a prescribed kinematic motion and a torque-free simulated body, before any judged case run. The first judged route test failed by four take frames, which led to the mapping t = W_s + tau - W_0 from the take's first STARTED tick; a play-every-frame clock recorded every key at tau = 0; under load the tick clock once jumped seven frames, which a regularity check now rejects. Without that test, a one-step offset (0.065 m at 0.40 s for the falling box) would have been charged to the engine's physics.",
+      "sources": [
+        "docs/engineering/unreal-trial-c278/CAPTURE-ROUTE.md",
+        "docs/engineering/unreal-trial-c278/evidence/CAPTURE-ROUTE.json",
+        "docs/engineering/unreal-trial-c278/REFERENCE-AND-TOLERANCES.md"
+      ],
+      "scope": "Recording engine motion for comparison with a reference: any capture route whose time base is not the simulation's own.",
+      "recorded_at": "2026-12-01",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "One engine, one recording route and two prescribed motions; the regularity check covers the simulated parts' sample times, not every possible clock fault"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "capture-route",
+          "source_ref": "docs/engineering/unreal-trial-c278/CAPTURE-ROUTE.md",
+          "role": "artifact",
+          "path": "docs/engineering/unreal-trial-c278/CAPTURE-ROUTE.md",
+          "revision": "3cee190c13fb6265c5c8f79399d86d5dd5649d06",
+          "sha256": "98532bb144b9304caf986ee3c371bd8c4266e06a5d7447bb530dfe703de48837",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "capture-route-runs",
+          "source_ref": "docs/engineering/unreal-trial-c278/evidence/CAPTURE-ROUTE.json",
+          "role": "artifact",
+          "path": "docs/engineering/unreal-trial-c278/evidence/CAPTURE-ROUTE.json",
+          "revision": "3cee190c13fb6265c5c8f79399d86d5dd5649d06",
+          "sha256": "b8318ac5b3a87676dd937b347337ea6530c674d14981cb24832007f81c12e67a",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "tolerances",
+          "source_ref": "docs/engineering/unreal-trial-c278/REFERENCE-AND-TOLERANCES.md",
+          "role": "artifact",
+          "path": "docs/engineering/unreal-trial-c278/REFERENCE-AND-TOLERANCES.md",
+          "revision": "3cee190c13fb6265c5c8f79399d86d5dd5649d06",
+          "sha256": "209e897c78a02c4ef0fb671c56c9e76319cf5b3dbf00d92c556d227059c2d43d",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "Motion is captured from an engine or tool and judged against a reference within a tight tolerance"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C278",
+        "work_ref": "docs/workflow/tasks/C278/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c278-hash-engine-project-and-give-reruns-to-an-executor",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "Two gaps in C278 were found only by its independent review: the engine project's descriptor had been rewritten during an unjudged run by an unknown cause while the records said no run accepted the update prompt, and the rerun from a fresh checkout had been left to a reviewer that was not allowed to start the editor. Hash the engine project's files before and after each run and fix any update prompt before judged runs; assign any step that needs the engine to a worker that may run it, and have the review check the result.",
+      "sources": [
+        "docs/engineering/unreal-trial-c278/evidence/review-1/REVIEW.md",
+        "docs/engineering/unreal-trial-c278/evidence/review-1/RESPONSE.md",
+        "docs/engineering/unreal-trial-c278/evidence/ENGINE-SIDE-EFFECTS.json",
+        "docs/engineering/unreal-trial-c278/evidence/FRESH-RERUN.json"
+      ],
+      "scope": "Trials that run an external engine or editor with a project folder outside Git, and their reviews.",
+      "recorded_at": "2026-12-01",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "One scope; the rewrite had no effect found on the results, and the later rerun reproduced the judged tracks exactly"
+      ],
+      "tags": [
+        "verification",
+        "evidence-retention"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "review-1",
+          "source_ref": "docs/engineering/unreal-trial-c278/evidence/review-1/REVIEW.md",
+          "role": "artifact",
+          "path": "docs/engineering/unreal-trial-c278/evidence/review-1/REVIEW.md",
+          "revision": "3cee190c13fb6265c5c8f79399d86d5dd5649d06",
+          "sha256": "0b7949d10ce01f8c69c1081cafd6263c5025eef86b30d5dd1ebeaa982eea814e",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "response",
+          "source_ref": "docs/engineering/unreal-trial-c278/evidence/review-1/RESPONSE.md",
+          "role": "artifact",
+          "path": "docs/engineering/unreal-trial-c278/evidence/review-1/RESPONSE.md",
+          "revision": "3cee190c13fb6265c5c8f79399d86d5dd5649d06",
+          "sha256": "4dce402d67f3b2e86bb01c3d39cee009e338eb7fd0e137dbc88004b6c7058f37",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "side-effects",
+          "source_ref": "docs/engineering/unreal-trial-c278/evidence/ENGINE-SIDE-EFFECTS.json",
+          "role": "artifact",
+          "path": "docs/engineering/unreal-trial-c278/evidence/ENGINE-SIDE-EFFECTS.json",
+          "revision": "3cee190c13fb6265c5c8f79399d86d5dd5649d06",
+          "sha256": "4d5b932b136b9e3949713b3d62c0f74328a30c2476d79cb7f3559185f21a82ae",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "fresh-rerun",
+          "source_ref": "docs/engineering/unreal-trial-c278/evidence/FRESH-RERUN.json",
+          "role": "artifact",
+          "path": "docs/engineering/unreal-trial-c278/evidence/FRESH-RERUN.json",
+          "revision": "3cee190c13fb6265c5c8f79399d86d5dd5649d06",
+          "sha256": "91c7ceb2a52d64d2efdb13aa2efa342678029564ca8459fe307282d7d3a1ec34",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A scope runs an engine or editor on a project outside the checkout, or assigns a rerun that needs it"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C278",
+        "work_ref": "docs/workflow/tasks/C278/task.json"
+      },
+      "review": null
     }
   ]
 }

@@ -1,46 +1,30 @@
 {
   "schema_version": 2,
   "project": "Omegapy/OntoKin",
-  "latest_task": "C277",
+  "latest_task": "C278",
   "active_task": null,
   "execution_mode": null,
-  "observed_main": "21c71b86a86efe5245861a7739319cd16b356f1c",
-  "snapshot_date": "2026-12-01T09:46:24Z",
+  "observed_main": "8c5397caf820485eafd8a3e75db09061b0737159",
+  "snapshot_date": "2026-12-01T19:03:07Z",
   "next_action": {
     "status": "awaiting_user_direction",
-    "summary": "C277 (stage 2, geometry and basic materials) is complete as integrated development, not a release: the checkpoint (PR302, 2c9606aa) and the completion (PR303, 1364c961) are on main, the five handover conditions hold and RH2's static gate is met (103 parts, 2.0 s, every bound at most 0.749 mm). Remaining limits: the animated rack-100 export, an owned limitation for stage 4; an edit of the 103-part assembly passes the operation ceiling in the service's identity gate, which stage 3 needs addressed; the curved panel's overshoot of about 14 mm. The owner is asked for the one invocation of DEC-004 that retires PLAN-20261201-1DEE3381. C278 (stage 1U) waits for the owner's launcher steps (its blocker B1).",
-    "suggested_task": "The owner's choice of the next scope. Stage 3 (the static exterior) is not started and needs its own requirements and the owner's selection; the Unreal trial's import and boundary result (C278) is wanted before stage 3 commits to substantial full-car delivery assumptions and does not exist yet.",
+    "summary": "C278 (stage 1U, the Unreal Engine 5.8.4 feasibility trial) is complete as integrated development (PR304, 8c5397ca): stage 3 is a go, because the import through Interchange is exact under the declared conversion and identity holds through import, simulation, capture and replay; stage 5 is a no-go at the declared settings, because a Chaos hinge at a 1/60 s step without substeps loses about 43 % of its amplitude in two periods (8 substeps passed in one diagnostic), and the owner closed the trial with that no-go. Limits: one host, one build, three objects, three runs, Xcode 27.2 outside the range derived from Epic's statements, plain rigid bodies and one hinge. The owner is asked for the invocations of DEC-004 that retire PLAN-20261201-74587994 (C278) and PLAN-20261201-1DEE3381 (C277). C277 (stage 2) is complete with its limits in STATUS.",
+    "suggested_task": "The owner's choice of the next scope. Stage 3 (the static exterior) is not started and needs its own requirements and the owner's selection; it can rely on C278's import route and boundary. Stage 5 and the separate wheel-and-axle qualification must declare their physics step and substepping.",
     "sources": [
+      "docs/engineering/unreal-trial-c278/REPORT.md",
+      "docs/engineering/unreal-trial-c278/RESULTS.md",
+      "docs/engineering/unreal-trial-c278/INTEGRATION.json",
+      "docs/engineering/unreal-editor-boundary/BOUNDARY.md",
+      "docs/workflow/tasks/C278/task.json",
       "docs/engineering/stage2-geometry-c277/REPORT.md",
-      "docs/engineering/stage2-geometry-c277/INTEGRATION.json",
-      "docs/workflow/tasks/C277/task.json",
-      "docs/engineering/direction-20261130/DECISION.md",
-      "docs/workflow/tasks/C278/task.json"
+      "docs/engineering/direction-20261130/DECISION.md"
     ]
   },
   "checkpoint": {
-    "record": "docs/workflow/tasks/C277/task.json",
-    "session": "docs/workflow/tasks/C277/SESSION.md"
+    "record": "docs/workflow/tasks/C278/task.json",
+    "session": "docs/workflow/tasks/C278/SESSION.md"
   },
-  "unfinished": [
-    {
-      "task": "C278",
-      "status": "in_progress",
-      "mode": "local",
-      "branch": "work/c278-unreal-trial",
-      "observed_head": "9f19fe8a2d1d8cba4061480062efe708b3a7f816",
-      "observed_at": "2026-12-01T09:45:00Z",
-      "scope_issue": "https://github.com/Omegapy/OntoKin/issues/299",
-      "open_gates": [
-        "blocker B1: the owner's sign-in to the Epic Games Launcher, the owner's decision on Epic's pricing options and EULA, and the launcher steps that install Unreal Engine 5.8.4 (docs/engineering/unreal-trial-c278/OWNER-STEPS.md)",
-        "the first start of the editor without Xcode on macOS 26.6.2 (TASK-009)",
-        "the trial (PHASE-005 to PHASE-007), boxed at two prepared-environment days, its result, its boundary document, review 1 and the integration of the result"
-      ],
-      "record": "docs/workflow/tasks/C278/task.json",
-      "note": "Stage 1U runs in its own session, worktree and branch (DEC-006 of PLAN-20261201-74587994). Its opening records are on main from PR301 (4581ee02); its inputs, declarations, tolerances and comparison code are on work/c278-unreal-trial and are integrated with the result.",
-      "pull_request": "https://github.com/Omegapy/OntoKin/pull/301"
-    }
-  ],
+  "unfinished": [],
   "boundaries": [
     "C263 changes repository development workflow only.",
     "C261 raw GLB hinge observations are untrusted artifact claims, not independent source truth.",

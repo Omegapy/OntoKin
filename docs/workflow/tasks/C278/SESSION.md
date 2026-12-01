@@ -5,14 +5,14 @@ carries this record is later than every time in it.
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-12-01T18:51Z (2026-12-01 11:51 MST).
+- Checkpoint time and author identity: 2026-12-01T19:03Z (2026-12-01 12:03 MST), the closing checkpoint.
   - Written by the Director's Claude Code session (`claude-opus-5-5`) in the owner's Claude
     desktop application. The C277 Director started this session for this scope.
   - Earlier checkpoints are in the commits `cbc29979` (02:51:19Z), `21dfef3c` (03:18:24Z),
     `72b78c20` (03:35:04Z, the checkpoint of 03:34Z), `9f19fe8a` (06:31:00Z, the checkpoint
     of 06:29Z), `0e6b6e32` (15:25:36Z), `0680731c` (16:26:02Z, the checkpoint of 16:25Z) and
     `811efe61` (17:31:48Z, the checkpoint of 17:31Z) and `7cf09b9e` (the checkpoint of
-    18:21Z).
+    18:21Z) and `6ef82958` (the checkpoint of 18:51Z).
 - Task, session, and agent or tool identity: C278, Stage 1U: Unreal Engine 5.8.4 feasibility
   trial. Owner token `c278-05a668fb02fb`, which serves as both Director and integration owner.
 - Execution mode, and the entry document or record that declared it: `local`, declared by
@@ -277,33 +277,23 @@ carries this record is later than every time in it.
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: see `next_action` in
-  [task.json](task.json).
-  - TASK-029: review 1 accepted `7cf09b9e` with mandatory fixes M1 to M4. They are fixed in
-    `39b8cd51`, with a rerun from a fresh checkout (FRESH-RERUN.json); round 2 of the review follows,
-    then PHASE-009.
-  - The owner decided the stage 5 question at 17:44:56Z: close with the no-go at the declared
-    settings. The requirements audit's not-met lines were answered by runs from 17:46Z to 18:12Z.
-  - The checks ran on `39b8cd51` from 18:50:30Z to 18:50:37Z and passed (CHECKS.json).
-- The condition that makes that action safe and useful to execute:
-  - every judged result is recorded in RESULTS.md, RESULT.json and the evidence files;
-  - nothing is installed beyond the approval and the owner's decisions.
+- One exact next action: none in C278. The owner is asked for the one invocation of DEC-004 that
+  retires PLAN-20261201-74587994, and for the selection of the next scope ([task.json](task.json)
+  `next_action`).
+- The scope closed with stage 3 a go and stage 5 a no-go at the declared settings, as the owner
+  decided at 17:44:56Z.
 
 ## Delivery
 
-- Local checkpoint status: committed on `work/c278-unreal-trial` with REPORT.md, the requirements
-  audit, the check records and the response to review 1 (TASK-026 to TASK-029).
-- Verified push state, or unconfirmed: read back from the remote after each push.
-- Actual merge/resulting-main checks, or remaining integration gate: the opening records are
-  integrated (PR301 at `4581ee02`, resulting-main checks passed). The result's integration
-  (TASK-030) remains.
-- Branch retention/deletion evidence, or exact pending cleanup instruction:
-  `work/c278-opening` is merged and deleted (remote by GitHub, local by this session).
-  `work/c278-unreal-trial` and the local `work/c278-review` are active. The plan for each is in
-  `task.json` under `branches`.
-- Durable evidence references: INPUTS.json, OUTPUTS.json, UNREAL-DEPENDENCY.json,
-  HOST-INSPECTION.json, REQ-002-VERIFICATION.md and review 0's records.
-- Integration state separate from saved-delivery state: the opening records are integrated; the
-  result is not.
-- Published checkpoint revision and readback result: the commit with the check records on
-  `work/c278-unreal-trial`, read back from the remote after its push.
+- Local checkpoint status: closed. The result merged as PR304 at `8c5397ca`, against the reviewed
+  head `3cee190c`; this checkpoint is in the closing commit on main.
+- Verified push state: main read back after the lease commit `ec7c67f4`, the merge and the
+  closing commit.
+- Resulting-main checks: passed on `8c5397ca` from 19:00:00Z to 19:00:07Z (INTEGRATION.json).
+- Branch retention and deletion: `work/c278-unreal-trial` was deleted by GitHub on merge and
+  locally. `work/c278-review` was deleted locally, after checking that main contains it. The
+  worktrees `c278`, `c278-review` and `c278-rerun` are removed. The integration worktree
+  `c278-main` is removed after the closing push.
+- Durable evidence: INTEGRATION.json, REPORT.md, RESULTS.md, REQUIREMENTS-AUDIT.md, review 1's
+  records, FRESH-RERUN.json and OUTPUTS.json, with the outputs outside Git.
+- Learning closeout: updated, with four memory records (task.json `learning`).

@@ -10,6 +10,8 @@ committed records.
 - **Audited:** 2026-12-01, first at commit `fe91e1e3` of `work/c278-unreal-trial` (about 17:50Z).
 - **Updated:** 2026-12-01 between 18:17Z and 18:20Z, after the fixes that the first draft asked for, for the
   review candidate: the commit after `dfd387cd` that adds this revision.
+- **Closed:** 2026-12-01 at about 19:03Z, in the closing commit on main after PR304 (`8c5397ca`); the
+  rows pending integration are now shown.
 - **Revised after review 1:** 2026-12-01 after 18:40Z, for its findings M1 to M4 and the optional
   ones taken ([RESPONSE.md][review1-response]); the rows it changed say so.
 
@@ -20,10 +22,10 @@ commit whose tree they checked.
 
 | Verdict | Meaning | Rows |
 | --- | --- | --- |
-| `met` | The record shows the line as written | 110 |
+| `met` | The record shows the line as written | 117 |
 | `met with a recorded departure` | Met, with a departure from the plan or the procedure that a record names | 9 |
 | `not met` | The records do not show the line as written | 0 |
-| `pending: integration` | Can only be shown after the merge into main (TASK-030 to TASK-032) | 7 |
+| `pending: integration` | Can only be shown after the merge into main (TASK-030 to TASK-032) | 0 |
 | `pending: review` | Rests on review 1 (TASK-029) or on the check record, which review 1 inspects | 0 |
 
 ## REQ-001 — Work starts in local mode, after the owner has selected the scope
@@ -52,7 +54,7 @@ commit whose tree they checked.
 | Acceptance line | Verdict | Evidence |
 | --- | --- | --- |
 | Own worktree, branch and environment; the record names owned paths, integrator-only files and the other task | met | [task.json][task] `ownership`, `sources.sibling`, `branches`; [REQUIREMENTS.md][reqs] "Scope and coordination" |
-| No commit touches the other scope's paths; shared records reach main one after the other under the lease | pending: integration | `git diff --name-only 8b489fc2...HEAD` lists 75 paths, none owned by C277 (also [PRESERVATION.json][preservation]). The opening records went in under the lease ([INTEGRATION.json][integration]); the result's STATUS and CURRENT update waits for TASK-030 |
+| No commit touches the other scope's paths; shared records reach main one after the other under the lease | met | `git diff --name-only 8b489fc2...3cee190c` lists 78 paths, none owned by C277 ([PRESERVATION.json][preservation]). The opening records (PR301) and the result (PR304, merged at `8c5397ca` under the lease `ec7c67f4`) reached main one after the other, after C277's closing ([INTEGRATION.json][integration]) |
 | A blocker here holds back no stage 2 step; serialization for machine load is recorded | met | [BLOCKERS.md][blockers], opening paragraph and "Meanwhile" under B1 and B2; [task.json][task] `ownership.machine_load_events` is empty: no interference was recorded |
 | Once selected, the trial waits for no stage 2 result | met | [task.json][task] `ownership.trial_independence`; the download waited only for the REQ-002 record, as REQ-002 requires |
 | A shared contract belongs to one scope in both records; sidecar and export are stage 2's; no product contract changes here | met | [task.json][task] and [C277's task.json][c277task] `ownership.shared_contracts`; no path under `ontokin/` in the scope's diff against main |
@@ -94,7 +96,7 @@ commit whose tree they checked.
 | What the installer places elsewhere is listed; a forced location has its reason | met | [UNREAL-DEPENDENCY.json][dependency] `launcher.installed.location_reason`, `launcher.elsewhere_on_the_machine`, `written_by_the_engine_elsewhere`; Xcode's place and reason in [OWNER-DECISIONS.md][owner-decisions] |
 | No engine file, project binary, cache, capture or render tracked by Git | met | [task.json][task] TASK-014 `verification_result` (count 0); `git ls-files` at the candidate finds none under the scope's paths |
 | The project is recreated from committed scripts and inputs by documented steps; no hand-made asset | met with a recorded departure | [RERUN.md][rerun] "The project"; the current writer's project was recreated from a fresh checkout and gave the judged tracks ([FRESH-RERUN.json][fresh-rerun]); no hand-made engine asset. The judged runs' project is not the writer's output as first written: its descriptor was rewritten at 17:05:31Z by an unknown cause, to the same content ([ENGINE-SIDE-EFFECTS.json][side-effects] `project_states`; Departures, 12). The records said otherwise until review 1 (M3) |
-| Installation left in place at closing; closing records say where and how the pin is checked | pending: integration | [RERUN.md][rerun] "What must be present" names the place and the SHA-256 check; TASK-031 and TASK-032 are not done |
+| Installation left in place at closing; closing records say where and how the pin is checked | met | [UNREAL-DEPENDENCY.json][dependency] `closing` (location, SHA-256 of the editor executable rechecked at closing, final sizes of the projects and the cache); [INTEGRATION.json][integration] `installation` |
 
 ## REQ-008 — Preparation time is recorded apart from trial time, and the trial is boxed at two prepared-environment days
 
@@ -232,7 +234,7 @@ commit whose tree they checked.
 | A go or no-go each for stage 3 and for stage 5 | met | [RESULT.json][result] `go_no_go` (stage 3 go; stage 5 no-go at 1/60 s without substeps) |
 | A result passes only if it passed in all three runs; stage 3 needs import and identity, stage 5 also reconstruction, capture and replay | met | Applied to the recorded table ([RESULT.json][result] `passed_in_all_three`, [RUNS.json][runs]): import and identity passed in each of three runs, each with its own calibration import, so stage 3 is a go; the pendulum's capture failed in all three, so stage 5 is a no-go. Before review 1 the failure was counted under reconstruction, with the same outcome ([RUNS.json][runs] `classification_note`) |
 | A partial result is reported as partial | met | [RESULTS.md][results] "Outcome" and the table; [REPORT.md][report] "Result" |
-| A persisting blocker: what stages 3 and 5 cannot rely on, the risk in STATUS, no other engine | pending: integration | [RESULTS.md][results] "What follows" (stage 5 cannot rely on a hinge at 1/60 s without substeps); no other engine was used. [STATUS.md][status] still shows C278 at blocker B1; the integrator updates it at TASK-030 |
+| A persisting blocker: what stages 3 and 5 cannot rely on, the risk in STATUS, no other engine | met | [RESULTS.md][results] "What follows" (stage 5 cannot rely on a hinge at 1/60 s without substeps); [STATUS.md][status] names the no-go and the step and substepping that stage 5 must declare; no other engine was used |
 
 ## REQ-023 — A new Unreal editor boundary document pins the build, the tested mapping, the capture route and the limits
 
@@ -259,7 +261,7 @@ commit whose tree they checked.
 | --- | --- | --- |
 | Ordinary rigid bodies and constraints; no vehicle framework, wheel, axle or car | met | [declarations][decl]; [BOUNDARY.md][boundary] "Limits"; [RESULTS.md][results] "Limits" |
 | No UEFN, Verse, 5.9 or other installation or project; nothing judged by headless execution | met | [UNREAL-DEPENDENCY.json][dependency] (5.8.4, Core Components only); the start without a renderer was a diagnostic, not a route (`diagnostic_start_without_renderer.purpose`) |
-| The closing records name the wheel-and-axle qualification as a separate step before stage 5's car | pending: integration | [RESULTS.md][results] "What follows" and [RESULT.json][result] `separate_gate` name it; the closing records (TASK-032) are not written |
+| The closing records name the wheel-and-axle qualification as a separate step before stage 5's car | met | [RESULTS.md][results] "What follows", [RESULT.json][result] `separate_gate`, and [STATUS.md][status] and [CURRENT.json][current] at closing |
 
 ## REQ-026 — The checks that the changed scope requires are run, and main's known failures are classified
 
@@ -282,9 +284,9 @@ commit whose tree they checked.
 
 | Acceptance line | Verdict | Evidence |
 | --- | --- | --- |
-| The integration record names base, candidate, merge, lease, resulting-main checks and the branch's disposition | pending: integration | [INTEGRATION.json][integration]: the "result" integration is `pending`; the opening integration (PR301) is recorded in full |
-| STATUS and CURRENT name the result, its limits, stage 3's basis, stage 5's physics result and the next gate | pending: integration | [STATUS.md][status] and [CURRENT.json][current] still show C278 at blocker B1 |
-| The closing report gives every requirement's verdict with evidence and names the unmet ones | pending: integration | This audit is its input; the closing report is TASK-032 |
+| The integration record names base, candidate, merge, lease, resulting-main checks and the branch's disposition | met | [INTEGRATION.json][integration] `result`: base `8b489fc2`, candidates and the merged head `3cee190c`, PR304 merged at `8c5397ca`, the lease, the resulting-main checks (passed, 19:00:00Z to 19:00:07Z) and the branch and worktree disposition |
+| STATUS and CURRENT name the result, its limits, stage 3's basis, stage 5's physics result and the next gate | met | [STATUS.md][status] "C278 is complete" and [CURRENT.json][current] `next_action`, written by the closing commit under the lease |
+| The closing report gives every requirement's verdict with evidence and names the unmet ones | met | This audit gives every acceptance line's verdict with its evidence; the only unmet outcome is the stage 5 go ("Not met"). The closing report to the owner summarizes it ([task.json][task] TASK-032) |
 
 ## REQ-029 — Results are described within their limits
 

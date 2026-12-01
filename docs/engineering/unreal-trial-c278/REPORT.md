@@ -180,3 +180,16 @@ scene images.
   supplied (RESULTS.md, "Values that the trial declared"). Stage 5's requirements, and the separate
   qualification of one wheel and axle, would declare the physics step and substepping. Each is a
   separate selection by the owner.
+
+## Closing (2026-12-01)
+
+- **Review:** review 1 accepted the result in its second round ([REVIEW-2.md](evidence/review-1/REVIEW-2.md)).
+- **Merge:** the result merged as [PR304](https://github.com/Omegapy/OntoKin/pull/304) at `8c5397ca`,
+  under the lease `ec7c67f4`. Every resulting-main check passed
+  ([INTEGRATION.json](INTEGRATION.json)).
+- **Branches and worktrees:** the branches and the scope's worktrees are removed.
+- **Installation:** the engine stays installed, and its pin was checked again at closing
+  ([UNREAL-DEPENDENCY.json](evidence/UNREAL-DEPENDENCY.json), `closing`).
+- **Learning closeout:** four memory records.
+- **Plan tracker:** the owner is asked for the one invocation of DEC-004 that retires
+  PLAN-20261201-74587994.
