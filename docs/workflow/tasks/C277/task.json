@@ -308,7 +308,7 @@
         "REQ-003"
       ],
       "depends_on": [],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C277/SESSION.md"
       ],
@@ -320,6 +320,9 @@
         "Run `.venv/bin/python tools/doctor_local.py` and `.venv/bin/python tools/chat_workflow.py check` and record their outcomes.",
         "Run the plan helper's `show` and `validate` for this plan and compare the revision and the SHA-256 with the approved ones.",
         "Read `docs/workflow/CURRENT.json` and the lease lines of `STATUS.md` on the observed main for an open scope of the Unreal trial."
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C277/SESSION.md"
       ]
     },
     {
@@ -333,7 +336,7 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C277/SESSION.md"
       ],
@@ -346,6 +349,9 @@
         "Run `git worktree add --no-track -b work/c277-stage2-geometry ../OntoKin-worktrees/c277 origin/main` and read `git worktree list`.",
         "In the worktree run `python3.12 tools/bootstrap_local.py --preview`, then `python3.12 tools/bootstrap_local.py`, then `.venv/bin/python tools/doctor_local.py`.",
         "Run `git status --porcelain` in the worktree and expect no output."
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C277/SESSION.md"
       ]
     },
     {
@@ -360,7 +366,7 @@
       "depends_on": [
         "TASK-002"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C277/REQUIREMENTS.md",
         "docs/workflow/tasks/C277/PLAN.md",
@@ -381,6 +387,10 @@
         "Run `shasum -a 256` on the committed requirements document and compare with f6c0b5a47d7a4fa8dc1a8576ff31cb44d64f537b80470c739987e9edb86b7dc9.",
         "Run `git show --stat` on the declaration commit and read the list of its paths.",
         "Read `git ls-remote --heads origin` and `gh issue view` after publishing."
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C277/SESSION.md",
+        "docs/workflow/tasks/C277/task.json"
       ]
     },
     {
@@ -393,7 +403,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C277/SESSION.md"
       ],
@@ -404,7 +414,10 @@
         "Run `.venv/bin/python tools/chat_workflow.py lookup QUERY --mode ranked --execution-mode local` with words of the geometry, of the export, of the preview and of the review, and record the queries.",
         "Run `.venv/bin/python tools/chat_workflow.py memory-audit --path STATUS.md`, and the same for tools/check_authoring.py and pyproject.toml, before these files are edited."
       ],
-      "requirements_note": "The plan names no requirement for this step; the ledger attaches it to REQ-001, the scope's start under the workflow, because the workflow check needs one, as C276's ledger did for its TASK-004."
+      "requirements_note": "The plan names no requirement for this step; the ledger attaches it to REQ-001, the scope's start under the workflow, because the workflow check needs one, as C276's ledger did for its TASK-004.",
+      "evidence": [
+        "docs/workflow/tasks/C277/SESSION.md"
+      ]
     },
     {
       "id": "TASK-005",
@@ -418,7 +431,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/OWNER-DECISIONS.md"
       ],
@@ -428,6 +441,9 @@
       "verification": [
         "Run `.venv/bin/python tools/doctor_local.py --profile visual-verification` in the main checkout and in the worktree, and `which -a node` with the version of each Node installation found, and compare the message with the output.",
         "Compare OWNER-DECISIONS.md with the owner's words in the session."
+      ],
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/OWNER-DECISIONS.md"
       ]
     },
     {
@@ -440,7 +456,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md",
         "docs/engineering/direction-20261130/DECISION.md",
@@ -455,6 +471,10 @@
         "Compare every quotation of the record with the requirements document's section 'Captured user intent' by a script.",
         "Run `git diff` on docs/engineering/direction-20261130/DECISION.md and expect only the added link.",
         "Run the documentation verifier, `.venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py`."
+      ],
+      "evidence": [
+        "docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md",
+        "docs/engineering/stage2-geometry-c277/checks/check_approval_quotes.py"
       ]
     },
     {
@@ -471,7 +491,7 @@
       "depends_on": [
         "TASK-006"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/stage2-geometry-c277/INTEGRATION.json",
         "STATUS.md",
@@ -1826,7 +1846,45 @@
       ]
     }
   ],
-  "checks": [],
+  "checks": [
+    {
+      "name": "workflow check on the declaration commit",
+      "command": ".venv/bin/python tools/chat_workflow.py check",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/workflow/tasks/C277/SESSION.md"
+      ]
+    },
+    {
+      "name": "documentation verifier on the opening records",
+      "command": ".venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/workflow/tasks/C277/SESSION.md"
+      ]
+    },
+    {
+      "name": "quotation comparison of the approval record with the TRD, with four controls",
+      "command": ".venv/bin/python -I -B docs/engineering/stage2-geometry-c277/checks/check_approval_quotes.py",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/checks/check_approval_quotes.py",
+        "docs/engineering/stage2-geometry-c277/evidence/review-0/RESPONSE.md"
+      ]
+    },
+    {
+      "name": "independent review 0 of the opening records",
+      "command": "separate subagent in ../OntoKin-worktrees/c277-review (assignment evidence/review-0/ASSIGNMENT.md)",
+      "result": "failed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/stage2-geometry-c277/evidence/review-0/REVIEW.md"
+      ]
+    }
+  ],
   "completion": {
     "implementation_commit": null,
     "merge_commit": null,
@@ -1834,8 +1892,8 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-006: write docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md from the requirements document's reproduction of RH2, then TASK-007: review, lease and documentation-only integration of the opening records.",
-  "scope_issue": null,
+  "next_action": "TASK-007: re-review of the fixes of review 0 (M1, M2), then the lease, the documentation-only merge of the opening records and the scope's lines in STATUS and CURRENT.",
+  "scope_issue": "https://github.com/Omegapy/OntoKin/issues/298",
   "sources": {
     "requirements": {
       "id": "TRD-20261130-6B197D3A",
@@ -1865,11 +1923,13 @@
     },
     "reviewed_base": "95892ba5da8017b620b0c0cee13e5984041234b7",
     "decisions_after_base": [
+      "RH2 itself, which reviewed 95892ba5 and is reproduced in the TRD: the owner's approval of the download and installation of Unreal Engine 5.8.4 as RH2 reports it, and the four answers reaffirmed (question 1 by the owner, questions 2 to 4 by the reviewer at the owner's delegation); recorded in docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md.",
       "The owner's approval of TRD-20261130-6B197D3A (presented revision 2; trd_done record revision 3) in conversation on 2026-11-30.",
       "The owner's approval of PLAN-20261201-1DEE3381 at revision 1 with its decisions DEC-001 to DEC-021 as written, with the words \"I approve\", on 2026-11-30; recorded at revision 2 and marked ready at revision 3 (canonical SHA-256 5ecb19b879f718fcc98ace8551195925e0af9243bf19ce978fa3a51716ba0e2c).",
       "The owner's approval of the sibling plan PLAN-20261201-74587994 (stage 1U) on 2026-11-30, whose DEC-006 states the same coordination rule as DEC-018 here.",
       "The owner's instruction of 2026-11-30, given as a session goal in this Claude Code session at about 02:35Z on 2026-12-01: 'execute:' followed by a table naming PLAN-20261201-1DEE3381 (ready, revision 3, canonical SHA-256 5ecb19b879f718fcc98ace8551195925e0af9243bf19ce978fa3a51716ba0e2c) and PLAN-20261201-74587994 (ready, revision 3, canonical SHA-256 121912376eaeae7a2b51e9342e2685a5d72816c06cf2378cae0d6901704bdf38). Under DEC-003 this is the selection of this scope."
-    ]
+    ],
+    "goal_wording": "The reconciliation treats GOAL.md's wording as approved, as docs/engineering/authoring-loop-c276/OWNER-DECISIONS.md records ('Approve as drafted'), and reopens nothing because of the earlier sentence in the C276 report (RH2 section 7)."
   },
   "ownership": {
     "owned_paths": [
@@ -1894,7 +1954,7 @@
       "docs/workflow/CURRENT.json",
       "main"
     ],
-    "shared_contracts": "The semantic sidecar contract ontokin.semantic-export/0.1 and the export belong to this scope; the Unreal trial (C278) changes no product contract and takes what it needs from main (both task records state this).",
+    "shared_contracts": "The semantic sidecar contract ontokin.semantic-export/0.1 and the export belong to this scope; the Unreal trial (C278) changes no product contract and takes what it needs from main. This task record states it, and C278's task record is to state the same when that scope writes it (its brief names the same assignment).",
     "machine_load_rule": "When the machine's load makes the two scopes interfere, this scope's checkpoint is completed first and the trial runs after it.",
     "trial_independence": "No requirement here waits for a result of the Unreal trial; a blocker of the trial is recorded in the trial's records and holds back no step here."
   },
@@ -1910,7 +1970,29 @@
     "smaller_result_or_revised_decision": null,
     "result": null
   },
-  "owner_decisions": [],
+  "owner_decisions": [
+    {
+      "decision": "model, client, settings and authorization (REQ-024, DEC-013)",
+      "asked_at": "TASK-005",
+      "answer": "Approve as proposed (claude-opus-5-5, effort medium, Claude Code 2.1.332 on the subscription, at most 8 sessions, each capped at 900 s and 40 tool calls)",
+      "date": "2026-11-30",
+      "record": "docs/engineering/stage2-geometry-c277/OWNER-DECISIONS.md"
+    },
+    {
+      "decision": "visual-verification profile in the worktree (DEC-015)",
+      "asked_at": "TASK-005",
+      "answer": "Approve",
+      "date": "2026-11-30",
+      "record": "docs/engineering/stage2-geometry-c277/OWNER-DECISIONS.md"
+    },
+    {
+      "decision": "place of the second copy of the raw session records (DEC-019)",
+      "asked_at": "TASK-005",
+      "answer": "Mac internal disk",
+      "date": "2026-11-30",
+      "record": "docs/engineering/stage2-geometry-c277/OWNER-DECISIONS.md"
+    }
+  ],
   "blockers": [],
   "owner_waivers": [],
   "tracker_reports": [],

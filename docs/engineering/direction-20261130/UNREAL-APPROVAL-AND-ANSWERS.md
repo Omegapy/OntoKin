@@ -2,11 +2,11 @@
 
 Date: **2026-11-30** (America/Denver). Written in scope C277
 ([task record](../../workflow/tasks/C277/task.json)), which started first of the two sibling
-scopes, and shared with scope C278, the Unreal Engine 5.8.4 feasibility trial. It satisfies
-REQ-002 of both approved requirements documents:
+scopes, and shared with scope C278, the Unreal Engine 5.8.4 feasibility trial. It is the
+record that REQ-002 of both approved requirements documents requires:
 [TRD-20261130-6B197D3A](../../../TRDs/trd_stage-2-geometry-and-basic-materials_2026-11-30.md)
-(stage 2) and TRD-20261130-E9091DAD (stage 1U, committed on that scope's branch). One record
-serves both; C278 takes it from main and writes no second one.
+(stage 2) and TRD-20261130-E9091DAD (stage 1U), which scope C278 commits with its own task
+record. One record serves both; C278 takes it from main and writes no second one.
 
 This record adds a decision to the [direction of 2026-11-30](DECISION.md) and changes none of
 its text. That record says of question 1: "This rests on RH's statement; no separate repository
@@ -39,10 +39,12 @@ scope nor any later step asks the owner to approve the download or the installat
 
 RH2 continues: "This permission is settled. **Do not ask Alex again for approval to download and install Unreal 5.8.4.** Inspect the actual local environment, select the required installation components, and record the installed build and location. Prefer the existing 5.8.4 pin; if a different stable 5.8.x patch is required, record the reason and the exact new pin within the accepted version family. An account sign-in, insufficient space, or an incompatible toolchain would be a specific technical blocker, not missing installation approval."
 
-The approval covers Unreal Engine 5.8.4 and the 5.8.x editor target. It does not cover other
-software: a need for software that it does not name, such as Xcode, is a technical blocker that
-goes to the owner, and a step that only the owner can take in person, such as a sign-in or the
-acceptance of license terms, stays the owner's.
+The approval covers Unreal Engine 5.8.4, or a different stable 5.8.x patch pinned under RH2's
+rule with its recorded reason, together with the components of its installation and the
+installer or launcher that Epic's distribution requires for it; none of these is asked for
+again. Other software that the approval does not name, such as Xcode, is not installed under it:
+a need for such software is reported as a specific technical blocker. A step that only the owner
+can take in person, such as a sign-in or the acceptance of license terms, stays the owner's.
 
 ## Who decided what
 

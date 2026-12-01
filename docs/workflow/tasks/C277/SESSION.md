@@ -2,7 +2,7 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-12-01T02:50Z (2026-11-30 19:50 MST), the Director's
+- Checkpoint time and author identity: 2026-12-01T03:10Z (2026-11-30 20:10 MST), the Director's
   Claude Code session (`claude-opus-5-5`) in the owner's Claude desktop application.
 - Task, session, and agent or tool identity: C277, Stage 2: geometry and basic materials; owner
   token `c277-36f7503bdca7` (Director and integration owner).
@@ -28,7 +28,9 @@
 - Required files missing, truncated, or inaccessible: none. The two TRDs are read by section as
   each step needs them.
 - Current/deferred product work and applicable adopted contracts: the direction of 2026-11-30,
-  stage 2; OK-ENG-009; the interface specification `ontokin.author/0.1`; C276's records.
+  stage 2; OK-ENG-009; the interface specification `ontokin.author/0.1`; C276's records. GOAL.md's
+  wording is treated as approved, as C276's OWNER-DECISIONS records ("Approve as drafted"); the
+  earlier sentence of the C276 report reopens nothing (RH2 section 7).
 - Recall: queries "parametric geometry tessellation revolve loft" (no hit), "GLB export ceiling 100
   parts", "preview framing blender render", "independent review subagent worktree", "model session
   claude code mcp", "evidence outside git manifest", "routine driver check_local baseline" (ranked,
@@ -54,8 +56,8 @@
   origin` at about 2026-12-01T02:36Z: one head, main at `95892ba5`.
 - Repository, actual main SHA/tree, and observation time: Omegapy/OntoKin, main `95892ba5`, at
   the time above.
-- Active branch/head, open PR, and scope issue: `work/c277-stage2-geometry`; no pull request; the
-  scope issue is opened at publication.
+- Active branch/head, open PR, and scope issue: `work/c277-stage2-geometry`; no pull request yet;
+  scope issue [#298](https://github.com/Omegapy/OntoKin/issues/298).
 - Local checkout identity and unpublished changes, if a workspace exists: the declaration commit is
   published with this record.
 
@@ -65,12 +67,14 @@
   open; stage 3 to 5 and the Unreal trial's work excluded.
 - Completed acceptance items and last completed gate: TASK-001 (startup report given to the owner
   before the first change), TASK-002 (worktree and environment ready, doctor passes, tree clean
-  before these records), TASK-004 (recall above).
+  before these records), TASK-003 (declaration commit `8614922e`, branch published, issue #298),
+  TASK-004 (recall above), TASK-005 (the owner's three answers, OWNER-DECISIONS.md), TASK-006
+  (the approval record, `1b6d7ae6`, corrected after review 0).
 - Changed artifact paths and exact code/input identities: `docs/workflow/tasks/C277/*`; the TRD
   with SHA-256 `f6c0b5a47d7a4fa8dc1a8576ff31cb44d64f537b80470c739987e9edb86b7dc9`.
 - Decisions made: C277 was unused and is taken; C278 is left for the Unreal trial. This scope
   started first and therefore writes the record of REQ-002.
-- Remaining items: TASK-003 publication and issue, TASK-005 owner decisions, PHASE-002 onward.
+- Remaining items: TASK-007 (re-review, lease, merge of the opening records), PHASE-003 onward.
 - Learning checkpoint result and capture preference: not yet; at closing.
 
 ## Environment
@@ -114,11 +118,12 @@
 
 ## Coordination
 
-- Active workers and reserved files: none yet. C278 (the Unreal trial) is started in its own
-  session after this scope's opening records; it owns `docs/engineering/unreal-trial-c278/`,
+- Active workers and reserved files: the C278 session (the Unreal trial), started by this Director
+  at about 02:50Z in its own session, which works in its own worktree; it owns `docs/engineering/unreal-trial-c278/`,
   `docs/engineering/unreal-editor-boundary/`, `examples/unreal-trial/`,
   `docs/workflow/tasks/C278/` and one link in `docs/engineering/semantic-export-c210/UNREAL-INTEROP.md`.
-- Actual subagents, assigned scopes, and unresolved worker activity: none.
+- Actual subagents, assigned scopes, and unresolved worker activity: the review-0 subagent in
+  `../OntoKin-worktrees/c277-review` (review commit `812f1b36`), resumed for the re-review.
 - Integration owner, expiry, and latest verified ownership record: none; lease released at
   `95892ba5`.
 - Lease status: released.
@@ -126,11 +131,12 @@
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: TASK-006, write
-  `docs/engineering/direction-20261130/UNREAL-APPROVAL-AND-ANSWERS.md` from the TRD's section
-  'Captured user intent', verified by a mechanical quotation comparison; then TASK-007.
-- The condition that makes that action safe and useful to execute: the record is not on main
-  (observed at `95892ba5`) and no C278 session has written one.
+- One exact next action, inputs, acceptance gate, and stopping condition: TASK-007, obtain the
+  re-review of the fixes of review 0, then acquire the lease, merge the opening records as a
+  documentation-only change and name the scope in STATUS and CURRENT; tell C278 the record is on
+  main.
+- The condition that makes that action safe and useful to execute: the lease is released and
+  main is still `95892ba5`, both read immediately before acquiring.
 
 ## Delivery
 
