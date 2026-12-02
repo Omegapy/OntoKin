@@ -2,7 +2,7 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-12-01T21:40Z (14:40 America/Denver); the Director, a Claude Code session (claude-opus-5-5) in the Claude desktop application.
+- Checkpoint time and author identity: 2026-12-02T00:40Z (2026-12-01 17:40 America/Denver); the Director, a Claude Code session (claude-opus-5-5) in the Claude desktop application.
 - Task, session, and agent or tool identity: C279, Stage 3: first body-shell checkpoint; owner token `c279-d2e0120f8aa7`.
 - Execution mode, and the entry document or record that declared it: `local`, from [LOCAL-START-HERE](../../../../LOCAL-START-HERE.md) through CLAUDE.md; recorded in `task.json`.
 - Worktree and branch: `../OntoKin-worktrees/c279` on `work/c279-first-shell`.
@@ -34,20 +34,20 @@
 
 ## Source
 
-- Starting revision and current code checkpoint: `dfe923caf2bc5a1c9cfd5b8e8ec2e909de279f29`; the declaration commit follows this record.
-- Dirty and untracked state: the worktree holds only this task's new records and the copied TRD. The main checkout keeps its untracked plan directory and TRD and its two modified indexes, all left as they are.
-- Actual remote observation, with command and time, or offline and stale: `git ls-remote --heads origin` at 2026-12-01T21:18Z showed only `main` at `dfe923ca`.
-- Repository, actual main SHA/tree, and observation time: Omegapy/OntoKin main `dfe923ca` (tree `d89c2ec9`), 21:18Z.
-- Active branch/head, open PR, and scope issue: `work/c279-first-shell`. No pull request is open. The scope issue is opened at publication (TASK-003).
+- Starting revision and current code checkpoint: `dfe923ca`; branch head `301d5359` (records and session tooling); code checkpoint `0c801cc1` (bounded joint a47d5e99, tessellation memo 0c801cc1).
+- Dirty and untracked state: the worktree holds uncommitted unreal/import_shell.py, unreal/run_import.py and measure/measure_sessions.py (step 4 tooling, written during session 1).
+- Actual remote observation, with command and time, or offline and stale: `git ls-remote --heads origin` at 2026-12-01T23:27Z: main `e499cdef`, work/c279-first-shell pushed at each commit since.
+- Repository, actual main SHA/tree, and observation time: Omegapy/OntoKin main `e499cdef` (the repair PR307 merged at `ddfe6631`), 23:27Z.
+- Active branch/head, open PR, and scope issue: `work/c279-first-shell` at `301d5359`; no open PR; scope issue #305.
 - Local checkout identity and unpublished changes, if a workspace exists: worktree `../OntoKin-worktrees/c279`; its changes are unpublished until the declaration commit is pushed.
 
 ## Work
 
-- Requirements completed, incomplete, blocked, and excluded: none completed; REQ-001 to REQ-041 open.
-- Completed acceptance items and last completed gate: TASK-001 (startup report given to the owner before the first change) and TASK-002 (C279 free; worktree and environment ready).
+- Requirements completed, incomplete, blocked, and excluded: step 1 (REQ-004 to REQ-008) integrated; step 2 settled on the branch (REQ-009 to REQ-016); the prepared project and readiness done; sessions under way; step 4 and the checkpoint integration remain.
+- Completed acceptance items and last completed gate: TASK-001 to TASK-035 done except TASK-040 (non-car check to repeat at the candidate); the repair merged (PR307, lease bd686a0d to e499cdef).
 - Changed artifact paths and exact code/input identities: docs/workflow/tasks/C279/*; the TRD, committed unchanged.
-- Decisions made: none beyond the plan's DEC-001 to DEC-021.
-- Remaining items: TASK-003 publication, TASK-005, then PHASE-002 onward.
+- Decisions made: the bounded joint (COMPATIBILITY.md); the process-local tessellation memo (parametric spec section 5); session 3 on a copy of the store, the judged shell = session 2's end (MODEL-SESSIONS.md); the cowl and rear joint declared panel joints.
+- Remaining items: sessions 1 to 3 (TASK-036 to TASK-038), account and archive (TASK-039), measures (TASK-041), the judged delivery, views and destinations (PHASE-009), the report, checks with --full, audit, review, decision and integration (PHASE-010, PHASE-011).
 - Learning checkpoint result and capture preference: the recall above; capture comes at closing.
 
 ## Environment
@@ -91,7 +91,7 @@
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: publish the declaration commit and the scope issue (TASK-003), then put the owner decisions in one message (TASK-005), then PHASE-002's opening records.
+- One exact next action, inputs, acceptance gate, and stopping condition: when session 1 ends: run sessions/verify_session.py on ../OntoKin-local/c279/sessions/s1-construction, then launch session 2 with --previous that directory; stop at a concrete blocker or at the first-shell decision.
 - The condition that makes that action safe and useful to execute: the workflow check passes on these records, and the committed TRD is byte-identical to the approved copy.
 
 ## Delivery
