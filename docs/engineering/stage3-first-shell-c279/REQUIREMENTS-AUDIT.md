@@ -47,10 +47,10 @@ the files. Paths are relative to this directory unless they start at the reposit
 | 030 Destinations in order | met | evidence/DESTINATIONS.json: Blender; then the web (the validator with Three.js, and the shell loaded in the offline viewer `examples/visual/viewer.html` with its differences from Blender reported, added after review finding M3); then one Unreal import with the editor pin, extents, mirrored control, identity and material factors |
 | 031 Existing opaque paint or neutral clay | met | Sidecar: clay 0.62/0.60/0.57, metallic 0, roughness 0.55; DESTINATIONS.json; no glazing, lamp or texture |
 | 032 Unreal result carried forward; no physics | met | REPORT.md limits; PRESERVATION.json: no physical value added; the Unreal run includes no physics case and no capture |
-| 033 Independent review of the exact candidate | open | Review record to follow (evidence/review-checkpoint/) |
-| 034 One explicit first-shell result | open | FIRST-SHELL-DECISION.md to follow |
+| 033 Independent review of the exact candidate | met | evidence/review-checkpoint/REVIEW.md (`180748f4`, not accepted, M1 to M4), RESPONSE.md, REVIEW-2.md (`801c5019`, accepted); the CHECKS.json change is shown to the same reviewer |
+| 034 One explicit first-shell result | met | FIRST-SHELL-DECISION.md: the shell gate fails, kind shape control, with both sets of six verdicts |
 | 035 Invariants and ceilings hold; contracts versioned by compatibility | met | No ceiling changed (`git diff dfe923ca..HEAD -- ontokin`); COMPATIBILITY.md; the memo keeps every charge (`tests/test_parametric_tessellation_memo.py`); `.ok` authoritative |
-| 036 The required checks run; main's failures classified | open | The routine driver with `--full` at `09aefcc7`: evidence/CHECKS.json, checkpoint section |
+| 036 The required checks run; main's failures classified | met | The routine driver with `--full` at `09aefcc7` failed only by main's known baseline (the same failure and three skips as the repair's run at `3b4503ed`; 26 added tests pass; every `--full` step passes): evidence/CHECKS.json, checkpoint section |
 | 037 Integration under the lease; closing records | open | PHASE-011 |
 | 038 Summaries refreshed; issue #296 reconciled | met for #296 (opening records); refresh open | INTEGRATION.json (opening); the closing refresh in PHASE-011 |
 | 039 Results within their limits | met | REPORT.md limits; a search of the scope's records for claims of advantage, support, exactness, completeness or a passed stage 3 (below) |

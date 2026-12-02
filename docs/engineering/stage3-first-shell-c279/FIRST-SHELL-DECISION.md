@@ -4,8 +4,9 @@ The decision record of REQ-034 (TASK-051). The Director's verdicts were dated 20
 (America/Denver); the independent reviewer's verdicts follow in their own section. The rubric is
 [RUBRIC.md](RUBRIC.md), unchanged since `301d5359`, the commit before the first session.
 
-**Status of this record: the Director's verdicts. The independent review is pending.** The result
-below becomes final when the review is recorded.
+**Status of this record: final.** The independent reviewer accepted the candidate `801c5019` and
+reached the same six verdicts independently (section "The independent review"). Dated 2026-12-01
+(America/Denver).
 
 ## Result
 
@@ -30,6 +31,9 @@ All three come from the shape construction that the host supplied:
 None comes from the model's construction, preservation, performance or delivery.
 
 ## The six checks
+
+The reviewer's own verdicts are in the section "The independent review". It formed them from the
+views and the evidence before it read the Director's assessment (evidence/review-checkpoint/VIEW-NOTES.md).
 
 | # | Check | Director's verdict | Evidence |
 | --- | --- | --- | --- |
@@ -84,4 +88,30 @@ One working day of three was used (2026-12-01). The box is not exhausted.
 
 ## The independent review
 
-Pending; its record will be `evidence/review-checkpoint/REVIEW.md`.
+The reviewer was a separate subagent with fresh context (`claude-opus-5-5`), which wrote no file of
+the candidate. Its first review, of `180748f4`, is in
+[evidence/review-checkpoint/REVIEW.md](evidence/review-checkpoint/REVIEW.md). It rebuilt the GLB from
+the accepted source, byte-identical to the record, ran the checks itself, and compared the session
+records with the account. It did not accept the candidate, on four mandatory corrections of the
+records:
+
+- M1: the deviation bound;
+- M2: five failed tool calls left out;
+- M3: the offline web viewer not run;
+- M4: factual errors.
+
+None of them changed the result. After the corrections in `801c5019`
+([RESPONSE.md](evidence/review-checkpoint/RESPONSE.md)), the same reviewer accepted the candidate
+([REVIEW-2.md](evidence/review-checkpoint/REVIEW-2.md)).
+
+| # | Check | Reviewer's verdict |
+| --- | --- | --- |
+| 1 | Proportions and recognition | fail |
+| 2 | Surface quality | fail |
+| 3 | Boundaries and openings | fail |
+| 4 | Model control | pass |
+| 5 | Geometry and delivery | pass |
+| 6 | Destination evidence | pass, after the offline viewer was run. On `180748f4` it was "fail, on incomplete evidence only" |
+
+**The gate passes only when all six checks pass and the review accepts (REQ-034). Three checks fail,
+so the shell gate fails. The failed kind is shape control.**

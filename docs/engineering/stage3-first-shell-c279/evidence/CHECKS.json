@@ -102,5 +102,189 @@
     "result": "passed"
    }
   ]
+ },
+ "checkpoint": {
+  "owner_cost_notice": "Told to the owner in the session before the run, on 2026-12-02 at about 01:28Z: one run of tools/check_local.py --full at the checkpoint's code-final revision, about 30 to 35 minutes of machine time, expected to fail only by main's known baseline of one unit test and three skips.",
+  "code_final_revision": "09aefcc7 (later commits change records, scope scripts outside ontokin/tools/tests/examples, and the sessions tooling only)",
+  "executor": "a clean detached worktree ../OntoKin-worktrees/c279-check at 09aefcc7, its .venv (python-verification ready) and the visual-verification profile prepared in place with Node 22.23.5 (owner decision of 2026-12-01); CPython 3.12.13, macOS 26.6.2 arm64",
+  "routine_driver": {
+   "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH .venv/bin/python tools/check_local.py --full --timeout 14400 --output-dir ../OntoKin-local/c279/checks/driver-09aefcc7",
+   "started_at": "2026-12-02T01:28:58.578186+00:00",
+   "finished_at": "2026-12-02T02:01:49.879490+00:00",
+   "duration_seconds": 1971.123,
+   "status": "failed",
+   "git_revision_unchanged": true,
+   "source_unchanged": true,
+   "steps": {
+    "unit-tests": {
+     "status": "failed",
+     "seconds": 1764.9
+    },
+    "source": {
+     "status": "passed",
+     "seconds": 0.5
+    },
+    "agent": {
+     "status": "passed",
+     "seconds": 0.8
+    },
+    "construction": {
+     "status": "passed",
+     "seconds": 25.6
+    },
+    "surface": {
+     "status": "passed",
+     "seconds": 15.5
+    },
+    "impulse": {
+     "status": "passed",
+     "seconds": 39.1
+    },
+    "documents": {
+     "status": "passed",
+     "seconds": 2.2
+    },
+    "node-tools": {
+     "status": "passed",
+     "seconds": 0.1
+    },
+    "browser-ready": {
+     "status": "passed",
+     "seconds": 0.3
+    },
+    "prototype-build": {
+     "status": "passed",
+     "seconds": 0.1
+    },
+    "prototype-format": {
+     "status": "passed",
+     "seconds": 0.1
+    },
+    "surface-native-build": {
+     "status": "passed",
+     "seconds": 6.0
+    },
+    "surface-native-format": {
+     "status": "passed",
+     "seconds": 0.4
+    },
+    "surface-agent-build": {
+     "status": "passed",
+     "seconds": 44.1
+    },
+    "surface-agent-format": {
+     "status": "passed",
+     "seconds": 0.5
+    },
+    "impulse-agent-build": {
+     "status": "passed",
+     "seconds": 11.9
+    },
+    "impulse-agent-format": {
+     "status": "passed",
+     "seconds": 0.3
+    },
+    "viewer-build": {
+     "status": "passed",
+     "seconds": 0.6
+    },
+    "visual-build": {
+     "status": "passed",
+     "seconds": 5.3
+    },
+    "visual-format": {
+     "status": "passed",
+     "seconds": 0.2
+    },
+    "agent-demo-build": {
+     "status": "passed",
+     "seconds": 4.8
+    },
+    "agent-demo-format": {
+     "status": "passed",
+     "seconds": 0.1
+    },
+    "construction-demo-build": {
+     "status": "passed",
+     "seconds": 7.4
+    },
+    "construction-demo-format": {
+     "status": "passed",
+     "seconds": 0.1
+    },
+    "visual-browser": {
+     "status": "passed",
+     "seconds": 3.2
+    },
+    "agent-demo-browser": {
+     "status": "passed",
+     "seconds": 2.9
+    },
+    "construction-demo-browser": {
+     "status": "passed",
+     "seconds": 3.0
+    },
+    "surface-native-browser": {
+     "status": "passed",
+     "seconds": 2.8
+    },
+    "surface-agent-browser": {
+     "status": "passed",
+     "seconds": 4.1
+    },
+    "impulse-agent-browser": {
+     "status": "passed",
+     "seconds": 4.1
+    }
+   },
+   "unit_tests": {
+    "tests_run": 5314,
+    "failures": 1,
+    "skipped": 3,
+    "failing": [
+     "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical"
+    ],
+    "failing_assertion": "acceptance.json differs in one digit of one position (…039565 against …039564), the same assertion as the repair's run",
+    "skipped_reason": "'Retained exact Node/readback dependencies are unavailable' (three tests of test_static_tray_readback_v01.ReadbackCPUControls)",
+    "log_sha256": "sha256:15e5f7a02cd7401dc56c61a53919c7711eef45797972111b9b8eb815f935cc34"
+   },
+   "summary_path": "OntoKin-local/c279/checks/driver-09aefcc7/summary.json"
+  },
+  "baseline": {
+   "recorded_run_used": "the repair's routine driver at 3b4503ed (../OntoKin-local/c279/checks/driver-3b4503ed), whose executed code is main's since the repair's merge ddfe6631, on the same Mac; it is the record of main's known failures that this scope's CHECKS.json already holds",
+   "comparison": "5,314 tests against 5,288. Every test that passed at 3b4503ed passes at 09aefcc7 (by test ID). The 26 added tests are this scope's (test_parametric_body_dimensions, body_section, shape_check, shape_control, tessellation_memo) and all pass. The one failure and the three skips have the same test IDs and reasons as at 3b4503ed",
+   "steps_beyond_the_repair_run": "the --full steps (node tools, prototype, surface, impulse, viewer, visual, demos and their browser checks) all passed; the repair's run did not include them",
+   "result": "passed (known baseline only); nothing new or worsened"
+  },
+  "agent_0_5_check": "not applicable: the change touches no Agent/0.5 file; the repair's decision (CHECKS.json, repair) stands for ontokin/parametric/service.py",
+  "other_checks_at_the_candidate": [
+   {
+    "check": "documentation verifier",
+    "command": ".venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+    "result": "passed at 3a509fb6"
+   },
+   {
+    "check": "workflow check",
+    "command": ".venv/bin/python tools/chat_workflow.py check",
+    "result": "passed at 3a509fb6 (23 tasks)"
+   },
+   {
+    "check": "sessions tooling tests",
+    "command": "python -m unittest discover -s docs/engineering/stage3-first-shell-c279/sessions",
+    "result": "7 tests OK at 3a509fb6"
+   },
+   {
+    "check": "fresh source-to-GLB builds with Khronos, Three.js and visual inspection",
+    "result": "SHELL-CHECKS.json, DESTINATIONS.json, VISUAL-ASSESSMENT.md; regenerated in a fresh checkout (REGENERATE.json)"
+   },
+   {
+    "check": "protocol cases with failure and retry (interface)",
+    "result": "the repair's PROTOCOL-CASES.json; no interface operation changed after it. The sessions' refusals (ACCOUNT.md) exercised invalid and stale requests through the production adapter"
+   },
+   {
+    "check": "focused tests of changed tools",
+    "result": "tests/test_parametric_shape_check.py and the driver's unit suite cover tools/parametric_shape_check.py and tools/parametric_deviation_bound.py"
+   }
+  ]
  }
 }

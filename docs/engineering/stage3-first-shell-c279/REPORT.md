@@ -333,5 +333,14 @@ Every run that failed or was interrupted is listed here, with its cause.
 
 ## Checks of the checkpoint
 
-These are recorded in [evidence/CHECKS.json](evidence/CHECKS.json), checkpoint section, once the
-routine driver at the candidate has finished.
+[evidence/CHECKS.json](evidence/CHECKS.json), checkpoint section, records them.
+
+- **The routine driver.** `tools/check_local.py --full` ran at the code-final revision `09aefcc7`,
+  in a clean detached worktree with the visual-verification profile, and took 1,971 s.
+  - Every one of its 30 steps passed except the unit suite.
+  - The unit suite ran 5,314 tests with one failure and three skips: main's known baseline, with the
+    same test IDs, reasons and failing assertion as the repair's run at `3b4503ed`.
+  - Every test that passed there passes here. The 26 added tests are this scope's, and all pass.
+  - Nothing is new or worsened.
+- **Other checks.** The documentation verifier, the workflow check and the sessions tooling tests
+  pass at the candidate.
