@@ -45,3 +45,10 @@ pass. It left two advisory follow-ups, both handled in the next commit:
 - **N1.** `sessions/session_entry.py` takes the earlier sessions' directories, so its documented
   command reproduces the committed attribution. `sessions/test_session_entry.py` checks that
   against SESSIONS.json.
+
+## Third review
+
+The same reviewer accepted `71ba30f7` for integration in [REVIEW-3.md](REVIEW-3.md). It found the
+driver's classification correct test by test, and REQ-036 met. Its one advisory finding, D1, about
+two sentences of FIRST-SHELL-DECISION.md that overstated its independence, is applied in the
+reviewer's own suggested wording.

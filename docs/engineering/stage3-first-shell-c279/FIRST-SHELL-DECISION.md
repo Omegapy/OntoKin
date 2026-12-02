@@ -4,8 +4,8 @@ The decision record of REQ-034 (TASK-051). The Director's verdicts were dated 20
 (America/Denver); the independent reviewer's verdicts follow in their own section. The rubric is
 [RUBRIC.md](RUBRIC.md), unchanged since `301d5359`, the commit before the first session.
 
-**Status of this record: final.** The independent reviewer accepted the candidate `801c5019` and
-reached the same six verdicts independently (section "The independent review"). Dated 2026-12-01
+**Status of this record: final.** The independent reviewer accepted the candidate `801c5019`, and its
+checks, the driver's record included, at `71ba30f7` (section "The independent review"). Dated 2026-12-01
 (America/Denver).
 
 ## Result
@@ -32,8 +32,10 @@ None comes from the model's construction, preservation, performance or delivery.
 
 ## The six checks
 
-The reviewer's own verdicts are in the section "The independent review". It formed them from the
-views and the evidence before it read the Director's assessment (evidence/review-checkpoint/VIEW-NOTES.md).
+The reviewer's own verdicts are in the section "The independent review". The reviewer recorded its
+own observations of the views before reading the Director's assessment
+(evidence/review-checkpoint/VIEW-NOTES.md). Its verdicts on checks 1 to 5 agree with the Director's,
+and on check 6 they agree after the offline viewer was run (wording from the reviewer's advisory D1).
 
 | # | Check | Director's verdict | Evidence |
 | --- | --- | --- | --- |
@@ -102,7 +104,9 @@ records:
 
 None of them changed the result. After the corrections in `801c5019`
 ([RESPONSE.md](evidence/review-checkpoint/RESPONSE.md)), the same reviewer accepted the candidate
-([REVIEW-2.md](evidence/review-checkpoint/REVIEW-2.md)).
+([REVIEW-2.md](evidence/review-checkpoint/REVIEW-2.md)). It then
+accepted the record of the routine driver and the final decision at `71ba30f7` for integration
+([REVIEW-3.md](evidence/review-checkpoint/REVIEW-3.md)).
 
 | # | Check | Reviewer's verdict |
 | --- | --- | --- |
