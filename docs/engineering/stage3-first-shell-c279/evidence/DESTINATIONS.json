@@ -106,7 +106,7 @@
  },
  "web": {
   "glb_sha256": "1e936bc12cfeab768fa8ce98fbe2ab3328b2ddd5993764bd9e9ad24a23367d3d",
-  "result": {
+  "khronos_and_three": {
    "file": "shell.glb",
    "three_revision": "180",
    "validator_version": "2.0.0-dev.3.10",
@@ -510,8 +510,18 @@
     }
    ]
   },
-  "passed": true,
-  "differences_from_blender": "none judged here; the web check loads and validates the GLB and reads its scene, it renders no image"
+  "viewer": {
+   "glb": "shell.glb",
+   "glb_sha256": "1e936bc12cfeab768fa8ce98fbe2ab3328b2ddd5993764bd9e9ad24a23367d3d",
+   "screenshot": "shell-web.png",
+   "screenshot_sha256": "e90563c76797e49d3392d56071d5a5bbac010cddc3f5f909924516047b3743ec",
+   "load_status": "Three.js loaded \u00b7 no conformance report",
+   "page_errors": [],
+   "viewer": "examples/visual/viewer.html (hemisphere light and two directional lights, no environment map, no tone mapping)"
+  },
+  "viewer_command": "ONTOKIN_TOOLS=<tools with the visual profile> node docs/engineering/stage2-geometry-c277/checks/view_material_set.mjs judged-1/delivery/shell.glb web-1/shell-web.png",
+  "differences_from_blender_seen_by_the_director": "The shell loads whole with its four wheels in their arches and no page error. The viewer's lights (hemisphere and two directional, no environment map, no tone mapping) render the clay nearly white and flatter than Blender's studio; the viewer draws its selection box (orange) around one part, the cabin; the centre-line ridge of the nose shows as a vertical line as in Blender and Unreal; the side proportions read the same. No difference of geometry, placement or orientation was seen.",
+  "passed": true
  },
  "unreal": {
   "run": {

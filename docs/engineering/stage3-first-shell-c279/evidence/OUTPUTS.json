@@ -1,6 +1,6 @@
 {
  "schema": "ontokin.c279.outputs/1",
- "written_at_code_revision": "04bfdbf8cec03ca7bda2a70f8275ac905104ca5d",
+ "written_at_code_revision": "180748f4e46e1dcda3305aa1f6f8176d4b5f87e0",
  "location": "OntoKin-local/c279 beside the clone; nothing listed here is tracked by Git",
  "tracked_binary_files_in_scope": [],
  "runs": [
@@ -8,7 +8,7 @@
    "directory": "sessions",
    "what": "the three model sessions' raw records (adapter logs, event streams, stores, previews)",
    "command": "docs/engineering/stage3-first-shell-c279/sessions/launch_session.py (MODEL-SESSIONS.md)",
-   "code_revision": "ae5105fd",
+   "code_revision": "301d5359 for session 1; 7a807f9d (records only since 301d5359) for sessions 2 and 3",
    "files": 76,
    "bytes": 725975079,
    "entries": [
@@ -418,7 +418,7 @@
    "directory": "judged-1",
    "what": "the judged revision's fresh delivery, fixed views, pairs and highlight-line views",
    "command": "docs/engineering/stage3-first-shell-c279/checks/judge_delivery.py --session-store sessions/s1-construction/car/store --judged REV --pair ... --output-dir judged-1",
-   "code_revision": "ae5105fdcf8925bc8f54824661964e2396db19f8",
+   "code_revision": "ae5105fdcf8925bc8f54824661964e2396db19f8, with checks/judge_delivery.py not yet committed (committed unchanged in 04bfdbf8)",
    "files": 24,
    "bytes": 35698312,
    "entries": [
@@ -548,7 +548,7 @@
    "directory": "shell",
    "what": "fresh deliveries of the starting, wheelbase and judged revisions (SHELL-CHECKS.json)",
    "command": "docs/engineering/stage3-first-shell-c279/checks/shell_checks.py --revision starting=... --revision wheelbase=... --revision judged=...",
-   "code_revision": null,
+   "code_revision": "ae5105fd, with the scope's check scripts not yet committed (committed in 04bfdbf8; product code unchanged since)",
    "files": 6,
    "bytes": 46413619,
    "entries": [
@@ -588,7 +588,7 @@
    "directory": "unreal",
    "what": "the Unreal Engine 5.8.4 import of the judged shell (DESTINATIONS.json)",
    "command": "docs/engineering/stage3-first-shell-c279/unreal/run_import.py --glb judged-1/delivery/shell.glb --sidecar judged-1/delivery/shell.semantic.json --out unreal/import-1",
-   "code_revision": null,
+   "code_revision": "04bfdbf8",
    "files": 38,
    "bytes": 146968591,
    "entries": [
@@ -785,10 +785,45 @@
    ]
   },
   {
+   "directory": "web-1",
+   "what": "the judged shell in the offline web viewer, headless Chromium (DESTINATIONS.json, web)",
+   "command": "docs/engineering/stage2-geometry-c277/checks/view_material_set.mjs judged-1/delivery/shell.glb web-1/shell-web.png",
+   "code_revision": "180748f4",
+   "files": 2,
+   "bytes": 222151,
+   "entries": [
+    {
+     "path": "web-1/shell-web.json",
+     "bytes": 434,
+     "sha256": "20765d5521c6a8614f3d030888ff32e28b8e86c9b0330f1878e5803cf7954c70"
+    },
+    {
+     "path": "web-1/shell-web.png",
+     "bytes": 221717,
+     "sha256": "e90563c76797e49d3392d56071d5a5bbac010cddc3f5f909924516047b3743ec"
+    }
+   ]
+  },
+  {
+   "directory": "regenerate-1",
+   "what": "regenerate.py in a fresh detached checkout (REGENERATE.json)",
+   "command": "docs/engineering/stage3-first-shell-c279/regenerate.py --output regenerate-1",
+   "code_revision": "09aefcc7",
+   "files": 1,
+   "bytes": 1432,
+   "entries": [
+    {
+     "path": "regenerate-1/REGENERATE.json",
+     "bytes": 1432,
+     "sha256": "7ca099ec344b42cd3bdf4a5e20b5cd3b613dd758f48a29cddd785af13a578167"
+    }
+   ]
+  },
+  {
    "directory": "noncar-2",
    "what": "the non-car check on the instrument housing at the candidate (NONCAR-CHECK.json)",
    "command": "docs/engineering/stage3-first-shell-c279/checks/noncar_check.py --output-dir noncar-2",
-   "code_revision": null,
+   "code_revision": "04bfdbf8",
    "files": 7,
    "bytes": 2083661,
    "entries": [
@@ -833,7 +868,7 @@
    "directory": "body-section",
    "what": "the body section's deliveries and views (BODY-SECTION.md)",
    "command": "docs/engineering/stage3-first-shell-c279/checks/body_section_eval.py",
-   "code_revision": null,
+   "code_revision": "not recorded per run; the trials ran between e499cdef and a47d5e99 (BODY-SECTION.md and BODY-SECTION-SHAPE.json name each form)",
    "files": 61,
    "bytes": 64818596,
    "entries": [

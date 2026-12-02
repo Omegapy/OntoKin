@@ -38,12 +38,13 @@ seen, on the delivered GLB and the sidecar.
   - The body is a clay shell on four wheels. Each wheel sits in a real arch with its tire visible
     inside.
   - From front to back, the outline is a low hood, a short raised cabin and a long flat rear deck.
-    The deck is about as long as the hood: in the source, the rear body runs 0 to 1,346 mm and the
-    front body runs 3,070 to 4,400 mm.
+    The deck is as long as the hood: in the source, the rear body runs 0 to 1,346 mm and the
+    front body runs 3,054 to 4,400 mm: 1,346 mm each, at the judged revision's crown clearance of
+    60 mm.
   - The roof is level over only about 380 mm (stations 2.04 to 2.42 m). It is framed by a long
     windshield and a long rear window.
   - The silhouette reads as a coupé utility or small pickup rather than a compact passenger car.
-    The model described its own preview twice in session 1 as "like a pickup/coupé"
+    The model described its own preview as pickup-like once in session 1 and once in session 2
     (SESSIONS.json).
 - **Steps in the outline.**
   - The outline of the nose shows a step: the hood line drops, flattens and drops again, twice.
@@ -74,6 +75,9 @@ seen, on the delivered GLB and the sidecar.
 - **Bunched bands.** On the windshield and the rear window, the lines bunch into groups with gaps
   between them, where an evenly curved surface would space them evenly. The nose's front edge and
   the tail's upper edge show irregular bands.
+- **A line on the hood.** In both three-quarter views, one thin curved line crosses the hood near
+  the cowl, apart from the bands around it: the edge of one reflected band. It lies over the front
+  arch's stations. Its cause is not established (noted after the independent review, advisory A7).
 - **Creases.** The cowl and the rear joint break the lines across the top. Both are declared panel
   joints.
 - **Wheels.** The tires and wheels show the moiré of a band pattern on dense revolved meshes. That
@@ -86,7 +90,10 @@ seen, on the delivered GLB and the sidecar.
 - **Correction (45 → 60 mm crown clearance).**
   - The gap above each tire inside its arch grows. The arch edge moves outward from the tire by a
     visible margin.
-  - The body's outline, the wheels and the framing are otherwise unchanged.
+  - The cowl and the rear joint stand at `axle ∓ (arch_radius + 120 mm)`, so each moves 15 mm with
+    the change, as declared. The windshield's and the rear window's outlines move with them, and the
+    cabin is 30 mm shorter. The wheels and the framing are unchanged. (This line first said "otherwise
+    unchanged"; corrected after the independent review, advisory A3.)
 - **Wheelbase (2,600 → 2,700 mm).**
   - Under one framing, the distance between the wheel centres grows. In the side view it goes from
     525 px to 546 px, at about 4.9 mm per pixel: about 100 mm.
@@ -96,6 +103,17 @@ seen, on the delivered GLB and the sidecar.
   - Under one framing, the body's total height grows by about 10 px (about 50 mm). The added height
     is in the greenhouse: the roof rises, and the belt line and the deck stay where they were.
   - The length, the wheel places and the arches are unchanged.
+
+**The web viewer.** The same GLB, loaded in the offline viewer `examples/visual/viewer.html`
+(headless Chromium, C277's `view_material_set.mjs`; `OntoKin-local/c279/web-1/shell-web.png`),
+added after the independent review (finding M3):
+- The shell loads whole, with its four wheels in their arches and no page error.
+- The viewer's lights (hemisphere and two directional, no environment map, no tone mapping) render
+  the clay nearly white and flatter than Blender's studio.
+- The viewer draws its orange selection box around one part, the cabin.
+- The ridge on the nose's centre line shows as a vertical line, as in Blender and Unreal, and the
+  side proportions read the same.
+- No difference of geometry, placement or orientation was seen.
 
 ## What the measures show
 
@@ -144,7 +162,7 @@ seen, on the delivered GLB and the sidecar.
 | Highlight continuity | **fail** | Undeclared waves: bunched bands on the windshield and the rear window, irregular bands at the nose and the tail. These are the five forced-level sections above, not declared creases, boundaries or openings |
 | Sharp edges | **fail** | The centre-line ridge of the nose and the tail and the second knee of the windshield are not declared by the source, and the record does not name them as component boundaries |
 | Materials | pass | Clay body, opaque; chrome wheels and rubber tires; no transparency, clearcoat or texture |
-| Before-and-after pairs | pass | Each pair shares one framing; each declared change is visible; nothing else changes visibly |
+| Before-and-after pairs | pass | Each pair shares one framing; each declared change is visible with its declared dependencies (in the correction pair, the cowl and the rear joint move 15 mm each); nothing else changes visibly |
 
 ## Bearing on the six checks
 

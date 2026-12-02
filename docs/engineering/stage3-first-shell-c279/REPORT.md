@@ -91,8 +91,10 @@ record did not reveal the effect on sloping surfaces. The whole shell shows it (
 ## Step 3: the sessions
 
 [ACCOUNT.md](ACCOUNT.md) and [evidence/SESSIONS.json](evidence/SESSIONS.json) record them. Three of
-the eight authorized sessions were used, at `301d5359`. None failed, none was repeated, none was
-stopped by a limit, and none had an intervention.
+the eight authorized sessions were used: session 1 at `301d5359`, sessions 2 and 3 at `7a807f9d`
+(records only since). No session failed, none was repeated, none was stopped by a limit, and none
+had an intervention. Session 2 used exactly its ceiling of 40 tool calls. Five tool calls returned
+an error (below).
 
 | Session | Seconds | Tool calls (limit) | Result |
 | --- | ---: | ---: | --- |
@@ -121,7 +123,7 @@ stopped by a limit, and none had an intervention.
   GLB is the same. The judged GLB is `1e936bc1…`, 15,400,040 bytes, with sidecar
   `ontokin.semantic-export/0.3`.
 - **Delivery checks.** The independent GLB checker (structure, winding, free edges on declared
-  boundaries) and the normals pass. The deviation bound is at most 0.890 mm against 1.0 mm. Khronos
+  boundaries) and the normals pass. The deviation bound is at most 0.963 mm (the front body) against 1.0 mm. Khronos
   with Three.js reports no error.
 - **Shape rows.** E1, E2, B1, B2 and S1 pass.
 - **Units and frames.**
@@ -141,7 +143,7 @@ stopped by a limit, and none had an intervention.
 record them. The images are previews for inspection, not a destination qualification.
 
 **Proportion and recognition.** The shell reads as a car: four wheels sit in real arches under a
-hood, a cabin and a deck. But the deck is as long as the hood (1,346 mm against 1,330 mm), and the
+hood, a cabin and a deck. But the deck is as long as the hood (1,346 mm each), and the
 roof is level for only about 380 mm. The side reads as a coupé utility.
 
 **Steps in the surface.** At five sections, the product sets the vertical across-section tangent to
@@ -171,8 +173,12 @@ tail. The front and rear views show the shading step: 3.8 and 2.1 grey levels.
 - **Blender 5.2.5.** Every view's import check of positions and normals passed, with a largest
   difference of 0.0 m. The judged view is bound to the delivered GLB.
 - **Web.** The Khronos glTF validator and the Three.js loader (C277's `verify_three.mjs`, Node
-  22.23.5) report no error. The check renders no image, so no visible difference from Blender is
-  judged.
+  22.23.5) report no error. The shell was also loaded in the offline viewer
+  `examples/visual/viewer.html` through C277's `view_material_set.mjs`, in headless Chromium, with no
+  page error (`OntoKin-local/c279/web-1`). The viewer renders the clay nearly white under its own
+  lights and draws its selection box around the cabin. Geometry, placement, orientation, the
+  centre-line ridge and the proportions read as in Blender. (The viewer step was added after the
+  independent review, finding M3.)
 - **Unreal Engine 5.8.4.** One import of the same GLB bytes, by C278's Interchange route, in the
   editor whose SHA-256 matches C278's pin (`029ddb22…`), launched with `-ExecCmds`. The run took
   79.8 s and exited cleanly.
@@ -206,6 +212,12 @@ one host with one model, not a scale limit, a benchmark or an advantage.
   31.1 s. The preview call itself takes 23.0 to 23.7 s.
 - **Counted actions.** On the starting project, in one process, an `instantiate` counts 57,470 to
   68,591 operations, the wheelbase edit 71,319, and an export 35,107, against the ordinary 100,000.
+  The tessellation units, summed over each request's compilations, are 0.93 to 3.63 million per
+  `instantiate`, 4.30 million for the wheelbase edit and 2.15 million for the export. The limit of
+  4,000,000 applies to each compilation, and no compilation reached it.
+- **Round trips.** Session 1 took 27 tool calls to construct and preview the shell, and 10 more for
+  the correction and its preview. In session 2, the wheelbase edit with its inspections and preview
+  took calls 1 to 33, and the height edit calls 34 to 40.
 
 ### The non-car check
 
@@ -233,6 +245,17 @@ or parameters appears in `ontokin/`.
   - For the body section and the judged shell, it regenerated the GLBs and sidecars, which match
     byte for byte.
   - For the shell, the fixed views and the highlight-line view match their bindings and their bytes.
+
+### Code revisions of the runs
+
+- The judging run (`judged-1`) and the shell checks ran at `ae5105fd`, with the scope's check
+  scripts not yet committed. The scripts were committed in `04bfdbf8`, `judge_delivery.py`
+  unchanged and `shell_checks.py` with its units fix.
+- The product code (`ontokin`, `tools`, `tests`, `examples`) is the same from `ae5105fd` to the
+  candidate. The independent reviewer rebuilt the judged GLB at `180748f4` and reproduced every
+  result.
+- BYTE-IDENTITY.json was taken at `a47d5e99`, before the memo of `0c801cc1`. The reviewer's run at
+  `180748f4` gives the same hashes (evidence/review-checkpoint/REVIEW.md).
 
 ## Public identifiers
 
@@ -275,7 +298,14 @@ Every run that failed or was interrupted is listed here, with its cause.
   error of the check, amended in SHELL-CHECKS.json.
 - **Repair checks.** In the driver's unit suite, one test failed and three were skipped: main's
   known baseline (CHECKS.json).
-- **Model sessions.** None failed or was interrupted.
+- **Model sessions.** No session failed or was interrupted. Five tool calls returned an error, and
+  each left the accepted revision unchanged (ACCOUNT.md):
+  - four `inspect` results over the 16,384-byte bound (`result_too_large`): session 1, call 12;
+    session 2, calls 5 and 6; session 3, call 6;
+  - one `OKA-E-REQUEST`: session 3, call 4.
+
+  The two refusals that the instructions asked for (`OKL-E-UNIT`, `OKL-E-REVISION`) are intended
+  outcomes. First omitted, and added after the independent review (finding M2).
 - **Renders.** No render failed.
 - **Unreal import.** It did not fail.
 

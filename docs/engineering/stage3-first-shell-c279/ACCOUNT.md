@@ -13,9 +13,27 @@ every message. The client was Claude Code 2.1.332, run headless on the owner's s
 the owner's authorization of 2026-12-01.
 
 **Ceiling.** Three sessions of the authorized eight were used. None was repeated, none failed,
-none was stopped by a limit, and none had an intervention.
+none was stopped by a limit, and none had an intervention. Session 2 used exactly its ceiling of 40
+tool calls; the launcher would have stopped it at the 41st.
 
-**Repository revision.** Each session ran at `301d5359`, which contains the repair's merge
+**Failed tool calls.** Five tool calls returned an error, all of them `inspect` requests, and in
+each the accepted revision was unchanged. Each answer named the accepted revision. Each time, the
+model asked again, and a later request of the same kind succeeded:
+
+- four `result_too_large`, where the result would have exceeded the interface's 16,384-byte bound:
+  - session 1, call 12 (35,117 bytes);
+  - session 2, calls 5 and 6 (26,135 and 34,607 bytes);
+  - session 3, call 6 (34,618 bytes).
+
+  Each time, the model asked again for fewer items or field groups.
+- one `service_error` with `OKA-E-REQUEST`, "fields requires distinct supported field groups", in
+  session 3, call 4. The model read the help and asked again.
+
+This list was added after the independent review (finding M2); the first version of this account
+left these calls out of its tables.
+
+**Repository revision.** Session 1 ran at `301d5359`, and sessions 2 and 3 at `7a807f9d`, which
+changes only the session checkpoint `docs/workflow/tasks/C279/SESSION.md`. Both contain the repair's merge
 `ddfe6631`. Every action of the model on the project was a tool call of the production adapter,
 and the client had no tool of its own.
 
@@ -79,7 +97,7 @@ request of the instructions.
 | 9 | discover | 3771 | 0.1282 |  |
 | 10 | discover | 4786 | 0.1358 |  |
 | 11 | discover | 2660 | 0.1179 |  |
-| 12 | inspect | 335 | 0.1424 |  |
+| 12 | inspect | 335 | 0.1424 | error: `result_too_large` (35,117 bytes against 16,384) |
 | 13 | inspect | 3400 | 0.128 |  |
 | 14 | help | 531 | 0.0002 |  |
 | 15 | inspect | 1709 | 0.1266 |  |
@@ -154,8 +172,8 @@ expected value from the expressions at the judged revision.
 | 2 | help | 1007 | 0.0005 |  |
 | 3 | help | 531 | 0.0005 |  |
 | 4 | state | 821 | 3.2905 |  |
-| 5 | inspect | 335 | 0.1802 |  |
-| 6 | inspect | 335 | 0.1668 |  |
+| 5 | inspect | 335 | 0.1802 | error: `result_too_large` (26,135 bytes) |
+| 6 | inspect | 335 | 0.1668 | error: `result_too_large` (34,607 bytes) |
 | 7 | inspect | 10196 | 0.1671 |  |
 | 8 | inspect | 3577 | 0.1528 |  |
 | 9 | inspect | 11014 | 0.1522 |  |
@@ -222,9 +240,9 @@ never accepted.
 | 1 | card | 2915 | 0.0015 |  |
 | 2 | state | 819 | 3.3628 |  |
 | 3 | help | 609 | 0.0001 |  |
-| 4 | inspect | 391 | 0.0075 |  |
+| 4 | inspect | 391 | 0.0075 | error: `OKA-E-REQUEST` ("fields requires distinct supported field groups") |
 | 5 | help | 531 | 0.0004 |  |
-| 6 | inspect | 335 | 0.1926 |  |
+| 6 | inspect | 335 | 0.1926 | error: `result_too_large` (34,618 bytes) |
 | 7 | inspect | 3577 | 0.1605 |  |
 | 8 | inspect | 275 | 0.1683 |  |
 | 9 | inspect | 1449 | 0.1683 |  |

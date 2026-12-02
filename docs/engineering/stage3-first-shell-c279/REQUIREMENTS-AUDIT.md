@@ -37,14 +37,14 @@ the files. Paths are relative to this directory unless they start at the reposit
 | 020 Wheel and tire components as dimensioned references | met | SHELL-CHECKS.json `wheels_T3` at three revisions (0.0 mm); the existing `Wheel` and `Tire`, unchanged |
 | 021 Two observable edits with declared dependencies | met | EDITS.md (before session 1); ACCOUNT.md store readings; the pairs in VISUAL-ASSESSMENT.md. The 15 mm difference from EDITS.md's tables, caused by the model's correction, is disclosed |
 | 022 A correction from the preview, an invalid edit and a stale refusal | met | ACCOUNT.md, sessions 1 and 3 |
-| 023 The owner names the model; sessions are engineering evidence | met | OWNER-DECISIONS.md; ACCOUNT.md; the archive held in two places |
+| 023 The owner names the model; sessions are engineering evidence | met | OWNER-DECISIONS.md; ACCOUNT.md, which lists every failed tool call (five, added after review finding M2); the archive held in two places |
 | 024 Non-car check on the instrument housing | met | evidence/NONCAR-CHECK.json at `04bfdbf8` |
 | 025 Engineering measures | met | evidence/MEASURES.json; EDIT-COUNTS.json |
 | 026 Fixed views and a real highlight-line view, bound | met | evidence/VIEWS.json; the highlight view and its control in HIGHLIGHT-CONTROL.json |
 | 027 Pairs share their framing | met | VIEWS.json: each pair `fresh` / `kept` under one framing, the highlight pairs alike |
 | 028 The rubric declared beforehand and applied | met | RUBRIC.md unchanged since `301d5359` (`git log`); evidence/VISUAL-ASSESSMENT.md records what is seen before the verdicts. The six verdicts are in FIRST-SHELL-DECISION.md (open) |
-| 029 Fresh GLB and sidecar match and pass | met | SHELL-CHECKS.json, DEVIATION-BOUNDS.json (at most 0.890 mm), REGENERATE.json |
-| 030 Destinations in order | met | evidence/DESTINATIONS.json: Blender, then the web, then one Unreal import with the editor pin, extents, mirrored control, identity and material factors |
+| 029 Fresh GLB and sidecar match and pass | met | SHELL-CHECKS.json, DEVIATION-BOUNDS.json (at most 0.963 mm, the front body), REGENERATE.json |
+| 030 Destinations in order | met | evidence/DESTINATIONS.json: Blender; then the web (the validator with Three.js, and the shell loaded in the offline viewer `examples/visual/viewer.html` with its differences from Blender reported, added after review finding M3); then one Unreal import with the editor pin, extents, mirrored control, identity and material factors |
 | 031 Existing opaque paint or neutral clay | met | Sidecar: clay 0.62/0.60/0.57, metallic 0, roughness 0.55; DESTINATIONS.json; no glazing, lamp or texture |
 | 032 Unreal result carried forward; no physics | met | REPORT.md limits; PRESERVATION.json: no physical value added; the Unreal run includes no physics case and no capture |
 | 033 Independent review of the exact candidate | open | Review record to follow (evidence/review-checkpoint/) |

@@ -32,17 +32,23 @@ C = "docs/engineering/stage3-first-shell-c279"
 
 RUNS = [
     ("sessions", "the three model sessions' raw records (adapter logs, event streams, stores, previews)",
-     f"{C}/sessions/launch_session.py (MODEL-SESSIONS.md)", "ae5105fd"),
+     f"{C}/sessions/launch_session.py (MODEL-SESSIONS.md)", "301d5359 for session 1; 7a807f9d (records only since 301d5359) for sessions 2 and 3"),
     ("archive", "the archive of the sessions' raw records and its inventory (ACCOUNT.md)", "tar and the inventory of TASK-039", "ae5105fd"),
     ("judged-1", "the judged revision's fresh delivery, fixed views, pairs and highlight-line views",
      f"{C}/checks/judge_delivery.py --session-store sessions/s1-construction/car/store --judged REV --pair ... --output-dir judged-1", None),
     ("shell", "fresh deliveries of the starting, wheelbase and judged revisions (SHELL-CHECKS.json)",
-     f"{C}/checks/shell_checks.py --revision starting=... --revision wheelbase=... --revision judged=...", None),
+     f"{C}/checks/shell_checks.py --revision starting=... --revision wheelbase=... --revision judged=...",
+     "ae5105fd, with the scope's check scripts not yet committed (committed in 04bfdbf8; product code unchanged since)"),
     ("unreal", "the Unreal Engine 5.8.4 import of the judged shell (DESTINATIONS.json)",
-     f"{C}/unreal/run_import.py --glb judged-1/delivery/shell.glb --sidecar judged-1/delivery/shell.semantic.json --out unreal/import-1", None),
+     f"{C}/unreal/run_import.py --glb judged-1/delivery/shell.glb --sidecar judged-1/delivery/shell.semantic.json --out unreal/import-1",
+     "04bfdbf8"),
+    ("web-1", "the judged shell in the offline web viewer, headless Chromium (DESTINATIONS.json, web)",
+     "docs/engineering/stage2-geometry-c277/checks/view_material_set.mjs judged-1/delivery/shell.glb web-1/shell-web.png", "180748f4"),
+    ("regenerate-1", "regenerate.py in a fresh detached checkout (REGENERATE.json)", f"{C}/regenerate.py --output regenerate-1", "09aefcc7"),
     ("noncar-2", "the non-car check on the instrument housing at the candidate (NONCAR-CHECK.json)",
-     f"{C}/checks/noncar_check.py --output-dir noncar-2", None),
-    ("body-section", "the body section's deliveries and views (BODY-SECTION.md)", f"{C}/checks/body_section_eval.py", None),
+     f"{C}/checks/noncar_check.py --output-dir noncar-2", "04bfdbf8"),
+    ("body-section", "the body section's deliveries and views (BODY-SECTION.md)", f"{C}/checks/body_section_eval.py",
+     "not recorded per run; the trials ran between e499cdef and a47d5e99 (BODY-SECTION.md and BODY-SECTION-SHAPE.json name each form)"),
     ("readiness-2", "the prepared project's readiness run (SHELL-READINESS.json)", f"{C}/checks/assemble_shell.py", "301d5359"),
     ("highlight-control-a47d5e99", "the highlight-line control of the body section and C277's panel (HIGHLIGHT-CONTROL.json)",
      f"{C}/checks/test_highlight_view.py", "a47d5e99"),
@@ -97,6 +103,8 @@ def main(argv=None) -> int:
         made_at = revision
         if made_at is None and results.exists():
             made_at = json.loads(results.read_text(encoding="utf-8")).get("revision")
+            if folder == "judged-1":
+                made_at += ", with checks/judge_delivery.py not yet committed (committed unchanged in 04bfdbf8)"
         runs.append({"directory": folder, "what": what, "command": command, "code_revision": made_at,
                      "files": len(listed), "bytes": sum(f["bytes"] for f in listed), "entries": listed})
     tracked = subprocess.run(["git", "ls-files", "*.glb", "*.png", "*.jpg", "*.uasset", "*.umap", "*.sqlite3"],

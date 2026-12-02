@@ -10,7 +10,9 @@ DESTINATIONS.json holds:
 - **Blender 5.2.5.** The judging run's binding records: each fixed view's import check of positions and
   normals, the renderer's identity, and the GLB each view was rendered from.
 - **Web.** The judging run's Khronos validator and Three.js loader result (C277's ``verify_three.mjs``)
-  on the same GLB.
+  on the same GLB, and the offline viewer's run (C277's ``view_material_set.mjs``, unchanged: the GLB
+  loaded through ``examples/visual/viewer.html`` in headless Chromium, with a screenshot), with the
+  differences from the Blender views that the Director saw.
 - **Unreal Engine 5.8.4.** RUN-IMPORT.json, written by ``unreal/run_import.py`` (the editor's pin, the
   runner's exit, the project files' hashes), and the editor script's ``import-shell.json`` and
   ``identity-lookup.json``. They give the extents under C278's declared conversion against the source
@@ -45,11 +47,16 @@ def blender(results: dict) -> dict:
             and rows["judged"]["glb_sha256"] == judged_glb}
 
 
-def web(results: dict) -> dict:
+def web(results: dict, viewer_dir: Path | None, observed: str | None) -> dict:
     three = results["checks"]["khronos_and_three"]
-    return {"glb_sha256": results["delivery"]["glb_sha256"], "result": three,
-            "passed": three.get("errors") == 0 and not three.get("failed"),
-            "differences_from_blender": "none judged here; the web check loads and validates the GLB and reads its scene, it renders no image"}
+    viewer = load(viewer_dir / "shell-web.json") if viewer_dir else None
+    record = {"glb_sha256": results["delivery"]["glb_sha256"], "khronos_and_three": three,
+              "viewer": viewer, "viewer_command": "ONTOKIN_TOOLS=<tools with the visual profile> node "
+              "docs/engineering/stage2-geometry-c277/checks/view_material_set.mjs judged-1/delivery/shell.glb web-1/shell-web.png",
+              "differences_from_blender_seen_by_the_director": observed}
+    record["passed"] = (three.get("errors") == 0 and not three.get("failed") and viewer is not None
+                        and viewer.get("glb_sha256") == results["delivery"]["glb_sha256"] and not viewer.get("page_errors"))
+    return record
 
 
 def materials_agree(part: dict) -> list:
@@ -129,11 +136,13 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--judged", type=Path, required=True)
     parser.add_argument("--unreal", type=Path, required=True)
+    parser.add_argument("--web", type=Path, help="the viewer run's directory (shell-web.json and shell-web.png)")
+    parser.add_argument("--web-observed", help="the differences from the Blender views that the Director saw in the viewer's image")
     args = parser.parse_args(argv)
     results = load(args.judged / "RESULTS.json")
     record = {"schema": "ontokin.c279.destinations/1", "judged_revision": results["judged_revision"],
               "glb_sha256": results["delivery"]["glb_sha256"], "order": ["blender", "web", "unreal"],
-              "blender": blender(results), "web": web(results), "unreal": unreal(args.unreal, results),
+              "blender": blender(results), "web": web(results, args.web, args.web_observed), "unreal": unreal(args.unreal, results),
               "label": "observations on one host; not a destination qualification or support claim"}
     views = {"schema": "ontokin.c279.views/1", "run": str(args.judged.name), "judged_revision": results["judged_revision"],
              "code_revision_of_run": results.get("revision"), "fixed_views": results["views"], "highlight": results["highlight"],

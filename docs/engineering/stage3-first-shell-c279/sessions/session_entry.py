@@ -5,8 +5,9 @@
 
 Reads SESSION-RECORD.json, given.json and VERIFY.json (run verify_session.py first) of one session
 directory outside the checkout and prints the entry in the form of session 1's: identity, limits,
-outcome, the tool sequence, each adapter call's sizes and duration, the model's edits with the
-store-read comparison of every part, the session code and whether the final report quotes it, and
+outcome, the tool sequence, each adapter call's sizes and duration, every edit in the session's store
+with who made it (``by``: the model in this session, the model in an earlier session, or the scripted
+second client) and the store-read comparison of every part, the session code and whether the final report quotes it, and
 the SHA-256 and size of each raw file. It names files by their place under OntoKin-local only.
 Standard library only.
 """
@@ -18,7 +19,22 @@ from pathlib import Path
 import sys
 
 
-def entry(directory: Path, phase: str) -> dict:
+def attribute(edits: list, session: int, earlier: dict, second_client: dict | None) -> None:
+    """Name who made each edit in the store: earlier maps a request id to the session that made it."""
+    scripted = set()
+    if second_client:
+        scripted = {v for k, v in second_client.items() if k in ("request_id", "request_ids") for v in ([v] if isinstance(v, str) else v)}
+    for edit in edits:
+        rid = edit.get("request_id")
+        if rid in earlier:
+            edit["by"] = f"the model, session {earlier[rid]}"
+        elif rid in scripted or (rid or "").startswith("second-client"):
+            edit["by"] = "the scripted second client"
+        else:
+            edit["by"] = f"the model, session {session}"
+
+
+def entry(directory: Path, phase: str, earlier: dict | None = None) -> dict:
     record = json.loads((directory / "SESSION-RECORD.json").read_text(encoding="utf-8"))
     given = json.loads((directory / "given.json").read_text(encoding="utf-8"))
     verify = json.loads((directory / "VERIFY.json").read_text(encoding="utf-8"))
@@ -33,6 +49,7 @@ def entry(directory: Path, phase: str) -> dict:
                 "accepted_unchanged", "candidate_never_accepted", "diagnostic_codes", "expected_revision",
                 "accepted_before", "accepted_after") if k in edit}})
     final = record.get("final_text") or ""
+    attribute(edits, record["session"], earlier or {}, given.get("second_client"))
     raw = {}
     for name, label in (("stream.jsonl", "stream_jsonl"), ("SESSION-RECORD.json", "session_record"),
                         ("given.json", "given"), ("VERIFY.json", "verify")):
@@ -48,7 +65,7 @@ def entry(directory: Path, phase: str) -> dict:
             "turns": record.get("turns"), "result": record.get("result_subtype"), "interventions": record["interventions"],
             "usage_reported_by_client": record.get("usage"),
             "tool_sequence": [step["tool"].replace("mcp__", "", 1) for step in record.get("sequence", []) if "tool" in step],
-            "adapter_calls": calls, "edits_by_the_model": edits, "session_code": record["session_code"],
+            "adapter_calls": calls, "edits_in_store": edits, "session_code": record["session_code"],
             "session_code_quoted_in_final_report": record["session_code"] in final,
             "verification": verify.get("record"), "store_checks": {
                 server: {"artifact_bytes_match_recorded_sha256": project["artifact_bytes_match_recorded_sha256"],
