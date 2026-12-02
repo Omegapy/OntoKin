@@ -2,11 +2,11 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-12-02T00:40Z (2026-12-01 17:40 America/Denver); the Director, a Claude Code session (claude-opus-5-5) in the Claude desktop application.
+- Checkpoint time and author identity: 2026-12-02T02:19Z (2026-12-01 19:19 America/Denver); the Director, a Claude Code session (claude-opus-5-5) in the Claude desktop application.
 - Task, session, and agent or tool identity: C279, Stage 3: first body-shell checkpoint; owner token `c279-d2e0120f8aa7`.
 - Execution mode, and the entry document or record that declared it: `local`, from [LOCAL-START-HERE](../../../../LOCAL-START-HERE.md) through CLAUDE.md; recorded in `task.json`.
 - Worktree and branch: `../OntoKin-worktrees/c279` on `work/c279-first-shell`.
-- Current user objective and bounded milestone: execute PLAN-20261201-C5F03166 (selection under DEC-003) up to the first-shell decision.
+- Current user objective and bounded milestone: execute PLAN-20261201-C5F03166 (selection under DEC-003) up to the first-shell decision: done; the gate failed (shape control).
 - Task, requirements, and plan paths: [task.json](task.json), [REQUIREMENTS.md](REQUIREMENTS.md), [PLAN.md](PLAN.md).
 
 ## Context loaded
@@ -34,21 +34,21 @@
 
 ## Source
 
-- Starting revision and current code checkpoint: `dfe923ca`; branch head `301d5359` (records and session tooling); code checkpoint `0c801cc1` (bounded joint a47d5e99, tessellation memo 0c801cc1).
-- Dirty and untracked state: the worktree holds uncommitted unreal/import_shell.py, unreal/run_import.py and measure/measure_sessions.py (step 4 tooling, written during session 1).
-- Actual remote observation, with command and time, or offline and stale: `git ls-remote --heads origin` at 2026-12-01T23:27Z: main `e499cdef`, work/c279-first-shell pushed at each commit since.
-- Repository, actual main SHA/tree, and observation time: Omegapy/OntoKin main `e499cdef` (the repair PR307 merged at `ddfe6631`), 23:27Z.
-- Active branch/head, open PR, and scope issue: `work/c279-first-shell` at `301d5359`; no open PR; scope issue #305.
-- Local checkout identity and unpublished changes, if a workspace exists: worktree `../OntoKin-worktrees/c279`; its changes are unpublished until the declaration commit is pushed.
+- Starting revision and current code checkpoint: `dfe923ca`; code final `09aefcc7`; candidate `9f057343`, merged at `a9dc6da4` (PR308).
+- Dirty and untracked state: none in the scope's worktrees; the owner's main checkout keeps the untracked plan tracker and its index changes (DEC-004), whose TRD copy is byte-identical to the committed one.
+- Actual remote observation, with command and time, or offline and stale: `git ls-remote --heads origin` at 2026-12-02T02:06Z: main `a9dc6da4`; work/c279-first-shell deleted by GitHub on merge.
+- Repository, actual main SHA/tree, and observation time: Omegapy/OntoKin main `a9dc6da4` (PR308 merged 2026-12-02T02:05:31Z), then the closing commit that carries this record.
+- Active branch/head, open PR, and scope issue: none active; PR308 merged; scope issue #305 closed after the closing commit.
+- Local checkout identity and unpublished changes, if a workspace exists: no unpublished change; ../OntoKin-worktrees/c279 is retained until the focused subset ends, c279-integrate serves the lease commits, c279-review keeps the reviewer's local branch (INTEGRATION.json).
 
 ## Work
 
-- Requirements completed, incomplete, blocked, and excluded: step 1 (REQ-004 to REQ-008) integrated; step 2 settled on the branch (REQ-009 to REQ-016); the prepared project and readiness done; sessions under way; step 4 and the checkpoint integration remain.
-- Completed acceptance items and last completed gate: TASK-001 to TASK-035 done except TASK-040 (non-car check to repeat at the candidate); the repair merged (PR307, lease bd686a0d to e499cdef).
+- Requirements completed, incomplete, blocked, and excluded: REQ-001 to REQ-041 audited in REQUIREMENTS-AUDIT.md: all met except REQ-014, not met in substance (an undeclared ridge at the closing ends that no check covers); the gate result is a fail of shape control.
+- Completed acceptance items and last completed gate: TASK-001 to TASK-054 done; the first-shell decision (FIRST-SHELL-DECISION.md) and the checkpoint's integration (PR308).
 - Changed artifact paths and exact code/input identities: docs/workflow/tasks/C279/*; the TRD, committed unchanged.
 - Decisions made: the bounded joint (COMPATIBILITY.md); the process-local tessellation memo (parametric spec section 5); session 3 on a copy of the store, the judged shell = session 2's end (MODEL-SESSIONS.md); the cowl and rear joint declared panel joints.
-- Remaining items: sessions 1 to 3 (TASK-036 to TASK-038), account and archive (TASK-039), measures (TASK-041), the judged delivery, views and destinations (PHASE-009), the report, checks with --full, audit, review, decision and integration (PHASE-010, PHASE-011).
-- Learning checkpoint result and capture preference: the recall above; capture comes at closing.
+- Remaining items: none in this scope; the owner selects what follows, and retires the plan tracker by invocation (DEC-004).
+- Learning checkpoint result and capture preference: closeout disposition `updated`: six memory-c279-* records added, memory-c277-identity-gate-edit-cost-at-assembly-scale superseded (INTEGRATION.json closing).
 
 ## Environment
 
@@ -62,11 +62,11 @@
 
 ## Verification
 
-- Commands actually executed and observed outcomes: the doctor (main checkout and worktree) reported python-verification ready. `chat_workflow.py check` passed on main (22 tasks). The plan helper's `validate PLAN-20261201-C5F03166` returned `ok`. `shasum -a 256` of the TRD gave `b95ae724…`, and of plan.json `fe70c449…`.
-- Failures: none.
-- Pending and not-run checks: the workflow check on these records follows before the commit.
-- Durable logs, review findings, and evidence links: none yet.
-- Evidence locations and hashes: none yet.
+- Commands actually executed and observed outcomes: the routine driver --full at 09aefcc7 (known baseline only); the independent review in three rounds (accepted); on the resulting main: documentation verifier, workflow check, drift check, interface documents check and protocol cases passed; the focused subset tools/check_authoring.py was running at this checkpoint.
+- Failures: the shell gate (shape control); the driver's known baseline (one test, three skips); the first units computation and the record errors the review found, all corrected (REPORT.md failures).
+- Pending and not-run checks: the focused subset's result, reported in the closing report to the owner.
+- Durable logs, review findings, and evidence links: docs/engineering/stage3-first-shell-c279/evidence/ (review-checkpoint/ for the reviews).
+- Evidence locations and hashes: evidence/OUTPUTS.json lists every output outside Git with its SHA-256.
 - Relevant validation/CI results and source revisions: no hosted CI is used.
 - Current review eligibility and any changes since review: not applicable.
 
@@ -85,23 +85,23 @@
 
 - Active workers and reserved files: the Director only.
 - Actual subagents, assigned scopes, and unresolved worker activity: none.
-- Integration owner, expiry, and latest verified ownership record: none. The lease is released (owner `records-retire-c277-c278`, commit `dfe923ca`).
-- Lease status: released.
+- Integration owner, expiry, and latest verified ownership record: the lease of 51b8d68f (expiry 2026-12-02T02:35:03Z), released by the closing commit.
+- Lease status: released by the closing commit.
 - Ownership released, renewed, transferred, or still uncertain: not applicable.
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: when session 1 ends: run sessions/verify_session.py on ../OntoKin-local/c279/sessions/s1-construction, then launch session 2 with --previous that directory; stop at a concrete blocker or at the first-shell decision.
+- One exact next action, inputs, acceptance gate, and stopping condition: none in this scope: report the result to the owner, close #305, and ask for the plan tracker's retirement invocation; stop.
 - The condition that makes that action safe and useful to execute: the workflow check passes on these records, and the committed TRD is byte-identical to the approved copy.
 
 ## Delivery
 
-- Local checkpoint status: in progress.
-- Verified push state, or unconfirmed: not pushed yet.
-- Actual merge/resulting-main checks, or remaining integration gate: all three integrations remain.
+- Local checkpoint status: closed.
+- Verified push state, or unconfirmed: PR308 merged and read back; the closing commit is pushed and read back with git ls-remote.
+- Actual merge/resulting-main checks, or remaining integration gate: INTEGRATION.json, checkpoint.
 - Branch retention/deletion evidence, or exact pending cleanup instruction: the branch is active.
 - Durable evidence references: none yet.
-- Integration state separate from saved-delivery state: not integrated.
+- Integration state separate from saved-delivery state: integrated as development (no release).
 - Published checkpoint revision and readback result: none yet.
 - (browser) Required session ZIP delivery still open, with intended filename and folder: not applicable.
 - (browser) Latest confirmed saved recovery/handoff identity, version, size and SHA-256: not applicable.

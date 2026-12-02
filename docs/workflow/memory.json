@@ -1897,7 +1897,7 @@
     {
       "id": "memory-c277-identity-gate-edit-cost-at-assembly-scale",
       "kind": "constraint",
-      "status": "current",
+      "status": "superseded",
       "summary": "On the owner's Mac an edit or a construction of C277's 103-part parametric static assembly through ontokin.author/0.2 fails at the ordinary 100,000-operation ceiling in the agent service's identity gate, which after the candidate's validation inspects the whole revision again (a second compilation and a JSON size measure of every record, whose parametric geometry values are large); export and inspection of the same assembly succeed. A model cannot edit an exterior at that scale through the interface until that cost is addressed.",
       "sources": [
         "docs/engineering/stage2-geometry-c277/REPORT.md",
@@ -2375,6 +2375,381 @@
       "origin": {
         "task": "C278",
         "work_ref": "docs/workflow/tasks/C278/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c279-identity-comparison-repaired-for-parametric-binding",
+      "kind": "decision",
+      "status": "current",
+      "summary": "C279 repaired the cost of the identity gate for the concise interface's parametric binding: ParametricService compares the compiled programs' occurrence pairs (element id to definition id) instead of inspecting both revisions whole, with the same OKL-E-ID refusal and the same 1,000-object bound. On C277's 103-part assembly the edit 205 to 215 mm is accepted at 77,760 operations and an instantiate at 78,022, under the unchanged ordinary ceilings of 100,000 operations and 30,000 ms (PR307).",
+      "sources": [
+        "docs/engineering/stage3-first-shell-c279/IDENTITY-COMPARISON.md",
+        "docs/engineering/stage3-first-shell-c279/evidence/EDIT-COUNTS.json",
+        "docs/engineering/stage3-first-shell-c279/INTEGRATION.json"
+      ],
+      "scope": "Edits and instantiate of parametric-0.1 programs through ontokin.author/0.2's parametric binding.",
+      "recorded_at": "2026-12-01",
+      "supersedes": "memory-c277-identity-gate-edit-cost-at-assembly-scale",
+      "claim_class": "accepted_decision",
+      "limitations": [
+        "One 103-part assembly and the first shell on one host; the generic AgentService gate and BudgetAgentService are unchanged",
+        "Larger assemblies are not measured"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "design",
+          "source_ref": "docs/engineering/stage3-first-shell-c279/IDENTITY-COMPARISON.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-first-shell-c279/IDENTITY-COMPARISON.md",
+          "revision": "a9dc6da4695219ff75ef6963611cb402bd384fb4",
+          "sha256": "8f89c04c89e06fc9285c1743fc099900c4bd181bf64bb05e29e73ed3478918dd",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "counts",
+          "source_ref": "docs/engineering/stage3-first-shell-c279/evidence/EDIT-COUNTS.json",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-first-shell-c279/evidence/EDIT-COUNTS.json",
+          "revision": "a9dc6da4695219ff75ef6963611cb402bd384fb4",
+          "sha256": "4a54ac6c0954fcb86d0e8319b107cc0d5cfca71fe4a4b714ed3a6ce3b1ce4d6c",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "integration",
+          "source_ref": "docs/engineering/stage3-first-shell-c279/INTEGRATION.json",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-first-shell-c279/INTEGRATION.json",
+          "revision": "a9dc6da4695219ff75ef6963611cb402bd384fb4",
+          "sha256": "81672b9a922adba9ce035e970ab97f50346c9c72e370932f2956afb7f70005fb",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "An edit or instantiate of a parametric program of about a hundred parts through ontokin.author/0.2"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C279",
+        "work_ref": "docs/workflow/tasks/C279/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c279-bounded-section-rule-flattens-sloping-surfaces",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "The bounded across-section rule of the parametric specification's section 4.6 gives each section one factor per coordinate, common to all its control points, and sets it to zero when any control point is at a local extreme in that coordinate, including one that is level on one side such as a floor knot. On C279's shell this forced a level vertical tangent at five sections where the top line slopes (windshield chord slope -1.165 against a silhouette slope of -0.083), visible as steps in the outline and bunched highlight bands. E2 and the normal checks pass and do not detect it; the views and a silhouette measure do.",
+      "sources": [
+        "docs/engineering/stage3-first-shell-c279/evidence/VIEW-MEASURES.json",
+        "docs/engineering/stage3-first-shell-c279/evidence/VISUAL-ASSESSMENT.md",
+        "docs/engineering/stage3-first-shell-c279/FIRST-SHELL-DECISION.md"
+      ],
+      "scope": "Section lofts that name the bounded joint on sections whose profiles contain level runs, and the checks that judge them.",
+      "recorded_at": "2026-12-01",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "One shell of three components; the body section's checks and highlight record did not reveal it",
+        "A corrected rule is recommended, not specified"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "measures",
+          "source_ref": "docs/engineering/stage3-first-shell-c279/evidence/VIEW-MEASURES.json",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-first-shell-c279/evidence/VIEW-MEASURES.json",
+          "revision": "a9dc6da4695219ff75ef6963611cb402bd384fb4",
+          "sha256": "2901471a7548c37fee222b51ed7f8161eb73546c57d27846d50f805feda83d7b",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "assessment",
+          "source_ref": "docs/engineering/stage3-first-shell-c279/evidence/VISUAL-ASSESSMENT.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-first-shell-c279/evidence/VISUAL-ASSESSMENT.md",
+          "revision": "a9dc6da4695219ff75ef6963611cb402bd384fb4",
+          "sha256": "e991c33814f24b89966cd0ad393b9c25c6be7b8f5a9fd4f5dc06afac4540e379",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "decision",
+          "source_ref": "docs/engineering/stage3-first-shell-c279/FIRST-SHELL-DECISION.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-first-shell-c279/FIRST-SHELL-DECISION.md",
+          "revision": "a9dc6da4695219ff75ef6963611cb402bd384fb4",
+          "sha256": "ffec7b287f08e66fd8bca3f80b425f34d387b0fe632d8c8c4d1eb196b3b9ef01",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A section loft names bounded sections and a sloping surface crosses a section whose profile is level somewhere"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C279",
+        "work_ref": "docs/workflow/tasks/C279/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c279-closing-end-meets-centre-plane-at-a-ridge",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "A mirrored half-profile loft closed by a thin end section a fraction of a millimetre from the centre plane leaves the plane at an angle: on C279's shell the nose and the tail show an undeclared ridge of about 14.5 degrees and a shading step along the centre line. No check of the scope covered it, because the two halves share no samples there and the declared smooth mirror boundary lies elsewhere.",
+      "sources": [
+        "docs/engineering/stage3-first-shell-c279/evidence/VIEW-MEASURES.json",
+        "docs/engineering/stage3-first-shell-c279/REQUIREMENTS-AUDIT.md"
+      ],
+      "scope": "Mirrored lofts closed by a thin end section, and checks of normal continuity across a mirror plane.",
+      "recorded_at": "2026-12-01",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "One construction on one shell"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "measures",
+          "source_ref": "docs/engineering/stage3-first-shell-c279/evidence/VIEW-MEASURES.json",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-first-shell-c279/evidence/VIEW-MEASURES.json",
+          "revision": "a9dc6da4695219ff75ef6963611cb402bd384fb4",
+          "sha256": "2901471a7548c37fee222b51ed7f8161eb73546c57d27846d50f805feda83d7b",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "audit",
+          "source_ref": "docs/engineering/stage3-first-shell-c279/REQUIREMENTS-AUDIT.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-first-shell-c279/REQUIREMENTS-AUDIT.md",
+          "revision": "a9dc6da4695219ff75ef6963611cb402bd384fb4",
+          "sha256": "0f193f68ea0aec8a5a1ebc176c02df88ba1399fb51f064300e3c1bf211df8f9c",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A mirrored loft is closed by a thin end section at the centre plane"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C279",
+        "work_ref": "docs/workflow/tasks/C279/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c279-unreal-interchange-builds-nanite-fallback-counts",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "On Unreal Engine 5.8.4 (C278's pinned editor), C278's Interchange import of C279's shell GLB built Nanite meshes for every part: a static mesh's section, read through the Python API, is the Nanite fallback (256 to 684 triangles), while the editor log's input counts equal the GLB's (161,472, 164,836, 13,824, 16,896). The editor also rewrote Config/DefaultEngine.ini during the run. Extents, the mirrored control, identity and material factors held.",
+      "sources": [
+        "docs/engineering/stage3-first-shell-c279/evidence/DESTINATIONS.json",
+        "docs/engineering/stage3-first-shell-c279/REPORT.md"
+      ],
+      "scope": "Imports of GLBs into the installed Unreal editor through C278's Interchange route, and triangle counts read from the imported static meshes.",
+      "recorded_at": "2026-12-01",
+      "supersedes": null,
+      "claim_class": "implementation_observation",
+      "limitations": [
+        "One import of one artifact on one host; Nanite settings were not varied"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "destinations",
+          "source_ref": "docs/engineering/stage3-first-shell-c279/evidence/DESTINATIONS.json",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-first-shell-c279/evidence/DESTINATIONS.json",
+          "revision": "a9dc6da4695219ff75ef6963611cb402bd384fb4",
+          "sha256": "87e955e1ab713e5e86836b6cb2e0e92af42e3246bc2d9b5857832ddf1a4f96ad",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "report",
+          "source_ref": "docs/engineering/stage3-first-shell-c279/REPORT.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-first-shell-c279/REPORT.md",
+          "revision": "a9dc6da4695219ff75ef6963611cb402bd384fb4",
+          "sha256": "37e16abf62405fffb14aa1bc10510cc4f3c49de1c3f4475abd17a763dd215fbc",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "Triangle counts or mesh detail are read from static meshes imported by Interchange"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C279",
+        "work_ref": "docs/workflow/tasks/C279/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c279-mirrored-glb-parts-have-one-primitive-per-half",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "A mirrored parametric part's GLB mesh holds one primitive per half. C279's first units-and-frames check read only the first primitive of each body mesh and measured the body width as 0.9 m instead of 1.8 m; the rows were recomputed from the kept deliveries and the amendment recorded. Measures of delivered positions must read every primitive of a mesh.",
+      "sources": [
+        "docs/engineering/stage3-first-shell-c279/evidence/SHELL-CHECKS.json",
+        "docs/engineering/stage3-first-shell-c279/checks/shell_checks.py"
+      ],
+      "scope": "Checks that measure positions, extents or normals in delivered parametric GLBs.",
+      "recorded_at": "2026-12-01",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "Found in the scope's own check, not in the product"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "checks",
+          "source_ref": "docs/engineering/stage3-first-shell-c279/evidence/SHELL-CHECKS.json",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-first-shell-c279/evidence/SHELL-CHECKS.json",
+          "revision": "a9dc6da4695219ff75ef6963611cb402bd384fb4",
+          "sha256": "2a5960a24827ba9fa4ad52a7f3ed0ff5eb55db98400773c8f693d128b0488d54",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "script",
+          "source_ref": "docs/engineering/stage3-first-shell-c279/checks/shell_checks.py",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-first-shell-c279/checks/shell_checks.py",
+          "revision": "a9dc6da4695219ff75ef6963611cb402bd384fb4",
+          "sha256": "bcef94b062eb492b7a6461bcfdd9208b9715b74c2421ed0beae5821bb269b584",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A check reads positions or normals of a mirrored part from a delivered GLB"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C279",
+        "work_ref": "docs/workflow/tasks/C279/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c279-session-account-lists-tool-errors",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "C279's first account of the model sessions omitted five tool calls that returned an error (four result_too_large inspect results over the 16,384-byte bound and one OKA-E-REQUEST), because its tables carried only the accepted or refused outcome of edits; the independent review found them in the adapter logs' is_error field. An account of model sessions must mark every call with is_error and say what the model did next.",
+      "sources": [
+        "docs/engineering/stage3-first-shell-c279/evidence/review-checkpoint/REVIEW.md",
+        "docs/engineering/stage3-first-shell-c279/ACCOUNT.md"
+      ],
+      "scope": "Accounts of recorded model sessions through the concise interface's adapter.",
+      "recorded_at": "2026-12-01",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "One scope's account; the sessions themselves were not affected"
+      ],
+      "tags": [
+        "verification",
+        "evidence-retention"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "review",
+          "source_ref": "docs/engineering/stage3-first-shell-c279/evidence/review-checkpoint/REVIEW.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-first-shell-c279/evidence/review-checkpoint/REVIEW.md",
+          "revision": "a9dc6da4695219ff75ef6963611cb402bd384fb4",
+          "sha256": "0b21a0d6f3627a5e73f1fe136521baee29cc5fee14b4f6f1465f522563e4cf5a",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "account",
+          "source_ref": "docs/engineering/stage3-first-shell-c279/ACCOUNT.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-first-shell-c279/ACCOUNT.md",
+          "revision": "a9dc6da4695219ff75ef6963611cb402bd384fb4",
+          "sha256": "a48bdbacf51f8058c56a4897c9c7c8c9f9151915431c99ef0aec03d2212d5f69",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "An account of model sessions is written from adapter logs"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C279",
+        "work_ref": "docs/workflow/tasks/C279/task.json"
       },
       "review": null
     }

@@ -96,6 +96,61 @@
    ],
    "driver_again": "not run: the merged tree differs from the checked one only in STATUS and in records after the code-final revision",
    "branches_and_worktrees": "GitHub deleted work/c279-identity-comparison on merge; the worktree ../OntoKin-worktrees/c279-repair stays until closing (no unique bytes: its head 322f7321 is in main); the review worktree c279-review keeps the reviewer's local branch work/c279-review-repair (74e28c0a), whose record is copied unchanged into main"
+  },
+  {
+   "name": "checkpoint",
+   "kind": "the checkpoint of C279: geometry, interface changes, prepared project, sessions' records, judged delivery and the first-shell decision (PHASE-005 to PHASE-011, DEC-005); integrated development, not a release; the first-shell gate failed (shape control), and what is coherent and reviewed is integrated and reported as such (TASK-052)",
+   "base": "e499cdefe5f377d6fa0ab5ca43287adfe9af41f4",
+   "candidate": "9f0573439393f02ed8546e19a95793ae77892127 (code final at 09aefcc7; later commits records, scope scripts and review dispositions only)",
+   "review": "evidence/review-checkpoint/REVIEW.md (180748f4, not accepted: M1 to M4), RESPONSE.md, REVIEW-2.md (801c5019, accepted), REVIEW-3.md (71ba30f7, accepted for integration; advisory D1 applied in 9f057343)",
+   "lease": {
+    "owner": "c279-d2e0120f8aa7",
+    "acquired_by": "51b8d68f9dc24f2e67b37427103e4f033ff3e487",
+    "acquired_at": "2026-12-02T02:05:03Z",
+    "observed_main": "e499cdefe5f377d6fa0ab5ca43287adfe9af41f4",
+    "expiry": "2026-12-02T02:35:03Z",
+    "released_by": "the closing commit that carries this record",
+    "update": "non-forced pushes of commits whose only parent was the observed main, read back with git ls-remote --heads origin"
+   },
+   "pull_request": "https://github.com/Omegapy/OntoKin/pull/308",
+   "merge": "gh pr merge 308 --merge --match-head-commit 9f0573439393f02ed8546e19a95793ae77892127 (a first attempt named a wrong expected head and was refused by GitHub with no change)",
+   "merge_commit": "a9dc6da4695219ff75ef6963611cb402bd384fb4",
+   "merged_at": "2026-12-02T02:05:31Z",
+   "merge_tree_readback": "git diff 9f057343 a9dc6da4 shows STATUS.md only (the lease line); the merge's parents are 51b8d68f and 9f057343",
+   "resulting_main_checks": [
+    {
+     "command": "docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+     "result": "passed"
+    },
+    {
+     "command": "tools/chat_workflow.py check",
+     "result": "passed (23 tasks)"
+    },
+    {
+     "command": "tools/chat_workflow.py knowledge-summary --check",
+     "result": "passed, no drift"
+    },
+    {
+     "command": "python -m ontokin.authoring docs docs/engineering/authoring-interface --check",
+     "result": "passed"
+    },
+    {
+     "command": "unittest discover -s tests -p 'test_authoring_mcp_cases*.py' (protocol cases, 28 tests)",
+     "result": "passed"
+    },
+    {
+     "command": "tools/check_authoring.py (the focused subset)",
+     "result": "running when this record was committed; its result is reported in the session's closing report and in SESSION.md"
+    }
+   ],
+   "driver_again": "not run: the merged tree differs from the checked one only in STATUS.md and in records after the code-final revision 09aefcc7",
+   "branches_and_worktrees": "GitHub deleted work/c279-first-shell on merge (absent from git ls-remote --heads origin). Worktrees removed with no unique bytes (heads in main, no untracked files): c279-repair, c279-check, c279-review-checkpoint; the local branch work/c279-identity-comparison (322f7321, in main) is deleted. Retained: ../OntoKin-worktrees/c279 on work/c279-first-shell (9f057343, in main) until the focused subset that uses its environment ends; ../OntoKin-worktrees/c279-integrate, detached, which serves the lease commits; ../OntoKin-worktrees/c279-review with the reviewer's local branch work/c279-review-repair (74e28c0a, not in main; its review record is copied unchanged into main), kept because its history is not on main."
   }
- ]
+ ],
+ "closing": {
+  "result": "the first-shell gate failed; failed kind: shape control (FIRST-SHELL-DECISION.md)",
+  "learning": "updated: six records added to docs/workflow/memory.json (memory-c279-*), and memory-c277-identity-gate-edit-cost-at-assembly-scale superseded by memory-c279-identity-comparison-repaired-for-parametric-binding; memory-apply with expected digests, knowledge-summary --write (no drift)",
+  "issue": "scope305 closed with a comment naming the result (after this commit)",
+  "plan_tracker": "PLAN-20261201-C5F03166 stays as the owner left it; its retirement waits for the owner's invocation (DEC-004)"
+ }
 }
