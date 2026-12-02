@@ -65,7 +65,121 @@ reconciled. The branch `work/c280-shell-correction` starts at that revision.
 
 ## Tolerances (REQ-009, REQ-011, REQ-014, DEC-009)
 
-To be committed by TASK-009, before the implementation that they judge and before the corrected
-whole shell is judged. Until then the retained rows are C279's E1, E2, B1, B2 and S1
-([C279's requirements](../C279/REQUIREMENTS.md#tolerances-req-010-dec-008)) and C277's T1 to T10
-([C277's requirements](../C277/REQUIREMENTS.md#tolerances-req-013-dec-009)), unchanged.
+Committed by TASK-010 on 2026-12-02 (America/Denver), before the product code of the new section
+option, before the implementation of the new checks and before any commit of the corrected
+whole-shell geometry. They are engineering targets that this scope declares, not manufacturing
+tolerances. A later change of a value is a dated entry below the tables with its reason, made before
+the result that it judges. No value is loosened after a failure in order to pass.
+
+As in C279, the rows are judged on the **independent evaluation of the source-defined curve or
+surface** (`tools/parametric_shape_check.py`), which uses none of the product's interpolation or
+tessellation, unless a row says otherwise. No record says that a shape is right because its mesh
+bound holds.
+
+### Retained rows, unchanged
+
+C279's rows ([C279's requirements](../C279/REQUIREMENTS.md#tolerances-req-010-dec-008)):
+
+| Row | Kind | What is judged | Value |
+| --- | --- | --- | --- |
+| E1 | envelope (shape intent) | Each overall extent of the source-defined body surface (overall length, body width, overall height) equals its named parameter, and the body's lowest point equals the ground clearance | within `0.5 mm` |
+| E2 | envelope (shape intent) | Along a run that the source declares level or bounded, the surface does not leave the declared level or bound | by at most `0.5 mm` |
+| B1 | boundary | Along a shared boundary, the two regions' delivered positions are identical value for value where the representation shares the samples; otherwise they agree | within `0.01 mm` (T6's local vertex limit) |
+| B2 | boundary (wheel arch) | The arch's centre lies at the axle position in the side plane; the radial clearance between the arch boundary and the tire's nominal radius is nowhere below its declared minimum, and equals its declared value at the arch's crown | centre within `0.5 mm`; crown clearance within `0.5 mm` of its declared value |
+| S1 | symmetry | Mirrored positions are identical after reflection where the representation mirrors; otherwise they agree | within `0.01 mm` |
+
+C277's rows ([C277's requirements](../C277/REQUIREMENTS.md#tolerances-req-013-dec-009)):
+
+| Row | Kind | Value |
+| --- | --- | --- |
+| T1. An evaluated dimension equals its authored or derived value | source dimensions | at most `max(1e-12, 1e-12 × abs(reference))` in the quantity's canonical unit |
+| T2. Largest distance between the declared parametric curve or surface and its delivered mesh, at car scale | mesh approximation error | at most `1.0 mm` (`0.001 m`), judged on the bound of the independent checker |
+| T3. Exported world position | export and import numerical error | `0.001 m` maximum absolute component error |
+| T4. Exported orientation | export and import numerical error | `0.001 rad` |
+| T5. A source key time represented in the file | export and import numerical error | `0.000001 s` |
+| T6. Local vertex error of a delivered surface vertex against its constructed position | export and import numerical error | `0.00001 m`, or the caller's stricter position tolerance |
+| T7. The render path's import check (positions imported by Blender against the GLB) | export and import numerical error | `0.000001 m` |
+| T8. Corner normals at one shared position inside a declared smooth region (including along a named shared boundary between two smooth surfaces) agree | declared by the scope | angle at most `0.01°` |
+| T9. Corner normals across a declared sharp edge differ | declared by the scope | angle greater than `0.01°` |
+| T10. Imported normals compared with the GLB's normals by face and corner correspondence | declared by the scope | angle at most `0.1°` |
+
+### New rows of this scope
+
+A knot's **iso-curve** is the curve that the knot traces across the sections of a loft. Its **slope**
+in a profile coordinate (x across, y up) is that coordinate's derivative against the station. At a
+section the slope is the ratio of the across-section tangent's coordinate to its station component;
+inside a span it is the ratio of the derivatives of the span's cubic. A **chord slope** is the change of
+the knot's coordinate between two neighbouring sections divided by the change of station.
+
+| Row | Kind | What is judged | Value |
+| --- | --- | --- | --- |
+| O1 | outline at a section (allowed outline behavior) | For every knot of a judged loft and each profile coordinate, at every interior section through which the coordinate changes strictly monotonically (both neighbouring changes nonzero with one sign), the slope keeps the sign of the chords and its magnitude is at least the stated fraction of the smaller of the two neighbouring chord slopes' magnitudes | fraction `0.5` |
+| O2 | evenness along a span | For every knot and coordinate, over every span on which the coordinate changes, the slope keeps the chord's sign at every sampled parameter, and its magnitude nowhere falls below the stated fraction of the smaller of its magnitudes at the span's two sections | fraction `0.5`, sampled at 256 equal parameter steps of the span |
+| G1 | closure position or gap | At each named closure region, every knot of the end section except the mirror's boundary knot lies at the declared half gap from the centre plane; the declared gap (twice the half gap) is below the stated maximum. The boundary knot lies on the centre plane (specification section 4.4) | each knot within `0.01 mm` of the half gap; gap below `1 mm` |
+| G2 | closure normals | Along the whole end section of each named closure region, the angle between the limiting geometric normal of the half and that of its mirrored half (the reflection of the first, with its winding reversed) | at most `0.01°`, the value of T8 |
+
+**Physical meaning.** The fraction 0.5 of O1 and O2 says that a sloping line of the body may not become
+less than half as steep as its gentler neighbouring chord, at a section or anywhere inside a span. A
+step in the outline, which is a section where a sloping line runs level, and a bunching of highlight
+lines, which is a slope that collapses and recovers between sections, are such losses of slope. The
+value comes from that meaning and from the controls below; it was fixed before any value of the
+corrected shell existed. Under C279's `bounded` rule the five failing sections have a slope of zero,
+so the value is not one that sits between an old and a new measured value. G1's 0.01 mm is the
+boundary agreement of B1; a gap below 1 mm is one that the views at car scale do not resolve as a
+slot. G2's 0.01° is T8: a closure that the source declares smooth must be as smooth as any other
+smooth region.
+
+**What the outline rows do not judge.** A section at which the coordinate is at an extreme or at the
+start or end of a level run is not an O1 section; that is how a deliberate plateau and a true
+extremum pass, and their levels are judged by E2. A component boundary is the end section of the
+loft on each side and no interior section; that is how a declared crease passes, and its sharpness is
+judged by T9. A span on which the coordinate does not change is judged by E2, not O2. O1 and O2 do not
+require any tangent to be nonzero: a slope that is small but not zero on a sloping section fails as a
+zero slope does.
+
+**Undefined derivatives.** A slope whose station component is zero at an interior section, or
+anywhere inside a span, is a failure. At an end section that names the square end (DEC-007) the station
+component is zero by construction; the span's parameter at that end is a **named exclusion** of O2,
+listed in each result, because the closure there is judged by G1 and G2. A normal of zero length
+along a closure's end section is a failure of G2. Every exclusion is listed in the result.
+
+**Regions.** O1 and O2 are reported by named physical regions: the nose, the hood, the windshield,
+the roof, the rear window, the deck and the tail. A region is a component with a range of its
+sections; every interior section of a judged loft belongs to one region. For C279's judged shell:
+
+| Region | Component | Interior sections |
+| --- | --- | --- |
+| nose | front body | `bumper`, `nose` |
+| hood | front body | `front-arch-0` to `front-arch-4` |
+| windshield | cabin | `windshield-high`, `windshield-low` |
+| roof | cabin | `roof-rear`, `roof-front` |
+| rear window | cabin | `rear-window-low`, `rear-window-high` |
+| deck | rear body | `rear-arch-0` to `rear-arch-4` |
+| tail | rear body | `tail`, `rear-bumper` |
+
+The regions of the corrected shell are entered as a dated entry below, with the commit of its source
+and before it is first judged. The closure regions are the front body's end section (`front`, the
+nose) and the rear body's end section (`rear`, the tail).
+
+**Absence of self-intersection in the closing regions.** Stated here before it is run. For the span
+next to each closure's end section: (1) every control-point column of the span's patch net is
+monotone in each coordinate, so the span's control net does not fold back; and (2) the analytic normal
+of the source-defined surface keeps the sign of its component along the outward direction of the end
+(away from the body along the station axis) at every delivered vertex of the span. Both are reported
+for each closure region; a failure of either is a failure of the closure.
+
+**Controls**, which the checks must meet before the corrected shell is judged: a straight slope, a
+deliberately level roof, a genuine extremum and a declared crease pass; C279's judged shell (its five
+sections under O1 and its ridge at both ends under G2) and a control whose tangent at a section is a
+tenth of the chord slope fail. Their results are recorded in
+`docs/engineering/stage3-shell-correction-c280/evidence/CHECK-CONTROLS.json` (TASK-012).
+A good control that fails or a bad control that passes leads to a dated change below before the
+corrected candidate is judged, never after.
+
+### Dated changes of these tables
+
+- 2026-12-02, before any result that it judges: G1 names the mirror's boundary knot as the one knot of
+  an end section that lies on the centre plane instead of at the half gap. DEC-009's starting text says
+  "every knot of the end section"; the boundary knot must lie in the plane under section 4.4, which is
+  what makes the halves meet there. O2's sampling and the named exclusion at a square end are stated
+  as part of the row; DEC-009 gives no sampling.
