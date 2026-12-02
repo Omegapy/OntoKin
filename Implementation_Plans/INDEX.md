@@ -15,3 +15,4 @@
 | `PLAN-20261201-1DEE3381` | Stage 2: geometry and basic materials | `retired` | 4 | 2026-12-01T19:07:10.862056Z | `Plan_stage-2-geometry-and-basic-materials_2026-12-01_1DEE3381` | 13 | 53 | `pass` |
 | `PLAN-20261201-74587994` | Stage 1U: Unreal Engine 5.8.4 feasibility trial | `retired` | 4 | 2026-12-01T19:07:15.797528Z | `Plan_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-12-01_74587994` | 9 | 32 | `pass` |
 | `PLAN-20261201-C5F03166` | Stage 3: first body-shell checkpoint | `ready` | 3 | 2026-12-01T21:16:30.844390Z | `Plan_stage-3-first-body-shell-checkpoint_2026-12-01_C5F03166` | 11 | 54 | `pass` |
+| `PLAN-20261202-A349EE38` | Stage 3: first body-shell correction after C279 | `ready` | 3 | 2026-12-02T17:39:34.133929Z | `Plan_stage-3-first-body-shell-correction-after-c279_2026-12-02_A349EE38` | 10 | 48 | `pass` |
