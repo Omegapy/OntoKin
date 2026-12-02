@@ -542,10 +542,11 @@
       "depends_on": [
         "TASK-007"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "STATUS.md",
-        "docs/workflow/CURRENT.json"
+        "docs/workflow/CURRENT.json",
+        "docs/engineering/stage3-shell-correction-c280/INTEGRATION.json"
       ],
       "planned_targets": [
         "STATUS.md",
@@ -2016,7 +2017,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-008: acquire the lease, integrate the opening records (PR from work/c280-opening), correct STATUS's stale sentence and name the scope in CURRENT, release; then PHASE-003.",
+  "next_action": "PHASE-003: TASK-009 (focused cases and the candidate constructions), TASK-010 (tolerance rows), TASK-011 (declaration, compatibility decision, specification), TASK-012 (outline and closure checks).",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/309",
   "sources": {
     "requirements": {
@@ -2088,7 +2089,22 @@
       "role": "the scope's work branch (DEC-002): declaration, opening records, option, checks, shell, prepared project, sessions' records, checkpoint",
       "start": "423be7ac514e93895dd998da3a613ba107432b7e",
       "disposition": "active"
+    },
+    {
+      "name": "work/c280-opening",
+      "owner": "c280-5f013f5b23d0",
+      "role": "head branch of PR310 only, pushed at a08d990b",
+      "start": "a08d990b64c97f19a990c812ace8c4ab4966731e",
+      "disposition": "deleted by GitHub on merge"
     }
   ],
-  "integrations": []
+  "integrations": [
+    {
+      "name": "opening records",
+      "pull_request": "https://github.com/Omegapy/OntoKin/pull/310",
+      "merge_commit": "8daaabb4c00db44e0de05f08a38a1e481b7ae7bc",
+      "lease": "acquired 0e4c9748, released 86b6f830",
+      "record": "docs/engineering/stage3-shell-correction-c280/INTEGRATION.json"
+    }
+  ]
 }
