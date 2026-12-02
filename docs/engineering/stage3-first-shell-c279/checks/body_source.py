@@ -118,7 +118,7 @@ def front_stations():
 def rear_stations():
     a = "self.rear_axle_station"
     rows = [("rear", "0[m]", end(0.84, 0.81, 0.60, 0.38, 0.29, 0.24), None),
-            ("tail", "120[mm]", narrowed(lower(0.90, 0.16, 0.86), 0.93), None),
+            ("tail", "120[mm]", narrowed(lower(0.90, 0.20, 0.86), 0.93), None),
             ("rear-bumper", "300[mm]", lower(0.94, 0.15, 0.90), None)]
     for name, z, _, y in arch_stations(a, "rear-arch-"):
         rows.append((name, z, None, y))

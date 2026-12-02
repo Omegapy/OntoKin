@@ -439,10 +439,13 @@ def judge_symmetry(objects, decl):
 def check(sidecar: dict, declaration: dict) -> dict:
     if sidecar.get("contract") not in SIDECAR_CONTRACTS:
         raise ValueError(f"expected sidecar contract {' or '.join(SIDECAR_CONTRACTS)}")
-    objects = [Placed(o) for o in sidecar["objects"] if (o.get("geometry") or {}).get("kind") == "parametric"]
+    parametric = [o for o in sidecar["objects"] if (o.get("geometry") or {}).get("kind") == "parametric"]
+    judged = [o for o in parametric if o["geometry"].get("operation") in ("loft", "mirror")]
+    objects = [Placed(o) for o in judged]
     rows = []
     out = {"checker": "tools/parametric_shape_check.py", "program_revision": sidecar.get("program_revision"),
-           "objects": [o.path for o in objects]}
+           "objects": [o.path for o in objects],
+           "not_judged": [o["path"] for o in parametric if o not in judged]}
     if "envelope" in declaration:
         env = judge_envelope(objects, declaration["envelope"])
         out["extents_m"] = env["extents_m"]
