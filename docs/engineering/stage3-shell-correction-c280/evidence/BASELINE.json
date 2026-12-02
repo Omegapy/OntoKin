@@ -1,0 +1,225 @@
+{
+ "schema": "ontokin.c280.baseline/1",
+ "base_revision": "54d37e60198567c55b7c3cc63ed3f70642e554df",
+ "c279_outputs": {
+  "manifest": "docs/engineering/stage3-first-shell-c279/evidence/OUTPUTS.json",
+  "manifest_sha256": "c66cbb466d781a78dbb3b8a76e5e4fd323a8b9d229bdd0199d0f62c679ebfffe",
+  "checked": 239,
+  "matched": 239,
+  "missing": [],
+  "differing": [],
+  "bytes": 1318431581
+ },
+ "judged_shell": {
+  "program_revision": "sha256:c48a2aaa138a2dff326b578b6c5ba80191f39181493f8b12c3ea144e2f173934",
+  "glb_sha256": "1e936bc12cfeab768fa8ce98fbe2ab3328b2ddd5993764bd9e9ad24a23367d3d",
+  "sidecar_sha256": "44ce6c54266c0a6fb1f4b63b1c4c5eeafa5c7734fb43bfc45d722bd25f73d03d",
+  "views_image_sha256": "ad357438a0f2db2db97a4bc51ead29f58318193bc17efb9b513aca343593bf8b",
+  "highlight_image_sha256": "sha256:3cbb6913a068a8ff24f4cbdabaf9d12f7e3b6015c9c5264749106bbf1fd39ff7",
+  "bundle": "docs/engineering/stage3-first-shell-c279/evidence/judged-bundle.json",
+  "bundle_sha256": "e9e17a7dbfccfa859e6b32eb8cf2482c2a8c13c09a45c48d244f20d1b534202b",
+  "delivered_again_by": "docs/engineering/stage3-first-shell-c279/regenerate.py at the base revision",
+  "matches_c279_manifest": true,
+  "views_byte_identical": {
+   "views": true,
+   "highlight": true
+  },
+  "dimensions": {
+   "wheelbase_m": 2.7,
+   "overall_height_m": 1.5,
+   "arch_crown_clearance_m": 0.06
+  }
+ },
+ "diagnostics": {
+  "label": "diagnostics of C279's checks/view_measures.py on the judged delivery; no tolerance row, no verdict",
+  "script": "docs/engineering/stage3-first-shell-c279/checks/view_measures.py",
+  "script_sha256": "a2a5476e046704dbe187441f487a98dba6a2777531b83e28ffdaa2a1a6e4eb8f",
+  "identical_to_c279_record": true,
+  "sections_with_vertical_tangent_forced_zero_on_a_slope": [
+   {
+    "part": "car.cabin",
+    "section": "windshield-low",
+    "station_m": 2.8832,
+    "top_centre_y_m": 1.0824,
+    "top_centre_chord_slope": -1.165,
+    "factors_xyz": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "silhouette_slope_at_station": -0.083
+   },
+   {
+    "part": "car.front_body",
+    "section": "bumper",
+    "station_m": 4.1,
+    "top_centre_y_m": 0.82,
+    "top_centre_chord_slope": -0.215,
+    "factors_xyz": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "silhouette_slope_at_station": -0.042
+   },
+   {
+    "part": "car.front_body",
+    "section": "nose",
+    "station_m": 4.28,
+    "top_centre_y_m": 0.78,
+    "top_centre_chord_slope": -0.267,
+    "factors_xyz": [
+     0.3993,
+     0.0,
+     1.0
+    ],
+    "silhouette_slope_at_station": -0.037
+   },
+   {
+    "part": "car.rear_body",
+    "section": "tail",
+    "station_m": 0.12,
+    "top_centre_y_m": 0.9,
+    "top_centre_chord_slope": 0.333,
+    "factors_xyz": [
+     0.3679,
+     0.0,
+     1.0
+    ],
+    "silhouette_slope_at_station": 0.05
+   },
+   {
+    "part": "car.rear_body",
+    "section": "rear-bumper",
+    "station_m": 0.3,
+    "top_centre_y_m": 0.94,
+    "top_centre_chord_slope": 0.134,
+    "factors_xyz": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "silhouette_slope_at_station": 0.01
+   }
+  ],
+  "centre_line_ridge": [
+   {
+    "part": "car.front_body",
+    "end": "max_z_end",
+    "end_z_m": 4.4,
+    "vertices": 139,
+    "angle_between_halves_deg": {
+     "min": 13.75,
+     "max": 15.37,
+     "mean": 14.52
+    }
+   },
+   {
+    "part": "car.rear_body",
+    "end": "min_z_end",
+    "end_z_m": 0.0,
+    "vertices": 126,
+    "angle_between_halves_deg": {
+     "min": 13.72,
+     "max": 15.37,
+     "mean": 14.5
+    }
+   }
+  ],
+  "terraces": [
+   {
+    "z_m": 2.877,
+    "y_m": 1.083,
+    "slope": -0.083,
+    "part": "car.cabin"
+   }
+  ]
+ },
+ "overshoot_case": {
+  "example": "examples/authoring/curved-panel/bundle.json",
+  "bundle_sha256": "b3867341d3b39329e5c58dbaedddd0ff80bd9e8384850875477b703b7fbd1a45",
+  "program_revision": "sha256:f7a8e801b11013fe3ccc0e0c7ddd0af2cddf253d46451aab6616a982a9b0f072",
+  "object": "panel",
+  "highest_knot_world_y_m": 1.38,
+  "surface_highest_y_m": 1.3939793232083317,
+  "departure_m": 0.01397932320833184,
+  "measured_by": "tools/parametric_shape_check.py (run at_most, axis y)",
+  "note": "the overshoot of the smooth rule next to a smooth knot or section whose neighbours lie at one height (parametric specification, section 11); C277 recorded about 14 mm"
+ },
+ "existing_examples": {
+  "built_by": "docs/engineering/stage3-first-shell-c279/checks/byte_identity.py --checkout .",
+  "all_identical_to_c279": true,
+  "examples": {
+   "curved-panel": {
+    "program_revision": "sha256:f7a8e801b11013fe3ccc0e0c7ddd0af2cddf253d46451aab6616a982a9b0f072",
+    "glb_sha256": "67b44aa14548c08cdd8de1097ff6ba306e6beb919f928cb8d12ad89384c9f498",
+    "glb_bytes": 407872,
+    "sidecar_sha256": "e5f23edf034972b8b6746ec82fee59623f3d43553fe285046b542802fd02bca3",
+    "sidecar_contract": "ontokin.semantic-export/0.2",
+    "c279_glb_sha256": "67b44aa14548c08cdd8de1097ff6ba306e6beb919f928cb8d12ad89384c9f498",
+    "c279_sidecar_sha256": "e5f23edf034972b8b6746ec82fee59623f3d43553fe285046b542802fd02bca3",
+    "identical": true
+   },
+   "design-targets": {
+    "program_revision": "sha256:17f270eafeb518b96f8ef80575432597d157b9699a6882d14bb98109f4da9dda",
+    "glb_sha256": "bf3d84411693b32891b58272a11f64b400acb4669b487280ff7d157768af0c25",
+    "glb_bytes": 924,
+    "sidecar_sha256": "3fcab88b7304a040d49e2aff1d047f656eaae53a1772e7b892229eebd322423f",
+    "sidecar_contract": "ontokin.semantic-export/0.2",
+    "c279_glb_sha256": "bf3d84411693b32891b58272a11f64b400acb4669b487280ff7d157768af0c25",
+    "c279_sidecar_sha256": "3fcab88b7304a040d49e2aff1d047f656eaae53a1772e7b892229eebd322423f",
+    "identical": true
+   },
+   "instrument-housing": {
+    "program_revision": "sha256:4271b7df4085073d799d33b5eaa3e806e5fdbf9e045758975429b37266a54821",
+    "glb_sha256": "aa7a249382398305de9e9fc7b36a9d05ca80968058822d713111964417b31b32",
+    "glb_bytes": 169668,
+    "sidecar_sha256": "5eeadf94efdfbe49148267b71043b0787a53370760dfd909af08469ee072cf0a",
+    "sidecar_contract": "ontokin.semantic-export/0.2",
+    "c279_glb_sha256": "aa7a249382398305de9e9fc7b36a9d05ca80968058822d713111964417b31b32",
+    "c279_sidecar_sha256": "5eeadf94efdfbe49148267b71043b0787a53370760dfd909af08469ee072cf0a",
+    "identical": true
+   },
+   "material-set": {
+    "program_revision": "sha256:d0a693b6b327d645050ad65ac1e5381997a4324a24ad2ec2e24f9126b17a7022",
+    "glb_sha256": "b4b3bbb9dff6eb3d38b0fa37afd9ffb1c27ffa889e4375bf463a951f16422ef5",
+    "glb_bytes": 953120,
+    "sidecar_sha256": "0ff3eae7e0a27a0a64fb6b675cfbd5c22484b2cdd629eda5cf5bede0cc6c89c6",
+    "sidecar_contract": "ontokin.semantic-export/0.2",
+    "c279_glb_sha256": "b4b3bbb9dff6eb3d38b0fa37afd9ffb1c27ffa889e4375bf463a951f16422ef5",
+    "c279_sidecar_sha256": "0ff3eae7e0a27a0a64fb6b675cfbd5c22484b2cdd629eda5cf5bede0cc6c89c6",
+    "identical": true
+   },
+   "static-assembly": {
+    "program_revision": "sha256:677ec9bd2fe5785fe9c43adacd7f2af0b777c86efb15eb962a3cc337354f099a",
+    "glb_sha256": "655a329a5759111db9a44dddc527407df47d2cf25ef93ae93ab1c0e1883d3e66",
+    "glb_bytes": 4368172,
+    "sidecar_sha256": "0d441d271549aa1c0190c9c0768a361ce2b3f19b632cd64ec15653de2752f600",
+    "sidecar_contract": "ontokin.semantic-export/0.2",
+    "c279_glb_sha256": "655a329a5759111db9a44dddc527407df47d2cf25ef93ae93ab1c0e1883d3e66",
+    "c279_sidecar_sha256": "0d441d271549aa1c0190c9c0768a361ce2b3f19b632cd64ec15653de2752f600",
+    "identical": true
+   },
+   "wheel-tire": {
+    "program_revision": "sha256:1c3c52f9a764bb8fff89b32d74f3e7a4fa7c8e841010eba66932b3de08c505e2",
+    "glb_sha256": "50e0a2463eb5952e36843d3038f4b965ff458601b25f07a842f4063f740ab869",
+    "glb_bytes": 808504,
+    "sidecar_sha256": "a1d12e6dddd5dac9e5b9f3c69dab5749b3976ff1b252c635a2eb0ecaefb7eece",
+    "sidecar_contract": "ontokin.semantic-export/0.2",
+    "c279_glb_sha256": "50e0a2463eb5952e36843d3038f4b965ff458601b25f07a842f4063f740ab869",
+    "c279_sidecar_sha256": "a1d12e6dddd5dac9e5b9f3c69dab5749b3976ff1b252c635a2eb0ecaefb7eece",
+    "identical": true
+   }
+  }
+ },
+ "sources_naming_bounded": {
+  "examples/authoring/body-section/main.ok": "c402b54f7c7372843851b3ad4e7df32e4d3c5707e66eb2dd340580e552f7b62a",
+  "examples/authoring/body-section/bundle.json": "555f324a53f791f453afe953c6eab7a24469ddaf3e371c2b96a444dc46839ef9",
+  "examples/authoring/compact-car-shell/main.ok": "bf3dd93d9d75671b2162caa0d15fd9a0c723850341f2dea43bcc2e82c42eec6b",
+  "examples/authoring/compact-car-shell/bundle.json": "e17365849759fa240230652a09d66c5451d7272a788aaa16c6f7d0ef38bab639",
+  "docs/engineering/stage3-first-shell-c279/evidence/judged-bundle.json": "e9e17a7dbfccfa859e6b32eb8cf2482c2a8c13c09a45c48d244f20d1b534202b"
+ },
+ "sources_not_naming_bounded": {
+  "examples/authoring/instrument-housing/main.ok": "7ecd67a15e2bce215d6fa15af221387d286d12af9a42ff6aaad4f1c3089531e2"
+ }
+}
