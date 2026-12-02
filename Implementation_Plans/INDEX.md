@@ -14,3 +14,4 @@
 | `PLAN-20261130-50B5C661` | Authoring loop on the keyed rack and direction adoption | `retired` | 4 | 2026-11-30T23:19:42.924075Z | `Plan_authoring-loop-on-the-keyed-rack-and-direction-adoption_2026-11-30_50B5C661` | 11 | 48 | `pass` |
 | `PLAN-20261201-1DEE3381` | Stage 2: geometry and basic materials | `retired` | 4 | 2026-12-01T19:07:10.862056Z | `Plan_stage-2-geometry-and-basic-materials_2026-12-01_1DEE3381` | 13 | 53 | `pass` |
 | `PLAN-20261201-74587994` | Stage 1U: Unreal Engine 5.8.4 feasibility trial | `retired` | 4 | 2026-12-01T19:07:15.797528Z | `Plan_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-12-01_74587994` | 9 | 32 | `pass` |
+| `PLAN-20261201-C5F03166` | Stage 3: first body-shell checkpoint | `ready` | 3 | 2026-12-01T21:16:30.844390Z | `Plan_stage-3-first-body-shell-checkpoint_2026-12-01_C5F03166` | 11 | 54 | `pass` |
