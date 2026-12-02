@@ -71,6 +71,25 @@ def materials_agree(part: dict) -> list:
     return out
 
 
+def observations(folder: Path, run: dict) -> list:
+    """What the route did that C278 did not test, as observed in the editor's log and the project's hashes."""
+    import re
+    text = (folder / "run" / "editor-stdout.log").read_text(encoding="utf-8", errors="replace")
+    full = [int(n) for n in re.findall(r"LogStaticMesh: Adjacency \[[^]]*\], tris: (\d+)", text)]
+    fallback = [int(n) for n in re.findall(r"LogStaticMesh: Fallback \[[^]]*\], num tris: (\d+)", text)]
+    changed = sorted(k for k, v in run["project_files_before"].items() if run["project_files_after"].get(k) != v)
+    return [
+        {"what": "Interchange built Nanite meshes for every imported part",
+         "input_triangles_per_mesh": sorted(full), "fallback_triangles_per_mesh": sorted(fallback),
+         "consequence": "the editor script's per-part 'triangles' reads the static mesh's section, which is the Nanite "
+                        "fallback; the full input counts in the log equal the GLB's primitives (161,472, 164,836, 13,824, 16,896)"},
+        {"what": "the editor rewrote project files during the run", "changed": changed,
+         "added": len(run["project_files_added"]),
+         "note": "configuration and derived-data files; the imported assets were not saved"},
+        {"what": "open surfaces", "note": "the body's clay material instances report two_sided true; the wheels' are false, as in the GLB"},
+    ]
+
+
 def unreal(folder: Path, results: dict) -> dict:
     run = load(folder / "RUN-IMPORT.json")
     shell = load(folder / "run" / "import-shell.json")
@@ -96,7 +115,8 @@ def unreal(folder: Path, results: dict) -> dict:
               "identity": {"parts_found": len(shell["parts"]), "problems": shell.get("identity_problems"),
                            "lookup_entries": len((lookup or {}).get("lookup", {}))},
               "materials": materials, "body_materials_compared": len(body),
-              "renders": shell.get("renders"), "import_log_ok": (log or {}).get("ok")}
+              "renders": shell.get("renders"), "import_log_ok": (log or {}).get("ok"),
+              "observations": observations(folder, run)}
     record["passed"] = (run["editor_matches_c278_pin"] and record["glb_is_delivered_glb"]
                         and all(r["within_E1"] for r in rows.values())
                         and (shell.get("mirrored_control") or {}).get("fails_as_it_should") is True
