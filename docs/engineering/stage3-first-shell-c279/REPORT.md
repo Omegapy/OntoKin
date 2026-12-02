@@ -207,7 +207,9 @@ one host with one model, not a scale limit, a benchmark or an advantage.
   - 610,660 triangles of 2,000,000; 1,075,426 tessellation units of 4,000,000; a memory estimate of
     12.9 MB of 256 MiB.
   - A GLB of 15.4 MB.
-- **Tool results.** Every tool result is within the 16,384-byte bound; the largest is 12,237 bytes.
+- **Tool results.** Every delivered tool result is within the 16,384-byte bound; the largest is
+  12,237 bytes. Four `inspect` requests whose results would have exceeded it were refused with
+  `result_too_large` (see "Failures and interrupted runs").
 - **Edit to preview.** From an accepted construction or edit to the next preview image: 24.2 to
   31.1 s. The preview call itself takes 23.0 to 23.7 s.
 - **Counted actions.** On the starting project, in one process, an `instantiate` counts 57,470 to

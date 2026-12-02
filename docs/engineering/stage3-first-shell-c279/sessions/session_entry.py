@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Build a session's entry for evidence/SESSIONS.json from its raw records (C279, TASK-039; C277's form, this copy is C279's own).
 
-    python3 docs/engineering/stage3-first-shell-c279/sessions/session_entry.py SESSION_DIR PHASE
+    python3 docs/engineering/stage3-first-shell-c279/sessions/session_entry.py SESSION_DIR PHASE [EARLIER_SESSION_DIR ...]
+
+EARLIER_SESSION_DIR names each earlier session whose store this session continued (for session 3,
+the directories of sessions 1 and 2), so that their edits are attributed to them.
 
 Reads SESSION-RECORD.json, given.json and VERIFY.json (run verify_session.py first) of one session
 directory outside the checkout and prints the entry in the form of session 1's: identity, limits,
@@ -73,9 +76,20 @@ def entry(directory: Path, phase: str, earlier: dict | None = None) -> dict:
             "final_report": final, "raw": {"location_label": f"OntoKin-local/c279/sessions/{directory.name}/", **raw}}
 
 
+def earlier_edits(directories: list) -> dict:
+    """Map each request id that the model made in an earlier session to that session's number."""
+    earlier = {}
+    for directory in directories:
+        made = entry(Path(directory), "", earlier)
+        for edit in made["edits_in_store"]:
+            if edit["by"] == f"the model, session {made['session']}":
+                earlier[edit["request_id"]] = made["session"]
+    return earlier
+
+
 def main(argv=None) -> int:
     args = sys.argv[1:] if argv is None else argv
-    print(json.dumps(entry(Path(args[0]), args[1]), indent=1, ensure_ascii=False))
+    print(json.dumps(entry(Path(args[0]), args[1], earlier_edits(args[2:])), indent=1, ensure_ascii=False))
     return 0
 
 

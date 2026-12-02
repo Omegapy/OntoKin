@@ -33,3 +33,15 @@ The Director's response to [REVIEW.md](REVIEW.md), the independent review of `18
 The reviewer's verdict on check 6 was "fail, on incomplete evidence only", because the web viewer
 had not been run. The viewer has now been run. Its result and the differences seen are recorded for
 the re-review.
+
+## Re-review
+
+The same reviewer accepted `801c5019` in [REVIEW-2.md](REVIEW-2.md). All four mandatory findings
+are closed, and its six rubric verdicts now match the Director's: fail, fail, fail, pass, pass,
+pass. It left two advisory follow-ups, both handled in the next commit:
+
+- **R1.** REPORT.md's measures now say that every delivered tool result is within the bound, and
+  that four requests whose results would have exceeded it were refused.
+- **N1.** `sessions/session_entry.py` takes the earlier sessions' directories, so its documented
+  command reproduces the committed attribution. `sessions/test_session_entry.py` checks that
+  against SESSIONS.json.
