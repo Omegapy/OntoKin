@@ -1,0 +1,32 @@
+ontokin "0.2";
+module CompactCarDimensions @ "compact-car-dimensions";
+profile "parametric-0.1";
+import targets @ "targets" from "ontokin.compact-car-targets" version "0.1.0"
+    digest "sha256:0dd8f5785fe2416250412aaeb437f1e46baec1fa62378cef159efc8af240667d";
+
+// C279 (TASK-020, REQ-016): the body's named dimensions. The class extends the compact car's design
+// targets unchanged and declares, as derived values with no authored literal, every dependency the
+// body section and the shell rely on. The car's frame: X across (left positive), Y up from the
+// ground, Z along the car from the rear end (z = 0) to the front end (z = overall_length). These are
+// proposals for an original design, not measurements of a production vehicle; the nominal tire
+// diameter is a calculated value, not a loaded rolling diameter.
+
+public class CompactCarDimensions @ "compact-car-dimensions" extends targets.CompactCarTargets {
+    // Two styling dimensions of the wheel arch, which have no counterpart among the targets.
+    public param arch_crown_clearance @ "arch-crown-clearance": Length = 45[mm];
+    public param arch_minimum_clearance @ "arch-minimum-clearance": Length = 20[mm];
+    // The tire and the axles.
+    public derive tire_radius @ "tire-radius": Length = self.tire_nominal_diameter / 2;
+    public derive hub_height @ "hub-height": Length = self.tire_radius;
+    public derive rear_axle_station @ "rear-axle-station": Length = self.rear_overhang;
+    public derive front_axle_station @ "front-axle-station": Length = self.rear_overhang + self.wheelbase;
+    public derive front_wheel_offset @ "front-wheel-offset": Length = self.front_track / 2;
+    public derive rear_wheel_offset @ "rear-wheel-offset": Length = self.rear_track / 2;
+    // The body's envelope.
+    public derive half_width @ "half-width": Length = self.body_width / 2;
+    public derive roof_height @ "roof-height": Length = self.overall_height;
+    public derive underside_height @ "underside-height": Length = self.ground_clearance;
+    // The wheel arch: centred on the axle, its crown clearance above the tire's nominal radius.
+    public derive arch_radius @ "arch-radius": Length = self.tire_radius + self.arch_crown_clearance;
+    override geometry = empty();
+}

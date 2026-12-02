@@ -1,0 +1,48 @@
+{
+ "schema": "ontokin.c279.body-section-boundaries/1",
+ "command": ".venv/bin/python -B docs/engineering/stage3-first-shell-c279/checks/section_controls.py ../OntoKin-local/c279/body-section/bounded-trial-4 --output ../OntoKin-local/c279/body-section/bounded-trial-4-controls.json",
+ "output": {
+  "file": "OntoKin-local/c279/body-section/bounded-trial-4-controls.json",
+  "sha256": "cfffe3c7777ab84d96f4fdbcc4f6de66dfd682b1b4fd8ad331e6d22d6a6e841c",
+  "bytes": 5270
+ },
+ "rows_on_the_delivery": "BODY-SECTION-SHAPE.json, final trial: B1 at the cowl, B1 and S1 of each mirror, the symmetry of the extents, and the normals (T8 inside smooth regions, T9 across declared sharp edges; the independent checker) pass at the four sets",
+ "controls": {
+  "base": {
+   "B2 axle displaced 2 mm": true,
+   "B1 cabin placement moved 0.1 mm": true,
+   "mirror boundary moved 0.1 mm off the plane": true
+  },
+  "both": {
+   "B2 axle displaced 2 mm": true,
+   "B1 cabin placement moved 0.1 mm": true,
+   "mirror boundary moved 0.1 mm off the plane": true
+  },
+  "height": {
+   "B2 axle displaced 2 mm": true,
+   "B1 cabin placement moved 0.1 mm": true,
+   "mirror boundary moved 0.1 mm off the plane": true
+  },
+  "wheelbase": {
+   "B2 axle displaced 2 mm": true,
+   "B1 cabin placement moved 0.1 mm": true,
+   "mirror boundary moved 0.1 mm off the plane": true
+  }
+ },
+ "all_controls_failed_as_they_should": true,
+ "cowl": {
+  "what": "the boundary between the two components; each loft ends there with its own one-sided across tangent",
+  "max_corner_normal_angle_deg": {
+   "base": 29.5899,
+   "both": 30.1798,
+   "height": 31.8719,
+   "wheelbase": 27.8926
+  },
+  "by_height_at_the_base_set": {
+   "top (y >= 0.85 m)": "median 28.6, max 29.6 degrees: the windshield's base meeting the hood",
+   "side (0.2 to 0.85 m)": "median 0.67, max 3.6 degrees",
+   "floor (y < 0.2 m)": "median 0.0, max 2.3 degrees"
+  },
+  "declaration": "a component boundary is declared a panel joint: a crease across the top and a tangent break of at most a few degrees on the sides and the floor; positions agree (B1). The views judge its appearance (RUBRIC.md, shared boundaries)."
+ }
+}

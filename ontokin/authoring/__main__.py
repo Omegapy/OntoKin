@@ -73,6 +73,15 @@ def main(argv=None) -> int:
     smoke.add_argument("--store", required=True, type=Path)
     smoke.add_argument("--project", required=True)
     smoke.add_argument("--outputs", required=True, type=Path)
+    highlight = sub.add_parser("highlight", help="render the highlight-line view of an accepted revision (host command)")
+    highlight.add_argument("--store", required=True, type=Path)
+    highlight.add_argument("--project", required=True)
+    highlight.add_argument("--outputs", required=True, type=Path)
+    highlight.add_argument("--blender", required=True, help="the pinned Blender executable")
+    highlight.add_argument("--revision", help="an accepted revision; the accepted one by default")
+    highlight.add_argument("--directory", required=True, type=Path, help="a host directory for the views, outside the adapter")
+    highlight.add_argument("--framing-of", help="keep the framing of an earlier view (its image name) for a comparable pair")
+    highlight.add_argument("--render-timeout", type=float, default=300.0)
     sub.add_parser("card", help="print the card")
     docs = sub.add_parser("docs", help="write or check the generated card and help topics")
     docs.add_argument("directory", type=Path)
@@ -92,6 +101,8 @@ def main(argv=None) -> int:
         with AuthoringInterface.create_project(args.store, args.project, bundle, outputs=args.outputs) as interface:
             print(json.dumps({"project": args.project, "accepted_revision": interface.accepted()}))
         return 0
+    if args.command == "highlight":
+        return highlight_command(args)
     if (args.fault_plan or args.render_fault) and os.environ.get(FAULT_SWITCH) != "1":
         parser.error(f"--fault-plan and --render-fault are for executed protocol cases only; set {FAULT_SWITCH}=1")
     from .mcp_server import serve_stdio
@@ -108,6 +119,32 @@ def main(argv=None) -> int:
         interface.close()
         if log is not None:
             log.close()
+    return 0
+
+
+def highlight_command(args) -> int:
+    """The highlight-line view (C279, DEC-014): a host diagnostic; the adapter's tool list is unchanged."""
+    from .highlight import HighlightRenderer
+    from .interface import AuthoringInterface
+    from .preview import RenderFailure
+    renderer = HighlightRenderer(Path(args.blender), args.directory, render_timeout=args.render_timeout)
+    framing = None
+    if args.framing_of:
+        earlier = next((e for e in renderer.index() if e["image"] == args.framing_of), None)
+        if earlier is None:
+            print(json.dumps({"outcome": "refused", "reason": f"no earlier view named {args.framing_of}"}))
+            return 2
+        framing = earlier["camera"]
+    with AuthoringInterface(args.store, args.project, args.outputs) as interface:
+        revision = args.revision or interface.accepted()
+        try:
+            entry = renderer.render(interface, revision, framing)
+        except RenderFailure as failure:
+            print(json.dumps({"outcome": "failed", "reason": failure.reason, "message": failure.message,
+                              "registered": False}))
+            return 1
+    print(json.dumps({"outcome": "rendered", **{k: entry[k] for k in ("revision", "glb_sha256", "image", "image_sha256",
+                                                                       "state", "framing_state", "settings_sha256")}}))
     return 0
 
 

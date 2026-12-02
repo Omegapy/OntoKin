@@ -1,0 +1,221 @@
+ontokin "0.2";
+module BodySection @ "body-section";
+profile "parametric-0.1";
+import dims @ "dimensions" from "ontokin.compact-car-dimensions" version "0.1.0"
+    digest "sha256:ebceca35d29818fe195ef4b42bd5414980ce4aa682a372707d9ad3ddac67a881";
+
+// C279 step 2 (TASK-021): a small representative body section of the original compact car, at the
+// car's scale: the front body with its front wheel arch, and a strip of the cabin (roof, windshield
+// and cowl) above and behind it, joined at the cowl. Written by
+// docs/engineering/stage3-first-shell-c279/checks/body_source.py with the shape-control means
+// "bounded". Every dimension that has a counterpart among the design targets comes from the named
+// dimensions of the object `car`; the styling heights are fixed. Not a production vehicle.
+
+// The front body: hood, fenders, the front wheel arch and the nose.
+public class FrontBody @ "front-body" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param front_axle_station @ "front-axle-station": Length = 3450[mm];
+    public param front_overhang @ "front-overhang": Length = 850[mm];
+    public param half_width @ "half-width": Length = 900[mm];
+    public param ground_clearance @ "ground-clearance": Length = 140[mm];
+    public param hub_height @ "hub-height": Length = 315.95[mm];
+    public param arch_radius @ "arch-radius": Length = 360.95[mm];
+    geometry = mirror("front-body-whole", section_loft("front-body", "open_surface", "none", 29, 29,
+        material("clay", rgba(0.62, 0.6, 0.57, 1), 0.0, 0.55),
+        section("cowl", self.front_axle_station - self.arch_radius - 120[mm], cubic_profile("open",
+                knot("top-centre", vec3(0[m], 900[mm], 0[m]), "bounded"),
+                knot("top-edge", vec3(self.half_width - 130[mm], 900[mm], 0[m]), "bounded"),
+                knot("shoulder", vec3(self.half_width - 35[mm], 875[mm], 0[m]), "bounded"),
+                knot("side", vec3(self.half_width, 720[mm], 0[m]), "bounded"),
+                knot("arch", vec3(self.half_width - 4[mm], 340[mm], 0[m]), "bounded"),
+                knot("rocker", vec3(self.half_width - 25[mm], 220[mm], 0[m]), "bounded"),
+                knot("floor-outer", vec3(self.half_width - 250[mm], self.ground_clearance, 0[m]), "bounded"),
+                knot("floor-centre", vec3(0.2[mm], self.ground_clearance, 0[m]), "bounded")), "bounded"),
+        section("front-arch-0", self.front_axle_station + -0.9510565162951535 * self.arch_radius, cubic_profile("open",
+                knot("top-centre", vec3(0[m], 860[mm], 0[m]), "bounded"),
+                knot("top-edge", vec3(self.half_width - 150[mm], 860[mm], 0[m]), "bounded"),
+                knot("shoulder", vec3(self.half_width - 35[mm], 835[mm], 0[m]), "bounded"),
+                knot("side", vec3(self.half_width, 720[mm], 0[m]), "bounded"),
+                knot("arch", vec3(self.half_width - 4[mm], self.hub_height + 0.30901699437494745 * self.arch_radius, 0[m]), "bounded"),
+                knot("rocker", vec3(self.half_width - 25[mm], 220[mm], 0[m]), "bounded"),
+                knot("floor-outer", vec3(self.half_width - 250[mm], self.ground_clearance, 0[m]), "bounded"),
+                knot("floor-centre", vec3(0.2[mm], self.ground_clearance, 0[m]), "bounded")), "bounded"),
+        section("front-arch-1", self.front_axle_station + -0.7071067811865475 * self.arch_radius, cubic_profile("open",
+                knot("top-centre", vec3(0[m], 860[mm], 0[m]), "bounded"),
+                knot("top-edge", vec3(self.half_width - 150[mm], 860[mm], 0[m]), "bounded"),
+                knot("shoulder", vec3(self.half_width - 35[mm], 835[mm], 0[m]), "bounded"),
+                knot("side", vec3(self.half_width, 720[mm], 0[m]), "bounded"),
+                knot("arch", vec3(self.half_width - 4[mm], self.hub_height + 0.7071067811865476 * self.arch_radius, 0[m]), "bounded"),
+                knot("rocker", vec3(self.half_width - 25[mm], 220[mm], 0[m]), "bounded"),
+                knot("floor-outer", vec3(self.half_width - 250[mm], self.ground_clearance, 0[m]), "bounded"),
+                knot("floor-centre", vec3(0.2[mm], self.ground_clearance, 0[m]), "bounded")), "bounded"),
+        section("front-arch-2", self.front_axle_station, cubic_profile("open",
+                knot("top-centre", vec3(0[m], 860[mm], 0[m]), "bounded"),
+                knot("top-edge", vec3(self.half_width - 150[mm], 860[mm], 0[m]), "bounded"),
+                knot("shoulder", vec3(self.half_width - 35[mm], 835[mm], 0[m]), "bounded"),
+                knot("side", vec3(self.half_width, 720[mm], 0[m]), "bounded"),
+                knot("arch", vec3(self.half_width - 4[mm], self.hub_height + 1.0 * self.arch_radius, 0[m]), "bounded"),
+                knot("rocker", vec3(self.half_width - 25[mm], 220[mm], 0[m]), "bounded"),
+                knot("floor-outer", vec3(self.half_width - 250[mm], self.ground_clearance, 0[m]), "bounded"),
+                knot("floor-centre", vec3(0.2[mm], self.ground_clearance, 0[m]), "bounded")), "bounded"),
+        section("front-arch-3", self.front_axle_station + 0.7071067811865475 * self.arch_radius, cubic_profile("open",
+                knot("top-centre", vec3(0[m], 860[mm], 0[m]), "bounded"),
+                knot("top-edge", vec3(self.half_width - 150[mm], 860[mm], 0[m]), "bounded"),
+                knot("shoulder", vec3(self.half_width - 35[mm], 835[mm], 0[m]), "bounded"),
+                knot("side", vec3(self.half_width, 720[mm], 0[m]), "bounded"),
+                knot("arch", vec3(self.half_width - 4[mm], self.hub_height + 0.7071067811865476 * self.arch_radius, 0[m]), "bounded"),
+                knot("rocker", vec3(self.half_width - 25[mm], 220[mm], 0[m]), "bounded"),
+                knot("floor-outer", vec3(self.half_width - 250[mm], self.ground_clearance, 0[m]), "bounded"),
+                knot("floor-centre", vec3(0.2[mm], self.ground_clearance, 0[m]), "bounded")), "bounded"),
+        section("front-arch-4", self.front_axle_station + 0.9510565162951535 * self.arch_radius, cubic_profile("open",
+                knot("top-centre", vec3(0[m], 860[mm], 0[m]), "bounded"),
+                knot("top-edge", vec3(self.half_width - 150[mm], 860[mm], 0[m]), "bounded"),
+                knot("shoulder", vec3(self.half_width - 35[mm], 835[mm], 0[m]), "bounded"),
+                knot("side", vec3(self.half_width, 720[mm], 0[m]), "bounded"),
+                knot("arch", vec3(self.half_width - 4[mm], self.hub_height + 0.30901699437494745 * self.arch_radius, 0[m]), "bounded"),
+                knot("rocker", vec3(self.half_width - 25[mm], 220[mm], 0[m]), "bounded"),
+                knot("floor-outer", vec3(self.half_width - 250[mm], self.ground_clearance, 0[m]), "bounded"),
+                knot("floor-centre", vec3(0.2[mm], self.ground_clearance, 0[m]), "bounded")), "bounded"),
+        section("bumper", self.front_axle_station + self.front_overhang - 300[mm], cubic_profile("open",
+                knot("top-centre", vec3(0[m], 820[mm], 0[m]), "bounded"),
+                knot("top-edge", vec3(self.half_width - 160[mm], 820[mm], 0[m]), "bounded"),
+                knot("shoulder", vec3(self.half_width - 35[mm], 800[mm], 0[m]), "bounded"),
+                knot("side", vec3(self.half_width, 720[mm], 0[m]), "bounded"),
+                knot("arch", vec3(self.half_width - 4[mm], 340[mm], 0[m]), "bounded"),
+                knot("rocker", vec3(self.half_width - 25[mm], 220[mm], 0[m]), "bounded"),
+                knot("floor-outer", vec3(self.half_width - 250[mm], self.ground_clearance, 0[m]), "bounded"),
+                knot("floor-centre", vec3(0.2[mm], self.ground_clearance, 0[m]), "bounded")), "bounded"),
+        section("nose", self.front_axle_station + self.front_overhang - 120[mm], cubic_profile("open",
+                knot("top-centre", vec3(0[m], 780[mm], 0[m]), "bounded"),
+                knot("top-edge", vec3(0.93 * (self.half_width - 180[mm]), 780[mm], 0[m]), "bounded"),
+                knot("shoulder", vec3(0.93 * (self.half_width - 35[mm]), 750[mm], 0[m]), "bounded"),
+                knot("side", vec3(0.93 * (self.half_width), 720[mm], 0[m]), "bounded"),
+                knot("arch", vec3(0.93 * (self.half_width - 4[mm]), 340[mm], 0[m]), "bounded"),
+                knot("rocker", vec3(0.93 * (self.half_width - 25[mm]), 220[mm], 0[m]), "bounded"),
+                knot("floor-outer", vec3(0.93 * (self.half_width - 250[mm]), self.ground_clearance, 0[m]), "bounded"),
+                knot("floor-centre", vec3(0.93 * (0.2[mm]), self.ground_clearance, 0[m]), "bounded")), "bounded"),
+        section("front", self.front_axle_station + self.front_overhang, cubic_profile("open",
+                knot("top-centre", vec3(0[m], 740[mm], 0[m]), "bounded"),
+                knot("top-edge", vec3(0.2[mm], 740[mm], 0[m]), "bounded"),
+                knot("shoulder", vec3(0.4[mm], 710[mm], 0[m]), "bounded"),
+                knot("side", vec3(0.5[mm], 560[mm], 0[m]), "bounded"),
+                knot("arch", vec3(0.4[mm], 360[mm], 0[m]), "bounded"),
+                knot("rocker", vec3(0.3[mm], 270[mm], 0[m]), "bounded"),
+                knot("floor-outer", vec3(0.25[mm], 222[mm], 0[m]), "bounded"),
+                knot("floor-centre", vec3(0.2[mm], 220[mm], 0[m]), "bounded")), "bounded"),
+        opening("front-arch", "front-arch-0", "front-arch-4", "arch", "floor-outer")),
+        "yz", "top-centre", "smooth");
+    appearance = rgba(0.62, 0.6, 0.57, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset, quat(1, 0, 0, 0));
+    }
+}
+
+// A strip of the cabin: roof, windshield and cowl.
+public class CabinStrip @ "cabin-strip" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param rear_axle_station @ "rear-axle-station": Length = 850[mm];
+    public param front_axle_station @ "front-axle-station": Length = 3450[mm];
+    public param half_width @ "half-width": Length = 900[mm];
+    public param roof_height @ "roof-height": Length = 1450[mm];
+    public param ground_clearance @ "ground-clearance": Length = 140[mm];
+    public param arch_radius @ "arch-radius": Length = 360.95[mm];
+    geometry = mirror("cabin-strip-whole", section_loft("cabin-strip", "open_surface", "none", 29, 29,
+        material("clay", rgba(0.62, 0.6, 0.57, 1), 0.0, 0.55),
+        section("roof-rear", self.rear_axle_station + self.arch_radius + 120[mm] + 0.4 * ((self.front_axle_station - self.arch_radius - 120[mm]) - (self.rear_axle_station + self.arch_radius + 120[mm])), cubic_profile("open",
+                knot("top-centre", vec3(0[m], 920[mm] + 1.0 * (self.roof_height - 920[mm]), 0[m]), "bounded"),
+                knot("top-edge", vec3(self.half_width - 240[mm], 920[mm] + 1.0 * (self.roof_height - 920[mm]), 0[m]), "bounded"),
+                knot("shoulder", vec3(self.half_width - 40[mm], 920[mm], 0[m]), "bounded"),
+                knot("side", vec3(self.half_width, 720[mm], 0[m]), "bounded"),
+                knot("arch", vec3(self.half_width - 4[mm], 340[mm], 0[m]), "bounded"),
+                knot("rocker", vec3(self.half_width - 25[mm], 220[mm], 0[m]), "bounded"),
+                knot("floor-outer", vec3(self.half_width - 250[mm], self.ground_clearance, 0[m]), "bounded"),
+                knot("floor-centre", vec3(0.2[mm], self.ground_clearance, 0[m]), "bounded")), "bounded"),
+        section("roof-front", self.rear_axle_station + self.arch_radius + 120[mm] + 0.62 * ((self.front_axle_station - self.arch_radius - 120[mm]) - (self.rear_axle_station + self.arch_radius + 120[mm])), cubic_profile("open",
+                knot("top-centre", vec3(0[m], 920[mm] + 1.0 * (self.roof_height - 920[mm]), 0[m]), "bounded"),
+                knot("top-edge", vec3(self.half_width - 240[mm], 920[mm] + 1.0 * (self.roof_height - 920[mm]), 0[m]), "bounded"),
+                knot("shoulder", vec3(self.half_width - 40[mm], 920[mm], 0[m]), "bounded"),
+                knot("side", vec3(self.half_width, 720[mm], 0[m]), "bounded"),
+                knot("arch", vec3(self.half_width - 4[mm], 340[mm], 0[m]), "bounded"),
+                knot("rocker", vec3(self.half_width - 25[mm], 220[mm], 0[m]), "bounded"),
+                knot("floor-outer", vec3(self.half_width - 250[mm], self.ground_clearance, 0[m]), "bounded"),
+                knot("floor-centre", vec3(0.2[mm], self.ground_clearance, 0[m]), "bounded")), "bounded"),
+        section("windshield-high", self.rear_axle_station + self.arch_radius + 120[mm] + 0.78 * ((self.front_axle_station - self.arch_radius - 120[mm]) - (self.rear_axle_station + self.arch_radius + 120[mm])), cubic_profile("open",
+                knot("top-centre", vec3(0[m], 920[mm] + 0.72 * (self.roof_height - 920[mm]), 0[m]), "bounded"),
+                knot("top-edge", vec3(self.half_width - 220[mm], 920[mm] + 0.72 * (self.roof_height - 920[mm]), 0[m]), "bounded"),
+                knot("shoulder", vec3(self.half_width - 40[mm], 920[mm], 0[m]), "bounded"),
+                knot("side", vec3(self.half_width, 720[mm], 0[m]), "bounded"),
+                knot("arch", vec3(self.half_width - 4[mm], 340[mm], 0[m]), "bounded"),
+                knot("rocker", vec3(self.half_width - 25[mm], 220[mm], 0[m]), "bounded"),
+                knot("floor-outer", vec3(self.half_width - 250[mm], self.ground_clearance, 0[m]), "bounded"),
+                knot("floor-centre", vec3(0.2[mm], self.ground_clearance, 0[m]), "bounded")), "bounded"),
+        section("windshield-low", self.rear_axle_station + self.arch_radius + 120[mm] + 0.9 * ((self.front_axle_station - self.arch_radius - 120[mm]) - (self.rear_axle_station + self.arch_radius + 120[mm])), cubic_profile("open",
+                knot("top-centre", vec3(0[m], 920[mm] + 0.28 * (self.roof_height - 920[mm]), 0[m]), "bounded"),
+                knot("top-edge", vec3(self.half_width - 200[mm], 920[mm] + 0.28 * (self.roof_height - 920[mm]), 0[m]), "bounded"),
+                knot("shoulder", vec3(self.half_width - 40[mm], 920[mm], 0[m]), "bounded"),
+                knot("side", vec3(self.half_width, 720[mm], 0[m]), "bounded"),
+                knot("arch", vec3(self.half_width - 4[mm], 340[mm], 0[m]), "bounded"),
+                knot("rocker", vec3(self.half_width - 25[mm], 220[mm], 0[m]), "bounded"),
+                knot("floor-outer", vec3(self.half_width - 250[mm], self.ground_clearance, 0[m]), "bounded"),
+                knot("floor-centre", vec3(0.2[mm], self.ground_clearance, 0[m]), "bounded")), "bounded"),
+        section("cowl", self.front_axle_station - self.arch_radius - 120[mm], cubic_profile("open",
+                knot("top-centre", vec3(0[m], 900[mm], 0[m]), "bounded"),
+                knot("top-edge", vec3(self.half_width - 130[mm], 900[mm], 0[m]), "bounded"),
+                knot("shoulder", vec3(self.half_width - 35[mm], 875[mm], 0[m]), "bounded"),
+                knot("side", vec3(self.half_width, 720[mm], 0[m]), "bounded"),
+                knot("arch", vec3(self.half_width - 4[mm], 340[mm], 0[m]), "bounded"),
+                knot("rocker", vec3(self.half_width - 25[mm], 220[mm], 0[m]), "bounded"),
+                knot("floor-outer", vec3(self.half_width - 250[mm], self.ground_clearance, 0[m]), "bounded"),
+                knot("floor-centre", vec3(0.2[mm], self.ground_clearance, 0[m]), "bounded")), "bounded")),
+        "yz", "top-centre", "smooth");
+    appearance = rgba(0.62, 0.6, 0.57, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset, quat(1, 0, 0, 0));
+    }
+}
+
+public class BodySectionAssembly @ "body-section-assembly" extends dims.CompactCarDimensions {
+    public part front @ "front": FrontBody {
+        parent_frame = self.frame;
+        front_axle_station = self.front_axle_station;
+        front_overhang = self.front_overhang;
+        half_width = self.half_width;
+        ground_clearance = self.ground_clearance;
+        hub_height = self.hub_height;
+        arch_radius = self.arch_radius;
+    }
+    public part cabin @ "cabin": CabinStrip {
+        parent_frame = self.frame;
+        rear_axle_station = self.rear_axle_station;
+        front_axle_station = self.front_axle_station;
+        half_width = self.half_width;
+        roof_height = self.roof_height;
+        ground_clearance = self.ground_clearance;
+        arch_radius = self.arch_radius;
+    }
+}
+
+scene BodySection @ "body-section" {
+    duration = 1[s];
+    gravity = vector(world, 0[m/s^2], 0[m/s^2], 0[m/s^2]);
+    object car @ "car": BodySectionAssembly {
+        placement = pose(world, vec3(0[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        wheelbase = 2600[mm];
+        front_overhang = 850[mm];
+        rear_overhang = 850[mm];
+        body_width = 1800[mm];
+        overall_height = 1450[mm];
+        front_track = 1550[mm];
+        rear_track = 1550[mm];
+        ground_clearance = 140[mm];
+        tire_section_width = 205[mm];
+        tire_aspect_ratio = 0.55;
+        rim_diameter_inches = 16;
+    }
+}

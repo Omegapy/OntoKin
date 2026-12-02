@@ -59,9 +59,9 @@ starting with a letter. All counts below are inclusive.
 
 | Constructor | Parameters | Limits | Diagnostics |
 | --- | --- | --- | --- |
-| `knot(name, position, joint)` | `String`, `Vec3<Length>`, `String` | `position` has `z = 0`; `abs(x)`, `abs(y)` at most 8 m; `joint` is `"smooth"` or `"sharp"` | `OKL-E-PARAMETRIC-KNOT` |
+| `knot(name, position, joint)` | `String`, `Vec3<Length>`, `String` | `position` has `z = 0`; `abs(x)`, `abs(y)` at most 8 m; `joint` is `"smooth"`, `"sharp"` or `"bounded"` (section 4.6) | `OKL-E-PARAMETRIC-KNOT` |
 | `cubic_profile(closure, k1, k2, ...)` | `String`, then `Knot` arguments in order | `closure` is `"open"` (2 to 64 knots) or `"closed"` (3 to 64 knots); names unique; consecutive knots at least 0.1 mm apart (and the last from the first when closed) | `OKL-E-PARAMETRIC-PROFILE` |
-| `section(name, station, profile)` | `String`, `Length`, `CubicProfile` | `abs(station)` at most 8 m | `OKL-E-PARAMETRIC-SECTION` |
+| `section(name, station, profile[, joint])` | `String`, `Length`, `CubicProfile`, optionally `String` | `abs(station)` at most 8 m; `joint` is `"smooth"` (the default) or `"bounded"` (section 4.6) | `OKL-E-PARAMETRIC-SECTION` |
 | `opening(name, first_section, last_section, first_knot, last_knot)` | five `String` | names of a loft's sections and knots, see section 4.3 | `OKL-E-PARAMETRIC-OPENING` |
 | `material(name, base_color, metallic, roughness)` | `String`, `Color`, `Real`, `Real` | `metallic` and `roughness` in [0, 1]; color components in [0, 1]; alpha is 1 (opaque) | `OKL-E-PARAMETRIC-MATERIAL` |
 | `revolve(name, kind, profile, angular_steps, segment_divisions, material)` | `String`, `String`, `CubicProfile`, `Int`, `Int`, `Material` | `kind` is `"closed_solid"` (closed profile) or `"open_surface"` (open profile); every knot has `x` at least 1 mm; `angular_steps` 8 to 512; `segment_divisions` 1 to 64 | `OKL-E-PARAMETRIC-REVOLVE`, `OKL-E-PARAMETRIC-KIND`, `OKL-E-PARAMETRIC-QUALITY`, `OKL-E-PARAMETRIC-VALIDITY` |
@@ -180,6 +180,72 @@ open surface is delivered with a double-sided material, so that it shows from bo
 profile is the curve `NAME:seam`. The constructor names of section 3 are reserved inside a unit
 of this profile.
 
+### 4.6 The bounded joint (C279)
+
+Added on 2026-12-01 (America/Denver) by C279, before its implementation
+([compatibility decision](../stage3-first-shell-c279/COMPATIBILITY.md),
+[the recorded evaluation](../stage3-first-shell-c279/BODY-SECTION.md)). A source that does not name it
+denotes exactly the curve and surface of sections 4.1 and 4.3.
+
+**Where it is named.** A knot's joint may be `"bounded"`. A section takes an optional fourth argument,
+its joint: `section(name, station, profile, joint)` with `joint` either `"smooth"` (the default, the
+rule of section 4.3) or `"bounded"`. As with the other joints, every section of a loft has the same
+knot joints, while each section names its own joint.
+
+**The rule for a knot.** Let `T = (P[i+1] − P[i−1]) / 2` be the smooth rule's tangent at the knot
+(section 4.1), `d0 = P[i] − P[i−1]` and `d1 = P[i+1] − P[i]`. Each coordinate `c` of the profile
+plane (x, y) is limited on its own:
+
+```text
+T'[c] = 0                                                  when d0[c] · d1[c] ≤ 0
+T'[c] = sign(d1[c]) · min(|T[c]|, 3 |d0[c]|, 3 |d1[c]|)    otherwise
+```
+
+**The rule for a section.** At an interior bounded section `s`, every Bézier control point `C` of the
+section's profile has the across-section tangent `T = (C[s+1] − C[s−1]) / 2` of section 4.3. Each
+coordinate `c` (x, y, z) of every such tangent is multiplied by one factor `f[c]`, which is common to
+all the control points of the section:
+
+- `f[c]` is the largest value in [0, 1] for which every control point's scaled tangent meets the
+  knot rule's limit in that coordinate;
+- `f[c] = 0` when the coordinate of any control point is at a local extreme there, that is, when
+  `d0[c] · d1[c] ≤ 0` while `T[c] ≠ 0`.
+
+The factor is common so that the section's profile keeps its shape between sections: limiting each
+control point on its own would break the continuity of the first derivative along the knots'
+iso-curves.
+
+In both rules the incoming and the outgoing tangent are equal, so the curve or surface keeps a
+continuous first derivative there. A bounded knot is a smooth knot for the declaration of sharp edges,
+the normal check (section 6) and the delivery (section 8). The end knots of an open profile and the
+first and last sections keep their one-sided tangents. A bounded knot that is at an extreme in both
+coordinates at once has a zero tangent, which makes the surface degenerate there; the validity check
+refuses such a surface (`OKL-E-PARAMETRIC-VALIDITY`), so a source avoids that placement.
+
+**What it guarantees.** The Bézier control points of a segment lie within the range of its two end
+points, coordinate by coordinate, when each end of the segment is a bounded knot or section, a sharp
+knot, or an end of an open profile or of a loft. So does the segment itself, by the convex-hull
+property. A level run therefore stays level, and no point passes the extreme of its two neighbouring
+knots or sections. On a patch whose four sides meet that condition, the surface stays within the
+range of the control points of its two bounding sections' profiles. Under a bounded across-section
+rule, the station coordinate also stays between consecutive stations.
+
+**Limits and diagnostics.** A joint other than `"smooth"`, `"sharp"` or `"bounded"` keeps
+`OKL-E-PARAMETRIC-KNOT`. A section joint other than `"smooth"` or `"bounded"` is
+`OKL-E-PARAMETRIC-SECTION`. A section with a fourth argument that is not a `String`, or with more
+than four arguments, is `OKL-E-TYPE`. Nothing else changes: counts, quality limits, openings, caps,
+mirrors and the tessellation budget are those of sections 3 to 5.
+
+**Effect on the deviation bound.** The bound of DEVIATION-BOUND.md is computed from the control net
+whatever the tangents, so it applies unchanged. The product and the independent checker
+`tools/parametric_deviation_bound.py` each compute the limited tangents with their own code. The
+independent shape evaluation `tools/parametric_shape_check.py` does the same.
+
+**The sidecar.** A recipe that names `"bounded"` anywhere is delivered with the sidecar contract
+`ontokin.semantic-export/0.3`. That contract is 0.2 with the knot joint value `"bounded"` and a
+section field `"joint": "bounded"`, which is written only for a section that names it. Every other
+sidecar stays `ontokin.semantic-export/0.2`, byte for byte.
+
 ## 5. Tessellation
 
 - **Subdivision rule.** Each cubic segment is divided into `segment_divisions` equal parameter
@@ -223,6 +289,19 @@ of this profile.
   tessellated again; each such reuse is charged one unit of the tessellation budget. Every
   instance's triangles still count toward the scene's triangle limit, and the delivered GLB is the
   same as without reuse.
+- **Reuse across compilations in one process (C279).** One process, such as an adapter's service,
+  compiles the same revision several times for one edit: to find the edit's target, to validate
+  it, to compare identities and to deliver it. It may therefore keep, in its own memory, the local
+  mesh and the validity result of a recipe that it has already tessellated:
+  - the key is the recipe in every field except the source locations;
+  - at most 64 recipes and 2,000,000 triangles are kept, and the least recently used are dropped
+    first;
+  - nothing is kept on disk or shared between processes, and a failed tessellation is not kept.
+
+  A kept recipe is charged exactly as if it were tessellated again: the same tessellation units, in
+  the same steps with the same polling of the deadline and of cancellation, the same memory and the
+  same validity units. Every count, limit, diagnostic and delivered byte is therefore the same as
+  without it; only the time differs.
 
 ## 6. Validity (REQ-015)
 
@@ -283,7 +362,9 @@ A JSON document bound to one program revision and one GLB (by SHA-256): the prof
 (metre, radian), each object's path, element identity, class and world placement, and each
 parametric geometry's evaluated recipe (operation, kind, knots with their names, positions and
 joints, sections with stations, openings, caps, mirror plane and join, quality, material
-factors), its regions and named boundaries. It records data, not meshes. The 0.1 sidecar keeps
+factors), its regions and named boundaries. It records data, not meshes. A recipe that names the bounded
+joint is delivered under `ontokin.semantic-export/0.3` (section 4.6); every other sidecar keeps 0.2 and
+its bytes. The 0.1 sidecar keeps
 its contract; a request for it on a source of this profile is refused with
 `OKL-E-CAPABILITY-UNSUPPORTED`.
 
@@ -294,6 +375,7 @@ its contract; a request for it on a source of this profile is refused with
 | `parametric-0.1` | new source profile | the entry boundary (ENTRY-BOUNDARY.md) |
 | `ontokin.parametric-glb/0.1` | new destination contract | `ontokin.glb/0.2` admits only empty, box and sphere geometry |
 | `ontokin.semantic-export/0.2` | new sidecar version | the 0.1 admission accepts only box, sphere and empty geometry |
+| `ontokin.semantic-export/0.3` | new sidecar version (C279) | only for a recipe that names the bounded joint, whose meaning a 0.2 reader does not know (section 4.6) |
 | `ontokin.author/0.2` | new interface version | the interface's public behavior changes (the new profile is reachable) |
 | `OKL-E-PARAMETRIC-*` | new diagnostic codes | the constructors' own failures |
 
@@ -364,3 +446,14 @@ its contract; a request for it on a source of this profile is refused with
   assembly records the repaired identity comparison of the parametric binding
   ([design note](../stage3-first-shell-c279/IDENTITY-COMPARISON.md)). Nothing that a source
   denotes changed.
+- **2026-12-01 (America/Denver), C279, before its implementation.** Section 4.6 adds the bounded
+  joint, for a knot and (by an optional fourth argument) for a section, on the recorded evaluation
+  of the body section ([BODY-SECTION.md](../stage3-first-shell-c279/BODY-SECTION.md)) and the
+  [compatibility decision](../stage3-first-shell-c279/COMPATIBILITY.md). The profile stays
+  `parametric-0.1`, the delivery `ontokin.parametric-glb/0.1`. A sidecar whose recipes name the
+  joint is `ontokin.semantic-export/0.3`. Nothing that an existing source denotes changed.
+- **2026-12-01 (America/Denver), C279, before its implementation.** Section 5 allows a process to keep
+  the meshes of recipes it has tessellated across compilations, charged exactly as without the memo.
+  An interactive edit of the shell compiles one revision about six times, and tessellation is 96 % of
+  each compilation (3.1 of 3.2 s for 610,660 triangles). Nothing that a source denotes, no count
+  and no delivered byte changes.

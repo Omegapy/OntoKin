@@ -86,6 +86,50 @@ class TessellationBudget:
             self._limit("triangles", MAX_TRIANGLES_PER_SCENE, self.triangles, location)
 
 
+class _Memo:
+    """Meshes of recipes already tessellated in this process (SPECIFICATION section 5, C279).
+
+    The key is the recipe without its source locations. An entry holds the mesh, its validity result and
+    the exact sequence of tessellation charges that producing it made, so that a reuse charges the budget
+    in the same steps. At most MAX_ENTRIES recipes and MAX_TRIANGLES triangles are kept, least recently
+    used first out; nothing leaves the process and a failed tessellation is never kept.
+    """
+    MAX_ENTRIES = 64
+    MAX_TRIANGLES = 2_000_000
+
+    def __init__(self):
+        import threading
+        from collections import OrderedDict
+        self._entries = OrderedDict()
+        self._triangles = 0
+        self._lock = threading.Lock()
+
+    def get(self, key):
+        with self._lock:
+            entry = self._entries.get(key)
+            if entry is not None:
+                self._entries.move_to_end(key)
+            return entry
+
+    def put(self, key, mesh, check, charges):
+        with self._lock:
+            if key in self._entries or mesh.triangle_count > self.MAX_TRIANGLES:
+                return
+            self._entries[key] = (mesh, check, tuple(charges))
+            self._triangles += mesh.triangle_count
+            while len(self._entries) > self.MAX_ENTRIES or self._triangles > self.MAX_TRIANGLES:
+                _, (old, _, _) = self._entries.popitem(last=False)
+                self._triangles -= old.triangle_count
+
+    def clear(self):
+        with self._lock:
+            self._entries.clear()
+            self._triangles = 0
+
+
+MEMO = _Memo()
+
+
 def materialize(compiler) -> None:
     """Tessellate and check every parametric geometry of the scene, in canonical path order.
 
@@ -110,19 +154,34 @@ def materialize(compiler) -> None:
         compiler.budget.tick(location, amount=1)
         key = recipe_key(recipe)
         try:
+            kept = None
             if key in done:
                 mesh, check = done[key]
                 budget.charge(location, 1)
                 compiler.parametric_reused += 1
             else:
-                mesh = tessellate(recipe, charge=lambda amount: budget.charge(location, amount))
+                kept = MEMO.get(key)
+                if kept is not None:
+                    # Charged exactly as a fresh tessellation: the same steps, the same polling.
+                    mesh, _, charges = kept
+                    for amount in charges:
+                        budget.charge(location, amount)
+                else:
+                    charges = []
+
+                    def charge(amount, charges=charges):
+                        charges.append(amount)
+                        budget.charge(location, amount)
+                    mesh = tessellate(recipe, charge=charge)
                 check = None
             budget.deliver(location, mesh)
             if check is None:
                 budget.hold(location, mesh)
-                check = check_validity(mesh)
+                check = kept[1] if kept is not None else check_validity(mesh)
                 budget.charge(location, mesh.vertex_count)
                 done[key] = (mesh, check)
+                if kept is None:
+                    MEMO.put(key, mesh, check, charges)
             compiler.parametric_checks[path] = check
         except ParametricError as error:
             fail(error.code, error.message, location, details=dict(error.details, object=path))

@@ -24,6 +24,18 @@ def cross(a, b):
     return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
 
 
+def limited(tangent, before, after):
+    """The bounded joint (SPECIFICATION.md, section 4.6), coordinate by coordinate: zero at a local
+    extreme of the three points, otherwise at most three times the shorter neighbouring step."""
+    out = []
+    for t, d0, d1 in zip(tangent, before, after):
+        if d0 * d1 <= 0:
+            out.append(0.0)
+        else:
+            out.append(math.copysign(min(abs(t), 3 * abs(d0), 3 * abs(d1)), d1))
+    return tuple(out)
+
+
 def segments(points, joints, closed):
     """Cubic Bézier control points of every segment of a profile, in knot order."""
     n = len(points)
@@ -43,6 +55,8 @@ def segments(points, joints, closed):
         if joints[i] == "sharp":
             return sub(p, neighbour(i - 1)), sub(neighbour(i + 1), p)
         t = scale(sub(neighbour(i + 1), neighbour(i - 1)), 0.5)
+        if joints[i] == "bounded":
+            t = limited(t, sub(p, neighbour(i - 1)), sub(neighbour(i + 1), p))
         return t, t
 
     out = []
@@ -86,8 +100,9 @@ def signed_area(points):
     return total / 2
 
 
-def across(columns):
-    """The across-section rule of section 4.3: one-sided at the ends, central inside."""
+def across(columns, factors=None):
+    """The across-section rule of section 4.3: one-sided at the ends, central inside; at a bounded
+    section scaled by that section's factors (section 4.6, ``section_factors``)."""
     n = len(columns)
     out = []
     for j in range(n):
@@ -96,8 +111,35 @@ def across(columns):
         elif j == n - 1:
             out.append(sub(columns[n - 1], columns[n - 2]))
         else:
-            out.append(scale(sub(columns[j + 1], columns[j - 1]), 0.5))
+            t = scale(sub(columns[j + 1], columns[j - 1]), 0.5)
+            if factors is not None and factors[j] is not None:
+                t = tuple(x * f for x, f in zip(t, factors[j]))
+            out.append(t)
     return out
+
+
+def section_factors(columns_by_point, joint_of):
+    """The bounded across-section rule (section 4.6): for each interior bounded section, one factor for each coordinate, common to every control point of the section: the largest factor
+    in [0, 1] for which each control point's tangent meets the bounded limit (zero when any of them is at
+    a local extreme in that coordinate). One factor keeps the section's profile shape between sections, so
+    the surface keeps its continuity along the knots' iso-curves."""
+    sections = len(next(iter(columns_by_point)))
+    factors = [None] * sections
+    for j in range(1, sections - 1):
+        if joint_of(j) != "bounded":
+            continue
+        f = [1.0, 1.0, 1.0]
+        for column in columns_by_point:
+            t = scale(sub(column[j + 1], column[j - 1]), 0.5)
+            d0, d1 = sub(column[j], column[j - 1]), sub(column[j + 1], column[j])
+            for c in range(3):
+                if d0[c] * d1[c] <= 0:
+                    if t[c] != 0.0:
+                        f[c] = 0.0
+                elif abs(t[c]) > 0:
+                    f[c] = min(f[c], 3 * abs(d0[c]) / abs(t[c]), 3 * abs(d1[c]) / abs(t[c]))
+        factors[j] = tuple(f)
+    return factors
 
 
 def dot(a, b):
