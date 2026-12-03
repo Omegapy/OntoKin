@@ -136,10 +136,12 @@ It does not prove:
 
 ## 7. The independent checker
 
-`tools/parametric_deviation_bound.py` reads the semantic sidecar `ontokin.semantic-export/0.2`
-of an accepted revision, which records each region's evaluated knots, sections, openings, caps,
-mirror and quality. It derives the Bézier control points with its own implementation of the
-specification's tangent rule, computes the bounds of sections 3 and 4, and, given the GLB,
+`tools/parametric_deviation_bound.py` reads the semantic sidecar of an accepted revision under the
+contracts `ontokin.semantic-export/0.2`, `ontokin.semantic-export/0.3` (the bounded joint,
+specification section 4.6) and `ontokin.semantic-export/0.4` (the knotwise and square section joints,
+section 4.7), and refuses any other. The sidecar records each region's evaluated knots, sections and
+their joints, openings, caps, mirror and quality. It derives the Bézier control points with its own
+implementation of the specification's tangent rules, computes the bounds of sections 3 and 4, and, given the GLB,
 measures the sampled observation. It imports only the Python standard library; a focused test
 checks its imports. Its tests include the cylinder of section 5 and two controls that must fail:
 a quality too coarse for 1.0 mm, and a delivered mesh with one vertex moved by 2 mm.

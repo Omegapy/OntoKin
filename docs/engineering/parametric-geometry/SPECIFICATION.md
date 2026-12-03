@@ -61,7 +61,7 @@ starting with a letter. All counts below are inclusive.
 | --- | --- | --- | --- |
 | `knot(name, position, joint)` | `String`, `Vec3<Length>`, `String` | `position` has `z = 0`; `abs(x)`, `abs(y)` at most 8 m; `joint` is `"smooth"`, `"sharp"` or `"bounded"` (section 4.6) | `OKL-E-PARAMETRIC-KNOT` |
 | `cubic_profile(closure, k1, k2, ...)` | `String`, then `Knot` arguments in order | `closure` is `"open"` (2 to 64 knots) or `"closed"` (3 to 64 knots); names unique; consecutive knots at least 0.1 mm apart (and the last from the first when closed) | `OKL-E-PARAMETRIC-PROFILE` |
-| `section(name, station, profile[, joint])` | `String`, `Length`, `CubicProfile`, optionally `String` | `abs(station)` at most 8 m; `joint` is `"smooth"` (the default) or `"bounded"` (section 4.6) | `OKL-E-PARAMETRIC-SECTION` |
+| `section(name, station, profile[, joint])` | `String`, `Length`, `CubicProfile`, optionally `String` | `abs(station)` at most 8 m; `joint` is `"smooth"` (the default), `"bounded"` (section 4.6), `"knotwise"` or `"square"` (section 4.7); `"square"` only on a loft's first or last section | `OKL-E-PARAMETRIC-SECTION` |
 | `opening(name, first_section, last_section, first_knot, last_knot)` | five `String` | names of a loft's sections and knots, see section 4.3 | `OKL-E-PARAMETRIC-OPENING` |
 | `material(name, base_color, metallic, roughness)` | `String`, `Color`, `Real`, `Real` | `metallic` and `roughness` in [0, 1]; color components in [0, 1]; alpha is 1 (opaque) | `OKL-E-PARAMETRIC-MATERIAL` |
 | `revolve(name, kind, profile, angular_steps, segment_divisions, material)` | `String`, `String`, `CubicProfile`, `Int`, `Int`, `Material` | `kind` is `"closed_solid"` (closed profile) or `"open_surface"` (open profile); every knot has `x` at least 1 mm; `angular_steps` 8 to 512; `segment_divisions` 1 to 64 | `OKL-E-PARAMETRIC-REVOLVE`, `OKL-E-PARAMETRIC-KIND`, `OKL-E-PARAMETRIC-QUALITY`, `OKL-E-PARAMETRIC-VALIDITY` |
@@ -246,6 +246,108 @@ independent shape evaluation `tools/parametric_shape_check.py` does the same.
 section field `"joint": "bounded"`, which is written only for a section that names it. Every other
 sidecar stays `ontokin.semantic-export/0.2`, byte for byte.
 
+### 4.7 The knotwise and square section joints (C280)
+
+Added on 2026-12-02 (America/Denver) by C280, before its implementation
+([compatibility decision](../stage3-shell-correction-c280/COMPATIBILITY.md),
+[the recorded evaluation](../stage3-shell-correction-c280/SMALL-CASES.md),
+[the declaration](../stage3-shell-correction-c280/DECLARATION.md)). A source that names neither value
+denotes exactly the curve and surface of sections 4.1, 4.3 and 4.6 as they stand, and a section's
+default joint stays `"smooth"`.
+
+**Where it is named.** A section's optional fourth argument may be `"knotwise"` or `"square"`.
+`"knotwise"` changes the across-section tangents at an interior section; named on the first or last
+section it has no effect, as `"bounded"` has none there. `"square"` is allowed only on the first or the
+last section of a loft; on any other section it is `OKL-E-PARAMETRIC-SECTION`. The sections of one loft
+may name different joints, and each interior section applies its own rule.
+
+**Columns and intervals.** A loft's surface is the patch net of section 4.3: every Bézier control point
+of the sections' profiles (section 4.1) has a **column**, its positions `C[0] ... C[m−1]` in the m
+sections. At an interior section `s`, a column's smooth tangent is `S = (C[s+1] − C[s−1]) / 2`, and in
+each coordinate `c` (x, y, z) its **interval** is section 4.6's limit written as a set: with
+`d0 = C[s][c] − C[s−1][c]` and `d1 = C[s+1][c] − C[s][c]`,
+
+```text
+I = [0, 0]                                         when d0 · d1 ≤ 0
+I = [0, 3 min(|d0|, |d1|)]   or its negative        otherwise, with the sign of d1
+```
+
+Every interval contains zero.
+
+**The rule at a knotwise section.** For each knot of the profile and each coordinate `c`:
+
+- A **smooth or bounded knot with neighbours on both sides** has the outgoing handle `H+ = P + e` and
+  the incoming handle `H− = P − e` (section 4.1 or 4.6, `e = Tout / 3`). With the smooth tangents
+  `S_P`, `S+`, `S−` and the intervals `[a_P, b_P]`, `[a+, b+]`, `[a−, b−]` of the knot's and the
+  handles' columns, the knot's tangent is settled first, then the change of the offset:
+
+  ```text
+  T_P = clamp(S_P,        max(a_P, (a+ + a−) / 2),   min(b_P, (b+ + b−) / 2))
+  T_e = clamp(S+ − S_P,   max(a+ − T_P, T_P − b−),   min(b+ − T_P, T_P − a−))
+  T+  = T_P + T_e,        T−  = T_P − T_e
+  ```
+
+  where `clamp(v, lo, hi)` is the value of [lo, hi] closest to v. Both ranges are never empty, because
+  every interval contains zero. `T_P` is the value closest to the smooth rule's for which the knot and
+  both handles can meet their limits, and `T_e` is then the closest for which they do.
+- The **first or last knot of an open profile** (one handle) and a **sharp knot** (whose handles need
+  no continuity across it) have the knot and each handle take `clamp(S, I)` on their own intervals.
+
+**The rule at a square end.** At the first or last section that names `"square"`, every column takes
+the one-sided tangent of section 4.3 (`C[1] − C[0]` or `C[m−1] − C[m−2]`) with its station component set
+to zero. The other two components keep their values, so the tangent is not zero where the profile moves
+into the end. On a loft that is mirrored in `"yz"`, the surface then meets the end section square to the
+station axis: there the normal `Su × Sv` is `(0, 0, Su.x · Sv.y − Su.y · Sv.x)`, which the reflection
+leaves unchanged, so the limiting normals of the two halves agree along the whole end section.
+
+**What it guarantees.**
+
+- *Continuity across sections.* Every control point keeps one across-section tangent at each section,
+  used by both spans that meet there, so the surface keeps a continuous first derivative across every
+  section, as in section 4.3.
+- *Continuity along a knot's iso-curve.* At a smooth or bounded knot with two handles, every
+  across-section control point of the two handle rows is the knot row's point plus or minus the offset
+  row's point, so the derivatives across the knot's iso-curve of the two patches that meet there are
+  equal at every station. Unlike limiting each control point on its own, the rule keeps this.
+- *Bounds.* Every column's tangent lies in its own interval of section 4.6, and at a square end each
+  column's first Bézier control point lies one third of the way along its chord (its station unchanged).
+  The guarantee of section 4.6 therefore holds for every span whose ends are knotwise, bounded or square
+  sections, or the ends of a loft: the control points of each column's span lie within the range of its
+  two end values, coordinate by coordinate. A level run stays level and no point passes the extreme of
+  its neighbouring sections. This does not make every column's control points monotone; the closure
+  checks of a scope judge that where they need it.
+- *Planar sections.* All control points of a section share its station, so their intervals and smooth
+  tangents in z are equal and the rule gives them one station tangent; every curve of constant
+  across-section parameter lies in a plane of constant station.
+- *No unrelated knot limits a knot.* A knot's tangent depends only on its own column and its own two
+  handles' columns.
+
+**What it does not guarantee, and its limits.** The section 4.6 guarantee that the profile between two
+sections keeps its shape, because one factor moves all its points, does not hold: different knots take
+different tangents. A knot's tangent can still be reduced by its own handles, and when both handles of a
+knot are at a local extreme of a coordinate at a section, their tangents there are zero, and continuity
+along the knot's iso-curve forces the knot's tangent to zero as well (case 3 of the focused cases). No
+rule that keeps both section 4.6's limit and that continuity can do better. A knot at an extreme in both
+coordinates at once, or a column of a square end whose profile position does not change into the end,
+gives a zero tangent; where that makes the normal undefined, the validity check refuses the surface
+(`OKL-E-PARAMETRIC-VALIDITY`), so a source avoids that placement (the crown of a closing end changes height
+into the end).
+
+**Limits and diagnostics.** A section joint other than `"smooth"`, `"bounded"`, `"knotwise"` or
+`"square"`, or `"square"` on an interior section, is `OKL-E-PARAMETRIC-SECTION`. Nothing else changes:
+counts, quality limits, openings, caps, mirrors, validity and the tessellation budget are those of
+sections 3 to 6.
+
+**Effect on the deviation bound.** A surface of the option is still the piecewise bicubic Bézier patch
+net of section 4.3, with one tangent for each column at each section, so the bound of DEVIATION-BOUND.md
+applies unchanged. The product, `tools/parametric_deviation_bound.py`, `tools/verify_parametric_glb.py`
+and `tools/parametric_shape_check.py` each compute the tangents with their own code.
+
+**The sidecar.** A recipe that names `"knotwise"` or `"square"` anywhere is delivered with the sidecar
+contract `ontokin.semantic-export/0.4`. That contract is 0.3 with the two section joint values, written
+as a section's `"joint"` field only for a section that names one. Every other sidecar stays 0.2 or 0.3,
+byte for byte.
+
 ## 5. Tessellation
 
 - **Subdivision rule.** Each cubic segment is divided into `segment_divisions` equal parameter
@@ -363,7 +465,8 @@ A JSON document bound to one program revision and one GLB (by SHA-256): the prof
 parametric geometry's evaluated recipe (operation, kind, knots with their names, positions and
 joints, sections with stations, openings, caps, mirror plane and join, quality, material
 factors), its regions and named boundaries. It records data, not meshes. A recipe that names the bounded
-joint is delivered under `ontokin.semantic-export/0.3` (section 4.6); every other sidecar keeps 0.2 and
+joint is delivered under `ontokin.semantic-export/0.3` (section 4.6), and one that names the knotwise or
+square section joint under `ontokin.semantic-export/0.4` (section 4.7); every other sidecar keeps 0.2 and
 its bytes. The 0.1 sidecar keeps
 its contract; a request for it on a source of this profile is refused with
 `OKL-E-CAPABILITY-UNSUPPORTED`.
@@ -376,6 +479,7 @@ its contract; a request for it on a source of this profile is refused with
 | `ontokin.parametric-glb/0.1` | new destination contract | `ontokin.glb/0.2` admits only empty, box and sphere geometry |
 | `ontokin.semantic-export/0.2` | new sidecar version | the 0.1 admission accepts only box, sphere and empty geometry |
 | `ontokin.semantic-export/0.3` | new sidecar version (C279) | only for a recipe that names the bounded joint, whose meaning a 0.2 reader does not know (section 4.6) |
+| `ontokin.semantic-export/0.4` | new sidecar version (C280) | only for a recipe that names the knotwise or square section joint, whose meaning a 0.2 or 0.3 reader does not know (section 4.7) |
 | `ontokin.author/0.2` | new interface version | the interface's public behavior changes (the new profile is reachable) |
 | `OKL-E-PARAMETRIC-*` | new diagnostic codes | the constructors' own failures |
 
@@ -400,6 +504,9 @@ its contract; a request for it on a source of this profile is refused with
     highest knot of 480 mm: about 5 mm across the sections and about 9 mm more along the length
     between the two window sections. It shows as waves in the silhouettes and the highlights. The
     geometry is as specified and passes its checks; explicit tangents are not supported.
+  - Since C280 a source can name the knotwise section joint and the square end (section 4.7) to keep
+    a sloping line's tangent beside an unrelated level region and to close a mirrored loft square on
+    its plane; its limit is stated there.
   - A part's whole evaluated values can pass the interface's 16,384-byte result bound; one
     property's path is inspected instead.
   - Until C279 an edit of a scene as large as C277's 103-part static assembly passed the ordinary
@@ -457,3 +564,10 @@ its contract; a request for it on a source of this profile is refused with
   An interactive edit of the shell compiles one revision about six times, and tessellation is 96 % of
   each compilation (3.1 of 3.2 s for 610,660 triangles). Nothing that a source denotes, no count
   and no delivered byte changes.
+- **2026-12-02 (America/Denver), C280, before its implementation.** Section 4.7 adds the section joints
+  `"knotwise"` (an interior section) and `"square"` (a loft's first or last section), on the recorded
+  evaluation of the focused cases ([SMALL-CASES.md](../stage3-shell-correction-c280/SMALL-CASES.md)) and
+  the [compatibility decision](../stage3-shell-correction-c280/COMPATIBILITY.md). The profile stays
+  `parametric-0.1`, the delivery `ontokin.parametric-glb/0.1`. A sidecar whose recipes name either value
+  is `ontokin.semantic-export/0.4`. Sections 3, 9, 10 and 11 name them. Nothing that an existing source
+  denotes changed.
