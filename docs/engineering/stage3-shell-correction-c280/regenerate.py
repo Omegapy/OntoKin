@@ -46,6 +46,11 @@ def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def digest(value: str) -> str:
+    """A SHA-256 hex digest with or without the ``sha256:`` prefix that the highlight renderer writes."""
+    return value.split(":")[-1]
+
+
 def regenerate(name: str, work: Path, blender: Path | None) -> dict:
     from ontokin.authoring.interface import AuthoringInterface
     from ontokin.authoring.preview import Previewer
@@ -98,7 +103,7 @@ def main(argv=None) -> int:
             produced = regenerate(name, Path(tmp), blender)
             expected = manifest["regeneration"][name]
             results[name] = {"produced": produced, "problems": compare(expected, produced),
-                             "views_byte_identical": {v: produced[v]["image_sha256"] == expected[v]["image_sha256"]
+                             "views_byte_identical": {v: digest(produced[v]["image_sha256"]) == digest(expected[v]["image_sha256"])
                                                       for v in ("views", "highlight") if v in produced and v in expected}}
     record = {"schema": "ontokin.c280.regenerate/1", "results": results,
               "passed": all(not r["problems"] for r in results.values())}
