@@ -837,6 +837,18 @@
       "status_before": "draft",
       "summary": "The owner approved the plan at revision 1 with the decisions DEC-001 to DEC-022 as written, in conversation on 2026-12-02 with the words \"I approve\", in answer to the question whether the plan is approved so that it is marked ready; revision 2 records that approval and changes nothing else. Validation passes with no finding. Marking the plan ready records the approval of this baseline only: it selects no scope and authorizes no execution.",
       "timestamp": "2026-12-02T17:39:34.133929Z"
+    },
+    {
+      "action_id": "TO-IP-008",
+      "affected_ids": [
+        "PLAN-20261202-A349EE38"
+      ],
+      "authority_basis": "Current explicit confirmed lifecycle instruction for the exact plan revision.",
+      "revision": 4,
+      "status_after": "retired",
+      "status_before": "ready",
+      "summary": "Retired on the owner's instruction of 2026-12-03 ('Retire it'). C280 executed this plan through integration as development (PR310 at 8daaabb4, PR311 at be30a156, closing records at e39afe4a); the shell gate failed, kind shape control, at row B2, as REQ-035 allows. REQ-014, REQ-019 and REQ-029 stay not met with the failed gate; the owner accepted REQ-008's unmet line as recorded and selected the arch correction as the next scope, with its own requirements. The tracker was never moved to in_progress; the execution record is the task record docs/workflow/tasks/C280/task.json.",
+      "timestamp": "2026-12-03T13:42:54.035221Z"
     }
   ],
   "initial_record_ids": [
@@ -2933,7 +2945,7 @@
       "title": "Deferred work is not started"
     }
   ],
-  "revision": 3,
+  "revision": 4,
   "schema_version": 1,
   "scope": {
     "execution_authority": "This plan records and tracks proposed work. Creating it, approving it or marking it ready does not authorize implementation, installation, a download, dependency changes, a call to a model, starting the Unreal editor, Git activity, publication, the closing of an issue, deletion, external communication or any other separately governed action, and it does not select the scope. Execution needs the owner's separate instruction for this exact ready plan under the project workflow. The model sessions that the plan describes run only under the configuration and within the cumulative ceiling that the approved requirements document carries from the owner's authorization of 2026-12-01; the plan enlarges nothing. The instruction to execute does not give the decisions that stay with the owner if they arise: a client or configuration that differs from the authorized setup, an extension of the box, a change of a ceiling or of a budget limit, a wider geometry implementation or Manifold, the approval of a revision of the requirements document, what follows a failed gate or an exhausted box, a review finding closed by decision, and the selection of the next increment or of any other scope.",
@@ -3008,8 +3020,8 @@
       "title": "Task Requirement Document: Stage 3: first body-shell correction after C279"
     }
   ],
-  "status": "ready",
-  "status_reason": "The owner approved the plan at revision 1 with the decisions DEC-001 to DEC-022 as written, in conversation on 2026-12-02 with the words \"I approve\", in answer to the question whether the plan is approved so that it is marked ready; revision 2 records that approval and changes nothing else. Validation passes with no finding. Marking the plan ready records the approval of this baseline only: it selects no scope and authorizes no execution.",
+  "status": "retired",
+  "status_reason": "Retired on the owner's instruction of 2026-12-03 ('Retire it'). C280 executed this plan through integration as development (PR310 at 8daaabb4, PR311 at be30a156, closing records at e39afe4a); the shell gate failed, kind shape control, at row B2, as REQ-035 allows. REQ-014, REQ-019 and REQ-029 stay not met with the failed gate; the owner accepted REQ-008's unmet line as recorded and selected the arch correction as the next scope, with its own requirements. The tracker was never moved to in_progress; the execution record is the task record docs/workflow/tasks/C280/task.json.",
   "tasks": [
     {
       "acceptance_criteria": [
@@ -5111,10 +5123,10 @@
     }
   ],
   "title": "Stage 3: first body-shell correction after C279",
-  "updated_at": "2026-12-02T17:39:34.133929Z",
+  "updated_at": "2026-12-03T13:42:54.035221Z",
   "validation": {
-    "checked_at": "2026-12-02T17:39:34.133929Z",
-    "checked_revision": 3,
+    "checked_at": "2026-12-03T13:42:54.035221Z",
+    "checked_revision": 4,
     "findings": [],
     "status": "pass"
   }

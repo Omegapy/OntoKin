@@ -80,3 +80,9 @@ Run on 2026-12-02 at `f65e3895` with REPORT.md and this file: every occurrence i
 statement, such as "supports no statement about … an advantage over another workflow", "nothing here
 claims curvature continuity or Class-A surface quality" or "the halves are not welded". The only other
 matches are the word "audit", which contains a maker's name. No car maker or model is named.
+
+## Added after closing (2026-12-03 America/Denver)
+
+The owner accepted REQ-008's unmet line as recorded ("Accept as recorded"; OWNER-DECISIONS.md, "At
+closing"). The line stays unmet as written and is closed by the owner's decision, not by a check. The
+other verdicts above are unchanged.

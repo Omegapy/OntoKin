@@ -81,7 +81,7 @@
       "evidence": [
         "docs/engineering/stage3-shell-correction-c280/REQUIREMENTS-AUDIT.md"
       ],
-      "audit_verdict": "not met as written for one line: the base revision's GLB checker does not refuse a 0.4 sidecar (COMPATIBILITY.md); the owner closes it"
+      "audit_verdict": "not met as written for one line: the base revision's GLB checker does not refuse a 0.4 sidecar (COMPATIBILITY.md); the owner closes it; accepted as recorded by the owner on 2026-12-03 (OWNER-DECISIONS.md)"
     },
     {
       "id": "REQ-009",
@@ -2182,7 +2182,7 @@
       "docs/engineering/stage3-shell-correction-c280/FIRST-SHELL-DECISION.md"
     ]
   },
-  "next_action": "None in this scope. The shell gate failed, kind shape control, at B2 (FIRST-SHELL-DECISION.md). What follows is the owner's selection with its own requirements; the decision recommends a bounded correction tying the arch's leg stations to the tire radius and arch_minimum_clearance, with B2 checked from 20 mm up. REQ-008's unmet line awaits the owner's closure. The plan tracker PLAN-20261202-A349EE38 awaits the owner's retirement invocation (DEC-004).",
+  "next_action": "None in this scope. The owner selected the arch correction as the next scope (OWNER-DECISIONS.md, At closing); its requirements document is written in a new task, through the requirements skill on the owner's invocation. REQ-008's unmet line is accepted as recorded. The plan tracker is retired.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/309",
   "sources": {
     "requirements": {
@@ -2241,12 +2241,46 @@
         "2026-12-01"
       ],
       "total": 2
+    },
+    "records_only_days": {
+      "days": [
+        "2026-12-03"
+      ],
+      "note": "The owner's three closing decisions and the tracker's retirement were recorded on 2026-12-03 after the scope closed; no development work. Not counted as a working day of the box."
     }
   },
-  "owner_decisions": [],
+  "owner_decisions": [
+    {
+      "item": "The plan tracker's retirement (DEC-004)",
+      "asked": "In one message after the closing commit e39afe4a, on 2026-12-03 (America/Denver)",
+      "answer": "\"Retire it (Recommended)\": PLAN-20261202-A349EE38 retired through the plan skill, revision 4",
+      "answered_at": "about 2026-12-03T13:42Z",
+      "source": "docs/engineering/stage3-shell-correction-c280/OWNER-DECISIONS.md"
+    },
+    {
+      "item": "What follows the failed gate (REQ-035)",
+      "asked": "In one message after the closing commit e39afe4a, on 2026-12-03 (America/Denver)",
+      "answer": "\"Arch correction (Recommended)\": a new scope with its own requirements: the arch's first and last sections tied to the tire radius and arch_minimum_clearance, B2 checked from 20 mm up, then the two remaining model sessions",
+      "answered_at": "about 2026-12-03T13:42Z",
+      "source": "docs/engineering/stage3-shell-correction-c280/OWNER-DECISIONS.md"
+    },
+    {
+      "item": "REQ-008's unmet line (the base GLB checker does not refuse a 0.4 sidecar)",
+      "asked": "In one message after the closing commit e39afe4a, on 2026-12-03 (America/Denver)",
+      "answer": "\"Accept as recorded\": closed as a known limit by the owner's decision",
+      "answered_at": "about 2026-12-03T13:42Z",
+      "source": "docs/engineering/stage3-shell-correction-c280/OWNER-DECISIONS.md"
+    }
+  ],
   "blockers": [],
   "owner_waivers": [],
-  "tracker_reports": [],
+  "tracker_reports": [
+    {
+      "plan": "PLAN-20261202-A349EE38",
+      "at": "2026-12-03",
+      "report": "retired on the owner's instruction through the plan skill (revision 3 to 4, status retired, validation passed); never moved to in_progress; this task record is the execution record"
+    }
+  ],
   "branches": [
     {
       "name": "work/c280-shell-correction",

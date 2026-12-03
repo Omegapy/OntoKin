@@ -47,3 +47,17 @@ the second copy. It named the decisions that can arise later and stay with the o
 
 The selection of what follows the first-shell decision, and the plan tracker's retirement
 invocation (DEC-004), are asked at closing.
+
+## At closing (2026-12-03 America/Denver)
+
+After the closing commit `e39afe4a`, the session asked the owner three questions in one message, on
+2026-12-03 at about 06:40 America/Denver. The answers, as given:
+
+| Question | Answer |
+| --- | --- |
+| Retire the plan tracker PLAN-20261202-A349EE38 now (DEC-004)? | "Retire it (Recommended)". The tracker was retired through the plan skill: revision 3 (`22da3233…cafc51`) became revision 4, status `retired`, and it still validates. It was committed with this record, records only |
+| What follows the failed gate (REQ-035)? | "Arch correction (Recommended)": a new scope with its own requirements, which ties the arch's first and last sections to the tire radius and `arch_minimum_clearance`, checks B2 at every crown clearance from 20 mm up, and then uses the two remaining model sessions. The scope is selected; its requirements document is not written yet |
+| How is REQ-008's unmet line closed (the base revision's GLB checker does not refuse a 0.4 sidecar)? | "Accept as recorded": closed as a known limit. Two of the three base readers refuse 0.4, and COMPATIBILITY.md records the GLB checker's gap |
+
+None of these changes a row, a tolerance, a verdict or the gate's result. REQ-014, REQ-019 and
+REQ-029 stay not met with the failed gate.

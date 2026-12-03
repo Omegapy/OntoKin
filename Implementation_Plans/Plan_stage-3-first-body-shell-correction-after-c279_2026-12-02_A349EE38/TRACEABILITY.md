@@ -5,8 +5,8 @@
 | Field | Value |
 | --- | --- |
 | Plan title | Stage 3: first body-shell correction after C279 |
-| Plan status | `ready` |
-| Canonical revision | 3 |
+| Plan status | `retired` |
+| Canonical revision | 4 |
 | Validation result | `pass` |
 
 ## Source to requirement

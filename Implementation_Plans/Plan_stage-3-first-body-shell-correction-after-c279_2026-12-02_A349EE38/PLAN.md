@@ -7,13 +7,13 @@
 | Field | Value |
 | --- | --- |
 | Plan ID | `PLAN-20261202-A349EE38` |
-| Status | `ready` |
-| Status reason | The owner approved the plan at revision 1 with the decisions DEC-001 to DEC-022 as written, in conversation on 2026-12-02 with the words "I approve", in answer to the question whether the plan is approved so that it is marked ready; revision 2 records that approval and changes nothing else. Validation passes with no finding. Marking the plan ready records the approval of this baseline only: it selects no scope and authorizes no execution. |
-| Revision | 3 |
+| Status | `retired` |
+| Status reason | Retired on the owner's instruction of 2026-12-03 ('Retire it'). C280 executed this plan through integration as development (PR310 at 8daaabb4, PR311 at be30a156, closing records at e39afe4a); the shell gate failed, kind shape control, at row B2, as REQ-035 allows. REQ-014, REQ-019 and REQ-029 stay not met with the failed gate; the owner accepted REQ-008's unmet line as recorded and selected the arch correction as the next scope, with its own requirements. The tracker was never moved to in_progress; the execution record is the task record docs/workflow/tasks/C280/task.json. |
+| Revision | 4 |
 | Created | 2026-12-02T08:11:26.923409Z |
-| Updated | 2026-12-02T17:39:34.133929Z |
+| Updated | 2026-12-03T13:42:54.035221Z |
 | Initial record IDs | SRC-001, SRC-002, REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009, REQ-010, REQ-011, REQ-012, REQ-013, REQ-014, REQ-015, REQ-016, REQ-017, REQ-018, REQ-019, REQ-020, REQ-021, REQ-022, REQ-023, REQ-024, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-030, REQ-031, REQ-032, REQ-033, REQ-034, REQ-035, REQ-036, REQ-037, REQ-038, REQ-039, REQ-040, REQ-041, REQ-042, DEC-001, DEC-002, DEC-003, DEC-004, DEC-005, DEC-006, DEC-007, DEC-008, DEC-009, DEC-010, DEC-011, DEC-012, DEC-013, DEC-014, DEC-015, DEC-016, DEC-017, DEC-018, DEC-019, DEC-020, DEC-021, DEC-022, PHASE-001, PHASE-002, PHASE-003, PHASE-004, PHASE-005, PHASE-006, PHASE-007, PHASE-008, PHASE-009, PHASE-010, TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-010, TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021, TASK-022, TASK-023, TASK-024, TASK-025, TASK-026, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031, TASK-032, TASK-033, TASK-034, TASK-035, TASK-036, TASK-037, TASK-038, TASK-039, TASK-040, TASK-041, TASK-042, TASK-043, TASK-044, TASK-045, TASK-046, TASK-047, TASK-048 |
-| Canonical SHA-256 | `22da3233a2fc43fe369b1389be351939c65e15c9d7071c3355b0624ad2cafc51` |
+| Canonical SHA-256 | `38c27f195d5a61d1edbca910747bc15b2a6c0c4dce2fce7b18ea894e6c8e74f4` |
 | Managed directory | `Plan_stage-3-first-body-shell-correction-after-c279_2026-12-02_A349EE38` |
 
 ## Objective
@@ -339,8 +339,8 @@ Inspected: 2026-12-02T01:06:55-07:00
 
 | Field | Value |
 | --- | --- |
-| Checked revision | 3 |
-| Checked at | 2026-12-02T17:39:34.133929Z |
+| Checked revision | 4 |
+| Checked at | 2026-12-03T13:42:54.035221Z |
 | Result | `pass` |
 
 | Finding | Severity | Status | Code | Targets | Message |
@@ -354,3 +354,4 @@ Inspected: 2026-12-02T01:06:55-07:00
 | 1 | 2026-12-02T08:11:26.923409Z | `TO-IP-001` | PLAN-20261202-A349EE38, SRC-001, SRC-002, REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009, REQ-010, REQ-011, REQ-012, REQ-013, REQ-014, REQ-015, REQ-016, REQ-017, REQ-018, REQ-019, REQ-020, REQ-021, REQ-022, REQ-023, REQ-024, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-030, REQ-031, REQ-032, REQ-033, REQ-034, REQ-035, REQ-036, REQ-037, REQ-038, REQ-039, REQ-040, REQ-041, REQ-042, DEC-001, DEC-002, DEC-003, DEC-004, DEC-005, DEC-006, DEC-007, DEC-008, DEC-009, DEC-010, DEC-011, DEC-012, DEC-013, DEC-014, DEC-015, DEC-016, DEC-017, DEC-018, DEC-019, DEC-020, DEC-021, DEC-022, PHASE-001, PHASE-002, PHASE-003, PHASE-004, PHASE-005, PHASE-006, PHASE-007, PHASE-008, PHASE-009, PHASE-010, TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-010, TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021, TASK-022, TASK-023, TASK-024, TASK-025, TASK-026, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031, TASK-032, TASK-033, TASK-034, TASK-035, TASK-036, TASK-037, TASK-038, TASK-039, TASK-040, TASK-041, TASK-042, TASK-043, TASK-044, TASK-045, TASK-046, TASK-047, TASK-048 | None -> draft | Created the initial tracked implementation-plan draft. | Current explicit create operation for this project root. |
 | 2 | 2026-12-02T17:39:10.348622Z | `TO-IP-004` | PLAN-20261202-A349EE38, DEC-001, DEC-002, DEC-003, DEC-004, DEC-005, DEC-006, DEC-007, DEC-008, DEC-009, DEC-010, DEC-011, DEC-012, DEC-013, DEC-014, DEC-015, DEC-016, DEC-017, DEC-018, DEC-019, DEC-020, DEC-021, DEC-022 | draft -> draft | Records the owner's approval of the decisions DEC-001 to DEC-022 as written; no other content changes. | The owner's explicit reply in conversation on 2026-12-02, "I approve", in answer to the question whether the draft plan at revision 1 (SHA-256 aea7d7341838ef1f4ec1d5f2aed966f74a331b7ccf46965c3136d264eaeaade1) is approved with its 22 decisions as written, so that it is marked ready. |
 | 3 | 2026-12-02T17:39:34.133929Z | `TO-IP-008` | PLAN-20261202-A349EE38 | draft -> ready | The owner approved the plan at revision 1 with the decisions DEC-001 to DEC-022 as written, in conversation on 2026-12-02 with the words "I approve", in answer to the question whether the plan is approved so that it is marked ready; revision 2 records that approval and changes nothing else. Validation passes with no finding. Marking the plan ready records the approval of this baseline only: it selects no scope and authorizes no execution. | Current explicit confirmed lifecycle instruction for the exact plan revision. |
+| 4 | 2026-12-03T13:42:54.035221Z | `TO-IP-008` | PLAN-20261202-A349EE38 | ready -> retired | Retired on the owner's instruction of 2026-12-03 ('Retire it'). C280 executed this plan through integration as development (PR310 at 8daaabb4, PR311 at be30a156, closing records at e39afe4a); the shell gate failed, kind shape control, at row B2, as REQ-035 allows. REQ-014, REQ-019 and REQ-029 stay not met with the failed gate; the owner accepted REQ-008's unmet line as recorded and selected the arch correction as the next scope, with its own requirements. The tracker was never moved to in_progress; the execution record is the task record docs/workflow/tasks/C280/task.json. | Current explicit confirmed lifecycle instruction for the exact plan revision. |
