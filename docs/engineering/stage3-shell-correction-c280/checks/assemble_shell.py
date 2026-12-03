@@ -36,7 +36,7 @@ import shell_source  # noqa: E402
 PROJECT = "corrected-shell"
 BUNDLE = ROOT / "examples/authoring/corrected-shell/bundle.json"
 CALL_LIMIT_S = 30.0          # the adapter's limit for one tool call (serve --tool-timeout's default)
-# The parameters bound to the car's named dimensions, as the source writes them (closure_gap keeps 0.5 mm).
+# The parameters bound to the car's named dimensions, as the source writes them (closure_gap keeps its declared 0.25 mm).
 BINDINGS = {cls: shell_source.bound(cls) for cls in ("RearBody", "Cabin", "FrontBody")}
 NAMES = {"RearBody": "rear_body", "Cabin": "cabin", "FrontBody": "front_body"}
 EDITS = [("wheelbase", "car.wheelbase", "2700[mm]"), ("height", "car.overall_height", "1500[mm]")]

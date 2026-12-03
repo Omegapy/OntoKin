@@ -17,7 +17,7 @@ The changes against C279's accepted shell (SHELL-CORRECTION.md lists them with t
 - every interior section names the section joint ``"knotwise"`` (specification section 4.7) in place of
   ``"bounded"``; the knots keep the knot joint ``"bounded"``;
 - the closing ends, the nose's ``nose-closure`` and the tail's ``tail-closure``, name ``"square"`` and are
-  thin profiles at half the declared ``closure_gap`` (0.5 mm) from the centre plane, except the top-centre
+  thin profiles at half the declared ``closure_gap`` (0.25 mm) from the centre plane, except the top-centre
   knot on the plane; the shoulder stands ``CORNER_STEP`` further out. The component boundaries at the
   cowl and the rear joint keep the one-sided tangent;
 - the cabin: DEC-010's first form (``--form first``) redistributes the cabin's inner sections within the
@@ -55,9 +55,11 @@ CLOSURE = "square"                             # the across-section joint of a c
 CLOSURES = {"nose-closure", "tail-closure"}
 CORNER_STEP = "0.005[mm]"                      # the closing end's shoulder stands this far further out
 # The floor's centre edge stands this far from the centre plane (C279: 0.2 mm). At the nose and the tail it
-# is narrowed to 0.279 mm, outboard of the closing end's half gap (0.25 mm), so that the floor-centre knot,
+# is narrowed to 0.279 mm, outboard of the closing end's half gap (0.125 mm), so that the floor-centre knot,
 # like every other knot, moves toward the plane into the closing end and the closing span's normal keeps
-# one outward sign. The declared closure_gap must therefore stay below 0.558 mm.
+# one outward sign. The declared closure_gap must therefore stay below 0.558 mm; the knots' minimum spacing of
+# 0.1 mm (the top-centre to the top-edge is the half gap) keeps it at least 0.2 mm. It is 0.25 mm: at 0.5 mm the slot
+# showed as a faint line at the nose in the fixed views (SHELL-CORRECTION.md, change 11).
 FLOOR_EDGE = "0.3[mm]"
 ARCH_ANGLES = (-72, -45, 0, 45, 72)
 CLAY = 'material("clay", rgba(0.62, 0.6, 0.57, 1), 0.0, 0.55)'
@@ -261,7 +263,7 @@ PARAMS = {
     "ground_clearance": ("ground-clearance", "Length", "140[mm]"),
     "hub_height": ("hub-height", "Length", "315.95[mm]"),
     "arch_radius": ("arch-radius", "Length", "360.95[mm]"),
-    "closure_gap": ("closure-gap", "Length", "0.5[mm]"),
+    "closure_gap": ("closure-gap", "Length", "0.25[mm]"),
 }
 USES = {
     "FrontBody": ["front_axle_station", "front_overhang", "half_width", "ground_clearance", "hub_height", "arch_radius",
@@ -280,7 +282,7 @@ def uses(cls: str) -> list:
 
 def bound(cls: str) -> list:
     """The parameters of a component that the assembly binds to the car's named dimensions. closure_gap
-    has no counterpart among the design targets: each closing component keeps its declared 0.5 mm."""
+    has no counterpart among the design targets: each closing component keeps its declared 0.25 mm."""
     return [p for p in uses(cls) if p != "closure_gap"]
 
 
@@ -339,7 +341,7 @@ HEADER_STARTING = """// C280 (TASK-025, REQ-022): the prepared starting project 
 // assembly's named dimensions (for example `car.front_axle_station`). Each component is a section loft of
 // a half cross-section, mirrored about the centre plane; its interior sections name the knotwise joint
 // and the nose's and the tail's closing ends the square joint (SPECIFICATION section 4.7), with a
-// declared slot of closure_gap (0.5 mm) between the halves. Written by
+// declared slot of closure_gap (0.25 mm) between the halves. Written by
 // docs/engineering/stage3-shell-correction-c280/checks/shell_source.py. Not a production vehicle.
 
 """

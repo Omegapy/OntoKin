@@ -15,7 +15,7 @@ import comp @ "components" from "ontokin.wheel-tire-components" version "0.1.0"
 // assembly's named dimensions (for example `car.front_axle_station`). Each component is a section loft of
 // a half cross-section, mirrored about the centre plane; its interior sections name the knotwise joint
 // and the nose's and the tail's closing ends the square joint (SPECIFICATION section 4.7), with a
-// declared slot of closure_gap (0.5 mm) between the halves. Written by
+// declared slot of closure_gap (0.25 mm) between the halves. Written by
 // docs/engineering/stage3-shell-correction-c280/checks/shell_source.py. Not a production vehicle.
 
 // The rear body: tail, deck, the rear wheel arch and the rear bumper.
@@ -28,7 +28,7 @@ public class RearBody @ "rear-body" {
     public param ground_clearance @ "ground-clearance": Length = 140[mm];
     public param hub_height @ "hub-height": Length = 315.95[mm];
     public param arch_radius @ "arch-radius": Length = 360.95[mm];
-    public param closure_gap @ "closure-gap": Length = 0.5[mm];
+    public param closure_gap @ "closure-gap": Length = 0.25[mm];
     geometry = mirror("rear-body-whole", section_loft("rear-body", "open_surface", "none", 29, 29,
         material("clay", rgba(0.62, 0.6, 0.57, 1), 0.0, 0.55),
         section("tail-closure", 0[m], cubic_profile("open",
@@ -207,7 +207,7 @@ public class FrontBody @ "front-body" {
     public param ground_clearance @ "ground-clearance": Length = 140[mm];
     public param hub_height @ "hub-height": Length = 315.95[mm];
     public param arch_radius @ "arch-radius": Length = 360.95[mm];
-    public param closure_gap @ "closure-gap": Length = 0.5[mm];
+    public param closure_gap @ "closure-gap": Length = 0.25[mm];
     geometry = mirror("front-body-whole", section_loft("front-body", "open_surface", "none", 29, 29,
         material("clay", rgba(0.62, 0.6, 0.57, 1), 0.0, 0.55),
         section("cowl", self.front_axle_station - self.arch_radius - 120[mm], cubic_profile("open",
