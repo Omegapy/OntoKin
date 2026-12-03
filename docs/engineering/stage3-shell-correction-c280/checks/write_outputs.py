@@ -86,6 +86,7 @@ def revision_of(record: str) -> str:
         return record
     data = json.loads(path.read_text(encoding="utf-8"))
     found = (data.get("code_revision") or data.get("revision") or (data.get("candidate") or {}).get("checkout_revision")
+             or data.get("checkout_revision") or (data.get("routine_driver") or {}).get("revision")
              or data.get("base_revision"))
     if found:
         return f"{found} (from evidence/{record})"
