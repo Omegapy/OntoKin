@@ -35,9 +35,9 @@
 
 ## Source
 
-- Starting revision and current code checkpoint: `423be7ac`; PHASE-004 complete at `d9a68304`; PHASE-005 complete at `c90423a2` (the corrected shell in DEC-010's second form and the starting project) plus the commit of this checkpoint (the readiness records).
+- Starting revision and current code checkpoint: `423be7ac`; PHASE-004 complete at `d9a68304`; PHASE-005 complete at `c90423a2` (the corrected shell in DEC-010's second form and the starting project) and `b85b1b8f` (the readiness gate's first record); the slot narrowed to 0.25 mm at `56a550ee` (change 11) and the gate's second record with PHASE-006's declarations at `a328780f`, the second dry run at `1fe1d469`, plus the commit of this checkpoint.
 - Dirty and untracked state: none after this checkpoint's commit.
-- Actual remote observation, with command and time, or offline and stale: `git ls-remote --heads origin work/c280-shell-correction` after each push; the checkpoint commit read back at about 2026-12-03T02:15Z.
+- Actual remote observation, with command and time, or offline and stale: `git ls-remote --heads origin work/c280-shell-correction` after each push; the checkpoint commit read back after each push.
 - Repository, actual main SHA/tree, and observation time: Omegapy/OntoKin main `423be7ac`.
 - Active branch/head, open PR, and scope issue: `work/c280-shell-correction`; no PR yet; scope issue Omegapy/OntoKin#309.
 - Local checkout identity and unpublished changes, if a workspace exists: ../OntoKin-worktrees/c280; ../OntoKin-worktrees/c280-check, detached at the base `423be7ac` for TASK-015, with the visual-verification packages in tools/node_modules (npm ci from the committed lock, 54 MB, no browser download: the cache holds Playwright's shells). C279's c279-integrate and c279-review are left as they are.
@@ -48,7 +48,7 @@
 - Completed acceptance items and last completed gate: PHASE-004's exit criteria: focused cases pass in the product against the independent calculation (FOCUSED-CASES.json), the nine existing sources keep their bytes (BYTE-IDENTITY.json), two of the three base readers refuse 0.4 (CONTRACT-REFUSAL.json), the focused cases' bounds are at most 0.54 mm, and the non-car example passes (SECTION-OPTION-COVER.json).
 - Changed artifact paths and exact code/input identities: ontokin/parametric/{curves,backend,recipe,delivery,catalog,__init__}.py and one help text of ontokin/authoring/registry.py (no Python file directly in ontokin/); tools/parametric_shape_check.py, parametric_deviation_bound.py, verify_parametric_glb.py; tests/parametric_section_cases.py, parametric_check_controls.py, test_parametric_section_option.py, test_parametric_shape_check.py; examples/authoring/section-option-cover; the scope's records under docs/engineering/stage3-shell-correction-c280/.
 - Decisions made: task ID C280; owner token c280-5f013f5b23d0; DEC-006's candidate (b) and DEC-007 (a) taken (SMALL-CASES.md); the focused cases' quality raised to 48 x 48 under C277's S1; the help text's joint sentence rewritten to stay within 1,024 bytes.
-- Remaining items: TASK-018 to TASK-048.
+- Remaining items: TASK-030 to TASK-048 (PHASE-005 and PHASE-006 done: TASK-018 to TASK-029).
 - Learning checkpoint result and capture preference: recall recorded above; closeout at closing.
 
 ## Environment
@@ -65,9 +65,10 @@
 
 - Commands actually executed and observed outcomes: `.venv/bin/python -m unittest discover -s tests -p 'test_parametric_*.py'`: 133 tests OK. `... -p 'test_authoring_*.py'`: 102 tests, 2 failures from this scope's help text (too long; committed copy stale), fixed, and `tests.test_authoring_registry` then passes (9 tests). The focused-case, byte-identity, refusal and cover checks as their records say. `tools/chat_workflow.py check` passes.
 - Failures: the two help-text failures above (fixed); the base GLB checker's acceptance of 0.4 (recorded, unmet).
-- Pending and not-run checks: PHASE-005 onwards; the full unit suite and the routine driver run at the code-final candidate (TASK-042).
-- Durable logs, review findings, and evidence links: docs/engineering/stage3-shell-correction-c280/evidence/: BASELINE, SMALL-CASES, CHECK-CONTROLS, FOCUSED-CASES, BYTE-IDENTITY, CONTRACT-REFUSAL, SECTION-OPTION-COVER, SHELL-CONFIGURATIONS, STATIONS, READINESS-VIEWS, READINESS, SHELL-ASSEMBLY.
-- Evidence locations and hashes: outputs outside Git under ../OntoKin-local/c280/ (baseline, small-cases, check-controls, focused-cases, byte-identity, noncar, readiness, configurations, assembly).
+- PHASE-005 and PHASE-006: the eight configurations, the stations and the probe, run again at the 0.25 mm slot, all pass (READINESS.md, second record); the launcher's tests (7, 2 skipped) pass; two dry runs, no model call.
+- Pending and not-run checks: PHASE-007 onwards; the full unit suite and the routine driver run at the code-final candidate (TASK-042).
+- Durable logs, review findings, and evidence links: docs/engineering/stage3-shell-correction-c280/evidence/: BASELINE, SMALL-CASES, CHECK-CONTROLS, FOCUSED-CASES, BYTE-IDENTITY, CONTRACT-REFUSAL, SECTION-OPTION-COVER, SHELL-CONFIGURATIONS, STATIONS, READINESS-VIEWS, READINESS, SHELL-ASSEMBLY, SLOT-VISIBILITY.
+- Evidence locations and hashes: outputs outside Git under ../OntoKin-local/c280/ (baseline, small-cases, check-controls, focused-cases, byte-identity, noncar, readiness, configurations, assembly, sessions).
 - Relevant validation/CI results and source revisions: no hosted CI is used.
 - Current review eligibility and any changes since review: not applicable.
 
@@ -92,12 +93,12 @@
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: PHASE-006: the launcher, the declared edits and the rubric (TASK-027 onward), committed before the first model session; then the sessions of PHASE-007 under the cumulative ledger (five of eight remain).
-- The condition that makes that action safe and useful to execute: the readiness gate passed (READINESS.md, both verdicts) and the owner was told with the views; the starting project's bundle SHA-256 and revision are in PREPARED-PROJECT.md.
+- One exact next action, inputs, acceptance gate, and stopping condition: PHASE-007: session 1 (construction), `sessions/launch_session.py --session 1 --output-dir ../OntoKin-local/c280/sessions/session-1`, then sessions 2 and 3 with `--previous`, verifying the store after each, under the cumulative ledger (five of eight remain; three planned).
+- The condition that makes that action safe and useful to execute: the readiness gate's second record passed (READINESS.md, both verdicts, 0.25 mm slot) and the owner is told with the views before session 1; PHASE-006's declarations are committed; the starting project's bundle SHA-256 and revision are in PREPARED-PROJECT.md; the client is 2.1.332.
 
 ## Delivery
 
-- Local checkpoint status: open; checkpoint at the end of PHASE-005.
+- Local checkpoint status: open; checkpoint at the end of PHASE-006.
 - Verified push state, or unconfirmed: pushed and read back after each commit.
 - Actual merge/resulting-main checks, or remaining integration gate: the opening records and the checkpoint (DEC-005).
 - Branch retention/deletion evidence, or exact pending cleanup instruction: the branch is active.
