@@ -1,0 +1,447 @@
+"""The corrected shell's source, written from one table (C280, TASK-018 to TASK-021, TASK-025).
+
+    .venv/bin/python -B docs/engineering/stage3-shell-correction-c280/checks/shell_source.py [--check] [--form FORM]
+
+This scope's own changed copy of C279's generator ``docs/engineering/stage3-first-shell-c279/checks/body_source.py``,
+which keeps its bytes. It writes, from the tables below:
+
+- ``examples/authoring/corrected-shell-engineering/main.ok``: the host's engineering copy of the whole
+  shell, the three body components placed in the assembly and bound to the car's named dimensions, with
+  the four wheel and tire references, at RH4's starting dimensions;
+- ``examples/authoring/corrected-shell/main.ok`` (with ``--starting``): the new starting project of the
+  model's sessions, whose entry unit declares the corrected components as placeable classes, the named
+  dimensions, the four wheel and tire references, and one assembly object with no body component.
+
+The changes against C279's accepted shell (SHELL-CORRECTION.md lists them with their reasons):
+
+- every interior section names the section joint ``"knotwise"`` (specification section 4.7) in place of
+  ``"bounded"``; the knots keep the knot joint ``"bounded"``;
+- the closing ends, the nose's ``nose-closure`` and the tail's ``tail-closure``, name ``"square"`` and are
+  thin profiles at half the declared ``closure_gap`` (0.5 mm) from the centre plane, except the top-centre
+  knot on the plane; the shoulder stands ``CORNER_STEP`` further out. The component boundaries at the
+  cowl and the rear joint keep the one-sided tangent;
+- the cabin's inner sections stand at the fractions of DEC-010's first form (``CABIN``).
+
+Each component is a ``section_loft`` of an open half cross-section, mirrored about the car's centre
+plane. Its profile runs from the top centre line down the side and back along the floor to the centre
+line (eight knots; the floor stops FLOOR_EDGE, 0.3 mm, short of the plane, so that the two halves' floor edges stay
+free boundaries and are not welded into an undeclared seam), so a wheel arch is a loft opening between the knots ``arch`` and ``floor-outer``,
+neither of which is an end knot. Every station and knot is an expression of the component's
+parameters (bound to the assembly's named dimensions) and of fixed styling heights, which have no
+counterpart among the design targets.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[4]
+ENGINEERING_FILE = ROOT / "examples/authoring/corrected-shell-engineering/main.ok"
+STARTING_FILE = ROOT / "examples/authoring/corrected-shell/main.ok"
+
+KNOTS = ("top-centre", "top-edge", "shoulder", "side", "arch", "rocker", "floor-outer", "floor-centre")
+JOINTS = {k: "bounded" for k in KNOTS}       # the knot joint of section 4.6, as in C279's shell
+INTERIOR = "knotwise"                          # the across-section joint of an interior section (4.7)
+CLOSURE = "square"                             # the across-section joint of a closing end (4.7)
+CLOSURES = {"nose-closure", "tail-closure"}
+CORNER_STEP = "0.005[mm]"                      # the closing end's shoulder stands this far further out
+# The floor's centre edge stands this far from the centre plane (C279: 0.2 mm). At the nose and the tail it
+# is narrowed to 0.279 mm, outboard of the closing end's half gap (0.25 mm), so that the floor-centre knot,
+# like every other knot, moves toward the plane into the closing end and the closing span's normal keeps
+# one outward sign. The declared closure_gap must therefore stay below 0.558 mm.
+FLOOR_EDGE = "0.3[mm]"
+ARCH_ANGLES = (-72, -45, 0, 45, 72)
+CLAY = 'material("clay", rgba(0.62, 0.6, 0.57, 1), 0.0, 0.55)'
+QUALITY = (29, 29)
+
+
+def mm(value: float) -> str:
+    text = f"{value * 1000:.4f}".rstrip("0").rstrip(".")
+    return f"{text}[mm]"
+
+
+def x_in(inset: float) -> str:
+    """A knot's x: the half width less an inset."""
+    return f"self.half_width - {mm(inset)}" if inset else "self.half_width"
+
+
+def lower(top: float, top_inset: float, shoulder_y: float, arch_y: str = None) -> dict:
+    """A cross-section of the lower body (hood, deck, or the cabin's base) with fixed styling heights."""
+    return {"top-centre": ("0[m]", mm(top)), "top-edge": (x_in(top_inset), mm(top)),
+            "shoulder": (x_in(0.035), mm(shoulder_y)), "side": (x_in(0), mm(0.72)),
+            "arch": (x_in(0.004), arch_y or mm(0.34)), "rocker": (x_in(0.025), mm(0.22)),
+            "floor-outer": (x_in(0.25), "self.ground_clearance"), "floor-centre": (FLOOR_EDGE, "self.ground_clearance")}
+
+
+def cabin(fraction_of_greenhouse: float, top_inset: float) -> dict:
+    """A cross-section of the cabin: the top at a fraction of the greenhouse between the belt and the roof."""
+    top = f"{mm(0.92)} + {fraction_of_greenhouse} * (self.roof_height - {mm(0.92)})"
+    section = lower(0.0, 0.0, 0.92)
+    section["top-centre"] = ("0[m]", top)
+    section["top-edge"] = (x_in(top_inset), top)
+    section["shoulder"] = (x_in(0.04), mm(0.92))
+    return section
+
+
+def end(top: float, shoulder: float, side: float, arch: float, rocker: float, floor: float) -> dict:
+    """The closing end of the body: a thin profile at half the declared slot from the centre plane (C280).
+
+    Every knot but the top-centre, the mirror's boundary on the plane, stands at ``closure_gap / 2``, so
+    the slot between the halves is the declared gap (row G1). The shoulder stands ``CORNER_STEP`` further
+    out, so that the top-edge knot at the corner of the level crown is not at an extreme in both
+    coordinates: under the bounded knot joint such a knot would have a zero profile tangent and an
+    undefined surface normal (specification section 4.6). The heights are C279's.
+    """
+    gap = "self.closure_gap / 2"
+    return {"top-centre": ("0[m]", mm(top)), "top-edge": (gap, mm(top)), "shoulder": (f"{gap} + {CORNER_STEP}", mm(shoulder)),
+            "side": (gap, mm(side)), "arch": (gap, mm(arch)), "rocker": (gap, mm(rocker)),
+            "floor-outer": (gap, mm(floor + 0.002)), "floor-centre": (gap, mm(floor))}
+
+
+def narrowed(section: dict, factor: float) -> dict:
+    out = dict(section)
+    for name, (x, y) in section.items():
+        if x != "0[m]":
+            out[name] = (f"{factor} * ({x})", y)
+    return out
+
+
+def arch_stations(axle: str, prefix: str):
+    out = []
+    for i, angle in enumerate(ARCH_ANGLES):
+        s, c = math.sin(math.radians(angle)), math.cos(math.radians(angle))
+        z = f"{axle} + {s!r} * self.arch_radius" if angle else axle
+        y = f"self.hub_height + {c!r} * self.arch_radius"
+        out.append((f"{prefix}{i}", z, None, y))
+    return out
+
+
+def front_stations():
+    a = "self.front_axle_station"
+    rows = [("cowl", f"{a} - self.arch_radius - 120[mm]", lower(0.90, 0.13, 0.875), None)]
+    for name, z, _, y in arch_stations(a, "front-arch-"):
+        rows.append((name, z, None, y))
+    rows += [("bumper", f"{a} + self.front_overhang - 300[mm]", lower(0.82, 0.16, 0.80), None),
+             ("nose", f"{a} + self.front_overhang - 120[mm]", narrowed(lower(0.78, 0.18, 0.75), 0.93), None),
+             ("nose-closure", f"{a} + self.front_overhang", end(0.74, 0.71, 0.56, 0.36, 0.27, 0.22), None)]
+    out = []
+    for name, z, section, arch_y in rows:
+        if section is None:   # an arch station: the hood above, the arch knot on the arch's circle
+            section = lower(0.86, 0.15, 0.835, arch_y)
+        out.append((name, z, section))
+    return out, ("front-arch", "front-arch-0", "front-arch-4")
+
+
+def rear_stations():
+    a = "self.rear_axle_station"
+    rows = [("tail-closure", "0[m]", end(0.84, 0.81, 0.60, 0.38, 0.29, 0.24), None),
+            ("tail", "120[mm]", narrowed(lower(0.90, 0.20, 0.86), 0.93), None),
+            ("rear-bumper", "300[mm]", lower(0.94, 0.15, 0.90), None)]
+    for name, z, _, y in arch_stations(a, "rear-arch-"):
+        rows.append((name, z, None, y))
+    rows.append(("rear-joint", f"{a} + self.arch_radius + 120[mm]", lower(0.96, 0.14, 0.92), None))
+    out = []
+    for name, z, section, arch_y in rows:
+        if section is None:
+            section = lower(0.95, 0.14, 0.91, arch_y)
+        out.append((name, z, section))
+    return out, ("rear-arch", "rear-arch-0", "rear-arch-4")
+
+
+# name, fraction of the cabin's length from the rear joint, fraction of the greenhouse, top inset.
+# C279's fractions were 0.10, 0.25, 0.40, 0.62, 0.78 and 0.90 (a level roof of 22 % of the cabin); the
+# first form of DEC-010 moves them to 0.05, 0.13, 0.21, 0.60, 0.76 and 0.90 (39 %).
+CABIN = [
+    ("rear-joint", 0.0, None, None),
+    ("rear-window-low", 0.05, 0.30, 0.20),
+    ("rear-window-high", 0.13, 0.86, 0.22),
+    ("roof-rear", 0.21, 1.0, 0.24),
+    ("roof-front", 0.60, 1.0, 0.24),
+    ("windshield-high", 0.76, 0.72, 0.22),
+    ("windshield-low", 0.90, 0.28, 0.20),
+    ("cowl", 1.0, None, None),
+]
+
+
+def cabin_stations(names=None):
+    start = "self.rear_axle_station + self.arch_radius + 120[mm]"
+    stop = "self.front_axle_station - self.arch_radius - 120[mm]"
+    out = []
+    for name, f, g, inset in CABIN:
+        if names is not None and name not in names:
+            continue
+        z = start if f == 0 else stop if f == 1 else f"{start} + {f} * (({stop}) - ({start}))"
+        if name == "rear-joint":
+            section = lower(0.96, 0.14, 0.92)
+        elif name == "cowl":
+            section = lower(0.90, 0.13, 0.875)
+        else:
+            section = cabin(g, inset)
+        out.append((name, z, section))
+    return out
+
+
+def section_joint(stations, i: int):
+    """An interior section names the knotwise joint; a closing end names square; a component boundary
+    at the cowl or the rear joint, an end that is not a closure, names none (the one-sided tangent)."""
+    name = stations[i][0]
+    if name in CLOSURES:
+        return CLOSURE
+    return INTERIOR if 0 < i < len(stations) - 1 else None
+
+
+def loft_text(name: str, stations, opening, joints: dict, indent="        ") -> str:
+    lines = [f'section_loft("{name}", "open_surface", "none", {QUALITY[0]}, {QUALITY[1]},', f"{indent}{CLAY},"]
+    for i, (sname, z, section) in enumerate(stations):
+        knots = ",\n".join(f'{indent}        knot("{k}", vec3({section[k][0]}, {section[k][1]}, 0[m]), "{joints.get(k, "smooth")}")'
+                           for k in KNOTS)
+        tail = "," if i < len(stations) - 1 or opening else ""
+        joint = f', "{section_joint(stations, i)}"' if section_joint(stations, i) else ""
+        lines.append(f'{indent}section("{sname}", {z}, cubic_profile("open",\n{knots}){joint}){tail}')
+    if opening:
+        oname, first, last = opening
+        lines.append(f'{indent}opening("{oname}", "{first}", "{last}", "arch", "floor-outer")')
+    return "\n".join(lines) + ")"
+
+
+PARAMS = {
+    "front_axle_station": ("front-axle-station", "Length", "3450[mm]"),
+    "rear_axle_station": ("rear-axle-station", "Length", "850[mm]"),
+    "front_overhang": ("front-overhang", "Length", "850[mm]"),
+    "half_width": ("half-width", "Length", "900[mm]"),
+    "roof_height": ("roof-height", "Length", "1450[mm]"),
+    "ground_clearance": ("ground-clearance", "Length", "140[mm]"),
+    "hub_height": ("hub-height", "Length", "315.95[mm]"),
+    "arch_radius": ("arch-radius", "Length", "360.95[mm]"),
+    "closure_gap": ("closure-gap", "Length", "0.5[mm]"),
+}
+USES = {
+    "FrontBody": ["front_axle_station", "front_overhang", "half_width", "ground_clearance", "hub_height", "arch_radius",
+                  "closure_gap"],
+    "Cabin": ["rear_axle_station", "front_axle_station", "half_width", "roof_height", "ground_clearance", "arch_radius"],
+    "RearBody": ["rear_axle_station", "half_width", "ground_clearance", "hub_height", "arch_radius", "closure_gap"],
+}
+# The parameters of each component that the assembly binds to the car's named dimensions. closure_gap has
+# no counterpart among the design targets: each closing component keeps its declared 0.5 mm.
+BOUND = {cls: [p for p in uses if p != "closure_gap"] for cls, uses in USES.items()}
+
+
+def component(cls: str, key: str, what: str) -> str:
+    if cls == "FrontBody":
+        stations, opening = front_stations()
+    elif cls == "RearBody":
+        stations, opening = rear_stations()
+    else:
+        stations, opening = cabin_stations(), None
+    params = "\n".join(f'    public param {p} @ "{PARAMS[p][0]}": {PARAMS[p][1]} = {PARAMS[p][2]};' for p in USES[cls])
+    loft = loft_text(key, stations, opening, JOINTS)
+    return (f"// {what}\n"
+            f'public class {cls} @ "{key}" {{\n'
+            '    public param parent_frame @ "parent-frame": FrameRef = world;\n'
+            '    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);\n'
+            f"{params}\n"
+            f'    geometry = mirror("{key}-whole", {loft},\n'
+            '        "yz", "top-centre", "smooth");\n'
+            "    appearance = rgba(0.62, 0.6, 0.57, 1);\n"
+            '    public follow mounting @ "mounting" {\n'
+            "        parent = self.parent_frame;\n"
+            "        child = self;\n"
+            "        offset = pose(self.parent_frame, self.offset, quat(1, 0, 0, 0));\n"
+            "    }\n"
+            "}\n")
+
+
+IMPORTS = """ontokin "0.2";
+module {module} @ "{key}";
+profile "parametric-0.1";
+import dims @ "dimensions" from "ontokin.compact-car-dimensions" version "0.1.0"
+    digest "sha256:PIN";
+import comp @ "components" from "ontokin.wheel-tire-components" version "0.1.0"
+    digest "sha256:PIN";
+
+"""
+
+HEADER_ENGINEERING = """// C280 (TASK-018 to TASK-021): the host's engineering copy of the whole first body shell of an original
+// compact passenger car, exterior only, corrected after C279. The three body components are placed in
+// the assembly and bound to the car's named dimensions, with the four wheel and tire references. Each
+// component is a section loft of a half cross-section, mirrored about the centre plane; its interior
+// sections name the knotwise joint and the nose's and the tail's closing ends name the square joint
+// (SPECIFICATION section 4.7), with a declared slot of closure_gap between the halves. Host
+// preparation, not a model's work. Written by
+// docs/engineering/stage3-shell-correction-c280/checks/shell_source.py. Not a production vehicle.
+
+"""
+
+HEADER_STARTING = """// C280 (TASK-025, REQ-022): the prepared starting project of the corrected first body shell of an
+// original compact passenger car, exterior only. The host supplies: three reusable body components
+// (placeable classes: a public parent_frame and offset), the named dimensions of the object `car` (the
+// design targets, with the body's derived dimensions of ontokin.compact-car-dimensions), and four wheel
+// and tire references at the axles, made of the existing Wheel and Tire. The assembly holds no body
+// component: the model adds them with instantiate, binding each component's dimension parameters to the
+// assembly's named dimensions (for example `car.front_axle_station`). Each component is a section loft of
+// a half cross-section, mirrored about the centre plane; its interior sections name the knotwise joint
+// and the nose's and the tail's closing ends the square joint (SPECIFICATION section 4.7), with a
+// declared slot of closure_gap (0.5 mm) between the halves. Written by
+// docs/engineering/stage3-shell-correction-c280/checks/shell_source.py. Not a production vehicle.
+
+"""
+
+WHEELS = """
+// A wheel and tire reference: the existing components about one axle frame at `offset`, turned so that
+// their axis is the car's X axis. No wheel detail is added.
+public class WheelSet @ "wheel-set" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param rim_radius @ "rim-radius": Length = 203.2[mm];
+    public param outer_radius @ "outer-radius": Length = 315.95[mm];
+    public param section_width @ "section-width": Length = 205[mm];
+    geometry = empty();
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset, quat(0.7071067811865476, 0, 0, -0.7071067811865476));
+    }
+    public part wheel @ "wheel": comp.Wheel {
+        axle_frame = self.frame;
+        rim_radius = self.rim_radius;
+    }
+    public part tire @ "tire": comp.Tire {
+        axle_frame = self.frame;
+        inner_radius = self.rim_radius;
+        outer_radius = self.outer_radius;
+        section_width = self.section_width;
+    }
+}
+"""
+
+ASSEMBLY = """
+// The assembly: the named dimensions and the four wheel references.{note}
+public class CarShell @ "car-shell" extends dims.CompactCarDimensions {{
+{parts}
+}}
+
+scene {scene} @ "{key}" {{
+    duration = 1[s];
+    gravity = vector(world, 0[m/s^2], 0[m/s^2], 0[m/s^2]);
+    object car @ "car": CarShell {{
+        placement = pose(world, vec3(0[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        wheelbase = {wheelbase};
+        front_overhang = 850[mm];
+        rear_overhang = 850[mm];
+        body_width = 1800[mm];
+        overall_height = {height};
+        front_track = 1550[mm];
+        rear_track = 1550[mm];
+        ground_clearance = 140[mm];
+        tire_section_width = 205[mm];
+        tire_aspect_ratio = 0.55;
+        rim_diameter_inches = 16;
+        arch_crown_clearance = {crown};
+        arch_minimum_clearance = 20[mm];
+    }}
+}}
+"""
+
+
+def wheel_parts() -> str:
+    out = []
+    for key, side, station, offset in (("front-left", "", "front_axle_station", "front_wheel_offset"),
+                                       ("front-right", "-", "front_axle_station", "front_wheel_offset"),
+                                       ("rear-left", "", "rear_axle_station", "rear_wheel_offset"),
+                                       ("rear-right", "-", "rear_axle_station", "rear_wheel_offset")):
+        name = "wheel_" + key.replace("-", "_")
+        out.append(f'    public part {name} @ "wheel-{key}": WheelSet {{\n'
+                   "        parent_frame = self.frame;\n"
+                   f"        offset = vec3({side}self.{offset}, self.hub_height, self.{station});\n"
+                   "        rim_radius = self.rim_diameter / 2;\n"
+                   "        outer_radius = self.tire_radius;\n"
+                   "        section_width = self.tire_section_width;\n"
+                   "    }")
+    return "\n".join(out)
+
+
+BODY_PARTS = (("front_body", "front-body", "FrontBody"), ("cabin", "cabin", "Cabin"), ("rear_body", "rear-body", "RearBody"))
+
+
+def body_parts() -> str:
+    out = []
+    for name, key, cls in BODY_PARTS:
+        binds = "\n".join(f"        {p} = self.{p};" for p in BOUND[cls])
+        out.append(f'    public part {name} @ "{key}": {cls} {{\n        parent_frame = self.frame;\n{binds}\n    }}')
+    return "\n".join(out)
+
+
+def components() -> str:
+    return (component("RearBody", "rear-body", "The rear body: tail, deck, the rear wheel arch and the rear bumper.")
+            + "\n" + component("Cabin", "cabin", "The cabin: rear window, roof, windshield, from the rear joint to the cowl.")
+            + "\n" + component("FrontBody", "front-body", "The front body: cowl, hood, fenders, the front wheel arch and the nose."))
+
+
+def engineering(wheelbase: str = "2600[mm]", height: str = "1450[mm]", crown: str = "45[mm]") -> str:
+    """The engineering copy of the whole shell at one configuration (its three named dimensions)."""
+    note = " The host places the three body components and binds them to the\n// car's named dimensions."
+    return (IMPORTS.format(module="CorrectedShellEngineering", key="corrected-shell-engineering") + HEADER_ENGINEERING
+            + components() + WHEELS
+            + ASSEMBLY.format(note=note, parts=wheel_parts() + "\n" + body_parts(), scene="CorrectedShellEngineering",
+                              key="corrected-shell-engineering", wheelbase=wheelbase, height=height, crown=crown))
+
+
+def starting() -> str:
+    """The new starting project: the components, the dimensions and the wheels; no body component."""
+    return (IMPORTS.format(module="CorrectedShell", key="corrected-shell") + HEADER_STARTING + components() + WHEELS
+            + ASSEMBLY.format(note=" The model adds the body.", parts=wheel_parts(), scene="CorrectedShell",
+                              key="corrected-shell", wheelbase="2600[mm]", height="1450[mm]", crown="45[mm]"))
+
+
+# The imported modules, read unchanged from their committed files (C277's and C279's), in dependency order.
+EXAMPLES = ROOT / "examples/authoring"
+MODULES = (("ontokin.compact-car-targets", "0.1.0", EXAMPLES / "design-targets/targets.ok"),
+           ("ontokin.wheel-tire-components", "0.1.0", EXAMPLES / "wheel-tire/components.ok"),
+           ("ontokin.compact-car-dimensions", "0.1.0", EXAMPLES / "compact-car-shell/dimensions.ok"))
+PIN = re.compile(r'(import \w+ @ "[^"]+" from "(?P<package>[^"]+)" version "[^"]+"\s+digest ")(sha256:[0-9a-f]{64}|sha256:PIN|PIN)(";)')
+
+
+def bundle(text: str) -> tuple[str, dict]:
+    """The entry with its pins (the SHA-256 of each imported module's committed bytes) and its bundle."""
+    digests = {package: "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest() for package, _, path in MODULES}
+    entry = PIN.sub(lambda m: m.group(1) + digests[m.group("package")] + m.group(4), text)
+    return entry, {"schema_version": "ontokin.bundle/0.1", "entry": {"filename": "main.ok", "source": entry},
+                   "modules": [{"package_id": package, "version": version, "filename": path.name,
+                                "source": path.read_text(encoding="utf-8")} for package, version, path in MODULES]}
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--check", action="store_true", help="report files that differ from the generator's output")
+    parser.add_argument("--starting", action="store_true", help="also write the starting project corrected-shell")
+    parser.add_argument("--print", action="store_true")
+    args = parser.parse_args(argv)
+    projects = {ENGINEERING_FILE: engineering()}
+    if args.starting or (args.check and STARTING_FILE.exists()):
+        projects[STARTING_FILE] = starting()
+    stale = []
+    for path, text in projects.items():
+        entry, data = bundle(text)
+        if args.print:
+            print(entry)
+            continue
+        files = {path: entry, path.parent / "bundle.json": json.dumps(data, indent=1, ensure_ascii=False) + "\n"}
+        for target, content in files.items():
+            current = target.read_text(encoding="utf-8") if target.exists() else None
+            if current != content:
+                stale.append(str(target.relative_to(ROOT)))
+                if not args.check:
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_text(content, encoding="utf-8")
+    for path in stale:
+        print(("stale: " if args.check else "wrote: ") + path)
+    return 1 if args.check and stale else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
