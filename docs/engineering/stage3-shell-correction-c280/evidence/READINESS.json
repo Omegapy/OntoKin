@@ -1,0 +1,77 @@
+{
+ "schema": "ontokin.c280.readiness/1",
+ "recorded": "2026-12-02T19:05-07:00",
+ "recorded_by": "the scope's local agent session (host preparation)",
+ "judged": {
+  "source": "examples/authoring/corrected-shell-engineering/main.ok",
+  "form": "second",
+  "code_revision": "c90423a2d6c512baad67bbdfbd65791367b3a2e8",
+  "engineering_source_sha256": "ff23ab5e9c94c885f5b7e6e694396a34ad65aa9d112efbf0edadbac47bf418e8"
+ },
+ "model_sessions_started_in_this_scope": 0,
+ "cumulative_ledger": {
+  "used": 3,
+  "ceiling": 8,
+  "remaining": 5
+ },
+ "numerical": {
+  "verdict": "pass",
+  "evidence": [
+   "evidence/SHELL-CONFIGURATIONS.json",
+   "evidence/STATIONS.json"
+  ],
+  "executed": [
+   "wb2600-h1450-c45",
+   "wb2600-h1450-c60",
+   "wb2600-h1500-c45",
+   "wb2600-h1500-c60",
+   "wb2700-h1450-c45",
+   "wb2700-h1450-c60",
+   "wb2700-h1500-c45",
+   "wb2700-h1500-c60"
+  ],
+  "not_executed": [],
+  "tree_clean": true,
+  "largest_bound_mm": 0.9227,
+  "every_configuration_passed": true,
+  "stations_passed": true,
+  "controls": {
+   "axle declared 1 mm away fails B2": {
+    "failed": true
+   },
+   "cowl displaced 0.05 mm fails B1": {
+    "failed": true
+   },
+   "closure declared at 0.30 mm fails G1": {
+    "failed": true
+   }
+  }
+ },
+ "visual": {
+  "verdict": "pass",
+  "label": "the host's own preliminary assessment; not a verdict of the first-shell gate (REQ-033, REQ-034)",
+  "evidence": "evidence/READINESS-VIEWS.json",
+  "same_camera": {
+   "names": [
+    "corrected-judged",
+    "c279-judged"
+   ],
+   "views_same_camera": true,
+   "highlight_same_camera": true
+  },
+  "criteria": {
+   "proportion": "pass",
+   "highlight_continuity": "pass",
+   "shared_boundaries": "pass",
+   "sharp_edges": "pass"
+  }
+ },
+ "scripted_runtime_seconds": {
+  "configurations_wall": 1017.7,
+  "starting_project_probe": 1431.5,
+  "readiness_views_approx": 360
+ },
+ "preparation_effort": "about 2 h 20 min on 2026-12-02 (America/Denver), estimated from commit times, apart from planning and the opening records",
+ "gate": "pass",
+ "owner_told": "with the views, before any model session"
+}

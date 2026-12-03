@@ -35,9 +35,9 @@
 
 ## Source
 
-- Starting revision and current code checkpoint: `423be7ac`; PHASE-004 complete at `cc568fb0` plus the commit of this checkpoint (TASK-017's evidence).
-- Dirty and untracked state: PHASE-005's first files (the engineering copy's generator and declaration) are uncommitted in the worktree.
-- Actual remote observation, with command and time, or offline and stale: `git ls-remote --heads origin work/c280-shell-correction` after each push; the checkpoint commit read back at about 2026-12-03T00:50Z.
+- Starting revision and current code checkpoint: `423be7ac`; PHASE-004 complete at `d9a68304`; PHASE-005 complete at `c90423a2` (the corrected shell in DEC-010's second form and the starting project) plus the commit of this checkpoint (the readiness records).
+- Dirty and untracked state: none after this checkpoint's commit.
+- Actual remote observation, with command and time, or offline and stale: `git ls-remote --heads origin work/c280-shell-correction` after each push; the checkpoint commit read back at about 2026-12-03T02:15Z.
 - Repository, actual main SHA/tree, and observation time: Omegapy/OntoKin main `423be7ac`.
 - Active branch/head, open PR, and scope issue: `work/c280-shell-correction`; no PR yet; scope issue Omegapy/OntoKin#309.
 - Local checkout identity and unpublished changes, if a workspace exists: ../OntoKin-worktrees/c280; ../OntoKin-worktrees/c280-check, detached at the base `423be7ac` for TASK-015, with the visual-verification packages in tools/node_modules (npm ci from the committed lock, 54 MB, no browser download: the cache holds Playwright's shells). C279's c279-integrate and c279-review are left as they are.
@@ -66,15 +66,15 @@
 - Commands actually executed and observed outcomes: `.venv/bin/python -m unittest discover -s tests -p 'test_parametric_*.py'`: 133 tests OK. `... -p 'test_authoring_*.py'`: 102 tests, 2 failures from this scope's help text (too long; committed copy stale), fixed, and `tests.test_authoring_registry` then passes (9 tests). The focused-case, byte-identity, refusal and cover checks as their records say. `tools/chat_workflow.py check` passes.
 - Failures: the two help-text failures above (fixed); the base GLB checker's acceptance of 0.4 (recorded, unmet).
 - Pending and not-run checks: PHASE-005 onwards; the full unit suite and the routine driver run at the code-final candidate (TASK-042).
-- Durable logs, review findings, and evidence links: docs/engineering/stage3-shell-correction-c280/evidence/: BASELINE, SMALL-CASES, CHECK-CONTROLS, FOCUSED-CASES, BYTE-IDENTITY, CONTRACT-REFUSAL, SECTION-OPTION-COVER.
-- Evidence locations and hashes: outputs outside Git under ../OntoKin-local/c280/ (baseline, small-cases, check-controls, focused-cases, byte-identity, noncar).
+- Durable logs, review findings, and evidence links: docs/engineering/stage3-shell-correction-c280/evidence/: BASELINE, SMALL-CASES, CHECK-CONTROLS, FOCUSED-CASES, BYTE-IDENTITY, CONTRACT-REFUSAL, SECTION-OPTION-COVER, SHELL-CONFIGURATIONS, STATIONS, READINESS-VIEWS, READINESS, SHELL-ASSEMBLY.
+- Evidence locations and hashes: outputs outside Git under ../OntoKin-local/c280/ (baseline, small-cases, check-controls, focused-cases, byte-identity, noncar, readiness, configurations, assembly).
 - Relevant validation/CI results and source revisions: no hosted CI is used.
 - Current review eligibility and any changes since review: not applicable.
 
 ## Recovery
 
 - Unpublished commits: none; every commit is pushed after it is made.
-- Unique uncommitted files: the engineering copy's generator, declaration and example (PHASE-005, in progress).
+- Unique uncommitted files: none.
 - Outstanding operations and owned processes: none.
 - Unknown operation and its intended parent/tree/commit or request identity: none.
 - Remote readback needed before retrying that operation: none.
@@ -92,12 +92,12 @@
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: PHASE-005: correct the engineering copy (TASK-018 to TASK-021), check it at the eight configurations (TASK-022), render and assess it (TASK-023), and record the readiness gate (TASK-024); no model session before both verdicts pass.
-- The condition that makes that action safe and useful to execute: PHASE-004's records are committed and pushed; the base revision's examples keep their bytes.
+- One exact next action, inputs, acceptance gate, and stopping condition: PHASE-006: the launcher, the declared edits and the rubric (TASK-027 onward), committed before the first model session; then the sessions of PHASE-007 under the cumulative ledger (five of eight remain).
+- The condition that makes that action safe and useful to execute: the readiness gate passed (READINESS.md, both verdicts) and the owner was told with the views; the starting project's bundle SHA-256 and revision are in PREPARED-PROJECT.md.
 
 ## Delivery
 
-- Local checkpoint status: open; checkpoint at the end of PHASE-004.
+- Local checkpoint status: open; checkpoint at the end of PHASE-005.
 - Verified push state, or unconfirmed: pushed and read back after each commit.
 - Actual merge/resulting-main checks, or remaining integration gate: the opening records and the checkpoint (DEC-005).
 - Branch retention/deletion evidence, or exact pending cleanup instruction: the branch is active.

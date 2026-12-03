@@ -1,0 +1,539 @@
+{
+ "schema": "ontokin.c280.shell-assembly/1",
+ "label": "the host's scripted probe of the starting project; no model session; a scratch store",
+ "code_revision": "c90423a2d6c512baad67bbdfbd65791367b3a2e8",
+ "bundle_sha256": "224ea7e8c46c07ff6859c4b591332f7a536d7027a8f43db3d6d1d7f23d1aa8df",
+ "call_limit_seconds": 30.0,
+ "bindings": {
+  "RearBody": [
+   "rear_axle_station",
+   "half_width",
+   "roof_height",
+   "ground_clearance",
+   "hub_height",
+   "arch_radius"
+  ],
+  "Cabin": [
+   "rear_axle_station",
+   "front_axle_station",
+   "half_width",
+   "roof_height",
+   "ground_clearance",
+   "arch_radius"
+  ],
+  "FrontBody": [
+   "front_axle_station",
+   "front_overhang",
+   "half_width",
+   "ground_clearance",
+   "hub_height",
+   "arch_radius"
+  ]
+ },
+ "start_revision": "sha256:618583895df76efcf6175b209491847e5d524797b29c4ce1d2f7ed4a3c94b187",
+ "steps": [
+  {
+   "step": "discover",
+   "items": [
+    "Cabin.parent_frame",
+    "FrontBody.parent_frame",
+    "RearBody.parent_frame",
+    "WheelSet.parent_frame"
+   ]
+  },
+  {
+   "step": "instantiate RearBody",
+   "outcome": "accepted",
+   "reason": null,
+   "revision": "sha256:24fbacbf3fff0dddd02cec7bd5533baaaab147cc33aec118961be5e0779e70a2"
+  },
+  {
+   "step": "instantiate Cabin",
+   "outcome": "accepted",
+   "reason": null,
+   "revision": "sha256:e65ca7e09463f7f54669c9fe465cf44f9fa87e2ad2a19fa700562ef7757a49a2"
+  },
+  {
+   "step": "instantiate FrontBody",
+   "outcome": "accepted",
+   "reason": null,
+   "revision": "sha256:065c9009722df3f35836a6bd1e7099ce6382410e341a39195870dd6eb3ee0314"
+  },
+  {
+   "step": "edit car.wheelbase = 2700[mm]",
+   "outcome": "accepted",
+   "reason": null,
+   "changed_parts": {
+    "items": [
+     {
+      "part": "car.cabin",
+      "fields": [
+       "geometry"
+      ]
+     },
+     {
+      "part": "car.front_body",
+      "fields": [
+       "geometry"
+      ]
+     },
+     {
+      "part": "car.wheel_front_left",
+      "fields": [
+       "position_m"
+      ]
+     },
+     {
+      "part": "car.wheel_front_left.tire",
+      "fields": [
+       "position_m"
+      ]
+     },
+     {
+      "part": "car.wheel_front_left.wheel",
+      "fields": [
+       "position_m"
+      ]
+     },
+     {
+      "part": "car.wheel_front_right",
+      "fields": [
+       "position_m"
+      ]
+     },
+     {
+      "part": "car.wheel_front_right.tire",
+      "fields": [
+       "position_m"
+      ]
+     },
+     {
+      "part": "car.wheel_front_right.wheel",
+      "fields": [
+       "position_m"
+      ]
+     }
+    ],
+    "total": 8,
+    "cursor": null
+   },
+   "revision": "sha256:e82ee02e1217809a5cddcb757bfaadb283827f59a88318bb97b6cf22c21bf2e8"
+  },
+  {
+   "step": "edit car.overall_height = 1500[mm]",
+   "outcome": "accepted",
+   "reason": null,
+   "changed_parts": {
+    "items": [
+     {
+      "part": "car.cabin",
+      "fields": [
+       "geometry"
+      ]
+     },
+     {
+      "part": "car.rear_body",
+      "fields": [
+       "geometry"
+      ]
+     }
+    ],
+    "total": 2,
+    "cursor": null
+   },
+   "revision": "sha256:feffb342337c8412d5ad6f7187efabb9e29e594cbd0c90ed526d69e8da5ca3b6"
+  }
+ ],
+ "calls": [
+  {
+   "tool": "state",
+   "seconds": 0.33,
+   "within_limit": true,
+   "bytes": 552
+  },
+  {
+   "tool": "discover",
+   "seconds": 0.135,
+   "within_limit": true,
+   "bytes": 2098
+  },
+  {
+   "tool": "instantiate",
+   "seconds": 5.62,
+   "within_limit": true,
+   "bytes": 1455
+  },
+  {
+   "tool": "instantiate",
+   "seconds": 7.149,
+   "within_limit": true,
+   "bytes": 1433
+  },
+  {
+   "tool": "instantiate",
+   "seconds": 10.362,
+   "within_limit": true,
+   "bytes": 1462
+  },
+  {
+   "tool": "artifact",
+   "seconds": 0.003,
+   "within_limit": true,
+   "bytes": 597
+  },
+  {
+   "tool": "artifact",
+   "seconds": 0.128,
+   "within_limit": true,
+   "bytes": 613
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.136,
+   "within_limit": true,
+   "bytes": 995
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.136,
+   "within_limit": true,
+   "bytes": 1011
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.158,
+   "within_limit": true,
+   "bytes": 1008
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.138,
+   "within_limit": true,
+   "bytes": 998
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.15,
+   "within_limit": true,
+   "bytes": 1011
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.141,
+   "within_limit": true,
+   "bytes": 1017
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.137,
+   "within_limit": true,
+   "bytes": 2441
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.154,
+   "within_limit": true,
+   "bytes": 1030
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.14,
+   "within_limit": true,
+   "bytes": 1035
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.139,
+   "within_limit": true,
+   "bytes": 1092
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.152,
+   "within_limit": true,
+   "bytes": 1087
+  },
+  {
+   "tool": "edit",
+   "seconds": 11.324,
+   "within_limit": true,
+   "bytes": 1848
+  },
+  {
+   "tool": "artifact",
+   "seconds": 0.003,
+   "within_limit": true,
+   "bytes": 597
+  },
+  {
+   "tool": "artifact",
+   "seconds": 0.13,
+   "within_limit": true,
+   "bytes": 613
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.135,
+   "within_limit": true,
+   "bytes": 995
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.135,
+   "within_limit": true,
+   "bytes": 1011
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.155,
+   "within_limit": true,
+   "bytes": 1008
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.134,
+   "within_limit": true,
+   "bytes": 998
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.152,
+   "within_limit": true,
+   "bytes": 1011
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.135,
+   "within_limit": true,
+   "bytes": 1017
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.135,
+   "within_limit": true,
+   "bytes": 2441
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.155,
+   "within_limit": true,
+   "bytes": 1030
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.135,
+   "within_limit": true,
+   "bytes": 1035
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.135,
+   "within_limit": true,
+   "bytes": 1092
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.159,
+   "within_limit": true,
+   "bytes": 1087
+  },
+  {
+   "tool": "edit",
+   "seconds": 10.404,
+   "within_limit": true,
+   "bytes": 1493
+  },
+  {
+   "tool": "artifact",
+   "seconds": 0.003,
+   "within_limit": true,
+   "bytes": 597
+  },
+  {
+   "tool": "artifact",
+   "seconds": 0.127,
+   "within_limit": true,
+   "bytes": 613
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.125,
+   "within_limit": true,
+   "bytes": 995
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.125,
+   "within_limit": true,
+   "bytes": 1011
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.147,
+   "within_limit": true,
+   "bytes": 1008
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.125,
+   "within_limit": true,
+   "bytes": 998
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.146,
+   "within_limit": true,
+   "bytes": 1010
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.127,
+   "within_limit": true,
+   "bytes": 1017
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.125,
+   "within_limit": true,
+   "bytes": 2441
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.149,
+   "within_limit": true,
+   "bytes": 1030
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.125,
+   "within_limit": true,
+   "bytes": 1035
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.125,
+   "within_limit": true,
+   "bytes": 1092
+  },
+  {
+   "tool": "inspect",
+   "seconds": 0.153,
+   "within_limit": true,
+   "bytes": 1087
+  }
+ ],
+ "seconds": 1431.5,
+ "all_calls_within_limit": true,
+ "passed": true,
+ "judged": [
+  {
+   "label": "assembled",
+   "revision": "sha256:065c9009722df3f35836a6bd1e7099ce6382410e341a39195870dd6eb3ee0314",
+   "dimensions": {
+    "wheelbase": 2.6,
+    "front_overhang": 0.85,
+    "rear_overhang": 0.85,
+    "body_width": 1.8,
+    "overall_height": 1.45,
+    "ground_clearance": 0.14,
+    "tire_radius": 0.31595,
+    "arch_crown_clearance": 0.045,
+    "arch_minimum_clearance": 0.02,
+    "front_body.closure_gap": 0.0005,
+    "rear_body.closure_gap": 0.0005,
+    "closure_gap": 0.0005
+   },
+   "glb": {
+    "sha256": "5a5922c26bf4ab5d19538e5aae66248af9f16827a54850bd8332b32404bf14e6",
+    "bytes": 14228544
+   },
+   "sidecar": {
+    "sha256": "9835ee61d6fe57d3aee0e0fe4062cd436b20d19462f39504f8bb6f11fb72edeb",
+    "bytes": 68103
+   },
+   "passed": {
+    "shape": true,
+    "deviation_bound": true,
+    "structure": true,
+    "normals": true
+   },
+   "form": "second",
+   "shape_rows": 55,
+   "failed_rows": [],
+   "bound_mm": 0.9226648827166177
+  },
+  {
+   "label": "wheelbase",
+   "revision": "sha256:e82ee02e1217809a5cddcb757bfaadb283827f59a88318bb97b6cf22c21bf2e8",
+   "dimensions": {
+    "wheelbase": 2.7,
+    "front_overhang": 0.85,
+    "rear_overhang": 0.85,
+    "body_width": 1.8,
+    "overall_height": 1.45,
+    "ground_clearance": 0.14,
+    "tire_radius": 0.31595,
+    "arch_crown_clearance": 0.045,
+    "arch_minimum_clearance": 0.02,
+    "front_body.closure_gap": 0.0005,
+    "rear_body.closure_gap": 0.0005,
+    "closure_gap": 0.0005
+   },
+   "glb": {
+    "sha256": "be79701b349191c0da2b394f300fe28cf62c737b004d0eedfa036d32d2510789",
+    "bytes": 14228624
+   },
+   "sidecar": {
+    "sha256": "5f44f4bda99b46eaf8842616ca6ed7c6705def50678f812e444c948c51ed130b",
+    "bytes": 68249
+   },
+   "passed": {
+    "shape": true,
+    "deviation_bound": true,
+    "structure": true,
+    "normals": true
+   },
+   "form": "second",
+   "shape_rows": 55,
+   "failed_rows": [],
+   "bound_mm": 0.9226648827166177
+  },
+  {
+   "label": "height",
+   "revision": "sha256:feffb342337c8412d5ad6f7187efabb9e29e594cbd0c90ed526d69e8da5ca3b6",
+   "dimensions": {
+    "wheelbase": 2.7,
+    "front_overhang": 0.85,
+    "rear_overhang": 0.85,
+    "body_width": 1.8,
+    "overall_height": 1.5,
+    "ground_clearance": 0.14,
+    "tire_radius": 0.31595,
+    "arch_crown_clearance": 0.045,
+    "arch_minimum_clearance": 0.02,
+    "front_body.closure_gap": 0.0005,
+    "rear_body.closure_gap": 0.0005,
+    "closure_gap": 0.0005
+   },
+   "glb": {
+    "sha256": "ef58c82714fd8a5b79c965e25f6a93273a08ccfa18d0aaac014ba519a8e38e4d",
+    "bytes": 14228564
+   },
+   "sidecar": {
+    "sha256": "fec4a0f8832000819af8945f298f289f4e5d709124d469dd4f20465fb992111c",
+    "bytes": 68263
+   },
+   "passed": {
+    "shape": true,
+    "deviation_bound": true,
+    "structure": true,
+    "normals": true
+   },
+   "form": "second",
+   "shape_rows": 55,
+   "failed_rows": [],
+   "bound_mm": 0.9226648827166177
+  }
+ ],
+ "full_results_sha256": "208875210cbc59eeb2b14a3a8dccd7899b7df946bae80674294ef95f445c1ac5"
+}
