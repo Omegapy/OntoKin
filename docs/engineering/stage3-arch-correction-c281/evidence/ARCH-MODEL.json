@@ -1,0 +1,208 @@
+{
+ "schema": "ontokin.c281.arch-model/1",
+ "model": "Standard library only; it imports nothing of the product. It models the arch knot's iso-curve in the side plane (z along the car, y up, both relative to the axle point at hub height) over the sections around one arch: the neighbour before it, the five arch sections, and the neighbour after it, each with its arch knot as the prepared components place it. The across-section tangent of the knot at an interior section is the smooth rule's central difference, limited in each coordinate to the interval of specification section 4.6 (zero at a local extreme, otherwise between zero and three times the smaller adjacent difference), and one-sided at the first and last sections; the curve between two sections is the cubic with handles a third of the tangents away. The model applies the knot's own interval only, not the intervals of the knot's two profile handles that the knotwise joint also respects (section 4.7); ARCH-CONSTRUCTION.md states this limit and compares the model with the product's measured curve.",
+ "construction": {
+  "leg_sine": 0.9510565162951535,
+  "knot_angle_deg": 37,
+  "knot_reach": 1.08,
+  "end_height": 0.45,
+  "neighbour_knot_y_m": 0.34,
+  "front_overhang_m": 0.85,
+  "rear_overhang_m": 0.85
+ },
+ "grid": {
+  "tire_radius_m": [
+   0.26,
+   0.38,
+   0.01
+  ],
+  "crown_clearance_m": [
+   0.02,
+   0.14,
+   0.001
+  ],
+  "minimum_clearance_m": 0.02,
+  "samples_per_piece": 256
+ },
+ "forms": {
+  "c281": {
+   "smallest_top_minus_legs_m (|z| > 0.2 r)": {
+    "value": 0.0023458,
+    "at_R_m": 0.26,
+    "at_c_m": 0.02
+   },
+   "smallest_near_crown_minus_r_m (|z| <= 0.2 r)": {
+    "value": 0.0,
+    "at_R_m": 0.26,
+    "at_c_m": 0.02
+   },
+   "smallest_B2_margin_m (smallest clearance less m)": {
+    "value": 0.0,
+    "at_R_m": 0.26,
+    "at_c_m": 0.02
+   },
+   "samples": {
+    "R307.5-c20": {
+     "legs_clearance_m": 0.02,
+     "top_smallest_clearance_m": 0.02,
+     "top_minus_legs_m": 0.0027437,
+     "near_crown_minus_r_m": 0.0,
+     "smallest_clearance_m": 0.02
+    },
+    "R307.5-c30": {
+     "legs_clearance_m": 0.02,
+     "top_smallest_clearance_m": 0.03,
+     "top_minus_legs_m": 0.0128088,
+     "near_crown_minus_r_m": 0.0,
+     "smallest_clearance_m": 0.02
+    },
+    "R307.5-c45": {
+     "legs_clearance_m": 0.0277474,
+     "top_smallest_clearance_m": 0.045,
+     "top_minus_legs_m": 0.0202273,
+     "near_crown_minus_r_m": 0.0,
+     "smallest_clearance_m": 0.0277474
+    },
+    "R307.5-c60": {
+     "legs_clearance_m": 0.0420133,
+     "top_smallest_clearance_m": 0.06,
+     "top_minus_legs_m": 0.021088,
+     "near_crown_minus_r_m": 0.0,
+     "smallest_clearance_m": 0.0420133
+    },
+    "R307.5-c80": {
+     "legs_clearance_m": 0.0610344,
+     "top_smallest_clearance_m": 0.08,
+     "top_minus_legs_m": 0.0222357,
+     "near_crown_minus_r_m": 0.0,
+     "smallest_clearance_m": 0.0610344
+    },
+    "R315.95-c20": {
+     "legs_clearance_m": 0.02,
+     "top_smallest_clearance_m": 0.02,
+     "top_minus_legs_m": 0.0028145,
+     "near_crown_minus_r_m": 0.0,
+     "smallest_clearance_m": 0.02
+    },
+    "R315.95-c30": {
+     "legs_clearance_m": 0.02,
+     "top_smallest_clearance_m": 0.03,
+     "top_minus_legs_m": 0.0128776,
+     "near_crown_minus_r_m": 0.0,
+     "smallest_clearance_m": 0.02
+    },
+    "R315.95-c45": {
+     "legs_clearance_m": 0.0273338,
+     "top_smallest_clearance_m": 0.045,
+     "top_minus_legs_m": 0.0207122,
+     "near_crown_minus_r_m": 0.0,
+     "smallest_clearance_m": 0.0273338
+    },
+    "R315.95-c60": {
+     "legs_clearance_m": 0.0415997,
+     "top_smallest_clearance_m": 0.06,
+     "top_minus_legs_m": 0.0215729,
+     "near_crown_minus_r_m": 0.0,
+     "smallest_clearance_m": 0.0415997
+    },
+    "R315.95-c80": {
+     "legs_clearance_m": 0.0606208,
+     "top_smallest_clearance_m": 0.08,
+     "top_minus_legs_m": 0.0227206,
+     "near_crown_minus_r_m": 0.0,
+     "smallest_clearance_m": 0.0606208
+    }
+   }
+  },
+  "c280": {
+   "smallest_top_minus_legs_m (|z| > 0.2 r)": {
+    "value": -0.0087983,
+    "at_R_m": 0.26,
+    "at_c_m": 0.02
+   },
+   "smallest_near_crown_minus_r_m (|z| <= 0.2 r)": {
+    "value": -0.006595486,
+    "at_R_m": 0.38,
+    "at_c_m": 0.14
+   },
+   "smallest_B2_margin_m (smallest clearance less m)": {
+    "value": -0.0225025,
+    "at_R_m": 0.26,
+    "at_c_m": 0.02
+   },
+   "samples": {
+    "R307.5-c20": {
+     "legs_clearance_m": 0.003971,
+     "top_smallest_clearance_m": 0.0046848,
+     "top_minus_legs_m": 0.0007138,
+     "near_crown_minus_r_m": -0.0041539,
+     "smallest_clearance_m": 0.003971
+    },
+    "R307.5-c30": {
+     "legs_clearance_m": 0.0134816,
+     "top_smallest_clearance_m": 0.0153509,
+     "top_minus_legs_m": 0.0018693,
+     "near_crown_minus_r_m": -0.0042807,
+     "smallest_clearance_m": 0.0134816
+    },
+    "R307.5-c45": {
+     "legs_clearance_m": 0.0277474,
+     "top_smallest_clearance_m": 0.0313487,
+     "top_minus_legs_m": 0.0036013,
+     "near_crown_minus_r_m": -0.004471,
+     "smallest_clearance_m": 0.0277474
+    },
+    "R307.5-c60": {
+     "legs_clearance_m": 0.0420133,
+     "top_smallest_clearance_m": 0.0473438,
+     "top_minus_legs_m": 0.0053306,
+     "near_crown_minus_r_m": -0.0046612,
+     "smallest_clearance_m": 0.0420133
+    },
+    "R307.5-c80": {
+     "legs_clearance_m": 0.0610344,
+     "top_smallest_clearance_m": 0.0686652,
+     "top_minus_legs_m": 0.0076308,
+     "near_crown_minus_r_m": -0.0049149,
+     "smallest_clearance_m": 0.0610344
+    },
+    "R315.95-c20": {
+     "legs_clearance_m": 0.0035574,
+     "top_smallest_clearance_m": 0.0055118,
+     "top_minus_legs_m": 0.0019544,
+     "near_crown_minus_r_m": -0.0042611,
+     "smallest_clearance_m": 0.0035574
+    },
+    "R315.95-c30": {
+     "legs_clearance_m": 0.013068,
+     "top_smallest_clearance_m": 0.0161756,
+     "top_minus_legs_m": 0.0031076,
+     "near_crown_minus_r_m": -0.0043879,
+     "smallest_clearance_m": 0.013068
+    },
+    "R315.95-c45": {
+     "legs_clearance_m": 0.0273338,
+     "top_smallest_clearance_m": 0.0321691,
+     "top_minus_legs_m": 0.0048352,
+     "near_crown_minus_r_m": -0.0045782,
+     "smallest_clearance_m": 0.0273338
+    },
+    "R315.95-c60": {
+     "legs_clearance_m": 0.0415997,
+     "top_smallest_clearance_m": 0.0481593,
+     "top_minus_legs_m": 0.0065596,
+     "near_crown_minus_r_m": -0.0047684,
+     "smallest_clearance_m": 0.0415997
+    },
+    "R315.95-c80": {
+     "legs_clearance_m": 0.0606208,
+     "top_smallest_clearance_m": 0.0694735,
+     "top_minus_legs_m": 0.0088527,
+     "near_crown_minus_r_m": -0.0050221,
+     "smallest_clearance_m": 0.0606208
+    }
+   }
+  }
+ },
+ "passed": true
+}
