@@ -143,3 +143,26 @@ settled.
 | 6 Destination evidence | Blender, web and Unreal show the same shell | Blender's import check, the viewer's load, Unreal's extents (4.4 × 1.8 × 1.5 m, lowest 0.14 m), the mirrored control, identities and factors pass | pass |
 
 No visual judgment above passes a numerical row, and no image passes one.
+
+## Addendum after the independent review (2026-12-03)
+
+Added after the reviewer's record ([review/REVIEW.md](review/REVIEW.md), findings A3 and A4). The text above
+is left as it was read. These corrections change no verdict.
+
+- **The correction pair (A3 a).** "Nothing else visible changes" is not exact. The cowl stands at
+  `front_axle_station − arch_radius − 120 mm` and the rear joint at `rear_axle_station + arch_radius + 120 mm`,
+  so the correction from 45 to 60 mm moves each 15 mm toward the other. The difference shows faintly at the
+  windshield's base and at the rear window. It is the declared dependency named in the pair with C280 above.
+- **The greenhouse's top edges (A3 b).** They are not declared creases. The profile's `top-edge` and
+  `shoulder` knots are `bounded` knots, not sharp ones. The source declares no sharp edge there, the GLB
+  checker finds none, and the normals are smooth. They are tight, smooth transitions between closely spaced
+  knots, which C280's review also found "not a crease". They are explained creases in the views, not declared
+  ones.
+- **C280's legs (A3 c).** In C280's judged shell the legs do not meet the tire's sides. They stand 13.07 mm
+  off (C280's B2), a narrow band that shows only when enlarged. "Meet" is right only for C280's construction at
+  20 mm, 3.56 mm (READINESS.md).
+- **Check 6 (A4).** Unreal's renders show marks that Blender and the web viewer do not: short, bright, curved
+  streaks to the right of the centre of the rear end face, and a few light specks on the side near the front
+  arch. Their cause is not established. They do not bear on the geometry: the GLB is the one that Blender and
+  the web viewer render without them, and Unreal's extents, identities and factors pass. The renders' hashes
+  are in [OUTPUTS.json](OUTPUTS.json).

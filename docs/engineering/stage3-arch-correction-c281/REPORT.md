@@ -1,7 +1,7 @@
 # C281 report: the arch correction of the first body shell
 
-The report of TASK-018 (REQ-020), written on 2026-12-03 (America/Denver). The decision follows the
-independent review, in `DECISION.md`. Every number below names its evidence file in [evidence/](evidence/).
+The report of TASK-018 (REQ-020), written on 2026-12-03 (America/Denver). The decision is in
+[DECISION.md](DECISION.md). Every number below names its evidence file in [evidence/](evidence/).
 
 ## Summary
 
