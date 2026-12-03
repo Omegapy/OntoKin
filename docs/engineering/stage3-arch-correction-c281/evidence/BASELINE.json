@@ -1,0 +1,43 @@
+{
+ "schema": "ontokin.c281.baseline/1",
+ "task": "C281",
+ "step": "TASK-003",
+ "requirement": "REQ-003",
+ "recorded": "2026-12-03",
+ "base_revision": "a37914ca9f77fd53fb1a4c3005c3fb312727043d",
+ "protected_paths_at_base": {
+  "docs/engineering/stage3-first-shell-c279": "f1770a4155aa766f7d0bfaa17a57dd61e9ea3f29",
+  "docs/engineering/stage3-shell-correction-c280": "e436a359fdf753c00e2960ada22f65f5bdc4008d",
+  "examples/authoring/corrected-shell": "f18b96e07b545610b5ed0b8f2e94d7c318fd7d38",
+  "examples/authoring/corrected-shell-engineering": "f0ed54198e54610f6e995c1d23e17d1b9bdd72a2",
+  "tools/parametric_shape_check.py": "4fd6165884d103fa32665cd68cf0cdd53efd87f1",
+  "tools/parametric_deviation_bound.py": "9422ae0ffa6d615207698128029357f2db24c091",
+  "tools/verify_parametric_glb.py": "2ad03b3b2f3b8f37d92f995e2afb3c2fea65c8a0"
+ },
+ "c280_judged_delivery_again": {
+  "command": ".venv/bin/python -B docs/engineering/stage3-shell-correction-c280/regenerate.py --output OntoKin-local/c281/baseline/regenerate --no-views",
+  "run_at_revision": "a37914ca9f77fd53fb1a4c3005c3fb312727043d",
+  "run_in": "this scope's worktree, its own .venv",
+  "record": "OntoKin-local/c281/baseline/regenerate/REGENERATE.json (outside Git)",
+  "record_sha256": "d09789c8ebd733f64422d064a488ca67b5dcc52f2fe6af3689d5a2be4164f587",
+  "passed": true,
+  "shell": {
+   "revision": "sha256:81923f5931e1b79e6f19445dbfb9839da212a9cf2406c32cfbb94c376b7a33f7",
+   "glb": "a142ab05d74937e38fe503410d5eea23c6b628c5cc16b366fc8ea6d6459d8601",
+   "semantic": "d51a98df12bd43a6e0845cd77831ee631053d18cafc4bc440b10a9584770be72"
+  },
+  "starting": {
+   "revision": "sha256:ec9939b5183cd4ddfc89568ad2370bd7efaf9c8c4772dc154bf6df6e677bea63",
+   "glb": "4098f90b294c854ac32e494c3a0e835b4b449247aeda5eec41ad1a9eccb0a032",
+   "semantic": "52bda90a7cfdcd11015629299d4fae53c358faf8d343fc2fb518f71f3fe40578"
+  },
+  "shell_glb_in_c280_outputs": true,
+  "shell_sidecar_in_c280_outputs": true,
+  "views": "not rendered (--no-views): REQ-003 asks for the GLB and the sidecar"
+ },
+ "verification_packages": {
+  "what": "tools/node_modules from the committed tools/package-lock.json, for the Khronos and Three.js checks",
+  "command": "npm ci --prefix tools --ignore-scripts --offline (Node.js 22 at /opt/homebrew/opt/node@22)",
+  "note": "installed from the machine's local npm cache only; --offline downloads nothing; the directory is ignored by Git and is not committed"
+ }
+}

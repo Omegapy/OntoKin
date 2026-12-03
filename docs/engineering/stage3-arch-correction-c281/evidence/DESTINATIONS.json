@@ -1,0 +1,485 @@
+{
+ "schema": "ontokin.c281.destinations/1",
+ "code_revision": "ddc7a4e06a8a5162811a2db03dae52e01c3f8f8d",
+ "judged_revision": "sha256:a992c4d9e659aedeb4da7e709d06249c234c4737688361c559276f6678d0210c",
+ "glb_sha256": "sha256:56ad678a05f43dfa676a5f129b04bae1de49c876ea4c66ebf26d5341effd7ba8",
+ "order": [
+  "blender",
+  "web",
+  "unreal"
+ ],
+ "blender": {
+  "record": "evidence/VIEWS.json",
+  "views": {
+   "height": {
+    "revision": "sha256:a992c4d9e659aedeb4da7e709d06249c234c4737688361c559276f6678d0210c",
+    "glb_sha256": "56ad678a05f43dfa676a5f129b04bae1de49c876ea4c66ebf26d5341effd7ba8",
+    "renderer": {
+     "name": "Blender",
+     "version": "5.2.5 LTS",
+     "executable_sha256": "sha256:80e4b0ef3609dfb95b3d350868523458e1e8ac9196d3b9863f9674cf6c6d595a"
+    },
+    "import_check": {
+     "passed": true,
+     "max_coordinate_difference_m": 0.0
+    }
+   },
+   "c280": {
+    "revision": "sha256:81923f5931e1b79e6f19445dbfb9839da212a9cf2406c32cfbb94c376b7a33f7",
+    "glb_sha256": "a142ab05d74937e38fe503410d5eea23c6b628c5cc16b366fc8ea6d6459d8601",
+    "renderer": {
+     "name": "Blender",
+     "version": "5.2.5 LTS",
+     "executable_sha256": "sha256:80e4b0ef3609dfb95b3d350868523458e1e8ac9196d3b9863f9674cf6c6d595a"
+    },
+    "import_check": {
+     "passed": true,
+     "max_coordinate_difference_m": 0.0
+    }
+   },
+   "wheelbase": {
+    "revision": "sha256:3519bbf2aa2a77525edee54d09a67e199b3c3ae55715a3a60a4a05ced0f00949",
+    "glb_sha256": "1fdfe3da14b2e27a205c058fbc371141ba86d506443eed8fdbe18cacb54a0996",
+    "renderer": {
+     "name": "Blender",
+     "version": "5.2.5 LTS",
+     "executable_sha256": "sha256:80e4b0ef3609dfb95b3d350868523458e1e8ac9196d3b9863f9674cf6c6d595a"
+    },
+    "import_check": {
+     "passed": true,
+     "max_coordinate_difference_m": 0.0
+    }
+   },
+   "corrected": {
+    "revision": "sha256:5729cdf77b442cd34541ba8d51fc7a495186a6f86f4814220c5b1443d2954def",
+    "glb_sha256": "80710ff8bb269cc495252cb38e01d83ab00ba33a77b2791dd5bb8d37bd9a444c",
+    "renderer": {
+     "name": "Blender",
+     "version": "5.2.5 LTS",
+     "executable_sha256": "sha256:80e4b0ef3609dfb95b3d350868523458e1e8ac9196d3b9863f9674cf6c6d595a"
+    },
+    "import_check": {
+     "passed": true,
+     "max_coordinate_difference_m": 0.0
+    }
+   },
+   "constructed": {
+    "revision": "sha256:306f436a12e3b74e4590083ff75cba741d07b57cc09a0f1ad195657047323480",
+    "glb_sha256": "2bbe8a144aadb07933f066cf007a3ef668cecd1fc7a0a58eb1caf985dc6398db",
+    "renderer": {
+     "name": "Blender",
+     "version": "5.2.5 LTS",
+     "executable_sha256": "sha256:80e4b0ef3609dfb95b3d350868523458e1e8ac9196d3b9863f9674cf6c6d595a"
+    },
+    "import_check": {
+     "passed": true,
+     "max_coordinate_difference_m": 0.0
+    }
+   }
+  },
+  "judged_view_glb_is_delivered_glb": true,
+  "passed": true
+ },
+ "web": {
+  "validator_and_loader": {
+   "record": "evidence/SHELL-CHECKS.json",
+   "validator_version": "2.0.0-dev.3.10",
+   "errors": 0,
+   "warnings": 0,
+   "note": "recorded apart; not counted as the viewer inspection"
+  },
+  "viewer": {
+   "command": "ONTOKIN_TOOLS=tools node@22 docs/engineering/stage2-geometry-c277/checks/view_material_set.mjs judged/checks-1/height/shell.glb web/web-1/shell-web.png",
+   "glb_sha256": "56ad678a05f43dfa676a5f129b04bae1de49c876ea4c66ebf26d5341effd7ba8",
+   "screenshot": "shell-web.png",
+   "screenshot_sha256": "dde359cf9cd5250349b3d428edbd2a7e8aa81d7ac06a392a16be91bba1e20d50",
+   "load_status": "Three.js loaded \u00b7 no conformance report",
+   "page_errors": [],
+   "viewer": "examples/visual/viewer.html (hemisphere light and two directional lights, no environment map, no tone mapping)",
+   "glb_is_delivered_glb": true,
+   "screenshot_sha256_verified": true,
+   "differences_from_blender_seen": "The viewer shows the same three-box shell from the front three-quarter: hood, greenhouse, a deck below the roof, the wheels in their arches with a dark band between each tire and its arch, no line at the nose. Against the Blender views: brighter, flatter lighting (hemisphere and two directional lights, no environment map, no tone mapping), so the hood's front edge and the greenhouse's creases are softer; the viewer draws its orange outline box around one selected part; the camera is the viewer's own fitted view, not the fixed views' framing."
+  },
+  "passed": true
+ },
+ "unreal": {
+  "run": {
+   "editor_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
+   "editor_matches_c278_pin": true,
+   "runner_exit": 0,
+   "project_unchanged": false,
+   "project_files_added": [
+    "Config/DefaultInput.ini",
+    "DerivedDataCache/VT/TEXTURE_7C16439390E24F1F9468894FB4D4BC55_VTCHUNK02D4C3BCAD7DFA48AB32B8281FB06B8B83DB6275",
+    "DerivedDataCache/VT/TEXTURE_7C16439390E24F1F9468894FB4D4BC55_VTCHUNK38740DBD4108040D6985AA56705D97D46F27920C",
+    "DerivedDataCache/VT/TEXTURE_7C16439390E24F1F9468894FB4D4BC55_VTCHUNK84C05FFC339C0CEFE446DED1628C0AFB5362331E",
+    "DerivedDataCache/VT/TEXTURE_7C16439390E24F1F9468894FB4D4BC55_VTCHUNKC0393DE8C5B4673D99D1BECB92AA8C1F72FEB491",
+    "DerivedDataCache/VT/TEXTURE_7C16439390E24F1F9468894FB4D4BC55_VTCHUNKD2DAB16BFF152507817E734DBB935160EA97A322"
+   ],
+   "glb_sha256": "56ad678a05f43dfa676a5f129b04bae1de49c876ea4c66ebf26d5341effd7ba8",
+   "sidecar_sha256": "9a0741e06858dedab2e2e4829289a443823964014faf11b747d4f6cf92404fed",
+   "ddc": "OntoKin-local/c281/ddc"
+  },
+  "project_files_changed": [
+   "Config/DefaultEngine.ini"
+  ],
+  "engine_version": "5.8.4-58902052+++UE5+Release-5.8",
+  "imported_actors": 17,
+  "glb_is_delivered_glb": true,
+  "program_revision": "sha256:a992c4d9e659aedeb4da7e709d06249c234c4737688361c559276f6678d0210c",
+  "extents_under_declared_conversion": {
+   "length_m": {
+    "engine_m": 4.4,
+    "source_m": 4.4,
+    "difference_m": 0.0,
+    "within_E1": true
+   },
+   "width_m": {
+    "engine_m": 1.8,
+    "source_m": 1.8,
+    "difference_m": 0.0,
+    "within_E1": true
+   },
+   "height_m": {
+    "engine_m": 1.5,
+    "source_m": 1.5,
+    "difference_m": 0.0,
+    "within_E1": true
+   },
+   "lowest_m": {
+    "engine_m": 0.14,
+    "source_m": 0.14,
+    "difference_m": 0.0,
+    "within_E1": true
+   }
+  },
+  "mirrored_control": {
+   "conversion": "engine Y negated",
+   "objects_not_found": 8,
+   "fails_as_it_should": true
+  },
+  "identity_problems": [],
+  "identity_lookup": {
+   "parts": 11,
+   "problems": []
+  },
+  "parts": {
+   "arch-corrected-shell/arch-corrected-shell/car/cabin": {
+    "location_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "expected_location_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "base_color": [
+     [
+      0.6200000047683716,
+      0.6000000238418579,
+      0.5699999928474426,
+      1.0
+     ]
+    ],
+    "metallic": [
+     0.0
+    ],
+    "roughness": [
+     0.550000011920929
+    ],
+    "glb_materials": 2,
+    "factors_equal_glb": true
+   },
+   "arch-corrected-shell/arch-corrected-shell/car/front-body": {
+    "location_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "expected_location_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "base_color": [
+     [
+      0.6200000047683716,
+      0.6000000238418579,
+      0.5699999928474426,
+      1.0
+     ]
+    ],
+    "metallic": [
+     0.0
+    ],
+    "roughness": [
+     0.550000011920929
+    ],
+    "glb_materials": 2,
+    "factors_equal_glb": true
+   },
+   "arch-corrected-shell/arch-corrected-shell/car/rear-body": {
+    "location_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "expected_location_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "base_color": [
+     [
+      0.6200000047683716,
+      0.6000000238418579,
+      0.5699999928474426,
+      1.0
+     ]
+    ],
+    "metallic": [
+     0.0
+    ],
+    "roughness": [
+     0.550000011920929
+    ],
+    "glb_materials": 2,
+    "factors_equal_glb": true
+   },
+   "arch-corrected-shell/arch-corrected-shell/car/wheel-front-left/tire": {
+    "location_cm": [
+     77.49999761581421,
+     354.9999952316284,
+     31.595000624656677
+    ],
+    "expected_location_cm": [
+     77.5,
+     355.0,
+     31.595000000000002
+    ],
+    "base_color": [
+     [
+      0.05000000074505806,
+      0.05000000074505806,
+      0.05000000074505806,
+      1.0
+     ]
+    ],
+    "metallic": [
+     0.0
+    ],
+    "roughness": [
+     0.8999999761581421
+    ],
+    "glb_materials": 1,
+    "factors_equal_glb": true
+   },
+   "arch-corrected-shell/arch-corrected-shell/car/wheel-front-left/wheel": {
+    "location_cm": [
+     77.49999761581421,
+     354.9999952316284,
+     31.595000624656677
+    ],
+    "expected_location_cm": [
+     77.5,
+     355.0,
+     31.595000000000002
+    ],
+    "base_color": [
+     [
+      0.8999999761581421,
+      0.8999999761581421,
+      0.9200000166893005,
+      1.0
+     ]
+    ],
+    "metallic": [
+     1.0
+    ],
+    "roughness": [
+     0.15000000596046448
+    ],
+    "glb_materials": 1,
+    "factors_equal_glb": true
+   },
+   "arch-corrected-shell/arch-corrected-shell/car/wheel-front-right/tire": {
+    "location_cm": [
+     -77.49999761581421,
+     354.9999952316284,
+     31.595000624656677
+    ],
+    "expected_location_cm": [
+     -77.5,
+     355.0,
+     31.595000000000002
+    ],
+    "base_color": [
+     [
+      0.05000000074505806,
+      0.05000000074505806,
+      0.05000000074505806,
+      1.0
+     ]
+    ],
+    "metallic": [
+     0.0
+    ],
+    "roughness": [
+     0.8999999761581421
+    ],
+    "glb_materials": 1,
+    "factors_equal_glb": true
+   },
+   "arch-corrected-shell/arch-corrected-shell/car/wheel-front-right/wheel": {
+    "location_cm": [
+     -77.49999761581421,
+     354.9999952316284,
+     31.595000624656677
+    ],
+    "expected_location_cm": [
+     -77.5,
+     355.0,
+     31.595000000000002
+    ],
+    "base_color": [
+     [
+      0.8999999761581421,
+      0.8999999761581421,
+      0.9200000166893005,
+      1.0
+     ]
+    ],
+    "metallic": [
+     1.0
+    ],
+    "roughness": [
+     0.15000000596046448
+    ],
+    "glb_materials": 1,
+    "factors_equal_glb": true
+   },
+   "arch-corrected-shell/arch-corrected-shell/car/wheel-rear-left/tire": {
+    "location_cm": [
+     77.49999761581421,
+     85.00000238418579,
+     31.595000624656677
+    ],
+    "expected_location_cm": [
+     77.5,
+     85.0,
+     31.595000000000002
+    ],
+    "base_color": [
+     [
+      0.05000000074505806,
+      0.05000000074505806,
+      0.05000000074505806,
+      1.0
+     ]
+    ],
+    "metallic": [
+     0.0
+    ],
+    "roughness": [
+     0.8999999761581421
+    ],
+    "glb_materials": 1,
+    "factors_equal_glb": true
+   },
+   "arch-corrected-shell/arch-corrected-shell/car/wheel-rear-left/wheel": {
+    "location_cm": [
+     77.49999761581421,
+     85.00000238418579,
+     31.595000624656677
+    ],
+    "expected_location_cm": [
+     77.5,
+     85.0,
+     31.595000000000002
+    ],
+    "base_color": [
+     [
+      0.8999999761581421,
+      0.8999999761581421,
+      0.9200000166893005,
+      1.0
+     ]
+    ],
+    "metallic": [
+     1.0
+    ],
+    "roughness": [
+     0.15000000596046448
+    ],
+    "glb_materials": 1,
+    "factors_equal_glb": true
+   },
+   "arch-corrected-shell/arch-corrected-shell/car/wheel-rear-right/tire": {
+    "location_cm": [
+     -77.49999761581421,
+     85.00000238418579,
+     31.595000624656677
+    ],
+    "expected_location_cm": [
+     -77.5,
+     85.0,
+     31.595000000000002
+    ],
+    "base_color": [
+     [
+      0.05000000074505806,
+      0.05000000074505806,
+      0.05000000074505806,
+      1.0
+     ]
+    ],
+    "metallic": [
+     0.0
+    ],
+    "roughness": [
+     0.8999999761581421
+    ],
+    "glb_materials": 1,
+    "factors_equal_glb": true
+   },
+   "arch-corrected-shell/arch-corrected-shell/car/wheel-rear-right/wheel": {
+    "location_cm": [
+     -77.49999761581421,
+     85.00000238418579,
+     31.595000624656677
+    ],
+    "expected_location_cm": [
+     -77.5,
+     85.0,
+     31.595000000000002
+    ],
+    "base_color": [
+     [
+      0.8999999761581421,
+      0.8999999761581421,
+      0.9200000166893005,
+      1.0
+     ]
+    ],
+    "metallic": [
+     1.0
+    ],
+    "roughness": [
+     0.15000000596046448
+    ],
+    "glb_materials": 1,
+    "factors_equal_glb": true
+   }
+  },
+  "renders": [
+   "shell-front-lit.png",
+   "shell-side-lit.png",
+   "shell-rear-lit.png",
+   "shell-three-quarter-lit.png"
+  ],
+  "passed": true
+ },
+ "passed": true
+}
