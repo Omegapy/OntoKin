@@ -9,7 +9,8 @@ it, byte for byte. It was added at `a205bc5e`, after this scope's sessions, so i
 committed before the first session is true of C280's file, not of the copy. No row, criterion or tolerance
 was chosen after a result (review finding A2).
 
-**Status of this record: awaiting the reviewer's second reading** of the records changed after its review.
+**Status of this record: final.** The reviewer's second reading of the changed records accepted them (section "The independent
+review"). Dated 2026-12-03 (America/Denver).
 
 ## Result
 
@@ -110,14 +111,16 @@ and environment, and wrote no file of the candidate. Its record is in [evidence/
   [REVIEW.md](evidence/review/REVIEW.md) (`09548d4c`), followed. Both were merged at `b8a79de7`.
 - **Rebuild.** It rebuilt all eight accepted revisions through the public interface and got the recorded
   revisions, GLBs and sidecars byte for byte. It also rebuilt C280's judged bundle and got C280's recorded
-  GLB and sidecar. In a copy of the store, the judged revision's source equals `evidence/judged-bundle.json`,
+  GLB and sidecar. In a copy of the store, the judged revision's source equals `evidence/judged-bundle.json` as parsed JSON,
   and the revision line is linear.
 - **Checks.** It ran the following itself:
   - the shape check: 55 rows pass, with 30 exclusions;
   - the GLB checker;
   - the deviation bound: 0.9227 mm;
   - Khronos with Three.js: 0 errors and 0 warnings;
-  - preservation: nothing under `ontokin/`, `tools/` or `tests/` changed, nor any kept record.
+  - preservation: nothing changed under `ontokin/`, `tools/` or `tests/`, in C279's and C280's record and task
+    directories, or in `examples/authoring/corrected-shell*`. The rest of the preservation record rests on the
+    author's [PRESERVATION.json](evidence/PRESERVATION.json).
 
   No number differs from the records.
 - **Verdicts.** Six passes; the gate passes. On requirements it finds none unmet: REQ-001 to REQ-015, REQ-018
@@ -131,4 +134,10 @@ and environment, and wrote no file of the candidate. Its record is in [evidence/
 
   No answer changes a verdict.
 
-**The second reading.** Pending.
+**The second reading.** The same reviewer read the changed records ([REVIEW-2.md](evidence/review/REVIEW-2.md),
+`b12a0432`, merged at `73a47e4d`) and **accepts** them: A1 to A6 closed, every verdict and the gate's pass
+unchanged. It checked two claims against the evidence: C280's own 2,600 mm views show the same nose line
+(4.46 and 4.47 grey levels at one column, nothing beyond noise at 2,700 mm), and C280's rubric was last
+changed at `a328780f`. Its two new findings were advisory wording in this section and are closed here: the
+judged source equals the bundle as parsed JSON (N1), and the preservation it checked itself is named, the
+rest attributed to PRESERVATION.json (N2).
