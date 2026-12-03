@@ -55,6 +55,12 @@ section already is in the representation, and no record calls it welded or water
 the end profile would put a knot at an extreme in both coordinates, its neighbour stands a few
 micrometres further out (case 4's 5 µm), well inside G1's 0.01 mm.
 
+*Dated entry, 2026-12-02, after the first readiness record and before any session:* the corrected shell's
+declared slot is narrowed from 0.5 mm to 0.25 mm (the half gap from a quarter to an eighth of a millimetre),
+because at 0.5 mm it showed as a faint line in the fixed views; [SHELL-CORRECTION.md](SHELL-CORRECTION.md),
+change 11, gives the measurement. The form of the closure (DEC-007 a), the rows and their tolerances are
+unchanged.
+
 ## 3. The outline, evenness and closure checks
 
 Their rows are committed in

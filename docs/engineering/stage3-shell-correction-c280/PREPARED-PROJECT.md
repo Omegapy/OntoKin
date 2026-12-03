@@ -6,10 +6,14 @@ model's session, and no record presents them as a model's work or as evidence of
 before the first session of this scope.
 
 **The starting revision** is [examples/authoring/corrected-shell/bundle.json](../../../examples/authoring/corrected-shell/bundle.json),
-written by `checks/shell_source.py --starting` (commit `c90423a2`):
+written by `checks/shell_source.py --starting` (commit `56a550ee`, with the closing ends' slot at 0.25 mm):
 
-- bundle SHA-256 `224ea7e8c46c07ff6859c4b591332f7a536d7027a8f43db3d6d1d7f23d1aa8df`;
-- program revision `sha256:618583895df76efcf6175b209491847e5d524797b29c4ce1d2f7ed4a3c94b187`.
+- bundle SHA-256 `20b40314da943eb4d4f7734ce6819658f90ede567897e412ba008bbdc3a9c49c`;
+- program revision `sha256:ec9939b5183cd4ddfc89568ad2370bd7efaf9c8c4772dc154bf6df6e677bea63`.
+
+It replaced, before any session, the first starting bundle of commit `c90423a2` (SHA-256 `224ea7e8…a8df`,
+program revision `sha256:618583895df7…b187`), whose slot was 0.5 mm: the slot showed as a hairline at the
+nose ([SHELL-CORRECTION.md](SHELL-CORRECTION.md), change 11; [READINESS.md](READINESS.md), second record).
 
 It is apart from C279's `examples/authoring/compact-car-shell`, which keeps its bytes. Each session
 creates its project from this bundle, and its session record names the accepted revision that results.
@@ -40,7 +44,7 @@ declared slot of `closure_gap` between the halves. Neutral clay, as C279's.
 at the eight configurations before the first session ([evidence/SHELL-CONFIGURATIONS.json](evidence/SHELL-CONFIGURATIONS.json)):
 
 - `closure_gap` of `FrontBody` and `RearBody`: the width of the slot at the nose's and the tail's closing
-  ends, 0.5 mm, not bound to the car. It must stay below 0.558 mm ([SHELL-CORRECTION.md](SHELL-CORRECTION.md),
+  ends, 0.25 mm (0.5 mm until change 11), not bound to the car. It must stay below 0.558 mm ([SHELL-CORRECTION.md](SHELL-CORRECTION.md),
   change 6). It is not a styling parameter.
 - `roof_height` of `RearBody` (DEC-010's second form): bound to the car's `roof_height`, which derives from
   the overall height, so the height edit changes the rear body as well as the cabin.
@@ -59,7 +63,8 @@ dimension of `car` (for example `car.roof_height`). No operation is added, and t
 ## The host's scripted probe (TASK-025)
 
 [evidence/SHELL-ASSEMBLY.json](evidence/SHELL-ASSEMBLY.json), by [checks/assemble_shell.py](checks/assemble_shell.py)
-at `c90423a2`, this scope's copy of C279's probe. It is no model session, and its store is a scratch store,
+at `56a550ee`, this scope's copy of C279's probe, run again on the new bundle (the first run, at
+`c90423a2` on the 0.5 mm bundle, also passed: 1,431.5 s, every call under 11.3 s). It is no model session, and its store is a scratch store,
 not the judged project's. A scripted client, through the production MCP adapter
 (`python -m ontokin.authoring serve`):
 
@@ -70,5 +75,5 @@ not the judged project's. A scripted client, through the production MCP adapter
 
 At the assembled revision and at both edited revisions every shape row holds, with this scope's outline and
 closure rows (55 rows), the deviation bound is 0.923 mm against 1.0 mm, and the GLB structure and normals
-pass. Each tool call's elapsed time is recorded against the adapter's 30 s per call: `instantiate` 5.6 to
-10.4 s, `edit` 10.4 to 11.3 s, every other call under 0.4 s; none reached the limit. The run took 1,431.5 s.
+pass. Each tool call's elapsed time is recorded against the adapter's 30 s per call: `instantiate` 5.9 to
+11.0 s, `edit` 11.1 s, every other call under 0.4 s; none reached the limit. The run took 1,440.8 s.
