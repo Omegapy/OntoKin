@@ -61,7 +61,12 @@ clearance whose result breaks the declared minimum; the model's value was within
   configurations (wheelbase 2,600/2,700 mm × height 1,450/1,500 mm × crown 45/60 mm), before any session.
 - **Sessions** (at `4c7b7225`). Three sessions; the cumulative ledger stands at six of eight, two remaining.
 - **Judgment** (`e1a5dcc7` for the checks, `b647a3aa` for the views and destinations). The product code
-  (`ontokin`, `tools`, `tests`, `examples`) is the same from `c7ee3aee` to the candidate.
+  (`ontokin`, `tools`, `tests`, `examples`) is the same from `c7ee3aee` to the candidate. The checks' record
+  says `tree_clean: false`: three of the scope's scripts used by none of the checks (`checks/judged_views.py`,
+  `unreal/run_import.py`, `unreal/import_shell.py`) were untracked and were committed in `ea56e8f0`. The
+  independent review rebuilt the judged shell at `d0493d51` on a clean tree and reproduced every hash.
+  `checks/judged_checks.py` reads the front body's closure gap for both closures, which is right here because
+  both components declare 0.25 mm.
 
 ## The judged shell
 
@@ -91,8 +96,10 @@ renderer; every pair shares the framing fitted on the judged shell. The author's
 [evidence/VISUAL-ASSESSMENT.md](evidence/VISUAL-ASSESSMENT.md). In short: a three-box compact saloon; no
 terrace in the outline; no centre crease at the nose or the tail; highlight bands continuous over each
 smooth region and broken only at the declared cowl, rear joint, greenhouse top edges and arch openings.
-The line across the hood near the cowl, which C279 left unexplained, is still seen; the author reads it as a
-band's edge, not established, and the review tests it.
+The line across the hood near the cowl, which C279 left unexplained, is a reflection of the cabin in the
+hood: the independent review established it with controlled renders (it disappears with the cabin removed).
+The review also corrected one reading: at 30 mm the ring between tire and arch narrows toward the arch's
+legs, which is B2's defect seen (the assessment's addendum).
 
 ### Destinations
 
@@ -106,7 +113,9 @@ band's edge, not established, and the review tests it.
 - **Unreal Engine 5.8.4.** One import through C278's Interchange route (95.9 s), editor SHA-256 equal to
   C278's pin. Extents 4.4 × 1.8 × 1.5 m with the lowest point at 0.14 m, equal to the source; the mirrored
   control fails as it should; every part's identity found; material factors equal to the GLB's. The project
-  directory changes as in C279 (DefaultEngine.ini and added asset files).
+  directory changes as in C279 (DefaultEngine.ini and added asset files). The renders show short bright
+  streaks and faint banding on the end faces and dark wheels, which Blender's views do not; the cause is not
+  established (the body's normals point inward with double-sided materials, as in C279's GLB).
 
 ### Measures
 

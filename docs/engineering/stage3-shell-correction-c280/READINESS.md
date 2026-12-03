@@ -113,7 +113,10 @@ first record's preparation (about 2 h 20 min).
 
 ### Gate
 
-Both verdicts pass at the 0.25 mm slot. The model's sessions may start after the declarations of PHASE-006
+Both verdicts pass at the 0.25 mm slot. *(Added after the independent review, 2026-12-02, finding A8:)* the
+gate covers the crown clearances of REQ-020, 45 and 60 mm. The starting project admits other values, and
+below 37.3 mm the arch's legs break the declared minimum clearance (FIRST-SHELL-DECISION.md); no value
+below 45 mm was tried. The model's sessions may start after the declarations of PHASE-006
 (the launcher, the declared edits and the rubric), once the owner has received this result with the views.
 
 ## First record: 2026-12-02, at about 19:05 (America/Denver), kept as committed

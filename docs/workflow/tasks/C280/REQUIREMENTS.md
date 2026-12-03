@@ -210,3 +210,8 @@ corrected candidate is judged, never after.
   of the second form's committed source; its first exploratory set of fractions, judged once at the
   starting dimensions with the rear window over `rear-arch-1` to `rear-arch-4` and the deck at
   `rear-arch-0`, failed O2 and was changed in the source, not in the rows (SHELL-CORRECTION.md).
+- 2026-12-02, after the independent review (finding A2), stated plainly: the rear body's region assignment
+  changed with its source. In the second form's first exploratory set of fractions the rear window was
+  `rear-arch-1` to `rear-arch-4` and the deck `rear-arch-0`; that set failed O2 at the starting dimensions,
+  the fractions were changed in the source, and the regions moved with them: `rear-arch-1` from the rear
+  window to the deck. The rows and their tolerances did not change.

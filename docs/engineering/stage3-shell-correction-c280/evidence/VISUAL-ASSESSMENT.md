@@ -104,3 +104,29 @@ measured before the sessions).
 | 6 Destination evidence | Blender, web and Unreal show the same shell | Blender's import check, the viewer's load, Unreal's extents, identity and factors pass | pass |
 
 No visual judgment above passes a numerical row, and no image passes one: B2 fails whatever the views show.
+
+## Addendum after the independent review, 2026-12-02 (America/Denver)
+
+Added by the author after reading [the review](review-checkpoint/REVIEW.md) and its
+[notes on the views](review-checkpoint/VIEW-NOTES.md). The text above stays as committed; these lines
+correct or complete it. No verdict above changes.
+
+- **The ring between tire and arch (A3).** "Thin and even" is wrong for the judged shell. At 30 mm crown
+  clearance the ring narrows from the crown toward the arch's legs, to about 13 mm at hub height, where the
+  legs stand closest to the tire. That is the defect that B2 measures (FIRST-SHELL-DECISION.md).
+- **The line across the hood near the cowl (A6).** Its cause is established by the reviewer's controlled
+  renders: a reflection of the cabin in the hood. It disappears with the cabin removed and stays with the
+  tessellation changed, and an analytic shading without inter-reflection shows no such line. The author's
+  reading (a band's edge) is withdrawn. It is not a surface feature and not a defect under check 2.
+- **The double line just behind `front-arch-0` (A5).** Not named above. It is the hood's declared
+  transition into its level run: on the centre line the span from the cowl to `front-arch-0` bends from
+  about 20° to 0°, half of that within the last 40 mm, and the highlight bands crowd there. It is a
+  deliberate, visible feature of the source's styling heights, not a crease; O2 passes there trivially,
+  since the span ends with a zero tangent.
+- **Unreal's renders (A7).** Not described above. The rear view shows short diagonal bright streaks right of
+  the centre and faint vertical banding on the end faces, and the wheels render dark, which the Blender views
+  do not show. The cause is not established. The delivered body normals point into the body with
+  double-sided materials, as in C279's GLB; whether the engine's shadowing of those faces explains it was not
+  tested. The destination checks (extents, the mirrored control, identities, factors) are unaffected.
+- **A small closed contour on the rear greenhouse side (A11),** over the rear axle at the greenhouse's lower
+  rear corner, in the side highlight view. Not a break of the bands; its cause is not established.
