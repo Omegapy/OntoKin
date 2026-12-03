@@ -2,12 +2,13 @@
 
 # Task Requirement Documents
 
-Canonical snapshot: 2026-12-02T00:38:20-07:00.
+Canonical snapshot: 2026-12-03T06:55:36-07:00.
 
-draft: 0 | trd_done: 13 | retired: 0
+draft: 0 | trd_done: 14 | retired: 0
 
 | TRD ID | Name | State | Schema compatibility | Created | Updated | Revision |
 | --- | --- | --- | --- | --- | --- | --- |
+| TRD-20261203-3B4BDCFD | [Stage 3: arch correction of the first body shell after C280](trd_stage-3-arch-correction-of-the-first-body-shell-after-c280_2026-12-03.md) | trd_done | current | 2026-12-03T06:47:58-07:00 | 2026-12-03T06:55:36-07:00 | 2 |
 | TRD-20261202-13C76E9A | [Stage 3: first body-shell correction after C279](trd_stage-3-first-body-shell-correction-after-c279_2026-12-02.md) | trd_done | current | 2026-12-02T00:32:59-07:00 | 2026-12-02T00:38:20-07:00 | 2 |
 | TRD-20261201-B433CF40 | [Stage 3: first body-shell checkpoint](trd_stage-3-first-body-shell-checkpoint_2026-12-01.md) | trd_done | current | 2026-12-01T13:36:31-07:00 | 2026-12-01T13:47:17-07:00 | 2 |
 | TRD-20261130-6B197D3A | [Stage 2: geometry and basic materials](trd_stage-2-geometry-and-basic-materials_2026-11-30.md) | trd_done | current | 2026-11-30T17:28:37-07:00 | 2026-11-30T18:15:32-07:00 | 3 |
