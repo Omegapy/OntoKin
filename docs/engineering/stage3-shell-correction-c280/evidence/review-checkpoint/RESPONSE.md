@@ -25,3 +25,5 @@ established). On REQ-008 the review finds "met"; the audit keeps "not met as wri
 checker's line, which the owner closes.
 
 The changed parts are shown to the same reviewer for a second reading (REQ-034).
+
+**Added after the second reading (2026-12-02).** [REVIEW-2.md](REVIEW-2.md) (`41d384c9`) accepts the changed records. Its six advisory findings, N1 to N6, are corrected in the records they name; no verdict, row, tolerance or judged revision changes.

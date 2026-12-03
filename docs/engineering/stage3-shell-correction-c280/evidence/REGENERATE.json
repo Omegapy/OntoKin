@@ -1,12 +1,19 @@
 {
  "schema": "ontokin.c280.regenerate/1",
- "command": ".venv/bin/python -B docs/engineering/stage3-shell-correction-c280/regenerate.py --output ../OntoKin-local/c280/regenerate/regenerate-1",
- "checkout": "a fresh detached checkout ../OntoKin-worktrees/c280-check at 9a084b02, with its own .venv and the pinned Blender 5.2.5 beside the clone",
- "checkout_revision": "9a084b02",
- "started_at": "2026-12-03T03:58:13Z",
- "finished_at": "2026-12-03T03:59:02Z",
- "raw_record": "OntoKin-local/c280/regenerate/regenerate-1/REGENERATE.json",
- "note": "The GLBs and sidecars of both projects match the manifest byte for byte; the shell's fixed views and highlight-line view match their bindings (GLB hash and settings). The fixed-view image is byte-identical; the highlight-line image is not, which a render need not be between runs.",
+ "command": ".venv/bin/python -B docs/engineering/stage3-shell-correction-c280/regenerate.py --output ../OntoKin-local/c280/regenerate/regenerate-2",
+ "checkout": "a fresh detached checkout ../OntoKin-worktrees/c280-check at f503cfba, with its own .venv and the pinned Blender 5.2.5 beside the clone",
+ "checkout_revision": "f503cfba",
+ "started_at": "2026-12-03T04:23:39Z",
+ "finished_at": "2026-12-03T04:24:26Z",
+ "raw_record": "OntoKin-local/c280/regenerate/regenerate-2/REGENERATE.json",
+ "note": "The GLBs and sidecars of both projects match the manifest byte for byte; the shell's fixed views and highlight-line view match their bindings (GLB hash and settings), and both images are byte-identical to the recorded ones.",
+ "earlier_run": {
+  "checkout_revision": "9a084b02",
+  "started_at": "2026-12-03T03:58:13Z",
+  "finished_at": "2026-12-03T03:59:02Z",
+  "raw_record": "OntoKin-local/c280/regenerate/regenerate-1/REGENERATE.json",
+  "correction": "Its record said the highlight-line image was not byte-identical. It was: regenerate.py at 9a084b02 compared the renderer's 'sha256:<hex>' with the manifest's bare hex (review finding N1, REVIEW-2.md). f503cfba compares the digests without the prefix; every produced hash of the two runs is equal."
+ },
  "results": {
   "starting": {
    "produced": {
@@ -36,7 +43,7 @@
    "problems": [],
    "views_byte_identical": {
     "views": true,
-    "highlight": false
+    "highlight": true
    }
   }
  },

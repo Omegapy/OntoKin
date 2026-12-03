@@ -4,7 +4,7 @@ The decision record of REQ-035 (TASK-045). The Director's verdicts are dated 202
 independent reviewer's verdicts follow in their own section. The rubric is [RUBRIC.md](RUBRIC.md), unchanged
 since `a328780f`, the commit before the first session of this scope.
 
-**Status of this record: final when the reviewer's second reading of the changed records accepts them** (section "The independent review"). Dated 2026-12-02 (America/Denver).
+**Status of this record: final.** The reviewer's second reading of the changed records accepted them (section "The independent review"). Dated 2026-12-02 (America/Denver).
 
 ## Result
 
@@ -104,8 +104,8 @@ A fresh-context Claude Code subagent (`claude-opus-5-5`), which wrote no file of
 - **Order.** Its notes on the views, VIEW-NOTES.md (`69cc9a98`), were committed alone before it opened the
   author's assessment; its review record, REVIEW.md (`77b5126d`), followed. Both were merged at `793546fe`.
 - **Rebuild.** It exported the judged source from a copy of the sessions' store (byte-identical to
-  `evidence/judged-bundle.json`), rebuilt the judged and the corrected revisions twice through the public
-  interface, and got the recorded GLB and sidecar bytes; its renders of the judged bundle equal the recorded
+  `evidence/judged-bundle.json`), rebuilt the judged revision twice and the corrected revision once through the
+  public interface, and got the recorded GLB and sidecar bytes; its renders of the judged bundle equal the recorded
   images byte for byte.
 - **Checks.** It ran the shape check (53 of 55 rows pass, 30 exclusions; B2 fails at both arches,
   13.068 mm), the GLB checker, the deviation bound (0.9227 mm) and Khronos with Three.js (0 errors,
@@ -131,4 +131,9 @@ the judged revision"), is closed by this record. Its eleven advisory findings ar
 (the ring's width at the legs, the double line behind `front-arch-0`, the hood line's cause) and changed no
 verdict. On requirements it finds REQ-014 and REQ-019 not met; the audit takes both.
 
-**The second reading.** Pending: the changed records are shown to the same reviewer.
+**The second reading.** The same reviewer read the changed records ([REVIEW-2.md](evidence/review-checkpoint/REVIEW-2.md),
+`41d384c9`, merged at `254c8d35`) and **accepts** them: M1 closed, every verdict and the gate's failure
+unchanged. Its six new findings were advisory and corrected records only, none a verdict: the regeneration's
+highlight image is byte-identical (a prefix in the script's comparison, N1), the task record's note on the
+review's path (N2), the rebuild count above (N3), a table cell of the audit (N4), the cabin's bound at the
+judged revision, 0.735 mm (N5), and this status (N6).

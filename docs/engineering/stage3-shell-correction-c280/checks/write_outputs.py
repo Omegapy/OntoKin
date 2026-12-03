@@ -65,7 +65,7 @@ RUNS = [
      f"{C}/unreal/run_import.py --glb judged/checks-1/height/shell.glb --sidecar ... --out unreal/import-1", "b647a3aa"),
     ("checks", "the routine driver's run at the candidate (CHECKS.json)",
      "tools/check_local.py --full --timeout 14400 --output-dir checks/driver-REV", "CHECKS.json"),
-    ("regenerate", "regenerate.py in a fresh detached checkout (REGENERATE.json)", f"{C}/regenerate.py --output regenerate/regenerate-1",
+    ("regenerate", "regenerate.py in a fresh detached checkout (REGENERATE.json)", f"{C}/regenerate.py --output regenerate/regenerate-1 (at 9a084b02), then regenerate/regenerate-2 (at f503cfba)",
      "REGENERATE.json"),
 ]
 SUMMARIZED = {"checks"}

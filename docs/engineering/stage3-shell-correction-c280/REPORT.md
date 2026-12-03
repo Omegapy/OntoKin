@@ -137,8 +137,9 @@ scale limit, a benchmark or an advantage. C279's value stands beside each where 
 | Counted operations: `instantiate` (each body), the wheelbase edit, an export, of 100,000 | 56,415 to 66,643; 69,441; 34,156 | 57,470 to 68,591; 71,319; 35,107 |
 | Interventions | 0 | 0 |
 
-The counted actions ran on the starting project in one process with a fresh memo. The bound per region:
-cabin 0.673 mm, rear body 0.826 mm, front body 0.923 mm. The shells differ in their sections, so the counts
+The counted actions ran on the starting project in one process with a fresh memo. The bound per region at
+the judged revision: cabin 0.735 mm, rear body 0.826 mm, front body 0.923 mm (the cabin's is 0.673 mm at
+the constructed revision; evidence/DEVIATION-BOUNDS.json). The shells differ in their sections, so the counts
 compare like actions, not equal geometry.
 
 ### The non-car check
@@ -158,11 +159,12 @@ generalization check, not the non-car task of the direction's resume condition.
 - **Archive.** The sessions' raw records, 208,955,131 bytes as `c280-sessions.tar.gz`, are held in two
   places with one SHA-256 (ACCOUNT.md).
 - **Regeneration.** [evidence/REGENERATE.json](evidence/REGENERATE.json) records [regenerate.py](regenerate.py),
-  run in a fresh detached checkout of `9a084b02` with its own environment and the pinned Blender (49 s).
+  run in a fresh detached checkout of `f503cfba` with its own environment and the pinned Blender (47 s).
   - For the starting project and the judged shell, the GLBs and sidecars match the manifest byte for byte.
   - For the shell, the fixed views and the highlight-line view match their bindings (GLB hash and
-    settings). The fixed-view image is byte-identical; the highlight-line image is not, which a render need
-    not be between runs.
+    settings), and both images are byte-identical to the recorded ones. The first run, at `9a084b02`, said
+    the highlight-line image differed: the script compared a `sha256:`-prefixed digest with a bare one
+    (review finding N1); its produced hashes equal the second run's.
 
 ## Public identifiers
 
