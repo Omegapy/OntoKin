@@ -1,0 +1,903 @@
+{
+ "schema": "ontokin.c280.check-controls/1",
+ "checker": "tools/parametric_shape_check.py",
+ "checker_sha256": "0a51eaf1d36a082aa6c9c7d52421111bb994f2c4da1ce9b0a940f4bbfe769f4d",
+ "controls_module": "tests/parametric_check_controls.py",
+ "controls": {
+  "straight slope": {
+   "must_pass": [
+    "O1",
+    "O2"
+   ],
+   "must_fail": [],
+   "verdicts": {
+    "O1": true,
+    "O2": true
+   },
+   "as_declared": true,
+   "rows": [
+    {
+     "row": "O1",
+     "name": "body: every interior section belongs to exactly one region",
+     "passed": true,
+     "sections_not_covered_once": []
+    },
+    {
+     "row": "O1",
+     "name": "body: body (s1, s2, s3)",
+     "passed": true,
+     "smallest_ratio": 1.000000000000001,
+     "failures": []
+    },
+    {
+     "row": "O2",
+     "name": "body: body",
+     "passed": true,
+     "smallest_ratio": 0.9999999999999972,
+     "failures": []
+    }
+   ],
+   "exclusions": []
+  },
+  "level roof": {
+   "must_pass": [
+    "O1",
+    "O2",
+    "E2"
+   ],
+   "must_fail": [],
+   "verdicts": {
+    "E2": true,
+    "O1": true,
+    "O2": true
+   },
+   "as_declared": true,
+   "rows": [
+    {
+     "row": "E2",
+     "name": "the roof stays level",
+     "passed": true,
+     "measured_min": 1.4,
+     "measured_max": 1.4,
+     "departure": 0.0
+    },
+    {
+     "row": "O1",
+     "name": "body: every interior section belongs to exactly one region",
+     "passed": true,
+     "sections_not_covered_once": []
+    },
+    {
+     "row": "O1",
+     "name": "body: body (s1, s2, s3, s4)",
+     "passed": true,
+     "smallest_ratio": 1.0,
+     "failures": []
+    },
+    {
+     "row": "O2",
+     "name": "body: body",
+     "passed": true,
+     "smallest_ratio": 0.9999999999999999,
+     "failures": []
+    }
+   ],
+   "exclusions": []
+  },
+  "genuine extremum": {
+   "must_pass": [
+    "O1",
+    "O2"
+   ],
+   "must_fail": [],
+   "verdicts": {
+    "O1": true,
+    "O2": true
+   },
+   "as_declared": true,
+   "rows": [
+    {
+     "row": "O1",
+     "name": "body: every interior section belongs to exactly one region",
+     "passed": true,
+     "sections_not_covered_once": []
+    },
+    {
+     "row": "O1",
+     "name": "body: body (s1, s2, s3)",
+     "passed": true,
+     "smallest_ratio": 1.1666666666666659,
+     "failures": []
+    },
+    {
+     "row": "O2",
+     "name": "body: body",
+     "passed": true,
+     "smallest_ratio": 1.0,
+     "failures": []
+    }
+   ],
+   "exclusions": []
+  },
+  "declared crease": {
+   "must_pass": [
+    "O1",
+    "O2"
+   ],
+   "must_fail": [],
+   "verdicts": {
+    "O1": true,
+    "O2": true
+   },
+   "as_declared": true,
+   "rows": [
+    {
+     "row": "O1",
+     "name": "rear: every interior section belongs to exactly one region",
+     "passed": true,
+     "sections_not_covered_once": []
+    },
+    {
+     "row": "O1",
+     "name": "rear: rear (s1)",
+     "passed": true,
+     "smallest_ratio": 1.0,
+     "failures": []
+    },
+    {
+     "row": "O2",
+     "name": "rear: rear",
+     "passed": true,
+     "smallest_ratio": 0.9999999999999993,
+     "failures": []
+    },
+    {
+     "row": "O1",
+     "name": "front: every interior section belongs to exactly one region",
+     "passed": true,
+     "sections_not_covered_once": []
+    },
+    {
+     "row": "O1",
+     "name": "front: front (s1)",
+     "passed": true,
+     "smallest_ratio": 1.0000000000000004,
+     "failures": []
+    },
+    {
+     "row": "O2",
+     "name": "front: front",
+     "passed": true,
+     "smallest_ratio": 0.9999999999999998,
+     "failures": []
+    }
+   ],
+   "exclusions": []
+  },
+  "tenth of the chord slope": {
+   "must_pass": [],
+   "must_fail": [
+    "O1"
+   ],
+   "verdicts": {
+    "O1": false,
+    "O2": false
+   },
+   "as_declared": true,
+   "rows": [
+    {
+     "row": "O1",
+     "name": "body: every interior section belongs to exactly one region",
+     "passed": true,
+     "sections_not_covered_once": []
+    },
+    {
+     "row": "O1",
+     "name": "body: body (s1)",
+     "passed": false,
+     "smallest_ratio": 0.09999999999999909,
+     "failures": [
+      {
+       "knot": "top-centre",
+       "axis": "y",
+       "section": "s1",
+       "ratio": 0.09999999999999909
+      },
+      {
+       "knot": "top-edge",
+       "axis": "y",
+       "section": "s1",
+       "ratio": 0.09999999999999909
+      }
+     ]
+    },
+    {
+     "row": "O2",
+     "name": "body: body",
+     "passed": false,
+     "smallest_ratio": 0.3333435058593824,
+     "failures": [
+      {
+       "knot": "low",
+       "axis": "y",
+       "span": "s0-s1",
+       "ratio": 0.3333435058593824
+      }
+     ]
+    }
+   ],
+   "exclusions": []
+  },
+  "square closure": {
+   "must_pass": [
+    "O1",
+    "O2",
+    "G1",
+    "G2",
+    "SI"
+   ],
+   "must_fail": [],
+   "verdicts": {
+    "B1": true,
+    "S1": true,
+    "O1": true,
+    "O2": true,
+    "G1": true,
+    "G2": true,
+    "SI": true
+   },
+   "as_declared": true,
+   "rows": [
+    {
+     "row": "O1",
+     "name": "rear: every interior section belongs to exactly one region",
+     "passed": true,
+     "sections_not_covered_once": []
+    },
+    {
+     "row": "O1",
+     "name": "rear: tail (tail, bumper, deck)",
+     "passed": true,
+     "smallest_ratio": 1.2000000000000002,
+     "failures": []
+    },
+    {
+     "row": "O2",
+     "name": "rear: tail",
+     "passed": true,
+     "smallest_ratio": 0.7260171517336224,
+     "failures": []
+    },
+    {
+     "row": "G1",
+     "name": "tail closure: end knots at the declared half gap",
+     "passed": true,
+     "largest_departure_m": 5.000000000000013e-06,
+     "half_gap_m": 0.00025
+    },
+    {
+     "row": "G2",
+     "name": "tail closure: limiting normals of the two halves along 'end'",
+     "passed": true,
+     "largest_angle_deg": 0.0,
+     "at": null,
+     "by_segment": [
+      {
+       "from": "top-centre",
+       "to": "top-edge",
+       "smallest_deg": 0.0,
+       "largest_deg": 0.0
+      },
+      {
+       "from": "top-edge",
+       "to": "side",
+       "smallest_deg": 0.0,
+       "largest_deg": 0.0
+      },
+      {
+       "from": "side",
+       "to": "floor",
+       "smallest_deg": 0.0,
+       "largest_deg": 0.0
+      }
+     ],
+     "undefined_normals": []
+    },
+    {
+     "row": "SI",
+     "name": "tail closure: no self-intersection in the closing span end-tail",
+     "passed": true,
+     "columns_not_monotone": [],
+     "outward_signs": [
+      false
+     ],
+     "zero_outward_components": 0
+    }
+   ],
+   "exclusions": [
+    {
+     "row": "O2",
+     "object": "rear",
+     "knot": "top-centre",
+     "axis": "y",
+     "span": "end-tail",
+     "parameter": 0.0,
+     "reason": "the square end's station derivative is zero by construction; the closure is judged by G1 and G2"
+    },
+    {
+     "row": "O2",
+     "object": "rear",
+     "knot": "top-edge",
+     "axis": "x",
+     "span": "end-tail",
+     "parameter": 0.0,
+     "reason": "the square end's station derivative is zero by construction; the closure is judged by G1 and G2"
+    },
+    {
+     "row": "O2",
+     "object": "rear",
+     "knot": "top-edge",
+     "axis": "y",
+     "span": "end-tail",
+     "parameter": 0.0,
+     "reason": "the square end's station derivative is zero by construction; the closure is judged by G1 and G2"
+    },
+    {
+     "row": "O2",
+     "object": "rear",
+     "knot": "side",
+     "axis": "x",
+     "span": "end-tail",
+     "parameter": 0.0,
+     "reason": "the square end's station derivative is zero by construction; the closure is judged by G1 and G2"
+    },
+    {
+     "row": "O2",
+     "object": "rear",
+     "knot": "side",
+     "axis": "y",
+     "span": "end-tail",
+     "parameter": 0.0,
+     "reason": "the square end's station derivative is zero by construction; the closure is judged by G1 and G2"
+    },
+    {
+     "row": "O2",
+     "object": "rear",
+     "knot": "floor",
+     "axis": "x",
+     "span": "end-tail",
+     "parameter": 0.0,
+     "reason": "the square end's station derivative is zero by construction; the closure is judged by G1 and G2"
+    },
+    {
+     "row": "O2",
+     "object": "rear",
+     "knot": "floor",
+     "axis": "y",
+     "span": "end-tail",
+     "parameter": 0.0,
+     "reason": "the square end's station derivative is zero by construction; the closure is judged by G1 and G2"
+    }
+   ]
+  },
+  "one-sided closure": {
+   "must_pass": [
+    "G1"
+   ],
+   "must_fail": [
+    "G2"
+   ],
+   "verdicts": {
+    "B1": true,
+    "S1": true,
+    "O1": true,
+    "O2": true,
+    "G1": true,
+    "G2": false,
+    "SI": true
+   },
+   "as_declared": true,
+   "rows": [
+    {
+     "row": "O1",
+     "name": "rear: every interior section belongs to exactly one region",
+     "passed": true,
+     "sections_not_covered_once": []
+    },
+    {
+     "row": "O1",
+     "name": "rear: tail (tail, bumper, deck)",
+     "passed": true,
+     "smallest_ratio": 1.2000000000000002,
+     "failures": []
+    },
+    {
+     "row": "O2",
+     "name": "rear: tail",
+     "passed": true,
+     "smallest_ratio": 0.7260171517336224,
+     "failures": []
+    },
+    {
+     "row": "G1",
+     "name": "tail closure: end knots at the declared half gap",
+     "passed": true,
+     "largest_departure_m": 5.000000000000013e-06,
+     "half_gap_m": 0.00025
+    },
+    {
+     "row": "G2",
+     "name": "tail closure: limiting normals of the two halves along 'end'",
+     "passed": false,
+     "largest_angle_deg": 27.00443139806882,
+     "at": {
+      "segment": "side",
+      "u": 1.0
+     },
+     "by_segment": [
+      {
+       "from": "top-centre",
+       "to": "top-edge",
+       "smallest_deg": 0.0,
+       "largest_deg": 1.2074182697257333e-06
+      },
+      {
+       "from": "top-edge",
+       "to": "side",
+       "smallest_deg": 1.2074182697257333e-06,
+       "largest_deg": 21.853725960550815
+      },
+      {
+       "from": "side",
+       "to": "floor",
+       "smallest_deg": 17.066891236930356,
+       "largest_deg": 27.00443139806882
+      }
+     ],
+     "undefined_normals": []
+    },
+    {
+     "row": "SI",
+     "name": "tail closure: no self-intersection in the closing span end-tail",
+     "passed": true,
+     "columns_not_monotone": [],
+     "outward_signs": [
+      false
+     ],
+     "zero_outward_components": 0
+    }
+   ],
+   "exclusions": []
+  }
+ },
+ "all_as_declared": true,
+ "c279_judged_shell": {
+  "sidecar_sha256": "44ce6c54266c0a6fb1f4b63b1c4c5eeafa5c7734fb43bfc45d722bd25f73d03d",
+  "same_as_task_007_delivery": true,
+  "declaration": "docs/engineering/stage3-shell-correction-c280/checks/declarations/c279-shell.json",
+  "must_fail": [
+   "O1 at the five sections windshield-low, bumper, nose, tail, rear-bumper",
+   "G2 at both ends"
+  ],
+  "o1_failing_sections": [
+   "bumper",
+   "front-arch-0",
+   "front-arch-4",
+   "nose",
+   "rear-arch-0",
+   "rear-arch-4",
+   "rear-bumper",
+   "rear-window-low",
+   "tail",
+   "windshield-low"
+  ],
+  "five_sections_named": true,
+  "o1_failing_sections_beyond_the_five": [
+   "front-arch-0",
+   "front-arch-4",
+   "rear-arch-0",
+   "rear-arch-4",
+   "rear-window-low"
+  ],
+  "as_declared": true,
+  "rows": [
+   {
+    "row": "O1",
+    "name": "car.front_body: every interior section belongs to exactly one region",
+    "passed": true,
+    "sections_not_covered_once": []
+   },
+   {
+    "row": "O1",
+    "name": "car.front_body: nose (bumper, nose)",
+    "passed": false,
+    "smallest_ratio": 0.0,
+    "failures": [
+     {
+      "knot": "top-centre",
+      "axis": "y",
+      "section": "bumper",
+      "ratio": 0.0
+     },
+     {
+      "knot": "top-centre",
+      "axis": "y",
+      "section": "nose",
+      "ratio": 0.0
+     },
+     {
+      "knot": "top-edge",
+      "axis": "x",
+      "section": "bumper",
+      "ratio": 0.0
+     },
+     {
+      "knot": "top-edge",
+      "axis": "y",
+      "section": "bumper",
+      "ratio": 0.0
+     },
+     {
+      "knot": "top-edge",
+      "axis": "y",
+      "section": "nose",
+      "ratio": 0.0
+     },
+     {
+      "knot": "shoulder",
+      "axis": "y",
+      "section": "bumper",
+      "ratio": 0.0
+     },
+     {
+      "knot": "shoulder",
+      "axis": "y",
+      "section": "nose",
+      "ratio": 0.0
+     }
+    ]
+   },
+   {
+    "row": "O2",
+    "name": "car.front_body: nose",
+    "passed": true,
+    "smallest_ratio": 1.0,
+    "failures": []
+   },
+   {
+    "row": "O1",
+    "name": "car.front_body: hood (front-arch-0, front-arch-1, front-arch-2, front-arch-3, front-arch-4)",
+    "passed": false,
+    "smallest_ratio": 0.0,
+    "failures": [
+     {
+      "knot": "arch",
+      "axis": "y",
+      "section": "front-arch-0",
+      "ratio": 0.0
+     },
+     {
+      "knot": "arch",
+      "axis": "y",
+      "section": "front-arch-4",
+      "ratio": 0.0
+     }
+    ]
+   },
+   {
+    "row": "O2",
+    "name": "car.front_body: hood",
+    "passed": true,
+    "smallest_ratio": null,
+    "failures": []
+   },
+   {
+    "row": "O1",
+    "name": "car.cabin: every interior section belongs to exactly one region",
+    "passed": true,
+    "sections_not_covered_once": []
+   },
+   {
+    "row": "O1",
+    "name": "car.cabin: windshield (windshield-high, windshield-low)",
+    "passed": false,
+    "smallest_ratio": 0.0,
+    "failures": [
+     {
+      "knot": "top-centre",
+      "axis": "y",
+      "section": "windshield-low",
+      "ratio": 0.0
+     },
+     {
+      "knot": "top-edge",
+      "axis": "x",
+      "section": "windshield-low",
+      "ratio": 0.0
+     },
+     {
+      "knot": "top-edge",
+      "axis": "y",
+      "section": "windshield-low",
+      "ratio": 0.0
+     }
+    ]
+   },
+   {
+    "row": "O2",
+    "name": "car.cabin: windshield",
+    "passed": true,
+    "smallest_ratio": null,
+    "failures": []
+   },
+   {
+    "row": "O1",
+    "name": "car.cabin: roof (roof-rear, roof-front)",
+    "passed": true,
+    "smallest_ratio": null,
+    "failures": []
+   },
+   {
+    "row": "O2",
+    "name": "car.cabin: roof",
+    "passed": true,
+    "smallest_ratio": null,
+    "failures": []
+   },
+   {
+    "row": "O1",
+    "name": "car.cabin: rear window (rear-window-low, rear-window-high)",
+    "passed": false,
+    "smallest_ratio": 0.0,
+    "failures": [
+     {
+      "knot": "top-edge",
+      "axis": "x",
+      "section": "rear-window-low",
+      "ratio": 0.0
+     }
+    ]
+   },
+   {
+    "row": "O2",
+    "name": "car.cabin: rear window",
+    "passed": true,
+    "smallest_ratio": 0.8320245057882822,
+    "failures": []
+   },
+   {
+    "row": "O1",
+    "name": "car.rear_body: every interior section belongs to exactly one region",
+    "passed": true,
+    "sections_not_covered_once": []
+   },
+   {
+    "row": "O1",
+    "name": "car.rear_body: deck (rear-arch-0, rear-arch-1, rear-arch-2, rear-arch-3, rear-arch-4)",
+    "passed": false,
+    "smallest_ratio": 0.0,
+    "failures": [
+     {
+      "knot": "arch",
+      "axis": "y",
+      "section": "rear-arch-0",
+      "ratio": 0.0
+     },
+     {
+      "knot": "arch",
+      "axis": "y",
+      "section": "rear-arch-4",
+      "ratio": 0.0
+     }
+    ]
+   },
+   {
+    "row": "O2",
+    "name": "car.rear_body: deck",
+    "passed": true,
+    "smallest_ratio": null,
+    "failures": []
+   },
+   {
+    "row": "O1",
+    "name": "car.rear_body: tail (tail, rear-bumper)",
+    "passed": false,
+    "smallest_ratio": 0.0,
+    "failures": [
+     {
+      "knot": "top-centre",
+      "axis": "y",
+      "section": "tail",
+      "ratio": 0.0
+     },
+     {
+      "knot": "top-centre",
+      "axis": "y",
+      "section": "rear-bumper",
+      "ratio": 0.0
+     },
+     {
+      "knot": "top-edge",
+      "axis": "x",
+      "section": "rear-bumper",
+      "ratio": 0.0
+     },
+     {
+      "knot": "top-edge",
+      "axis": "y",
+      "section": "tail",
+      "ratio": 0.0
+     },
+     {
+      "knot": "top-edge",
+      "axis": "y",
+      "section": "rear-bumper",
+      "ratio": 0.0
+     },
+     {
+      "knot": "shoulder",
+      "axis": "y",
+      "section": "tail",
+      "ratio": 0.0
+     },
+     {
+      "knot": "shoulder",
+      "axis": "y",
+      "section": "rear-bumper",
+      "ratio": 0.0
+     }
+    ]
+   },
+   {
+    "row": "O2",
+    "name": "car.rear_body: tail",
+    "passed": true,
+    "smallest_ratio": 1.0,
+    "failures": []
+   },
+   {
+    "row": "G1",
+    "name": "nose closure: end knots at the declared half gap",
+    "passed": false,
+    "reason": "the source declares no gap"
+   },
+   {
+    "row": "G2",
+    "name": "nose closure: limiting normals of the two halves along 'front'",
+    "passed": false,
+    "largest_angle_deg": 176.56537882249643,
+    "at": {
+     "segment": "floor-outer",
+     "u": 1.0
+    },
+    "by_segment": [
+     {
+      "from": "top-centre",
+      "to": "top-edge",
+      "smallest_deg": 0.0,
+      "largest_deg": 0.0
+     },
+     {
+      "from": "top-edge",
+      "to": "shoulder",
+      "smallest_deg": 0.0,
+      "largest_deg": 19.084489625400607
+     },
+     {
+      "from": "shoulder",
+      "to": "side",
+      "smallest_deg": 16.32729934344243,
+      "largest_deg": 16.975459859664543
+     },
+     {
+      "from": "side",
+      "to": "arch",
+      "smallest_deg": 16.327323846580924,
+      "largest_deg": 16.39705770914088
+     },
+     {
+      "from": "arch",
+      "to": "rocker",
+      "smallest_deg": 16.39705770914088,
+      "largest_deg": 16.782371695492852
+     },
+     {
+      "from": "rocker",
+      "to": "floor-outer",
+      "smallest_deg": 16.782371695492852,
+      "largest_deg": 22.44006469418973
+     },
+     {
+      "from": "floor-outer",
+      "to": "floor-centre",
+      "smallest_deg": 22.44006469418973,
+      "largest_deg": 176.56537882249643
+     }
+    ],
+    "undefined_normals": []
+   },
+   {
+    "row": "SI",
+    "name": "nose closure: no self-intersection in the closing span nose-front",
+    "passed": true,
+    "columns_not_monotone": [],
+    "outward_signs": [
+     false
+    ],
+    "zero_outward_components": 62
+   },
+   {
+    "row": "G1",
+    "name": "tail closure: end knots at the declared half gap",
+    "passed": false,
+    "reason": "the source declares no gap"
+   },
+   {
+    "row": "G2",
+    "name": "tail closure: limiting normals of the two halves along 'rear'",
+    "passed": false,
+    "largest_angle_deg": 176.28073149088524,
+    "at": {
+     "segment": "floor-outer",
+     "u": 1.0
+    },
+    "by_segment": [
+     {
+      "from": "top-centre",
+      "to": "top-edge",
+      "smallest_deg": 0.0,
+      "largest_deg": 8.537736462515939e-07
+     },
+     {
+      "from": "top-edge",
+      "to": "shoulder",
+      "smallest_deg": 8.537736462515939e-07,
+      "largest_deg": 19.423292835924173
+     },
+     {
+      "from": "shoulder",
+      "to": "side",
+      "smallest_deg": 16.32729757908055,
+      "largest_deg": 16.975113146808834
+     },
+     {
+      "from": "side",
+      "to": "arch",
+      "smallest_deg": 16.32732384658095,
+      "largest_deg": 16.396824432508446
+     },
+     {
+      "from": "arch",
+      "to": "rocker",
+      "smallest_deg": 16.396824432508446,
+      "largest_deg": 16.78192962008317
+     },
+     {
+      "from": "rocker",
+      "to": "floor-outer",
+      "smallest_deg": 16.78192962008317,
+      "largest_deg": 22.43404064062093
+     },
+     {
+      "from": "floor-outer",
+      "to": "floor-centre",
+      "smallest_deg": 22.43404064062093,
+      "largest_deg": 176.28073149088524
+     }
+    ],
+    "undefined_normals": []
+   },
+   {
+    "row": "SI",
+    "name": "tail closure: no self-intersection in the closing span rear-tail",
+    "passed": true,
+    "columns_not_monotone": [],
+    "outward_signs": [
+     false
+    ],
+    "zero_outward_components": 62
+   }
+  ]
+ },
+ "c279_view_measures_unchanged_since_base": true
+}

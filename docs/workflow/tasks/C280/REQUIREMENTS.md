@@ -183,3 +183,12 @@ corrected candidate is judged, never after.
   "every knot of the end section"; the boundary knot must lie in the plane under section 4.4, which is
   what makes the halves meet there. O2's sampling and the named exclusion at a square end are stated
   as part of the row; DEC-009 gives no sampling.
+- 2026-12-02, TASK-012, before any result of the corrected shell: two statements of the implementation.
+  (1) A change of a knot's coordinate between neighbouring sections smaller than 1 nm (`1e-9 m`) counts as
+  no change for O1 and O2; it is the arithmetic noise of binary64 expressions, not a slope. (2) For the
+  self-intersection method, "keeps the sign" means that no delivered vertex of the closing span has the
+  opposite sign; a vertex whose outward component is exactly zero, where the surface runs parallel to the
+  station axis, is listed and is no reversal, because a fold makes the component take both signs. Found
+  when the method was first run on C279's judged shell: its columns are monotone and every nonzero
+  component has one sign, while 62 vertices on the level crown at the closing span's inner section have a
+  zero component.

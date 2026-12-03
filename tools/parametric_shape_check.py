@@ -16,7 +16,16 @@ requirements, "Tolerances"):
   halves along the mirror boundary;
 - **B2**, a wheel arch made by a loft opening: its centre against the axle and its clearance against
   the tire's nominal radius, in the side plane;
-- **S1**, the reflection of a mirror's halves.
+- **S1**, the reflection of a mirror's halves;
+- **O1** and **O2** (C280), the slope of every knot's iso-curve against the station: at each interior
+  section through which the knot's coordinate changes strictly monotonically (O1), and along each span
+  on which it changes (O2), reported by the declared physical regions;
+- **G1** and **G2** (C280), a closure of a mirrored loft on its plane: the end section's knots at the
+  declared half gap (G1) and the limiting normals of the two halves along the whole end section (G2),
+  with the closing span's absence of self-intersection by the method C280 declared.
+
+Since C280 it also computes the knotwise and square section joints of specification section 4.7, with
+its own code, and reads ``ontokin.semantic-export/0.4``.
 
 Extents are taken exactly enough to judge: each bicubic patch is subdivided (de Casteljau) until
 the convex hull of its control net bounds its extreme within 1e-6 m of an evaluated point, so a
@@ -35,8 +44,13 @@ import sys
 from pathlib import Path
 
 SIDECAR_CONTRACT = "ontokin.semantic-export/0.2"
-SIDECAR_CONTRACTS = (SIDECAR_CONTRACT, "ontokin.semantic-export/0.3")   # 0.3 adds the bounded joint (section 4.6)
-ROWS = {"E1": 0.0005, "E2": 0.0005, "B1": 0.00001, "B2": 0.0005, "S1": 0.00001}
+SIDECAR_CONTRACTS = (SIDECAR_CONTRACT, "ontokin.semantic-export/0.3",   # 0.3 adds the bounded joint (section 4.6)
+                     "ontokin.semantic-export/0.4")                       # 0.4 adds knotwise and square (section 4.7)
+ROWS = {"E1": 0.0005, "E2": 0.0005, "B1": 0.00001, "B2": 0.0005, "S1": 0.00001,
+        "O1": 0.5, "O2": 0.5, "G1": 0.00001, "G2": 0.01}
+GAP_BELOW_M = 0.001   # G1: the declared gap is below 1 mm
+NO_CHANGE_M = 1e-9    # a change of a coordinate between sections smaller than 1 nm is arithmetic noise, no change
+SLOPE_SAMPLES = 256   # O2: equal parameter steps of each span
 EXACT = 1e-6          # subdivision stops when the hull is within this of an evaluated point
 CURVE_SAMPLES = 256   # samples of each cubic piece of an iso-curve or a boundary
 
@@ -48,6 +62,9 @@ DECLARATION = {
     "shared_boundaries": "[{name, a: {object, section}, b: {object, section}}]",
     "arches": "[{name, object, opening, axle_m: [z, y], tire_radius_m, crown_clearance_m, minimum_clearance_m}]",
     "symmetry": "{objects: [paths], plane: 'yz'} (mirrors are judged by S1 on their halves)",
+    "outline": "{regions: [{name, object, sections: [interior section names]}]}; every interior section of each "
+               "named object must belong to exactly one region (O1, O2)",
+    "closures": "[{name, object, section, half_gap_m (null when the source declares none)}] (G1, G2, self-intersection)",
 }
 
 
@@ -170,6 +187,44 @@ def _across(columns, factors=None):
     return out
 
 
+def _interval(col, j, c):
+    """Section 4.7's interval of a column's tangent at interior section j in coordinate c."""
+    d0, d1 = col[j][c] - col[j - 1][c], col[j + 1][c] - col[j][c]
+    if d0 * d1 <= 0:
+        return 0.0, 0.0
+    m = 3 * min(abs(d0), abs(d1))
+    return (0.0, m) if d1 > 0 else (-m, 0.0)
+
+
+def _clamp(v, lo, hi):
+    return max(lo, min(hi, v))
+
+
+def _knotwise(columns, tangents, j, groups):
+    """Section 4.7 at interior section j: for each knot, its tangent settled first, then its offset's change.
+    `groups` holds (knot keys, outgoing handle key or None, incoming handle key or None, symmetric)."""
+    smooth = {key: scale(sub(col[j + 1], col[j - 1]), 0.5) for key, col in columns.items()}
+    for knots, out, inc, symmetric in groups:
+        kc = columns[knots[0]]
+        if symmetric:
+            tp, te = [], []
+            for c in range(3):
+                a_p, b_p = _interval(kc, j, c)
+                a1, b1 = _interval(columns[out], j, c)
+                a2, b2 = _interval(columns[inc], j, c)
+                t = _clamp(smooth[knots[0]][c], max(a_p, (a1 + a2) / 2), min(b_p, (b1 + b2) / 2))
+                e = _clamp(smooth[out][c] - smooth[knots[0]][c], max(a1 - t, t - b2), min(b1 - t, t - a2))
+                tp.append(t)
+                te.append(e)
+            for key in knots:
+                tangents[key][j] = tuple(tp)
+            tangents[out][j] = tuple(t + e for t, e in zip(tp, te))
+            tangents[inc][j] = tuple(t - e for t, e in zip(tp, te))
+        else:
+            for key in list(knots) + [h for h in (out, inc) if h is not None]:
+                tangents[key][j] = tuple(_clamp(smooth[key][c], *_interval(columns[key], j, c)) for c in range(3))
+
+
 class Loft:
     """The patches of one loft in its object's local frame, indexed by (section span, profile segment)."""
 
@@ -192,12 +247,31 @@ class Loft:
             self.removed |= {(span, seg) for span in range(s0, s1) for seg in range(k0, k1)}
         self.patches = {}
         segments = len(self.curves[0])
-        factors = section_factors([[self.curves[s][seg][i] for s in range(len(self.sections))]
-                                   for seg in range(segments) for i in range(4)],
-                                  [s.get("joint", "smooth") for s in self.sections])
+        m = len(self.sections)
+        self.section_joints = [s.get("joint", "smooth") for s in self.sections]
+        factors = section_factors([[self.curves[s][seg][i] for s in range(m)]
+                                   for seg in range(segments) for i in range(4)], self.section_joints)
+        columns = {(seg, i): [self.curves[s][seg][i] for s in range(m)] for seg in range(segments) for i in range(4)}
+        self.tangents = {key: _across(col, factors) for key, col in columns.items()}
+        n = len(knots0)
+        groups = []
+        for k in range(n):
+            knots = [key for key in ((k, 0) if k < segments else None,
+                                     ((k - 1) % n, 3) if (k > 0 or self.closed) else None) if key is not None]
+            out = (k, 1) if k < segments else None
+            inc = ((k - 1) % n, 2) if (k > 0 or self.closed) else None
+            groups.append((knots, out, inc, out is not None and inc is not None and joints[k] != "sharp"))
+        for j in range(1, m - 1):
+            if self.section_joints[j] == "knotwise":
+                _knotwise(columns, self.tangents, j, groups)
+        for j in (0, m - 1):
+            if self.section_joints[j] == "square":
+                for key in self.tangents:
+                    t = self.tangents[key][j]
+                    self.tangents[key][j] = (t[0], t[1], 0.0)
         for seg in range(segments):
-            tangents = [_across([self.curves[s][seg][i] for s in range(len(self.sections))], factors) for i in range(4)]
-            for span in range(len(self.sections) - 1):
+            tangents = [self.tangents[(seg, i)] for i in range(4)]
+            for span in range(m - 1):
                 c0, c1 = self.curves[span][seg], self.curves[span + 1][seg]
                 # net[i][j]: i along the profile (u), j across the sections (v)
                 self.patches[(span, seg)] = [[c0[i], add(c0[i], scale(tangents[i][span], 1 / 3)),
@@ -206,6 +280,10 @@ class Loft:
 
     def present(self):
         return [(key, net) for key, net in sorted(self.patches.items()) if key not in self.removed]
+
+    def knot_key(self, knot):
+        k = self.knot_names.index(knot)
+        return (k, 0) if k < len(self.curves[0]) else (k - 1, 3)
 
     def iso_knot(self, knot, first=None, last=None):
         """The iso-curve of a knot across the sections [first, last], as cubic pieces (local frame)."""
@@ -436,6 +514,208 @@ def judge_symmetry(objects, decl):
             "departure": hi + lo, "tolerance": ROWS["S1"], "passed": abs(hi + lo) <= ROWS["S1"]}
 
 
+# -- C280: the outline rows O1 and O2 ------------------------------------------------------------
+def dbezier(c, t):
+    s = 1 - t
+    return add(add(scale(sub(c[1], c[0]), 3 * s * s), scale(sub(c[2], c[1]), 6 * s * t)), scale(sub(c[3], c[2]), 3 * t * t))
+
+
+def cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def patch_derivatives(net, u, v):
+    """Su (along the profile) and Sv (across the sections) of a bicubic patch net[i][j]."""
+    su = dbezier([bezier(net[i], v) for i in range(4)], u)
+    sv = bezier([dbezier(net[i], v) for i in range(4)], u)
+    return su, sv
+
+
+def angle_deg(a, b):
+    na, nb = norm(a), norm(b)
+    c = max(-1.0, min(1.0, sum(x * y for x, y in zip(a, b)) / (na * nb)))
+    return math.degrees(math.acos(c))
+
+
+def judge_outline(objects, decl):
+    """O1 and O2 in each loft's local frame (the profile coordinates x and y against the station z), on
+    the source half: a reflected half has the same slopes with x negated."""
+    rows, exclusions = [], []
+    by_object = {}
+    for region in decl["regions"]:
+        by_object.setdefault(region["object"], []).append(region)
+    for path, regions in by_object.items():
+        obj = next(o for o in objects if o.path == path)
+        loft = obj.loft
+        names = loft.section_names
+        z = [sec["station_m"] for sec in loft.sections]
+        interior = names[1:-1]
+        owner = {}
+        for region in regions:
+            for name in region["sections"]:
+                owner.setdefault(name, []).append(region["name"])
+        uncovered = [n for n in interior if len(owner.get(n, [])) != 1]
+        rows.append({"row": "O1", "name": f"{path}: every interior section belongs to exactly one region",
+                     "sections_not_covered_once": uncovered, "passed": not uncovered})
+        square = {j for j in (0, len(names) - 1) if loft.section_joints[j] == "square"}
+        listed = regions + [{"name": "(no region)", "sections": [n for n in interior if n not in owner]}]
+        o1 = {r["name"]: [] for r in listed}
+        o2 = {r["name"]: [] for r in listed}
+        smallest1 = {r["name"]: None for r in listed}
+        smallest2 = {r["name"]: None for r in listed}
+        for knot in loft.knot_names:
+            key = loft.knot_key(knot)
+            col = [loft.curves[s][key[0]][key[1]] for s in range(len(names))]
+            tangents = loft.tangents[key]
+            for c, axis in ((0, "x"), (1, "y")):
+                for j in range(1, len(names) - 1):
+                    region = owner.get(names[j], ["(no region)"])[0]
+                    d0, d1 = col[j][c] - col[j - 1][c], col[j + 1][c] - col[j][c]
+                    if abs(d0) <= NO_CHANGE_M or abs(d1) <= NO_CHANGE_M or d0 * d1 < 0:
+                        continue
+                    ref = min(abs(d0) / (z[j] - z[j - 1]), abs(d1) / (z[j + 1] - z[j]))
+                    t = tangents[j]
+                    if t[2] == 0:
+                        o1[region].append({"knot": knot, "axis": axis, "section": names[j], "ratio": None,
+                                           "reason": "the station component of the tangent is zero"})
+                        continue
+                    ratio = (t[c] / t[2]) * math.copysign(1.0, d1) / ref
+                    smallest1[region] = ratio if smallest1[region] is None else min(smallest1[region], ratio)
+                    if ratio < ROWS["O1"]:
+                        o1[region].append({"knot": knot, "axis": axis, "section": names[j], "ratio": ratio})
+                for span in range(len(names) - 1):
+                    d = col[span + 1][c] - col[span][c]
+                    if abs(d) <= NO_CHANGE_M:
+                        continue
+                    inner = span + 1 if span + 1 < len(names) - 1 else span
+                    region = owner.get(names[inner], ["(no region)"])[0]
+                    piece = loft.patches[(span, key[0])][key[1]]
+                    slopes = []
+                    for k in range(SLOPE_SAMPLES + 1):
+                        tt = k / SLOPE_SAMPLES
+                        dv = dbezier(piece, tt)
+                        if dv[2] == 0:
+                            if (k == 0 and span in square) or (k == SLOPE_SAMPLES and span + 1 in square):
+                                exclusions.append({"row": "O2", "object": path, "knot": knot, "axis": axis,
+                                                   "span": f"{names[span]}-{names[span + 1]}", "parameter": tt,
+                                                   "reason": "the square end's station derivative is zero by "
+                                                             "construction; the closure is judged by G1 and G2"})
+                                slopes.append(None)
+                                continue
+                            o2[region].append({"knot": knot, "axis": axis, "span": f"{names[span]}-{names[span + 1]}",
+                                               "parameter": tt, "reason": "the station derivative is zero"})
+                            slopes.append(None)
+                            continue
+                        slopes.append(dv[c] / dv[2])
+                    defined = [v for v in slopes if v is not None]
+                    ends = [abs(v) for v in (slopes[0], slopes[-1]) if v is not None]
+                    bound = ROWS["O2"] * min(ends) if ends else 0.0
+                    wrong_sign = [v for v in defined if v * d < 0]
+                    low = min(abs(v) for v in defined) if defined else None
+                    ratio = (low / min(ends)) if ends and min(ends) > 0 and low is not None else None
+                    if ratio is not None:
+                        smallest2[region] = ratio if smallest2[region] is None else min(smallest2[region], ratio)
+                    if wrong_sign or (low is not None and low < bound):
+                        o2[region].append({"knot": knot, "axis": axis, "span": f"{names[span]}-{names[span + 1]}",
+                                           "smallest_slope": low, "end_slopes": [slopes[0], slopes[-1]],
+                                           "ratio": ratio, "samples_against_the_chord": len(wrong_sign)})
+        for region in listed:
+            if region["name"] == "(no region)" and not region["sections"]:
+                continue
+            rows.append({"row": "O1", "name": f"{path}: {region['name']} ({', '.join(region['sections'])})",
+                         "region": region["name"], "smallest_ratio": smallest1[region["name"]],
+                         "failures": o1[region["name"]], "tolerance": ROWS["O1"], "passed": not o1[region["name"]]})
+            rows.append({"row": "O2", "name": f"{path}: {region['name']}", "region": region["name"],
+                         "smallest_ratio": smallest2[region["name"]], "failures": o2[region["name"]],
+                         "tolerance": ROWS["O2"], "passed": not o2[region["name"]]})
+    return rows, exclusions
+
+
+# -- C280: the closure rows G1 and G2, and the closing span's absence of self-intersection ----------
+def judge_closure(objects, closure):
+    obj = next(o for o in objects if o.path == closure["object"])
+    loft = obj.loft
+    if not obj.mirror:
+        return [{"row": "G1", "name": f"{closure['name']}: the loft is not mirrored", "passed": False}]
+    plane = obj.mirror["plane"]
+    a = AXIS[{"yz": "x", "xz": "y", "xy": "z"}[plane]]
+    boundary = obj.mirror["boundary"]
+    j = loft.section_names.index(closure["section"])
+    last = len(loft.section_names) - 1
+    if j not in (0, last):
+        return [{"row": "G1", "name": f"{closure['name']}: {closure['section']!r} is not an end section", "passed": False}]
+    rows = []
+    knots = loft.sections[j]["profile"]["knots"]
+    half = closure.get("half_gap_m")
+    offsets = {k["name"]: k["position_m"][a] for k in knots}
+    if half is None:
+        rows.append({"row": "G1", "name": f"{closure['name']}: end knots at the declared half gap", "passed": False,
+                     "reason": "the source declares no gap", "offsets_m": offsets})
+    else:
+        worst = max(abs(abs(v) - half) for name, v in offsets.items() if name != boundary)
+        on_plane = abs(offsets[boundary]) if boundary in offsets else None
+        rows.append({"row": "G1", "name": f"{closure['name']}: end knots at the declared half gap",
+                     "half_gap_m": half, "gap_m": 2 * half, "largest_departure_m": worst,
+                     "boundary_knot": boundary, "boundary_knot_off_plane_m": on_plane, "offsets_m": offsets,
+                     "tolerance": ROWS["G1"],
+                     "passed": worst <= ROWS["G1"] and 2 * half < GAP_BELOW_M
+                     and (on_plane is None or on_plane <= ROWS["G1"])})
+    span, v = (0, 0.0) if j == 0 else (last - 1, 1.0)
+    worst, where, undefined, count = 0.0, None, [], 0
+    by_segment = []
+    for seg in range(len(loft.curves[0])):
+        net = loft.patches[(span, seg)]
+        seg_angles = []
+        for k in range(CURVE_SAMPLES + 1):
+            u = k / CURVE_SAMPLES
+            su, sv = patch_derivatives(net, u, v)
+            n = cross(su, sv)
+            count += 1
+            if norm(n) == 0.0:
+                undefined.append({"segment": seg, "u": u})
+                continue
+            other = list(n)
+            other[a] = -other[a]          # the reflected half, winding reversed
+            ang = angle_deg(n, other)
+            seg_angles.append(ang)
+            if ang > worst:
+                worst, where = ang, {"segment": loft.knot_names[seg], "u": u}
+        if seg_angles:
+            by_segment.append({"from": loft.knot_names[seg], "to": loft.knot_names[(seg + 1) % len(loft.knot_names)],
+                               "smallest_deg": min(seg_angles), "largest_deg": max(seg_angles)})
+    rows.append({"row": "G2", "name": f"{closure['name']}: limiting normals of the two halves along {closure['section']!r}",
+                 "largest_angle_deg": worst, "at": where, "by_segment": by_segment, "points": count,
+                 "undefined_normals": undefined,
+                 "tolerance": ROWS["G2"], "passed": worst <= ROWS["G2"] and not undefined})
+    outward = -1.0 if j == 0 else 1.0
+    folded, signs, zeros = [], set(), 0
+    q = loft.recipe["quality"]
+    for seg in range(len(loft.curves[0])):
+        net = loft.patches[(span, seg)]
+        for i, row in enumerate(net):
+            for c in range(3):
+                steps = [row[k + 1][c] - row[k][c] for k in range(3)]
+                if any(x * y < 0 for x in steps for y in steps):
+                    folded.append({"segment": loft.knot_names[seg], "row": i, "axis": "xyz"[c]})
+        for b in range(q["section_divisions"] + 1):
+            for k in range(q["segment_divisions"] + 1):
+                su, sv = patch_derivatives(net, k / q["segment_divisions"], b / q["section_divisions"])
+                value = cross(su, sv)[2] * outward
+                if value == 0.0:
+                    zeros += 1
+                else:
+                    signs.add(value > 0)
+    rows.append({"row": "SI", "name": f"{closure['name']}: no self-intersection in the closing span "
+                                      f"{loft.section_names[span]}-{loft.section_names[span + 1]}",
+                 "method": "every control-point column of the span monotone in each coordinate, and the normal's "
+                           "outward component of one sign at every delivered vertex (declared by C280)",
+                 "columns_not_monotone": folded, "outward_signs": sorted(signs), "zero_outward_components": zeros,
+                 "note": "a zero outward component (the surface parallel to the station axis there) is listed and is "
+                         "no reversal; a fold needs both signs",
+                 "passed": not folded and len(signs) == 1})
+    return rows
+
+
 def check(sidecar: dict, declaration: dict) -> dict:
     if sidecar.get("contract") not in SIDECAR_CONTRACTS:
         raise ValueError(f"expected sidecar contract {' or '.join(SIDECAR_CONTRACTS)}")
@@ -459,6 +739,12 @@ def check(sidecar: dict, declaration: dict) -> dict:
         rows += judge_arch(objects, arch)
     if "symmetry" in declaration:
         rows.append(judge_symmetry(objects, declaration["symmetry"]))
+    if "outline" in declaration:
+        outline, exclusions = judge_outline(objects, declaration["outline"])
+        rows += outline
+        out["exclusions"] = exclusions
+    for closure in declaration.get("closures", []):
+        rows += judge_closure(objects, closure)
     out["rows"] = rows
     out["passed"] = all(r["passed"] for r in rows)
     return out
@@ -478,7 +764,9 @@ def main(argv=None) -> int:
     for row in result["rows"]:
         print(row["row"], "pass" if row["passed"] else "FAIL", row["name"],
               {k: (round(v * 1000, 3) if isinstance(v, float) else v) for k, v in row.items()
-               if k in ("departure", "max_distance_m")}, "mm")
+               if k in ("departure", "max_distance_m", "largest_departure_m")},
+              {k: v for k, v in row.items() if k in ("smallest_ratio", "largest_angle_deg")},
+              [(f.get("knot"), f.get("axis"), f.get("section") or f.get("span")) for f in row.get("failures", [])][:12])
     return 0 if result["passed"] else 1
 
 
