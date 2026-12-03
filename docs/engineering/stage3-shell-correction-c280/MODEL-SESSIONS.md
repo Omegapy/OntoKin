@@ -32,11 +32,12 @@ On 2026-12-02 at about 19:13 (America/Denver), on the owner's Mac:
     2.1.332 (Claude Code)
 
 This is the authorized version. The launcher's dry run (`--dry-run`, no model call) for session 1, at
-`b85b1b8f`, prepared a new store from the starting project, whose accepted revision was
-`sha256:618583895df7…b187`, the program revision that [PREPARED-PROJECT.md](PREPARED-PROJECT.md) records,
-and wrote the command below. The starting project has since changed once, before any session: the closing
-ends' slot was narrowed to 0.25 mm (SHELL-CORRECTION.md, change 11), and PREPARED-PROJECT.md records its new
-bundle and revision; each session's record names the revision it starts from.
+`b85b1b8f`, prepared a new store from the first starting bundle (revision `sha256:618583895df7…b187`) and
+wrote the command below. The starting project then changed once, before any session: the closing ends' slot
+was narrowed to 0.25 mm (SHELL-CORRECTION.md, change 11). A second dry run at about 19:55, at `a328780f`,
+with the same client version, prepared a new store from the new bundle, whose accepted revision is
+`sha256:ec9939b5…ea63`, the program revision that [PREPARED-PROJECT.md](PREPARED-PROJECT.md) records, and
+wrote the same command. Each session's record names the revision it starts from.
 
     claude -p --input-format text --output-format stream-json --verbose --model claude-opus-5-5 --effort medium
       --system-prompt <SYSTEM.md> --tools "" --strict-mcp-config --mcp-config <DIR>/mcp.json
