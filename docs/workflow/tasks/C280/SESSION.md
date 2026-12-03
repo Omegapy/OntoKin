@@ -35,25 +35,25 @@
 
 ## Source
 
-- Starting revision and current code checkpoint: `423be7ac`; no code change yet.
-- Dirty and untracked state: the owner's main checkout keeps the untracked TRD and plan tracker and the modified indexes until the declaration commit reaches main (DEC-004).
-- Actual remote observation, with command and time, or offline and stale: `git ls-remote --heads origin` at about 2026-12-02T18:10Z: main `423be7ac`, the only head.
+- Starting revision and current code checkpoint: `423be7ac`; PHASE-004 complete at `cc568fb0` plus the commit of this checkpoint (TASK-017's evidence).
+- Dirty and untracked state: PHASE-005's first files (the engineering copy's generator and declaration) are uncommitted in the worktree.
+- Actual remote observation, with command and time, or offline and stale: `git ls-remote --heads origin work/c280-shell-correction` after each push; the checkpoint commit read back at about 2026-12-03T00:50Z.
 - Repository, actual main SHA/tree, and observation time: Omegapy/OntoKin main `423be7ac`.
-- Active branch/head, open PR, and scope issue: `work/c280-shell-correction`; no PR yet; the scope issue follows the declaration commit.
-- Local checkout identity and unpublished changes, if a workspace exists: ../OntoKin-worktrees/c280; C279's c279-integrate and c279-review are left as they are.
+- Active branch/head, open PR, and scope issue: `work/c280-shell-correction`; no PR yet; scope issue Omegapy/OntoKin#309.
+- Local checkout identity and unpublished changes, if a workspace exists: ../OntoKin-worktrees/c280; ../OntoKin-worktrees/c280-check, detached at the base `423be7ac` for TASK-015, with the visual-verification packages in tools/node_modules (npm ci from the committed lock, 54 MB, no browser download: the cache holds Playwright's shells). C279's c279-integrate and c279-review are left as they are.
 
 ## Work
 
-- Requirements completed, incomplete, blocked, and excluded: none completed yet; REQ-042's exclusions hold.
-- Completed acceptance items and last completed gate: TASK-001 (startup report), TASK-002 (branch, worktree, environment).
-- Changed artifact paths and exact code/input identities: docs/workflow/tasks/C280/*; the TRD, the plan tracker and the indexes, committed unchanged.
-- Decisions made: task ID C280 (unused at reconciliation); owner token c280-5f013f5b23d0.
-- Remaining items: TASK-003 to TASK-048.
+- Requirements completed, incomplete, blocked, and excluded: PHASE-001 to PHASE-004 done (TASK-001 to TASK-017). One acceptance line of TASK-015 is unmet: the base revision's GLB checker does not refuse a 0.4 sidecar (it never read the sidecar's contract and computes no surface from the recipe); COMPATIBILITY.md records it for the owner. REQ-042's exclusions hold.
+- Completed acceptance items and last completed gate: PHASE-004's exit criteria: focused cases pass in the product against the independent calculation (FOCUSED-CASES.json), the nine existing sources keep their bytes (BYTE-IDENTITY.json), two of the three base readers refuse 0.4 (CONTRACT-REFUSAL.json), the focused cases' bounds are at most 0.54 mm, and the non-car example passes (SECTION-OPTION-COVER.json).
+- Changed artifact paths and exact code/input identities: ontokin/parametric/{curves,backend,recipe,delivery,catalog,__init__}.py and one help text of ontokin/authoring/registry.py (no Python file directly in ontokin/); tools/parametric_shape_check.py, parametric_deviation_bound.py, verify_parametric_glb.py; tests/parametric_section_cases.py, parametric_check_controls.py, test_parametric_section_option.py, test_parametric_shape_check.py; examples/authoring/section-option-cover; the scope's records under docs/engineering/stage3-shell-correction-c280/.
+- Decisions made: task ID C280; owner token c280-5f013f5b23d0; DEC-006's candidate (b) and DEC-007 (a) taken (SMALL-CASES.md); the focused cases' quality raised to 48 x 48 under C277's S1; the help text's joint sentence rewritten to stay within 1,024 bytes.
+- Remaining items: TASK-018 to TASK-048.
 - Learning checkpoint result and capture preference: recall recorded above; closeout at closing.
 
 ## Environment
 
-- Profile and its readiness: python-verification is ready in the worktree, created in place by `python3.12 tools/bootstrap_local.py`. visual-verification is not prepared in the worktree (Node v26 on PATH; npm dependencies missing); it is prepared in `c280-check` under DEC-016 when the checks need it.
+- Profile and its readiness: python-verification is ready in the worktree. visual-verification packages are installed in `c280-check` (DEC-016) with node@22 v22.23.5 and npm 10.9.9.
 - Interpreter, operating system and architecture: CPython 3.12.13 (Homebrew), macOS 26.6.2 (25G83), arm64.
 - Manifest and lock identities: tools/local-environment.json and tools/native-reader-verification-macos-arm64-cp312.lock at `423be7ac`.
 - Relevant tool versions: Node.js v26.13.1 on PATH, node@22 at /opt/homebrew/opt/node@22; Blender 5.2.5 and Unreal Engine 5.8.4 beside the clone under ../OntoKin-local/tools; `claude --version` 2.1.332 (Claude Code).
@@ -63,18 +63,18 @@
 
 ## Verification
 
-- Commands actually executed and observed outcomes: doctor (python-verification ready) and workflow check (passed, 23 tasks) in the main checkout; plan helper `validate` (pass); doctor in the worktree (python-verification ready).
-- Failures: none.
-- Pending and not-run checks: everything of PHASE-002 onwards.
-- Durable logs, review findings, and evidence links: none yet.
-- Evidence locations and hashes: none yet.
+- Commands actually executed and observed outcomes: `.venv/bin/python -m unittest discover -s tests -p 'test_parametric_*.py'`: 133 tests OK. `... -p 'test_authoring_*.py'`: 102 tests, 2 failures from this scope's help text (too long; committed copy stale), fixed, and `tests.test_authoring_registry` then passes (9 tests). The focused-case, byte-identity, refusal and cover checks as their records say. `tools/chat_workflow.py check` passes.
+- Failures: the two help-text failures above (fixed); the base GLB checker's acceptance of 0.4 (recorded, unmet).
+- Pending and not-run checks: PHASE-005 onwards; the full unit suite and the routine driver run at the code-final candidate (TASK-042).
+- Durable logs, review findings, and evidence links: docs/engineering/stage3-shell-correction-c280/evidence/: BASELINE, SMALL-CASES, CHECK-CONTROLS, FOCUSED-CASES, BYTE-IDENTITY, CONTRACT-REFUSAL, SECTION-OPTION-COVER.
+- Evidence locations and hashes: outputs outside Git under ../OntoKin-local/c280/ (baseline, small-cases, check-controls, focused-cases, byte-identity, noncar).
 - Relevant validation/CI results and source revisions: no hosted CI is used.
 - Current review eligibility and any changes since review: not applicable.
 
 ## Recovery
 
-- Unpublished commits: none yet.
-- Unique uncommitted files: this record set in the worktree.
+- Unpublished commits: none; every commit is pushed after it is made.
+- Unique uncommitted files: the engineering copy's generator, declaration and example (PHASE-005, in progress).
 - Outstanding operations and owned processes: none.
 - Unknown operation and its intended parent/tree/commit or request identity: none.
 - Remote readback needed before retrying that operation: none.
@@ -92,17 +92,17 @@
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: TASK-003's declaration commit and publication, then TASK-005's message, then PHASE-002 (baseline and opening records).
-- The condition that makes that action safe and useful to execute: the workflow check passes on these records, and the committed TRD, tracker and indexes are byte-identical to the main checkout's copies.
+- One exact next action, inputs, acceptance gate, and stopping condition: PHASE-005: correct the engineering copy (TASK-018 to TASK-021), check it at the eight configurations (TASK-022), render and assess it (TASK-023), and record the readiness gate (TASK-024); no model session before both verdicts pass.
+- The condition that makes that action safe and useful to execute: PHASE-004's records are committed and pushed; the base revision's examples keep their bytes.
 
 ## Delivery
 
-- Local checkpoint status: open.
-- Verified push state, or unconfirmed: unconfirmed until the declaration commit is pushed and read back.
+- Local checkpoint status: open; checkpoint at the end of PHASE-004.
+- Verified push state, or unconfirmed: pushed and read back after each commit.
 - Actual merge/resulting-main checks, or remaining integration gate: the opening records and the checkpoint (DEC-005).
 - Branch retention/deletion evidence, or exact pending cleanup instruction: the branch is active.
-- Durable evidence references: none yet.
+- Durable evidence references: as under Verification.
 - Integration state separate from saved-delivery state: not integrated.
-- Published checkpoint revision and readback result: none yet.
+- Published checkpoint revision and readback result: the branch head after this checkpoint's commit, read back with git ls-remote.
 - (browser) Required session ZIP delivery still open, with intended filename and folder: not applicable.
 - (browser) Latest confirmed saved recovery/handoff identity, version, size and SHA-256: not applicable.

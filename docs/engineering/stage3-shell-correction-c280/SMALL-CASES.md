@@ -163,3 +163,20 @@ removed afterwards), with the new test files copied in:
   `candidate_rules.py`, which needs no product code.
 - `tests/test_parametric_shape_check.py` (TASK-012): all 11 new tests fail on the old tool, which has no
   rows O1, O2, G1, G2 or SI and refuses 0.4; its 7 old tests pass.
+
+## The non-car example (TASK-017)
+
+[examples/authoring/section-option-cover](../../../examples/authoring/section-option-cover/main.ok) is a
+small instrument cover, no part of the car: an open arch-shaped profile from one foot over the crown to the
+other, lofted through five sections, whose three inner sections name `"knotwise"`. The crown rises 5 mm per
+50 mm section; the shoulders stay level over the first three sections and then rise. A scripted client
+delivered it through the production MCP adapter (`python -m ontokin.authoring serve`), no model, at the
+commit that added it (`cc568fb0`); the record is
+[evidence/SECTION-OPTION-COVER.json](evidence/SECTION-OPTION-COVER.json), written by
+[checks/section_option_cover.py](checks/section_option_cover.py). The sidecar is
+`ontokin.semantic-export/0.4` and its recipe names `knotwise` on s1 to s3. The GLB passes the container
+and normal checks; the bound is 0.09 mm at 16 × 16 (sampled observation 0.05 mm); O1 holds at every
+inner section (smallest ratio 1.0), O2 holds and both shoulders' level runs are exact. The same sidecar
+with its inner sections naming `bounded`, judged by the shape check alone, fails O1 at the crown at s2,
+where the shoulders' run ends: the flattening that the option removes. No name of the car's classes,
+components or parameters occurs in the example.
