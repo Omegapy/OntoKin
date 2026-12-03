@@ -20,22 +20,22 @@ SESSIONS = BASE / "OntoKin-local/c280/sessions"
 EVIDENCE = HERE.parent / "evidence/SESSIONS.json"
 
 
-@unittest.skipUnless((SESSIONS / "s3-refusals").exists(), "the sessions' raw records are not beside the clone")
+@unittest.skipUnless((SESSIONS / "session-3").exists(), "the sessions' raw records are not beside the clone")
 class AttributionTests(unittest.TestCase):
     def committed(self, number):
         return next(s for s in json.loads(EVIDENCE.read_text(encoding="utf-8"))["sessions"] if s["session"] == number)
 
     def test_documented_command_reproduces_the_committed_attribution(self):
-        dirs = [SESSIONS / "s1-construction", SESSIONS / "s2-edits", SESSIONS / "s3-refusals"]
+        dirs = [SESSIONS / "session-1", SESSIONS / "session-2", SESSIONS / "session-3"]
         for i, directory in enumerate(dirs, start=1):
             made = session_entry.entry(directory, self.committed(i)["phase"], session_entry.earlier_edits(dirs[:i - 1]))
             self.assertEqual(made["edits_in_store"], self.committed(i)["edits_in_store"])
 
     def test_without_earlier_sessions_the_scripted_client_is_still_named(self):
-        made = session_entry.entry(SESSIONS / "s3-refusals", "x", {})
+        made = session_entry.entry(SESSIONS / "session-3", "x", {})
         by = {e["request_id"]: e["by"] for e in made["edits_in_store"]}
         self.assertEqual(by["second-client-1"], "the scripted second client")
-        self.assertEqual(by["bw-1820-1"], "the model, session 3")
+        self.assertEqual(by["bw-1820-2"], "the model, session 3")
 
 
 if __name__ == "__main__":
