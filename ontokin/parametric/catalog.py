@@ -18,7 +18,10 @@ CONSTRUCTORS = (
      'cubic_profile("closed", knot(...), knot(...), knot(...))'),
     ("section", "section(String, Length, CubicProfile[, String]) -> Section",
      ["|station| <= 8 m", "the profile in the plane z = station",
-      "optional joint 'smooth' (default) or 'bounded' (the across-section tangent limited the same way)"],
+      "optional joint 'smooth' (default) or 'bounded' (the across-section tangent limited the same way), "
+      "'knotwise' (inner section: each knot limited by its own handles only, so a sloping line keeps its tangent "
+      "beside an unrelated level run) or 'square' (first or last section: reaches the end square to the station "
+      "axis, so a mirrored loft closes smoothly on its plane)"],
      'section("front", 0[m], cubic_profile("open", ...), "bounded")'),
     ("opening", "opening(String, String, String, String, String) -> Opening",
      ["name, first and last section, first and last knot", "between inner sections and knots, in order"],

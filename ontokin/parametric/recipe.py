@@ -15,6 +15,9 @@ from . import (ANGULAR_STEPS, DIVISIONS, MAX_COORDINATE_M, MAX_KNOTS, MAX_OPENIN
                MIN_KNOT_SPACING_M, MIN_REVOLVE_RADIUS_M, MAX_TRIANGLES_PER_GEOMETRY, PROFILE)
 from .curves import norm, sub
 
+# A section's joint (sections 4.3, 4.6 and 4.7); "smooth" is the default and is never written.
+SECTION_JOINTS = ("smooth", "bounded", "knotwise", "square")
+
 NAME = re.compile(r"[a-z][a-z0-9-]{0,63}")
 LENGTH_T = quantity_type(LENGTH)
 VEC3_LENGTH = Type("Vec3", element=LENGTH_T)
@@ -163,10 +166,10 @@ def _section(values, node, code):
     section = {"name": name, "station_m": station, "profile": values[2].value}
     if len(values) == 4:
         joint = values[3].value
-        if joint not in ("smooth", "bounded"):
-            _err(code, f"Section '{name}' joint must be 'smooth' or 'bounded'; received '{joint}'.", node,
-                 parameter="joint", value=joint)
-        if joint == "bounded":
+        if joint not in SECTION_JOINTS:
+            _err(code, f"Section '{name}' joint must be 'smooth', 'bounded', 'knotwise' or 'square'; received "
+                 f"'{joint}'.", node, parameter="joint", value=joint)
+        if joint != "smooth":
             # Written only when named, so that a source without the option keeps its recipe and bytes.
             section["joint"] = joint
     return section
@@ -256,6 +259,11 @@ def _loft(values, node, code):
             _err("OKL-E-PARAMETRIC-SECTION", f"Section stations must increase strictly: '{a['name']}' at "
                  f"{a['station_m']} m precedes '{b['name']}' at {b['station_m']} m.", node,
                  parameter="station", value=[a["station_m"], b["station_m"]])
+    for s in sections[1:-1]:
+        if s.get("joint") == "square":
+            _err("OKL-E-PARAMETRIC-SECTION", f"Section '{s['name']}' names the square joint, which only the first or "
+                 "the last section of a loft may name (section 4.7).", node, parameter="joint", value="square",
+                 section=s["name"])
     first = sections[0]["profile"]
     signature = (first["closure"], [k["name"] for k in first["knots"]], [k["joint"] for k in first["knots"]])
     for s in sections[1:]:

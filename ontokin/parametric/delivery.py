@@ -15,7 +15,8 @@ import struct
 from pathlib import Path
 
 from ..diagnostics import OntoKinError
-from . import DESTINATION, MAX_GLB_BYTES, PROFILE, SIDECAR_CONTRACT, SIDECAR_CONTRACT_BOUNDED
+from . import (DESTINATION, MAX_GLB_BYTES, PROFILE, SIDECAR_CONTRACT, SIDECAR_CONTRACT_BOUNDED,
+               SIDECAR_CONTRACT_SECTION_JOINTS)
 
 DEFAULT_METALLIC, DEFAULT_ROUGHNESS = 0.0, 0.7
 FLOAT, UINT = 5126, 5125
@@ -196,12 +197,22 @@ def _plain_recipe(geometry):
     return clean
 
 
-def _names_bounded(value) -> bool:
+def _names_joint(value, joints) -> bool:
     if isinstance(value, dict):
-        return value.get("joint") == "bounded" or any(_names_bounded(v) for v in value.values())
+        return value.get("joint") in joints or any(_names_joint(v, joints) for v in value.values())
     if isinstance(value, list):
-        return any(_names_bounded(v) for v in value)
+        return any(_names_joint(v, joints) for v in value)
     return False
+
+
+def _contract(geometries) -> str:
+    """0.4 for recipes that name the knotwise or square section joint (section 4.7), else 0.3 for recipes
+    that name the bounded joint (section 4.6), else 0.2; each keeps its bytes."""
+    if _names_joint(geometries, ("knotwise", "square")):
+        return SIDECAR_CONTRACT_SECTION_JOINTS
+    if _names_joint(geometries, ("bounded",)):
+        return SIDECAR_CONTRACT_BOUNDED
+    return SIDECAR_CONTRACT
 
 
 def build_sidecar(compiler, *, program_revision: str, glb_sha256: str) -> bytes:
@@ -223,7 +234,7 @@ def build_sidecar(compiler, *, program_revision: str, glb_sha256: str) -> bytes:
         else:
             record["geometry"] = {k: (list(v) if isinstance(v, tuple) else v) for k, v in geometry.items()}
         objects.append(record)
-    contract = SIDECAR_CONTRACT_BOUNDED if _names_bounded([o.get("geometry") for o in objects]) else SIDECAR_CONTRACT
+    contract = _contract([o.get("geometry") for o in objects])
     sidecar = {"contract": contract, "profile": PROFILE, "program_revision": program_revision,
                "glb": {"contract": DESTINATION, "sha256": glb_sha256}, "units": {"length": "m", "angle": "rad"},
                "objects": objects}

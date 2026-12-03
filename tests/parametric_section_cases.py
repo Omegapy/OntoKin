@@ -27,6 +27,12 @@ import copy
 INTERIOR = "knotwise"
 END = "square"
 HALF_GAP = 0.00025        # metres: half of the declared 0.5 mm slot of a closing end
+# The tessellation quality (segment and section divisions) that each case's source declares when it is
+# delivered. It is a setting, not a tolerance: as C277's setting S1 says, it is chosen for each specimen so
+# that the mesh bound T2 (1.0 mm) holds. The evaluation of the cases themselves uses no tessellation.
+# Raised on 2026-12-02 (TASK-014) from the placeholder 16 x 16, at which the car-scale cases' bounds are
+# 1.3 to 4.8 mm; the instrument cover keeps 16 x 16 (0.09 mm).
+CAR_SCALE_QUALITY = (48, 48)
 CORNER_STEP = 0.000005    # metres: the closing end's shoulder stands this far outboard (see case 4)
 
 
@@ -66,7 +72,7 @@ def _sloping_beside_flat_run():
                                             knot("top-edge", 0.4, top[j]),
                                             knot("side", 0.7, 0.6),
                                             knot("foot", 0.7, foot[j], "smooth")]) for j in range(5)]
-    return {"name": "sloping-beside-flat-run", "rh4_item": 1, "loft": loft("case-1", _interior(sections)),
+    return {"name": "sloping-beside-flat-run", "rh4_item": 1, "loft": loft("case-1", _interior(sections), CAR_SCALE_QUALITY),
             "judged": {"outline_knots": ["top-centre", "top-edge", "foot"],
                        "expected_slopes": {"top-centre": {"s1": 0.1, "s2": 0.1, "s3": 0.1}},
                        "level_runs": [{"knot": "foot", "first": "s0", "last": "s2", "y": 0.2}],
@@ -83,7 +89,7 @@ def _extremum_and_level_roof():
                                             knot("top-edge", 0.5, top[j]),
                                             knot("side", 0.8, 0.7),
                                             knot("foot", 0.8, 0.2, "smooth")]) for j in range(8)]
-    return {"name": "extremum-and-level-roof", "rh4_item": 2, "loft": loft("case-2", _interior(sections)),
+    return {"name": "extremum-and-level-roof", "rh4_item": 2, "loft": loft("case-2", _interior(sections), CAR_SCALE_QUALITY),
             "judged": {"outline_knots": ["top-centre", "top-edge"],
                        "level_runs": [{"knot": "top-centre", "first": "s2", "last": "s4", "y": 1.4},
                                       {"knot": "top-edge", "first": "s2", "last": "s4", "y": 1.4}],
@@ -103,7 +109,7 @@ def _adjoining_patches():
                                            knot("mid", 0.5, mid[j]),
                                            knot("low", 0.9, low[j]),
                                            knot("foot", 1.0, 0.1, "smooth")]) for j in range(5)]
-    return {"name": "adjoining-patches", "rh4_item": 3, "loft": loft("case-3", _interior(sections)),
+    return {"name": "adjoining-patches", "rh4_item": 3, "loft": loft("case-3", _interior(sections), CAR_SCALE_QUALITY),
             "judged": {"outline_knots": ["mid"], "common_knot": "mid", "mirrored": False}}
 
 
@@ -128,7 +134,7 @@ def _unequal_spacing_and_end():
                                          knot("floor", floor_x[j], floor_y[j], "smooth")]) for j in range(5)]
     _interior(sections)
     sections[0]["joint"] = END
-    return {"name": "unequal-spacing-and-end", "rh4_item": 4, "loft": loft("case-4", sections),
+    return {"name": "unequal-spacing-and-end", "rh4_item": 4, "loft": loft("case-4", sections, CAR_SCALE_QUALITY),
             "judged": {"outline_knots": ["top-centre", "top-edge", "side", "floor"],
                        "level_runs": [{"knot": "top-centre", "first": "deck", "last": "joint", "y": 0.95}],
                        "mirrored": True, "mirror": {"plane": "yz", "boundary": "top-centre"},
@@ -161,7 +167,7 @@ def _rh4_example():
     lower = [0.0, 0.0, 0.1]
     sections = [section(f"s{j}", float(j), [knot("upper", 0.0, upper[j], "smooth"),
                                             knot("lower", 1.0, lower[j], "smooth")]) for j in range(3)]
-    return {"name": "rh4-example", "rh4_item": None, "control": True, "loft": loft("rh4", _interior(sections)),
+    return {"name": "rh4-example", "rh4_item": None, "control": True, "loft": loft("rh4", _interior(sections), CAR_SCALE_QUALITY),
             "judged": {"outline_knots": ["upper"], "expected_slopes": {"upper": {"s1": 1.0}},
                        "bounded_vertical_tangent_at_s1": 0.0, "mirrored": False}}
 

@@ -104,3 +104,62 @@ shell, so if the limit occurs on the shell it is found there and handled under R
   no longer the sections' profiles moved by one factor per coordinate, because different knots take
   different tangents. A knot's tangent may be reduced, and in the limit above set to zero, by its own
   handles, but no longer by an unrelated knot.
+
+## The cases in the product (TASK-014, TASK-016)
+
+Recorded on 2026-12-02 after the option's product code (TASK-013) and before any commit of the corrected
+whole-shell geometry. Each case was compiled with its interior sections naming `"knotwise"` (case 4's end
+section naming `"square"`), delivered by the product and judged by the three independent checkers, none of
+which imports `ontokin/`. The tests are
+[tests/test_parametric_section_option.py](../../../tests/test_parametric_section_option.py); the record is
+[evidence/FOCUSED-CASES.json](evidence/FOCUSED-CASES.json), written by
+[checks/focused_cases.py](checks/focused_cases.py); the GLBs and sidecars stay outside Git under the scope's
+output directory, `focused-cases/`.
+
+    .venv/bin/python -B docs/engineering/stage3-shell-correction-c280/checks/focused_cases.py \
+        --work DIR/focused-cases --output docs/engineering/stage3-shell-correction-c280/evidence/FOCUSED-CASES.json
+
+| Case | Contract | Quality | Bound (T2) | Sampled observation | Vertices vs independent (T6) | O1 | Closure |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 sloping beside a flat run | 0.4 | 48 × 48 | 0.24 mm | 0.15 mm | 0.0 | passes | — |
+| 2 extremum and level roof | 0.4 | 48 × 48 | 0.39 mm | 0.17 mm | 0.0 | passes | — |
+| 3 adjoining patches | 0.4 | 48 × 48 | 0.54 mm | 0.10 mm | 0.0 | `mid` at s1, s2 (the stated limit) | — |
+| 4 unequal spacing and end | 0.4 | 48 × 48 | 0.37 mm | 0.08 mm | 0.0 | passes | G1, G2, SI pass |
+| 5 non-car cover | 0.4 | 16 × 16 | 0.09 mm | 0.05 mm | 0.0 | passes | — |
+| RH4's example | 0.4 | 48 × 48 | 0.15 mm | 0.08 mm | 0.0 | passes | — |
+
+Every GLB passes the container check and the normal check (rows T8 and T9), every declared level run is
+exactly level, and the product's tangents equal the independent tool's exactly: the delivered vertices
+depart from the independent evaluation of the specified surface by 0.0 m. RH4's example keeps a vertical
+tangent of 1.0 at the middle section under `knotwise`, where `bounded` gives 0.0. The known failing forms
+stay controls: `bounded` flattens case 1, and pointwise limiting breaks continuity on case 3 (4.03°), as
+the independent evaluation above records.
+
+**Quality.** At the quality of TASK-009's evaluation, 16 × 16, the bounds of cases 1 to 4 and RH4's
+example exceed row T2's 1.0 mm (their spans are up to 1 m long and their columns turn sharply). The
+quality is a setting of the source, chosen so that T2 holds (C277's S1), so these cases are delivered at
+48 × 48; the cover stays at 16 × 16. The change of the cases' quality alters no value of the independent
+evaluation: `evidence/SMALL-CASES.json` was written again and is byte-identical.
+
+**The mesh bound (TASK-016).** A loft of the option remains a piecewise bicubic Bézier patch net
+(DECLARATION §5). `tools/parametric_deviation_bound.py` builds its net with its own code; the test
+compares that net with the net of the independent shape evaluation (`tools/parametric_shape_check.py`) at
+every control point, within 1 × 10⁻¹²; on C279's judged shell the changed checker's bounds equal the base
+revision's checker's.
+A control at 4 × 4 has a bound above 1.0 mm and fails. The sampled observation is an observation, not
+the bound.
+
+## The new tests on the old code
+
+Each new test was run first on the base revision's code (`423be7ac`, in a temporary detached worktree,
+removed afterwards), with the new test files copied in:
+
+- `tests/test_parametric_section_option.py`: 10 of 15 fail there, as expected. The old product refuses
+  `"knotwise"` and `"square"` with `OKL-E-PARAMETRIC-SECTION`, so no case compiles; it has no
+  `apply_section_joints`; and the old checkers refuse a 0.4 sidecar ("expected sidecar contract 0.2 or
+  0.3"). The 5 that pass there test behaviour the base already has: the refusal of an unknown joint, of
+  `square` on an interior section (refused there for being unknown), and of a knot naming a section joint;
+  the 0.3 and 0.2 contracts of documents that name no new value; and the failing forms of
+  `candidate_rules.py`, which needs no product code.
+- `tests/test_parametric_shape_check.py` (TASK-012): all 11 new tests fail on the old tool, which has no
+  rows O1, O2, G1, G2 or SI and refuses 0.4; its 7 old tests pass.

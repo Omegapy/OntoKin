@@ -19,6 +19,12 @@ Decodes the GLB with its own reader and checks, for each object that the documen
   corner normal lies on its triangle's front side, and, given the sidecar, the declared sharp-edge
   curves are exactly the sidecar recipe's sharp knots.
 
+A sidecar is read under ``ontokin.semantic-export/0.2``, ``/0.3`` (the bounded joint) or ``/0.4`` (the
+knotwise and square section joints, C280); another contract, or a section joint other than "smooth",
+"bounded", "knotwise" or "square", is a problem. A section joint changes which smooth surface a loft
+denotes and declares no sharp edge (specification sections 4.6 and 4.7), so the delivered normals are
+judged by the same rows T8 and T9.
+
 It imports only the Python standard library and shares no code with the exporter.
 
     python3 tools/verify_parametric_glb.py FILE.glb [--sidecar FILE.semantic.json] [--output REPORT.json]
@@ -35,6 +41,8 @@ import sys
 from pathlib import Path
 
 CONTRACT = "ontokin.parametric-glb/0.1"
+SIDECAR_CONTRACTS = ("ontokin.semantic-export/0.2", "ontokin.semantic-export/0.3", "ontokin.semantic-export/0.4")
+SECTION_JOINTS = ("smooth", "bounded", "knotwise", "square")
 MIN_AREA_M2 = 1e-12
 UNIT_TOLERANCE = 1e-3
 NORMAL_TOLERANCE_DEG = 0.01  # T8 and T9 of C277's tolerance table
@@ -215,9 +223,17 @@ def check_normals(document, binary, sidecar=None, tolerance_deg=NORMAL_TOLERANCE
     meta = document.get("extras", {}).get("ontokin", {})
     nodes = {n.get("name"): n for n in document.get("nodes", [])}
     recipes = {}
+    if sidecar is not None and sidecar.get("contract") not in SIDECAR_CONTRACTS:
+        problems.append(f"sidecar contract {sidecar.get('contract')!r} is not one this checker reads: {', '.join(SIDECAR_CONTRACTS)}")
+        sidecar = None
     for obj in (sidecar or {}).get("objects", []):
         if obj.get("geometry", {}).get("kind") == "parametric":
             recipes[obj["path"]] = obj["geometry"]
+            loft = obj["geometry"].get("source", obj["geometry"])
+            for section in loft.get("sections", []):
+                if section.get("joint", "smooth") not in SECTION_JOINTS:
+                    problems.append(f"{obj['path']}: section {section.get('name')!r} names the unknown joint "
+                                    f"{section.get('joint')!r}")
     objects = []
     for entry in meta.get("objects", []):
         local = []
