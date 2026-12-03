@@ -19,13 +19,20 @@
 
 ## Work
 
-- Requirements: none completed yet.
-- Next: PHASE-001's worktree, environment, scope issue; then PHASE-002.
+- Requirements: REQ-001 to REQ-020 met ([audit](../../../engineering/stage3-arch-correction-c281/REQUIREMENTS-AUDIT.md)).
+- Result: the first-shell gate passes ([decision](../../../engineering/stage3-arch-correction-c281/DECISION.md)), with the six
+  verdicts of the Director and of the independent reviewer, who accepted the answered records in a second reading.
+- Box and ledger: one working day of one; eight of eight model sessions used.
+- Learning closeout: updated, three `memory-c281-*` records.
+- Next: none in this scope; what follows is the owner's selection.
 
 ## Coordination
 
-- Workers: the Director only. The lease is acquired and released by the opening commit.
+- Workers: the Director and one fresh-context reviewer subagent (its own worktree `c281-review`, never pushed).
+- The main integration lease: acquired and released by the opening commit `a37914ca`; acquired again by `15e6e121`
+  for PR313 and released by the closing commit.
 
 ## Delivery
 
-- Not integrated.
+- Integrated as development: [PR313](https://github.com/Omegapy/OntoKin/pull/313) merged at `3f6af963`; the closing
+  commit on main follows it ([integration](../../../engineering/stage3-arch-correction-c281/INTEGRATION.json)).

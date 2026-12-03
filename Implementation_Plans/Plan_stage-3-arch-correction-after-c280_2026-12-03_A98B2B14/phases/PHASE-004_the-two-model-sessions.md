@@ -5,9 +5,9 @@
 | Field | Value |
 | --- | --- |
 | Plan | `PLAN-20261203-A98B2B14` |
-| Phase status | `planned` |
+| Phase status | `completed` |
 | Depends on | PHASE-003 |
-| Canonical revision | 4 |
+| Canonical revision | 97 |
 
 ## Objective
 
@@ -38,10 +38,10 @@ Run the two authorized sessions and account for them.
 
 | Task | Title | Status | Requirements | Depends on | Parallel group |
 | --- | --- | --- | --- | --- | --- |
-| `TASK-010` | Session declarations and the launcher | `planned` | REQ-010, REQ-011 | TASK-009 | None |
-| `TASK-011` | Session 1: construction and correction | `planned` | REQ-010, REQ-011, REQ-012 | TASK-010 | None |
-| `TASK-012` | Session 2: edits and refusals | `planned` | REQ-010, REQ-011, REQ-012 | TASK-011 | None |
-| `TASK-013` | Account, ledger and archive | `planned` | REQ-010, REQ-011, REQ-012 | TASK-012 | None |
+| `TASK-010` | Session declarations and the launcher | `completed` | REQ-010, REQ-011 | TASK-009 | None |
+| `TASK-011` | Session 1: construction and correction | `completed` | REQ-010, REQ-011, REQ-012 | TASK-010 | None |
+| `TASK-012` | Session 2: edits and refusals | `completed` | REQ-010, REQ-011, REQ-012 | TASK-011 | None |
+| `TASK-013` | Account, ledger and archive | `completed` | REQ-010, REQ-011, REQ-012 | TASK-012 | None |
 
 ## TASK-010 - Session declarations and the launcher
 
@@ -49,7 +49,7 @@ Adapt C280's session launcher and instructions to two sessions in the new projec
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-010, REQ-011 |
@@ -57,7 +57,7 @@ Adapt C280's session launcher and instructions to two sessions in the new projec
 | Target artifacts | docs/engineering/stage3-arch-correction-c281/MODEL-SESSIONS.md, docs/engineering/stage3-arch-correction-c281/sessions/ |
 | Dependencies | TASK-009 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-12-03T16:29:12.088949Z |
 
 ### Risks
 
@@ -77,7 +77,9 @@ Adapt C280's session launcher and instructions to two sessions in the new projec
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-028` | 2026-12-03T16:28:44.121255Z | command | passed | targeted_tests_passed | agent | sha256:ae83771db738eae3b996ebc2ad87a417b3b531a92155b13301395ead0152bd8a | Acceptance criterion: Before the first launch, the record shows `claude --version` and the launch configuration as observed. A difference from the authorized setup is reported to the owner, and no session starts under it without the owner's decision. Verification step: claude --version; a dry run of the launcher with no model call; the scope's session tests seen to run | Before the first launch the record shows 'claude --version' 2.1.332 (Claude Code), observed at about 14:55Z, and the launch configuration written by the dry run at 15:13Z (model claude-opus-5-5, effort medium, MCP adapter only); there was no difference from the authorized setup. The scope's session tests were seen to run: 6 passed and 2 skipped before the sessions, as recorded, and all 8 ran without a skip afterwards. | claude --version; launch_session.py --dry-run; docs/engineering/stage3-arch-correction-c281/MODEL-SESSIONS.md (bd483b7f) |
+| `EVID-029` | 2026-12-03T16:28:53.409158Z | inspection | passed | inspected_only | agent | sha256:ae83771db738eae3b996ebc2ad87a417b3b531a92155b13301395ead0152bd8a | Acceptance criterion: No API key is read or used. Raw session records stay outside Git, and the committed account holds no account identifier, email address or home-directory path. | No API key was read or used. Raw session records stay outside Git under OntoKin-local/c281/sessions. A search of the committed account for account identifiers, email addresses and home-directory paths found none. | docs/engineering/stage3-arch-correction-c281/MODEL-SESSIONS.md; docs/engineering/stage3-arch-correction-c281/ACCOUNT.md; docs/engineering/stage3-arch-correction-c281/evidence/SESSIONS.json |
+| `EVID-030` | 2026-12-03T16:29:02.741163Z | inspection | passed | inspected_only | agent | sha256:ae83771db738eae3b996ebc2ad87a417b3b531a92155b13301395ead0152bd8a | Acceptance criterion: Session 2 starts from the revision that session 1 accepted. Any scripted second-client edit that makes a revision stale is declared beforehand and stays off the judged line. | Session 2 started from session 1's accepted revision sha256:5729cdf7.... The stale revision was declared beforehand (the revision session 2 starts from); no second client edited the store, so nothing lies off the judged line. | docs/engineering/stage3-arch-correction-c281/MODEL-SESSIONS.md; docs/engineering/stage3-arch-correction-c281/evidence/SESSIONS.json |
 
 ## TASK-011 - Session 1: construction and correction
 
@@ -85,7 +87,7 @@ Run session 1 (1,800 s, 80 calls) on the new starting project and read the store
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-010, REQ-011, REQ-012 |
@@ -93,7 +95,7 @@ Run session 1 (1,800 s, 80 calls) on the new starting project and read the store
 | Target artifacts | ../OntoKin-local/c281/sessions/session-1/ |
 | Dependencies | TASK-010 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-12-03T16:29:59.142512Z |
 
 ### Risks
 
@@ -113,7 +115,9 @@ Run session 1 (1,800 s, 80 calls) on the new starting project and read the store
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-031` | 2026-12-03T16:29:30.718281Z | runtime | passed | runtime_observed | agent | sha256:be0c69c0fdc223e526043eae2fb706dad5fe2217a3e2eedefdd8fc6cd54ea604 | Acceptance criterion: Session 1 runs within 1,800 seconds and 80 tool calls under the authorized configuration. Verification step: the launcher's enforced limits; a store read after the session | Session 1 ran 211.4 s and 38 tool calls under the launcher's enforced limits of 1,800 s and 80 calls, with the authorized client, model and effort. | docs/engineering/stage3-arch-correction-c281/evidence/SESSIONS.json; docs/engineering/stage3-arch-correction-c281/ACCOUNT.md |
+| `EVID-032` | 2026-12-03T16:29:39.982279Z | runtime | passed | runtime_observed | agent | sha256:be0c69c0fdc223e526043eae2fb706dad5fe2217a3e2eedefdd8fc6cd54ea604 | Acceptance criterion: The store reading shows every accepted revision as the result of the session's own tool calls. Verification step: the launcher's enforced limits; a store read after the session | The store read after the session shows every accepted revision (07302dad to 5729cdf7) as the result of the session's own tool calls: every_action_is_an_adapter_tool_call, no interventions. | sessions/verify_session.py on the store; docs/engineering/stage3-arch-correction-c281/evidence/SESSIONS.json |
+| `EVID-033` | 2026-12-03T16:29:49.551864Z | inspection | passed | inspected_only | agent | sha256:be0c69c0fdc223e526043eae2fb706dad5fe2217a3e2eedefdd8fc6cd54ea604 | Acceptance criterion: If a session fails or is interrupted, no further session starts. The scope reports the state and the owner decides, including any change of the ceiling. | Session 1 neither failed nor was interrupted, so the stop-and-decide rule did not apply; session 2 started under it. | docs/engineering/stage3-arch-correction-c281/evidence/SESSIONS.json; docs/engineering/stage3-arch-correction-c281/ACCOUNT.md |
 
 ## TASK-012 - Session 2: edits and refusals
 
@@ -121,7 +125,7 @@ Run session 2 (900 s, 40 calls) from session 1's accepted revision, with the dec
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-010, REQ-011, REQ-012 |
@@ -129,7 +133,7 @@ Run session 2 (900 s, 40 calls) from session 1's accepted revision, with the dec
 | Target artifacts | ../OntoKin-local/c281/sessions/session-2/ |
 | Dependencies | TASK-011 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-12-03T16:30:47.017827Z |
 
 ### Risks
 
@@ -149,7 +153,9 @@ Run session 2 (900 s, 40 calls) from session 1's accepted revision, with the dec
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-034` | 2026-12-03T16:30:18.011872Z | runtime | passed | runtime_observed | agent | sha256:6c77080ebb00e9c01127ed51846a8bc505ff83758fdd22343f4c24ba7d897a01 | Acceptance criterion: Session 2 runs within 900 seconds and 40 tool calls and starts from the revision that session 1 accepted. Verification step: the launcher's enforced limits; a store read after the session | Session 2 ran 180.12 s and 28 tool calls under the enforced limits of 900 s and 40, and started from session 1's accepted revision sha256:5729cdf7.... | docs/engineering/stage3-arch-correction-c281/evidence/SESSIONS.json; docs/engineering/stage3-arch-correction-c281/ACCOUNT.md |
+| `EVID-035` | 2026-12-03T16:30:27.583245Z | runtime | passed | runtime_observed | agent | sha256:6c77080ebb00e9c01127ed51846a8bc505ff83758fdd22343f4c24ba7d897a01 | Acceptance criterion: The store reading shows the two edits and both refusals, with the accepted design unchanged after each refusal. Verification step: the launcher's enforced limits; a store read after the session | The store read shows the wheelbase edit (3519bbf2) and the height edit (a992c4d9), then the invalid ground clearance refused with OKL-E-UNIT and the stale revision refused with OKL-E-REVISION; after each refusal the accepted revision was unchanged, followed by recovery (d467c8f3, 724e5bd9). | sessions/verify_session.py; docs/engineering/stage3-arch-correction-c281/EDITS.md; docs/engineering/stage3-arch-correction-c281/evidence/SESSIONS.json |
+| `EVID-036` | 2026-12-03T16:30:37.368887Z | inspection | passed | inspected_only | agent | sha256:6c77080ebb00e9c01127ed51846a8bc505ff83758fdd22343f4c24ba7d897a01 | Acceptance criterion: If a session fails or is interrupted, no further session starts. The scope reports the state and the owner decides, including any change of the ceiling. | Session 2 neither failed nor was interrupted; no further session was needed or started. | docs/engineering/stage3-arch-correction-c281/evidence/SESSIONS.json |
 
 ## TASK-013 - Account, ledger and archive
 
@@ -157,7 +163,7 @@ Write the account of both sessions, the cumulative ledger of eight, and archive 
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-010, REQ-011, REQ-012 |
@@ -165,7 +171,7 @@ Write the account of both sessions, the cumulative ledger of eight, and archive 
 | Target artifacts | docs/engineering/stage3-arch-correction-c281/ACCOUNT.md, docs/engineering/stage3-arch-correction-c281/evidence/SESSIONS.json |
 | Dependencies | TASK-012 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-12-03T16:32:04.321686Z |
 
 ### Risks
 
@@ -188,4 +194,9 @@ Write the account of both sessions, the cumulative ledger of eight, and archive 
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-037` | 2026-12-03T16:31:06.127571Z | inspection | passed | inspected_only | agent | sha256:5d3d87b43e3a7574afba96dda0a4866673d882a57ac7b410ddc63b8af3e8065e | Acceptance criterion: The cumulative ledger lists all eight sessions and never passes eight. A failed, repeated or interrupted session counts against the ceiling. | The cumulative ledger lists eight sessions of eight (C279 three, C280 three, C281 two) and never passes eight; no session failed, was repeated or was interrupted. | docs/engineering/stage3-arch-correction-c281/ACCOUNT.md; docs/engineering/stage3-arch-correction-c281/evidence/SESSIONS.json |
+| `EVID-038` | 2026-12-03T16:31:15.704620Z | command | passed | targeted_tests_passed | agent | sha256:5d3d87b43e3a7574afba96dda0a4866673d882a57ac7b410ddc63b8af3e8065e | Acceptance criterion: No API key is read or used. Raw session records stay outside Git, and the committed account holds no account identifier, email address or home-directory path. Verification step: a search of the committed account for account identifiers, emails and home paths; the archive's SHA-256 in two places | No API key was read or used. Raw records stay outside Git; the search of the committed account found no account identifier, email address or home-directory path. | grep of docs/engineering/stage3-arch-correction-c281/ACCOUNT.md and evidence/SESSIONS.json for '/Users/', '@' and account identifiers |
+| `EVID-039` | 2026-12-03T16:31:25.273750Z | inspection | passed | inspected_only | agent | sha256:5d3d87b43e3a7574afba96dda0a4866673d882a57ac7b410ddc63b8af3e8065e | Acceptance criterion: The acceptance criteria of TRD280 REQ-024 hold, with session 2 carrying the roles of C280's sessions 2 and 3. The account keeps the construction, the edits and the refusals distinguishable. | The account gives per-call tables for both sessions and keeps the construction and correction (session 1), the two edits and the two refusals (session 2) distinguishable, as TRD280 REQ-024 asks, with session 2 carrying C280's sessions 2 and 3. | docs/engineering/stage3-arch-correction-c281/ACCOUNT.md |
+| `EVID-040` | 2026-12-03T16:31:35.033898Z | inspection | passed | inspected_only | agent | sha256:5d3d87b43e3a7574afba96dda0a4866673d882a57ac7b410ddc63b8af3e8065e | Acceptance criterion: Session 2 starts from the revision that session 1 accepted. Any scripted second-client edit that makes a revision stale is declared beforehand and stays off the judged line. | Session 2 started from session 1's accepted revision 5729cdf7; the stale revision was declared beforehand and no second client edit made one, so nothing stays off the judged line. | docs/engineering/stage3-arch-correction-c281/evidence/SESSIONS.json; docs/engineering/stage3-arch-correction-c281/ACCOUNT.md |
+| `EVID-041` | 2026-12-03T16:31:44.633438Z | inspection | passed | inspected_only | agent | sha256:5d3d87b43e3a7574afba96dda0a4866673d882a57ac7b410ddc63b8af3e8065e | Acceptance criterion: The store readings and the account satisfy TRD280 REQ-025's acceptance. | The store readings match the declared edits (EDITS.md): changed parts as declared, unchanged parts kept, identities and material factors kept, satisfying TRD280 REQ-025's acceptance. | docs/engineering/stage3-arch-correction-c281/EDITS.md; docs/engineering/stage3-arch-correction-c281/evidence/SESSIONS.json |
+| `EVID-042` | 2026-12-03T16:31:54.437640Z | command | passed | targeted_tests_passed | agent | sha256:5d3d87b43e3a7574afba96dda0a4866673d882a57ac7b410ddc63b8af3e8065e | Acceptance criterion: No ceiling, budget, limit or quality setting is raised (preservation record). Verification step: a search of the committed account for account identifiers, emails and home paths; the archive's SHA-256 in two places | No ceiling, budget, limit or quality setting is raised: PRESERVATION.json shows the ceilings (100,000 operations, 30,000 ms) and the tessellation, memory and response limits equal at base and candidate. The archive's SHA-256 a5ae236a... is recorded and held in two places. | docs/engineering/stage3-arch-correction-c281/evidence/PRESERVATION.json; sha256 of OntoKin-local/c281/archive/c281-sessions.tar.gz and its second copy |

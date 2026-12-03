@@ -5,9 +5,9 @@
 | Field | Value |
 | --- | --- |
 | Plan | `PLAN-20261203-A98B2B14` |
-| Phase status | `planned` |
+| Phase status | `completed` |
 | Depends on | PHASE-004 |
-| Canonical revision | 4 |
+| Canonical revision | 97 |
 
 ## Objective
 
@@ -35,9 +35,9 @@ Deliver, check, view and carry the judged shell to the three destinations.
 
 | Task | Title | Status | Requirements | Depends on | Parallel group |
 | --- | --- | --- | --- | --- | --- |
-| `TASK-014` | Judged deliveries and their checks | `planned` | REQ-013 | TASK-013 | None |
-| `TASK-015` | Views and the author's assessment | `planned` | REQ-015 | TASK-014 | None |
-| `TASK-016` | Destinations | `planned` | REQ-014 | TASK-014 | None |
+| `TASK-014` | Judged deliveries and their checks | `completed` | REQ-013 | TASK-013 | None |
+| `TASK-015` | Views and the author's assessment | `completed` | REQ-015 | TASK-014 | None |
+| `TASK-016` | Destinations | `completed` | REQ-014 | TASK-014 | None |
 
 ## TASK-014 - Judged deliveries and their checks
 
@@ -45,7 +45,7 @@ Deliver every revision the model accepted twice and check it by every row, the s
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-013 |
@@ -53,7 +53,7 @@ Deliver every revision the model accepted twice and check it by every row, the s
 | Target artifacts | docs/engineering/stage3-arch-correction-c281/evidence/SHELL-CHECKS.json, docs/engineering/stage3-arch-correction-c281/evidence/MEASURES.json |
 | Dependencies | TASK-013 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-12-03T16:32:53.202315Z |
 
 ### Risks
 
@@ -72,7 +72,9 @@ Deliver every revision the model accepted twice and check it by every row, the s
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-043` | 2026-12-03T16:32:24.109160Z | command | passed | targeted_tests_passed | agent | sha256:ad421e06d2c7beb098a60089c6e9073ecba713a0442c9ec3afaace8e44ceaaca | Acceptance criterion: For each accepted revision, two deliveries are byte-identical and equal to the session store's. All rows pass, or each failure is reported with its value and becomes part of the gate's result. Verification step: the scope's judged checks script; tools/verify_parametric_glb.py; the Khronos validator | For each of the eight accepted revisions, two deliveries are byte-identical and equal to the session store's GLB. All rows pass at the six whole-body revisions (55 rows, 30 exclusions); the two partial revisions pass the delivery checks. Largest deviation bound 0.9268 mm. | checks/judged_checks.py; docs/engineering/stage3-arch-correction-c281/evidence/SHELL-CHECKS.json (e19e22d1, tree_clean true) |
+| `EVID-044` | 2026-12-03T16:32:33.923691Z | command | passed | targeted_tests_passed | agent | sha256:ad421e06d2c7beb098a60089c6e9073ecba713a0442c9ec3afaace8e44ceaaca | Acceptance criterion: Engineering measures are recorded beside C280's, as engineering measurements on one host (TRD280 REQ-028). | Engineering measures are recorded beside C280's as measurements on one host: 56,927 to 67,399 operations per instantiate, 70,329 for the wheelbase edit, 563,564 triangles, a 14.2 MB GLB. | measure/measure_sessions.py; docs/engineering/stage3-arch-correction-c281/evidence/MEASURES.json (c8c42837) |
+| `EVID-045` | 2026-12-03T16:32:43.569666Z | command | passed | targeted_tests_passed | agent | sha256:ad421e06d2c7beb098a60089c6e9073ecba713a0442c9ec3afaace8e44ceaaca | Verification step: the scope's judged checks script; tools/verify_parametric_glb.py; the Khronos validator | The GLB checker and the Khronos validator with Three.js passed at every whole-body revision (SHELL-CHECKS.json). | tools/verify_parametric_glb.py and the Khronos validator with Three.js, inside checks/judged_checks.py |
 
 ## TASK-015 - Views and the author's assessment
 
@@ -80,7 +82,7 @@ Render the fixed and highlight-line views bound to the judged revisions, pairs u
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-015 |
@@ -88,7 +90,7 @@ Render the fixed and highlight-line views bound to the judged revisions, pairs u
 | Target artifacts | docs/engineering/stage3-arch-correction-c281/evidence/VIEWS.json, docs/engineering/stage3-arch-correction-c281/evidence/VISUAL-ASSESSMENT.md, docs/engineering/stage3-arch-correction-c281/RUBRIC.md |
 | Dependencies | TASK-014 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-12-03T16:33:22.208020Z |
 
 ### Risks
 
@@ -107,7 +109,7 @@ Render the fixed and highlight-line views bound to the judged revisions, pairs u
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-046` | 2026-12-03T16:33:12.548639Z | command | passed | targeted_tests_passed | agent | sha256:7d718ea9923cfdbc5dce0467439a59ac28760a88bee847e258745d7d91066001 | Acceptance criterion: RUBRIC.md's bytes equal C280's. The author's assessment gives six verdicts with evidence. A line or band that the rows pass is tested with controlled renders before it is called a defect. Verification step: cmp of RUBRIC.md with C280's Verification step: controlled renders for any line the rows pass | cmp reports RUBRIC.md identical to C280's. The author's assessment gives six verdicts with their evidence. The one line the rows pass, the faint vertical line on the nose at 2,600 mm, was tested with controlled renders at 0.5, 0.25 and 0.2 mm gaps (mean dip 4.582 / 2.775 / 2.407 against noise about 0.12) and recorded as a finding, not called a defect before the test. | cmp docs/engineering/stage3-arch-correction-c281/RUBRIC.md docs/engineering/stage3-shell-correction-c280/RUBRIC.md; docs/engineering/stage3-arch-correction-c281/evidence/VISUAL-ASSESSMENT.md (3cb60acd); docs/engineering/stage3-arch-correction-c281/evidence/SLOT-VISIBILITY.json |
 
 ## TASK-016 - Destinations
 
@@ -115,7 +117,7 @@ Inspect the judged shell in Blender, the running offline web viewer and one Unre
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-014 |
@@ -123,7 +125,7 @@ Inspect the judged shell in Blender, the running offline web viewer and one Unre
 | Target artifacts | docs/engineering/stage3-arch-correction-c281/evidence/DESTINATIONS.json |
 | Dependencies | TASK-014 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-12-03T16:33:51.457953Z |
 
 ### Risks
 
@@ -141,4 +143,4 @@ Inspect the judged shell in Blender, the running offline web viewer and one Unre
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-047` | 2026-12-03T16:33:41.634606Z | runtime | passed | runtime_observed | agent | sha256:12aa7fce3d1e537dc73fb83ef97e1ee84a80817280778214956170ebed5b6bd6 | Acceptance criterion: A destinations record gives each destination's check and observations. The owner is told before the Unreal editor starts. Verification step: each destination's check as C280 ran it | DESTINATIONS.json gives each destination's check and observations, run as C280 ran them: Blender's import check, the offline web viewer in headless Chromium with no page error, and one Unreal 5.8.4 import (79.7 s; extents 4.4 x 1.8 x 1.5 m; lowest point 0.14 m; the mirrored control fails as it should; 11 parts by identity; factors equal). The owner was told in the session at about 15:32:35Z ('Next is the Unreal import') before the editor started at 15:36:29Z; that message did not mention the editor's window. | docs/engineering/stage3-arch-correction-c281/evidence/DESTINATIONS.json (ab09f59a); unreal/run_import.py |

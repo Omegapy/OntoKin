@@ -5,9 +5,9 @@
 | Field | Value |
 | --- | --- |
 | Plan | `PLAN-20261203-A98B2B14` |
-| Phase status | `planned` |
+| Phase status | `in_progress` |
 | Depends on | PHASE-005 |
-| Canonical revision | 4 |
+| Canonical revision | 97 |
 
 ## Objective
 
@@ -38,9 +38,9 @@ Verify outputs and preservation, write the report and audit, obtain the independ
 
 | Task | Title | Status | Requirements | Depends on | Parallel group |
 | --- | --- | --- | --- | --- | --- |
-| `TASK-017` | Outputs, regeneration, preservation and checks | `planned` | REQ-003, REQ-004, REQ-012, REQ-018, REQ-019 | TASK-015, TASK-016 | None |
-| `TASK-018` | Report and requirements audit | `planned` | REQ-020 | TASK-017 | None |
-| `TASK-019` | Independent review | `planned` | REQ-016 | TASK-018 | None |
+| `TASK-017` | Outputs, regeneration, preservation and checks | `completed` | REQ-003, REQ-004, REQ-012, REQ-018, REQ-019 | TASK-015, TASK-016 | None |
+| `TASK-018` | Report and requirements audit | `completed` | REQ-020 | TASK-017 | None |
+| `TASK-019` | Independent review | `in_progress` | REQ-016 | TASK-018 | None |
 | `TASK-020` | The decision record | `planned` | REQ-017 | TASK-019 | None |
 
 ## TASK-017 - Outputs, regeneration, preservation and checks
@@ -49,7 +49,7 @@ Write the outputs manifest, run the regeneration in a fresh checkout, write the 
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-003, REQ-004, REQ-012, REQ-018, REQ-019 |
@@ -57,7 +57,7 @@ Write the outputs manifest, run the regeneration in a fresh checkout, write the 
 | Target artifacts | docs/engineering/stage3-arch-correction-c281/evidence/OUTPUTS.json, docs/engineering/stage3-arch-correction-c281/evidence/REGENERATE.json, docs/engineering/stage3-arch-correction-c281/evidence/PRESERVATION.json, docs/engineering/stage3-arch-correction-c281/evidence/CHECKS.json |
 | Dependencies | TASK-015, TASK-016 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-12-03T16:36:13.852056Z |
 
 ### Risks
 
@@ -83,7 +83,13 @@ Write the outputs manifest, run the regeneration in a fresh checkout, write the 
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-048` | 2026-12-03T16:35:04.993647Z | command | passed | targeted_tests_passed | agent | sha256:7be91956f8ee21d443ab7961a2380bc9c3fc8a7ec7e4924475db30a2c1c6c5e4 | Acceptance criterion: A preservation record shows that `docs/engineering/stage3-first-shell-c279/`, `docs/engineering/stage3-shell-correction-c280/` and `examples/authoring/corrected-shell/` are byte-identical between the base revision and the candidate. Verification step: git diff of protected paths | PRESERVATION.json: docs/engineering/stage3-first-shell-c279/, docs/engineering/stage3-shell-correction-c280/ and examples/authoring/corrected-shell/ (with corrected-shell-engineering) are byte-identical between the base a37914ca and the candidate; git diff of the protected paths from a37914ca to 25e8031d is empty. | checks/preservation.py --base a37914ca; docs/engineering/stage3-arch-correction-c281/evidence/PRESERVATION.json |
+| `EVID-049` | 2026-12-03T16:35:14.680067Z | command | passed | targeted_tests_passed | agent | sha256:7be91956f8ee21d443ab7961a2380bc9c3fc8a7ec7e4924475db30a2c1c6c5e4 | Acceptance criterion: C280's judged revision delivered again at the candidate has the GLB and sidecar SHA-256 recorded in C280's OUTPUTS.json. | C280's judged revision delivered again at the candidate has GLB a142ab05... and sidecar d51a98df..., the SHA-256 values in C280's OUTPUTS.json; the run's record is byte-identical to the baseline's (REGENERATE.json, c280_judged_at_candidate). | docs/engineering/stage3-shell-correction-c280/regenerate.py --no-views at c8c42837; docs/engineering/stage3-arch-correction-c281/evidence/REGENERATE.json |
+| `EVID-050` | 2026-12-03T16:35:24.447488Z | command | passed | targeted_tests_passed | agent | sha256:7be91956f8ee21d443ab7961a2380bc9c3fc8a7ec7e4924475db30a2c1c6c5e4 | Acceptance criterion: `git diff` from the base to the candidate shows no change under `ontokin/`, `tools/` or `tests/` other than test or check files that the scope adds for its own records, and no change to a tolerance row. Verification step: git diff of protected paths | No file under ontokin/, tools/ or tests/ changes between the base and the candidate (product_files_changed is empty); no tolerance row changes (RUBRIC.md equals C280's; tools/parametric_shape_check.py is unchanged). | git diff --name-only a37914ca 25e8031d -- ontokin tools tests; docs/engineering/stage3-arch-correction-c281/evidence/PRESERVATION.json |
+| `EVID-051` | 2026-12-03T16:35:34.378995Z | command | passed | targeted_tests_passed | agent | sha256:7be91956f8ee21d443ab7961a2380bc9c3fc8a7ec7e4924475db30a2c1c6c5e4 | Acceptance criterion: No ceiling, budget, limit or quality setting is raised (preservation record). | No ceiling, budget, limit or quality setting is raised (preservation record): the ceilings (100,000 operations, 30,000 ms) and the tessellation, memory and response limits are equal at base and candidate. | docs/engineering/stage3-arch-correction-c281/evidence/PRESERVATION.json, limits |
+| `EVID-052` | 2026-12-03T16:35:44.246453Z | command | passed | targeted_tests_passed | agent | sha256:7be91956f8ee21d443ab7961a2380bc9c3fc8a7ec7e4924475db30a2c1c6c5e4 | Acceptance criterion: The manifest lists every output. No binary is tracked. The regeneration's comparison treats digests with and without a `sha256:` prefix as equal and records the result. Verification step: the regeneration script | OUTPUTS.json (25e8031d) lists every output under OntoKin-local/c281, the driver's directory included (22,177 files by count, size and listing SHA-256); tracked_in_scope is empty, so no binary is tracked. The regeneration at 0f2731c1 in a fresh checkout compares every digest without its sha256: prefix and passes, with the views byte-identical. | checks/write_outputs.py --local ../OntoKin-local/c281; regenerate.py --output ../OntoKin-local/c281/regenerate/regenerate-1; docs/engineering/stage3-arch-correction-c281/evidence/OUTPUTS.json; docs/engineering/stage3-arch-correction-c281/evidence/REGENERATE.json |
+| `EVID-053` | 2026-12-03T16:35:54.158035Z | command | passed | targeted_tests_passed | agent | sha256:7be91956f8ee21d443ab7961a2380bc9c3fc8a7ec7e4924475db30a2c1c6c5e4 | Acceptance criterion: A checks record compares the candidate's run with main's by test ID. Only a new or worsened failure blocks. Verification step: tools/check_local.py --full in a clean detached checkout | CHECKS.json compares the candidate's run (0f2731c1, 2,129.6 s, 29 of 30 steps passed) with main's recorded run (C280's at a10185f5, whose product equals main's at a37914ca) by test ID: 5,345 tests each, the same one failure and three skips with the same reason, no regression, no added or removed test, no new failing step. Only a new or worsened failure blocks, and there is none. | PATH=&lt;node@22&gt;/bin:$PATH .venv/bin/python tools/check_local.py --full --timeout 14400 (c281-check at 0f2731c1); docs/engineering/stage3-arch-correction-c281/checks/write_checks.py; docs/engineering/stage3-arch-correction-c281/evidence/CHECKS.json |
+| `EVID-054` | 2026-12-03T16:36:04.059859Z | command | passed | targeted_tests_passed | agent | sha256:7be91956f8ee21d443ab7961a2380bc9c3fc8a7ec7e4924475db30a2c1c6c5e4 | Acceptance criterion: The scope's own tests are seen to run, not skip, in the verbose log. | The scope's own tests are seen to run, not skip, in the verbose log: 'Ran 8 tests', OK, none skipped, at 40ae49cb with the sessions' raw records and SESSIONS.json present. | .venv/bin/python -m unittest discover -s docs/engineering/stage3-arch-correction-c281/sessions -p 'test_*.py' -v |
 
 ## TASK-018 - Report and requirements audit
 
@@ -91,7 +97,7 @@ Write the report and the requirements audit, with results within their limits.
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-020 |
@@ -99,7 +105,7 @@ Write the report and the requirements audit, with results within their limits.
 | Target artifacts | docs/engineering/stage3-arch-correction-c281/REPORT.md, docs/engineering/stage3-arch-correction-c281/REQUIREMENTS-AUDIT.md |
 | Dependencies | TASK-017 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-12-03T16:36:43.029060Z |
 
 ### Risks
 
@@ -117,7 +123,7 @@ Write the report and the requirements audit, with results within their limits.
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-055` | 2026-12-03T16:36:33.278534Z | command | passed | targeted_tests_passed | agent | sha256:78aeee7eff1f6086db8148b6bb5338c79714cb61e436fbc2a46176c7700e0944 | Acceptance criterion: A search of the scope's records finds no claim beyond these limits, and the report states them. Verification step: a search of the scope's records for claims beyond the limits | A search of the scope's records finds no claim beyond these limits, and the report states them: every hit is a stated limit or denial, or 'interior section' in its geometric sense (REQUIREMENTS-AUDIT.md, REQ-020). REPORT.md's Limits section states the limits. The report and the audit are committed in 25e8031d and 40ae49cb. | grep of docs/engineering/stage3-arch-correction-c281/*.md and evidence/*.md for claims of a stage 3 pass, complete exterior, destination support, comparison, physics, interior or motion; docs/engineering/stage3-arch-correction-c281/REPORT.md (25e8031d), section Limits; docs/engineering/stage3-arch-correction-c281/REQUIREMENTS-AUDIT.md |
 
 ## TASK-019 - Independent review
 
@@ -125,7 +131,7 @@ A separate fresh-context reviewer rebuilds the exact candidate in its own worktr
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `in_progress` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-016 |

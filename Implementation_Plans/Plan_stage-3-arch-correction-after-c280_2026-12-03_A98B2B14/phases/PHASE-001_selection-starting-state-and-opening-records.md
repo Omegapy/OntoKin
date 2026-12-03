@@ -5,9 +5,9 @@
 | Field | Value |
 | --- | --- |
 | Plan | `PLAN-20261203-A98B2B14` |
-| Phase status | `planned` |
+| Phase status | `completed` |
 | Depends on | None |
-| Canonical revision | 4 |
+| Canonical revision | 97 |
 
 ## Objective
 
@@ -35,8 +35,8 @@ Start the selected scope in local mode with its records and the shared records n
 
 | Task | Title | Status | Requirements | Depends on | Parallel group |
 | --- | --- | --- | --- | --- | --- |
-| `TASK-001` | Startup report, task identity and opening records | `planned` | REQ-001, REQ-002 | None | None |
-| `TASK-002` | Shared records name the scope | `planned` | REQ-001, REQ-019 | TASK-001 | None |
+| `TASK-001` | Startup report, task identity and opening records | `completed` | REQ-001, REQ-002 | None | None |
+| `TASK-002` | Shared records name the scope | `completed` | REQ-001, REQ-019 | TASK-001 | None |
 
 ## TASK-001 - Startup report, task identity and opening records
 
@@ -44,7 +44,7 @@ Reconcile the starting state, report it, choose the task identifier, create the 
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-001, REQ-002 |
@@ -52,7 +52,7 @@ Reconcile the starting state, report it, choose the task identifier, create the 
 | Target artifacts | docs/workflow/tasks/C281/task.json, docs/workflow/tasks/C281/SESSION.md, docs/workflow/tasks/C281/REQUIREMENTS.md, the scope issue |
 | Dependencies | None |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-12-03T16:22:37.919631Z |
 
 ### Risks
 
@@ -74,7 +74,12 @@ Reconcile the starting state, report it, choose the task identifier, create the 
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-001` | 2026-12-03T16:21:40.818485Z | inspection | passed | inspected_only | agent | sha256:190cfa135239d2986d5b82db7a2a8fb7ca718bf56e957dc04d977e51d8cd77a0 | Acceptance criterion: The task record names execution mode `local`, the base revision with its `git ls-remote` observation, and the requirements document's ID and revision. | task.json records execution_mode local, base_sha 7a571161b1c6a385ee5b536fed5c7116e3a0fc3d with its base_observation ('Observed with git ls-remote --heads origin at about 2026-12-03T14:12Z ... main at this revision as the only remote head'), and TRD-20261203-3B4BDCFD revision 2 as its requirements source. | docs/workflow/tasks/C281/task.json (a37914ca) |
+| `EVID-002` | 2026-12-03T16:21:50.292665Z | inspection | passed | inspected_only | agent | sha256:190cfa135239d2986d5b82db7a2a8fb7ca718bf56e957dc04d977e51d8cd77a0 | Acceptance criterion: No task record, branch or worktree for the scope exists before the owner's selection for execution. The approval of the requirements document is not that selection. | The owner's selection for execution was the answer 'Plan and execute it' (about 13:56Z) and the plan's approval 'Approve and execute' (about 14:14Z). The task record first appears in a37914ca, committed 2026-12-03T14:23:09Z; the reflog shows the branch work/c281-arch-correction created from origin/main at 14:23:16Z; the worktree OntoKin-worktrees/c281 was added from it. None of the three existed before the selection. | git reflog show --date=iso-strict work/c281-arch-correction; git log a37914ca |
+| `EVID-003` | 2026-12-03T16:21:59.848706Z | inspection | passed | inspected_only | agent | sha256:190cfa135239d2986d5b82db7a2a8fb7ca718bf56e957dc04d977e51d8cd77a0 | Acceptance criterion: The task record counts the working days used. On exhaustion, the closing records state the unmet gates, and no further work starts without the owner's recorded decision. | time_tallies records the box (target 1, cap 2 working days) and working_days_used ['2026-12-03']: one day of one used. The box is not exhausted, so the closing statement of unmet gates on exhaustion has not fallen due. | docs/workflow/tasks/C281/task.json time_tallies |
+| `EVID-004` | 2026-12-03T16:22:09.408730Z | inspection | partial | inspected_only | agent | sha256:190cfa135239d2986d5b82db7a2a8fb7ca718bf56e957dc04d977e51d8cd77a0 | Verification step: git ls-remote --heads origin; git status; git worktree list before any change | git ls-remote --heads origin before any change is recorded in task.json's base_observation (main at 7a571161 as the only remote head). The outputs of git status and git worktree list before the change were not recorded, so that part of the step is reported as not evidenced. | docs/workflow/tasks/C281/task.json base_observation |
+| `EVID-005` | 2026-12-03T16:22:18.886593Z | command | passed | targeted_tests_passed | agent | sha256:190cfa135239d2986d5b82db7a2a8fb7ca718bf56e957dc04d977e51d8cd77a0 | Verification step: tools/doctor_local.py for python-verification in the worktree | Run on 2026-12-03 at about 16:20Z: 'OntoKin local doctor: profile python-verification is ready' in the scope's worktree. | cd OntoKin-worktrees/c281 && .venv/bin/python tools/doctor_local.py |
+| `EVID-006` | 2026-12-03T16:22:28.417188Z | command | passed | targeted_tests_passed | agent | sha256:190cfa135239d2986d5b82db7a2a8fb7ca718bf56e957dc04d977e51d8cd77a0 | Verification step: tools/chat_workflow.py check after the task record is written | Run on 2026-12-03 at about 15:53Z at 40ae49cb, which contains the task record: 'Workflow structure passed (25 tasks).' | .venv/bin/python tools/chat_workflow.py check (at 40ae49cb) |
 
 ## TASK-002 - Shared records name the scope
 
@@ -82,7 +87,7 @@ Under the main integration lease, commit records only on main: STATUS and CURREN
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-001, REQ-019 |
@@ -90,7 +95,7 @@ Under the main integration lease, commit records only on main: STATUS and CURREN
 | Target artifacts | STATUS.md, docs/workflow/CURRENT.json |
 | Dependencies | TASK-001 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-12-03T16:23:15.824095Z |
 
 ### Risks
 
@@ -108,4 +113,5 @@ Under the main integration lease, commit records only on main: STATUS and CURREN
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-007` | 2026-12-03T16:22:56.843905Z | inspection | passed | inspected_only | agent | sha256:151aa5b579675030ca615a200af6491f3d0516850c32ed303e0866e2f9f4bb1a | Acceptance criterion: STATUS and CURRENT name C281 as active in local mode, and the lease line records acquisition and release by one non-forced commit on the observed main. | At a37914ca STATUS and CURRENT name C281 as the active scope in local mode. STATUS's lease line reads: 'Acquired at UTC 2026-12-03T14:22:49Z by the commit that carries this line, whose only parent is the observed main 7a571161... and released at UTC 2026-12-03T14:22:49Z by the same commit, pushed without force against the observed head.' | STATUS.md and docs/workflow/CURRENT.json at a37914ca, section 'Main integration lease' |
+| `EVID-008` | 2026-12-03T16:23:06.331586Z | command | passed | targeted_tests_passed | agent | sha256:151aa5b579675030ca615a200af6491f3d0516850c32ed303e0866e2f9f4bb1a | Verification step: git ls-remote after the push; tools/chat_workflow.py check; the documentation verifier | git ls-remote --heads origin on 2026-12-03 at about 16:20Z: refs/heads/main at a37914ca9f77fd53fb1a4c3005c3fb312727043d. At 40ae49cb (which contains a37914ca) the workflow check passed (25 tasks) and the documentation verifier passed (29 sources verified, no failure; run with the uncommitted draft REPORT.md set aside). | git ls-remote --heads origin; .venv/bin/python tools/chat_workflow.py check; .venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py |

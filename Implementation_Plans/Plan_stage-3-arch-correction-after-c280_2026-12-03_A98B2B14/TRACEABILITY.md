@@ -5,8 +5,8 @@
 | Field | Value |
 | --- | --- |
 | Plan title | Stage 3: arch correction of the first body shell after C280 |
-| Plan status | `ready` |
-| Canonical revision | 4 |
+| Plan status | `in_progress` |
+| Canonical revision | 97 |
 | Validation result | `pass` |
 
 ## Source to requirement

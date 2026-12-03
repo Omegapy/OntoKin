@@ -7,7 +7,7 @@
 | Plan | `PLAN-20261203-A98B2B14` |
 | Phase status | `planned` |
 | Depends on | PHASE-006 |
-| Canonical revision | 4 |
+| Canonical revision | 97 |
 
 ## Objective
 

@@ -5,9 +5,9 @@
 | Field | Value |
 | --- | --- |
 | Plan | `PLAN-20261203-A98B2B14` |
-| Phase status | `planned` |
+| Phase status | `completed` |
 | Depends on | PHASE-001 |
-| Canonical revision | 4 |
+| Canonical revision | 97 |
 
 ## Objective
 
@@ -37,9 +37,9 @@ Record the preservation baseline and build the new starting project with the der
 
 | Task | Title | Status | Requirements | Depends on | Parallel group |
 | --- | --- | --- | --- | --- | --- |
-| `TASK-003` | Preservation baseline | `planned` | REQ-003 | TASK-001 | None |
-| `TASK-004` | Design note: the leg construction and its clearance | `planned` | REQ-004, REQ-005 | TASK-001 | None |
-| `TASK-005` | The new starting project | `planned` | REQ-004, REQ-005, REQ-009 | TASK-004 | None |
+| `TASK-003` | Preservation baseline | `completed` | REQ-003 | TASK-001 | None |
+| `TASK-004` | Design note: the leg construction and its clearance | `completed` | REQ-004, REQ-005 | TASK-001 | None |
+| `TASK-005` | The new starting project | `completed` | REQ-004, REQ-005, REQ-009 | TASK-004 | None |
 
 ## TASK-003 - Preservation baseline
 
@@ -47,7 +47,7 @@ Record the base revision's hashes of C279's and C280's directories, of C280's st
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-003 |
@@ -55,7 +55,7 @@ Record the base revision's hashes of C279's and C280's directories, of C280's st
 | Target artifacts | docs/engineering/stage3-arch-correction-c281/evidence/BASELINE.json |
 | Dependencies | TASK-001 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-12-03T16:23:44.012969Z |
 
 ### Risks
 
@@ -73,7 +73,7 @@ Record the base revision's hashes of C279's and C280's directories, of C280's st
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-009` | 2026-12-03T16:23:34.514802Z | command | passed | targeted_tests_passed | agent | sha256:b79e66552d582760b0ef1260428af7db3a5ee28eaca3d9a157066dff2740634f | Acceptance criterion: The baseline record holds the base revision's identities of the protected directories and of C280's judged delivery, with the commands that made them. Verification step: C280's regenerate.py delivered again at the base with its recorded SHA-256 values | BASELINE.json (schema ontokin.c281.baseline/1) records base_revision a37914ca, the Git tree identities of the protected paths at the base (stage3-first-shell-c279, stage3-shell-correction-c280, examples/authoring/corrected-shell and corrected-shell-engineering, the shape, deviation and GLB tools), and c280_judged_delivery_again: C280's regenerate.py delivered again at the base with the GLB a142ab05... and sidecar d51a98df... that C280's OUTPUTS.json records, with the commands. | docs/engineering/stage3-arch-correction-c281/evidence/BASELINE.json (ae152ca7) |
 
 ## TASK-004 - Design note: the leg construction and its clearance
 
@@ -81,7 +81,7 @@ Choose the leg station expression and the dependent arch knots within the presen
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-004, REQ-005 |
@@ -89,7 +89,7 @@ Choose the leg station expression and the dependent arch knots within the presen
 | Target artifacts | docs/engineering/stage3-arch-correction-c281/ARCH-CONSTRUCTION.md |
 | Dependencies | TASK-001 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-12-03T16:24:40.522100Z |
 
 ### Risks
 
@@ -109,7 +109,10 @@ Choose the leg station expression and the dependent arch knots within the presen
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-010` | 2026-12-03T16:24:02.863153Z | inspection | passed | inspected_only | agent | sha256:1a08e8a9dcb0db89fcba54c21abb3c1404368e9cf8ac537d99569db54cd1d0a4 | Acceptance criterion: A dated design note derives, for the leg profile as constructed, the smallest clearance between leg and nominal tire as a function of `R`, `c` and `m`, and shows that it is at least `m` for every `c ≥ m`. | The dated design note derives the smallest leg-to-tire clearance L = max(sin 72 deg (R + c) - R, m) for the legs at max(sin 72 deg r, R + m), r = R + c, and shows L &gt;= m for every c &gt;= m. | docs/engineering/stage3-arch-correction-c281/ARCH-CONSTRUCTION.md (ae152ca7) |
+| `EVID-011` | 2026-12-03T16:24:12.358205Z | inspection | passed | inspected_only | agent | sha256:1a08e8a9dcb0db89fcba54c21abb3c1404368e9cf8ac537d99569db54cd1d0a4 | Acceptance criterion: The note names the expressions, shows that the arch centre stays at the axle and the crown at c, and states that only the prepared components change. | The note names the station expressions (legs at axle -/+ max(0.951... * self.arch_radius, self.tire_radius + self.arch_minimum_clearance), second and fourth sections at 37 deg on 1.08 r), shows the arch centre stays at the axle and the crown at c, and states that only the prepared components FrontBody and RearBody change. | docs/engineering/stage3-arch-correction-c281/ARCH-CONSTRUCTION.md; examples/authoring/arch-corrected-shell/main.ok |
+| `EVID-012` | 2026-12-03T16:24:21.769030Z | inspection | passed | inspected_only | agent | sha256:1a08e8a9dcb0db89fcba54c21abb3c1404368e9cf8ac537d99569db54cd1d0a4 | Acceptance criterion: If the correction needs anything outside the prepared components, the scope reports the exact missing capability and the owner decides. No product change is made for it in this scope. | The correction needed nothing outside the prepared components, so no missing capability was reported; PRESERVATION.json shows no file under ontokin/, tools/ or tests/ changed. | docs/engineering/stage3-arch-correction-c281/ARCH-CONSTRUCTION.md; docs/engineering/stage3-arch-correction-c281/evidence/PRESERVATION.json |
+| `EVID-013` | 2026-12-03T16:24:31.113050Z | command | passed | targeted_tests_passed | agent | sha256:1a08e8a9dcb0db89fcba54c21abb3c1404368e9cf8ac537d99569db54cd1d0a4 | Verification step: Independent numerical evaluation of the derived formula at the configurations of REQ-007 | The derived formula was evaluated independently of the shape check at all 18 configurations of REQ-007 and agreed with the measured B2 to at most 0.0003 mm (READINESS.md). | docs/engineering/stage3-arch-correction-c281/evidence/READINESS-CHECKS.json arch_prediction; docs/engineering/stage3-arch-correction-c281/evidence/ARCH-MODEL.json |
 
 ## TASK-005 - The new starting project
 
@@ -117,7 +120,7 @@ Copy C280's starting project into a new directory and change only the arch const
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-004, REQ-005, REQ-009 |
@@ -125,7 +128,7 @@ Copy C280's starting project into a new directory and change only the arch const
 | Target artifacts | examples/authoring/arch-corrected-shell/main.ok, examples/authoring/arch-corrected-shell/bundle.json, docs/engineering/stage3-arch-correction-c281/PREPARED-PROJECT.md |
 | Dependencies | TASK-004 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-12-03T16:25:36.758821Z |
 
 ### Risks
 
@@ -146,4 +149,7 @@ Copy C280's starting project into a new directory and change only the arch const
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-014` | 2026-12-03T16:24:59.236632Z | inspection | passed | inspected_only | agent | sha256:03a081498cba432304c3be39013da43696814a79fcb1bdc4ceaaa799f275695e | Acceptance criterion: The source places the first and last arch sections of both components by expressions that name `arch_minimum_clearance` and the tire's nominal radius, directly or through declared parameters. | Both components place the first and last arch sections at axle -/+ max(0.951... * self.arch_radius, self.tire_radius + self.arch_minimum_clearance), naming arch_minimum_clearance and the tire's nominal radius. | examples/authoring/arch-corrected-shell/main.ok (ae152ca7) |
+| `EVID-015` | 2026-12-03T16:25:08.599798Z | inspection | passed | inspected_only | agent | sha256:03a081498cba432304c3be39013da43696814a79fcb1bdc4ceaaa799f275695e | Acceptance criterion: A record lists every difference from `examples/authoring/corrected-shell`, with its reason, and the preparation effort. Verification step: A diff of the new main.ok against examples/authoring/corrected-shell/main.ok | PREPARED-PROJECT.md lists every one of the 52 changed lines of a diff of the new main.ok against examples/authoring/corrected-shell/main.ok, each with its reason, and the preparation effort. | docs/engineering/stage3-arch-correction-c281/PREPARED-PROJECT.md (bd483b7f) |
+| `EVID-016` | 2026-12-03T16:25:18.045685Z | inspection | passed | inspected_only | agent | sha256:03a081498cba432304c3be39013da43696814a79fcb1bdc4ceaaa799f275695e | Acceptance criterion: The record states, for the model's instructions and the project's records, the range of crown clearances for which B2 holds by construction. | The record states the admitted range of crown clearances, 20 to 85 mm at this tire, and session 1's instructions state it. | docs/engineering/stage3-arch-correction-c281/PREPARED-PROJECT.md; docs/engineering/stage3-arch-correction-c281/sessions/INSTRUCTIONS-1-construction.md |
+| `EVID-017` | 2026-12-03T16:25:27.388873Z | runtime | passed | runtime_observed | agent | sha256:03a081498cba432304c3be39013da43696814a79fcb1bdc4ceaaa799f275695e | Verification step: the bundle compiles through the public interface | The bundle compiles through the public interface: the dry run created a new store from bundle.json with accepted revision sha256:07302dad..., the program revision PREPARED-PROJECT.md records. | launch_session.py --dry-run (OntoKin-local/c281/sessions/dry-run-1); docs/engineering/stage3-arch-correction-c281/MODEL-SESSIONS.md |

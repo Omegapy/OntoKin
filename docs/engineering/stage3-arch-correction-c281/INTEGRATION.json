@@ -1,0 +1,95 @@
+{
+ "schema": "ontokin.c281.integration/1",
+ "task": "C281",
+ "integrations": [
+  {
+   "name": "opening records",
+   "kind": "records only, committed directly on main (plan DEC-004)",
+   "base": "7a571161b1c6a385ee5b536fed5c7116e3a0fc3d",
+   "commit": "a37914ca9f77fd53fb1a4c3005c3fb312727043d",
+   "lease": {
+    "owner": "c281-7bf08682595a",
+    "acquired_by": "a37914ca9f77fd53fb1a4c3005c3fb312727043d",
+    "acquired_at": "2026-12-03T14:22:49Z",
+    "observed_main": "7a571161b1c6a385ee5b536fed5c7116e3a0fc3d",
+    "expiry": "2026-12-03T14:52:49Z",
+    "released_by": "the same commit",
+    "released_at": "2026-12-03T14:22:49Z",
+    "update": "one non-forced push of a commit whose only parent was the observed main, read back with git ls-remote --heads origin"
+   }
+  },
+  {
+   "name": "checkpoint",
+   "kind": "the scope's checkpoint, reviewed, as integrated development (PHASE-007)",
+   "base": "a37914ca9f77fd53fb1a4c3005c3fb312727043d",
+   "candidate": "b319c520ef23f9be8e8c1a3c66e5aec5872851af (code final at 0f2731c1; later commits change records and the scope's own scripts only)",
+   "review": "evidence/review/: VIEW-NOTES.md (310df457) before REVIEW.md (09548d4c); six passes, the shell gate passes, no mandatory finding; A1 to A6 answered in RESPONSE.md (d4891602); the second reading REVIEW-2.md (b12a0432) accepts, its advisory N1 and N2 closed at 7a9ae4b3",
+   "candidate_checks": [
+    {
+     "command": "PATH=<node@22>/bin:$PATH .venv/bin/python tools/check_local.py --full --timeout 14400 (c281-check at 0f2731c1)",
+     "result": "failed by main's known baseline only (one unit test, three skips); nothing new or worsened (evidence/CHECKS.json)"
+    },
+    {
+     "command": ".venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+     "result": "passed at b319c520 (29 sources)"
+    },
+    {
+     "command": ".venv/bin/python tools/chat_workflow.py check",
+     "result": "passed at b319c520 (25 tasks)"
+    },
+    {
+     "command": ".venv/bin/python -B docs/engineering/stage3-arch-correction-c281/regenerate.py (fresh detached checkout at 0f2731c1)",
+     "result": "passed: GLBs, sidecars and the view images byte-identical (evidence/REGENERATE.json)"
+    }
+   ],
+   "lease": {
+    "owner": "c281-7bf08682595a",
+    "acquired_by": "15e6e121962aabf66fa60a3b0c0cc691fada6f46",
+    "acquired_at": "2026-12-03T16:59:38Z",
+    "observed_main": "a37914ca9f77fd53fb1a4c3005c3fb312727043d",
+    "expiry": "2026-12-03T17:29:38Z",
+    "released_by": "the closing commit, whose only parent is 3f6af963",
+    "update": "non-forced pushes of commits whose only parent was the observed main, read back with git ls-remote --heads origin"
+   },
+   "pull_request": "https://github.com/Omegapy/OntoKin/pull/313",
+   "head_branch": "work/c281-arch-correction, pushed at the candidate",
+   "merge": "gh pr merge 313 --merge --match-head-commit b319c520ef23f9be8e8c1a3c66e5aec5872851af",
+   "merge_commit": "3f6af963a419c0ad8424adc922666da1a1dbdc16",
+   "merge_tree_readback": "git diff b319c520 3f6af963 shows STATUS.md only (the lease commit's line); the merge's parents are 15e6e121 and b319c520",
+   "resulting_main": "3f6af963a419c0ad8424adc922666da1a1dbdc16",
+   "resulting_main_checks": [
+    {
+     "command": "python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+     "result": "passed (29 sources)"
+    },
+    {
+     "command": "python tools/chat_workflow.py check",
+     "result": "passed (25 tasks)"
+    },
+    {
+     "command": "python tools/chat_workflow.py knowledge-summary --check",
+     "result": "passed, no drift"
+    },
+    {
+     "command": "python -m ontokin.authoring docs docs/engineering/authoring-interface --check",
+     "result": "passed"
+    },
+    {
+     "command": "python -m unittest discover -s tests -p 'test_authoring_mcp_cases*.py' (28 tests)",
+     "result": "passed"
+    },
+    {
+     "command": "python -m unittest tests.test_parametric_identity_comparison (7 tests)",
+     "result": "passed"
+    },
+    {
+     "command": "python -m unittest discover -s docs/engineering/stage3-arch-correction-c281/sessions -p 'test_*.py' (8 tests)",
+     "result": "passed, none skipped"
+    }
+   ],
+   "resulting_main_executor": "the detached worktree ../OntoKin-worktrees/c281-integrate at 3f6af963, with the interpreter of c281-check's .venv (the checkout's own ontokin is imported)",
+   "not_run": "tools/check_authoring.py and the routine driver again: no file under ontokin/, tools/ or tests/ differs between the checked revision 0f2731c1 and the merge",
+   "branches_and_worktrees": "GitHub deleted work/c281-arch-correction on merge (main is the only remote head, git ls-remote --heads origin). The local branches work/c281-arch-correction (b319c520) and work/c281-review (b12a0432, never pushed) are contained in main and are deleted at closing after git merge-base --is-ancestor confirms it. The worktrees c281, c281-check and c281-review are removed with git worktree remove; c281-integrate stays for the closing commit. Outputs outside Git stay in OntoKin-local/c281."
+  }
+ ]
+}

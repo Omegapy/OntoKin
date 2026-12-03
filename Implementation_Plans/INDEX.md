@@ -16,4 +16,4 @@
 | `PLAN-20261201-74587994` | Stage 1U: Unreal Engine 5.8.4 feasibility trial | `retired` | 4 | 2026-12-01T19:07:15.797528Z | `Plan_stage-1u-unreal-engine-5-8-4-feasibility-trial_2026-12-01_74587994` | 9 | 32 | `pass` |
 | `PLAN-20261201-C5F03166` | Stage 3: first body-shell checkpoint | `ready` | 3 | 2026-12-01T21:16:30.844390Z | `Plan_stage-3-first-body-shell-checkpoint_2026-12-01_C5F03166` | 11 | 54 | `pass` |
 | `PLAN-20261202-A349EE38` | Stage 3: first body-shell correction after C279 | `retired` | 4 | 2026-12-03T13:42:54.035221Z | `Plan_stage-3-first-body-shell-correction-after-c279_2026-12-02_A349EE38` | 10 | 48 | `pass` |
-| `PLAN-20261203-A98B2B14` | Stage 3: arch correction of the first body shell after C280 | `ready` | 4 | 2026-12-03T14:21:27.802268Z | `Plan_stage-3-arch-correction-after-c280_2026-12-03_A98B2B14` | 7 | 22 | `pass` |
+| `PLAN-20261203-A98B2B14` | Stage 3: arch correction of the first body shell after C280 | `in_progress` | 97 | 2026-12-03T16:36:52.797070Z | `Plan_stage-3-arch-correction-after-c280_2026-12-03_A98B2B14` | 7 | 22 | `pass` |

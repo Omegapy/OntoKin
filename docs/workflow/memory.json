@@ -3021,6 +3021,217 @@
         "work_ref": "docs/workflow/tasks/C280/task.json"
       },
       "review": null
+    },
+    {
+      "id": "memory-c281-arch-legs-constructed-from-declared-minimum",
+      "kind": "decision",
+      "status": "current",
+      "summary": "C281 made the declared arch minimum constructive: in examples/authoring/arch-corrected-shell the arch's first and last sections stand at max(sin 72 deg r, R + m) from the axle (r = R + c, R the tire radius, c the crown clearance, m arch_minimum_clearance), and the second and fourth sections at 37 deg on 1.08 r, so the leg clearance is max(sin 72 deg (R + c) - R, m) >= m for every c >= m. The prediction matched B2 to 0.0003 mm at 18 readiness configurations and to 0.00044 mm at five further configurations the independent reviewer chose (c from 20 to 85 mm, three tires); a control with C280's 0.951 r legs fails at 30 mm. With it the first-shell gate passed on the model's shell (B2 41.5997 mm against 20 mm), with no product, tolerance or limit change.",
+      "sources": [
+        "docs/engineering/stage3-arch-correction-c281/ARCH-CONSTRUCTION.md",
+        "docs/engineering/stage3-arch-correction-c281/evidence/READINESS-CHECKS.json",
+        "docs/engineering/stage3-arch-correction-c281/DECISION.md",
+        "docs/engineering/stage3-arch-correction-c281/evidence/review/REVIEW.md"
+      ],
+      "scope": "Prepared parametric-0.1 car components whose wheel arches a model may edit, and readiness checks of a declared clearance.",
+      "recorded_at": "2026-12-03",
+      "supersedes": null,
+      "claim_class": "accepted_decision",
+      "limitations": [
+        "One shell, one host, the tires tried; the top curve between stations rests on a model and 23 measured configurations, not a proof",
+        "Admitted crown clearances bounded above by C280's fixed styling heights (2R + c < 720 mm); the arch reads squarer than a circle"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "construction",
+          "source_ref": "docs/engineering/stage3-arch-correction-c281/ARCH-CONSTRUCTION.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-arch-correction-c281/ARCH-CONSTRUCTION.md",
+          "revision": "3f6af963a419c0ad8424adc922666da1a1dbdc16",
+          "sha256": "fd3c1baaf92b9c707581544732c551e997244f429208f25152c878bf09037b82",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "readiness",
+          "source_ref": "docs/engineering/stage3-arch-correction-c281/evidence/READINESS-CHECKS.json",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-arch-correction-c281/evidence/READINESS-CHECKS.json",
+          "revision": "3f6af963a419c0ad8424adc922666da1a1dbdc16",
+          "sha256": "82ce7abef372c0162072b9d06afb6d10449e370eac8bb9cc61a5797d8c698de6",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "decision",
+          "source_ref": "docs/engineering/stage3-arch-correction-c281/DECISION.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-arch-correction-c281/DECISION.md",
+          "revision": "3f6af963a419c0ad8424adc922666da1a1dbdc16",
+          "sha256": "c800f027b06f7a88e4fd74ced030658772fd8dc2c8c0db14e2a0799c2c99300c",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "review",
+          "source_ref": "docs/engineering/stage3-arch-correction-c281/evidence/review/REVIEW.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-arch-correction-c281/evidence/review/REVIEW.md",
+          "revision": "3f6af963a419c0ad8424adc922666da1a1dbdc16",
+          "sha256": "b8a93fb1627359f739fe3cafe91bdd0196de0b9b4cd8cc891e0173e883fcfcb6",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A component declares a minimum clearance that a model-editable parameter can reduce"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C281",
+        "work_ref": "docs/workflow/tasks/C281/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c281-closing-slot-shows-at-2600mm-and-cannot-narrow",
+      "kind": "open_question",
+      "status": "current",
+      "summary": "C280's closing construction leaves a declared 0.25 mm slot on the centre plane of the nose and tail. Under the judged views' camera it shows as a faint vertical line at 2,600 mm wheelbase (a one-pixel column about 2.8 to 4.5 grey levels darker than its neighbours, following the gap at 0.2, 0.25, 0.5, 1 and 2 mm) and not at 2,700 mm, so 'the slots do not show' holds on the judged shell only by where the nose stands under the camera. The gap cannot be narrowed: below 0.2 mm the product refuses the profile (OKL-E-PARAMETRIC-PROFILE, minimum knot spacing). Open: a closing construction whose slot does not show at any admitted dimension, for a later scope.",
+      "sources": [
+        "docs/engineering/stage3-arch-correction-c281/evidence/VISUAL-ASSESSMENT.md",
+        "docs/engineering/stage3-arch-correction-c281/evidence/SLOT-VISIBILITY.json",
+        "docs/engineering/stage3-arch-correction-c281/evidence/review/REVIEW.md"
+      ],
+      "scope": "Closing ends (square joint, closure_gap) of mirrored parametric-0.1 shells, judged in fixed views.",
+      "recorded_at": "2026-12-03",
+      "supersedes": null,
+      "claim_class": "implementation_observation",
+      "limitations": [
+        "Measured under one camera and lighting on one shell; C280's own 2,600 mm views show the same line"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "assessment",
+          "source_ref": "docs/engineering/stage3-arch-correction-c281/evidence/VISUAL-ASSESSMENT.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-arch-correction-c281/evidence/VISUAL-ASSESSMENT.md",
+          "revision": "3f6af963a419c0ad8424adc922666da1a1dbdc16",
+          "sha256": "d967dc1faab9bb66b467cb249fc33e31a70216030c5efdd625f5395b5d3070b6",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "slot",
+          "source_ref": "docs/engineering/stage3-arch-correction-c281/evidence/SLOT-VISIBILITY.json",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-arch-correction-c281/evidence/SLOT-VISIBILITY.json",
+          "revision": "3f6af963a419c0ad8424adc922666da1a1dbdc16",
+          "sha256": "33744fddb5ab9489653cc708c26f4f79951868c033eed95c569fd80b9d933765",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "review",
+          "source_ref": "docs/engineering/stage3-arch-correction-c281/evidence/review/REVIEW.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-arch-correction-c281/evidence/review/REVIEW.md",
+          "revision": "3f6af963a419c0ad8424adc922666da1a1dbdc16",
+          "sha256": "b8a93fb1627359f739fe3cafe91bdd0196de0b9b4cd8cc891e0173e883fcfcb6",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A mirrored shell closes on its centre plane with a declared slot and is judged in views"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C281",
+        "work_ref": "docs/workflow/tasks/C281/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c281-notice-before-a-long-run-is-its-own-message",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "In C281 the plan said the owner is told before the half-hour routine driver run, and a context summary later recorded the notice as given; reading the session transcript showed the run was only announced as it started, so CHECKS.json and the report say the plan was the only notice. A required notice before a long or visible run (the driver, an Unreal editor window) is its own message sent before the command, naming what runs and for how long; a summary's claim that a notice was given is checked against the transcript before it is recorded.",
+      "sources": [
+        "docs/engineering/stage3-arch-correction-c281/evidence/CHECKS.json",
+        "docs/engineering/stage3-arch-correction-c281/REPORT.md"
+      ],
+      "scope": "Local sessions whose plan or protocol requires telling the owner before a long or visible run.",
+      "recorded_at": "2026-12-03",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "One scope; the owner had approved the plan stating the run, so no harm followed"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "checks",
+          "source_ref": "docs/engineering/stage3-arch-correction-c281/evidence/CHECKS.json",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-arch-correction-c281/evidence/CHECKS.json",
+          "revision": "3f6af963a419c0ad8424adc922666da1a1dbdc16",
+          "sha256": "2dbc0520acfa9801355bde0d9e8a81dc0edafce25f48154f8346069b4708f6f7",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "report",
+          "source_ref": "docs/engineering/stage3-arch-correction-c281/REPORT.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-arch-correction-c281/REPORT.md",
+          "revision": "3f6af963a419c0ad8424adc922666da1a1dbdc16",
+          "sha256": "4068ada43452533e5ae7ead923f7cf4afcb63a84a7d36b3c74ab3eb279f7e988",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A plan requires the owner to be told before a run, or a summary claims such a notice"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C281",
+        "work_ref": "docs/workflow/tasks/C281/task.json"
+      },
+      "review": null
     }
   ]
 }

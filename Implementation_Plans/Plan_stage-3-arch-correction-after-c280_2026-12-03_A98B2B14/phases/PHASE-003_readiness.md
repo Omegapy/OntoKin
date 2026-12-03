@@ -5,9 +5,9 @@
 | Field | Value |
 | --- | --- |
 | Plan | `PLAN-20261203-A98B2B14` |
-| Phase status | `planned` |
+| Phase status | `completed` |
 | Depends on | PHASE-002 |
-| Canonical revision | 4 |
+| Canonical revision | 97 |
 
 ## Objective
 
@@ -38,10 +38,10 @@ Check the whole shell at every declared configuration, with the control and the 
 
 | Task | Title | Status | Requirements | Depends on | Parallel group |
 | --- | --- | --- | --- | --- | --- |
-| `TASK-006` | Configuration record before the run | `planned` | REQ-007 | TASK-005 | None |
-| `TASK-007` | Shape checks at every configuration, the dense B2 and the control | `planned` | REQ-005, REQ-006, REQ-007 | TASK-006 | None |
-| `TASK-008` | Readiness views and the readiness gate | `planned` | REQ-008 | TASK-007 | None |
-| `TASK-009` | The prepared project's record and identity | `planned` | REQ-009 | TASK-008 | None |
+| `TASK-006` | Configuration record before the run | `completed` | REQ-007 | TASK-005 | None |
+| `TASK-007` | Shape checks at every configuration, the dense B2 and the control | `completed` | REQ-005, REQ-006, REQ-007 | TASK-006 | None |
+| `TASK-008` | Readiness views and the readiness gate | `completed` | REQ-008 | TASK-007 | None |
+| `TASK-009` | The prepared project's record and identity | `completed` | REQ-009 | TASK-008 | None |
 
 ## TASK-006 - Configuration record before the run
 
@@ -49,7 +49,7 @@ Commit the list of configurations: the four dimension sets at 20, 30, 45 and 60 
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-007 |
@@ -57,7 +57,7 @@ Commit the list of configurations: the four dimension sets at 20, 30, 45 and 60 
 | Target artifacts | docs/engineering/stage3-arch-correction-c281/CONFIGURATIONS.md |
 | Dependencies | TASK-005 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-12-03T16:26:05.029257Z |
 
 ### Risks
 
@@ -75,7 +75,7 @@ Commit the list of configurations: the four dimension sets at 20, 30, 45 and 60 
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-018` | 2026-12-03T16:25:55.605242Z | inspection | passed | inspected_only | agent | sha256:95a244f77fbfde23e80fe4a4b8289e6d9f3c2a6aa343bfb9675f5dad6c838516 | Acceptance criterion: The configuration record, committed before the run, lists every configuration, including 2,700 mm wheelbase and 1,500 mm height at 30 mm, the configuration at which C280's shell failed. Verification step: git log shows the record committed before the readiness results | CONFIGURATIONS.md was committed in ae152ca7 (2026-12-03T14:50:37Z), before the readiness results in aa53d712 (15:08:17Z). It lists 18 configurations, including 2,700 mm wheelbase and 1,500 mm height at 30 mm, where C280's shell failed. | git log --format='%h %cI' -- docs/engineering/stage3-arch-correction-c281/CONFIGURATIONS.md docs/engineering/stage3-arch-correction-c281/evidence/READINESS-CHECKS.json |
 
 ## TASK-007 - Shape checks at every configuration, the dense B2 and the control
 
@@ -83,7 +83,7 @@ Run all of C280's tolerance rows on fresh deliveries at every configuration, eva
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-005, REQ-006, REQ-007 |
@@ -91,7 +91,7 @@ Run all of C280's tolerance rows on fresh deliveries at every configuration, eva
 | Target artifacts | docs/engineering/stage3-arch-correction-c281/evidence/READINESS-CHECKS.json, docs/engineering/stage3-arch-correction-c281/checks/ |
 | Dependencies | TASK-006 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-12-03T16:27:01.296039Z |
 
 ### Risks
 
@@ -113,7 +113,10 @@ Run all of C280's tolerance rows on fresh deliveries at every configuration, eva
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-019` | 2026-12-03T16:26:23.889840Z | command | passed | targeted_tests_passed | agent | sha256:e15140b33f74ae0195c8c944017b8fab5b67712787deaf8084e6a81820d1148b | Acceptance criterion: The derivation's prediction agrees with the measured B2 clearance at every configuration of REQ-007 within 0.05 mm. | At every one of the 18 configurations the prediction agrees with the measured B2 clearance to at most 0.0003 mm, against 0.05 mm. | docs/engineering/stage3-arch-correction-c281/evidence/READINESS-CHECKS.json (aa53d712), arch_prediction |
+| `EVID-020` | 2026-12-03T16:26:33.264671Z | command | passed | targeted_tests_passed | agent | sha256:e15140b33f74ae0195c8c944017b8fab5b67712787deaf8084e6a81820d1148b | Acceptance criterion: Row B2 is evaluated on the delivered boundary densely enough to include points between the stations, and the record states the sampling. The minimum clearance is at least `m − 0.5 mm` everywhere, by B2's own tolerance, and the crown clearance equals `c` within 0.5 mm. Verification step: tools/parametric_shape_check.py and the scope's dense B2 probe at each configuration | B2 is evaluated on the top curve and both legs at CURVE_SAMPLES = 256 points per cubic piece, stated in each configuration's arch_prediction.sampling; the mesh probe adds the delivered vertices (e.g. 20.022 mm at 2,700/1,500/30 mm). The minimum is at least m everywhere and the crown clearance equals c at every configuration. | tools/parametric_shape_check.py and checks/arch_model.py per configuration; docs/engineering/stage3-arch-correction-c281/evidence/READINESS-CHECKS.json |
+| `EVID-021` | 2026-12-03T16:26:42.561189Z | command | passed | targeted_tests_passed | agent | sha256:e15140b33f74ae0195c8c944017b8fab5b67712787deaf8084e6a81820d1148b | Acceptance criterion: A control with the leg station expression reverted to C280's `±0.951 r` fails B2 at `c = 30 mm`. | The control with C280's +/-0.951 r legs fails B2 at c = 30 mm, measuring 13.068 mm against 20 mm. | docs/engineering/stage3-arch-correction-c281/evidence/READINESS-CHECKS.json; docs/engineering/stage3-arch-correction-c281/READINESS.md |
+| `EVID-022` | 2026-12-03T16:26:51.923313Z | command | passed | targeted_tests_passed | agent | sha256:e15140b33f74ae0195c8c944017b8fab5b67712787deaf8084e6a81820d1148b | Acceptance criterion: At every configuration, all of C280's tolerance rows are evaluated with expected values computed from that configuration's own expressions, and all pass. Verification step: the deviation bound and the GLB checker at each configuration | At all 18 configurations every C280 tolerance row passes with expected values from the configuration's own expressions; each configuration's delivery_checks (structure through the GLB checker, normals, deviation bound, Khronos) pass, largest bound 0.9227 mm at 2,700/1,500/30 mm. | docs/engineering/stage3-arch-correction-c281/evidence/READINESS-CHECKS.json: passed True, executed 18, not_executed [] |
 
 ## TASK-008 - Readiness views and the readiness gate
 
@@ -121,7 +124,7 @@ Render fixed and highlight-line views of the whole shell at the smallest and lar
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-008 |
@@ -129,7 +132,7 @@ Render fixed and highlight-line views of the whole shell at the smallest and lar
 | Target artifacts | docs/engineering/stage3-arch-correction-c281/READINESS.md, docs/engineering/stage3-arch-correction-c281/evidence/READINESS-VIEWS.json |
 | Dependencies | TASK-007 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-12-03T16:27:47.729332Z |
 
 ### Risks
 
@@ -148,7 +151,9 @@ Render fixed and highlight-line views of the whole shell at the smallest and lar
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-023` | 2026-12-03T16:27:19.862951Z | inspection | passed | inspected_only | agent | sha256:648ef4187c3974b1612e56bc5d8a004fb1616a4ac0511755c02db9bf3614176c | Acceptance criterion: No session starts while either verdict fails. The record states it is the host's assessment, not the gate's. | READINESS.md was committed in bd483b7f before session 1 started (15:13:40Z): the numerical verdict passes and the host's preliminary visual verdict passes, stated to be the host's assessment, not the gate's. No session started before both passed. | docs/engineering/stage3-arch-correction-c281/READINESS.md (bd483b7f); docs/engineering/stage3-arch-correction-c281/evidence/SESSIONS.json |
+| `EVID-024` | 2026-12-03T16:27:29.175184Z | inspection | passed | inspected_only | agent | sha256:648ef4187c3974b1612e56bc5d8a004fb1616a4ac0511755c02db9bf3614176c | Acceptance criterion: The record gives the runtime of the scripted checks and the preparation effort. | It gives the scripted checks' runtime (1,025 s; the views about 4 min) and the preparation effort (about 52 min). | docs/engineering/stage3-arch-correction-c281/READINESS.md |
+| `EVID-025` | 2026-12-03T16:27:38.445836Z | inspection | passed | inspected_only | agent | sha256:648ef4187c3974b1612e56bc5d8a004fb1616a4ac0511755c02db9bf3614176c | Verification step: the views bound to their GLB hash and settings | Each readiness view is bound to its GLB's SHA-256 and its render settings. | docs/engineering/stage3-arch-correction-c281/evidence/READINESS-VIEWS.json |
 
 ## TASK-009 - The prepared project's record and identity
 
@@ -156,7 +161,7 @@ Record the starting bundle's SHA-256 and program revision and the range of crown
 
 | Field | Value |
 | --- | --- |
-| Status | `planned` |
+| Status | `completed` |
 | State reason | None |
 | Skip authority | None |
 | Requirements | REQ-009 |
@@ -164,7 +169,7 @@ Record the starting bundle's SHA-256 and program revision and the range of crown
 | Target artifacts | docs/engineering/stage3-arch-correction-c281/PREPARED-PROJECT.md |
 | Dependencies | TASK-008 |
 | Parallel group | None |
-| Completed at | None |
+| Completed at | 2026-12-03T16:28:25.511963Z |
 
 ### Risks
 
@@ -183,4 +188,5 @@ Record the starting bundle's SHA-256 and program revision and the range of crown
 
 | Evidence | Timestamp | Type | Result status | Verification level | Source | Target digest | Description | Result | Locator or command |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| None | None | None | None | None | None | None | None | None | None |
+| `EVID-026` | 2026-12-03T16:28:06.690351Z | command | passed | targeted_tests_passed | agent | sha256:74c398ae0fe80e826f85e1ed8478e0d0d8e1d9871f13cedb61bc322cbe285b43 | Acceptance criterion: The bundle's SHA-256 and program revision are recorded before the first session. Verification step: shasum of bundle.json; the interface's accepted revision on a fresh store | PREPARED-PROJECT.md, committed before session 1, records the bundle SHA-256 8bd88588... and the program revision sha256:07302dad..., which the dry run's fresh store accepted (MODEL-SESSIONS.md). | shasum -a 256 examples/authoring/arch-corrected-shell/bundle.json; docs/engineering/stage3-arch-correction-c281/PREPARED-PROJECT.md (bd483b7f) |
+| `EVID-027` | 2026-12-03T16:28:16.096944Z | inspection | passed | inspected_only | agent | sha256:74c398ae0fe80e826f85e1ed8478e0d0d8e1d9871f13cedb61bc322cbe285b43 | Acceptance criterion: The record states, for the model's instructions and the project's records, the range of crown clearances for which B2 holds by construction. | The record states the admitted range of crown clearances for which B2 holds by construction, 20 to 85 mm at this tire, for the model's instructions and the project's records. | docs/engineering/stage3-arch-correction-c281/PREPARED-PROJECT.md |

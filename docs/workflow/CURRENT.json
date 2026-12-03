@@ -2,20 +2,21 @@
   "schema_version": 2,
   "project": "Omegapy/OntoKin",
   "latest_task": "C281",
-  "active_task": "C281",
-  "execution_mode": "local",
-  "observed_main": "7a571161b1c6a385ee5b536fed5c7116e3a0fc3d",
-  "snapshot_date": "2026-12-03T14:22:49Z",
+  "active_task": null,
+  "execution_mode": null,
+  "observed_main": "3f6af963a419c0ad8424adc922666da1a1dbdc16",
+  "snapshot_date": "2026-12-03T17:05:39Z",
   "next_action": {
-    "status": "ready",
-    "summary": "C281 (stage 3, arch correction of the first body shell after C280) is in progress in local mode on work/c281-arch-correction, from PLAN-20261203-A98B2B14 (ready, revision 4) and TRD-20261203-3B4BDCFD. Next: the preservation baseline and the arch construction (PHASE-002), then readiness before the last two model sessions.",
-    "suggested_task": "Continue C281 at its task record's next action.",
+    "status": "awaiting_user_direction",
+    "summary": "C281 (stage 3, arch correction of the first body shell after C280) is complete as integrated development (opening records a37914ca; PR313 at 3f6af963 for the checkpoint). The first body-shell gate passes: the arch's legs stand at max(sin 72 deg r, R + m), so the declared 20 mm minimum holds for every admitted crown clearance; one model built, corrected and edited the shell through the public tools in the last two of eight sessions; every accepted revision passes every check (B2 41.5997 mm on the judged shell); Blender, the web viewer and one Unreal 5.8.4 import took it; an independent reviewer gave the same six passes and accepted the answered records. One working day of one used. Known limits: C280's closing slot shows faintly at 2,600 mm and cannot be narrowed below 0.2 mm; the arch reads squarer than a circle. The full static exterior, stage 3's pass and the reassessment of comparison readiness are not reached; no model session remains under the ceiling.",
+    "suggested_task": "The owner's choice of the next scope, with its own requirements: for example the full static exterior of stage 3 from the passed first shell, a closing construction whose slot does not show at any admitted dimension, and a new model-session ceiling. The plan tracker PLAN-20261203-A98B2B14 (in_progress, TASK-019 onward recorded in the task record) changes only on the owner's invocation.",
     "sources": [
+      "docs/engineering/stage3-arch-correction-c281/DECISION.md",
+      "docs/engineering/stage3-arch-correction-c281/REPORT.md",
+      "docs/engineering/stage3-arch-correction-c281/REQUIREMENTS-AUDIT.md",
+      "docs/engineering/stage3-arch-correction-c281/INTEGRATION.json",
       "docs/workflow/tasks/C281/task.json",
-      "docs/workflow/tasks/C281/SESSION.md",
-      "docs/workflow/tasks/C281/REQUIREMENTS.md",
-      "TRDs/trd_stage-3-arch-correction-of-the-first-body-shell-after-c280_2026-12-03.md",
-      "docs/engineering/stage3-shell-correction-c280/FIRST-SHELL-DECISION.md"
+      "TRDs/trd_stage-3-arch-correction-of-the-first-body-shell-after-c280_2026-12-03.md"
     ]
   },
   "checkpoint": {
@@ -42,7 +43,8 @@
     "C278 ran stage 1U on Unreal Engine 5.8.4 (changelist 58902052) on the owner's Mac as integrated development: the GLB import through Interchange is exact under the declared conversion and identity holds through import, simulation, capture and replay (go for stage 3's import route); a Chaos hinge at a 1/60 s step without substeps loses about 43 % of its amplitude in two periods, so stage 5 is a no-go at those settings (8 substeps passed one diagnostic run, not adopted). One host, one build, three objects, three runs, Xcode 27.2 outside Epic's stated range, plain rigid bodies and one hinge; it establishes no Unreal support, no curved-car, glass, texture or animation import and no physics qualification.",
     "C279 ended stage 3's first body-shell checkpoint with a failed gate (shape control) on one shell, one model in three sessions and one host; it integrated the identity-comparison repair (measured on one 103-part assembly), the bounded joint with sidecar 0.3, a tessellation memo and the highlight-line host command as development. It establishes no static exterior, no stage 3 pass, no destination support (one Unreal import is one application of C278's route), no exact geometry and no comparison; no detail, interior, motion, physics or formal comparison entered it.",
     "C280 ended stage 3's first body-shell correction with a failed gate (shape control, row B2) on one shell, one model in three sessions and one host; it integrated the knotwise and square section joints with sidecar ontokin.semantic-export/0.4, the outline, evenness and closure checks and a corrected starting project as development. It establishes no static exterior, no stage 3 pass, no destination support (one Unreal import is one application of C278's route), no exact geometry and no comparison; no detail, interior, motion, physics or formal comparison entered it.",
-    "C281 (in progress) works toward stage 3's first body-shell gate again, by correcting the prepared arch construction only; a first-shell pass is not the pass of stage 3, and no detail, interior, motion, physics or formal comparison enters it."
+    "C281 (in progress) works toward stage 3's first body-shell gate again, by correcting the prepared arch construction only; a first-shell pass is not the pass of stage 3, and no detail, interior, motion, physics or formal comparison enters it.",
+    "C281 passed stage 3's first body-shell gate on one shell, one model in two sessions (eight of eight used) and one host, by constructing the wheel arch's declared minimum in a new starting project; no product, tolerance or limit changed. It establishes no full static exterior, no stage 3 pass, no destination support (one Unreal import is one application of C278's route), no exact geometry and no comparison; no detail, interior, motion, physics or formal comparison entered it."
   ],
   "delivery_policy": {
     "local": {
