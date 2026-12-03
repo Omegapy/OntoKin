@@ -25,8 +25,9 @@ reverted to C280's construction failed B2 at 13.068 mm ([READINESS.md](READINESS
 **The result.** Every revision the model accepted, eight of them, passes every check. The judged shell's B2
 measures 41.5997 mm at both arches, equal to its prediction. Blender, the web viewer and one Unreal import
 pass. The author's assessment passes all six checks of the rubric, with one recorded finding about C280's
-closing slot ([evidence/VISUAL-ASSESSMENT.md](evidence/VISUAL-ASSESSMENT.md)). The independent review and
-the decision follow.
+closing slot ([evidence/VISUAL-ASSESSMENT.md](evidence/VISUAL-ASSESSMENT.md)). The independent reviewer
+rebuilt the candidate byte for byte, reached the same six passes, and accepted the answered records in a
+second reading ([evidence/review/](evidence/review/)). **The shell gate passes** ([DECISION.md](DECISION.md)).
 
 ## What the host supplied and what the model constructed
 
@@ -110,8 +111,9 @@ renderer. Every pair shares the framing fitted on the judged shell. The author's
 A faint vertical line on the nose's front face shows in the views of the 2,600 mm revisions. It is the
 declared 0.25 mm slot of C280's closing ends, and its contrast follows the declared gap. It does not show on
 the judged shell or on C280's judged shell under the same camera. C280's views of its 2,600 mm revisions
-show it too. The arch correction does not touch the closing construction. The finding is left to the
-independent reviewer.
+show it too. The arch correction does not touch the closing construction. The reviewer confirmed the
+reading with a sweep of the gap, and found that the product refuses a gap below 0.2 mm. The decision
+carries it as a known limit of C280's closing construction.
 
 ### Destinations
 
