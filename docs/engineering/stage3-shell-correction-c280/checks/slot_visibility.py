@@ -7,10 +7,13 @@ The rubric (C279's, kept unchanged) asks that "the slots of the closing ends are
 show". This check renders the engineering copy at C279's judged dimensions (2,700, 1,500, 60 mm) with
 the declared ``closure_gap`` at 0.5, 0.25 and 0.2 mm, through the concise interface and the pinned Blender,
 all three under the framing of the first (``checks/readiness_views.py``'s ``render``). In the
-three-quarter view it finds the image column where the 0.5 mm render is darkest against the 0.2 mm one
-(the nose's centre line, where the slot is), and reports for each width the mean and largest dip of that
-column against its two neighbours, in grey levels of 255, over the rows where the renders differ. A dip
-near the image's own noise is a slot that does not show. Images are decoded with macOS's ``sips``.
+three-quarter view, inside a stated window on the nose's front face (``WINDOW``, in the panel's pixels,
+under this framing), it finds the column where the 0.5 mm render is darkest against the 0.2 mm one (the
+nose's centre line, where the slot is), and reports for each width the mean and largest dip of that column
+against its two neighbours, in grey levels of 255, over the window's rows, and the largest such mean dip at
+the window's other columns (the image's own noise). The numbers support the reading of the views and do not
+replace it: whether the slot shows is judged in the views, as the rubric asks of every visual check.
+Images are decoded with macOS's ``sips``. ``--measure-only`` measures an existing output directory again.
 """
 from __future__ import annotations
 
@@ -32,6 +35,7 @@ import shell_source  # noqa: E402
 
 WIDTHS = ("0.5", "0.25", "0.2")
 PANEL = (1024, 768, 1024, 768)      # the three-quarter panel of the 2,048 × 1,536 contact sheet: x, y, w, h
+WINDOW = (150, 260, 500, 600)       # the nose's front face in that panel: x0, x1, y0, y1 (below the hood's edge)
 
 
 def grey(png: Path, work: Path) -> list[list[float]]:
@@ -54,12 +58,16 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--record", type=Path, required=True)
+    parser.add_argument("--measure-only", action="store_true", help="measure the images of an existing output directory")
     args = parser.parse_args(argv)
-    args.output_dir.mkdir(parents=True, exist_ok=False)
     renders, framing = {}, None
+    if args.measure_only:
+        renders = json.loads(args.record.read_text(encoding="utf-8"))["renders"]
+    else:
+        args.output_dir.mkdir(parents=True, exist_ok=False)
     with tempfile.TemporaryDirectory(prefix="c280-slot-") as tmp:
         tmp = Path(tmp)
-        for width in WIDTHS:
+        for width in WIDTHS if not args.measure_only else ():
             text = shell_source.engineering("2700[mm]", "1500[mm]", "60[mm]")
             declared = f'"closure-gap": Length = {shell_source.PARAMS["closure_gap"][2]}'
             text = text.replace(declared, f'"closure-gap": Length = {width}[mm]')
@@ -73,20 +81,25 @@ def main(argv=None) -> int:
                               "same_camera": result["views_camera"] == framing["views_camera"]}
         panels = {w: grey(args.output_dir / f"gap-{w}-views.png", tmp) for w in WIDTHS}
     wide, narrow = panels["0.5"], panels["0.2"]
-    height, width = len(wide), len(wide[0])
-    changed = [r for r in range(height) if any(abs(wide[r][c] - narrow[r][c]) >= 1 for c in range(width))]
-    column = min(range(1, width - 1), key=lambda c: sum(wide[r][c] - narrow[r][c] for r in changed))
+    x0, x1, y0, y1 = WINDOW
+    changed = list(range(y0, y1))
+    column = min(range(x0 + 1, x1 - 1), key=lambda c: sum(wide[r][c] - narrow[r][c] for r in changed))
     record = {"schema": "ontokin.c280.slot-visibility/1",
               "code_revision": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
               "dimensions": {"wheelbase": "2700[mm]", "overall_height": "1500[mm]", "arch_crown_clearance": "60[mm]"},
               "declared_in_source": shell_source.PARAMS["closure_gap"][2], "renders": renders,
               "panel": "three-quarter", "column_in_panel": column,
-              "rows_in_panel": [min(changed), max(changed)] if changed else None, "dips": {}}
+              "window_in_panel": {"x": [x0, x1], "y": [y0, y1]}, "dips": {}, "noise": {}}
+
+    def dip(rows, c):
+        return sum((rows[r][c - 1] + rows[r][c + 1]) / 2 - rows[r][c] for r in changed) / len(changed)
     for w, rows in panels.items():
         dips = [(rows[r][column - 1] + rows[r][column + 1]) / 2 - rows[r][column] for r in changed]
-        record["dips"][w] = {"mean": round(sum(dips) / len(dips), 3) if dips else None, "largest": round(max(dips), 3) if dips else None}
+        others = sorted(abs(dip(rows, c)) for c in range(x0 + 1, x1 - 1) if abs(c - column) > 2)
+        record["dips"][w] = {"mean": round(sum(dips) / len(dips), 3), "largest": round(max(dips), 3)}
+        record["noise"][w] = {"largest_mean_dip_at_other_columns": round(others[-1], 3)}
     args.record.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps(record["dips"]))
+    print(json.dumps({"column": column, "dips": record["dips"], "noise": record["noise"]}))
     return 0
 
 
