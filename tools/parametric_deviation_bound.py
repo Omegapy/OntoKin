@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Independent deviation bound for ``parametric-0.1`` meshes (C277, REQ-014, DEC-010).
 
-Reads the semantic sidecar ``ontokin.semantic-export/0.2`` of an accepted revision, derives each
+Reads the semantic sidecar of an accepted revision (``ontokin.semantic-export/0.2``, ``/0.3`` with the
+bounded joint of section 4.6, or ``/0.4`` with the knotwise and square section joints of section 4.7, C280;
+any other contract is refused), derives each
 region's Bézier control points with its own implementation of the specification's tangent rule
 (docs/engineering/parametric-geometry/SPECIFICATION.md, section 4) and computes the analytic
 bound of docs/engineering/parametric-geometry/DEVIATION-BOUND.md. Given the GLB, it also
@@ -28,7 +30,8 @@ from pathlib import Path
 TOLERANCE_M = 0.001          # tolerance T2 of C277's requirements
 QUANTIZATION_M = 1e-6        # DEVIATION-BOUND.md, section 4
 SIDECAR_CONTRACT = "ontokin.semantic-export/0.2"
-SIDECAR_CONTRACTS = (SIDECAR_CONTRACT, "ontokin.semantic-export/0.3")   # 0.3 adds the bounded joint (C279)
+SIDECAR_CONTRACTS = (SIDECAR_CONTRACT, "ontokin.semantic-export/0.3",   # 0.3 adds the bounded joint (C279)
+                     "ontokin.semantic-export/0.4")                       # 0.4 adds knotwise and square (C280)
 GLB_CONTRACT = "ontokin.parametric-glb/0.1"
 
 
@@ -180,38 +183,100 @@ def _across_tangents(columns, factors=None):
     return out
 
 
-def loft_bounds(recipe, name=None):
-    name = name or recipe["name"]
-    q = recipe["quality"]
-    hu, hv = 1 / q["segment_divisions"], 1 / q["section_divisions"]
+def _station_interval(values, j):
+    """Section 4.7, written independently: where a column's tangent may lie at interior section j in one
+    coordinate. A local extreme or a level side allows only zero; otherwise up to three times the shorter
+    neighbouring step, in the direction of the steps."""
+    before, after = values[j] - values[j - 1], values[j + 1] - values[j]
+    if before * after <= 0:
+        return (0.0, 0.0)
+    reach = 3 * min(abs(before), abs(after))
+    return (0.0, reach) if after > 0 else (-reach, 0.0)
+
+
+def _nearest(v, interval):
+    return min(max(v, interval[0]), interval[1])
+
+
+def loft_nets(recipe):
+    """{(span, segment): net[i][j]}, i along the profile, j across the sections, for every cell that is
+    present: section 4.3 with the bounded factors of 4.6 and the knotwise and square joints of 4.7."""
     sections = recipe["sections"]
+    count = len(sections)
     controls = [_section_controls(s) for s in sections]          # [section][segment][4]
-    knot_names = [k["name"] for k in sections[0]["profile"]["knots"]]
+    knots = sections[0]["profile"]["knots"]
+    closed = sections[0]["profile"]["closure"] == "closed"
+    knot_names = [k["name"] for k in knots]
     section_names = [s["name"] for s in sections]
+    joints = [s.get("joint", "smooth") for s in sections]
     removed = set()
     for o in recipe.get("openings", []):
         s0, s1 = section_names.index(o["first_section"]), section_names.index(o["last_section"])
         k0, k1 = knot_names.index(o["first_knot"]), knot_names.index(o["last_knot"])
         removed |= {(span, seg) for span in range(s0, s1) for seg in range(k0, k1)}
     segments = len(controls[0])
-    factors = section_factors([[controls[s][seg][i] for s in range(len(sections))] for seg in range(segments)
-                               for i in range(4)], [s.get("joint", "smooth") for s in sections])
-    worst = 0.0
+    column = {(seg, i): [controls[s][seg][i] for s in range(count)] for seg in range(segments) for i in range(4)}
+    factors = section_factors(list(column.values()), joints)
+    tangent = {key: _across_tangents(col, factors) for key, col in column.items()}
+    for j in range(1, count - 1):
+        if joints[j] != "knotwise":
+            continue
+        central = {key: tuple((col[j + 1][c] - col[j - 1][c]) / 2 for c in range(3)) for key, col in column.items()}
+        for k, knot in enumerate(knots):
+            own = [key for key in ((k, 0) if k < segments else None,
+                                   ((k - 1) % len(knots), 3) if k > 0 or closed else None) if key]
+            after = (k, 1) if k < segments else None
+            before = ((k - 1) % len(knots), 2) if k > 0 or closed else None
+            if after and before and knot["joint"] != "sharp":
+                values_p, values_a, values_b = [], [], []
+                for c in range(3):
+                    ip = _station_interval([p[c] for p in column[own[0]]], j)
+                    ia = _station_interval([p[c] for p in column[after]], j)
+                    ib = _station_interval([p[c] for p in column[before]], j)
+                    tp = _nearest(central[own[0]][c], (max(ip[0], (ia[0] + ib[0]) / 2), min(ip[1], (ia[1] + ib[1]) / 2)))
+                    te = _nearest(central[after][c] - central[own[0]][c],
+                                  (max(ia[0] - tp, tp - ib[1]), min(ia[1] - tp, tp - ib[0])))
+                    values_p.append(tp)
+                    values_a.append(tp + te)
+                    values_b.append(tp - te)
+                for key in own:
+                    tangent[key][j] = tuple(values_p)
+                tangent[after][j] = tuple(values_a)
+                tangent[before][j] = tuple(values_b)
+            else:
+                for key in own + [h for h in (after, before) if h]:
+                    tangent[key][j] = tuple(_nearest(central[key][c], _station_interval([p[c] for p in column[key]], j))
+                                            for c in range(3))
+    for j in (0, count - 1):
+        if joints[j] == "square":
+            for key in tangent:
+                tangent[key][j] = (tangent[key][j][0], tangent[key][j][1], 0.0)
+    nets = {}
     for seg in range(segments):
-        tangents = [_across_tangents([controls[s][seg][i] for s in range(len(sections))], factors) for i in range(4)]
-        for span in range(len(sections) - 1):
+        for span in range(count - 1):
             if (span, seg) in removed:
                 continue
-            net = [[controls[span][seg][i], add(controls[span][seg][i], scale(tangents[i][span], 1 / 3)),
-                    sub(controls[span + 1][seg][i], scale(tangents[i][span + 1], 1 / 3)),
-                    controls[span + 1][seg][i]] for i in range(4)]
-            muu = 6 * max(norm(add(sub(net[i + 2][j], scale(net[i + 1][j], 2)), net[i][j]))
-                          for i in range(2) for j in range(4))
-            mvv = 6 * max(norm(add(sub(net[i][j + 2], scale(net[i][j + 1], 2)), net[i][j]))
-                          for i in range(4) for j in range(2))
-            muv = 9 * max(norm(add(sub(sub(net[i + 1][j + 1], net[i + 1][j]), net[i][j + 1]), net[i][j]))
-                          for i in range(3) for j in range(3))
-            worst = max(worst, (muu * hu * hu + 2 * muv * hu * hv + mvv * hv * hv) / 8)
+            nets[(span, seg)] = [[controls[span][seg][i], add(controls[span][seg][i], scale(tangent[(seg, i)][span], 1 / 3)),
+                                  sub(controls[span + 1][seg][i], scale(tangent[(seg, i)][span + 1], 1 / 3)),
+                                  controls[span + 1][seg][i]] for i in range(4)]
+    return controls, nets
+
+
+def loft_bounds(recipe, name=None):
+    name = name or recipe["name"]
+    q = recipe["quality"]
+    hu, hv = 1 / q["segment_divisions"], 1 / q["section_divisions"]
+    sections = recipe["sections"]
+    controls, nets = loft_nets(recipe)
+    worst = 0.0
+    for net in nets.values():
+        muu = 6 * max(norm(add(sub(net[i + 2][j], scale(net[i + 1][j], 2)), net[i][j]))
+                      for i in range(2) for j in range(4))
+        mvv = 6 * max(norm(add(sub(net[i][j + 2], scale(net[i][j + 1], 2)), net[i][j]))
+                      for i in range(4) for j in range(2))
+        muv = 9 * max(norm(add(sub(sub(net[i + 1][j + 1], net[i + 1][j]), net[i][j + 1]), net[i][j]))
+                      for i in range(3) for j in range(3))
+        worst = max(worst, (muu * hu * hu + 2 * muv * hu * hv + mvv * hv * hv) / 8)
     bounds = {name: worst}
     caps = recipe.get("caps", "none")
     for which, index in (("first", 0), ("last", len(sections) - 1)):
@@ -268,32 +333,15 @@ def revolve_samples(recipe, per_cell=2):
 
 def loft_samples(recipe, per_cell=2):
     q = recipe["quality"]
-    sections = recipe["sections"]
-    controls = [_section_controls(s) for s in sections]
-    knot_names = [k["name"] for k in sections[0]["profile"]["knots"]]
-    section_names = [s["name"] for s in sections]
-    removed = set()
-    for o in recipe.get("openings", []):
-        s0, s1 = section_names.index(o["first_section"]), section_names.index(o["last_section"])
-        k0, k1 = knot_names.index(o["first_knot"]), knot_names.index(o["last_knot"])
-        removed |= {(span, seg) for span in range(s0, s1) for seg in range(k0, k1)}
+    _, nets = loft_nets(recipe)
     n_u, n_v = q["segment_divisions"] * per_cell, q["section_divisions"] * per_cell
-    factors = section_factors([[controls[s][seg][i] for s in range(len(sections))] for seg in range(len(controls[0]))
-                               for i in range(4)], [s.get("joint", "smooth") for s in sections])
     out = []
-    for seg in range(len(controls[0])):
-        tangents = [_across_tangents([controls[s][seg][i] for s in range(len(sections))], factors) for i in range(4)]
-        for span in range(len(sections) - 1):
-            if (span, seg) in removed:
-                continue
-            net = [[controls[span][seg][i], add(controls[span][seg][i], scale(tangents[i][span], 1 / 3)),
-                    sub(controls[span + 1][seg][i], scale(tangents[i][span + 1], 1 / 3)),
-                    controls[span + 1][seg][i]] for i in range(4)]
-            for a in range(n_u):
-                u = (a + 0.5) / n_u
-                column = [bezier_point([net[i][j] for i in range(4)], u) for j in range(4)]
-                for b in range(n_v):
-                    out.append(bezier_point(column, (b + 0.5) / n_v))
+    for seg_span, net in sorted(nets.items(), key=lambda item: (item[0][1], item[0][0])):
+        for a in range(n_u):
+            u = (a + 0.5) / n_u
+            column = [bezier_point([net[i][j] for i in range(4)], u) for j in range(4)]
+            for b in range(n_v):
+                out.append(bezier_point(column, (b + 0.5) / n_v))
     return out
 
 

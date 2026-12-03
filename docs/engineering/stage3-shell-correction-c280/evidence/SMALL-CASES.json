@@ -1,0 +1,1052 @@
+{
+ "schema": "ontokin.c280.small-cases/1",
+ "script": "docs/engineering/stage3-shell-correction-c280/checks/candidate_rules.py",
+ "cases_module": "tests/parametric_section_cases.py",
+ "full_detail_sha256": "83453fd60df76f788053203788aa8c30dbb8a029727a07f2cc1663dc0d5004f0",
+ "full_detail_location": "outside Git, under the scope's output directory: small-cases/candidates.json",
+ "decision": {
+  "order": [
+   "knot-group",
+   "constrained"
+  ],
+  "evaluated": {
+   "knot-group": {
+    "meets": false,
+    "reasons": [
+     "adjoining-patches: O1 flattened by the construction at [('mid', 'y', 's3')]",
+     "unequal-spacing-and-end: O1 flattened by the construction at [('side', 'y', 'tail')]"
+    ]
+   },
+   "constrained": {
+    "meets": true,
+    "reasons": []
+   }
+  },
+  "chosen": "constrained",
+  "end_rule": "square"
+ },
+ "controls": {
+  "bounded flattens case 1 (REQ-012)": true,
+  "pointwise breaks continuity on case 3 (REQ-012)": true,
+  "bounded gives RH4's upper outline a zero vertical tangent at s1": true,
+  "the chosen rule does not": true,
+  "the one-sided end leaves the halves' normals apart on case 4": true
+ },
+ "rh4_upper_vertical_tangent_at_s1": {
+  "smooth": 1.0,
+  "bounded": 0.0,
+  "pointwise": 1.0,
+  "knot-group": 1.0,
+  "constrained": 1.0
+ },
+ "cases": {
+  "sloping-beside-flat-run": {
+   "rh4_item": 1,
+   "rules": {
+    "smooth": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.0000000000000002,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 8.537736462515939e-07,
+     "across_sections_difference": 6.661338147750939e-16,
+     "range_excursion_m": 0.016666666666666663,
+     "level_runs": [
+      {
+       "knot": "foot",
+       "departure_m": 0.007407386228442198
+      }
+     ]
+    },
+    "bounded": {
+     "o1_pass": false,
+     "smallest_o1_ratio": 0.0,
+     "failing_o1": [
+      {
+       "knot": "top-centre",
+       "axis": "y",
+       "section": "s2",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        false
+       ],
+       "kind": "flattened by the construction"
+      },
+      {
+       "knot": "top-edge",
+       "axis": "y",
+       "section": "s2",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        false,
+        false
+       ],
+       "kind": "flattened by the construction"
+      }
+     ],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.2074182697257333e-06,
+     "across_sections_difference": 6.661338147750939e-16,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "foot",
+       "departure_m": 5.551115123125783e-17
+      }
+     ]
+    },
+    "pointwise": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.0000000000000002,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 8.537736462515939e-07,
+     "across_sections_difference": 6.661338147750939e-16,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "foot",
+       "departure_m": 5.551115123125783e-17
+      }
+     ]
+    },
+    "knot-group": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.0000000000000002,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 8.537736462515939e-07,
+     "across_sections_difference": 6.661338147750939e-16,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "foot",
+       "departure_m": 5.551115123125783e-17
+      }
+     ]
+    },
+    "constrained": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.0000000000000002,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 8.537736462515939e-07,
+     "across_sections_difference": 6.661338147750939e-16,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "foot",
+       "departure_m": 5.551115123125783e-17
+      }
+     ]
+    }
+   }
+  },
+  "extremum-and-level-roof": {
+   "rh4_item": 2,
+   "rules": {
+    "smooth": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 2.000000000000002,
+     "failing_o1": [],
+     "o2_pass": false,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.2074182697257333e-06,
+     "across_sections_difference": 1.3322676295501878e-15,
+     "range_excursion_m": 0.033333333333333215,
+     "level_runs": [
+      {
+       "knot": "top-centre",
+       "departure_m": 0.01481477245688434
+      },
+      {
+       "knot": "top-edge",
+       "departure_m": 0.01481477245688434
+      }
+     ]
+    },
+    "bounded": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 2.000000000000002,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.2074182697257333e-06,
+     "across_sections_difference": 1.3322676295501878e-15,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "top-centre",
+       "departure_m": 4.440892098500626e-16
+      },
+      {
+       "knot": "top-edge",
+       "departure_m": 4.440892098500626e-16
+      }
+     ]
+    },
+    "pointwise": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 2.000000000000002,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.2074182697257333e-06,
+     "across_sections_difference": 1.3322676295501878e-15,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "top-centre",
+       "departure_m": 4.440892098500626e-16
+      },
+      {
+       "knot": "top-edge",
+       "departure_m": 4.440892098500626e-16
+      }
+     ]
+    },
+    "knot-group": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 2.000000000000002,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.2074182697257333e-06,
+     "across_sections_difference": 1.3322676295501878e-15,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "top-centre",
+       "departure_m": 4.440892098500626e-16
+      },
+      {
+       "knot": "top-edge",
+       "departure_m": 4.440892098500626e-16
+      }
+     ]
+    },
+    "constrained": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 2.000000000000002,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.2074182697257333e-06,
+     "across_sections_difference": 1.3322676295501878e-15,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "top-centre",
+       "departure_m": 4.440892098500626e-16
+      },
+      {
+       "knot": "top-edge",
+       "departure_m": 4.440892098500626e-16
+      }
+     ]
+    }
+   }
+  },
+  "adjoining-patches": {
+   "rh4_item": 3,
+   "rules": {
+    "smooth": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.000000000000001,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.4787793334710982e-06,
+     "across_sections_difference": 3.3306690738754696e-16,
+     "range_excursion_m": 0.022222222222222254,
+     "level_runs": []
+    },
+    "bounded": {
+     "o1_pass": false,
+     "smallest_o1_ratio": 0.0,
+     "failing_o1": [
+      {
+       "knot": "mid",
+       "axis": "y",
+       "section": "s1",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        true,
+        true
+       ],
+       "kind": "both handles at an extreme (no construction with the shared limit and continuity along the iso-curve keeps a tangent)"
+      },
+      {
+       "knot": "mid",
+       "axis": "y",
+       "section": "s2",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        true,
+        true
+       ],
+       "kind": "both handles at an extreme (no construction with the shared limit and continuity along the iso-curve keeps a tangent)"
+      },
+      {
+       "knot": "mid",
+       "axis": "y",
+       "section": "s3",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        false,
+        true
+       ],
+       "kind": "flattened by the construction"
+      }
+     ],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.7075472925031877e-06,
+     "across_sections_difference": 3.3306690738754696e-16,
+     "range_excursion_m": 0.0,
+     "level_runs": []
+    },
+    "pointwise": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.000000000000001,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": false,
+     "largest_normal_angle_at_a_knot_deg": 4.034806290198603,
+     "across_sections_difference": 3.3306690738754696e-16,
+     "range_excursion_m": 0.0,
+     "level_runs": []
+    },
+    "knot-group": {
+     "o1_pass": false,
+     "smallest_o1_ratio": 0.0,
+     "failing_o1": [
+      {
+       "knot": "mid",
+       "axis": "y",
+       "section": "s1",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        true,
+        true
+       ],
+       "kind": "both handles at an extreme (no construction with the shared limit and continuity along the iso-curve keeps a tangent)"
+      },
+      {
+       "knot": "mid",
+       "axis": "y",
+       "section": "s2",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        true,
+        true
+       ],
+       "kind": "both handles at an extreme (no construction with the shared limit and continuity along the iso-curve keeps a tangent)"
+      },
+      {
+       "knot": "mid",
+       "axis": "y",
+       "section": "s3",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        false,
+        true
+       ],
+       "kind": "flattened by the construction"
+      }
+     ],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.7075472925031877e-06,
+     "across_sections_difference": 3.3306690738754696e-16,
+     "range_excursion_m": 0.0,
+     "level_runs": []
+    },
+    "constrained": {
+     "o1_pass": false,
+     "smallest_o1_ratio": 3.330669073875474e-15,
+     "failing_o1": [
+      {
+       "knot": "mid",
+       "axis": "y",
+       "section": "s1",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        true,
+        true
+       ],
+       "kind": "both handles at an extreme (no construction with the shared limit and continuity along the iso-curve keeps a tangent)"
+      },
+      {
+       "knot": "mid",
+       "axis": "y",
+       "section": "s2",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        true,
+        true
+       ],
+       "kind": "both handles at an extreme (no construction with the shared limit and continuity along the iso-curve keeps a tangent)"
+      }
+     ],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.7075472925031877e-06,
+     "across_sections_difference": 3.3306690738754696e-16,
+     "range_excursion_m": 0.0,
+     "level_runs": []
+    }
+   }
+  },
+  "unequal-spacing-and-end": {
+   "rh4_item": 4,
+   "rules": {
+    "smooth": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.2000000000000002,
+     "failing_o1": [],
+     "o2_pass": false,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.4787793334710982e-06,
+     "across_sections_difference": 3.3306690738754696e-16,
+     "range_excursion_m": 0.08329083333333342,
+     "level_runs": [
+      {
+       "knot": "top-centre",
+       "departure_m": 0.0007407386228442947
+      }
+     ],
+     "end": {
+      "rule": "one-sided",
+      "angle_between_halves_deg": 27.00443139806882,
+      "smallest_normal_length": 2.012461179749816e-06,
+      "undefined_points": 0,
+      "closing_columns_monotone": false,
+      "outward_normal_sign_kept": true,
+      "end_knots_x_m": [
+       0.0,
+       0.00025,
+       0.000255,
+       0.00025
+      ]
+     }
+    },
+    "smooth+square": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.2000000000000002,
+     "failing_o1": [],
+     "o2_pass": false,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.2074182697257333e-06,
+     "across_sections_difference": 3.3306690738754696e-16,
+     "range_excursion_m": 0.08329083333333342,
+     "level_runs": [
+      {
+       "knot": "top-centre",
+       "departure_m": 0.0007407386228442947
+      }
+     ],
+     "end": {
+      "rule": "square",
+      "angle_between_halves_deg": 0.0,
+      "smallest_normal_length": 9.000000000000031e-07,
+      "undefined_points": 0,
+      "closing_columns_monotone": false,
+      "outward_normal_sign_kept": true,
+      "end_knots_x_m": [
+       0.0,
+       0.00025,
+       0.000255,
+       0.00025
+      ]
+     }
+    },
+    "bounded": {
+     "o1_pass": false,
+     "smallest_o1_ratio": 0.0,
+     "failing_o1": [
+      {
+       "knot": "top-centre",
+       "axis": "y",
+       "section": "tail",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        false
+       ],
+       "kind": "flattened by the construction"
+      },
+      {
+       "knot": "top-centre",
+       "axis": "y",
+       "section": "bumper",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        false
+       ],
+       "kind": "flattened by the construction"
+      },
+      {
+       "knot": "top-edge",
+       "axis": "y",
+       "section": "tail",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        false,
+        false
+       ],
+       "kind": "flattened by the construction"
+      },
+      {
+       "knot": "top-edge",
+       "axis": "y",
+       "section": "bumper",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        false,
+        false
+       ],
+       "kind": "flattened by the construction"
+      },
+      {
+       "knot": "side",
+       "axis": "y",
+       "section": "tail",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        true,
+        false
+       ],
+       "kind": "flattened by the construction"
+      },
+      {
+       "knot": "floor",
+       "axis": "y",
+       "section": "tail",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        false
+       ],
+       "kind": "flattened by the construction"
+      },
+      {
+       "knot": "floor",
+       "axis": "y",
+       "section": "bumper",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        false
+       ],
+       "kind": "flattened by the construction"
+      }
+     ],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.4787793334710982e-06,
+     "across_sections_difference": 3.3306690738754696e-16,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "top-centre",
+       "departure_m": 2.220446049250313e-16
+      }
+     ],
+     "end": {
+      "rule": "one-sided",
+      "angle_between_halves_deg": 27.00443139806882,
+      "smallest_normal_length": 2.012461179749816e-06,
+      "undefined_points": 0,
+      "closing_columns_monotone": true,
+      "outward_normal_sign_kept": true,
+      "end_knots_x_m": [
+       0.0,
+       0.00025,
+       0.000255,
+       0.00025
+      ]
+     }
+    },
+    "bounded+square": {
+     "o1_pass": false,
+     "smallest_o1_ratio": 0.0,
+     "failing_o1": [
+      {
+       "knot": "top-centre",
+       "axis": "y",
+       "section": "tail",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        false
+       ],
+       "kind": "flattened by the construction"
+      },
+      {
+       "knot": "top-centre",
+       "axis": "y",
+       "section": "bumper",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        false
+       ],
+       "kind": "flattened by the construction"
+      },
+      {
+       "knot": "top-edge",
+       "axis": "y",
+       "section": "tail",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        false,
+        false
+       ],
+       "kind": "flattened by the construction"
+      },
+      {
+       "knot": "top-edge",
+       "axis": "y",
+       "section": "bumper",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        false,
+        false
+       ],
+       "kind": "flattened by the construction"
+      },
+      {
+       "knot": "side",
+       "axis": "y",
+       "section": "tail",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        true,
+        false
+       ],
+       "kind": "flattened by the construction"
+      },
+      {
+       "knot": "floor",
+       "axis": "y",
+       "section": "tail",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        false
+       ],
+       "kind": "flattened by the construction"
+      },
+      {
+       "knot": "floor",
+       "axis": "y",
+       "section": "bumper",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        false
+       ],
+       "kind": "flattened by the construction"
+      }
+     ],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.4787793334710982e-06,
+     "across_sections_difference": 3.3306690738754696e-16,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "top-centre",
+       "departure_m": 2.220446049250313e-16
+      }
+     ],
+     "end": {
+      "rule": "square",
+      "angle_between_halves_deg": 0.0,
+      "smallest_normal_length": 9.000000000000031e-07,
+      "undefined_points": 0,
+      "closing_columns_monotone": true,
+      "outward_normal_sign_kept": true,
+      "end_knots_x_m": [
+       0.0,
+       0.00025,
+       0.000255,
+       0.00025
+      ]
+     }
+    },
+    "pointwise": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.2000000000000002,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.7075472925031877e-06,
+     "across_sections_difference": 3.3306690738754696e-16,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "top-centre",
+       "departure_m": 2.220446049250313e-16
+      }
+     ],
+     "end": {
+      "rule": "one-sided",
+      "angle_between_halves_deg": 27.00443139806882,
+      "smallest_normal_length": 2.012461179749816e-06,
+      "undefined_points": 0,
+      "closing_columns_monotone": true,
+      "outward_normal_sign_kept": true,
+      "end_knots_x_m": [
+       0.0,
+       0.00025,
+       0.000255,
+       0.00025
+      ]
+     }
+    },
+    "pointwise+square": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.2000000000000002,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.4787793334710982e-06,
+     "across_sections_difference": 3.3306690738754696e-16,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "top-centre",
+       "departure_m": 2.220446049250313e-16
+      }
+     ],
+     "end": {
+      "rule": "square",
+      "angle_between_halves_deg": 0.0,
+      "smallest_normal_length": 9.000000000000031e-07,
+      "undefined_points": 0,
+      "closing_columns_monotone": true,
+      "outward_normal_sign_kept": true,
+      "end_knots_x_m": [
+       0.0,
+       0.00025,
+       0.000255,
+       0.00025
+      ]
+     }
+    },
+    "knot-group": {
+     "o1_pass": false,
+     "smallest_o1_ratio": 0.0,
+     "failing_o1": [
+      {
+       "knot": "side",
+       "axis": "y",
+       "section": "tail",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        true,
+        false
+       ],
+       "kind": "flattened by the construction"
+      }
+     ],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.4787793334710982e-06,
+     "across_sections_difference": 3.3306690738754696e-16,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "top-centre",
+       "departure_m": 2.220446049250313e-16
+      }
+     ],
+     "end": {
+      "rule": "one-sided",
+      "angle_between_halves_deg": 27.00443139806882,
+      "smallest_normal_length": 2.012461179749816e-06,
+      "undefined_points": 0,
+      "closing_columns_monotone": true,
+      "outward_normal_sign_kept": true,
+      "end_knots_x_m": [
+       0.0,
+       0.00025,
+       0.000255,
+       0.00025
+      ]
+     }
+    },
+    "knot-group+square": {
+     "o1_pass": false,
+     "smallest_o1_ratio": 0.0,
+     "failing_o1": [
+      {
+       "knot": "side",
+       "axis": "y",
+       "section": "tail",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        true,
+        false
+       ],
+       "kind": "flattened by the construction"
+      }
+     ],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.4787793334710982e-06,
+     "across_sections_difference": 3.3306690738754696e-16,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "top-centre",
+       "departure_m": 2.220446049250313e-16
+      }
+     ],
+     "end": {
+      "rule": "square",
+      "angle_between_halves_deg": 0.0,
+      "smallest_normal_length": 9.000000000000031e-07,
+      "undefined_points": 0,
+      "closing_columns_monotone": true,
+      "outward_normal_sign_kept": true,
+      "end_knots_x_m": [
+       0.0,
+       0.00025,
+       0.000255,
+       0.00025
+      ]
+     }
+    },
+    "constrained": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.2000000000000002,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.4787793334710982e-06,
+     "across_sections_difference": 3.3306690738754696e-16,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "top-centre",
+       "departure_m": 2.220446049250313e-16
+      }
+     ],
+     "end": {
+      "rule": "one-sided",
+      "angle_between_halves_deg": 27.00443139806882,
+      "smallest_normal_length": 2.012461179749816e-06,
+      "undefined_points": 0,
+      "closing_columns_monotone": true,
+      "outward_normal_sign_kept": true,
+      "end_knots_x_m": [
+       0.0,
+       0.00025,
+       0.000255,
+       0.00025
+      ]
+     }
+    },
+    "constrained+square": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.2000000000000002,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.4787793334710982e-06,
+     "across_sections_difference": 3.3306690738754696e-16,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "top-centre",
+       "departure_m": 2.220446049250313e-16
+      }
+     ],
+     "end": {
+      "rule": "square",
+      "angle_between_halves_deg": 0.0,
+      "smallest_normal_length": 9.000000000000031e-07,
+      "undefined_points": 0,
+      "closing_columns_monotone": true,
+      "outward_normal_sign_kept": true,
+      "end_knots_x_m": [
+       0.0,
+       0.00025,
+       0.000255,
+       0.00025
+      ]
+     }
+    }
+   }
+  },
+  "non-car-cover": {
+   "rh4_item": 5,
+   "rules": {
+    "smooth": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.0,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.2074182697257333e-06,
+     "across_sections_difference": 0.0,
+     "range_excursion_m": 0.0008333333333333318,
+     "level_runs": [
+      {
+       "knot": "left-shoulder",
+       "departure_m": 0.00037036931142211266
+      }
+     ]
+    },
+    "bounded": {
+     "o1_pass": false,
+     "smallest_o1_ratio": 0.0,
+     "failing_o1": [
+      {
+       "knot": "crown",
+       "axis": "y",
+       "section": "s2",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        false,
+        false
+       ],
+       "kind": "flattened by the construction"
+      }
+     ],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.4787793334710982e-06,
+     "across_sections_difference": 0.0,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "left-shoulder",
+       "departure_m": 1.3877787807814457e-17
+      }
+     ]
+    },
+    "pointwise": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.0,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": false,
+     "largest_normal_angle_at_a_knot_deg": 0.8707450833672213,
+     "across_sections_difference": 0.0,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "left-shoulder",
+       "departure_m": 1.3877787807814457e-17
+      }
+     ]
+    },
+    "knot-group": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.0,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.4787793334710982e-06,
+     "across_sections_difference": 0.0,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "left-shoulder",
+       "departure_m": 1.3877787807814457e-17
+      }
+     ]
+    },
+    "constrained": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.0,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 1.4787793334710982e-06,
+     "across_sections_difference": 0.0,
+     "range_excursion_m": 0.0,
+     "level_runs": [
+      {
+       "knot": "left-shoulder",
+       "departure_m": 1.3877787807814457e-17
+      }
+     ]
+    }
+   }
+  },
+  "rh4-example": {
+   "rh4_item": null,
+   "rules": {
+    "smooth": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.0,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 0.0,
+     "across_sections_difference": 5.551115123125783e-17,
+     "range_excursion_m": 0.016666666666666666,
+     "level_runs": []
+    },
+    "bounded": {
+     "o1_pass": false,
+     "smallest_o1_ratio": 0.0,
+     "failing_o1": [
+      {
+       "knot": "upper",
+       "axis": "y",
+       "section": "s1",
+       "ratio": 0.0,
+       "handles_at_extreme": [
+        false
+       ],
+       "kind": "flattened by the construction"
+      }
+     ],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 0.0,
+     "across_sections_difference": 0.0,
+     "range_excursion_m": 0.0,
+     "level_runs": []
+    },
+    "pointwise": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.0,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 0.0,
+     "across_sections_difference": 5.551115123125783e-17,
+     "range_excursion_m": 0.0,
+     "level_runs": []
+    },
+    "knot-group": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.0,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 0.0,
+     "across_sections_difference": 0.0,
+     "range_excursion_m": 0.0,
+     "level_runs": []
+    },
+    "constrained": {
+     "o1_pass": true,
+     "smallest_o1_ratio": 1.0,
+     "failing_o1": [],
+     "o2_pass": true,
+     "c1_pass": true,
+     "largest_normal_angle_at_a_knot_deg": 0.0,
+     "across_sections_difference": 5.551115123125783e-17,
+     "range_excursion_m": 0.0,
+     "level_runs": []
+    }
+   }
+  }
+ }
+}

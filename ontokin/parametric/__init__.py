@@ -12,6 +12,8 @@ DESTINATION = "ontokin.parametric-glb/0.1"
 SIDECAR_CONTRACT = "ontokin.semantic-export/0.2"
 # A sidecar whose recipes name the bounded joint (SPECIFICATION section 4.6; C279 COMPATIBILITY.md).
 SIDECAR_CONTRACT_BOUNDED = "ontokin.semantic-export/0.3"
+# A sidecar whose recipes name the knotwise or square section joint (section 4.7; C280 COMPATIBILITY.md).
+SIDECAR_CONTRACT_SECTION_JOINTS = "ontokin.semantic-export/0.4"
 
 MAX_COORDINATE_M = 8.0
 MIN_KNOT_SPACING_M = 1e-4

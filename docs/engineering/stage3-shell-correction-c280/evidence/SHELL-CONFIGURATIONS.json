@@ -1,0 +1,6000 @@
+{
+ "schema": "ontokin.c280.shell-configurations/1",
+ "code_revision": "c7ee3aee3bf7014a5fb29e442e35d9675318d76c",
+ "tree_clean": true,
+ "form": "second",
+ "engineering_source_sha256": "5bd41bd676c84049a8e54aef7bc3d8025d1822d0a3ecad1005dc7d85f5017019",
+ "node": "v22.23.5",
+ "tolerances": {
+  "E1_m": 0.0005,
+  "T3_m": 0.001,
+  "T2_mm": 1.0
+ },
+ "executed": [
+  "wb2600-h1450-c45",
+  "wb2600-h1450-c60",
+  "wb2600-h1500-c45",
+  "wb2600-h1500-c60",
+  "wb2700-h1450-c45",
+  "wb2700-h1450-c60",
+  "wb2700-h1500-c45",
+  "wb2700-h1500-c60"
+ ],
+ "not_executed": [],
+ "wall_seconds": 1015.7,
+ "configurations": {
+  "wb2600-h1450-c45": {
+   "configuration": {
+    "wheelbase_mm": 2600,
+    "overall_height_mm": 1450,
+    "arch_crown_clearance_mm": 45
+   },
+   "revision": "sha256:3a110b9a681a3aecd417b56dfe1616ef268cb6b02eccc980e111263835c82cd9",
+   "dimensions": {
+    "wheelbase": 2.6,
+    "front_overhang": 0.85,
+    "rear_overhang": 0.85,
+    "body_width": 1.8,
+    "overall_height": 1.45,
+    "ground_clearance": 0.14,
+    "tire_radius": 0.31595,
+    "arch_crown_clearance": 0.045,
+    "arch_minimum_clearance": 0.02,
+    "front_track": 1.55,
+    "rear_track": 1.55,
+    "hub_height": 0.31595,
+    "front_axle_station": 3.45,
+    "rear_axle_station": 0.85,
+    "closure_gap": 0.00025
+   },
+   "closure_gaps_m": {
+    "front_body": 0.00025,
+    "rear_body": 0.00025
+   },
+   "delivery": {
+    "glb_sha256": "90319dc3bea9dd4ecf370733a495c5ae2bef5f802785f2987d89da9e16c1ab7d",
+    "glb_bytes": 14229020,
+    "sidecar_sha256": "c733055dff08ea04bc3aadf8dc581b834a0d8b829bf2a6032699336e1a1c8382",
+    "sidecar_contract": "ontokin.semantic-export/0.4",
+    "sidecar_names_revision": true,
+    "second_delivery_identical": true
+   },
+   "delivery_checks": {
+    "verdicts": {
+     "structure": true,
+     "normals": true,
+     "deviation": true,
+     "khronos": true,
+     "sidecar_names_glb": true
+    },
+    "normals": {
+     "car.cabin": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.front_body": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.rear_body": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_left.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_left.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_right.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_right.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_left.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_left.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_right.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_right.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     }
+    },
+    "structure_problems": [],
+    "khronos": {
+     "validator_version": "2.0.0-dev.3.10",
+     "errors": 0,
+     "warnings": 0
+    }
+   },
+   "deviation_bound": [
+    {
+     "object": "car.cabin",
+     "region": "cabin",
+     "bound_m": 0.000672987826722598,
+     "sampled_observation_m": 0.0003286527111797045,
+     "passed": null
+    },
+    {
+     "object": "car.cabin",
+     "region": "cabin:mirror",
+     "bound_m": 0.000672987826722598,
+     "sampled_observation_m": 0.0003286527111797045,
+     "passed": null
+    },
+    {
+     "object": "car.front_body",
+     "region": "front-body",
+     "bound_m": 0.000922736173996225,
+     "sampled_observation_m": 0.0001556012407803877,
+     "passed": null
+    },
+    {
+     "object": "car.front_body",
+     "region": "front-body:mirror",
+     "bound_m": 0.000922736173996225,
+     "sampled_observation_m": 0.0001556012407803877,
+     "passed": null
+    },
+    {
+     "object": "car.rear_body",
+     "region": "rear-body",
+     "bound_m": 0.000826495043441687,
+     "sampled_observation_m": 0.00029765674477994213,
+     "passed": null
+    },
+    {
+     "object": "car.rear_body",
+     "region": "rear-body:mirror",
+     "bound_m": 0.000826495043441687,
+     "sampled_observation_m": 0.00029765674477994213,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_left.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_left.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_right.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_right.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_left.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_left.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_right.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_right.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    }
+   ],
+   "largest_bound_m": 0.000922736173996225,
+   "shape": {
+    "passed": true,
+    "rows": [
+     {
+      "row": "E1",
+      "name": "overall_length_m",
+      "passed": true,
+      "measured": 4.3,
+      "expected": 4.3,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "body_width_m",
+      "passed": true,
+      "measured": 1.8,
+      "expected": 1.8,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "overall_height_m",
+      "passed": true,
+      "measured": 1.45,
+      "expected": 1.45,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "lowest_point_m",
+      "passed": true,
+      "measured": 0.14,
+      "expected": 0.14,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the roof's centre line is level at the overall height",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the roof's centre line is level at the overall height over the rear body",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the cabin stays at or below the overall height",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body stays at or below its highest knot (the cowl, 900 mm)",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear body stays at or below the overall height (second form: its highest knots are at the roof)",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front floor's edge is level at the ground clearance",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear floor's edge is level at the ground clearance",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the cabin stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear body stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body ends at the overall length",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B1",
+      "name": "rear body and cabin at the rear joint",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "cabin and front body at the cowl",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.cabin: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.cabin: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.front_body: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.front_body: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.rear_body: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.rear_body: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B2",
+      "name": "front arch: centre (leg midpoint) at the axle station",
+      "passed": true,
+      "measured": 3.45,
+      "expected": 3.45,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: crown above the axle station",
+      "passed": true,
+      "measured": 3.45,
+      "expected": 3.45,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: clearance at the crown",
+      "passed": true,
+      "measured": 0.04500000000000004,
+      "expected": 0.045,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: clearance everywhere at least its minimum",
+      "passed": true,
+      "measured": 0.027334049968355922,
+      "expected": 0.02,
+      "tolerance": 0.0
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: centre (leg midpoint) at the axle station",
+      "passed": true,
+      "measured": 0.85,
+      "expected": 0.85,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: crown above the axle station",
+      "passed": true,
+      "measured": 0.85,
+      "expected": 0.85,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: clearance at the crown",
+      "passed": true,
+      "measured": 0.04500000000000004,
+      "expected": 0.045,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: clearance everywhere at least its minimum",
+      "passed": true,
+      "measured": 0.027334049968356033,
+      "expected": 0.02,
+      "tolerance": 0.0
+     },
+     {
+      "row": "S1",
+      "name": "the body's extents about the centre plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: nose (bumper, nose)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0690846513977788
+     },
+     {
+      "row": "O2",
+      "name": "car.front_body: nose",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.603686824532733
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: hood (front-arch-0, front-arch-1, front-arch-2, front-arch-3, front-arch-4)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.61157777822745
+     },
+     {
+      "row": "O2",
+      "name": "car.front_body: hood",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.8423461056822521
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: windshield (windshield-high, windshield-low)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0045740423098921
+     },
+     {
+      "row": "O2",
+      "name": "car.cabin: windshield",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.5961786646133966
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: roof (roof-rear, roof-front)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": null
+     },
+     {
+      "row": "O2",
+      "name": "car.cabin: roof",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": null
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: rear window (rear-arch-2, rear-arch-3, rear-arch-4)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0000000000000013
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: rear window",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.8423461056822547
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: deck (rear-arch-0, rear-arch-1)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.7540288247513751
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: deck",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: tail (tail, rear-bumper)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.3499999999999985
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: tail",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.6905810460963344
+     },
+     {
+      "row": "G1",
+      "name": "nose closure: end knots at the declared half gap",
+      "passed": true,
+      "tolerance": 1e-05,
+      "largest_departure_m": 5.000000000000013e-06,
+      "half_gap_m": 0.000125,
+      "gap_m": 0.00025
+     },
+     {
+      "row": "G2",
+      "name": "nose closure: limiting normals of the two halves along 'nose-closure'",
+      "passed": true,
+      "tolerance": 0.01,
+      "largest_angle_deg": 0.0,
+      "undefined_normals": []
+     },
+     {
+      "row": "SI",
+      "name": "nose closure: no self-intersection in the closing span nose-nose-closure",
+      "passed": true,
+      "columns_not_monotone": [],
+      "outward_signs": [
+       false
+      ],
+      "zero_outward_components": 31
+     },
+     {
+      "row": "G1",
+      "name": "tail closure: end knots at the declared half gap",
+      "passed": true,
+      "tolerance": 1e-05,
+      "largest_departure_m": 5.000000000000013e-06,
+      "half_gap_m": 0.000125,
+      "gap_m": 0.00025
+     },
+     {
+      "row": "G2",
+      "name": "tail closure: limiting normals of the two halves along 'tail-closure'",
+      "passed": true,
+      "tolerance": 0.01,
+      "largest_angle_deg": 0.0,
+      "undefined_normals": []
+     },
+     {
+      "row": "SI",
+      "name": "tail closure: no self-intersection in the closing span tail-closure-tail",
+      "passed": true,
+      "columns_not_monotone": [],
+      "outward_signs": [
+       false
+      ],
+      "zero_outward_components": 31
+     }
+    ],
+    "exclusions": 30
+   },
+   "units_and_frames": {
+    "envelope_E1": {
+     "overall_length": {
+      "measured_m": 4.3,
+      "source_m": 4.3,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "body_width": {
+      "measured_m": 1.8,
+      "source_m": 1.8,
+      "difference_m": -0.0,
+      "passed": true
+     },
+     "overall_height": {
+      "measured_m": 1.45,
+      "source_m": 1.45,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "ground_clearance": {
+      "measured_m": 0.14,
+      "source_m": 0.14,
+      "difference_m": 0.0,
+      "passed": true
+     }
+    },
+    "wheels_T3": {
+     "wheelbase": {
+      "measured_m": 2.6,
+      "source_m": 2.6,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "front_track": {
+      "measured_m": 1.55,
+      "source_m": 1.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "rear_track": {
+      "measured_m": 1.55,
+      "source_m": 1.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "hub_height": {
+      "measured_m": 0.31595,
+      "source_m": 0.31595,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "front_axle_station": {
+      "measured_m": 3.45,
+      "source_m": 3.45,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "rear_axle_station": {
+      "measured_m": 0.85,
+      "source_m": 0.85,
+      "difference_m": 0.0,
+      "passed": true
+     }
+    },
+    "passed": true
+   },
+   "identity": {
+    "every_node_has_source_identity": true,
+    "quality_changed_loft_count": 3,
+    "node_identities_equal": true,
+    "sidecar_objects_equal_apart_from_quality": true,
+    "passed": true
+   },
+   "budget": {
+    "tessellation_units": 977930,
+    "units_limit": 4000000,
+    "triangles": 563564,
+    "triangles_limit": 2000000,
+    "within_limits": true
+   },
+   "triangles_by_primitive": {
+    "car.cabin": [
+     58870,
+     58870
+    ],
+    "car.front_body": [
+     80736,
+     80736
+    ],
+    "car.rear_body": [
+     80736,
+     80736
+    ],
+    "car.wheel_front_left.tire": [
+     13824
+    ],
+    "car.wheel_front_left.wheel": [
+     16896
+    ],
+    "car.wheel_front_right.tire": [
+     13824
+    ],
+    "car.wheel_front_right.wheel": [
+     16896
+    ],
+    "car.wheel_rear_left.tire": [
+     13824
+    ],
+    "car.wheel_rear_left.wheel": [
+     16896
+    ],
+    "car.wheel_rear_right.tire": [
+     13824
+    ],
+    "car.wheel_rear_right.wheel": [
+     16896
+    ]
+   },
+   "controls": {
+    "axle declared 1 mm away fails B2": {
+     "failed": true
+    },
+    "cowl displaced 0.05 mm fails B1": {
+     "failed": true
+    },
+    "closure declared at 0.30 mm fails G1": {
+     "failed": true
+    }
+   },
+   "passed": {
+    "fresh_and_repeatable": true,
+    "structure": true,
+    "normals": true,
+    "deviation": true,
+    "khronos": true,
+    "sidecar_names_glb": true,
+    "shape": true,
+    "units_and_frames": true,
+    "identity": true,
+    "budget": true,
+    "controls_fail_as_declared": true
+   },
+   "seconds": 510.4
+  },
+  "wb2600-h1450-c60": {
+   "configuration": {
+    "wheelbase_mm": 2600,
+    "overall_height_mm": 1450,
+    "arch_crown_clearance_mm": 60
+   },
+   "revision": "sha256:32780ac4f5cf176364f1f3e055c440c4a7004d7f314792c09700b14ddbf8e4c1",
+   "dimensions": {
+    "wheelbase": 2.6,
+    "front_overhang": 0.85,
+    "rear_overhang": 0.85,
+    "body_width": 1.8,
+    "overall_height": 1.45,
+    "ground_clearance": 0.14,
+    "tire_radius": 0.31595,
+    "arch_crown_clearance": 0.06,
+    "arch_minimum_clearance": 0.02,
+    "front_track": 1.55,
+    "rear_track": 1.55,
+    "hub_height": 0.31595,
+    "front_axle_station": 3.45,
+    "rear_axle_station": 0.85,
+    "closure_gap": 0.00025
+   },
+   "closure_gaps_m": {
+    "front_body": 0.00025,
+    "rear_body": 0.00025
+   },
+   "delivery": {
+    "glb_sha256": "eda5d0bb10ad5068d77aca69e2ea96aeb61d0f962a0321b09e49e2a166c86120",
+    "glb_bytes": 14229016,
+    "sidecar_sha256": "7c2c359f0a7ba4556ae4fb5d15da2e99393c8eec6f0bb3aa2e93f4eb75d8919c",
+    "sidecar_contract": "ontokin.semantic-export/0.4",
+    "sidecar_names_revision": true,
+    "second_delivery_identical": true
+   },
+   "delivery_checks": {
+    "verdicts": {
+     "structure": true,
+     "normals": true,
+     "deviation": true,
+     "khronos": true,
+     "sidecar_names_glb": true
+    },
+    "normals": {
+     "car.cabin": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.front_body": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.rear_body": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_left.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_left.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_right.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_right.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_left.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_left.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_right.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_right.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     }
+    },
+    "structure_problems": [],
+    "khronos": {
+     "validator_version": "2.0.0-dev.3.10",
+     "errors": 0,
+     "warnings": 0
+    }
+   },
+   "deviation_bound": [
+    {
+     "object": "car.cabin",
+     "region": "cabin",
+     "bound_m": 0.0006722530737551594,
+     "sampled_observation_m": 0.0003286501794319382,
+     "passed": null
+    },
+    {
+     "object": "car.cabin",
+     "region": "cabin:mirror",
+     "bound_m": 0.0006722530737551594,
+     "sampled_observation_m": 0.0003286501794319382,
+     "passed": null
+    },
+    {
+     "object": "car.front_body",
+     "region": "front-body",
+     "bound_m": 0.000922736173996225,
+     "sampled_observation_m": 0.0001556012407803877,
+     "passed": null
+    },
+    {
+     "object": "car.front_body",
+     "region": "front-body:mirror",
+     "bound_m": 0.000922736173996225,
+     "sampled_observation_m": 0.0001556012407803877,
+     "passed": null
+    },
+    {
+     "object": "car.rear_body",
+     "region": "rear-body",
+     "bound_m": 0.000826495043441687,
+     "sampled_observation_m": 0.0002976589664257204,
+     "passed": null
+    },
+    {
+     "object": "car.rear_body",
+     "region": "rear-body:mirror",
+     "bound_m": 0.000826495043441687,
+     "sampled_observation_m": 0.0002976589664257204,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_left.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_left.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_right.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_right.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_left.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_left.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_right.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_right.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    }
+   ],
+   "largest_bound_m": 0.000922736173996225,
+   "shape": {
+    "passed": true,
+    "rows": [
+     {
+      "row": "E1",
+      "name": "overall_length_m",
+      "passed": true,
+      "measured": 4.3,
+      "expected": 4.3,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "body_width_m",
+      "passed": true,
+      "measured": 1.8,
+      "expected": 1.8,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "overall_height_m",
+      "passed": true,
+      "measured": 1.45,
+      "expected": 1.45,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "lowest_point_m",
+      "passed": true,
+      "measured": 0.14,
+      "expected": 0.14,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the roof's centre line is level at the overall height",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the roof's centre line is level at the overall height over the rear body",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the cabin stays at or below the overall height",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body stays at or below its highest knot (the cowl, 900 mm)",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear body stays at or below the overall height (second form: its highest knots are at the roof)",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front floor's edge is level at the ground clearance",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear floor's edge is level at the ground clearance",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the cabin stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear body stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body ends at the overall length",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B1",
+      "name": "rear body and cabin at the rear joint",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "cabin and front body at the cowl",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.cabin: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.cabin: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.front_body: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.front_body: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.rear_body: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.rear_body: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B2",
+      "name": "front arch: centre (leg midpoint) at the axle station",
+      "passed": true,
+      "measured": 3.45,
+      "expected": 3.45,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: crown above the axle station",
+      "passed": true,
+      "measured": 3.45,
+      "expected": 3.45,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: clearance at the crown",
+      "passed": true,
+      "measured": 0.05999999999999994,
+      "expected": 0.06,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: clearance everywhere at least its minimum",
+      "passed": true,
+      "measured": 0.04159982671570034,
+      "expected": 0.02,
+      "tolerance": 0.0
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: centre (leg midpoint) at the axle station",
+      "passed": true,
+      "measured": 0.85,
+      "expected": 0.85,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: crown above the axle station",
+      "passed": true,
+      "measured": 0.85,
+      "expected": 0.85,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: clearance at the crown",
+      "passed": true,
+      "measured": 0.05999999999999994,
+      "expected": 0.06,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: clearance everywhere at least its minimum",
+      "passed": true,
+      "measured": 0.04159982671570023,
+      "expected": 0.02,
+      "tolerance": 0.0
+     },
+     {
+      "row": "S1",
+      "name": "the body's extents about the centre plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: nose (bumper, nose)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0334280912342384
+     },
+     {
+      "row": "O2",
+      "name": "car.front_body: nose",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.5884432208459701
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: hood (front-arch-0, front-arch-1, front-arch-2, front-arch-3, front-arch-4)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.5785228083888414
+     },
+     {
+      "row": "O2",
+      "name": "car.front_body: hood",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.8482208966633119
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: windshield (windshield-high, windshield-low)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0045740423098903
+     },
+     {
+      "row": "O2",
+      "name": "car.cabin: windshield",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.596178664613398
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: roof (roof-rear, roof-front)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": null
+     },
+     {
+      "row": "O2",
+      "name": "car.cabin: roof",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": null
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: rear window (rear-arch-2, rear-arch-3, rear-arch-4)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.000000000000001
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: rear window",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.8482208966633102
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: deck (rear-arch-0, rear-arch-1)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.7540288247513771
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: deck",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: tail (tail, rear-bumper)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.3499999999999985
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: tail",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.6763474296492634
+     },
+     {
+      "row": "G1",
+      "name": "nose closure: end knots at the declared half gap",
+      "passed": true,
+      "tolerance": 1e-05,
+      "largest_departure_m": 5.000000000000013e-06,
+      "half_gap_m": 0.000125,
+      "gap_m": 0.00025
+     },
+     {
+      "row": "G2",
+      "name": "nose closure: limiting normals of the two halves along 'nose-closure'",
+      "passed": true,
+      "tolerance": 0.01,
+      "largest_angle_deg": 0.0,
+      "undefined_normals": []
+     },
+     {
+      "row": "SI",
+      "name": "nose closure: no self-intersection in the closing span nose-nose-closure",
+      "passed": true,
+      "columns_not_monotone": [],
+      "outward_signs": [
+       false
+      ],
+      "zero_outward_components": 31
+     },
+     {
+      "row": "G1",
+      "name": "tail closure: end knots at the declared half gap",
+      "passed": true,
+      "tolerance": 1e-05,
+      "largest_departure_m": 5.000000000000013e-06,
+      "half_gap_m": 0.000125,
+      "gap_m": 0.00025
+     },
+     {
+      "row": "G2",
+      "name": "tail closure: limiting normals of the two halves along 'tail-closure'",
+      "passed": true,
+      "tolerance": 0.01,
+      "largest_angle_deg": 0.0,
+      "undefined_normals": []
+     },
+     {
+      "row": "SI",
+      "name": "tail closure: no self-intersection in the closing span tail-closure-tail",
+      "passed": true,
+      "columns_not_monotone": [],
+      "outward_signs": [
+       false
+      ],
+      "zero_outward_components": 31
+     }
+    ],
+    "exclusions": 30
+   },
+   "units_and_frames": {
+    "envelope_E1": {
+     "overall_length": {
+      "measured_m": 4.3,
+      "source_m": 4.3,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "body_width": {
+      "measured_m": 1.8,
+      "source_m": 1.8,
+      "difference_m": -0.0,
+      "passed": true
+     },
+     "overall_height": {
+      "measured_m": 1.45,
+      "source_m": 1.45,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "ground_clearance": {
+      "measured_m": 0.14,
+      "source_m": 0.14,
+      "difference_m": 0.0,
+      "passed": true
+     }
+    },
+    "wheels_T3": {
+     "wheelbase": {
+      "measured_m": 2.6,
+      "source_m": 2.6,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "front_track": {
+      "measured_m": 1.55,
+      "source_m": 1.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "rear_track": {
+      "measured_m": 1.55,
+      "source_m": 1.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "hub_height": {
+      "measured_m": 0.31595,
+      "source_m": 0.31595,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "front_axle_station": {
+      "measured_m": 3.45,
+      "source_m": 3.45,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "rear_axle_station": {
+      "measured_m": 0.85,
+      "source_m": 0.85,
+      "difference_m": 0.0,
+      "passed": true
+     }
+    },
+    "passed": true
+   },
+   "identity": {
+    "every_node_has_source_identity": true,
+    "quality_changed_loft_count": 3,
+    "node_identities_equal": true,
+    "sidecar_objects_equal_apart_from_quality": true,
+    "passed": true
+   },
+   "budget": {
+    "tessellation_units": 977930,
+    "units_limit": 4000000,
+    "triangles": 563564,
+    "triangles_limit": 2000000,
+    "within_limits": true
+   },
+   "triangles_by_primitive": {
+    "car.cabin": [
+     58870,
+     58870
+    ],
+    "car.front_body": [
+     80736,
+     80736
+    ],
+    "car.rear_body": [
+     80736,
+     80736
+    ],
+    "car.wheel_front_left.tire": [
+     13824
+    ],
+    "car.wheel_front_left.wheel": [
+     16896
+    ],
+    "car.wheel_front_right.tire": [
+     13824
+    ],
+    "car.wheel_front_right.wheel": [
+     16896
+    ],
+    "car.wheel_rear_left.tire": [
+     13824
+    ],
+    "car.wheel_rear_left.wheel": [
+     16896
+    ],
+    "car.wheel_rear_right.tire": [
+     13824
+    ],
+    "car.wheel_rear_right.wheel": [
+     16896
+    ]
+   },
+   "passed": {
+    "fresh_and_repeatable": true,
+    "structure": true,
+    "normals": true,
+    "deviation": true,
+    "khronos": true,
+    "sidecar_names_glb": true,
+    "shape": true,
+    "units_and_frames": true,
+    "identity": true,
+    "budget": true
+   },
+   "seconds": 509.6
+  },
+  "wb2600-h1500-c45": {
+   "configuration": {
+    "wheelbase_mm": 2600,
+    "overall_height_mm": 1500,
+    "arch_crown_clearance_mm": 45
+   },
+   "revision": "sha256:8f8733e41607645bc1e454ddb7c7b848bafbac8ca651fcd13581276db79c4ec8",
+   "dimensions": {
+    "wheelbase": 2.6,
+    "front_overhang": 0.85,
+    "rear_overhang": 0.85,
+    "body_width": 1.8,
+    "overall_height": 1.5,
+    "ground_clearance": 0.14,
+    "tire_radius": 0.31595,
+    "arch_crown_clearance": 0.045,
+    "arch_minimum_clearance": 0.02,
+    "front_track": 1.55,
+    "rear_track": 1.55,
+    "hub_height": 0.31595,
+    "front_axle_station": 3.45,
+    "rear_axle_station": 0.85,
+    "closure_gap": 0.00025
+   },
+   "closure_gaps_m": {
+    "front_body": 0.00025,
+    "rear_body": 0.00025
+   },
+   "delivery": {
+    "glb_sha256": "41f4e73233e931ed3a159a50c81d97f4d76d1ef3366352afd8732528c709b095",
+    "glb_bytes": 14228960,
+    "sidecar_sha256": "1cea61d4ee20638b36c774d2ab5806718e02e3a108ca1bf052b3955c4f3914e6",
+    "sidecar_contract": "ontokin.semantic-export/0.4",
+    "sidecar_names_revision": true,
+    "second_delivery_identical": true
+   },
+   "delivery_checks": {
+    "verdicts": {
+     "structure": true,
+     "normals": true,
+     "deviation": true,
+     "khronos": true,
+     "sidecar_names_glb": true
+    },
+    "normals": {
+     "car.cabin": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.front_body": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.rear_body": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_left.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_left.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_right.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_right.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_left.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_left.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_right.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_right.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     }
+    },
+    "structure_problems": [],
+    "khronos": {
+     "validator_version": "2.0.0-dev.3.10",
+     "errors": 0,
+     "warnings": 0
+    }
+   },
+   "deviation_bound": [
+    {
+     "object": "car.cabin",
+     "region": "cabin",
+     "bound_m": 0.0007317942625902631,
+     "sampled_observation_m": 0.0003613619763395728,
+     "passed": null
+    },
+    {
+     "object": "car.cabin",
+     "region": "cabin:mirror",
+     "bound_m": 0.0007317942625902631,
+     "sampled_observation_m": 0.0003613619763395728,
+     "passed": null
+    },
+    {
+     "object": "car.front_body",
+     "region": "front-body",
+     "bound_m": 0.000922736173996225,
+     "sampled_observation_m": 0.0001556012407803877,
+     "passed": null
+    },
+    {
+     "object": "car.front_body",
+     "region": "front-body:mirror",
+     "bound_m": 0.000922736173996225,
+     "sampled_observation_m": 0.0001556012407803877,
+     "passed": null
+    },
+    {
+     "object": "car.rear_body",
+     "region": "rear-body",
+     "bound_m": 0.000826495043441687,
+     "sampled_observation_m": 0.00032658737858530697,
+     "passed": null
+    },
+    {
+     "object": "car.rear_body",
+     "region": "rear-body:mirror",
+     "bound_m": 0.000826495043441687,
+     "sampled_observation_m": 0.00032658737858530697,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_left.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_left.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_right.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_right.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_left.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_left.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_right.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_right.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    }
+   ],
+   "largest_bound_m": 0.000922736173996225,
+   "shape": {
+    "passed": true,
+    "rows": [
+     {
+      "row": "E1",
+      "name": "overall_length_m",
+      "passed": true,
+      "measured": 4.3,
+      "expected": 4.3,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "body_width_m",
+      "passed": true,
+      "measured": 1.8,
+      "expected": 1.8,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "overall_height_m",
+      "passed": true,
+      "measured": 1.5,
+      "expected": 1.5,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "lowest_point_m",
+      "passed": true,
+      "measured": 0.14,
+      "expected": 0.14,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the roof's centre line is level at the overall height",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the roof's centre line is level at the overall height over the rear body",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the cabin stays at or below the overall height",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body stays at or below its highest knot (the cowl, 900 mm)",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear body stays at or below the overall height (second form: its highest knots are at the roof)",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front floor's edge is level at the ground clearance",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear floor's edge is level at the ground clearance",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the cabin stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear body stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body ends at the overall length",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B1",
+      "name": "rear body and cabin at the rear joint",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "cabin and front body at the cowl",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.cabin: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.cabin: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.front_body: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.front_body: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.rear_body: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.rear_body: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B2",
+      "name": "front arch: centre (leg midpoint) at the axle station",
+      "passed": true,
+      "measured": 3.45,
+      "expected": 3.45,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: crown above the axle station",
+      "passed": true,
+      "measured": 3.45,
+      "expected": 3.45,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: clearance at the crown",
+      "passed": true,
+      "measured": 0.04500000000000004,
+      "expected": 0.045,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: clearance everywhere at least its minimum",
+      "passed": true,
+      "measured": 0.027334049968355922,
+      "expected": 0.02,
+      "tolerance": 0.0
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: centre (leg midpoint) at the axle station",
+      "passed": true,
+      "measured": 0.85,
+      "expected": 0.85,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: crown above the axle station",
+      "passed": true,
+      "measured": 0.85,
+      "expected": 0.85,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: clearance at the crown",
+      "passed": true,
+      "measured": 0.04500000000000004,
+      "expected": 0.045,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: clearance everywhere at least its minimum",
+      "passed": true,
+      "measured": 0.027334049968356033,
+      "expected": 0.02,
+      "tolerance": 0.0
+     },
+     {
+      "row": "S1",
+      "name": "the body's extents about the centre plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: nose (bumper, nose)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0690846513977788
+     },
+     {
+      "row": "O2",
+      "name": "car.front_body: nose",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.603686824532733
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: hood (front-arch-0, front-arch-1, front-arch-2, front-arch-3, front-arch-4)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.61157777822745
+     },
+     {
+      "row": "O2",
+      "name": "car.front_body: hood",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.8423461056822521
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: windshield (windshield-high, windshield-low)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0002612330198546
+     },
+     {
+      "row": "O2",
+      "name": "car.cabin: windshield",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.5961786646133966
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: roof (roof-rear, roof-front)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": null
+     },
+     {
+      "row": "O2",
+      "name": "car.cabin: roof",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": null
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: rear window (rear-arch-2, rear-arch-3, rear-arch-4)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0000000000000013
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: rear window",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.8423461056822547
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: deck (rear-arch-0, rear-arch-1)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.7540288247513751
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: deck",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: tail (tail, rear-bumper)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.3499999999999985
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: tail",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.6905810460963344
+     },
+     {
+      "row": "G1",
+      "name": "nose closure: end knots at the declared half gap",
+      "passed": true,
+      "tolerance": 1e-05,
+      "largest_departure_m": 5.000000000000013e-06,
+      "half_gap_m": 0.000125,
+      "gap_m": 0.00025
+     },
+     {
+      "row": "G2",
+      "name": "nose closure: limiting normals of the two halves along 'nose-closure'",
+      "passed": true,
+      "tolerance": 0.01,
+      "largest_angle_deg": 0.0,
+      "undefined_normals": []
+     },
+     {
+      "row": "SI",
+      "name": "nose closure: no self-intersection in the closing span nose-nose-closure",
+      "passed": true,
+      "columns_not_monotone": [],
+      "outward_signs": [
+       false
+      ],
+      "zero_outward_components": 31
+     },
+     {
+      "row": "G1",
+      "name": "tail closure: end knots at the declared half gap",
+      "passed": true,
+      "tolerance": 1e-05,
+      "largest_departure_m": 5.000000000000013e-06,
+      "half_gap_m": 0.000125,
+      "gap_m": 0.00025
+     },
+     {
+      "row": "G2",
+      "name": "tail closure: limiting normals of the two halves along 'tail-closure'",
+      "passed": true,
+      "tolerance": 0.01,
+      "largest_angle_deg": 0.0,
+      "undefined_normals": []
+     },
+     {
+      "row": "SI",
+      "name": "tail closure: no self-intersection in the closing span tail-closure-tail",
+      "passed": true,
+      "columns_not_monotone": [],
+      "outward_signs": [
+       false
+      ],
+      "zero_outward_components": 31
+     }
+    ],
+    "exclusions": 30
+   },
+   "units_and_frames": {
+    "envelope_E1": {
+     "overall_length": {
+      "measured_m": 4.3,
+      "source_m": 4.3,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "body_width": {
+      "measured_m": 1.8,
+      "source_m": 1.8,
+      "difference_m": -0.0,
+      "passed": true
+     },
+     "overall_height": {
+      "measured_m": 1.5,
+      "source_m": 1.5,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "ground_clearance": {
+      "measured_m": 0.14,
+      "source_m": 0.14,
+      "difference_m": 0.0,
+      "passed": true
+     }
+    },
+    "wheels_T3": {
+     "wheelbase": {
+      "measured_m": 2.6,
+      "source_m": 2.6,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "front_track": {
+      "measured_m": 1.55,
+      "source_m": 1.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "rear_track": {
+      "measured_m": 1.55,
+      "source_m": 1.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "hub_height": {
+      "measured_m": 0.31595,
+      "source_m": 0.31595,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "front_axle_station": {
+      "measured_m": 3.45,
+      "source_m": 3.45,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "rear_axle_station": {
+      "measured_m": 0.85,
+      "source_m": 0.85,
+      "difference_m": 0.0,
+      "passed": true
+     }
+    },
+    "passed": true
+   },
+   "identity": {
+    "every_node_has_source_identity": true,
+    "quality_changed_loft_count": 3,
+    "node_identities_equal": true,
+    "sidecar_objects_equal_apart_from_quality": true,
+    "passed": true
+   },
+   "budget": {
+    "tessellation_units": 977930,
+    "units_limit": 4000000,
+    "triangles": 563564,
+    "triangles_limit": 2000000,
+    "within_limits": true
+   },
+   "triangles_by_primitive": {
+    "car.cabin": [
+     58870,
+     58870
+    ],
+    "car.front_body": [
+     80736,
+     80736
+    ],
+    "car.rear_body": [
+     80736,
+     80736
+    ],
+    "car.wheel_front_left.tire": [
+     13824
+    ],
+    "car.wheel_front_left.wheel": [
+     16896
+    ],
+    "car.wheel_front_right.tire": [
+     13824
+    ],
+    "car.wheel_front_right.wheel": [
+     16896
+    ],
+    "car.wheel_rear_left.tire": [
+     13824
+    ],
+    "car.wheel_rear_left.wheel": [
+     16896
+    ],
+    "car.wheel_rear_right.tire": [
+     13824
+    ],
+    "car.wheel_rear_right.wheel": [
+     16896
+    ]
+   },
+   "passed": {
+    "fresh_and_repeatable": true,
+    "structure": true,
+    "normals": true,
+    "deviation": true,
+    "khronos": true,
+    "sidecar_names_glb": true,
+    "shape": true,
+    "units_and_frames": true,
+    "identity": true,
+    "budget": true
+   },
+   "seconds": 504.9
+  },
+  "wb2600-h1500-c60": {
+   "configuration": {
+    "wheelbase_mm": 2600,
+    "overall_height_mm": 1500,
+    "arch_crown_clearance_mm": 60
+   },
+   "revision": "sha256:d2e471b53357d7ec81aff2ebae83846716e2b16a576decf7752b9254e8fcce7d",
+   "dimensions": {
+    "wheelbase": 2.6,
+    "front_overhang": 0.85,
+    "rear_overhang": 0.85,
+    "body_width": 1.8,
+    "overall_height": 1.5,
+    "ground_clearance": 0.14,
+    "tire_radius": 0.31595,
+    "arch_crown_clearance": 0.06,
+    "arch_minimum_clearance": 0.02,
+    "front_track": 1.55,
+    "rear_track": 1.55,
+    "hub_height": 0.31595,
+    "front_axle_station": 3.45,
+    "rear_axle_station": 0.85,
+    "closure_gap": 0.00025
+   },
+   "closure_gaps_m": {
+    "front_body": 0.00025,
+    "rear_body": 0.00025
+   },
+   "delivery": {
+    "glb_sha256": "9a3cc3f0cb95448296185bc837b8d9952bf83c6926eb18441888a423e2e93fde",
+    "glb_bytes": 14228956,
+    "sidecar_sha256": "d2c0b71aef06f903970ecd67e0383cee51504d6ea3a276925d57f29660a328dc",
+    "sidecar_contract": "ontokin.semantic-export/0.4",
+    "sidecar_names_revision": true,
+    "second_delivery_identical": true
+   },
+   "delivery_checks": {
+    "verdicts": {
+     "structure": true,
+     "normals": true,
+     "deviation": true,
+     "khronos": true,
+     "sidecar_names_glb": true
+    },
+    "normals": {
+     "car.cabin": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.front_body": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.rear_body": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_left.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_left.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_right.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_right.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_left.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_left.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_right.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_right.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     }
+    },
+    "structure_problems": [],
+    "khronos": {
+     "validator_version": "2.0.0-dev.3.10",
+     "errors": 0,
+     "warnings": 0
+    }
+   },
+   "deviation_bound": [
+    {
+     "object": "car.cabin",
+     "region": "cabin",
+     "bound_m": 0.0007310985448082321,
+     "sampled_observation_m": 0.00036135849202533393,
+     "passed": null
+    },
+    {
+     "object": "car.cabin",
+     "region": "cabin:mirror",
+     "bound_m": 0.0007310985448082321,
+     "sampled_observation_m": 0.00036135849202533393,
+     "passed": null
+    },
+    {
+     "object": "car.front_body",
+     "region": "front-body",
+     "bound_m": 0.000922736173996225,
+     "sampled_observation_m": 0.0001556012407803877,
+     "passed": null
+    },
+    {
+     "object": "car.front_body",
+     "region": "front-body:mirror",
+     "bound_m": 0.000922736173996225,
+     "sampled_observation_m": 0.0001556012407803877,
+     "passed": null
+    },
+    {
+     "object": "car.rear_body",
+     "region": "rear-body",
+     "bound_m": 0.000826495043441687,
+     "sampled_observation_m": 0.00032659836838512405,
+     "passed": null
+    },
+    {
+     "object": "car.rear_body",
+     "region": "rear-body:mirror",
+     "bound_m": 0.000826495043441687,
+     "sampled_observation_m": 0.00032659836838512405,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_left.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_left.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_right.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_right.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_left.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_left.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_right.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_right.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    }
+   ],
+   "largest_bound_m": 0.000922736173996225,
+   "shape": {
+    "passed": true,
+    "rows": [
+     {
+      "row": "E1",
+      "name": "overall_length_m",
+      "passed": true,
+      "measured": 4.3,
+      "expected": 4.3,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "body_width_m",
+      "passed": true,
+      "measured": 1.8,
+      "expected": 1.8,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "overall_height_m",
+      "passed": true,
+      "measured": 1.5,
+      "expected": 1.5,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "lowest_point_m",
+      "passed": true,
+      "measured": 0.14,
+      "expected": 0.14,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the roof's centre line is level at the overall height",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the roof's centre line is level at the overall height over the rear body",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the cabin stays at or below the overall height",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body stays at or below its highest knot (the cowl, 900 mm)",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear body stays at or below the overall height (second form: its highest knots are at the roof)",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front floor's edge is level at the ground clearance",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear floor's edge is level at the ground clearance",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the cabin stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear body stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body ends at the overall length",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B1",
+      "name": "rear body and cabin at the rear joint",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "cabin and front body at the cowl",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.cabin: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.cabin: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.front_body: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.front_body: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.rear_body: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.rear_body: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B2",
+      "name": "front arch: centre (leg midpoint) at the axle station",
+      "passed": true,
+      "measured": 3.45,
+      "expected": 3.45,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: crown above the axle station",
+      "passed": true,
+      "measured": 3.45,
+      "expected": 3.45,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: clearance at the crown",
+      "passed": true,
+      "measured": 0.05999999999999994,
+      "expected": 0.06,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: clearance everywhere at least its minimum",
+      "passed": true,
+      "measured": 0.04159982671570034,
+      "expected": 0.02,
+      "tolerance": 0.0
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: centre (leg midpoint) at the axle station",
+      "passed": true,
+      "measured": 0.85,
+      "expected": 0.85,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: crown above the axle station",
+      "passed": true,
+      "measured": 0.85,
+      "expected": 0.85,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: clearance at the crown",
+      "passed": true,
+      "measured": 0.05999999999999994,
+      "expected": 0.06,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: clearance everywhere at least its minimum",
+      "passed": true,
+      "measured": 0.04159982671570023,
+      "expected": 0.02,
+      "tolerance": 0.0
+     },
+     {
+      "row": "S1",
+      "name": "the body's extents about the centre plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: nose (bumper, nose)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0334280912342384
+     },
+     {
+      "row": "O2",
+      "name": "car.front_body: nose",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.5884432208459701
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: hood (front-arch-0, front-arch-1, front-arch-2, front-arch-3, front-arch-4)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.5785228083888414
+     },
+     {
+      "row": "O2",
+      "name": "car.front_body: hood",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.8482208966633119
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: windshield (windshield-high, windshield-low)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0002612330198526
+     },
+     {
+      "row": "O2",
+      "name": "car.cabin: windshield",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.596178664613398
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: roof (roof-rear, roof-front)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": null
+     },
+     {
+      "row": "O2",
+      "name": "car.cabin: roof",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": null
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: rear window (rear-arch-2, rear-arch-3, rear-arch-4)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.000000000000001
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: rear window",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.8482208966633102
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: deck (rear-arch-0, rear-arch-1)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.7540288247513771
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: deck",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: tail (tail, rear-bumper)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.3499999999999985
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: tail",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.6763474296492634
+     },
+     {
+      "row": "G1",
+      "name": "nose closure: end knots at the declared half gap",
+      "passed": true,
+      "tolerance": 1e-05,
+      "largest_departure_m": 5.000000000000013e-06,
+      "half_gap_m": 0.000125,
+      "gap_m": 0.00025
+     },
+     {
+      "row": "G2",
+      "name": "nose closure: limiting normals of the two halves along 'nose-closure'",
+      "passed": true,
+      "tolerance": 0.01,
+      "largest_angle_deg": 0.0,
+      "undefined_normals": []
+     },
+     {
+      "row": "SI",
+      "name": "nose closure: no self-intersection in the closing span nose-nose-closure",
+      "passed": true,
+      "columns_not_monotone": [],
+      "outward_signs": [
+       false
+      ],
+      "zero_outward_components": 31
+     },
+     {
+      "row": "G1",
+      "name": "tail closure: end knots at the declared half gap",
+      "passed": true,
+      "tolerance": 1e-05,
+      "largest_departure_m": 5.000000000000013e-06,
+      "half_gap_m": 0.000125,
+      "gap_m": 0.00025
+     },
+     {
+      "row": "G2",
+      "name": "tail closure: limiting normals of the two halves along 'tail-closure'",
+      "passed": true,
+      "tolerance": 0.01,
+      "largest_angle_deg": 0.0,
+      "undefined_normals": []
+     },
+     {
+      "row": "SI",
+      "name": "tail closure: no self-intersection in the closing span tail-closure-tail",
+      "passed": true,
+      "columns_not_monotone": [],
+      "outward_signs": [
+       false
+      ],
+      "zero_outward_components": 31
+     }
+    ],
+    "exclusions": 30
+   },
+   "units_and_frames": {
+    "envelope_E1": {
+     "overall_length": {
+      "measured_m": 4.3,
+      "source_m": 4.3,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "body_width": {
+      "measured_m": 1.8,
+      "source_m": 1.8,
+      "difference_m": -0.0,
+      "passed": true
+     },
+     "overall_height": {
+      "measured_m": 1.5,
+      "source_m": 1.5,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "ground_clearance": {
+      "measured_m": 0.14,
+      "source_m": 0.14,
+      "difference_m": 0.0,
+      "passed": true
+     }
+    },
+    "wheels_T3": {
+     "wheelbase": {
+      "measured_m": 2.6,
+      "source_m": 2.6,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "front_track": {
+      "measured_m": 1.55,
+      "source_m": 1.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "rear_track": {
+      "measured_m": 1.55,
+      "source_m": 1.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "hub_height": {
+      "measured_m": 0.31595,
+      "source_m": 0.31595,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "front_axle_station": {
+      "measured_m": 3.45,
+      "source_m": 3.45,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "rear_axle_station": {
+      "measured_m": 0.85,
+      "source_m": 0.85,
+      "difference_m": 0.0,
+      "passed": true
+     }
+    },
+    "passed": true
+   },
+   "identity": {
+    "every_node_has_source_identity": true,
+    "quality_changed_loft_count": 3,
+    "node_identities_equal": true,
+    "sidecar_objects_equal_apart_from_quality": true,
+    "passed": true
+   },
+   "budget": {
+    "tessellation_units": 977930,
+    "units_limit": 4000000,
+    "triangles": 563564,
+    "triangles_limit": 2000000,
+    "within_limits": true
+   },
+   "triangles_by_primitive": {
+    "car.cabin": [
+     58870,
+     58870
+    ],
+    "car.front_body": [
+     80736,
+     80736
+    ],
+    "car.rear_body": [
+     80736,
+     80736
+    ],
+    "car.wheel_front_left.tire": [
+     13824
+    ],
+    "car.wheel_front_left.wheel": [
+     16896
+    ],
+    "car.wheel_front_right.tire": [
+     13824
+    ],
+    "car.wheel_front_right.wheel": [
+     16896
+    ],
+    "car.wheel_rear_left.tire": [
+     13824
+    ],
+    "car.wheel_rear_left.wheel": [
+     16896
+    ],
+    "car.wheel_rear_right.tire": [
+     13824
+    ],
+    "car.wheel_rear_right.wheel": [
+     16896
+    ]
+   },
+   "passed": {
+    "fresh_and_repeatable": true,
+    "structure": true,
+    "normals": true,
+    "deviation": true,
+    "khronos": true,
+    "sidecar_names_glb": true,
+    "shape": true,
+    "units_and_frames": true,
+    "identity": true,
+    "budget": true
+   },
+   "seconds": 505.7
+  },
+  "wb2700-h1450-c45": {
+   "configuration": {
+    "wheelbase_mm": 2700,
+    "overall_height_mm": 1450,
+    "arch_crown_clearance_mm": 45
+   },
+   "revision": "sha256:e8197dc2be7e3a2bc570af996c51540e8af7555f1eda3c24c292b9b9f4cc966c",
+   "dimensions": {
+    "wheelbase": 2.7,
+    "front_overhang": 0.85,
+    "rear_overhang": 0.85,
+    "body_width": 1.8,
+    "overall_height": 1.45,
+    "ground_clearance": 0.14,
+    "tire_radius": 0.31595,
+    "arch_crown_clearance": 0.045,
+    "arch_minimum_clearance": 0.02,
+    "front_track": 1.55,
+    "rear_track": 1.55,
+    "hub_height": 0.31595,
+    "front_axle_station": 3.5500000000000003,
+    "rear_axle_station": 0.85,
+    "closure_gap": 0.00025
+   },
+   "closure_gaps_m": {
+    "front_body": 0.00025,
+    "rear_body": 0.00025
+   },
+   "delivery": {
+    "glb_sha256": "23585498985ce02666bb8dff03a0d1661bbd4390aff2d0cac9c936111d508e74",
+    "glb_bytes": 14229100,
+    "sidecar_sha256": "089358262a4473357b3699cae4337d70a9b5d7c99905c255ed1767aa5b3b8df6",
+    "sidecar_contract": "ontokin.semantic-export/0.4",
+    "sidecar_names_revision": true,
+    "second_delivery_identical": true
+   },
+   "delivery_checks": {
+    "verdicts": {
+     "structure": true,
+     "normals": true,
+     "deviation": true,
+     "khronos": true,
+     "sidecar_names_glb": true
+    },
+    "normals": {
+     "car.cabin": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.front_body": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.rear_body": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_left.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_left.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_right.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_right.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_left.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_left.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_right.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_right.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     }
+    },
+    "structure_problems": [],
+    "khronos": {
+     "validator_version": "2.0.0-dev.3.10",
+     "errors": 0,
+     "warnings": 0
+    }
+   },
+   "deviation_bound": [
+    {
+     "object": "car.cabin",
+     "region": "cabin",
+     "bound_m": 0.0006754940489887091,
+     "sampled_observation_m": 0.0003286633217634705,
+     "passed": null
+    },
+    {
+     "object": "car.cabin",
+     "region": "cabin:mirror",
+     "bound_m": 0.0006754940489887091,
+     "sampled_observation_m": 0.0003286633217634705,
+     "passed": null
+    },
+    {
+     "object": "car.front_body",
+     "region": "front-body",
+     "bound_m": 0.000922736173996225,
+     "sampled_observation_m": 0.00015537399670671252,
+     "passed": null
+    },
+    {
+     "object": "car.front_body",
+     "region": "front-body:mirror",
+     "bound_m": 0.000922736173996225,
+     "sampled_observation_m": 0.00015537399670671252,
+     "passed": null
+    },
+    {
+     "object": "car.rear_body",
+     "region": "rear-body",
+     "bound_m": 0.000826495043441687,
+     "sampled_observation_m": 0.00029765674477994213,
+     "passed": null
+    },
+    {
+     "object": "car.rear_body",
+     "region": "rear-body:mirror",
+     "bound_m": 0.000826495043441687,
+     "sampled_observation_m": 0.00029765674477994213,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_left.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_left.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_right.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_right.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_left.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_left.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_right.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_right.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    }
+   ],
+   "largest_bound_m": 0.000922736173996225,
+   "shape": {
+    "passed": true,
+    "rows": [
+     {
+      "row": "E1",
+      "name": "overall_length_m",
+      "passed": true,
+      "measured": 4.4,
+      "expected": 4.4,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "body_width_m",
+      "passed": true,
+      "measured": 1.8,
+      "expected": 1.8,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "overall_height_m",
+      "passed": true,
+      "measured": 1.45,
+      "expected": 1.45,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "lowest_point_m",
+      "passed": true,
+      "measured": 0.14,
+      "expected": 0.14,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the roof's centre line is level at the overall height",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the roof's centre line is level at the overall height over the rear body",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the cabin stays at or below the overall height",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body stays at or below its highest knot (the cowl, 900 mm)",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear body stays at or below the overall height (second form: its highest knots are at the roof)",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front floor's edge is level at the ground clearance",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear floor's edge is level at the ground clearance",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the cabin stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear body stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body ends at the overall length",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B1",
+      "name": "rear body and cabin at the rear joint",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "cabin and front body at the cowl",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.cabin: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.cabin: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.front_body: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.front_body: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.rear_body: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.rear_body: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B2",
+      "name": "front arch: centre (leg midpoint) at the axle station",
+      "passed": true,
+      "measured": 3.5500000000000003,
+      "expected": 3.5500000000000003,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: crown above the axle station",
+      "passed": true,
+      "measured": 3.5500000000000003,
+      "expected": 3.5500000000000003,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: clearance at the crown",
+      "passed": true,
+      "measured": 0.04500000000000004,
+      "expected": 0.045,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: clearance everywhere at least its minimum",
+      "passed": true,
+      "measured": 0.02733404996835548,
+      "expected": 0.02,
+      "tolerance": 0.0
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: centre (leg midpoint) at the axle station",
+      "passed": true,
+      "measured": 0.85,
+      "expected": 0.85,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: crown above the axle station",
+      "passed": true,
+      "measured": 0.85,
+      "expected": 0.85,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: clearance at the crown",
+      "passed": true,
+      "measured": 0.04500000000000004,
+      "expected": 0.045,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: clearance everywhere at least its minimum",
+      "passed": true,
+      "measured": 0.027334049968356033,
+      "expected": 0.02,
+      "tolerance": 0.0
+     },
+     {
+      "row": "S1",
+      "name": "the body's extents about the centre plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: nose (bumper, nose)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0690846513977799
+     },
+     {
+      "row": "O2",
+      "name": "car.front_body: nose",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.603686824532733
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: hood (front-arch-0, front-arch-1, front-arch-2, front-arch-3, front-arch-4)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.61157777822745
+     },
+     {
+      "row": "O2",
+      "name": "car.front_body: hood",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.8423461056822521
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: windshield (windshield-high, windshield-low)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0045740423098912
+     },
+     {
+      "row": "O2",
+      "name": "car.cabin: windshield",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.5961786646133966
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: roof (roof-rear, roof-front)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": null
+     },
+     {
+      "row": "O2",
+      "name": "car.cabin: roof",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": null
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: rear window (rear-arch-2, rear-arch-3, rear-arch-4)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0000000000000013
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: rear window",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.8423461056822547
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: deck (rear-arch-0, rear-arch-1)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.7540288247513751
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: deck",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: tail (tail, rear-bumper)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.3499999999999985
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: tail",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.6905810460963344
+     },
+     {
+      "row": "G1",
+      "name": "nose closure: end knots at the declared half gap",
+      "passed": true,
+      "tolerance": 1e-05,
+      "largest_departure_m": 5.000000000000013e-06,
+      "half_gap_m": 0.000125,
+      "gap_m": 0.00025
+     },
+     {
+      "row": "G2",
+      "name": "nose closure: limiting normals of the two halves along 'nose-closure'",
+      "passed": true,
+      "tolerance": 0.01,
+      "largest_angle_deg": 0.0,
+      "undefined_normals": []
+     },
+     {
+      "row": "SI",
+      "name": "nose closure: no self-intersection in the closing span nose-nose-closure",
+      "passed": true,
+      "columns_not_monotone": [],
+      "outward_signs": [
+       false
+      ],
+      "zero_outward_components": 31
+     },
+     {
+      "row": "G1",
+      "name": "tail closure: end knots at the declared half gap",
+      "passed": true,
+      "tolerance": 1e-05,
+      "largest_departure_m": 5.000000000000013e-06,
+      "half_gap_m": 0.000125,
+      "gap_m": 0.00025
+     },
+     {
+      "row": "G2",
+      "name": "tail closure: limiting normals of the two halves along 'tail-closure'",
+      "passed": true,
+      "tolerance": 0.01,
+      "largest_angle_deg": 0.0,
+      "undefined_normals": []
+     },
+     {
+      "row": "SI",
+      "name": "tail closure: no self-intersection in the closing span tail-closure-tail",
+      "passed": true,
+      "columns_not_monotone": [],
+      "outward_signs": [
+       false
+      ],
+      "zero_outward_components": 31
+     }
+    ],
+    "exclusions": 30
+   },
+   "units_and_frames": {
+    "envelope_E1": {
+     "overall_length": {
+      "measured_m": 4.4,
+      "source_m": 4.4,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "body_width": {
+      "measured_m": 1.8,
+      "source_m": 1.8,
+      "difference_m": -0.0,
+      "passed": true
+     },
+     "overall_height": {
+      "measured_m": 1.45,
+      "source_m": 1.45,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "ground_clearance": {
+      "measured_m": 0.14,
+      "source_m": 0.14,
+      "difference_m": 0.0,
+      "passed": true
+     }
+    },
+    "wheels_T3": {
+     "wheelbase": {
+      "measured_m": 2.7,
+      "source_m": 2.7,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "front_track": {
+      "measured_m": 1.55,
+      "source_m": 1.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "rear_track": {
+      "measured_m": 1.55,
+      "source_m": 1.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "hub_height": {
+      "measured_m": 0.31595,
+      "source_m": 0.31595,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "front_axle_station": {
+      "measured_m": 3.55,
+      "source_m": 3.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "rear_axle_station": {
+      "measured_m": 0.85,
+      "source_m": 0.85,
+      "difference_m": 0.0,
+      "passed": true
+     }
+    },
+    "passed": true
+   },
+   "identity": {
+    "every_node_has_source_identity": true,
+    "quality_changed_loft_count": 3,
+    "node_identities_equal": true,
+    "sidecar_objects_equal_apart_from_quality": true,
+    "passed": true
+   },
+   "budget": {
+    "tessellation_units": 977930,
+    "units_limit": 4000000,
+    "triangles": 563564,
+    "triangles_limit": 2000000,
+    "within_limits": true
+   },
+   "triangles_by_primitive": {
+    "car.cabin": [
+     58870,
+     58870
+    ],
+    "car.front_body": [
+     80736,
+     80736
+    ],
+    "car.rear_body": [
+     80736,
+     80736
+    ],
+    "car.wheel_front_left.tire": [
+     13824
+    ],
+    "car.wheel_front_left.wheel": [
+     16896
+    ],
+    "car.wheel_front_right.tire": [
+     13824
+    ],
+    "car.wheel_front_right.wheel": [
+     16896
+    ],
+    "car.wheel_rear_left.tire": [
+     13824
+    ],
+    "car.wheel_rear_left.wheel": [
+     16896
+    ],
+    "car.wheel_rear_right.tire": [
+     13824
+    ],
+    "car.wheel_rear_right.wheel": [
+     16896
+    ]
+   },
+   "passed": {
+    "fresh_and_repeatable": true,
+    "structure": true,
+    "normals": true,
+    "deviation": true,
+    "khronos": true,
+    "sidecar_names_glb": true,
+    "shape": true,
+    "units_and_frames": true,
+    "identity": true,
+    "budget": true
+   },
+   "seconds": 507.2
+  },
+  "wb2700-h1450-c60": {
+   "configuration": {
+    "wheelbase_mm": 2700,
+    "overall_height_mm": 1450,
+    "arch_crown_clearance_mm": 60
+   },
+   "revision": "sha256:da18abda0e199bb6de7bc203e7e151fbc439512d84b04f51bf768e9f6ee7011e",
+   "dimensions": {
+    "wheelbase": 2.7,
+    "front_overhang": 0.85,
+    "rear_overhang": 0.85,
+    "body_width": 1.8,
+    "overall_height": 1.45,
+    "ground_clearance": 0.14,
+    "tire_radius": 0.31595,
+    "arch_crown_clearance": 0.06,
+    "arch_minimum_clearance": 0.02,
+    "front_track": 1.55,
+    "rear_track": 1.55,
+    "hub_height": 0.31595,
+    "front_axle_station": 3.5500000000000003,
+    "rear_axle_station": 0.85,
+    "closure_gap": 0.00025
+   },
+   "closure_gaps_m": {
+    "front_body": 0.00025,
+    "rear_body": 0.00025
+   },
+   "delivery": {
+    "glb_sha256": "fa21f7b535fe1a7a0224e516dd9d56bad5edcddb6e30b43dd71deaad0ffbd88a",
+    "glb_bytes": 14229104,
+    "sidecar_sha256": "f8b7a4825aca45f5b0428d5f30a8373bbdafbe70f1db21399e24d34d118e78fd",
+    "sidecar_contract": "ontokin.semantic-export/0.4",
+    "sidecar_names_revision": true,
+    "second_delivery_identical": true
+   },
+   "delivery_checks": {
+    "verdicts": {
+     "structure": true,
+     "normals": true,
+     "deviation": true,
+     "khronos": true,
+     "sidecar_names_glb": true
+    },
+    "normals": {
+     "car.cabin": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.front_body": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.rear_body": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_left.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_left.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_right.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_right.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_left.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_left.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_right.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_right.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     }
+    },
+    "structure_problems": [],
+    "khronos": {
+     "validator_version": "2.0.0-dev.3.10",
+     "errors": 0,
+     "warnings": 0
+    }
+   },
+   "deviation_bound": [
+    {
+     "object": "car.cabin",
+     "region": "cabin",
+     "bound_m": 0.0006747331945114536,
+     "sampled_observation_m": 0.00032866129844670567,
+     "passed": null
+    },
+    {
+     "object": "car.cabin",
+     "region": "cabin:mirror",
+     "bound_m": 0.0006747331945114536,
+     "sampled_observation_m": 0.00032866129844670567,
+     "passed": null
+    },
+    {
+     "object": "car.front_body",
+     "region": "front-body",
+     "bound_m": 0.000922736173996225,
+     "sampled_observation_m": 0.00015537399670671252,
+     "passed": null
+    },
+    {
+     "object": "car.front_body",
+     "region": "front-body:mirror",
+     "bound_m": 0.000922736173996225,
+     "sampled_observation_m": 0.00015537399670671252,
+     "passed": null
+    },
+    {
+     "object": "car.rear_body",
+     "region": "rear-body",
+     "bound_m": 0.000826495043441687,
+     "sampled_observation_m": 0.0002976589664257204,
+     "passed": null
+    },
+    {
+     "object": "car.rear_body",
+     "region": "rear-body:mirror",
+     "bound_m": 0.000826495043441687,
+     "sampled_observation_m": 0.0002976589664257204,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_left.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_left.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_right.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_right.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_left.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_left.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_right.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_right.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    }
+   ],
+   "largest_bound_m": 0.000922736173996225,
+   "shape": {
+    "passed": true,
+    "rows": [
+     {
+      "row": "E1",
+      "name": "overall_length_m",
+      "passed": true,
+      "measured": 4.4,
+      "expected": 4.4,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "body_width_m",
+      "passed": true,
+      "measured": 1.8,
+      "expected": 1.8,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "overall_height_m",
+      "passed": true,
+      "measured": 1.45,
+      "expected": 1.45,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "lowest_point_m",
+      "passed": true,
+      "measured": 0.14,
+      "expected": 0.14,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the roof's centre line is level at the overall height",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the roof's centre line is level at the overall height over the rear body",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the cabin stays at or below the overall height",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body stays at or below its highest knot (the cowl, 900 mm)",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear body stays at or below the overall height (second form: its highest knots are at the roof)",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front floor's edge is level at the ground clearance",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear floor's edge is level at the ground clearance",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the cabin stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear body stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body ends at the overall length",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B1",
+      "name": "rear body and cabin at the rear joint",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "cabin and front body at the cowl",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.cabin: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.cabin: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.front_body: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.front_body: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.rear_body: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.rear_body: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B2",
+      "name": "front arch: centre (leg midpoint) at the axle station",
+      "passed": true,
+      "measured": 3.5500000000000003,
+      "expected": 3.5500000000000003,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: crown above the axle station",
+      "passed": true,
+      "measured": 3.5500000000000003,
+      "expected": 3.5500000000000003,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: clearance at the crown",
+      "passed": true,
+      "measured": 0.05999999999999994,
+      "expected": 0.06,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: clearance everywhere at least its minimum",
+      "passed": true,
+      "measured": 0.041599826715699895,
+      "expected": 0.02,
+      "tolerance": 0.0
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: centre (leg midpoint) at the axle station",
+      "passed": true,
+      "measured": 0.85,
+      "expected": 0.85,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: crown above the axle station",
+      "passed": true,
+      "measured": 0.85,
+      "expected": 0.85,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: clearance at the crown",
+      "passed": true,
+      "measured": 0.05999999999999994,
+      "expected": 0.06,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: clearance everywhere at least its minimum",
+      "passed": true,
+      "measured": 0.04159982671570023,
+      "expected": 0.02,
+      "tolerance": 0.0
+     },
+     {
+      "row": "S1",
+      "name": "the body's extents about the centre plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: nose (bumper, nose)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0334280912342397
+     },
+     {
+      "row": "O2",
+      "name": "car.front_body: nose",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.5884432208459701
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: hood (front-arch-0, front-arch-1, front-arch-2, front-arch-3, front-arch-4)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.5785228083888414
+     },
+     {
+      "row": "O2",
+      "name": "car.front_body: hood",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.8482208966633119
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: windshield (windshield-high, windshield-low)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0045740423098914
+     },
+     {
+      "row": "O2",
+      "name": "car.cabin: windshield",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.5961786646133995
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: roof (roof-rear, roof-front)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": null
+     },
+     {
+      "row": "O2",
+      "name": "car.cabin: roof",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": null
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: rear window (rear-arch-2, rear-arch-3, rear-arch-4)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.000000000000001
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: rear window",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.8482208966633102
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: deck (rear-arch-0, rear-arch-1)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.7540288247513771
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: deck",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: tail (tail, rear-bumper)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.3499999999999985
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: tail",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.6763474296492634
+     },
+     {
+      "row": "G1",
+      "name": "nose closure: end knots at the declared half gap",
+      "passed": true,
+      "tolerance": 1e-05,
+      "largest_departure_m": 5.000000000000013e-06,
+      "half_gap_m": 0.000125,
+      "gap_m": 0.00025
+     },
+     {
+      "row": "G2",
+      "name": "nose closure: limiting normals of the two halves along 'nose-closure'",
+      "passed": true,
+      "tolerance": 0.01,
+      "largest_angle_deg": 0.0,
+      "undefined_normals": []
+     },
+     {
+      "row": "SI",
+      "name": "nose closure: no self-intersection in the closing span nose-nose-closure",
+      "passed": true,
+      "columns_not_monotone": [],
+      "outward_signs": [
+       false
+      ],
+      "zero_outward_components": 31
+     },
+     {
+      "row": "G1",
+      "name": "tail closure: end knots at the declared half gap",
+      "passed": true,
+      "tolerance": 1e-05,
+      "largest_departure_m": 5.000000000000013e-06,
+      "half_gap_m": 0.000125,
+      "gap_m": 0.00025
+     },
+     {
+      "row": "G2",
+      "name": "tail closure: limiting normals of the two halves along 'tail-closure'",
+      "passed": true,
+      "tolerance": 0.01,
+      "largest_angle_deg": 0.0,
+      "undefined_normals": []
+     },
+     {
+      "row": "SI",
+      "name": "tail closure: no self-intersection in the closing span tail-closure-tail",
+      "passed": true,
+      "columns_not_monotone": [],
+      "outward_signs": [
+       false
+      ],
+      "zero_outward_components": 31
+     }
+    ],
+    "exclusions": 30
+   },
+   "units_and_frames": {
+    "envelope_E1": {
+     "overall_length": {
+      "measured_m": 4.4,
+      "source_m": 4.4,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "body_width": {
+      "measured_m": 1.8,
+      "source_m": 1.8,
+      "difference_m": -0.0,
+      "passed": true
+     },
+     "overall_height": {
+      "measured_m": 1.45,
+      "source_m": 1.45,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "ground_clearance": {
+      "measured_m": 0.14,
+      "source_m": 0.14,
+      "difference_m": 0.0,
+      "passed": true
+     }
+    },
+    "wheels_T3": {
+     "wheelbase": {
+      "measured_m": 2.7,
+      "source_m": 2.7,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "front_track": {
+      "measured_m": 1.55,
+      "source_m": 1.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "rear_track": {
+      "measured_m": 1.55,
+      "source_m": 1.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "hub_height": {
+      "measured_m": 0.31595,
+      "source_m": 0.31595,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "front_axle_station": {
+      "measured_m": 3.55,
+      "source_m": 3.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "rear_axle_station": {
+      "measured_m": 0.85,
+      "source_m": 0.85,
+      "difference_m": 0.0,
+      "passed": true
+     }
+    },
+    "passed": true
+   },
+   "identity": {
+    "every_node_has_source_identity": true,
+    "quality_changed_loft_count": 3,
+    "node_identities_equal": true,
+    "sidecar_objects_equal_apart_from_quality": true,
+    "passed": true
+   },
+   "budget": {
+    "tessellation_units": 977930,
+    "units_limit": 4000000,
+    "triangles": 563564,
+    "triangles_limit": 2000000,
+    "within_limits": true
+   },
+   "triangles_by_primitive": {
+    "car.cabin": [
+     58870,
+     58870
+    ],
+    "car.front_body": [
+     80736,
+     80736
+    ],
+    "car.rear_body": [
+     80736,
+     80736
+    ],
+    "car.wheel_front_left.tire": [
+     13824
+    ],
+    "car.wheel_front_left.wheel": [
+     16896
+    ],
+    "car.wheel_front_right.tire": [
+     13824
+    ],
+    "car.wheel_front_right.wheel": [
+     16896
+    ],
+    "car.wheel_rear_left.tire": [
+     13824
+    ],
+    "car.wheel_rear_left.wheel": [
+     16896
+    ],
+    "car.wheel_rear_right.tire": [
+     13824
+    ],
+    "car.wheel_rear_right.wheel": [
+     16896
+    ]
+   },
+   "passed": {
+    "fresh_and_repeatable": true,
+    "structure": true,
+    "normals": true,
+    "deviation": true,
+    "khronos": true,
+    "sidecar_names_glb": true,
+    "shape": true,
+    "units_and_frames": true,
+    "identity": true,
+    "budget": true
+   },
+   "seconds": 506.1
+  },
+  "wb2700-h1500-c45": {
+   "configuration": {
+    "wheelbase_mm": 2700,
+    "overall_height_mm": 1500,
+    "arch_crown_clearance_mm": 45
+   },
+   "revision": "sha256:41c190dd5693eecf236961bd5b933b860c43f740efde4f4279b8c8531071b22b",
+   "dimensions": {
+    "wheelbase": 2.7,
+    "front_overhang": 0.85,
+    "rear_overhang": 0.85,
+    "body_width": 1.8,
+    "overall_height": 1.5,
+    "ground_clearance": 0.14,
+    "tire_radius": 0.31595,
+    "arch_crown_clearance": 0.045,
+    "arch_minimum_clearance": 0.02,
+    "front_track": 1.55,
+    "rear_track": 1.55,
+    "hub_height": 0.31595,
+    "front_axle_station": 3.5500000000000003,
+    "rear_axle_station": 0.85,
+    "closure_gap": 0.00025
+   },
+   "closure_gaps_m": {
+    "front_body": 0.00025,
+    "rear_body": 0.00025
+   },
+   "delivery": {
+    "glb_sha256": "ab41b09dc3d2d1045b4b988f1a3e8468d0a9a0a6afe781e867ef2e3dcdd5a152",
+    "glb_bytes": 14229040,
+    "sidecar_sha256": "736e2b949d4da231c969a620c4c0fc5e98ed81771f1dd1eb2ced1c2adb1ffd19",
+    "sidecar_contract": "ontokin.semantic-export/0.4",
+    "sidecar_names_revision": true,
+    "second_delivery_identical": true
+   },
+   "delivery_checks": {
+    "verdicts": {
+     "structure": true,
+     "normals": true,
+     "deviation": true,
+     "khronos": true,
+     "sidecar_names_glb": true
+    },
+    "normals": {
+     "car.cabin": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.front_body": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.rear_body": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_left.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_left.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_right.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_right.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_left.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_left.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_right.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_right.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     }
+    },
+    "structure_problems": [],
+    "khronos": {
+     "validator_version": "2.0.0-dev.3.10",
+     "errors": 0,
+     "warnings": 0
+    }
+   },
+   "deviation_bound": [
+    {
+     "object": "car.cabin",
+     "region": "cabin",
+     "bound_m": 0.0007341712537917433,
+     "sampled_observation_m": 0.0003613757019975119,
+     "passed": null
+    },
+    {
+     "object": "car.cabin",
+     "region": "cabin:mirror",
+     "bound_m": 0.0007341712537917433,
+     "sampled_observation_m": 0.0003613757019975119,
+     "passed": null
+    },
+    {
+     "object": "car.front_body",
+     "region": "front-body",
+     "bound_m": 0.000922736173996225,
+     "sampled_observation_m": 0.00015537399670671252,
+     "passed": null
+    },
+    {
+     "object": "car.front_body",
+     "region": "front-body:mirror",
+     "bound_m": 0.000922736173996225,
+     "sampled_observation_m": 0.00015537399670671252,
+     "passed": null
+    },
+    {
+     "object": "car.rear_body",
+     "region": "rear-body",
+     "bound_m": 0.000826495043441687,
+     "sampled_observation_m": 0.00032658737858530697,
+     "passed": null
+    },
+    {
+     "object": "car.rear_body",
+     "region": "rear-body:mirror",
+     "bound_m": 0.000826495043441687,
+     "sampled_observation_m": 0.00032658737858530697,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_left.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_left.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_right.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_right.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_left.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_left.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_right.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_right.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    }
+   ],
+   "largest_bound_m": 0.000922736173996225,
+   "shape": {
+    "passed": true,
+    "rows": [
+     {
+      "row": "E1",
+      "name": "overall_length_m",
+      "passed": true,
+      "measured": 4.4,
+      "expected": 4.4,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "body_width_m",
+      "passed": true,
+      "measured": 1.8,
+      "expected": 1.8,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "overall_height_m",
+      "passed": true,
+      "measured": 1.5,
+      "expected": 1.5,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "lowest_point_m",
+      "passed": true,
+      "measured": 0.14,
+      "expected": 0.14,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the roof's centre line is level at the overall height",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the roof's centre line is level at the overall height over the rear body",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the cabin stays at or below the overall height",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body stays at or below its highest knot (the cowl, 900 mm)",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear body stays at or below the overall height (second form: its highest knots are at the roof)",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front floor's edge is level at the ground clearance",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear floor's edge is level at the ground clearance",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the cabin stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear body stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body ends at the overall length",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B1",
+      "name": "rear body and cabin at the rear joint",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "cabin and front body at the cowl",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.cabin: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.cabin: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.front_body: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.front_body: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.rear_body: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.rear_body: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B2",
+      "name": "front arch: centre (leg midpoint) at the axle station",
+      "passed": true,
+      "measured": 3.5500000000000003,
+      "expected": 3.5500000000000003,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: crown above the axle station",
+      "passed": true,
+      "measured": 3.5500000000000003,
+      "expected": 3.5500000000000003,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: clearance at the crown",
+      "passed": true,
+      "measured": 0.04500000000000004,
+      "expected": 0.045,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: clearance everywhere at least its minimum",
+      "passed": true,
+      "measured": 0.02733404996835548,
+      "expected": 0.02,
+      "tolerance": 0.0
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: centre (leg midpoint) at the axle station",
+      "passed": true,
+      "measured": 0.85,
+      "expected": 0.85,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: crown above the axle station",
+      "passed": true,
+      "measured": 0.85,
+      "expected": 0.85,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: clearance at the crown",
+      "passed": true,
+      "measured": 0.04500000000000004,
+      "expected": 0.045,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: clearance everywhere at least its minimum",
+      "passed": true,
+      "measured": 0.027334049968356033,
+      "expected": 0.02,
+      "tolerance": 0.0
+     },
+     {
+      "row": "S1",
+      "name": "the body's extents about the centre plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: nose (bumper, nose)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0690846513977799
+     },
+     {
+      "row": "O2",
+      "name": "car.front_body: nose",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.603686824532733
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: hood (front-arch-0, front-arch-1, front-arch-2, front-arch-3, front-arch-4)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.61157777822745
+     },
+     {
+      "row": "O2",
+      "name": "car.front_body: hood",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.8423461056822521
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: windshield (windshield-high, windshield-low)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0002612330198535
+     },
+     {
+      "row": "O2",
+      "name": "car.cabin: windshield",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.5961786646133966
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: roof (roof-rear, roof-front)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": null
+     },
+     {
+      "row": "O2",
+      "name": "car.cabin: roof",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": null
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: rear window (rear-arch-2, rear-arch-3, rear-arch-4)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0000000000000013
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: rear window",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.8423461056822547
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: deck (rear-arch-0, rear-arch-1)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.7540288247513751
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: deck",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: tail (tail, rear-bumper)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.3499999999999985
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: tail",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.6905810460963344
+     },
+     {
+      "row": "G1",
+      "name": "nose closure: end knots at the declared half gap",
+      "passed": true,
+      "tolerance": 1e-05,
+      "largest_departure_m": 5.000000000000013e-06,
+      "half_gap_m": 0.000125,
+      "gap_m": 0.00025
+     },
+     {
+      "row": "G2",
+      "name": "nose closure: limiting normals of the two halves along 'nose-closure'",
+      "passed": true,
+      "tolerance": 0.01,
+      "largest_angle_deg": 0.0,
+      "undefined_normals": []
+     },
+     {
+      "row": "SI",
+      "name": "nose closure: no self-intersection in the closing span nose-nose-closure",
+      "passed": true,
+      "columns_not_monotone": [],
+      "outward_signs": [
+       false
+      ],
+      "zero_outward_components": 31
+     },
+     {
+      "row": "G1",
+      "name": "tail closure: end knots at the declared half gap",
+      "passed": true,
+      "tolerance": 1e-05,
+      "largest_departure_m": 5.000000000000013e-06,
+      "half_gap_m": 0.000125,
+      "gap_m": 0.00025
+     },
+     {
+      "row": "G2",
+      "name": "tail closure: limiting normals of the two halves along 'tail-closure'",
+      "passed": true,
+      "tolerance": 0.01,
+      "largest_angle_deg": 0.0,
+      "undefined_normals": []
+     },
+     {
+      "row": "SI",
+      "name": "tail closure: no self-intersection in the closing span tail-closure-tail",
+      "passed": true,
+      "columns_not_monotone": [],
+      "outward_signs": [
+       false
+      ],
+      "zero_outward_components": 31
+     }
+    ],
+    "exclusions": 30
+   },
+   "units_and_frames": {
+    "envelope_E1": {
+     "overall_length": {
+      "measured_m": 4.4,
+      "source_m": 4.4,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "body_width": {
+      "measured_m": 1.8,
+      "source_m": 1.8,
+      "difference_m": -0.0,
+      "passed": true
+     },
+     "overall_height": {
+      "measured_m": 1.5,
+      "source_m": 1.5,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "ground_clearance": {
+      "measured_m": 0.14,
+      "source_m": 0.14,
+      "difference_m": 0.0,
+      "passed": true
+     }
+    },
+    "wheels_T3": {
+     "wheelbase": {
+      "measured_m": 2.7,
+      "source_m": 2.7,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "front_track": {
+      "measured_m": 1.55,
+      "source_m": 1.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "rear_track": {
+      "measured_m": 1.55,
+      "source_m": 1.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "hub_height": {
+      "measured_m": 0.31595,
+      "source_m": 0.31595,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "front_axle_station": {
+      "measured_m": 3.55,
+      "source_m": 3.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "rear_axle_station": {
+      "measured_m": 0.85,
+      "source_m": 0.85,
+      "difference_m": 0.0,
+      "passed": true
+     }
+    },
+    "passed": true
+   },
+   "identity": {
+    "every_node_has_source_identity": true,
+    "quality_changed_loft_count": 3,
+    "node_identities_equal": true,
+    "sidecar_objects_equal_apart_from_quality": true,
+    "passed": true
+   },
+   "budget": {
+    "tessellation_units": 977930,
+    "units_limit": 4000000,
+    "triangles": 563564,
+    "triangles_limit": 2000000,
+    "within_limits": true
+   },
+   "triangles_by_primitive": {
+    "car.cabin": [
+     58870,
+     58870
+    ],
+    "car.front_body": [
+     80736,
+     80736
+    ],
+    "car.rear_body": [
+     80736,
+     80736
+    ],
+    "car.wheel_front_left.tire": [
+     13824
+    ],
+    "car.wheel_front_left.wheel": [
+     16896
+    ],
+    "car.wheel_front_right.tire": [
+     13824
+    ],
+    "car.wheel_front_right.wheel": [
+     16896
+    ],
+    "car.wheel_rear_left.tire": [
+     13824
+    ],
+    "car.wheel_rear_left.wheel": [
+     16896
+    ],
+    "car.wheel_rear_right.tire": [
+     13824
+    ],
+    "car.wheel_rear_right.wheel": [
+     16896
+    ]
+   },
+   "passed": {
+    "fresh_and_repeatable": true,
+    "structure": true,
+    "normals": true,
+    "deviation": true,
+    "khronos": true,
+    "sidecar_names_glb": true,
+    "shape": true,
+    "units_and_frames": true,
+    "identity": true,
+    "budget": true
+   },
+   "seconds": 503.7
+  },
+  "wb2700-h1500-c60": {
+   "configuration": {
+    "wheelbase_mm": 2700,
+    "overall_height_mm": 1500,
+    "arch_crown_clearance_mm": 60
+   },
+   "revision": "sha256:a0af2e4f8b1727ecdfd3c279c2ae68c382645d809fe8cbe9639cad765a1abb9d",
+   "dimensions": {
+    "wheelbase": 2.7,
+    "front_overhang": 0.85,
+    "rear_overhang": 0.85,
+    "body_width": 1.8,
+    "overall_height": 1.5,
+    "ground_clearance": 0.14,
+    "tire_radius": 0.31595,
+    "arch_crown_clearance": 0.06,
+    "arch_minimum_clearance": 0.02,
+    "front_track": 1.55,
+    "rear_track": 1.55,
+    "hub_height": 0.31595,
+    "front_axle_station": 3.5500000000000003,
+    "rear_axle_station": 0.85,
+    "closure_gap": 0.00025
+   },
+   "closure_gaps_m": {
+    "front_body": 0.00025,
+    "rear_body": 0.00025
+   },
+   "delivery": {
+    "glb_sha256": "858307e70c9701f37f1a964aa477f547321892e093f6f958dc76e4ef3222159d",
+    "glb_bytes": 14229044,
+    "sidecar_sha256": "80d9a338e73fdbe8ca4cfa57e6f775ec234163896d681d5bb53511864caa33f3",
+    "sidecar_contract": "ontokin.semantic-export/0.4",
+    "sidecar_names_revision": true,
+    "second_delivery_identical": true
+   },
+   "delivery_checks": {
+    "verdicts": {
+     "structure": true,
+     "normals": true,
+     "deviation": true,
+     "khronos": true,
+     "sidecar_names_glb": true
+    },
+    "normals": {
+     "car.cabin": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.front_body": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.rear_body": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_left.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_left.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_right.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_front_right.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_left.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_left.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_right.tire": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 54.462320500388856,
+      "back_facing_triangles": 0,
+      "problems": []
+     },
+     "car.wheel_rear_right.wheel": {
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": 38.659808086841906,
+      "back_facing_triangles": 0,
+      "problems": []
+     }
+    },
+    "structure_problems": [],
+    "khronos": {
+     "validator_version": "2.0.0-dev.3.10",
+     "errors": 0,
+     "warnings": 0
+    }
+   },
+   "deviation_bound": [
+    {
+     "object": "car.cabin",
+     "region": "cabin",
+     "bound_m": 0.0007334490058420504,
+     "sampled_observation_m": 0.000361372891057249,
+     "passed": null
+    },
+    {
+     "object": "car.cabin",
+     "region": "cabin:mirror",
+     "bound_m": 0.0007334490058420504,
+     "sampled_observation_m": 0.000361372891057249,
+     "passed": null
+    },
+    {
+     "object": "car.front_body",
+     "region": "front-body",
+     "bound_m": 0.000922736173996225,
+     "sampled_observation_m": 0.00015537399670671252,
+     "passed": null
+    },
+    {
+     "object": "car.front_body",
+     "region": "front-body:mirror",
+     "bound_m": 0.000922736173996225,
+     "sampled_observation_m": 0.00015537399670671252,
+     "passed": null
+    },
+    {
+     "object": "car.rear_body",
+     "region": "rear-body",
+     "bound_m": 0.000826495043441687,
+     "sampled_observation_m": 0.00032659836838512405,
+     "passed": null
+    },
+    {
+     "object": "car.rear_body",
+     "region": "rear-body:mirror",
+     "bound_m": 0.000826495043441687,
+     "sampled_observation_m": 0.00032659836838512405,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_left.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_left.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_right.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_front_right.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_left.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_left.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_right.tire",
+     "region": "tire",
+     "bound_m": 0.0005025836123599627,
+     "sampled_observation_m": 0.00013318851395008782,
+     "passed": null
+    },
+    {
+     "object": "car.wheel_rear_right.wheel",
+     "region": "wheel",
+     "bound_m": 0.0004485682230933909,
+     "sampled_observation_m": 9.891174800346913e-05,
+     "passed": null
+    }
+   ],
+   "largest_bound_m": 0.000922736173996225,
+   "shape": {
+    "passed": true,
+    "rows": [
+     {
+      "row": "E1",
+      "name": "overall_length_m",
+      "passed": true,
+      "measured": 4.4,
+      "expected": 4.4,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "body_width_m",
+      "passed": true,
+      "measured": 1.8,
+      "expected": 1.8,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "overall_height_m",
+      "passed": true,
+      "measured": 1.5,
+      "expected": 1.5,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E1",
+      "name": "lowest_point_m",
+      "passed": true,
+      "measured": 0.14,
+      "expected": 0.14,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the roof's centre line is level at the overall height",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the roof's centre line is level at the overall height over the rear body",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the cabin stays at or below the overall height",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body stays at or below its highest knot (the cowl, 900 mm)",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear body stays at or below the overall height (second form: its highest knots are at the roof)",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front floor's edge is level at the ground clearance",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear floor's edge is level at the ground clearance",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the cabin stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the rear body stays within the half width",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "E2",
+      "name": "the front body ends at the overall length",
+      "passed": true,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B1",
+      "name": "rear body and cabin at the rear joint",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "cabin and front body at the cowl",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.cabin: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.cabin: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.front_body: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.front_body: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B1",
+      "name": "car.rear_body: mirror boundary 'top-centre' lies in the plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "S1",
+      "name": "car.rear_body: the reflected half is the reflection of the source half",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "B2",
+      "name": "front arch: centre (leg midpoint) at the axle station",
+      "passed": true,
+      "measured": 3.5500000000000003,
+      "expected": 3.5500000000000003,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: crown above the axle station",
+      "passed": true,
+      "measured": 3.5500000000000003,
+      "expected": 3.5500000000000003,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: clearance at the crown",
+      "passed": true,
+      "measured": 0.05999999999999994,
+      "expected": 0.06,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "front arch: clearance everywhere at least its minimum",
+      "passed": true,
+      "measured": 0.041599826715699895,
+      "expected": 0.02,
+      "tolerance": 0.0
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: centre (leg midpoint) at the axle station",
+      "passed": true,
+      "measured": 0.85,
+      "expected": 0.85,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: crown above the axle station",
+      "passed": true,
+      "measured": 0.85,
+      "expected": 0.85,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: clearance at the crown",
+      "passed": true,
+      "measured": 0.05999999999999994,
+      "expected": 0.06,
+      "tolerance": 0.0005
+     },
+     {
+      "row": "B2",
+      "name": "rear arch: clearance everywhere at least its minimum",
+      "passed": true,
+      "measured": 0.04159982671570023,
+      "expected": 0.02,
+      "tolerance": 0.0
+     },
+     {
+      "row": "S1",
+      "name": "the body's extents about the centre plane",
+      "passed": true,
+      "tolerance": 1e-05
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: nose (bumper, nose)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0334280912342397
+     },
+     {
+      "row": "O2",
+      "name": "car.front_body: nose",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.5884432208459701
+     },
+     {
+      "row": "O1",
+      "name": "car.front_body: hood (front-arch-0, front-arch-1, front-arch-2, front-arch-3, front-arch-4)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.5785228083888414
+     },
+     {
+      "row": "O2",
+      "name": "car.front_body: hood",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.8482208966633119
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: windshield (windshield-high, windshield-low)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0002612330198535
+     },
+     {
+      "row": "O2",
+      "name": "car.cabin: windshield",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.5961786646133995
+     },
+     {
+      "row": "O1",
+      "name": "car.cabin: roof (roof-rear, roof-front)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": null
+     },
+     {
+      "row": "O2",
+      "name": "car.cabin: roof",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": null
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: every interior section belongs to exactly one region",
+      "passed": true,
+      "sections_not_covered_once": []
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: rear window (rear-arch-2, rear-arch-3, rear-arch-4)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.000000000000001
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: rear window",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.8482208966633102
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: deck (rear-arch-0, rear-arch-1)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.7540288247513771
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: deck",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.0
+     },
+     {
+      "row": "O1",
+      "name": "car.rear_body: tail (tail, rear-bumper)",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 1.3499999999999985
+     },
+     {
+      "row": "O2",
+      "name": "car.rear_body: tail",
+      "passed": true,
+      "tolerance": 0.5,
+      "smallest_ratio": 0.6763474296492634
+     },
+     {
+      "row": "G1",
+      "name": "nose closure: end knots at the declared half gap",
+      "passed": true,
+      "tolerance": 1e-05,
+      "largest_departure_m": 5.000000000000013e-06,
+      "half_gap_m": 0.000125,
+      "gap_m": 0.00025
+     },
+     {
+      "row": "G2",
+      "name": "nose closure: limiting normals of the two halves along 'nose-closure'",
+      "passed": true,
+      "tolerance": 0.01,
+      "largest_angle_deg": 0.0,
+      "undefined_normals": []
+     },
+     {
+      "row": "SI",
+      "name": "nose closure: no self-intersection in the closing span nose-nose-closure",
+      "passed": true,
+      "columns_not_monotone": [],
+      "outward_signs": [
+       false
+      ],
+      "zero_outward_components": 31
+     },
+     {
+      "row": "G1",
+      "name": "tail closure: end knots at the declared half gap",
+      "passed": true,
+      "tolerance": 1e-05,
+      "largest_departure_m": 5.000000000000013e-06,
+      "half_gap_m": 0.000125,
+      "gap_m": 0.00025
+     },
+     {
+      "row": "G2",
+      "name": "tail closure: limiting normals of the two halves along 'tail-closure'",
+      "passed": true,
+      "tolerance": 0.01,
+      "largest_angle_deg": 0.0,
+      "undefined_normals": []
+     },
+     {
+      "row": "SI",
+      "name": "tail closure: no self-intersection in the closing span tail-closure-tail",
+      "passed": true,
+      "columns_not_monotone": [],
+      "outward_signs": [
+       false
+      ],
+      "zero_outward_components": 31
+     }
+    ],
+    "exclusions": 30
+   },
+   "units_and_frames": {
+    "envelope_E1": {
+     "overall_length": {
+      "measured_m": 4.4,
+      "source_m": 4.4,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "body_width": {
+      "measured_m": 1.8,
+      "source_m": 1.8,
+      "difference_m": -0.0,
+      "passed": true
+     },
+     "overall_height": {
+      "measured_m": 1.5,
+      "source_m": 1.5,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "ground_clearance": {
+      "measured_m": 0.14,
+      "source_m": 0.14,
+      "difference_m": 0.0,
+      "passed": true
+     }
+    },
+    "wheels_T3": {
+     "wheelbase": {
+      "measured_m": 2.7,
+      "source_m": 2.7,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "front_track": {
+      "measured_m": 1.55,
+      "source_m": 1.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "rear_track": {
+      "measured_m": 1.55,
+      "source_m": 1.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "hub_height": {
+      "measured_m": 0.31595,
+      "source_m": 0.31595,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "front_axle_station": {
+      "measured_m": 3.55,
+      "source_m": 3.55,
+      "difference_m": 0.0,
+      "passed": true
+     },
+     "rear_axle_station": {
+      "measured_m": 0.85,
+      "source_m": 0.85,
+      "difference_m": 0.0,
+      "passed": true
+     }
+    },
+    "passed": true
+   },
+   "identity": {
+    "every_node_has_source_identity": true,
+    "quality_changed_loft_count": 3,
+    "node_identities_equal": true,
+    "sidecar_objects_equal_apart_from_quality": true,
+    "passed": true
+   },
+   "budget": {
+    "tessellation_units": 977930,
+    "units_limit": 4000000,
+    "triangles": 563564,
+    "triangles_limit": 2000000,
+    "within_limits": true
+   },
+   "triangles_by_primitive": {
+    "car.cabin": [
+     58870,
+     58870
+    ],
+    "car.front_body": [
+     80736,
+     80736
+    ],
+    "car.rear_body": [
+     80736,
+     80736
+    ],
+    "car.wheel_front_left.tire": [
+     13824
+    ],
+    "car.wheel_front_left.wheel": [
+     16896
+    ],
+    "car.wheel_front_right.tire": [
+     13824
+    ],
+    "car.wheel_front_right.wheel": [
+     16896
+    ],
+    "car.wheel_rear_left.tire": [
+     13824
+    ],
+    "car.wheel_rear_left.wheel": [
+     16896
+    ],
+    "car.wheel_rear_right.tire": [
+     13824
+    ],
+    "car.wheel_rear_right.wheel": [
+     16896
+    ]
+   },
+   "passed": {
+    "fresh_and_repeatable": true,
+    "structure": true,
+    "normals": true,
+    "deviation": true,
+    "khronos": true,
+    "sidecar_names_glb": true,
+    "shape": true,
+    "units_and_frames": true,
+    "identity": true,
+    "budget": true
+   },
+   "seconds": 505.0
+  }
+ },
+ "passed": true
+}

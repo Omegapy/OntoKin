@@ -196,8 +196,9 @@ HELP = {
         "path (e.g. {\"path\": \"wheel_tire.tire.outer_radius\"}) with fields [\"values\"], and edit the literal it "
         "names. The GLB is ontokin.parametric-glb/0.1, the sidecar ontokin.semantic-export/0.2. An edit making the "
         "geometry invalid (a self-crossing profile, an open closed solid, zero thickness) is refused. Tessellation has "
-        "its own budget (4,000,000 units, 2,000,000 triangles). A knot's or a section's joint may be \"bounded\": no "
-        "overshoot beyond its neighbours (sidecar 0.3)."),
+        "its own budget (4,000,000 units, 2,000,000 triangles). Joints: \"bounded\", knot or section (no overshoot; "
+        "sidecar 0.3); \"knotwise\", inner section (each knot bounded by its own handles; 0.4); \"square\", end "
+        "section (meets the mirror plane smoothly; 0.4)."),
     "construction": (
         "instantiate adds one placeable component as a new part of an assembly, as one edit: {\"request_id\": ..., "
         "\"expected_revision\": ..., \"assembly\": <a top-level object>, \"component\": <a class of the project>, "

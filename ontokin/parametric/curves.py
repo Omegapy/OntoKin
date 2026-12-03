@@ -142,5 +142,75 @@ def section_factors(columns_by_point, joint_of):
     return factors
 
 
+def _limit_interval(column, j, c):
+    """Section 4.7: the interval of a column's tangent at interior section j in coordinate c, which is
+    section 4.6's limit written as a set; it always contains zero."""
+    d0 = column[j][c] - column[j - 1][c]
+    d1 = column[j + 1][c] - column[j][c]
+    if d0 * d1 <= 0:
+        return 0.0, 0.0
+    m = 3 * min(abs(d0), abs(d1))
+    return (0.0, m) if d1 > 0 else (-m, 0.0)
+
+
+def _closest(value, low, high):
+    return min(max(value, low), high)
+
+
+def apply_section_joints(controls, tangents, section_joints, knot_joints, closed):
+    """The knotwise and square section joints (SPECIFICATION.md, section 4.7, C280), applied in place to
+    the across-section tangents ``tangents[segment][i][section]`` that ``across`` gave. A loft that names
+    neither value is left exactly as it was.
+
+    At an interior knotwise section, each smooth or bounded knot with two handles P + e and P - e takes
+    the tangent closest to the smooth rule's for which the knot and both handles can meet their limits,
+    settled first; the change of its offset is then the closest for which they do. Every other control
+    point (an end knot of an open profile and its handle, a sharp knot and its handles) is limited on its
+    own interval. At a square end every column keeps its one-sided tangent with the station component
+    set to zero."""
+    count = len(section_joints)
+    if not any(joint in ("knotwise", "square") for joint in section_joints):
+        return
+    seg_count = len(controls[0])
+    n = len(knot_joints)
+    columns = {(seg, i): [controls[s][seg][i] for s in range(count)] for seg in range(seg_count) for i in range(4)}
+    groups = []
+    for k in range(n):
+        knot = [key for key in ((k, 0) if k < seg_count else None,
+                                ((k - 1) % n, 3) if (k > 0 or closed) else None) if key is not None]
+        out = (k, 1) if k < seg_count else None
+        inc = ((k - 1) % n, 2) if (k > 0 or closed) else None
+        groups.append((knot, out, inc, out is not None and inc is not None and knot_joints[k] != "sharp"))
+    for j in range(1, count - 1):
+        if section_joints[j] != "knotwise":
+            continue
+        smooth = {key: scale(sub(col[j + 1], col[j - 1]), 0.5) for key, col in columns.items()}
+        for knot, out, inc, paired in groups:
+            if paired:
+                t_knot, t_offset = [], []
+                for c in range(3):
+                    lo_k, hi_k = _limit_interval(columns[knot[0]], j, c)
+                    lo_o, hi_o = _limit_interval(columns[out], j, c)
+                    lo_i, hi_i = _limit_interval(columns[inc], j, c)
+                    t = _closest(smooth[knot[0]][c], max(lo_k, (lo_o + lo_i) / 2), min(hi_k, (hi_o + hi_i) / 2))
+                    e = _closest(smooth[out][c] - smooth[knot[0]][c], max(lo_o - t, t - hi_i), min(hi_o - t, t - lo_i))
+                    t_knot.append(t)
+                    t_offset.append(e)
+                for seg, i in knot:
+                    tangents[seg][i][j] = tuple(t_knot)
+                tangents[out[0]][out[1]][j] = tuple(t + e for t, e in zip(t_knot, t_offset))
+                tangents[inc[0]][inc[1]][j] = tuple(t - e for t, e in zip(t_knot, t_offset))
+            else:
+                for seg, i in knot + [h for h in (out, inc) if h is not None]:
+                    tangents[seg][i][j] = tuple(_closest(smooth[(seg, i)][c], *_limit_interval(columns[(seg, i)], j, c))
+                                                for c in range(3))
+    for j in (0, count - 1):
+        if section_joints[j] == "square":
+            for seg in range(seg_count):
+                for i in range(4):
+                    t = tangents[seg][i][j]
+                    tangents[seg][i][j] = (t[0], t[1], 0.0)
+
+
 def dot(a, b):
     return sum(x * y for x, y in zip(a, b))

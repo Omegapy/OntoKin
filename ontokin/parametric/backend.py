@@ -12,7 +12,7 @@ import math
 from dataclasses import dataclass, field
 
 from . import QUANTIZATION_TERM_M, ParametricError
-from .curves import section_factors, across, add, cross, derivative, first_bound_x, norm, point, scale, second_bound, segments, signed_area, sub
+from .curves import apply_section_joints, section_factors, across, add, cross, derivative, first_bound_x, norm, point, scale, second_bound, segments, signed_area, sub
 
 
 @dataclass
@@ -186,6 +186,7 @@ class NativeBackend:
         factors = section_factors(columns, lambda j: sections[j].get("joint", "smooth"))
         tangents = [[across([controls[s][seg][i] for s in range(len(sections))], factors) for i in range(4)]
                     for seg in range(seg_count)]                              # [segment][i][section]
+        apply_section_joints(controls, tangents, [s.get("joint", "smooth") for s in sections], joints, closed)
         # Every region of a declared open surface is double-sided, a capped loft with an opening
         # included (review 2, M3; SPECIFICATION section 8).
         region = Region(name, recipe["material"], double_sided=recipe["declared_kind"] == "open_surface")

@@ -1,0 +1,248 @@
+{
+ "schema": "ontokin.c280.checks/1",
+ "task": "C280 TASK-042",
+ "owner_cost_notice": "Told to the owner in the session before the run, on 2026-12-02 at about 20:25 (America/Denver): one run of tools/check_local.py --full at the candidate's code revision, about 30 to 35 minutes of machine time, expected to fail only by main's known baseline of one unit test and three skips.",
+ "code_final_revision": "a10185f5: the product (ontokin, tools, tests, examples) is unchanged from c7ee3aee to the candidate; later commits change records and the scope's own scripts only",
+ "executor": "a clean detached worktree ../OntoKin-worktrees/c280-check at the candidate's revision, its own .venv (python-verification ready) and the visual-verification profile prepared in place with Node 22.23.5; CPython 3.12.13, macOS-26.6.2-arm64-arm-64bit",
+ "routine_driver": {
+  "command": "PATH=<node@22>/bin:$PATH .venv/bin/python tools/check_local.py --full --timeout 14400 --output-dir ../OntoKin-local/c280/checks/driver-a10185f5",
+  "revision": "a10185f5a65833790ca87ae4d336b2d017056fd3",
+  "profile": "full",
+  "roles": [
+   "core",
+   "visual"
+  ],
+  "started_at": "2026-12-03T03:26:16.565613+00:00",
+  "finished_at": "2026-12-03T03:58:02.640244+00:00",
+  "duration_seconds": 1905.815,
+  "status": "failed",
+  "exit_code": 1,
+  "git_revision_unchanged": true,
+  "source_unchanged": true,
+  "not_executed_steps": [],
+  "steps": {
+   "unit-tests": {
+    "status": "failed",
+    "seconds": 1712.333
+   },
+   "source": {
+    "status": "passed",
+    "seconds": 0.494
+   },
+   "agent": {
+    "status": "passed",
+    "seconds": 0.724
+   },
+   "construction": {
+    "status": "passed",
+    "seconds": 23.818
+   },
+   "surface": {
+    "status": "passed",
+    "seconds": 14.164
+   },
+   "impulse": {
+    "status": "passed",
+    "seconds": 36.373
+   },
+   "documents": {
+    "status": "passed",
+    "seconds": 2.187
+   },
+   "node-tools": {
+    "status": "passed",
+    "seconds": 0.088
+   },
+   "browser-ready": {
+    "status": "passed",
+    "seconds": 0.478
+   },
+   "prototype-build": {
+    "status": "passed",
+    "seconds": 0.084
+   },
+   "prototype-format": {
+    "status": "passed",
+    "seconds": 0.135
+   },
+   "surface-native-build": {
+    "status": "passed",
+    "seconds": 5.749
+   },
+   "surface-native-format": {
+    "status": "passed",
+    "seconds": 0.426
+   },
+   "surface-agent-build": {
+    "status": "passed",
+    "seconds": 40.876
+   },
+   "surface-agent-format": {
+    "status": "passed",
+    "seconds": 0.486
+   },
+   "impulse-agent-build": {
+    "status": "passed",
+    "seconds": 11.154
+   },
+   "impulse-agent-format": {
+    "status": "passed",
+    "seconds": 0.276
+   },
+   "viewer-build": {
+    "status": "passed",
+    "seconds": 0.533
+   },
+   "visual-build": {
+    "status": "passed",
+    "seconds": 5.095
+   },
+   "visual-format": {
+    "status": "passed",
+    "seconds": 0.147
+   },
+   "agent-demo-build": {
+    "status": "passed",
+    "seconds": 4.598
+   },
+   "agent-demo-format": {
+    "status": "passed",
+    "seconds": 0.148
+   },
+   "construction-demo-build": {
+    "status": "passed",
+    "seconds": 6.777
+   },
+   "construction-demo-format": {
+    "status": "passed",
+    "seconds": 0.151
+   },
+   "visual-browser": {
+    "status": "passed",
+    "seconds": 3.182
+   },
+   "agent-demo-browser": {
+    "status": "passed",
+    "seconds": 2.787
+   },
+   "construction-demo-browser": {
+    "status": "passed",
+    "seconds": 2.936
+   },
+   "surface-native-browser": {
+    "status": "passed",
+    "seconds": 2.743
+   },
+   "surface-agent-browser": {
+    "status": "passed",
+    "seconds": 3.933
+   },
+   "impulse-agent-browser": {
+    "status": "passed",
+    "seconds": 3.979
+   }
+  },
+  "unit_tests": {
+   "tests_run": 5345,
+   "skipped": 3,
+   "expected_failures": 0,
+   "executed_without_skips": 5342,
+   "complete_regression_passed": false
+  },
+  "unit_log_sha256": "sha256:f224e170ab291e7ab0a29a293147c26e0d4682e85c6888f98edf5e48f9ad5064",
+  "steps_not_passed": [
+   "unit-tests"
+  ]
+ },
+ "baseline": {
+  "recorded_run_used": "C279's code-final run at 09aefcc7 (OntoKin-local/c279/checks/driver-09aefcc7), on the same Mac, with --full",
+  "its_code_equals_main_at_423be7ac": true,
+  "main_run": {
+   "revision": "09aefcc771110feabf457714b6c8a2f32d9c2a31",
+   "started_at": "2026-12-02T01:28:58.578186+00:00",
+   "duration_seconds": 1971.123,
+   "status": "failed",
+   "unit_tests": {
+    "tests_run": 5314,
+    "skipped": 3,
+    "expected_failures": 0,
+    "executed_without_skips": 5311,
+    "complete_regression_passed": false
+   },
+   "unit_log_sha256": "sha256:15e5f7a02cd7401dc56c61a53919c7711eef45797972111b9b8eb815f935cc34",
+   "steps_not_passed": [
+    "unit-tests"
+   ]
+  },
+  "tests": {
+   "candidate": 5345,
+   "main": 5314
+  },
+  "known_baseline": {
+   "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical": {
+    "status": "FAIL",
+    "reason": null
+   },
+   "test_static_tray_readback_v01.ReadbackCPUControls.test_q01_actual_synthetic_meshes_load_in_both_libraries": {
+    "status": "skipped",
+    "reason": "Retained exact Node/readback dependencies are unavailable"
+   },
+   "test_static_tray_readback_v01.ReadbackCPUControls.test_q03_actual_synthetic_rotations_load_in_both_libraries": {
+    "status": "skipped",
+    "reason": "Retained exact Node/readback dependencies are unavailable"
+   },
+   "test_static_tray_readback_v01.ReadbackCPUControls.test_three_rejects_changed_synthetic_reference": {
+    "status": "skipped",
+    "reason": "Retained exact Node/readback dependencies are unavailable"
+   }
+  },
+  "new_failures_errors_or_skips": {},
+  "regressions": [],
+  "added_tests": {
+   "count": 31,
+   "not_passing": {},
+   "modules": [
+    "test_parametric_body_dimensions",
+    "test_parametric_section_option",
+    "test_parametric_shape_check"
+   ]
+  },
+  "removed_tests": [],
+  "steps_failing_here_and_not_in_main": [],
+  "result": "passed (known baseline only); nothing new or worsened"
+ },
+ "agent_0_5_check": "not applicable: no Agent/0.5 file changed (ontokin/force_*.py, tests/test_force_agent*.py, tools/build_force_agent_demo.py, tools/force-agent-verification-requirements.txt), and none of them imports a changed module (ontokin/parametric/, ontokin/authoring/registry.py)",
+ "other_checks_at_the_candidate": [
+  {
+   "check": "documentation verifier",
+   "command": ".venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+   "result": "passed at 9a084b02 (29 sources verified, no failure); run again at the final candidate (INTEGRATION.json)"
+  },
+  {
+   "check": "workflow check",
+   "command": ".venv/bin/python tools/chat_workflow.py check",
+   "result": "passed at 9a084b02 (24 tasks); run again at the final candidate (INTEGRATION.json)"
+  },
+  {
+   "check": "the scope's session tooling tests",
+   "command": ".venv/bin/python -B -m unittest discover -s docs/engineering/stage3-shell-correction-c280/sessions",
+   "result": "7 tests OK at 9a084b02, none skipped, the attribution tests run on the raw records (they always skipped before 9a084b02: their guard named C279's directories)"
+  },
+  {
+   "check": "fresh source-to-GLB builds with Khronos, Three.js and visual inspection",
+   "result": "SHELL-CHECKS.json (four revisions, two fresh deliveries each), DESTINATIONS.json, VISUAL-ASSESSMENT.md; regenerated in a fresh detached checkout (REGENERATE.json)"
+  },
+  {
+   "check": "runtime and semantics: unit suite and conformance",
+   "result": "the unit suite is the driver's unit-tests step above; the conformance command (python -m ontokin conformance) is the driver's 'source' step, passed; the agent, construction, surface and impulse conformance steps passed too"
+  },
+  {
+   "check": "protocol cases with failure and retry (interface)",
+   "result": "no interface operation changed (ontokin.author/0.2 kept; one help text). The sessions' refusals and failed calls (ACCOUNT.md) exercised invalid, stale, oversized and wrong-cursor requests through the production adapter; the existing protocol tests run in the unit suite"
+  },
+  {
+   "check": "focused tests of changed tools",
+   "result": "tests/test_parametric_shape_check.py and tests/test_parametric_section_option.py, in the driver's unit suite, cover tools/parametric_shape_check.py, tools/parametric_deviation_bound.py and tools/verify_parametric_glb.py"
+  }
+ ]
+}

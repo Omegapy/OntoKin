@@ -1,0 +1,108 @@
+{
+ "schema": "ontokin.c280.readiness/1",
+ "recorded": "2026-12-02T19:50-07:00",
+ "recorded_by": "the scope's local agent session (host preparation)",
+ "judged": {
+  "source": "examples/authoring/corrected-shell-engineering/main.ok",
+  "form": "second",
+  "closure_gap": "0.25[mm]",
+  "code_revision": "c7ee3aee3bf7014a5fb29e442e35d9675318d76c",
+  "engineering_source_sha256": "5bd41bd676c84049a8e54aef7bc3d8025d1822d0a3ecad1005dc7d85f5017019"
+ },
+ "model_sessions_started_in_this_scope": 0,
+ "cumulative_ledger": {
+  "used": 3,
+  "ceiling": 8,
+  "remaining": 5
+ },
+ "numerical": {
+  "verdict": "pass",
+  "evidence": [
+   "evidence/SHELL-CONFIGURATIONS.json",
+   "evidence/STATIONS.json",
+   "evidence/SHELL-ASSEMBLY.json"
+  ],
+  "executed": [
+   "wb2600-h1450-c45",
+   "wb2600-h1450-c60",
+   "wb2600-h1500-c45",
+   "wb2600-h1500-c60",
+   "wb2700-h1450-c45",
+   "wb2700-h1450-c60",
+   "wb2700-h1500-c45",
+   "wb2700-h1500-c60"
+  ],
+  "not_executed": [],
+  "tree_clean": true,
+  "largest_bound_mm": 0.9227,
+  "every_configuration_passed": true,
+  "stations_passed": true,
+  "controls": {
+   "axle declared 1 mm away fails B2": {
+    "failed": true
+   },
+   "cowl displaced 0.05 mm fails B1": {
+    "failed": true
+   },
+   "closure declared at 0.30 mm fails G1": {
+    "failed": true
+   }
+  },
+  "smallest_O1_ratio": 0.588,
+  "largest_G2_deg": 0.0,
+  "starting_project_probe": {
+   "code_revision": "56a550ee25bcee1f09a14ffba9f4a3689da36ba2",
+   "bundle_sha256": "20b40314da943eb4d4f7734ce6819658f90ede567897e412ba008bbdc3a9c49c",
+   "start_revision": "sha256:ec9939b5183cd4ddfc89568ad2370bd7efaf9c8c4772dc154bf6df6e677bea63",
+   "passed": true,
+   "all_calls_within_limit": true
+  },
+  "correction_to_record_1": "record 1's text gave the smallest O1 ratio as 1.0; its evidence gives 0.588 (nose region), passing against 0.5"
+ },
+ "visual": {
+  "verdict": "pass",
+  "label": "the host's own preliminary assessment; not a verdict of the first-shell gate (REQ-033, REQ-034)",
+  "evidence": "evidence/READINESS-VIEWS.json",
+  "same_camera": {
+   "names": [
+    "corrected-judged",
+    "c279-judged"
+   ],
+   "views_same_camera": true,
+   "highlight_same_camera": true
+  },
+  "criteria": {
+   "proportion": "pass",
+   "highlight_continuity": "pass",
+   "shared_boundaries": "pass",
+   "sharp_edges": "pass"
+  },
+  "images_directory": "../OntoKin-local/c280/readiness/readiness-2/",
+  "slot": {
+   "evidence": "evidence/SLOT-VISIBILITY.json",
+   "declared": "0.25[mm]",
+   "shows_in_views": false,
+   "mean_dip_grey_levels": {
+    "0.5": 1.132,
+    "0.25": 0.24,
+    "0.2": 0.173
+   },
+   "noise_about": 0.12
+  }
+ },
+ "scripted_runtime_seconds": {
+  "configurations_wall": 1015.7,
+  "starting_project_probe": 1440.8,
+  "readiness_views_approx": 180,
+  "slot_visibility_approx": 180
+ },
+ "preparation_effort": "about 2 h 20 min (record 1) and about 35 min for the narrowing and re-run (19:15 to 19:50), on 2026-12-02 (America/Denver), estimated from commit and file times",
+ "gate": "pass",
+ "owner_told": "with the views, before any model session",
+ "record": 2,
+ "supersedes": {
+  "record": 1,
+  "commit": "b85b1b8f",
+  "why": "the closing ends' slot narrowed from 0.5 to 0.25 mm (SHELL-CORRECTION.md change 11); every check run again"
+ }
+}
