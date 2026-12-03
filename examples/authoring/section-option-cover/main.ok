@@ -1,0 +1,78 @@
+ontokin "0.2";
+module SectionOptionCover @ "section-option-cover";
+profile "parametric-0.1";
+
+// C280's small non-car example of the section option "knotwise" (specification, section 4.7): a cover
+// over an instrument, an open arch-shaped profile from one foot over the crown to the other, lofted
+// through five sections along +Z. The crown rises evenly along the length; the two shoulders stay level
+// over the first three sections and then rise. Under "bounded" the shoulders' level run would force the
+// whole section's vertical tangent to zero at the third section and flatten the crown there; the three
+// interior sections name "knotwise", so each knot's tangent is limited only by its own control points
+// and the crown keeps its slope. Nothing of a car is used.
+
+public class Cover @ "cover" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param half_span @ "half-span": Length = 100[mm];
+    public param shoulder_inset @ "shoulder-inset": Length = 20[mm];
+    public param pitch @ "pitch": Length = 50[mm];
+    public param crown_start @ "crown-start": Length = 60[mm];
+    public param crown_rise @ "crown-rise": Length = 5[mm];
+    public param shoulder_height @ "shoulder-height": Length = 50[mm];
+    public param shoulder_rise @ "shoulder-rise": Length = 5[mm];
+    public param color @ "color": Color = rgba(0.2, 0.42, 0.36, 1);
+    public param metallic @ "metallic": Real = 0.0;
+    public param roughness @ "roughness": Real = 0.55;
+    public derive shoulder_x @ "shoulder-x": Length = self.half_span - self.shoulder_inset;
+    geometry = section_loft("cover", "open_surface", "none", 16, 16,
+        material("paint", self.color, self.metallic, self.roughness),
+        section("s0", 0[m], cubic_profile("open",
+            knot("left-foot", vec3(-self.half_span, 0[m], 0[m]), "smooth"),
+            knot("left-shoulder", vec3(-self.shoulder_x, self.shoulder_height, 0[m]), "bounded"),
+            knot("crown", vec3(0[m], self.crown_start, 0[m]), "bounded"),
+            knot("right-shoulder", vec3(self.shoulder_x, self.shoulder_height, 0[m]), "bounded"),
+            knot("right-foot", vec3(self.half_span, 0[m], 0[m]), "smooth"))),
+        section("s1", self.pitch, cubic_profile("open",
+            knot("left-foot", vec3(-self.half_span, 0[m], 0[m]), "smooth"),
+            knot("left-shoulder", vec3(-self.shoulder_x, self.shoulder_height, 0[m]), "bounded"),
+            knot("crown", vec3(0[m], self.crown_start + self.crown_rise, 0[m]), "bounded"),
+            knot("right-shoulder", vec3(self.shoulder_x, self.shoulder_height, 0[m]), "bounded"),
+            knot("right-foot", vec3(self.half_span, 0[m], 0[m]), "smooth")), "knotwise"),
+        section("s2", 2 * self.pitch, cubic_profile("open",
+            knot("left-foot", vec3(-self.half_span, 0[m], 0[m]), "smooth"),
+            knot("left-shoulder", vec3(-self.shoulder_x, self.shoulder_height, 0[m]), "bounded"),
+            knot("crown", vec3(0[m], self.crown_start + 2 * self.crown_rise, 0[m]), "bounded"),
+            knot("right-shoulder", vec3(self.shoulder_x, self.shoulder_height, 0[m]), "bounded"),
+            knot("right-foot", vec3(self.half_span, 0[m], 0[m]), "smooth")), "knotwise"),
+        section("s3", 3 * self.pitch, cubic_profile("open",
+            knot("left-foot", vec3(-self.half_span, 0[m], 0[m]), "smooth"),
+            knot("left-shoulder", vec3(-self.shoulder_x, self.shoulder_height + self.shoulder_rise, 0[m]), "bounded"),
+            knot("crown", vec3(0[m], self.crown_start + 3 * self.crown_rise, 0[m]), "bounded"),
+            knot("right-shoulder", vec3(self.shoulder_x, self.shoulder_height + self.shoulder_rise, 0[m]), "bounded"),
+            knot("right-foot", vec3(self.half_span, 0[m], 0[m]), "smooth")), "knotwise"),
+        section("s4", 4 * self.pitch, cubic_profile("open",
+            knot("left-foot", vec3(-self.half_span, 0[m], 0[m]), "smooth"),
+            knot("left-shoulder", vec3(-self.shoulder_x, self.shoulder_height + 2 * self.shoulder_rise, 0[m]), "bounded"),
+            knot("crown", vec3(0[m], self.crown_start + 4 * self.crown_rise, 0[m]), "bounded"),
+            knot("right-shoulder", vec3(self.shoulder_x, self.shoulder_height + 2 * self.shoulder_rise, 0[m]), "bounded"),
+            knot("right-foot", vec3(self.half_span, 0[m], 0[m]), "smooth"))));
+    appearance = self.color;
+}
+
+scene SectionOptionCoverExample @ "section-option-cover-example" {
+    duration = 1[s];
+    gravity = vector(world, 0[m/s^2], -9.81[m/s^2], 0[m/s^2]);
+    // The cover's length runs along world +Z; its feet stand on the ground.
+    object cover @ "cover": Cover {
+        placement = pose(world, vec3(0[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        half_span = 100[mm];
+        shoulder_inset = 20[mm];
+        pitch = 50[mm];
+        crown_start = 60[mm];
+        crown_rise = 5[mm];
+        shoulder_height = 50[mm];
+        shoulder_rise = 5[mm];
+        color = rgba(0.2, 0.42, 0.36, 1);
+        metallic = 0.0;
+        roughness = 0.55;
+    }
+}

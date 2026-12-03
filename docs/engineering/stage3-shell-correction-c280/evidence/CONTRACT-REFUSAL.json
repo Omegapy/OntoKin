@@ -1,0 +1,63 @@
+{
+ "schema": "ontokin.c280.contract-refusal/1",
+ "checkout_revision": "423be7ac514e93895dd998da3a613ba107432b7e",
+ "sidecar": "unequal-spacing-and-end.semantic.json",
+ "sidecar_sha256": "58afb2dc3b8818521bd3fd49d12ed92e070283279be46320cecf864217083bbf",
+ "sidecar_contract": "ontokin.semantic-export/0.4",
+ "section_joints": [
+  "knotwise",
+  "smooth",
+  "square"
+ ],
+ "checkers": {
+  "parametric_deviation_bound": {
+   "tool": "tools/parametric_deviation_bound.py",
+   "tool_sha256": "8be65f6f081ac45bb56254601d33ca655baa764419e45642f5e10ee9a57bd50b",
+   "what_it_takes_from_the_recipe": "builds the control net from the recipe and bounds the mesh against it",
+   "outcome": "refused",
+   "exception": "ValueError",
+   "message": "expected sidecar contract ontokin.semantic-export/0.2 or ontokin.semantic-export/0.3"
+  },
+  "verify_parametric_glb": {
+   "tool": "tools/verify_parametric_glb.py",
+   "tool_sha256": "44fcc851f0071e590addbfbb576962a1cda038f26502b7cd9e25169efb1fdebf",
+   "what_it_takes_from_the_recipe": "reads the GLB under its own contract ontokin.parametric-glb/0.1 (unchanged) and takes only the names of the sharp knots from the recipe; it never reads the sidecar's contract and computes no surface from the recipe",
+   "outcome": "accepted",
+   "passed": true,
+   "result": {
+    "checker": "tools/verify_parametric_glb.py (normals)",
+    "tolerance_deg": 0.01,
+    "problems": [],
+    "objects": [
+     {
+      "object": "item",
+      "shared_positions": 1817,
+      "sharp_positions": 0,
+      "smooth_max_deg": 1.2074182697257333e-06,
+      "sharp_min_deg": null,
+      "back_facing_triangles": 0,
+      "sidecar_compared": true,
+      "problems": []
+     }
+    ],
+    "passed": true
+   }
+  },
+  "parametric_shape_check": {
+   "tool": "tools/parametric_shape_check.py",
+   "tool_sha256": "8bea8a9fcf746b8c354d90517e897fe2fc3fa4b0ac9d43aa31b822f9bb446bc7",
+   "what_it_takes_from_the_recipe": "evaluates the surface of the recipe and judges it",
+   "outcome": "refused",
+   "exception": "ValueError",
+   "message": "expected sidecar contract ontokin.semantic-export/0.2 or ontokin.semantic-export/0.3"
+  }
+ },
+ "all_refused": false,
+ "refused_by": [
+  "parametric_deviation_bound",
+  "parametric_shape_check"
+ ],
+ "accepted_by": [
+  "verify_parametric_glb"
+ ]
+}
