@@ -1,0 +1,122 @@
+{
+ "schema": "ontokin.c280.review/1",
+ "reviewer": "fresh-context Claude Code subagent, model claude-opus-5-5 (Opus 5.5); wrote no file of the candidate",
+ "candidate": "d0493d51",
+ "view_notes_commit": "69cc9a98fcc402301b959158ad5103be9b789593",
+ "rebuild": {
+  "store_copy_sqlite_sha256": "398897df7bed2c959ad964e817629a98f8fcd17a5d00c56c271b6b8ed76b3766",
+  "judged_bundle_sha256": "76fd5714e543e7e5f7f44633ed4406de7b7a3a6c25dd55218a96f3508a2d790b",
+  "judged_bundle_equals_store_export": true,
+  "judged": {
+   "revision": "sha256:81923f5931e1b79e6f19445dbfb9839da212a9cf2406c32cfbb94c376b7a33f7",
+   "glb_sha256": "a142ab05d74937e38fe503410d5eea23c6b628c5cc16b366fc8ea6d6459d8601",
+   "glb_bytes": 14228560,
+   "sidecar_sha256": "d51a98df12bd43a6e0845cd77831ee631053d18cafc4bc440b10a9584770be72",
+   "equal_to_record": true,
+   "repeatable": true
+  },
+  "corrected": {
+   "revision": "sha256:56ba7910bf3af033b82c6044c21e07abbe84d00f3078f0a76871392da929af69",
+   "glb_sha256": "f1a4804b1b22dcb3429cdfcc2170168e019bb0a6b3d65e78ec8512059517fa76",
+   "sidecar_sha256": "b2bf55e856816887bfce8f873018ca150e136d5afb51036cd54a5ebfcc341ca9",
+   "equal_to_record": true
+  }
+ },
+ "checks": {
+  "shape": {
+   "exit": 1,
+   "rows": 55,
+   "exclusions": 30,
+   "failed": [
+    {
+     "row": "B2",
+     "name": "front arch: clearance everywhere at least its minimum",
+     "measured_m": 0.013068005775830727,
+     "expected_m": 0.02
+    },
+    {
+     "row": "B2",
+     "name": "rear arch: clearance everywhere at least its minimum",
+     "measured_m": 0.013068005775830394,
+     "expected_m": 0.02
+    }
+   ]
+  },
+  "supplementary_level_probes": {
+   "exit": 0,
+   "hood_centre_860": 0.0,
+   "hood_top_edge_860": 0.0,
+   "deck_centre_950": 0.0
+  },
+  "verify_parametric_glb": {
+   "exit": 0,
+   "passed": true,
+   "smooth_max_deg": 1.2074182697257333e-06,
+   "back_facing_triangles": 0
+  },
+  "deviation_bound": {
+   "exit": 0,
+   "passed": true,
+   "largest_bound_m": 0.000922736173996225,
+   "tolerance_m": 0.001
+  },
+  "khronos_three": {
+   "exit": 0,
+   "validator": "2.0.0-dev.3.10",
+   "errors": 0,
+   "warnings": 0,
+   "three_revision": "180",
+   "meshes": 14
+  },
+  "unit_tests": {
+   "section_option": "15 OK",
+   "shape_check_and_body_dimensions": "26 OK"
+  },
+  "controlled_render": {
+   "judged_again_byte_identical": true,
+   "hood_curved_line_absent_without_cabin": true,
+   "hood_curved_line_present_at_23x23": true
+  },
+  "archive_external_sha256": "f4006e61e43e4db0e69cc303e869a930066dbec950dc1e4d7c929d148a8e9a4d"
+ },
+ "differences_from_author_records": [],
+ "six_checks": {
+  "1 proportions and recognition": "pass",
+  "2 surface quality": "pass",
+  "3 boundaries and openings": "fail (B2)",
+  "4 model control": "pass",
+  "5 geometry and delivery": "fail (shape evaluation, B2; delivery passes)",
+  "6 destination evidence": "pass"
+ },
+ "result": {
+  "gate": "fails",
+  "failed_kind": "shape control",
+  "constraint": "arch minimum clearance = sin72 * (R + c) - R; the declared 20 mm holds only for crown clearance c >= 37.3 mm; the model's accepted edit set c = 30 mm"
+ },
+ "requirements_not_met": [
+  "REQ-014",
+  "REQ-019"
+ ],
+ "requirements_open": [
+  "REQ-034",
+  "REQ-036 (reporting clause)"
+ ],
+ "findings": {
+  "mandatory": [
+   "M1"
+  ],
+  "advisory": [
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "A5",
+   "A6",
+   "A7",
+   "A8",
+   "A9",
+   "A10",
+   "A11"
+  ]
+ }
+}
