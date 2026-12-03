@@ -77,7 +77,8 @@ def render(name: str, bundle: dict, work: Path, out: Path, framing: dict | None 
     (out / f"{name}.glb").write_bytes(glb)
     return {"revision": revision, "glb_sha256": sha(glb),
             "views": {"file": f"{name}-views.png", "sha256": sha(views), "framing": preview["framing"],
-                      "binding": preview["binding"], "camera": camera},
+                      "binding": preview["binding"], "camera": camera,
+                      "import_check": preview.get("import_check")},  # added for C280's TASK-038 (Blender's T7, T10)
             "highlight": {"file": f"{name}-highlight.png", "sha256": sha(lines), "glb_sha256": highlight["glb_sha256"],
                           "framing_state": highlight["framing_state"], "settings_sha256": highlight["settings_sha256"],
                           "camera": highlight["camera"]},

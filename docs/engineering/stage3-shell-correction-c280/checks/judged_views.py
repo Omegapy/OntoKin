@@ -80,6 +80,7 @@ def main(argv=None) -> int:
         record["pairs"][pair] = {"before": before, "after": after,
                                  "views_same_camera": renders[before]["views_camera"] == renders[after]["views_camera"],
                                  "highlight_same_camera": renders[before]["highlight_camera"] == renders[after]["highlight_camera"]}
+    record["blender_import_check"] = {k: v["views"].get("import_check") for k, v in renders.items()}
     record["every_pair_shares_one_framing"] = all(p["views_same_camera"] and p["highlight_same_camera"] for p in record["pairs"].values())
     args.record.write_text(json.dumps(record, indent=1, default=str) + "\n", encoding="utf-8")
     print(json.dumps({"pairs": record["pairs"], "revisions_equal_session_line": record["revisions_equal_session_line"]}))
