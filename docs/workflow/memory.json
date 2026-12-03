@@ -2752,6 +2752,275 @@
         "work_ref": "docs/workflow/tasks/C279/task.json"
       },
       "review": null
+    },
+    {
+      "id": "memory-c280-knotwise-and-square-section-joints",
+      "kind": "decision",
+      "status": "current",
+      "summary": "C280 added two section joints to the restricted loft of parametric-0.1: knotwise, which gives each control point of an interior section its own tangent factor so a sloping outline keeps its tangent beside a level run, and square, which makes a closing end meet the centre plane with the two mirrored halves' normals equal. Documents that name either use sidecar ontokin.semantic-export/0.4, which older readers refuse; sources that name neither keep their bytes and meaning (bounded and smooth unchanged). On C280's shell the outline rows O1 and O2, the closure rows G1 and G2 and the closing span pass at eight configurations and four revisions, where C279's bounded shell showed steps and a ridge of about 14.5 degrees.",
+      "sources": [
+        "docs/engineering/stage3-shell-correction-c280/COMPATIBILITY.md",
+        "docs/engineering/stage3-shell-correction-c280/SMALL-CASES.md",
+        "docs/engineering/stage3-shell-correction-c280/evidence/SHELL-CHECKS.json",
+        "docs/engineering/stage3-shell-correction-c280/FIRST-SHELL-DECISION.md"
+      ],
+      "scope": "Section lofts of parametric-0.1 that name knotwise or square, and readers of their sidecars.",
+      "recorded_at": "2026-12-02",
+      "supersedes": null,
+      "claim_class": "accepted_decision",
+      "limitations": [
+        "One shell of three components on one host; the focused cases and one non-car example",
+        "The base revision's GLB checker does not refuse a 0.4 sidecar (REQ-008, left to the owner)"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "compatibility",
+          "source_ref": "docs/engineering/stage3-shell-correction-c280/COMPATIBILITY.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-shell-correction-c280/COMPATIBILITY.md",
+          "revision": "be30a15656b9a4471bd5bfe0a936fec70ce6ba1a",
+          "sha256": "42e59c0ba9548b7d503f112c762f384e5ee98bc29be229e107f7b98c6f7447fc",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "small-cases",
+          "source_ref": "docs/engineering/stage3-shell-correction-c280/SMALL-CASES.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-shell-correction-c280/SMALL-CASES.md",
+          "revision": "be30a15656b9a4471bd5bfe0a936fec70ce6ba1a",
+          "sha256": "a0069c4fad95427ac5ecd88dc6fc33911caa2fea2bdc770987377abc34350df6",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "shell-checks",
+          "source_ref": "docs/engineering/stage3-shell-correction-c280/evidence/SHELL-CHECKS.json",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-shell-correction-c280/evidence/SHELL-CHECKS.json",
+          "revision": "be30a15656b9a4471bd5bfe0a936fec70ce6ba1a",
+          "sha256": "6b1bbfb2e1b21e6de1868f2d369ff5288c7d5c1c85c6077f2cf13f41d4c0be81",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "decision",
+          "source_ref": "docs/engineering/stage3-shell-correction-c280/FIRST-SHELL-DECISION.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-shell-correction-c280/FIRST-SHELL-DECISION.md",
+          "revision": "be30a15656b9a4471bd5bfe0a936fec70ce6ba1a",
+          "sha256": "21e96973f14293b24a24b357d021df3e555ca829112992cb02c8dafd07e83a5e",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A section loft names knotwise between sections or square at a closing end"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C280",
+        "work_ref": "docs/workflow/tasks/C280/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c280-declared-minimum-not-constructed",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "A minimum that a source declares but no construction expression uses is only checked after the fact, never constructed. In C280 arch_minimum_clearance (20 mm) was declared on car and used by no expression; the arch's legs stand at 0.951 of the arch radius, so the clearance at hub height is 0.951 (R + c) - R, which keeps 20 mm only for crown clearances c of 37.3 mm or more. The readiness gate tried only 45 and 60 mm; the model chose 30 mm, a value the source admits, and B2 failed at 13.07 mm at every later revision. A readiness gate must cover the admitted range of every model-editable parameter that a declared minimum depends on, not only the planned values.",
+      "sources": [
+        "docs/engineering/stage3-shell-correction-c280/FIRST-SHELL-DECISION.md",
+        "docs/engineering/stage3-shell-correction-c280/evidence/SHELL-CHECKS.json",
+        "docs/engineering/stage3-shell-correction-c280/READINESS.md"
+      ],
+      "scope": "Prepared components whose parameters a model may edit, their declared minima and the readiness checks before model sessions.",
+      "recorded_at": "2026-12-02",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "One construction (the wheel arches) on one shell; the formula is derived for the arch's leg sections and matches the measured values to 0.01 mm"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "decision",
+          "source_ref": "docs/engineering/stage3-shell-correction-c280/FIRST-SHELL-DECISION.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-shell-correction-c280/FIRST-SHELL-DECISION.md",
+          "revision": "be30a15656b9a4471bd5bfe0a936fec70ce6ba1a",
+          "sha256": "21e96973f14293b24a24b357d021df3e555ca829112992cb02c8dafd07e83a5e",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "shell-checks",
+          "source_ref": "docs/engineering/stage3-shell-correction-c280/evidence/SHELL-CHECKS.json",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-shell-correction-c280/evidence/SHELL-CHECKS.json",
+          "revision": "be30a15656b9a4471bd5bfe0a936fec70ce6ba1a",
+          "sha256": "6b1bbfb2e1b21e6de1868f2d369ff5288c7d5c1c85c6077f2cf13f41d4c0be81",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "readiness",
+          "source_ref": "docs/engineering/stage3-shell-correction-c280/READINESS.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-shell-correction-c280/READINESS.md",
+          "revision": "be30a15656b9a4471bd5bfe0a936fec70ce6ba1a",
+          "sha256": "19b3074b53feac91db7b1b03d73ac4577ce9116bad8492418fa7bc3e793b46ec",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A component declares a minimum or tolerance as a parameter and a model may edit the parameters it depends on"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C280",
+        "work_ref": "docs/workflow/tasks/C280/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c280-highlight-line-can-be-an-inter-reflection",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "A line in a highlight-line or shaded view of a body shell is not necessarily a surface defect: on C280's shell the line across the hood near the cowl was a reflection of the cabin in the hood. It disappeared with the cabin removed, stayed with the tessellation changed, and an analytic shading without inter-reflection showed no line. Before calling a visible line a crease or wave, test it with controlled renders: remove the neighbouring part, change the tessellation, and compare a shading without inter-reflection.",
+      "sources": [
+        "docs/engineering/stage3-shell-correction-c280/evidence/VISUAL-ASSESSMENT.md",
+        "docs/engineering/stage3-shell-correction-c280/evidence/review-checkpoint/REVIEW.md"
+      ],
+      "scope": "Visual judgment of curved shells in Blender renders and the highlight-line view.",
+      "recorded_at": "2026-12-02",
+      "supersedes": null,
+      "claim_class": "implementation_observation",
+      "limitations": [
+        "One line on one shell, established by the independent review's controlled renders; other lines (Unreal's streaks, a contour on the rear greenhouse) stay without an established cause"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "assessment",
+          "source_ref": "docs/engineering/stage3-shell-correction-c280/evidence/VISUAL-ASSESSMENT.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-shell-correction-c280/evidence/VISUAL-ASSESSMENT.md",
+          "revision": "be30a15656b9a4471bd5bfe0a936fec70ce6ba1a",
+          "sha256": "6fee6fa86fbeee536198a7e11d840129ab05d547265ac4862c2527a3d2ce0001",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "review",
+          "source_ref": "docs/engineering/stage3-shell-correction-c280/evidence/review-checkpoint/REVIEW.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-shell-correction-c280/evidence/review-checkpoint/REVIEW.md",
+          "revision": "be30a15656b9a4471bd5bfe0a936fec70ce6ba1a",
+          "sha256": "8d0b6d615acb0a1bfbc9e07220814a9d09db59da7c8d813abcfdf79beb9a9fde",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A judged view shows a line or band on a surface that the numerical rows pass"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C280",
+        "work_ref": "docs/workflow/tasks/C280/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c280-copied-tests-with-skip-guards-must-be-seen-to-run",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "Tests copied from an earlier scope with a guard that skips when expected inputs are absent can skip forever without failing: C280's session attribution tests named C279's session directories and skipped in every run until 9a084b02 renamed them, and then 7 passed. After copying or adapting tests, confirm in the verbose log that they ran rather than skipped, and treat a skip in a scope's own tests as a finding.",
+      "sources": [
+        "docs/engineering/stage3-shell-correction-c280/REPORT.md",
+        "docs/engineering/stage3-shell-correction-c280/evidence/CHECKS.json"
+      ],
+      "scope": "Scope-local tests adapted from an earlier scope's scripts, especially those guarded by the presence of local outputs.",
+      "recorded_at": "2026-12-02",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "One test module of one scope; the routine driver counts skips but does not distinguish a stale guard from an absent optional input"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "report",
+          "source_ref": "docs/engineering/stage3-shell-correction-c280/REPORT.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-shell-correction-c280/REPORT.md",
+          "revision": "be30a15656b9a4471bd5bfe0a936fec70ce6ba1a",
+          "sha256": "f575dc904ca572ad614432486d9ea542a6aa666dccc7c459abfdcae0afc11144",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "checks",
+          "source_ref": "docs/engineering/stage3-shell-correction-c280/evidence/CHECKS.json",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-shell-correction-c280/evidence/CHECKS.json",
+          "revision": "be30a15656b9a4471bd5bfe0a936fec70ce6ba1a",
+          "sha256": "93b1bb9dea749be4cf882fad55ad6364120be43f403bdd48288e75de41c9717a",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A scope copies or adapts tests that skip when their inputs are absent"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C280",
+        "work_ref": "docs/workflow/tasks/C280/task.json"
+      },
+      "review": null
     }
   ]
 }

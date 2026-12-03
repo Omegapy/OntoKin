@@ -58,6 +58,80 @@
    ],
    "main_checkout": "the owner's main checkout: every untracked or modified copy (the TRD, the plan tracker's 14 files, the two indexes) equal to its blob in origin/main by git hash-object; then removed or restored and fast-forwarded to 86b6f830 (DEC-004); its tree is clean",
    "branches_and_worktrees": "GitHub deleted work/c280-opening on merge (absent from git ls-remote --heads origin); work/c280-shell-correction continues in ../OntoKin-worktrees/c280 and merged main 86b6f830; the detached worktree ../OntoKin-worktrees/c280-integrate serves the lease commits"
+  },
+  {
+   "name": "checkpoint",
+   "kind": "the scope's checkpoint, reviewed, as integrated development (PHASE-010, DEC-005)",
+   "base": "86b6f8300ad6fa54574f362a22926c1ac24a1ee8",
+   "candidate": "b025e9fce908a96d198f4e1067d09bf9fbeedbcc (code final at a10185f5; later commits change records and the scope's own scripts only)",
+   "review": "evidence/review-checkpoint/: VIEW-NOTES.md (69cc9a98) before REVIEW.md (77b5126d); the shell gate fails, kind shape control, with the author's six verdicts; M1 closed by FIRST-SHELL-DECISION.md; the second reading REVIEW-2.md (41d384c9) accepts the changed records, its advisory N1 to N6 closed at b025e9fc",
+   "candidate_checks": [
+    {
+     "command": "PATH=<node@22>/bin:$PATH .venv/bin/python tools/check_local.py --full --timeout 14400",
+     "result": "failed by main's known baseline only (one unit test, three skips); nothing new or worsened (evidence/CHECKS.json)"
+    },
+    {
+     "command": ".venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+     "result": "passed"
+    },
+    {
+     "command": ".venv/bin/python tools/chat_workflow.py check",
+     "result": "passed (24 tasks)"
+    },
+    {
+     "command": ".venv/bin/python -B docs/engineering/stage3-shell-correction-c280/regenerate.py (fresh detached checkout at f503cfba)",
+     "result": "passed: GLBs, sidecars and both view images byte-identical (evidence/REGENERATE.json)"
+    }
+   ],
+   "lease": {
+    "owner": "c280-5f013f5b23d0",
+    "acquired_by": "8be9329f95096cbcfac442dbdda2cbf41d354937",
+    "acquired_at": "2026-12-03T04:26:18Z",
+    "observed_main": "86b6f8300ad6fa54574f362a22926c1ac24a1ee8",
+    "expiry": "2026-12-03T04:56:18Z",
+    "released_by": "the closing commit, whose only parent is be30a156",
+    "released_at": "2026-12-03T04:45:17Z",
+    "update": "non-forced pushes of commits whose only parent was the observed main, read back with git ls-remote --heads origin"
+   },
+   "pull_request": "https://github.com/Omegapy/OntoKin/pull/311",
+   "head_branch": "work/c280-shell-correction, pushed at the candidate",
+   "merge": "gh pr merge 311 --merge --match-head-commit b025e9fce908a96d198f4e1067d09bf9fbeedbcc",
+   "merge_commit": "be30a15656b9a4471bd5bfe0a936fec70ce6ba1a",
+   "merge_tree_readback": "git diff b025e9fc be30a156 shows STATUS.md only (the lease commit's line); the merge's parents are 8be9329f and b025e9fc",
+   "resulting_main": "be30a15656b9a4471bd5bfe0a936fec70ce6ba1a",
+   "resulting_main_checks": [
+    {
+     "command": "python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+     "result": "passed"
+    },
+    {
+     "command": "python tools/chat_workflow.py check",
+     "result": "passed (24 tasks)"
+    },
+    {
+     "command": "python tools/chat_workflow.py knowledge-summary --check",
+     "result": "passed, no drift"
+    },
+    {
+     "command": "python -m ontokin.authoring docs docs/engineering/authoring-interface --check",
+     "result": "passed"
+    },
+    {
+     "command": "python -m unittest discover -s tests -p 'test_authoring_mcp_cases*.py' (28 tests)",
+     "result": "passed"
+    },
+    {
+     "command": "python -m unittest tests.test_parametric_identity_comparison (7 tests)",
+     "result": "passed"
+    },
+    {
+     "command": "python tools/check_authoring.py",
+     "result": "passed in 940.4 s: interface-and-adapter, parametric (169 tests), render-framing, render-normals and render (13 checks with the pinned Blender 5.2.5)"
+    }
+   ],
+   "resulting_main_executor": "the detached worktree ../OntoKin-worktrees/c280-integrate at be30a156, with the interpreter of c280-check's .venv (CPython 3.12.13; the package is not installed there, so the checkout's own ontokin is imported) and the pinned Blender 5.2.5",
+   "driver_again": "not run: the merged tree differs from the checked code-final revision only in records and the scope's own scripts",
+   "branches_and_worktrees": "GitHub deleted work/c280-shell-correction on merge (main is the only remote head, git ls-remote --heads origin). The local branches work/c280-shell-correction (b025e9fc), work/c280-review (77b5126d) and work/c280-review-2 (41d384c9), never pushed apart from the first, are contained in main and were deleted with git branch -D after git merge-base --is-ancestor confirmed it. The worktrees c280, c280-check and c280-review were removed with git worktree remove (their heads in main; only ignored build output, environments and node_modules, no unique files). The detached worktree c280-integrate stays for the lease commits. C279's c279-integrate and c279-review are left as they are."
   }
  ]
 }

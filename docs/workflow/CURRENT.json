@@ -2,20 +2,21 @@
   "schema_version": 2,
   "project": "Omegapy/OntoKin",
   "latest_task": "C280",
-  "active_task": "C280",
-  "execution_mode": "local",
-  "observed_main": "8daaabb4c00db44e0de05f08a38a1e481b7ae7bc",
-  "snapshot_date": "2026-12-02T23:43:46Z",
+  "active_task": null,
+  "execution_mode": null,
+  "observed_main": "be30a15656b9a4471bd5bfe0a936fec70ce6ba1a",
+  "snapshot_date": "2026-12-03T04:39:06Z",
   "next_action": {
-    "status": "ready",
-    "summary": "C280 (stage 3, first body-shell correction after C279) is in progress in local mode on work/c280-shell-correction; its opening records and baseline are integrated (PR310, 8daaabb4). Next is step 2, the declaration (PHASE-003): the focused cases and the evaluation of the candidate constructions, the outline and closure checks with their tolerance rows, the declaration record, the compatibility decision and the specification's text, before any product code of the option.",
-    "suggested_task": "Continue C280 at its task record's next action.",
+    "status": "awaiting_user_direction",
+    "summary": "C280 (stage 3, first body-shell correction after C279) is complete as integrated development (PR310 for the opening records, PR311 at be30a156 for the checkpoint). The shell gate failed again, kind shape control, at row B2: the wheel arch openings keep 13.07 mm against the declared 20 mm minimum after the model's supported correction of the crown clearance to 30 mm. C279's three defects are gone: the new knotwise and square section joints (sidecar ontokin.semantic-export/0.4) keep sloping outlines and close the nose and tail smoothly, and the views read as a compact three-box saloon. The cause is the host's arch construction, unchanged from C279: the legs stand at 0.951 of the arch radius, which keeps 20 mm only for crown clearances of 37.3 mm or more, arch_minimum_clearance is used by no expression, and the readiness gate tried only 45 and 60 mm. An independent reviewer reached the same six verdicts and accepted the records in a second reading. One working day of the two-day box was used (two with C279's); six of eight model sessions are used. The full static exterior, stage 3's pass and the reassessment of comparison readiness are not reached.",
+    "suggested_task": "The owner's choice of the next scope, with its own requirements. The decision recommends a bounded correction of the prepared components: place the arch's first and last sections by an expression of the tire radius and arch_minimum_clearance, and check B2 over crown clearances from 20 mm up, then the model's sessions again within the ceiling (two of eight left). REQ-008's unmet line (the base revision's GLB checker does not refuse a 0.4 sidecar) awaits the owner's closure. The plan tracker PLAN-20261202-A349EE38 awaits the owner's retirement invocation (DEC-004).",
     "sources": [
+      "docs/engineering/stage3-shell-correction-c280/FIRST-SHELL-DECISION.md",
+      "docs/engineering/stage3-shell-correction-c280/REPORT.md",
+      "docs/engineering/stage3-shell-correction-c280/REQUIREMENTS-AUDIT.md",
+      "docs/engineering/stage3-shell-correction-c280/INTEGRATION.json",
       "docs/workflow/tasks/C280/task.json",
-      "docs/workflow/tasks/C280/SESSION.md",
-      "docs/workflow/tasks/C280/REQUIREMENTS.md",
-      "TRDs/trd_stage-3-first-body-shell-correction-after-c279_2026-12-02.md",
-      "docs/engineering/stage3-shell-correction-c280/BASELINE.md"
+      "TRDs/trd_stage-3-first-body-shell-correction-after-c279_2026-12-02.md"
     ]
   },
   "checkpoint": {
@@ -40,7 +41,8 @@
     "C276 adopted the direction of 2026-11-30 and integrated the experimental concise authoring interface ontokin.author/0.1 (a wrapper around ontokin.agent/0.2), its MCP adapter and a Blender 5.2.5 preview, exercised by one model in three sessions on the keyed rack and one wall cabinet on the owner's Mac. It establishes no comparative advantage, no destination support, no release and nothing of the later stages.",
     "C277 integrated stage 2 as integrated development of an experimental capability: the source profile parametric-0.1 with its delivery and sidecar, three basic materials, the interface ontokin.author/0.2 with instantiate, a tessellation budget and RH2's static gate met on one 103-part assembly, exercised by one model in four sessions on the owner's Mac. It establishes no release, no destination support (Unreal included), no comparison or advantage, no exact geometry and no limit for larger assemblies; the animated rack-100 export stays failed. The Unreal approval record is the owner's approval as RH2 reports it and settles nothing beyond the engine, its installation components and Epic's installer or launcher; C278 then installed and tried the engine, within the limits below.",
     "C278 ran stage 1U on Unreal Engine 5.8.4 (changelist 58902052) on the owner's Mac as integrated development: the GLB import through Interchange is exact under the declared conversion and identity holds through import, simulation, capture and replay (go for stage 3's import route); a Chaos hinge at a 1/60 s step without substeps loses about 43 % of its amplitude in two periods, so stage 5 is a no-go at those settings (8 substeps passed one diagnostic run, not adopted). One host, one build, three objects, three runs, Xcode 27.2 outside Epic's stated range, plain rigid bodies and one hinge; it establishes no Unreal support, no curved-car, glass, texture or animation import and no physics qualification.",
-    "C279 ended stage 3's first body-shell checkpoint with a failed gate (shape control) on one shell, one model in three sessions and one host; it integrated the identity-comparison repair (measured on one 103-part assembly), the bounded joint with sidecar 0.3, a tessellation memo and the highlight-line host command as development. It establishes no static exterior, no stage 3 pass, no destination support (one Unreal import is one application of C278's route), no exact geometry and no comparison; no detail, interior, motion, physics or formal comparison entered it."
+    "C279 ended stage 3's first body-shell checkpoint with a failed gate (shape control) on one shell, one model in three sessions and one host; it integrated the identity-comparison repair (measured on one 103-part assembly), the bounded joint with sidecar 0.3, a tessellation memo and the highlight-line host command as development. It establishes no static exterior, no stage 3 pass, no destination support (one Unreal import is one application of C278's route), no exact geometry and no comparison; no detail, interior, motion, physics or formal comparison entered it.",
+    "C280 ended stage 3's first body-shell correction with a failed gate (shape control, row B2) on one shell, one model in three sessions and one host; it integrated the knotwise and square section joints with sidecar ontokin.semantic-export/0.4, the outline, evenness and closure checks and a corrected starting project as development. It establishes no static exterior, no stage 3 pass, no destination support (one Unreal import is one application of C278's route), no exact geometry and no comparison; no detail, interior, motion, physics or formal comparison entered it."
   ],
   "delivery_policy": {
     "local": {

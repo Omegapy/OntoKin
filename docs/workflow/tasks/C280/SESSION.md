@@ -2,10 +2,10 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-12-02 (America/Denver), working day 1; the Director, a Claude Code session (claude-opus-5-5) in the Claude desktop application.
+- Checkpoint time and author identity: 2026-12-02 (America/Denver), working day 1, the closing checkpoint; the Director, a Claude Code session (claude-opus-5-5) in the Claude desktop application.
 - Task, session, and agent or tool identity: C280, Stage 3: first body-shell correction after C279; owner token `c280-5f013f5b23d0`.
 - Execution mode, and the entry document or record that declared it: `local`, from [LOCAL-START-HERE](../../../../LOCAL-START-HERE.md) through CLAUDE.md; recorded in `task.json`.
-- Worktree and branch: `../OntoKin-worktrees/c280` on `work/c280-shell-correction`.
+- Worktree and branch: `../OntoKin-worktrees/c280` on `work/c280-shell-correction` until the merge; the closing commit from the detached `../OntoKin-worktrees/c280-integrate`.
 - Current user objective and bounded milestone: implement PLAN-20261202-A349EE38 (selection under DEC-003) up to the first-shell decision and the scope's closing.
 - Task, requirements, and plan paths: [task.json](task.json), [REQUIREMENTS.md](REQUIREMENTS.md), [PLAN.md](PLAN.md).
 
@@ -35,75 +35,57 @@
 
 ## Source
 
-- Starting revision and current code checkpoint: `423be7ac`; PHASE-004 complete at `d9a68304`; PHASE-005 complete at `c90423a2` (the corrected shell in DEC-010's second form and the starting project) and `b85b1b8f` (the readiness gate's first record); the slot narrowed to 0.25 mm at `56a550ee` (change 11) and the gate's second record with PHASE-006's declarations at `a328780f`, the second dry run at `1fe1d469`, plus the commit of this checkpoint.
-- Dirty and untracked state: none after this checkpoint's commit.
-- Actual remote observation, with command and time, or offline and stale: `git ls-remote --heads origin work/c280-shell-correction` after each push; the checkpoint commit read back after each push.
-- Repository, actual main SHA/tree, and observation time: Omegapy/OntoKin main `423be7ac`.
-- Active branch/head, open PR, and scope issue: `work/c280-shell-correction`; no PR yet; scope issue Omegapy/OntoKin#309.
-- Local checkout identity and unpublished changes, if a workspace exists: ../OntoKin-worktrees/c280; ../OntoKin-worktrees/c280-check, detached at the base `423be7ac` for TASK-015, with the visual-verification packages in tools/node_modules (npm ci from the committed lock, 54 MB, no browser download: the cache holds Playwright's shells). C279's c279-integrate and c279-review are left as they are.
+- Starting revision and closing state: base `423be7ac`; opening records merged by PR310 at `8daaabb4`; the checkpoint's candidate `b025e9fc` (code final at `a10185f5`) merged by PR311 at `be30a156`; this checkpoint is the closing commit on main, whose only parent is `be30a156`.
+- Dirty and untracked state: none after the closing commit.
+- Actual remote observation: `git ls-remote --heads origin` after each push; after the merge, main is the only remote head.
+- Repository and main: Omegapy/OntoKin main `be30a156`, then the closing commit.
+- Branch, PR and scope issue: `work/c280-shell-correction`, merged by [PR311](https://github.com/Omegapy/OntoKin/pull/311) and deleted by GitHub on merge; scope issue Omegapy/OntoKin#309, closed with a comment after the closing commit.
+- Local checkouts: as INTEGRATION.json's `branches_and_worktrees` records them. C279's c279-integrate and c279-review are left as they are.
 
 ## Work
 
-- Requirements completed, incomplete, blocked, and excluded: PHASE-001 to PHASE-004 done (TASK-001 to TASK-017). One acceptance line of TASK-015 is unmet: the base revision's GLB checker does not refuse a 0.4 sidecar (it never read the sidecar's contract and computes no surface from the recipe); COMPATIBILITY.md records it for the owner. REQ-042's exclusions hold.
-- Completed acceptance items and last completed gate: PHASE-004's exit criteria: focused cases pass in the product against the independent calculation (FOCUSED-CASES.json), the nine existing sources keep their bytes (BYTE-IDENTITY.json), two of the three base readers refuse 0.4 (CONTRACT-REFUSAL.json), the focused cases' bounds are at most 0.54 mm, and the non-car example passes (SECTION-OPTION-COVER.json).
-- Changed artifact paths and exact code/input identities: ontokin/parametric/{curves,backend,recipe,delivery,catalog,__init__}.py and one help text of ontokin/authoring/registry.py (no Python file directly in ontokin/); tools/parametric_shape_check.py, parametric_deviation_bound.py, verify_parametric_glb.py; tests/parametric_section_cases.py, parametric_check_controls.py, test_parametric_section_option.py, test_parametric_shape_check.py; examples/authoring/section-option-cover; the scope's records under docs/engineering/stage3-shell-correction-c280/.
-- Decisions made: task ID C280; owner token c280-5f013f5b23d0; DEC-006's candidate (b) and DEC-007 (a) taken (SMALL-CASES.md); the focused cases' quality raised to 48 x 48 under C277's S1; the help text's joint sentence rewritten to stay within 1,024 bytes.
-- Remaining items: TASK-030 to TASK-048 (PHASE-005 and PHASE-006 done: TASK-018 to TASK-029).
-- Learning checkpoint result and capture preference: recall recorded above; closeout at closing.
+- Result: **the shell gate fails, kind shape control, at row B2** ([FIRST-SHELL-DECISION.md](../../../engineering/stage3-shell-correction-c280/FIRST-SHELL-DECISION.md), final). C279's three defects are gone; after the model's supported correction of the crown clearance to 30 mm, the arch openings keep 13.07 mm against the declared 20 mm, because the host's arch legs stand at 0.951 of the arch radius and `arch_minimum_clearance` is used by no expression.
+- Requirements: all 42 addressed, with verdicts in [REQUIREMENTS-AUDIT.md](../../../engineering/stage3-shell-correction-c280/REQUIREMENTS-AUDIT.md). Not met: REQ-014, REQ-019 and REQ-029 (B2) and one line of REQ-008 (the base GLB checker does not refuse 0.4), which the owner closes. REQ-042's exclusions hold.
+- Plan: PHASE-001 to PHASE-010, TASK-001 to TASK-048, done.
+- Decisions made at closing: none beyond the records; what follows the failed gate is the owner's (REQ-035).
+- Learning closeout: **updated**, four records (memory-c280-*) added with memory-apply against the expected digests; knowledge-summary --write shows no drift. C279's records on the bounded joint stay current.
 
 ## Environment
 
-- Profile and its readiness: python-verification is ready in the worktree. visual-verification packages are installed in `c280-check` (DEC-016) with node@22 v22.23.5 and npm 10.9.9.
+- Profile: python-verification in each worktree; visual-verification packages in `c280-check` (DEC-016) with node@22 v22.23.5.
 - Interpreter, operating system and architecture: CPython 3.12.13 (Homebrew), macOS 26.6.2 (25G83), arm64.
-- Manifest and lock identities: tools/local-environment.json and tools/native-reader-verification-macos-arm64-cp312.lock at `423be7ac`.
-- Relevant tool versions: Node.js v26.13.1 on PATH, node@22 at /opt/homebrew/opt/node@22; Blender 5.2.5 and Unreal Engine 5.8.4 beside the clone under ../OntoKin-local/tools; `claude --version` 2.1.332 (Claude Code).
-- Terminal and executed interpreter/platform: zsh; `.venv/bin/python` of each checkout.
-- Available read/write/conditional-update/merge operations: authenticated git and gh, as observed with fetch and ls-remote.
-- Missing capabilities and their effect on this milestone: none known.
+- Tools: Blender 5.2.5 and Unreal Engine 5.8.4 beside the clone under ../OntoKin-local/tools; Claude Code 2.1.332 for the model sessions.
 
 ## Verification
 
-- Commands actually executed and observed outcomes: `.venv/bin/python -m unittest discover -s tests -p 'test_parametric_*.py'`: 133 tests OK. `... -p 'test_authoring_*.py'`: 102 tests, 2 failures from this scope's help text (too long; committed copy stale), fixed, and `tests.test_authoring_registry` then passes (9 tests). The focused-case, byte-identity, refusal and cover checks as their records say. `tools/chat_workflow.py check` passes.
-- Failures: the two help-text failures above (fixed); the base GLB checker's acceptance of 0.4 (recorded, unmet).
-- PHASE-005 and PHASE-006: the eight configurations, the stations and the probe, run again at the 0.25 mm slot, all pass (READINESS.md, second record); the launcher's tests (7, 2 skipped) pass; two dry runs, no model call.
-- Pending and not-run checks: PHASE-007 onwards; the full unit suite and the routine driver run at the code-final candidate (TASK-042).
-- Durable logs, review findings, and evidence links: docs/engineering/stage3-shell-correction-c280/evidence/: BASELINE, SMALL-CASES, CHECK-CONTROLS, FOCUSED-CASES, BYTE-IDENTITY, CONTRACT-REFUSAL, SECTION-OPTION-COVER, SHELL-CONFIGURATIONS, STATIONS, READINESS-VIEWS, READINESS, SHELL-ASSEMBLY, SLOT-VISIBILITY.
-- Evidence locations and hashes: outputs outside Git under ../OntoKin-local/c280/ (baseline, small-cases, check-controls, focused-cases, byte-identity, noncar, readiness, configurations, assembly, sessions).
-- Relevant validation/CI results and source revisions: no hosted CI is used.
-- Current review eligibility and any changes since review: not applicable.
+- At the candidate: the routine driver with the visual job (`a10185f5`, 1,905.8 s) failed only by main's known baseline (one test, three skips), nothing new or worsened ([CHECKS.json](../../../engineering/stage3-shell-correction-c280/evidence/CHECKS.json)); the documentation verifier and the workflow check passed; the regeneration in a fresh checkout at `f503cfba` reproduced the GLBs, sidecars and both view images byte for byte.
+- On the resulting main `be30a156`: the documentation verifier, the workflow check, the drift check, the interface documents check, the 28 protocol cases, the 103-part identity tests and the focused authoring subset ([INTEGRATION.json](../../../engineering/stage3-shell-correction-c280/INTEGRATION.json)).
+- Review: a fresh-context reviewer rebuilt the candidate byte for byte and gave the same six verdicts; its second reading accepted the changed records (evidence/review-checkpoint/).
+- Outputs outside Git: ../OntoKin-local/c280/, listed in [OUTPUTS.json](../../../engineering/stage3-shell-correction-c280/evidence/OUTPUTS.json); the sessions' raw records archived in two places with one SHA-256.
+- No hosted CI is used.
 
 ## Recovery
 
-- Unpublished commits: none; every commit is pushed after it is made.
+- Unpublished commits: none after the closing commit's push.
 - Unique uncommitted files: none.
 - Outstanding operations and owned processes: none.
-- Unknown operation and its intended parent/tree/commit or request identity: none.
-- Remote readback needed before retrying that operation: none.
-- Current blockers with concrete evidence: none.
-- Unpublished work that must be recovered and its known location: none.
-- Actual unpublished recovery payloads and declared external dependencies: none.
+- Unknown operations: none.
+- Blockers: none in this scope.
 
 ## Coordination
 
-- Active workers and reserved files: the Director only.
-- Actual subagents, assigned scopes, and unresolved worker activity: none.
-- Integration owner, expiry, and latest verified ownership record: none held; the lease is released (STATUS, c279-d2e0120f8aa7).
-- Lease status: released.
-- Ownership released, renewed, transferred, or still uncertain: not applicable.
+- Workers: the Director; the independent reviewer (a fresh-context subagent) finished.
+- Integration lease: acquired by `8be9329f` for PR311 and released by the closing commit (STATUS).
 
 ## Continuation
 
-- One exact next action, inputs, acceptance gate, and stopping condition: PHASE-007: session 1 (construction), `sessions/launch_session.py --session 1 --output-dir ../OntoKin-local/c280/sessions/session-1`, then sessions 2 and 3 with `--previous`, verifying the store after each, under the cumulative ledger (five of eight remain; three planned).
-- The condition that makes that action safe and useful to execute: the readiness gate's second record passed (READINESS.md, both verdicts, 0.25 mm slot) and the owner is told with the views before session 1; PHASE-006's declarations are committed; the starting project's bundle SHA-256 and revision are in PREPARED-PROJECT.md; the client is 2.1.332.
+- Next action: none in this scope. The owner selects what follows the failed gate, with its own requirements; the decision recommends a bounded correction of the prepared components (the arch's first and last sections placed by an expression of the tire radius and `arch_minimum_clearance`, with B2 checked from 20 mm up), and two of the eight model sessions remain. REQ-008's unmet line awaits the owner's closure. The plan tracker PLAN-20261202-A349EE38 awaits the owner's retirement invocation (DEC-004).
+- Box: one working day used of two (target) and three (cap), 2026-12-02; two with C279's.
 
 ## Delivery
 
-- Local checkpoint status: open; checkpoint at the end of PHASE-006.
-- Verified push state, or unconfirmed: pushed and read back after each commit.
-- Actual merge/resulting-main checks, or remaining integration gate: the opening records and the checkpoint (DEC-005).
-- Branch retention/deletion evidence, or exact pending cleanup instruction: the branch is active.
-- Durable evidence references: as under Verification.
-- Integration state separate from saved-delivery state: not integrated.
-- Published checkpoint revision and readback result: the branch head after this checkpoint's commit, read back with git ls-remote.
-- (browser) Required session ZIP delivery still open, with intended filename and folder: not applicable.
-- (browser) Latest confirmed saved recovery/handoff identity, version, size and SHA-256: not applicable.
+- Local checkpoint status: closed.
+- Push state: the closing commit pushed without force and read back.
+- Integration: PR310 (`8daaabb4`) and PR311 (`be30a156`), integrated development; no release.
+- Branches: see INTEGRATION.json.
+- (browser) not applicable.
