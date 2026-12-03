@@ -57,6 +57,8 @@ RUNS = [
      f"{C}/unreal/run_import.py --glb judged/checks-1/height/shell.glb --sidecar ... --out unreal/import-1", "DESTINATIONS.json"),
     ("checks", "the routine driver's run at the candidate (CHECKS.json)",
      "tools/check_local.py --full --output-dir checks/driver-REV", "CHECKS.json"),
+    ("c280-at-candidate", "C280's judged shell delivered again at the candidate by C280's unchanged regenerate.py --no-views (REGENERATE.json)",
+     "docs/engineering/stage3-shell-correction-c280/regenerate.py --output c280-at-candidate --no-views", "c8c42837"),
     ("regenerate", "regenerate.py in a fresh detached checkout (REGENERATE.json)", f"{C}/regenerate.py --output regenerate/regenerate-1",
      "REGENERATE.json"),
 ]
