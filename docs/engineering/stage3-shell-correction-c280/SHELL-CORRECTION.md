@@ -28,6 +28,8 @@ engineering copy places all three, so its delivery is the whole shell.
 | 6 | The floor's centre edge stands 0.3 mm from the centre plane (C279: 0.2 mm), 0.279 mm at the nose and the tail after their 0.93 narrowing. | `FLOOR_EDGE` | Below the closing end's half gap (0.25 mm) the floor-centre knot would move outward into the end, against every other knot, and the closing span's outward normal would change sign (row SI). The first engineering copy, with 0.2 mm, failed the self-intersection row and the GLB normal check (back-facing triangles, 4 at the nose and 2 at the tail); 0.3 mm passes both. The declared `closure_gap` must therefore stay below 0.558 mm. |
 | 7 | The cabin's inner sections stand at the fractions of DEC-010's first form: 0.05 and 0.13 (rear window), 0.21 and 0.60 (roof), 0.76 and 0.90 (windshield), from C279's 0.10, 0.25, 0.40, 0.62, 0.78 and 0.90. | `CABIN` | The coupé-utility proportions (REQ-017); see [the cabin](#the-cabin). |
 | 8 | The cabin is one component `Cabin` (C279's starting project already had it; the step-2 `CabinStrip` is not used). The assembly places the three body components. | `components`, `body_parts` | The engineering copy is the whole shell. |
+| 9 | DEC-010's second form carries the greenhouse over the rear body: the rear joint's section, in both components, stands at the roof; the cabin's inner sections are `roof-rear` (0.30), `roof-front` (0.60), `windshield-high` (0.76) and `windshield-low` (0.90), the rear-window sections of the cabin being gone; the rear body's `rear-arch-2` to `rear-arch-4` take tops in the greenhouse (0.46, 0.86, 1.0 of it, insets 183, 226 and 240 mm); `RearBody` gains `roof_height`, bound to the car's. No station moves. | `CABIN_SECOND`, `REAR_GREENHOUSE`, `rear_stations`, `uses`, `FORM` | The first form did not meet the proportion criterion; see [the second form](#second-form-the-greenhouse-carried-over-the-rear-body). |
+| 10 | Three retained rows follow the second form's source: the roof's level run starts at the rear joint in the cabin and has a second part over the rear body from `rear-arch-4` to the rear joint; the rear body's at-most row is the overall height in place of C279's 960 mm; and the regions (dated entry of the task's requirements). | [checks/shell_declaration.py](checks/shell_declaration.py) | The rear body's highest knots are at the roof; the rows judge the source's declared values, not a stale one. |
 
 Nothing else of C279's shell changes: the stations of the arches and of the component boundaries at the
 cowl and the rear joint, the knots of the arches, the styling heights, the wheel and tire references, the
@@ -92,6 +94,54 @@ the hood, which is the condition under which DEC-010 calls for its second form. 
 the present boundaries cannot change it: the deck's length is the rear body's, from the tail to the rear
 joint.
 
-### Second form
+### Second form: the greenhouse carried over the rear body
 
-Recorded in the next revision of this file, with its views, after the generator carries it.
+Under DEC-010's second form, one recorded design step (change 9): the rear joint stands at the roof in
+both components; the cabin's roof is level from the rear joint to `roof-front`; the rear window descends
+within the rear body over the rear arch's stations to the deck; the rear body takes the car's roof height.
+The stations of the rear arch and of the rear joint are C279's, so the rear joint stays behind the arch's
+last station (`rear-arch-4`) and the opening between `rear-arch-0` and `rear-arch-4`, by construction;
+the configurations check the station order (TASK-022). The overall dimensions do not change.
+
+| Dimensions | Level roof (`rear-arch-4` to `roof-front`) | Rear window, run and angle from the horizontal | Deck, tail to `rear-arch-1` | Windshield run |
+| --- | --- | --- | --- | --- |
+| starting: 2,600, 1,450, 45 mm | 1,120.5 mm | 598.5 mm, 39.9° | 594.8 mm | 655.2 mm |
+| C279's judged shell: 2,700, 1,500, 60 mm | 1,163.3 mm | 623.4 mm, 41.4° | 584.2 mm | 683.2 mm |
+
+**A first set of the second form's fractions failed O2 and was changed.** Its rear window began at
+`rear-arch-1` (tops 0.20, 0.52, 0.88 and 1.0 of the greenhouse, top insets 200, 210, 230 and 240 mm, the
+cabin's shoulder of 920 mm) and its deck was `rear-arch-0` alone. Judged once at the starting dimensions,
+by the exploratory run of the host, it failed O2 in two regions: over the deck, between `rear-bumper` and
+`rear-arch-0`, the tops' slope fell to 4 % of the smaller end slope (the deck no longer ended in a level
+run, and the shoulder rose from 910 to 920 mm just behind it); over the rear window, between `rear-arch-1`
+and `rear-arch-2`, the top edge's inset slope fell to 18 % (uneven inset steps). Its side view
+(`../OntoKin-local/c280/readiness/second-form-1/`, GLB `c9217fa9…5d1` at the judged dimensions) showed
+the same as a small step where the rear window met the deck. The committed set keeps the deck level at
+950 mm over `rear-arch-0` and `rear-arch-1`, raises the tops and the insets evenly with the station from
+there to the roof, and keeps the rear body's shoulder at 910 mm over the arch; the rows were not changed
+to pass it.
+
+**Numerical result at the starting dimensions** (the exploratory run before the configurations): every
+shape row passes (55 rows, 30 listed exclusions); O1 ratios at least 1.0 in every region; G2 0.0° at the
+nose and the tail; the independent GLB checker passes structure and normals; the deviation bound is
+0.92 mm at 29 × 29.
+
+**Views.** Rendered by [checks/readiness_views.py](checks/readiness_views.py) on the uncommitted
+second form (engineering source SHA-256 `ff23ab5e…`, the bytes committed with this record; the script's
+`code_revision` field names the previous commit `b89fe7b2`): the copy at C279's judged dimensions
+(revision `ebd32440ecb9…`, GLB `462ebbbd…523`) beside C279's judged shell (GLB `1e936bc1…d3d`) under one
+framing for the fixed and the highlight-line views, and the copy at the starting dimensions (revision
+`4163bd3d6d92…`, GLB `6e629229…84c`). Images under `../OntoKin-local/c280/readiness/second-form-2/`.
+
+What the side view shows: a hood, a windshield, a long level roof, a rear window falling at about 40° to a
+short level deck over the rear wheel, and the tail. The three-quarter views show a three-box body: the
+greenhouse ends over the rear wheel, the deck behind it is short and lower than the roof, and there is no
+open load deck. In the highlight-line views the bands run continuously over the hood, the windshield, the
+roof, the rear window and the deck; the bands that bunch at a section in C279's judged shell (the cabin's
+five flattened sections) are gone. The creases at the cowl and at the rear joint are the declared
+component boundaries.
+
+**Preliminary result against the rubric's proportion criterion: met.** The host's own preliminary
+assessment, not a verdict of any gate: the side reads as an original compact passenger car, a three-box
+saloon, and no longer as a coupé-utility. The readiness record (TASK-024) gives the full preliminary
+assessment over the four criteria after the configurations.

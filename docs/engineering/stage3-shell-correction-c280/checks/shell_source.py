@@ -20,7 +20,11 @@ The changes against C279's accepted shell (SHELL-CORRECTION.md lists them with t
   thin profiles at half the declared ``closure_gap`` (0.5 mm) from the centre plane, except the top-centre
   knot on the plane; the shoulder stands ``CORNER_STEP`` further out. The component boundaries at the
   cowl and the rear joint keep the one-sided tangent;
-- the cabin's inner sections stand at the fractions of DEC-010's first form (``CABIN``).
+- the cabin: DEC-010's first form (``--form first``) redistributes the cabin's inner sections within the
+  present component boundaries (``CABIN_FIRST``); its second form, the one written by default, carries the
+  greenhouse over the rear body (``CABIN_SECOND``, ``REAR_GREENHOUSE``): the rear joint stands at the
+  roof in both components, the rear body gains ``roof_height`` bound to the car's, and the rear window
+  descends within the rear body over the rear arch's stations, which do not move.
 
 Each component is a ``section_loft`` of an open half cross-section, mirrored about the car's centre
 plane. Its profile runs from the top centre line down the side and back along the floor to the centre
@@ -78,10 +82,12 @@ def lower(top: float, top_inset: float, shoulder_y: float, arch_y: str = None) -
             "floor-outer": (x_in(0.25), "self.ground_clearance"), "floor-centre": (FLOOR_EDGE, "self.ground_clearance")}
 
 
-def cabin(fraction_of_greenhouse: float, top_inset: float) -> dict:
-    """A cross-section of the cabin: the top at a fraction of the greenhouse between the belt and the roof."""
+def cabin(fraction_of_greenhouse: float, top_inset: float, arch_y: str = None) -> dict:
+    """A cross-section of the greenhouse: the top at a fraction of it between the belt and the roof.
+
+    The second form of DEC-010 uses it in the rear body too, over the rear arch (``arch_y``)."""
     top = f"{mm(0.92)} + {fraction_of_greenhouse} * (self.roof_height - {mm(0.92)})"
-    section = lower(0.0, 0.0, 0.92)
+    section = lower(0.0, 0.0, 0.92, arch_y)
     section["top-centre"] = ("0[m]", top)
     section["top-edge"] = (x_in(top_inset), top)
     section["shoulder"] = (x_in(0.04), mm(0.92))
@@ -144,10 +150,17 @@ def rear_stations():
             ("rear-bumper", "300[mm]", lower(0.94, 0.15, 0.90), None)]
     for name, z, _, y in arch_stations(a, "rear-arch-"):
         rows.append((name, z, None, y))
-    rows.append(("rear-joint", f"{a} + self.arch_radius + 120[mm]", lower(0.96, 0.14, 0.92), None))
+    joint = cabin(1.0, 0.24) if FORM == "second" else lower(0.96, 0.14, 0.92)
+    rows.append(("rear-joint", f"{a} + self.arch_radius + 120[mm]", joint, None))
     out = []
     for name, z, section, arch_y in rows:
-        if section is None:
+        if section is None and FORM == "second" and name in REAR_GREENHOUSE:
+            fraction, inset = REAR_GREENHOUSE[name]
+            section = lower(0.95, 0.14, 0.91, arch_y)
+            top = f"{mm(0.92)} + {fraction} * (self.roof_height - {mm(0.92)})"
+            section["top-centre"] = ("0[m]", top)
+            section["top-edge"] = (x_in(inset), top)
+        elif section is None:
             section = lower(0.95, 0.14, 0.91, arch_y)
         out.append((name, z, section))
     return out, ("rear-arch", "rear-arch-0", "rear-arch-4")
@@ -156,7 +169,7 @@ def rear_stations():
 # name, fraction of the cabin's length from the rear joint, fraction of the greenhouse, top inset.
 # C279's fractions were 0.10, 0.25, 0.40, 0.62, 0.78 and 0.90 (a level roof of 22 % of the cabin); the
 # first form of DEC-010 moves them to 0.05, 0.13, 0.21, 0.60, 0.76 and 0.90 (39 %).
-CABIN = [
+CABIN_FIRST = [
     ("rear-joint", 0.0, None, None),
     ("rear-window-low", 0.05, 0.30, 0.20),
     ("rear-window-high", 0.13, 0.86, 0.22),
@@ -166,17 +179,40 @@ CABIN = [
     ("windshield-low", 0.90, 0.28, 0.20),
     ("cowl", 1.0, None, None),
 ]
+# The second form of DEC-010 carries the greenhouse over the rear body: the rear joint stands at the roof
+# in both components, the cabin's roof is level from the rear joint to roof-front, and the rear window
+# descends within the rear body over the rear arch's stations (REAR_GREENHOUSE), down to the deck at
+# rear-arch-0, which keeps C279's deck section. No station moves: the cabin's sections stand at fractions
+# of the same span, and the rear arch's and the rear joint's stations are C279's.
+CABIN_SECOND = [
+    ("rear-joint", 0.0, 1.0, 0.24),
+    ("roof-rear", 0.30, 1.0, 0.24),
+    ("roof-front", 0.60, 1.0, 0.24),
+    ("windshield-high", 0.76, 0.72, 0.22),
+    ("windshield-low", 0.90, 0.28, 0.20),
+    ("cowl", 1.0, None, None),
+]
+# rear-arch-N: fraction of the greenhouse, top inset. From the deck, level at C279's 950 mm over rear-arch-0
+# and rear-arch-1, the tops rise evenly with the station to the roof at rear-arch-4 (about 40 degrees from
+# the horizontal at the starting dimensions), and the top's inset grows evenly from the deck's 140 mm to the
+# roof's 240 mm. Each such section keeps the rear body's shoulder (910 mm), so the belt stays level over the
+# arch as in C279 and rises to the cabin's 920 mm at the rear joint. A first set of fractions (0.20, 0.52,
+# 0.88 from rear-arch-1, with uneven insets) failed O2 over the deck and the rear window; SHELL-CORRECTION.md
+# records it.
+REAR_GREENHOUSE = {"rear-arch-2": (0.46, 0.183), "rear-arch-3": (0.86, 0.226), "rear-arch-4": (1.0, 0.24)}
+FORMS = {"first": CABIN_FIRST, "second": CABIN_SECOND}
+FORM = "second"                                # the form the engineering copy is written in (DEC-010)
 
 
 def cabin_stations(names=None):
     start = "self.rear_axle_station + self.arch_radius + 120[mm]"
     stop = "self.front_axle_station - self.arch_radius - 120[mm]"
     out = []
-    for name, f, g, inset in CABIN:
+    for name, f, g, inset in FORMS[FORM]:
         if names is not None and name not in names:
             continue
         z = start if f == 0 else stop if f == 1 else f"{start} + {f} * (({stop}) - ({start}))"
-        if name == "rear-joint":
+        if name == "rear-joint" and FORM == "first":
             section = lower(0.96, 0.14, 0.92)
         elif name == "cowl":
             section = lower(0.90, 0.13, 0.875)
@@ -184,6 +220,13 @@ def cabin_stations(names=None):
             section = cabin(g, inset)
         out.append((name, z, section))
     return out
+
+
+def set_form(form: str) -> None:
+    global FORM
+    if form not in FORMS:
+        raise ValueError(f"unknown form {form!r}")
+    FORM = form
 
 
 def section_joint(stations, i: int):
@@ -226,9 +269,19 @@ USES = {
     "Cabin": ["rear_axle_station", "front_axle_station", "half_width", "roof_height", "ground_clearance", "arch_radius"],
     "RearBody": ["rear_axle_station", "half_width", "ground_clearance", "hub_height", "arch_radius", "closure_gap"],
 }
-# The parameters of each component that the assembly binds to the car's named dimensions. closure_gap has
-# no counterpart among the design targets: each closing component keeps its declared 0.5 mm.
-BOUND = {cls: [p for p in uses if p != "closure_gap"] for cls, uses in USES.items()}
+# The second form gives the rear body the car's roof height (DEC-010).
+REAR_SECOND = ["rear_axle_station", "half_width", "roof_height", "ground_clearance", "hub_height", "arch_radius",
+               "closure_gap"]
+
+
+def uses(cls: str) -> list:
+    return REAR_SECOND if cls == "RearBody" and FORM == "second" else USES[cls]
+
+
+def bound(cls: str) -> list:
+    """The parameters of a component that the assembly binds to the car's named dimensions. closure_gap
+    has no counterpart among the design targets: each closing component keeps its declared 0.5 mm."""
+    return [p for p in uses(cls) if p != "closure_gap"]
 
 
 def component(cls: str, key: str, what: str) -> str:
@@ -238,7 +291,7 @@ def component(cls: str, key: str, what: str) -> str:
         stations, opening = rear_stations()
     else:
         stations, opening = cabin_stations(), None
-    params = "\n".join(f'    public param {p} @ "{PARAMS[p][0]}": {PARAMS[p][1]} = {PARAMS[p][2]};' for p in USES[cls])
+    params = "\n".join(f'    public param {p} @ "{PARAMS[p][0]}": {PARAMS[p][1]} = {PARAMS[p][2]};' for p in uses(cls))
     loft = loft_text(key, stations, opening, JOINTS)
     return (f"// {what}\n"
             f'public class {cls} @ "{key}" {{\n'
@@ -371,7 +424,7 @@ BODY_PARTS = (("front_body", "front-body", "FrontBody"), ("cabin", "cabin", "Cab
 def body_parts() -> str:
     out = []
     for name, key, cls in BODY_PARTS:
-        binds = "\n".join(f"        {p} = self.{p};" for p in BOUND[cls])
+        binds = "\n".join(f"        {p} = self.{p};" for p in bound(cls))
         out.append(f'    public part {name} @ "{key}": {cls} {{\n        parent_frame = self.frame;\n{binds}\n    }}')
     return "\n".join(out)
 
@@ -420,7 +473,10 @@ def main(argv=None) -> int:
     parser.add_argument("--check", action="store_true", help="report files that differ from the generator's output")
     parser.add_argument("--starting", action="store_true", help="also write the starting project corrected-shell")
     parser.add_argument("--print", action="store_true")
+    parser.add_argument("--form", choices=sorted(FORMS), default=FORM,
+                        help="DEC-010's form of the cabin (the committed copy is the default form)")
     args = parser.parse_args(argv)
+    set_form(args.form)
     projects = {ENGINEERING_FILE: engineering()}
     if args.starting or (args.check and STARTING_FILE.exists()):
         projects[STARTING_FILE] = starting()

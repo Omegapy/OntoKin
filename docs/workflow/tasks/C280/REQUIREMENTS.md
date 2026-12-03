@@ -192,3 +192,21 @@ corrected candidate is judged, never after.
   when the method was first run on C279's judged shell: its columns are monotone and every nonzero
   component has one sign, while 62 vertices on the level crown at the closing span's inner section have a
   zero component.
+- 2026-12-02, TASK-018 to TASK-020: the regions and the closure regions of the corrected shell, as
+  `docs/engineering/stage3-shell-correction-c280/checks/shell_declaration.py` gives them. The closure
+  regions are the front body's end section, renamed `nose-closure` in the source, and the rear body's,
+  renamed `tail-closure`; the names come from the source and appear in the sidecar. In DEC-010's first
+  form the regions are C279's, unchanged. Not entered here before it was first judged: the first form was
+  judged at the starting dimensions by an exploratory run before this entry, and its source and
+  declaration were committed in `b89fe7b2`; this entry records them unchanged. In the second form, written
+  here while its first exploratory run at the starting dimensions was under way and committed with its
+  source, the greenhouse is carried over the rear body and the regions follow the
+  source: the roof (cabin) is `roof-rear` and `roof-front`; the rear window is the rear body's
+  `rear-arch-2` to `rear-arch-4`; the deck is `rear-arch-0` and `rear-arch-1`; the nose, the hood, the windshield and the
+  tail are as in C279. In the second form two retained rows follow the source, with their reasons in
+  SHELL-CORRECTION.md: the roof's level run starts at the rear joint and has a second part over the rear
+  body from `rear-arch-4` to the rear joint, and the rear body's at-most row is the overall height in
+  place of C279's 960 mm, because its highest knots are now at the roof. The regions given here are those
+  of the second form's committed source; its first exploratory set of fractions, judged once at the
+  starting dimensions with the rear window over `rear-arch-1` to `rear-arch-4` and the deck at
+  `rear-arch-0`, failed O2 and was changed in the source, not in the rows (SHELL-CORRECTION.md).

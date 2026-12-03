@@ -309,6 +309,7 @@ def main(argv=None) -> int:
                            text=True).stdout.strip()
     node = subprocess.run([NODE, "--version"], capture_output=True, text=True).stdout.strip()
     record = {"schema": "ontokin.c280.shell-configurations/1", "code_revision": head, "tree_clean": dirty == "",
+              "form": shell_source.FORM,
               "engineering_source_sha256": sha((ROOT / "examples/authoring/corrected-shell-engineering/main.ok").read_bytes()),
               "node": node, "tolerances": {"E1_m": E1_M, "T3_m": T3_M, "T2_mm": 1.0},
               "executed": [name_of(c) for c in chosen], "not_executed": [name_of(c) for c in CONFIGURATIONS if c not in chosen],
