@@ -114,3 +114,23 @@ passed the readiness gate ([READINESS.md](READINESS.md)).
 
 A refusal that the model meets of its own accord is recorded as its own. A failed session stays in the
 account, and a repeated session is recorded as a repetition, inside the ceiling.
+
+## The cumulative ledger after the sessions (added on 2026-12-02, after session 3)
+
+The three planned sessions ran on 2026-12-02 (America/Denver), from about 19:51 to 19:58, at `4c7b7225`;
+[ACCOUNT.md](ACCOUNT.md) gives each one.
+
+| Ledger (cumulative, from C279) | Sessions | Seconds | Tool calls |
+| --- | ---: | ---: | ---: |
+| C279 1 `construction` | 1 | 165.59 | 37 |
+| C279 2 `edits` | 1 | 127.37 | 40 |
+| C279 3 `refusals` | 1 | 56.99 | 14 |
+| C280 1 `construction` | 1 | 180.39 | 34 |
+| C280 2 `edits` | 1 | 119.54 | 34 |
+| C280 3 `refusals` | 1 | 63.03 | 17 |
+| **Used** | **6** | | |
+| Ceiling authorized on 2026-12-01 | 8 | | |
+| **Remaining** | **2** | | |
+
+C279's rows are as its [ACCOUNT.md](../stage3-first-shell-c279/ACCOUNT.md) gives them. No session of either
+scope failed, was repeated, was interrupted or was stopped by a limit; none had an intervention.
