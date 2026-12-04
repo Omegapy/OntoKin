@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import base64
 import json
+import re
 from pathlib import Path
 import threading
 import uuid
@@ -100,6 +101,97 @@ def _short(text, limit: int = 200):
     if not isinstance(text, str):
         return text
     return text if len(text) <= limit else text[: limit - 1] + "…"
+
+
+PARAMETER_SOURCE_CHARS = 160
+PARAMETER_DEPENDENCIES = 20
+_NOT_PLAIN = object()
+_ROOT_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+
+
+def _declared_parameters(program) -> dict:
+    """The param and derive members that each class of the entry declares (its own and inherited), by the
+    class's definition identity as inspection names it, and the byte span of each top-level object."""
+    from ..syntax02 import parse_source_unit
+    entry = program.entry
+    tree = parse_source_unit(entry)
+    classes = {node.data["name"]: node for node in tree.data["classes"]}
+    prefix = f"entry/{tree.data['module_key']}/definitions/"
+    declared = {}
+    for node in classes.values():
+        chain, current = [], node
+        while current is not None and current not in chain:
+            chain.append(current)
+            current = classes.get(current.data.get("base")) if current.data.get("base") else None
+        names: dict[str, None] = {}
+        for cls in reversed(chain):  # inherited members first, in declaration order
+            for member in cls.data["members"]:
+                if member.kind in ("param", "derive"):
+                    names.setdefault(member.data["name"], None)
+        declared[prefix + node.data["key"]] = list(names)
+    scene = tree.data.get("scene")
+    objects = {m.data["name"]: (m.start, m.end) for m in (scene.data["members"] if scene is not None else [])
+               if m.kind == "object"}
+    return {"classes": declared, "objects": objects, "entry": entry.source_id}
+
+
+def _plain(value):
+    """A scalar, a color or a vector of at most four numbers as plain JSON numbers; otherwise _NOT_PLAIN."""
+    if isinstance(value, dict) and "value" in value:
+        return _plain(value["value"])
+    if isinstance(value, (bool, int, float)):
+        return value
+    if isinstance(value, list) and len(value) <= 4:
+        numbers = [_plain(item) for item in value]
+        if all(isinstance(n, (int, float)) and not isinstance(n, bool) for n in numbers):
+            return numbers
+    return _NOT_PLAIN
+
+
+def _parameters_of(item: dict, program, declared: dict) -> dict:
+    """One object's declared parameters, condensed from the service's values: no geometry, no recipe."""
+    if item.get("kind") != "object":
+        return {"parameters": None, "note": "Not an object; parameters belong to objects."}
+    names = declared["classes"].get((item.get("identity") or {}).get("class_name"))
+    if names is None:
+        return {"parameters": None, "note": "Its class is not declared in the entry."}
+    values = item.get("values") or {}
+    match = _ROOT_NAME.match(item.get("path") or "")
+    root = declared["objects"].get(match.group(0) if match else None)
+    out = []
+    for name in names:
+        record = values.get(name) or {}
+        origin = record.get("origin") or {}
+        span = origin.get("source")
+        entry = {"name": name, "type": record.get("type")}
+        plain = _plain(record.get("value"))
+        if plain is _NOT_PLAIN or record.get("status") == "unresolved":
+            entry.update(value=None, kind=record.get("type"))
+        else:
+            entry["value"] = plain
+        if record.get("canonical_unit"):
+            entry["unit"] = record["canonical_unit"]
+        entry["origin"] = origin.get("category")
+        text = None
+        if span:
+            unit = program.sources.get(span["source_id"])
+            if unit is not None:
+                text = unit.raw[span["start_byte"]:span["end_byte"]].decode("utf-8", errors="replace")
+        if text is not None and len(text) > PARAMETER_SOURCE_CHARS:
+            entry.update(source=text[:PARAMETER_SOURCE_CHARS - 1] + "…", source_truncated=True)
+        else:
+            entry["source"] = text
+        # An edit replaces an authored initializer that the selected occurrence's top-level object owns
+        # (the section "The edit and its result"); an initializer in a class definition is not its own.
+        entry["editable"] = bool(origin.get("category") == "authored" and span and root is not None
+                                 and span["source_id"] == declared["entry"]
+                                 and root[0] <= span["start_byte"] and span["end_byte"] <= root[1])
+        paths = [d.get("path") for d in record.get("dependencies", [])
+                 if d.get("relationship") == "effective_value_dependency"]
+        entry["depends_on"] = paths[:PARAMETER_DEPENDENCIES]
+        entry["depends_on_total"] = len(paths)
+        out.append(entry)
+    return {"parameters": out}
 
 
 class AuthoringInterface:
@@ -257,6 +349,8 @@ class AuthoringInterface:
                 "total": result.get("total"), "next_cursor": response.get("next_cursor")}
 
     def _op_inspect(self, args):
+        if "parameters" in args["fields"]:
+            return self._inspect_parameters(args)
         revision = args.get("revision", self.accepted())
         fields = {"program_revision": revision, "selector": args["selector"], "fields": args["fields"],
                   "limit": args.get("limit", 10)}
@@ -277,6 +371,35 @@ class AuthoringInterface:
             error.get("message") or (diagnostics[0]["message"] if diagnostics else response["status"])),
             "Correct the request (see diagnostics) and call again.", diagnostics=diagnostics,
             service_code=error.get("code"))
+
+    # -- focused inspection: the field group parameters (C282, the specification's section B) ----------
+    def _inspect_parameters(self, args):
+        fields = args["fields"]
+        if set(fields) - {"identity", "parameters"} or len(fields) != len(set(fields)):
+            raise AuthoringError("invalid_arguments", "The field group parameters can be combined with identity only.",
+                                 "Ask for [\"parameters\"] or [\"identity\", \"parameters\"]; ask for other groups in "
+                                 "a separate call.", argument="arguments.fields",
+                                 expected="[\"parameters\"] or [\"identity\", \"parameters\"]")
+        revision = args.get("revision", self.accepted())
+        request = {"program_revision": revision, "selector": args["selector"], "fields": ["identity", "values"],
+                   "limit": args.get("limit", 10)}
+        if "cursor" in args:
+            request["cursor"] = args["cursor"]
+        # One inspection of the service; its values are condensed here and never passed on whole.
+        response = self._send("inspect", f"read:{uuid.uuid4().hex}", **request)
+        self._raise_unless_succeeded(response, "inspection")
+        result = response["result"]
+        program = self.service.read_program(self.project, revision)
+        declared = _declared_parameters(program)
+        items = []
+        for item in result.get("items", []):
+            out = {key: item.get(key) for key in ("element_id", "kind", "path")}
+            if "identity" in fields:
+                out["identity"] = item.get("identity")
+            out.update(_parameters_of(item, program, declared))
+            items.append(out)
+        return {"revision": revision, "accepted_revision": self.accepted(), "items": items,
+                "total": result.get("total"), "next_cursor": response.get("next_cursor")}
 
     # -- the edit --------------------------------------------------------------------------
     def _target(self, request_id: str, index: int, base: str, path: str, value: str) -> tuple[dict, dict]:
