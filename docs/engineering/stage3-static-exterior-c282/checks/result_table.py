@@ -13,7 +13,7 @@ The rows (CRITERIA.md sections 1, 5 and 6; NONCAR-TASK.md):
 - the eight areas of section 1, each from the checks it names;
 - each of the five exercises, from ``EXERCISES.json``;
 - the non-car task, from ``NONCAR.json``;
-- the required checks (``CHECKS.json``) and the independent review (``review/REVIEW.json``), each "pending" until
+- the required checks (``CHECKS.json``) and the independent review (``review/REVIEW-RESULTS.json``), each "pending" until
   its record exists.
 
 An outcome is ``pass`` when every field it reads holds, ``fail`` when one does not, and ``pending`` when its record
@@ -30,7 +30,7 @@ E = SCOPE / "evidence"
 JUDGED = "s3-paint-red-055"
 INPUTS = ["EXTERIOR-CHECKS.json", "READINESS-RUN-3.json", "SLOT-MEASURES-RUN-3.json", "SLOT-VISIBILITY.json", "CONTROLS.json",
           "EXERCISES.json", "SESSIONS.json", "MEASURES.json", "DESTINATIONS.json", "VIEWS.json", "REGENERATE.json",
-          "PRESERVATION.json", "NONCAR.json", "NONCAR-CHECKS.json", "CHECKS.json", "review/REVIEW.json"]
+          "PRESERVATION.json", "NONCAR.json", "NONCAR-CHECKS.json", "CHECKS.json", "review/REVIEW-RESULTS.json"]
 
 
 def load(name: str):
@@ -73,11 +73,11 @@ def areas(d: dict) -> list:
     r.read("EXTERIOR-CHECKS.json", f"revisions.{JUDGED}.passed.shape", judged["passed"]["shape"], judged["passed"]["shape"])
     r.read("EXTERIOR-CHECKS.json", f"revisions.{JUDGED}.passed.materials", judged["passed"]["materials"], judged["passed"]["materials"])
     r.read("VIEWS.json", "passed", views["passed"], views["passed"])
-    if d.get("review/REVIEW.json") is None:
-        r.wait("review/REVIEW.json")
+    if d.get("review/REVIEW-RESULTS.json") is None:
+        r.wait("review/REVIEW-RESULTS.json")
     else:
-        verdict = (d["review/REVIEW.json"].get("visual") or {}).get("exterior_completeness")
-        r.read("review/REVIEW.json", "visual.exterior_completeness", verdict, verdict == "pass")
+        verdict = (d["review/REVIEW-RESULTS.json"].get("visual") or {}).get("exterior_completeness")
+        r.read("review/REVIEW-RESULTS.json", "visual.exterior_completeness", verdict, verdict == "pass")
     r.note("The views are judged by the rubric (CRITERIA.md section 3): the author's verdicts are in "
            "evidence/VISUAL-ASSESSMENT.md, the reviewer's in its own record; no image passes a numerical row.")
     rows.append(r)
@@ -169,12 +169,12 @@ def areas(d: dict) -> list:
     rows.append(r)
 
     r = Row("area", "Review")
-    review = d.get("review/REVIEW.json")
+    review = d.get("review/REVIEW-RESULTS.json")
     if review is None:
-        r.wait("review/REVIEW.json")
+        r.wait("review/REVIEW-RESULTS.json")
     else:
-        r.read("review/REVIEW.json", "rebuilt_and_reran", review.get("rebuilt_and_reran"), bool(review.get("rebuilt_and_reran")))
-        r.read("review/REVIEW.json", "accepts", review.get("accepts"), bool(review.get("accepts")))
+        r.read("review/REVIEW-RESULTS.json", "rebuilt_and_reran", review.get("rebuilt_and_reran"), bool(review.get("rebuilt_and_reran")))
+        r.read("review/REVIEW-RESULTS.json", "accepts", review.get("accepts"), bool(review.get("accepts")))
     rows.append(r)
     return rows
 
