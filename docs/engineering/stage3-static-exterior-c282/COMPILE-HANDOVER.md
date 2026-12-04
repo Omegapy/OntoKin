@@ -141,3 +141,18 @@ Each of these is a test, committed with the implementation:
 After the tests, the exterior's counts are measured again with the same harness and recorded in
 `evidence/EARLY-MEASURES.json` (TASK-008). The repair is then reviewed by a reviewer that reads the
 diff without this note's conclusions, before the components are written.
+
+## Review of the implementation (2026-12-04)
+
+A reviewer read the diff and this note's constraints, without the author's conclusions. The reviewer
+compared the edit path with `program_runtime.validate_revision` line by line and found it equal apart
+from the slot. Validation's evaluation does not mutate what the comparison reads: the evaluator builds
+its own objects, and `occurrence_provenance` is the compiler's own dictionary. No finding changed a
+response, a limit or a refusal. The findings and what was done:
+
+| Finding | Severity | Resolution |
+| --- | --- | --- |
+| A no-op edit, whose candidate has the base's revision, also took the handed compiler for the base, contrary to item 4 ("the base revision is compiled as today") | low | Fixed. The comparison asks for the handed compiler only for the candidate (`kept` by role, not by revision). A test counts three compilations for a no-op edit. |
+| C279's B2 exhaustion case on the small project now stops at the service's check after `_execute`, because the candidate's pass has only three occurrences; the outcome and the store are as required | low-medium | A new test places the stop at B2 directly and shows it falls at the first check of the candidate's pass. On the larger projects C279's case stops inside the pass. |
+| The differential test did not reach the paths after the compilation (support, evaluation, results) | low | A new test exhausts the budget at six chosen points, from inside the compilation to late in the evaluation. It shows that both paths stop alike, with the same diagnostic and the same count. |
+| A failing edit was not compared with and without the handover | low | The count test now includes a refused class substitution (`OKL-E-ID`) and a no-op edit. Each compiles three times with the handover and four without, with equal responses. |

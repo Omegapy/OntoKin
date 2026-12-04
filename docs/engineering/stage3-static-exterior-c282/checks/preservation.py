@@ -48,6 +48,8 @@ REQUIREMENT = [
     (r"^docs/engineering/parametric-geometry/SPECIFICATION\.md$", "REQ-007 (the material subset, DEC-006)"),
     (r"^docs/user-guide/authoring-interface\.md$", "REQ-013 (the user guide of the interface)"),
     (r"^tests/test_authoring_", "REQ-013 (tests and protocol cases of the additions)"),
+    (r"^ontokin/parametric/service\.py$", "DEC-016, REQ-037 (the owner's narrow repair: the candidate's compilation handed to the comparison, COMPILE-HANDOVER.md)"),
+    (r"^tests/test_parametric_compile_handover\.py$", "DEC-016, REQ-037 (the tests of the narrow repair)"),
     (r"^docs/workflow/tasks/C282/|^docs/workflow/CURRENT\.json$|^STATUS\.md$", "REQ-001, REQ-039 (task and shared records)"),
     (r"^TRDs/|^Implementation_Plans/", "REQ-001 (the approved TRD and plan, committed unchanged, and their indexes)"),
     (r"^docs/workflow/(memory|knowledge)\.json$|^docs/workflow/KNOWLEDGE\.md$|^docs/workflow/CAPABILITIES\.md$",
