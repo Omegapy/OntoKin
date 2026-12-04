@@ -17,7 +17,7 @@ adapter serves) with the pinned Blender as its previewer. It is no model session
 2. the replacement (REQ-016): ``replace`` of ``wheel_front_left`` by ``WheelSetDished`` under its own name first,
    which must be refused with nothing changed, then under ``wheel_front_left_dished``, which must be accepted with
    every bound value carried; the GLB and sidecar of that revision are kept for rows T3 and B2;
-3. the inspections (REQ-012): for each of the 14 named parts, ``inspect`` with ``identity`` and ``parameters`` must
+3. the inspections (REQ-012): for each of the 14 named parts as they stand after the replacement, ``inspect`` with ``identity`` and ``parameters`` must
    return the part's own element identity and each parameter that the plan binds, with its source; then an edit of
    one of its authored parameters (its ``offset``, raised by 1 mm) must be accepted and read back.
 
@@ -186,7 +186,10 @@ def run(work: Path, blender: Path) -> tuple[dict, dict]:
         wheel = replace_case(car, "wheel_front_left", "WheelSetDished", "wheel_front_left_dished", "car")
         revisions["replaced"] = car.ui.accepted()
         wheel["delivery_for_T3_B2"] = deliver(car, revisions["replaced"], work / "kept-replaced")
-        inspected = inspections(car, plan)
+        # The parts as they now stand: the replaced wheel under its new name and class, every bound value carried.
+        current = [{**a, "name": wheel["new_name"], "component": wheel["component"]} if a["name"] == wheel["part"] else a
+                   for a in plan]
+        inspected = inspections(car, current)
         revisions["inspected"] = car.ui.accepted()
         exterior_calls = car.calls
     finally:
