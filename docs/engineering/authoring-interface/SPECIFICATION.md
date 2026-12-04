@@ -70,14 +70,15 @@ result that would exceed the text bound is replaced by the error `result_too_lar
 | `help` | One help topic | `topic` | none |
 | `state` | The accepted revision, part count, artifact and preview states | none | none |
 | `discover` | The source profile's catalog, filtered and paged | none | `filter`, `limit`, `cursor` |
-| `inspect` | Scoped inspection of a revision, paged | `selector`, `fields` | `revision`, `limit`, `cursor` |
+| `inspect` | Scoped inspection of a revision, paged; the field group `parameters` (C282, section B below) gives each selected object's parameters without geometry | `selector`, `fields` | `revision`, `limit`, `cursor` |
 | `edit` | Set authored values; returns the concise edit result | `request_id`, `expected_revision`, `set` | `budgets` |
 | `instantiate` | Add one placeable component as a new part of an assembly; returns the concise edit result | `request_id`, `expected_revision`, `assembly`, `component`, `name`, `offset` | `set` |
+| `replace` | Exchange a part that `instantiate` added for another placeable component at the same place, as one edit; returns the concise edit result with `replacement` (C282, section C below) | `request_id`, `expected_revision`, `assembly`, `part`, `component`, `name` | `set` |
 | `changes` | The next page of an accepted edit's changed parts | `request_id`, `cursor` | none |
 | `reconcile` | The outcome of a request identity, or its full diagnostics | `request_id` | `view`, `cursor` |
 | `cancel` | Ask the service to cancel a request identity | `request_id` | none |
 | `artifact` | A handle to the GLB or the semantic sidecar of a revision | `kind` | `revision` |
-| `preview` | Render a revision to a contact sheet of four views | none | `revision`, `fresh_framing` |
+| `preview` | Render a revision to a contact sheet of four views; with `compare_with`, an earlier revision and this one under one camera (C282, section A below) | none | `revision`, `fresh_framing`, `compare_with` |
 
 `selector` and `fields` are those of the service's `inspect` (selector keys `element_id`,
 `kind`, `path`, `class_name`, `role`, `relation`, `source_id`; field groups such as `identity`,
@@ -288,7 +289,9 @@ It runs in one process with the service and uses the standard library alone.
   resource), `-32022` unsupported protocol version. Each carries one next action in `data.next`.
 - `notifications/cancelled` for a running `tools/call` stops the wait and sends no response for
   it, as the cancellation page says; an edit that was in flight is asked to cancel through the
-  service, and its outcome is then reconciled by its `request_id`.
+  service, and its outcome is then reconciled by its `request_id`. The same holds for `instantiate`
+  and `replace`, which submit one edit under the caller's `request_id`; when any of the three passes
+  the call's time limit, the `timeout` error carries `outcome: unknown` and the `request_id`.
 
 ## Worked examples
 
@@ -475,8 +478,10 @@ interface-level group: it is answered from the service's own inspection and is n
 field name. It may be combined with `identity`; combined with any other group it is `invalid_arguments`,
 so that a request for it cannot carry evaluated geometry.
 
-**What it returns.** For each selected object that is an occurrence of a class of the entry, the
-parameters that the class declares (`param` and `derive` members, its own and inherited), each as:
+**What it returns.** For each selected object that is an occurrence of a class of the bundle (the
+entry's or a package's), the parameters that the class declares (`param` and `derive` members, its own
+and inherited; base classes are followed through `extends`, into the bundle's packages by the importing
+unit's `import`), base classes' members first, each as:
 
 | Field | Meaning |
 | --- | --- |
@@ -488,6 +493,7 @@ parameters that the class declares (`param` and `derive` members, its own and in
 | `source` | The source text of the expression that sets it, at most 160 characters (longer text is cut with `…` and `source_truncated: true`) |
 | `editable` | Whether `edit` can set it: an authored literal initializer, as the section "The edit and its result" requires, written in the declaration of the selected occurrence's top-level object (an initializer in a class definition belongs to no occurrence, and the service refuses an edit of it) |
 | `depends_on` | The paths of the values it reads (the service's `effective_value_dependency` records), at most 20, with `depends_on_total` |
+| `inherited` | `true` when a base class declares the member (absent otherwise). `origin` stays the category of the value: an inherited parameter that the occurrence sets is `authored`, an inherited `derive` is `derived` |
 
 No evaluated recipe, mesh, region, knot or section appears in it. The paging of `inspect` (`limit` 1 to
 20, `cursor`) applies to the selected objects; the parameters of one object are not paged.
@@ -511,17 +517,20 @@ at the same place.
   `part` (a request with `name` equal to `part` is `invalid_arguments`). `set`: optional, at most 8 entries `{"param", "value"}` with the rules of `instantiate`'s `set`.
 - **Which parts are replaceable.** A part whose declaration in the assembly's class has exactly the form
   that `instantiate` writes (`public part NAME @ "KEY": COMPONENT {` with the single line
-  `parent_frame = self.frame;` and `}`), and whose occurrence initializers in the assembly's object are
-  statements `NAME.PARAM = EXPR;` only. Any other part, a part of a class other than the assembly's, or
-  one named elsewhere in the entry than its own declaration and initializers, is `not_replaceable`.
+  `parent_frame = self.frame;` and `}`, where `KEY` is `NAME` with `-` for `_`), and whose occurrence
+  initializers in the assembly's object are statements `NAME.PARAM = EXPR;` only. Any other part, a part
+  of a class other than the assembly's, or one named elsewhere in the entry than its own declaration and
+  the targets of its initializers (a value of its own initializers that names it counts), is
+  `not_replaceable`.
 - **What it does.** It makes **one** edit of the service, under the client's `request_id` and the
   expected-revision check, with these replacements in the entry unit: the old part's declaration is
   replaced by the new part's declaration in `instantiate`'s form, and the old part's initializers are
   replaced by the new part's. The new initializers are, in order: the old part's `offset` initializer
   with its source text unchanged (the same place); then, for each other old initializer whose parameter
-  the new component declares as public with the same declared type, the same source text under the new
-  name (`carried`); then each `set` entry, which replaces a carried value of the same parameter or adds
-  one. Old initializers whose parameter the new component does not declare are dropped and listed.
+  the new component declares or inherits as public with the same declared type as the old component's
+  (base classes followed as in section B), the same source text under the new name (`carried`); then each `set` entry, which replaces a carried value of the same parameter or adds
+  one. Old initializers whose parameter the new component does not declare are dropped and listed. A
+  removed initializer takes a `//` comment that follows it on its line with it.
   The validation, reconciliation and at-most-once rule are the service's own, as for `edit`.
 - **Identity.** The old part's key ends: the accepted revision has no occurrence under it. The new part
   has the new name's key. No occurrence changes class under its key, so the identity rule of LANG-007
@@ -625,3 +634,11 @@ schemas accept the new argument and field group. All of it is generated from the
   declares; `replace` with `name` equal to `part` is `invalid_arguments`, and an unknown
   `expected_revision` is an error result as for `instantiate`. The committed preview settings, and so the
   settings hash of every image, are unchanged.
+- **2026-12-03 (America/Denver), C282, after the review of `a9e06b9e..f7705bd3`.** The field group
+  `parameters` follows base classes into the bundle's packages, answers for an occurrence of a package
+  class and marks a member a base class declares with `inherited: true`; `replace` refuses a part whose
+  key is not its name with `-` for `_` and one whose own initializers' values name it, carries
+  inherited parameters of the same type, and removes a removed initializer's trailing comment; a pair
+  checks both revisions before exporting either and registers both halves or neither; `replace` and
+  `instantiate` answer the adapter's timeout and a cancel as `edit` does. The Operations table lists
+  `replace` and the new argument and field group. No bound, outcome or settings hash changes.
