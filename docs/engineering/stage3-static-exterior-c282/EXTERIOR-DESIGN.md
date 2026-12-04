@@ -56,11 +56,11 @@ DEC-005 allows panels to be merged to fit the ceiling.
 
 | Component (class, identity) | Kind | Sections (from the tail forward) | Knots | Openings |
 | --- | --- | --- | --- | --- |
-| `RearBumper` (`rear-bumper`) | panel | tail-closure, tail, rear-bumper | the 8 of C281 | none; its part `closure_strip` (`ClosureStrip`) closes the tail's slot |
+| `RearBumper` (`rear-bumper`) | panel | tail-closure, tail-round, tail, rear-bumper | the 8 of C281 | none; its part `closure_strip` (`ClosureStrip`) closes the tail's slot |
 | `RearQuarter` (`rear-quarter`) | panel | rear-bumper, rear-arch-0 … rear-arch-4, rear-joint | 8 + `crown` | `rear-window` (rear-arch-2 → rear-arch-4, crown → top-edge); `rear-arch` (rear-arch-0 → rear-arch-4, arch → floor-outer) |
 | `Cabin` (`cabin`) | panel | rear-joint, side-glass-rear, side-glass-front, roof-front, windshield-high, windshield-low, cowl | 8 + `crown` | `side-window` (side-glass-rear → side-glass-front, top-edge → shoulder); `windshield` (roof-front → windshield-low, crown → top-edge) |
 | `Hood` (`hood`) | panel | cowl, front-arch-0 … front-arch-4, bumper | the 8 of C281 | `front-arch` (front-arch-0 → front-arch-4, arch → floor-outer) |
-| `FrontBumper` (`front-bumper`) | panel | bumper, nose, nose-closure | the 8 of C281 | none; its part `closure_strip` (`ClosureStrip`) closes the nose's slot |
+| `FrontBumper` (`front-bumper`) | panel | bumper, nose, nose-round, nose-closure | the 8 of C281 | none; its part `closure_strip` (`ClosureStrip`) closes the nose's slot |
 | `Windshield` (`windshield`) | glazing | side-glass-front, roof-front, windshield-high, windshield-low, cowl | top-centre, top-edge | none |
 | `SideGlazing` (`side-glazing`) | glazing | none of its own; parts `left` (`SideGlassLeft`) and `right` (`SideGlassRight`), each a loft from rear-joint to roof-front | glass-0 … glass-10 | none |
 | `RearWindow` (`rear-window`) | glazing | rear-arch-0 … rear-arch-4, rear-joint | top-centre, top-edge | none |
@@ -132,8 +132,8 @@ assembly, because no design target corresponds to it, and each closing component
 
 - **Stations.** The front panels, the cowl and the front arch stand at stations measured from
   `front_axle_station`: the bumper section at `front_axle_station + front_overhang − 300 mm`, the
-  nose 120 mm and the nose closure 0 mm short of the front end. The rear stand at stations from
-  `rear_axle_station` or the tail (`0 m`, `120 mm`, `300 mm`). The cabin's stand at its fractions.
+  nose 120 mm, its rounding section 50 mm and the nose closure 0 mm short of the front end. The rear stand
+  at stations from `rear_axle_station` or the tail (`0 m`, `50 mm`, `120 mm`, `300 mm`). The cabin's stand at its fractions.
   A wheelbase change therefore moves the front panels, the head lamps and the front wheels by the
   change, keeps the rear in place, and stretches the cabin and its glazing between its ends.
 - **Sections.**
@@ -151,8 +151,8 @@ assembly, because no design target corresponds to it, and each closing component
   (REQ-005, exercise 4).
 - **Lamps.** Each lamp's mounting is `pose(parent_frame, offset + vec3(side × (x), y, z), q)`:
   - head: x = `half_width − 350 mm`, y = 620 mm,
-    z = `front_axle_station + front_overhang − 45 mm`;
-  - tail: x = `half_width − 330 mm`, y = 700 mm, z = 40 mm.
+    z = `front_axle_station + front_overhang − 30 mm`;
+  - tail: x = `half_width − 330 mm`, y = 700 mm, z = 25 mm.
 
   So a head lamp keeps its place on the front bumper's face when the wheelbase or the width changes.
   The rotations:
@@ -216,7 +216,7 @@ identity of its own, not a coloured region of a panel (REQ-006).
 
 Each lamp is a closed revolved lens about its local +Y axis: radius 70 mm, from 40 mm behind its
 mounting point to 15 mm in front, in five knots, with a domed face. The mounting point is set into its
-bumper's face, 45 mm (head) or 40 mm (tail) inside the closing station. Each pair is one component, so
+bumper's face, 30 mm (head) or 25 mm (tail) inside the closing station. Each pair is one component, so
 the lamps of a pair are inspected and edited together. Each lamp is a part of its own with a stable
 identity (`car.head_lamps.left`, …). The front pair is `lamp-clear` and the rear pair `lamp-red`.
 Neither emits light, and the records claim none (REQ-007). TASK-008's measurement checks each setback
@@ -281,35 +281,55 @@ failed all ten configurations on four construction faults of this generator. Eac
 
 | Row | Fault | Repair |
 | --- | --- | --- |
-| deviation bound | the cabin's stated bound was 1.118 to 1.178 mm, over 1.0 mm (observed 0.32 mm) | the cabin's section divisions 29 → 37 (`PANEL_QUALITY`). After the nose and tail repair below, the bumpers' bound rose to 1.31 and 1.37 mm, and their section divisions go 29 → 45. Segment divisions stay at 29 everywhere, so the shared sections are tessellated alike |
-| O2 | at the nose and the tail every knot's x slope sagged to 0.316 of its end slope | the nose and the tail keep their neighbour's x at every knot (no 0.93 narrowing, the bumper's insets). The bumper panels begin at those neighbours with one-sided tangents, so a narrowed nose clamped its own tangent to three times a short x step. With equal x the tangent there is zero and the closing span alone turns the corner in plan |
+| deviation bound | the cabin's stated bound was 1.118 to 1.178 mm, over 1.0 mm (observed 0.32 mm) | the cabin's section divisions 29 → 37 (`PANEL_QUALITY`). Its segment divisions stay at 29, so the sections that it shares with the hood and the rear quarter are tessellated alike |
+| O2 | at the nose and the tail every knot's x slope sagged to 0.316 of its end slope | the nose and the tail keep their neighbour's x at every knot (no 0.93 narrowing; the bumper's insets), and a rounding section, `nose-round` and `tail-round`, stands 50 mm from each closure (`rounded`: x 0.85 of the nose's, heights half way down to the closure's). The bumper panels begin at the bumper and rear-bumper sections with one-sided tangents, so a narrowed nose clamped its own tangent to three times a short x step. With equal x that tangent is zero, and the turn in plan begins with zero curvature at the nose |
 | GZ, side windows | the glazing cut up to 10.6 mm into the panel near `top-edge`, and 50 of the opening's 112 edge vertices at the roof line were uncovered | eleven points instead of five, graded towards both ends. Each point adds about 580 counted operations to every request, and eleven is the fewest that keeps the glazing 1.5 to 2.3 mm off the panel's curve at every admitted height |
 | GZ, rear window | 60 of 348 edge vertices along the opening's lower edge (rear-arch-2) were uncovered: the glazing began at that edge, and the panel's normal there leans rearward | the glazing begins at rear-arch-0, past the opening's lower edge, as the windshield's runs past both of its ends |
 
-Moving `side-glass-front` from 0.57 to 0.54 of the cabin's length came with the cabin's quality. At
-0.57 the span to roof-front was so short that both of its station tangents were clamped to three times
-its chord. The station speed then fell to zero at mid-span, and 36 or 37 section divisions put a
-sample at, or a triangle of less than 10⁻¹² m² beside, that undefined normal
-(`OKL-E-PARAMETRIC-VALIDITY`). 29 divisions had missed it. At 0.54 the speed stays at least a quarter
-of the chord's. The span lies inside the level prism, so the surface is unchanged, and the side
-window's opening is 3% shorter.
+**The repair took two attempts.** The first (`1d39b6f8`) turned the whole corner in plan in one closing
+span, from the nose to the closure. The surface then curved so sharply just past the nose that the pinned
+Blender's import of the custom normals moved a corner normal of the front bumper by 0.18° (0.29° at 29
+section divisions). The interface's import check allows 0.1°, so every `preview` of the exterior failed.
+That run's configurations were stopped, and its views, interface cases and slot control failed at the
+preview. In that first attempt the bumpers' deviation bound also rose to 1.37 mm, and their section
+divisions had been raised to 45. The rounding section above replaced both changes. With it, at 29
+divisions, every corner normal of every object imports within 0.04°, as before the repair, and the
+bumpers' bound is 0.77 mm (front) and 0.81 mm (rear).
+
+Two further changes came with the repair:
+
+- **`side-glass-front` moved from 0.57 to 0.54 of the cabin's length.** At 0.57 the span to roof-front
+  was so short that both of its station tangents were clamped to three times its chord. The station
+  speed then fell to zero at mid-span, and 36 or 37 section divisions put a sample at that undefined
+  normal, or a triangle of less than 10⁻¹² m² beside it (`OKL-E-PARAMETRIC-VALIDITY`). 29 divisions
+  had missed it. At 0.54 the speed stays at least a quarter of the chord's. The span lies inside the
+  level prism, so the surface is unchanged, and the side window's opening is 3% shorter.
+- **The lamps moved 15 mm forward**, head 45 → 30 mm and tail 40 → 25 mm inside the closing station,
+  because the rounded faces recede there. At the old setbacks the head lamps stood only 1.5 mm proud.
+  The LP control's violated setback stays 85 mm (`checks/controls.py`).
 
 The repaired exterior's measures, with the same harness and the same steps as the counts below
-([measure/early_measures.py](measure/early_measures.py) again, its record
-[evidence/REPAIR-MEASURES.json](evidence/REPAIR-MEASURES.json); EARLY-MEASURES.json keeps the measures
-before the repair):
+([measure/early_measures.py](measure/early_measures.py) again):
 
-| Measure | Before | After | Limit |
-| --- | ---: | ---: | ---: |
-| largest request (the replacement) | 87,259 | 92,693 | 100,000 |
-| first construction action (FrontBumper) | 49,817 | 53,445 | 100,000 |
-| tessellation units | 1,138,300 | 1,346,468 | 4,000,000 |
-| triangles in the scene | 645,408 | 747,256 | 2,000,000 |
-| triangles of the largest geometry (the cabin) | 151,380 | 193,140 | 200,000 |
-| mesh memory | 13,659,504 B | 16,157,520 B | 268,435,456 B |
-| GLB | 16,363,844 B | 18,869,776 B | 268,435,456 B |
-| head lamps proud of / behind the face | 22.92 / 47.74 mm | 13.79 / 56.87 mm | |
-| tail lamps proud of / behind the face | 27.92 / 42.74 mm | 18.79 / 51.87 mm | |
+- [evidence/REPAIR-MEASURES-2.json](evidence/REPAIR-MEASURES-2.json): the repair as it stands;
+- [evidence/REPAIR-MEASURES.json](evidence/REPAIR-MEASURES.json): the first attempt, at `1d39b6f8`;
+- EARLY-MEASURES.json: the measures before the repair.
+
+| Measure | Before | First attempt | Now | Limit |
+| --- | ---: | ---: | ---: | ---: |
+| largest request (the replacement) | 87,259 | 92,693 | 95,138 | 100,000 |
+| first construction action (FrontBumper) | 49,817 | 53,445 | 55,247 | 100,000 |
+| tessellation units | 1,138,300 | 1,346,468 | 1,338,236 | 4,000,000 |
+| triangles in the scene | 645,408 | 747,256 | 742,384 | 2,000,000 |
+| triangles of the largest geometry (the cabin) | 151,380 | 193,140 | 193,140 | 200,000 |
+| mesh memory | 13,659,504 B | 16,157,520 B | 16,058,736 B | 268,435,456 B |
+| GLB | 16,363,844 B | 18,869,776 B | 18,770,888 B | 268,435,456 B |
+| head lamps proud of / behind the face | 22.92 / 47.74 mm | 13.79 / 56.87 mm | 16.49 / 54.16 mm | |
+| tail lamps proud of / behind the face | 27.92 / 42.74 mm | 18.79 / 51.87 mm | 21.49 / 49.16 mm | |
+
+The repair costs the largest request about 7,900 counted operations: the side glazing's six more points,
+the two rounding sections and the rear window's two more sections. It stays within the ordinary ceiling,
+with less room than before.
 
 The counts below are the chosen division's before the repair, as DEC-016 measured them.
 

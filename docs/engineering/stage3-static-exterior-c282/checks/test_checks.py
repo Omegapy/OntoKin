@@ -151,10 +151,10 @@ class MeshRows(unittest.TestCase):
 
     def test_expressions_and_lamp_places(self):
         self.assertAlmostEqual(mesh_rows.evaluate("self.half_width - 350[mm]", {"half_width": 0.9}), 0.55)
-        self.assertEqual(mesh_rows.lamp_place("head", 1, START), (0.55, 0.62, 4.255))
+        self.assertEqual(mesh_rows.lamp_place("head", 1, START), (0.55, 0.62, 4.27))   # 30 mm inside the 4.30 m front
         x, y, z = mesh_rows.lamp_place("tail", -1, dict(START, body_width=1.9))
         self.assertAlmostEqual(x, -(0.95 - 0.33))
-        self.assertEqual((y, z), (0.7, 0.04))
+        self.assertEqual((y, z), (0.7, 0.025))
         with self.assertRaises(ValueError):
             mesh_rows.evaluate("__import__('os')", {})
 
