@@ -32,7 +32,15 @@
 - Readiness run 2 at `1e6992ee` (`0f00f6ab`): every numerical row passed in all ten configurations. SL failed, because the tail lamps' rims reached 1.9 mm behind the car and the preview refitted the judged camera. The tail lamps moved to 30 mm (`f75d52b4`; REPAIR-MEASURES-2.json `cd5175d7`; the largest request counts 95,138 operations).
 - Readiness run 3 at `cd5175d7`: the configurations, the controls, the interface cases, the inspections and the views all passed, except SL in one fresh framing, on the face's top edge. The owner decided twice on SL's measure: keep the window inside the face (`ec7a0f91`), then measure over every row of the window (`4f3c450b`). Measured again on the same images, SL passes in every framing and its control fails (`f00d376b`). READINESS.md and MODEL-SESSIONS.md (dry runs at `cd5175d7`, the criteria's hashes) are at `3e6c3600`. The gate passes.
 - PHASE-006: the five judged sessions ran at `3eb0f35c`, each after a notice, from 05:59:44Z to 06:19:49Z: 159 tool calls, every one an adapter call, no intervention, every token count within its ceiling. The contingency session was not used. The judged revision is `3dc401e0…cfaa`. ACCOUNT.md and evidence/SESSIONS.json give the account, the ledger and the counts (`sessions/session_counts.py`). The raw records are archived in two places with one SHA-256 (`11fb7189…`). Finding: the pair's `frame_report` gives `width_m`/`height_m` about the shared frame centre, so both halves report the same extents. The interface is frozen, so the finding is recorded and not repaired.
-- Next: PHASE-007, the judged delivery, the preservation of the exercises, the judged views and the destinations.
+- Working day 2 began on 2026-12-04 (America/Denver). The session ledger used five of six; the contingency session is unused.
+- PHASE-007 so far:
+  - The exercises, judged from the store: all five pass, and the structural successes are 1, 2 and 4 (EXERCISES.md; evidence/EXERCISES.json at `65673997`). The findings are the successors' names, the replacement's `set` and the stale recovery's path.
+  - The judged views (`8140bcbb`; record `b4bb5a31`): every pair shares one framing, fitted on `clearance`. The first run's refit is kept as VIEWS-RUN-1.json.
+  - The author's visual assessment (`c7c7e394`).
+  - The controls at the judged revision (CONTROLS.json): SL's control fails as declared in the judged framing only.
+  - Unreal's import and the web viewer ran on the judged GLB.
+  - The judged checks at `1897e85a` are running. Finding: every enclosure delivery fails T2 on the case's independent bound (3.28 mm, and 4.32 mm after the width edit, against 1.0 mm; the observed error is 0.10 mm). Nothing was repaired.
+- Next: commit the judged checks, then DESTINATIONS.json and NONCAR.json, then PHASE-008.
 
 ## Coordination
 
