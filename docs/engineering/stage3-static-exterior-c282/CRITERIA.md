@@ -169,7 +169,7 @@ Rows that this scope adds, declared before any judged session delivers the geome
 | RS | resources | the counting harness, the tessellation budget and the tool results | each request at most 100,000 operations and 30,000 ms; tessellation units 4,000,000; triangles 2,000,000 per scene and 200,000 per geometry; mesh memory and GLB 268,435,456 bytes each; each tool result at most 16,384 bytes |
 
 For each decisive row (B2, G1, SB, GZ, LP, SL, PR), a control with a deliberately violated value must fail
-at the judged revision as declared (`checks/controls.py`, TASK-017).
+at the judged revision as declared ([checks/controls.py](checks/controls.py)).
 
 ## 5. The exercises (DEC-009, REQ-014)
 

@@ -1,7 +1,7 @@
 # C282: the configurations of the readiness run
 
 The record of TASK-020 (REQ-026), written on 2026-12-03 (America/Denver) and committed before the
-readiness run. The list is `CONFIGURATIONS` in `checks/configurations.py` (TASK-017).
+readiness run. The list is `CONFIGURATIONS` in [checks/configurations.py](checks/configurations.py).
 
 ## How a configuration is made
 
