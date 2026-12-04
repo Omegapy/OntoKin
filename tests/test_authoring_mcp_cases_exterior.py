@@ -122,9 +122,16 @@ class Protocol(unittest.TestCase):
         start = self.adapter.accepted()
         reply = self.adapter.call("preview", {"compare_with": start, "fresh_framing": True})
         self.assertTrue(reply["is_error"])
-        self.assertEqual(reply["structured"]["error"]["code"], "invalid_arguments")
+        self.assertEqual((reply["structured"]["error"]["code"], reply["structured"]["error"]["argument"]),
+                         ("invalid_arguments", "arguments.fresh_framing"))
         malformed = self.adapter.call("preview", {"compare_with": "sha256:abc"})
         self.assertEqual(malformed["structured"]["error"]["argument"], "arguments.compare_with")
+        self.assertIn("a string matching", malformed["structured"]["error"]["expected"])
+        # Without a renderer the adapter names it; the argument itself was accepted.
+        unavailable = self.adapter.call("preview", {"compare_with": start})
+        self.assertEqual(unavailable["structured"]["error"]["code"], "renderer_unavailable")
+        record("pair-arguments", combined=reply["structured"]["error"]["argument"],
+               malformed=malformed["structured"]["error"]["expected"])
 
 
 @unittest.skipUnless(AVAILABLE, f"the pinned Blender 5.2.5 is not at {BLENDER} (or its hash differs); pair cases not run")
