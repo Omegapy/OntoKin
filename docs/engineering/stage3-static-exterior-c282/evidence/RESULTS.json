@@ -21,7 +21,7 @@
   "review/REVIEW-RESULTS.json": "442a779ca424205a5e0a3c33292510b302bcdfc44f157759082ec00d08ee95fa",
   "review/REVIEW-2-RESULTS.json": "394a86c6eb71fb3efce9c6856dd94dccfa2555fa30c8b162141b0a9c4633d867",
   "review/REVIEW-3-RESULTS.json": "b8e3ea2be209c7fc7ef7a52d2c017ecd62b9090755013b79e4b55e3b21a2e778",
-  "review/REVIEW-4-RESULTS.json": null,
+  "review/REVIEW-4-RESULTS.json": "653a734baa71d28eb3580ad775319a5f7aef7d29928565750528eb62c2126c89",
   "review/REVIEW-5-RESULTS.json": null
  },
  "rows": [
@@ -528,7 +528,7 @@
   {
    "kind": "area",
    "name": "Review",
-   "outcome": "fail",
+   "outcome": "pass",
    "reads": [
     {
      "file": "evidence/review/REVIEW-RESULTS.json",
@@ -543,18 +543,16 @@
      "holds": true
     },
     {
-     "file": "evidence/review/REVIEW-3-RESULTS.json",
+     "file": "evidence/review/REVIEW-4-RESULTS.json",
      "field": "accepts (the last reading of the answers)",
-     "value": false,
-     "holds": false
+     "value": true,
+     "holds": true
     },
     {
-     "file": "evidence/review/REVIEW-3-RESULTS.json",
+     "file": "evidence/review/REVIEW-4-RESULTS.json",
      "field": "open_mandatory_findings",
-     "value": [
-      "R4"
-     ],
-     "holds": false
+     "value": [],
+     "holds": true
     }
    ],
    "pending_records": [],
@@ -814,7 +812,7 @@
     },
     {
      "file": "evidence/CHECKS.json",
-     "field": "other_checks_at_the_candidate[the documentation verifier].result (superseded by the documentation verifier at the decision)",
+     "field": "other_checks_at_the_candidate[the documentation verifier].result (superseded by the documentation verifier at the decision, which must exist and pass)",
      "value": "failed",
      "holds": true
     },

@@ -242,8 +242,11 @@ def check_rows(d: dict) -> list:
         r.read("CHECKS.json", "baseline.no_new_or_worsened_failure", verdict, bool(verdict))
         for other in checks.get("other_checks_at_the_candidate", []):
             if other.get("superseded_by"):
+                later = next((o for o in checks.get("other_checks_at_the_candidate", [])
+                              if o["name"] == other["superseded_by"]), None)
                 r.read("CHECKS.json", f"other_checks_at_the_candidate[{other['name']}].result (superseded by "
-                       f"{other['superseded_by']})", other["result"], True)
+                       f"{other['superseded_by']}, which must exist and pass)", other["result"],
+                       later is not None and later.get("result") == "passed")
             else:
                 r.read("CHECKS.json", f"other_checks_at_the_candidate[{other['name']}].result", other["result"],
                        other["result"] == "passed")

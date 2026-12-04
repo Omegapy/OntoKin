@@ -9,18 +9,25 @@ the result table ([RESULTS.md](RESULTS.md)), the report ([REPORT.md](REPORT.md))
 
 ## The decision
 
-**Stage 3's gate is not passed, and comparison readiness is not reached.** Three of the eight areas do not pass:
+**Stage 3's gate is not passed, and comparison readiness is not reached.** Two of the eight areas fail, and the
+non-car task fails:
 
 - **Exterior completeness**, on the views: the closing ends show a faint line, C280's floor-centre slit;
 - **Geometry**: SL's control did not fail as declared in both framings, and several rows have no record at some
   revisions and configurations;
-- **Review**: the candidate is accepted only when the reviewer's mandatory findings are closed. The second
-  reading ([evidence/review/REVIEW-2.md](evidence/review/REVIEW-2.md)) closed R1 and R2 and found R3. The third
-  ([evidence/review/REVIEW-3.md](evidence/review/REVIEW-3.md)) closed R3 and found R4 in this record. R4 is
-  answered in [evidence/review/RESPONSE-3.md](evidence/review/RESPONSE-3.md), and the last reading
-  (REVIEW-4.md) decides.
+- **the non-car task**: its deliveries fail T2 on the prepared case.
 
-The non-car task's deliveries also fail T2. The model's part held: it built the exterior and edited it through the
+The review passes and has accepted the records:
+
+- the first reading found R1 and R2;
+- the second ([evidence/review/REVIEW-2.md](evidence/review/REVIEW-2.md)) closed them and found R3;
+- the third ([evidence/review/REVIEW-3.md](evidence/review/REVIEW-3.md)) closed R3 and found R4 in this record;
+- the fourth ([evidence/review/REVIEW-4.md](evidence/review/REVIEW-4.md)) closed R4 and accepts, with no mandatory
+  finding open.
+
+Acceptance means that the records state the result faithfully. It does not mean that the gate passes.
+
+The model's part held: it built the exterior and edited it through the
 public interface, with three structural successes and every exercise passing.
 
 Under REQ-036 the scope closes with this result and its blockers. It is not extended, and no check is weakened. What
@@ -29,7 +36,7 @@ follows is the owner's new decision.
 ## The eight areas
 
 The Director's and the reviewer's verdicts, each with its evidence. The reviewer's are from
-[evidence/review/REVIEW.md](evidence/review/REVIEW.md), confirmed in its second reading (REVIEW-2.md).
+[evidence/review/REVIEW.md](evidence/review/REVIEW.md), confirmed in each later reading (REVIEW-2.md to REVIEW-4.md).
 
 | Area | Director | Reviewer | Evidence |
 | --- | --- | --- | --- |
@@ -40,7 +47,7 @@ The Director's and the reviewer's verdicts, each with its evidence. The reviewer
 | Delivery | pass | pass | Each car revision delivered twice byte-identically and equal to the store's GLB; the reviewer's rebuild reproduces all 28 revisions. Blender, the web viewer and Unreal 5.8.4 record what they show and lose ([evidence/DESTINATIONS.json](evidence/DESTINATIONS.json)). Not every destination line has its record (REQ-031: identities and factors in Blender and the web viewer) |
 | Resources | pass | pass | Every replayed request within the unchanged limits: largest 95,176 operations against 100,000 and 4,681.1 ms against 30,000 ([evidence/MEASURES.json](evidence/MEASURES.json)); RS at every revision and configuration |
 | Evidence | pass | pass | The account lists every session, call, error, refusal, retry and the rejected candidate; the result table regenerates byte for byte from the evidence |
-| Review | pass as a condition; acceptance per the last reading | pass as a condition | A fresh-context reviewer in its own worktree rebuilt 28 of 28 revisions and reran the decisive checks. Its first record did not accept (R1, R2 mandatory). The second reading closed both and found R3, four unsupported sentences. The third reading closed R3 and found R4, four statements of this record, answered in RESPONSE-3.md. Acceptance is the last reading's (REVIEW-4.md) |
+| Review | pass | pass | A fresh-context reviewer in its own worktree rebuilt 28 of 28 revisions and reran the decisive checks. Its first record did not accept (R1, R2 mandatory). The second reading closed both and found R3, four unsupported sentences. The third closed R3 and found R4, four statements of this record. The fourth closed R4 and accepts (REVIEW-4-RESULTS.json `accepts` true, no mandatory finding open) |
 
 ## The resume condition
 
