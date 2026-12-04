@@ -26,7 +26,7 @@ any change. The owner chose the offered first answer for each.
 The split is the one the plan proposes (DEC-010), which is RH5's: two sessions for construction
 and integration, two for edits and recovery, one for the non-car task, one contingency.
 
-## The ordinary ceiling (DEC-016; asked on 2026-12-03 America/Denver, about 01:40Z on 2026-12-04)
+## The ordinary ceiling (DEC-016; asked on 2026-12-03 America/Denver, at 00:45:45Z on 2026-12-04, answered at 00:46:15Z)
 
 TASK-008's first assembled copy did not fit. The session put one question to the owner, with the
 measured counts and three choices. The plan requires this before any further work on the components.

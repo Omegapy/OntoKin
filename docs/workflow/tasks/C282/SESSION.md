@@ -19,12 +19,16 @@
 
 ## Work
 
-- Requirements: none completed yet. The owner's decisions of TASK-002 are answered and recorded in `docs/engineering/stage3-static-exterior-c282/OWNER-DECISIONS.md` on the work branch.
-- Next: PHASE-001's worktree, environment, scope issue and preservation baseline; then PHASE-002.
+- PHASE-001 done: worktree, environment, scope issue and preservation baseline (`d9bbf92c`, `89b8b982`).
+- TASK-007: the interface specification, committed before any interface commit (`a9e06b9e`).
+- TASK-008 hit DEC-016's stop: the five-panel exterior's wheelbase edit counted 113,186 operations against 100,000. The owner chose the narrow repair (2026-12-04T00:46:15Z). Its specification `f2b2a00b` came before its implementation `fdd9bed4`. The edit now counts 85,750. An independent review's four findings are resolved.
+- TASK-005: EXTERIOR-DESIGN.md is drafted, and the generator and the slot probe are committed (`ff47730e`). The shared panel boundaries measure 0 µm.
+- PHASE-003: the worker's branch `work/c282-interface` (head `f7705bd3`) reports 324 tests passing with Blender. It is under independent review, then merge and freeze.
+- Next: the slot probe (TASK-006), EARLY-MEASURES.json (TASK-008), PHASE-003's merge and freeze.
 
 ## Coordination
 
-- Workers: the Director only so far. The lease is acquired and released by the opening commit.
+- Workers: the Director; one interface worker on `work/c282-interface` (PHASE-003, finished); two read-only reviewers. The lease is acquired and released by the opening commit.
 
 ## Delivery
 
