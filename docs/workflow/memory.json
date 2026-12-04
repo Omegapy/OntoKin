@@ -3108,7 +3108,7 @@
     {
       "id": "memory-c281-closing-slot-shows-at-2600mm-and-cannot-narrow",
       "kind": "open_question",
-      "status": "current",
+      "status": "superseded",
       "summary": "C280's closing construction leaves a declared 0.25 mm slot on the centre plane of the nose and tail. Under the judged views' camera it shows as a faint vertical line at 2,600 mm wheelbase (a one-pixel column about 2.8 to 4.5 grey levels darker than its neighbours, following the gap at 0.2, 0.25, 0.5, 1 and 2 mm) and not at 2,700 mm, so 'the slots do not show' holds on the judged shell only by where the nose stands under the camera. The gap cannot be narrowed: below 0.2 mm the product refuses the profile (OKL-E-PARAMETRIC-PROFILE, minimum knot spacing). Open: a closing construction whose slot does not show at any admitted dimension, for a later scope.",
       "sources": [
         "docs/engineering/stage3-arch-correction-c281/evidence/VISUAL-ASSESSMENT.md",
@@ -3230,6 +3230,218 @@
       "origin": {
         "task": "C281",
         "work_ref": "docs/workflow/tasks/C281/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c282-closing-ends-show-the-floor-centre-slit",
+      "kind": "open_question",
+      "status": "current",
+      "summary": "C282's closure strip covers C280's 0.25 mm closing slot: row SL passes at the six revisions of the line in both framings, though SL's control (the copy without strips) does not show the open slot in the fresh framing at the judged 2,700 mm revision, so there SL cannot show that it discriminates. A different line remains: C280's floor-centre slit (the floor-centre knot 0.3 mm from the centre plane, a 0.6 mm gap narrowing to 0.25 mm below the strip) shows as a faint light one-pixel line on each closing end's lower rounding in every revision and framing. SL missed it (one window on the nose's face, dark lines only), and the author's assessment said no line shows; the independent reviewer found it and showed its cause by controlled renders that vary only that knot. It failed the rubric's Openings criterion and with it exterior completeness. Open: close the floor slit at the closing ends, and a visual row that detects light as well as dark lines.",
+      "sources": [
+        "docs/engineering/stage3-static-exterior-c282/DECISION.md",
+        "docs/engineering/stage3-static-exterior-c282/evidence/VISUAL-ASSESSMENT.md",
+        "docs/engineering/stage3-static-exterior-c282/evidence/review/REVIEW.md",
+        "docs/engineering/stage3-static-exterior-c282/evidence/CONTROLS.json"
+      ],
+      "scope": "Closing ends and floor of mirrored parametric-0.1 car shells built on C280's construction, judged in fixed views.",
+      "recorded_at": "2026-12-04",
+      "supersedes": "memory-c281-closing-slot-shows-at-2600mm-and-cannot-narrow",
+      "claim_class": "failure_observation",
+      "limitations": [
+        "One exterior, one host, Blender 5.2.5 renders at the views' resolution",
+        "The line is a few grey levels; its visibility depends on camera and resolution"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "decision",
+          "source_ref": "docs/engineering/stage3-static-exterior-c282/DECISION.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-static-exterior-c282/DECISION.md",
+          "revision": "ed6acf922f4a7d71af92db846f302b6c03ddc6eb",
+          "sha256": "651ac37b1b6516517dcb6ba9a0fe8b93b55c1906380b13438a0c46bcf9e11a71",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "visual-assessment",
+          "source_ref": "docs/engineering/stage3-static-exterior-c282/evidence/VISUAL-ASSESSMENT.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-static-exterior-c282/evidence/VISUAL-ASSESSMENT.md",
+          "revision": "ed6acf922f4a7d71af92db846f302b6c03ddc6eb",
+          "sha256": "bf3c9c936440361abcd7a61209193a2c2a40504b723acc9a5384da12a8c33c54",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "review",
+          "source_ref": "docs/engineering/stage3-static-exterior-c282/evidence/review/REVIEW.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-static-exterior-c282/evidence/review/REVIEW.md",
+          "revision": "ed6acf922f4a7d71af92db846f302b6c03ddc6eb",
+          "sha256": "ed5af876532462547d5c9440aba73f4e3a037a7836e09a57a0981bc4766e54c7",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "controls",
+          "source_ref": "docs/engineering/stage3-static-exterior-c282/evidence/CONTROLS.json",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-static-exterior-c282/evidence/CONTROLS.json",
+          "revision": "ed6acf922f4a7d71af92db846f302b6c03ddc6eb",
+          "sha256": "b98417f21d00422603d9761c7258b1f35bcb9b91b14d1c73277734832c481ad9",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A prepared shell keeps C280's floor-centre knot off the centre plane",
+          "A visual row judges a line by a one-sided or windowed image measure"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C282",
+        "work_ref": "docs/workflow/tasks/C282/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c282-prepare-with-every-judged-check",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "Run every judged row in the preparation's own assembly before the sessions. C282's non-car enclosure was assembled with the GLB verifier only; its case (a host-written section_loft with 6 by 6 divisions) has an independent deviation bound of 3.2822 mm (4.3239 mm after the width edit) against the unchanged 1.0 mm target, first seen in the judged checks, so the non-car task failed on the host's preparation, not the model's actions. The car's generator needed three readiness runs and repairs (cabin divisions, rounding sections, glazing points, tail lamps) that only the checks found.",
+      "sources": [
+        "docs/engineering/stage3-static-exterior-c282/DECISION.md",
+        "docs/engineering/stage3-static-exterior-c282/NONCAR.md",
+        "docs/engineering/stage3-static-exterior-c282/evidence/NONCAR-CHECKS.json"
+      ],
+      "scope": "Host-prepared parametric-0.1 projects for judged model sessions.",
+      "recorded_at": "2026-12-04",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "Two objects, one host"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "decision",
+          "source_ref": "docs/engineering/stage3-static-exterior-c282/DECISION.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-static-exterior-c282/DECISION.md",
+          "revision": "ed6acf922f4a7d71af92db846f302b6c03ddc6eb",
+          "sha256": "651ac37b1b6516517dcb6ba9a0fe8b93b55c1906380b13438a0c46bcf9e11a71",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "noncar",
+          "source_ref": "docs/engineering/stage3-static-exterior-c282/NONCAR.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-static-exterior-c282/NONCAR.md",
+          "revision": "ed6acf922f4a7d71af92db846f302b6c03ddc6eb",
+          "sha256": "6fca0bcd683987dd17b468ea2564c386075346d5fd0f1636e209795dfdb7ecfa",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "noncar-checks",
+          "source_ref": "docs/engineering/stage3-static-exterior-c282/evidence/NONCAR-CHECKS.json",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-static-exterior-c282/evidence/NONCAR-CHECKS.json",
+          "revision": "ed6acf922f4a7d71af92db846f302b6c03ddc6eb",
+          "sha256": "9256b152eb39755de2ae8779c72abf1228b28734aa41c2aa4ecd308f51c5b5d9",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A scope prepares a project that a model session then works on and a judged check later reads"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C282",
+        "work_ref": "docs/workflow/tasks/C282/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c282-plan-a-record-for-each-requirement-line",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "C282's requirements audit found eight requirements not met only because no committed record covered a line: whole-exterior rows at the partial revisions, the slot check at seven of ten configurations and at C281's 60 mm crown clearance, inspection sizes of the edited parameters, preparation times, the ceilings' derivation, identities and factors in Blender and the web viewer, and the notices before two long runs. None could honestly be filled in afterwards. Map each acceptance line of a TRD to the record and the run that will produce it before execution, and check the map at readiness.",
+      "sources": [
+        "docs/engineering/stage3-static-exterior-c282/REQUIREMENTS-AUDIT.md",
+        "docs/engineering/stage3-static-exterior-c282/DECISION.md"
+      ],
+      "scope": "Scopes whose TRD has many acceptance lines and whose evidence comes from scripted runs.",
+      "recorded_at": "2026-12-04",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "One scope's audit"
+      ],
+      "tags": [
+        "workflow"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "requirements-audit",
+          "source_ref": "docs/engineering/stage3-static-exterior-c282/REQUIREMENTS-AUDIT.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-static-exterior-c282/REQUIREMENTS-AUDIT.md",
+          "revision": "ed6acf922f4a7d71af92db846f302b6c03ddc6eb",
+          "sha256": "96af213c63e4506606362aab5d800b6f476da3a17ff75463367306a16283a8da",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "decision",
+          "source_ref": "docs/engineering/stage3-static-exterior-c282/DECISION.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-static-exterior-c282/DECISION.md",
+          "revision": "ed6acf922f4a7d71af92db846f302b6c03ddc6eb",
+          "sha256": "651ac37b1b6516517dcb6ba9a0fe8b93b55c1906380b13438a0c46bcf9e11a71",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A scope is judged against a TRD's acceptance lines by an audit at its end"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C282",
+        "work_ref": "docs/workflow/tasks/C282/task.json"
       },
       "review": null
     }

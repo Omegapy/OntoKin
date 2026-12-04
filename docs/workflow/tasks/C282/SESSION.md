@@ -49,3 +49,15 @@
 ## Delivery
 
 - Not integrated.
+
+## Closing checkpoint (2026-12-04, America/Denver, working day 2)
+
+- Result: stage 3's gate is not passed and comparison readiness is not reached ([decision](../../../engineering/stage3-static-exterior-c282/DECISION.md)). Exterior completeness (the floor-centre slit's line at the closing ends) and Geometry (SL's control; missing records) fail, and the non-car task fails T2 on the prepared case. The model's part held: five sessions, 159 tool calls, no intervention, all five exercises, three structural successes.
+- Review: a fresh-context reviewer in its own worktree rebuilt 28 of 28 revisions and reran the decisive checks; four readings, R1 to R4 mandatory and closed; the fourth accepts.
+- Checks: main's known baseline only once the scope's documents fault was fixed ([checks](../../../engineering/stage3-static-exterior-c282/evidence/CHECKS.json)).
+- Requirements not met: REQ-004, 005, 008, 009, 012, 021, 024, 026, 027, 029, 031 and 038 ([audit](../../../engineering/stage3-static-exterior-c282/REQUIREMENTS-AUDIT.md)).
+- Conduct: the Unreal editor and the `--full` run each started without a notice of their own; later runs were announced.
+- Box and ledger: two working days of three (2026-12-03, 2026-12-04); five of six model sessions used.
+- Learning closeout: updated, three `memory-c282-*` records; C281's closing-slot question superseded.
+- Delivery: [PR315](https://github.com/Omegapy/OntoKin/pull/315) merged at `ed6acf92` under the lease of `9f45474c`, released by the closing commit ([integration](../../../engineering/stage3-static-exterior-c282/INTEGRATION.json)).
+- Next: none in this scope; what follows is the owner's selection. DECISION.md proposes a narrow follow-up.

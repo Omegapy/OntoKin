@@ -91,3 +91,27 @@ The independent review ([evidence/review/REVIEW.md](evidence/review/REVIEW.md)) 
 Its finding R1 changed REQ-004 to not met and REQ-030's line 3. Advisories A1, A3 and A4 changed the lines of
 REQ-029, REQ-004 and REQ-033, and the second reading's R3 changed REQ-030 and REQ-034, as marked above. The changes were made after the review, on the review's findings. The answers are in
 [evidence/review/RESPONSE.md](evidence/review/RESPONSE.md).
+
+## At closing
+
+The lines that were open at the audit, decided at closing (2026-12-04, America/Denver):
+
+| REQ | Verdict | Evidence |
+| --- | --- | --- |
+| 013 | met | DECISION.md compares the interface hashes: equal in all five sessions; no interface change arose |
+| 020 | met | DECISION.md lists the five edits with their outcomes; three structural successes (1, 2, 4) |
+| 022 | met | DECISION.md applies section 6's rule: no intervention or manual repair |
+| 028 | met | DECISION.md: the four criteria digests equal MODEL-SESSIONS.md's; no criterion changed after session 1 |
+| 030 | met | The reviewer formed its own verdicts from the same images (VIEW-NOTES.md first); DECISION.md gives the area's verdict |
+| 033 | met | RESULTS.md reads every row from its evidence; none is pending |
+| 034 | met | The review rebuilt and reran, and its fourth reading accepts with no mandatory finding open (REVIEW-4-RESULTS.json) |
+| 035 | met | DECISION.md; STATUS and CURRENT state the result and the next unmet gate in the closing commit |
+| 036 | met | The closing records name each unmet requirement; DECISION.md names the blockers and sets out RH5's three choices as a proposal |
+| 037 | met | The conformance suite passed in the driver's `source` step; no dependency, tolerance or limit changed; failed records kept |
+| 038 | not met | The checks pass against main's known baseline (CHECKS.json), but the `--full` run started without a notice of its own |
+| 039 | met | INTEGRATION.json: PR315 merged at `ed6acf92` under the lease, with the resulting main's checks; OUTPUTS.json; REGENERATE.json |
+| 040 | met | REPORT.md, "Limits"; no interior, physics, motion, texture-library or comparison work started |
+
+Not met at closing: REQ-004, REQ-005, REQ-008, REQ-009, REQ-012, REQ-021, REQ-024, REQ-026, REQ-027, REQ-029,
+REQ-031 and REQ-038. The scope closes under REQ-036; no further session or working day is used without the owner's
+recorded decision.
