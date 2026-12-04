@@ -1,8 +1,9 @@
 """C282 TASK-010 (REQ-012): the field group ``parameters`` of inspect (the specification's section B).
 
-The group returns, for each selected object whose class the entry declares, the parameters that the
-class declares (param and derive members) with name, type, scalar value, unit, origin, source text,
-editable and depends_on; never evaluated geometry. It is answered from one inspection of the service
+The group returns, for each selected object whose class the bundle declares, the parameters that the
+class declares or inherits (param and derive members, base classes from the bundle's packages included)
+with name, type, scalar value, unit, origin, source text, editable and depends_on; never evaluated
+geometry. It is answered from one inspection of the service
 and may be combined with identity only.
 """
 from __future__ import annotations
@@ -13,7 +14,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from authoring_support import DIAL, variant_housing_bundle
+from authoring_support import DIAL, ROOT, variant_housing_bundle
 from ontokin.authoring.interface import (MAX_RESULT_BYTES, PARAMETER_DEPENDENCIES, PARAMETER_SOURCE_CHARS,
                                          AuthoringInterface, _parameters_of, compact)
 
@@ -54,7 +55,9 @@ class Parameters(unittest.TestCase):
         self.assertLess(len(compact(result)), MAX_RESULT_BYTES)
         for parameter in item["parameters"]:
             self.assertEqual(set(parameter) - {"name", "type", "value", "kind", "unit", "origin", "source",
-                                               "source_truncated", "editable", "depends_on", "depends_on_total"}, set())
+                                               "source_truncated", "editable", "depends_on", "depends_on_total",
+                                               "inherited"}, set())
+            self.assertNotIn("inherited", parameter)  # Knob has no base class
 
     def test_each_parameter_has_its_type_value_unit_origin_source_and_dependencies(self):
         by_name = {p["name"]: p for p in self.parameters("housing.knob")["items"][0]["parameters"]}
@@ -134,6 +137,61 @@ class Parameters(unittest.TestCase):
         self.assertNotIn("parameters", result["items"][0])
 
 
+CAR_SHELL = ROOT / "examples" / "authoring" / "compact-car-shell" / "bundle.json"
+
+
+class InheritedParameters(unittest.TestCase):
+    """Base classes from the bundle's packages (review of a9e06b9e..f7705bd3, finding 1): CarShell extends
+    dims.CompactCarDimensions, which extends targets.CompactCarTargets; the wheel and the tire are
+    occurrences of classes that a package declares."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.dir = Path(tempfile.mkdtemp(prefix="c282-inherited-"))
+        cls.ui = AuthoringInterface.create_project(cls.dir / "store", "car", json.loads(CAR_SHELL.read_text()),
+                                                   outputs=cls.dir / "out")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.ui.close()
+        shutil.rmtree(cls.dir, ignore_errors=True)
+
+    def parameters(self, path):
+        result = self.ui.call("inspect", {"selector": {"path": path}, "fields": ["parameters"]})
+        self.assertNotIn("error", result, result)
+        self.assertLess(len(compact(result)), MAX_RESULT_BYTES)
+        return {p["name"]: p for p in result["items"][0]["parameters"]}
+
+    def test_an_entry_class_lists_the_members_of_its_package_base_classes(self):
+        car = self.parameters("car")
+        names = list(car)
+        # The base classes' members come first: the targets' wheelbase before the dimensions' arch_radius.
+        self.assertLess(names.index("wheelbase"), names.index("arch_radius"))
+        self.assertEqual(len(names), 26)
+        self.assertTrue(all(p.get("inherited") for p in car.values()))
+        wheelbase = car["wheelbase"]
+        self.assertEqual((wheelbase["type"], wheelbase["value"], wheelbase["unit"], wheelbase["origin"],
+                          wheelbase["source"], wheelbase["editable"]),
+                         ("Length", 2.6, "m", "authored", "2600[mm]", True))
+        arch = car["arch_radius"]
+        self.assertEqual((arch["origin"], arch["source"], arch["editable"]),
+                         ("derived", "self.tire_radius + self.arch_crown_clearance", False))
+        self.assertLessEqual({"car.tire_radius", "car.arch_crown_clearance"}, set(arch["depends_on"]))
+        # The derive's source text is the package's own.
+        self.assertEqual(car["rim_diameter"]["source"], "self.rim_diameter_inches * 25.4[mm]")
+
+    def test_an_occurrence_of_a_package_class_has_its_parameters(self):
+        tire = self.parameters("car.wheel_front_left.tire")
+        self.assertEqual(list(tire)[:4], ["axle_frame", "inner_radius", "outer_radius", "section_width"])
+        self.assertEqual((tire["bead_width"]["origin"], tire["bead_width"]["source"], tire["bead_width"]["value"]),
+                         ("defaulted", "135[mm]", 0.135))
+        self.assertEqual((tire["section_height"]["origin"], tire["section_height"]["source"]),
+                         ("derived", "self.outer_radius - self.inner_radius"))
+        # Set in the package's wheel class, which no top-level object of the entry owns.
+        self.assertEqual((tire["outer_radius"]["origin"], tire["outer_radius"]["editable"]), ("authored", False))
+        self.assertTrue(all("inherited" not in p for p in tire.values()))
+
+
 class Bounds(unittest.TestCase):
     """The source text and the dependencies are bounded (a synthetic service record)."""
 
@@ -148,7 +206,7 @@ class Bounds(unittest.TestCase):
                   "dependencies": [{"path": f"a.p{i}", "relationship": "effective_value_dependency"} for i in range(25)]
                   + [{"element_id": ["f"], "relationship": "called_definition"}]}
         item = {"kind": "object", "path": "a", "identity": {"class_name": "entry/m/definitions/c"}, "values": {"p": record}}
-        declared = {"classes": {"entry/m/definitions/c": ["p"]}, "objects": {"a": (0, 400)}, "entry": "entry"}
+        declared = {"classes": {"entry/m/definitions/c": [("p", False)]}, "objects": {"a": (0, 400)}, "entry": "entry"}
         parameter = _parameters_of(item, Program(), declared)["parameters"][0]
         self.assertEqual(len(parameter["source"]), PARAMETER_SOURCE_CHARS)
         self.assertTrue(parameter["source"].endswith("…"))

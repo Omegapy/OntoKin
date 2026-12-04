@@ -109,30 +109,78 @@ _NOT_PLAIN = object()
 _ROOT_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 
 
-def _declared_parameters(program) -> dict:
-    """The param and derive members that each class of the entry declares (its own and inherited), by the
-    class's definition identity as inspection names it, and the byte span of each top-level object."""
+def _class_index(program) -> dict:
+    """Every class of the entry and of the bundle's module units, by its definition identity as inspection
+    names it, with the unit that declares it and the identity of its base class (None when it has none or
+    when the base cannot be resolved in the bundle)."""
     from ..syntax02 import parse_source_unit
-    entry = program.entry
-    tree = parse_source_unit(entry)
-    classes = {node.data["name"]: node for node in tree.data["classes"]}
-    prefix = f"entry/{tree.data['module_key']}/definitions/"
-    declared = {}
-    for node in classes.values():
-        chain, current = [], node
-        while current is not None and current not in chain:
-            chain.append(current)
-            current = classes.get(current.data.get("base")) if current.data.get("base") else None
-        names: dict[str, None] = {}
-        for cls in reversed(chain):  # inherited members first, in declaration order
-            for member in cls.data["members"]:
-                if member.kind in ("param", "derive"):
-                    names.setdefault(member.data["name"], None)
-        declared[prefix + node.data["key"]] = list(names)
+    trees, units = {}, {}
+    for unit in (program.entry, *program.modules):
+        units[unit.source_id] = unit
+        try:
+            trees[unit.source_id] = parse_source_unit(unit)
+        except Exception:
+            if unit is program.entry:
+                raise
+    packages = {(unit.package_id, unit.version): unit.source_id for unit in program.modules}
+    index, by_name = {}, {}
+    for source_id, tree in trees.items():
+        unit = units[source_id]
+        module_key = tree.data["module_key"]
+        prefix = (f"entry/{module_key}/definitions/" if unit.package_id is None
+                  else f"package/{unit.package_id}/{module_key}/definitions/")
+        for node in tree.data["classes"]:
+            class_id = prefix + node.data["key"]
+            index[class_id] = {"node": node, "unit": unit, "base": None}
+            by_name[(source_id, node.data["name"])] = class_id
+    for record in index.values():
+        parts = record["node"].data.get("base_parts") or ()
+        source_id = record["unit"].source_id
+        if len(parts) == 1:
+            record["base"] = by_name.get((source_id, parts[0]))
+        elif len(parts) == 2:
+            imported = next((node for node in trees[source_id].data.get("imports", [])
+                             if node.data["name"] == parts[0]), None)
+            if imported is not None:
+                target = packages.get((imported.data["package_id"], imported.data["version"]))
+                record["base"] = by_name.get((target, parts[1]))
+    return index
+
+
+def _chain(index: dict, class_id: str) -> list[str]:
+    """A class and its base classes, the class first; a cycle ends the chain."""
+    chain = []
+    while class_id in index and class_id not in chain:
+        chain.append(class_id)
+        class_id = index[class_id]["base"]
+    return chain
+
+
+def _members(index: dict, class_id: str, kinds=("param", "derive")) -> dict:
+    """The members of the given kinds that a class declares or inherits, base classes' first in declaration
+    order, each with the identity of the class that declares it; a member a derived class declares again
+    keeps its place and takes the derived declaration."""
+    members: dict[str, tuple] = {}
+    for current in reversed(_chain(index, class_id)):
+        for member in index[current]["node"].data["members"]:
+            if member.kind in kinds:
+                members[member.data["name"]] = (member, current)
+    return members
+
+
+def _declared_parameters(program) -> dict:
+    """The param and derive members of every class in the bundle (its own and inherited, base classes
+    included when they come from the bundle's packages), by the class's definition identity as inspection
+    names it, and the byte span of each top-level object of the entry."""
+    from ..syntax02 import parse_source_unit
+    index = _class_index(program)
+    declared = {class_id: [(name, owner != class_id) for name, (_, owner) in _members(index, class_id).items()]
+                for class_id in index}
+    tree = parse_source_unit(program.entry)
     scene = tree.data.get("scene")
     objects = {m.data["name"]: (m.start, m.end) for m in (scene.data["members"] if scene is not None else [])
                if m.kind == "object"}
-    return {"classes": declared, "objects": objects, "entry": entry.source_id}
+    return {"classes": declared, "objects": objects, "entry": program.entry.source_id}
 
 
 def _plain(value):
@@ -154,12 +202,12 @@ def _parameters_of(item: dict, program, declared: dict) -> dict:
         return {"parameters": None, "note": "Not an object; parameters belong to objects."}
     names = declared["classes"].get((item.get("identity") or {}).get("class_name"))
     if names is None:
-        return {"parameters": None, "note": "Its class is not declared in the entry."}
+        return {"parameters": None, "note": "Its class is not declared in the bundle."}
     values = item.get("values") or {}
     match = _ROOT_NAME.match(item.get("path") or "")
     root = declared["objects"].get(match.group(0) if match else None)
     out = []
-    for name in names:
+    for name, inherited in names:
         record = values.get(name) or {}
         origin = record.get("origin") or {}
         span = origin.get("source")
@@ -172,6 +220,8 @@ def _parameters_of(item: dict, program, declared: dict) -> dict:
         if record.get("canonical_unit"):
             entry["unit"] = record["canonical_unit"]
         entry["origin"] = origin.get("category")
+        if inherited:
+            entry["inherited"] = True  # declared in a base class, which may come from a package
         text = None
         if span:
             unit = program.sources.get(span["source_id"])
