@@ -445,20 +445,21 @@ renders both contact sheets under that camera setup, the *before* sheet with the
 the *after* sheet with the *after* GLB alone, in the procedural studio of the committed settings. The
 project's stored framing is neither read nor changed by a pair: the camera is fitted to the pair alone.
 
-**Result.** The fields of a single preview's result describe the *after* sheet. Added fields:
+**Result.** The fields of a single preview's result describe the *after* sheet; its `framing` is `pair`.
+Added fields:
 
 | Field | Meaning |
 | --- | --- |
 | `pair` | `{"before": {"revision", "image", "large", "state"}, "after": {"revision", "image", "large", "state"}, "camera_sha256", "same_camera": true, "frame_report"}` |
-| `pair.frame_report` | For each view and each of the two revisions: the projected width and height against the frame's, and `inside` (true when the whole object lies inside the frame with the margin) |
+| `pair.frame_report` | For each view and each of the two revisions: the projected width and height against the frame's, and `inside` (true when the whole object lies inside the frame with the margin); the extents are measured about the pair's frame centre, as a single preview's frame report is |
 
 Each sheet's binding record holds the same `camera` and `camera_sha256`, its own revision and GLB hash,
 the renderer and the settings' hash; the binding marks it as one half of a pair with the other half's
 revision. The adapter delivers the two compact sheets as two `image` items, *before* first. Each image
 carries its revision label, as single previews do.
 
-**Bounds.** Two revisions for each request; one renderer run within the existing render limit of
-180 s for both sheets together; each compact sheet within the existing bounds (1,024 by 768 pixels,
+**Bounds.** Two revisions for each request; the wait for both GLBs together is the single preview's
+wait for its GLB; one renderer run within the existing render limit of 180 s for both sheets together; each compact sheet within the existing bounds (1,024 by 768 pixels,
 524,288 bytes); the existing import and normal checks on both GLBs. A failure of either half registers
 no image of either half.
 
@@ -485,7 +486,7 @@ parameters that the class declares (`param` and `derive` members, its own and in
 | `unit` | The canonical unit, where the type has one |
 | `origin` | `authored` (an initializer of the occurrence), `defaulted` (the class's default), `derived` or `inherited` |
 | `source` | The source text of the expression that sets it, at most 160 characters (longer text is cut with `…` and `source_truncated: true`) |
-| `editable` | Whether `edit` can set it: an authored literal initializer, as the section "The edit and its result" requires |
+| `editable` | Whether `edit` can set it: an authored literal initializer, as the section "The edit and its result" requires, written in the declaration of the selected occurrence's top-level object (an initializer in a class definition belongs to no occurrence, and the service refuses an edit of it) |
 | `depends_on` | The paths of the values it reads (the service's `effective_value_dependency` records), at most 20, with `depends_on_total` |
 
 No evaluated recipe, mesh, region, knot or section appears in it. The paging of `inspect` (`limit` 1 to
@@ -507,7 +508,7 @@ at the same place.
   `part`: the name of the part to replace (pattern `^[a-z][a-z0-9_]{0,31}$`), a member of the assembly's
   class. `component`: a placeable component of the entry, as for `instantiate`. `name`: the new part's
   name (pattern as for `instantiate`), not already a member of the assembly's class and different from
-  `part`. `set`: optional, at most 8 entries `{"param", "value"}` with the rules of `instantiate`'s `set`.
+  `part` (a request with `name` equal to `part` is `invalid_arguments`). `set`: optional, at most 8 entries `{"param", "value"}` with the rules of `instantiate`'s `set`.
 - **Which parts are replaceable.** A part whose declaration in the assembly's class has exactly the form
   that `instantiate` writes (`public part NAME @ "KEY": COMPONENT {` with the single line
   `parent_frame = self.frame;` and `}`), and whose occurrence initializers in the assembly's object are
@@ -534,7 +535,8 @@ at the same place.
   the ordinary ceilings and the profile's tessellation budget.
 - **Refusals.** Before submission, with nothing stored: `invalid_arguments`; `not_instantiable` for the
   assembly or the component, as for `instantiate`; `not_replaceable` for a part as above; `duplicate_name`;
-  `not_found` for an `expected_revision` that is not in the project. From the service: `stale_revision`,
+  `not_found` for an `expected_revision` that is not in the project (an error result, as for
+  `instantiate`). From the service: `stale_revision`,
   `invalid_candidate`, `limit` and `request_id_reused`. Every refusal names the unchanged accepted
   revision.
 
@@ -616,3 +618,10 @@ schemas accept the new argument and field group. All of it is generated from the
   adds the comparable pair (`preview` with `compare_with`), the field group `parameters` of `inspect`
   and the operation `replace` (DEC-008). Each is additive and no declared bound changes, so the
   identifier stays `ontokin.author/0.2`.
+- **2026-12-03 (America/Denver), C282, during its implementation (TASK-009 to TASK-011).** Clarifications
+  that keep the meaning of the section "Additions of C282": a pair's result says `framing: pair`, its
+  frame report measures each revision about the pair's frame centre, and its two GLBs share the single
+  preview's wait; `editable` names an authored initializer that the occurrence's top-level object
+  declares; `replace` with `name` equal to `part` is `invalid_arguments`, and an unknown
+  `expected_revision` is an error result as for `instantiate`. The committed preview settings, and so the
+  settings hash of every image, are unchanged.
