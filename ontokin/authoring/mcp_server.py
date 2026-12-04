@@ -200,17 +200,23 @@ class Server:
     def finish(self, ident, name: str, result: dict, entry: dict) -> None:
         text = compact(result).decode("utf-8")
         content = [{"type": "text", "text": text}]
-        image = None
-        compact_handle = (result.get("image") or {}) if name == "preview" else {}
-        if compact_handle.get("state") in ("ready", "stale") and not result.get("error"):
-            # The compact image is delivered as image content; the larger one stays behind its handle.
-            image = self.interface.read_uri(compact_handle["uri"])[1]
-            content.append({"type": "image", "data": base64.b64encode(image).decode("ascii"), "mimeType": "image/png"})
+        images = []
+        handles = [(result.get("image") or {})] if name == "preview" else []
+        if name == "preview" and isinstance(result.get("pair"), dict):
+            # A comparable pair (C282): both compact sheets, the before image first.
+            handles = [(result["pair"].get(role) or {}).get("image") or {} for role in ("before", "after")]
+        for compact_handle in handles:
+            if compact_handle.get("state") in ("ready", "stale") and not result.get("error"):
+                # The compact image is delivered as image content; the larger one stays behind its handle.
+                image = self.interface.read_uri(compact_handle["uri"])[1]
+                images.append(len(image))
+                content.append({"type": "image", "data": base64.b64encode(image).decode("ascii"), "mimeType": "image/png"})
         is_error = "error" in result
         envelope = self.reply(ident, {"content": content, "structuredContent": result, "isError": is_error})
         self.log("tool-call", id=ident, tool=name, result_bytes=len(text.encode("utf-8")), envelope_bytes=envelope,
                  duration_s=round(time.monotonic() - entry["started"], 4), is_error=is_error,
-                 outcome=result.get("outcome"), image_bytes=None if image is None else len(image))
+                 outcome=result.get("outcome"),
+                 image_bytes=(images[0] if len(images) == 1 else images) if images else None)
 
     def cancelled(self, params) -> None:
         ident = params.get("requestId") if isinstance(params, dict) else None

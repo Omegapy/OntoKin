@@ -966,7 +966,14 @@ class AuthoringInterface:
 
     # -- preview -----------------------------------------------------------------------------
     def _op_preview(self, args):
+        if "compare_with" in args and args.get("fresh_framing") is True:
+            raise AuthoringError("invalid_arguments", "A comparable pair is framed on both revisions; it takes no "
+                                 "fresh_framing.", "Leave out fresh_framing, or leave out compare_with for a single "
+                                 "preview.", argument="arguments.fresh_framing", expected="no fresh_framing with compare_with")
         if self.previewer is None:
             raise AuthoringError("renderer_unavailable", "No renderer is configured for this interface.",
                                  "Ask the host to start the adapter with the pinned Blender.")
+        if "compare_with" in args:
+            # The comparable pair (C282, the specification's section A): revision is the after image.
+            return self.previewer.preview_pair(self, args.get("revision", self.accepted()), args["compare_with"])
         return self.previewer.preview(self, args.get("revision", self.accepted()), bool(args.get("fresh_framing", False)))

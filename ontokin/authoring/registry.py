@@ -7,7 +7,7 @@ sets of ``ontokin.profile_capabilities``. Every entry has exactly one state: ``e
 ``implemented`` or ``released``.
 
 This registry covers what the concise interface exposes in C276 and C277 (stage 2: the
-parametric-0.1 profile) and C282's replacement (``replace``). It does not catalogue the 22
+parametric-0.1 profile) and C282's comparable pair and replacement (``replace``). It does not catalogue the 22
 historical routes; ``NOT_COVERED`` names what it leaves out.
 """
 from __future__ import annotations
@@ -104,9 +104,10 @@ OPERATIONS = {
     "artifact": {"purpose": "A handle to a revision's GLB or semantic sidecar (no bytes).", "state": "experimental",
                  "schema": _schema({"kind": {"type": "string", "enum": ["glb", "semantic"]}}, {"revision": REVISION}),
                  "uses": ["export", "artifact"], "topic": "artifacts"},
-    "preview": {"purpose": "Render a revision to a contact sheet of four views; the image is returned.",
+    "preview": {"purpose": "Render a revision (or a before/after pair) to four-view sheets; images are returned.",
                 "state": "experimental",
-                "schema": _schema({}, {"revision": REVISION, "fresh_framing": {"type": "boolean"}}),
+                "schema": _schema({}, {"revision": REVISION, "fresh_framing": {"type": "boolean"},
+                                       "compare_with": REVISION}),
                 "uses": ["export", "artifact"], "topic": "preview"},
 }
 
@@ -137,6 +138,12 @@ FEATURES = {
                             "source_profile": "parametric-0.1",
                             "service_operation": "the parametric-0.1 binding of ontokin.agent/0.2 (inspect, edit, export, artifact)",
                             "store": "program store", "artifact": "ontokin.parametric-glb/0.1, ontokin.semantic-export/0.2"},
+    "comparable-preview": {"state": "experimental",
+                           "summary": ("preview with compare_with: two revisions' sheets in one renderer run under one "
+                                       "camera fitted to both (C282)."),
+                           "source_profile": "construction-0.1 or parametric-0.1",
+                           "service_operation": "ontokin.agent/0.2 export, artifact (both revisions)",
+                           "store": "interface output directory", "artifact": "two image/png contact sheets"},
     "part-replacement": {"state": "experimental",
                          "summary": ("replace: one edit that exchanges a part instantiate added for another placeable "
                                      "component at the same place; the old key ends, the new name has its own (C282)."),
@@ -147,8 +154,9 @@ FEATURES = {
 
 # What discovery and the card report about the interface itself (REQ-010).
 STANDING = {
-    "supported": ("Edit authored literals; add placeable parts (instantiate); scoped inspection and discovery with the "
-                  "service's selectors and cursors; GLB and sidecar handles; previews in the pinned Blender 5.2.5."),
+    "supported": ("Edit authored literals; add (instantiate) and replace placeable parts; paged inspection (also "
+                  "fields [\"parameters\"]) and discovery; GLB and sidecar handles; previews and before/after pairs "
+                  "(compare_with) in the pinned Blender 5.2.5."),
     "limits": ("One project and one source profile; edits replace authored literals; 20 items per page; 16,384 bytes "
                "per result; 30 s per call, 180 s per render; the service's ordinary ceilings."),
     "known_failures": ["The animated 100-part rack's GLB export passes the 30,000 ms ceiling (stage 4).",
@@ -189,12 +197,12 @@ HELP = {
         "resource."),
     "preview": (
         "preview renders the accepted revision (or a named one) with Blender: one contact sheet with the front, side, "
-        "rear and three-quarter views, each labelled. The image is returned to you; a larger copy stays on disk. "
-        "The framing fits the object's projected bounds to both image dimensions with a margin. It is kept between "
-        "previews while the object still fits it, so that a change of size stays visible; when the object no longer "
-        "fits, the result says framing: changed with the reason and frames the whole object afresh. fresh_framing: true "
-        "frames again on request. Each image names its revision; a preview of an older revision is marked stale. A "
-        "preview is for looking, not proof of geometry."),
+        "rear and three-quarter views, each labelled with its revision. The image is returned; a larger copy stays on "
+        "disk. The framing fits the object's projected bounds with a margin and is kept while the object fits it, so a "
+        "change of size stays visible; otherwise the result says framing: changed and why. fresh_framing: true frames "
+        "again. compare_with: <earlier revision> renders a pair in one run, it and the named revision under one camera "
+        "fitted to both (not the stored framing): two images, before first; pair.frame_report says per view whether "
+        "each lies inside. An older revision's preview is stale. A preview is for looking, not proof of geometry."),
     "limits": (
         "Bounds: 20 items per page, 20 set entries per edit, 16,384 bytes per result, 30 s per call, 180 s per render, "
         "100,000 operations and 30,000 ms per service request. One source profile for each project (construction-0.1 "

@@ -8,7 +8,9 @@ already has one, the camera setup to reuse. The script builds a procedural studi
 three area lights, a grey world), imports the GLB with the importer's options that keep the
 delivered data (no vertex merge), checks the imported meshes against the GLB's own accessors
 under the declared coordinate conversion, inspects the imported normals, renders four fixed
-orthographic views with a stamped label, and composes them into a 2 by 2 contact sheet. It applies
+orthographic views with a stamped label, and composes them into a 2 by 2 contact sheet. A job that names
+a comparable pair (C282) imports each of its two GLBs into a fresh scene with the same checks, frames the
+union of their bounds by the same rule and renders one sheet of each under that one camera. It applies
 no modifier, no merge, no normal recalculation and no other mesh edit to an imported object. It
 writes only into the job's output directory, under temporary names until it has finished.
 
@@ -421,12 +423,89 @@ def save_png(image, path, settings):
     image.save_render(path, scene=scene)
 
 
+def load(settings, glb, check=True):
+    """A fresh scene with one GLB imported at frame 0: its meshes, its import check and its bounds."""
+    reset()
+    scene = bpy.context.scene
+    scene.render.engine = settings["engine"]
+    if settings["engine"] == "CYCLES":
+        scene.cycles.device = "CPU"
+        scene.cycles.samples = settings["samples"]
+        scene.cycles.seed = settings["seed"]
+        scene.cycles.use_denoising = settings["denoise"]
+    scene.view_settings.view_transform = settings["view_transform"]
+    bpy.ops.import_scene.gltf(filepath=glb, merge_vertices=False, import_shading="NORMALS")
+    scene.frame_set(0)
+    imported = [obj for obj in scene.objects if obj.type == "MESH"]
+    result = None
+    if check:
+        doc, binary = read_glb(glb)
+        result = import_check(doc, binary, settings["import_tolerance_m"], settings.get("normal_check"))
+    low, high = bounds(imported)
+    return imported, result, low, high
+
+
+def sheet(settings, framing, job, role):
+    """Render the four views of the loaded scene under ``framing`` and write the role's two sheets."""
+    studio(settings, framing)
+    paths = []
+    for index, view in enumerate(settings["views"]):
+        path, _ = render_view(view, settings, framing, job, index)
+        paths.append(path)
+    large = compose(paths, settings, job)
+    save_png(large, os.path.join(job["output_dir"], f".{role}-sheet-large.partial.png"), settings)
+    compact = downsample(large, settings)
+    save_png(compact, os.path.join(job["output_dir"], f".{role}-sheet-compact.partial.png"), settings)
+    for path in paths:
+        os.remove(path)
+    return [view["name"] for view in settings["views"]]
+
+
+def main_pair(job, settings, started):
+    """The comparable pair (C282): one camera fitted to the union of both revisions' bounds, two sheets.
+
+    Each GLB is imported into a fresh scene and checked as a single preview's is; the union of the two
+    bounding boxes at frame 0 is framed by the same rule; then the after sheet is rendered with the after
+    GLB alone and the before sheet with the before GLB alone. No stored framing is read.
+    """
+    halves = {}
+    for role in ("before", "after"):
+        imported, check, low, high = load(settings, job["pair"][role]["glb"])
+        halves[role] = {"import_check": check, "low": low, "high": high, "objects": len(imported)}
+    low = Vector(map(min, halves["before"]["low"], halves["after"]["low"]))
+    high = Vector(map(max, halves["before"]["high"], halves["after"]["high"]))
+    framing = framing_from_bounds(low, high, settings)
+    framing["source"] = "union of the bounding boxes of the imported meshes of both revisions at frame 0"
+    record = {"blender_version": bpy.app.version_string, "engine": settings["engine"], "framing": framing,
+              "framing_state": "pair", "pair": {}}
+    for role in ("before", "after"):
+        half = halves[role]
+        record["pair"][role] = {"import_check": half["import_check"], "objects_rendered": half["objects"],
+                                "frame_report": frame_report(framing, half["low"], half["high"], settings)}
+    failed = [role for role in ("before", "after") if not halves[role]["import_check"]["passed"]]
+    if not failed:
+        for role in ("after", "before"):  # the after GLB is the scene now; the before GLB is imported again
+            if role == "before":
+                load(settings, job["pair"]["before"]["glb"], check=False)
+            record["pair"][role]["views"] = sheet(settings, framing, {**job, "revision_label":
+                                                                      job["pair"][role]["revision_label"]}, role)
+    record["seconds"] = round(time.monotonic() - started, 3)
+    with open(os.path.join(job["output_dir"], ".record.partial.json"), "w", encoding="utf-8") as stream:
+        json.dump(record, stream, indent=1)
+    if failed:
+        raise SystemExit("the import check failed for " + " and ".join(failed) + ": "
+                         + "; ".join(halves[failed[0]]["import_check"]["failures"][:3]))
+
+
 def main():
     started = time.monotonic()
     job = job_from_argv()
     settings = job["settings"]
     if job.get("fault") == "abort":
         raise SystemExit("render aborted by the job's declared fault (executed failure case)")
+    if job.get("pair"):
+        main_pair(job, settings, started)
+        return
     reset()
     scene = bpy.context.scene
     scene.render.engine = settings["engine"]

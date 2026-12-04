@@ -18,9 +18,9 @@ One OntoKin project through ontokin.agent/0.2 (construction-0.1 or the experimen
 | reconcile | experimental | A request_id's recorded outcome or full diagnostics. | request_id |
 | cancel | experimental | Ask the service to cancel a request_id. | request_id |
 | artifact | experimental | A handle to a revision's GLB or semantic sidecar (no bytes). | kind |
-| preview | experimental | Render a revision to a contact sheet of four views; the image is returned. | none |
+| preview | experimental | Render a revision (or a before/after pair) to four-view sheets; images are returned. | none |
 
-Supported: Edit authored literals; add placeable parts (instantiate); scoped inspection and discovery with the service's selectors and cursors; GLB and sidecar handles; previews in the pinned Blender 5.2.5.
+Supported: Edit authored literals; add (instantiate) and replace placeable parts; paged inspection (also fields ["parameters"]) and discovery; GLB and sidecar handles; previews and before/after pairs (compare_with) in the pinned Blender 5.2.5.
 
 Limits: One project and one source profile; edits replace authored literals; 20 items per page; 16,384 bytes per result; 30 s per call, 180 s per render; the service's ordinary ceilings.
 
