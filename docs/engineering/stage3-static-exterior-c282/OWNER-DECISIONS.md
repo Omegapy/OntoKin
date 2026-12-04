@@ -26,6 +26,15 @@ any change. The owner chose the offered first answer for each.
 The split is the one the plan proposes (DEC-010), which is RH5's: two sessions for construction
 and integration, two for edits and recovery, one for the non-car task, one contingency.
 
+## The ordinary ceiling (DEC-016; asked on 2026-12-03 America/Denver, about 01:40Z on 2026-12-04)
+
+TASK-008's first assembled copy did not fit. The session put one question to the owner, with the
+measured counts and three choices. The plan requires this before any further work on the components.
+
+| What was asked | Answer | Permits |
+| --- | --- | --- |
+| "C282 hit DEC-016's stop. The complete exterior has five panels, real window openings with glazing, lamps, closure strips and four wheels. It compiles at 28,178 operations, and a wheelbase edit counts 113,186, against an ordinary ceiling of 100,000. An edit compiles the program about four times. The coarsest version that still has panels, glass, lamps and wheels counts 99,492. That version has three body sections, glass laid on the paint with no openings, and C277's wheels. With lighter wheels of this scope's own it counts 94,045, which is too close to the ceiling to be safe. No limit would change under any choice. How should C282 continue?" Offered: "Narrow repair (Recommended)": a product change in this scope, so that one edit or instantiate request compiles the candidate once and reuses that compilation for validation and the comparison, instead of about four compilations, with no limit or meaning changed, specified before implementation, tested and reviewed (REQ-037), at about half a day of the box; "Coarsest exterior"; "Stop under REQ-036". | "Narrow repair (Recommended)" | The narrow repair of DEC-016 as a product change of this scope, under REQ-037: specification and compatibility decision first, then implementation, tests and review. No limit, ceiling or budget changes. The five-panel exterior with window openings stays the design. |
+
 ## Still open
 
 These are asked only if they arise:
