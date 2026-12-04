@@ -194,6 +194,15 @@ def _parameters_of(item: dict, program, declared: dict) -> dict:
     return {"parameters": out}
 
 
+def _whole_line(raw: bytes, start: int, end: int) -> tuple[int, int]:
+    """A statement's span with its whole line when nothing else stands on that line."""
+    line_start = raw.rfind(b"\n", 0, start) + 1
+    line_end = raw.find(b"\n", end)
+    if not raw[line_start:start].strip() and line_end != -1 and not raw[end:line_end].strip():
+        return line_start, line_end + 1
+    return start, end
+
+
 class AuthoringInterface:
     """One project in one program store, reached only through the service."""
 
@@ -479,7 +488,8 @@ class AuthoringInterface:
         return self._edit_result(request_id, base, response, changes)
 
     @staticmethod
-    def _construction_patch(program, args) -> tuple[list, str]:
+    def _placement(program, args, action: str = "instantiate") -> dict:
+        """The checks that instantiate and replace share: the assembly, the placeable component and set."""
         from ..syntax02 import parse_source_unit
         entry = program.entry
         tree = parse_source_unit(entry)
@@ -514,7 +524,7 @@ class AuthoringInterface:
             name = item["param"]
             if name in ("parent_frame", "offset") or name in seen or params.get(name) is None \
                     or params[name].data.get("visibility") != "public":
-                raise AuthoringError("not_instantiable", f"{name!r} is not a parameter that instantiate can set on "
+                raise AuthoringError("not_instantiable", f"{name!r} is not a parameter that {action} can set on "
                                      f"{args['component']!r}.", "Set public parameters of the component, each once, "
                                      "other than parent_frame and offset.", param=name)
             if any(marker in item["value"] for marker in ("//", "/*", "*/")):
@@ -522,6 +532,14 @@ class AuthoringInterface:
                                      "Give a source expression without // or /* */.", param=name)
             seen.add(name)
             values.append((name, item["value"]))
+        return {"entry": entry, "tree": tree, "classes": classes, "scene": scene, "object": found[0],
+                "assembly_class": assembly_class, "params": params, "values": values}
+
+    @staticmethod
+    def _construction_patch(program, args) -> tuple[list, str]:
+        context = AuthoringInterface._placement(program, args)
+        entry, tree, scene = context["entry"], context["tree"], context["scene"]
+        assembly_class, found, values = context["assembly_class"], [context["object"]], context["values"]
         members = {m.data.get("name") for m in assembly_class.data["members"]}
         if args["name"] in members:
             raise AuthoringError("duplicate_name", f"The assembly's class already has a member {args['name']!r}.",
@@ -545,6 +563,134 @@ class AuthoringInterface:
             {**base, "element_id": [tree.data["module_key"], scene.data["key"], found[0].data["key"]],
              "start_byte": object_end - 1, "end_byte": object_end - 1, "replacement": initializers}]
         return patches, f"{args['assembly']}.{name}"
+
+    # -- the replacement (C282, the specification's section C) ------------------------------------
+    def _op_replace(self, args):
+        request_id, base = args["request_id"], args["expected_revision"]
+        try:
+            program = self.service.read_program(self.project, base)
+        except Exception:
+            raise AuthoringError("not_found", f"The revision {base} is not in this project.",
+                                 "Replace against accepted_revision.")
+        try:
+            patches, replacement, old_component = self._replacement_patch(program, args)
+        except AuthoringError as exc:
+            return self._refused_before_submission(request_id, base, exc)
+        changes = [{"path": replacement["removed"], "from": f"part {args['part']}: {old_component}", "to": None},
+                   {"path": replacement["added"], "from": None, "to": f"part {args['name']}: {args['component']}"}]
+        try:
+            self._send("validate", f"{request_id}#base", program_revision=base, requested_level="evaluated")
+            response = self._send("edit", request_id, expected_program_revision=base, requested_level="evaluated",
+                                  patches=patches)
+        except _Unknown as unknown:
+            return {**self._unknown(request_id, base, unknown, submitted=True), "replacement": replacement}
+        result = self._edit_result(request_id, base, response, changes)
+        if "inspect" in result.get("handles", {}):
+            result["handles"]["inspect"]["selector"] = {"path": replacement["added"]}
+        return {**result, "replacement": replacement}
+
+    @staticmethod
+    def _replacement_patch(program, args) -> tuple[list, dict, str]:
+        """The one edit of a replacement: the old part's declaration and initializers become the new part's.
+
+        Only a part in exactly the form that instantiate writes, whose initializers in the assembly's
+        object are ``PART.PARAM = EXPR;`` statements and which the entry names nowhere else, is
+        replaceable; the old key ends and the new name has its own key.
+        """
+        from ..syntax import lex
+        from ..syntax02 import RESERVED_02
+        if args["name"] == args["part"]:
+            raise AuthoringError("invalid_arguments", "The new part's name must differ from the replaced part's.",
+                                 "Choose a new name; the old part's key ends with the replacement.",
+                                 argument="arguments.name", expected="a name other than part")
+        context = AuthoringInterface._placement(program, args, action="replace")
+        entry, tree, scene = context["entry"], context["tree"], context["scene"]
+        assembly_class, assembly, params = context["assembly_class"], context["object"], context["params"]
+        raw, part, name = entry.raw, args["part"], args["name"]
+        members = {m.data.get("name"): m for m in assembly_class.data["members"]}
+        if name in members:
+            raise AuthoringError("duplicate_name", f"The assembly's class already has a member {name!r}.",
+                                 "Choose a new name.", name=name)
+
+        def refuse(why: str):
+            raise AuthoringError("not_replaceable", f"{part!r} is not replaceable: {why}.",
+                                 "Replace a part that instantiate added and that nothing else names; inspect the "
+                                 "assembly to find one.", part=part)
+        declaration = members.get(part)
+        if declaration is None or declaration.kind != "part":
+            refuse(f"the class of {args['assembly']!r} has no part of this name")
+        old_component = declaration.data.get("class_name")
+        written = (f'public part {part} @ "{declaration.data.get("key")}": {old_component} {{\n'
+                   "        parent_frame = self.frame;\n    }").encode("utf-8")
+        if raw[declaration.start:declaration.end] != written:
+            refuse("its declaration is not in the form that instantiate writes")
+        old_class = context["classes"].get(old_component)
+        if old_class is None:
+            refuse(f"its class {old_component!r} is not declared in the entry")
+        statements = []
+        for assignment in assembly.data["assignments"]:
+            steps = assignment.data["path"]
+            if steps[0].value != part:
+                continue
+            if len(steps) != 2 or steps[0].kind != "member" or steps[1].kind != "member":
+                refuse("an initializer in the assembly's object is not of the form PART.PARAM = EXPR;")
+            statements.append(assignment)
+        own = [(declaration.start, declaration.end)] + [(s.start, s.end) for s in statements]
+        for token in lex(entry.text, reserved=RESERVED_02):
+            if token.kind == "IDENT" and token.value == part and not any(a <= token.start < b for a, b in own):
+                refuse("the entry names it outside its declaration and its initializers")
+
+        def type_text(node):
+            return re.sub(r"\s+", "", raw[node.data["type"].start:node.data["type"].end].decode("utf-8"))
+        old_params = {m.data["name"]: m for m in old_class.data["members"] if m.kind == "param"}
+        set_values = dict(context["values"])
+        lines, carried, dropped = [], [], []
+        for statement in statements:
+            param = statement.data["path"][1].value
+            text = raw[statement.data["value"].start:statement.data["value"].end].decode("utf-8")
+            new = params.get(param)
+            if param == "offset":
+                lines.insert(0, f"{name}.offset = {text};")  # the same place, its source text unchanged
+            elif param in set_values:
+                continue  # set replaces a carried value of the same parameter
+            elif (new is not None and new.data.get("visibility") == "public" and param in old_params
+                    and type_text(new) == type_text(old_params[param])):
+                lines.append(f"{name}.{param} = {text};")
+                carried.append(param)
+            else:
+                dropped.append(param)
+        lines += [f"{name}.{param} = {value};" for param, value in context["values"]]
+        key = name.replace("_", "-")
+        base = {"source_id": entry.source_id, "source_revision": entry.revision}
+        class_id = ["entry", tree.data["module_key"], "definitions", assembly_class.data["key"]]
+        object_id = [tree.data["module_key"], scene.data["key"], assembly.data["key"]]
+        patches = [{**base, "element_id": class_id, "start_byte": declaration.start, "end_byte": declaration.end,
+                    "expected_text": written.decode("utf-8"),
+                    "replacement": f'public part {name} @ "{key}": {args["component"]} {{\n'
+                                   "        parent_frame = self.frame;\n    }"}]
+        ordered = sorted(statements, key=lambda s: s.start)
+        if ordered:
+            first = ordered[0]
+            line_start = raw.rfind(b"\n", 0, first.start) + 1
+            indent = raw[line_start:first.start].decode("utf-8")
+            if indent.strip():
+                indent = "        "
+            for index, statement in enumerate(ordered):
+                start, end = statement.start, statement.end
+                if index == 0 and lines:
+                    replacement = ("\n" + indent).join(lines)
+                else:
+                    start, end = _whole_line(raw, start, end)
+                    replacement = ""
+                patches.append({**base, "element_id": object_id, "start_byte": start, "end_byte": end,
+                                "expected_text": raw[start:end].decode("utf-8"), "replacement": replacement})
+        elif lines:
+            object_end = assembly.end
+            patches.append({**base, "element_id": object_id, "start_byte": object_end - 1, "end_byte": object_end - 1,
+                            "expected_text": "", "replacement": "    " + "\n        ".join(lines) + "\n    "})
+        replacement = {"removed": f"{args['assembly']}.{part}", "added": f"{args['assembly']}.{name}",
+                       "carried": carried, "set": [param for param, _ in context["values"]], "dropped": dropped}
+        return patches, replacement, old_component
 
     def _refused_before_submission(self, request_id, base, error: AuthoringError) -> dict:
         return {"request_id": request_id, "outcome": "refused", "reason": error.code, "base_revision": base,

@@ -6,7 +6,9 @@ accepted construction with the new part's identity and the existing identities u
 request outside the declared kinds refused; a stale revision refused with the accepted revision
 named; a lost response reconciled by its request identity; and a repeated request applied at most
 once. After each refused case the stored accepted source and artifacts are compared on bytes with
-their state before. When ``C277_CASES_OUT`` names a directory, each case appends its observed
+their state before. C282 (TASK-011) adds the cases of replace on the housing with a second placeable
+component: an accepted replacement read back from the store, refusals, a retry applied at most once and
+a stale expected revision. When ``C277_CASES_OUT`` names a directory, each case appends its observed
 record to ``construction-cases.jsonl`` there.
 """
 from __future__ import annotations
@@ -19,7 +21,7 @@ import sqlite3
 import tempfile
 import unittest
 
-from authoring_support import ROOT
+from authoring_support import ROOT, variant_housing_bundle
 from ontokin.authoring.interface import AuthoringInterface
 from ontokin.authoring.mcp_client import StdioClient
 
@@ -36,10 +38,10 @@ def record(case: str, **observed) -> None:
 
 
 class Adapter:
-    def __init__(self, *, fault_plan: dict | None = None):
+    def __init__(self, *, fault_plan: dict | None = None, bundle: dict | None = None):
         self._dir = tempfile.TemporaryDirectory(prefix="c277-mcp-construction-")
         self.base = Path(self._dir.name)
-        bundle = json.loads(BUNDLE.read_text(encoding="utf-8"))
+        bundle = bundle or json.loads(BUNDLE.read_text(encoding="utf-8"))
         AuthoringInterface.create_project(self.base / "store", "housing", bundle, outputs=self.base / "out").close()
         extra = []
         if fault_plan is not None:
@@ -139,6 +141,104 @@ class ConstructionCases(unittest.TestCase):
                              ["instrument-housing", "instrument-housing-specimen", "housing", "dial"])
             record("lost-response-and-repeat", first=first["outcome"], reconciled=reconciled["outcome"],
                    repeated=again.get("outcome"), applied_once=True)
+
+
+# -- C282 TASK-011 (REQ-016): executed protocol cases of replace through the production adapter ---------------
+KNOB = {"assembly": "housing", "part": "dial", "component": "Knob", "name": "knob",
+        "set": [{"param": "height", "value": "12[mm]"}]}
+
+
+def stored_parts(adapter: Adapter) -> dict:
+    """The assembly class's parts in the stored accepted source: name -> (key, class), read from the store."""
+    from ontokin.bundle import load_bundle
+    from ontokin.syntax02 import parse_source_unit
+    store = next(p for p in (adapter.base / "store").rglob("*.sqlite3"))
+    db = sqlite3.connect(f"file:{store}?mode=ro", uri=True)
+    try:
+        accepted = db.execute("SELECT accepted_revision FROM projects").fetchone()[0]
+        raw = bytes(db.execute("SELECT raw FROM sources WHERE revision=?", (accepted,)).fetchone()[0])
+    finally:
+        db.close()
+    program = load_bundle(json.loads(raw.decode("utf-8")))  # the store's own payload of the accepted program
+    assert program.program_revision == accepted
+    tree = parse_source_unit(program.entry)
+    housing = next(c for c in tree.data["classes"] if c.data["name"] == "Housing")
+    return {m.data["name"]: (m.data["key"], m.data["class_name"]) for m in housing.data["members"] if m.kind == "part"}
+
+
+class ReplacementCases(unittest.TestCase):
+    def adapter(self, **options) -> Adapter:
+        adapter = Adapter(bundle=variant_housing_bundle(), **options).__enter__()
+        self.addCleanup(adapter.__exit__)
+        placed = adapter.instantiate("dial-1")
+        self.assertEqual(placed["outcome"], "accepted", placed)
+        return adapter
+
+    def replace(self, adapter, request_id, base=None, **changes):
+        return adapter.tool("replace", {"request_id": request_id, "expected_revision": base or adapter.accepted(),
+                                        **KNOB, **changes})
+
+    def test_an_accepted_replacement_ends_the_old_key(self):
+        adapter = self.adapter()
+        before, parts_before = adapter.identities(), stored_parts(adapter)
+        result = self.replace(adapter, "knob-1")
+        self.assertEqual(result["outcome"], "accepted", result)
+        after, parts_after = adapter.identities(), stored_parts(adapter)
+        # The store: the old key is gone, the new key holds the variant's class, every other part is unchanged.
+        self.assertNotIn("dial", parts_after)
+        self.assertEqual(parts_after["knob"], ("knob", "Knob"))
+        self.assertEqual({k: v for k, v in parts_after.items() if k != "knob"},
+                         {k: v for k, v in parts_before.items() if k != "dial"})
+        self.assertNotIn("housing.dial", after)
+        self.assertEqual(after["housing.knob"], ["instrument-housing", "instrument-housing-specimen", "housing", "knob"])
+        self.assertEqual({k: v for k, v in after.items() if k != "housing.knob"},
+                         {k: v for k, v in before.items() if k != "housing.dial"})
+        classes = {item["path"]: item["identity"]["class_name"] for item in adapter.tool(
+            "inspect", {"selector": {"kind": "object"}, "fields": ["identity"], "limit": 20})["items"]}
+        self.assertEqual(classes["housing.knob"], "entry/instrument-housing/definitions/knob")
+        record("replace-accepted", replacement=result["replacement"], changed_parts=result["changed_parts"]["items"],
+               stored_parts=parts_after, others_unchanged=True, result_bytes=len(json.dumps(result)))
+
+    def test_a_refusal_leaves_the_accepted_revision_unchanged(self):
+        adapter = self.adapter()
+        before = adapter.stored()
+        declared = self.replace(adapter, "declared", part="bezel")
+        self.assertEqual((declared["outcome"], declared["reason"]), ("refused", "not_replaceable"), declared)
+        wrong = self.replace(adapter, "wrong-unit", set=[{"param": "height", "value": "12[kg]"}])
+        self.assertEqual((wrong["outcome"], wrong["reason"]), ("refused", "invalid_candidate"), wrong)
+        for result in (declared, wrong):
+            self.assertEqual(result["accepted_revision"], before["accepted"])
+        self.assertEqual(adapter.stored(), before)
+        self.assertIn("dial", stored_parts(adapter))
+        record("replace-refused", reasons=[declared["reason"], wrong["reason"]], stored_unchanged=True)
+
+    def test_a_retry_with_the_same_request_id_is_applied_at_most_once(self):
+        adapter = self.adapter(fault_plan={"lose": ["knob-lost"]})
+        start = adapter.accepted()
+        first = self.replace(adapter, "knob-lost", base=start)
+        self.assertEqual((first["outcome"], first["reason"]), ("unknown", "lost"), first)
+        reconciled = adapter.tool("reconcile", {"request_id": "knob-lost"})
+        self.assertEqual(reconciled["outcome"], "accepted", reconciled)
+        stored = adapter.stored()
+        again = self.replace(adapter, "knob-lost", base=start)
+        self.assertEqual(adapter.stored(), stored)
+        self.assertEqual(list(stored_parts(adapter)).count("knob"), 1)
+        self.assertNotIn("dial", stored_parts(adapter))
+        record("replace-retry", first=first["outcome"], reconciled=reconciled["outcome"], repeated=again.get("outcome"),
+               applied_once=True)
+
+    def test_a_stale_expected_revision_is_refused(self):
+        adapter = self.adapter()
+        start = adapter.accepted()
+        deeper = adapter.tool("edit", {"request_id": "deeper", "expected_revision": start,
+                                       "set": [{"path": "housing.depth", "value": "160[mm]"}]})
+        self.assertEqual(deeper["outcome"], "accepted", deeper)
+        before = adapter.stored()
+        late = self.replace(adapter, "late", base=start)
+        self.assertEqual((late["outcome"], late["reason"]), ("refused", "stale_revision"), late)
+        self.assertEqual(late["accepted_revision"], before["accepted"])
+        self.assertEqual(adapter.stored(), before)
+        record("replace-stale", reason=late["reason"], stored_unchanged=True)
 
 
 if __name__ == "__main__":
