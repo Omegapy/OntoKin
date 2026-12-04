@@ -152,7 +152,7 @@ assembly, because no design target corresponds to it, and each closing component
 - **Lamps.** Each lamp's mounting is `pose(parent_frame, offset + vec3(side × (x), y, z), q)`:
   - head: x = `half_width − 350 mm`, y = 620 mm,
     z = `front_axle_station + front_overhang − 30 mm`;
-  - tail: x = `half_width − 330 mm`, y = 700 mm, z = 25 mm.
+  - tail: x = `half_width − 330 mm`, y = 700 mm, z = 30 mm.
 
   So a head lamp keeps its place on the front bumper's face when the wheelbase or the width changes.
   The rotations:
@@ -216,7 +216,8 @@ identity of its own, not a coloured region of a panel (REQ-006).
 
 Each lamp is a closed revolved lens about its local +Y axis: radius 70 mm, from 40 mm behind its
 mounting point to 15 mm in front, in five knots, with a domed face. The mounting point is set into its
-bumper's face, 30 mm (head) or 25 mm (tail) inside the closing station. Each pair is one component, so
+bumper's face, 30 mm inside the closing station. A lens turned 10° outward reaches
+26.9 mm in front of its mounting point at its rim, so the lens stays inside the car's length. Each pair is one component, so
 the lamps of a pair are inspected and edited together. Each lamp is a part of its own with a stable
 identity (`car.head_lamps.left`, …). The front pair is `lamp-clear` and the rear pair `lamp-red`.
 Neither emits light, and the records claim none (REQ-007). TASK-008's measurement checks each setback
@@ -304,8 +305,10 @@ Two further changes came with the repair:
   normal, or a triangle of less than 10⁻¹² m² beside it (`OKL-E-PARAMETRIC-VALIDITY`). 29 divisions
   had missed it. At 0.54 the speed stays at least a quarter of the chord's. The span lies inside the
   level prism, so the surface is unchanged, and the side window's opening is 3% shorter.
-- **The lamps moved 15 mm forward**, head 45 → 30 mm and tail 40 → 25 mm inside the closing station,
+- **The lamps moved forward**, head 45 → 30 mm and tail 40 → 30 mm inside the closing station,
   because the rounded faces recede there. At the old setbacks the head lamps stood only 1.5 mm proud.
+  At 25 mm the tail lamps' rims reached 1.9 mm behind the car, and the preview refitted C281's judged
+  camera (readiness run 2's SL renders); at 30 mm every rim stays 3.1 mm inside.
   The LP control's violated setback stays 85 mm (`checks/controls.py`).
 
 The repaired exterior's measures, with the same harness and the same steps as the counts below
@@ -325,7 +328,7 @@ The repaired exterior's measures, with the same harness and the same steps as th
 | mesh memory | 13,659,504 B | 16,157,520 B | 16,058,736 B | 268,435,456 B |
 | GLB | 16,363,844 B | 18,869,776 B | 18,770,888 B | 268,435,456 B |
 | head lamps proud of / behind the face | 22.92 / 47.74 mm | 13.79 / 56.87 mm | 16.49 / 54.16 mm | |
-| tail lamps proud of / behind the face | 27.92 / 42.74 mm | 18.79 / 51.87 mm | 21.49 / 49.16 mm | |
+| tail lamps proud of / behind the face | 27.92 / 42.74 mm | 18.79 / 51.87 mm | 16.49 / 54.16 mm | |
 
 The repair costs the largest request about 7,900 counted operations: the side glazing's six more points,
 the two rounding sections and the rear window's two more sections. It stays within the ordinary ceiling,

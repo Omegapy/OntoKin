@@ -357,7 +357,7 @@ LAMP_TURN = 10.0
 LAMPS = {
     "head": ("HeadLamp", "head-lamp", LAMP_CLEAR, "self.half_width - 350[mm]", "620[mm]",
              "self.front_axle_station + self.front_overhang - {setback}", 0.03, 1),
-    "tail": ("TailLamp", "tail-lamp", LAMP_RED, "self.half_width - 330[mm]", "700[mm]", "{setback}", 0.025, -1),
+    "tail": ("TailLamp", "tail-lamp", LAMP_RED, "self.half_width - 330[mm]", "700[mm]", "{setback}", 0.03, -1),
 }
 
 
