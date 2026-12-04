@@ -7,7 +7,8 @@ sets of ``ontokin.profile_capabilities``. Every entry has exactly one state: ``e
 ``implemented`` or ``released``.
 
 This registry covers what the concise interface exposes in C276 and C277 (stage 2: the
-parametric-0.1 profile) and C282's comparable pair and replacement (``replace``). It does not catalogue the 22
+parametric-0.1 profile) and C282's three additions (the comparable pair, the field group
+``parameters`` and ``replace``). It does not catalogue the 22
 historical routes; ``NOT_COVERED`` names what it leaves out.
 """
 from __future__ import annotations
@@ -144,6 +145,12 @@ FEATURES = {
                            "source_profile": "construction-0.1 or parametric-0.1",
                            "service_operation": "ontokin.agent/0.2 export, artifact (both revisions)",
                            "store": "interface output directory", "artifact": "two image/png contact sheets"},
+    "focused-inspection": {"state": "experimental",
+                           "summary": ("inspect with the field group parameters: an object's declared parameters, "
+                                       "condensed from the service's values without geometry (C282)."),
+                           "source_profile": "construction-0.1 or parametric-0.1",
+                           "service_operation": "ontokin.agent/0.2 inspect (identity, values)",
+                           "store": "program store", "artifact": None},
     "part-replacement": {"state": "experimental",
                          "summary": ("replace: one edit that exchanges a part instantiate added for another placeable "
                                      "component at the same place; the old key ends, the new name has its own (C282)."),
@@ -178,7 +185,10 @@ HELP = {
         "inspect takes the service's selector (for example {\"path\": \"first.fingers[\\\"middle\\\"].length\"} or "
         "{\"kind\": \"object\"}) and field groups (for example [\"identity\", \"values\"]). It returns at most 20 items "
         "and a cursor for the next page. Use a narrow selector; the full state is available page by page. discover "
-        "lists the language catalog of the project's source profile with a text filter."),
+        "lists the language catalog of the project's source profile with a text filter. fields [\"parameters\"] (alone "
+        "or with \"identity\") lists each selected object's declared parameters: name, type, value, unit, origin, "
+        "source text, editable and depends_on, without geometry. If one object's answer passes the result bound, "
+        "inspect one property's path with [\"values\"]."),
     "edit": (
         "edit sets authored values: {\"request_id\": \"your-unique-id\", \"expected_revision\": <accepted_revision>, "
         "\"set\": [{\"path\": <inspection path of a parameter>, \"value\": <source text, e.g. 0.75[m]>}]}. The path must "
@@ -229,12 +239,15 @@ HELP = {
         "A duplicate name, another kind, a stale revision or an invalid candidate is refused and changes nothing. The "
         "part's other parameters keep their class defaults."),
     "materials": (
-        "In a parametric-0.1 project the materials rubber, paint and chrome are three opaque factors each: a base "
-        "color rgba(r, g, b, 1) and metallic and roughness between 0 and 1. Inspect and edit them like any parameter, "
-        "where the source authors them (for example {\"path\": \"wheel_tire.tire_roughness\"} or "
+        "In a parametric-0.1 project each material is opaque with three factors: a base color rgba(r, g, b, 1), "
+        "metallic and roughness from 0 to 1; open surfaces are double-sided. The set (color; metallic, roughness): "
+        "paint (the car's paint parameter; 0, 0.35), glass (rgba(0.04, 0.06, 0.08, 1); 0, 0.05; the glazing is "
+        "opaque), lamp-clear (rgba(0.92, 0.92, 0.86, 1); 0, 0.1), lamp-red (rgba(0.7, 0.05, 0.04, 1); 0, 0.15), rubber "
+        "(rgba(0.05, 0.05, 0.05, 1); 0, 0.9), chrome (rgba(0.9, 0.9, 0.92, 1); 1, 0.15). Inspect and edit them like "
+        "any parameter where the source authors them (e.g. {\"path\": \"wheel_tire.tire_roughness\"} or "
         "{\"path\": \"panel.color\"}). The GLB's material carries the same numbers; a value outside 0 to 1 is refused "
-        "and changes nothing. No texture, clearcoat or transparency exists, and a preview shows the factors under the "
-        "studio's fixed lighting, not as a destination would."),
+        "and changes nothing. No texture, clearcoat, transparency, transmission or emission exists; a preview shows the "
+        "factors under the studio's fixed lighting, not as a destination would."),
     "replace": (
         "replace exchanges a part that instantiate added for another placeable component at the same place, as one "
         "edit: {\"request_id\": ..., \"expected_revision\": ..., \"assembly\": <top-level object>, \"part\": <part "
