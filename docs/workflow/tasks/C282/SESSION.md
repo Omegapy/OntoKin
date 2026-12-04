@@ -26,11 +26,13 @@
 - PHASE-003: the worker's branch `work/c282-interface` (head `f7705bd3`) reports 324 tests passing with Blender. It is under independent review, then merge and freeze.
 - PHASE-003 merged (`0ad602aa`). The freeze commit is `50c92412`. Its served hash is `sha256:f3172cca…1f86`, and `tools/check_authoring.py` passed all five steps there with the pinned Blender (1,295.6 s).
 - PHASE-004 (Director's part): the prepared starting project and its engineering copy (TASK-014), the non-car enclosure (TASK-016), the material subset with its swatch set and tests (TASK-015), and the criteria, exercise declarations and configurations (TASK-018 to TASK-020). The session launcher and its records are TASK-024. A loft opening at a closed profile's seam fails with OKA-E-INTERNAL; that product defect is recorded in NONCAR-TASK.md and not fixed.
-- Next: TASK-017's checks by a worker on `work/c282-checks`, the readiness run (TASK-021 to TASK-023), MODEL-SESSIONS.md's dry runs and hashes, then the sessions (PHASE-006).
+- TASK-017's checks, by the worker on `work/c282-checks` (head `fe40b6b2`), were merged at `49a3bc8e`. TASK-022's swatches and interface cases passed (`db4cb0ef`, `bae68e7a`), and so did TASK-023's views (`c710a94e`).
+- Readiness run 1 (configurations at `d7baf7ba`) failed all ten configurations, on four construction faults: the cabin's deviation bound, O2 at the nose and tail, and GZ on the side and rear glazing. Its summary is `e0b60510`. The generator was repaired, and no criterion, limit or budget changed (`1d39b6f8`, `e4b506ca`; EXTERIOR-DESIGN.md, "Repairs after the first readiness run"). The largest request now counts 92,693 operations.
+- Next: readiness run 2 at `1d39b6f8` (configurations with SL, the controls with SL, the interface cases and the views), then READINESS.md and MODEL-SESSIONS.md with new dry runs and the criteria hashes, then the sessions (PHASE-006).
 
 ## Coordination
 
-- Workers: the Director; one interface worker on `work/c282-interface` (PHASE-003, finished and merged); two read-only reviewers; one checks worker on `work/c282-checks` (TASK-017, PHASE-004 under DEC-017). The lease is acquired and released by the opening commit.
+- Workers: the Director; one interface worker on `work/c282-interface` (PHASE-003, finished and merged); two read-only reviewers; one checks worker on `work/c282-checks` (TASK-017, PHASE-004 under DEC-017). Both worker branches were merged, and then deleted on the remote: `work/c282-interface` (head `9214df47`, merged at `0ad602aa`) and `work/c282-checks` (head `fe40b6b2`, merged at `49a3bc8e`). The lease is acquired and released by the opening commit.
 
 ## Delivery
 
