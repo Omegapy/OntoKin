@@ -1,0 +1,359 @@
+{
+ "schema": "ontokin.c282.controls/1",
+ "task": "TASK-033",
+ "code_revision": "1897e85abfa97fe14b26ceb1cc295138a2c4537b",
+ "subject": "the bundle given (--bundle)",
+ "pr_subject": "the assembled copy",
+ "controls": {
+  "B2": {
+   "violation": {
+    "class": "Hood",
+    "pattern": "(section\\(\"front-arch-\\d\", )self\\.front_axle_station",
+    "replacement": "\\1self.front_axle_station + 1[mm]",
+    "changes": 5
+   },
+   "unviolated_passes": true,
+   "unviolated": [
+    {
+     "name": "front arch: centre (leg midpoint) at the axle station",
+     "passed": true,
+     "departure": 0.0
+    },
+    {
+     "name": "front arch: crown above the axle station",
+     "passed": true,
+     "departure": 0.0
+    },
+    {
+     "name": "front arch: clearance at the crown",
+     "passed": true,
+     "departure": 4.163336342344337e-17
+    },
+    {
+     "name": "front arch: clearance everywhere at least its minimum",
+     "passed": true,
+     "departure": -0.007333953542392652
+    },
+    {
+     "name": "rear arch: centre (leg midpoint) at the axle station",
+     "passed": true,
+     "departure": 0.0
+    },
+    {
+     "name": "rear arch: crown above the axle station",
+     "passed": true,
+     "departure": 0.0
+    },
+    {
+     "name": "rear arch: clearance at the crown",
+     "passed": true,
+     "departure": 4.163336342344337e-17
+    },
+    {
+     "name": "rear arch: clearance everywhere at least its minimum",
+     "passed": true,
+     "departure": -0.007333953542392763
+    }
+   ],
+   "violated": [
+    {
+     "name": "front arch: centre (leg midpoint) at the axle station",
+     "passed": false,
+     "departure": 0.0009999999999998899
+    },
+    {
+     "name": "front arch: crown above the axle station",
+     "passed": false,
+     "departure": 0.0009999999999998899
+    },
+    {
+     "name": "front arch: clearance at the crown",
+     "passed": true,
+     "departure": 4.163336342344337e-17
+    },
+    {
+     "name": "front arch: clearance everywhere at least its minimum",
+     "passed": true,
+     "departure": -0.006333953846192137
+    },
+    {
+     "name": "rear arch: centre (leg midpoint) at the axle station",
+     "passed": true,
+     "departure": 0.0
+    },
+    {
+     "name": "rear arch: crown above the axle station",
+     "passed": true,
+     "departure": 0.0
+    },
+    {
+     "name": "rear arch: clearance at the crown",
+     "passed": true,
+     "departure": 4.163336342344337e-17
+    },
+    {
+     "name": "rear arch: clearance everywhere at least its minimum",
+     "passed": true,
+     "departure": -0.007333953542392763
+    }
+   ],
+   "failed": true
+  },
+  "SB": {
+   "violation": {
+    "class": "Hood",
+    "pattern": "(section\\(\"cowl\", self\\.front_axle_station - self\\.arch_radius - 120\\[mm\\])",
+    "replacement": "\\1 + 0.05[mm]",
+    "changes": 1
+   },
+   "unviolated_passes": true,
+   "unviolated": [
+    {
+     "name": "cowl: hood and cabin at 'cowl' (delivered mesh)",
+     "passed": true,
+     "largest_distance_m": 3.3881317890172014e-21
+    },
+    {
+     "name": "cowl: hood and cabin at 'cowl' (sidecar curves)",
+     "passed": true,
+     "largest_distance_m": 9.155133597044475e-16
+    }
+   ],
+   "violated": [
+    {
+     "name": "cowl: hood and cabin at 'cowl' (delivered mesh)",
+     "passed": false,
+     "largest_distance_m": 4.982948303222656e-05
+    },
+    {
+     "name": "cowl: hood and cabin at 'cowl' (sidecar curves)",
+     "passed": false,
+     "largest_distance_m": 5.000000000077165e-05
+    }
+   ],
+   "failed": true
+  },
+  "GZ": {
+   "violation": {
+    "class": "Windshield",
+    "pattern": " \\+ 2\\[mm\\]",
+    "replacement": " - 2[mm]",
+    "changes": 10
+   },
+   "unviolated_passes": true,
+   "unviolated": [
+    {
+     "name": "windshield over cabin.windshield",
+     "passed": true,
+     "outset": {
+      "declared_m": 0.002,
+      "vertices_over_the_panel": 3655,
+      "vertices_not_over_the_panel": 3248,
+      "smallest_m": 0.001385,
+      "largest_m": 0.0026158,
+      "largest_departure_m": 0.0006158,
+      "tolerance_m": 0.001,
+      "passed": true
+     },
+     "coverage": {
+      "edge_vertices": 412,
+      "uncovered": 0,
+      "passed": true
+     }
+    }
+   ],
+   "violated": [
+    {
+     "name": "windshield over cabin.windshield",
+     "passed": false,
+     "outset": {
+      "declared_m": 0.002,
+      "vertices_over_the_panel": 3652,
+      "vertices_not_over_the_panel": 3251,
+      "smallest_m": -0.0020001,
+      "largest_m": -0.0012036,
+      "largest_departure_m": 0.0040001,
+      "tolerance_m": 0.001,
+      "passed": false
+     },
+     "coverage": {
+      "edge_vertices": 412,
+      "uncovered": 412,
+      "passed": false
+     }
+    }
+   ],
+   "failed": true
+  },
+  "LP": {
+   "violation": {
+    "class": "HeadLamp",
+    "pattern": "self\\.front_overhang - 30\\[mm\\]",
+    "replacement": "self.front_overhang - 85[mm]",
+    "changes": 1
+   },
+   "unviolated_passes": true,
+   "unviolated": [
+    {
+     "name": "car.head_lamps.left on front-bumper",
+     "passed": true,
+     "proud_of_face_m": 0.016494,
+     "centre_departure_m": 0.0
+    },
+    {
+     "name": "car.head_lamps.right on front-bumper",
+     "passed": true,
+     "proud_of_face_m": 0.016494,
+     "centre_departure_m": 0.0
+    }
+   ],
+   "violated": [
+    {
+     "name": "car.head_lamps.left on front-bumper",
+     "passed": false,
+     "proud_of_face_m": -0.038506,
+     "centre_departure_m": 0.055
+    },
+    {
+     "name": "car.head_lamps.right on front-bumper",
+     "passed": false,
+     "proud_of_face_m": -0.038506,
+     "centre_departure_m": 0.055
+    }
+   ],
+   "failed": true
+  },
+  "G1": {
+   "violation": "the nose's closure declared at a half gap of 0.30 mm",
+   "unviolated_passes": true,
+   "unviolated": [
+    {
+     "row": "G1",
+     "name": "nose closure: end knots at the declared half gap",
+     "passed": true,
+     "tolerance": 1e-05,
+     "largest_departure_m": 5.000000000000013e-06,
+     "half_gap_m": 0.000125
+    }
+   ],
+   "violated": [
+    {
+     "row": "G1",
+     "name": "nose closure: end knots at the declared half gap",
+     "passed": false,
+     "tolerance": 1e-05,
+     "largest_departure_m": 0.00017499999999999997,
+     "half_gap_m": 0.0003
+    }
+   ],
+   "failed": true
+  },
+  "PR": {
+   "runs": {
+    "exercise 1 as declared": {
+     "passed": true,
+     "summary": {
+      "cabin": "changed (as declared)",
+      "front_bumper": "changed (as declared)",
+      "head_lamps": "changed (as declared)",
+      "hood": "changed (as declared)",
+      "rear_bumper": "unchanged (as declared)",
+      "rear_quarter": "unchanged (as declared)",
+      "rear_window": "unchanged (as declared)",
+      "side_glazing": "changed (as declared)",
+      "tail_lamps": "unchanged (as declared)",
+      "wheel_front_left": "changed (as declared)",
+      "wheel_front_right": "changed (as declared)",
+      "wheel_rear_left": "unchanged (as declared)",
+      "wheel_rear_right": "unchanged (as declared)",
+      "windshield": "changed (as declared)"
+     },
+     "not_as_declared": []
+    },
+    "exercise 1 with the rear overhang also moved to 860 mm": {
+     "passed": false,
+     "summary": {
+      "cabin": "changed (NOT as declared)",
+      "front_bumper": "changed (NOT as declared)",
+      "head_lamps": "changed (NOT as declared)",
+      "hood": "changed (NOT as declared)",
+      "rear_bumper": "unchanged (as declared)",
+      "rear_quarter": "changed (NOT as declared)",
+      "rear_window": "changed (NOT as declared)",
+      "side_glazing": "changed (NOT as declared)",
+      "tail_lamps": "unchanged (as declared)",
+      "wheel_front_left": "changed (NOT as declared)",
+      "wheel_front_right": "changed (NOT as declared)",
+      "wheel_rear_left": "changed (NOT as declared)",
+      "wheel_rear_right": "changed (NOT as declared)",
+      "windshield": "changed (NOT as declared)"
+     },
+     "not_as_declared": [
+      "cabin",
+      "front_bumper",
+      "head_lamps",
+      "hood",
+      "rear_quarter",
+      "rear_window",
+      "side_glazing",
+      "wheel_front_left",
+      "wheel_front_right",
+      "wheel_rear_left",
+      "wheel_rear_right",
+      "windshield"
+     ]
+    }
+   },
+   "unviolated_passes": true,
+   "failed": true
+  },
+  "SL": {
+   "violation": "the copy without its two closure strips",
+   "framings": {
+    "judged": {
+     "column_in_panel": 197,
+     "rows_in_slot": 4,
+     "images": {
+      "control": {
+       "mean_dip": 0.257,
+       "largest_dip": 1.5,
+       "noise_largest_mean_dip_at_other_columns": 0.091
+      },
+      "candidate": {
+       "mean_dip": 0.013,
+       "largest_dip": 1.0,
+       "noise_largest_mean_dip_at_other_columns": 0.098
+      }
+     },
+     "passed": true,
+     "control_fails": true,
+     "measurable": true
+    },
+    "fresh": {
+     "column_in_panel": 196,
+     "rows_in_slot": 2,
+     "images": {
+      "control": {
+       "mean_dip": 0.1,
+       "largest_dip": 1.333,
+       "noise_largest_mean_dip_at_other_columns": 0.136
+      },
+      "candidate": {
+       "mean_dip": -0.033,
+       "largest_dip": 1.5,
+       "noise_largest_mean_dip_at_other_columns": 0.147
+      }
+     },
+     "passed": true,
+     "control_fails": false,
+     "measurable": true
+    }
+   },
+   "unviolated_passes": true,
+   "failed": false
+  }
+ },
+ "bundle_sha256": "344f44a2681751cc705a1c5b9ccd84b7730e042db20e66bf1c0f6f80a56124ec",
+ "all_controls_fail_as_declared": false,
+ "seconds": 362.3
+}
