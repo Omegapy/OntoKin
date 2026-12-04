@@ -62,8 +62,8 @@ DEC-005 allows panels to be merged to fit the ceiling.
 | `Hood` (`hood`) | panel | cowl, front-arch-0 … front-arch-4, bumper | the 8 of C281 | `front-arch` (front-arch-0 → front-arch-4, arch → floor-outer) |
 | `FrontBumper` (`front-bumper`) | panel | bumper, nose, nose-closure | the 8 of C281 | none; its part `closure_strip` (`ClosureStrip`) closes the nose's slot |
 | `Windshield` (`windshield`) | glazing | side-glass-front, roof-front, windshield-high, windshield-low, cowl | top-centre, top-edge | none |
-| `SideGlazing` (`side-glazing`) | glazing | none of its own; parts `left` (`SideGlassLeft`) and `right` (`SideGlassRight`), each a loft from rear-joint to roof-front | glass-0 … glass-4 | none |
-| `RearWindow` (`rear-window`) | glazing | rear-arch-2, rear-arch-3, rear-arch-4, rear-joint | top-centre, top-edge | none |
+| `SideGlazing` (`side-glazing`) | glazing | none of its own; parts `left` (`SideGlassLeft`) and `right` (`SideGlassRight`), each a loft from rear-joint to roof-front | glass-0 … glass-10 | none |
+| `RearWindow` (`rear-window`) | glazing | rear-arch-0 … rear-arch-4, rear-joint | top-centre, top-edge | none |
 | `HeadLamps` (`head-lamps`) | lamp pair | none; parts `left` and `right` (`HeadLamp`), each a revolved lens | | |
 | `TailLamps` (`tail-lamps`) | lamp pair | none; parts `left` and `right` (`TailLamp`) | | |
 | `WheelSet` (`wheel-set`) | wheel and tire | none; parts `wheel` (`comp.Wheel`) and `tire` (`comp.Tire`) | | |
@@ -83,7 +83,7 @@ The fractions are:
 | Section | Fraction |
 | --- | ---: |
 | side-glass-rear | 0.03 |
-| side-glass-front | 0.57 |
+| side-glass-front | 0.54 |
 | roof-front | 0.60 |
 | windshield-high | 0.76 |
 | windshield-low | 0.90 |
@@ -195,8 +195,8 @@ were taken, and the criteria record declares it for these two boundaries.
 | Window | Opening | Glazing | How the glazing meets the opening |
 | --- | --- | --- | --- |
 | windshield | `Cabin.windshield`: sections roof-front → windshield-low, knots crown → top-edge | `Windshield` | through the panel's own sections from side-glass-front to the cowl, so that at roof-front and windshield-low it has the panel's neighbours and tangents; `OUTSET` = 2 mm above the top and `OVERLAP` = 6 mm past `top-edge` |
-| side windows (left and right, the mirror's halves) | `Cabin.side-window`: side-glass-rear → side-glass-front, top-edge → shoulder | `SideGlazing.left`, `SideGlazing.right` | a loft through five points of the cabin's cubic segment from top-edge to shoulder (t = 0, ¼, ½, ¾, 1), each 2 mm along the segment's outward normal, with 6 mm past both ends; from rear-joint to roof-front, past both ends of the opening |
-| rear window | `RearQuarter.rear-window`: rear-arch-2 → rear-arch-4, crown → top-edge | `RearWindow` | through the panel's sections from rear-arch-2 to the rear joint, 2 mm above and 6 mm past top-edge; at rear-arch-2 the panel's across-section tangent and the glazing's one-sided one differ, by less than 0.3 mm |
+| side windows (left and right, the mirror's halves) | `Cabin.side-window`: side-glass-rear → side-glass-front, top-edge → shoulder | `SideGlazing.left`, `SideGlazing.right` | a loft through eleven points of the cabin's cubic segment from top-edge to shoulder, graded towards both ends (`SIDE_T`), each 2 mm along the segment's outward normal, with 6 mm past both ends; from rear-joint to roof-front, past both ends of the opening |
+| rear window | `RearQuarter.rear-window`: rear-arch-2 → rear-arch-4, crown → top-edge | `RearWindow` | through the panel's sections from rear-arch-0 to the rear joint, past both ends of the opening, 2 mm above and 6 mm past top-edge; at rear-arch-0 the glazing's one-sided tangent equals the panel's in x and y, because the deck is level from rear-arch-0 to rear-arch-1, and from rear-arch-1 on the glazing has the panel's neighbours |
 
 An opening cannot reach a loft's first knot, which is the mirror's boundary. The windshield and the
 rear window are therefore cut from `crown`, 0.1 mm from the centre plane (the profile's minimum knot
@@ -272,6 +272,46 @@ emission. The specification and the help topic `materials` list them (TASK-012).
 | the closure strips | REQ-009, the closing slot (CLOSING-CONSTRUCTION.md); no exercise |
 | `crown` | the windshield's and the rear window's openings; no exercise |
 | side-glass-rear and side-glass-front | the side window's opening; no exercise |
+
+## Repairs after the first readiness run
+
+The first readiness run (READINESS.md; [evidence/READINESS-RUN-1.json](evidence/READINESS-RUN-1.json))
+failed all ten configurations on four construction faults of this generator. Each was repaired in
+[checks/exterior_source.py](checks/exterior_source.py). No criterion, tolerance, limit or budget changed.
+
+| Row | Fault | Repair |
+| --- | --- | --- |
+| deviation bound | the cabin's stated bound was 1.118 to 1.178 mm, over 1.0 mm (observed 0.32 mm) | the cabin's section divisions 29 → 37 (`PANEL_QUALITY`). After the nose and tail repair below, the bumpers' bound rose to 1.31 and 1.37 mm, and their section divisions go 29 → 45. Segment divisions stay at 29 everywhere, so the shared sections are tessellated alike |
+| O2 | at the nose and the tail every knot's x slope sagged to 0.316 of its end slope | the nose and the tail keep their neighbour's x at every knot (no 0.93 narrowing, the bumper's insets). The bumper panels begin at those neighbours with one-sided tangents, so a narrowed nose clamped its own tangent to three times a short x step. With equal x the tangent there is zero and the closing span alone turns the corner in plan |
+| GZ, side windows | the glazing cut up to 10.6 mm into the panel near `top-edge`, and 50 of the opening's 112 edge vertices at the roof line were uncovered | eleven points instead of five, graded towards both ends. Each point adds about 580 counted operations to every request, and eleven is the fewest that keeps the glazing 1.5 to 2.3 mm off the panel's curve at every admitted height |
+| GZ, rear window | 60 of 348 edge vertices along the opening's lower edge (rear-arch-2) were uncovered: the glazing began at that edge, and the panel's normal there leans rearward | the glazing begins at rear-arch-0, past the opening's lower edge, as the windshield's runs past both of its ends |
+
+Moving `side-glass-front` from 0.57 to 0.54 of the cabin's length came with the cabin's quality. At
+0.57 the span to roof-front was so short that both of its station tangents were clamped to three times
+its chord. The station speed then fell to zero at mid-span, and 36 or 37 section divisions put a
+sample at, or a triangle of less than 10⁻¹² m² beside, that undefined normal
+(`OKL-E-PARAMETRIC-VALIDITY`). 29 divisions had missed it. At 0.54 the speed stays at least a quarter
+of the chord's. The span lies inside the level prism, so the surface is unchanged, and the side
+window's opening is 3% shorter.
+
+The repaired exterior's measures, with the same harness and the same steps as the counts below
+([measure/early_measures.py](measure/early_measures.py) again, its record
+[evidence/REPAIR-MEASURES.json](evidence/REPAIR-MEASURES.json); EARLY-MEASURES.json keeps the measures
+before the repair):
+
+| Measure | Before | After | Limit |
+| --- | ---: | ---: | ---: |
+| largest request (the replacement) | 87,259 | 92,693 | 100,000 |
+| first construction action (FrontBumper) | 49,817 | 53,445 | 100,000 |
+| tessellation units | 1,138,300 | 1,346,468 | 4,000,000 |
+| triangles in the scene | 645,408 | 747,256 | 2,000,000 |
+| triangles of the largest geometry (the cabin) | 151,380 | 193,140 | 200,000 |
+| mesh memory | 13,659,504 B | 16,157,520 B | 268,435,456 B |
+| GLB | 16,363,844 B | 18,869,776 B | 268,435,456 B |
+| head lamps proud of / behind the face | 22.92 / 47.74 mm | 13.79 / 56.87 mm | |
+| tail lamps proud of / behind the face | 27.92 / 42.74 mm | 18.79 / 51.87 mm | |
+
+The counts below are the chosen division's before the repair, as DEC-016 measured them.
 
 ## Differences from C281
 
