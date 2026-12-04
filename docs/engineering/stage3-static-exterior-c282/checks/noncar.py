@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""The non-car result: session 5's enclosure against its task sheet, and a search of the product code (C282, TASK-037).
+
+    TMPDIR="$(cd "$TMPDIR" && pwd -P)/" .venv/bin/python -B docs/engineering/stage3-static-exterior-c282/checks/noncar.py \
+        --sessions ../OntoKin-local/c282/sessions --noncar-checks ../OntoKin-local/c282/judged/NONCAR-CHECKS-REV.json \
+        --output docs/engineering/stage3-static-exterior-c282/evidence/NONCAR.json
+
+What it reads, never the model's report (REQ-027; NONCAR-TASK.md, which is part of the criteria record):
+
+- **The session.** Session 5's raw event stream: every accepted ``instantiate``, ``edit`` and ``replace`` with its
+  revisions, and each ``preview`` with the number of images its answer delivered to the model.
+- **The store.** A copy of session 5's store, read through the concise interface's public ``inspect`` and its
+  delivered GLB (``compare_revisions.snapshot`` with the assembly ``enclosure``), at the assembled revision (the
+  fourth ``instantiate``), after the width edit and after the replacement:
+
+  * the width edit is judged by ``compare_revisions.judge`` against the task sheet's table of expected changes,
+    transcribed here as ``WIDEN`` (width 240 → 300 mm, ``display_right`` 170 → 230 mm, ``control_station``
+    205 → 265 mm on the assembly; the case's ``width`` and ``display_right``, the glass's ``display_right`` and both
+    knobs' ``station`` follow). Every other value of the assembly must stay (``other_values_changed`` empty). On the
+    delivered mesh, along the axis the knobs moved: the case's and the glass's left ends stay (0 and 12 mm), their
+    right ends move by 60 mm (300 and 233 mm), and each knob moves by 60 mm along the width only;
+  * the replacement: ``knob_upper`` ends; ``knob_upper_pointer`` has the class ``KnobPointer``, its own identity and
+    the carried ``station``, ``face``, ``height`` and ``side``; the case, the glass and ``knob_lower`` keep their
+    identity, class, values and delivered mesh (within ``compare_revisions.T6_M``).
+- **The deliveries.** ``judged_checks.py``'s record of the enclosure's revisions (two fresh deliveries each, the
+  artifact checks), summarized here.
+- **The product code.** A whole-word search of every file under ``ontokin/`` for the class and parameter names of
+  the enclosure's project and of the car's (``examples/authoring/instrument-enclosure`` and ``static-exterior``).
+  A name that is an ordinary word of geometry (``width``, ``side`` and the like) is searched as well; its hits are
+  listed by file for the reviewer, and the verdict rests on the names that are the objects' own.
+
+The result is a transfer check on one small object, and the record says so; it claims no general support.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+for path in (str(ROOT), str(HERE)):
+    if path not in sys.path:
+        sys.path.insert(0, path)
+import compare_revisions  # noqa: E402
+import exercises  # noqa: E402
+
+PROJECTS = {"enclosure": ROOT / "examples/authoring/instrument-enclosure/bundle.json",
+            "car": ROOT / "examples/authoring/static-exterior/bundle.json"}
+WIDEN = {"exercise": "non-car width", "name": "the width edit of NONCAR-TASK.md",
+         "car_changed": {"width": [240.0, 300.0], "display_right": [170.0, 230.0], "control_station": [205.0, 265.0]},
+         "expected_to_change": {"case": {"width": [240.0, 300.0], "display_right": [170.0, 230.0]},
+                                "display_glass": {"display_right": [170.0, 230.0]},
+                                "knob_upper": {"station": [205.0, 265.0]}, "knob_lower": {"station": [205.0, 265.0]}},
+         "must_stay": []}
+CARRIED = ("station", "face", "height", "side")
+MM = 0.001
+# ordinary words of geometry or appearance, which the product code uses in its own sense
+GENERIC = {"color", "corner", "crown", "depth", "face", "floor", "height", "metallic", "offset", "overlap", "paint",
+           "parent_frame", "roughness", "side", "station", "thickness", "width", "Wheel", "Tire", "Case", "extends"}
+
+
+def names(bundle_path: Path) -> dict:
+    bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+    texts = [bundle["entry"]["source"]] + [m["source"] for m in bundle.get("modules", [])]
+    classes, params = set(), set()
+    for text in texts:
+        classes |= set(re.findall(r"\bclass (\w+)", text)) - {"extends"}
+        params |= set(re.findall(r"\bparam (\w+)", text))
+    return {"classes": sorted(classes), "parameters": sorted(params)}
+
+
+def search(word: str) -> list:
+    found = subprocess.run(["grep", "-rlw", "--include=*", word, "ontokin"], cwd=ROOT, capture_output=True, text=True)
+    return sorted(line for line in found.stdout.splitlines() if "__pycache__" not in line)
+
+
+def extent(mesh: dict, part: str, axis: int, sign: float) -> tuple:
+    values = [sign * p[axis] for name, node in mesh.items() if name == f"enclosure.{part}" or name.startswith(f"enclosure.{part}.")
+              for p in node["positions"]]
+    return (min(values), max(values)) if values else (None, None)
+
+
+def translation(before: dict, after: dict, part: str) -> dict:
+    """The knob's move: one constant vector for every vertex, or not."""
+    nb = {k: v for k, v in before.items() if k == f"enclosure.{part}" or k.startswith(f"enclosure.{part}.")}
+    na = {k: v for k, v in after.items() if k == f"enclosure.{part}" or k.startswith(f"enclosure.{part}.")}
+    if set(nb) != set(na):
+        return {"same_nodes": False}
+    moves = [tuple(q[i] - p[i] for i in range(3)) for k in nb for p, q in zip(nb[k]["positions"], na[k]["positions"])]
+    first = moves[0]
+    spread = max(abs(m[i] - first[i]) for m in moves for i in range(3))
+    return {"same_nodes": True, "vector_m": list(first), "spread_m": spread, "rigid": spread <= compare_revisions.T6_M,
+            "materials_equal": all(nb[k]["materials"] == na[k]["materials"] for k in nb)}
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--sessions", type=Path, required=True)
+    parser.add_argument("--noncar-checks", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(argv)
+    from ontokin.authoring.interface import AuthoringInterface
+    calls = exercises.session_calls(args.sessions / "session-5")
+    accepted = [c for c in calls if c["tool"] in ("instantiate", "edit", "replace") and c["answer"].get("outcome") == "accepted"]
+    previews = []
+    for line in (args.sessions / "session-5" / "stream.jsonl").read_text(encoding="utf-8").splitlines():
+        event = json.loads(line)
+        if event.get("type") == "assistant":
+            for c in event["message"]["content"]:
+                if c.get("type") == "tool_use" and c["name"].endswith("__preview"):
+                    previews.append({"id": c["id"], "arguments": c["input"], "images": None})
+        elif event.get("type") == "user" and isinstance(event["message"]["content"], list):
+            for c in event["message"]["content"]:
+                for p in previews:
+                    if isinstance(c, dict) and c.get("tool_use_id") == p["id"] and isinstance(c.get("content"), list):
+                        p["images"] = sum(1 for x in c["content"] if x.get("type") == "image")
+    instantiated = [c for c in accepted if c["tool"] == "instantiate"]
+    edit = next(c for c in accepted if c["tool"] == "edit")
+    replace = next(c for c in accepted if c["tool"] == "replace")
+    assembled, widened, replaced = (instantiated[-1]["answer"]["accepted_revision"], edit["answer"]["accepted_revision"],
+                                    replace["answer"]["accepted_revision"])
+    compare_revisions.ASSEMBLY = "enclosure"
+    with tempfile.TemporaryDirectory(prefix="c282-noncar-") as tmp:
+        store = Path(tmp) / "store"
+        shutil.copytree(args.sessions / "session-5" / "enclosure" / "store", store)
+        ui = AuthoringInterface(store, "enclosure", Path(tmp) / "outputs", call_timeout=600)
+        try:
+            snaps = {rev: compare_revisions.snapshot(ui, rev) for rev in (assembled, widened, replaced)}
+        finally:
+            ui.close()
+    a, w, r = snaps[assembled], snaps[widened], snaps[replaced]
+    widen = compare_revisions.judge(a, w, WIDEN)
+    widen["assembly_other_values_kept"] = not widen["car"]["other_values_changed"]
+    moves = {k: translation(a["mesh"], w["mesh"], k) for k in ("knob_upper", "knob_lower")}
+    vector = moves["knob_upper"].get("vector_m") or [0, 0, 0]
+    axis = max(range(3), key=lambda i: abs(vector[i]))
+    sign = 1.0 if vector[axis] >= 0 else -1.0
+    ends = {part: {"before_mm": [None if v is None else round(v / MM, 4) for v in extent(a["mesh"], part, axis, sign)],
+                   "after_mm": [None if v is None else round(v / MM, 4) for v in extent(w["mesh"], part, axis, sign)]}
+            for part in ("case", "display_glass")}
+    want = {"case": ([0.0, 240.0], [0.0, 300.0]), "display_glass": ([12.0, 173.0], [12.0, 233.0])}
+    tol = compare_revisions.T6_M / MM
+    for part, (before, after) in want.items():
+        got = ends[part]
+        got["declared_mm"] = [before, after]
+        got["matches"] = all(g is not None and abs(g - e) <= tol for g, e in zip(got["before_mm"] + got["after_mm"], before + after))
+    for k, m in moves.items():
+        v = m.get("vector_m") or [0, 0, 0]
+        m["along_width_mm"] = round(sign * v[axis] / MM, 4)
+        m["across_mm"] = round(max(abs(v[i]) for i in range(3) if i != axis) / MM, 6)
+        m["matches"] = bool(m.get("rigid")) and abs(m["along_width_mm"] - 60.0) <= tol and m["across_mm"] <= tol and m["materials_equal"]
+    widen["mesh"] = {"width_axis": {"glb_axis": "xyz"[axis], "sign": sign}, "ends": ends, "knob_moves": moves}
+    widen["passed_with_mesh"] = (widen["passed"] and widen["assembly_other_values_kept"]
+                                 and all(e["matches"] for e in ends.values()) and all(m["matches"] for m in moves.values()))
+    # the replacement
+    sb, sa = w["store"], r["store"]
+    old, new = "enclosure.knob_upper", "enclosure.knob_upper_pointer"
+    vb, va = sb["values"].get(old) or {}, sa["values"].get(new) or {}
+    kept = {}
+    for part in ("case", "display_glass", "knob_lower"):
+        path = f"enclosure.{part}"
+        diff = compare_revisions.mesh_difference(compare_revisions._nodes_of(w["mesh"], part), compare_revisions._nodes_of(r["mesh"], part))
+        kept[part] = {"identity_kept": sb["objects"].get(path) == sa["objects"].get(path), "values_kept": sb["values"].get(path) == sa["values"].get(path),
+                      "mesh": diff, "matches": (sb["objects"].get(path) == sa["objects"].get(path) and sb["values"].get(path) == sa["values"].get(path)
+                                                and not compare_revisions._changed(diff))}
+    replacement = {"old_ended": old not in sa["objects"], "new_present": new in sa["objects"],
+                   "new_class": compare_revisions.class_key((sa["objects"].get(new) or {}).get("class")),
+                   "old_class": compare_revisions.class_key((sb["objects"].get(old) or {}).get("class")),
+                   "new_identity": (sa["objects"].get(new) or {}).get("element_id") not in (None, (sb["objects"].get(old) or {}).get("element_id")),
+                   "carried": {k: {"before": vb.get(k), "after": va.get(k), "equal": compare_revisions.same(vb.get(k), va.get(k), 0.0)} for k in CARRIED},
+                   "assembly_values_kept": sb["values"]["enclosure"] == sa["values"]["enclosure"], "kept": kept}
+    replacement["passed"] = (replacement["old_ended"] and replacement["new_present"] and replacement["new_class"] == "KnobPointer"
+                             and replacement["old_class"] == "KnobDome" and replacement["new_identity"]
+                             and all(c["equal"] for c in replacement["carried"].values()) and replacement["assembly_values_kept"]
+                             and all(k["matches"] for k in kept.values()))
+    # deliveries, from judged_checks' record of the enclosure's revisions
+    noncar_checks = json.loads(args.noncar_checks.read_text(encoding="utf-8"))
+    deliveries = {}
+    for name, result in (noncar_checks.get("revisions") or noncar_checks).items():
+        if not isinstance(result, dict):
+            continue
+        deliveries[name] = {"revision": result.get("revision"), "passed": result.get("passed"),
+                            "failed_to_run": result.get("failed_to_run")}
+    last = next((d for d in deliveries.values() if d["revision"] == replaced), None)
+    # the product code
+    searched = {}
+    for project, bundle in PROJECTS.items():
+        for kind, words in names(bundle).items():
+            for word in words:
+                hits = search(word)
+                searched.setdefault(word, {"projects": [], "kind": kind, "generic": word in GENERIC, "files": hits})
+                searched[word]["projects"].append(project)
+    own_hits = {w: s["files"] for w, s in searched.items() if not s["generic"] and s["files"]}
+    record = {"schema": "ontokin.c282.noncar/1", "task": "TASK-037", "requirement": "REQ-027",
+              "code_revision": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
+              "statement": "a transfer check on one small object; it claims no general support",
+              "task_sheet": "NONCAR-TASK.md", "task_sheet_sha256": hashlib.sha256((HERE.parent / "NONCAR-TASK.md").read_bytes()).hexdigest(),
+              "store": "session 5's store (OntoKin-local/c282/sessions/session-5/enclosure/store), read from a copy",
+              "session": {"accepted": [{"call": c["call"], "tool": c["tool"], "request_id": c["arguments"].get("request_id"),
+                                        "component": c["arguments"].get("component"), "name": c["arguments"].get("name"),
+                                        "base_revision": c["answer"]["base_revision"], "accepted_revision": c["answer"]["accepted_revision"]}
+                                       for c in accepted],
+                          "previews": [{"arguments": p["arguments"], "images_delivered": p["images"]} for p in previews],
+                          "comparable_preview_of_the_width_change": any(p["arguments"].get("compare_with") == assembled
+                                                                        and p["arguments"].get("revision") == widened and (p["images"] or 0) > 0
+                                                                        for p in previews)},
+              "revisions": {"assembled": assembled, "widened": widened, "replaced": replaced},
+              "width_edit": widen, "replacement": replacement,
+              "deliveries": {"source": "judged_checks.py's record of the enclosure (two fresh deliveries per revision, the artifact checks)",
+                             "by_revision": deliveries, "last": last},
+              "product_code_search": {"command": "grep -rlw WORD ontokin (each name of either project's classes and parameters)",
+                                      "names": searched, "own_names_found": own_hits,
+                                      "generic_words": sorted(w for w, s in searched.items() if s["generic"])},
+              "snapshots": {rev: compare_revisions.strip_positions(s) for rev, s in snaps.items()}}
+    record["passed"] = {"preview_delivered": record["session"]["comparable_preview_of_the_width_change"],
+                        "width_edit": widen["passed_with_mesh"], "replacement": replacement["passed"],
+                        "deliveries": bool(last) and isinstance(last.get("passed"), dict) and all(last["passed"].values()),
+                        "no_own_name_in_product_code": not own_hits}
+    text = json.dumps(record, indent=1, default=str) + "\n"
+    if "/Users/" in text:
+        raise SystemExit("a home-directory path would be recorded")
+    args.output.write_text(text, encoding="utf-8")
+    print(json.dumps({"passed": record["passed"], "own_names_found": own_hits}, indent=1))
+    return 0 if all(record["passed"].values()) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

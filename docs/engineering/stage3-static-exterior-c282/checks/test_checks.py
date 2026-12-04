@@ -24,8 +24,10 @@ import compare_revisions  # noqa: E402
 import configurations  # noqa: E402
 import controls  # noqa: E402
 import exterior_declaration  # noqa: E402
+import exercises  # noqa: E402
 import exterior_source  # noqa: E402
 import mesh_rows  # noqa: E402
+import noncar  # noqa: E402
 import slot_visibility  # noqa: E402
 
 SCOPE = HERE.parent
@@ -282,6 +284,45 @@ class Controls(unittest.TestCase):
             self.assertEqual(len(violated.splitlines()), len(text.splitlines()), row)
         with self.assertRaises(ValueError):
             controls.violate(text, "Hood", "no such text", "x", 1)
+
+
+class Exercises(unittest.TestCase):
+    """TASK-034, TASK-037: the name mapping of the exercises and the knob's rigid move."""
+
+    def test_declared_successor_names_map_to_the_models(self):
+        declarations = json.loads((SCOPE / "evidence" / "EXERCISE-DECLARATIONS.json").read_text(encoding="utf-8"))["exercises"]
+        names = {w: "dished_" + w.removeprefix("wheel_") for w in ("wheel_front_left", "wheel_front_right",
+                                                                  "wheel_rear_left", "wheel_rear_right")}
+        ex2, differences = exercises.mapped(declarations[1], names)
+        self.assertEqual(ex2["expected_to_change_by_structure"]["wheel_front_left"]["name"],
+                         ["wheel_front_left", "dished_front_left"])
+        self.assertEqual(declarations[1]["expected_to_change_by_structure"]["wheel_front_left"]["name"][1],
+                         "wheel_front_left_dished")  # the declaration itself is not changed
+        self.assertEqual(len(differences), 4)
+        ex3, _ = exercises.mapped(declarations[2], names)
+        self.assertIn("dished_rear_right", ex3["must_stay"])
+        self.assertNotIn("wheel_rear_right_dished", ex3["must_stay"])
+        ex1, none = exercises.mapped(declarations[0], names)
+        self.assertEqual(ex1["must_stay"], declarations[0]["must_stay"])
+        self.assertEqual(none, [])
+        same, none = exercises.mapped(declarations[2], {w: w + "_dished" for w in names})
+        self.assertEqual(same["must_stay"], declarations[2]["must_stay"])
+        self.assertEqual(none, [])
+
+    def test_name_map_reads_only_accepted_replacements(self):
+        calls = [{"tool": "replace", "arguments": {"part": "a", "name": "b"}, "answer": {"outcome": "accepted"}},
+                 {"tool": "replace", "arguments": {"part": "c", "name": "d"}, "answer": {"outcome": "refused"}},
+                 {"tool": "edit", "arguments": {}, "answer": {"outcome": "accepted"}}]
+        self.assertEqual(exercises.name_map(calls), {"a": "b"})
+
+    def test_a_knob_moves_rigidly_or_not(self):
+        before = {"enclosure.knob_upper": {"positions": [(0.0, 0.0, 0.2), (0.01, 0.0, 0.21)], "materials": [None]}}
+        after = {"enclosure.knob_upper": {"positions": [(0.0, 0.0, 0.26), (0.01, 0.0, 0.27)], "materials": [None]}}
+        move = noncar.translation(before, after, "knob_upper")
+        self.assertTrue(move["rigid"])
+        self.assertAlmostEqual(move["vector_m"][2], 0.06)
+        after["enclosure.knob_upper"]["positions"][1] = (0.01, 0.001, 0.27)
+        self.assertFalse(noncar.translation(before, after, "knob_upper")["rigid"])
 
 
 class EndToEnd(unittest.TestCase):
