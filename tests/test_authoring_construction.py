@@ -256,3 +256,98 @@ class Replacement(unittest.TestCase):
                                                  **{**KNOB, "name": "knob_two"}})
         self.assertEqual((other["outcome"], other["reason"]), ("refused", "request_id_reused"), other)
         self.assertEqual(snapshot(self.project), stored)
+
+
+DECLARATION = '    public part dial @ "{key}": Bezel {{\n        parent_frame = self.frame;\n    }}\n'
+OFFSET = "        dial.offset = vec3(0.035[m], 0[m], 0.15[m]);"
+
+
+class WrittenProject(VariantProject):
+    """The variant housing with a part dial written into the source directly: its declaration with the given
+    key, and the given initializers in the assembly's object (review of a9e06b9e..f7705bd3)."""
+
+    def __init__(self, key: str, initializers: str, knob_base: bool = False):
+        self.dir = Path(tempfile.mkdtemp(prefix="c282-replace-forms-"))
+        bundle = variant_housing_bundle()
+        source = bundle["entry"]["source"]
+        for old, new in (("        roughness = self.bezel_roughness;\n    }\n}",
+                          "        roughness = self.bezel_roughness;\n    }\n" + DECLARATION.format(key=key) + "}"),
+                         ("        bezel_roughness = 0.15;\n    }", "        bezel_roughness = 0.15;\n" + initializers + "    }")):
+            self.assert_once(source, old)
+            source = source.replace(old, new)
+        if knob_base:
+            # Knob inherits outer_radius from a base class of the entry.
+            own = '    public param outer_radius @ "outer-radius": Length = 20[mm];\n'
+            self.assert_once(source, own)
+            source = source.replace(own, "").replace(
+                'public class Knob @ "knob" {',
+                'public class KnobBase @ "knob-base" {\n' + own + '}\n\npublic class Knob @ "knob" extends KnobBase {')
+        bundle["entry"]["source"] = source
+        self.ui = AuthoringInterface.create_project(self.dir / "store.sqlite3", "instrument-housing", bundle,
+                                                    outputs=self.dir / "out")
+
+    @staticmethod
+    def assert_once(source, text):
+        assert source.count(text) == 1, text
+
+
+class ReplacementForms(unittest.TestCase):
+    """The forms that replace refuses or tidies (review findings 2, 4, 5 and 9)."""
+
+    def replace(self, project, request_id="forms-1", **changes):
+        arguments = {"request_id": request_id, "expected_revision": project.ui.accepted(), **KNOB, **changes}
+        return project.ui.call("replace", arguments)
+
+    def source(self, project) -> str:
+        ui = project.ui
+        return ui.service.read_program(ui.project, ui.accepted()).entry.raw.decode("utf-8")
+
+    def refused(self, project, **changes):
+        before = snapshot(project)
+        result = self.replace(project, **changes)
+        self.assertEqual((result["outcome"], result["reason"], result["submitted"]),
+                         ("refused", "not_replaceable", False), result)
+        self.assertEqual(snapshot(project), before)
+        return result
+
+    def test_a_part_whose_key_is_not_its_name_is_not_replaceable(self):
+        # The new name's key would be the old part's key: the old identity would not end.
+        project = WrittenProject("knob", OFFSET + "\n")
+        try:
+            result = self.refused(project)
+            self.assertIn("its key is not its name", result["diagnostics"]["items"][0]["message"])
+        finally:
+            project.close()
+
+    def test_a_part_whose_own_initializer_names_it_is_not_replaceable(self):
+        project = WrittenProject("dial", OFFSET + "\n        dial.outer_radius = 12[mm];\n"
+                                 "        dial.height = housing.dial.outer_radius / 2;\n")
+        try:
+            result = self.refused(project)
+            self.assertIn("targets of its initializers", result["diagnostics"]["items"][0]["message"])
+        finally:
+            project.close()
+
+    def test_a_trailing_comment_goes_with_its_statement(self):
+        project = WrittenProject("dial", OFFSET + " // the dial here\n        dial.inner_radius = 8[mm]; // dropped\n"
+                                 "        dial.outer_radius = 12[mm];   dial.metallic = 1.0;\n")
+        try:
+            result = self.replace(project, set=[])
+            self.assertEqual(result["outcome"], "accepted", result)
+            self.assertEqual(result["replacement"]["dropped"], ["inner_radius"])
+            source = self.source(project)
+            self.assertNotIn("//", source[source.index("object housing"):])
+            self.assertIn("        bezel_roughness = 0.15;\n        knob.offset = vec3(0.035[m], 0[m], 0.15[m]);\n"
+                          "        knob.outer_radius = 12[mm];\n        knob.metallic = 1.0;\n    }\n}", source)
+        finally:
+            project.close()
+
+    def test_an_inherited_parameter_of_the_same_type_is_carried(self):
+        project = WrittenProject("dial", OFFSET + "\n        dial.outer_radius = 12[mm];\n", knob_base=True)
+        try:
+            result = self.replace(project, set=[])
+            self.assertEqual(result["outcome"], "accepted", result)
+            self.assertEqual(result["replacement"]["carried"], ["outer_radius"])
+            self.assertAlmostEqual(project.value("housing.knob.outer_radius"), 0.012, places=12)
+        finally:
+            project.close()

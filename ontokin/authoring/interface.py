@@ -244,11 +244,19 @@ def _parameters_of(item: dict, program, declared: dict) -> dict:
     return {"parameters": out}
 
 
+def _trailing_comment(raw: bytes, end: int) -> bool:
+    """Whether the rest of a statement's line after ``end`` is a // comment."""
+    line_end = raw.find(b"\n", end)
+    return line_end != -1 and raw[end:line_end].strip().startswith(b"//")
+
+
 def _whole_line(raw: bytes, start: int, end: int) -> tuple[int, int]:
-    """A statement's span with its whole line when nothing else stands on that line."""
+    """A statement's span with its whole line when nothing else stands on that line but, at most, a trailing
+    // comment, which goes with the statement."""
     line_start = raw.rfind(b"\n", 0, start) + 1
     line_end = raw.find(b"\n", end)
-    if not raw[line_start:start].strip() and line_end != -1 and not raw[end:line_end].strip():
+    if not raw[line_start:start].strip() and line_end != -1 and (not raw[end:line_end].strip()
+                                                                  or _trailing_comment(raw, end)):
         return line_start, line_end + 1
     return start, end
 
@@ -643,9 +651,10 @@ class AuthoringInterface:
     def _replacement_patch(program, args) -> tuple[list, dict, str]:
         """The one edit of a replacement: the old part's declaration and initializers become the new part's.
 
-        Only a part in exactly the form that instantiate writes, whose initializers in the assembly's
-        object are ``PART.PARAM = EXPR;`` statements and which the entry names nowhere else, is
-        replaceable; the old key ends and the new name has its own key.
+        Only a part in exactly the form that instantiate writes (its key is its name with - for _),
+        whose initializers in the assembly's object are ``PART.PARAM = EXPR;`` statements and which the
+        entry names nowhere else, not even in those initializers' values, is replaceable; the old key ends
+        and the new name has its own key.
         """
         from ..syntax import lex
         from ..syntax02 import RESERVED_02
@@ -655,7 +664,7 @@ class AuthoringInterface:
                                  argument="arguments.name", expected="a name other than part")
         context = AuthoringInterface._placement(program, args, action="replace")
         entry, tree, scene = context["entry"], context["tree"], context["scene"]
-        assembly_class, assembly, params = context["assembly_class"], context["object"], context["params"]
+        assembly_class, assembly = context["assembly_class"], context["object"]
         raw, part, name = entry.raw, args["part"], args["name"]
         members = {m.data.get("name"): m for m in assembly_class.data["members"]}
         if name in members:
@@ -674,6 +683,8 @@ class AuthoringInterface:
                    "        parent_frame = self.frame;\n    }").encode("utf-8")
         if raw[declaration.start:declaration.end] != written:
             refuse("its declaration is not in the form that instantiate writes")
+        if declaration.data.get("key") != part.replace("_", "-"):
+            refuse("its key is not its name with - for _, as instantiate writes it")
         old_class = context["classes"].get(old_component)
         if old_class is None:
             refuse(f"its class {old_component!r} is not declared in the entry")
@@ -685,26 +696,39 @@ class AuthoringInterface:
             if len(steps) != 2 or steps[0].kind != "member" or steps[1].kind != "member":
                 refuse("an initializer in the assembly's object is not of the form PART.PARAM = EXPR;")
             statements.append(assignment)
-        own = [(declaration.start, declaration.end)] + [(s.start, s.end) for s in statements]
+        # Its own names: the declaration and each initializer's target; a value that names the part
+        # (dial.height = housing.dial.outer_radius / 2;) would name a part that no longer exists.
+        own = [(declaration.start, declaration.end)] + [(s.data["path"][0].start, s.data["path"][0].end)
+                                                        for s in statements]
         for token in lex(entry.text, reserved=RESERVED_02):
             if token.kind == "IDENT" and token.value == part and not any(a <= token.start < b for a, b in own):
-                refuse("the entry names it outside its declaration and its initializers")
+                refuse("the entry names it outside its declaration and the targets of its initializers")
 
-        def type_text(node):
-            return re.sub(r"\s+", "", raw[node.data["type"].start:node.data["type"].end].decode("utf-8"))
-        old_params = {m.data["name"]: m for m in old_class.data["members"] if m.kind == "param"}
+        # Carrying considers inherited parameters too, by the rule of the field group parameters: base
+        # classes are followed into the bundle's packages, and each type is read in its own unit.
+        bundle_classes = _class_index(program)
+        prefix = f"entry/{tree.data['module_key']}/definitions/"
+
+        def param_types(cls) -> dict:
+            out = {}
+            for param, (node, owner) in _members(bundle_classes, prefix + cls.data["key"], kinds=("param",)).items():
+                unit_raw = bundle_classes[owner]["unit"].raw
+                out[param] = (node.data.get("visibility"), re.sub(
+                    r"\s+", "", unit_raw[node.data["type"].start:node.data["type"].end].decode("utf-8")))
+            return out
+        old_params, new_params = param_types(old_class), param_types(context["classes"][args["component"]])
         set_values = dict(context["values"])
         lines, carried, dropped = [], [], []
         for statement in statements:
             param = statement.data["path"][1].value
             text = raw[statement.data["value"].start:statement.data["value"].end].decode("utf-8")
-            new = params.get(param)
+            new = new_params.get(param)
             if param == "offset":
                 lines.insert(0, f"{name}.offset = {text};")  # the same place, its source text unchanged
             elif param in set_values:
                 continue  # set replaces a carried value of the same parameter
-            elif (new is not None and new.data.get("visibility") == "public" and param in old_params
-                    and type_text(new) == type_text(old_params[param])):
+            elif (new is not None and new[0] == "public" and param in old_params
+                    and new[1] == old_params[param][1]):
                 lines.append(f"{name}.{param} = {text};")
                 carried.append(param)
             else:
@@ -725,15 +749,26 @@ class AuthoringInterface:
             indent = raw[line_start:first.start].decode("utf-8")
             if indent.strip():
                 indent = "        "
+            removed = []
             for index, statement in enumerate(ordered):
                 start, end = statement.start, statement.end
                 if index == 0 and lines:
-                    replacement = ("\n" + indent).join(lines)
+                    if not raw[raw.rfind(b"\n", 0, start) + 1:start].strip() and _trailing_comment(raw, end):
+                        end = raw.find(b"\n", end)  # the old statement's trailing comment goes with it
+                    patches.append({**base, "element_id": object_id, "start_byte": start, "end_byte": end,
+                                    "expected_text": raw[start:end].decode("utf-8"),
+                                    "replacement": ("\n" + indent).join(lines)})
+                elif removed and b"\n" not in raw[removed[-1][1]:start] and not raw[removed[-1][1]:start].strip():
+                    removed[-1][1] = end  # removed statements side by side on one line are removed together
                 else:
-                    start, end = _whole_line(raw, start, end)
-                    replacement = ""
+                    removed.append([start, end])
+            for first_start, last_end in removed:
+                start, end = _whole_line(raw, first_start, last_end)
+                line_start = raw.rfind(b"\n", 0, start) + 1
+                if (start, end) == (first_start, last_end) and raw[line_start:start].strip():
+                    start = line_start + len(raw[line_start:start].rstrip(b" \t"))  # the space before it
                 patches.append({**base, "element_id": object_id, "start_byte": start, "end_byte": end,
-                                "expected_text": raw[start:end].decode("utf-8"), "replacement": replacement})
+                                "expected_text": raw[start:end].decode("utf-8"), "replacement": ""})
         elif lines:
             object_end = assembly.end
             patches.append({**base, "element_id": object_id, "start_byte": object_end - 1, "end_byte": object_end - 1,
