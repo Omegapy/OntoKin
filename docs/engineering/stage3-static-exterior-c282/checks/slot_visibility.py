@@ -29,14 +29,18 @@ pinned Blender 5.2.5, under two framings:
   probe's configuration (2,600 mm) this places the line at the probe's columns 211 (judged) and 198 (fresh).
 - *The column.* The column of the window where the control is darkest against the candidate, summed over the window's
   rows (the slot's column).
-- *The rows.* The window's rows where the control's dip at that column exceeds ``SHOWS`` (1 grey level).
+- *The rows.* Every row of the window. (The rows where the control's dip at that column exceeds ``SHOWS``, 1 grey
+  level, are reported as ``rows_in_slot`` and decide nothing. Until the owner's decision of 2026-12-03 the dips were
+  taken over those rows only; where the control barely shows the slot that left two or three noisy rows to decide
+  the verdict, and readiness run 3's ex1 passed on three rows and failed on two.)
 - *The dips.* A column's dip in a row is the mean of its two neighbours less its own grey level (0 to 255). For each
-  image, the mean dip of the slot's column over those rows, and the noise: the largest mean dip, over the same rows,
+  image, the mean dip of the slot's column over the rows, and the noise: the largest mean dip, over the same rows,
   of the other columns within ``NEAR`` (40) pixels (columns at most 2 pixels from the slot's are not counted).
 - *The threshold.* SL passes in a framing when the candidate's mean dip is at most its noise; the row passes when it
   passes in both framings. The control is judged by the same threshold at the same column (``control_fails``: its mean
-  dip above its noise); that is SL's control (``checks/controls.py``). When the control shows no row of the slot in the window, the framing is reported as
-  ``not measurable``, which is not a pass.
+  dip above its noise); that is SL's control (``checks/controls.py``). Where the control itself does not show the
+  slot (``control_shows_slot`` false, the same test), the record says so: the candidate's pass there shows only that
+  the framing shows no slot in either image.
 
 The numbers support the reading of the views and do not replace it (CRITERIA.md, section 3). Images are decoded with
 macOS's ``sips``. ``--measure-only`` measures an existing output directory again from its record.
@@ -64,7 +68,7 @@ PANEL = (1024, 768, 1024, 768)      # the three-quarter panel of the 2,048 x 1,5
 VIEW = (1.0, -1.0, 0.7)             # the three-quarter view's direction (ontokin/authoring/preview_settings.py)
 HALF_WIDTH = 65                     # the window's columns on either side of the projected slot (the probe's 130-pixel window)
 NEAR = 40                           # columns on either side of the slot's column in which noise is measured
-SHOWS = 1.0                         # a row is in the slot when the control's dip there exceeds this (grey levels)
+SHOWS = 1.0                         # rows where the control's dip exceeds this are reported (grey levels); they decide nothing
 INSET = 1                           # rows left out at each end of the window: the face's top and bottom edges
 SLOT_FLOOR_M, SLOT_CROWN_M = 0.22, 0.74   # the nose closing section's floor and crown (exterior_source.STRIPS)
 
@@ -140,12 +144,10 @@ def measure(control: list, candidate: list, win: tuple) -> dict:
     x0, x1, y0, y1 = win
     x0, x1 = max(x0, 1), min(x1, len(control[0]) - 2)
     column = max(range(x0 + 1, x1 - 1), key=lambda c: sum(candidate[r][c] - control[r][c] for r in range(y0, y1)))
-    rows = [r for r in range(y0, y1) if dip(control, r, column) > SHOWS]
-    out = {"window_in_panel": {"x": [x0, x1], "y": [y0, y1]}, "column_in_panel": column, "rows_in_slot": len(rows),
-           "row_range": [min(rows), max(rows)] if rows else None, "images": {}}
-    if not rows:
-        out.update(measurable=False, passed=False, reason="the control shows no row of the slot in the window")
-        return out
+    shown = [r for r in range(y0, y1) if dip(control, r, column) > SHOWS]
+    rows = list(range(y0, y1))
+    out = {"window_in_panel": {"x": [x0, x1], "y": [y0, y1]}, "column_in_panel": column, "rows_measured": len(rows),
+           "rows_in_slot": len(shown), "row_range": [min(shown), max(shown)] if shown else None, "images": {}}
     for name, image in (("control", control), ("candidate", candidate)):
         dips = [dip(image, r, column) for r in rows]
         others = [abs(sum(dip(image, r, c) for r in rows) / len(rows))
@@ -153,8 +155,9 @@ def measure(control: list, candidate: list, win: tuple) -> dict:
         out["images"][name] = {"mean_dip": round(sum(dips) / len(dips), 3), "largest_dip": round(max(dips), 3),
                                "noise_largest_mean_dip_at_other_columns": round(max(others), 3)}
     cand, ctrl = out["images"]["candidate"], out["images"]["control"]
+    shows = ctrl["mean_dip"] > ctrl["noise_largest_mean_dip_at_other_columns"]
     out.update(measurable=True, passed=cand["mean_dip"] <= cand["noise_largest_mean_dip_at_other_columns"],
-               control_fails=ctrl["mean_dip"] > ctrl["noise_largest_mean_dip_at_other_columns"])
+               control_fails=shows, control_shows_slot=shows)
     return out
 
 

@@ -208,9 +208,13 @@ class SlotWindow(unittest.TestCase):
         bad = slot_visibility.measure(slot, faint, win)
         self.assertEqual(bad["column_in_panel"], 30)
         self.assertFalse(bad["passed"])
-        none = slot_visibility.measure(plain, plain, win)
-        self.assertFalse(none["passed"])
-        self.assertFalse(none["measurable"])
+        self.assertEqual(ok["rows_measured"], 30)                  # every row of the window decides
+        self.assertAlmostEqual(ok["images"]["control"]["mean_dip"], 8 * 20 / 30, places=3)
+        none = slot_visibility.measure(plain, plain, win)         # no slot in either image
+        self.assertTrue(none["passed"])
+        self.assertFalse(none["control_fails"])
+        self.assertFalse(none["control_shows_slot"])
+        self.assertEqual(none["rows_in_slot"], 0)
 
     def test_control_removes_the_strips(self):
         _, bundle = exterior_source.bundle(exterior_source.engineering())
