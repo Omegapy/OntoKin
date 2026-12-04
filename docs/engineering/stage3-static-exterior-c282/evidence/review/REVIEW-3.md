@@ -72,7 +72,7 @@ readings: [REVIEW.md](REVIEW.md), [REVIEW-2.md](REVIEW-2.md). Results in machine
 
 ### Not supported (finding R4)
 
-- **(a)** "It rests on … the required checks ([evidence/CHECKS.json](evidence/CHECKS.json))". The file does not exist
+- **(a)** "It rests on … the required checks (`evidence/CHECKS.json`)". The file does not exist
   at `adb0e62c`, and RESULTS.md's checks row is "pending".
 - **(b)** "STATUS, CURRENT and REPORT.md state this result and the next unmet gate: **stage 3's gate**." At
   `adb0e62c` STATUS.md says "C282 is in progress"; `CURRENT.json`'s next action is still PHASE-002's ("the
