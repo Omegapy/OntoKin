@@ -4,7 +4,10 @@ TASK-034 (REQ-014 to REQ-017, REQ-019). Each exercise is judged by
 [checks/exercises.py](checks/exercises.py) against its declaration in
 [evidence/EXERCISE-DECLARATIONS.json](evidence/EXERCISE-DECLARATIONS.json), which is part of the criteria record
 (CRITERIA.md, section 5). The record is [evidence/EXERCISES.json](evidence/EXERCISES.json). It was made at code
-revision `65673997` with a clean tree, in 147 s, from a copy of the store of sessions 1 to 4.
+revision `d6611679` with a clean tree, in 127 s, from a copy of the store of sessions 1 to 4. The first record, made
+at `65673997`, is kept as [evidence/EXERCISES-RUN-1.json](evidence/EXERCISES-RUN-1.json). The independent review
+found (R2) that its judge listed only the mutating calls between a refusal and its recovery. The judge now lists
+every call. Only exercise 5's `calls_between` changed; every outcome is the same.
 
 The revisions come from the sessions' raw event streams: the accepted `edit` and `replace` answers. They do not
 come from the model's reports. Each pair of revisions is read in two ways:
@@ -106,8 +109,10 @@ lamps and the wheel sets stayed.
    The model sent each wheel's seven bindings again in `set`. The values carried are judged from the store either
    way, and all of them equal the old part's.
 3. **The stale recovery.** CRITERIA.md describes the recovery as `reconcile` (or `state`) and then the edit
-   against the current revision. The model made no call between the refusal and the recovery
-   (`calls_between` is empty). It used the accepted revision that the refusal itself named. The expected outcome
+   against the current revision. Between the refusal (call 13) and the recovery (call 15) the model made one
+   call, an `inspect` of `car.ground_clearance` (call 14; `calls_between`). It made no `reconcile` or `state`
+   call, and it used the accepted revision that the refusal itself named. The first record said that no call
+   stood between, because its judge read only the mutating calls (review finding R2). The expected outcome
    holds: the edit was against the current revision and changed what was declared. The difference is in the
    path, not in the result. Exercise 5 does not count toward the two.
 

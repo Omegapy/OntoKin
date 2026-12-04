@@ -34,21 +34,34 @@ The contingency session was not used ([evidence/SESSIONS.json](evidence/SESSIONS
   RS at all 22 accepted revisions. The 13 partial revisions were judged by those rows only. The largest
   independent deviation bound is 0.8933 mm ([evidence/EXTERIOR-CHECKS.json](evidence/EXTERIOR-CHECKS.json)).
 - **Destinations.** Blender, the web viewer and one Unreal import pass ([evidence/DESTINATIONS.json](evidence/DESTINATIONS.json)).
-- **Regeneration.** A fresh checkout reproduces every judged delivery and view byte for byte
-  ([evidence/REGENERATE.json](evidence/REGENERATE.json)).
-- **The views.** The author's assessment passes every criterion of the rubric
-  ([evidence/VISUAL-ASSESSMENT.md](evidence/VISUAL-ASSESSMENT.md)).
+- **Regeneration.** A fresh checkout reproduces the four prepared projects and the judged revision byte for
+  byte, with the judged revision's fixed and highlight-line views
+  ([evidence/REGENERATE.json](evidence/REGENERATE.json)). The other revisions' deliveries were reproduced by the
+  reviewer's rebuild (28 of 28; [evidence/review/REVIEW.md](evidence/review/REVIEW.md)).
+- **The views.** Eight of the rubric's nine criteria pass. Openings fails: a faint line shows at both closing
+  ends (below).
+  - The author's assessment first passed every criterion.
+  - It was corrected after the review's finding R1
+    ([evidence/VISUAL-ASSESSMENT.md](evidence/VISUAL-ASSESSMENT.md), "After the review").
+  - The reviewer's verdicts are the same ([evidence/review/REVIEW.md](evidence/review/REVIEW.md)).
+
 
 **What fails.**
 
 - **SL's control.** The control of row SL, a copy without the closure strips, did not fail as declared in
   both framings at the judged revision. The criteria require every decisive control to fail there, so the
   Geometry area fails on its own evidence ([evidence/CONTROLS.json](evidence/CONTROLS.json), RESULTS.md).
+- **The closing ends' line.** The front and rear views of every revision show a faint light line on each closing
+  end's lower rounding, below the closure strip. It is C280's open floor-centre slit (0.6 mm, narrowing to
+  0.25 mm), which the generator keeps. The rubric's Openings criterion asks that no line or slot shows there, so
+  exterior completeness fails on the views (review finding R1). Row SL does not see it: it reads one window on
+  the nose's face and detects dark lines only.
 - **The non-car task.** The model built the enclosure and made both changes correctly. Its deliveries fail T2:
   the prepared case's independent bound is 3.28 mm, and 4.32 mm after the width edit, against the 1.0 mm target
   ([NONCAR.md](NONCAR.md)).
 
-Both are failures of what the host prepared, not of the model's actions. Neither was repaired after the sessions.
+All three lie in what the host prepared or in its checks, not in the model's actions. None was repaired after
+the sessions.
 The decision is DECISION.md's.
 
 ## What the host supplied and what the model constructed
@@ -243,6 +256,11 @@ The non-car result is a transfer check on one small object.
 12. **Record errors, kept.** ACCOUNT.md says that session 2 added ten components; it added nine (`edits_in_store`
     5 → 14). PREPARED-PROJECT.md's digest table is malformed: three digests stand in one cell. Both files were
     committed before the judgment and keep their bytes; this report corrects them here.
+13. **An answer's size depends on the host's path** (review advisory A9). `result_bytes` includes the output
+    directory's absolute path, so the reviewer's replays measured 5 bytes less. The largest answer is 5,628 bytes
+    against 16,384, so no outcome depends on it.
+14. **The exercise judge's first record** listed only the mutating calls between exercise 5's refusal and its
+    recovery. It is kept (EXERCISES-RUN-1.json); the judge now lists every call (review finding R2; EXERCISES.md).
 
 ## Pins
 

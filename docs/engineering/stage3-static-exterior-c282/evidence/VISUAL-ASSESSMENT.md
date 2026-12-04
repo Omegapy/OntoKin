@@ -192,3 +192,31 @@ a stack of the six side panels.
 | 6 Destination evidence | Blender, the web viewer and Unreal show the same exterior | Blender's import check (VIEWS.json: passed at every revision); the viewer's load; Unreal's extents, mirrored control, identities and factors (DESTINATIONS.json) | pending DESTINATIONS.json |
 
 No visual judgment above passes a numerical row, and no image passes one.
+
+## After the review: the line at the closing ends (finding R1)
+
+The independent review ([review/REVIEW.md](review/REVIEW.md), finding R1) saw and measured a line that this
+assessment says does not show. The author looked at the reviewer's crops again and agrees. The text above is kept
+as written. This section corrects it.
+
+**Seen.** A light line, one pixel wide, stands on the lower rounding of each closing end, below the closure strip,
+on the car's centre line. It shows in the front and rear views of all six revisions, under the kept framing and a
+fresh one. It is faint: a few grey levels at the delivered width.
+
+**What it is.** It is C280's open floor-centre slit, which this scope's generator keeps unchanged (the
+`floor-centre` knot stands 0.3 mm from the centre line). Below the closure strip the gap narrows from 0.6 to
+0.25 mm and faces the camera. The reviewer's controlled renders vary only that knot's `x`, and the line's
+brightness follows the gap's width ([review/REVIEW.md](review/REVIEW.md), "The controlled test"). Row SL does not
+see it: SL reads one window on the nose's face and detects dark lines, and this line is light and lies below
+that window.
+
+**Corrected verdicts.**
+
+| Criterion | Verdict as written | Corrected verdict |
+| --- | --- | --- |
+| Openings | pass, with the SL control finding | **fail**. The criterion asks that the closing ends show no line or slot under the judged framing or a fresh one, and it has no threshold. The line shows in both |
+| Shared boundaries | pass | pass. Its reason's last sentence, "No centre-line line on any revision", is wrong; the line belongs to Openings, since it is an opening of the floor and not a component boundary |
+
+So the author's verdict on check 3 ("Boundaries and openings") is fail, and the area of exterior completeness
+fails on the views, as the reviewer's verdict says. The judged exterior is not changed after its sessions. Whether
+the slit is narrowed, covered or carried as a known limit is for a later scope, under the owner's decision.

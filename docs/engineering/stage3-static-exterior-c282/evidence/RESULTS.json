@@ -8,7 +8,7 @@
   "SLOT-MEASURES-RUN-3.json": "e523f182477502e784210ea0438b4db152444d97277c71dab4b2001c922fae4d",
   "SLOT-VISIBILITY.json": "a962ef55d7ca6c02b4ac80deb613fb9b80753e7f13c361be853366ab3b4daec7",
   "CONTROLS.json": "b98417f21d00422603d9761c7258b1f35bcb9b91b14d1c73277734832c481ad9",
-  "EXERCISES.json": "55306486a4e6366a4764223ecf4a3ae515d35f77d736af07aa17e8476ebee7d5",
+  "EXERCISES.json": "b95f2b34fa9d16036ec0dced12669614a46bf212d65945500334d9c9de5385b5",
   "SESSIONS.json": "5b89be93b710d13d607e684136c26e577711dead80c48b6473d219ecbd324d84",
   "MEASURES.json": "176c1adaa0660c1ac3c6cc866d1f3017f0a8beeb780b5c75b08e983ec313a2c3",
   "DESTINATIONS.json": "4c719b45658452a52ac772c77267eb8e47ee769302e8e1652a6fce9a75618ea6",
@@ -18,13 +18,14 @@
   "NONCAR.json": "47b4d17c6ceafe457683443cfbedf8e772af6fa494fa5db606d54958b394bf3c",
   "NONCAR-CHECKS.json": "9256b152eb39755de2ae8779c72abf1228b28734aa41c2aa4ecd308f51c5b5d9",
   "CHECKS.json": null,
-  "review/REVIEW-RESULTS.json": null
+  "review/REVIEW-RESULTS.json": "442a779ca424205a5e0a3c33292510b302bcdfc44f157759082ec00d08ee95fa",
+  "review/REVIEW-2-RESULTS.json": null
  },
  "rows": [
   {
    "kind": "area",
    "name": "Exterior completeness",
-   "outcome": "pending",
+   "outcome": "fail",
    "reads": [
     {
      "file": "evidence/EXTERIOR-CHECKS.json",
@@ -49,11 +50,15 @@
      "field": "passed",
      "value": true,
      "holds": true
+    },
+    {
+     "file": "evidence/review/REVIEW-RESULTS.json",
+     "field": "visual.exterior_completeness",
+     "value": "fail",
+     "holds": false
     }
    ],
-   "pending_records": [
-    "evidence/review/REVIEW-RESULTS.json"
-   ],
+   "pending_records": [],
    "findings": [
     "The views are judged by the rubric (CRITERIA.md section 3): the author's verdicts are in evidence/VISUAL-ASSESSMENT.md, the reviewer's in its own record; no image passes a numerical row."
    ]
@@ -106,7 +111,19 @@
     },
     {
      "file": "evidence/CONTROLS.json",
+     "field": "controls.B2.unviolated_passes (the row passes its unviolated copy)",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/CONTROLS.json",
      "field": "controls.B2.failed (the violated control fails as declared)",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/CONTROLS.json",
+     "field": "controls.SB.unviolated_passes (the row passes its unviolated copy)",
      "value": true,
      "holds": true
     },
@@ -118,7 +135,19 @@
     },
     {
      "file": "evidence/CONTROLS.json",
+     "field": "controls.GZ.unviolated_passes (the row passes its unviolated copy)",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/CONTROLS.json",
      "field": "controls.GZ.failed (the violated control fails as declared)",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/CONTROLS.json",
+     "field": "controls.LP.unviolated_passes (the row passes its unviolated copy)",
      "value": true,
      "holds": true
     },
@@ -130,13 +159,31 @@
     },
     {
      "file": "evidence/CONTROLS.json",
+     "field": "controls.G1.unviolated_passes (the row passes its unviolated copy)",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/CONTROLS.json",
      "field": "controls.G1.failed (the violated control fails as declared)",
      "value": true,
      "holds": true
     },
     {
      "file": "evidence/CONTROLS.json",
+     "field": "controls.PR.unviolated_passes (the row passes its unviolated copy)",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/CONTROLS.json",
      "field": "controls.PR.failed (the violated control fails as declared)",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/CONTROLS.json",
+     "field": "controls.SL.unviolated_passes (the row passes its unviolated copy)",
      "value": true,
      "holds": true
     },
@@ -478,12 +525,25 @@
   {
    "kind": "area",
    "name": "Review",
-   "outcome": "pending",
-   "reads": [],
-   "pending_records": [
-    "evidence/review/REVIEW-RESULTS.json"
+   "outcome": "fail",
+   "reads": [
+    {
+     "file": "evidence/review/REVIEW-RESULTS.json",
+     "field": "rebuilt_and_reran",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/review/REVIEW-RESULTS.json",
+     "field": "accepts",
+     "value": false,
+     "holds": false
+    }
    ],
-   "findings": []
+   "pending_records": [],
+   "findings": [
+    "The first review's mandatory findings are open until the reviewer reads the answers again (review/RESPONSE.md, review/REVIEW-2.md)."
+   ]
   },
   {
    "kind": "exercise",
@@ -492,7 +552,7 @@
    "reads": [
     {
      "file": "evidence/EXERCISES.json",
-     "field": "exercises[1].passed",
+     "field": "exercises[0].passed",
      "value": true,
      "holds": true
     },
@@ -504,7 +564,7 @@
     },
     {
      "file": "evidence/EXERCISES.json",
-     "field": "exercises[1].counts_toward_two_structural_successes",
+     "field": "exercises[0].counts_toward_two_structural_successes",
      "value": true,
      "holds": true
     }
@@ -519,7 +579,7 @@
    "reads": [
     {
      "file": "evidence/EXERCISES.json",
-     "field": "exercises[2].passed",
+     "field": "exercises[1].passed",
      "value": true,
      "holds": true
     },
@@ -531,7 +591,7 @@
     },
     {
      "file": "evidence/EXERCISES.json",
-     "field": "exercises[2].counts_toward_two_structural_successes",
+     "field": "exercises[1].counts_toward_two_structural_successes",
      "value": true,
      "holds": true
     }
@@ -549,7 +609,7 @@
    "reads": [
     {
      "file": "evidence/EXERCISES.json",
-     "field": "exercises[3].passed",
+     "field": "exercises[2].passed",
      "value": true,
      "holds": true
     },
@@ -561,7 +621,7 @@
     },
     {
      "file": "evidence/EXERCISES.json",
-     "field": "exercises[3].counts_toward_two_structural_successes",
+     "field": "exercises[2].counts_toward_two_structural_successes",
      "value": false,
      "holds": true
     }
@@ -578,7 +638,7 @@
    "reads": [
     {
      "file": "evidence/EXERCISES.json",
-     "field": "exercises[4].passed",
+     "field": "exercises[3].passed",
      "value": true,
      "holds": true
     },
@@ -590,13 +650,13 @@
     },
     {
      "file": "evidence/EXERCISES.json",
-     "field": "exercises[4].refusal.passed",
+     "field": "exercises[3].refusal.passed",
      "value": true,
      "holds": true
     },
     {
      "file": "evidence/EXERCISES.json",
-     "field": "exercises[4].counts_toward_two_structural_successes",
+     "field": "exercises[3].counts_toward_two_structural_successes",
      "value": true,
      "holds": true
     }
@@ -613,7 +673,7 @@
    "reads": [
     {
      "file": "evidence/EXERCISES.json",
-     "field": "exercises[5].passed",
+     "field": "exercises[4].passed",
      "value": true,
      "holds": true
     },
@@ -625,13 +685,13 @@
     },
     {
      "file": "evidence/EXERCISES.json",
-     "field": "exercises[5].refusal.passed",
+     "field": "exercises[4].refusal.passed",
      "value": true,
      "holds": true
     },
     {
      "file": "evidence/EXERCISES.json",
-     "field": "exercises[5].counts_toward_two_structural_successes",
+     "field": "exercises[4].counts_toward_two_structural_successes",
      "value": false,
      "holds": true
     }

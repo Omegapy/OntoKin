@@ -30,7 +30,8 @@ E = SCOPE / "evidence"
 JUDGED = "s3-paint-red-055"
 INPUTS = ["EXTERIOR-CHECKS.json", "READINESS-RUN-3.json", "SLOT-MEASURES-RUN-3.json", "SLOT-VISIBILITY.json", "CONTROLS.json",
           "EXERCISES.json", "SESSIONS.json", "MEASURES.json", "DESTINATIONS.json", "VIEWS.json", "REGENERATE.json",
-          "PRESERVATION.json", "NONCAR.json", "NONCAR-CHECKS.json", "CHECKS.json", "review/REVIEW-RESULTS.json"]
+          "PRESERVATION.json", "NONCAR.json", "NONCAR-CHECKS.json", "CHECKS.json", "review/REVIEW-RESULTS.json",
+          "review/REVIEW-2-RESULTS.json"]
 
 
 def load(name: str):
@@ -91,6 +92,8 @@ def areas(d: dict) -> list:
            slot3["result"]["candidate_passes_every_framing"])
     r.read("SLOT-VISIBILITY.json", "passed (six revisions, two framings)", slot["passed"], slot["passed"])
     for name, c in controls["controls"].items():
+        r.read("CONTROLS.json", f"controls.{name}.unviolated_passes (the row passes its unviolated copy)",
+               c["unviolated_passes"], c["unviolated_passes"])
         r.read("CONTROLS.json", f"controls.{name}.failed (the violated control fails as declared)", c["failed"], c["failed"])
     if not controls["controls"]["SL"]["failed"]:
         r.note("SL's control (the copy without its closure strips) did not fail in both framings at the judged revision "
@@ -174,7 +177,18 @@ def areas(d: dict) -> list:
         r.wait("review/REVIEW-RESULTS.json")
     else:
         r.read("review/REVIEW-RESULTS.json", "rebuilt_and_reran", review.get("rebuilt_and_reran"), bool(review.get("rebuilt_and_reran")))
-        r.read("review/REVIEW-RESULTS.json", "accepts", review.get("accepts"), bool(review.get("accepts")))
+        second = d.get("review/REVIEW-2-RESULTS.json")
+        if second is None:
+            r.read("review/REVIEW-RESULTS.json", "accepts", review.get("accepts"), bool(review.get("accepts")))
+            if not review.get("accepts"):
+                r.note("The first review's mandatory findings are open until the reviewer reads the answers again "
+                       "(review/RESPONSE.md, review/REVIEW-2.md).")
+        else:
+            r.read("review/REVIEW-RESULTS.json", "accepts (the first review)", review.get("accepts"), True)
+            r.read("review/REVIEW-2-RESULTS.json", "accepts (after reading the answers again)", second.get("accepts"),
+                   bool(second.get("accepts")))
+            r.read("review/REVIEW-2-RESULTS.json", "open_mandatory_findings", second.get("open_mandatory_findings"),
+                   not second.get("open_mandatory_findings"))
     rows.append(r)
     return rows
 
@@ -182,15 +196,15 @@ def areas(d: dict) -> list:
 def exercise_rows(d: dict) -> list:
     exercises = d["EXERCISES.json"]
     rows = []
-    for ex in exercises["exercises"]:
+    for i, ex in enumerate(exercises["exercises"]):
         key = str(ex["exercise"])
         r = Row("exercise", f"{key}. {ex['name']}")
-        r.read("EXERCISES.json", f"exercises[{key}].passed", ex["passed"], ex["passed"])
+        r.read("EXERCISES.json", f"exercises[{i}].passed", ex["passed"], ex["passed"])
         r.read("EXERCISES.json", f"passed.{key}", exercises["passed"][key], exercises["passed"][key])
         if isinstance(ex.get("refusal"), dict):
             ok = ex["refusal"].get("passed", True)
-            r.read("EXERCISES.json", f"exercises[{key}].refusal.passed", ok, ok)
-        r.read("EXERCISES.json", f"exercises[{key}].counts_toward_two_structural_successes",
+            r.read("EXERCISES.json", f"exercises[{i}].refusal.passed", ok, ok)
+        r.read("EXERCISES.json", f"exercises[{i}].counts_toward_two_structural_successes",
                ex["counts_toward_two_structural_successes"], True)
         if ex.get("names"):
             r.note("judged under the model's names for the successors (EXERCISES.md, finding 1)")
