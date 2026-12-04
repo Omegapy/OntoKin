@@ -20,6 +20,10 @@ generator's text with one change inside one class (``violate``), and delivered f
 | SL | the copy without its two closure strips (``--slot``), measured at the slot's column under both framings | its mean dip exceeds its noise in both framings (``control_fails``) |
 
 PR's run also judges the plain exercise 1 on the assembled copy, which must pass.
+
+``--bundle FILE`` runs the controls on that bundle instead of the assembled copy (TASK-033: the judged revision, read
+from the session store). Each violation is then made in the bundle's own entry source, and its modules are kept.
+PR's control stays on the assembled copy, because exercise 1's declaration starts from the starting dimensions.
 """
 from __future__ import annotations
 
@@ -65,8 +69,12 @@ def violate(text: str, cls: str, pattern: str, replacement: str, count: int) -> 
     return text[:start.start()] + block + text[end:]
 
 
-def delivered(text: str, work: Path) -> dict:
-    _, bundle = exterior_source.bundle(text)
+def delivered(text: str, work: Path, base_bundle: dict | None = None) -> dict:
+    if base_bundle is None:
+        _, bundle = exterior_source.bundle(text)
+    else:
+        bundle = copy.deepcopy(base_bundle)
+        bundle["entry"]["source"] = text
     d = configurations.deliver(bundle, work)
     d["values"]["closure_gap"] = d["gaps"]["front_bumper"]
     d["sidecar_json"] = json.loads(d["sidecar"])
@@ -126,21 +134,28 @@ def main(argv=None) -> int:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--record", type=Path, required=True)
     parser.add_argument("--slot", action="store_true", help="also SL's control (renders with the pinned Blender)")
+    parser.add_argument("--bundle", type=Path, help="run on this bundle (the judged revision) instead of the assembled copy")
     args = parser.parse_args(argv)
     args.output_dir.mkdir(parents=True, exist_ok=False)
     began = time.time()
-    text = exterior_source.engineering()
-    record = {"schema": "ontokin.c282.controls/1", "task": "TASK-017",
+    base_bundle = json.loads(args.bundle.read_text(encoding="utf-8")) if args.bundle else None
+    text = base_bundle["entry"]["source"] if base_bundle else exterior_source.engineering()
+    record = {"schema": "ontokin.c282.controls/1", "task": "TASK-033" if base_bundle else "TASK-017",
               "code_revision": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
-              "assembled_copy_sha256": configurations.sha(exterior_source.bundle(text)[0].encode("utf-8")), "controls": {}}
+              "subject": "the bundle given (--bundle)" if base_bundle else "the assembled copy",
+              "pr_subject": "the assembled copy", "controls": {}}
+    if base_bundle:
+        record["bundle_sha256"] = configurations.sha(json.dumps(base_bundle, indent=1, ensure_ascii=False).encode("utf-8") + b"\n")
+    else:
+        record["assembled_copy_sha256"] = configurations.sha(exterior_source.bundle(text)[0].encode("utf-8"))
     with tempfile.TemporaryDirectory(prefix="c282-controls-") as tmp:
         tmp = Path(tmp)
-        base = delivered(text, tmp / "base")
+        base = delivered(text, tmp / "base", base_bundle)
         (args.output_dir / "assembled.glb").write_bytes(base["glb"])
         (args.output_dir / "assembled.semantic.json").write_bytes(base["sidecar"])
         for row, (cls, pattern, replacement, count) in VIOLATIONS.items():
             violated = violate(text, cls, pattern, replacement, count)
-            d = delivered(violated, tmp / row)
+            d = delivered(violated, tmp / row, base_bundle)
             before, after = rows_of(row, base), rows_of(row, d)
             if row == "SB":   # the cowl's rows are the decisive ones; the other boundaries stay as they were
                 before = [r for r in before if r["name"].startswith("cowl")]

@@ -417,9 +417,12 @@ def compact_row(row: dict) -> dict:
 
 
 def judge_config(name: str, bundle_path: str, built_glb_sha: str | None, start_wheels: dict, output_dir: str,
-                 tools_dir: str) -> dict:
+                 tools_dir: str, config: dict | None = None) -> dict:
+    """Judge one configuration. ``config`` defaults to CONFIGURATIONS.md's entry of that name; the judged sessions'
+    revisions (checks/judged_checks.py) pass their own, whose ``replaced`` maps each replaced wheel to the name the
+    model gave its successor (a wheel not in the map must still be the starting ``WheelSet``)."""
     started = time.time()
-    config = by_name(name)
+    config = config or by_name(name)
     bundle = json.loads(Path(bundle_path).read_text(encoding="utf-8"))
     target = Path(output_dir) / name
     target.mkdir(parents=True, exist_ok=True)
@@ -450,15 +453,18 @@ def judge_config(name: str, bundle_path: str, built_glb_sha: str | None, start_w
     identity = mesh_rows.identity_rows(glb, sidecar, nodes)
     sets = {n.name.split(".", 1)[1]: (n.cls, (n.identity or {}).get("element_id")) for n in nodes if n.cls in mesh_rows.WHEEL_SETS}
     identity["wheel_sets"] = {k: v[0] for k, v in sets.items()}
-    if config["wheels"] == "WheelSetDished":
-        identity["replacement"] = {w: {"old_absent": w not in sets, "new_present": f"{w}_dished" in sets,
-                                       "new_class": sets.get(f"{w}_dished", (None,))[0],
-                                       "new_identity": sets.get(f"{w}_dished", (None, None))[1] not in (None, start_wheels.get(w))}
-                                   for w in WHEELS}
-        identity["replacement_passed"] = all(v["old_absent"] and v["new_present"] and v["new_identity"]
-                                             and v["new_class"] == "wheel-set-dished" for v in identity["replacement"].values())
-    else:
-        identity["replacement_passed"] = all(sets.get(w, (None,))[0] == "wheel-set" for w in WHEELS)
+    replaced = config.get("replaced")
+    if replaced is None:
+        replaced = {w: f"{w}_dished" for w in WHEELS} if config["wheels"] == "WheelSetDished" else {}
+    if replaced:
+        identity["replacement"] = {w: {"successor": new, "old_absent": w not in sets, "new_present": new in sets,
+                                       "new_class": sets.get(new, (None,))[0],
+                                       "new_identity": sets.get(new, (None, None))[1] not in (None, start_wheels.get(w))}
+                                   for w, new in replaced.items()}
+    identity["replacement_passed"] = (
+        all(v["old_absent"] and v["new_present"] and v["new_identity"] and v["new_class"] == "wheel-set-dished"
+            for v in identity.get("replacement", {}).values())
+        and all(sets.get(w, (None,))[0] == "wheel-set" for w in WHEELS if w not in replaced))
     materials = material_rows(glb, PAINTS[config["paint"]])
     budget = resources(bundle, glb)
     (target / "mesh-rows.json").write_text(json.dumps({"rows": rows, "probe": probe, "envelope": envelope,
