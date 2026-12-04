@@ -21,7 +21,11 @@ pinned Blender 5.2.5, under two framings:
   the slot's line (``x = 0`` at the nose's closing station, from the closing section's floor to its crown, 220 to
   740 mm) is projected with the render's own orthographic camera (``project``: Blender's ``track_quat('-Z', 'Y')``
   orientation of the view direction ``VIEW``, the glTF importer's ``(x, -z, y)``); the window's columns are those within
-  ``HALF_WIDTH`` pixels of the projected line and its rows those between the projected crown and floor. At the
+  ``HALF_WIDTH`` pixels of the projected line and its rows those between the projected crown and floor, less the
+  ``INSET`` row at each end, so that the window lies inside the face: the first whole row under the projected crown
+  still holds the face's top edge, whose outline darkens the candidate and the control alike (readiness run 3, the
+  start configuration's fresh framing: crown at row 520.63, edge dips 3.7 and 4.0 in row 521; the owner's decision
+  of 2026-12-03 keeps the window inside the face). At the
   probe's configuration (2,600 mm) this places the line at the probe's columns 211 (judged) and 198 (fresh).
 - *The column.* The column of the window where the control is darkest against the candidate, summed over the window's
   rows (the slot's column).
@@ -61,6 +65,7 @@ VIEW = (1.0, -1.0, 0.7)             # the three-quarter view's direction (ontoki
 HALF_WIDTH = 65                     # the window's columns on either side of the projected slot (the probe's 130-pixel window)
 NEAR = 40                           # columns on either side of the slot's column in which noise is measured
 SHOWS = 1.0                         # a row is in the slot when the control's dip there exceeds this (grey levels)
+INSET = 1                           # rows left out at each end of the window: the face's top and bottom edges
 SLOT_FLOOR_M, SLOT_CROWN_M = 0.22, 0.74   # the nose closing section's floor and crown (exterior_source.STRIPS)
 
 
@@ -106,7 +111,8 @@ def window(camera: dict, nose_station_m: float) -> tuple:
     top = project((0.0, SLOT_CROWN_M, nose_station_m), camera)
     bottom = project((0.0, SLOT_FLOOR_M, nose_station_m), camera)
     column = round((top[0] + bottom[0]) / 2)
-    return (column - HALF_WIDTH, column + HALF_WIDTH, math.ceil(min(top[1], bottom[1])), math.floor(max(top[1], bottom[1])))
+    return (column - HALF_WIDTH, column + HALF_WIDTH, math.ceil(min(top[1], bottom[1])) + INSET,
+            math.floor(max(top[1], bottom[1])) - INSET + 1)
 
 
 def grey(png: Path, work: Path) -> list[list[float]]:
@@ -235,6 +241,9 @@ def remeasure(output_dir: Path, record: dict) -> dict:
                 entry["framings"][frame] = again
             entry["passed"] = all(f["passed"] for f in entry["framings"].values())
     record["passed"] = all(e["passed"] for e in record["configurations"].values())
+    record["measured_again"] = {
+        "code_revision": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
+        "note": "the renders are those of code_revision; the window, column, rows and dips are measured again"}
     return record
 
 

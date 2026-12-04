@@ -180,6 +180,16 @@ class SlotWindow(unittest.TestCase):
             self.assertEqual((x0 + x1) // 2, column)
             self.assertLess(y0, y1)
 
+    def test_window_lies_inside_the_face(self):
+        # The window leaves out the INSET row at each end: the face's top and bottom edges darken both images alike.
+        judged = slot_visibility.judged_camera()
+        top = slot_visibility.project((0.0, slot_visibility.SLOT_CROWN_M, 4.3), judged)[1]
+        bottom = slot_visibility.project((0.0, slot_visibility.SLOT_FLOOR_M, 4.3), judged)[1]
+        _, _, y0, y1 = slot_visibility.window(judged, 4.3)
+        self.assertEqual(slot_visibility.INSET, 1)
+        self.assertEqual(y0, math.ceil(top) + 1)
+        self.assertEqual(y1 - 1, math.floor(bottom) - 1)          # the window's last row (y1 is exclusive)
+
     def test_measure(self):
         width, height = 60, 40
         plain = [[128.0] * width for _ in range(height)]
