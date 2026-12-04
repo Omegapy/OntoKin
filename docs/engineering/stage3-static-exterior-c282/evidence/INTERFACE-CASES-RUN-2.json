@@ -1,0 +1,1181 @@
+{
+ "schema": "ontokin.c282.interface-cases/1",
+ "task": "TASK-022",
+ "requirements": [
+  "REQ-011",
+  "REQ-016",
+  "REQ-013",
+  "REQ-027"
+ ],
+ "code_revision": "1e6992ee3638d99c3c4426d6fb3b98ab536ce7e4",
+ "interface_served_sha256": "sha256:f3172ccadadc26a749d89b0a796f8089f598fab1a907de7dfea94909a3d11f86",
+ "host": "Darwin arm64",
+ "python": "3.12.13",
+ "work_location_label": "OntoKin-local/c282/interface-cases/run-1e6992ee/",
+ "scripted_client": "AuthoringInterface in process, the production code that the adapter serves; no model session, never counted against the ceiling",
+ "seconds": 473.9,
+ "exterior": {
+  "revisions": {
+   "starting": "sha256:821fd38a2d5f9a011d9afee47b40e9497b8506d306152b369cdbbab93358635a",
+   "assembled": "sha256:3c4bbe2981a655169cc892bb3c0e2f4ff5afd4197e102f0945985c7ea4437ca2",
+   "height": "sha256:bff4ed13a86917f668d7b351d6960612d393cb91bfd0dbe88da006c288b724ea",
+   "replaced": "sha256:95a87dc3b766182966c43efa86a2d14e15859fb71753feb38aa54a2df1048f41",
+   "inspected": "sha256:c9d0cf4ac2d1181196121698a9c31c127eaf55e77c3305d00df66c2818377374"
+  },
+  "height_edit": {
+   "outcome": "accepted"
+  },
+  "comparable_pair": {
+   "before": "sha256:3c4bbe2981a655169cc892bb3c0e2f4ff5afd4197e102f0945985c7ea4437ca2",
+   "after": "sha256:bff4ed13a86917f668d7b351d6960612d393cb91bfd0dbe88da006c288b724ea",
+   "same_camera": true,
+   "camera_sha256": "sha256:86b55004172479bef362cd616c01d18127fd95b393ac9c70c6e195e8512c59fe",
+   "same_scale_in_every_view": true,
+   "frame_report": {
+    "before": [
+     {
+      "view": "front",
+      "width_m": 1.8,
+      "height_m": 1.502,
+      "frame_width_m": 4.998915,
+      "frame_height_m": 3.749186,
+      "inside": true
+     },
+     {
+      "view": "side",
+      "width_m": 4.301927,
+      "height_m": 1.502,
+      "frame_width_m": 4.998915,
+      "frame_height_m": 3.749186,
+      "inside": true
+     },
+     {
+      "view": "rear",
+      "width_m": 1.8,
+      "height_m": 1.502,
+      "frame_width_m": 4.998915,
+      "frame_height_m": 3.749186,
+      "inside": true
+     },
+     {
+      "view": "three-quarter",
+      "width_m": 4.314714,
+      "height_m": 3.260162,
+      "frame_width_m": 4.998915,
+      "frame_height_m": 3.749186,
+      "inside": true
+     }
+    ],
+    "after": [
+     {
+      "view": "front",
+      "width_m": 1.8,
+      "height_m": 1.502,
+      "frame_width_m": 4.998915,
+      "frame_height_m": 3.749186,
+      "inside": true
+     },
+     {
+      "view": "side",
+      "width_m": 4.301927,
+      "height_m": 1.502,
+      "frame_width_m": 4.998915,
+      "frame_height_m": 3.749186,
+      "inside": true
+     },
+     {
+      "view": "rear",
+      "width_m": 1.8,
+      "height_m": 1.502,
+      "frame_width_m": 4.998915,
+      "frame_height_m": 3.749186,
+      "inside": true
+     },
+     {
+      "view": "three-quarter",
+      "width_m": 4.314714,
+      "height_m": 3.260162,
+      "frame_width_m": 4.998915,
+      "frame_height_m": 3.749186,
+      "inside": true
+     }
+    ]
+   },
+   "images": {
+    "before": {
+     "compact_sha256": "sha256:23ead94b35ffbd3315c3e6026435d39ea545ef9855b701e9d1928f14fad77ed5",
+     "large_sha256": "sha256:4a41668d85269b28f2b7b14c8648d9b59848a7e607f7ef83a4cace9598e64702"
+    },
+    "after": {
+     "compact_sha256": "sha256:16d411ee9b5a1da22bc6cc2cf37f70f19300447cf2eae8fdf7de3af71121aa5a",
+     "large_sha256": "sha256:740fa9e1c29425382881b417b30813d5034ff7d3c45027cd22bf0bbeb0df4a9d"
+    }
+   },
+   "passed": true
+  },
+  "replacement": {
+   "part": "wheel_front_left",
+   "component": "WheelSetDished",
+   "new_name": "wheel_front_left_dished",
+   "refusal": {
+    "outcome": "refused",
+    "diagnostics": [
+     {
+      "code": "invalid_arguments",
+      "message": "The new part's name must differ from the replaced part's."
+     }
+    ],
+    "error": null,
+    "accepted_unchanged": true
+   },
+   "retry": {
+    "outcome": "accepted",
+    "accepted_revision": "sha256:95a87dc3b766182966c43efa86a2d14e15859fb71753feb38aa54a2df1048f41",
+    "replacement": {
+     "removed": "car.wheel_front_left",
+     "added": "car.wheel_front_left_dished",
+     "carried": [
+      "axle_station",
+      "track_offset",
+      "side",
+      "hub_height",
+      "rim_diameter",
+      "outer_radius",
+      "section_width"
+     ],
+     "set": [],
+     "dropped": []
+    }
+   },
+   "passed": true,
+   "delivery_for_T3_B2": {
+    "revision": "sha256:95a87dc3b766182966c43efa86a2d14e15859fb71753feb38aa54a2df1048f41",
+    "glb": {
+     "sha256": "sha256:05739e7aced8c00d72333970c29dd8110795f59f4d5be927b3d1c9bfcd380b37",
+     "bytes": 18770900,
+     "kept_as": "exterior.glb"
+    },
+    "semantic": {
+     "sha256": "sha256:0df6cd7624f4f3cc74935d1bf40fc82ca7bdd11c5f9ea03bac943ab5889be47b",
+     "bytes": 118926,
+     "kept_as": "exterior.semantic.json"
+    }
+   }
+  },
+  "inspect_parameters": "every part, in READINESS-INSPECTIONS.json",
+  "calls": [
+   {
+    "n": 1,
+    "label": "instantiate front_bumper",
+    "operation": "instantiate",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1512,
+    "seconds": 2.16,
+    "accepted_after": "sha256:7f211fe96d849bb23a20aedec99c79f460058f235e0424846bf603105180fffd"
+   },
+   {
+    "n": 2,
+    "label": "instantiate hood",
+    "operation": "instantiate",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1412,
+    "seconds": 3.86,
+    "accepted_after": "sha256:713e7fb7c166c7c8c4d4abf968ccca6e829e21330b177cd74b01506428843431"
+   },
+   {
+    "n": 3,
+    "label": "instantiate cabin",
+    "operation": "instantiate",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1417,
+    "seconds": 7.3,
+    "accepted_after": "sha256:e8129d42047533a74480e932d20e1638d62be292fc141b2e3340f7222563388c"
+   },
+   {
+    "n": 4,
+    "label": "instantiate rear_quarter",
+    "operation": "instantiate",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1452,
+    "seconds": 9.02,
+    "accepted_after": "sha256:fee7172d2e70dab8422ab8f8d06d35f5c6ed49d3d229b7faae7e0ccd316c1008"
+   },
+   {
+    "n": 5,
+    "label": "instantiate rear_bumper",
+    "operation": "instantiate",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1507,
+    "seconds": 10.37,
+    "accepted_after": "sha256:1e014b6103c1f37fb9b30b857cd25a20ecd916447d4ac6b2781721d85fbb362e"
+   },
+   {
+    "n": 6,
+    "label": "instantiate windshield",
+    "operation": "instantiate",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1443,
+    "seconds": 9.92,
+    "accepted_after": "sha256:632abe7afb11a609580d4cc23491ff396dc5e5c792cfc7b14382644e963118f6"
+   },
+   {
+    "n": 7,
+    "label": "instantiate side_glazing",
+    "operation": "instantiate",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1557,
+    "seconds": 10.16,
+    "accepted_after": "sha256:da328e4113abd02f28d5bdbeb01cbd33bc882dd6dacf9c763a26cf6dbd93af48"
+   },
+   {
+    "n": 8,
+    "label": "instantiate rear_window",
+    "operation": "instantiate",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1447,
+    "seconds": 10.69,
+    "accepted_after": "sha256:1805b8e34b408154614a8cae8329f1b15b373fc85a81e89a4b34c03247cb137d"
+   },
+   {
+    "n": 9,
+    "label": "instantiate head_lamps",
+    "operation": "instantiate",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1543,
+    "seconds": 10.78,
+    "accepted_after": "sha256:d6b5155c06c8ed63d975f4bd22d62748c403d67ffd06be55644be2c2e5a4d15e"
+   },
+   {
+    "n": 10,
+    "label": "instantiate tail_lamps",
+    "operation": "instantiate",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1544,
+    "seconds": 11.23,
+    "accepted_after": "sha256:045ef6c7d62ef53e059217237055041c5f68ef3e2bb0a5a6ae79242e055240c6"
+   },
+   {
+    "n": 11,
+    "label": "instantiate wheel_front_left",
+    "operation": "instantiate",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1579,
+    "seconds": 11.88,
+    "accepted_after": "sha256:961654acadf7e45146faea90b15940f39ae3bdef4d3aeefdeb80ffa9600d0ab7"
+   },
+   {
+    "n": 12,
+    "label": "instantiate wheel_front_right",
+    "operation": "instantiate",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1585,
+    "seconds": 12.69,
+    "accepted_after": "sha256:907ea9a8b618d37a27dedab7021e40d6d9a7aed314403570f5ac6c7ea91ab5f5"
+   },
+   {
+    "n": 13,
+    "label": "instantiate wheel_rear_left",
+    "operation": "instantiate",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1573,
+    "seconds": 12.79,
+    "accepted_after": "sha256:1d60fbdd55bf85847a7ba8f44f4bd609ff6578f15e3b95802821826759989532"
+   },
+   {
+    "n": 14,
+    "label": "instantiate wheel_rear_right",
+    "operation": "instantiate",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1579,
+    "seconds": 13.61,
+    "accepted_after": "sha256:3c4bbe2981a655169cc892bb3c0e2f4ff5afd4197e102f0945985c7ea4437ca2"
+   },
+   {
+    "n": 15,
+    "label": "overall height 1500 mm",
+    "operation": "edit",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1688,
+    "seconds": 16.36,
+    "accepted_after": "sha256:bff4ed13a86917f668d7b351d6960612d393cb91bfd0dbe88da006c288b724ea"
+   },
+   {
+    "n": 16,
+    "label": "preview pair: height",
+    "operation": "preview",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 5475,
+    "seconds": 53.5,
+    "accepted_after": "sha256:bff4ed13a86917f668d7b351d6960612d393cb91bfd0dbe88da006c288b724ea"
+   },
+   {
+    "n": 17,
+    "label": "replace wheel_front_left under its own name",
+    "operation": "replace",
+    "outcome": "refused",
+    "error_code": null,
+    "diagnostic_codes": [
+     "invalid_arguments"
+    ],
+    "result_bytes": 555,
+    "seconds": 0.0,
+    "accepted_after": "sha256:bff4ed13a86917f668d7b351d6960612d393cb91bfd0dbe88da006c288b724ea"
+   },
+   {
+    "n": 18,
+    "label": "replace wheel_front_left as wheel_front_left_dished",
+    "operation": "replace",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 2093,
+    "seconds": 14.79,
+    "accepted_after": "sha256:95a87dc3b766182966c43efa86a2d14e15859fb71753feb38aa54a2df1048f41"
+   },
+   {
+    "n": 19,
+    "label": "artifact glb",
+    "operation": "artifact",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 585,
+    "seconds": 0.0,
+    "accepted_after": "sha256:95a87dc3b766182966c43efa86a2d14e15859fb71753feb38aa54a2df1048f41"
+   },
+   {
+    "n": 20,
+    "label": "artifact semantic",
+    "operation": "artifact",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 602,
+    "seconds": 0.26,
+    "accepted_after": "sha256:95a87dc3b766182966c43efa86a2d14e15859fb71753feb38aa54a2df1048f41"
+   },
+   {
+    "n": 21,
+    "label": "inspect front_bumper",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 3867,
+    "seconds": 0.6,
+    "accepted_after": "sha256:95a87dc3b766182966c43efa86a2d14e15859fb71753feb38aa54a2df1048f41"
+   },
+   {
+    "n": 22,
+    "label": "edit front_bumper.offset",
+    "operation": "edit",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1552,
+    "seconds": 16.11,
+    "accepted_after": "sha256:866e8c9642b4d3acfd6637a0567b034fb04cc91bf18f133263d8bc9a1e948052"
+   },
+   {
+    "n": 23,
+    "label": "read back front_bumper",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1899,
+    "seconds": 0.44,
+    "accepted_after": "sha256:866e8c9642b4d3acfd6637a0567b034fb04cc91bf18f133263d8bc9a1e948052"
+   },
+   {
+    "n": 24,
+    "label": "inspect hood",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 5037,
+    "seconds": 0.42,
+    "accepted_after": "sha256:866e8c9642b4d3acfd6637a0567b034fb04cc91bf18f133263d8bc9a1e948052"
+   },
+   {
+    "n": 25,
+    "label": "edit hood.offset",
+    "operation": "edit",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1462,
+    "seconds": 13.86,
+    "accepted_after": "sha256:1dff2f1cd8d63ddaad0fe64bc262f8ab0f1c1dd353a1ec4c8dfdb2fe1a78640d"
+   },
+   {
+    "n": 26,
+    "label": "read back hood",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 3133,
+    "seconds": 0.46,
+    "accepted_after": "sha256:1dff2f1cd8d63ddaad0fe64bc262f8ab0f1c1dd353a1ec4c8dfdb2fe1a78640d"
+   },
+   {
+    "n": 27,
+    "label": "inspect cabin",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 5628,
+    "seconds": 0.44,
+    "accepted_after": "sha256:1dff2f1cd8d63ddaad0fe64bc262f8ab0f1c1dd353a1ec4c8dfdb2fe1a78640d"
+   },
+   {
+    "n": 28,
+    "label": "edit cabin.offset",
+    "operation": "edit",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1465,
+    "seconds": 14.12,
+    "accepted_after": "sha256:d9f18ad26d0876183651736f2d0e057cb1747b1c62088555a8b4fbcfe716814b"
+   },
+   {
+    "n": 29,
+    "label": "read back cabin",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 3636,
+    "seconds": 0.48,
+    "accepted_after": "sha256:d9f18ad26d0876183651736f2d0e057cb1747b1c62088555a8b4fbcfe716814b"
+   },
+   {
+    "n": 30,
+    "label": "inspect rear_quarter",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 5595,
+    "seconds": 0.44,
+    "accepted_after": "sha256:d9f18ad26d0876183651736f2d0e057cb1747b1c62088555a8b4fbcfe716814b"
+   },
+   {
+    "n": 31,
+    "label": "edit rear_quarter.offset",
+    "operation": "edit",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1486,
+    "seconds": 14.09,
+    "accepted_after": "sha256:589c7b0a380900915b12dd23b90f8d78e032ae16a2851c0ffb923769a1e54eea"
+   },
+   {
+    "n": 32,
+    "label": "read back rear_quarter",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 3407,
+    "seconds": 0.46,
+    "accepted_after": "sha256:589c7b0a380900915b12dd23b90f8d78e032ae16a2851c0ffb923769a1e54eea"
+   },
+   {
+    "n": 33,
+    "label": "inspect rear_bumper",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 3260,
+    "seconds": 0.41,
+    "accepted_after": "sha256:589c7b0a380900915b12dd23b90f8d78e032ae16a2851c0ffb923769a1e54eea"
+   },
+   {
+    "n": 34,
+    "label": "edit rear_bumper.offset",
+    "operation": "edit",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1548,
+    "seconds": 14.28,
+    "accepted_after": "sha256:05246ab93761d075a395ff65bcae7e485a3d9db2d257129fede75bc877843bc9"
+   },
+   {
+    "n": 35,
+    "label": "read back rear_bumper",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1471,
+    "seconds": 0.45,
+    "accepted_after": "sha256:05246ab93761d075a395ff65bcae7e485a3d9db2d257129fede75bc877843bc9"
+   },
+   {
+    "n": 36,
+    "label": "inspect windshield",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 5312,
+    "seconds": 0.43,
+    "accepted_after": "sha256:05246ab93761d075a395ff65bcae7e485a3d9db2d257129fede75bc877843bc9"
+   },
+   {
+    "n": 37,
+    "label": "edit windshield.offset",
+    "operation": "edit",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1480,
+    "seconds": 14.12,
+    "accepted_after": "sha256:4d2e58d371694f8773825c0379f35d3f50ec3e442da2ec83a829812a7de32739"
+   },
+   {
+    "n": 38,
+    "label": "read back windshield",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 3321,
+    "seconds": 0.48,
+    "accepted_after": "sha256:4d2e58d371694f8773825c0379f35d3f50ec3e442da2ec83a829812a7de32739"
+   },
+   {
+    "n": 39,
+    "label": "inspect side_glazing",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 3914,
+    "seconds": 0.46,
+    "accepted_after": "sha256:4d2e58d371694f8773825c0379f35d3f50ec3e442da2ec83a829812a7de32739"
+   },
+   {
+    "n": 40,
+    "label": "edit side_glazing.offset",
+    "operation": "edit",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1601,
+    "seconds": 13.76,
+    "accepted_after": "sha256:25a7155cbcdc50a3327f93c24d8e5b93748cafbfafe033019817b1c101440a5d"
+   },
+   {
+    "n": 41,
+    "label": "read back side_glazing",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1957,
+    "seconds": 0.44,
+    "accepted_after": "sha256:25a7155cbcdc50a3327f93c24d8e5b93748cafbfafe033019817b1c101440a5d"
+   },
+   {
+    "n": 42,
+    "label": "inspect rear_window",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 5058,
+    "seconds": 0.43,
+    "accepted_after": "sha256:25a7155cbcdc50a3327f93c24d8e5b93748cafbfafe033019817b1c101440a5d"
+   },
+   {
+    "n": 43,
+    "label": "edit rear_window.offset",
+    "operation": "edit",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1483,
+    "seconds": 13.75,
+    "accepted_after": "sha256:0d20f7a56608dc5eb0a922e67d19c807d9dba70624d0850b0dff5ad52d0a89e4"
+   },
+   {
+    "n": 44,
+    "label": "read back rear_window",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 3041,
+    "seconds": 0.49,
+    "accepted_after": "sha256:0d20f7a56608dc5eb0a922e67d19c807d9dba70624d0850b0dff5ad52d0a89e4"
+   },
+   {
+    "n": 45,
+    "label": "inspect head_lamps",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 3136,
+    "seconds": 0.43,
+    "accepted_after": "sha256:0d20f7a56608dc5eb0a922e67d19c807d9dba70624d0850b0dff5ad52d0a89e4"
+   },
+   {
+    "n": 46,
+    "label": "edit head_lamps.offset",
+    "operation": "edit",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1591,
+    "seconds": 14.64,
+    "accepted_after": "sha256:5d6f3939082514baea2e2f1ca22f7750402a9dfbba19e9e5b114a50cad879714"
+   },
+   {
+    "n": 47,
+    "label": "read back head_lamps",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1374,
+    "seconds": 0.46,
+    "accepted_after": "sha256:5d6f3939082514baea2e2f1ca22f7750402a9dfbba19e9e5b114a50cad879714"
+   },
+   {
+    "n": 48,
+    "label": "inspect tail_lamps",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 2558,
+    "seconds": 0.43,
+    "accepted_after": "sha256:5d6f3939082514baea2e2f1ca22f7750402a9dfbba19e9e5b114a50cad879714"
+   },
+   {
+    "n": 49,
+    "label": "edit tail_lamps.offset",
+    "operation": "edit",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1591,
+    "seconds": 14.35,
+    "accepted_after": "sha256:47985488b602b4b6959660c97add505cb1e2e5cdd7bb2e1f770acd211356a795"
+   },
+   {
+    "n": 50,
+    "label": "read back tail_lamps",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 948,
+    "seconds": 0.45,
+    "accepted_after": "sha256:47985488b602b4b6959660c97add505cb1e2e5cdd7bb2e1f770acd211356a795"
+   },
+   {
+    "n": 51,
+    "label": "inspect wheel_front_left_dished",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 4760,
+    "seconds": 0.43,
+    "accepted_after": "sha256:47985488b602b4b6959660c97add505cb1e2e5cdd7bb2e1f770acd211356a795"
+   },
+   {
+    "n": 52,
+    "label": "edit wheel_front_left_dished.offset",
+    "operation": "edit",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1656,
+    "seconds": 13.96,
+    "accepted_after": "sha256:681a57062b4a534ce49e9bb0a4c99755d3d95d24aecf91e831406a06c63c6fdc"
+   },
+   {
+    "n": 53,
+    "label": "read back wheel_front_left_dished",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 2388,
+    "seconds": 0.46,
+    "accepted_after": "sha256:681a57062b4a534ce49e9bb0a4c99755d3d95d24aecf91e831406a06c63c6fdc"
+   },
+   {
+    "n": 54,
+    "label": "inspect wheel_front_right",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 4586,
+    "seconds": 0.41,
+    "accepted_after": "sha256:681a57062b4a534ce49e9bb0a4c99755d3d95d24aecf91e831406a06c63c6fdc"
+   },
+   {
+    "n": 55,
+    "label": "edit wheel_front_right.offset",
+    "operation": "edit",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1626,
+    "seconds": 13.28,
+    "accepted_after": "sha256:3591155c541560687cd985ec350dfcba46e4e577186772e4f7471a14bcac5b11"
+   },
+   {
+    "n": 56,
+    "label": "read back wheel_front_right",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 2378,
+    "seconds": 0.44,
+    "accepted_after": "sha256:3591155c541560687cd985ec350dfcba46e4e577186772e4f7471a14bcac5b11"
+   },
+   {
+    "n": 57,
+    "label": "inspect wheel_rear_left",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 4509,
+    "seconds": 0.41,
+    "accepted_after": "sha256:3591155c541560687cd985ec350dfcba46e4e577186772e4f7471a14bcac5b11"
+   },
+   {
+    "n": 58,
+    "label": "edit wheel_rear_left.offset",
+    "operation": "edit",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1616,
+    "seconds": 13.68,
+    "accepted_after": "sha256:3d52674a086d80c445bb071b9c114f95c9b341513b3aaf66bbc0fd704391d039"
+   },
+   {
+    "n": 59,
+    "label": "read back wheel_rear_left",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 2351,
+    "seconds": 0.44,
+    "accepted_after": "sha256:3d52674a086d80c445bb071b9c114f95c9b341513b3aaf66bbc0fd704391d039"
+   },
+   {
+    "n": 60,
+    "label": "inspect wheel_rear_right",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 4538,
+    "seconds": 0.41,
+    "accepted_after": "sha256:3d52674a086d80c445bb071b9c114f95c9b341513b3aaf66bbc0fd704391d039"
+   },
+   {
+    "n": 61,
+    "label": "edit wheel_rear_right.offset",
+    "operation": "edit",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1621,
+    "seconds": 13.31,
+    "accepted_after": "sha256:c9d0cf4ac2d1181196121698a9c31c127eaf55e77c3305d00df66c2818377374"
+   },
+   {
+    "n": 62,
+    "label": "read back wheel_rear_right",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 2355,
+    "seconds": 0.43,
+    "accepted_after": "sha256:c9d0cf4ac2d1181196121698a9c31c127eaf55e77c3305d00df66c2818377374"
+   }
+  ]
+ },
+ "enclosure": {
+  "revisions": {
+   "starting": "sha256:119b48677914f18cb96e1aa3e7138286b7e340bbcb4a5b959fb93bb5d7d7bfb2",
+   "assembled": "sha256:5b8f52733c9628c057f9760232c34f2959086ea4fc4e1a3259aac54cfeb59aa4",
+   "widened": "sha256:eef1eef655d96fa48d2d96849d567aff049fcf8b30efefc0f0ddca6ff81fd5fb",
+   "replaced": "sha256:50a6667ee3e72b8588f161c81e419a48f30ce269a0126119c7c5de40d40963ae"
+  },
+  "inspect_parameters": [
+   {
+    "part": "case",
+    "parameters_returned": [
+     "corner",
+     "depth",
+     "display_left",
+     "display_right",
+     "height",
+     "offset",
+     "paint",
+     "parent_frame",
+     "width"
+    ],
+    "bound_parameters_with_their_source": true
+   },
+   {
+    "part": "display_glass",
+    "parameters_returned": [
+     "corner",
+     "depth",
+     "display_left",
+     "display_right",
+     "height",
+     "offset",
+     "overlap",
+     "parent_frame",
+     "standoff",
+     "thickness"
+    ],
+    "bound_parameters_with_their_source": true
+   },
+   {
+    "part": "knob_upper",
+    "parameters_returned": [
+     "face",
+     "height",
+     "offset",
+     "parent_frame",
+     "side",
+     "station"
+    ],
+    "bound_parameters_with_their_source": true
+   },
+   {
+    "part": "knob_lower",
+    "parameters_returned": [
+     "face",
+     "height",
+     "offset",
+     "parent_frame",
+     "side",
+     "station"
+    ],
+    "bound_parameters_with_their_source": true
+   }
+  ],
+  "width_edit": {
+   "outcome": "accepted"
+  },
+  "comparable_pair": {
+   "before": "sha256:5b8f52733c9628c057f9760232c34f2959086ea4fc4e1a3259aac54cfeb59aa4",
+   "after": "sha256:eef1eef655d96fa48d2d96849d567aff049fcf8b30efefc0f0ddca6ff81fd5fb",
+   "same_camera": true,
+   "camera_sha256": "sha256:fa4ce3ec784074489779aaf9ab443c424d59ea2b2d9b2d3bf2238d22c572ab33",
+   "same_scale_in_every_view": true,
+   "frame_report": {
+    "before": [
+     {
+      "view": "front",
+      "width_m": 0.138,
+      "height_m": 0.09,
+      "frame_width_m": 0.35617,
+      "frame_height_m": 0.267127,
+      "inside": true
+     },
+     {
+      "view": "side",
+      "width_m": 0.3,
+      "height_m": 0.09,
+      "frame_width_m": 0.35617,
+      "frame_height_m": 0.267127,
+      "inside": true
+     },
+     {
+      "view": "rear",
+      "width_m": 0.138,
+      "height_m": 0.09,
+      "frame_width_m": 0.35617,
+      "frame_height_m": 0.267127,
+      "inside": true
+     },
+     {
+      "view": "three-quarter",
+      "width_m": 0.309713,
+      "height_m": 0.218051,
+      "frame_width_m": 0.35617,
+      "frame_height_m": 0.267127,
+      "inside": true
+     }
+    ],
+    "after": [
+     {
+      "view": "front",
+      "width_m": 0.138,
+      "height_m": 0.09,
+      "frame_width_m": 0.35617,
+      "frame_height_m": 0.267127,
+      "inside": true
+     },
+     {
+      "view": "side",
+      "width_m": 0.3,
+      "height_m": 0.09,
+      "frame_width_m": 0.35617,
+      "frame_height_m": 0.267127,
+      "inside": true
+     },
+     {
+      "view": "rear",
+      "width_m": 0.138,
+      "height_m": 0.09,
+      "frame_width_m": 0.35617,
+      "frame_height_m": 0.267127,
+      "inside": true
+     },
+     {
+      "view": "three-quarter",
+      "width_m": 0.309713,
+      "height_m": 0.218051,
+      "frame_width_m": 0.35617,
+      "frame_height_m": 0.267127,
+      "inside": true
+     }
+    ]
+   },
+   "images": {
+    "before": {
+     "compact_sha256": "sha256:50ae560a4f4af012333698724f06397063dd92ffedb760060a0bd3408630abd9",
+     "large_sha256": "sha256:b13d450c84cb85f109b174290c750a3e83bc9e0b7f69a8ad10a4b8f29901b06c"
+    },
+    "after": {
+     "compact_sha256": "sha256:d333b54c777bc35d2097cd86ac3faa43b13e91fc1b0e0522dcbb0873fd8febb6",
+     "large_sha256": "sha256:f42ea13ecaaefad18d0ef34642c4dcc146d2ede1f7eae4ddbe3bf84b8487d26a"
+    }
+   },
+   "passed": true
+  },
+  "replacement": {
+   "part": "knob_upper",
+   "component": "KnobPointer",
+   "new_name": "knob_upper_pointer",
+   "refusal": {
+    "outcome": "refused",
+    "diagnostics": [
+     {
+      "code": "invalid_arguments",
+      "message": "The new part's name must differ from the replaced part's."
+     }
+    ],
+    "error": null,
+    "accepted_unchanged": true
+   },
+   "retry": {
+    "outcome": "accepted",
+    "accepted_revision": "sha256:50a6667ee3e72b8588f161c81e419a48f30ce269a0126119c7c5de40d40963ae",
+    "replacement": {
+     "removed": "enclosure.knob_upper",
+     "added": "enclosure.knob_upper_pointer",
+     "carried": [
+      "station",
+      "face",
+      "height",
+      "side"
+     ],
+     "set": [],
+     "dropped": []
+    }
+   },
+   "passed": true
+  },
+  "calls": [
+   {
+    "n": 1,
+    "label": "instantiate case",
+    "operation": "instantiate",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1435,
+    "seconds": 0.23,
+    "accepted_after": "sha256:882852ccbce5e1e0c4dcd39863652a7a2a720717193e566b4821e713388f06bd"
+   },
+   {
+    "n": 2,
+    "label": "instantiate display_glass",
+    "operation": "instantiate",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1479,
+    "seconds": 0.24,
+    "accepted_after": "sha256:f87782b4aa066330723f4edf9c920e976a6907b99cce37ab77cae8285b5dd01d"
+   },
+   {
+    "n": 3,
+    "label": "instantiate knob_upper",
+    "operation": "instantiate",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1464,
+    "seconds": 0.33,
+    "accepted_after": "sha256:a308ee355af13554b5d005632b73f4b96d5544b7a15787c85a757ba302e3e0a6"
+   },
+   {
+    "n": 4,
+    "label": "instantiate knob_lower",
+    "operation": "instantiate",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1464,
+    "seconds": 0.48,
+    "accepted_after": "sha256:5b8f52733c9628c057f9760232c34f2959086ea4fc4e1a3259aac54cfeb59aa4"
+   },
+   {
+    "n": 5,
+    "label": "inspect case",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 2101,
+    "seconds": 0.08,
+    "accepted_after": "sha256:5b8f52733c9628c057f9760232c34f2959086ea4fc4e1a3259aac54cfeb59aa4"
+   },
+   {
+    "n": 6,
+    "label": "inspect display_glass",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 2227,
+    "seconds": 0.09,
+    "accepted_after": "sha256:5b8f52733c9628c057f9760232c34f2959086ea4fc4e1a3259aac54cfeb59aa4"
+   },
+   {
+    "n": 7,
+    "label": "inspect knob_upper",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1512,
+    "seconds": 0.06,
+    "accepted_after": "sha256:5b8f52733c9628c057f9760232c34f2959086ea4fc4e1a3259aac54cfeb59aa4"
+   },
+   {
+    "n": 8,
+    "label": "inspect knob_lower",
+    "operation": "inspect",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1514,
+    "seconds": 0.06,
+    "accepted_after": "sha256:5b8f52733c9628c057f9760232c34f2959086ea4fc4e1a3259aac54cfeb59aa4"
+   },
+   {
+    "n": 9,
+    "label": "width 300 mm",
+    "operation": "edit",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1600,
+    "seconds": 0.46,
+    "accepted_after": "sha256:eef1eef655d96fa48d2d96849d567aff049fcf8b30efefc0f0ddca6ff81fd5fb"
+   },
+   {
+    "n": 10,
+    "label": "preview pair: width",
+    "operation": "preview",
+    "outcome": "ok",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 5501,
+    "seconds": 39.79,
+    "accepted_after": "sha256:eef1eef655d96fa48d2d96849d567aff049fcf8b30efefc0f0ddca6ff81fd5fb"
+   },
+   {
+    "n": 11,
+    "label": "replace knob_upper under its own name",
+    "operation": "replace",
+    "outcome": "refused",
+    "error_code": null,
+    "diagnostic_codes": [
+     "invalid_arguments"
+    ],
+    "result_bytes": 555,
+    "seconds": 0.0,
+    "accepted_after": "sha256:eef1eef655d96fa48d2d96849d567aff049fcf8b30efefc0f0ddca6ff81fd5fb"
+   },
+   {
+    "n": 12,
+    "label": "replace knob_upper as knob_upper_pointer",
+    "operation": "replace",
+    "outcome": "accepted",
+    "error_code": null,
+    "diagnostic_codes": [],
+    "result_bytes": 1781,
+    "seconds": 0.4,
+    "accepted_after": "sha256:50a6667ee3e72b8588f161c81e419a48f30ce269a0126119c7c5de40d40963ae"
+   }
+  ],
+  "operations_not_applicable": "none: compare_with, parameters and replace each apply to the enclosure"
+ },
+ "rows_after_replacement": "T3 and B2 on the kept delivery are judged by the scope's rows (TASK-017) and recorded in READINESS-CHECKS.json",
+ "passed": true
+}

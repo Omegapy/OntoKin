@@ -1,0 +1,561 @@
+{
+ "schema": "ontokin.c282.readiness-inspections/1",
+ "task": "TASK-021",
+ "requirement": "REQ-012",
+ "code_revision": "1e6992ee3638d99c3c4426d6fb3b98ab536ce7e4",
+ "interface_served_sha256": "sha256:f3172ccadadc26a749d89b0a796f8089f598fab1a907de7dfea94909a3d11f86",
+ "host": "Darwin arm64",
+ "python": "3.12.13",
+ "work_location_label": "OntoKin-local/c282/interface-cases/run-1e6992ee/",
+ "scripted_client": "AuthoringInterface in process, the production code that the adapter serves; no model session, never counted against the ceiling",
+ "revisions": {
+  "starting": "sha256:821fd38a2d5f9a011d9afee47b40e9497b8506d306152b369cdbbab93358635a",
+  "assembled": "sha256:3c4bbe2981a655169cc892bb3c0e2f4ff5afd4197e102f0945985c7ea4437ca2",
+  "height": "sha256:bff4ed13a86917f668d7b351d6960612d393cb91bfd0dbe88da006c288b724ea",
+  "replaced": "sha256:95a87dc3b766182966c43efa86a2d14e15859fb71753feb38aa54a2df1048f41",
+  "inspected": "sha256:c9d0cf4ac2d1181196121698a9c31c127eaf55e77c3305d00df66c2818377374"
+ },
+ "parts": [
+  {
+   "part": "front_bumper",
+   "component": "FrontBumper",
+   "element_id": [
+    "static-exterior",
+    "static-exterior",
+    "car",
+    "front-bumper"
+   ],
+   "identity_is_the_parts_own": true,
+   "parameters_returned": [
+    "closure_gap",
+    "front_axle_station",
+    "front_overhang",
+    "ground_clearance",
+    "half_width",
+    "offset",
+    "paint",
+    "parent_frame"
+   ],
+   "bound_parameters_with_their_source": true,
+   "edit": {
+    "path": "car.front_bumper.offset",
+    "value": "vec3(0[mm], 0[mm], 1[mm])",
+    "outcome": "accepted",
+    "offset_before_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "offset_after_m": [
+     0.0,
+     0.0,
+     0.001
+    ]
+   },
+   "passed": true
+  },
+  {
+   "part": "hood",
+   "component": "Hood",
+   "element_id": [
+    "static-exterior",
+    "static-exterior",
+    "car",
+    "hood"
+   ],
+   "identity_is_the_parts_own": true,
+   "parameters_returned": [
+    "arch_leg",
+    "arch_minimum_clearance",
+    "arch_radius",
+    "front_axle_station",
+    "front_overhang",
+    "ground_clearance",
+    "half_width",
+    "offset",
+    "paint",
+    "parent_frame",
+    "tire_radius"
+   ],
+   "bound_parameters_with_their_source": true,
+   "edit": {
+    "path": "car.hood.offset",
+    "value": "vec3(0[mm], 0[mm], 1[mm])",
+    "outcome": "accepted",
+    "offset_before_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "offset_after_m": [
+     0.0,
+     0.0,
+     0.001
+    ]
+   },
+   "passed": true
+  },
+  {
+   "part": "cabin",
+   "component": "Cabin",
+   "element_id": [
+    "static-exterior",
+    "static-exterior",
+    "car",
+    "cabin"
+   ],
+   "identity_is_the_parts_own": true,
+   "parameters_returned": [
+    "arch_radius",
+    "cabin_length",
+    "cabin_start",
+    "front_axle_station",
+    "greenhouse",
+    "ground_clearance",
+    "half_width",
+    "offset",
+    "paint",
+    "parent_frame",
+    "rear_axle_station",
+    "roof_height"
+   ],
+   "bound_parameters_with_their_source": true,
+   "edit": {
+    "path": "car.cabin.offset",
+    "value": "vec3(0[mm], 0[mm], 1[mm])",
+    "outcome": "accepted",
+    "offset_before_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "offset_after_m": [
+     0.0,
+     0.0,
+     0.001
+    ]
+   },
+   "passed": true
+  },
+  {
+   "part": "rear_quarter",
+   "component": "RearQuarter",
+   "element_id": [
+    "static-exterior",
+    "static-exterior",
+    "car",
+    "rear-quarter"
+   ],
+   "identity_is_the_parts_own": true,
+   "parameters_returned": [
+    "arch_leg",
+    "arch_minimum_clearance",
+    "arch_radius",
+    "greenhouse",
+    "ground_clearance",
+    "half_width",
+    "offset",
+    "paint",
+    "parent_frame",
+    "rear_axle_station",
+    "roof_height",
+    "tire_radius"
+   ],
+   "bound_parameters_with_their_source": true,
+   "edit": {
+    "path": "car.rear_quarter.offset",
+    "value": "vec3(0[mm], 0[mm], 1[mm])",
+    "outcome": "accepted",
+    "offset_before_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "offset_after_m": [
+     0.0,
+     0.0,
+     0.001
+    ]
+   },
+   "passed": true
+  },
+  {
+   "part": "rear_bumper",
+   "component": "RearBumper",
+   "element_id": [
+    "static-exterior",
+    "static-exterior",
+    "car",
+    "rear-bumper"
+   ],
+   "identity_is_the_parts_own": true,
+   "parameters_returned": [
+    "closure_gap",
+    "ground_clearance",
+    "half_width",
+    "offset",
+    "paint",
+    "parent_frame"
+   ],
+   "bound_parameters_with_their_source": true,
+   "edit": {
+    "path": "car.rear_bumper.offset",
+    "value": "vec3(0[mm], 0[mm], 1[mm])",
+    "outcome": "accepted",
+    "offset_before_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "offset_after_m": [
+     0.0,
+     0.0,
+     0.001
+    ]
+   },
+   "passed": true
+  },
+  {
+   "part": "windshield",
+   "component": "Windshield",
+   "element_id": [
+    "static-exterior",
+    "static-exterior",
+    "car",
+    "windshield"
+   ],
+   "identity_is_the_parts_own": true,
+   "parameters_returned": [
+    "arch_radius",
+    "cabin_length",
+    "cabin_start",
+    "front_axle_station",
+    "greenhouse",
+    "half_width",
+    "offset",
+    "parent_frame",
+    "rear_axle_station",
+    "roof_height"
+   ],
+   "bound_parameters_with_their_source": true,
+   "edit": {
+    "path": "car.windshield.offset",
+    "value": "vec3(0[mm], 0[mm], 1[mm])",
+    "outcome": "accepted",
+    "offset_before_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "offset_after_m": [
+     0.0,
+     0.0,
+     0.001
+    ]
+   },
+   "passed": true
+  },
+  {
+   "part": "side_glazing",
+   "component": "SideGlazing",
+   "element_id": [
+    "static-exterior",
+    "static-exterior",
+    "car",
+    "side-glazing"
+   ],
+   "identity_is_the_parts_own": true,
+   "parameters_returned": [
+    "arch_radius",
+    "front_axle_station",
+    "half_width",
+    "offset",
+    "parent_frame",
+    "rear_axle_station",
+    "roof_height"
+   ],
+   "bound_parameters_with_their_source": true,
+   "edit": {
+    "path": "car.side_glazing.offset",
+    "value": "vec3(0[mm], 0[mm], 1[mm])",
+    "outcome": "accepted",
+    "offset_before_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "offset_after_m": [
+     0.0,
+     0.0,
+     0.001
+    ]
+   },
+   "passed": true
+  },
+  {
+   "part": "rear_window",
+   "component": "RearWindow",
+   "element_id": [
+    "static-exterior",
+    "static-exterior",
+    "car",
+    "rear-window"
+   ],
+   "identity_is_the_parts_own": true,
+   "parameters_returned": [
+    "arch_leg",
+    "arch_minimum_clearance",
+    "arch_radius",
+    "greenhouse",
+    "half_width",
+    "offset",
+    "parent_frame",
+    "rear_axle_station",
+    "roof_height",
+    "tire_radius"
+   ],
+   "bound_parameters_with_their_source": true,
+   "edit": {
+    "path": "car.rear_window.offset",
+    "value": "vec3(0[mm], 0[mm], 1[mm])",
+    "outcome": "accepted",
+    "offset_before_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "offset_after_m": [
+     0.0,
+     0.0,
+     0.001
+    ]
+   },
+   "passed": true
+  },
+  {
+   "part": "head_lamps",
+   "component": "HeadLamps",
+   "element_id": [
+    "static-exterior",
+    "static-exterior",
+    "car",
+    "head-lamps"
+   ],
+   "identity_is_the_parts_own": true,
+   "parameters_returned": [
+    "front_axle_station",
+    "front_overhang",
+    "half_width",
+    "offset",
+    "parent_frame"
+   ],
+   "bound_parameters_with_their_source": true,
+   "edit": {
+    "path": "car.head_lamps.offset",
+    "value": "vec3(0[mm], 0[mm], 1[mm])",
+    "outcome": "accepted",
+    "offset_before_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "offset_after_m": [
+     0.0,
+     0.0,
+     0.001
+    ]
+   },
+   "passed": true
+  },
+  {
+   "part": "tail_lamps",
+   "component": "TailLamps",
+   "element_id": [
+    "static-exterior",
+    "static-exterior",
+    "car",
+    "tail-lamps"
+   ],
+   "identity_is_the_parts_own": true,
+   "parameters_returned": [
+    "half_width",
+    "offset",
+    "parent_frame"
+   ],
+   "bound_parameters_with_their_source": true,
+   "edit": {
+    "path": "car.tail_lamps.offset",
+    "value": "vec3(0[mm], 0[mm], 1[mm])",
+    "outcome": "accepted",
+    "offset_before_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "offset_after_m": [
+     0.0,
+     0.0,
+     0.001
+    ]
+   },
+   "passed": true
+  },
+  {
+   "part": "wheel_front_left_dished",
+   "component": "WheelSetDished",
+   "element_id": [
+    "static-exterior",
+    "static-exterior",
+    "car",
+    "wheel-front-left-dished"
+   ],
+   "identity_is_the_parts_own": true,
+   "parameters_returned": [
+    "axle_station",
+    "hub_height",
+    "offset",
+    "outer_radius",
+    "parent_frame",
+    "rim_diameter",
+    "section_width",
+    "side",
+    "track_offset"
+   ],
+   "bound_parameters_with_their_source": true,
+   "edit": {
+    "path": "car.wheel_front_left_dished.offset",
+    "value": "vec3(0[mm], 0[mm], 1[mm])",
+    "outcome": "accepted",
+    "offset_before_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "offset_after_m": [
+     0.0,
+     0.0,
+     0.001
+    ]
+   },
+   "passed": true
+  },
+  {
+   "part": "wheel_front_right",
+   "component": "WheelSet",
+   "element_id": [
+    "static-exterior",
+    "static-exterior",
+    "car",
+    "wheel-front-right"
+   ],
+   "identity_is_the_parts_own": true,
+   "parameters_returned": [
+    "axle_station",
+    "hub_height",
+    "offset",
+    "outer_radius",
+    "parent_frame",
+    "rim_diameter",
+    "section_width",
+    "side",
+    "track_offset"
+   ],
+   "bound_parameters_with_their_source": true,
+   "edit": {
+    "path": "car.wheel_front_right.offset",
+    "value": "vec3(0[mm], 0[mm], 1[mm])",
+    "outcome": "accepted",
+    "offset_before_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "offset_after_m": [
+     0.0,
+     0.0,
+     0.001
+    ]
+   },
+   "passed": true
+  },
+  {
+   "part": "wheel_rear_left",
+   "component": "WheelSet",
+   "element_id": [
+    "static-exterior",
+    "static-exterior",
+    "car",
+    "wheel-rear-left"
+   ],
+   "identity_is_the_parts_own": true,
+   "parameters_returned": [
+    "axle_station",
+    "hub_height",
+    "offset",
+    "outer_radius",
+    "parent_frame",
+    "rim_diameter",
+    "section_width",
+    "side",
+    "track_offset"
+   ],
+   "bound_parameters_with_their_source": true,
+   "edit": {
+    "path": "car.wheel_rear_left.offset",
+    "value": "vec3(0[mm], 0[mm], 1[mm])",
+    "outcome": "accepted",
+    "offset_before_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "offset_after_m": [
+     0.0,
+     0.0,
+     0.001
+    ]
+   },
+   "passed": true
+  },
+  {
+   "part": "wheel_rear_right",
+   "component": "WheelSet",
+   "element_id": [
+    "static-exterior",
+    "static-exterior",
+    "car",
+    "wheel-rear-right"
+   ],
+   "identity_is_the_parts_own": true,
+   "parameters_returned": [
+    "axle_station",
+    "hub_height",
+    "offset",
+    "outer_radius",
+    "parent_frame",
+    "rim_diameter",
+    "section_width",
+    "side",
+    "track_offset"
+   ],
+   "bound_parameters_with_their_source": true,
+   "edit": {
+    "path": "car.wheel_rear_right.offset",
+    "value": "vec3(0[mm], 0[mm], 1[mm])",
+    "outcome": "accepted",
+    "offset_before_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "offset_after_m": [
+     0.0,
+     0.0,
+     0.001
+    ]
+   },
+   "passed": true
+  }
+ ],
+ "passed": true
+}
