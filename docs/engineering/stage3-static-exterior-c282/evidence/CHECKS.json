@@ -1,0 +1,394 @@
+{
+ "schema": "ontokin.c282.checks/1",
+ "task": "C282 TASK-039",
+ "owner_cost_notice": "Not given in a message of its own before the run. At 06:24:13Z the owner was told that PHASE-007 and the checks included the long --full run and that each long run would be announced beforehand; the run was then started at 07:29:57Z (00:29:57 America/Denver) without that announcement. The run opens no visible window. Recorded as a miss of REQ-038's notice line (REPORT.md, findings).",
+ "code_final_revision": "30c1c378: against the base 69b5bbfd it changes ontokin/authoring (blender_studio, interface, mcp_server, preview, registry), ontokin/parametric/service.py and nine test modules, and adds four examples under examples/authoring (PRESERVATION.json maps each to its requirement); later commits change records and the scope's own scripts only",
+ "executor": "a clean detached worktree ../OntoKin-worktrees/c282-check at the candidate's revision, its own .venv (python-verification ready) and the visual-verification profile prepared in place with Node 22.23.5; CPython 3.12.13, macOS-26.6.2-arm64-arm-64bit",
+ "routine_driver": {
+  "command": "PATH=<node@22>/bin:$PATH .venv/bin/python tools/check_local.py --full --timeout 14400 --output-dir ../OntoKin-local/c282/checks/driver-30c1c378",
+  "revision": "30c1c3789d184d5999f0a8942c0a5958f0d555ee",
+  "profile": "full",
+  "roles": [
+   "core",
+   "visual"
+  ],
+  "started_at": "2026-12-04T07:29:57.684220+00:00",
+  "finished_at": "2026-12-04T08:06:22.233388+00:00",
+  "duration_seconds": 2184.323,
+  "status": "failed",
+  "exit_code": 1,
+  "git_revision_unchanged": true,
+  "source_unchanged": true,
+  "not_executed_steps": [],
+  "steps": {
+   "unit-tests": {
+    "status": "failed",
+    "seconds": 1964.479
+   },
+   "source": {
+    "status": "passed",
+    "seconds": 0.573
+   },
+   "agent": {
+    "status": "passed",
+    "seconds": 0.864
+   },
+   "construction": {
+    "status": "passed",
+    "seconds": 28.578
+   },
+   "surface": {
+    "status": "passed",
+    "seconds": 15.983
+   },
+   "impulse": {
+    "status": "passed",
+    "seconds": 42.191
+   },
+   "documents": {
+    "status": "failed",
+    "seconds": 2.539
+   },
+   "node-tools": {
+    "status": "passed",
+    "seconds": 0.091
+   },
+   "browser-ready": {
+    "status": "passed",
+    "seconds": 0.326
+   },
+   "prototype-build": {
+    "status": "passed",
+    "seconds": 0.049
+   },
+   "prototype-format": {
+    "status": "passed",
+    "seconds": 0.146
+   },
+   "surface-native-build": {
+    "status": "passed",
+    "seconds": 6.195
+   },
+   "surface-native-format": {
+    "status": "passed",
+    "seconds": 0.444
+   },
+   "surface-agent-build": {
+    "status": "passed",
+    "seconds": 47.201
+   },
+   "surface-agent-format": {
+    "status": "passed",
+    "seconds": 0.548
+   },
+   "impulse-agent-build": {
+    "status": "passed",
+    "seconds": 12.205
+   },
+   "impulse-agent-format": {
+    "status": "passed",
+    "seconds": 0.281
+   },
+   "viewer-build": {
+    "status": "passed",
+    "seconds": 0.627
+   },
+   "visual-build": {
+    "status": "passed",
+    "seconds": 5.551
+   },
+   "visual-format": {
+    "status": "passed",
+    "seconds": 0.152
+   },
+   "agent-demo-build": {
+    "status": "passed",
+    "seconds": 5.242
+   },
+   "agent-demo-format": {
+    "status": "passed",
+    "seconds": 0.152
+   },
+   "construction-demo-build": {
+    "status": "passed",
+    "seconds": 8.0
+   },
+   "construction-demo-format": {
+    "status": "passed",
+    "seconds": 0.152
+   },
+   "visual-browser": {
+    "status": "passed",
+    "seconds": 3.972
+   },
+   "agent-demo-browser": {
+    "status": "passed",
+    "seconds": 3.092
+   },
+   "construction-demo-browser": {
+    "status": "passed",
+    "seconds": 3.179
+   },
+   "surface-native-browser": {
+    "status": "passed",
+    "seconds": 2.953
+   },
+   "surface-agent-browser": {
+    "status": "passed",
+    "seconds": 4.353
+   },
+   "impulse-agent-browser": {
+    "status": "passed",
+    "seconds": 4.295
+   }
+  },
+  "unit_tests": {
+   "tests_run": 5403,
+   "skipped": 5,
+   "expected_failures": 0,
+   "executed_without_skips": 5398,
+   "complete_regression_passed": false
+  },
+  "unit_log_sha256": "sha256:89dbd62290d936770d31f80858ebc9fcdd2e8701c5e58f4924951f985e74f0b7",
+  "steps_not_passed": [
+   "documents",
+   "unit-tests"
+  ]
+ },
+ "baseline": {
+  "recorded_run_used": "C281's code-final run at 0f2731c1 (OntoKin-local/c281/checks/driver-0f2731c1), on the same Mac, with --full",
+  "its_code_equals_main_at_69b5bbfd": true,
+  "main_run": {
+   "revision": "0f2731c129dea830e1a11c72abdcb21ab7b05ebb",
+   "started_at": "2026-12-03T15:44:54.667670+00:00",
+   "duration_seconds": 2129.561,
+   "status": "failed",
+   "unit_tests": {
+    "tests_run": 5345,
+    "skipped": 3,
+    "expected_failures": 0,
+    "executed_without_skips": 5342,
+    "complete_regression_passed": false
+   },
+   "unit_log_sha256": "sha256:60673487b64f747e3c29c8929ad6ea208ca1c9e806f61259e34c0d0103884266",
+   "steps_not_passed": [
+    "unit-tests"
+   ]
+  },
+  "tests": {
+   "candidate": 5403,
+   "main": 5345
+  },
+  "known_baseline": {
+   "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical": {
+    "status": "FAIL",
+    "reason": null
+   },
+   "test_static_tray_readback_v01.ReadbackCPUControls.test_q01_actual_synthetic_meshes_load_in_both_libraries": {
+    "status": "skipped",
+    "reason": "Retained exact Node/readback dependencies are unavailable"
+   },
+   "test_static_tray_readback_v01.ReadbackCPUControls.test_q03_actual_synthetic_rotations_load_in_both_libraries": {
+    "status": "skipped",
+    "reason": "Retained exact Node/readback dependencies are unavailable"
+   },
+   "test_static_tray_readback_v01.ReadbackCPUControls.test_three_rejects_changed_synthetic_reference": {
+    "status": "skipped",
+    "reason": "Retained exact Node/readback dependencies are unavailable"
+   }
+  },
+  "new_failures_errors_or_skips": {
+   "test_authoring_mcp_cases_exterior.PairCases.test_a_revision_the_project_does_not_hold_is_refused_and_a_retry_succeeds": {
+    "candidate": {
+     "status": "skipped",
+     "reason": "the pinned Blender 5.2.5 is not at <beside the clone>/OntoKin-local/c282/checks/driver-30c1c378/OntoKin-local/tools/blender-5.2.5-macos-arm64/Blender.app/Contents/MacOS/Blender (or its hash differs); pair cases not run"
+    },
+    "main": null
+   },
+   "test_authoring_mcp_cases_exterior.PairCases.test_an_accepted_pair_returns_two_images_under_one_camera": {
+    "candidate": {
+     "status": "skipped",
+     "reason": "the pinned Blender 5.2.5 is not at <beside the clone>/OntoKin-local/c282/checks/driver-30c1c378/OntoKin-local/tools/blender-5.2.5-macos-arm64/Blender.app/Contents/MacOS/Blender (or its hash differs); pair cases not run"
+    },
+    "main": null
+   }
+  },
+  "regressions": [],
+  "added_tests": {
+   "count": 58,
+   "not_passing": {
+    "test_authoring_mcp_cases_exterior.PairCases.test_a_revision_the_project_does_not_hold_is_refused_and_a_retry_succeeds": "skipped",
+    "test_authoring_mcp_cases_exterior.PairCases.test_an_accepted_pair_returns_two_images_under_one_camera": "skipped"
+   },
+   "modules": [
+    "test_authoring_construction",
+    "test_authoring_mcp_cases_construction",
+    "test_authoring_mcp_cases_exterior",
+    "test_authoring_pair",
+    "test_authoring_parameters",
+    "test_authoring_registry",
+    "test_parametric_compile_handover",
+    "test_parametric_materials"
+   ]
+  },
+  "removed_tests": [],
+  "steps_failing_here_and_not_in_main": [
+   "documents"
+  ],
+  "result": "the first run has new results (see the lists above); the rerun after the fix shows the known baseline only; the steps that were new pass there or in a later check (rerun_after_fix)",
+  "no_new_or_worsened_failure": true
+ },
+ "agent_0_5_check": "not applicable: no Agent/0.5 file changed (ontokin/force_*.py, tests/test_force_agent*.py, tools/build_force_agent_demo.py, tools/force-agent-verification-requirements.txt; git diff 69b5bbfd..candidate)",
+ "rerun_after_fix": {
+  "command": "C276_BLENDER=<the pinned Blender 5.2.5> .venv/bin/python tools/check_local.py --timeout 14400 --output-dir ../OntoKin-local/c282/checks/driver-645a5c79-b",
+  "revision": "645a5c79d3f62ce1c1dd7838777370ad1cc69862",
+  "profile": "core",
+  "roles": [
+   "core"
+  ],
+  "started_at": "2026-12-04T08:08:13.305199+00:00",
+  "finished_at": "2026-12-04T08:46:32.472412+00:00",
+  "duration_seconds": 2298.822,
+  "status": "failed",
+  "exit_code": 1,
+  "git_revision_unchanged": true,
+  "source_unchanged": true,
+  "not_executed_steps": [],
+  "steps": {
+   "unit-tests": {
+    "status": "failed",
+    "seconds": 2189.341
+   },
+   "source": {
+    "status": "passed",
+    "seconds": 0.563
+   },
+   "agent": {
+    "status": "passed",
+    "seconds": 0.812
+   },
+   "construction": {
+    "status": "passed",
+    "seconds": 26.431
+   },
+   "surface": {
+    "status": "passed",
+    "seconds": 15.887
+   },
+   "impulse": {
+    "status": "passed",
+    "seconds": 41.39
+   },
+   "documents": {
+    "status": "failed",
+    "seconds": 2.529
+   }
+  },
+  "unit_tests": {
+   "tests_run": 5403,
+   "skipped": 3,
+   "expected_failures": 0,
+   "executed_without_skips": 5400,
+   "complete_regression_passed": false
+  },
+  "unit_log_sha256": "sha256:533203c7d17e19a9ed04596b85e81f43322e543b8f444872d2a40454528ad796",
+  "steps_not_passed": [
+   "documents",
+   "unit-tests"
+  ],
+  "tests": 5403,
+  "known_baseline": [
+   "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical",
+   "test_static_tray_readback_v01.ReadbackCPUControls.test_q01_actual_synthetic_meshes_load_in_both_libraries",
+   "test_static_tray_readback_v01.ReadbackCPUControls.test_q03_actual_synthetic_rotations_load_in_both_libraries",
+   "test_static_tray_readback_v01.ReadbackCPUControls.test_three_rejects_changed_synthetic_reference"
+  ],
+  "new_failures_errors_or_skips": {},
+  "regressions": [],
+  "added_tests_not_passing": {},
+  "removed_tests": [],
+  "steps_failing_here_and_not_in_main": [
+   "documents"
+  ],
+  "first_run_new_steps_pass_here": true,
+  "steps_resolved_by_a_later_check": {
+   "documents": "adb0e62c, with evidence/CHECKS.json in the tree"
+  },
+  "clean": true
+ },
+ "other_checks_at_the_candidate": [
+  {
+   "name": "tools/chat_workflow.py check",
+   "revision": "645a5c79",
+   "command": ".venv/bin/python tools/chat_workflow.py check",
+   "result": "passed",
+   "detail": "Workflow structure passed (26 tasks); rerun at 645a5c79 after the PLAN.md fix",
+   "log": "OntoKin-local/c282/checks/other-ee2e32b3/workflow.log",
+   "log_sha256": "sha256:f8c455b8f8d5b979197677642eb3bdf6ec66719da32f81e1c4a8f6f0f731d83f"
+  },
+  {
+   "name": "the documentation verifier",
+   "revision": "ee2e32b3",
+   "command": ".venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+   "result": "failed",
+   "log": "OntoKin-local/c282/checks/other-ee2e32b3/docs.log",
+   "log_sha256": "sha256:dd8d5d50f2c10220592fda2e077a8633df38a2d9356fd48fa0a12824ded28c26",
+   "detail": "two links of REPORT.md to files not yet written (DECISION.md, evidence/CHECKS.json); to run again when both exist",
+   "superseded_by": "the documentation verifier at the decision"
+  },
+  {
+   "name": "the scope's check tests",
+   "revision": "ee2e32b3",
+   "command": ".venv/bin/python -B -m unittest -v docs/engineering/stage3-static-exterior-c282/checks/test_checks.py docs/engineering/stage3-static-exterior-c282/checks/test_swatches.py",
+   "result": "passed",
+   "log": "OntoKin-local/c282/checks/other-ee2e32b3/scope-checks-tests.log",
+   "log_sha256": "sha256:fa6386619911202d66a13fa49763df3f539de5bee6a848cdd01ae4be24a2ba19",
+   "detail": "29 tests, 1 skipped (the swatch test, which needs the visual profile; run below)"
+  },
+  {
+   "name": "the swatch test with the visual profile",
+   "revision": "30c1c378 (test and source unchanged at ee2e32b3)",
+   "command": "PATH=<node@22>/bin:$PATH .venv/bin/python -B -m unittest -v docs/engineering/stage3-static-exterior-c282/checks/test_swatches.py, in c282-check",
+   "result": "passed",
+   "log": "OntoKin-local/c282/checks/other-ee2e32b3/swatches-visual-30c1c378.log",
+   "log_sha256": "sha256:bcf6ec00a09cea34c61706bf6769fee1c3515060fc3a8478454876bdb26fb7e9",
+   "detail": "1 test, none skipped"
+  },
+  {
+   "name": "the session tooling's tests",
+   "revision": "ee2e32b3",
+   "command": ".venv/bin/python -B -m unittest -v docs/engineering/stage3-static-exterior-c282/sessions/test_launch_session.py test_session_counts.py test_session_entry.py",
+   "result": "passed",
+   "log": "OntoKin-local/c282/checks/other-ee2e32b3/session-tests.log",
+   "log_sha256": "sha256:5ee319383fb7662ad73310703401d46288619b3396475713f345340d89308bdd",
+   "detail": "12 tests"
+  },
+  {
+   "name": "tools/check_authoring.py (the interface's protocol cases with the renderer)",
+   "revision": "ee2e32b3 (product code equal to 30c1c378)",
+   "command": ".venv/bin/python tools/check_authoring.py",
+   "result": "passed",
+   "log": "OntoKin-local/c282/checks/other-ee2e32b3/check_authoring.log",
+   "log_sha256": "sha256:39b501d6e1811456dcf003b42171b9bb36ac07720ac9ceecf48d53c1e202fbba",
+   "detail": "interface-and-adapter 145 tests, parametric 184, render-framing 5, render-normals 2, render 13; none skipped. The interface-and-adapter step runs the actual protocol cases through the adapter, the pair's refusal and retry and the replacement's cases among them"
+  },
+  {
+   "name": "the documentation verifier at the decision",
+   "revision": "adb0e62c, with evidence/CHECKS.json in the tree",
+   "command": ".venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+   "result": "passed",
+   "resolves_step": "documents",
+   "log": "OntoKin-local/c282/checks/other-ee2e32b3/docs-adb0e62c.log",
+   "log_sha256": "sha256:a9bac39aa673b4be83beec22846d3006362530bfbf66566cea3b3c7a9b8a661d",
+   "detail": "no failures; DECISION.md and evidence/CHECKS.json exist, and no Markdown link points into Implementation_Plans/, which the driver's workspace leaves out (git grep)"
+  },
+  {
+   "name": "tools/chat_workflow.py check at the decision",
+   "revision": "adb0e62c",
+   "command": ".venv/bin/python tools/chat_workflow.py check",
+   "result": "passed",
+   "log": "OntoKin-local/c282/checks/other-ee2e32b3/workflow-adb0e62c.log",
+   "log_sha256": "sha256:f8c455b8f8d5b979197677642eb3bdf6ec66719da32f81e1c4a8f6f0f731d83f"
+  }
+ ]
+}

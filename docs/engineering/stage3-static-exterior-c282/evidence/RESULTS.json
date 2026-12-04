@@ -17,7 +17,7 @@
   "PRESERVATION.json": "8c8d93207826fcb1f9f933502d59970ab1aea32119ab082b6eeba3399159ff01",
   "NONCAR.json": "47b4d17c6ceafe457683443cfbedf8e772af6fa494fa5db606d54958b394bf3c",
   "NONCAR-CHECKS.json": "9256b152eb39755de2ae8779c72abf1228b28734aa41c2aa4ecd308f51c5b5d9",
-  "CHECKS.json": null,
+  "CHECKS.json": "42052088c3f380a8c5f471446d2282341fc2a38ec9ab4ba4508c6297286aae80",
   "review/REVIEW-RESULTS.json": "442a779ca424205a5e0a3c33292510b302bcdfc44f157759082ec00d08ee95fa",
   "review/REVIEW-2-RESULTS.json": "394a86c6eb71fb3efce9c6856dd94dccfa2555fa30c8b162141b0a9c4633d867",
   "review/REVIEW-3-RESULTS.json": null
@@ -796,11 +796,64 @@
   {
    "kind": "checks",
    "name": "The required checks (TASK-039)",
-   "outcome": "pending",
-   "reads": [],
-   "pending_records": [
-    "evidence/CHECKS.json"
+   "outcome": "pass",
+   "reads": [
+    {
+     "file": "evidence/CHECKS.json",
+     "field": "baseline.no_new_or_worsened_failure",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/CHECKS.json",
+     "field": "other_checks_at_the_candidate[tools/chat_workflow.py check].result",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/CHECKS.json",
+     "field": "other_checks_at_the_candidate[the documentation verifier].result (superseded by the documentation verifier at the decision)",
+     "value": "failed",
+     "holds": true
+    },
+    {
+     "file": "evidence/CHECKS.json",
+     "field": "other_checks_at_the_candidate[the scope's check tests].result",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/CHECKS.json",
+     "field": "other_checks_at_the_candidate[the swatch test with the visual profile].result",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/CHECKS.json",
+     "field": "other_checks_at_the_candidate[the session tooling's tests].result",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/CHECKS.json",
+     "field": "other_checks_at_the_candidate[tools/check_authoring.py (the interface's protocol cases with the renderer)].result",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/CHECKS.json",
+     "field": "other_checks_at_the_candidate[the documentation verifier at the decision].result",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/CHECKS.json",
+     "field": "other_checks_at_the_candidate[tools/chat_workflow.py check at the decision].result",
+     "value": "passed",
+     "holds": true
+    }
    ],
+   "pending_records": [],
    "findings": []
   }
  ]

@@ -166,7 +166,7 @@ def main(argv=None) -> int:
     first_clean = not (new_problems or regressions or removed or steps_new or record["baseline"]["added_tests"]["not_passing"])
     record["baseline"]["result"] = ("passed (known baseline only); nothing new or worsened" if first_clean else
                                     "the first run has new results (see the lists above); the rerun after the fix shows the "
-                                    "known baseline only and passes the steps that were new" if clean else
+                                    "known baseline only; the steps that were new pass there or in a later check (rerun_after_fix)" if clean else
                                     "new or worsened results: see the lists above")
     record["baseline"]["no_new_or_worsened_failure"] = clean and same_code
     text = json.dumps(record, indent=1) + "\n"

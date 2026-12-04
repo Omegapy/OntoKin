@@ -323,5 +323,30 @@ The non-car result is a transfer check on one small object.
 
 ## Checks of the candidate
 
-Pending: TASK-039, the routine driver with `--full` at `30c1c378` in the clean detached checkout `c282-check`
-([evidence/CHECKS.json](evidence/CHECKS.json) when written).
+[evidence/CHECKS.json](evidence/CHECKS.json), compared with main's recorded run (C281's code-final run at
+`0f2731c1`, whose code equals main's at `69b5bbfd`, on the same Mac). The product code is final at `30c1c378`;
+later commits change records and the scope's own scripts only.
+
+- **The routine driver with `--full`** at `30c1c378` in the clean detached checkout `c282-check`: 5,403 unit
+  tests against main's 5,345. It failed:
+  - by main's four known baseline results (one failure, three skips, the same IDs and reasons);
+  - by the documents step, which main passes: PLAN.md linked to the plan tracker under `Implementation_Plans/`,
+    which the driver's isolated workspace does not copy;
+  - by two new skips of this scope's own pair cases, which look for the pinned Blender beside the repository and
+    do not find it in that workspace.
+- **The fix and the rerun.** PLAN.md names the tracker's path as code (`645a5c79`). The default profile ran again
+  at `645a5c79`, with `C276_BLENDER` naming the pinned Blender. Its unit tests show main's known baseline only:
+  the two pair cases pass, and there is no regression and no new failure, error or skip. Its documents step
+  failed only on REPORT.md's links to DECISION.md and evidence/CHECKS.json, which did not yet exist. The
+  documentation verifier passed at `adb0e62c`, once both existed. A first attempt of that rerun was stopped
+  after a minute, to add `C276_BLENDER`, and is kept (`driver-645a5c79`).
+- **Other checks**:
+  - `tools/check_authoring.py`: 349 tests and the render steps, none skipped; the interface's protocol cases
+    run through the adapter;
+  - the scope's check, swatch and session-tool tests, the swatch test with the visual profile;
+  - `tools/chat_workflow.py check`;
+  - the documentation verifier.
+- **Result.** Nothing is new or worsened against main once the scope's own documents fault was fixed
+  (`baseline.no_new_or_worsened_failure` true). The Agent/0.5 check does not apply: no Agent/0.5 file changed.
+- **Notices.** The `--full` run started without a notice of its own before it (finding 10). Each later run was
+  announced in a message of its own.
