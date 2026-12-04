@@ -152,17 +152,19 @@ unitless height refused (`OKL-E-UNIT`) and then 1,500 mm; the stale revision ref
 the clearance 150 mm. No part that must stay changed in any exercise.
 
 Three findings are recorded there. The successors carry the model's names. The replacement's `set` repeats the
-carried bindings. The stale recovery used the revision the refusal named, with no `reconcile` call between.
+carried bindings. The stale recovery used the revision the refusal named. Between the refusal and the recovery
+the model made one call, an `inspect` (call 14), and no `reconcile` or `state`.
 Exercise 5 does not count toward the two structural successes, so the path difference changes no count.
 
 ### The views
 
 [evidence/VIEWS.json](evidence/VIEWS.json): every image is bound to its GLB, and every exercise's pair shares one
 framing, fitted on the line's largest envelope. The first run refitted the framing for the taller revisions, and
-its record is kept as [evidence/VIEWS-RUN-1.json](evidence/VIEWS-RUN-1.json). The author's assessment passes every
-criterion of the rubric. It records the SL control finding, the low contrast of the red tail lamps on red paint,
-and the Unreal streaks ([evidence/VISUAL-ASSESSMENT.md](evidence/VISUAL-ASSESSMENT.md)). The reviewer forms its own
-verdicts.
+its record is kept as [evidence/VIEWS-RUN-1.json](evidence/VIEWS-RUN-1.json). The author's assessment first
+passed every criterion of the rubric. After the review's finding R1 it fails Openings: the line at the closing
+ends ([evidence/VISUAL-ASSESSMENT.md](evidence/VISUAL-ASSESSMENT.md), "After the review"). It also records the SL
+control finding, the low contrast of the red tail lamps on red paint, and the Unreal streaks. The reviewer's
+verdicts agree: eight criteria pass and Openings fails ([evidence/review/REVIEW.md](evidence/review/REVIEW.md)).
 
 ### Destinations
 
@@ -257,8 +259,8 @@ The non-car result is a transfer check on one small object.
     5 → 14). PREPARED-PROJECT.md's digest table is malformed: three digests stand in one cell. Both files were
     committed before the judgment and keep their bytes; this report corrects them here.
 13. **An answer's size depends on the host's path** (review advisory A9). `result_bytes` includes the output
-    directory's absolute path, so the reviewer's replays measured 5 bytes less. The largest answer is 5,628 bytes
-    against 16,384, so no outcome depends on it.
+    directory's absolute path, so the reviewer's replays measured 5 bytes less. The largest replayed answer is
+    2,228 bytes against 16,384 (MEASURES.json), so no outcome depends on it.
 14. **The exercise judge's first record** listed only the mutating calls between exercise 5's refusal and its
     recovery. It is kept (EXERCISES-RUN-1.json); the judge now lists every call (review finding R2; EXERCISES.md).
 

@@ -57,7 +57,7 @@ run. Every outcome and both structural-success fields are the same.
 | A6 | Recorded. The pairs were judged from the views of [../VIEWS.json](../VIEWS.json) under one framing, not from the model's `compare_with` images, and exercise 5 has no preview of its own. The model's previews are its working views, and their use is in ACCOUNT.md. This is how the criteria judge the pairs, so nothing changes |
 | A7 | Accepted. The result table now labels an exercise's fields by its index in `exercises` |
 | A8 | Accepted. The result table now also reads each control's `unviolated_passes`. All seven are true in CONTROLS.json, so no outcome changes. `controls.py` itself is not changed, and the table carries the check |
-| A9 | Recorded. An answer's `result_bytes` holds the output directory's absolute path, so it depends on the host's path length (5 bytes here). The largest answer is 5,628 bytes against 16,384, so no outcome depends on it. It is a finding for the interface and is listed in REPORT.md's findings |
+| A9 | Recorded. An answer's `result_bytes` holds the output directory's absolute path, so it depends on the host's path length (5 bytes here). The largest replayed answer is 2,228 bytes against 16,384 (MEASURES.json), so no outcome depends on it. *(Corrected after the second reading, R3 (d); the first answer gave 5,628 bytes, the largest readiness inspection.)* It is a finding for the interface and is listed in REPORT.md's findings |
 
 ## What the reviewer is asked to read again
 
