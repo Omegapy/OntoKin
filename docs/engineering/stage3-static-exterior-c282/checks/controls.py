@@ -15,7 +15,7 @@ generator's text with one change inside one class (``violate``), and delivered f
 | G1 | the nose's closure declared at a half gap of 0.30 mm against the source's 0.125 mm (C281's form) | G1 fails |
 | SB | the hood's cowl section 0.05 mm forward (``Hood``), the cabin's in place | SB fails at the cowl, on the delivered mesh and on the sidecar's curves |
 | GZ | the windshield's outset moved inside the panel: ``+ 2[mm]`` to ``- 2[mm]`` (``Windshield``) | GZ fails for the windshield: outset below 0, edge not covered from outside |
-| LP | each head lamp set back 85 mm in place of 45 mm (``HeadLamp``), behind the bumper's face | LP fails for both head lamps: not proud of the face, centre off its place |
+| LP | each head lamp set back 85 mm in place of 30 mm (``HeadLamp``), behind the bumper's face | LP fails for both head lamps: not proud of the face, centre off its place |
 | PR | exercise 1's edit with the rear overhang also moved, 850 to 860 mm, judged against exercise 1's declaration | PR fails: parts that must stay (the rear quarter, the rear window, the rear wheels) change |
 | SL | the copy without its two closure strips (``--slot``), measured at the slot's column under both framings | its mean dip exceeds its noise in both framings (``control_fails``) |
 
@@ -49,7 +49,7 @@ VIOLATIONS = {
     "B2": ("Hood", r'(section\("front-arch-\d", )self\.front_axle_station', r"\1self.front_axle_station + 1[mm]", 5),
     "SB": ("Hood", r'(section\("cowl", self\.front_axle_station - self\.arch_radius - 120\[mm\])', r"\1 + 0.05[mm]", 1),
     "GZ": ("Windshield", r" \+ 2\[mm\]", " - 2[mm]", 10),
-    "LP": ("HeadLamp", r"self\.front_overhang - 45\[mm\]", "self.front_overhang - 85[mm]", 1),
+    "LP": ("HeadLamp", r"self\.front_overhang - 30\[mm\]", "self.front_overhang - 85[mm]", 1),
 }
 
 

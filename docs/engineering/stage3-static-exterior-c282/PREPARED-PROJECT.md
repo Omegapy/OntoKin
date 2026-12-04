@@ -28,10 +28,10 @@ given to the model.
 
 | Item | Value |
 | --- | --- |
-| `bundle.json` SHA-256 | `442d8ca30a69fabab201e98619d27d44190b4f7233da0d5d90ed2b0313ac568b` |
-| `main.ok` SHA-256 | `b6f5b155ca52bc6f4ba30a8633ba29d33754ce79fe4a944911cd8f5ed676331b` |
-| Program revision accepted at creation through the concise interface (`python -m ontokin.authoring create`, scratch store) | `sha256:03afd5b180e9717fdcfa6d34586c15a8e91c379ecb0a8ffb06b276da9572a99c` |
-| The assembled copy's `bundle.json` SHA-256 | `f62d37e1554c3c55812e030bf11fa42863f9ebfda6216b6cb00e6cbb7557125e` |
+| `bundle.json` SHA-256 | `dbf845e99b64675e3bf9fb100cc1374db3c67eaf6c649791b9598c060cff8462` |
+| `main.ok` SHA-256 | `5bbca84bca681a619264db8f169b9e14ee379b17bdfcbf6cc9d375fa20c0264f` |
+| Program revision accepted at creation through the concise interface (`python -m ontokin.authoring create`, scratch store) | `sha256:821fd38a2d5f9a011d9afee47b40e9497b8506d306152b369cdbbab93358635a` |
+| The assembled copy's `bundle.json` SHA-256 | `3d493f398b14cf6fc73cc90c398357bda3790bbe2ec2f83a3b2d2d50a42e8684` |
 
 These are the values after the repair that followed the first readiness run (READINESS.md;
 EXTERIOR-DESIGN.md, "Repairs after the first readiness run"). Before it, at `e0b60510`, they were

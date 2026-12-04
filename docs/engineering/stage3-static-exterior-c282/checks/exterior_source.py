@@ -56,11 +56,10 @@ KNOT_ANGLE = 37
 KNOT_REACH = 1.08
 END_HEIGHT = 0.45
 QUALITY = (29, 29)
-# Panels whose deviation bound (tools/parametric_deviation_bound.py) would exceed 1.0 mm at 29 section divisions get
-# more, so that it stays under 1.0 mm up to the largest configuration: the cabin (readiness run 1: 1.178 mm at 29)
-# and the two bumpers, whose closing spans turn the whole corner in plan (1.37 mm at 29). Their segment divisions,
-# which tessellate the sections that they share with their neighbours, stay at 29.
-PANEL_QUALITY = {"cabin": (29, 37), "front-bumper": (29, 45), "rear-bumper": (29, 45)}
+# The cabin's quality: 37 section divisions, so that its deviation bound (tools/parametric_deviation_bound.py) stays
+# under 1.0 mm up to the largest configuration (readiness run 1: 1.178 mm at 29); its segment divisions, which
+# tessellate the sections that it shares with the rear quarter and the hood, stay at 29.
+PANEL_QUALITY = {"cabin": (29, 37)}
 OUTSET = 0.002                         # the glazing's distance outside the panel (m)
 OVERLAP = 0.006                        # the glazing's reach past the opening's knot edges (m)
 PAINT_DEFAULT = "rgba(0.1, 0.22, 0.42, 1)"
@@ -105,6 +104,32 @@ def end(top: float, shoulder: float, side: float, arch: float, rocker: float, fl
             "floor-outer": (gap, mm(floor + 0.002)), "floor-centre": (gap, mm(floor))}
 
 
+ROUND_NARROWING = 0.85                 # the rounding section's x, as a fraction of the nose's (tail's)
+ROUND_HEIGHT = 0.5                     # its height, this fraction of the way from the nose's (tail's) to the closure's
+
+
+def rounded(section: dict, closure: dict) -> dict:
+    """The rounding section between the nose (tail) and its closure: narrowed in x, its heights part of the way down.
+
+    A height that is a literal at both ends is written as one literal, so that the source stays short (every term of
+    it is counted in every request).
+    """
+    def literal(text):
+        return float(text[:-4]) / 1000 if re.fullmatch(r"-?[0-9.]+\[mm\]", text) else None
+
+    def height(a: str, b: str) -> str:
+        if literal(a) is not None and literal(b) is not None:
+            return mm((1 - ROUND_HEIGHT) * literal(a) + ROUND_HEIGHT * literal(b))
+        if literal(b) is not None:
+            return f"{1 - ROUND_HEIGHT!r} * {a} + {mm(ROUND_HEIGHT * literal(b))}"
+        return f"{1 - ROUND_HEIGHT!r} * ({a}) + {ROUND_HEIGHT} * ({b})"
+    def across(x: str) -> str:
+        if x == "0[m]":
+            return x
+        return mm(ROUND_NARROWING * literal(x)) if literal(x) is not None else f"{ROUND_NARROWING} * ({x})"
+    return {k: (across(x), height(y, closure[k][1])) for k, (x, y) in section.items()}
+
+
 def arch_rows(axle: str):
     """C281's arch: legs, two knots on the outer circle, the crown at the axle (hub height = tire radius)."""
     leg = "self.arch_leg"
@@ -135,7 +160,11 @@ def stations() -> dict:
     panels begin and end at those sections with one-sided tangents, so a narrowed nose or tail clamps its own knotwise
     tangent to three times a short x step and the span towards it sags below half its end slope (row O2, readiness
     run 1: ratio 0.316). With equal x the step is zero, the x tangent there is zero, and the closing span alone turns
-    the bumper's corner in plan.
+    the bumper's corner in plan, through a rounding section (``rounded``) 50 mm from the closure. With the whole turn in
+    one closing span, the surface curved so sharply just past the nose that the pinned Blender's import of the custom
+    normals moved a corner normal by 0.18 degrees (its import check allows 0.1, so every preview failed), and the
+    bumpers' deviation bound rose to 1.37 mm. The rounding section starts the turn with zero curvature at the nose and
+    halves each span's share of it.
     """
     out = {"tail-closure": ("0[m]", end(0.84, 0.81, 0.60, 0.38, 0.29, 0.24)),
            "tail": ("120[mm]", lower(0.90, 0.15, 0.86)),
@@ -158,6 +187,8 @@ def stations() -> dict:
     out["bumper"] = (f"{a} + self.front_overhang - 300[mm]", lower(0.82, 0.16, 0.80))
     out["nose"] = (f"{a} + self.front_overhang - 120[mm]", lower(0.78, 0.16, 0.75))
     out["nose-closure"] = (f"{a} + self.front_overhang", end(0.74, 0.71, 0.56, 0.36, 0.27, 0.22))
+    out["nose-round"] = (f"{a} + self.front_overhang - 50[mm]", rounded(out["nose"][1], out["nose-closure"][1]))
+    out["tail-round"] = ("50[mm]", rounded(out["tail"][1], out["tail-closure"][1]))
     for _, section in out.values():
         section["crown"] = (CROWN, section["top-centre"][1])
     return out
@@ -197,7 +228,7 @@ def mirrored(name: str, loft: str, boundary="top-centre") -> str:
 
 # The five painted panels: section names, knots, openings.
 PANELS = {
-    "rear-bumper": (["tail-closure", "tail", "rear-bumper"], KNOTS, ()),
+    "rear-bumper": (["tail-closure", "tail-round", "tail", "rear-bumper"], KNOTS, ()),
     "rear-quarter": (["rear-bumper"] + REAR_ARCH + ["rear-joint"], CROWNED,
                      (("rear-window", "rear-arch-2", "rear-arch-4", "crown", "top-edge"),
                       ("rear-arch", "rear-arch-0", "rear-arch-4", "arch", "floor-outer"))),
@@ -205,7 +236,7 @@ PANELS = {
               CROWNED, (("side-window", "side-glass-rear", "side-glass-front", "top-edge", "shoulder"),
                         ("windshield", "roof-front", "windshield-low", "crown", "top-edge"))),
     "hood": (["cowl"] + FRONT_ARCH + ["bumper"], KNOTS, (("front-arch", "front-arch-0", "front-arch-4", "arch", "floor-outer"),)),
-    "front-bumper": (["bumper", "nose", "nose-closure"], KNOTS, ()),
+    "front-bumper": (["bumper", "nose", "nose-round", "nose-closure"], KNOTS, ()),
 }
 
 
@@ -325,8 +356,8 @@ LAMP_RADIUS = 0.07
 LAMP_TURN = 10.0
 LAMPS = {
     "head": ("HeadLamp", "head-lamp", LAMP_CLEAR, "self.half_width - 350[mm]", "620[mm]",
-             "self.front_axle_station + self.front_overhang - {setback}", 0.045, 1),
-    "tail": ("TailLamp", "tail-lamp", LAMP_RED, "self.half_width - 330[mm]", "700[mm]", "{setback}", 0.04, -1),
+             "self.front_axle_station + self.front_overhang - {setback}", 0.03, 1),
+    "tail": ("TailLamp", "tail-lamp", LAMP_RED, "self.half_width - 330[mm]", "700[mm]", "{setback}", 0.025, -1),
 }
 
 

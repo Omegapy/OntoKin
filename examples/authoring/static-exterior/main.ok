@@ -25,7 +25,7 @@ public class FrontBumper @ "front-bumper" {
     public param ground_clearance @ "ground-clearance": Length = 140[mm];
     public param closure_gap @ "closure-gap": Length = 0.25[mm];
     public param paint @ "paint": Color = rgba(0.1, 0.22, 0.42, 1);
-    geometry = mirror("front-bumper-whole", section_loft("front-bumper", "open_surface", "none", 29, 45,
+    geometry = mirror("front-bumper-whole", section_loft("front-bumper", "open_surface", "none", 29, 29,
         material("paint", self.paint, 0.0, 0.35),
         section("bumper", self.front_axle_station + self.front_overhang - 300[mm], cubic_profile("open",
                 knot("top-centre", vec3(0[m], 820[mm], 0[m]), "bounded"),
@@ -45,6 +45,15 @@ public class FrontBumper @ "front-bumper" {
                 knot("rocker", vec3(self.half_width - 25[mm], 220[mm], 0[m]), "bounded"),
                 knot("floor-outer", vec3(self.half_width - 250[mm], self.ground_clearance, 0[m]), "bounded"),
                 knot("floor-centre", vec3(0.3[mm], self.ground_clearance, 0[m]), "bounded")), "knotwise"),
+        section("nose-round", self.front_axle_station + self.front_overhang - 50[mm], cubic_profile("open",
+                knot("top-centre", vec3(0[m], 760[mm], 0[m]), "bounded"),
+                knot("top-edge", vec3(0.85 * (self.half_width - 160[mm]), 760[mm], 0[m]), "bounded"),
+                knot("shoulder", vec3(0.85 * (self.half_width - 35[mm]), 730[mm], 0[m]), "bounded"),
+                knot("side", vec3(0.85 * (self.half_width), 640[mm], 0[m]), "bounded"),
+                knot("arch", vec3(0.85 * (self.half_width - 4[mm]), 350[mm], 0[m]), "bounded"),
+                knot("rocker", vec3(0.85 * (self.half_width - 25[mm]), 245[mm], 0[m]), "bounded"),
+                knot("floor-outer", vec3(0.85 * (self.half_width - 250[mm]), 0.5 * self.ground_clearance + 111[mm], 0[m]), "bounded"),
+                knot("floor-centre", vec3(0.255[mm], 0.5 * self.ground_clearance + 110[mm], 0[m]), "bounded")), "knotwise"),
         section("nose-closure", self.front_axle_station + self.front_overhang, cubic_profile("open",
                 knot("top-centre", vec3(0[m], 740[mm], 0[m]), "bounded"),
                 knot("top-edge", vec3(self.closure_gap / 2, 740[mm], 0[m]), "bounded"),
@@ -362,7 +371,7 @@ public class RearBumper @ "rear-bumper" {
     public param ground_clearance @ "ground-clearance": Length = 140[mm];
     public param closure_gap @ "closure-gap": Length = 0.25[mm];
     public param paint @ "paint": Color = rgba(0.1, 0.22, 0.42, 1);
-    geometry = mirror("rear-bumper-whole", section_loft("rear-bumper", "open_surface", "none", 29, 45,
+    geometry = mirror("rear-bumper-whole", section_loft("rear-bumper", "open_surface", "none", 29, 29,
         material("paint", self.paint, 0.0, 0.35),
         section("tail-closure", 0[m], cubic_profile("open",
                 knot("top-centre", vec3(0[m], 840[mm], 0[m]), "bounded"),
@@ -373,6 +382,15 @@ public class RearBumper @ "rear-bumper" {
                 knot("rocker", vec3(self.closure_gap / 2, 290[mm], 0[m]), "bounded"),
                 knot("floor-outer", vec3(self.closure_gap / 2, 242[mm], 0[m]), "bounded"),
                 knot("floor-centre", vec3(self.closure_gap / 2, 240[mm], 0[m]), "bounded")), "square"),
+        section("tail-round", 50[mm], cubic_profile("open",
+                knot("top-centre", vec3(0[m], 870[mm], 0[m]), "bounded"),
+                knot("top-edge", vec3(0.85 * (self.half_width - 150[mm]), 870[mm], 0[m]), "bounded"),
+                knot("shoulder", vec3(0.85 * (self.half_width - 35[mm]), 835[mm], 0[m]), "bounded"),
+                knot("side", vec3(0.85 * (self.half_width), 660[mm], 0[m]), "bounded"),
+                knot("arch", vec3(0.85 * (self.half_width - 4[mm]), 360[mm], 0[m]), "bounded"),
+                knot("rocker", vec3(0.85 * (self.half_width - 25[mm]), 255[mm], 0[m]), "bounded"),
+                knot("floor-outer", vec3(0.85 * (self.half_width - 250[mm]), 0.5 * self.ground_clearance + 121[mm], 0[m]), "bounded"),
+                knot("floor-centre", vec3(0.255[mm], 0.5 * self.ground_clearance + 120[mm], 0[m]), "bounded")), "knotwise"),
         section("tail", 120[mm], cubic_profile("open",
                 knot("top-centre", vec3(0[m], 900[mm], 0[m]), "bounded"),
                 knot("top-edge", vec3(self.half_width - 150[mm], 900[mm], 0[m]), "bounded"),
@@ -675,7 +693,7 @@ class HeadLamp @ "head-lamp" {
     public follow mounting @ "mounting" {
         parent = self.parent_frame;
         child = self;
-        offset = pose(self.parent_frame, self.offset + vec3(self.side * (self.half_width - 350[mm]), 620[mm], self.front_axle_station + self.front_overhang - 45[mm]),
+        offset = pose(self.parent_frame, self.offset + vec3(self.side * (self.half_width - 350[mm]), 620[mm], self.front_axle_station + self.front_overhang - 30[mm]),
             quat(0.704416026403, 0.704416026403, 0.061628416716 * self.side, -0.061628416716 * self.side));
     }
 }
@@ -695,7 +713,7 @@ class TailLamp @ "tail-lamp" {
     public follow mounting @ "mounting" {
         parent = self.parent_frame;
         child = self;
-        offset = pose(self.parent_frame, self.offset + vec3(self.side * (self.half_width - 330[mm]), 700[mm], 40[mm]),
+        offset = pose(self.parent_frame, self.offset + vec3(self.side * (self.half_width - 330[mm]), 700[mm], 25[mm]),
             quat(0.704416026403, -0.704416026403, -0.061628416716 * self.side, -0.061628416716 * self.side));
     }
 }

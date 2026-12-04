@@ -25,9 +25,9 @@ class keys (``front-bumper``, ``hood``, ``cabin``, ``rear-quarter``, ``rear-bump
 - **B2**: the hood's ``front-arch`` at the front axle and the rear quarter's ``rear-arch`` at the rear axle, each
   centred at the hub height (``tire_radius``), with the crown clearance and the minimum clearance.
 - **S1**: the extents of the five panels and the two closure strips about the centre plane.
-- **O1, O2** by region, covering every interior section of the five panels once: the nose (front bumper), the hood
-  (the front arch's five sections), the roof and the windshield (cabin), the rear window and the deck (rear quarter),
-  the tail (rear bumper).
+- **O1, O2** by region, covering every interior section of the five panels once: the nose with its rounding section
+  (front bumper), the hood (the front arch's five sections), the roof and the windshield (cabin), the rear window and
+  the deck (rear quarter), the tail with its rounding section (rear bumper).
 - **G1, G2** and the closing span's self-intersection at the nose's and the tail's closing ends, with the declared
   half gap ``closure_gap / 2``.
 """
@@ -39,13 +39,13 @@ HOOD_TOP_M = 0.900          # the cowl section's top (exterior_source.stations: 
 FRONT_BUMPER_TOP_M = 0.820  # the bumper section's top, the front bumper's highest knot
 REAR_BUMPER_TOP_M = 0.940   # the rear-bumper section's top, the rear bumper's highest knot
 REGIONS = (
-    ("nose", "front", ("nose",)),
+    ("nose", "front", ("nose", "nose-round")),
     ("hood", "hood", ("front-arch-0", "front-arch-1", "front-arch-2", "front-arch-3", "front-arch-4")),
     ("roof", "cabin", ("side-glass-rear", "side-glass-front", "roof-front")),
     ("windshield", "cabin", ("windshield-high", "windshield-low")),
     ("rear window", "quarter", ("rear-arch-2", "rear-arch-3", "rear-arch-4")),
     ("deck", "quarter", ("rear-arch-0", "rear-arch-1")),
-    ("tail", "rear", ("tail",)),
+    ("tail", "rear", ("tail-round", "tail")),
 )
 CLOSURES = (("nose closure", "front", "nose-closure"), ("tail closure", "rear", "tail-closure"))
 PAIRED = (("front end: front bumper and hood at the bumper section", ("front", "bumper"), ("hood", "bumper")),
