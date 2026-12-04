@@ -536,7 +536,7 @@ public class WheelSet @ "wheel-set" {
 }
 
 // The prepared variant (exercise 2): the same placement and the same nominal tire on another rim, with a wider
-// barrel, a higher flange, the disc set further in and a dished face.
+// barrel, a higher flange, the disc set further in and a deeper dish (C277: 18 mm).
 public class WheelSetDished @ "wheel-set-dished" {
     public param parent_frame @ "parent-frame": FrameRef = world;
     public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
@@ -560,7 +560,7 @@ public class WheelSetDished @ "wheel-set-dished" {
         rim_width = 178[mm];
         flange_height = 16[mm];
         disc_offset = 12[mm];
-        dish_depth = -28[mm];
+        dish_depth = 30[mm];
     }
     public part tire @ "tire": comp.Tire {
         axle_frame = self.frame;

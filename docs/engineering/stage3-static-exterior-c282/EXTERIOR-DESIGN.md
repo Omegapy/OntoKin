@@ -231,13 +231,17 @@ Its rim differs:
 
 | Rim parameter | Value |
 | --- | --- |
-| `rim_width` | 178 mm |
-| `flange_height` | 16 mm |
-| `disc_offset` | 12 mm |
-| `dish_depth` | −28 mm (a dished face) |
+| `rim_width` | 178 mm (C277: 165 mm) |
+| `flange_height` | 16 mm (C277: 12 mm) |
+| `disc_offset` | 12 mm (C277: 40 mm) |
+| `dish_depth` | 30 mm (a deeper dish than C277's 18 mm) |
 
 Exercise 2 replaces each `WheelSet` with it through `replace`, which gives the new part a new name and
-key (DEC-008, DEC-009).
+key (DEC-008, DEC-009). A first value, a dish depth of −28 mm, put the face's knot behind the disc's rear
+line and folded the profile. The service refused the replacement (`OKL-E-PARAMETRIC-VALIDITY`), and the
+early measurement found it (TASK-008). The face's knot stands at `disc_offset + 5 mm + dish_depth`, which
+must stay in front of the disc's rear knots at `disc_offset − 5 mm`, so a dish depth below −10 mm folds the
+profile.
 
 ## Materials (DEC-006)
 
@@ -283,23 +287,40 @@ CLOSING-CONSTRUCTION.md's.
 
 ## Counts of the chosen division (DEC-016)
 
-These are the first assembled copy's counts, with C279's harness. The ordinary ceiling is 100,000.
+Measured with C279's counting harness in its ordinary mode: the service's own budgets, with no ceiling
+raised. The run is [measure/early_measures.py](measure/early_measures.py) and its record is
+[evidence/EARLY-MEASURES.json](evidence/EARLY-MEASURES.json). The run builds the exterior from the starting
+project as the model would: 14 `instantiate` actions, the ten components, then the four wheels. It then
+makes DEC-009's edits on one line of revisions. Every request succeeded within the ordinary ceiling of
+100,000 operations and 30,000 ms. The largest is 87,259.
 
 | Request | Counted operations |
 | --- | ---: |
-| create | 28,178 |
-| wheelbase edit, before the narrow repair | 113,186 |
-| wheelbase edit, with the narrow repair ([COMPILE-HANDOVER.md](COMPILE-HANDOVER.md)) | 85,750 |
-| height edit, with the narrow repair | 85,750 |
-| export | 55,616 |
+| create of the starting project | 16,213 |
+| first construction action (FrontBumper) | 49,817 |
+| last construction action (the fourth wheel, on the 29 objects before it) | 85,116 |
+| wheelbase 2,600 → 2,700 mm (exercise 1) | 87,226 |
+| replacement of `wheel_front_left` by `WheelSetDished` (exercise 2) | 87,253 |
+| paint (exercise 3) | 87,259 |
+| overall height 1,500 mm (exercise 4's recovery) | 87,259 |
+| export of the constructed revision | 56,600 |
 
-The repair's split of the wheelbase edit:
+An edit splits into preparing (~30,600), validation (~28,700) and the comparison (~28,000). Before the
+narrow repair ([COMPILE-HANDOVER.md](COMPILE-HANDOVER.md)) the comparison compiled the candidate a second
+time. The host's engineering copy's wheelbase edit then counted 113,186; with the repair it counts 85,750.
 
-| Phase | Operations |
-| --- | ---: |
-| prepare | 30,074 |
-| validate | 28,176 |
-| comparison | 27,498 |
+The tessellation of the constructed revision (31 objects), beside the limits of `ontokin/parametric`:
 
-The complete set of measures, with each construction action, the replacement, the tessellation and
-the result sizes, is [evidence/EARLY-MEASURES.json](evidence/EARLY-MEASURES.json) (TASK-008).
+| Measure | Value | Limit |
+| --- | ---: | ---: |
+| tessellation units | 1,138,300 | 4,000,000 |
+| triangles in the scene | 645,408 | 2,000,000 |
+| triangles of the largest geometry (the cabin) | 151,380 | 200,000 |
+| mesh memory | 13,659,504 B | 268,435,456 B |
+| GLB | 16,363,844 B | 268,435,456 B |
+
+The lamps were measured against their bumpers' faces in the delivered GLB, along the car's length at each
+lens's centre. Each head lamp stands 22.92 mm proud of the front bumper's face and
+reaches 47.74 mm behind it. Each tail lamp stands 27.92 mm proud of
+the rear bumper's face and reaches 42.74 mm behind it. So each lens shows and is set
+into its panel.
