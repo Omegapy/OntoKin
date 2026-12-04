@@ -19,6 +19,7 @@ import os
 from pathlib import Path
 import sqlite3
 import tempfile
+import time
 import unittest
 
 from authoring_support import ROOT, variant_housing_bundle
@@ -38,7 +39,8 @@ def record(case: str, **observed) -> None:
 
 
 class Adapter:
-    def __init__(self, *, fault_plan: dict | None = None, bundle: dict | None = None):
+    def __init__(self, *, fault_plan: dict | None = None, bundle: dict | None = None,
+                 tool_timeout: float | None = None):
         self._dir = tempfile.TemporaryDirectory(prefix="c277-mcp-construction-")
         self.base = Path(self._dir.name)
         bundle = bundle or json.loads(BUNDLE.read_text(encoding="utf-8"))
@@ -47,6 +49,8 @@ class Adapter:
         if fault_plan is not None:
             (self.base / "faults.json").write_text(json.dumps(fault_plan), encoding="utf-8")
             extra += ["--fault-plan", str(self.base / "faults.json")]
+        if tool_timeout is not None:
+            extra += ["--tool-timeout", str(tool_timeout)]
         self.client = StdioClient.start(store=self.base / "store", project="housing", outputs=self.base / "out",
                                         extra=extra, env={"PATH": "/usr/bin:/bin", "ONTOKIN_AUTHOR_EXECUTED_CASES": "1"},
                                         cwd=ROOT)
@@ -221,11 +225,53 @@ class ReplacementCases(unittest.TestCase):
         self.assertEqual(reconciled["outcome"], "accepted", reconciled)
         stored = adapter.stored()
         again = self.replace(adapter, "knob-lost", base=start)
+        # The fault plan loses every answer to knob-lost, so the repeated call is unknown again; the
+        # service answered it with the first call's edit, which reconcile names, and applied nothing.
+        self.assertEqual((again["outcome"], again["reason"], again["request_id"]), ("unknown", "lost", "knob-lost"),
+                         again)
+        again_reconciled = adapter.tool("reconcile", {"request_id": "knob-lost"})
+        self.assertEqual(again_reconciled["outcome"], "accepted", again_reconciled)
+        self.assertEqual(again_reconciled["edit_revision"], reconciled["edit_revision"])
+        self.assertEqual(reconciled["edit_revision"], stored["accepted"])
         self.assertEqual(adapter.stored(), stored)
         self.assertEqual(list(stored_parts(adapter)).count("knob"), 1)
         self.assertNotIn("dial", stored_parts(adapter))
         record("replace-retry", first=first["outcome"], reconciled=reconciled["outcome"], repeated=again.get("outcome"),
                applied_once=True)
+
+    def test_a_replacement_past_the_call_limit_is_unknown_with_its_request_id(self):
+        # The adapter's own limit (review finding 7, as edit): the base validation and the edit each take
+        # 2.5 s, under the service call's limit (3 s) but together past the tool's (5 s).
+        adapter = self.adapter(fault_plan={"delay": {"knob-slow#base": 2.5, "knob-slow": 2.5}}, tool_timeout=5)
+        start = adapter.accepted()
+        result = self.replace(adapter, "knob-slow", base=start)
+        self.assertEqual(result["error"]["code"], "timeout", result)
+        self.assertEqual((result["outcome"], result["request_id"]), ("unknown", "knob-slow"), result)
+        self.assertIn("reconcile", result["error"]["next"])
+        time.sleep(1.0)
+        reconciled = adapter.tool("reconcile", {"request_id": "knob-slow"})
+        self.assertEqual(reconciled["outcome"], "accepted", reconciled)
+        self.assertNotIn("dial", stored_parts(adapter))
+        record("replace-timeout", outcome=result["outcome"], request_id=result["request_id"],
+               reconciled=reconciled["outcome"])
+
+    def test_a_cancelled_replacement_is_forwarded_and_reconciled(self):
+        adapter = self.adapter(fault_plan={"delay": {"knob-cancel": 3}}, tool_timeout=10)
+        accepted = adapter.accepted()
+        adapter.client.send({"jsonrpc": "2.0", "id": 500, "method": "tools/call", "params": {
+            "name": "replace", "arguments": {"request_id": "knob-cancel", "expected_revision": accepted, **KNOB}}})
+        time.sleep(0.5)
+        adapter.client.send({"jsonrpc": "2.0", "method": "notifications/cancelled",
+                             "params": {"requestId": 500, "reason": "test"}})
+        time.sleep(4)
+        self.assertFalse(any(m.get("id") == 500 for m in adapter.client.unsolicited))
+        forwarded = [json.loads(line) for line in adapter.client.stderr_text().splitlines()
+                     if '"cancel-forwarded"' in line]
+        self.assertEqual([(f["tool"], f["request_id"]) for f in forwarded], [("replace", "knob-cancel")], forwarded)
+        reconciled = adapter.tool("reconcile", {"request_id": "knob-cancel"})
+        self.assertIn(reconciled["outcome"], ("accepted", "cancelled", "not_found"))
+        self.assertEqual(adapter.accepted() != accepted, reconciled["outcome"] == "accepted")
+        record("replace-cancelled", forwarded=True, reconciled=reconciled["outcome"])
 
     def test_a_stale_expected_revision_is_refused(self):
         adapter = self.adapter()

@@ -23,6 +23,9 @@ MAX_MESSAGE_BYTES = 262144
 TOOL_TIMEOUT_S = 30.0
 RENDER_TIMEOUT_S = 180.0
 META_VERSION = "io.modelcontextprotocol/protocolVersion"
+# The tools that submit one edit under the caller's request_id: a timeout answers outcome unknown with
+# that request_id, and a cancel is forwarded to the service (C282 review finding 7: replace as edit).
+EDITING_TOOLS = ("edit", "instantiate", "replace")
 
 
 class Server:
@@ -184,8 +187,9 @@ class Server:
                 result = {"interface": INTERFACE_ID, "operation": name,
                           "error": {"code": "timeout", "message": "The call passed its time limit.",
                                     "bound_s": self.preview_wait() if name == "preview" else self.tool_timeout,
-                                    "next": "Call state; for an edit call reconcile with its request_id."}}
-                if name == "edit":
+                                    "next": "Call state; for an edit, instantiate or replace call reconcile "
+                                            "with its request_id."}}
+                if name in EDITING_TOOLS:
                     result.update(outcome="unknown", request_id=arguments.get("request_id"),
                                   note="The edit may or may not have committed.")
             else:
@@ -227,9 +231,11 @@ class Server:
         entry["cancelled"] = True
         if entry["tool"] == "preview" and self.interface.previewer is not None:
             self.interface.previewer.cancel()
-        if entry["tool"] == "edit" and isinstance(entry["arguments"].get("request_id"), str):
+        if entry["tool"] in EDITING_TOOLS and isinstance(entry["arguments"].get("request_id"), str):
             try:
-                self.interface.call("cancel", {"request_id": entry["arguments"]["request_id"]})
+                forwarded = self.interface.call("cancel", {"request_id": entry["arguments"]["request_id"]})
+                self.log("cancel-forwarded", id=ident, tool=entry["tool"], request_id=entry["arguments"]["request_id"],
+                         outcome=forwarded.get("outcome"))
             except Exception as exc:
                 self.log("cancel-forward-failed", error=str(exc))
 
