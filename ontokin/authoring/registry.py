@@ -186,8 +186,8 @@ HELP = {
         "{\"kind\": \"object\"}) and field groups (for example [\"identity\", \"values\"]). It returns at most 20 items "
         "and a cursor for the next page. Use a narrow selector; the full state is available page by page. discover "
         "lists the language catalog of the project's source profile with a text filter. fields [\"parameters\"] (alone "
-        "or with \"identity\") lists each selected object's declared parameters: name, type, value, unit, origin, "
-        "source text, editable and depends_on, without geometry. If one object's answer passes the result bound, "
+        "or with \"identity\") lists each selected object's parameters, inherited ones too (inherited: true): name, "
+        "type, value, unit, origin, source text, editable and depends_on, without geometry. If one object's answer passes the result bound, "
         "inspect one property's path with [\"values\"]."),
     "edit": (
         "edit sets authored values: {\"request_id\": \"your-unique-id\", \"expected_revision\": <accepted_revision>, "
@@ -255,8 +255,8 @@ HELP = {
         "\"value\": ...}] (at most 8)}. The new part keeps the old offset; other values are carried where the new "
         "component has a public parameter of the same type, set overrides them, the rest are dropped "
         "(replacement.carried, set, dropped). The old part's identity ends; the new name has its own. Only a part in "
-        "instantiate's form that nothing else in the entry names is replaceable (else not_replaceable). A refusal "
-        "changes nothing."),
+        "instantiate's form (key = name with - for _) that nothing else in the entry names, its own values included, is "
+        "replaceable (else not_replaceable). A refusal changes nothing."),
 }
 OPERATIONS["help"]["schema"]["properties"]["topic"]["enum"] = sorted(HELP)
 
