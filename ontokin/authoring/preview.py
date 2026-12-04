@@ -268,14 +268,23 @@ class Previewer:
                                  latest_preview=self._latest(index, accepted))
         # The GLBs of both halves share the one wait that a single preview has for its GLB.
         deadline = time.monotonic() + min(150.0, self.render_timeout)
+        # Both revisions are checked before either is exported, so a refused pair exports nothing.
+        for role in ("before", "after"):
+            try:
+                interface.service.read_program(interface.project, revisions[role])
+            except Exception:
+                raise AuthoringError("not_found", f"The {role} revision {revisions[role]} is not in this project.",
+                                     "Compare two revisions of this project (compare_with names the earlier one).",
+                                     argument="compare_with" if role == "before" else "revision",
+                                     latest_preview=self._latest(index, accepted))
         for role in ("before", "after"):
             revision = revisions[role]
             try:
-                interface.service.read_program(interface.project, revision)
                 glbs[role], _ = interface.glb_bytes(revision, timeout=max(0.1, deadline - time.monotonic()))
+            except AuthoringError:
+                raise  # as the single preview does: the interface's own error, unchanged
             except Exception as exc:
-                message = exc.message if isinstance(exc, AuthoringError) else str(exc)
-                raise AuthoringError("not_found", f"No GLB of the {role} revision {revision} is available: {message}",
+                raise AuthoringError("not_found", f"No GLB of the {role} revision {revision} is available: {exc}",
                                      "Compare two revisions of this project (compare_with names the earlier one).",
                                      argument="compare_with" if role == "before" else "revision",
                                      latest_preview=self._latest(index, accepted))
@@ -370,26 +379,41 @@ class Previewer:
                     raise RenderFailure("output", f"The compact {role} sheet is {len(compact_raw)} bytes, over its bound "
                                                   f"of {SETTINGS['compact_max_bytes']}.")
                 prepared[role] = (binding, compact_raw, large_raw)
-            entries = {}
-            for role in ("before", "after"):
-                binding, compact_raw, large_raw = prepared[role]
-                half = record["pair"][role]
-                entry = {"revision": revisions[role], "glb_sha256": digests[role], "camera": camera,
-                         "camera_sha256": camera_digest, "renderer": renderer, "settings_sha256": binding["settings_sha256"],
-                         "framing_state": "pair", "framing_reason": None, "frame_report": half["frame_report"],
-                         "views": half["views"], "import_check": half["import_check"],
-                         "seconds": round(time.monotonic() - started, 3),
-                         "session_code_printed": bool(self.session_code), "render_timeout_s": self.render_timeout,
-                         "compact_sha256": interface.files.write("preview", compact_raw),
-                         "large_sha256": interface.files.write("preview-large", large_raw),
-                         "recorded_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "pair": binding["pair"]}
-                (root / f"{entry['compact_sha256']}.binding.json").write_text(json.dumps({**binding, **entry}, indent=1),
-                                                                              encoding="utf-8")
-                entries[role] = entry
-            # The project's stored framing (framing.json) is neither read nor written by a pair.
-            with (root / "index.jsonl").open("a", encoding="utf-8") as stream:
+            # Registration: if any file of either half or the index cannot be written, the files this call
+            # created are removed again, so neither half is visible without the other (review finding 6).
+            entries, created = {}, []
+            try:
                 for role in ("before", "after"):
-                    stream.write(json.dumps(entries[role], sort_keys=True) + "\n")
+                    binding, compact_raw, large_raw = prepared[role]
+                    for kind, raw in (("preview", compact_raw), ("preview-large", large_raw)):
+                        target = interface.files.path(kind, sha256(raw))
+                        if not target.exists():
+                            created.append(target)
+                    half = record["pair"][role]
+                    entry = {"revision": revisions[role], "glb_sha256": digests[role], "camera": camera,
+                             "camera_sha256": camera_digest, "renderer": renderer,
+                             "settings_sha256": binding["settings_sha256"],
+                             "framing_state": "pair", "framing_reason": None, "frame_report": half["frame_report"],
+                             "views": half["views"], "import_check": half["import_check"],
+                             "seconds": round(time.monotonic() - started, 3),
+                             "session_code_printed": bool(self.session_code), "render_timeout_s": self.render_timeout,
+                             "compact_sha256": interface.files.write("preview", compact_raw),
+                             "large_sha256": interface.files.write("preview-large", large_raw),
+                             "recorded_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                             "pair": binding["pair"]}
+                    binding_path = root / f"{entry['compact_sha256']}.binding.json"
+                    if not binding_path.exists():
+                        created.append(binding_path)
+                    binding_path.write_text(json.dumps({**binding, **entry}, indent=1), encoding="utf-8")
+                    entries[role] = entry
+                # The project's stored framing (framing.json) is neither read nor written by a pair.
+                lines = "".join(json.dumps(entries[role], sort_keys=True) + "\n" for role in ("before", "after"))
+                with (root / "index.jsonl").open("a", encoding="utf-8") as stream:
+                    stream.write(lines)
+            except Exception as exc:
+                for path in created:
+                    path.unlink(missing_ok=True)
+                raise RenderFailure("output", f"The pair could not be registered: {exc}") from exc
             return entries
         finally:
             shutil.rmtree(work, ignore_errors=True)

@@ -21,7 +21,7 @@ import zlib
 
 from authoring_support import variant_housing_bundle
 from ontokin.authoring.handles import sha256
-from ontokin.authoring.interface import AuthoringInterface, compact
+from ontokin.authoring.interface import AuthoringError, AuthoringInterface, compact
 from ontokin.authoring.mcp_server import Server
 from ontokin.authoring.preview import Previewer
 from ontokin.authoring.preview_settings import SETTINGS, settings_sha256
@@ -50,10 +50,11 @@ class StandIn(Previewer):
 
     def __init__(self, executable: Path, *, wrong_size: str | None = None):
         super().__init__(executable, expected_sha256=sha256(executable.read_bytes()))
-        self.jobs, self.wrong_size = [], wrong_size
+        self.jobs, self.glbs, self.wrong_size = [], [], wrong_size
 
     def _run_blender(self, job, work):
         self.jobs.append(json.loads(json.dumps(job)))
+        self.glbs.append(Path(job["glb"]).read_bytes())
         out = Path(job["output_dir"])
         camera = {"center": [0, 0, 0], "ortho_scale": 1.0, "distance": 4.0, "ground_z": 0.0,
                   "source": "union" if job.get("pair") else "single"}
@@ -98,8 +99,10 @@ class Pair(unittest.TestCase):
         names = sorted(p.name for p in self.previews.iterdir()) if self.previews.is_dir() else []
         artifacts = self.ui.outputs / "artifacts"
         images = sorted(p.name for p in artifacts.iterdir() if p.suffix == ".png") if artifacts.is_dir() else []
+        glbs = sorted(p.name for p in artifacts.iterdir() if p.suffix == ".glb") if artifacts.is_dir() else []
         index = (self.previews / "index.jsonl").read_text(encoding="utf-8") if "index.jsonl" in names else ""
-        return {"names": [n for n in names if not n.startswith("render-")], "images": images, "index": index}
+        return {"names": [n for n in names if not n.startswith("render-")], "images": images, "glbs": glbs,
+                "index": index}
 
     def test_the_settings_hash_is_unchanged(self):
         self.assertEqual(settings_sha256(), SETTINGS_SHA256_BEFORE_C282)
@@ -149,7 +152,10 @@ class Pair(unittest.TestCase):
         self.assertEqual(again["pair"]["before"]["image"], pair["before"]["image"])
 
     def test_a_revision_the_project_does_not_hold_is_not_found_and_nothing_is_registered(self):
+        # Both revisions are checked before either is exported: the start revision's GLB, not yet
+        # exported, is not exported by a refused pair (review finding 3).
         before = self.registered()
+        self.assertEqual(len(before["glbs"]), 1)
         for arguments in ({"compare_with": "sha256:" + "0" * 64},
                           {"compare_with": self.start, "revision": "sha256:" + "1" * 64}):
             with self.subTest(arguments=arguments):
@@ -158,6 +164,37 @@ class Pair(unittest.TestCase):
                 self.assertEqual(result["error"]["accepted_revision"], self.ui.accepted())
                 self.assertEqual(self.registered(), before)
         self.assertEqual(self.previewer.jobs, [])
+
+    def test_an_error_of_the_interface_is_passed_on_unchanged(self):
+        def refusing(revision, timeout=None):
+            raise AuthoringError("service_error", "The export did not answer.", "Ask the host.")
+        self.ui.glb_bytes = refusing
+        result = self.ui.call("preview", {"compare_with": self.start})
+        self.assertEqual((result["error"]["code"], result["error"]["message"]),
+                         ("service_error", "The export did not answer."), result)
+        self.assertEqual(self.previewer.jobs, [])
+
+    def test_a_registration_that_fails_part_way_leaves_no_file_of_either_half(self):
+        before = self.registered()
+        files, written = self.ui.files, []
+        original = files.write
+
+        def failing(kind, raw):
+            if kind.startswith("preview"):
+                if len(written) == 3:  # the before half's two sheets and the after half's first are written
+                    raise OSError("disk full")
+                written.append(kind)
+            return original(kind, raw)
+        files.write = failing
+        try:
+            result = self.ui.call("preview", {"compare_with": self.start})
+        finally:
+            files.write = original
+        self.assertEqual((result["error"]["code"], result["error"]["reason"]), ("render_failed", "output"), result)
+        self.assertIn("disk full", result["error"]["message"])
+        after = self.registered()
+        self.assertEqual({k: v for k, v in after.items() if k != "glbs"}, {k: v for k, v in before.items() if k != "glbs"})
+        self.assertEqual(written, ["preview", "preview-large", "preview"])
 
     def test_invalid_arguments(self):
         for arguments, argument in (({"compare_with": "sha256:short"}, "arguments.compare_with"),
@@ -174,20 +211,42 @@ class Pair(unittest.TestCase):
                 self.previewer.wrong_size = role
                 result = self.ui.call("preview", {"compare_with": self.start})
                 self.assertEqual((result["error"]["code"], result["error"]["reason"]), ("render_failed", "output"))
-                self.assertEqual(self.registered(), before)
+                # Both revisions exist, so their GLBs are exported; no preview is registered.
+                self.assertEqual({k: v for k, v in self.registered().items() if k != "glbs"},
+                                 {k: v for k, v in before.items() if k != "glbs"})
 
     def test_a_single_preview_sends_the_same_job_as_before(self):
         result = self.ui.call("preview", {})
         self.assertNotIn("pair", result)
         self.assertEqual(result["framing"], "new")
-        self.assertEqual(set(self.previewer.jobs[-1]), SINGLE_JOB_KEYS)
+        job = self.previewer.jobs[-1]
+        self.assertEqual(set(job), SINGLE_JOB_KEYS)
+        # The values as a9e06b9e's _render wrote them: the GLB and the output in one fresh work folder,
+        # the committed settings, no stored framing yet, the 12-hex label, no session code and no fault.
+        work = Path(job["glb"]).parent
+        self.assertEqual((work.parent, work.name[:7]), (self.previews.resolve(), "render-"))
+        self.assertEqual(job, {"glb": str(work / "scene.glb"), "output_dir": str(work / "out"),
+                               "settings": json.loads(json.dumps(SETTINGS)), "framing": None,
+                               "revision_label": self.ui.accepted().split(":", 1)[1][:12],
+                               "session_code": None, "fault": None})
+        glb, _ = self.ui.glb_bytes(self.ui.accepted())
+        self.assertEqual(self.previewer.glbs[-1], glb)
+        # A later single preview of another revision sends the stored framing, as before.
+        stored = json.loads((self.previews / "framing.json").read_text(encoding="utf-8"))
+        edited = self.ui.call("edit", {"request_id": "wider", "expected_revision": self.ui.accepted(),
+                                       "set": [{"path": "housing.half_width", "value": "62[mm]"}]})
+        self.assertEqual(edited["outcome"], "accepted", edited)
+        later = self.ui.call("preview", {})
+        self.assertNotIn("error", later, later)
+        self.assertEqual(self.previewer.jobs[-1]["framing"], stored)
+        self.assertEqual(self.previewer.jobs[-1]["revision_label"], self.ui.accepted().split(":", 1)[1][:12])
         self.assertTrue((self.previews / "framing.json").is_file())
         # A pair's halves are never reused as a single preview, and a single preview never as a pair.
         pair = self.ui.call("preview", {"compare_with": self.start})
         self.assertFalse(pair["reused"])
         single = self.ui.call("preview", {})
         self.assertTrue(single["reused"])
-        self.assertEqual(single["image"], result["image"])
+        self.assertEqual(single["image"], later["image"])
 
 
 class AdapterImages(unittest.TestCase):
