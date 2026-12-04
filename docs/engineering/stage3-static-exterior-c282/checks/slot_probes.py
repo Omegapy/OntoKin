@@ -21,9 +21,10 @@ Each is rendered through the concise interface and the pinned Blender under two 
 - ``fresh``: the exterior's own fresh framing, a camera that stands elsewhere (REQ-009: the result must not
   depend on where the camera stands).
 
-In each framing, within the three-quarter panel, the slot's column is the one where the control is
-darkest against the strip, summed over the panel's rows, inside a band on the nose that is found from
-the same difference. For each candidate the probe reports the mean and largest dip of that column against
+In each framing, inside a stated window on the nose's front face of the three-quarter panel (``WINDOW``,
+between the head lamps, below the hood's edge; the panel's label, which differs between revisions, lies
+outside it), the slot's column is the one where the control is darkest against the strip, summed over the
+window's rows. For each candidate the probe reports the mean and largest dip of that column against
 its two neighbours over the rows where the control's dip shows (grey levels of 255). It also reports the
 largest mean dip at the other columns within 80 pixels, over the same rows: the image's own noise. The
 numbers support the reading of the views and do not replace it. Images are decoded with macOS's ``sips``.
@@ -51,7 +52,8 @@ import readiness_views  # noqa: E402  (C281's render through the interface and t
 
 DIMENSIONS = {"wheelbase": "2600[mm]", "height": "1450[mm]", "crown": "45[mm]"}
 PANEL = (1024, 768, 1024, 768)      # the three-quarter panel of the 2,048 × 1,536 contact sheet: x, y, w, h
-NEAR = 80                            # columns on either side of the slot's column in which noise is measured
+WINDOW = (150, 280, 440, 660)        # the nose's front face in that panel, both framings: x0, x1, y0, y1
+NEAR = 40                            # columns on either side of the slot's column in which noise is measured
 SHOWS = 1.0                          # a row is in the slot when the control's dip there exceeds this (grey levels)
 STRIP_PART = re.compile(r'    public part closure_strip @ "closure-strip": ClosureStrip \{\n(?:        .*\n)*?    \}\n')
 
@@ -86,20 +88,20 @@ def grey(png: Path, work: Path) -> list[list[float]]:
 
 def measure(panels: dict) -> dict:
     control, strip = panels["control"], panels["strip"]
-    height, width = len(control), len(control[0])
-    column = max(range(1, width - 1), key=lambda c: sum(strip[r][c] - control[r][c] for r in range(height)))
+    x0, x1, y0, y1 = WINDOW
+    column = max(range(x0 + 1, x1 - 1), key=lambda c: sum(strip[r][c] - control[r][c] for r in range(y0, y1)))
 
     def dip(rows, r, c):
         return (rows[r][c - 1] + rows[r][c + 1]) / 2 - rows[r][c]
-    rows = [r for r in range(height) if dip(control, r, column) > SHOWS]
-    out = {"column_in_panel": column, "rows_in_slot": len(rows),
+    rows = [r for r in range(y0, y1) if dip(control, r, column) > SHOWS]
+    out = {"window_in_panel": {"x": [x0, x1], "y": [y0, y1]}, "column_in_panel": column, "rows_in_slot": len(rows),
            "row_range": [min(rows), max(rows)] if rows else None, "candidates": {}}
     if not rows:
         return out
     for name, image in panels.items():
         dips = [dip(image, r, column) for r in rows]
         others = [abs(sum(dip(image, r, c) for r in rows) / len(rows))
-                  for c in range(max(1, column - NEAR), min(width - 1, column + NEAR + 1)) if abs(c - column) > 2]
+                  for c in range(max(x0 + 1, column - NEAR), min(x1 - 1, column + NEAR + 1)) if abs(c - column) > 2]
         out["candidates"][name] = {"mean_dip": round(sum(dips) / len(dips), 3), "largest_dip": round(max(dips), 3),
                                    "noise_largest_mean_dip_at_other_columns": round(max(others), 3)}
     return out
@@ -109,7 +111,18 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--record", type=Path, required=True)
+    parser.add_argument("--measure-only", action="store_true", help="measure the images of an existing output directory")
     args = parser.parse_args(argv)
+    if args.measure_only:
+        record = json.loads(args.record.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory(prefix="c282-slot-") as tmp:
+            for frame in record["framings"]:
+                panels = {name: grey(args.output_dir / f"{name}-{frame}-views.png", Path(tmp)) for name in record["candidates"]}
+                same = record["measures"][frame]["same_camera"]
+                record["measures"][frame] = measure(panels) | {"same_camera": same}
+        args.record.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
+        print(json.dumps(record["measures"], indent=1))
+        return 0
     args.output_dir.mkdir(parents=True, exist_ok=False)
     judged = json.loads((C281 / "evidence/VIEWS.json").read_text(encoding="utf-8"))["renders"]["height"]
     framings = {"judged": {"views_camera": judged["views"]["camera"], "highlight_camera": judged["highlight"]["camera"]},
