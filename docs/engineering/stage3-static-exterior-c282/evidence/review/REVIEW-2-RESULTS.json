@@ -1,0 +1,132 @@
+{
+ "schema": "ontokin.c282.review-2/1",
+ "task": "TASK-042",
+ "reviewer": {
+  "kind": "fresh-context Claude Code subagent (the same as the first reading)",
+  "model": "Claude Opus 5.5",
+  "model_id": "claude-opus-5-5"
+ },
+ "inspected_commit": "561c918a86cbb13976d652188a6da70d73ed2e93",
+ "inspected_branch": "work/c282-static-exterior",
+ "first_review_commit": "332ba2fd",
+ "worktree": "OntoKin-worktrees/c282-review",
+ "branch": "work/c282-review",
+ "accepts": false,
+ "accepts_meaning": "whether the records state the result faithfully with no mandatory finding of the reviewer open; not whether the stage passes",
+ "open_mandatory_findings": [
+  "R3"
+ ],
+ "closed": {
+  "R1": {
+   "closed": true,
+   "why": "VISUAL-ASSESSMENT.md 'After the review' states the line, its cause and SL's blindness to it, and corrects Openings and check 3 to fail; REQ-004 not met; REPORT.md summary and 'What fails' state it; the result table fails Exterior completeness. One stale sentence in REPORT.md's body is carried into R3."
+  },
+  "R2": {
+   "closed": true,
+   "why": "exercises.py lists every call (every_call); EXERCISES.json exercise 5 calls_between = [{call 14, inspect}], other fields unchanged apart from code_revision and wall_seconds, reproduced by the reviewer's rerun; EXERCISES-RUN-1.json is the first record byte for byte; EXERCISES.md finding 3 corrected."
+  },
+  "A1": {
+   "closed": true
+  },
+  "A2": {
+   "closed": true,
+   "as": "recorded limit"
+  },
+  "A3": {
+   "closed": true
+  },
+  "A4": {
+   "closed": true
+  },
+  "A5": {
+   "closed": true
+  },
+  "A6": {
+   "closed": true,
+   "as": "recorded, not changed"
+  },
+  "A7": {
+   "closed": true
+  },
+  "A8": {
+   "closed": true
+  },
+  "A9": {
+   "closed": false,
+   "why": "recorded in REPORT.md finding 13, but with a wrong figure (R3 d)"
+  }
+ },
+ "reruns": [
+  {
+   "command": "checks/exercises.py --sessions <reviewer's mirror> --output OntoKin-local/c282/review/EXERCISES-2.json",
+   "result": "equal to evidence/EXERCISES.json apart from code_revision and wall_seconds"
+  },
+  {
+   "command": "checks/result_table.py at 561c918a without REVIEW-2-RESULTS.json",
+   "result": "RESULTS.md and RESULTS.json byte-identical"
+  },
+  {
+   "command": "cmp evidence/EXERCISES-RUN-1.json with EXERCISES.json at 332ba2fd",
+   "result": "identical"
+  }
+ ],
+ "visual": {
+  "exterior_completeness": "fail",
+  "Openings": "fail",
+  "other_criteria": "pass, unchanged from the first reading"
+ },
+ "areas": {
+  "Exterior completeness": {
+   "verdict": "fail",
+   "evidence": "Openings fails on the closing ends' line (R1); the author's corrected verdict agrees"
+  },
+  "Geometry": {
+   "verdict": "fail",
+   "evidence": "unchanged: SL's control does not fail as declared in the fresh framing; no slot renders at the remaining configurations; partial revisions judged by the delivery rows only"
+  },
+  "Preservation": {
+   "verdict": "pass",
+   "evidence": "exercise judge rerun at 561c918a: every exercise passes PR, unchanged"
+  },
+  "Agent control": {
+   "verdict": "pass",
+   "evidence": "unchanged; exercise 5's path now recorded with call 14"
+  },
+  "Delivery": {
+   "verdict": "pass",
+   "evidence": "unchanged from the first reading (28 of 28 rebuilt; delivery rows at all 22)"
+  },
+  "Resources": {
+   "verdict": "pass",
+   "evidence": "unchanged from the first reading (MEASURES rerun within every limit)"
+  },
+  "Evidence": {
+   "verdict": "pass",
+   "evidence": "the exercise record now lists every call between; R3 concerns wording of four sentences, not missing events"
+  },
+  "Review": {
+   "verdict": "pass",
+   "evidence": "rebuild and reruns of the first reading stand; the answers were read against the files and the exercise judge rerun"
+  }
+ },
+ "findings": [
+  {
+   "id": "R3",
+   "severity": "mandatory",
+   "text": "Four sentences left inconsistent with the files by the answers: (a) REPORT.md '### The views' still says the author's assessment passes every criterion; (b) REQUIREMENTS-AUDIT.md REQ-030 line 3 says no line was called a defect, but Openings now fails on the closing ends' line after the reviewer's controlled renders; (c) REQ-034 says TASK-042 has not started; (d) REPORT.md finding 13 (and RESPONSE.md A9) gives the largest answer as 5,628 bytes, which is the largest readiness inspection answer, while the replays' result_bytes in MEASURES.json are at most 2,228 bytes. No outcome changes.",
+   "where": "REPORT.md (### The views; finding 13); REQUIREMENTS-AUDIT.md (REQ-030, REQ-034, After the review); evidence/review/RESPONSE.md (A9)"
+  },
+  {
+   "id": "A10",
+   "severity": "advisory",
+   "text": "every_call numbers calls by stream position, session_calls through a dictionary keyed by tool_use id; they agree when no id repeats, which holds in all five streams.",
+   "where": "checks/exercises.py"
+  },
+  {
+   "id": "A11",
+   "severity": "advisory",
+   "text": "REPORT.md '### The exercises' says the stale recovery had no reconcile call between; true, but since R2 the record names the one inspect call between.",
+   "where": "REPORT.md (### The exercises)"
+  }
+ ]
+}
