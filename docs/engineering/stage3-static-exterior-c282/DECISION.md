@@ -16,7 +16,9 @@ the result table ([RESULTS.md](RESULTS.md)), the report ([REPORT.md](REPORT.md))
   revisions and configurations;
 - **Review**: the candidate is accepted only when the reviewer's mandatory findings are closed. The second
   reading ([evidence/review/REVIEW-2.md](evidence/review/REVIEW-2.md)) closed R1 and R2 and found R3. The third
-  reading, REVIEW-3.md, decides on R3's answers ([evidence/review/RESPONSE-2.md](evidence/review/RESPONSE-2.md)).
+  ([evidence/review/REVIEW-3.md](evidence/review/REVIEW-3.md)) closed R3 and found R4 in this record. R4 is
+  answered in [evidence/review/RESPONSE-3.md](evidence/review/RESPONSE-3.md), and the last reading
+  (REVIEW-4.md) decides.
 
 The non-car task's deliveries also fail T2. The model's part held: it built the exterior and edited it through the
 public interface, with three structural successes and every exercise passing.
@@ -38,7 +40,7 @@ The Director's and the reviewer's verdicts, each with its evidence. The reviewer
 | Delivery | pass | pass | Each car revision delivered twice byte-identically and equal to the store's GLB; the reviewer's rebuild reproduces all 28 revisions. Blender, the web viewer and Unreal 5.8.4 record what they show and lose ([evidence/DESTINATIONS.json](evidence/DESTINATIONS.json)). Not every destination line has its record (REQ-031: identities and factors in Blender and the web viewer) |
 | Resources | pass | pass | Every replayed request within the unchanged limits: largest 95,176 operations against 100,000 and 4,681.1 ms against 30,000 ([evidence/MEASURES.json](evidence/MEASURES.json)); RS at every revision and configuration |
 | Evidence | pass | pass | The account lists every session, call, error, refusal, retry and the rejected candidate; the result table regenerates byte for byte from the evidence |
-| Review | pass as a condition; acceptance per the last reading | pass as a condition | A fresh-context reviewer in its own worktree rebuilt 28 of 28 revisions and reran the decisive checks. Its first record did not accept (R1, R2 mandatory). The second reading closed both and found R3, four unsupported sentences. R3 was answered in RESPONSE-2.md. Acceptance is the third reading's (REVIEW-3.md) |
+| Review | pass as a condition; acceptance per the last reading | pass as a condition | A fresh-context reviewer in its own worktree rebuilt 28 of 28 revisions and reran the decisive checks. Its first record did not accept (R1, R2 mandatory). The second reading closed both and found R3, four unsupported sentences. The third reading closed R3 and found R4, four statements of this record, answered in RESPONSE-3.md. Acceptance is the last reading's (REVIEW-4.md) |
 
 ## The resume condition
 
@@ -109,7 +111,7 @@ What they mean for the representation:
   success repeatedly needs special-purpose repairs for each object, the representation needs reassessment.
 - **This record does not decide that.** These repairs are not special code paths. But they show that a host
   needs surface-level expertise, and repeated runs of the checks, to prepare an object that passes them. Two of
-  this scope's three blockers come from it.
+  the four blockers below come from it: the first (the floor slit) and the third (the enclosure's tessellation).
 
 ## The blockers
 
@@ -122,8 +124,10 @@ What they mean for the representation:
    - VISUAL-ASSESSMENT.md, "After the review".
 
    Row SL does not see it: SL reads one window on the nose's face and detects dark lines only.
-2. **SL's control at the judged dimensions.** At 2,700 mm wheelbase the open slot barely shows under the fresh
-   framing, so the control does not fail there and the row cannot show that it discriminates
+2. **SL's control at the judged dimensions.** At the judged revision (2,700 mm wheelbase, red paint) the open slot
+   barely shows under the fresh framing, so the control does not fail there and the row cannot show that it
+   discriminates. At the wheelbase revision, also 2,700 mm, the control shows the slot in the fresh framing only;
+   at the replaced revision it shows it in neither
    ([evidence/CONTROLS.json](evidence/CONTROLS.json); [evidence/SLOT-VISIBILITY.json](evidence/SLOT-VISIBILITY.json)).
 3. **The enclosure's tessellation.** The prepared case is a `section_loft` with the generator's divisions
    (6 and 6). Its independent deviation bound is 3.2822 mm, and 4.3239 mm after the width edit, against 1.0 mm.
@@ -148,7 +152,6 @@ What they mean for the representation:
 | REQ-029 | SL's control does not fail as declared |
 | REQ-005, REQ-008, REQ-009, REQ-012, REQ-021, REQ-024, REQ-026, REQ-031 | no record covers a line (REQUIREMENTS-AUDIT.md) |
 | REQ-038 | its notice line is not met |
-| REQ-035 | the gate and comparison readiness are not reached; this record is its decision |
 
 The scope's closing records name them again.
 
@@ -169,5 +172,6 @@ without it.
 ## What follows
 
 The owner selects what comes next, with its own requirements. Nothing here starts that work. The formal
-comparison stays paused: RH5's section 6 makes it the scope after a pass, and the pass did not come. STATUS,
-CURRENT and REPORT.md state this result and the next unmet gate: **stage 3's gate**.
+comparison stays paused: RH5's section 6 makes it the scope after a pass, and the pass did not come. The next
+unmet gate is **stage 3's gate**. REPORT.md states this result and that gate. STATUS and CURRENT state them in
+the scope's closing records, after the integration (PHASE-009).

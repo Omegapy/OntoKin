@@ -4,6 +4,10 @@ The report of TASK-041 (REQ-021, REQ-040, REQ-002), written on 2026-12-04 (Ameri
 Director, the local agent session. The decision is in [DECISION.md](DECISION.md), and the result table, built from
 the evidence files, is [RESULTS.md](RESULTS.md). Every number below names its evidence file in [evidence/](evidence/).
 
+**The result: stage 3's gate is not passed, and comparison readiness is not reached.** Exterior completeness
+(the line at the closing ends), Geometry (SL's control and missing records) and the non-car task (T2) fail
+(DECISION.md). The next unmet gate is stage 3's gate. What follows is the owner's selection.
+
 ## Summary
 
 **The exterior.** The host prepared a five-panel exterior of an original compact car as reusable components:

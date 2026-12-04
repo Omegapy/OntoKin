@@ -82,10 +82,13 @@ RUNS = [
      "deef0c5d"),
     ("regenerate", "regenerate.py in a fresh detached checkout (REGENERATE.json)", f"{C}/regenerate.py --output regenerate/regenerate-1",
      "REGENERATE.json"),
-    ("checks", "the routine driver's run at the candidate (CHECKS.json)", "tools/check_local.py --full --output-dir checks/driver-REV",
-     "CHECKS.json"),
+    ("checks", "the routine driver's runs at the candidate and after the fix, and the other checks' logs (CHECKS.json)",
+     "tools/check_local.py --full --output-dir checks/driver-REV; tools/check_local.py --output-dir checks/driver-REV-b; "
+     "the commands in CHECKS.json other_checks_at_the_candidate", "CHECKS.json"),
+    ("review", "the independent reviewer's rebuild and reruns (evidence/review/REVIEW.md)",
+     "the reviewer's own scripts and the scope's checks, as REVIEW.md lists them", "ee2e32b3 (the inspected commit)"),
 ]
-SUMMARIZED = {"interface", "checks"}
+SUMMARIZED = {"interface", "checks", "review"}
 
 
 def sha(data: bytes) -> str:
