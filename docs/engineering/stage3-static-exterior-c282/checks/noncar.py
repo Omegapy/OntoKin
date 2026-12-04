@@ -66,6 +66,8 @@ MM = 0.001
 GENERIC = {"color", "corner", "crown", "depth", "face", "floor", "height", "metallic", "offset", "overlap", "paint",
            "parent_frame", "roughness", "side", "station", "thickness", "width", "Wheel", "Tire", "Case", "extends"}
 
+CLASS_KEYS = {"KnobDome": "knob-dome", "KnobPointer": "knob-pointer"}  # each class's element key in the source
+
 
 def names(bundle_path: Path) -> dict:
     bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
@@ -199,8 +201,12 @@ def main(argv=None) -> int:
                    "new_identity": (sa["objects"].get(new) or {}).get("element_id") not in (None, (sb["objects"].get(old) or {}).get("element_id")),
                    "carried": {k: {"before": vb.get(k), "after": va.get(k), "equal": compare_revisions.same(vb.get(k), va.get(k), 0.0)} for k in CARRIED},
                    "assembly_values_kept": sb["values"]["enclosure"] == sa["values"]["enclosure"], "kept": kept}
-    replacement["passed"] = (replacement["old_ended"] and replacement["new_present"] and replacement["new_class"] == "KnobPointer"
-                             and replacement["old_class"] == "KnobDome" and replacement["new_identity"]
+    # The store names a class by its element key: the source declares `KnobPointer @ "knob-pointer"` and
+    # `KnobDome @ "knob-dome"` (examples/authoring/instrument-enclosure/main.ok). The first run (NONCAR-RUN-1.json)
+    # compared the key with the class's source name and failed on that alone.
+    replacement["passed"] = (replacement["old_ended"] and replacement["new_present"]
+                             and replacement["new_class"] == CLASS_KEYS["KnobPointer"]
+                             and replacement["old_class"] == CLASS_KEYS["KnobDome"] and replacement["new_identity"]
                              and all(c["equal"] for c in replacement["carried"].values()) and replacement["assembly_values_kept"]
                              and all(k["matches"] for k in kept.values()))
     # deliveries, from judged_checks' record of the enclosure's revisions

@@ -1,0 +1,2074 @@
+{
+ "schema": "ontokin.c282.noncar/1",
+ "task": "TASK-037",
+ "requirement": "REQ-027",
+ "code_revision": "a60b153e61967efe9494dfa1e5b56d3350210b3b",
+ "statement": "a transfer check on one small object; it claims no general support",
+ "task_sheet": "NONCAR-TASK.md",
+ "task_sheet_sha256": "09bbe8eca207d914307d703e5019b02c694b49c3b5a7f3b05aab8610c2f722cd",
+ "store": "session 5's store (OntoKin-local/c282/sessions/session-5/enclosure/store), read from a copy",
+ "session": {
+  "accepted": [
+   {
+    "call": 14,
+    "tool": "instantiate",
+    "request_id": "add-case-1",
+    "component": "Case",
+    "name": "case",
+    "base_revision": "sha256:119b48677914f18cb96e1aa3e7138286b7e340bbcb4a5b959fb93bb5d7d7bfb2",
+    "accepted_revision": "sha256:882852ccbce5e1e0c4dcd39863652a7a2a720717193e566b4821e713388f06bd"
+   },
+   {
+    "call": 15,
+    "tool": "instantiate",
+    "request_id": "add-glass-1",
+    "component": "DisplayGlass",
+    "name": "display_glass",
+    "base_revision": "sha256:882852ccbce5e1e0c4dcd39863652a7a2a720717193e566b4821e713388f06bd",
+    "accepted_revision": "sha256:f87782b4aa066330723f4edf9c920e976a6907b99cce37ab77cae8285b5dd01d"
+   },
+   {
+    "call": 16,
+    "tool": "instantiate",
+    "request_id": "add-knob-upper-1",
+    "component": "KnobDome",
+    "name": "knob_upper",
+    "base_revision": "sha256:f87782b4aa066330723f4edf9c920e976a6907b99cce37ab77cae8285b5dd01d",
+    "accepted_revision": "sha256:a308ee355af13554b5d005632b73f4b96d5544b7a15787c85a757ba302e3e0a6"
+   },
+   {
+    "call": 17,
+    "tool": "instantiate",
+    "request_id": "add-knob-lower-1",
+    "component": "KnobDome",
+    "name": "knob_lower",
+    "base_revision": "sha256:a308ee355af13554b5d005632b73f4b96d5544b7a15787c85a757ba302e3e0a6",
+    "accepted_revision": "sha256:5b8f52733c9628c057f9760232c34f2959086ea4fc4e1a3259aac54cfeb59aa4"
+   },
+   {
+    "call": 21,
+    "tool": "edit",
+    "request_id": "widen-300-1",
+    "component": null,
+    "name": null,
+    "base_revision": "sha256:5b8f52733c9628c057f9760232c34f2959086ea4fc4e1a3259aac54cfeb59aa4",
+    "accepted_revision": "sha256:eef1eef655d96fa48d2d96849d567aff049fcf8b30efefc0f0ddca6ff81fd5fb"
+   },
+   {
+    "call": 27,
+    "tool": "replace",
+    "request_id": "replace-upper-1",
+    "component": "KnobPointer",
+    "name": "knob_upper_pointer",
+    "base_revision": "sha256:eef1eef655d96fa48d2d96849d567aff049fcf8b30efefc0f0ddca6ff81fd5fb",
+    "accepted_revision": "sha256:50a6667ee3e72b8588f161c81e419a48f30ce269a0126119c7c5de40d40963ae"
+   }
+  ],
+  "previews": [
+   {
+    "arguments": {
+     "revision": "sha256:5b8f52733c9628c057f9760232c34f2959086ea4fc4e1a3259aac54cfeb59aa4"
+    },
+    "images_delivered": 1
+   },
+   {
+    "arguments": {
+     "revision": "sha256:eef1eef655d96fa48d2d96849d567aff049fcf8b30efefc0f0ddca6ff81fd5fb",
+     "compare_with": "sha256:5b8f52733c9628c057f9760232c34f2959086ea4fc4e1a3259aac54cfeb59aa4"
+    },
+    "images_delivered": 2
+   },
+   {
+    "arguments": {
+     "revision": "sha256:50a6667ee3e72b8588f161c81e419a48f30ce269a0126119c7c5de40d40963ae",
+     "compare_with": "sha256:eef1eef655d96fa48d2d96849d567aff049fcf8b30efefc0f0ddca6ff81fd5fb"
+    },
+    "images_delivered": 2
+   }
+  ],
+  "comparable_preview_of_the_width_change": true
+ },
+ "revisions": {
+  "assembled": "sha256:5b8f52733c9628c057f9760232c34f2959086ea4fc4e1a3259aac54cfeb59aa4",
+  "widened": "sha256:eef1eef655d96fa48d2d96849d567aff049fcf8b30efefc0f0ddca6ff81fd5fb",
+  "replaced": "sha256:50a6667ee3e72b8588f161c81e419a48f30ce269a0126119c7c5de40d40963ae"
+ },
+ "width_edit": {
+  "exercise": "non-car width",
+  "name": "the width edit of NONCAR-TASK.md",
+  "before": "sha256:5b8f52733c9628c057f9760232c34f2959086ea4fc4e1a3259aac54cfeb59aa4",
+  "after": "sha256:eef1eef655d96fa48d2d96849d567aff049fcf8b30efefc0f0ddca6ff81fd5fb",
+  "objects": {
+   "case": {
+    "store_changed": true,
+    "mesh": {
+     "same_nodes": true,
+     "same_vertex_counts": true,
+     "largest_move_m": 0.06444445252418518,
+     "materials_equal": true
+    },
+    "changed": true,
+    "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+    "declared": "expected_to_change",
+    "parameters": {
+     "width": {
+      "declared": [
+       240.0,
+       300.0
+      ],
+      "store": [
+       0.24,
+       0.3
+      ],
+      "matches": true
+     },
+     "display_right": {
+      "declared": [
+       170.0,
+       230.0
+      ],
+      "store": [
+       0.16999999999999998,
+       0.22999999999999998
+      ],
+      "matches": true
+     }
+    },
+    "identity_kept": true,
+    "matches": true
+   },
+   "display_glass": {
+    "store_changed": true,
+    "mesh": {
+     "same_nodes": true,
+     "same_vertex_counts": true,
+     "largest_move_m": 0.06000000238418579,
+     "materials_equal": true
+    },
+    "changed": true,
+    "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+    "declared": "expected_to_change",
+    "parameters": {
+     "display_right": {
+      "declared": [
+       170.0,
+       230.0
+      ],
+      "store": [
+       0.16999999999999998,
+       0.22999999999999998
+      ],
+      "matches": true
+     }
+    },
+    "identity_kept": true,
+    "matches": true
+   },
+   "knob_lower": {
+    "store_changed": true,
+    "mesh": {
+     "same_nodes": true,
+     "same_vertex_counts": true,
+     "largest_move_m": 0.060000000000000026,
+     "materials_equal": true
+    },
+    "changed": true,
+    "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+    "declared": "expected_to_change",
+    "parameters": {
+     "station": {
+      "declared": [
+       205.0,
+       265.0
+      ],
+      "store": [
+       0.205,
+       0.265
+      ],
+      "matches": true
+     }
+    },
+    "identity_kept": true,
+    "matches": true
+   },
+   "knob_upper": {
+    "store_changed": true,
+    "mesh": {
+     "same_nodes": true,
+     "same_vertex_counts": true,
+     "largest_move_m": 0.060000000000000026,
+     "materials_equal": true
+    },
+    "changed": true,
+    "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+    "declared": "expected_to_change",
+    "parameters": {
+     "station": {
+      "declared": [
+       205.0,
+       265.0
+      ],
+      "store": [
+       0.205,
+       0.265
+      ],
+      "matches": true
+     }
+    },
+    "identity_kept": true,
+    "matches": true
+   }
+  },
+  "car": {
+   "width": {
+    "declared": [
+     240.0,
+     300.0
+    ],
+    "store": [
+     0.24,
+     0.3
+    ],
+    "matches": true
+   },
+   "display_right": {
+    "declared": [
+     170.0,
+     230.0
+    ],
+    "store": [
+     0.16999999999999998,
+     0.22999999999999998
+    ],
+    "matches": true
+   },
+   "control_station": {
+    "declared": [
+     205.0,
+     265.0
+    ],
+    "store": [
+     0.205,
+     0.265
+    ],
+    "matches": true
+   },
+   "other_values_changed": []
+  },
+  "declared_parts_missing": [],
+  "car_matches": true,
+  "passed": true,
+  "summary": {
+   "case": "changed (as declared)",
+   "display_glass": "changed (as declared)",
+   "knob_lower": "changed (as declared)",
+   "knob_upper": "changed (as declared)"
+  },
+  "assembly_other_values_kept": true,
+  "mesh": {
+   "width_axis": {
+    "glb_axis": "z",
+    "sign": 1.0
+   },
+   "ends": {
+    "case": {
+     "before_mm": [
+      0.0,
+      240.0
+     ],
+     "after_mm": [
+      0.0,
+      300.0
+     ],
+     "declared_mm": [
+      [
+       0.0,
+       240.0
+      ],
+      [
+       0.0,
+       300.0
+      ]
+     ],
+     "matches": true
+    },
+    "display_glass": {
+     "before_mm": [
+      12.0,
+      173.0
+     ],
+     "after_mm": [
+      12.0,
+      233.0
+     ],
+     "declared_mm": [
+      [
+       12.0,
+       173.0
+      ],
+      [
+       12.0,
+       233.0
+      ]
+     ],
+     "matches": true
+    }
+   },
+   "knob_moves": {
+    "knob_upper": {
+     "same_nodes": true,
+     "vector_m": [
+      0.0,
+      0.0,
+      0.060000000000000026
+     ],
+     "spread_m": 0.0,
+     "rigid": true,
+     "materials_equal": true,
+     "along_width_mm": 60.0,
+     "across_mm": 0.0,
+     "matches": true
+    },
+    "knob_lower": {
+     "same_nodes": true,
+     "vector_m": [
+      0.0,
+      0.0,
+      0.060000000000000026
+     ],
+     "spread_m": 0.0,
+     "rigid": true,
+     "materials_equal": true,
+     "along_width_mm": 60.0,
+     "across_mm": 0.0,
+     "matches": true
+    }
+   }
+  },
+  "passed_with_mesh": true
+ },
+ "replacement": {
+  "old_ended": true,
+  "new_present": true,
+  "new_class": "knob-pointer",
+  "old_class": "knob-dome",
+  "new_identity": true,
+  "carried": {
+   "station": {
+    "before": 0.265,
+    "after": 0.265,
+    "equal": true
+   },
+   "face": {
+    "before": 0.06,
+    "after": 0.06,
+    "equal": true
+   },
+   "height": {
+    "before": 0.09,
+    "after": 0.09,
+    "equal": true
+   },
+   "side": {
+    "before": 1.0,
+    "after": 1.0,
+    "equal": true
+   }
+  },
+  "assembly_values_kept": true,
+  "kept": {
+   "case": {
+    "identity_kept": true,
+    "values_kept": true,
+    "mesh": {
+     "same_nodes": true,
+     "same_vertex_counts": true,
+     "largest_move_m": 0.0,
+     "materials_equal": true
+    },
+    "matches": true
+   },
+   "display_glass": {
+    "identity_kept": true,
+    "values_kept": true,
+    "mesh": {
+     "same_nodes": true,
+     "same_vertex_counts": true,
+     "largest_move_m": 0.0,
+     "materials_equal": true
+    },
+    "matches": true
+   },
+   "knob_lower": {
+    "identity_kept": true,
+    "values_kept": true,
+    "mesh": {
+     "same_nodes": true,
+     "same_vertex_counts": true,
+     "largest_move_m": 0.0,
+     "materials_equal": true
+    },
+    "matches": true
+   }
+  },
+  "passed": false
+ },
+ "deliveries": {
+  "source": "judged_checks.py's record of the enclosure (two fresh deliveries per revision, the artifact checks)",
+  "by_revision": {
+   "s5-add-case-1": {
+    "revision": "sha256:882852ccbce5e1e0c4dcd39863652a7a2a720717193e566b4821e713388f06bd",
+    "passed": {
+     "DL": true,
+     "delivery:structure": true,
+     "delivery:normals": true,
+     "delivery:deviation": false,
+     "delivery:khronos": true,
+     "delivery:sidecar_names_glb": true,
+     "ID": true,
+     "RS tessellation and output": true
+    },
+    "failed_to_run": null
+   },
+   "s5-add-glass-1": {
+    "revision": "sha256:f87782b4aa066330723f4edf9c920e976a6907b99cce37ab77cae8285b5dd01d",
+    "passed": {
+     "DL": true,
+     "delivery:structure": true,
+     "delivery:normals": true,
+     "delivery:deviation": false,
+     "delivery:khronos": true,
+     "delivery:sidecar_names_glb": true,
+     "ID": true,
+     "RS tessellation and output": true
+    },
+    "failed_to_run": null
+   },
+   "s5-add-knob-upper-1": {
+    "revision": "sha256:a308ee355af13554b5d005632b73f4b96d5544b7a15787c85a757ba302e3e0a6",
+    "passed": {
+     "DL": true,
+     "delivery:structure": true,
+     "delivery:normals": true,
+     "delivery:deviation": false,
+     "delivery:khronos": true,
+     "delivery:sidecar_names_glb": true,
+     "ID": true,
+     "RS tessellation and output": true
+    },
+    "failed_to_run": null
+   },
+   "s5-add-knob-lower-1": {
+    "revision": "sha256:5b8f52733c9628c057f9760232c34f2959086ea4fc4e1a3259aac54cfeb59aa4",
+    "passed": {
+     "DL": true,
+     "delivery:structure": true,
+     "delivery:normals": true,
+     "delivery:deviation": false,
+     "delivery:khronos": true,
+     "delivery:sidecar_names_glb": true,
+     "ID": true,
+     "RS tessellation and output": true
+    },
+    "failed_to_run": null
+   },
+   "s5-widen-300-1": {
+    "revision": "sha256:eef1eef655d96fa48d2d96849d567aff049fcf8b30efefc0f0ddca6ff81fd5fb",
+    "passed": {
+     "DL": true,
+     "delivery:structure": true,
+     "delivery:normals": true,
+     "delivery:deviation": false,
+     "delivery:khronos": true,
+     "delivery:sidecar_names_glb": true,
+     "ID": true,
+     "RS tessellation and output": true
+    },
+    "failed_to_run": null
+   },
+   "s5-replace-upper-1": {
+    "revision": "sha256:50a6667ee3e72b8588f161c81e419a48f30ce269a0126119c7c5de40d40963ae",
+    "passed": {
+     "DL": true,
+     "delivery:structure": true,
+     "delivery:normals": true,
+     "delivery:deviation": false,
+     "delivery:khronos": true,
+     "delivery:sidecar_names_glb": true,
+     "ID": true,
+     "RS tessellation and output": true
+    },
+    "failed_to_run": null
+   }
+  },
+  "last": {
+   "revision": "sha256:50a6667ee3e72b8588f161c81e419a48f30ce269a0126119c7c5de40d40963ae",
+   "passed": {
+    "DL": true,
+    "delivery:structure": true,
+    "delivery:normals": true,
+    "delivery:deviation": false,
+    "delivery:khronos": true,
+    "delivery:sidecar_names_glb": true,
+    "ID": true,
+    "RS tessellation and output": true
+   },
+   "failed_to_run": null
+  }
+ },
+ "product_code_search": {
+  "command": "grep -rlw WORD ontokin (each name of either project's classes and parameters)",
+  "names": {
+   "Case": {
+    "projects": [
+     "enclosure"
+    ],
+    "kind": "classes",
+    "generic": true,
+    "files": []
+   },
+   "DisplayGlass": {
+    "projects": [
+     "enclosure"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "Enclosure": {
+    "projects": [
+     "enclosure"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": [
+     "ontokin/reach_numeric.py"
+    ]
+   },
+   "KnobDome": {
+    "projects": [
+     "enclosure"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "KnobPointer": {
+    "projects": [
+     "enclosure"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "control_zone": {
+    "projects": [
+     "enclosure"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "corner": {
+    "projects": [
+     "enclosure"
+    ],
+    "kind": "parameters",
+    "generic": true,
+    "files": [
+     "ontokin/authoring/blender_studio.py",
+     "ontokin/authoring/preview_settings.py",
+     "ontokin/gltf.py",
+     "ontokin/holes_agent_catalog.py",
+     "ontokin/holes_delivery.py",
+     "ontokin/parametric/validity.py",
+     "ontokin/pockets_delivery.py",
+     "ontokin/program_surface.py",
+     "ontokin/reach_numeric.py",
+     "ontokin/reach_reference.py",
+     "ontokin/ring_loft_delivery.py",
+     "ontokin/scene.py",
+     "ontokin/texture_gltf.py",
+     "ontokin/texture_runtime.py"
+    ]
+   },
+   "depth": {
+    "projects": [
+     "enclosure"
+    ],
+    "kind": "parameters",
+    "generic": true,
+    "files": [
+     "ontokin/construction.py",
+     "ontokin/extrusion.py",
+     "ontokin/extrusion_agent_catalog.py",
+     "ontokin/holes.py",
+     "ontokin/holes_agent_catalog.py",
+     "ontokin/json_limits.py",
+     "ontokin/linker.py",
+     "ontokin/pockets.py",
+     "ontokin/pockets_agent_catalog.py",
+     "ontokin/pockets_inspection.py",
+     "ontokin/reach_export.py",
+     "ontokin/reach_phase.py",
+     "ontokin/reach_recording_capture.py",
+     "ontokin/reach_recording_fast.py",
+     "ontokin/reach_reference.py",
+     "ontokin/reach_reference_center.py",
+     "ontokin/reach_reference_plan.py",
+     "ontokin/reach_runtime.py",
+     "ontokin/reach_transfer_bounds.py",
+     "ontokin/scene.py",
+     "ontokin/surface_conformance.py",
+     "ontokin/texture_png.py",
+     "ontokin/torque_axis_reference.py",
+     "ontokin/torque_json_limits.py",
+     "ontokin/torque_phase.py",
+     "ontokin/torque_recording.py",
+     "ontokin/torque_runtime.py",
+     "ontokin/torque_transfer_bounds.py",
+     "ontokin/torque_validation_guard.py",
+     "ontokin/values.py"
+    ]
+   },
+   "display_left": {
+    "projects": [
+     "enclosure"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "display_margin": {
+    "projects": [
+     "enclosure"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "display_right": {
+    "projects": [
+     "enclosure"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "face": {
+    "projects": [
+     "enclosure"
+    ],
+    "kind": "parameters",
+    "generic": true,
+    "files": [
+     "ontokin/authoring/blender_studio.py",
+     "ontokin/authoring/preview_settings.py",
+     "ontokin/gltf.py",
+     "ontokin/holes.py",
+     "ontokin/impulse_conformance.py",
+     "ontokin/parametric/validity.py",
+     "ontokin/pockets.py",
+     "ontokin/pockets_delivery.py",
+     "ontokin/ring_loft_delivery.py",
+     "ontokin/scene.py",
+     "ontokin/surface.py",
+     "ontokin/surface_conformance.py"
+    ]
+   },
+   "height": {
+    "projects": [
+     "enclosure"
+    ],
+    "kind": "parameters",
+    "generic": true,
+    "files": [
+     "ontokin/authoring/blender_studio.py",
+     "ontokin/authoring/interface.py",
+     "ontokin/authoring/preview_settings.py",
+     "ontokin/construction.py",
+     "ontokin/force_conformance.py",
+     "ontokin/impulse_conformance.py",
+     "ontokin/linker.py",
+     "ontokin/pockets.py",
+     "ontokin/pockets_agent_catalog.py",
+     "ontokin/scene.py",
+     "ontokin/surface_conformance.py",
+     "ontokin/texture_png.py"
+    ]
+   },
+   "offset": {
+    "projects": [
+     "enclosure",
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": true,
+    "files": [
+     "ontokin/agent.py",
+     "ontokin/agent_catalog.py",
+     "ontokin/agent_protocol.py",
+     "ontokin/agent_runtime.py",
+     "ontokin/authoring/blender_studio.py",
+     "ontokin/authoring/interface.py",
+     "ontokin/authoring/registry.py",
+     "ontokin/authoring/schema.py",
+     "ontokin/budget_agent.py",
+     "ontokin/construction_catalog.py",
+     "ontokin/construction_conformance.py",
+     "ontokin/evaluator.py",
+     "ontokin/execution_budget.py",
+     "ontokin/external_gltf.py",
+     "ontokin/force_conformance.py",
+     "ontokin/framed_loft.py",
+     "ontokin/geometry.py",
+     "ontokin/gltf.py",
+     "ontokin/holes.py",
+     "ontokin/impulse_conformance.py",
+     "ontokin/linker.py",
+     "ontokin/model.py",
+     "ontokin/parametric/curves.py",
+     "ontokin/parametric/service.py",
+     "ontokin/pockets.py",
+     "ontokin/program_agent.py",
+     "ontokin/program_protocol.py",
+     "ontokin/program_runtime.py",
+     "ontokin/program_surface.py",
+     "ontokin/reach_export.py",
+     "ontokin/reach_phase.py",
+     "ontokin/reach_pose.py",
+     "ontokin/reach_recording_capture.py",
+     "ontokin/reach_recording_fast.py",
+     "ontokin/reach_reference.py",
+     "ontokin/reach_reference_center.py",
+     "ontokin/reach_reference_plan.py",
+     "ontokin/reach_runtime.py",
+     "ontokin/reach_transfer_bounds.py",
+     "ontokin/scene.py",
+     "ontokin/semantic_export.py",
+     "ontokin/surface_conformance.py",
+     "ontokin/texture_agent.py",
+     "ontokin/texture_agent_catalog.py",
+     "ontokin/texture_png.py",
+     "ontokin/texture_program_runtime.py",
+     "ontokin/texture_protocol.py",
+     "ontokin/texture_runtime.py",
+     "ontokin/torque_agent_catalog.py",
+     "ontokin/torque_artifacts.py",
+     "ontokin/torque_axis_reference.py",
+     "ontokin/torque_phase.py",
+     "ontokin/torque_recording.py",
+     "ontokin/torque_runtime.py",
+     "ontokin/torque_transfer_bounds.py",
+     "ontokin/validator.py"
+    ]
+   },
+   "overlap": {
+    "projects": [
+     "enclosure"
+    ],
+    "kind": "parameters",
+    "generic": true,
+    "files": [
+     "ontokin/agent_runtime.py",
+     "ontokin/extrusion.py",
+     "ontokin/holes.py",
+     "ontokin/holes_agent_catalog.py",
+     "ontokin/program_runtime.py",
+     "ontokin/surface_conformance.py",
+     "ontokin/texture_gltf.py",
+     "ontokin/torque_recording.py"
+    ]
+   },
+   "paint": {
+    "projects": [
+     "enclosure",
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": true,
+    "files": [
+     "ontokin/authoring/registry.py",
+     "ontokin/impulse_conformance.py"
+    ]
+   },
+   "parent_frame": {
+    "projects": [
+     "enclosure",
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": true,
+    "files": [
+     "ontokin/agent_runtime.py",
+     "ontokin/authoring/interface.py",
+     "ontokin/authoring/registry.py",
+     "ontokin/scene.py",
+     "ontokin/semantic_export.py"
+    ]
+   },
+   "side": {
+    "projects": [
+     "enclosure",
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": true,
+    "files": [
+     "ontokin/agent.py",
+     "ontokin/agent_catalog.py",
+     "ontokin/agent_protocol.py",
+     "ontokin/agent_runtime.py",
+     "ontokin/authoring/blender_studio.py",
+     "ontokin/authoring/interface.py",
+     "ontokin/authoring/preview_settings.py",
+     "ontokin/authoring/registry.py",
+     "ontokin/cli.py",
+     "ontokin/conformance.py",
+     "ontokin/construction.py",
+     "ontokin/construction_catalog.py",
+     "ontokin/diagnostics.py",
+     "ontokin/evaluator.py",
+     "ontokin/execution_budget.py",
+     "ontokin/extrusion.py",
+     "ontokin/extrusion_agent_catalog.py",
+     "ontokin/force_conformance.py",
+     "ontokin/force_export.py",
+     "ontokin/force_runtime.py",
+     "ontokin/gltf.py",
+     "ontokin/impulse_conformance.py",
+     "ontokin/keyed_zip_agent_catalog.py",
+     "ontokin/parametric/service.py",
+     "ontokin/program_protocol.py",
+     "ontokin/program_runtime.py",
+     "ontokin/reach_catalog.py",
+     "ontokin/reach_conformance.py",
+     "ontokin/reach_delivery.py",
+     "ontokin/reach_export.py",
+     "ontokin/reach_projection.py",
+     "ontokin/reach_recording_fast.py",
+     "ontokin/reach_reference.py",
+     "ontokin/reach_reference_plan.py",
+     "ontokin/reach_runtime.py",
+     "ontokin/reach_source.py",
+     "ontokin/scene.py",
+     "ontokin/surface_conformance.py",
+     "ontokin/texture_protocol.py",
+     "ontokin/torque_recording.py",
+     "ontokin/torque_reference.py",
+     "ontokin/torque_runtime.py"
+    ]
+   },
+   "standoff": {
+    "projects": [
+     "enclosure"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "station": {
+    "projects": [
+     "enclosure"
+    ],
+    "kind": "parameters",
+    "generic": true,
+    "files": [
+     "ontokin/construction_catalog.py",
+     "ontokin/framed_loft_agent_catalog.py",
+     "ontokin/parametric/catalog.py",
+     "ontokin/parametric/curves.py",
+     "ontokin/parametric/recipe.py",
+     "ontokin/ring_loft.py",
+     "ontokin/ring_loft_agent_catalog.py",
+     "ontokin/ring_loft_runtime.py",
+     "ontokin/scene.py",
+     "ontokin/surface.py"
+    ]
+   },
+   "thickness": {
+    "projects": [
+     "enclosure"
+    ],
+    "kind": "parameters",
+    "generic": true,
+    "files": [
+     "ontokin/authoring/registry.py",
+     "ontokin/parametric/validity.py"
+    ]
+   },
+   "width": {
+    "projects": [
+     "enclosure"
+    ],
+    "kind": "parameters",
+    "generic": true,
+    "files": [
+     "ontokin/authoring/blender_studio.py",
+     "ontokin/authoring/preview_settings.py",
+     "ontokin/force_conformance.py",
+     "ontokin/force_export.py",
+     "ontokin/impulse_conformance.py",
+     "ontokin/parametric/backend.py",
+     "ontokin/reach_conformance.py",
+     "ontokin/reach_export.py",
+     "ontokin/reach_numeric.py",
+     "ontokin/reach_phase.py",
+     "ontokin/reach_pose.py",
+     "ontokin/reach_recording_fast.py",
+     "ontokin/reach_reference.py",
+     "ontokin/reach_reference_center.py",
+     "ontokin/reach_transfer_bounds.py",
+     "ontokin/scene.py",
+     "ontokin/semantic_export.py",
+     "ontokin/string_concat.py",
+     "ontokin/surface_conformance.py",
+     "ontokin/texture_png.py",
+     "ontokin/torque_conformance.py",
+     "ontokin/torque_phase.py",
+     "ontokin/torque_recording.py",
+     "ontokin/torque_reference.py",
+     "ontokin/torque_runtime.py",
+     "ontokin/torque_transfer_bounds.py"
+    ]
+   },
+   "Cabin": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "CarExterior": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "ClosureStrip": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "CompactCarDimensions": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "CompactCarTargets": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "FrontBumper": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "HeadLamp": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "HeadLamps": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "Hood": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "RearBumper": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "RearQuarter": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "RearWindow": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "SideGlassLeft": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "SideGlassRight": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "SideGlazing": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "TailLamp": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "TailLamps": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "Tire": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": true,
+    "files": []
+   },
+   "Wheel": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": true,
+    "files": []
+   },
+   "WheelSet": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "WheelSetDished": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "Windshield": {
+    "projects": [
+     "car"
+    ],
+    "kind": "classes",
+    "generic": false,
+    "files": []
+   },
+   "angular_steps": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": [
+     "ontokin/parametric/backend.py",
+     "ontokin/parametric/catalog.py",
+     "ontokin/parametric/recipe.py"
+    ]
+   },
+   "arch_crown_clearance": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "arch_minimum_clearance": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "arch_radius": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "axle_frame": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "axle_station": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "barrel_thickness": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "bead_width": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "body_width": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "bore_radius": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "closure_gap": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "color": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": true,
+    "files": [
+     "ontokin/authoring/interface.py",
+     "ontokin/authoring/preview_settings.py",
+     "ontokin/authoring/registry.py",
+     "ontokin/gltf.py",
+     "ontokin/parametric/catalog.py",
+     "ontokin/parametric/delivery.py",
+     "ontokin/parametric/recipe.py",
+     "ontokin/reach_conformance.py",
+     "ontokin/scene.py",
+     "ontokin/surface.py",
+     "ontokin/surface_conformance.py",
+     "ontokin/texture_agent_catalog.py",
+     "ontokin/texture_gltf.py",
+     "ontokin/texture_png.py"
+    ]
+   },
+   "crown": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": true,
+    "files": [
+     "ontokin/parametric/catalog.py"
+    ]
+   },
+   "disc_offset": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "dish_depth": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "first_station": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "flange_height": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "floor": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": true,
+    "files": [
+     "ontokin/force_export.py",
+     "ontokin/parametric/validity.py",
+     "ontokin/pockets.py",
+     "ontokin/pockets_agent_catalog.py",
+     "ontokin/pockets_delivery.py",
+     "ontokin/pockets_inspection.py",
+     "ontokin/reach_numeric.py",
+     "ontokin/reach_reference_center.py",
+     "ontokin/scene.py"
+    ]
+   },
+   "front_axle_station": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "front_overhang": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "front_track": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "ground_clearance": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "half_width": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "hub_height": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "inner_radius": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "last_station": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "metallic": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": true,
+    "files": [
+     "ontokin/authoring/blender_studio.py",
+     "ontokin/authoring/preview_settings.py",
+     "ontokin/authoring/registry.py",
+     "ontokin/cli.py",
+     "ontokin/construction_catalog.py",
+     "ontokin/gltf.py",
+     "ontokin/holes.py",
+     "ontokin/impulse_conformance.py",
+     "ontokin/parametric/catalog.py",
+     "ontokin/parametric/delivery.py",
+     "ontokin/parametric/recipe.py",
+     "ontokin/pockets.py",
+     "ontokin/scene.py",
+     "ontokin/semantic_export.py",
+     "ontokin/surface.py",
+     "ontokin/surface_conformance.py",
+     "ontokin/surface_runtime.py",
+     "ontokin/texture_gltf.py"
+    ]
+   },
+   "outer_radius": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": [
+     "ontokin/authoring/interface.py",
+     "ontokin/authoring/registry.py"
+    ]
+   },
+   "overall_height": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "rear_axle_station": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "rear_overhang": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "rear_track": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "rim_diameter": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "rim_diameter_inches": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "rim_radius": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "rim_width": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "roof_height": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "roughness": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": true,
+    "files": [
+     "ontokin/authoring/blender_studio.py",
+     "ontokin/authoring/preview_settings.py",
+     "ontokin/authoring/registry.py",
+     "ontokin/cli.py",
+     "ontokin/construction_catalog.py",
+     "ontokin/gltf.py",
+     "ontokin/holes.py",
+     "ontokin/impulse_conformance.py",
+     "ontokin/parametric/catalog.py",
+     "ontokin/parametric/delivery.py",
+     "ontokin/parametric/recipe.py",
+     "ontokin/pockets.py",
+     "ontokin/scene.py",
+     "ontokin/semantic_export.py",
+     "ontokin/surface.py",
+     "ontokin/surface_conformance.py",
+     "ontokin/surface_runtime.py",
+     "ontokin/texture_gltf.py"
+    ]
+   },
+   "section_width": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "segment_divisions": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": [
+     "ontokin/parametric/backend.py",
+     "ontokin/parametric/catalog.py",
+     "ontokin/parametric/recipe.py"
+    ]
+   },
+   "shoulder_drop": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "sidewall_bulge": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "tire_aspect_ratio": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "tire_radius": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "tire_section_width": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "track_offset": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "tread_width": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   },
+   "wheelbase": {
+    "projects": [
+     "car"
+    ],
+    "kind": "parameters",
+    "generic": false,
+    "files": []
+   }
+  },
+  "own_names_found": {
+   "Enclosure": [
+    "ontokin/reach_numeric.py"
+   ],
+   "angular_steps": [
+    "ontokin/parametric/backend.py",
+    "ontokin/parametric/catalog.py",
+    "ontokin/parametric/recipe.py"
+   ],
+   "outer_radius": [
+    "ontokin/authoring/interface.py",
+    "ontokin/authoring/registry.py"
+   ],
+   "segment_divisions": [
+    "ontokin/parametric/backend.py",
+    "ontokin/parametric/catalog.py",
+    "ontokin/parametric/recipe.py"
+   ]
+  },
+  "own_names_read": {
+   "Enclosure in ontokin/reach_numeric.py": "the numerical sense: an interval enclosure of a value (an error message)",
+   "angular_steps in ontokin/parametric/backend.py": "an argument of the language's revolve primitive, which the car's classes pass on",
+   "angular_steps in ontokin/parametric/catalog.py": "the same argument in the catalog of the language's primitives",
+   "angular_steps in ontokin/parametric/recipe.py": "the same argument in the primitive's recipe",
+   "outer_radius in ontokin/authoring/interface.py": "a comment's example from an earlier project (housing.dial.outer_radius)",
+   "outer_radius in ontokin/authoring/registry.py": "a help example's path from an earlier project (wheel_tire.tire.outer_radius)",
+   "segment_divisions in ontokin/parametric/backend.py": "an argument of the language's primitives, which the car's classes pass on",
+   "segment_divisions in ontokin/parametric/catalog.py": "the same argument in the catalog of the language's primitives",
+   "segment_divisions in ontokin/parametric/recipe.py": "the same argument in the primitive's recipe"
+  },
+  "own_names_not_read": {},
+  "generic_words": [
+   "Case",
+   "Tire",
+   "Wheel",
+   "color",
+   "corner",
+   "crown",
+   "depth",
+   "face",
+   "floor",
+   "height",
+   "metallic",
+   "offset",
+   "overlap",
+   "paint",
+   "parent_frame",
+   "roughness",
+   "side",
+   "station",
+   "thickness",
+   "width"
+  ],
+  "object_words": {
+   "command": "grep -rnwiE 'car|cars|vehicle|wheel|wheels|tire|tyre|bumper|hood|glazing|lamp|enclosure|knob|knobs' ontokin --include=*.py",
+   "lines": [
+    "ontokin/reach_export.py:1567:                # guard. Identical enclosure values need no cross-product",
+    "ontokin/torque_reference.py:300:        # zero. Optional enclosure width is not promoted to a mandatory lower",
+    "ontokin/torque_reference.py:354:        components before an impulse. Its resulting L1 enclosure is sound,",
+    "ontokin/torque_reference.py:360:        error is an input. All other rotations retain the general enclosure.",
+    "ontokin/reach_conformance.py:287:                    _error(\"OKE-E-INDEPENDENT-VALIDATION\", \"An independent reference returned a reversed enclosure.\")",
+    "ontokin/reach_conformance.py:293:                _error(\"OKE-E-INDEPENDENT-VALIDATION\", \"An independent reference returned a reversed enclosure.\")",
+    "ontokin/reach_conformance.py:321:                    _error(\"OKE-E-INDEPENDENT-VALIDATION\", \"An independent reference returned a reversed enclosure.\")",
+    "ontokin/reach_conformance.py:1135:            _error(\"OKE-E-INDEPENDENT-VALIDATION\", \"An independent reference returned a reversed enclosure.\")",
+    "ontokin/reach_conformance.py:1196:            _error(\"OKE-E-BOUNDARY-HISTORY\", \"A recorded numerical state lies outside the independent source enclosure.\", details={\"path\": list(path)})",
+    "ontokin/reach_conformance.py:1478:    \"\"\"An optional exact L1 enclosure, never a replacement on insufficiency.\"\"\"",
+    "ontokin/reach_conformance.py:1499:                _error(\"OKE-E-INDEPENDENT-VALIDATION\", \"An independent reference returned a reversed enclosure.\")",
+    "ontokin/authoring/registry.py:225:        \"path (e.g. {\\\"path\\\": \\\"wheel_tire.tire.outer_radius\\\"}) with fields [\\\"values\\\"], and edit the literal it \"",
+    "ontokin/authoring/registry.py:244:        \"paint (the car's paint parameter; 0, 0.35), glass (rgba(0.04, 0.06, 0.08, 1); 0, 0.05; the glazing is \"",
+    "ontokin/authoring/registry.py:245:        \"opaque), lamp-clear (rgba(0.92, 0.92, 0.86, 1); 0, 0.1), lamp-red (rgba(0.7, 0.05, 0.04, 1); 0, 0.15), rubber \"",
+    "ontokin/reach_reference.py:367:        \"\"\"Alternating atan series for an exact |x| <= 1/2, with next-term enclosure.\"\"\"",
+    "ontokin/reach_reference.py:646:            raise _Uncertain(\"Reference enclosure crosses a binary64 rounding cell\")",
+    "ontokin/reach_reference.py:1004:            # matrix or homogeneous normalisation supplies this enclosure.",
+    "ontokin/reach_reference.py:1422:        enclosure, without a producer value, floating operation or slack.",
+    "ontokin/reach_reference.py:1601:        # publish an accumulated broader-domain enclosure under a new cap.",
+    "ontokin/reach_reference.py:1774:        \"\"\"Reuse the unchanged independent axis enclosure across hinge clocks.\"\"\"",
+    "ontokin/reach_reference.py:2999:            # optional narrower offset enclosure.",
+    "ontokin/torque_axis_exact.py:132:    \"\"\"Outward dyadic square-root enclosure with prospective integer guards.\"\"\"",
+    "ontokin/reach_numeric.py:35:    \"\"\"The current enclosure is insufficient; only the fixed schedule retries.\"\"\"",
+    "ontokin/reach_numeric.py:861:def certify_rounding(context, enclosure):",
+    "ontokin/reach_numeric.py:862:    lo,hi=context.bounds(enclosure)",
+    "ontokin/reach_numeric.py:865:        raise _Refine(\"Enclosure does not fit a single binary64 rounding cell\")",
+    "ontokin/torque_recording.py:1866:                # guard. Identical enclosure values need no cross-product",
+    "ontokin/reach_recording_fast.py:54:    # Completed outward projections belong to this exact cached enclosure.",
+    "ontokin/reach_recording_fast.py:76:    # changing any native arithmetic or its existing error enclosure.",
+    "ontokin/reach_recording_fast.py:657:        # enclosure crossing zero does not certify either sign. Exact source",
+    "ontokin/reach_recording_fast.py:1366:        existing finite cursor enclosure. No parent's approximate orientation",
+    "ontokin/reach_recording_fast.py:2215:    Every member already has its own validated source-path enclosure. A",
+    "ontokin/reach_recording_fast.py:2358:            # private state. Its small independent enclosure must still prove",
+    "ontokin/parametric/catalog.py:34:     'revolve(\"tire\", \"closed_solid\", cubic_profile(\"closed\", ...), 96, 8, material(...))'),"
+   ],
+   "note": "listed for the review of REQ-034; each line is judged in NONCAR.md"
+  }
+ },
+ "snapshots": {
+  "sha256:5b8f52733c9628c057f9760232c34f2959086ea4fc4e1a3259aac54cfeb59aa4": {
+   "store": {
+    "revision": "sha256:5b8f52733c9628c057f9760232c34f2959086ea4fc4e1a3259aac54cfeb59aa4",
+    "objects": {
+     "enclosure": {
+      "element_id": [
+       "instrument-enclosure",
+       "instrument-enclosure",
+       "enclosure"
+      ],
+      "class": "entry/instrument-enclosure/definitions/enclosure"
+     },
+     "enclosure.case": {
+      "element_id": [
+       "instrument-enclosure",
+       "instrument-enclosure",
+       "enclosure",
+       "case"
+      ],
+      "class": "entry/instrument-enclosure/definitions/case"
+     },
+     "enclosure.display_glass": {
+      "element_id": [
+       "instrument-enclosure",
+       "instrument-enclosure",
+       "enclosure",
+       "display-glass"
+      ],
+      "class": "entry/instrument-enclosure/definitions/display-glass"
+     },
+     "enclosure.knob_lower": {
+      "element_id": [
+       "instrument-enclosure",
+       "instrument-enclosure",
+       "enclosure",
+       "knob-lower"
+      ],
+      "class": "entry/instrument-enclosure/definitions/knob-dome"
+     },
+     "enclosure.knob_upper": {
+      "element_id": [
+       "instrument-enclosure",
+       "instrument-enclosure",
+       "enclosure",
+       "knob-upper"
+      ],
+      "class": "entry/instrument-enclosure/definitions/knob-dome"
+     }
+    },
+    "values": {
+     "enclosure": {
+      "width": 0.24,
+      "height": 0.09,
+      "depth": 0.12,
+      "corner": 0.01,
+      "display_margin": 0.015,
+      "control_zone": 0.07,
+      "paint": [
+       0.2,
+       0.22,
+       0.25,
+       1.0
+      ],
+      "display_right": 0.16999999999999998,
+      "control_station": 0.205,
+      "face": 0.06
+     },
+     "enclosure.case": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width": 0.24,
+      "height": 0.09,
+      "depth": 0.12,
+      "corner": 0.01,
+      "display_left": 0.015,
+      "display_right": 0.16999999999999998,
+      "paint": [
+       0.2,
+       0.22,
+       0.25,
+       1.0
+      ]
+     },
+     "enclosure.display_glass": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "height": 0.09,
+      "depth": 0.12,
+      "corner": 0.01,
+      "display_left": 0.015,
+      "display_right": 0.16999999999999998,
+      "standoff": 0.001,
+      "thickness": 0.002,
+      "overlap": 0.003
+     },
+     "enclosure.knob_lower": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "station": 0.205,
+      "face": 0.06,
+      "height": 0.09,
+      "side": -1.0
+     },
+     "enclosure.knob_upper": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "station": 0.205,
+      "face": 0.06,
+      "height": 0.09,
+      "side": 1.0
+     }
+    }
+   },
+   "mesh_nodes": [
+    "enclosure",
+    "enclosure.case",
+    "enclosure.display_glass",
+    "enclosure.knob_lower",
+    "enclosure.knob_upper"
+   ]
+  },
+  "sha256:eef1eef655d96fa48d2d96849d567aff049fcf8b30efefc0f0ddca6ff81fd5fb": {
+   "store": {
+    "revision": "sha256:eef1eef655d96fa48d2d96849d567aff049fcf8b30efefc0f0ddca6ff81fd5fb",
+    "objects": {
+     "enclosure": {
+      "element_id": [
+       "instrument-enclosure",
+       "instrument-enclosure",
+       "enclosure"
+      ],
+      "class": "entry/instrument-enclosure/definitions/enclosure"
+     },
+     "enclosure.case": {
+      "element_id": [
+       "instrument-enclosure",
+       "instrument-enclosure",
+       "enclosure",
+       "case"
+      ],
+      "class": "entry/instrument-enclosure/definitions/case"
+     },
+     "enclosure.display_glass": {
+      "element_id": [
+       "instrument-enclosure",
+       "instrument-enclosure",
+       "enclosure",
+       "display-glass"
+      ],
+      "class": "entry/instrument-enclosure/definitions/display-glass"
+     },
+     "enclosure.knob_lower": {
+      "element_id": [
+       "instrument-enclosure",
+       "instrument-enclosure",
+       "enclosure",
+       "knob-lower"
+      ],
+      "class": "entry/instrument-enclosure/definitions/knob-dome"
+     },
+     "enclosure.knob_upper": {
+      "element_id": [
+       "instrument-enclosure",
+       "instrument-enclosure",
+       "enclosure",
+       "knob-upper"
+      ],
+      "class": "entry/instrument-enclosure/definitions/knob-dome"
+     }
+    },
+    "values": {
+     "enclosure": {
+      "width": 0.3,
+      "height": 0.09,
+      "depth": 0.12,
+      "corner": 0.01,
+      "display_margin": 0.015,
+      "control_zone": 0.07,
+      "paint": [
+       0.2,
+       0.22,
+       0.25,
+       1.0
+      ],
+      "display_right": 0.22999999999999998,
+      "control_station": 0.265,
+      "face": 0.06
+     },
+     "enclosure.case": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width": 0.3,
+      "height": 0.09,
+      "depth": 0.12,
+      "corner": 0.01,
+      "display_left": 0.015,
+      "display_right": 0.22999999999999998,
+      "paint": [
+       0.2,
+       0.22,
+       0.25,
+       1.0
+      ]
+     },
+     "enclosure.display_glass": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "height": 0.09,
+      "depth": 0.12,
+      "corner": 0.01,
+      "display_left": 0.015,
+      "display_right": 0.22999999999999998,
+      "standoff": 0.001,
+      "thickness": 0.002,
+      "overlap": 0.003
+     },
+     "enclosure.knob_lower": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "station": 0.265,
+      "face": 0.06,
+      "height": 0.09,
+      "side": -1.0
+     },
+     "enclosure.knob_upper": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "station": 0.265,
+      "face": 0.06,
+      "height": 0.09,
+      "side": 1.0
+     }
+    }
+   },
+   "mesh_nodes": [
+    "enclosure",
+    "enclosure.case",
+    "enclosure.display_glass",
+    "enclosure.knob_lower",
+    "enclosure.knob_upper"
+   ]
+  },
+  "sha256:50a6667ee3e72b8588f161c81e419a48f30ce269a0126119c7c5de40d40963ae": {
+   "store": {
+    "revision": "sha256:50a6667ee3e72b8588f161c81e419a48f30ce269a0126119c7c5de40d40963ae",
+    "objects": {
+     "enclosure": {
+      "element_id": [
+       "instrument-enclosure",
+       "instrument-enclosure",
+       "enclosure"
+      ],
+      "class": "entry/instrument-enclosure/definitions/enclosure"
+     },
+     "enclosure.case": {
+      "element_id": [
+       "instrument-enclosure",
+       "instrument-enclosure",
+       "enclosure",
+       "case"
+      ],
+      "class": "entry/instrument-enclosure/definitions/case"
+     },
+     "enclosure.display_glass": {
+      "element_id": [
+       "instrument-enclosure",
+       "instrument-enclosure",
+       "enclosure",
+       "display-glass"
+      ],
+      "class": "entry/instrument-enclosure/definitions/display-glass"
+     },
+     "enclosure.knob_lower": {
+      "element_id": [
+       "instrument-enclosure",
+       "instrument-enclosure",
+       "enclosure",
+       "knob-lower"
+      ],
+      "class": "entry/instrument-enclosure/definitions/knob-dome"
+     },
+     "enclosure.knob_upper_pointer": {
+      "element_id": [
+       "instrument-enclosure",
+       "instrument-enclosure",
+       "enclosure",
+       "knob-upper-pointer"
+      ],
+      "class": "entry/instrument-enclosure/definitions/knob-pointer"
+     }
+    },
+    "values": {
+     "enclosure": {
+      "width": 0.3,
+      "height": 0.09,
+      "depth": 0.12,
+      "corner": 0.01,
+      "display_margin": 0.015,
+      "control_zone": 0.07,
+      "paint": [
+       0.2,
+       0.22,
+       0.25,
+       1.0
+      ],
+      "display_right": 0.22999999999999998,
+      "control_station": 0.265,
+      "face": 0.06
+     },
+     "enclosure.case": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "width": 0.3,
+      "height": 0.09,
+      "depth": 0.12,
+      "corner": 0.01,
+      "display_left": 0.015,
+      "display_right": 0.22999999999999998,
+      "paint": [
+       0.2,
+       0.22,
+       0.25,
+       1.0
+      ]
+     },
+     "enclosure.display_glass": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "height": 0.09,
+      "depth": 0.12,
+      "corner": 0.01,
+      "display_left": 0.015,
+      "display_right": 0.22999999999999998,
+      "standoff": 0.001,
+      "thickness": 0.002,
+      "overlap": 0.003
+     },
+     "enclosure.knob_lower": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "station": 0.265,
+      "face": 0.06,
+      "height": 0.09,
+      "side": -1.0
+     },
+     "enclosure.knob_upper_pointer": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "station": 0.265,
+      "face": 0.06,
+      "height": 0.09,
+      "side": 1.0
+     }
+    }
+   },
+   "mesh_nodes": [
+    "enclosure",
+    "enclosure.case",
+    "enclosure.display_glass",
+    "enclosure.knob_lower",
+    "enclosure.knob_upper_pointer"
+   ]
+  }
+ },
+ "passed": {
+  "preview_delivered": true,
+  "width_edit": true,
+  "replacement": false,
+  "deliveries": false,
+  "no_own_name_in_product_code_unread": true
+ }
+}
