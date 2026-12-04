@@ -301,12 +301,12 @@
         "REQ-002"
       ],
       "depends_on": [],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/workflow/tasks/C282/REQUIREMENTS.md",
-        "docs/workflow/tasks/C282/PLAN.md",
         "docs/workflow/tasks/C282/task.json",
-        "docs/workflow/tasks/C282/SESSION.md"
+        "docs/workflow/tasks/C282/SESSION.md",
+        "docs/workflow/tasks/C282/REQUIREMENTS.md",
+        "docs/workflow/tasks/C282/PLAN.md"
       ],
       "planned_targets": [
         "docs/workflow/tasks/C282/REQUIREMENTS.md",
@@ -337,7 +337,7 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-static-exterior-c282/OWNER-DECISIONS.md"
       ],
@@ -365,13 +365,10 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "STATUS.md",
-        "docs/workflow/CURRENT.json",
-        "TRDs",
-        "Implementation_Plans",
-        "docs/workflow/tasks/C282"
+        "docs/workflow/CURRENT.json"
       ],
       "planned_targets": [
         "STATUS.md",
@@ -400,7 +397,7 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-static-exterior-c282/evidence/BASELINE.json",
         "docs/engineering/stage3-static-exterior-c282/checks/preservation.py"
@@ -1867,7 +1864,26 @@
       ]
     }
   ],
-  "checks": [],
+  "checks": [
+    {
+      "name": "documentation verifier and workflow check before the opening commit",
+      "command": ".venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py; .venv/bin/python tools/chat_workflow.py check",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/workflow/tasks/C282/SESSION.md"
+      ]
+    },
+    {
+      "name": "worktree environment (python-verification)",
+      "command": "python3.12 tools/bootstrap_local.py; .venv/bin/python tools/doctor_local.py --profile python-verification",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "OntoKin-local/c282/bootstrap.log (outside Git)"
+      ]
+    }
+  ],
   "completion": {
     "implementation_commit": null,
     "merge_commit": null,
@@ -1875,8 +1891,8 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "PHASE-001: create the worktree ../OntoKin-worktrees/c282 on work/c282-static-exterior from the opening commit, its environment, the scope issue, OWNER-DECISIONS.md and the preservation baseline; then PHASE-002, the design notes, the interface specification and the early measurement.",
-  "scope_issue": null,
+  "next_action": "PHASE-002: the memory recall, the design notes of the exterior (TASK-005) and of the closing construction with its probe (TASK-006), the interface specification (TASK-007), then the first assembled copy and the early measurement (TASK-008).",
+  "scope_issue": "https://github.com/Omegapy/OntoKin/issues/314",
   "sources": {
     "requirements": {
       "id": "TRD-20261203-9A2988F6",
@@ -1956,5 +1972,12 @@
       "disposition": "active"
     }
   ],
-  "integrations": []
+  "integrations": [
+    {
+      "name": "opening records",
+      "commit": "0aa39fe81ae30c0c27919fa0f7d5a3aeacaca968",
+      "lease": "acquired and released by 0aa39fe8; pushed without force against the observed head 69b5bbfd and read back with git ls-remote",
+      "record": "STATUS.md, section Main integration lease"
+    }
+  ]
 }
