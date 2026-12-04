@@ -38,3 +38,33 @@ Existing sources keep their bytes and meaning (REQ-003).
 The specification's commit precedes every commit of this scope under `ontokin/authoring/` (TASK-007's
 verification: `git log` order). The implementation, tests and executed protocol cases are TASK-009 to
 TASK-012 of PHASE-003.
+
+## The freeze (TASK-012)
+
+The interface that every judged session uses is the one at the freeze commit
+`50c92412` on `work/c282-static-exterior` (2026-12-04 01:45Z), which carries the merged additions
+(`0ad602aa`) and the early measures. No file under `ontokin/authoring/` changes after it.
+
+| Item | Value |
+| --- | --- |
+| Identifier | `ontokin.author/0.2` |
+| Served hash: one SHA-256 over the tool list with its schemas, the card and the help | `sha256:f3172ccadadc26a749d89b0a796f8089f598fab1a907de7dfea94909a3d11f86` |
+| its parts: the tool list with the schemas | `sha256:cce633bf7db30e68e9c1cc465de009dbe97d96a4f07a93a6a9f5b6827eee85c3` |
+| the card | `sha256:ac7fc9432a67cd73bb732885b942a4a83ea55f990300f1feb18b20b0bf1405b3` |
+| the help, every topic | `sha256:e6de35bb191d75e591ed88d3b8a42090e09a580062a230016dda6ae89117f3b0` |
+| The interface's code identity (`interface_code_sha256`) | `sha256:4ff2b7fdfbc939b814fce258ccc7f9b6fb62e931b6bf5d3807c1073bfceeb75a` |
+| Tools | `card`, `help`, `state`, `discover`, `inspect`, `edit`, `instantiate`, `replace`, `changes`, `reconcile`, `cancel`, `artifact`, `preview` |
+| Help topics | `artifacts`, `construction`, `edit`, `inspect`, `limits`, `materials`, `overview`, `parametric`, `preview`, `refusals`, `replace` |
+
+The served hash is computed by [checks/interface_freeze.py](checks/interface_freeze.py) over canonical
+JSON of the identifier, `registry.tool_definitions()` (the answer of `tools/list`), `registry.card_text()`
+and every help topic's text. Each judged session's record holds the hash computed from the interface it
+was served, and the decision record compares them (REQ-013).
+
+Checks at the freeze commit, on the owner's Mac:
+
+- `python -m ontokin.authoring docs --check docs/engineering/authoring-interface`: CARD.md and every help
+  topic equal the registry's output. The help topic `materials` lists the subset with its factors and
+  limits; the specification's section "Changes" records each addition with its compatibility decision.
+- `tools/check_authoring.py` with the pinned Blender 5.2.5 and its render checks, at the freeze commit `50c92412a683f2e86ca14a8cf37411cdd5060cb3`, from 01:46:27Z to 02:08:02Z on 2026-12-04: passed, exit status 0. The steps: interface-and-adapter 145 tests OK (518.0 s), parametric 181 tests OK (345.6 s), render-framing 5 tests OK (129.4 s), render-normals 2 tests OK (26.1 s), render passed (276.5 s); 1,295.6 s in all. The log is kept outside the checkout under `OntoKin-local/c282/freeze/`. The scope's new examples were not yet in `examples/authoring/` during this run, so the tests that read every example ran on the examples of the freeze commit.
+- `pyproject.toml`: `dependencies = []`. Manifold and OpenCASCADE do not enter.

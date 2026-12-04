@@ -1,0 +1,76 @@
+ontokin "0.2";
+module ExteriorMaterialSet @ "exterior-material-set";
+profile "parametric-0.1";
+
+// C282 TASK-015 (REQ-007): the swatch set of the static exterior's materials, one ring for each material of the
+// documented subset (the parametric specification's section 11; the help topic `materials`): paint (the car's default
+// paint), glass, lamp-clear, lamp-red, rubber and chrome. Every material is opaque with three factors; the glazing's
+// glass is opaque. The ring is the Swatch class of C277's material set. Written by
+// docs/engineering/stage3-static-exterior-c282/checks/swatch_source.py.
+
+public class Swatch @ "swatch" {
+    public param centre_radius @ "centre-radius": Length = 80[mm];
+    public param tube_radius @ "tube-radius": Length = 30[mm];
+    public param material_name @ "material-name": String = "paint";
+    public param color @ "color": Color = rgba(0.55, 0.08, 0.06, 1);
+    public param metallic @ "metallic": Real = 0.0;
+    public param roughness @ "roughness": Real = 0.45;
+    geometry = revolve("swatch", "closed_solid", cubic_profile("closed",
+            knot("outer", vec3(self.centre_radius + 1.000000 * self.tube_radius, self.tube_radius + 0.000000 * self.tube_radius, 0[m]), "smooth"),
+            knot("outer-top", vec3(self.centre_radius + 0.707107 * self.tube_radius, self.tube_radius + 0.707107 * self.tube_radius, 0[m]), "smooth"),
+            knot("top", vec3(self.centre_radius + 0.000000 * self.tube_radius, self.tube_radius + 1.000000 * self.tube_radius, 0[m]), "smooth"),
+            knot("inner-top", vec3(self.centre_radius + -0.707107 * self.tube_radius, self.tube_radius + 0.707107 * self.tube_radius, 0[m]), "smooth"),
+            knot("inner", vec3(self.centre_radius + -1.000000 * self.tube_radius, self.tube_radius + 0.000000 * self.tube_radius, 0[m]), "smooth"),
+            knot("inner-bottom", vec3(self.centre_radius + -0.707107 * self.tube_radius, self.tube_radius + -0.707107 * self.tube_radius, 0[m]), "smooth"),
+            knot("bottom", vec3(self.centre_radius + -0.000000 * self.tube_radius, self.tube_radius + -1.000000 * self.tube_radius, 0[m]), "smooth"),
+            knot("outer-bottom", vec3(self.centre_radius + 0.707107 * self.tube_radius, self.tube_radius + -0.707107 * self.tube_radius, 0[m]), "smooth")),
+        96, 8, material(self.material_name, self.color, self.metallic, self.roughness));
+    appearance = self.color;
+}
+
+scene ExteriorMaterialSet @ "exterior-material-set" {
+    duration = 1[s];
+    gravity = vector(world, 0[m/s^2], -9.81[m/s^2], 0[m/s^2]);
+    object paint @ "paint": Swatch {
+        placement = pose(world, vec3(-0.75[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        material_name = "paint";
+        color = rgba(0.1, 0.22, 0.42, 1);
+        metallic = 0.0;
+        roughness = 0.35;
+    }
+    object glass @ "glass": Swatch {
+        placement = pose(world, vec3(-0.45[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        material_name = "glass";
+        color = rgba(0.04, 0.06, 0.08, 1);
+        metallic = 0.0;
+        roughness = 0.05;
+    }
+    object lamp_clear @ "lamp-clear": Swatch {
+        placement = pose(world, vec3(-0.15[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        material_name = "lamp-clear";
+        color = rgba(0.92, 0.92, 0.86, 1);
+        metallic = 0.0;
+        roughness = 0.1;
+    }
+    object lamp_red @ "lamp-red": Swatch {
+        placement = pose(world, vec3(0.15[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        material_name = "lamp-red";
+        color = rgba(0.7, 0.05, 0.04, 1);
+        metallic = 0.0;
+        roughness = 0.15;
+    }
+    object rubber @ "rubber": Swatch {
+        placement = pose(world, vec3(0.45[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        material_name = "rubber";
+        color = rgba(0.05, 0.05, 0.05, 1);
+        metallic = 0.0;
+        roughness = 0.9;
+    }
+    object chrome @ "chrome": Swatch {
+        placement = pose(world, vec3(0.75[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        material_name = "chrome";
+        color = rgba(0.9, 0.9, 0.92, 1);
+        metallic = 1.0;
+        roughness = 0.15;
+    }
+}
