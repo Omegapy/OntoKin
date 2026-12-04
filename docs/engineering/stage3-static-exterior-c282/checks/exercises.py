@@ -13,10 +13,12 @@ and compared by ``compare_revisions.judge`` against the exercise's declaration i
 1. dependent dimension change: the revision before the wheelbase edit and the one it produced;
 2. component replacement: the revision before the first ``replace`` and the one after the fourth;
 3. localized appearance change: the revision before the paint edit and the one it produced (the judged revision);
-4. invalid edit and recovery: the refusal of the unitless value (its answer, the session's verification record and
-   the store's rejected candidate), then the revision before the valid height edit and the one it produced;
+4. invalid edit and recovery: the refusal of the unitless value (its answer, the session's verification record, the
+   store's rejected candidate, never accepted, and the accepted source, which still gives back its own revision when
+   loaded: the revision is the content's address, so its bytes are those that were accepted), then the revision before the valid height edit and the one it produced;
 5. stale revision and recovery: the refusal naming the current accepted revision, then the revision before the
-   valid clearance edit and the one it produced.
+   valid clearance edit and the one it produced. The calls between the refusal and the recovery are listed
+   (``calls_between``): the criteria record describes the recovery as ``reconcile`` (or ``state``) and then the edit.
 
 The declaration names the new wheel sets ``<wheel>_dished``. Session 3's instructions asked only for the replacement
 "keeping each one's place and dimensions" and named no part, and the model chose its own names (``dished_front_left``
@@ -126,7 +128,10 @@ def source_row(db_path: Path, revision: str) -> dict | None:
     if row is None:
         return None
     raw = row[0] if isinstance(row[0], bytes) else row[0].encode("utf-8")
-    return {"source_sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw), "accepted_once": bool(row[1])}
+    from ontokin.bundle import load_bundle
+    # the revision is the content's address: the stored source, loaded, must give back the revision it is stored under
+    return {"source_sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw), "accepted_once": bool(row[1]),
+            "source_gives_its_revision": load_bundle(json.loads(raw)).program_revision == revision}
 
 
 def accepted_pair(calls: list, request_ids: list) -> tuple:
@@ -204,6 +209,7 @@ def main(argv=None) -> int:
                                              and refused["verified"]["accepted_unchanged"] is True
                                              and refused["verified"]["candidate_never_accepted"] is True
                                              and (refused["rejected_candidate_in_store"] or {}).get("accepted_once") is False
+                                             and (refused["accepted_source"] or {}).get("source_gives_its_revision") is True
                                              and refused["base_revision"] == before)
                     else:
                         between = [c for c in calls[session] if find(calls[session], REFUSED[number])["call"] < c["call"]

@@ -27,7 +27,8 @@ What it reads, never the model's report (REQ-027; NONCAR-TASK.md, which is part 
 - **The product code.** A whole-word search of every file under ``ontokin/`` for the class and parameter names of
   the enclosure's project and of the car's (``examples/authoring/instrument-enclosure`` and ``static-exterior``).
   A name that is an ordinary word of geometry (``width``, ``side`` and the like) is searched as well; its hits are
-  listed by file for the reviewer, and the verdict rests on the names that are the objects' own.
+  listed by file for the reviewer, and the verdict rests on the names that are the objects' own. Every line of the
+  Python files that names a part of either object in words (``OBJECT_WORDS``) is listed too, for the review.
 
 The result is a transfer check on one small object, and the record says so; it claims no general support.
 """
@@ -79,6 +80,28 @@ def names(bundle_path: Path) -> dict:
 def search(word: str) -> list:
     found = subprocess.run(["grep", "-rlw", "--include=*", word, "ontokin"], cwd=ROOT, capture_output=True, text=True)
     return sorted(line for line in found.stdout.splitlines() if "__pycache__" not in line)
+
+
+# Hits of the objects' own names, read one by one on 2026-12-04 (TASK-037): each is another sense of the word or a
+# name of the language, not a path for either object. A hit not listed here fails the check until it is read.
+REVIEWED = {
+    ("Enclosure", "ontokin/reach_numeric.py"): "the numerical sense: an interval enclosure of a value (an error message)",
+    ("angular_steps", "ontokin/parametric/backend.py"): "an argument of the language's revolve primitive, which the car's classes pass on",
+    ("angular_steps", "ontokin/parametric/catalog.py"): "the same argument in the catalog of the language's primitives",
+    ("angular_steps", "ontokin/parametric/recipe.py"): "the same argument in the primitive's recipe",
+    ("segment_divisions", "ontokin/parametric/backend.py"): "an argument of the language's primitives, which the car's classes pass on",
+    ("segment_divisions", "ontokin/parametric/catalog.py"): "the same argument in the catalog of the language's primitives",
+    ("segment_divisions", "ontokin/parametric/recipe.py"): "the same argument in the primitive's recipe",
+    ("outer_radius", "ontokin/authoring/interface.py"): "a comment's example from an earlier project (housing.dial.outer_radius)",
+    ("outer_radius", "ontokin/authoring/registry.py"): "a help example's path from an earlier project (wheel_tire.tire.outer_radius)",
+}
+OBJECT_WORDS = r"car|cars|vehicle|wheel|wheels|tire|tyre|bumper|hood|glazing|lamp|enclosure|knob|knobs"
+
+
+def object_words() -> list:
+    """Every line of ontokin/ (Python files) that names a car's or the enclosure's part in words, for the reviewer."""
+    found = subprocess.run(["grep", "-rnwiE", OBJECT_WORDS, "ontokin", "--include=*.py"], cwd=ROOT, capture_output=True, text=True)
+    return [line[:300] for line in found.stdout.splitlines()]
 
 
 def extent(mesh: dict, part: str, axis: int, sign: float) -> tuple:
@@ -198,6 +221,9 @@ def main(argv=None) -> int:
                 searched.setdefault(word, {"projects": [], "kind": kind, "generic": word in GENERIC, "files": hits})
                 searched[word]["projects"].append(project)
     own_hits = {w: s["files"] for w, s in searched.items() if not s["generic"] and s["files"]}
+    unread = {w: [f for f in files if (w, f) not in REVIEWED] for w, files in own_hits.items()}
+    unread = {w: files for w, files in unread.items() if files}
+    words = object_words()
     record = {"schema": "ontokin.c282.noncar/1", "task": "TASK-037", "requirement": "REQ-027",
               "code_revision": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
               "statement": "a transfer check on one small object; it claims no general support",
@@ -217,17 +243,23 @@ def main(argv=None) -> int:
                              "by_revision": deliveries, "last": last},
               "product_code_search": {"command": "grep -rlw WORD ontokin (each name of either project's classes and parameters)",
                                       "names": searched, "own_names_found": own_hits,
-                                      "generic_words": sorted(w for w, s in searched.items() if s["generic"])},
+                                      "own_names_read": {f"{w} in {f}": REVIEWED[(w, f)] for w, files in own_hits.items()
+                                                         for f in files if (w, f) in REVIEWED},
+                                      "own_names_not_read": unread,
+                                      "generic_words": sorted(w for w, s in searched.items() if s["generic"]),
+                                      "object_words": {"command": f"grep -rnwiE '{OBJECT_WORDS}' ontokin --include=*.py",
+                                                       "lines": words,
+                                                       "note": "listed for the review of REQ-034; each line is judged in NONCAR.md"}},
               "snapshots": {rev: compare_revisions.strip_positions(s) for rev, s in snaps.items()}}
     record["passed"] = {"preview_delivered": record["session"]["comparable_preview_of_the_width_change"],
                         "width_edit": widen["passed_with_mesh"], "replacement": replacement["passed"],
                         "deliveries": bool(last) and isinstance(last.get("passed"), dict) and all(last["passed"].values()),
-                        "no_own_name_in_product_code": not own_hits}
+                        "no_own_name_in_product_code_unread": not unread}
     text = json.dumps(record, indent=1, default=str) + "\n"
     if "/Users/" in text:
         raise SystemExit("a home-directory path would be recorded")
     args.output.write_text(text, encoding="utf-8")
-    print(json.dumps({"passed": record["passed"], "own_names_found": own_hits}, indent=1))
+    print(json.dumps({"passed": record["passed"], "own_names_not_read": unread}, indent=1))
     return 0 if all(record["passed"].values()) else 1
 
 
