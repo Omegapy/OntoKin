@@ -48,6 +48,7 @@ REQUIREMENT = [
     (r"^docs/engineering/parametric-geometry/SPECIFICATION\.md$", "REQ-007 (the material subset, DEC-006)"),
     (r"^docs/user-guide/authoring-interface\.md$", "REQ-013 (the user guide of the interface)"),
     (r"^tests/test_authoring_", "REQ-013 (tests and protocol cases of the additions)"),
+    (r"^tests/authoring_support\.py$", "REQ-012, REQ-013 (the test support of the additions: inspect's parameters group, TASK-010)"),
     (r"^ontokin/parametric/service\.py$", "DEC-016, REQ-037 (the owner's narrow repair: the candidate's compilation handed to the comparison, COMPILE-HANDOVER.md)"),
     (r"^tests/test_parametric_compile_handover\.py$", "DEC-016, REQ-037 (the tests of the narrow repair)"),
     (r"^tests/test_parametric_materials\.py$", "REQ-007 (TASK-015: the subset's factors in the help, the swatches and the exterior)"),
