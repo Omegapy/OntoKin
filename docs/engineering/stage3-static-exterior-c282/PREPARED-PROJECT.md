@@ -28,10 +28,14 @@ given to the model.
 
 | Item | Value |
 | --- | --- |
-| `bundle.json` SHA-256 | `3a89928de82e79bbbf86e8ab37f053ed8735f48e909f48c88099b846a787ebf7` |
-| `main.ok` SHA-256 | `638172caa644fe8abd662e84bfdae3158630fbd81d0344d0326edf4f590bbaa1` |
-| Program revision accepted at creation through the concise interface (`python -m ontokin.authoring create`, scratch store) | `sha256:e0ccc281671f47dbf434a1db27dc78268f6e14f62e288ac7f2b6587d121a4092` |
-| The assembled copy's `bundle.json` SHA-256 | `86d07683edf11a36a6660dfbad5f85c079cda0fc9c102cfc2b599220e7987d3a` |
+| `bundle.json` SHA-256 | `442d8ca30a69fabab201e98619d27d44190b4f7233da0d5d90ed2b0313ac568b` |
+| `main.ok` SHA-256 | `b6f5b155ca52bc6f4ba30a8633ba29d33754ce79fe4a944911cd8f5ed676331b` |
+| Program revision accepted at creation through the concise interface (`python -m ontokin.authoring create`, scratch store) | `sha256:03afd5b180e9717fdcfa6d34586c15a8e91c379ecb0a8ffb06b276da9572a99c` |
+| The assembled copy's `bundle.json` SHA-256 | `f62d37e1554c3c55812e030bf11fa42863f9ebfda6216b6cb00e6cbb7557125e` |
+
+These are the values after the repair that followed the first readiness run (READINESS.md;
+EXTERIOR-DESIGN.md, "Repairs after the first readiness run"). Before it, at `e0b60510`, they were
+`3a89928d…7ebf7`, `638172ca…bbaa1`, `sha256:e0ccc281…4a092` and `86d07683…87d3a`.
 
 The bundle carries the three modules of C281's project byte for byte: `ontokin.compact-car-targets`,
 `ontokin.wheel-tire-components` and `ontokin.compact-car-dimensions`.
@@ -41,7 +45,7 @@ The bundle carries the three modules of C281's project byte for byte: `ontokin.c
 [checks/arch_differences.py](checks/arch_differences.py) reads both sources and compares each arch
 section of the panel that holds the arch's opening, knot by knot. The front arch is in C281's
 `FrontBody` and here in `Hood`. The rear arch is in C281's `RearBody` and here in `RearQuarter`. The
-rear window's glazing reuses the names of `rear-arch-2` to `rear-arch-4` for its own raised sections.
+rear window's glazing reuses the names of `rear-arch-0` to `rear-arch-4` for its own raised sections.
 Those are not arch sections and are not compared. The script reports 25 differences, of four kinds.
 None changes a value.
 

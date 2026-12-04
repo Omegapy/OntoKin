@@ -56,6 +56,11 @@ KNOT_ANGLE = 37
 KNOT_REACH = 1.08
 END_HEIGHT = 0.45
 QUALITY = (29, 29)
+# Panels whose deviation bound (tools/parametric_deviation_bound.py) would exceed 1.0 mm at 29 section divisions get
+# more, so that it stays under 1.0 mm up to the largest configuration: the cabin (readiness run 1: 1.178 mm at 29)
+# and the two bumpers, whose closing spans turn the whole corner in plan (1.37 mm at 29). Their segment divisions,
+# which tessellate the sections that they share with their neighbours, stay at 29.
+PANEL_QUALITY = {"cabin": (29, 37), "front-bumper": (29, 45), "rear-bumper": (29, 45)}
 OUTSET = 0.002                         # the glazing's distance outside the panel (m)
 OVERLAP = 0.006                        # the glazing's reach past the opening's knot edges (m)
 PAINT_DEFAULT = "rgba(0.1, 0.22, 0.42, 1)"
@@ -100,10 +105,6 @@ def end(top: float, shoulder: float, side: float, arch: float, rocker: float, fl
             "floor-outer": (gap, mm(floor + 0.002)), "floor-centre": (gap, mm(floor))}
 
 
-def narrowed(section: dict, factor: float) -> dict:
-    return {name: ((f"{factor} * ({x})", y) if x != "0[m]" else (x, y)) for name, (x, y) in section.items()}
-
-
 def arch_rows(axle: str):
     """C281's arch: legs, two knots on the outer circle, the crown at the axle (hub height = tire radius)."""
     leg = "self.arch_leg"
@@ -121,14 +122,23 @@ CABIN_STOP = "self.front_axle_station - self.arch_radius - 120[mm]"
 REAR_GREENHOUSE = {"rear-arch-2": (0.46, 0.183), "rear-arch-3": (0.86, 0.226), "rear-arch-4": (1.0, 0.24)}
 # name, fraction of the cabin's length, fraction of the greenhouse, top inset. C281's second form without roof-rear,
 # whose profile equals its neighbours'; side-glass-rear and side-glass-front are new, inside the same prism.
-CABIN = [("side-glass-rear", 0.03, 1.0, 0.24), ("side-glass-front", 0.57, 1.0, 0.24), ("roof-front", 0.60, 1.0, 0.24),
+# side-glass-front lies at 0.54: at 0.57 the span to roof-front was so short that both its station tangents were
+# clamped to three times its chord, and the station speed fell to zero at mid-span (a degenerate normal there).
+CABIN = [("side-glass-rear", 0.03, 1.0, 0.24), ("side-glass-front", 0.54, 1.0, 0.24), ("roof-front", 0.60, 1.0, 0.24),
          ("windshield-high", 0.76, 0.72, 0.22), ("windshield-low", 0.90, 0.28, 0.20)]
 
 
 def stations() -> dict:
-    """Every section of the shell by name: (station expression, section)."""
+    """Every section of the shell by name: (station expression, section).
+
+    The nose and the tail keep, at every knot, the x of their bumper panel's other section (bumper, rear-bumper). The
+    panels begin and end at those sections with one-sided tangents, so a narrowed nose or tail clamps its own knotwise
+    tangent to three times a short x step and the span towards it sags below half its end slope (row O2, readiness
+    run 1: ratio 0.316). With equal x the step is zero, the x tangent there is zero, and the closing span alone turns
+    the bumper's corner in plan.
+    """
     out = {"tail-closure": ("0[m]", end(0.84, 0.81, 0.60, 0.38, 0.29, 0.24)),
-           "tail": ("120[mm]", narrowed(lower(0.90, 0.20, 0.86), 0.93)),
+           "tail": ("120[mm]", lower(0.90, 0.15, 0.86)),
            "rear-bumper": ("300[mm]", lower(0.94, 0.15, 0.90))}
     for i, (z, y) in enumerate(arch_rows("self.rear_axle_station")):
         name = f"rear-arch-{i}"
@@ -146,7 +156,7 @@ def stations() -> dict:
     for i, (z, y) in enumerate(arch_rows(a)):
         out[f"front-arch-{i}"] = (z, lower(0.86, 0.15, 0.835, y))
     out["bumper"] = (f"{a} + self.front_overhang - 300[mm]", lower(0.82, 0.16, 0.80))
-    out["nose"] = (f"{a} + self.front_overhang - 120[mm]", narrowed(lower(0.78, 0.18, 0.75), 0.93))
+    out["nose"] = (f"{a} + self.front_overhang - 120[mm]", lower(0.78, 0.16, 0.75))
     out["nose-closure"] = (f"{a} + self.front_overhang", end(0.74, 0.71, 0.56, 0.36, 0.27, 0.22))
     for _, section in out.values():
         section["crown"] = (CROWN, section["top-centre"][1])
@@ -166,7 +176,8 @@ def section_joint(names, i: int):
 def loft_text(name: str, names: list, knots, material: str, openings=(), points=None, indent="        ") -> str:
     """A section loft over the named sections. ``points`` maps a knot to (x, y) expressions in place of the shell's."""
     table = stations()
-    lines = [f'section_loft("{name}", "open_surface", "none", {QUALITY[0]}, {QUALITY[1]},', f"{indent}{material},"]
+    quality = PANEL_QUALITY.get(name, QUALITY)
+    lines = [f'section_loft("{name}", "open_surface", "none", {quality[0]}, {quality[1]},', f"{indent}{material},"]
     for i, sname in enumerate(names):
         z, section = table[sname]
         place = points(section) if points else section
@@ -211,12 +222,14 @@ def raised(section: dict) -> dict:
 
 
 # The glazing over the windshield's opening carries the panel's sections from side-glass-front to the cowl, so that at
-# roof-front and windshield-low it has the panel's neighbours and the panel's across-section tangents; the rear
-# window's carries rear-arch-2 to the rear joint (at rear-arch-2 the panel's tangent and the one-sided one differ by
-# less than 0.3 mm, EXTERIOR-DESIGN.md).
+# roof-front and windshield-low it has the panel's neighbours and the panel's across-section tangents. The rear
+# window's carries the rear quarter's sections from rear-arch-0 to the rear joint, past both ends of its opening: at
+# rear-arch-0 the glazing's one-sided tangent and the panel's equal each other in x and y (the deck is level from
+# rear-arch-0 to rear-arch-1), and from rear-arch-1 on the glazing has the panel's neighbours. Readiness run 1 showed
+# that a glazing beginning at the opening's own lower edge (rear-arch-2) leaves that edge uncovered.
 GLAZING = {
     "windshield": ["side-glass-front", "roof-front", "windshield-high", "windshield-low", "cowl"],
-    "rear-window": ["rear-arch-2", "rear-arch-3", "rear-arch-4", "rear-joint"],
+    "rear-window": ["rear-arch-0", "rear-arch-1", "rear-arch-2", "rear-arch-3", "rear-arch-4", "rear-joint"],
 }
 
 
@@ -226,9 +239,16 @@ def glazing_geometry(key: str) -> str:
 
 # The side glazing: the cabin's profile between top-edge and shoulder is one cubic segment whose Bezier control points
 # (sections 4.1 and 4.6) are, in the prism from the rear joint to roof-front, linear in the half width and the roof
-# height (EXTERIOR-DESIGN.md derives them). The glazing passes through five points of that segment, each OUTSET along
-# the segment's outward normal at the starting dimensions, with OVERLAP past both ends along the segment.
-SIDE_T = (0.0, 0.25, 0.5, 0.75, 1.0)
+# height (EXTERIOR-DESIGN.md derives them). The glazing passes through SIDE_COUNT + 1 points of that segment, graded
+# towards both ends (where the glazing's own end tangents are one-sided), each OUTSET along the segment's outward
+# normal at the starting dimensions, with OVERLAP past both ends along the segment. Readiness run 1 showed that five
+# points let the glazing cut 10.6 mm into the panel near top-edge. Eleven points keep it 1.5 to 2.3 mm off the
+# panel's curve from 1,420 to 1,520 mm of height; each point adds four knots to the source (two sections, two halves),
+# about 580 counted operations to every request, so the count is the smallest that keeps that margin.
+SIDE_COUNT = 10
+SIDE_GRADING = 0.7
+SIDE_T = tuple(round((1 - SIDE_GRADING) * i / SIDE_COUNT
+                     + SIDE_GRADING * (0.5 - 0.5 * math.cos(math.pi * i / SIDE_COUNT)), 6) for i in range(SIDE_COUNT + 1))
 
 
 def bezier_controls(hw: float, roof: float):
