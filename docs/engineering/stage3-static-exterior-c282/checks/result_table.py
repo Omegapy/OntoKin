@@ -83,7 +83,7 @@ def areas(d: dict) -> list:
     rows.append(r)
 
     r = Row("area", "Geometry")
-    r.read("EXTERIOR-CHECKS.json", "passed (every row at all 22 accepted revisions)", checks["passed"], checks["passed"])
+    r.read("EXTERIOR-CHECKS.json", "passed (every row at the nine whole revisions; DL, ID, RS and the delivery checks at all 22)", checks["passed"], checks["passed"])
     r.read("EXTERIOR-CHECKS.json", "order[*].passed: revisions", len(checks["order"]), all(o["passed"] for o in checks["order"]))
     r.read("READINESS-RUN-3.json", "passed.configurations (ten)", readiness["passed"]["configurations"],
            all(readiness["passed"]["configurations"].values()))
