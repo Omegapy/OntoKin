@@ -82,6 +82,32 @@ class RegistryTests(unittest.TestCase):
         for topic in registry.HELP:
             self.assertLess(len(registry.help_text(topic).encode("utf-8")), 1024, topic)
 
+    def test_c282_additions_are_in_the_card_help_and_schemas(self):
+        card = registry.card_text()
+        self.assertIn("| replace | experimental |", card)
+        for word in ("compare_with", "[\"parameters\"]"):
+            self.assertIn(word, card)
+        self.assertIn("compare_with", registry.help_text("preview"))
+        self.assertIn("[\"parameters\"]", registry.help_text("inspect"))
+        self.assertIn("not_replaceable", registry.help_text("replace"))
+        self.assertEqual(registry.OPERATIONS["replace"]["topic"], "replace")
+        self.assertEqual(registry.OPERATIONS["preview"]["schema"]["properties"]["compare_with"], registry.REVISION)
+        self.assertEqual(registry.OPERATIONS["replace"]["schema"]["properties"]["set"],
+                         registry.OPERATIONS["instantiate"]["schema"]["properties"]["set"])
+
+    def test_materials_help_lists_the_material_subset(self):
+        text = registry.help_text("materials")
+        for material in ("paint (the car's paint parameter; 0, 0.35)",
+                         "glass (rgba(0.04, 0.06, 0.08, 1); 0, 0.05; the glazing is opaque)",
+                         "lamp-clear (rgba(0.92, 0.92, 0.86, 1); 0, 0.1)",
+                         "lamp-red (rgba(0.7, 0.05, 0.04, 1); 0, 0.15)",
+                         "rubber (rgba(0.05, 0.05, 0.05, 1); 0, 0.9)",
+                         "chrome (rgba(0.9, 0.9, 0.92, 1); 1, 0.15)"):
+            self.assertIn(material, text)
+        for phrase in ("opaque", "three factors", "double-sided", "transparency, transmission or emission",
+                       "wheel_tire.tire_roughness", "outside 0 to 1 is refused"):
+            self.assertIn(phrase, text)
+
 
 if __name__ == "__main__":
     unittest.main()

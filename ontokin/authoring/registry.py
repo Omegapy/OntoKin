@@ -7,7 +7,8 @@ sets of ``ontokin.profile_capabilities``. Every entry has exactly one state: ``e
 ``implemented`` or ``released``.
 
 This registry covers what the concise interface exposes in C276 and C277 (stage 2: the
-parametric-0.1 profile). It does not catalogue the 22
+parametric-0.1 profile) and C282's three additions (the comparable pair, the field group
+``parameters`` and ``replace``). It does not catalogue the 22
 historical routes; ``NOT_COVERED`` names what it leaves out.
 """
 from __future__ import annotations
@@ -39,6 +40,13 @@ SELECTOR = {"type": "object", "additionalProperties": False, "properties": {
     "class_name": {"type": "string", "maxLength": 32768}, "role": {"type": "string", "maxLength": 32768},
     "relation": {"type": "string", "maxLength": 32768}, "source_id": {"type": "string", "maxLength": 200}}}
 FIELDS = {"type": "array", "minItems": 1, "maxItems": 12, "items": {"type": "string", "maxLength": 64}}
+PART_NAME = {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$"}
+COMPONENT = {"type": "string", "pattern": "^[A-Z][A-Za-z0-9]{0,63}$"}
+ASSEMBLY = {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"}
+PART_SET = {"type": "array", "maxItems": 8, "items": {
+    "type": "object", "additionalProperties": False, "required": ["param", "value"],
+    "properties": {"param": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
+                   "value": {"type": "string", "minLength": 1, "maxLength": 96, "pattern": "^[^;{}\\n]*$"}}}}
 BUDGETS = {"type": "object", "additionalProperties": False, "properties": {
     "max_operations": {"type": "integer", "minimum": 1, "maximum": 100000},
     "max_elapsed_ms": {"type": "integer", "minimum": 1, "maximum": 30000}}}
@@ -51,20 +59,20 @@ def _schema(required: dict, optional: dict | None = None) -> dict:
 
 # name: purpose, state, input schema, service operations it uses, help topic
 OPERATIONS = {
-    "card": {"purpose": "Read this card: the operations, their states and how to get help.", "state": "experimental",
+    "card": {"purpose": "This card: the operations, their states and help.", "state": "experimental",
              "schema": _schema({}), "uses": [], "topic": "overview"},
     "help": {"purpose": "Read one help topic.", "state": "experimental",
              "schema": _schema({"topic": {"type": "string", "enum": []}}), "uses": [], "topic": "overview"},
-    "state": {"purpose": "The accepted revision, its part count and the states of its artifacts and preview.",
+    "state": {"purpose": "The accepted revision, its part count, artifact and preview states.",
               "state": "experimental", "schema": _schema({}), "uses": ["inspect"], "topic": "overview"},
-    "discover": {"purpose": "The source profile's catalog, filtered and paged.", "state": "experimental",
+    "discover": {"purpose": "The profile's catalog, filtered and paged.", "state": "experimental",
                  "schema": _schema({}, {"filter": {"type": "string", "maxLength": 1024}, "limit": LIMIT, "cursor": CURSOR}),
                  "uses": ["discover"], "topic": "inspect"},
-    "inspect": {"purpose": "Scoped inspection of the accepted (or a named) revision, paged.", "state": "experimental",
+    "inspect": {"purpose": "Scoped, paged inspection of a revision.", "state": "experimental",
                 "schema": _schema({"selector": SELECTOR, "fields": FIELDS},
                                   {"revision": REVISION, "limit": LIMIT, "cursor": CURSOR}),
                 "uses": ["inspect"], "topic": "inspect"},
-    "edit": {"purpose": "Set authored values against the accepted revision; returns a short edit result.",
+    "edit": {"purpose": "Set authored values; returns a short edit result.",
              "state": "experimental",
              "schema": _schema({"request_id": REQUEST_ID, "expected_revision": REVISION,
                                 "set": {"type": "array", "minItems": 1, "maxItems": 20, "items": {
@@ -76,31 +84,31 @@ OPERATIONS = {
     "instantiate": {"purpose": "Add one placeable part to an assembly; returns an edit result.",
                     "state": "experimental",
                     "schema": _schema({"request_id": REQUEST_ID, "expected_revision": REVISION,
-                                       "assembly": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
-                                       "component": {"type": "string", "pattern": "^[A-Z][A-Za-z0-9]{0,63}$"},
-                                       "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$"},
+                                       "assembly": ASSEMBLY, "component": COMPONENT, "name": PART_NAME,
                                        "offset": {"type": "array", "minItems": 3, "maxItems": 3,
                                                   "items": {"type": "number", "minimum": -8, "maximum": 8}}},
-                                      {"set": {"type": "array", "maxItems": 8, "items": {
-                                          "type": "object", "additionalProperties": False, "required": ["param", "value"],
-                                          "properties": {"param": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
-                                                         "value": {"type": "string", "minLength": 1, "maxLength": 96,
-                                                                   "pattern": "^[^;{}\\n]*$"}}}}}),
+                                      {"set": PART_SET}),
                     "uses": ["inspect", "edit", "validate", "export"], "topic": "construction"},
+    "replace": {"purpose": "Exchange an instantiated part for another component; returns an edit result.",
+                "state": "experimental",
+                "schema": _schema({"request_id": REQUEST_ID, "expected_revision": REVISION, "assembly": ASSEMBLY,
+                                   "part": PART_NAME, "component": COMPONENT, "name": PART_NAME}, {"set": PART_SET}),
+                "uses": ["edit", "validate", "export"], "topic": "replace"},
     "changes": {"purpose": "The next page of an accepted edit's changed parts.", "state": "experimental",
                 "schema": _schema({"request_id": REQUEST_ID, "cursor": CURSOR}), "uses": ["status"], "topic": "edit"},
-    "reconcile": {"purpose": "The recorded outcome of a request_id, or its full diagnostics.", "state": "experimental",
+    "reconcile": {"purpose": "A request_id's recorded outcome or full diagnostics.", "state": "experimental",
                   "schema": _schema({"request_id": REQUEST_ID},
                                     {"view": {"type": "string", "enum": ["outcome", "diagnostics"]}, "cursor": CURSOR}),
                   "uses": ["status"], "topic": "refusals"},
     "cancel": {"purpose": "Ask the service to cancel a request_id.", "state": "experimental",
                "schema": _schema({"request_id": REQUEST_ID}), "uses": ["cancel"], "topic": "refusals"},
-    "artifact": {"purpose": "A handle to the GLB or the semantic sidecar of a revision (no bytes).", "state": "experimental",
+    "artifact": {"purpose": "A handle to a revision's GLB or semantic sidecar (no bytes).", "state": "experimental",
                  "schema": _schema({"kind": {"type": "string", "enum": ["glb", "semantic"]}}, {"revision": REVISION}),
                  "uses": ["export", "artifact"], "topic": "artifacts"},
-    "preview": {"purpose": "Render a revision to a contact sheet of four views; the image is returned.",
+    "preview": {"purpose": "Render a revision (or a before/after pair) to four-view sheets; images are returned.",
                 "state": "experimental",
-                "schema": _schema({}, {"revision": REVISION, "fresh_framing": {"type": "boolean"}}),
+                "schema": _schema({}, {"revision": REVISION, "fresh_framing": {"type": "boolean"},
+                                       "compare_with": REVISION}),
                 "uses": ["export", "artifact"], "topic": "preview"},
 }
 
@@ -131,16 +139,34 @@ FEATURES = {
                             "source_profile": "parametric-0.1",
                             "service_operation": "the parametric-0.1 binding of ontokin.agent/0.2 (inspect, edit, export, artifact)",
                             "store": "program store", "artifact": "ontokin.parametric-glb/0.1, ontokin.semantic-export/0.2"},
+    "comparable-preview": {"state": "experimental",
+                           "summary": ("preview with compare_with: two revisions' sheets in one renderer run under one "
+                                       "camera fitted to both (C282)."),
+                           "source_profile": "construction-0.1 or parametric-0.1",
+                           "service_operation": "ontokin.agent/0.2 export, artifact (both revisions)",
+                           "store": "interface output directory", "artifact": "two image/png contact sheets"},
+    "focused-inspection": {"state": "experimental",
+                           "summary": ("inspect with the field group parameters: an object's declared parameters, "
+                                       "condensed from the service's values without geometry (C282)."),
+                           "source_profile": "construction-0.1 or parametric-0.1",
+                           "service_operation": "ontokin.agent/0.2 inspect (identity, values)",
+                           "store": "program store", "artifact": None},
+    "part-replacement": {"state": "experimental",
+                         "summary": ("replace: one edit that exchanges a part instantiate added for another placeable "
+                                     "component at the same place; the old key ends, the new name has its own (C282)."),
+                         "source_profile": "construction-0.1 or parametric-0.1",
+                         "service_operation": "ontokin.agent/0.2 validate, edit (byte patches), export",
+                         "store": "program store", "artifact": None},
 }
 
 # What discovery and the card report about the interface itself (REQ-010).
 STANDING = {
-    "supported": ("Edit authored literals; add placeable parts (instantiate); scoped inspection and discovery with the "
-                  "service's selectors and cursors; GLB and sidecar handles; previews in the pinned Blender 5.2.5."),
+    "supported": ("Edit authored literals; add (instantiate) and replace placeable parts; paged inspection (also "
+                  "fields [\"parameters\"]) and discovery; GLB and sidecar handles; previews and before/after pairs "
+                  "(compare_with) in the pinned Blender 5.2.5."),
     "limits": ("One project and one source profile; edits replace authored literals; 20 items per page; 16,384 bytes "
                "per result; 30 s per call, 180 s per render; the service's ordinary ceilings."),
-    "known_failures": ["The animated 100-part rack's GLB export passes the 30,000 ms ceiling (an owned limitation "
-                       "for stage 4).",
+    "known_failures": ["The animated 100-part rack's GLB export passes the 30,000 ms ceiling (stage 4).",
                        "A parametric part's whole values can pass the result bound; inspect one property's path.",
                        "Smooth knots can overshoot (the curved panel: about 14 mm).",
                        "Large curved scenes can exceed the tessellation budget."],
@@ -159,7 +185,10 @@ HELP = {
         "inspect takes the service's selector (for example {\"path\": \"first.fingers[\\\"middle\\\"].length\"} or "
         "{\"kind\": \"object\"}) and field groups (for example [\"identity\", \"values\"]). It returns at most 20 items "
         "and a cursor for the next page. Use a narrow selector; the full state is available page by page. discover "
-        "lists the language catalog of the project's source profile with a text filter."),
+        "lists the language catalog of the project's source profile with a text filter. fields [\"parameters\"] (alone "
+        "or with \"identity\") lists each selected object's parameters, inherited ones too (inherited: true): name, "
+        "type, value, unit, origin, source text, editable and depends_on, without geometry. If one object's answer passes the result bound, "
+        "inspect one property's path with [\"values\"]."),
     "edit": (
         "edit sets authored values: {\"request_id\": \"your-unique-id\", \"expected_revision\": <accepted_revision>, "
         "\"set\": [{\"path\": <inspection path of a parameter>, \"value\": <source text, e.g. 0.75[m]>}]}. The path must "
@@ -178,12 +207,12 @@ HELP = {
         "resource."),
     "preview": (
         "preview renders the accepted revision (or a named one) with Blender: one contact sheet with the front, side, "
-        "rear and three-quarter views, each labelled. The image is returned to you; a larger copy stays on disk. "
-        "The framing fits the object's projected bounds to both image dimensions with a margin. It is kept between "
-        "previews while the object still fits it, so that a change of size stays visible; when the object no longer "
-        "fits, the result says framing: changed with the reason and frames the whole object afresh. fresh_framing: true "
-        "frames again on request. Each image names its revision; a preview of an older revision is marked stale. A "
-        "preview is for looking, not proof of geometry."),
+        "rear and three-quarter views, each labelled with its revision. The image is returned; a larger copy stays on "
+        "disk. The framing fits the object's projected bounds with a margin and is kept while the object fits it, so a "
+        "change of size stays visible; otherwise the result says framing: changed and why. fresh_framing: true frames "
+        "again. compare_with: <earlier revision> renders a pair in one run, it and the named revision under one camera "
+        "fitted to both (not the stored framing): two images, before first; pair.frame_report says per view whether "
+        "each lies inside. An older revision's preview is stale. A preview is for looking, not proof of geometry."),
     "limits": (
         "Bounds: 20 items per page, 20 set entries per edit, 16,384 bytes per result, 30 s per call, 180 s per render, "
         "100,000 operations and 30,000 ms per service request. One source profile for each project (construction-0.1 "
@@ -210,12 +239,24 @@ HELP = {
         "A duplicate name, another kind, a stale revision or an invalid candidate is refused and changes nothing. The "
         "part's other parameters keep their class defaults."),
     "materials": (
-        "In a parametric-0.1 project the materials rubber, paint and chrome are three opaque factors each: a base "
-        "color rgba(r, g, b, 1) and metallic and roughness between 0 and 1. Inspect and edit them like any parameter, "
-        "where the source authors them (for example {\"path\": \"wheel_tire.tire_roughness\"} or "
+        "In a parametric-0.1 project each material is opaque with three factors: a base color rgba(r, g, b, 1), "
+        "metallic and roughness from 0 to 1; open surfaces are double-sided. The set (color; metallic, roughness): "
+        "paint (the car's paint parameter; 0, 0.35), glass (rgba(0.04, 0.06, 0.08, 1); 0, 0.05; the glazing is "
+        "opaque), lamp-clear (rgba(0.92, 0.92, 0.86, 1); 0, 0.1), lamp-red (rgba(0.7, 0.05, 0.04, 1); 0, 0.15), rubber "
+        "(rgba(0.05, 0.05, 0.05, 1); 0, 0.9), chrome (rgba(0.9, 0.9, 0.92, 1); 1, 0.15). Inspect and edit them like "
+        "any parameter where the source authors them (e.g. {\"path\": \"wheel_tire.tire_roughness\"} or "
         "{\"path\": \"panel.color\"}). The GLB's material carries the same numbers; a value outside 0 to 1 is refused "
-        "and changes nothing. No texture, clearcoat or transparency exists, and a preview shows the factors under the "
-        "studio's fixed lighting, not as a destination would."),
+        "and changes nothing. No texture, clearcoat, transparency, transmission or emission exists; a preview shows the "
+        "factors under the studio's fixed lighting, not as a destination would."),
+    "replace": (
+        "replace exchanges a part that instantiate added for another placeable component at the same place, as one "
+        "edit: {\"request_id\": ..., \"expected_revision\": ..., \"assembly\": <top-level object>, \"part\": <part "
+        "to replace>, \"component\": <placeable class>, \"name\": <new name, not part>, \"set\": [{\"param\": ..., "
+        "\"value\": ...}] (at most 8)}. The new part keeps the old offset; other values are carried where the new "
+        "component has a public parameter of the same type, set overrides them, the rest are dropped "
+        "(replacement.carried, set, dropped). The old part's identity ends; the new name has its own. Only a part in "
+        "instantiate's form (key = name with - for _) that nothing else in the entry names, its own values included, is "
+        "replaceable (else not_replaceable). A refusal changes nothing."),
 }
 OPERATIONS["help"]["schema"]["properties"]["topic"]["enum"] = sorted(HELP)
 

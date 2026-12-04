@@ -1,0 +1,116 @@
+{
+ "schema": "ontokin.c282.review-3/1",
+ "task": "TASK-042",
+ "reviewer": {
+  "kind": "fresh-context Claude Code subagent (the same as the earlier readings)",
+  "model": "Claude Opus 5.5",
+  "model_id": "claude-opus-5-5"
+ },
+ "inspected_commit": "adb0e62ce9454259638ddd68edf038f2750576fe",
+ "inspected_branch": "work/c282-static-exterior",
+ "previous_reading_commit": "1ae9f358",
+ "worktree": "OntoKin-worktrees/c282-review",
+ "branch": "work/c282-review",
+ "accepts": false,
+ "accepts_meaning": "whether the records state the result faithfully with no mandatory finding of the reviewer open; not whether the stage passes",
+ "open_mandatory_findings": [
+  "R4"
+ ],
+ "closed": {
+  "R1": {
+   "closed": true,
+   "in": "REVIEW-2.md"
+  },
+  "R2": {
+   "closed": true,
+   "in": "REVIEW-2.md"
+  },
+  "R3": {
+   "closed": true,
+   "why": "(a) REPORT.md 'The views' states the corrected verdicts; (b) REQ-030 line 3 states the line found and Openings failing; (c) REQ-034 states the review and stays open until the last reading closes every mandatory finding, and 'After the review' names REQ-030 and REQ-034; (d) REPORT.md finding 13 and RESPONSE.md A9 give 2,228 bytes, MEASURES.json's largest replayed answer"
+  },
+  "A10": {
+   "closed": true,
+   "as": "recorded, not changed"
+  },
+  "A11": {
+   "closed": true
+  }
+ },
+ "decision_record": {
+  "file": "DECISION.md",
+  "supported": [
+   "the decision and the three failing areas",
+   "each area's Director and reviewer verdicts and their evidence",
+   "the resume condition's four parts and 'not reached'",
+   "the five edits, their revisions, outcomes and the three structural successes",
+   "the four criteria digests equal to MODEL-SESSIONS.md at adb0e62c",
+   "the interface hashes equal in all five sessions",
+   "the owner's SL decisions before session 1",
+   "the three judges' first runs kept",
+   "the repairs table and its sources",
+   "the blockers' facts",
+   "the unmet requirements other than REQ-035",
+   "RH5's section 5 quotation and the choices table as a proposal"
+  ],
+  "not_supported": "finding R4"
+ },
+ "result_table": {
+  "without_this_record": "RESULTS.md and RESULTS.json byte-identical at adb0e62c",
+  "with_this_record": "Exterior completeness, Geometry and Review fail; the other five areas pass (run, then restored)"
+ },
+ "areas": {
+  "Exterior completeness": {
+   "verdict": "fail",
+   "evidence": "Openings fails on the closing ends' line (R1); unchanged"
+  },
+  "Geometry": {
+   "verdict": "fail",
+   "evidence": "SL's control does not fail as declared in the fresh framing; missing records at partial revisions and configurations; unchanged"
+  },
+  "Preservation": {
+   "verdict": "pass",
+   "evidence": "unchanged"
+  },
+  "Agent control": {
+   "verdict": "pass",
+   "evidence": "unchanged"
+  },
+  "Delivery": {
+   "verdict": "pass",
+   "evidence": "unchanged"
+  },
+  "Resources": {
+   "verdict": "pass",
+   "evidence": "unchanged"
+  },
+  "Evidence": {
+   "verdict": "pass",
+   "evidence": "unchanged; R4 concerns the decision record's statements, not missing events"
+  },
+  "Review": {
+   "verdict": "pass",
+   "evidence": "the rebuild and reruns of the first reading stand; three readings of the answers"
+  }
+ },
+ "findings": [
+  {
+   "id": "R4",
+   "severity": "mandatory",
+   "text": "Four statements of DECISION.md the files at adb0e62c do not support: (a) it rests on evidence/CHECKS.json, which does not exist (RESULTS.md's checks row is pending); (b) 'STATUS, CURRENT and REPORT.md state this result and the next unmet gate' - STATUS.md says C282 is in progress, CURRENT.json's next action is PHASE-002's, REPORT.md names no next gate; (c) REQ-035 is listed unmet because the gate is not reached, but REQ-035 asks for the decision record, and its unmet line is the STATUS/CURRENT/report line; (d) 'Two of this scope's three blockers' while four blockers are listed. None changes a verdict.",
+   "where": "DECISION.md (opening paragraph; The blockers / repairs meaning; Unmet requirements; What follows)"
+  },
+  {
+   "id": "A12",
+   "severity": "advisory",
+   "text": "Blocker 2 says at 2,700 mm wheelbase the slot barely shows under the fresh framing; true at the judged revision, but at the wheelbase revision (also 2,700 mm) the control shows the slot in the fresh framing only.",
+   "where": "DECISION.md (The blockers, 2)"
+  },
+  {
+   "id": "A13",
+   "severity": "advisory",
+   "text": "REQ-035's audit line still says DECISION.md is not yet written; faithful to the audit's date, but REQ-034's line was updated and this one could be.",
+   "where": "REQUIREMENTS-AUDIT.md (REQ-035)"
+  }
+ ]
+}

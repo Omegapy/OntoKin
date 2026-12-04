@@ -1,0 +1,494 @@
+{
+ "schema": "ontokin.c282.review/1",
+ "task": "TASK-042",
+ "requirements": [
+  "REQ-034",
+  "REQ-030",
+  "REQ-027"
+ ],
+ "reviewer": {
+  "kind": "fresh-context Claude Code subagent",
+  "model": "Claude Opus 5.5",
+  "model_id": "claude-opus-5-5",
+  "started_by": "the scope's Director",
+  "wrote_candidate_files": false
+ },
+ "inspected_commit": "ee2e32b3213e37f943aeceba9ff2879eb1fc9dc9",
+ "inspected_branch": "work/c282-static-exterior",
+ "base": "69b5bbfd",
+ "worktree": "OntoKin-worktrees/c282-review",
+ "branch": "work/c282-review",
+ "view_notes_commit": "d15f42b1",
+ "local_outputs": "OntoKin-local/c282/review/",
+ "rebuilt_and_reran": true,
+ "accepts": false,
+ "accepts_meaning": "whether the records state the result faithfully with no mandatory finding of the reviewer open; not whether the stage passes",
+ "mandatory_findings_open": [
+  "R1",
+  "R2"
+ ],
+ "visual": {
+  "exterior_completeness": "fail",
+  "Completeness and framing": "pass",
+  "Proportion and recognition": "pass",
+  "Shared boundaries": "pass",
+  "Openings": "fail",
+  "Glazing and lamps": "pass",
+  "Highlight continuity": "pass",
+  "Sharp edges": "pass",
+  "Materials": "pass",
+  "Before-and-after pairs": "pass",
+  "notes": {
+   "Openings": "marginal: a faint light one-pixel line at column 511 on the lower rounding of the nose and the tail in the front and rear views of all six revisions, under the kept framing, the clearance revision's fresh framing and both of SL's cameras; controlled renders show it is C280's open floor-centre slit (0.6 mm narrowing to 0.25 mm) seen through, below the closure strip (finding R1)",
+   "Sharp edges": "the provisional verdict of VIEW-NOTES.md confirmed: sharp knots are declared only in the lamps and the closure strip, none on a body panel; the creases seen are panel boundaries, opening edges and separate parts' edges",
+   "Before-and-after pairs": "judged on the bound Blender pairs (one camera per pair); the sessions' compare_with previews for exercises 1 to 4 have same_camera true; exercise 5 has none"
+  },
+  "view_notes": "evidence/review/VIEW-NOTES.md (commit d15f42b1, before the author's assessment was opened)"
+ },
+ "areas": {
+  "Exterior completeness": {
+   "verdict": "fail",
+   "evidence": "The components exist: 31 nodes at the judged revision, each with its own identity equal to the sidecar's, each added by the model (store read). The views fail the rubric's Openings criterion: a line shows at both closing ends under the judged and a fresh framing (REVIEW.md, finding R1)."
+  },
+  "Geometry": {
+   "verdict": "fail",
+   "evidence": "judged_checks.py rerun: every row passes at the nine whole revisions and DL, ID, RS and the delivery checks at all 22, largest bound 0.8933 mm, identical to the records apart from timings. SL's control does not fail as declared in the fresh framing (controls.py rerun: 0.10 against noise 0.136), so SL is not a checked row; no slot render exists at crown20, crown85, low, high or 2,600/1,450 mm with a 60 mm crown (REQ-009); the 13 partial revisions ran only the delivery rows. The ten readiness configurations were not rerun by the reviewer."
+  },
+  "Preservation": {
+   "verdict": "pass",
+   "evidence": "checks/exercises.py rerun on the store copies: exercises 1 to 5 pass row PR against their declarations, identical to EXERCISES.json apart from code_revision; PR's control fails as declared (CONTROLS.json rerun, on an assembled copy: finding A1)."
+  },
+  "Agent control": {
+   "verdict": "pass",
+   "evidence": "The reviewer's own count from each stream.jsonl: 37/40/36/16/30 = 159 calls, every one an adapter tool and answered, 7 errors (3 refusals, 1 not_found); no intervention; 22 accepted car revisions on one line from the prepared start, refusals leaving the accepted revision unchanged (store copy); structural successes 1, 2 and 4. EXERCISES.md misstates exercise 5's path (finding R2); the outcome stands."
+  },
+  "Delivery": {
+   "verdict": "pass",
+   "evidence": "Rebuild: 28 of 28 revisions reproduce revision, GLB and sidecar; the judged bundle delivered twice, byte-identical (GLB abb80e81..., 18,771,080 bytes; sidecar ffa460fc...). judged_checks.py rerun: DL and the delivery checks (structure, normals, deviation, Khronos, sidecar naming its GLB) pass at all 22. Destinations (Blender, web viewer, Unreal 5.8.4) not rerun by the reviewer; DESTINATIONS.json records them passing with their losses."
+  },
+  "Resources": {
+   "verdict": "pass",
+   "evidence": "MEASURES.json rerun: every replay reaches the session's revision; largest request 95,176 operations (ceiling 100,000) and 4,743.3 ms (record 4,681.1 ms; ceiling 30,000 ms); every answer within 16,384 bytes; RS passes at all 22. Only timings and replay answer sizes (5 bytes, a host path: finding A9) differ."
+  },
+  "Evidence": {
+   "verdict": "pass",
+   "evidence": "ACCOUNT.md lists every session, call, error, refusal, retry and the one rejected candidate; the reviewer's count agrees with SESSIONS.json; checks/result_table.py regenerates RESULTS.md and RESULTS.json byte for byte. Finding R2 is a wrong statement in EXERCISES.md, not a missing event (ACCOUNT.md records the call)."
+  },
+  "Review": {
+   "verdict": "pass",
+   "evidence": "This record: the rebuild matched 28 of 28 revisions (judged revision delivered twice, byte-identical) and the decisive checks were rerun, every difference listed."
+  }
+ },
+ "rebuild": {
+  "script": "OntoKin-local/c282/review/rebuild.py, through AuthoringInterface.create_project, accepted(), call('artifact', {'kind': 'glb'|'semantic'}), close()",
+  "store_copies_sha256": {
+   "car": "77e333df9df844a206cf5b11106017d244b637d7c674d50ce7859dc7a23da6ff",
+   "enclosure": "4090ab34fdea8ee181e3c4f4b1f67add50d278468f4d5db0e1354fd9ab1fd0f3"
+  },
+  "store_copies_equal_originals": true,
+  "car_revisions": 22,
+  "enclosure_revisions": 6,
+  "matched": 28,
+  "total": 28,
+  "every_revision_matches_revision_glb_and_sidecar": true,
+  "judged": {
+   "bundle": "evidence/judged-bundle.json",
+   "bundle_sha256": "344f44a2681751cc705a1c5b9ccd84b7730e042db20e66bf1c0f6f80a56124ec",
+   "bundle_equals_stored_source": true,
+   "revision": "sha256:3dc401e06daad27c941ed0d0a5a6c651a0df0292ef3a8e72e7841d6670bccfaa",
+   "glb_sha256": "abb80e81ea52cea841e4a107741912a7961c43672fe7586154444dc96ab1f0bf",
+   "glb_bytes": 18771080,
+   "sidecar_sha256": "ffa460fc1d49c93917f637b3cec6bdd26af61e2f5d4f78e05e39379f70acc643",
+   "delivered_twice_byte_identical": true,
+   "matches_records": true
+  },
+  "rows": {
+   "s1-add-hood-1": {
+    "revision": "sha256:f52c26d4fed493fbae68c1d186b7954d3c5045b8bf9eda31a9b1aaa0c8f0c562",
+    "match": true
+   },
+   "s1-add-cabin-1": {
+    "revision": "sha256:ea9e4f53157b27bd37860d832841e0fbdc38cd1a482373d5d69b20e34a90a9ac",
+    "match": true
+   },
+   "s1-add-rear-quarter-1": {
+    "revision": "sha256:e3b7917334173ba8582a77bcc950aca44362e893a8478053c7b39f0107e60eed",
+    "match": true
+   },
+   "s1-add-front-bumper-1": {
+    "revision": "sha256:29d59d7c451cdbbc5bf1987fa6f6b7ffb0d8cc5005f0f91ef6247c1805123beb",
+    "match": true
+   },
+   "s1-add-rear-bumper-1": {
+    "revision": "sha256:ca859a30f3f16fbd077153ebc284c5e540d283ea7c9f31aa2726fd67b23eb7ec",
+    "match": true
+   },
+   "s2-add-windshield-1": {
+    "revision": "sha256:23eace73e80601f5afbc14718033a28d77c424b97d5723f02ed74c94cf9daec5",
+    "match": true
+   },
+   "s2-add-side-glazing-1": {
+    "revision": "sha256:4788de19a918c2598611e0b43207cba1febd6850e7077db30c87be66630dce7e",
+    "match": true
+   },
+   "s2-add-rear-window-1": {
+    "revision": "sha256:222fc163ada6150dcd41a33f33256cbee31932889744d2b99973303ddc7f4c6d",
+    "match": true
+   },
+   "s2-add-head-lamps-1": {
+    "revision": "sha256:0f2023d82e81510c98516132a4302117cc9c17f3ebdb23e6bf6b9f4b84516a55",
+    "match": true
+   },
+   "s2-add-tail-lamps-1": {
+    "revision": "sha256:1a2a33e51badd7abc6846914729f7b17daad118b6779d187e6855849bea795fa",
+    "match": true
+   },
+   "s2-add-wheel-fl-1": {
+    "revision": "sha256:dd772e228d9943e4dc11ba8b2c027f0ada4e6af55d0c6c13d365af7549c88bb3",
+    "match": true
+   },
+   "s2-add-wheel-fr-1": {
+    "revision": "sha256:d153e89c6f6cb5f9b37d9627ba2fcabc1eb62595717a97b61cc522c028d07ef0",
+    "match": true
+   },
+   "s2-add-wheel-rl-1": {
+    "revision": "sha256:e8d1e3a1333496082319e8055f4f47f3ad4dbb3973ce4e84be52854f1c58a4a1",
+    "match": true
+   },
+   "s2-add-wheel-rr-1": {
+    "revision": "sha256:3afc59c65073623ae74a6491284f652d2977240d05468b4058c1afda770773ed",
+    "match": true
+   },
+   "s3-wheelbase-2700": {
+    "revision": "sha256:f47e99b7317c0402e074335717d0dae9bd8fedc968b768aa4dafa21567f2a089",
+    "match": true
+   },
+   "s3-replace-wfl-dished": {
+    "revision": "sha256:59a7ee70ad3f5f3281882bb31203bb0a24989b1101c2e43d129971a5f586dd85",
+    "match": true
+   },
+   "s3-replace-wfr-dished": {
+    "revision": "sha256:6c18a3f0e8b2b2c72ed2222dbc9858ddb8d4176e7923a2efd86447e14eaa6f25",
+    "match": true
+   },
+   "s3-replace-wrl-dished": {
+    "revision": "sha256:92b92d5b4d7c5cb0418826d11ba9e38a4af2eadb6047094edae18a0fafaa1fa0",
+    "match": true
+   },
+   "s3-replace-wrr-dished": {
+    "revision": "sha256:331906fb1dc39516cc17f0c38dfd866a7dea1b54df045082e0b0ae77938c7f5f",
+    "match": true
+   },
+   "s3-paint-red-055": {
+    "revision": "sha256:3dc401e06daad27c941ed0d0a5a6c651a0df0292ef3a8e72e7841d6670bccfaa",
+    "match": true
+   },
+   "s4-height-1500mm": {
+    "revision": "sha256:b6669f753a9277ec3a57c19219dba8716d314086a658295fc7740270cb078153",
+    "match": true
+   },
+   "s4-clearance-150": {
+    "revision": "sha256:dd3e1ff93d5e35f29277c7b75b815908c2dd96b4063612f8753c3d74aabf7922",
+    "match": true
+   },
+   "s5-add-case-1": {
+    "revision": "sha256:882852ccbce5e1e0c4dcd39863652a7a2a720717193e566b4821e713388f06bd",
+    "match": true
+   },
+   "s5-add-glass-1": {
+    "revision": "sha256:f87782b4aa066330723f4edf9c920e976a6907b99cce37ab77cae8285b5dd01d",
+    "match": true
+   },
+   "s5-add-knob-upper-1": {
+    "revision": "sha256:a308ee355af13554b5d005632b73f4b96d5544b7a15787c85a757ba302e3e0a6",
+    "match": true
+   },
+   "s5-add-knob-lower-1": {
+    "revision": "sha256:5b8f52733c9628c057f9760232c34f2959086ea4fc4e1a3259aac54cfeb59aa4",
+    "match": true
+   },
+   "s5-widen-300-1": {
+    "revision": "sha256:eef1eef655d96fa48d2d96849d567aff049fcf8b30efefc0f0ddca6ff81fd5fb",
+    "match": true
+   },
+   "s5-replace-upper-1": {
+    "revision": "sha256:50a6667ee3e72b8588f161c81e419a48f30ce269a0126119c7c5de40d40963ae",
+    "match": true
+   }
+  }
+ },
+ "reruns": [
+  {
+   "id": 1,
+   "what": "rebuild through the public concise interface",
+   "command": "OntoKin-local/c282/review/rebuild.py (store copies)",
+   "result": "28 of 28 match; judged bundle twice byte-identical",
+   "differences": "none"
+  },
+  {
+   "id": 2,
+   "what": "judged checks of every accepted revision, deviation bounds, measures, non-car checks, judged bundle export",
+   "command": "checks/judged_checks.py --sessions $R/sessions-mirror --output-dir $R/judged/out --tools <clone tools> --checks-out/--bounds-out/--measures-out/--noncar-out/--bundle-out under $R/judged --workers 5",
+   "seconds": 3643.9,
+   "result": "passed true; largest bound 0.8933 mm; non-car deliveries fail T2 (3.2822 mm, 4.3239 mm)",
+   "differences": "EXTERIOR-CHECKS.json 18 (largest_request_elapsed_ms only); DEVIATION-BOUNDS.json 0; NONCAR-CHECKS.json 0; judged-bundle.json byte-identical; MEASURES.json 47 timings and 28 result_bytes (-5 each, host path length)"
+  },
+  {
+   "id": 3,
+   "what": "controls of the decisive rows",
+   "command": "checks/controls.py --output-dir $R/controls --record $R/CONTROLS.json --slot --bundle evidence/judged-bundle.json",
+   "result": "B2, SB, GZ, LP, G1, PR fail as declared; SL fails in the judged framing only; all_controls_fail_as_declared false",
+   "differences": "none apart from code_revision"
+  },
+  {
+   "id": 4,
+   "what": "exercise judge (row PR)",
+   "command": "checks/exercises.py --sessions $R/sessions-mirror --output $R/EXERCISES.json",
+   "result": "exercises 1-5 pass; structural successes [1, 2, 4]",
+   "differences": "none apart from code_revision"
+  },
+  {
+   "id": 5,
+   "what": "non-car result",
+   "command": "checks/noncar.py --sessions $R/sessions-mirror --noncar-checks evidence/NONCAR-CHECKS.json --output $R/NONCAR-committed-checks.json",
+   "result": "deliveries false (T2)",
+   "differences": "none apart from code_revision"
+  },
+  {
+   "id": 6,
+   "what": "row SL at the six revisions of the line, two framings",
+   "command": "checks/slot_visibility.py --bundle complete=... (six, from rerun 2's bundles) --output-dir $R/slot --record $R/SLOT-VISIBILITY.json",
+   "result": "passed true",
+   "differences": "none apart from code_revision; 24 renders byte-identical"
+  },
+  {
+   "id": 7,
+   "what": "result table",
+   "command": "checks/result_table.py",
+   "result": "same table",
+   "differences": "RESULTS.md and RESULTS.json byte-identical"
+  },
+  {
+   "id": 8,
+   "what": "tool-call count and store line",
+   "command": "reviewer's own reading of stream.jsonl and the store copies",
+   "result": "159 calls, 7 errors, 3 refusals, 1 not_found; 22 + 6 accepted requests on one line each",
+   "differences": "none"
+  },
+  {
+   "id": 9,
+   "what": "controlled renders of the closing ends' line",
+   "command": "checks/slot_visibility.py on judged-bundle copies with floor-centre x at 0.13 mm and 3 mm",
+   "result": "the line's brightness follows the floor slit's width (finding R1)",
+   "differences": "the reviewer's own test"
+  },
+  {
+   "id": 10,
+   "what": "REQ-027 code search",
+   "command": "search of ontokin/ and of the product diff since 69b5bbfd",
+   "result": "no object-specific code path",
+   "differences": "none"
+  }
+ ],
+ "differences_from_records": [
+  {
+   "record": "evidence/EXTERIOR-CHECKS.json",
+   "count": 18,
+   "fields": "revisions.*.resources.fresh_delivery_actions[*].largest_request_elapsed_ms at the nine whole revisions",
+   "example": "s3-paint-red-055 [0]: 4433.7 recorded, 4407.0 rerun",
+   "bearing": "timing; every flag equal"
+  },
+  {
+   "record": "evidence/MEASURES.json",
+   "count": 47,
+   "fields": "largest_request_elapsed_ms of replays and fresh deliveries; passed.largest_request_elapsed_ms 4681.1 recorded, 4743.3 rerun",
+   "bearing": "timing; within the 30,000 ms ceiling"
+  },
+  {
+   "record": "evidence/MEASURES.json",
+   "count": 28,
+   "fields": "replays.*.result_bytes",
+   "example": "s1-add-hood-1: 1425 recorded, 1420 rerun",
+   "bearing": "the answer holds the output directory's absolute path, 5 characters shorter in the review (finding A9)"
+  },
+  {
+   "record": "evidence/DEVIATION-BOUNDS.json",
+   "count": 0
+  },
+  {
+   "record": "evidence/NONCAR-CHECKS.json",
+   "count": 0
+  },
+  {
+   "record": "evidence/judged-bundle.json",
+   "count": 0,
+   "bearing": "byte-identical"
+  },
+  {
+   "record": "evidence/CONTROLS.json",
+   "count": 0,
+   "bearing": "apart from code_revision"
+  },
+  {
+   "record": "evidence/EXERCISES.json",
+   "count": 0,
+   "bearing": "apart from code_revision"
+  },
+  {
+   "record": "evidence/NONCAR.json (rerun of noncar.py)",
+   "count": 0,
+   "bearing": "apart from code_revision"
+  },
+  {
+   "record": "evidence/SLOT-VISIBILITY.json",
+   "count": 0,
+   "bearing": "apart from code_revision"
+  },
+  {
+   "record": "RESULTS.md, evidence/RESULTS.json",
+   "count": 0,
+   "bearing": "byte-identical"
+  },
+  {
+   "record": "evidence/EXERCISES.json exercises[5].refusal.calls_between",
+   "count": 1,
+   "bearing": "not a rerun difference: the record and the rerun share the defect; the session stream shows call 14 (inspect) between calls 13 and 15 (finding R2)"
+  },
+  {
+   "record": "evidence/VISUAL-ASSESSMENT.md",
+   "count": 1,
+   "bearing": "the reviewer's views show a line at the closing ends that the assessment says does not show (finding R1)"
+  }
+ ],
+ "floor_slit_test": {
+  "method": "green channel, column 511 against neighbours two pixels away, mean over the 16 rows above the body's lower edge, front and rear panels",
+  "bundles": {
+   "wide (floor-centre x 3 mm, 2.55 mm on the rounding)": "e51ec506762342f7…",
+   "narrow (floor-centre x 0.13 mm)": "583620e802061ecb…",
+   "judged": "344f44a2681751cc…"
+  },
+  "results": [
+   {
+    "image": "complete-views.png (bound)",
+    "front": 1.44,
+    "front_noise": 0.44,
+    "rear": 1.94,
+    "rear_noise": 0.69
+   },
+   {
+    "image": "paint-views.png (bound, judged)",
+    "front": 3.94,
+    "front_noise": 1.12,
+    "rear": 6.84,
+    "rear_noise": 2.47
+   },
+   {
+    "image": "clearance-views.png (bound, fresh framing)",
+    "front": 2.41,
+    "front_noise": 0.78,
+    "rear": 3.94,
+    "rear_noise": 1.44
+   },
+   {
+    "image": "SL candidate paint, judged camera",
+    "front": 3.03,
+    "rear": 5.75
+   },
+   {
+    "image": "SL candidate paint, fresh framing",
+    "front": 2.72,
+    "rear": 8.69
+   },
+   {
+    "image": "floor slit 0.26 mm, judged camera",
+    "front": 0.91,
+    "rear": 1.19
+   },
+   {
+    "image": "floor slit 0.26 mm, fresh framing",
+    "front": 1.06,
+    "rear": 1.62
+   },
+   {
+    "image": "floor slit 6 mm, judged camera",
+    "front": 39.22,
+    "rear": 43.91
+   },
+   {
+    "image": "floor slit 6 mm, fresh framing",
+    "front": 41.66,
+    "rear": 47.59
+   }
+  ],
+  "conclusion": "the line is C280's open floor-centre slit (knot floor-centre at x = 0.3 mm, 0.255 mm on the lower rounding) seen through the lower rounding below the closure strip"
+ },
+ "requirement_27_code_search": "No class, component or parameter name of the car or the enclosure in ontokin/ apart from generic words and Enclosure in reach_numeric.py (numeric sense); no object-specific literal in the product diff since 69b5bbfd; the materials help text (ontokin/authoring/registry.py lines 244-245) names the car's paint parameter as an example, documentation rather than a code path.",
+ "findings": [
+  {
+   "id": "R1",
+   "severity": "mandatory",
+   "text": "VISUAL-ASSESSMENT.md says no line or slot shows on the nose's or the tail's centre line in any view of any revision. A faint light line shows at both closing ends, below the closure strip, in the front and rear views of all six revisions under the judged and a fresh framing; controlled renders (floor-centre x at 0.13, 0.3 and 3 mm) show it is C280's open floor-centre slit seen through. The Openings verdict, Exterior completeness, REPORT.md's views summary and REQUIREMENTS-AUDIT.md REQ-004 rest on the unsupported statement.",
+   "where": "evidence/VISUAL-ASSESSMENT.md (The closing ends; Openings row); REPORT.md (The views); REQUIREMENTS-AUDIT.md (REQ-004)"
+  },
+  {
+   "id": "R2",
+   "severity": "mandatory",
+   "text": "checks/exercises.py collects only instantiate, replace, edit and reconcile calls, so exercises[5].refusal.calls_between is [] and EXERCISES.md finding 3 says the model made no call between the refusal and the recovery. Session 4 call 14, an inspect of car.ground_clearance at the named revision b6669f75, lies between refusal call 13 and recovery call 15 (ACCOUNT.md records it). The outcome is unchanged; exercise 5 does not count toward the two.",
+   "where": "checks/exercises.py (calls collected by tool); evidence/EXERCISES.json exercises[5].refusal.calls_between; EXERCISES.md finding 3"
+  },
+  {
+   "id": "A1",
+   "severity": "advisory",
+   "text": "PR's control is applied to an assembled copy, not to the judged revision (CONTROLS.json pr_subject); REQ-029's line and the records citing the control do not say so.",
+   "where": "evidence/CONTROLS.json; REQUIREMENTS-AUDIT.md REQ-029"
+  },
+  {
+   "id": "A2",
+   "severity": "advisory",
+   "text": "SL reads only dark lines (a negative dip always passes) in one window on the nose's face; the lower rounding and the tail are not read. R1's line is light and outside the window.",
+   "where": "checks/slot_visibility.py"
+  },
+  {
+   "id": "A3",
+   "severity": "advisory",
+   "text": "REQ-004's line cites SL as passing at the judged revision without noting that SL's control does not fail as declared there.",
+   "where": "REQUIREMENTS-AUDIT.md REQ-004"
+  },
+  {
+   "id": "A4",
+   "severity": "advisory",
+   "text": "REQ-033's line names evidence/review/REVIEW.json; the table reads evidence/review/REVIEW-RESULTS.json.",
+   "where": "REQUIREMENTS-AUDIT.md REQ-033"
+  },
+  {
+   "id": "A5",
+   "severity": "advisory",
+   "text": "REPORT.md says a fresh checkout reproduces every judged delivery and view byte for byte; REGENERATE.json regenerated the judged revision's delivery and views and the four prepared projects. The reviewer's rebuild reproduces all 28 deliveries; the other five revisions' views were not regenerated.",
+   "where": "REPORT.md (Regeneration); evidence/REGENERATE.json"
+  },
+  {
+   "id": "A6",
+   "severity": "advisory",
+   "text": "The pairs were judged from the bound Blender renders; the model's compare_with previews are not used, and exercise 5 has none.",
+   "where": "evidence/VISUAL-ASSESSMENT.md (The pairs)"
+  },
+  {
+   "id": "A7",
+   "severity": "advisory",
+   "text": "The result table labels exercise rows exercises[N] by exercise number, while EXERCISES.json's exercises is a list indexed from 0.",
+   "where": "checks/result_table.py"
+  },
+  {
+   "id": "A8",
+   "severity": "advisory",
+   "text": "all_controls_fail_as_declared does not require unviolated_passes; every unviolated run passes today, so nothing changes.",
+   "where": "checks/controls.py"
+  },
+  {
+   "id": "A9",
+   "severity": "advisory",
+   "text": "MEASURES.json replays.*.result_bytes include the absolute path of the replay's output directory, so the figure depends on where the check runs (5 bytes smaller in the review for every replay); every value stays far below 16,384 bytes.",
+   "where": "evidence/MEASURES.json; checks/judged_checks.py replay()"
+  }
+ ]
+}

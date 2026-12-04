@@ -1,7 +1,8 @@
 # C282 plan
 
 The plan is the managed tracker
-[PLAN-20261203-80D8687F](../../../../Implementation_Plans/Plan_stage-3-complete-static-exterior-and-verified-edits_2026-12-03_80D8687F/PLAN.md),
+PLAN-20261203-80D8687F
+(`Implementation_Plans/Plan_stage-3-complete-static-exterior-and-verified-edits_2026-12-03_80D8687F/PLAN.md`),
 ready at revision 4, canonical SHA-256
 `079cdca0ec0963d8f92fe28ca8b92b2f2ebd446812236e386017f58e30b1c425`. This file does not restate it.
 The tracker changes only on the owner's invocation of the plan skill (DEC-014). Execution evidence

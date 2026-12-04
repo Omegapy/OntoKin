@@ -489,6 +489,27 @@ its contract; a request for it on a source of this profile is refused with
 - Supported: the constructors above; closed solids of revolution of genus 1; open surfaces of
   revolution; lofts with caps and cell-aligned openings; one mirror of a loft; three-factor
   opaque materials; static delivery.
+- The documented material subset (C282, REQ-007). The static exterior and its prepared projects use only
+  these materials, each opaque with the three factors of section 3's `material(...)`. They are values
+  of a source, not built-in names: a source may write other factors within the constructor's limits,
+  and a material outside this list is supported as before but is not documented as part of the
+  exterior's set. The help topic `materials` of `ontokin.author/0.2` gives the same list, and
+  `examples/authoring/exterior-material-set` holds one swatch of each.
+
+  | Name | Base color | Metallic | Roughness | Use |
+  | --- | --- | ---: | ---: | --- |
+  | `paint` | the car's `paint` parameter (default `rgba(0.1, 0.22, 0.42, 1)`) | 0 | 0.35 | body panels, closure strips |
+  | `glass` | `rgba(0.04, 0.06, 0.08, 1)` | 0 | 0.05 | glazing; opaque, no transparency |
+  | `lamp-clear` | `rgba(0.92, 0.92, 0.86, 1)` | 0 | 0.1 | head lamps |
+  | `lamp-red` | `rgba(0.7, 0.05, 0.04, 1)` | 0 | 0.15 | tail lamps |
+  | `rubber` | `rgba(0.05, 0.05, 0.05, 1)` | 0 | 0.9 | tires |
+  | `chrome` | `rgba(0.9, 0.9, 0.92, 1)` | 1 | 0.15 | wheels |
+
+  Limits: each factor and color component lies in [0, 1] and alpha is 1, else
+  `OKL-E-PARAMETRIC-MATERIAL` (section 3). There is no texture, normal map, clearcoat,
+  transparency, transmission or emission; the delivered `pbrMetallicRoughness` holds exactly the
+  three factors (section 8). A preview shows them under the studio's fixed lighting, not as a
+  destination would.
 - Not supported: Boolean operations of solids, trimming by arbitrary curves, closed thin solids,
   textures, normal maps, clearcoat, transparency, authored motion in delivery, revolutions that
   reach the axis, and a profile point outside 8 m.
@@ -571,3 +592,7 @@ its contract; a request for it on a source of this profile is refused with
   `parametric-0.1`, the delivery `ontokin.parametric-glb/0.1`. A sidecar whose recipes name either value
   is `ontokin.semantic-export/0.4`. Sections 3, 9, 10 and 11 name them. Nothing that an existing source
   denotes changed.
+- **2026-12-03 (America/Denver), C282 (TASK-015, REQ-007).** Section 11 lists the documented
+  material subset of the static exterior with its factors and limits, as the help topic `materials`
+  does. It names values that sources write; no constructor, limit or delivered byte changes, and
+  nothing that a source denotes changed.

@@ -109,3 +109,46 @@ def agent02_v1(store: Path) -> dict:
             offset = chunk["result"]["next_offset"]
         accepted = service.read_program("rack", revision)
         return {"revision": revision, "entry": accepted.entry.raw, "glb": bytes(data), "implementation": service.implementation}
+
+
+# C282: a second placeable component beside the instrument housing's Bezel, for the replacement and the
+# focused inspection. Knob shares outer_radius (Length) with Bezel, declares inner_radius with another
+# type (Real), so that a replacement drops it, and derives grip from outer_radius.
+HOUSING = ROOT / "examples/authoring/instrument-housing/bundle.json"
+KNOB_CLASS = '''public class Knob @ "knob" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param outer_radius @ "outer-radius": Length = 20[mm];
+    public param inner_radius @ "inner-radius": Real = 0.5;
+    public param height @ "height": Length = 10[mm];
+    public param color @ "color": Color = rgba(0.7, 0.05, 0.04, 1);
+    public param metallic @ "metallic": Real = 0.0;
+    public param roughness @ "roughness": Real = 0.15;
+    public derive grip @ "grip": Length = self.outer_radius - 2[mm];
+    geometry = revolve("knob", "closed_solid", cubic_profile("closed",
+        knot("inner-base", vec3(4[mm], 0[m], 0[m]), "sharp"),
+        knot("outer-base", vec3(self.outer_radius, 0[m], 0[m]), "sharp"),
+        knot("outer-top", vec3(self.grip, self.height, 0[m]), "smooth"),
+        knot("inner-top", vec3(4[mm], self.height, 0[m]), "sharp")),
+        48, 4, material("lamp-red", self.color, self.metallic, self.roughness));
+    appearance = self.color;
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset, quat(0.7071067811865476, 0.7071067811865476, 0, 0));
+    }
+}
+
+'''
+DIAL = {"assembly": "housing", "component": "Bezel", "name": "dial", "offset": [0.035, 0.0, 0.15],
+        "set": [{"param": "outer_radius", "value": "12[mm]"}, {"param": "inner_radius", "value": "8[mm]"}]}
+
+
+def variant_housing_bundle() -> dict:
+    """The instrument housing with the placeable component Knob added before the class Housing."""
+    bundle = json.loads(HOUSING.read_text(encoding="utf-8"))
+    source = bundle["entry"]["source"]
+    marker = 'public class Housing @ "housing" {'
+    assert source.count(marker) == 1
+    bundle["entry"]["source"] = source.replace(marker, KNOB_CLASS + marker)
+    return bundle

@@ -70,14 +70,15 @@ result that would exceed the text bound is replaced by the error `result_too_lar
 | `help` | One help topic | `topic` | none |
 | `state` | The accepted revision, part count, artifact and preview states | none | none |
 | `discover` | The source profile's catalog, filtered and paged | none | `filter`, `limit`, `cursor` |
-| `inspect` | Scoped inspection of a revision, paged | `selector`, `fields` | `revision`, `limit`, `cursor` |
+| `inspect` | Scoped inspection of a revision, paged; the field group `parameters` (C282, section B below) gives each selected object's parameters without geometry | `selector`, `fields` | `revision`, `limit`, `cursor` |
 | `edit` | Set authored values; returns the concise edit result | `request_id`, `expected_revision`, `set` | `budgets` |
 | `instantiate` | Add one placeable component as a new part of an assembly; returns the concise edit result | `request_id`, `expected_revision`, `assembly`, `component`, `name`, `offset` | `set` |
+| `replace` | Exchange a part that `instantiate` added for another placeable component at the same place, as one edit; returns the concise edit result with `replacement` (C282, section C below) | `request_id`, `expected_revision`, `assembly`, `part`, `component`, `name` | `set` |
 | `changes` | The next page of an accepted edit's changed parts | `request_id`, `cursor` | none |
 | `reconcile` | The outcome of a request identity, or its full diagnostics | `request_id` | `view`, `cursor` |
 | `cancel` | Ask the service to cancel a request identity | `request_id` | none |
 | `artifact` | A handle to the GLB or the semantic sidecar of a revision | `kind` | `revision` |
-| `preview` | Render a revision to a contact sheet of four views | none | `revision`, `fresh_framing` |
+| `preview` | Render a revision to a contact sheet of four views; with `compare_with`, an earlier revision and this one under one camera (C282, section A below) | none | `revision`, `fresh_framing`, `compare_with` |
 
 `selector` and `fields` are those of the service's `inspect` (selector keys `element_id`,
 `kind`, `path`, `class_name`, `role`, `relation`, `source_id`; field groups such as `identity`,
@@ -288,7 +289,9 @@ It runs in one process with the service and uses the standard library alone.
   resource), `-32022` unsupported protocol version. Each carries one next action in `data.next`.
 - `notifications/cancelled` for a running `tools/call` stops the wait and sends no response for
   it, as the cancellation page says; an edit that was in flight is asked to cancel through the
-  service, and its outcome is then reconciled by its `request_id`.
+  service, and its outcome is then reconciled by its `request_id`. The same holds for `instantiate`
+  and `replace`, which submit one edit under the caller's `request_id`; when any of the three passes
+  the call's time limit, the `timeout` error carries `outcome: unknown` and the `request_id`.
 
 ## Worked examples
 
@@ -417,6 +420,142 @@ under the committed settings, and a later accepted revision makes it stale.
 or a failed import check writes nothing to the directory. The revision and its artifacts stay as
 they were.
 
+## Additions of C282 (comparable previews, focused inspection, replacement)
+
+Added on 2026-12-03 (America/Denver) by C282 (DEC-008 of PLAN-20261203-80D8687F), before any of them
+is implemented. Each is needed by a task of that scope, which
+[INTERFACE-ADDITIONS.md](../stage3-static-exterior-c282/INTERFACE-ADDITIONS.md) names. All three are
+additive: no existing operation, argument, result field, outcome, refusal or bound changes its meaning,
+a client of `ontokin.author/0.2` that names none of them keeps working, and the identifier therefore
+stays **`ontokin.author/0.2`** (as for C277's `instantiate`). The declared bounds above keep their
+values: the result bound of 16,384 bytes, the page of 20, the 30 s limit of a call that renders nothing
+and the 180 s render limit. No addition accepts a script, a path, an argument of the renderer, or
+source text for an arbitrary location.
+
+### A. The comparable pair: `preview` with `compare_with`
+
+**Argument.** `preview` takes one more optional argument, `compare_with`: the identity of an earlier
+revision of the project (the pattern of a revision, `sha256:` and 64 hexadecimal digits). `revision`
+keeps its meaning and its default (the accepted revision); it is the *after* image, `compare_with` the
+*before* image. `compare_with` and `fresh_framing: true` together are `invalid_arguments`. A request
+without `compare_with` is answered exactly as before.
+
+**What it does.** Both revisions' GLBs are obtained through the service as for a single preview. One
+run of the pinned renderer imports both, computes the bounding box of the imported meshes of each at
+frame 0 and their union, and fits **one** orthographic camera setup to the union by the framing rule of
+the section "The render request" (one scale for each view, the same margin `framing_margin`). It then
+renders both contact sheets under that camera setup, the *before* sheet with the *before* GLB alone and
+the *after* sheet with the *after* GLB alone, in the procedural studio of the committed settings. The
+project's stored framing is neither read nor changed by a pair: the camera is fitted to the pair alone.
+
+**Result.** The fields of a single preview's result describe the *after* sheet; its `framing` is `pair`.
+Added fields:
+
+| Field | Meaning |
+| --- | --- |
+| `pair` | `{"before": {"revision", "image", "large", "state"}, "after": {"revision", "image", "large", "state"}, "camera_sha256", "same_camera": true, "frame_report"}` |
+| `pair.frame_report` | For each view and each of the two revisions: the projected width and height against the frame's, and `inside` (true when the whole object lies inside the frame with the margin); the extents are measured about the pair's frame centre, as a single preview's frame report is |
+
+Each sheet's binding record holds the same `camera` and `camera_sha256`, its own revision and GLB hash,
+the renderer and the settings' hash; the binding marks it as one half of a pair with the other half's
+revision. The adapter delivers the two compact sheets as two `image` items, *before* first. Each image
+carries its revision label, as single previews do.
+
+**Bounds.** Two revisions for each request; the wait for both GLBs together is the single preview's
+wait for its GLB; one renderer run within the existing render limit of 180 s for both sheets together; each compact sheet within the existing bounds (1,024 by 768 pixels,
+524,288 bytes); the existing import and normal checks on both GLBs. A failure of either half registers
+no image of either half.
+
+**Refusals.** `invalid_arguments` for a malformed `compare_with` or one given with `fresh_framing`;
+`not_found` for a `compare_with` or a `revision` that is not a revision of the project or has no GLB;
+`render_failed`, `renderer_unavailable` and `timeout` as for a single preview. Nothing is stored on a
+refusal, and the accepted revision is unchanged.
+
+### B. Focused inspection: the field group `parameters`
+
+**Argument.** `inspect` accepts the field group **`parameters`** besides the service's groups. It is an
+interface-level group: it is answered from the service's own inspection and is not passed on as a
+field name. It may be combined with `identity`; combined with any other group it is `invalid_arguments`,
+so that a request for it cannot carry evaluated geometry.
+
+**What it returns.** For each selected object that is an occurrence of a class of the bundle (the
+entry's or a package's), the parameters that the class declares (`param` and `derive` members, its own
+and inherited; base classes are followed through `extends`, into the bundle's packages by the importing
+unit's `import`), base classes' members first, each as:
+
+| Field | Meaning |
+| --- | --- |
+| `name` | The parameter's name |
+| `type` | Its declared type, for example `Length`, `Color`, `Vec3<Length>` |
+| `value` | Its evaluated value in canonical units when it is a scalar, a color or a vector of at most four numbers; otherwise `null` with `kind` naming its type |
+| `unit` | The canonical unit, where the type has one |
+| `origin` | `authored` (an initializer of the occurrence), `defaulted` (the class's default), `derived` or `inherited` |
+| `source` | The source text of the expression that sets it, at most 160 characters (longer text is cut with `…` and `source_truncated: true`) |
+| `editable` | Whether `edit` can set it: an authored literal initializer, as the section "The edit and its result" requires, written in the declaration of the selected occurrence's top-level object (an initializer in a class definition belongs to no occurrence, and the service refuses an edit of it) |
+| `depends_on` | The paths of the values it reads (the service's `effective_value_dependency` records), at most 20, with `depends_on_total` |
+| `inherited` | `true` when a base class declares the member (absent otherwise). `origin` stays the category of the value: an inherited parameter that the occurrence sets is `authored`, an inherited `derive` is `derived` |
+
+No evaluated recipe, mesh, region, knot or section appears in it. The paging of `inspect` (`limit` 1 to
+20, `cursor`) applies to the selected objects; the parameters of one object are not paged.
+
+**Bounds.** The existing result bound of 16,384 bytes; an object whose parameters would pass it is
+answered with `result_too_large` as today, which the help names together with the selector by path
+(`inspect` of `PART.PARAM` with `values`) as the narrower request. The 30 s limit applies.
+
+**Refusals.** `invalid_arguments` for `parameters` combined with a group other than `identity`; the
+service's own refusals for the selector and the revision, unchanged.
+
+### C. The replacement: the operation `replace`
+
+`replace` exchanges one part that `instantiate` added for an occurrence of another placeable component
+at the same place.
+
+- **Arguments.** `request_id` and `expected_revision` as for `edit`. `assembly`: as for `instantiate`.
+  `part`: the name of the part to replace (pattern `^[a-z][a-z0-9_]{0,31}$`), a member of the assembly's
+  class. `component`: a placeable component of the entry, as for `instantiate`. `name`: the new part's
+  name (pattern as for `instantiate`), not already a member of the assembly's class and different from
+  `part` (a request with `name` equal to `part` is `invalid_arguments`). `set`: optional, at most 8 entries `{"param", "value"}` with the rules of `instantiate`'s `set`.
+- **Which parts are replaceable.** A part whose declaration in the assembly's class has exactly the form
+  that `instantiate` writes (`public part NAME @ "KEY": COMPONENT {` with the single line
+  `parent_frame = self.frame;` and `}`, where `KEY` is `NAME` with `-` for `_`), and whose occurrence
+  initializers in the assembly's object are statements `NAME.PARAM = EXPR;` only. Any other part, a part
+  of a class other than the assembly's, or one named elsewhere in the entry than its own declaration and
+  the targets of its initializers (a value of its own initializers that names it counts), is
+  `not_replaceable`.
+- **What it does.** It makes **one** edit of the service, under the client's `request_id` and the
+  expected-revision check, with these replacements in the entry unit: the old part's declaration is
+  replaced by the new part's declaration in `instantiate`'s form, and the old part's initializers are
+  replaced by the new part's. The new initializers are, in order: the old part's `offset` initializer
+  with its source text unchanged (the same place); then, for each other old initializer whose parameter
+  the new component declares or inherits as public with the same declared type as the old component's
+  (base classes followed as in section B), the same source text under the new name (`carried`); then each `set` entry, which replaces a carried value of the same parameter or adds
+  one. Old initializers whose parameter the new component does not declare are dropped and listed. A
+  removed initializer takes a `//` comment that follows it on its line with it.
+  The validation, reconciliation and at-most-once rule are the service's own, as for `edit`.
+- **Identity.** The old part's key ends: the accepted revision has no occurrence under it. The new part
+  has the new name's key. No occurrence changes class under its key, so the identity rule of LANG-007
+  (`OKL-E-ID`) is met and is never bypassed: a request that would keep the old key for another class is
+  impossible by the arguments, since `name` must differ from `part`.
+- **Result.** The concise edit result of an accepted edit, with `source_changes` naming
+  `ASSEMBLY.PART` (removed, from the old component) and `ASSEMBLY.NAME` (added, of the new component),
+  and the field `replacement: {"removed": PATH, "added": PATH, "carried": [PARAM...], "set": [PARAM...],
+  "dropped": [PARAM...]}`. Changed parts list the old part as `removed` and the new one as `added`.
+- **Bounds.** One part for each call; at most 8 `set` entries; the patterns above; the result bound;
+  the ordinary ceilings and the profile's tessellation budget.
+- **Refusals.** Before submission, with nothing stored: `invalid_arguments`; `not_instantiable` for the
+  assembly or the component, as for `instantiate`; `not_replaceable` for a part as above; `duplicate_name`;
+  `not_found` for an `expected_revision` that is not in the project (an error result, as for
+  `instantiate`). From the service: `stale_revision`,
+  `invalid_candidate`, `limit` and `request_id_reused`. Every refusal names the unchanged accepted
+  revision.
+
+### Card, help and adapter
+
+The card lists `replace` and names `compare_with` and `parameters`; the help gains the topic
+`replace`, and the topics `preview` (or the topic that describes `preview`) and `inspect` describe the
+two arguments. The adapter lists `replace` with its `inputSchema`, and `preview`'s and `inspect`'s
+schemas accept the new argument and field group. All of it is generated from the registry, as before.
+
 ## Limits and known failures
 
 - Experimental: one source profile for each project, construction-0.1 or parametric-0.1, through
@@ -484,3 +623,22 @@ they were.
   (DEC-014). The adapter's tools, operations and results are unchanged, so the identifier stays
   `ontokin.author/0.2`. The discovery catalog and the parametric help name the bounded joint of the
   parametric specification's section 4.6.
+- **2026-12-03 (America/Denver), C282, before its implementation.** The section "Additions of C282"
+  adds the comparable pair (`preview` with `compare_with`), the field group `parameters` of `inspect`
+  and the operation `replace` (DEC-008). Each is additive and no declared bound changes, so the
+  identifier stays `ontokin.author/0.2`.
+- **2026-12-03 (America/Denver), C282, during its implementation (TASK-009 to TASK-011).** Clarifications
+  that keep the meaning of the section "Additions of C282": a pair's result says `framing: pair`, its
+  frame report measures each revision about the pair's frame centre, and its two GLBs share the single
+  preview's wait; `editable` names an authored initializer that the occurrence's top-level object
+  declares; `replace` with `name` equal to `part` is `invalid_arguments`, and an unknown
+  `expected_revision` is an error result as for `instantiate`. The committed preview settings, and so the
+  settings hash of every image, are unchanged.
+- **2026-12-03 (America/Denver), C282, after the review of `a9e06b9e..f7705bd3`.** The field group
+  `parameters` follows base classes into the bundle's packages, answers for an occurrence of a package
+  class and marks a member a base class declares with `inherited: true`; `replace` refuses a part whose
+  key is not its name with `-` for `_` and one whose own initializers' values name it, carries
+  inherited parameters of the same type, and removes a removed initializer's trailing comment; a pair
+  checks both revisions before exporting either and registers both halves or neither; `replace` and
+  `instantiate` answer the adapter's timeout and a cancel as `edit` does. The Operations table lists
+  `replace` and the new argument and field group. No bound, outcome or settings hash changes.
