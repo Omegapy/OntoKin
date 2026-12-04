@@ -79,6 +79,18 @@ def session_calls(session_dir: Path) -> list:
     return out
 
 
+def every_call(session_dir: Path) -> list:
+    """Every tool call of a session, in order, by number and tool: the path between a refusal and its recovery
+    (review finding R2: the mutating calls alone leave out an ``inspect`` or a ``state``)."""
+    out = []
+    for line in (session_dir / "stream.jsonl").read_text(encoding="utf-8").splitlines():
+        event = json.loads(line)
+        if event.get("type") == "assistant":
+            out.extend({"call": len(out) + 1, "tool": c["name"].split("__")[-1]}
+                       for c in event["message"]["content"] if c.get("type") == "tool_use")
+    return out
+
+
 def find(calls: list, request_id: str) -> dict:
     return next(c for c in calls if c["arguments"].get("request_id") == request_id)
 
@@ -212,9 +224,10 @@ def main(argv=None) -> int:
                                              and (refused["accepted_source"] or {}).get("source_gives_its_revision") is True
                                              and refused["base_revision"] == before)
                     else:
-                        between = [c for c in calls[session] if find(calls[session], REFUSED[number])["call"] < c["call"]
+                        between = [c for c in every_call(args.sessions / f"session-{session}")
+                                   if find(calls[session], REFUSED[number])["call"] < c["call"]
                                    < find(calls[session], request_ids[0])["call"]]
-                        refused["calls_between"] = [{"call": c["call"], "tool": c["tool"]} for c in between]
+                        refused["calls_between"] = between
                         refused["recovered_against_named_revision"] = (
                             find(calls[session], request_ids[0])["arguments"]["expected_revision"] == refused["accepted_revision_named"])
                         refused["passed"] = (refused["outcome"] == "refused" and refused["reason"] == "stale_revision"
