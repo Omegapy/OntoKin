@@ -10,8 +10,13 @@ store of sessions 1 to 4 (the raw records are never changed). Each is rendered i
 interface: the four fixed views (``preview``) and the four highlight-line views (``ontokin.authoring.highlight``, a
 host diagnostic) with the pinned Blender 5.2.5.
 
-The judged revision (``paint``, session 3's last) is rendered first with a fresh framing. Every other revision is
-rendered under that framing (its preview camera and its highlight camera), so that each exercise's pair shares it:
+The last revision of the line (``clearance``, session 4's last: 2,700 mm, 1,500 mm, 150 mm) is rendered first with a
+fresh framing, because its envelope is the line's largest (the height edit's, with the same length, width and height),
+as C281 fitted its framing on its largest envelope. Every other revision, the judged revision ``paint`` (session 3's
+last) among them, is rendered under that framing (its preview camera and its highlight camera), so that each
+exercise's pair shares it. (The first run, at ``4f65c266``, fitted the framing on the judged revision; the preview
+refitted it for the taller ``height`` and ``clearance``, so exercise 4's pair did not share one framing. That record is
+kept as ``evidence/VIEWS-RUN-1.json``.)
 
 - ``complete`` and ``wheelbase``: exercise 1, the wheelbase edit;
 - ``wheelbase`` and ``replaced``: exercise 2, the four replacements;
@@ -38,13 +43,13 @@ for path in (str(ROOT), str(HERE)):
         sys.path.insert(0, path)
 import readiness_views  # noqa: E402
 
-REVISIONS = {
+REVISIONS = {  # the first is the one the framing is fitted on
+    "clearance": "sha256:dd3e1ff93d5e35f29277c7b75b815908c2dd96b4063612f8753c3d74aabf7922",
     "paint": "sha256:3dc401e06daad27c941ed0d0a5a6c651a0df0292ef3a8e72e7841d6670bccfaa",
     "complete": "sha256:3afc59c65073623ae74a6491284f652d2977240d05468b4058c1afda770773ed",
     "wheelbase": "sha256:f47e99b7317c0402e074335717d0dae9bd8fedc968b768aa4dafa21567f2a089",
     "replaced": "sha256:331906fb1dc39516cc17f0c38dfd866a7dea1b54df045082e0b0ae77938c7f5f",
     "height": "sha256:b6669f753a9277ec3a57c19219dba8716d314086a658295fc7740270cb078153",
-    "clearance": "sha256:dd3e1ff93d5e35f29277c7b75b815908c2dd96b4063612f8753c3d74aabf7922",
 }
 PAIRS = {"exercise-1-wheelbase": ("complete", "wheelbase"), "exercise-2-replacement": ("wheelbase", "replaced"),
          "exercise-3-paint": ("replaced", "paint"), "exercise-4-height": ("paint", "height"),
@@ -107,16 +112,16 @@ def main(argv=None) -> int:
             result = render(name, bundle, Path(tmp), out, framing)
             if framing is None:
                 framing = {"views_camera": result["views_camera"], "highlight_camera": result["highlight_camera"]}
-            result["same_views_camera_as_judged"] = result["views_camera"] == framing["views_camera"]
-            result["same_highlight_camera_as_judged"] = result["highlight_camera"] == framing["highlight_camera"]
+            result["same_views_camera_as_fitted"] = result["views_camera"] == framing["views_camera"]
+            result["same_highlight_camera_as_fitted"] = result["highlight_camera"] == framing["highlight_camera"]
             renders[name] = result
-            print(name, result["revision"][:19], result["views"]["framing"], result["same_views_camera_as_judged"],
-                  result["same_highlight_camera_as_judged"], flush=True)
+            print(name, result["revision"][:19], result["views"]["framing"], result["same_views_camera_as_fitted"],
+                  result["same_highlight_camera_as_fitted"], flush=True)
     record = {"schema": "ontokin.c282.views/1", "task": "TASK-035",
               "code_revision": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
               "renderer": "Blender 5.2.5, the pinned executable beside the clone (each binding names its SHA-256)",
               "images_directory": "OntoKin-local/c282/judged/" + out.name,
-              "framing": "fitted once on the judged revision (paint); every other image under it",
+              "framing": "fitted once on the line's largest envelope (clearance); every other image, the judged revision's among them, under it",
               "renders": {k: {kk: vv for kk, vv in v.items() if kk not in ("views_camera", "highlight_camera")} for k, v in renders.items()},
               "framing_cameras": framing,
               "revisions_equal_session_line": {k: renders[k]["revision"] == REVISIONS[k] for k in REVISIONS},
