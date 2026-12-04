@@ -31,7 +31,7 @@ JUDGED = "s3-paint-red-055"
 INPUTS = ["EXTERIOR-CHECKS.json", "READINESS-RUN-3.json", "SLOT-MEASURES-RUN-3.json", "SLOT-VISIBILITY.json", "CONTROLS.json",
           "EXERCISES.json", "SESSIONS.json", "MEASURES.json", "DESTINATIONS.json", "VIEWS.json", "REGENERATE.json",
           "PRESERVATION.json", "NONCAR.json", "NONCAR-CHECKS.json", "CHECKS.json", "review/REVIEW-RESULTS.json",
-          "review/REVIEW-2-RESULTS.json", "review/REVIEW-3-RESULTS.json"]
+          *(f"review/REVIEW-{n}-RESULTS.json" for n in range(2, 6))]
 
 
 def load(name: str):
@@ -177,7 +177,7 @@ def areas(d: dict) -> list:
         r.wait("review/REVIEW-RESULTS.json")
     else:
         r.read("review/REVIEW-RESULTS.json", "rebuilt_and_reran", review.get("rebuilt_and_reran"), bool(review.get("rebuilt_and_reran")))
-        later = [n for n in ("review/REVIEW-3-RESULTS.json", "review/REVIEW-2-RESULTS.json") if d.get(n) is not None]
+        later = [f"review/REVIEW-{n}-RESULTS.json" for n in range(5, 1, -1) if d.get(f"review/REVIEW-{n}-RESULTS.json") is not None]
         second = d[later[0]] if later else None
         if second is None:
             r.read("review/REVIEW-RESULTS.json", "accepts", review.get("accepts"), bool(review.get("accepts")))
