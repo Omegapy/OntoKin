@@ -62,6 +62,18 @@ finding by decision is the owner's, so the session asked in one message, which a
 | M1 | CV is judged on its three detail views (about 0.23 mm a pixel); DEC-008 also names the six whole-car views, and REQ-010 says an inconclusive measure blocks readiness. The whole-car views are inconclusive in many sets (both three-quarter views at all 11 configurations, a few front views), since at about 5 mm a pixel they cannot resolve the 0.6 mm slit; the criteria record already says they decide nothing, but the readiness record said "no view inconclusive". How should M1 be closed? | "Detail views (Recommended)"; "Inconclusive: stop"; "New cameras" | "Detail views (Recommended)" | REQ-010's "declared framing" means CV's three judged detail framings; the six whole-car views are rendered, measured and kept for the reading of the views and decide nothing. READINESS.md corrected to list every inconclusive whole-car state; the reviewer reads again |
 | M2 | REQ-025 asks for each revision's mesh memory beside its limit; the check ran and passed, but the values were not recorded. How should M2 be closed? | "Add the values (Recommended)"; "Flag is enough" | "Add the values (Recommended)" | The mesh memory of all 25 revisions written into the readiness evidence and READINESS.md from the kept outputs; nothing of the product changes; the reviewer reads again |
 
+## The exercise judge's part names (REQ-021, REQ-019; answered at about 17:22Z on 2026-12-05)
+
+The five model sessions ended normally within their ceilings. The frozen exercise judge (`checks/exercises.py` at
+the freeze) failed all five exercises for one reason: in session 2 the model named the `SideGlazing` part `glazing`,
+the declarations name it `side_glazing`, and the judge mapped the model's names only for the parts that a `replace`
+created. The instructions name no part, so the name was the model's to choose. A change of a frozen check script
+after the sessions is the owner's (MODEL-SESSIONS.md, "The criteria, fixed"; REQ-019), so the session asked:
+
+| What was asked, in short | Offered | Answer | Permits |
+| --- | --- | --- | --- |
+| Matched by component class (`side_glazing` to the model's only `SideGlazing` part), all five pass, structural successes 1, 2 and 4; the glazing changed exactly where the declarations say; C282's records give C282's results unchanged. How should the exercises be judged? | "Match by class (Recommended)"; "Keep frozen judge" | "Match by class (Recommended)" | `checks/exercises.py` also maps each declared part to the model's only part of the same component (`placed_names`), with focused tests; the declarations do not change; the frozen judge's record is kept as `evidence/EXERCISES-FROZEN-JUDGE.json` beside the new `evidence/EXERCISES.json`; `freeze_record.py --check` names the change with this decision; the result review reads it |
+
 ## Still open
 
 These are asked only if they arise:

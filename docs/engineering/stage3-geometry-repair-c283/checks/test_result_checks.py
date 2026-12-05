@@ -104,6 +104,31 @@ def row(result="passed"):
     return {"result": result}
 
 
+class PlacedNames(unittest.TestCase):
+    """The owner's decision of 2026-12-05: a declared part is matched to the model's only part of its component."""
+
+    def instantiate(self, number, name, component, outcome="accepted"):
+        return call(2, number, "instantiate", {"assembly": "car", "name": name, "component": component}, outcome=outcome)
+
+    def test_the_only_part_of_a_component_is_matched_by_its_component(self):
+        calls = [self.instantiate(1, "glazing", "SideGlazing"), self.instantiate(2, "windshield", "Windshield")]
+        self.assertEqual(X.placed_names(calls), {"side_glazing": "glazing"})
+
+    def test_wheel_sets_and_refused_parts_are_not_matched(self):
+        calls = [self.instantiate(1, "wfl", "WheelSet"), self.instantiate(2, "glass", "SideGlazing", outcome="refused")]
+        self.assertEqual(X.placed_names(calls), {})
+
+    def test_two_parts_of_one_component_are_not_matched(self):
+        calls = [self.instantiate(1, "glazing", "SideGlazing"), self.instantiate(2, "glazing_two", "SideGlazing")]
+        self.assertEqual(X.placed_names(calls), {})
+
+    def test_the_mapped_declaration_uses_the_models_name(self):
+        declaration = {"must_stay": ["side_glazing", "hood"], "expected_to_change": {"cabin": {}}}
+        out, differences = X.mapped(declaration, {}, {"side_glazing": "glazing"})
+        self.assertEqual(out["must_stay"], ["glazing", "hood"])
+        self.assertEqual(differences, [{"declared": "side_glazing", "model": "glazing"}])
+
+
 class Tasks(unittest.TestCase):
     def setUp(self):
         self.complete = {"panels": ["a", "b", "c", "d", "e"], "glazing": ["f", "g", "h"], "lamps": ["i", "j"],

@@ -27,6 +27,12 @@ the sessions started (a contingency session included), never by the model's repo
 An exercise whose requests are not found fails, with the reason. The successors' names are those the model's
 ``replace`` requests gave (C282's mapping, kept; a difference from the declared ``<wheel>_dished`` is a finding of its
 own, apart from the structural result).
+
+**Changed after the sessions** (the owner's decision of 2026-12-05, OWNER-DECISIONS.md, "The exercise judge's part
+names"): the instructions name no part, so the model chooses each part's name. ``placed_names`` maps each declared part
+to the model's only accepted ``instantiate`` of the same component, where the names differ (session 2 named the
+``SideGlazing`` part ``glazing``); the wheel sets, four of one component, keep the name mapping above. The frozen judge's
+record is kept as ``evidence/EXERCISES-FROZEN-JUDGE.json``.
 """
 from __future__ import annotations
 
@@ -174,8 +180,26 @@ def name_map(calls: list) -> dict:
             if c["tool"] == "replace" and accepted(c)}
 
 
-def mapped(declaration: dict, names: dict) -> tuple:
-    """The declaration with each declared successor name replaced by the model's, and the list of differences."""
+def placed_names(calls: list) -> dict:
+    """Declared part -> the name that the model's accepted instantiate gave the part of the same component, where the
+    two differ. The instructions name no part, so the model chooses each name; the declarations name each part as
+    ``exterior_source.instantiate_plan()`` does, and a part is the same part when its component is the same and it is
+    the only part of that component (the wheel sets, four of one component, are matched by their names only)."""
+    import exterior_source
+    plan = {a["component"]: a["name"] for a in exterior_source.instantiate_plan()}
+    unique = {c for c in plan if sum(1 for a in exterior_source.instantiate_plan() if a["component"] == c) == 1}
+    placed = [c for c in calls if c["tool"] == "instantiate" and accepted(c) and c["arguments"].get("assembly", "car") == "car"]
+    out = {}
+    for component in unique:
+        mine = [c["arguments"].get("name") for c in placed if c["arguments"].get("component") == component]
+        if len(mine) == 1 and mine[0] != plan[component]:
+            out[plan[component]] = mine[0]
+    return out
+
+
+def mapped(declaration: dict, names: dict, placed: dict | None = None) -> tuple:
+    """The declaration with each declared successor name and each declared part name replaced by the model's, and the
+    list of differences."""
     out = copy.deepcopy(declaration)
     declared = {old: change["name"][1] for old, change in declaration.get("expected_to_change_by_structure", {}).items()}
     for old, change in declared.items():
@@ -183,10 +207,12 @@ def mapped(declaration: dict, names: dict) -> tuple:
             out["expected_to_change_by_structure"][old]["name"][1] = names[old]
     by_declared = {declared[old]: names[old] for old in declared if old in names}
     by_declared.update({f"{old}_dished": new for old, new in names.items()})
+    by_declared.update(placed or {})
     out["must_stay"] = [by_declared.get(p, p) for p in declaration.get("must_stay", [])]
     out["expected_to_change"] = {by_declared.get(p, p): v for p, v in declaration.get("expected_to_change", {}).items()}
     differences = [{"declared": d, "model": m} for d, m in sorted(by_declared.items()) if d != m
-                   and (d in declaration.get("must_stay", []) or d in declared.values())]
+                   and (d in declaration.get("must_stay", []) or d in declared.values()
+                        or d in declaration.get("expected_to_change", {}))]
     return out, differences
 
 
@@ -271,6 +297,7 @@ def main(argv=None) -> int:
     dirs = {s["session"]: s["dir"] for s in found_sessions}
     located = locate(calls)
     names = name_map(calls)
+    placed = placed_names(calls)
     began = time.time()
     results, snaps = [], {}
     with tempfile.TemporaryDirectory(prefix="c283-exercises-") as tmp:
@@ -294,7 +321,7 @@ def main(argv=None) -> int:
                 for revision in (before, after):
                     if revision not in snaps:
                         snaps[revision] = compare_revisions.snapshot(ui, revision)
-                judged_declaration, differences = mapped(declaration, names)
+                judged_declaration, differences = mapped(declaration, names, placed)
                 result = compare_revisions.judge(snaps[before], snaps[after], judged_declaration)
                 result["sessions"] = sorted({r["session"] for r in requests})
                 result["requests"] = [{"session": r["session"], "call": r["call"], "tool": r["tool"],
@@ -305,10 +332,10 @@ def main(argv=None) -> int:
                               for a, b in zip(requests, requests[1:]))
                 result["requests_form_one_line"] = chained
                 if differences:
-                    result["names"] = {"mapping": names, "differences": differences,
-                                       "finding": ("the declaration names the successors <wheel>_dished; the model's "
-                                                   "replace requests gave other names; the parts are judged under the "
-                                                   "model's names")}
+                    result["names"] = {"mapping": names, "placed": placed, "differences": differences,
+                                       "finding": ("the declaration names each part as the starting design does and "
+                                                   "the successors <wheel>_dished; the model chose other names for "
+                                                   "some; the parts are judged under the model's names")}
                 if number == 2:
                     replaced = [r["arguments"].get("part") for r in requests]
                     result["request_differences"] = {
