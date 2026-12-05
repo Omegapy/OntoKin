@@ -1,7 +1,8 @@
 # C283 plan
 
 The plan is the managed tracker
-[PLAN-20261205-5026EB14](../../../../Implementation_Plans/Plan_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-05_5026EB14/PLAN.md),
+PLAN-20261205-5026EB14
+(`Implementation_Plans/Plan_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-05_5026EB14/PLAN.md`),
 ready at revision 3, canonical SHA-256
 `345fc376022ba88a9a1046ada2799c32a9b8aa32310726671cec1df72a1426c9`. This file does not restate it.
 The tracker changes only on the owner's invocation of the plan skill (DEC-015). Execution evidence
