@@ -179,8 +179,8 @@ def judged_expected(local: Path) -> dict:
     entry = checks["revisions"][revision]
     glb = entry["judged"]["glb_sha256"]
     label = next(p for p in (local / "result-2" / "configurations").iterdir()
-                 if (p / "delivery.glb").exists() and file_sha(p / "delivery.glb") == glb.split(":")[-1])
-    sidecar = file_sha(label / "delivery.semantic.json")
+                 if (p / "exterior.glb").exists() and file_sha(p / "exterior.glb") == glb.split(":")[-1])
+    sidecar = file_sha(label / "exterior.semantic.json")
     return {"revision": revision, "glb": glb, "semantic": sidecar,
             "views": {"glb_sha256": views["views"]["binding"]["glb_sha256"],
                       "settings_sha256": views["views"]["binding"]["settings_sha256"], "image_sha256": views["views"]["sha256"]},
