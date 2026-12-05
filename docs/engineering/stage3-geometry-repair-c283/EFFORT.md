@@ -12,10 +12,10 @@ Rule: An entry is written when its work ends, with its start, its end (UTC, as o
 | `capability` | Work that creates a reusable capability (product, checks or tools that serve any object) | 13 |
 | `preparation` | Work that only prepares one object (a prepared project, its generator or its declarations) | 27 |
 | `dimension-corrections` | Corrections required when that object's dimensions change | 0 |
-| `model` | The model's execution and recovery (judged sessions, their launch and their recovery) | 0 |
+| `model` | The model's execution and recovery (judged sessions, their launch and their recovery) | 24 |
 | `validation` | Validation and review (checks, readiness, reviews, records and the scope's administration) | 242 |
 
-Total: 281 minutes.
+Total: 305 minutes.
 
 ## Entries
 
@@ -38,3 +38,4 @@ Total: 281 minutes.
 | 15 | Readiness run 2 finished (07:55:03Z, 3,626.9 s); its first evaluation: two defects of the record's assembly fixed and committed (the digests' prefix, the inspection keys that hold dots), the record assembled again from the raw results; CV's failure at ex5 diagnosed as a step edge read by the measure; the owner asked about the measure (08:00:05Z) | TASK-022 | `validation` | 2026-12-05T07:37:52Z | 2026-12-05T08:00:05Z | 22 | Director (this session); times as the session's tool calls observed them |
 | 16 | After the owner's decision on CV's measure: the two-sided contrast, its tests and the criteria text; the views re-measure path; readiness run 2's sets measured again (CV passes at all 11) and the qualification sets requalified (verdicts unchanged); the controls run (all fail as declared); the readiness views at low and high rendered and read; the first evaluation of the matrix (passed); READINESS.md written | TASK-022 | `validation` | 2026-12-05T15:39:02Z | 2026-12-05T16:00:57Z | 22 | Director (this session); times as the session's tool calls observed them |
 | 17 | The independent readiness review (two readings, a separate reviewer in its own worktree); its findings answered: the owner asked about M1 and M2 (answered about 16:40Z), the mesh memory measured, the record corrected; the review's acceptance merged | TASK-023 | `validation` | 2026-12-05T16:00:57Z | 2026-12-05T16:49:33Z | 49 | Director (this session) and the reviewer (a fresh-context subagent); times as the session's tool calls observed them |
+| 18 | The freeze (MODEL-SESSIONS.md, FREEZE.json) and the launcher's dry runs; the five model sessions (sessions 1 to 5, all ended normally within their ceilings, no contingency), each verified read-only from its store with a second copy on the Mac internal disk; the archive in both places and SESSIONS.json | TASK-030 | `model` | 2026-12-05T16:49:20Z | 2026-12-05T17:13:14Z | 24 | Director (this session); the sessions' own times are in SESSIONS.json |
