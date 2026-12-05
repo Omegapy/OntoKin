@@ -343,9 +343,10 @@ Cycles, 24 samples, seed 276, 1,024 by 768 pixels).
   the signed mean over the window of 12 rows with the largest magnitude; the noise, the largest magnitude of the same
   statistic at the path moved 8 to 40 columns either side; the threshold, `max(1.5 × noise, 1.0)` grey levels. An
   image shows a line, bright or dark, when its statistic's magnitude exceeds its threshold.
-- **The judged views** are the three detail views. In each, CV is inconclusive when a control shows no line; otherwise
-  it passes when the candidate shows none and fails when it shows one. CV passes at a configuration only when it passes
-  in all three. The six whole-car views are rendered and measured in every set and kept for the reading of the views;
+- **The judged views** are the three detail views; they are REQ-010's declared framings of CV (the owner's decision of
+  2026-12-05 on the readiness review's finding M1, OWNER-DECISIONS.md). In each, CV is inconclusive when a control
+  shows no line; otherwise it passes when the candidate shows none and fails when it shows one. CV passes at a
+  configuration only when it passes in all three. The six whole-car views are rendered and measured in every set and kept for the reading of the views;
   they decide nothing in CV (CLOSING-REPAIR.md, "The visual check's qualification", gives the reason: a pixel there is
   about 5 mm, and the controls are not reliably detectable).
 - Detectable strength on synthetic images: a bright or a dark line of 12 grey levels, one to three pixels wide

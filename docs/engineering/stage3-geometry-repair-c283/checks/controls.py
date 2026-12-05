@@ -7,7 +7,8 @@
 C283's copy of C282's ``checks/controls.py``, which keeps its bytes. C283 changes: row SL and ``--slot`` are gone (CB
 and CV replace SL); each control carries ``result``, ``"passed"`` when the row passes its unviolated copy and its
 violated control fails as declared, ``"failed"`` otherwise (``checks/coverage.py`` reads it). CB's control is the
-exterior without its closing parts at every configuration (``checks/readiness_sequence.py``). **CV's control**
+exterior without its floor closures (C282's construction) at every configuration
+(``checks/readiness_sequence.py``). **CV's control**
 (``--views``, ``--set``): in the compared set of CV at the named configuration (``checks/closing_views.py``'s record),
 both controls, the open exterior and C282's construction, must show a line along the closing path in every judged view
 (``line_visibility.measure``'s ``shows_line``); CV's own verdict is then decided by the candidate. Without ``--views``

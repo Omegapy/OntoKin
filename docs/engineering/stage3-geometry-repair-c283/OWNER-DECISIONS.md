@@ -46,6 +46,22 @@ the owner's (CRITERIA.md, section 6; "Still open" below), so the session asked i
 No camera, region, threshold, factor, floor, window or limit changed. The cameras and the path are the
 ones committed before the first render.
 
+**Correction (2026-12-05, after the independent readiness review's finding A2).** The question above said that
+at every other configuration the candidate measured about −0.4. That was not accurate for the first measure: in the
+three-quarter detail, `high` read +6.17 against a threshold of 6.18 (a pass by 0.01, on the same silhouette edge) and
+`low` read +0.57 against 1.0. The owner was told this in the message of the next section, before answering it.
+
+## The readiness review's mandatory findings (REQ-018; answered at about 16:40Z on 2026-12-05)
+
+The independent readiness review ([evidence/readiness-review/REVIEW.md](evidence/readiness-review/REVIEW.md)) gave
+each of the six results a pass and did not accept the record while two mandatory findings were open. Closing a
+finding by decision is the owner's, so the session asked in one message, which also gave the correction above:
+
+| Finding | What was asked, in short | Offered | Answer | Permits |
+| --- | --- | --- | --- | --- |
+| M1 | CV is judged on its three detail views (about 0.23 mm a pixel); DEC-008 also names the six whole-car views, and REQ-010 says an inconclusive measure blocks readiness. The whole-car views are inconclusive in many sets (both three-quarter views at all 11 configurations, a few front views), since at about 5 mm a pixel they cannot resolve the 0.6 mm slit; the criteria record already says they decide nothing, but the readiness record said "no view inconclusive". How should M1 be closed? | "Detail views (Recommended)"; "Inconclusive: stop"; "New cameras" | "Detail views (Recommended)" | REQ-010's "declared framing" means CV's three judged detail framings; the six whole-car views are rendered, measured and kept for the reading of the views and decide nothing. READINESS.md corrected to list every inconclusive whole-car state; the reviewer reads again |
+| M2 | REQ-025 asks for each revision's mesh memory beside its limit; the check ran and passed, but the values were not recorded. How should M2 be closed? | "Add the values (Recommended)"; "Flag is enough" | "Add the values (Recommended)" | The mesh memory of all 25 revisions written into the readiness evidence and READINESS.md from the kept outputs; nothing of the product changes; the reviewer reads again |
+
 ## Still open
 
 These are asked only if they arise:

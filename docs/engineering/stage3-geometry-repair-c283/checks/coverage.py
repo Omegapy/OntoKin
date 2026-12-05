@@ -80,7 +80,7 @@ def build() -> dict:
             out.append(entry(f"cfg/{cfg}/{row}", f"row {row}", f"car configuration {cfg}", R,
                              ["REQ-005", "REQ-023", *({"CB": ["REQ-008", "REQ-009"], "CV": ["REQ-010", "REQ-011"]}.get(row, []))],
                              seq, f"configurations.{cfg}.rows.{row}"))
-        out.append(entry(f"cfg/{cfg}/CB-control", "row CB's control: the exterior without its closing parts fails at both "
+        out.append(entry(f"cfg/{cfg}/CB-control", "row CB's control: the exterior without its floor closures (C282's construction) fails at both "
                          "closing ends", f"car configuration {cfg}", R, ["REQ-009"], seq, f"configurations.{cfg}.controls.CB"))
         out.append(entry(f"cfg/{cfg}/inspections", "the bytes of each inspection of the configuration's car, within the "
                          "result bound", f"car configuration {cfg}", R, ["REQ-005", "REQ-025"], seq,

@@ -48,8 +48,8 @@ after its replacement.
   CRITERIA.md section 4 (O1 and O2 among them), with C282's row SL replaced by row **CB**, the geometric check of both
   closing ends (`tools/parametric_boundary_check.py`), and row **CV**, the visual check of both closing ends
   (`checks/closing_views.py`); and row **MT**, the materials of C282's subset as delivered (C282 judged them at each
-  configuration without a row of their own). CB's control, the exterior without its closing parts, at every configuration
-  (`cfg/<configuration>/CB-control`). CV's controls are part of CV's own result: a configuration at which a control is
+  configuration without a row of their own). CB's control, the exterior without its floor closures (C282's
+  construction), at every configuration (`cfg/<configuration>/CB-control`). CV's controls are part of CV's own result: a configuration at which a control is
   not detected is inconclusive.
 - Each revision of the scripted construction (`build/<part>/<row>`): the delivery rows (T2, T6, T8, T9, ID, DL, RS)
   on every revision, and GZ, LP, T3 and B2 from the first revision on which glazing, lamps or wheels stand.

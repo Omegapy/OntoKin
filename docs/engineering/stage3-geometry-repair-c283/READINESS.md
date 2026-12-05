@@ -9,7 +9,7 @@ matrix ([COVERAGE.json](COVERAGE.json)), whose verdict is the script's ([checks/
 | Result (REQ-017) | Verdict | Evidence |
 | --- | --- | --- |
 | Correct closing construction | **pass** | CB at all 11 configurations, with its control failing at both closing ends; CV at all 11 |
-| Qualified visual check | **pass** | CV's two controls detected in every judged view of every configuration; no view inconclusive |
+| Qualified visual check | **pass** | CV's two controls detected in all 33 judged detail views; no judged view inconclusive (the whole-car views decide nothing: below) |
 | Certified geometry | **pass** | largest independent bound 0.8985 mm (car, `high`) and 0.922 mm (enclosure, widened), under 1.0 mm |
 | Safe editing | **pass** | exercises 1 to 5 as declared (PR), the invalid and the stale edit refused with nothing changed |
 | Complete coverage | **pass** | [evidence/COVERAGE-READINESS.json](evidence/COVERAGE-READINESS.json): 524 entries, 491 passed, 33 not applicable with their reasons, none missing, failed, skipped or inconclusive |
@@ -55,9 +55,9 @@ verdict. No camera, region, threshold, factor, floor, window or limit changed. T
 beside the second (outside Git: `OntoKin-local/c283/readiness-2/CLOSING-VIEWS-MEASURE-1.json`), and each
 configuration's CV keeps its earlier verdicts in `measured_again`.
 
-**Run 2** ran from 06:54:36Z to 07:55:03Z (3,626.9 s; the build of the start, the line and the branches took
-1,583 s and the construction's partial revisions were judged by 1,915 s), at `7c47125e` with a clean tree, with six
-judging workers and two renderers. Its outputs are outside Git (`OntoKin-local/c283/readiness-2/`).
+**Run 2** ran from 06:54:36Z to 07:55:03Z (3,626.9 s), at `7c47125e` with a clean tree, with six judging workers and
+two renderers. The record names the SHA-256 of the raw results that it was assembled from (`raw_results_sha256`,
+`584f747d…`). Its outputs are outside Git (`OntoKin-local/c283/readiness-2/`).
 
 ## Correct closing construction: pass
 
@@ -77,14 +77,31 @@ camera), the candidate shows no line in any judged view and both controls show t
 | Configuration | `detail-front`: candidate (threshold) / C282 / open | `detail-rear` | `detail-three-quarter` |
 | --- | --- | --- | --- |
 | `start`, `crown20`, `crown60`, `crown85` | −0.49 (1.00) / +84.6 / +84.6 | +0.32 (1.00) / +92.2 / +92.2 | −0.33 (1.00) / −13.0 to −13.2 / −22.5 to −22.8 |
-| `ex1`, `ex2` (2,600 mm) | +0.35 (1.00) / +84.6 / +84.6 | +0.31 (1.00) / +92.2 / +92.2 | +0.30 (1.00) / −12.8 to −12.9 / −22.6 to −22.8 |
+| `ex1`, `ex2` (2,700 mm) | +0.35 (1.00) / +84.6 / +84.6 | +0.31 (1.00) / +92.2 / +92.2 | +0.30 (1.00) / −12.8 to −12.9 / −22.6 to −22.8 |
 | `ex3` (2,700 mm) | −0.43 (1.51) / +91.1 / +91.1 | +0.32 (1.35) / +97.5 / +97.5 | −0.39 (1.00) / −11.9 / −21.1 |
 | `ex4` (height 1,500 mm) | −0.39 (1.32) / +91.2 / +91.2 | +0.33 (1.28) / +97.5 / +97.5 | −0.40 (1.00) / −11.9 / −21.0 |
 | `ex5` (clearance 150 mm) | −0.36 (1.00) / +90.8 / +90.8 | +0.31 (1.00) / +96.3 / +96.3 | −0.39 (1.00) / −8.6 / −20.4 |
 | `low` | +0.41 (1.25) / +82.1 / +82.1 | +0.31 (1.00) / +89.7 / +89.7 | +0.46 (1.00) / −17.0 / −23.8 |
 | `high` | −0.56 (1.14) / +86.0 / +86.0 | +0.44 (1.00) / +93.0 / +93.0 | +0.32 (1.00) / −7.5 / −22.6 |
 
-CV's control (CONTROLS.json, at `ex3`): in every judged view both the open exterior and C282's construction show a line, and the candidate passes; the control is read from the re-measured views record (SHA-256 `139746fe…0d9a1f`).
+CV's control (CONTROLS.json, at `ex3`): in every judged view both the open exterior and C282's construction show a
+line, and the candidate passes; the control is read from the re-measured views record (SHA-256 `139746fe…0d9a1f`).
+
+**The whole-car views.** Every compared set also renders and measures the six whole-car views that CRITERIA.md
+section 8 declares (front, rear and three-quarter, under C282's kept framing and a fresh one). They are kept for the
+reading of the views and decide nothing in CV: at about 5 mm a pixel they cannot reliably resolve a slit of 0.6 mm
+(CLOSING-REPAIR.md, step 4). Their states in run 2, as measured again: the kept and the fresh three-quarter views are
+inconclusive at all 11 configurations; the fresh front view is inconclusive at `ex1`, `ex2` and `high` and passes at
+the other 8; the kept front view is inconclusive at `low` and passes at the other 10; both rear views pass at all 11.
+That is 26 inconclusive whole-car views of 66, none failed. The owner decided on 2026-12-05, on the readiness review's
+finding M1, that REQ-010's declared framings of CV are its three detail framings (OWNER-DECISIONS.md); the readiness
+record first said "no view inconclusive", which was not accurate for these views.
+
+**Known limits of the measure** (the review's A3 and A4). The two-sided contrast does not read a line of the darker
+side's sign that lies on a step edge: candidate B's rear detail moved from a narrow fail (1.24 against 1.12) to a
+narrow pass (0.98 against 1.0), so a defect that only the rear detail could show rests on CB. The weakest control
+signal is C282's construction in the three-quarter detail at `ex5` and `high` (−8.6 and −7.5), detected from the 6
+and 4 path rows just above the silhouette; another clearance or camera could make CV inconclusive there.
 
 ## Certified geometry: pass
 
@@ -115,13 +132,21 @@ CV's control (CONTROLS.json, at `ex3`): in every judged view both the open exter
 | --- | ---: | ---: | --- |
 | Counted operations of one request | 98,870 (the replace of a wheel by `WheelSetDished`, exercise 2 and the `low` and `high` branches) | 100,000 | 1,130 (1.1 %); C282's largest was 95,176 |
 | Elapsed time of one request | 5,222.6 ms | 30,000 ms | 24,777 ms |
-| Largest tool result of the sequence | 2,612 bytes | the interface's bound | within |
+| Largest tool result of a building action | 2,612 bytes | 16,384 bytes | 13,772 |
+| Largest inspection result | 9,643 bytes (`inspect` of the car) | 16,384 bytes | 6,741 |
 | Tessellation units of a revision | 1,339,304 | 4,000,000 | 2,660,696 |
 | Triangles of a scene | 742,732 | 2,000,000 | 1,257,268 |
 | Triangles of one geometry | 193,140 (the cabin) | 200,000 | 6,860 (3.4 %) |
+| Mesh memory of a revision | 16,071,552 bytes (from the first wheel on, and at every configuration) | 268,435,456 bytes | 252,363,904 |
 | GLB size | 18,789,584 bytes | 268,435,456 | within |
 
-All 44 counted actions and all 25 revisions are within their limits. Two margins are narrow and are noted for the
+Each revision's tessellation units, triangles, mesh memory and GLB size stand beside their limits in the record: for
+the 11 configurations in READINESS-SEQUENCE.json's RS rows, and for the 14 partial revisions of the construction in
+[evidence/READINESS-MESH-MEMORY.json](evidence/READINESS-MESH-MEMORY.json), which
+[checks/mesh_memory.py](checks/mesh_memory.py) measured again from the run's kept bundles and deliveries, each the GLB
+that the record judged (the readiness review's finding M2 and the owner's decision on it; the mesh memory grows from
+1,762,152 bytes with the front bumper alone to 16,071,552 bytes). All 44 counted actions and all 25 revisions are
+within their limits. Two margins are narrow and are noted for the
 sessions: the wheel replacement's operation count, which a model's replacement of the same wheels will meet again, and
 the cabin's triangles. Neither is a limit change, and none is proposed.
 
@@ -159,13 +184,14 @@ Blender's import check passes for both. The images are outside Git
   light or dark line along the centre line. The detail views of the closing sets read the same at every
   configuration: the candidate's lower rounding is unbroken, and C282's construction shows its bright slit on the
   centre line (for example `closing/high/views/high-c282-detail-front.png` beside `high-candidate-detail-front.png`).
-- **Highlight lines.** They run continuously across the panel boundaries (bumper to hood, hood to cabin, cabin to
-  rear quarter) in the side, three-quarter, rear three-quarter and top views; no break or kink shows at a boundary.
+- **Highlight lines.** At the images' scale they run across the panel boundaries (bumper to hood, hood to cabin,
+  cabin to rear quarter) in the side, three-quarter, rear three-quarter and top views, and the host saw no break or
+  kink at a boundary; a break smaller than a pixel of these views would not show.
 - **Glazing and lamps.** The glazing sits flush on its openings with no gap showing; the lamps stand proud of their
   faces.
 - **Remarks, none a defect by the criteria.** The bottom edge of the front and rear faces shows a slight wave in the
   orthographic end views, the lower rounding meeting the floor closures; the wheel arches show the background between
-  tyre and arch, as the arches are open below (DEC-006's intentional openings); at `high` the rear window's side edge
+  tyre and arch, as the arches are open below (the arches are judged by row B2); at `high` the rear window's side edge
   reads as a small dark triangle at the rear deck in the three-quarter view.
 
 This assessment is the host's; the independent readiness review records its own reading of the images first.
@@ -173,4 +199,4 @@ This assessment is the host's; the independent readiness review records its own 
 ## Effort
 
 The effort record ([EFFORT.md](EFFORT.md)) gives each entry with the times the session observed: the sequence and
-its runs are entries 10 and 13 to 16.
+its runs are entries 10 and 13 onward.
