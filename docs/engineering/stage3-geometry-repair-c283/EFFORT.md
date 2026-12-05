@@ -13,9 +13,9 @@ Rule: An entry is written when its work ends, with its start, its end (UTC, as o
 | `preparation` | Work that only prepares one object (a prepared project, its generator or its declarations) | 27 |
 | `dimension-corrections` | Corrections required when that object's dimensions change | 0 |
 | `model` | The model's execution and recovery (judged sessions, their launch and their recovery) | 0 |
-| `validation` | Validation and review (checks, readiness, reviews, records and the scope's administration) | 41 |
+| `validation` | Validation and review (checks, readiness, reviews, records and the scope's administration) | 46 |
 
-Total: 80 minutes.
+Total: 86 minutes.
 
 ## Entries
 
@@ -32,3 +32,4 @@ Total: 80 minutes.
 | 9 | The effort entries from the session's observed times | TASK-006 | `validation` | 2026-12-05T05:25:10Z | 2026-12-05T05:25:39Z | 0 | Director (this session); times as the session's tool calls observed them |
 | 10 | The visual check's occlusion rule changed and its requalification started; the scripted sequence's smoke test started; C282's session tools read | TASK-013 | `validation` | 2026-12-05T05:25:39Z | 2026-12-05T05:45:02Z | 19 | Director (this session); times as the session's tool calls observed them |
 | 11 | The session tools adapted from C282 (launcher with the second copy, entry builder, counts, verifier, their tests) and the interface freeze script | TASK-016 | `preparation` | 2026-12-05T05:45:02Z | 2026-12-05T05:49:32Z | 4 | Director (this session); times as the session's tool calls observed them |
+| 12 | The requalification read and recorded; the result checks drafted; the configuration and boundary records; the commit of the criteria, matrix and checks | TASK-017 | `validation` | 2026-12-05T05:49:45Z | 2026-12-05T05:55:19Z | 6 | Director (this session); times as the session's tool calls observed them |

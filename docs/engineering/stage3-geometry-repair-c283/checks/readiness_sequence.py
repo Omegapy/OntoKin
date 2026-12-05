@@ -86,8 +86,9 @@ def res(ok, **details) -> dict:
 
 
 def scrub(text: str, *roots: Path) -> str:
-    for root in roots:
-        text = text.replace(str(root), "NEW_DIR")
+    """Each machine path given, longest first, replaced by a label: no machine path is recorded."""
+    for root in sorted({str(r) for r in roots}, key=len, reverse=True):
+        text = text.replace(root, "NEW_DIR")
     return text
 
 
@@ -454,8 +455,14 @@ def main(argv=None) -> int:
     parser.add_argument("--record", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--renderers", type=int, default=2, help="closing sets rendered at once")
+    parser.add_argument("--from-raw", action="store_true",
+                        help="write the record again from NEW_DIR/raw.pickle of an earlier run, running nothing")
     args = parser.parse_args(argv)
     out = args.output_dir.resolve()
+    if args.from_raw:
+        import pickle
+        with (out / "raw.pickle").open("rb") as handle:
+            return assemble(pickle.load(handle), args, out)
     out.mkdir(parents=True, exist_ok=False)
     began = time.time()
     started_utc = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -510,6 +517,21 @@ def main(argv=None) -> int:
             closings[name] = f.result()
             print(name, "closing", (closings[name].get("CB") or {}).get("result"), (closings[name].get("CV") or {}).get("result"),
                   closings[name].get("failed_to_run", ""), flush=True)
+    state = {"began": began, "started_utc": started_utc, "start": start, "line": line, "branches": branches,
+             "revisions": revisions, "actions_of": actions_of, "judged": judged, "closings": closings,
+             "partials": partials, "inspected": inspected,
+             "finished": time.time(), "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    import pickle
+    with (out / "raw.pickle").open("wb") as handle:   # kept, so that the record can be written again (--from-raw)
+        pickle.dump(state, handle)
+    return assemble(state, args, out)
+
+
+def assemble(state: dict, args, out: Path) -> int:
+    """The record from the run's results: each row of the matrix given its field."""
+    began, started_utc, start, line, branches = (state[k] for k in ("began", "started_utc", "start", "line", "branches"))
+    revisions, actions_of, judged, closings = (state[k] for k in ("revisions", "actions_of", "judged", "closings"))
+    partials, inspected = state["partials"], state["inspected"]
     configurations_out = {}
     for config in C.CONFIGURATIONS:
         name = config["name"]
@@ -572,7 +594,7 @@ def main(argv=None) -> int:
                             "docs/engineering/stage3-geometry-repair-c283/checks"], cwd=ROOT, capture_output=True,
                            text=True).stdout.strip()
     record = {"schema": SCHEMA, "task": ["TASK-019", "TASK-020"], "code_revision": head, "tree_clean": dirty == "",
-              "started_utc": started_utc, "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "started_utc": started_utc, "finished_utc": state["finished_utc"], "record_written_again_from_raw": bool(args.from_raw),
               "command": "TMPDIR=... .venv/bin/python -B docs/engineering/stage3-geometry-repair-c283/checks/readiness_sequence.py "
                          "--output-dir NEW_DIR --tools TOOLS --record docs/engineering/stage3-geometry-repair-c283/evidence/"
                          "READINESS-SEQUENCE.json",
@@ -585,14 +607,16 @@ def main(argv=None) -> int:
               "configurations": configurations_out, "resources": resources, "complete": complete,
               "build_actions": {"start": start["actions"], "line": line["actions"],
                                 "branches": {k: v["actions"] for k, v in branches.items()}},
-              "wall_seconds": round(time.time() - began, 1)}
+              "wall_seconds": round(state["finished"] - began, 1)}
     views = {name: cl["views_set"] for name, cl in closings.items() if cl.get("views_set")}
     (out / "CLOSING-VIEWS.json").write_text(json.dumps({"sets": views}, indent=1, default=str) + "\n", encoding="utf-8")
     record["closing_views_record"] = {"location": "NEW_DIR/CLOSING-VIEWS.json (outside Git)",
                                       "sha256": C.sha((out / "CLOSING-VIEWS.json").read_bytes())}
-    text = scrub(json.dumps(record, indent=1, default=str) + "\n", out, ROOT, Path.home())
-    if "/Users/" in text or "/Volumes/" in text:
-        raise SystemExit("a machine path would be recorded")
+    text = scrub(json.dumps(record, indent=1, default=str) + "\n", out, ROOT, args.tools.resolve(), ROOT.parent.parent,
+                 Path.home())
+    if "/Users/" in text or "/Volumes/" in text or "/private/" in text:
+        (out / "READINESS-SEQUENCE.unscrubbed.json").write_text(text, encoding="utf-8")
+        raise SystemExit("a machine path would be recorded: see NEW_DIR/READINESS-SEQUENCE.unscrubbed.json")
     args.record.write_text(text, encoding="utf-8")
     import coverage
     evaluation = coverage.evaluate(json.loads(coverage.MATRIX.read_text(encoding="utf-8")), "readiness", args.record.parent)
