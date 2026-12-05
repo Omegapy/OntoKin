@@ -6,8 +6,9 @@
 The record holds the SHA-256 of each prepared project's bundle, of each file of the criteria record, of the coverage matrix
 and of each check script and session tool of the scope, the interface's identifier with its served hash
 (``checks/interface_freeze.py``) and the budgets of REQ-020 (``sessions/launch_session.py``'s ``SESSIONS``). ``--check``
-compares the files as they stand with the record and lists every difference: the decision record (REQ-019) shows the hashes
-unchanged, or names each change with the owner's decision.
+compares the files as they stand with the record and lists every difference, each with the owner's decision that permits it
+(``DECIDED``); it exits 1 when a change has none. The decision record (REQ-019) shows the hashes unchanged, or names each
+change with that decision.
 """
 from __future__ import annotations
 
@@ -73,6 +74,31 @@ def record() -> dict:
             "files": files()}
 
 
+# Each change after the freeze, with the owner's decision that permits it (OWNER-DECISIONS.md, by its section) or, for a
+# file added after the sessions, what it is. ``--check`` names every change with its entry; a change with none fails.
+EXERCISE_JUDGE = ("the owner's decision of 2026-12-05, about 17:22Z: \"Match by class (Recommended)\" "
+                  "(OWNER-DECISIONS.md, \"The exercise judge's part names\"); the frozen judge's record is "
+                  "evidence/EXERCISES-FROZEN-JUDGE.json")
+RESULT_JUDGE = ("the owner's decision of 2026-12-05, about 18:23Z: \"Fix both, rerun (Recommended)\" "
+                "(OWNER-DECISIONS.md, \"The result judge's two defects\"); the first run's record is "
+                "evidence/RESULT-CHECKS-RUN-1.json")
+WRITER = ("added after the sessions: a writer of a record from committed evidence; it adds no criterion, row, "
+          "threshold, configuration or budget, and every outcome it states is read from a frozen check's record")
+DECIDED = {
+    ("scripts", "checks/exercises.py"): EXERCISE_JUDGE,
+    ("scripts", "checks/test_checks.py"): EXERCISE_JUDGE + " (its focused tests)",
+    ("scripts", "checks/result_checks.py"): RESULT_JUDGE,
+    ("scripts", "checks/test_result_checks.py"): RESULT_JUDGE + " (its focused tests)",
+    ("scripts", "checks/freeze_record.py"): ("both decisions above, which permit their change with the words "
+                                             "\"`freeze_record.py --check` names the change with this decision\": "
+                                             "``--check`` now names each change with its decision (DECIDED); ``--write`` "
+                                             "and evidence/FREEZE.json are unchanged"),
+    ("scripts", "checks/write_outputs.py"): WRITER + " (the outputs manifest, TASK-037)",
+    ("scripts", "checks/write_revisions.py"): WRITER + " (the names of the judged views' revisions, TASK-033)",
+    ("scripts", "checks/result_table.py"): WRITER + " (the result table, TASK-039)",
+}
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     group = parser.add_mutually_exclusive_group(required=True)
@@ -96,8 +122,12 @@ def main(argv=None) -> int:
     for key in ("interface", "budgets"):
         if frozen[key] != now[key]:
             changes.append({"group": key, "frozen": frozen[key], "now": now[key]})
-    print(json.dumps({"unchanged": not changes, "changes": changes}, indent=1))
-    return 0 if not changes else 1
+    for change in changes:
+        change["decision"] = DECIDED.get((change["group"], change.get("file")))
+    undecided = [c for c in changes if not c["decision"]]
+    print(json.dumps({"unchanged": not changes, "every_change_has_its_decision": not undecided,
+                      "changes": changes}, indent=1))
+    return 0 if not undecided else 1
 
 
 if __name__ == "__main__":
