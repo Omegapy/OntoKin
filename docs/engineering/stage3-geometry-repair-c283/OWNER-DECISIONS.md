@@ -1,0 +1,42 @@
+# C283 owner decisions
+
+The owner's decisions inside the scope, each with its date and the words of the answer, in the
+order they were asked. The plan's TASK-002 puts them in one message after the startup report, and
+each answer is recorded here before the action that it permits.
+
+## Selection for execution (REQ-001, DEC-003)
+
+On 2026-12-04 (America/Denver), at about 04:29Z on 2026-12-05, the owner instructed: "execute
+Implementation_Plans/Plan_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-05_5026EB14/PLAN.md",
+the ready plan at revision 3. That instruction is the selection. The approvals of the requirements
+document and of the plan ("I approve", both on 2026-12-04) were not.
+
+## The one message of TASK-002 (2026-12-04 America/Denver; answered at about 04:31Z on 2026-12-05)
+
+The session put four questions to the owner in one message, after the startup report and before
+any change. The owner chose the offered first answer for each.
+
+| Item | What was asked, as the message stated it | Answer | Permits |
+| --- | --- | --- | --- |
+| Model, client, settings, cost, split and ceilings (REQ-020, DEC-012) | "C283 model sessions (DEC-012): authorize claude-opus-5-5 at effort medium through headless Claude Code 2.1.332 on your subscription (your cost), with the scope's MCP adapter as the only tool source and at most 6 sessions (5 planned + 1 contingency), nothing of C282's allowance counted? Split and ceilings: S1 body panels and S2 glazing/lamps/wheels at 1,800 s / 80 calls / 40k output / 3M cache-read tokens; S3 wheelbase, wheel replacement, paint at 1,200 s / 60 calls; S4 invalid edit and stale revision at 900 s / 40 calls; S5 non-car enclosure at 900 s / 50 calls; S3–S5 at 25k output / 1.6M cache-read tokens." | "Authorize (Recommended)" | The model sessions of PHASE-006 under exactly that configuration, split and those ceilings, only after readiness passes and its independent review accepts it (REQ-018) |
+| The contingency session (REQ-020, DEC-012) | "C283 contingency session (the sixth): use it only when a planned session fails, is interrupted or reaches a ceiling, never to improve a session that ended normally, keeping both attempts in the result record?" | "Only on failure (Recommended)" | One retry of a failed, interrupted or capped planned session, never to improve a successful one; both attempts stay in the result record |
+| Second copy of the raw session records | "Where should the second copy of C283's raw session records go?" Offered: "A new directory of its own on the Mac's internal disk, apart from C275–C282's copies; label 'Mac internal disk'." | "Mac internal disk (Recommended)" | The archive's second copy (TASK-030) |
+| Long and visible runs (REQ-032) | "C283 long and visible runs: npm ci of the committed visual lock (~54 MB) in the scope's worktrees, one ~35-minute check_local.py --full run, and one Unreal 5.8.4 editor start (its window appears for about 1.5 minutes). May these go ahead, each announced in a message of its own just before it starts?" | "Approve with notices (Recommended)" | The visual-verification profile in the scope's worktrees, the driver's `--full` run (DEC-014) and the Unreal import (TASK-034), each announced in a message of its own just before it starts |
+
+The split is the one the plan proposes (DEC-012), which is C282's: session 1 adds the body panels,
+session 2 the glazing, lamps and wheels, session 3 makes the dimension change, the replacement and
+the appearance change, session 4 meets the invalid edit and the stale revision, and session 5
+performs the non-car task. Session 5's ceiling of 50 tool calls is the one value raised over C282's,
+so that each ceiling is at least 1.6 times what C282's matching session measured (30 calls).
+
+## Still open
+
+These are asked only if they arise:
+
+- a client version, model or effort that differs from the authorized one at a launch;
+- a product change for the closing repair (DEC-005);
+- a change of a camera, a region or the measure after the first render;
+- a change of the criteria after the first judged session;
+- a change of a limit, a ceiling or a budget;
+- a review finding closed by decision;
+- what follows each outcome, a miss, an exhausted box or an exhausted session allowance.

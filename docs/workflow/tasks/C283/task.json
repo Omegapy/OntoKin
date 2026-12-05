@@ -259,7 +259,7 @@
         "REQ-002"
       ],
       "depends_on": [],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C283/REQUIREMENTS.md",
         "docs/workflow/tasks/C283/PLAN.md",
@@ -283,6 +283,9 @@
         "git merge --ff-only origin/main in the main checkout, then git status: the requirements document and the plan tracker are still present",
         "tools/doctor_local.py and tools/chat_workflow.py check with the new worktree's .venv/bin/python",
         "git diff --stat between 9f3fe480 and the base for the files that the requirements document cites"
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C283/task.json"
       ]
     },
     {
@@ -296,7 +299,7 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/OWNER-DECISIONS.md"
       ],
@@ -311,6 +314,9 @@
       "verification": [
         "Read OWNER-DECISIONS.md against the messages of the session",
         "git log order: the record's commit precedes MODEL-SESSIONS.md and every session"
+      ],
+      "evidence": [
+        "docs/engineering/stage3-geometry-repair-c283/OWNER-DECISIONS.md"
       ]
     },
     {
@@ -325,7 +331,7 @@
         "TASK-001",
         "TASK-002"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "STATUS.md",
         "docs/workflow/CURRENT.json",
@@ -351,6 +357,9 @@
         ".venv/bin/python tools/chat_workflow.py check",
         "git ls-remote --heads origin after the push",
         "gh issue view of the new scope issue"
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C283/task.json"
       ]
     },
     {
@@ -363,7 +372,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C283/SESSION.md"
       ],
@@ -378,6 +387,9 @@
       "verification": [
         "gh issue view 314: state closed, with the comment",
         "git diff --stat between the base and the head for docs/engineering/stage3-static-exterior-c282 and docs/workflow/tasks/C282: empty"
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C283/task.json"
       ]
     },
     {
@@ -390,7 +402,7 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/BASELINE.json",
         "docs/engineering/stage3-geometry-repair-c283/checks/preservation.py"
@@ -406,6 +418,9 @@
       "verification": [
         "git ls-tree for each preserved path at the base revision",
         "a fresh delivery of C282's evidence/judged-bundle.json compared with the digests in C282's REPORT.md and evidence/OUTPUTS.json"
+      ],
+      "evidence": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/BASELINE.json"
       ]
     },
     {
@@ -418,7 +433,7 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/EFFORT.md",
         "docs/engineering/stage3-geometry-repair-c283/evidence/EFFORT.json"
@@ -434,6 +449,10 @@
       "verification": [
         "Read EFFORT.md: every entry has a category, a start, an end and an actor",
         "git log: each entry's commit follows the work that it records"
+      ],
+      "evidence": [
+        "docs/engineering/stage3-geometry-repair-c283/EFFORT.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/EFFORT.json"
       ]
     },
     {
@@ -1761,8 +1780,8 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "PHASE-001: the worktree ../OntoKin-worktrees/c283-geometry-repair on work/c283-geometry-repair from the opening commit, its environment, the scope issue, issue 314, OWNER-DECISIONS.md, the preservation baseline and the effort record; then PHASE-002, the coverage matrix, the design probe with the early measurement, and the seam repair's specification.",
-  "scope_issue": null,
+  "next_action": "PHASE-002: the coverage matrix with its script and focused test (TASK-007), the design probe of the closing repair with the early measurement (TASK-008), and the seam repair's specification with the compatibility decision (TASK-009).",
+  "scope_issue": "https://github.com/Omegapy/OntoKin/issues/316",
   "sources": {
     "requirements": {
       "id": "TRD-20261204-09AA7216",
@@ -1843,5 +1862,11 @@
       "disposition": "active"
     }
   ],
-  "integrations": []
+  "integrations": [],
+  "issue_314": {
+    "state": "closed",
+    "comment": "https://github.com/Omegapy/OntoKin/issues/314#issuecomment-7431934046",
+    "requirement": "REQ-004"
+  },
+  "opening_commit": "439b464e8b2c8a74de039419620d2a9a400e1be0"
 }
