@@ -1,0 +1,1119 @@
+{
+ "schema": "ontokin.c283.closing-requalify/1",
+ "requirement": [
+  "REQ-010"
+ ],
+ "decision": "OWNER-DECISIONS.md, \"CV's measure after readiness run 2\" (2026-12-05): the two-sided contrast",
+ "code_revision": "72ae9100a596027b52a9def17eb604bd76be5648",
+ "command": "checks/closing_views.py --output-dir COPY --measure-only, on a copy of each output directory (no new render)",
+ "parameters": {
+  "gap": 3,
+  "span": 3,
+  "window": 12,
+  "near": [
+   8,
+   40
+  ],
+  "factor": 1.5,
+  "floor": 1.0,
+  "contrast": "two-sided"
+ },
+ "records": {
+  "qualify-occlusion": {
+   "location": "OntoKin-local/c283/requalify-twosided/qualify-occlusion/ (outside Git; the first measure's directory is kept unchanged)",
+   "first_record_sha256": "18820a55c8cd01c480f649b124ce2579ce5d14829b6a5b421199e790ef8651c9",
+   "two_sided_record_sha256": "04190c98aa7b05ececc8188adfc626f254372fd9c70b51c70506c75b36ebce25",
+   "images_identical": true,
+   "sets": {
+    "c282-judged": {
+     "first_result": "failed",
+     "two_sided_result": "failed",
+     "judged_views": {
+      "detail-front": {
+       "first": {
+        "result": "failed",
+        "candidate": {
+         "statistic": 91.713,
+         "threshold": 10.444,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": 84.944,
+         "threshold": 8.653,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 84.944,
+         "threshold": 8.653,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "failed",
+        "candidate": {
+         "statistic": 91.13,
+         "threshold": 1.889,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": 84.565,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 84.565,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      },
+      "detail-rear": {
+       "first": {
+        "result": "failed",
+        "candidate": {
+         "statistic": 97.731,
+         "threshold": 10.674,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": 92.565,
+         "threshold": 9.139,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 92.565,
+         "threshold": 9.139,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "failed",
+        "candidate": {
+         "statistic": 97.463,
+         "threshold": 1.361,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": 92.157,
+         "threshold": 1.139,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 92.157,
+         "threshold": 1.139,
+         "shows_line": true
+        }
+       }
+      },
+      "detail-three-quarter": {
+       "first": {
+        "result": "failed",
+        "candidate": {
+         "statistic": -13.694,
+         "threshold": 5.854,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": -14.977,
+         "threshold": 6.5,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": -23.269,
+         "threshold": 6.521,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "failed",
+        "candidate": {
+         "statistic": -11.907,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": -12.935,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": -22.787,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      }
+     }
+    },
+    "floor-shared-2700": {
+     "first_result": "passed",
+     "two_sided_result": "passed",
+     "judged_views": {
+      "detail-front": {
+       "first": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.449,
+         "threshold": 1.132,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 84.944,
+         "threshold": 8.653,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 84.944,
+         "threshold": 8.653,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.352,
+         "threshold": 1.0,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 84.565,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 84.565,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      },
+      "detail-rear": {
+       "first": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.403,
+         "threshold": 1.194,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 92.565,
+         "threshold": 9.139,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 92.565,
+         "threshold": 9.139,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.306,
+         "threshold": 1.0,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 92.157,
+         "threshold": 1.139,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 92.157,
+         "threshold": 1.139,
+         "shows_line": true
+        }
+       }
+      },
+      "detail-three-quarter": {
+       "first": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.468,
+         "threshold": 6.458,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": -14.977,
+         "threshold": 6.5,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": -23.269,
+         "threshold": 6.521,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.306,
+         "threshold": 1.0,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": -12.935,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": -22.787,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      }
+     }
+    },
+    "long-strip-2700": {
+     "first_result": "failed",
+     "two_sided_result": "failed",
+     "judged_views": {
+      "detail-front": {
+       "first": {
+        "result": "failed",
+        "candidate": {
+         "statistic": 2.704,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": 16.199,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 32.773,
+         "threshold": 1.014,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "failed",
+        "candidate": {
+         "statistic": 1.963,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": 16.037,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 32.537,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      },
+      "detail-rear": {
+       "first": {
+        "result": "failed",
+        "candidate": {
+         "statistic": 1.241,
+         "threshold": 1.118,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": -11.856,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 39.338,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.981,
+         "threshold": 1.0,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": -11.741,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 39.167,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      },
+      "detail-three-quarter": {
+       "first": {
+        "result": "failed",
+        "candidate": {
+         "statistic": -9.602,
+         "threshold": 8.042,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": -14.977,
+         "threshold": 6.5,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": -23.269,
+         "threshold": 6.521,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "failed",
+        "candidate": {
+         "statistic": -7.759,
+         "threshold": 2.0,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": -12.935,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": -22.787,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "closing-probes-views": {
+   "location": "OntoKin-local/c283/requalify-twosided/closing-probes-views/ (outside Git; the first measure's directory is kept unchanged)",
+   "first_record_sha256": "4ef52bbbceb620acd02b4c87d9496d15cd0ce30196b45ddd1273d20069d8e063",
+   "two_sided_record_sha256": "35460e7142dfdf52fb81c0fd44222eb4a7fa48e281b6136973d8f7716583dfb5",
+   "images_identical": true,
+   "sets": {
+    "floor-shared-2600": {
+     "first_result": "passed",
+     "two_sided_result": "passed",
+     "judged_views": {
+      "detail-front": {
+       "first": {
+        "result": "passed",
+        "candidate": {
+         "statistic": -0.472,
+         "threshold": 1.021,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 85.046,
+         "threshold": 8.694,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 85.046,
+         "threshold": 8.694,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "passed",
+        "candidate": {
+         "statistic": -0.491,
+         "threshold": 1.0,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 84.63,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 84.63,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      },
+      "detail-rear": {
+       "first": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.389,
+         "threshold": 1.285,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 92.606,
+         "threshold": 9.104,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 92.606,
+         "threshold": 9.111,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.324,
+         "threshold": 1.0,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 92.176,
+         "threshold": 1.111,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 92.176,
+         "threshold": 1.111,
+         "shows_line": true
+        }
+       }
+      },
+      "detail-three-quarter": {
+       "first": {
+        "result": "passed",
+        "candidate": {
+         "statistic": -0.454,
+         "threshold": 5.368,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": -15.13,
+         "threshold": 5.34,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": -23.306,
+         "threshold": 5.292,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "passed",
+        "candidate": {
+         "statistic": -0.333,
+         "threshold": 1.0,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": -13.13,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": -22.778,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      }
+     }
+    },
+    "floor-parts-2600": {
+     "first_result": "passed",
+     "two_sided_result": "passed",
+     "judged_views": {
+      "detail-front": {
+       "first": {
+        "result": "passed",
+        "candidate": {
+         "statistic": -0.472,
+         "threshold": 1.021,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 85.046,
+         "threshold": 8.694,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 85.046,
+         "threshold": 8.694,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "passed",
+        "candidate": {
+         "statistic": -0.491,
+         "threshold": 1.0,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 84.63,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 84.63,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      },
+      "detail-rear": {
+       "first": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.389,
+         "threshold": 1.285,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 92.606,
+         "threshold": 9.104,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 92.606,
+         "threshold": 9.111,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.324,
+         "threshold": 1.0,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 92.176,
+         "threshold": 1.111,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 92.176,
+         "threshold": 1.111,
+         "shows_line": true
+        }
+       }
+      },
+      "detail-three-quarter": {
+       "first": {
+        "result": "passed",
+        "candidate": {
+         "statistic": -0.454,
+         "threshold": 5.368,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": -15.13,
+         "threshold": 5.34,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": -23.306,
+         "threshold": 5.292,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "passed",
+        "candidate": {
+         "statistic": -0.333,
+         "threshold": 1.0,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": -13.13,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": -22.778,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      }
+     }
+    },
+    "long-strip-2600": {
+     "first_result": "failed",
+     "two_sided_result": "failed",
+     "judged_views": {
+      "detail-front": {
+       "first": {
+        "result": "failed",
+        "candidate": {
+         "statistic": 2.736,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": 16.218,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 32.838,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "failed",
+        "candidate": {
+         "statistic": 2.019,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": 16.046,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 32.593,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      },
+      "detail-rear": {
+       "first": {
+        "result": "failed",
+        "candidate": {
+         "statistic": 1.176,
+         "threshold": 1.111,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": -12.019,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 39.352,
+         "threshold": 1.007,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.926,
+         "threshold": 1.0,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": -11.824,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 39.176,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      },
+      "detail-three-quarter": {
+       "first": {
+        "result": "failed",
+        "candidate": {
+         "statistic": -9.681,
+         "threshold": 8.132,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": -15.13,
+         "threshold": 6.556,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": -23.306,
+         "threshold": 6.451,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "failed",
+        "candidate": {
+         "statistic": -7.824,
+         "threshold": 1.986,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": -13.13,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": -22.778,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      }
+     }
+    },
+    "floor-shared-2700": {
+     "first_result": "passed",
+     "two_sided_result": "passed",
+     "judged_views": {
+      "detail-front": {
+       "first": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.449,
+         "threshold": 1.132,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 84.944,
+         "threshold": 8.653,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 84.944,
+         "threshold": 8.653,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.352,
+         "threshold": 1.0,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 84.565,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 84.565,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      },
+      "detail-rear": {
+       "first": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.403,
+         "threshold": 1.194,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 92.565,
+         "threshold": 9.139,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 92.565,
+         "threshold": 9.139,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.306,
+         "threshold": 1.0,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 92.157,
+         "threshold": 1.139,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 92.157,
+         "threshold": 1.139,
+         "shows_line": true
+        }
+       }
+      },
+      "detail-three-quarter": {
+       "first": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.468,
+         "threshold": 6.458,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": -14.977,
+         "threshold": 6.5,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": -23.269,
+         "threshold": 6.521,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.306,
+         "threshold": 1.0,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": -12.935,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": -22.787,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      }
+     }
+    },
+    "floor-parts-2700": {
+     "first_result": "passed",
+     "two_sided_result": "passed",
+     "judged_views": {
+      "detail-front": {
+       "first": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.449,
+         "threshold": 1.132,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 84.944,
+         "threshold": 8.653,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 84.944,
+         "threshold": 8.653,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.352,
+         "threshold": 1.0,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 84.565,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 84.565,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      },
+      "detail-rear": {
+       "first": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.403,
+         "threshold": 1.194,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 92.565,
+         "threshold": 9.139,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 92.565,
+         "threshold": 9.139,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.306,
+         "threshold": 1.0,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": 92.157,
+         "threshold": 1.139,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 92.157,
+         "threshold": 1.139,
+         "shows_line": true
+        }
+       }
+      },
+      "detail-three-quarter": {
+       "first": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.468,
+         "threshold": 5.424,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": -14.977,
+         "threshold": 5.285,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": -23.269,
+         "threshold": 5.306,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.306,
+         "threshold": 1.0,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": -12.935,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": -22.787,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      }
+     }
+    },
+    "long-strip-2700": {
+     "first_result": "failed",
+     "two_sided_result": "failed",
+     "judged_views": {
+      "detail-front": {
+       "first": {
+        "result": "failed",
+        "candidate": {
+         "statistic": 2.704,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": 16.199,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 32.773,
+         "threshold": 1.014,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "failed",
+        "candidate": {
+         "statistic": 1.963,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": 16.037,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 32.537,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      },
+      "detail-rear": {
+       "first": {
+        "result": "failed",
+        "candidate": {
+         "statistic": 1.241,
+         "threshold": 1.118,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": -11.856,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 39.338,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "passed",
+        "candidate": {
+         "statistic": 0.981,
+         "threshold": 1.0,
+         "shows_line": false
+        },
+        "c282": {
+         "statistic": -11.741,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": 39.167,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      },
+      "detail-three-quarter": {
+       "first": {
+        "result": "failed",
+        "candidate": {
+         "statistic": -9.602,
+         "threshold": 8.042,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": -14.977,
+         "threshold": 6.5,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": -23.269,
+         "threshold": 6.521,
+         "shows_line": true
+        }
+       },
+       "two_sided": {
+        "result": "failed",
+        "candidate": {
+         "statistic": -7.759,
+         "threshold": 2.0,
+         "shows_line": true
+        },
+        "c282": {
+         "statistic": -12.935,
+         "threshold": 1.0,
+         "shows_line": true
+        },
+        "open": {
+         "statistic": -22.787,
+         "threshold": 1.0,
+         "shows_line": true
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

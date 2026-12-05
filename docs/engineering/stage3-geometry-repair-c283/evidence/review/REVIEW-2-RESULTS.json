@@ -1,0 +1,115 @@
+{
+  "schema": "ontokin.c283.result-review-2/1",
+  "task": "TASK-041",
+  "requirements": [
+    "REQ-027",
+    "REQ-015"
+  ],
+  "reviewer": {
+    "kind": "fresh-context Claude Code subagent",
+    "model_id": "claude-opus-5-5",
+    "wrote_candidate_files": false
+  },
+  "inspected_commit": "142ec3f07cd4d56b843af54e03871e22c9051fd0",
+  "previous_review_commits": [
+    "fc21c6fa5813d6c770ce8f6767268d53b0afefe7",
+    "4943049bbe2486352e5272bd08f161bef4b3434d"
+  ],
+  "reran": {
+    "result_table": {
+      "result": "byte-identical",
+      "RESULTS.md": "52225fc9f412afad856ad5f254aa857fc97f3afa16b67ec2b7c85944d58d614c",
+      "RESULTS.json": "9ac05c2a0c242070bc67f3e9d9b0eee0fb92a6e1f268f469f9acad6c012454c5",
+      "compared_before_this_reading_was_added": true
+    },
+    "freeze_record_check": {
+      "result": "exit 0; seven changes equal to FREEZE-CHECK.json in content (two entries in a different order)"
+    },
+    "documentation_verifier": {
+      "result": "passed"
+    },
+    "chat_workflow_check": {
+      "result": "passed"
+    }
+  },
+  "areas": {
+    "exterior_completeness": "pass",
+    "geometry": "pass",
+    "preservation": "pass",
+    "agent_control": "pass",
+    "delivery": "pass",
+    "resources": "pass",
+    "evidence": "pass",
+    "review": "pass"
+  },
+  "resume_condition": {
+    "model_constructs_static_car": "held",
+    "two_meaningful_edits_preserve_unrelated_parts": "held",
+    "non_car_task": "held",
+    "stable_interface": "held"
+  },
+  "findings": [
+    {
+      "id": "P1",
+      "severity": "mandatory",
+      "status": "closed",
+      "text": "REPORT.md 'Measures and resources' now gives at most 1,375,405 tessellation units (revisions 15 to 17; 1,339,304 at the judged revision), as RESULT-CHECKS.json shows."
+    },
+    {
+      "id": "P2",
+      "severity": "mandatory",
+      "status": "closed",
+      "text": "REPORT.md 'Changes after the sessions' and REQUIREMENTS-AUDIT.md REQ-019 (line 3 and the closing paragraph) name the four changed frozen files with their decisions (17:22Z; 18:23Z; both for freeze_record.py) and the three added writers with no decision and no criterion, as FREEZE-CHECK.json and the rerun of freeze_record.py --check show."
+    },
+    {
+      "id": "P3",
+      "severity": "advisory",
+      "status": "closed",
+      "text": "REPORT.md names revisions 20 and 21 for the 0.8933 mm bound."
+    },
+    {
+      "id": "P4",
+      "severity": "advisory",
+      "status": "closed",
+      "text": "REPORT.md: every judged car GLB equals run 1's; run 1 recorded no enclosure GLB."
+    },
+    {
+      "id": "P5",
+      "severity": "advisory",
+      "status": "closed",
+      "text": "RESULTS.md Geometry row and REPORT.md 'Controls' cite RESULT-CHECKS.json revisions[*].closing.controls.CB (9 passed of 9); result_table.py rerun gives byte-identical RESULTS.md and RESULTS.json. The frozen matrix entry control/CB is recorded for a later scope."
+    },
+    {
+      "id": "P6",
+      "severity": "advisory",
+      "status": "closed",
+      "text": "REPORT.md 'Destinations' adds the reviewer's Unreal observations, citing VIEW-NOTES.md; DESTINATIONS.json stays as its run's record."
+    },
+    {
+      "id": "P7",
+      "severity": "advisory",
+      "status": "closed",
+      "text": "VISUAL-ASSESSMENT.md states the substitution of two renders under one stored camera for preview with compare_with."
+    },
+    {
+      "id": "P8",
+      "severity": "advisory",
+      "status": "recorded-for-later",
+      "text": "The decision table inside freeze_record.py is stated in REPORT.md; moving it outside the checked script is for a later scope."
+    },
+    {
+      "id": "P9",
+      "severity": "advisory",
+      "status": "recorded-for-later",
+      "text": "Wildcard entries taking the worst state of their matches is unchanged in the frozen evaluator; RESULTS.md 'Where each row ran' compensates; a later scope may evaluate over applicable revisions."
+    }
+  ],
+  "new_findings": [],
+  "open_mandatory_findings": [],
+  "accepts": true,
+  "accepts_meaning": "The records state the rebuilt and rerun result faithfully; both mandatory findings are closed and the advisory ones are closed or recorded for a later scope. It is not a judgment that stage 3's gate passes, which is the decision's (REQ-029).",
+  "effort": {
+    "start_utc": "2026-12-05T21:08:17Z",
+    "end_utc": "2026-12-05T21:09:51Z"
+  }
+}

@@ -20,7 +20,8 @@
 ## Work
 
 - Requirements: none completed yet. The owner's decisions of TASK-002 are answered and recorded in `docs/engineering/stage3-geometry-repair-c283/OWNER-DECISIONS.md` on the work branch.
-- Next: PHASE-001's worktree, environment, scope issue, issue 314, preservation baseline and effort record; then PHASE-002.
+- Done: PHASE-001 (opening records `439b464e` on main; scope issue 316; issue 314 closed with its comment https://github.com/Omegapy/OntoKin/issues/314#issuecomment-7431934046; baseline; effort record).
+- Next: PHASE-002, the coverage matrix, the design probe with the early measurement and the seam specification.
 
 ## Coordination
 

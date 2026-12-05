@@ -152,6 +152,17 @@ control points (DEVIATION-BOUND.md, section 3).
 The seam of a closed profile is the iso-curve of its first knot, delivered with duplicated
 vertices of identical positions.
 
+**An opening at the first knot of a closed profile (C283).** For a closed profile the opening's
+knot span may begin at the first knot (`first_knot` is knot 0), as the rule above admits. The cells
+on the opening's side of the seam are then removed over the opening's section spans. Along those
+spans no seam is delivered: the iso-curve of the first knot is a free boundary there, carried by
+the remaining patch on the profile's last segment, and it is the opening's curve
+`NAME:first_knot`. The curve `NAME:seam` holds the duplicated vertices of the section spans where
+both sides of the seam exist. Such an opening is valid. The surface, the opening's four curves and
+its free boundary are the same, within the tolerance of the tessellation's positions, in every
+cyclic order of a closed profile's knots that the rule above admits; only the place of `NAME:seam`
+follows the first knot.
+
 ### 4.4 Mirror
 
 `mirror` denotes the union of a loft and its reflection in the plane: `"yz"` reflects `x`,
@@ -596,3 +607,14 @@ its contract; a request for it on a source of this profile is refused with
   material subset of the static exterior with its factors and limits, as the help topic `materials`
   does. It names values that sources write; no constructor, limit or delivered byte changes, and
   nothing that a source denotes changed.
+- **2026-12-04 (America/Denver), C283 (TASK-009, REQ-012, REQ-031), before its implementation.**
+  Section 4.3 states what a loft delivers when an opening of a closed profile begins at its first
+  knot, a case that the rule for openings already admits but whose tessellation failed inside the
+  backend (`OKA-E-INTERNAL`, a `KeyError` in the seam's collection; C282's NONCAR-TASK.md). The seam
+  holds only the section spans where both its sides exist, and the opening's curve `NAME:first_knot`
+  bounds the rest ([design note](../stage3-geometry-repair-c283/SEAM-REPAIR.md)). Compatibility: no
+  constructor, public identifier, sidecar field, limit or contract version changes; the profile
+  stays `parametric-0.1`, the delivery `ontokin.parametric-glb/0.1`, and the sidecar keeps its
+  version rule. Every source that was accepted before keeps its delivered bytes and its meaning,
+  because the change touches only lofts that could not be tessellated before. Nothing that an
+  existing source denotes changed.

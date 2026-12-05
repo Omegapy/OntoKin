@@ -1,0 +1,152 @@
+{
+  "schema": "ontokin.c283.result-review-3/1",
+  "task": "TASK-041",
+  "requirements": [
+    "REQ-029",
+    "REQ-027",
+    "REQ-015"
+  ],
+  "reviewer": {
+    "kind": "fresh-context Claude Code subagent",
+    "model_id": "claude-opus-5-5",
+    "wrote_candidate_files": false
+  },
+  "inspected_commit": "f76fdd63db734eb4f74f4b1f061acb5d6839141d",
+  "previous_review_commits": [
+    "fc21c6fa5813d6c770ce8f6767268d53b0afefe7",
+    "4943049bbe2486352e5272bd08f161bef4b3434d",
+    "28778237a10d62cbbe5a6e33e38982c8baf0d84d"
+  ],
+  "reran": {
+    "result_table": {
+      "result": "byte-identical",
+      "compared_before_this_reading_was_added": true
+    },
+    "freeze_record_check": {
+      "result": "exit 0; byte-identical to FREEZE-CHECK.json under PYTHONHASHSEED=1 and PYTHONHASHSEED=4242"
+    },
+    "outputs_manifest": {
+      "result": "spot checks equal (20 entries plus first/last of four runs); review/ listing recomputed: 293 files, listing_sha256 equal; checks/ listing recomputed: 22,472 files, listing_sha256 equal"
+    },
+    "ontokin_since_freeze": {
+      "result": "no change from 97741598 to f76fdd63"
+    },
+    "decision_facts": {
+      "result": "interface hashes, exercise revisions and refusal calls, C282 repairs table, margins and box equal to the evidence"
+    },
+    "documentation_verifier": {
+      "result": "passed"
+    },
+    "chat_workflow_check": {
+      "result": "passed"
+    }
+  },
+  "req_029_acceptance_lines": {
+    "verdicts_by_director_and_reviewer": "met",
+    "repairs_and_outcome_reasons": "met",
+    "recommendation_as_proposal_with_sources": "met",
+    "owner_selection_follows": "met"
+  },
+  "areas": {
+    "exterior_completeness": "pass",
+    "geometry": "pass",
+    "preservation": "pass",
+    "agent_control": "pass",
+    "delivery": "pass",
+    "resources": "pass",
+    "evidence": "pass",
+    "review": "pass"
+  },
+  "resume_condition": {
+    "model_constructs_static_car": "held",
+    "two_meaningful_edits_preserve_unrelated_parts": "held",
+    "non_car_task": "held",
+    "stable_interface": "held"
+  },
+  "findings": [
+    {
+      "id": "P1",
+      "severity": "mandatory",
+      "status": "closed",
+      "text": "REPORT.md 'Measures and resources' now gives at most 1,375,405 tessellation units (revisions 15 to 17; 1,339,304 at the judged revision), as RESULT-CHECKS.json shows."
+    },
+    {
+      "id": "P2",
+      "severity": "mandatory",
+      "status": "closed",
+      "text": "REPORT.md 'Changes after the sessions' and REQUIREMENTS-AUDIT.md REQ-019 (line 3 and the closing paragraph) name the four changed frozen files with their decisions (17:22Z; 18:23Z; both for freeze_record.py) and the three added writers with no decision and no criterion, as FREEZE-CHECK.json and the rerun of freeze_record.py --check show."
+    },
+    {
+      "id": "P3",
+      "severity": "advisory",
+      "status": "closed",
+      "text": "REPORT.md names revisions 20 and 21 for the 0.8933 mm bound."
+    },
+    {
+      "id": "P4",
+      "severity": "advisory",
+      "status": "closed",
+      "text": "REPORT.md: every judged car GLB equals run 1's; run 1 recorded no enclosure GLB."
+    },
+    {
+      "id": "P5",
+      "severity": "advisory",
+      "status": "closed",
+      "text": "RESULTS.md Geometry row and REPORT.md 'Controls' cite RESULT-CHECKS.json revisions[*].closing.controls.CB (9 passed of 9); result_table.py rerun gives byte-identical RESULTS.md and RESULTS.json. The frozen matrix entry control/CB is recorded for a later scope."
+    },
+    {
+      "id": "P6",
+      "severity": "advisory",
+      "status": "closed",
+      "text": "REPORT.md 'Destinations' adds the reviewer's Unreal observations, citing VIEW-NOTES.md; DESTINATIONS.json stays as its run's record."
+    },
+    {
+      "id": "P7",
+      "severity": "advisory",
+      "status": "closed",
+      "text": "VISUAL-ASSESSMENT.md states the substitution of two renders under one stored camera for preview with compare_with."
+    },
+    {
+      "id": "P8",
+      "severity": "advisory",
+      "status": "recorded-for-later",
+      "text": "The decision table inside freeze_record.py is stated in REPORT.md; moving it outside the checked script is for a later scope. Still applies after the post-second-reading sorting change to freeze_record.py, which its own DECIDED table justifies; the reviewer compared it by hand (an ordering fix only)."
+    },
+    {
+      "id": "P9",
+      "severity": "advisory",
+      "status": "recorded-for-later",
+      "text": "Wildcard entries taking the worst state of their matches is unchanged in the frozen evaluator; RESULTS.md 'Where each row ran' compensates; a later scope may evaluate over applicable revisions."
+    },
+    {
+      "id": "P10",
+      "severity": "advisory",
+      "status": "open",
+      "text": "DECISION.md, 'The eight areas', Evidence row: 'OUTPUTS.json matches its 1,643 files' describes the manifest at f4281af7 (1,643 listed entries). OUTPUTS.json was rewritten at 28778237 and lists 1,792 entries over 26,726 files. Correct to: the reviewer matched its 1,643 listed entries at f4281af7; written again at 28778237 it lists 1,792 entries over 26,726 files, and the reviewer reproduced the review/ and checks/ listings."
+    },
+    {
+      "id": "P11",
+      "severity": "advisory",
+      "status": "open",
+      "text": "DECISION.md, 'The eight areas', Geometry row: 'and CB at the nine whole revisions' cites only evidence/CONTROLS.json; that evidence is RESULT-CHECKS.json revisions[*].closing.controls.CB. Add the citation."
+    },
+    {
+      "id": "P12",
+      "severity": "advisory",
+      "status": "open",
+      "text": "DECISION.md, 'The criteria, the scripts and the interface after the sessions' and 'The outcome' item 2: each frozen judge 'reported a failure where its own measure passed'; run 1 of the result judge left the six enclosure revisions inconclusive, not failed (RESULT-CHECKS-RUN-1.json). Say 'a failure or an inconclusive result, never a pass'."
+    }
+  ],
+  "new_findings": [
+    "P10",
+    "P11",
+    "P12"
+  ],
+  "open_mandatory_findings": [],
+  "accepts": true,
+  "accepts_meaning": "The decision and the records it rests on state the rebuilt and rerun result faithfully, and DECISION.md meets REQ-029's acceptance lines; P10 to P12 are advisory and do not condition acceptance. It concerns the records' faithfulness; whether the gate passes is the decision's.",
+  "effort": {
+    "start_utc": "2026-12-05T21:13:29Z",
+    "end_utc": "2026-12-05T21:16:34Z"
+  }
+}

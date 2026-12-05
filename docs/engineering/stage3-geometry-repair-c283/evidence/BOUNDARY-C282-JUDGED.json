@@ -1,0 +1,361 @@
+{
+ "schema": "ontokin.c283.boundary-check-on-c282/1",
+ "task": "TASK-012",
+ "requirement": [
+  "REQ-009"
+ ],
+ "code_revision": "dcac7c7d5483533aa4d259916d506c432ba5112c",
+ "subject": "C282's judged GLB (session 3's paint edit, wheelbase 2,700 mm): OntoKin-local/c282/judged/views-8140bcbb/paint.glb (outside Git)",
+ "subject_sha256": "abb80e81ea52cea841e4a107741912a7961c43672fe7586154444dc96ab1f0bf",
+ "command": ".venv/bin/python -I -B tools/parametric_boundary_check.py GLB --declaration DECL (DECL: checks/boundary_declaration.py --wheelbase 2700)",
+ "exit": 1,
+ "reading": "The check fails C282's judged exterior at the lower rounding of both closing ends (the floor-centre slit, 0.6 mm wide) and passes its closing sections (5 micrometres, half the threshold); it reports the declared intentional openings (passed null) and counts none of them as a failure.",
+ "result": {
+  "boundaries": [
+   {
+    "at": [
+     0.00013,
+     0.7107494,
+     4.4000001
+    ],
+    "curve": "nose-closure",
+    "intent": "closed",
+    "name": "car.front_bumper nose-closure: the closing section",
+    "object": "car.front_bumper",
+    "passed": true,
+    "samples": 609,
+    "samples_beyond_search_radius": 0,
+    "search_radius_m": 0.005,
+    "widest_opening_m": 4.999943485017866e-06,
+    "within": null
+   },
+   {
+    "at": [
+     0.0003,
+     0.1400234,
+     4.2810485
+    ],
+    "curve": "floor-centre",
+    "intent": "closed",
+    "name": "car.front_bumper floor-centre: the lower rounding",
+    "object": "car.front_bumper",
+    "passed": false,
+    "samples": 174,
+    "samples_beyond_search_radius": 0,
+    "search_radius_m": 0.005,
+    "widest_opening_m": 0.0005999718268325107,
+    "within": {
+     "axis": "z",
+     "max": 4.4,
+     "min": 4.28
+    }
+   },
+   {
+    "at": [
+     0.0003,
+     0.14,
+     4.1015674
+    ],
+    "curve": "floor-centre",
+    "intent": "open",
+    "name": "car.front_bumper floor-centre: the underside to the bumper section (DEC-006)",
+    "object": "car.front_bumper",
+    "passed": null,
+    "samples": 87,
+    "samples_beyond_search_radius": 0,
+    "search_radius_m": 0.005,
+    "widest_opening_m": 0.0006000000284984708,
+    "within": {
+     "axis": "z",
+     "max": 4.28,
+     "min": 4.1
+    }
+   },
+   {
+    "at": [
+     -0.00013,
+     0.7107494,
+     4.4000001
+    ],
+    "curve": "nose-closure:mirror",
+    "intent": "closed",
+    "name": "car.front_bumper nose-closure:mirror: the closing section",
+    "object": "car.front_bumper",
+    "passed": true,
+    "samples": 609,
+    "samples_beyond_search_radius": 0,
+    "search_radius_m": 0.005,
+    "widest_opening_m": 4.999943485017866e-06,
+    "within": null
+   },
+   {
+    "at": [
+     -0.0003,
+     0.1400234,
+     4.2810485
+    ],
+    "curve": "floor-centre:mirror",
+    "intent": "closed",
+    "name": "car.front_bumper floor-centre:mirror: the lower rounding",
+    "object": "car.front_bumper",
+    "passed": false,
+    "samples": 174,
+    "samples_beyond_search_radius": 0,
+    "search_radius_m": 0.005,
+    "widest_opening_m": 0.0005999718268325107,
+    "within": {
+     "axis": "z",
+     "max": 4.4,
+     "min": 4.28
+    }
+   },
+   {
+    "at": [
+     -0.0003,
+     0.14,
+     4.1015674
+    ],
+    "curve": "floor-centre:mirror",
+    "intent": "open",
+    "name": "car.front_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+    "object": "car.front_bumper",
+    "passed": null,
+    "samples": 87,
+    "samples_beyond_search_radius": 0,
+    "search_radius_m": 0.005,
+    "widest_opening_m": 0.0006000000284984708,
+    "within": {
+     "axis": "z",
+     "max": 4.28,
+     "min": 4.1
+    }
+   },
+   {
+    "at": [
+     0.00013,
+     0.8107494,
+     0.0
+    ],
+    "curve": "tail-closure",
+    "intent": "closed",
+    "name": "car.rear_bumper tail-closure: the closing section",
+    "object": "car.rear_bumper",
+    "passed": true,
+    "samples": 609,
+    "samples_beyond_search_radius": 0,
+    "search_radius_m": 0.005,
+    "widest_opening_m": 4.999943485017866e-06,
+    "within": null
+   },
+   {
+    "at": [
+     0.0003,
+     0.1400292,
+     0.1189517
+    ],
+    "curve": "floor-centre",
+    "intent": "closed",
+    "name": "car.rear_bumper floor-centre: the lower rounding",
+    "object": "car.rear_bumper",
+    "passed": false,
+    "samples": 174,
+    "samples_beyond_search_radius": 0,
+    "search_radius_m": 0.005,
+    "widest_opening_m": 0.0005999718268325253,
+    "within": {
+     "axis": "z",
+     "max": 0.12,
+     "min": 0.0
+    }
+   },
+   {
+    "at": [
+     0.0003,
+     0.14,
+     0.1211097
+    ],
+    "curve": "floor-centre",
+    "intent": "open",
+    "name": "car.rear_bumper floor-centre: the underside to the bumper section (DEC-006)",
+    "object": "car.rear_bumper",
+    "passed": null,
+    "samples": 87,
+    "samples_beyond_search_radius": 0,
+    "search_radius_m": 0.005,
+    "widest_opening_m": 0.0006000000284984708,
+    "within": {
+     "axis": "z",
+     "max": 0.3,
+     "min": 0.12
+    }
+   },
+   {
+    "at": [
+     -0.00013,
+     0.8107494,
+     0.0
+    ],
+    "curve": "tail-closure:mirror",
+    "intent": "closed",
+    "name": "car.rear_bumper tail-closure:mirror: the closing section",
+    "object": "car.rear_bumper",
+    "passed": true,
+    "samples": 609,
+    "samples_beyond_search_radius": 0,
+    "search_radius_m": 0.005,
+    "widest_opening_m": 4.999943485017866e-06,
+    "within": null
+   },
+   {
+    "at": [
+     -0.0003,
+     0.1400292,
+     0.1189517
+    ],
+    "curve": "floor-centre:mirror",
+    "intent": "closed",
+    "name": "car.rear_bumper floor-centre:mirror: the lower rounding",
+    "object": "car.rear_bumper",
+    "passed": false,
+    "samples": 174,
+    "samples_beyond_search_radius": 0,
+    "search_radius_m": 0.005,
+    "widest_opening_m": 0.0005999718268325253,
+    "within": {
+     "axis": "z",
+     "max": 0.12,
+     "min": 0.0
+    }
+   },
+   {
+    "at": [
+     -0.0003,
+     0.14,
+     0.1211097
+    ],
+    "curve": "floor-centre:mirror",
+    "intent": "open",
+    "name": "car.rear_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+    "object": "car.rear_bumper",
+    "passed": null,
+    "samples": 87,
+    "samples_beyond_search_radius": 0,
+    "search_radius_m": 0.005,
+    "widest_opening_m": 0.0006000000284984708,
+    "within": {
+     "axis": "z",
+     "max": 0.3,
+     "min": 0.12
+    }
+   },
+   {
+    "at": [
+     0.0003,
+     0.14,
+     3.070241
+    ],
+    "curve": "floor-centre",
+    "intent": "open",
+    "name": "car.hood floor-centre: the open underside (DEC-006)",
+    "object": "car.hood",
+    "passed": null,
+    "samples": 522,
+    "samples_beyond_search_radius": 0,
+    "search_radius_m": 0.005,
+    "widest_opening_m": 0.0006000000284984708,
+    "within": null
+   },
+   {
+    "at": [
+     -0.0003,
+     0.14,
+     3.070241
+    ],
+    "curve": "floor-centre:mirror",
+    "intent": "open",
+    "name": "car.hood floor-centre:mirror: the open underside (DEC-006)",
+    "object": "car.hood",
+    "passed": null,
+    "samples": 522,
+    "samples_beyond_search_radius": 0,
+    "search_radius_m": 0.005,
+    "widest_opening_m": 0.0006000000284984708,
+    "within": null
+   },
+   {
+    "at": [
+     0.0003,
+     0.14,
+     1.3316176
+    ],
+    "curve": "floor-centre",
+    "intent": "open",
+    "name": "car.cabin floor-centre: the open underside (DEC-006)",
+    "object": "car.cabin",
+    "passed": null,
+    "samples": 666,
+    "samples_beyond_search_radius": 0,
+    "search_radius_m": 0.005,
+    "widest_opening_m": 0.0006000000284984708,
+    "within": null
+   },
+   {
+    "at": [
+     -0.0003,
+     0.14,
+     1.3316176
+    ],
+    "curve": "floor-centre:mirror",
+    "intent": "open",
+    "name": "car.cabin floor-centre:mirror: the open underside (DEC-006)",
+    "object": "car.cabin",
+    "passed": null,
+    "samples": 666,
+    "samples_beyond_search_radius": 0,
+    "search_radius_m": 0.005,
+    "widest_opening_m": 0.0006000000284984708,
+    "within": null
+   },
+   {
+    "at": [
+     0.0003,
+     0.14,
+     0.3017961
+    ],
+    "curve": "floor-centre",
+    "intent": "open",
+    "name": "car.rear_quarter floor-centre: the open underside (DEC-006)",
+    "object": "car.rear_quarter",
+    "passed": null,
+    "samples": 522,
+    "samples_beyond_search_radius": 0,
+    "search_radius_m": 0.005,
+    "widest_opening_m": 0.0006000000284984708,
+    "within": null
+   },
+   {
+    "at": [
+     -0.0003,
+     0.14,
+     0.3017961
+    ],
+    "curve": "floor-centre:mirror",
+    "intent": "open",
+    "name": "car.rear_quarter floor-centre:mirror: the open underside (DEC-006)",
+    "object": "car.rear_quarter",
+    "passed": null,
+    "samples": 522,
+    "samples_beyond_search_radius": 0,
+    "search_radius_m": 0.005,
+    "widest_opening_m": 0.0006000000284984708,
+    "within": null
+   }
+  ],
+  "checker": "tools/parametric_boundary_check.py",
+  "contract": "ontokin.parametric-glb/0.1",
+  "declaration_schema": "ontokin.boundary-declaration/1",
+  "passed": false,
+  "problems": [],
+  "threshold_m": 1e-05
+ }
+}

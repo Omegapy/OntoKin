@@ -1,0 +1,281 @@
+{
+  "schema": "ontokin.c283.result-review/1",
+  "task": "TASK-041",
+  "requirements": [
+    "REQ-027",
+    "REQ-015"
+  ],
+  "reviewer": {
+    "kind": "fresh-context Claude Code subagent",
+    "model_id": "claude-opus-5-5",
+    "wrote_candidate_files": false
+  },
+  "inspected_commit": "f4281af7e0aac2714bd70cd8952ea37a9f54986b",
+  "worktree": "OntoKin-worktrees/c283-readiness-review",
+  "branch": "work/c283-result-review",
+  "view_notes_commit": "fc21c6fa5813d6c770ce8f6767268d53b0afefe7",
+  "local_outputs": "OntoKin-local/c283/review/",
+  "environment": {
+    "os": "macOS arm64",
+    "python": "3.12.13 (worktree .venv)",
+    "node": "22.23.5",
+    "blender": "5.2.5 (pinned, OntoKin-local/tools/)",
+    "date": "2026-12-05"
+  },
+  "rebuilt_and_reran": true,
+  "rebuilt": {
+    "car_revisions": {
+      "compared": 22,
+      "equal": 22,
+      "compared_fields": [
+        "revision",
+        "glb_sha256 vs RESULT-CHECKS",
+        "glb vs session store",
+        "sidecar vs result-2 kept copy"
+      ]
+    },
+    "enclosure_revisions": {
+      "compared": 6,
+      "equal": 6,
+      "compared_fields": [
+        "revision",
+        "glb_sha256 vs RESULT-CHECKS",
+        "glb vs session store",
+        "sidecar vs result-2 kept copy"
+      ]
+    },
+    "judged_revision": {
+      "revision": "sha256:6597917a…54cdb7",
+      "glb_sha256": "3a2d575b…a6a5",
+      "glb_bytes": 18789528,
+      "sidecar_sha256": "4a2d08fc…73ff",
+      "equal": true
+    },
+    "judged_bundle": {
+      "compared": 1,
+      "equal": 1
+    },
+    "outputs_manifest_files": {
+      "compared": 1643,
+      "equal": 1643
+    },
+    "session_archive_sha256": {
+      "recorded": "150653ee…5093",
+      "equal": true
+    },
+    "regenerate_projects": {
+      "compared": 4,
+      "equal": 4
+    },
+    "c282_regenerate_at_candidate": {
+      "glb": "abb80e81…",
+      "sidecar": "ffa460fc…",
+      "passed": true
+    },
+    "replayed_requests": {
+      "compared": 28,
+      "same_revision": 28,
+      "same_operations_and_units": 28,
+      "max_operations": 98868,
+      "max_ms_here": 4636.3,
+      "result_bytes_difference": "+4 (path-dependent)"
+    }
+  },
+  "reran": {
+    "CB_candidate": {
+      "result": "passed",
+      "closing_sections_mm": 0.004999943,
+      "front_lower_rounding_mm": 0.0001596,
+      "equal_to_record": true
+    },
+    "CB_control_c282_construction": {
+      "result": "failed as declared",
+      "lower_rounding_mm": 0.599972,
+      "equal_to_record": true
+    },
+    "CB_open_exterior": {
+      "result": "failed",
+      "closing_sections_mm": 0.26
+    },
+    "CV_fresh_render": {
+      "result": "passed",
+      "detail_front": [
+        -0.43,
+        1.51,
+        91.13
+      ],
+      "detail_rear": [
+        0.32,
+        1.35,
+        97.46
+      ],
+      "detail_three_quarter": [
+        -0.39,
+        1.0,
+        -11.91,
+        -21.07
+      ],
+      "note": "[candidate statistic, threshold, control(s)]",
+      "equal_to_record": true
+    },
+    "CV_kept_copies": {
+      "result": "passed",
+      "equal_to_record": true
+    },
+    "T2_judged": {
+      "result": "passed",
+      "largest_mm": 0.8805168,
+      "regions": 36,
+      "equal_to_record": true
+    },
+    "T2_enclosure": {
+      "result": "passed",
+      "largest_mm": [
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.9219,
+        0.9219
+      ],
+      "equal_to_record": true
+    },
+    "rows_at_judged_revision": {
+      "result": "26 rows equal; DL equal once two reviewer-driver defects removed (sha256: prefix; no node_modules in worktree); Khronos 0 errors 0 warnings, 36 meshes"
+    },
+    "exercises": {
+      "result": "passed",
+      "all_five": true,
+      "structural_successes": [
+        1,
+        2,
+        4
+      ],
+      "equal_to_record_except": [
+        "code_revision",
+        "wall_seconds"
+      ]
+    },
+    "controls_bundle": {
+      "result": "all controls fail as declared",
+      "equal_to_record_except": [
+        "code_revision",
+        "seconds"
+      ]
+    },
+    "coverage_evaluate_result": {
+      "result": "passed",
+      "passed": 44,
+      "not_applicable": 20,
+      "byte_identical": true
+    },
+    "coverage_check": {
+      "result": "passed"
+    },
+    "freeze_record_check": {
+      "result": "7 changes, each named with a decision",
+      "matches_owner_decisions": true
+    },
+    "result_table": {
+      "result": "byte-identical",
+      "files": [
+        "RESULTS.md",
+        "evidence/RESULTS.json"
+      ]
+    },
+    "documentation_verifier": {
+      "result": "passed"
+    },
+    "chat_workflow_check": {
+      "result": "passed"
+    }
+  },
+  "areas": {
+    "exterior_completeness": "pass",
+    "geometry": "pass",
+    "preservation": "pass",
+    "agent_control": "pass",
+    "delivery": "pass",
+    "resources": "pass",
+    "evidence": "pass",
+    "review": "pass"
+  },
+  "resume_condition": {
+    "model_constructs_static_car": "held",
+    "two_meaningful_edits_preserve_unrelated_parts": "held",
+    "non_car_task": "held",
+    "stable_interface": "held"
+  },
+  "product_code_search": {
+    "names_searched": 193,
+    "hits": 33,
+    "object_specific_paths": [],
+    "diff_9f3fe480_to_candidate": "ontokin/parametric/backend.py +6 -1 (generic seam repair)"
+  },
+  "findings": [
+    {
+      "id": "P1",
+      "severity": "mandatory",
+      "file": "docs/engineering/stage3-geometry-repair-c283/REPORT.md",
+      "text": "'Measures and resources' says every revision is within RS at 'at most 1,339,304 tessellation units'; RESULT-CHECKS.json gives 1,375,405 at revisions 15 to 17 (mixed plain and dished wheel sets). Correct to 'at most 1,375,405 tessellation units (revisions 15 to 17; 1,339,304 at the judged revision)'."
+    },
+    {
+      "id": "P2",
+      "severity": "mandatory",
+      "file": "docs/engineering/stage3-geometry-repair-c283/REPORT.md; docs/engineering/stage3-geometry-repair-c283/REQUIREMENTS-AUDIT.md",
+      "text": "Both say two frozen check scripts changed after the sessions (REPORT 'Changes after the sessions'; REQUIREMENTS-AUDIT REQ-019). FREEZE-CHECK.json and freeze_record.py --check list four changed frozen files (checks/exercises.py, checks/result_checks.py, checks/test_result_checks.py, checks/freeze_record.py) and three added writers (write_outputs.py, write_revisions.py, result_table.py). Name all seven, each with its covering owner decision (17:22Z; 18:23Z; both decisions for freeze_record.py) or, for the writers, the statement that they add no criterion and have no decision."
+    },
+    {
+      "id": "P3",
+      "severity": "advisory",
+      "file": "docs/engineering/stage3-geometry-repair-c283/REPORT.md",
+      "text": "The largest car bound 0.8933 mm is at revisions 20 and 21 (both 0.8932866 mm), not revision 21 only. Say 'revisions 20 and 21'."
+    },
+    {
+      "id": "P4",
+      "severity": "advisory",
+      "file": "docs/engineering/stage3-geometry-repair-c283/REPORT.md",
+      "text": "'every judged GLB equals run 1's' holds for the 22 car revisions; run 1 recorded no enclosure GLB. Say 'every judged car GLB'."
+    },
+    {
+      "id": "P5",
+      "severity": "advisory",
+      "file": "docs/engineering/stage3-geometry-repair-c283/COVERAGE.json; docs/engineering/stage3-geometry-repair-c283/RESULTS.md",
+      "text": "control/CB and the RESULTS.md Geometry row cite CB's control from readiness configuration ex3, not the judged revision. Cite RESULT-CHECKS.json revisions[*].closing.controls.CB (fails as declared at all nine whole revisions; reproduced here) in RESULTS.md and REPORT.md 'Controls'; repoint the matrix entry in a later scope."
+    },
+    {
+      "id": "P6",
+      "severity": "advisory",
+      "file": "docs/engineering/stage3-geometry-repair-c283/evidence/DESTINATIONS.json; docs/engineering/stage3-geometry-repair-c283/REPORT.md",
+      "text": "unreal.glazing_and_lamps.observed omits that the rims read nearly black, that a small dark mark shows on the body side ahead of the front arch in the three-quarter capture, and that the front bumper face shows the same faint vertical banding as the tail's. Add them."
+    },
+    {
+      "id": "P7",
+      "severity": "advisory",
+      "file": "docs/engineering/stage3-geometry-repair-c283/VISUAL-ASSESSMENT.md; docs/engineering/stage3-geometry-repair-c283/evidence/VIEWS.json",
+      "text": "CRITERIA.md section 3 says each pair is one preview with compare_with; the judged pairs are separate renders under one stored camera. State the substitution where the pairs are described."
+    },
+    {
+      "id": "P8",
+      "severity": "advisory",
+      "file": "docs/engineering/stage3-geometry-repair-c283/checks/freeze_record.py",
+      "text": "--check takes each change's justification from a DECIDED table inside the changed script itself, so it certifies itself; the reviewer compared it with OWNER-DECISIONS.md by hand (they agree). Keep the decision table outside the checked script in a later scope."
+    },
+    {
+      "id": "P9",
+      "severity": "advisory",
+      "file": "docs/engineering/stage3-geometry-repair-c283/evidence/COVERAGE-JUDGED.json; docs/engineering/stage3-geometry-repair-c283/RESULTS.md",
+      "text": "20 wildcard entries read 'not applicable' because a wildcard takes the worst state of its matches and the partial revisions are not applicable, hiding that each row passed at every revision where it applies. Disclosed, and RESULTS.md 'Where each row ran' compensates; in a later scope evaluate such entries over the applicable revisions."
+    }
+  ],
+  "open_mandatory_findings": [
+    "P1",
+    "P2"
+  ],
+  "accepts": false,
+  "accepts_meaning": "The records state the rebuilt and rerun result faithfully, apart from the open mandatory findings. It is not a judgment that stage 3's gate passes.",
+  "effort": {
+    "start_utc": "2026-12-05T20:34:03Z",
+    "end_utc": "2026-12-05T21:05:22Z"
+  }
+}

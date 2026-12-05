@@ -1,0 +1,584 @@
+{
+ "schema": "ontokin.c283.destinations/1",
+ "task": "TASK-034",
+ "code_revision": "a3121d14188038c9bb72961b601d23bcb8925069",
+ "judged_revision": "sha256:6597917a413f8479c024a529e66f59fd21248dd083f8607096ea87b59f54cdb7",
+ "glb_sha256": "sha256:3a2d575b9d0fa73e476e8adf8992fdc2ca3ce03b18c434c2ffa2f9457859a6a5",
+ "inputs": {
+  "glb": "OntoKin-local/c283/destinations/exterior.glb (result-1/configurations/19-paint-red-055)",
+  "blender": "OntoKin-local/c283/destinations/BLENDER-READING.json",
+  "web": "OntoKin-local/c283/destinations/WEB-READING.json and web-viewer.json (web-viewer.png)",
+  "unreal": "OntoKin-local/c283/unreal/import-1",
+  "unreal_notice": "announced 2026-12-05T18:30:04Z in a message of its own; started 2026-12-05T18:30:08Z"
+ },
+ "dimensions_mm": {
+  "revision": "sha256:6597917a413f8479c024a529e66f59fd21248dd083f8607096ea87b59f54cdb7",
+  "read_by": "inspect car parameters through the concise interface, metres times 1000",
+  "wheelbase": 2700,
+  "front_overhang": 850,
+  "rear_overhang": 850,
+  "body_width": 1800,
+  "overall_height": 1450,
+  "ground_clearance": 140
+ },
+ "order": [
+  "blender",
+  "web",
+  "unreal"
+ ],
+ "glb_declares": {
+  "glazing_alpha": [
+   1.0
+  ]
+ },
+ "tolerances": {
+  "extents_m": 0.0005,
+  "factors": 1e-06
+ },
+ "blender": {
+  "reading": {
+   "blender_version": "5.2.5 LTS",
+   "importer": "io_import_scene_gltf2 (default settings)",
+   "axis_note": "Blender's importer converts glTF's +Y up to Blender's +Z up: (x, y, z) in glTF is (x, -z, y) in Blender",
+   "meshes": 25
+  },
+  "extents": {
+   "result": "passed",
+   "nodes_compared": 25,
+   "nodes_in_glb": 25,
+   "largest_node_box_difference_m": 3.513169799518323e-07,
+   "overall": {
+    "length_m": {
+     "destination_m": 4.4,
+     "source_m": 4.4,
+     "difference_m": 0.0,
+     "within_E1": true
+    },
+    "width_m": {
+     "destination_m": 1.8,
+     "source_m": 1.8,
+     "difference_m": -0.0,
+     "within_E1": true
+    },
+    "height_m": {
+     "destination_m": 1.45,
+     "source_m": 1.45,
+     "difference_m": 0.0,
+     "within_E1": true
+    },
+    "lowest_m": {
+     "destination_m": 0.14,
+     "source_m": 0.14,
+     "difference_m": 0.0,
+     "within_E1": true
+    }
+   }
+  },
+  "identities": {
+   "result": "passed",
+   "glb_nodes_with_identity": 33,
+   "found": 33,
+   "missing": [],
+   "extra": []
+  },
+  "material_factors": {
+   "result": "passed",
+   "nodes": 25,
+   "differing": []
+  },
+  "glazing_and_lamps": {
+   "result": "passed",
+   "parts": {
+    "car.glazing.left": [
+     {
+      "name": "glass",
+      "alpha": 1.0,
+      "render_method": "DITHERED",
+      "blend_method": "HASHED",
+      "transmission": 0.0,
+      "emission_strength": 0.0
+     }
+    ],
+    "car.glazing.right": [
+     {
+      "name": "glass.001",
+      "alpha": 1.0,
+      "render_method": "DITHERED",
+      "blend_method": "HASHED",
+      "transmission": 0.0,
+      "emission_strength": 0.0
+     }
+    ],
+    "car.head_lamps.left": [
+     {
+      "name": "lamp-clear",
+      "alpha": 1.0,
+      "render_method": "DITHERED",
+      "blend_method": "HASHED",
+      "transmission": 0.0,
+      "emission_strength": 0.0
+     }
+    ],
+    "car.head_lamps.right": [
+     {
+      "name": "lamp-clear.001",
+      "alpha": 1.0,
+      "render_method": "DITHERED",
+      "blend_method": "HASHED",
+      "transmission": 0.0,
+      "emission_strength": 0.0
+     }
+    ],
+    "car.rear_window": [
+     {
+      "name": "glass.002",
+      "alpha": 1.0,
+      "render_method": "DITHERED",
+      "blend_method": "HASHED",
+      "transmission": 0.0,
+      "emission_strength": 0.0
+     },
+     {
+      "name": "glass.003",
+      "alpha": 1.0,
+      "render_method": "DITHERED",
+      "blend_method": "HASHED",
+      "transmission": 0.0,
+      "emission_strength": 0.0
+     }
+    ],
+    "car.tail_lamps.left": [
+     {
+      "name": "lamp-red",
+      "alpha": 1.0,
+      "render_method": "DITHERED",
+      "blend_method": "HASHED",
+      "transmission": 0.0,
+      "emission_strength": 0.0
+     }
+    ],
+    "car.tail_lamps.right": [
+     {
+      "name": "lamp-red.001",
+      "alpha": 1.0,
+      "render_method": "DITHERED",
+      "blend_method": "HASHED",
+      "transmission": 0.0,
+      "emission_strength": 0.0
+     }
+    ],
+    "car.windshield": [
+     {
+      "name": "glass.004",
+      "alpha": 1.0,
+      "render_method": "DITHERED",
+      "blend_method": "HASHED",
+      "transmission": 0.0,
+      "emission_strength": 0.0
+     },
+     {
+      "name": "glass.005",
+      "alpha": 1.0,
+      "render_method": "DITHERED",
+      "blend_method": "HASHED",
+      "transmission": 0.0,
+      "emission_strength": 0.0
+     }
+    ]
+   },
+   "glazing_opaque": true,
+   "lamps_without_emission": true,
+   "observed": "Blender 5.2.5's glTF importer read the judged GLB into an empty scene: 25 mesh objects, each with its ontokin identity as a custom property, its materials as Principled BSDF factors; the glazing imported opaque (alpha 1) and the lamps without emission, as the GLB declares."
+  }
+ },
+ "web": {
+  "reading": {
+   "runtime": "headless Chromium (Playwright, pinned) with three.js GLTFLoader from tools/node_modules",
+   "three_revision": "180",
+   "browser_version": "141.0.7390.37",
+   "page_errors": [],
+   "glb_is_delivered_glb": true
+  },
+  "viewer": {
+   "glb_sha256": "3a2d575b9d0fa73e476e8adf8992fdc2ca3ce03b18c434c2ffa2f9457859a6a5",
+   "screenshot": "web-viewer.png",
+   "screenshot_sha256": "0d3852eebc3f1d6675e5057feb03a6e1e4d53332ec7b94aa7f4c0c2d867716ce",
+   "load_status": "Three.js loaded \u00b7 no conformance report",
+   "page_errors": [],
+   "viewer": "examples/visual/viewer.html (hemisphere light and two directional lights, no environment map, no tone mapping)"
+  },
+  "viewer_glb_is_delivered_glb": true,
+  "extents": {
+   "result": "passed",
+   "nodes_compared": 25,
+   "nodes_in_glb": 25,
+   "largest_node_box_difference_m": 1.1102230246251565e-16,
+   "overall": {
+    "length_m": {
+     "destination_m": 4.4,
+     "source_m": 4.4,
+     "difference_m": 0.0,
+     "within_E1": true
+    },
+    "width_m": {
+     "destination_m": 1.8,
+     "source_m": 1.8,
+     "difference_m": -0.0,
+     "within_E1": true
+    },
+    "height_m": {
+     "destination_m": 1.45,
+     "source_m": 1.45,
+     "difference_m": 0.0,
+     "within_E1": true
+    },
+    "lowest_m": {
+     "destination_m": 0.14,
+     "source_m": 0.14,
+     "difference_m": 0.0,
+     "within_E1": true
+    }
+   }
+  },
+  "identities": {
+   "result": "passed",
+   "glb_nodes_with_identity": 33,
+   "found": 33,
+   "missing": [],
+   "note": "three.js removes the dots from node names; identities are matched by element identity"
+  },
+  "material_factors": {
+   "result": "passed",
+   "nodes": 25,
+   "differing": [],
+   "note": "three.js holds a glTF base colour factor as its linear colour, unchanged"
+  },
+  "glazing_and_lamps": {
+   "result": "passed",
+   "parts": {
+    "(('closed-exterior', 'closed-exterior', 'car', 'glazing', 'left'), 'entry/closed-exterior/definitions/side-glass-left')": [
+     {
+      "name": "glass",
+      "opacity": 1,
+      "transparent": false,
+      "transmission": null,
+      "emissive": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "(('closed-exterior', 'closed-exterior', 'car', 'glazing', 'right'), 'entry/closed-exterior/definitions/side-glass-right')": [
+     {
+      "name": "glass",
+      "opacity": 1,
+      "transparent": false,
+      "transmission": null,
+      "emissive": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "(('closed-exterior', 'closed-exterior', 'car', 'head-lamps', 'left'), 'entry/closed-exterior/definitions/head-lamp')": [
+     {
+      "name": "lamp-clear",
+      "opacity": 1,
+      "transparent": false,
+      "transmission": null,
+      "emissive": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "(('closed-exterior', 'closed-exterior', 'car', 'head-lamps', 'right'), 'entry/closed-exterior/definitions/head-lamp')": [
+     {
+      "name": "lamp-clear",
+      "opacity": 1,
+      "transparent": false,
+      "transmission": null,
+      "emissive": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "(('closed-exterior', 'closed-exterior', 'car', 'rear-window'), 'entry/closed-exterior/definitions/rear-window')": [
+     {
+      "name": "glass",
+      "opacity": 1,
+      "transparent": false,
+      "transmission": null,
+      "emissive": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "glass",
+      "opacity": 1,
+      "transparent": false,
+      "transmission": null,
+      "emissive": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "(('closed-exterior', 'closed-exterior', 'car', 'tail-lamps', 'left'), 'entry/closed-exterior/definitions/tail-lamp')": [
+     {
+      "name": "lamp-red",
+      "opacity": 1,
+      "transparent": false,
+      "transmission": null,
+      "emissive": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "(('closed-exterior', 'closed-exterior', 'car', 'tail-lamps', 'right'), 'entry/closed-exterior/definitions/tail-lamp')": [
+     {
+      "name": "lamp-red",
+      "opacity": 1,
+      "transparent": false,
+      "transmission": null,
+      "emissive": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "(('closed-exterior', 'closed-exterior', 'car', 'windshield'), 'entry/closed-exterior/definitions/windshield')": [
+     {
+      "name": "glass",
+      "opacity": 1,
+      "transparent": false,
+      "transmission": null,
+      "emissive": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "glass",
+      "opacity": 1,
+      "transparent": false,
+      "transmission": null,
+      "emissive": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "glazing_opaque": true,
+   "lamps_without_emission": true,
+   "observed": "The offline viewer (examples/visual/viewer.html, three.js r180) shows the whole car in dark red with opaque dark grey-blue glazing, white head lamps without glow and dark wheels, with no page error; the viewer draws its own yellow selection box around one part, which is the viewer's, not the GLB's."
+  }
+ },
+ "unreal": {
+  "run": {
+   "editor_sha256": "029ddb22b14b6d935716cb2efb5afa6befa5907b4ddf0a1d54654eddea70608b",
+   "editor_matches_c278_pin": true,
+   "runner_exit": 0,
+   "project_unchanged": false,
+   "project_files_added": [
+    "Config/DefaultInput.ini",
+    "DerivedDataCache/VT/TEXTURE_7C16439390E24F1F9468894FB4D4BC55_VTCHUNK02D4C3BCAD7DFA48AB32B8281FB06B8B83DB6275",
+    "DerivedDataCache/VT/TEXTURE_7C16439390E24F1F9468894FB4D4BC55_VTCHUNK38740DBD4108040D6985AA56705D97D46F27920C",
+    "DerivedDataCache/VT/TEXTURE_7C16439390E24F1F9468894FB4D4BC55_VTCHUNK84C05FFC339C0CEFE446DED1628C0AFB5362331E",
+    "DerivedDataCache/VT/TEXTURE_7C16439390E24F1F9468894FB4D4BC55_VTCHUNKC0393DE8C5B4673D99D1BECB92AA8C1F72FEB491",
+    "DerivedDataCache/VT/TEXTURE_7C16439390E24F1F9468894FB4D4BC55_VTCHUNKD2DAB16BFF152507817E734DBB935160EA97A322"
+   ],
+   "glb_sha256": "3a2d575b9d0fa73e476e8adf8992fdc2ca3ce03b18c434c2ffa2f9457859a6a5",
+   "ddc": "OntoKin-local/c283/ddc"
+  },
+  "engine_version": "5.8.4-58902052+++UE5+Release-5.8",
+  "glb_is_delivered_glb": true,
+  "renders": [
+   "exterior-front-lit.png",
+   "exterior-side-lit.png",
+   "exterior-rear-lit.png",
+   "exterior-three-quarter-lit.png"
+  ],
+  "extents": {
+   "result": "passed",
+   "under_declared_conversion": {
+    "length_m": {
+     "engine_m": 4.4,
+     "source_m": 4.4,
+     "difference_m": 0.0,
+     "within_E1": true
+    },
+    "width_m": {
+     "engine_m": 1.8,
+     "source_m": 1.8,
+     "difference_m": 0.0,
+     "within_E1": true
+    },
+    "height_m": {
+     "engine_m": 1.45,
+     "source_m": 1.45,
+     "difference_m": 0.0,
+     "within_E1": true
+    },
+    "lowest_m": {
+     "engine_m": 0.14,
+     "source_m": 0.14,
+     "difference_m": 0.0,
+     "within_E1": true
+    }
+   },
+   "mirrored_control": {
+    "conversion": "engine Y negated",
+    "objects_not_found": 13,
+    "fails_as_it_should": true
+   }
+  },
+  "identities": {
+   "result": "passed",
+   "parts": 25,
+   "problems": []
+  },
+  "material_factors": {
+   "result": "passed",
+   "parts": 25,
+   "differing": [],
+   "note": "the engine merges primitives with equal materials into one slot; sets are compared"
+  },
+  "glazing_and_lamps": {
+   "result": "passed",
+   "parts": {
+    "closed-exterior/closed-exterior/car/glazing/left": {
+     "path": "car.glazing.left",
+     "blend_mode": [
+      "<BlendMode.BLEND_OPAQUE: 0>"
+     ],
+     "emissive": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    "closed-exterior/closed-exterior/car/glazing/right": {
+     "path": "car.glazing.right",
+     "blend_mode": [
+      "<BlendMode.BLEND_OPAQUE: 0>"
+     ],
+     "emissive": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    "closed-exterior/closed-exterior/car/head-lamps/left": {
+     "path": "car.head_lamps.left",
+     "blend_mode": [
+      "<BlendMode.BLEND_OPAQUE: 0>"
+     ],
+     "emissive": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    "closed-exterior/closed-exterior/car/head-lamps/right": {
+     "path": "car.head_lamps.right",
+     "blend_mode": [
+      "<BlendMode.BLEND_OPAQUE: 0>"
+     ],
+     "emissive": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    "closed-exterior/closed-exterior/car/rear-window": {
+     "path": "car.rear_window",
+     "blend_mode": [
+      "<BlendMode.BLEND_OPAQUE: 0>"
+     ],
+     "emissive": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    "closed-exterior/closed-exterior/car/tail-lamps/left": {
+     "path": "car.tail_lamps.left",
+     "blend_mode": [
+      "<BlendMode.BLEND_OPAQUE: 0>"
+     ],
+     "emissive": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    "closed-exterior/closed-exterior/car/tail-lamps/right": {
+     "path": "car.tail_lamps.right",
+     "blend_mode": [
+      "<BlendMode.BLEND_OPAQUE: 0>"
+     ],
+     "emissive": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    "closed-exterior/closed-exterior/car/windshield": {
+     "path": "car.windshield",
+     "blend_mode": [
+      "<BlendMode.BLEND_OPAQUE: 0>"
+     ],
+     "emissive": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   },
+   "glazing_opaque": true,
+   "lamps_without_emission": true,
+   "observed": "The whole car in four lit captures, with opaque dark glazing, white head lamps and red tail lamps, none glowing. The rear capture shows thin, bright, curved streaks beside the right tail lamp and faint vertical striations on the tail's face, the marks that C280's to C282's Unreal captures showed and that Blender and the web viewer do not show on the same GLB; the three-quarter capture shows a pale sheen across the nose's face. The editor's run rewrote the project's DefaultEngine.ini, as in C282."
+  }
+ },
+ "physics": "none: no engine physics enters the scope",
+ "passed": true
+}

@@ -1,0 +1,95 @@
+{
+ "schema": "ontokin.c283.regenerate-record/1",
+ "task": "TASK-037",
+ "requirements": [
+  "REQ-033",
+  "REQ-003"
+ ],
+ "command": "TMPDIR=\u2026 .venv/bin/python -B docs/engineering/stage3-geometry-repair-c283/regenerate.py --output ../OntoKin-local/c283/regenerate/regenerate-1",
+ "checkout": "a fresh detached checkout ../OntoKin-worktrees/c283-check at ea45fdaf, with its own .venv (python-verification ready, made by tools/bootstrap_local.py) and the pinned Blender 5.2.5 beside the clone",
+ "checkout_revision": "ea45fdaf2e0334cb7211fffd16c51320285d77a4",
+ "started_at": "2026-12-05T19:26:31Z",
+ "finished_at": "2026-12-05T19:27:49Z",
+ "manifest": "evidence/OUTPUTS.json (committed in ea45fdaf)",
+ "raw_record": {
+  "location": "OntoKin-local/c283/regenerate/regenerate-1/REGENERATE.json",
+  "sha256": "20c20cffc413ee2a7e88087b687b1e7ff0e3fa72783f61400e5b61cf375cd9d1"
+ },
+ "digest_comparison": "every digest compared without its sha256: prefix; GLB and sidecar byte for byte against OUTPUTS.json regeneration; the views by their binding (GLB hash and settings), their image bytes reported",
+ "results": {
+  "closed-exterior": {
+   "produced": {
+    "revision": "sha256:9b4fd609c220a06ce5e25499c694ce7c773e7ab063527d24b32a52541074bbf3",
+    "glb": "b2652ce887bc94bba44a934d6bd440ade5234ac27d761465032850ab0739b846",
+    "semantic": "764940abd6fac2e1c5564dd2c0c4b73e8fb24ad149ef42dc058d2300995bb6e6"
+   },
+   "problems": [],
+   "views_byte_identical": {}
+  },
+  "closed-exterior-engineering": {
+   "produced": {
+    "revision": "sha256:204726d8c44f01fa958b591d90e4fb80652b608f0b99cde264be993b4d8b38bc",
+    "glb": "d5e6ce7f32a9dbb210335a2bb9fb797e86be5666c31b8e27e85c96a1d9ace7ce",
+    "semantic": "ec06f331595f378e3e1c17af01521e76055767c6181194c655b51bf30ecff00a"
+   },
+   "problems": [],
+   "views_byte_identical": {}
+  },
+  "instrument-enclosure-fine": {
+   "produced": {
+    "revision": "sha256:62e0ffc61ac810b1f8fb8e45ef054744b27edfbb24872f2e7be5495c1bb0283e",
+    "glb": "97c7eb3a6fe4a5bef95a14feaf7a854ea454b8d3afd044c7fa147de8f5874b5e",
+    "semantic": "ff11af8df190e70601dba39addf516b3912a969c067079f411b36a642d596e98"
+   },
+   "problems": [],
+   "views_byte_identical": {}
+  },
+  "judged": {
+   "produced": {
+    "revision": "sha256:6597917a413f8479c024a529e66f59fd21248dd083f8607096ea87b59f54cdb7",
+    "glb": "3a2d575b9d0fa73e476e8adf8992fdc2ca3ce03b18c434c2ffa2f9457859a6a5",
+    "semantic": "4a2d08fc765a229ce4d28512957e796ebcc05baf4f9fbe69c56b395c4f2e73ff",
+    "views": {
+     "glb_sha256": "sha256:3a2d575b9d0fa73e476e8adf8992fdc2ca3ce03b18c434c2ffa2f9457859a6a5",
+     "settings_sha256": "sha256:475b35626c102f509fe2ee1a593722f73be55197d17746563a3259fcf3b07abd",
+     "image_sha256": "27c0df483ad8b739b860ba4c9f723ea5d33dbf0fd41474d4bb75b4633a108a5f",
+     "framing": "kept"
+    },
+    "highlight": {
+     "glb_sha256": "sha256:3a2d575b9d0fa73e476e8adf8992fdc2ca3ce03b18c434c2ffa2f9457859a6a5",
+     "settings_sha256": "sha256:a807d2a5f01cd435ac964a75ca4d1b241bffbe871f60db41708c97fe8002f47c",
+     "image_sha256": "sha256:51cdbd40bb1347b80cad6380c6e80198090874f192c0d772297423a9a54866bb"
+    }
+   },
+   "problems": [],
+   "views_byte_identical": {
+    "views": true,
+    "highlight": true
+   }
+  }
+ },
+ "passed": true,
+ "c282_at_candidate": {
+  "command": ".venv/bin/python -B docs/engineering/stage3-static-exterior-c282/regenerate.py --output ../OntoKin-local/c283/c282-at-candidate/check-ea45fdaf --no-views",
+  "checkout_revision": "ea45fdaf2e0334cb7211fffd16c51320285d77a4",
+  "started_at": "2026-12-05T19:28:05Z",
+  "finished_at": "2026-12-05T19:28:42Z",
+  "raw_record": {
+   "location": "OntoKin-local/c283/c282-at-candidate/check-ea45fdaf/REGENERATE.json",
+   "sha256": "f48aba91e659d8e3e898c1dcb133e3a282b8c2ceda11f9ac6d77d564410ffa1e"
+  },
+  "judged": {
+   "revision": "sha256:3dc401e06daad27c941ed0d0a5a6c651a0df0292ef3a8e72e7841d6670bccfaa",
+   "glb": "abb80e81ea52cea841e4a107741912a7961c43672fe7586154444dc96ab1f0bf",
+   "semantic": "ffa460fc1d49c93917f637b3cec6bdd26af61e2f5d4f78e05e39379f70acc643",
+   "skipped": "views (--no-views)"
+  },
+  "expected_from_c282_report": {
+   "glb": "abb80e81ea52cea841e4a107741912a7961c43672fe7586154444dc96ab1f0bf",
+   "semantic": "ffa460fc1d49c93917f637b3cec6bdd26af61e2f5d4f78e05e39379f70acc643"
+  },
+  "equal": true,
+  "every_project_matches_c282_manifest": true,
+  "note": "C282's unchanged regenerate.py compares each of its projects with C282's own OUTPUTS.json; an earlier run of it at 17:52Z (c282-at-candidate/REGENERATE.json) gave the same result"
+ }
+}

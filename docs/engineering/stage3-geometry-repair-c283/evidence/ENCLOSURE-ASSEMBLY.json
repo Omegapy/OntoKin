@@ -1,0 +1,464 @@
+{
+ "schema": "ontokin.c283.enclosure-assembly/1",
+ "task": "TASK-021 (the readiness run; TASK-015's first run is this file's earlier version in Git)",
+ "requirement": [
+  "REQ-013",
+  "REQ-014",
+  "REQ-022"
+ ],
+ "code_revision": "1bda6f0360b8b1f9e709375a61d93ab5b41611fb",
+ "bundle_sha256": "sha256:6ab78ebd8464661fc634d5e8db1dd1912d90e54a87f60d202984c339aafd4700",
+ "case_divisions": [
+  13,
+  13
+ ],
+ "revisions": {
+  "starting": "sha256:62e0ffc61ac810b1f8fb8e45ef054744b27edfbb24872f2e7be5495c1bb0283e",
+  "assembled": "sha256:2b3a27ae0fada83dd1406207d1d72abb0d20add1205244ea2191b94b036124ab",
+  "widened": "sha256:0eca39bb4b5a5298f2919098828a0b62e723b43587886008d9929ca1cb0472b3",
+  "replaced": "sha256:6e202feeca8ab7d2706e83015f3c6efe86aaf8345bc955be7c6c9e388102734f"
+ },
+ "steps": [
+  {
+   "step": "instantiate case",
+   "operation": "instantiate",
+   "accepted": true,
+   "revision": "sha256:1db7d123b15f204ffc0810430dd305f0420896961e32236bb4a2f266a1fae8ac",
+   "error": null
+  },
+  {
+   "step": "instantiate display_glass",
+   "operation": "instantiate",
+   "accepted": true,
+   "revision": "sha256:a6306e8ac0d36b0304ef882cf4baa7a21832ddb5b9669c0c159d115d6e57fd5c",
+   "error": null
+  },
+  {
+   "step": "instantiate knob_upper",
+   "operation": "instantiate",
+   "accepted": true,
+   "revision": "sha256:a068f6ad7988b752c02a378d48e04352048e40d16baba1a2626a8d3e694cf3f8",
+   "error": null
+  },
+  {
+   "step": "instantiate knob_lower",
+   "operation": "instantiate",
+   "accepted": true,
+   "revision": "sha256:2b3a27ae0fada83dd1406207d1d72abb0d20add1205244ea2191b94b036124ab",
+   "error": null
+  },
+  {
+   "step": "width 240 -> 300 mm",
+   "operation": "edit",
+   "accepted": true,
+   "revision": "sha256:0eca39bb4b5a5298f2919098828a0b62e723b43587886008d9929ca1cb0472b3",
+   "error": null
+  },
+  {
+   "step": "replace knob_upper by KnobPointer",
+   "operation": "replace",
+   "accepted": true,
+   "revision": "sha256:6e202feeca8ab7d2706e83015f3c6efe86aaf8345bc955be7c6c9e388102734f",
+   "error": null
+  }
+ ],
+ "states": {
+  "assembled": {
+   "revision": "sha256:2b3a27ae0fada83dd1406207d1d72abb0d20add1205244ea2191b94b036124ab",
+   "glb_sha256": "sha256:70e530511f8cb798e7623c3a03988686ecf81e0b9dde85783c5dd04223da46e4",
+   "glb_bytes": 333796,
+   "sidecar_names_revision": true,
+   "bounds": [
+    {
+     "object": "enclosure.case",
+     "region": "case",
+     "bound_m": 0.0006999644970414201,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true,
+     "observed_max_m": 2.3533841305337946e-05,
+     "observation_within_bound": true
+    },
+    {
+     "object": "enclosure.case",
+     "region": "case:cap-first",
+     "bound_m": 0.0003116508875739645,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true
+    },
+    {
+     "object": "enclosure.case",
+     "region": "case:cap-last",
+     "bound_m": 0.0003116508875739645,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true
+    },
+    {
+     "object": "enclosure.display_glass",
+     "region": "display-glass",
+     "bound_m": 1.0000000000364291e-06,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true,
+     "observed_max_m": 1.221895217196306e-09,
+     "observation_within_bound": true
+    },
+    {
+     "object": "enclosure.display_glass",
+     "region": "display-glass:cap-first",
+     "bound_m": 1.0000000000052041e-06,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true
+    },
+    {
+     "object": "enclosure.display_glass",
+     "region": "display-glass:cap-last",
+     "bound_m": 1.0000000000052041e-06,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true
+    },
+    {
+     "object": "enclosure.knob_lower",
+     "region": "knob-dome",
+     "bound_m": 0.00022738914642780045,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true,
+     "observed_max_m": 9.161987167962336e-05,
+     "observation_within_bound": true
+    },
+    {
+     "object": "enclosure.knob_upper",
+     "region": "knob-dome",
+     "bound_m": 0.00022738914642780045,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true,
+     "observed_max_m": 9.161987167962336e-05,
+     "observation_within_bound": true
+    }
+   ],
+   "largest_bound_mm": 0.6999644970414202,
+   "rows": {
+    "T2": {
+     "passed": true,
+     "largest_bound_mm": 0.6999644970414202,
+     "target_mm": 1.0
+    },
+    "GLB": {
+     "passed": true
+    },
+    "normals": {
+     "passed": true
+    },
+    "khronos": {
+     "passed": true,
+     "validator_version": "2.0.0-dev.3.10",
+     "errors": 0,
+     "warnings": 0
+    },
+    "RS": {
+     "passed": true,
+     "tessellation": {
+      "tessellation_units": 21857,
+      "units_limit": 4000000,
+      "triangles_scene": 11838,
+      "triangles_scene_limit": 2000000,
+      "largest_geometry_triangles": 7982,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 262272,
+      "memory_limit": 268435456,
+      "glb_bytes": 333796,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     "requests_within_ceiling": true
+    }
+   }
+  },
+  "widened": {
+   "revision": "sha256:0eca39bb4b5a5298f2919098828a0b62e723b43587886008d9929ca1cb0472b3",
+   "glb_sha256": "sha256:fce1081df9e52ae2e70725c84b19881046e9cc09af4e309acb7477fe5dd65ffb",
+   "glb_bytes": 333796,
+   "sidecar_names_revision": true,
+   "bounds": [
+    {
+     "object": "enclosure.case",
+     "region": "case",
+     "bound_m": 0.0009218579881656806,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true,
+     "observed_max_m": 2.3533841305337946e-05,
+     "observation_within_bound": true
+    },
+    {
+     "object": "enclosure.case",
+     "region": "case:cap-first",
+     "bound_m": 0.0003116508875739645,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true
+    },
+    {
+     "object": "enclosure.case",
+     "region": "case:cap-last",
+     "bound_m": 0.0003116508875739645,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true
+    },
+    {
+     "object": "enclosure.display_glass",
+     "region": "display-glass",
+     "bound_m": 1.0000000000260208e-06,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true,
+     "observed_max_m": 1.2218952179912534e-09,
+     "observation_within_bound": true
+    },
+    {
+     "object": "enclosure.display_glass",
+     "region": "display-glass:cap-first",
+     "bound_m": 1.0000000000052041e-06,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true
+    },
+    {
+     "object": "enclosure.display_glass",
+     "region": "display-glass:cap-last",
+     "bound_m": 1.0000000000052041e-06,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true
+    },
+    {
+     "object": "enclosure.knob_lower",
+     "region": "knob-dome",
+     "bound_m": 0.00022738914642780045,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true,
+     "observed_max_m": 9.161987167962336e-05,
+     "observation_within_bound": true
+    },
+    {
+     "object": "enclosure.knob_upper",
+     "region": "knob-dome",
+     "bound_m": 0.00022738914642780045,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true,
+     "observed_max_m": 9.161987167962336e-05,
+     "observation_within_bound": true
+    }
+   ],
+   "largest_bound_mm": 0.9218579881656805,
+   "rows": {
+    "T2": {
+     "passed": true,
+     "largest_bound_mm": 0.9218579881656805,
+     "target_mm": 1.0
+    },
+    "GLB": {
+     "passed": true
+    },
+    "normals": {
+     "passed": true
+    },
+    "khronos": {
+     "passed": true,
+     "validator_version": "2.0.0-dev.3.10",
+     "errors": 0,
+     "warnings": 0
+    },
+    "RS": {
+     "passed": true,
+     "tessellation": {
+      "tessellation_units": 21857,
+      "units_limit": 4000000,
+      "triangles_scene": 11838,
+      "triangles_scene_limit": 2000000,
+      "largest_geometry_triangles": 7982,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 262272,
+      "memory_limit": 268435456,
+      "glb_bytes": 333796,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     "requests_within_ceiling": true
+    }
+   }
+  },
+  "replaced": {
+   "revision": "sha256:6e202feeca8ab7d2706e83015f3c6efe86aaf8345bc955be7c6c9e388102734f",
+   "glb_sha256": "sha256:4b31e60fec19917ebe99a0582490f409365f9ac6b95f9aaae56dd5a829ffc48f",
+   "glb_bytes": 346012,
+   "sidecar_names_revision": true,
+   "bounds": [
+    {
+     "object": "enclosure.case",
+     "region": "case",
+     "bound_m": 0.0009218579881656806,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true,
+     "observed_max_m": 2.3533841305337946e-05,
+     "observation_within_bound": true
+    },
+    {
+     "object": "enclosure.case",
+     "region": "case:cap-first",
+     "bound_m": 0.0003116508875739645,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true
+    },
+    {
+     "object": "enclosure.case",
+     "region": "case:cap-last",
+     "bound_m": 0.0003116508875739645,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true
+    },
+    {
+     "object": "enclosure.display_glass",
+     "region": "display-glass",
+     "bound_m": 1.0000000000260208e-06,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true,
+     "observed_max_m": 1.2218952179912534e-09,
+     "observation_within_bound": true
+    },
+    {
+     "object": "enclosure.display_glass",
+     "region": "display-glass:cap-first",
+     "bound_m": 1.0000000000052041e-06,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true
+    },
+    {
+     "object": "enclosure.display_glass",
+     "region": "display-glass:cap-last",
+     "bound_m": 1.0000000000052041e-06,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true
+    },
+    {
+     "object": "enclosure.knob_lower",
+     "region": "knob-dome",
+     "bound_m": 0.00022738914642780045,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true,
+     "observed_max_m": 9.161987167962336e-05,
+     "observation_within_bound": true
+    },
+    {
+     "object": "enclosure.knob_upper_pointer",
+     "region": "knob-pointer",
+     "bound_m": 0.00011669563435046134,
+     "tolerance_m": 0.001,
+     "bound_within_tolerance": true,
+     "observed_max_m": 1.926842251443505e-05,
+     "observation_within_bound": true
+    }
+   ],
+   "largest_bound_mm": 0.9218579881656805,
+   "rows": {
+    "T2": {
+     "passed": true,
+     "largest_bound_mm": 0.9218579881656805,
+     "target_mm": 1.0
+    },
+    "GLB": {
+     "passed": true
+    },
+    "normals": {
+     "passed": true
+    },
+    "khronos": {
+     "passed": true,
+     "validator_version": "2.0.0-dev.3.10",
+     "errors": 0,
+     "warnings": 0
+    },
+    "RS": {
+     "passed": true,
+     "tessellation": {
+      "tessellation_units": 27100,
+      "units_limit": 4000000,
+      "triangles_scene": 12222,
+      "triangles_scene_limit": 2000000,
+      "largest_geometry_triangles": 7982,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 325200,
+      "memory_limit": 268435456,
+      "glb_bytes": 346012,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     "requests_within_ceiling": true
+    }
+   }
+  }
+ },
+ "operations": {
+  "harness": "docs/engineering/stage3-first-shell-c279/measure/measure_edit.py (unchanged), ordinary mode",
+  "ceiling": {
+   "max_operations": 100000,
+   "max_elapsed_ms": 30000
+  },
+  "requests": [
+   {
+    "request": "create",
+    "status": "succeeded",
+    "operations": 3676,
+    "elapsed_s": 0.0329,
+    "within_ceiling": true
+   },
+   {
+    "request": "instantiate case",
+    "status": "succeeded",
+    "operations": 12095,
+    "elapsed_s": 0.1662,
+    "within_ceiling": true
+   },
+   {
+    "request": "instantiate display_glass",
+    "status": "succeeded",
+    "operations": 14713,
+    "elapsed_s": 0.1049,
+    "within_ceiling": true
+   },
+   {
+    "request": "instantiate knob_upper",
+    "status": "succeeded",
+    "operations": 16082,
+    "elapsed_s": 0.1298,
+    "within_ceiling": true
+   },
+   {
+    "request": "instantiate knob_lower",
+    "status": "succeeded",
+    "operations": 16922,
+    "elapsed_s": 0.1251,
+    "within_ceiling": true
+   },
+   {
+    "request": "width 240 -> 300 mm",
+    "status": "succeeded",
+    "operations": 17482,
+    "elapsed_s": 0.2161,
+    "within_ceiling": true
+   },
+   {
+    "request": "replace knob_upper",
+    "status": "succeeded",
+    "operations": 17503,
+    "elapsed_s": 0.1465,
+    "within_ceiling": true
+   },
+   {
+    "request": "export",
+    "status": "succeeded",
+    "operations": 11492,
+    "elapsed_s": 0.1093,
+    "within_ceiling": true
+   }
+  ],
+  "largest_operations": 17503,
+  "passed": true
+ },
+ "parts_after": 5,
+ "passed": true,
+ "command": "TMPDIR=... .venv/bin/python -B docs/engineering/stage3-geometry-repair-c283/checks/enclosure_source.py --assemble OntoKin-local/c283/enclosure-readiness-1 --tools TOOLS --record FILE"
+}

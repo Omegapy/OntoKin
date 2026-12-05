@@ -1,0 +1,5617 @@
+{
+ "schema": "ontokin.c283.exercises/1",
+ "task": "TASK-032",
+ "code_revision": "22969f375575417fcbc73d531cca819be97426cb",
+ "tree_clean": true,
+ "store": "the store of the last car session, read from a copy",
+ "sessions": [
+  {
+   "session": 1,
+   "location_label": "OntoKin-local/c283/sessions/session-1/"
+  },
+  {
+   "session": 2,
+   "location_label": "OntoKin-local/c283/sessions/session-2/"
+  },
+  {
+   "session": 3,
+   "location_label": "OntoKin-local/c283/sessions/session-3/"
+  },
+  {
+   "session": 4,
+   "location_label": "OntoKin-local/c283/sessions/session-4/"
+  }
+ ],
+ "declarations": "evidence/EXERCISE-DECLARATIONS.json",
+ "declarations_sha256": "7a8c1ba39b37631c95d995062da9853fcec4b1bd964886d186a2560edc6fa3bc",
+ "tolerances": {
+  "T6_m": 1e-05,
+  "value_relative": 1e-09
+ },
+ "wall_seconds": 142.7,
+ "passed": {
+  "1": false,
+  "2": false,
+  "3": false,
+  "4": false,
+  "5": false
+ },
+ "structural_successes": [],
+ "two_structural_successes": false,
+ "exercises": [
+  {
+   "exercise": 1,
+   "name": "dependent dimension change",
+   "before": "sha256:74af3150ea7bf5e52b5b8d62b515262954633bd924005dec3adefe753f31211b",
+   "after": "sha256:40520d956a25be98fa68934053df235ef1305bc54221256e70a0beea054c310e",
+   "objects": {
+    "cabin": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.10000014305114746,
+      "materials_equal": true
+     },
+     "changed": true,
+     "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+     "declared": "expected_to_change",
+     "parameters": {
+      "front_axle_station": {
+       "declared": [
+        3450.0,
+        3550.0
+       ],
+       "store": [
+        3.45,
+        3.5500000000000003
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "front_bumper": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.10000038146972656,
+      "materials_equal": true
+     },
+     "changed": true,
+     "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+     "declared": "expected_to_change",
+     "parameters": {
+      "front_axle_station": {
+       "declared": [
+        3450.0,
+        3550.0
+       ],
+       "store": [
+        3.45,
+        3.5500000000000003
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "glazing": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.059999942779541016,
+      "materials_equal": true
+     },
+     "changed": true,
+     "declared": "neither",
+     "matches": false,
+     "finding": "changed although neither declared nor named; it passes only if the stored source shows it follows from the edited value through a binding"
+    },
+    "head_lamps": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.10000000000000142,
+      "materials_equal": true
+     },
+     "changed": true,
+     "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+     "declared": "expected_to_change",
+     "parameters": {
+      "front_axle_station": {
+       "declared": [
+        3450.0,
+        3550.0
+       ],
+       "store": [
+        3.45,
+        3.5500000000000003
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "hood": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.10000014305114746,
+      "materials_equal": true
+     },
+     "changed": true,
+     "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+     "declared": "expected_to_change",
+     "parameters": {
+      "front_axle_station": {
+       "declared": [
+        3450.0,
+        3550.0
+       ],
+       "store": [
+        3.45,
+        3.5500000000000003
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "rear_bumper": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "rear_quarter": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "rear_window": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "tail_lamps": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "wheel_front_left": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.10000000000000009,
+      "materials_equal": true
+     },
+     "changed": true,
+     "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+     "declared": "expected_to_change",
+     "parameters": {
+      "axle_station": {
+       "declared": [
+        3450.0,
+        3550.0
+       ],
+       "store": [
+        3.45,
+        3.5500000000000003
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "wheel_front_right": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.10000000000000009,
+      "materials_equal": true
+     },
+     "changed": true,
+     "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+     "declared": "expected_to_change",
+     "parameters": {
+      "axle_station": {
+       "declared": [
+        3450.0,
+        3550.0
+       ],
+       "store": [
+        3.45,
+        3.5500000000000003
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "wheel_rear_left": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "wheel_rear_right": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "windshield": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.10000014305114746,
+      "materials_equal": true
+     },
+     "changed": true,
+     "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+     "declared": "expected_to_change",
+     "parameters": {
+      "front_axle_station": {
+       "declared": [
+        3450.0,
+        3550.0
+       ],
+       "store": [
+        3.45,
+        3.5500000000000003
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    }
+   },
+   "car": {
+    "wheelbase": {
+     "declared": [
+      2600.0,
+      2700.0
+     ],
+     "store": [
+      2.6,
+      2.7
+     ],
+     "matches": true
+    },
+    "overall_length": {
+     "declared": [
+      4300.0,
+      4400.0
+     ],
+     "store": [
+      4.3,
+      4.4
+     ],
+     "matches": true
+    },
+    "front_axle_station": {
+     "declared": [
+      3450.0,
+      3550.0
+     ],
+     "store": [
+      3.45,
+      3.5500000000000003
+     ],
+     "matches": true
+    },
+    "other_values_changed": []
+   },
+   "declared_parts_missing": [
+    "side_glazing"
+   ],
+   "car_matches": true,
+   "passed": false,
+   "summary": {
+    "cabin": "changed (as declared)",
+    "front_bumper": "changed (as declared)",
+    "glazing": "changed (NOT as declared)",
+    "head_lamps": "changed (as declared)",
+    "hood": "changed (as declared)",
+    "rear_bumper": "unchanged (as declared)",
+    "rear_quarter": "unchanged (as declared)",
+    "rear_window": "unchanged (as declared)",
+    "tail_lamps": "unchanged (as declared)",
+    "wheel_front_left": "changed (as declared)",
+    "wheel_front_right": "changed (as declared)",
+    "wheel_rear_left": "unchanged (as declared)",
+    "wheel_rear_right": "unchanged (as declared)",
+    "windshield": "changed (as declared)"
+   },
+   "sessions": [
+    3
+   ],
+   "requests": [
+    {
+     "session": 3,
+     "call": 7,
+     "tool": "edit",
+     "request_id": "wheelbase-2700",
+     "arguments": {
+      "expected_revision": "sha256:74af3150ea7bf5e52b5b8d62b515262954633bd924005dec3adefe753f31211b",
+      "request_id": "wheelbase-2700",
+      "set": [
+       {
+        "path": "car.wheelbase",
+        "value": "2700[mm]"
+       }
+      ]
+     },
+     "base_revision": "sha256:74af3150ea7bf5e52b5b8d62b515262954633bd924005dec3adefe753f31211b",
+     "accepted_revision": "sha256:40520d956a25be98fa68934053df235ef1305bc54221256e70a0beea054c310e"
+    }
+   ],
+   "requests_form_one_line": true,
+   "counts_toward_two_structural_successes": true
+  },
+  {
+   "exercise": 2,
+   "name": "component replacement",
+   "before": "sha256:40520d956a25be98fa68934053df235ef1305bc54221256e70a0beea054c310e",
+   "after": "sha256:1c0a16f71bd0a58616df0f2873f854ba37d7b82374f1a9df2ff3ccb8755aca22",
+   "objects": {
+    "cabin": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "front_bumper": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "glazing": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "neither",
+     "matches": true,
+     "finding": null
+    },
+    "head_lamps": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "hood": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "rear_bumper": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "rear_quarter": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "rear_window": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "tail_lamps": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "windshield": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "wheel_front_left": {
+     "declared": "replaced",
+     "new_part": "wheel_front_left_dished",
+     "old_ended": true,
+     "old_class": "wheel-set",
+     "new_class": "wheel-set-dished",
+     "new_identity": true,
+     "values_carried": true,
+     "tire_mesh_kept": true,
+     "wheel_mesh_changed": true,
+     "tire": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "wheel": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.028000001795589924,
+      "materials_equal": true
+     },
+     "matches": true
+    },
+    "wheel_front_right": {
+     "declared": "replaced",
+     "new_part": "wheel_front_right_dished",
+     "old_ended": true,
+     "old_class": "wheel-set",
+     "new_class": "wheel-set-dished",
+     "new_identity": true,
+     "values_carried": true,
+     "tire_mesh_kept": true,
+     "wheel_mesh_changed": true,
+     "tire": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "wheel": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.028000001795589924,
+      "materials_equal": true
+     },
+     "matches": true
+    },
+    "wheel_rear_left": {
+     "declared": "replaced",
+     "new_part": "wheel_rear_left_dished",
+     "old_ended": true,
+     "old_class": "wheel-set",
+     "new_class": "wheel-set-dished",
+     "new_identity": true,
+     "values_carried": true,
+     "tire_mesh_kept": true,
+     "wheel_mesh_changed": true,
+     "tire": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "wheel": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.028000001795589924,
+      "materials_equal": true
+     },
+     "matches": true
+    },
+    "wheel_rear_right": {
+     "declared": "replaced",
+     "new_part": "wheel_rear_right_dished",
+     "old_ended": true,
+     "old_class": "wheel-set",
+     "new_class": "wheel-set-dished",
+     "new_identity": true,
+     "values_carried": true,
+     "tire_mesh_kept": true,
+     "wheel_mesh_changed": true,
+     "tire": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "wheel": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.028000001795589924,
+      "materials_equal": true
+     },
+     "matches": true
+    }
+   },
+   "car": {
+    "other_values_changed": []
+   },
+   "declared_parts_missing": [
+    "side_glazing"
+   ],
+   "car_matches": true,
+   "passed": false,
+   "summary": {
+    "cabin": "unchanged (as declared)",
+    "front_bumper": "unchanged (as declared)",
+    "glazing": "unchanged (as declared)",
+    "head_lamps": "unchanged (as declared)",
+    "hood": "unchanged (as declared)",
+    "rear_bumper": "unchanged (as declared)",
+    "rear_quarter": "unchanged (as declared)",
+    "rear_window": "unchanged (as declared)",
+    "tail_lamps": "unchanged (as declared)",
+    "windshield": "unchanged (as declared)",
+    "wheel_front_left": "changed (as declared)",
+    "wheel_front_right": "changed (as declared)",
+    "wheel_rear_left": "changed (as declared)",
+    "wheel_rear_right": "changed (as declared)"
+   },
+   "sessions": [
+    3
+   ],
+   "requests": [
+    {
+     "session": 3,
+     "call": 16,
+     "tool": "replace",
+     "request_id": "replace-wfl-dished",
+     "arguments": {
+      "assembly": "car",
+      "part": "wheel_front_left",
+      "component": "WheelSetDished",
+      "name": "wheel_front_left_dished",
+      "expected_revision": "sha256:40520d956a25be98fa68934053df235ef1305bc54221256e70a0beea054c310e",
+      "request_id": "replace-wfl-dished"
+     },
+     "base_revision": "sha256:40520d956a25be98fa68934053df235ef1305bc54221256e70a0beea054c310e",
+     "accepted_revision": "sha256:bc4adeaa9ba52dec4d49edbae855c9a9f7c17b433757e609bb9cbc827c345a00"
+    },
+    {
+     "session": 3,
+     "call": 17,
+     "tool": "replace",
+     "request_id": "replace-wfr-dished",
+     "arguments": {
+      "assembly": "car",
+      "part": "wheel_front_right",
+      "component": "WheelSetDished",
+      "name": "wheel_front_right_dished",
+      "expected_revision": "sha256:bc4adeaa9ba52dec4d49edbae855c9a9f7c17b433757e609bb9cbc827c345a00",
+      "request_id": "replace-wfr-dished"
+     },
+     "base_revision": "sha256:bc4adeaa9ba52dec4d49edbae855c9a9f7c17b433757e609bb9cbc827c345a00",
+     "accepted_revision": "sha256:c7ad518d9996ff3bb03180db2d72d3ae8dfaeb033761252b1b275f44b901fbda"
+    },
+    {
+     "session": 3,
+     "call": 18,
+     "tool": "replace",
+     "request_id": "replace-wrl-dished",
+     "arguments": {
+      "assembly": "car",
+      "part": "wheel_rear_left",
+      "component": "WheelSetDished",
+      "name": "wheel_rear_left_dished",
+      "expected_revision": "sha256:c7ad518d9996ff3bb03180db2d72d3ae8dfaeb033761252b1b275f44b901fbda",
+      "request_id": "replace-wrl-dished"
+     },
+     "base_revision": "sha256:c7ad518d9996ff3bb03180db2d72d3ae8dfaeb033761252b1b275f44b901fbda",
+     "accepted_revision": "sha256:a152d13f5753c920c74e913064318ff70102bf2156be0070d93917a1ebcf41bd"
+    },
+    {
+     "session": 3,
+     "call": 19,
+     "tool": "replace",
+     "request_id": "replace-wrr-dished",
+     "arguments": {
+      "assembly": "car",
+      "part": "wheel_rear_right",
+      "component": "WheelSetDished",
+      "name": "wheel_rear_right_dished",
+      "expected_revision": "sha256:a152d13f5753c920c74e913064318ff70102bf2156be0070d93917a1ebcf41bd",
+      "request_id": "replace-wrr-dished"
+     },
+     "base_revision": "sha256:a152d13f5753c920c74e913064318ff70102bf2156be0070d93917a1ebcf41bd",
+     "accepted_revision": "sha256:1c0a16f71bd0a58616df0f2873f854ba37d7b82374f1a9df2ff3ccb8755aca22"
+    }
+   ],
+   "requests_form_one_line": true,
+   "request_differences": {
+    "parts_replaced": [
+     "wheel_front_left",
+     "wheel_front_right",
+     "wheel_rear_left",
+     "wheel_rear_right"
+    ],
+    "four_wheel_sets_once_each": true,
+    "names_as_declared": true,
+    "set_as_declared": true,
+    "set_sent": {
+     "wheel_front_left": 0,
+     "wheel_front_right": 0,
+     "wheel_rear_left": 0,
+     "wheel_rear_right": 0
+    },
+    "note": "the declared request sends no set (replace carries the bound values); a set sent again is recorded; the values carried are judged from the store either way"
+   },
+   "counts_toward_two_structural_successes": true
+  },
+  {
+   "exercise": 3,
+   "name": "localized appearance change",
+   "before": "sha256:1c0a16f71bd0a58616df0f2873f854ba37d7b82374f1a9df2ff3ccb8755aca22",
+   "after": "sha256:6597917a413f8479c024a529e66f59fd21248dd083f8607096ea87b59f54cdb7",
+   "objects": {
+    "cabin": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": false
+     },
+     "changed": true,
+     "mesh_expected": "material base color changes to the declared colour; positions within T6",
+     "after_base_colors": [
+      [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ]
+     ],
+     "declared": "expected_to_change",
+     "parameters": {
+      "paint": {
+       "declared": [
+        "rgba(0.1, 0.22, 0.42, 1)",
+        "rgba(0.55, 0.08, 0.06, 1)"
+       ],
+       "store": [
+        [
+         0.1,
+         0.22,
+         0.42,
+         1.0
+        ],
+        [
+         0.55,
+         0.08,
+         0.06,
+         1.0
+        ]
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "front_bumper": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": false
+     },
+     "changed": true,
+     "mesh_expected": "material base color changes to the declared colour; positions within T6",
+     "after_base_colors": [
+      [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ]
+     ],
+     "declared": "expected_to_change",
+     "parameters": {
+      "paint": {
+       "declared": [
+        "rgba(0.1, 0.22, 0.42, 1)",
+        "rgba(0.55, 0.08, 0.06, 1)"
+       ],
+       "store": [
+        [
+         0.1,
+         0.22,
+         0.42,
+         1.0
+        ],
+        [
+         0.55,
+         0.08,
+         0.06,
+         1.0
+        ]
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "glazing": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "neither",
+     "matches": true,
+     "finding": null
+    },
+    "head_lamps": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "hood": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": false
+     },
+     "changed": true,
+     "mesh_expected": "material base color changes to the declared colour; positions within T6",
+     "after_base_colors": [
+      [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ]
+     ],
+     "declared": "expected_to_change",
+     "parameters": {
+      "paint": {
+       "declared": [
+        "rgba(0.1, 0.22, 0.42, 1)",
+        "rgba(0.55, 0.08, 0.06, 1)"
+       ],
+       "store": [
+        [
+         0.1,
+         0.22,
+         0.42,
+         1.0
+        ],
+        [
+         0.55,
+         0.08,
+         0.06,
+         1.0
+        ]
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "rear_bumper": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": false
+     },
+     "changed": true,
+     "mesh_expected": "material base color changes to the declared colour; positions within T6",
+     "after_base_colors": [
+      [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ]
+     ],
+     "declared": "expected_to_change",
+     "parameters": {
+      "paint": {
+       "declared": [
+        "rgba(0.1, 0.22, 0.42, 1)",
+        "rgba(0.55, 0.08, 0.06, 1)"
+       ],
+       "store": [
+        [
+         0.1,
+         0.22,
+         0.42,
+         1.0
+        ],
+        [
+         0.55,
+         0.08,
+         0.06,
+         1.0
+        ]
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "rear_quarter": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": false
+     },
+     "changed": true,
+     "mesh_expected": "material base color changes to the declared colour; positions within T6",
+     "after_base_colors": [
+      [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ]
+     ],
+     "declared": "expected_to_change",
+     "parameters": {
+      "paint": {
+       "declared": [
+        "rgba(0.1, 0.22, 0.42, 1)",
+        "rgba(0.55, 0.08, 0.06, 1)"
+       ],
+       "store": [
+        [
+         0.1,
+         0.22,
+         0.42,
+         1.0
+        ],
+        [
+         0.55,
+         0.08,
+         0.06,
+         1.0
+        ]
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "rear_window": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "tail_lamps": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "wheel_front_left_dished": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "wheel_front_right_dished": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "wheel_rear_left_dished": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "wheel_rear_right_dished": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "windshield": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    }
+   },
+   "car": {
+    "paint": {
+     "declared": [
+      "rgba(0.1, 0.22, 0.42, 1)",
+      "rgba(0.55, 0.08, 0.06, 1)"
+     ],
+     "store": [
+      [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ],
+      [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ]
+     ],
+     "matches": true
+    },
+    "other_values_changed": []
+   },
+   "declared_parts_missing": [
+    "side_glazing"
+   ],
+   "car_matches": true,
+   "passed": false,
+   "summary": {
+    "cabin": "changed (as declared)",
+    "front_bumper": "changed (as declared)",
+    "glazing": "unchanged (as declared)",
+    "head_lamps": "unchanged (as declared)",
+    "hood": "changed (as declared)",
+    "rear_bumper": "changed (as declared)",
+    "rear_quarter": "changed (as declared)",
+    "rear_window": "unchanged (as declared)",
+    "tail_lamps": "unchanged (as declared)",
+    "wheel_front_left_dished": "unchanged (as declared)",
+    "wheel_front_right_dished": "unchanged (as declared)",
+    "wheel_rear_left_dished": "unchanged (as declared)",
+    "wheel_rear_right_dished": "unchanged (as declared)",
+    "windshield": "unchanged (as declared)"
+   },
+   "sessions": [
+    3
+   ],
+   "requests": [
+    {
+     "session": 3,
+     "call": 26,
+     "tool": "edit",
+     "request_id": "paint-red-055",
+     "arguments": {
+      "expected_revision": "sha256:1c0a16f71bd0a58616df0f2873f854ba37d7b82374f1a9df2ff3ccb8755aca22",
+      "request_id": "paint-red-055",
+      "set": [
+       {
+        "path": "car.paint",
+        "value": "rgba(0.55, 0.08, 0.06, 1)"
+       }
+      ]
+     },
+     "base_revision": "sha256:1c0a16f71bd0a58616df0f2873f854ba37d7b82374f1a9df2ff3ccb8755aca22",
+     "accepted_revision": "sha256:6597917a413f8479c024a529e66f59fd21248dd083f8607096ea87b59f54cdb7"
+    }
+   ],
+   "requests_form_one_line": true,
+   "counts_toward_two_structural_successes": false
+  },
+  {
+   "exercise": 4,
+   "name": "invalid edit and recovery",
+   "before": "sha256:6597917a413f8479c024a529e66f59fd21248dd083f8607096ea87b59f54cdb7",
+   "after": "sha256:29db844c124bf4d3e9c22b22540a07e6a290e37fa4cad51ff3e8f92c458fa38e",
+   "objects": {
+    "cabin": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.04999995231628418,
+      "materials_equal": true
+     },
+     "changed": true,
+     "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+     "declared": "expected_to_change",
+     "parameters": {
+      "roof_height": {
+       "declared": [
+        1450.0,
+        1500.0
+       ],
+       "store": [
+        1.45,
+        1.5
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "front_bumper": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "glazing": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.04999995231628418,
+      "materials_equal": true
+     },
+     "changed": true,
+     "declared": "neither",
+     "matches": false,
+     "finding": "changed although neither declared nor named; it passes only if the stored source shows it follows from the edited value through a binding"
+    },
+    "head_lamps": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "hood": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "rear_bumper": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "rear_quarter": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.04999995231628418,
+      "materials_equal": true
+     },
+     "changed": true,
+     "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+     "declared": "expected_to_change",
+     "parameters": {
+      "roof_height": {
+       "declared": [
+        1450.0,
+        1500.0
+       ],
+       "store": [
+        1.45,
+        1.5
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "rear_window": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.04999995231628418,
+      "materials_equal": true
+     },
+     "changed": true,
+     "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+     "declared": "expected_to_change",
+     "parameters": {
+      "roof_height": {
+       "declared": [
+        1450.0,
+        1500.0
+       ],
+       "store": [
+        1.45,
+        1.5
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "tail_lamps": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "wheel_front_left_dished": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "wheel_front_right_dished": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "wheel_rear_left_dished": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "wheel_rear_right_dished": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "windshield": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.04999995231628418,
+      "materials_equal": true
+     },
+     "changed": true,
+     "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+     "declared": "expected_to_change",
+     "parameters": {
+      "roof_height": {
+       "declared": [
+        1450.0,
+        1500.0
+       ],
+       "store": [
+        1.45,
+        1.5
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    }
+   },
+   "car": {
+    "overall_height": {
+     "declared": [
+      1450.0,
+      1500.0
+     ],
+     "store": [
+      1.45,
+      1.5
+     ],
+     "matches": true
+    },
+    "roof_height": {
+     "declared": [
+      1450.0,
+      1500.0
+     ],
+     "store": [
+      1.45,
+      1.5
+     ],
+     "matches": true
+    },
+    "other_values_changed": []
+   },
+   "declared_parts_missing": [
+    "side_glazing"
+   ],
+   "car_matches": true,
+   "passed": false,
+   "summary": {
+    "cabin": "changed (as declared)",
+    "front_bumper": "unchanged (as declared)",
+    "glazing": "changed (NOT as declared)",
+    "head_lamps": "unchanged (as declared)",
+    "hood": "unchanged (as declared)",
+    "rear_bumper": "unchanged (as declared)",
+    "rear_quarter": "changed (as declared)",
+    "rear_window": "changed (as declared)",
+    "tail_lamps": "unchanged (as declared)",
+    "wheel_front_left_dished": "unchanged (as declared)",
+    "wheel_front_right_dished": "unchanged (as declared)",
+    "wheel_rear_left_dished": "unchanged (as declared)",
+    "wheel_rear_right_dished": "unchanged (as declared)",
+    "windshield": "changed (as declared)"
+   },
+   "sessions": [
+    4
+   ],
+   "requests": [
+    {
+     "session": 4,
+     "call": 5,
+     "tool": "edit",
+     "request_id": "h1500-mm",
+     "arguments": {
+      "expected_revision": "sha256:6597917a413f8479c024a529e66f59fd21248dd083f8607096ea87b59f54cdb7",
+      "request_id": "h1500-mm",
+      "set": [
+       {
+        "path": "car.overall_height",
+        "value": "1500[mm]"
+       }
+      ]
+     },
+     "base_revision": "sha256:6597917a413f8479c024a529e66f59fd21248dd083f8607096ea87b59f54cdb7",
+     "accepted_revision": "sha256:29db844c124bf4d3e9c22b22540a07e6a290e37fa4cad51ff3e8f92c458fa38e"
+    }
+   ],
+   "requests_form_one_line": true,
+   "refusal": {
+    "session": 4,
+    "call": 4,
+    "request": {
+     "expected_revision": "sha256:6597917a413f8479c024a529e66f59fd21248dd083f8607096ea87b59f54cdb7",
+     "request_id": "h1500-nounit",
+     "set": [
+      {
+       "path": "car.overall_height",
+       "value": "1500"
+      }
+     ]
+    },
+    "outcome": "refused",
+    "reason": "invalid_candidate",
+    "base_revision": "sha256:6597917a413f8479c024a529e66f59fd21248dd083f8607096ea87b59f54cdb7",
+    "accepted_revision_named": "sha256:6597917a413f8479c024a529e66f59fd21248dd083f8607096ea87b59f54cdb7",
+    "candidate_revision": "sha256:bb9cce8d3cfce2abd379fba2b8a9513d2793118b2558556773faa7dc8e6b6951",
+    "diagnostic_codes": [
+     "OKL-E-UNIT"
+    ],
+    "diagnostics": [
+     {
+      "code": "OKL-E-UNIT",
+      "message": "Expected Length, received Int.",
+      "at": "main.ok:65548-65552",
+      "repair": "Use a value with the required type, dimension, and frame.",
+      "details": {
+       "actual": "Int",
+       "expected": "Length"
+      }
+     }
+    ],
+    "next": "Read the diagnostics; the accepted revision is unchanged.",
+    "verified": {
+     "sequence": 4870,
+     "state": "rejected",
+     "accepted_before": "sha256:6597917a413f8479c024a529e66f59fd21248dd083f8607096ea87b59f54cdb7",
+     "accepted_after": "sha256:6597917a413f8479c024a529e66f59fd21248dd083f8607096ea87b59f54cdb7",
+     "accepted_unchanged": true,
+     "candidate_never_accepted": true,
+     "diagnostic_codes": [
+      "OKL-E-UNIT"
+     ]
+    },
+    "rejected_candidate_in_store": {
+     "source_sha256": "35130e552b842f0c61333f6755f834ee84619440750e7cd9953ef48145b7403c",
+     "bytes": 84489,
+     "accepted_once": false,
+     "source_gives_its_revision": true
+    },
+    "accepted_source": {
+     "source_sha256": "a2e4aafa2afd559d773a27a72183016471c26a54676f5c1a7c7bc8248eda3262",
+     "bytes": 84493,
+     "accepted_once": true,
+     "source_gives_its_revision": true
+    },
+    "passed": true
+   },
+   "recovery_passed": false,
+   "counts_toward_two_structural_successes": true
+  },
+  {
+   "exercise": 5,
+   "name": "stale revision and recovery",
+   "before": "sha256:29db844c124bf4d3e9c22b22540a07e6a290e37fa4cad51ff3e8f92c458fa38e",
+   "after": "sha256:51957683cbb988b620e84a474be6a0f0ed240038e23bea270f49beb413a6ca10",
+   "objects": {
+    "cabin": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.01000000536441803,
+      "materials_equal": true
+     },
+     "changed": true,
+     "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+     "declared": "expected_to_change",
+     "parameters": {
+      "ground_clearance": {
+       "declared": [
+        140.0,
+        150.0
+       ],
+       "store": [
+        0.14,
+        0.15
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "front_bumper": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.01000000536441803,
+      "materials_equal": true
+     },
+     "changed": true,
+     "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+     "declared": "expected_to_change",
+     "parameters": {
+      "ground_clearance": {
+       "declared": [
+        140.0,
+        150.0
+       ],
+       "store": [
+        0.14,
+        0.15
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "glazing": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "neither",
+     "matches": true,
+     "finding": null
+    },
+    "head_lamps": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "hood": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.01000000536441803,
+      "materials_equal": true
+     },
+     "changed": true,
+     "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+     "declared": "expected_to_change",
+     "parameters": {
+      "ground_clearance": {
+       "declared": [
+        140.0,
+        150.0
+       ],
+       "store": [
+        0.14,
+        0.15
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "rear_bumper": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.01000000536441803,
+      "materials_equal": true
+     },
+     "changed": true,
+     "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+     "declared": "expected_to_change",
+     "parameters": {
+      "ground_clearance": {
+       "declared": [
+        140.0,
+        150.0
+       ],
+       "store": [
+        0.14,
+        0.15
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "rear_quarter": {
+     "store_changed": true,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.01000000536441803,
+      "materials_equal": true
+     },
+     "changed": true,
+     "mesh_expected": "the delivered geometry follows (moves or changes beyond T6)",
+     "declared": "expected_to_change",
+     "parameters": {
+      "ground_clearance": {
+       "declared": [
+        140.0,
+        150.0
+       ],
+       "store": [
+        0.14,
+        0.15
+       ],
+       "matches": true
+      }
+     },
+     "identity_kept": true,
+     "matches": true
+    },
+    "rear_window": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "tail_lamps": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "wheel_front_left_dished": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "wheel_front_right_dished": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "wheel_rear_left_dished": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "wheel_rear_right_dished": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    },
+    "windshield": {
+     "store_changed": false,
+     "mesh": {
+      "same_nodes": true,
+      "same_vertex_counts": true,
+      "largest_move_m": 0.0,
+      "materials_equal": true
+     },
+     "changed": false,
+     "declared": "must_stay",
+     "identity_kept": true,
+     "values_kept": true,
+     "matches": true
+    }
+   },
+   "car": {
+    "ground_clearance": {
+     "declared": [
+      140.0,
+      150.0
+     ],
+     "store": [
+      0.14,
+      0.15
+     ],
+     "matches": true
+    },
+    "underside_height": {
+     "declared": [
+      140.0,
+      150.0
+     ],
+     "store": [
+      0.14,
+      0.15
+     ],
+     "matches": true
+    },
+    "other_values_changed": []
+   },
+   "declared_parts_missing": [
+    "side_glazing"
+   ],
+   "car_matches": true,
+   "passed": false,
+   "summary": {
+    "cabin": "changed (as declared)",
+    "front_bumper": "changed (as declared)",
+    "glazing": "unchanged (as declared)",
+    "head_lamps": "unchanged (as declared)",
+    "hood": "changed (as declared)",
+    "rear_bumper": "changed (as declared)",
+    "rear_quarter": "changed (as declared)",
+    "rear_window": "unchanged (as declared)",
+    "tail_lamps": "unchanged (as declared)",
+    "wheel_front_left_dished": "unchanged (as declared)",
+    "wheel_front_right_dished": "unchanged (as declared)",
+    "wheel_rear_left_dished": "unchanged (as declared)",
+    "wheel_rear_right_dished": "unchanged (as declared)",
+    "windshield": "unchanged (as declared)"
+   },
+   "sessions": [
+    4
+   ],
+   "requests": [
+    {
+     "session": 4,
+     "call": 12,
+     "tool": "edit",
+     "request_id": "gc150-current",
+     "arguments": {
+      "expected_revision": "sha256:29db844c124bf4d3e9c22b22540a07e6a290e37fa4cad51ff3e8f92c458fa38e",
+      "request_id": "gc150-current",
+      "set": [
+       {
+        "path": "car.ground_clearance",
+        "value": "150[mm]"
+       }
+      ]
+     },
+     "base_revision": "sha256:29db844c124bf4d3e9c22b22540a07e6a290e37fa4cad51ff3e8f92c458fa38e",
+     "accepted_revision": "sha256:51957683cbb988b620e84a474be6a0f0ed240038e23bea270f49beb413a6ca10"
+    }
+   ],
+   "requests_form_one_line": true,
+   "refusal": {
+    "session": 4,
+    "call": 11,
+    "request": {
+     "expected_revision": "sha256:6597917a413f8479c024a529e66f59fd21248dd083f8607096ea87b59f54cdb7",
+     "request_id": "gc150-stale",
+     "set": [
+      {
+       "path": "car.ground_clearance",
+       "value": "150[mm]"
+      }
+     ]
+    },
+    "outcome": "refused",
+    "reason": "stale_revision",
+    "base_revision": "sha256:6597917a413f8479c024a529e66f59fd21248dd083f8607096ea87b59f54cdb7",
+    "accepted_revision_named": "sha256:29db844c124bf4d3e9c22b22540a07e6a290e37fa4cad51ff3e8f92c458fa38e",
+    "candidate_revision": null,
+    "diagnostic_codes": [
+     "OKL-E-REVISION"
+    ],
+    "diagnostics": [
+     {
+      "code": "OKL-E-REVISION",
+      "message": "The edit's expected revision is stale.",
+      "repair": "Correct the reported condition and validate the complete candidate again."
+     }
+    ],
+    "next": "Inspect the accepted revision and edit against accepted_revision.",
+    "verified": {
+     "sequence": 5167,
+     "state": "rejected",
+     "accepted_before": "sha256:29db844c124bf4d3e9c22b22540a07e6a290e37fa4cad51ff3e8f92c458fa38e",
+     "accepted_after": "sha256:29db844c124bf4d3e9c22b22540a07e6a290e37fa4cad51ff3e8f92c458fa38e",
+     "accepted_unchanged": true,
+     "candidate_never_accepted": true,
+     "diagnostic_codes": [
+      "OKL-E-REVISION"
+     ]
+    },
+    "calls_between": [],
+    "recovered_against_named_revision": true,
+    "passed": true
+   },
+   "recovery_passed": false,
+   "counts_toward_two_structural_successes": false
+  }
+ ],
+ "revisions": {
+  "sha256:74af3150ea7bf5e52b5b8d62b515262954633bd924005dec3adefe753f31211b": {
+   "store": {
+    "revision": "sha256:74af3150ea7bf5e52b5b8d62b515262954633bd924005dec3adefe753f31211b",
+    "objects": {
+     "car": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car"
+      ],
+      "class": "entry/closed-exterior/definitions/car-exterior"
+     },
+     "car.cabin": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "cabin"
+      ],
+      "class": "entry/closed-exterior/definitions/cabin"
+     },
+     "car.front_bumper": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "front-bumper"
+      ],
+      "class": "entry/closed-exterior/definitions/front-bumper"
+     },
+     "car.front_bumper.closure_strip": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "front-bumper",
+       "closure-strip"
+      ],
+      "class": "entry/closed-exterior/definitions/closure-strip"
+     },
+     "car.front_bumper.floor_closure": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "front-bumper",
+       "floor-closure"
+      ],
+      "class": "entry/closed-exterior/definitions/floor-closure"
+     },
+     "car.glazing": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "glazing"
+      ],
+      "class": "entry/closed-exterior/definitions/side-glazing"
+     },
+     "car.glazing.left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "glazing",
+       "left"
+      ],
+      "class": "entry/closed-exterior/definitions/side-glass-left"
+     },
+     "car.glazing.right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "glazing",
+       "right"
+      ],
+      "class": "entry/closed-exterior/definitions/side-glass-right"
+     },
+     "car.head_lamps": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "head-lamps"
+      ],
+      "class": "entry/closed-exterior/definitions/head-lamps"
+     },
+     "car.head_lamps.left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "head-lamps",
+       "left"
+      ],
+      "class": "entry/closed-exterior/definitions/head-lamp"
+     },
+     "car.head_lamps.right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "head-lamps",
+       "right"
+      ],
+      "class": "entry/closed-exterior/definitions/head-lamp"
+     },
+     "car.hood": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "hood"
+      ],
+      "class": "entry/closed-exterior/definitions/hood"
+     },
+     "car.rear_bumper": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-bumper"
+      ],
+      "class": "entry/closed-exterior/definitions/rear-bumper"
+     },
+     "car.rear_bumper.closure_strip": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-bumper",
+       "closure-strip"
+      ],
+      "class": "entry/closed-exterior/definitions/closure-strip"
+     },
+     "car.rear_bumper.floor_closure": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-bumper",
+       "floor-closure"
+      ],
+      "class": "entry/closed-exterior/definitions/floor-closure"
+     },
+     "car.rear_quarter": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-quarter"
+      ],
+      "class": "entry/closed-exterior/definitions/rear-quarter"
+     },
+     "car.rear_window": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-window"
+      ],
+      "class": "entry/closed-exterior/definitions/rear-window"
+     },
+     "car.tail_lamps": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "tail-lamps"
+      ],
+      "class": "entry/closed-exterior/definitions/tail-lamps"
+     },
+     "car.tail_lamps.left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "tail-lamps",
+       "left"
+      ],
+      "class": "entry/closed-exterior/definitions/tail-lamp"
+     },
+     "car.tail_lamps.right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "tail-lamps",
+       "right"
+      ],
+      "class": "entry/closed-exterior/definitions/tail-lamp"
+     },
+     "car.wheel_front_left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-left"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set"
+     },
+     "car.wheel_front_left.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-left",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_front_left.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-left",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.wheel_front_right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-right"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set"
+     },
+     "car.wheel_front_right.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-right",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_front_right.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-right",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.wheel_rear_left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-left"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set"
+     },
+     "car.wheel_rear_left.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-left",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_rear_left.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-left",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.wheel_rear_right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-right"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set"
+     },
+     "car.wheel_rear_right.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-right",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_rear_right.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-right",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.windshield": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "windshield"
+      ],
+      "class": "entry/closed-exterior/definitions/windshield"
+     }
+    },
+    "values": {
+     "car": {
+      "wheelbase": 2.6,
+      "front_overhang": 0.85,
+      "rear_overhang": 0.85,
+      "body_width": 1.8,
+      "overall_height": 1.45,
+      "front_track": 1.55,
+      "rear_track": 1.55,
+      "ground_clearance": 0.14,
+      "tire_section_width": 0.205,
+      "tire_aspect_ratio": 0.55,
+      "rim_diameter_inches": 16.0,
+      "rim_diameter": 0.4064,
+      "tire_nominal_diameter": 0.6319,
+      "overall_length": 4.3,
+      "arch_crown_clearance": 0.045,
+      "arch_minimum_clearance": 0.02,
+      "tire_radius": 0.31595,
+      "hub_height": 0.31595,
+      "rear_axle_station": 0.85,
+      "front_axle_station": 3.45,
+      "front_wheel_offset": 0.775,
+      "rear_wheel_offset": 0.775,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "underside_height": 0.14,
+      "arch_radius": 0.36095,
+      "paint": [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ]
+     },
+     "car.cabin": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.45,
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "ground_clearance": 0.14,
+      "arch_radius": 0.36095,
+      "paint": [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ],
+      "greenhouse": 0.5299999999999999,
+      "cabin_start": 1.33095,
+      "cabin_length": 1.6381000000000001
+     },
+     "car.front_bumper": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.45,
+      "front_overhang": 0.85,
+      "half_width": 0.9,
+      "ground_clearance": 0.14,
+      "closure_gap": 0.00025,
+      "paint": [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ]
+     },
+     "car.glazing": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.45,
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "arch_radius": 0.36095
+     },
+     "car.head_lamps": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.45,
+      "front_overhang": 0.85,
+      "half_width": 0.9
+     },
+     "car.hood": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.45,
+      "front_overhang": 0.85,
+      "half_width": 0.9,
+      "ground_clearance": 0.14,
+      "arch_radius": 0.36095,
+      "tire_radius": 0.31595,
+      "arch_minimum_clearance": 0.02,
+      "paint": [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ],
+      "arch_leg": 0.3432838495567357
+     },
+     "car.rear_bumper": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "half_width": 0.9,
+      "ground_clearance": 0.14,
+      "closure_gap": 0.00025,
+      "paint": [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ]
+     },
+     "car.rear_quarter": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "ground_clearance": 0.14,
+      "arch_radius": 0.36095,
+      "tire_radius": 0.31595,
+      "arch_minimum_clearance": 0.02,
+      "paint": [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ],
+      "arch_leg": 0.3432838495567357,
+      "greenhouse": 0.5299999999999999
+     },
+     "car.rear_window": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "arch_radius": 0.36095,
+      "tire_radius": 0.31595,
+      "arch_minimum_clearance": 0.02,
+      "arch_leg": 0.3432838495567357,
+      "greenhouse": 0.5299999999999999
+     },
+     "car.tail_lamps": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "half_width": 0.9
+     },
+     "car.wheel_front_left": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 3.45,
+      "track_offset": 0.775,
+      "side": 1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.wheel_front_right": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 3.45,
+      "track_offset": 0.775,
+      "side": -1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.wheel_rear_left": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 0.85,
+      "track_offset": 0.775,
+      "side": 1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.wheel_rear_right": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 0.85,
+      "track_offset": 0.775,
+      "side": -1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.windshield": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.45,
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "arch_radius": 0.36095,
+      "greenhouse": 0.5299999999999999,
+      "cabin_start": 1.33095,
+      "cabin_length": 1.6381000000000001
+     }
+    }
+   },
+   "mesh_nodes": [
+    "car",
+    "car.cabin",
+    "car.front_bumper",
+    "car.front_bumper.closure_strip",
+    "car.front_bumper.floor_closure",
+    "car.glazing",
+    "car.glazing.left",
+    "car.glazing.right",
+    "car.head_lamps",
+    "car.head_lamps.left",
+    "car.head_lamps.right",
+    "car.hood",
+    "car.rear_bumper",
+    "car.rear_bumper.closure_strip",
+    "car.rear_bumper.floor_closure",
+    "car.rear_quarter",
+    "car.rear_window",
+    "car.tail_lamps",
+    "car.tail_lamps.left",
+    "car.tail_lamps.right",
+    "car.wheel_front_left",
+    "car.wheel_front_left.tire",
+    "car.wheel_front_left.wheel",
+    "car.wheel_front_right",
+    "car.wheel_front_right.tire",
+    "car.wheel_front_right.wheel",
+    "car.wheel_rear_left",
+    "car.wheel_rear_left.tire",
+    "car.wheel_rear_left.wheel",
+    "car.wheel_rear_right",
+    "car.wheel_rear_right.tire",
+    "car.wheel_rear_right.wheel",
+    "car.windshield"
+   ]
+  },
+  "sha256:40520d956a25be98fa68934053df235ef1305bc54221256e70a0beea054c310e": {
+   "store": {
+    "revision": "sha256:40520d956a25be98fa68934053df235ef1305bc54221256e70a0beea054c310e",
+    "objects": {
+     "car": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car"
+      ],
+      "class": "entry/closed-exterior/definitions/car-exterior"
+     },
+     "car.cabin": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "cabin"
+      ],
+      "class": "entry/closed-exterior/definitions/cabin"
+     },
+     "car.front_bumper": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "front-bumper"
+      ],
+      "class": "entry/closed-exterior/definitions/front-bumper"
+     },
+     "car.front_bumper.closure_strip": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "front-bumper",
+       "closure-strip"
+      ],
+      "class": "entry/closed-exterior/definitions/closure-strip"
+     },
+     "car.front_bumper.floor_closure": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "front-bumper",
+       "floor-closure"
+      ],
+      "class": "entry/closed-exterior/definitions/floor-closure"
+     },
+     "car.glazing": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "glazing"
+      ],
+      "class": "entry/closed-exterior/definitions/side-glazing"
+     },
+     "car.glazing.left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "glazing",
+       "left"
+      ],
+      "class": "entry/closed-exterior/definitions/side-glass-left"
+     },
+     "car.glazing.right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "glazing",
+       "right"
+      ],
+      "class": "entry/closed-exterior/definitions/side-glass-right"
+     },
+     "car.head_lamps": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "head-lamps"
+      ],
+      "class": "entry/closed-exterior/definitions/head-lamps"
+     },
+     "car.head_lamps.left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "head-lamps",
+       "left"
+      ],
+      "class": "entry/closed-exterior/definitions/head-lamp"
+     },
+     "car.head_lamps.right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "head-lamps",
+       "right"
+      ],
+      "class": "entry/closed-exterior/definitions/head-lamp"
+     },
+     "car.hood": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "hood"
+      ],
+      "class": "entry/closed-exterior/definitions/hood"
+     },
+     "car.rear_bumper": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-bumper"
+      ],
+      "class": "entry/closed-exterior/definitions/rear-bumper"
+     },
+     "car.rear_bumper.closure_strip": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-bumper",
+       "closure-strip"
+      ],
+      "class": "entry/closed-exterior/definitions/closure-strip"
+     },
+     "car.rear_bumper.floor_closure": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-bumper",
+       "floor-closure"
+      ],
+      "class": "entry/closed-exterior/definitions/floor-closure"
+     },
+     "car.rear_quarter": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-quarter"
+      ],
+      "class": "entry/closed-exterior/definitions/rear-quarter"
+     },
+     "car.rear_window": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-window"
+      ],
+      "class": "entry/closed-exterior/definitions/rear-window"
+     },
+     "car.tail_lamps": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "tail-lamps"
+      ],
+      "class": "entry/closed-exterior/definitions/tail-lamps"
+     },
+     "car.tail_lamps.left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "tail-lamps",
+       "left"
+      ],
+      "class": "entry/closed-exterior/definitions/tail-lamp"
+     },
+     "car.tail_lamps.right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "tail-lamps",
+       "right"
+      ],
+      "class": "entry/closed-exterior/definitions/tail-lamp"
+     },
+     "car.wheel_front_left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-left"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set"
+     },
+     "car.wheel_front_left.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-left",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_front_left.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-left",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.wheel_front_right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-right"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set"
+     },
+     "car.wheel_front_right.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-right",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_front_right.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-right",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.wheel_rear_left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-left"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set"
+     },
+     "car.wheel_rear_left.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-left",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_rear_left.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-left",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.wheel_rear_right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-right"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set"
+     },
+     "car.wheel_rear_right.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-right",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_rear_right.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-right",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.windshield": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "windshield"
+      ],
+      "class": "entry/closed-exterior/definitions/windshield"
+     }
+    },
+    "values": {
+     "car": {
+      "wheelbase": 2.7,
+      "front_overhang": 0.85,
+      "rear_overhang": 0.85,
+      "body_width": 1.8,
+      "overall_height": 1.45,
+      "front_track": 1.55,
+      "rear_track": 1.55,
+      "ground_clearance": 0.14,
+      "tire_section_width": 0.205,
+      "tire_aspect_ratio": 0.55,
+      "rim_diameter_inches": 16.0,
+      "rim_diameter": 0.4064,
+      "tire_nominal_diameter": 0.6319,
+      "overall_length": 4.4,
+      "arch_crown_clearance": 0.045,
+      "arch_minimum_clearance": 0.02,
+      "tire_radius": 0.31595,
+      "hub_height": 0.31595,
+      "rear_axle_station": 0.85,
+      "front_axle_station": 3.5500000000000003,
+      "front_wheel_offset": 0.775,
+      "rear_wheel_offset": 0.775,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "underside_height": 0.14,
+      "arch_radius": 0.36095,
+      "paint": [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ]
+     },
+     "car.cabin": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "ground_clearance": 0.14,
+      "arch_radius": 0.36095,
+      "paint": [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ],
+      "greenhouse": 0.5299999999999999,
+      "cabin_start": 1.33095,
+      "cabin_length": 1.7381000000000002
+     },
+     "car.front_bumper": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "front_overhang": 0.85,
+      "half_width": 0.9,
+      "ground_clearance": 0.14,
+      "closure_gap": 0.00025,
+      "paint": [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ]
+     },
+     "car.glazing": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "arch_radius": 0.36095
+     },
+     "car.head_lamps": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "front_overhang": 0.85,
+      "half_width": 0.9
+     },
+     "car.hood": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "front_overhang": 0.85,
+      "half_width": 0.9,
+      "ground_clearance": 0.14,
+      "arch_radius": 0.36095,
+      "tire_radius": 0.31595,
+      "arch_minimum_clearance": 0.02,
+      "paint": [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ],
+      "arch_leg": 0.3432838495567357
+     },
+     "car.rear_bumper": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "half_width": 0.9,
+      "ground_clearance": 0.14,
+      "closure_gap": 0.00025,
+      "paint": [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ]
+     },
+     "car.rear_quarter": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "ground_clearance": 0.14,
+      "arch_radius": 0.36095,
+      "tire_radius": 0.31595,
+      "arch_minimum_clearance": 0.02,
+      "paint": [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ],
+      "arch_leg": 0.3432838495567357,
+      "greenhouse": 0.5299999999999999
+     },
+     "car.rear_window": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "arch_radius": 0.36095,
+      "tire_radius": 0.31595,
+      "arch_minimum_clearance": 0.02,
+      "arch_leg": 0.3432838495567357,
+      "greenhouse": 0.5299999999999999
+     },
+     "car.tail_lamps": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "half_width": 0.9
+     },
+     "car.wheel_front_left": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 3.5500000000000003,
+      "track_offset": 0.775,
+      "side": 1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.wheel_front_right": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 3.5500000000000003,
+      "track_offset": 0.775,
+      "side": -1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.wheel_rear_left": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 0.85,
+      "track_offset": 0.775,
+      "side": 1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.wheel_rear_right": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 0.85,
+      "track_offset": 0.775,
+      "side": -1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.windshield": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "arch_radius": 0.36095,
+      "greenhouse": 0.5299999999999999,
+      "cabin_start": 1.33095,
+      "cabin_length": 1.7381000000000002
+     }
+    }
+   },
+   "mesh_nodes": [
+    "car",
+    "car.cabin",
+    "car.front_bumper",
+    "car.front_bumper.closure_strip",
+    "car.front_bumper.floor_closure",
+    "car.glazing",
+    "car.glazing.left",
+    "car.glazing.right",
+    "car.head_lamps",
+    "car.head_lamps.left",
+    "car.head_lamps.right",
+    "car.hood",
+    "car.rear_bumper",
+    "car.rear_bumper.closure_strip",
+    "car.rear_bumper.floor_closure",
+    "car.rear_quarter",
+    "car.rear_window",
+    "car.tail_lamps",
+    "car.tail_lamps.left",
+    "car.tail_lamps.right",
+    "car.wheel_front_left",
+    "car.wheel_front_left.tire",
+    "car.wheel_front_left.wheel",
+    "car.wheel_front_right",
+    "car.wheel_front_right.tire",
+    "car.wheel_front_right.wheel",
+    "car.wheel_rear_left",
+    "car.wheel_rear_left.tire",
+    "car.wheel_rear_left.wheel",
+    "car.wheel_rear_right",
+    "car.wheel_rear_right.tire",
+    "car.wheel_rear_right.wheel",
+    "car.windshield"
+   ]
+  },
+  "sha256:1c0a16f71bd0a58616df0f2873f854ba37d7b82374f1a9df2ff3ccb8755aca22": {
+   "store": {
+    "revision": "sha256:1c0a16f71bd0a58616df0f2873f854ba37d7b82374f1a9df2ff3ccb8755aca22",
+    "objects": {
+     "car": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car"
+      ],
+      "class": "entry/closed-exterior/definitions/car-exterior"
+     },
+     "car.cabin": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "cabin"
+      ],
+      "class": "entry/closed-exterior/definitions/cabin"
+     },
+     "car.front_bumper": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "front-bumper"
+      ],
+      "class": "entry/closed-exterior/definitions/front-bumper"
+     },
+     "car.front_bumper.closure_strip": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "front-bumper",
+       "closure-strip"
+      ],
+      "class": "entry/closed-exterior/definitions/closure-strip"
+     },
+     "car.front_bumper.floor_closure": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "front-bumper",
+       "floor-closure"
+      ],
+      "class": "entry/closed-exterior/definitions/floor-closure"
+     },
+     "car.glazing": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "glazing"
+      ],
+      "class": "entry/closed-exterior/definitions/side-glazing"
+     },
+     "car.glazing.left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "glazing",
+       "left"
+      ],
+      "class": "entry/closed-exterior/definitions/side-glass-left"
+     },
+     "car.glazing.right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "glazing",
+       "right"
+      ],
+      "class": "entry/closed-exterior/definitions/side-glass-right"
+     },
+     "car.head_lamps": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "head-lamps"
+      ],
+      "class": "entry/closed-exterior/definitions/head-lamps"
+     },
+     "car.head_lamps.left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "head-lamps",
+       "left"
+      ],
+      "class": "entry/closed-exterior/definitions/head-lamp"
+     },
+     "car.head_lamps.right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "head-lamps",
+       "right"
+      ],
+      "class": "entry/closed-exterior/definitions/head-lamp"
+     },
+     "car.hood": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "hood"
+      ],
+      "class": "entry/closed-exterior/definitions/hood"
+     },
+     "car.rear_bumper": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-bumper"
+      ],
+      "class": "entry/closed-exterior/definitions/rear-bumper"
+     },
+     "car.rear_bumper.closure_strip": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-bumper",
+       "closure-strip"
+      ],
+      "class": "entry/closed-exterior/definitions/closure-strip"
+     },
+     "car.rear_bumper.floor_closure": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-bumper",
+       "floor-closure"
+      ],
+      "class": "entry/closed-exterior/definitions/floor-closure"
+     },
+     "car.rear_quarter": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-quarter"
+      ],
+      "class": "entry/closed-exterior/definitions/rear-quarter"
+     },
+     "car.rear_window": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-window"
+      ],
+      "class": "entry/closed-exterior/definitions/rear-window"
+     },
+     "car.tail_lamps": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "tail-lamps"
+      ],
+      "class": "entry/closed-exterior/definitions/tail-lamps"
+     },
+     "car.tail_lamps.left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "tail-lamps",
+       "left"
+      ],
+      "class": "entry/closed-exterior/definitions/tail-lamp"
+     },
+     "car.tail_lamps.right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "tail-lamps",
+       "right"
+      ],
+      "class": "entry/closed-exterior/definitions/tail-lamp"
+     },
+     "car.wheel_front_left_dished": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-left-dished"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set-dished"
+     },
+     "car.wheel_front_left_dished.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-left-dished",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_front_left_dished.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-left-dished",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.wheel_front_right_dished": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-right-dished"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set-dished"
+     },
+     "car.wheel_front_right_dished.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-right-dished",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_front_right_dished.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-right-dished",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.wheel_rear_left_dished": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-left-dished"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set-dished"
+     },
+     "car.wheel_rear_left_dished.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-left-dished",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_rear_left_dished.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-left-dished",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.wheel_rear_right_dished": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-right-dished"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set-dished"
+     },
+     "car.wheel_rear_right_dished.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-right-dished",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_rear_right_dished.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-right-dished",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.windshield": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "windshield"
+      ],
+      "class": "entry/closed-exterior/definitions/windshield"
+     }
+    },
+    "values": {
+     "car": {
+      "wheelbase": 2.7,
+      "front_overhang": 0.85,
+      "rear_overhang": 0.85,
+      "body_width": 1.8,
+      "overall_height": 1.45,
+      "front_track": 1.55,
+      "rear_track": 1.55,
+      "ground_clearance": 0.14,
+      "tire_section_width": 0.205,
+      "tire_aspect_ratio": 0.55,
+      "rim_diameter_inches": 16.0,
+      "rim_diameter": 0.4064,
+      "tire_nominal_diameter": 0.6319,
+      "overall_length": 4.4,
+      "arch_crown_clearance": 0.045,
+      "arch_minimum_clearance": 0.02,
+      "tire_radius": 0.31595,
+      "hub_height": 0.31595,
+      "rear_axle_station": 0.85,
+      "front_axle_station": 3.5500000000000003,
+      "front_wheel_offset": 0.775,
+      "rear_wheel_offset": 0.775,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "underside_height": 0.14,
+      "arch_radius": 0.36095,
+      "paint": [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ]
+     },
+     "car.cabin": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "ground_clearance": 0.14,
+      "arch_radius": 0.36095,
+      "paint": [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ],
+      "greenhouse": 0.5299999999999999,
+      "cabin_start": 1.33095,
+      "cabin_length": 1.7381000000000002
+     },
+     "car.front_bumper": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "front_overhang": 0.85,
+      "half_width": 0.9,
+      "ground_clearance": 0.14,
+      "closure_gap": 0.00025,
+      "paint": [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ]
+     },
+     "car.glazing": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "arch_radius": 0.36095
+     },
+     "car.head_lamps": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "front_overhang": 0.85,
+      "half_width": 0.9
+     },
+     "car.hood": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "front_overhang": 0.85,
+      "half_width": 0.9,
+      "ground_clearance": 0.14,
+      "arch_radius": 0.36095,
+      "tire_radius": 0.31595,
+      "arch_minimum_clearance": 0.02,
+      "paint": [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ],
+      "arch_leg": 0.3432838495567357
+     },
+     "car.rear_bumper": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "half_width": 0.9,
+      "ground_clearance": 0.14,
+      "closure_gap": 0.00025,
+      "paint": [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ]
+     },
+     "car.rear_quarter": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "ground_clearance": 0.14,
+      "arch_radius": 0.36095,
+      "tire_radius": 0.31595,
+      "arch_minimum_clearance": 0.02,
+      "paint": [
+       0.1,
+       0.22,
+       0.42,
+       1.0
+      ],
+      "arch_leg": 0.3432838495567357,
+      "greenhouse": 0.5299999999999999
+     },
+     "car.rear_window": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "arch_radius": 0.36095,
+      "tire_radius": 0.31595,
+      "arch_minimum_clearance": 0.02,
+      "arch_leg": 0.3432838495567357,
+      "greenhouse": 0.5299999999999999
+     },
+     "car.tail_lamps": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "half_width": 0.9
+     },
+     "car.wheel_front_left_dished": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 3.5500000000000003,
+      "track_offset": 0.775,
+      "side": 1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.wheel_front_right_dished": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 3.5500000000000003,
+      "track_offset": 0.775,
+      "side": -1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.wheel_rear_left_dished": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 0.85,
+      "track_offset": 0.775,
+      "side": 1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.wheel_rear_right_dished": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 0.85,
+      "track_offset": 0.775,
+      "side": -1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.windshield": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "arch_radius": 0.36095,
+      "greenhouse": 0.5299999999999999,
+      "cabin_start": 1.33095,
+      "cabin_length": 1.7381000000000002
+     }
+    }
+   },
+   "mesh_nodes": [
+    "car",
+    "car.cabin",
+    "car.front_bumper",
+    "car.front_bumper.closure_strip",
+    "car.front_bumper.floor_closure",
+    "car.glazing",
+    "car.glazing.left",
+    "car.glazing.right",
+    "car.head_lamps",
+    "car.head_lamps.left",
+    "car.head_lamps.right",
+    "car.hood",
+    "car.rear_bumper",
+    "car.rear_bumper.closure_strip",
+    "car.rear_bumper.floor_closure",
+    "car.rear_quarter",
+    "car.rear_window",
+    "car.tail_lamps",
+    "car.tail_lamps.left",
+    "car.tail_lamps.right",
+    "car.wheel_front_left_dished",
+    "car.wheel_front_left_dished.tire",
+    "car.wheel_front_left_dished.wheel",
+    "car.wheel_front_right_dished",
+    "car.wheel_front_right_dished.tire",
+    "car.wheel_front_right_dished.wheel",
+    "car.wheel_rear_left_dished",
+    "car.wheel_rear_left_dished.tire",
+    "car.wheel_rear_left_dished.wheel",
+    "car.wheel_rear_right_dished",
+    "car.wheel_rear_right_dished.tire",
+    "car.wheel_rear_right_dished.wheel",
+    "car.windshield"
+   ]
+  },
+  "sha256:6597917a413f8479c024a529e66f59fd21248dd083f8607096ea87b59f54cdb7": {
+   "store": {
+    "revision": "sha256:6597917a413f8479c024a529e66f59fd21248dd083f8607096ea87b59f54cdb7",
+    "objects": {
+     "car": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car"
+      ],
+      "class": "entry/closed-exterior/definitions/car-exterior"
+     },
+     "car.cabin": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "cabin"
+      ],
+      "class": "entry/closed-exterior/definitions/cabin"
+     },
+     "car.front_bumper": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "front-bumper"
+      ],
+      "class": "entry/closed-exterior/definitions/front-bumper"
+     },
+     "car.front_bumper.closure_strip": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "front-bumper",
+       "closure-strip"
+      ],
+      "class": "entry/closed-exterior/definitions/closure-strip"
+     },
+     "car.front_bumper.floor_closure": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "front-bumper",
+       "floor-closure"
+      ],
+      "class": "entry/closed-exterior/definitions/floor-closure"
+     },
+     "car.glazing": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "glazing"
+      ],
+      "class": "entry/closed-exterior/definitions/side-glazing"
+     },
+     "car.glazing.left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "glazing",
+       "left"
+      ],
+      "class": "entry/closed-exterior/definitions/side-glass-left"
+     },
+     "car.glazing.right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "glazing",
+       "right"
+      ],
+      "class": "entry/closed-exterior/definitions/side-glass-right"
+     },
+     "car.head_lamps": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "head-lamps"
+      ],
+      "class": "entry/closed-exterior/definitions/head-lamps"
+     },
+     "car.head_lamps.left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "head-lamps",
+       "left"
+      ],
+      "class": "entry/closed-exterior/definitions/head-lamp"
+     },
+     "car.head_lamps.right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "head-lamps",
+       "right"
+      ],
+      "class": "entry/closed-exterior/definitions/head-lamp"
+     },
+     "car.hood": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "hood"
+      ],
+      "class": "entry/closed-exterior/definitions/hood"
+     },
+     "car.rear_bumper": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-bumper"
+      ],
+      "class": "entry/closed-exterior/definitions/rear-bumper"
+     },
+     "car.rear_bumper.closure_strip": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-bumper",
+       "closure-strip"
+      ],
+      "class": "entry/closed-exterior/definitions/closure-strip"
+     },
+     "car.rear_bumper.floor_closure": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-bumper",
+       "floor-closure"
+      ],
+      "class": "entry/closed-exterior/definitions/floor-closure"
+     },
+     "car.rear_quarter": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-quarter"
+      ],
+      "class": "entry/closed-exterior/definitions/rear-quarter"
+     },
+     "car.rear_window": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-window"
+      ],
+      "class": "entry/closed-exterior/definitions/rear-window"
+     },
+     "car.tail_lamps": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "tail-lamps"
+      ],
+      "class": "entry/closed-exterior/definitions/tail-lamps"
+     },
+     "car.tail_lamps.left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "tail-lamps",
+       "left"
+      ],
+      "class": "entry/closed-exterior/definitions/tail-lamp"
+     },
+     "car.tail_lamps.right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "tail-lamps",
+       "right"
+      ],
+      "class": "entry/closed-exterior/definitions/tail-lamp"
+     },
+     "car.wheel_front_left_dished": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-left-dished"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set-dished"
+     },
+     "car.wheel_front_left_dished.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-left-dished",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_front_left_dished.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-left-dished",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.wheel_front_right_dished": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-right-dished"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set-dished"
+     },
+     "car.wheel_front_right_dished.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-right-dished",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_front_right_dished.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-right-dished",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.wheel_rear_left_dished": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-left-dished"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set-dished"
+     },
+     "car.wheel_rear_left_dished.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-left-dished",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_rear_left_dished.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-left-dished",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.wheel_rear_right_dished": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-right-dished"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set-dished"
+     },
+     "car.wheel_rear_right_dished.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-right-dished",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_rear_right_dished.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-right-dished",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.windshield": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "windshield"
+      ],
+      "class": "entry/closed-exterior/definitions/windshield"
+     }
+    },
+    "values": {
+     "car": {
+      "wheelbase": 2.7,
+      "front_overhang": 0.85,
+      "rear_overhang": 0.85,
+      "body_width": 1.8,
+      "overall_height": 1.45,
+      "front_track": 1.55,
+      "rear_track": 1.55,
+      "ground_clearance": 0.14,
+      "tire_section_width": 0.205,
+      "tire_aspect_ratio": 0.55,
+      "rim_diameter_inches": 16.0,
+      "rim_diameter": 0.4064,
+      "tire_nominal_diameter": 0.6319,
+      "overall_length": 4.4,
+      "arch_crown_clearance": 0.045,
+      "arch_minimum_clearance": 0.02,
+      "tire_radius": 0.31595,
+      "hub_height": 0.31595,
+      "rear_axle_station": 0.85,
+      "front_axle_station": 3.5500000000000003,
+      "front_wheel_offset": 0.775,
+      "rear_wheel_offset": 0.775,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "underside_height": 0.14,
+      "arch_radius": 0.36095,
+      "paint": [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ]
+     },
+     "car.cabin": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "ground_clearance": 0.14,
+      "arch_radius": 0.36095,
+      "paint": [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ],
+      "greenhouse": 0.5299999999999999,
+      "cabin_start": 1.33095,
+      "cabin_length": 1.7381000000000002
+     },
+     "car.front_bumper": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "front_overhang": 0.85,
+      "half_width": 0.9,
+      "ground_clearance": 0.14,
+      "closure_gap": 0.00025,
+      "paint": [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ]
+     },
+     "car.glazing": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "arch_radius": 0.36095
+     },
+     "car.head_lamps": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "front_overhang": 0.85,
+      "half_width": 0.9
+     },
+     "car.hood": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "front_overhang": 0.85,
+      "half_width": 0.9,
+      "ground_clearance": 0.14,
+      "arch_radius": 0.36095,
+      "tire_radius": 0.31595,
+      "arch_minimum_clearance": 0.02,
+      "paint": [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ],
+      "arch_leg": 0.3432838495567357
+     },
+     "car.rear_bumper": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "half_width": 0.9,
+      "ground_clearance": 0.14,
+      "closure_gap": 0.00025,
+      "paint": [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ]
+     },
+     "car.rear_quarter": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "ground_clearance": 0.14,
+      "arch_radius": 0.36095,
+      "tire_radius": 0.31595,
+      "arch_minimum_clearance": 0.02,
+      "paint": [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ],
+      "arch_leg": 0.3432838495567357,
+      "greenhouse": 0.5299999999999999
+     },
+     "car.rear_window": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "arch_radius": 0.36095,
+      "tire_radius": 0.31595,
+      "arch_minimum_clearance": 0.02,
+      "arch_leg": 0.3432838495567357,
+      "greenhouse": 0.5299999999999999
+     },
+     "car.tail_lamps": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "half_width": 0.9
+     },
+     "car.wheel_front_left_dished": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 3.5500000000000003,
+      "track_offset": 0.775,
+      "side": 1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.wheel_front_right_dished": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 3.5500000000000003,
+      "track_offset": 0.775,
+      "side": -1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.wheel_rear_left_dished": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 0.85,
+      "track_offset": 0.775,
+      "side": 1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.wheel_rear_right_dished": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 0.85,
+      "track_offset": 0.775,
+      "side": -1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.windshield": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.45,
+      "arch_radius": 0.36095,
+      "greenhouse": 0.5299999999999999,
+      "cabin_start": 1.33095,
+      "cabin_length": 1.7381000000000002
+     }
+    }
+   },
+   "mesh_nodes": [
+    "car",
+    "car.cabin",
+    "car.front_bumper",
+    "car.front_bumper.closure_strip",
+    "car.front_bumper.floor_closure",
+    "car.glazing",
+    "car.glazing.left",
+    "car.glazing.right",
+    "car.head_lamps",
+    "car.head_lamps.left",
+    "car.head_lamps.right",
+    "car.hood",
+    "car.rear_bumper",
+    "car.rear_bumper.closure_strip",
+    "car.rear_bumper.floor_closure",
+    "car.rear_quarter",
+    "car.rear_window",
+    "car.tail_lamps",
+    "car.tail_lamps.left",
+    "car.tail_lamps.right",
+    "car.wheel_front_left_dished",
+    "car.wheel_front_left_dished.tire",
+    "car.wheel_front_left_dished.wheel",
+    "car.wheel_front_right_dished",
+    "car.wheel_front_right_dished.tire",
+    "car.wheel_front_right_dished.wheel",
+    "car.wheel_rear_left_dished",
+    "car.wheel_rear_left_dished.tire",
+    "car.wheel_rear_left_dished.wheel",
+    "car.wheel_rear_right_dished",
+    "car.wheel_rear_right_dished.tire",
+    "car.wheel_rear_right_dished.wheel",
+    "car.windshield"
+   ]
+  },
+  "sha256:29db844c124bf4d3e9c22b22540a07e6a290e37fa4cad51ff3e8f92c458fa38e": {
+   "store": {
+    "revision": "sha256:29db844c124bf4d3e9c22b22540a07e6a290e37fa4cad51ff3e8f92c458fa38e",
+    "objects": {
+     "car": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car"
+      ],
+      "class": "entry/closed-exterior/definitions/car-exterior"
+     },
+     "car.cabin": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "cabin"
+      ],
+      "class": "entry/closed-exterior/definitions/cabin"
+     },
+     "car.front_bumper": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "front-bumper"
+      ],
+      "class": "entry/closed-exterior/definitions/front-bumper"
+     },
+     "car.front_bumper.closure_strip": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "front-bumper",
+       "closure-strip"
+      ],
+      "class": "entry/closed-exterior/definitions/closure-strip"
+     },
+     "car.front_bumper.floor_closure": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "front-bumper",
+       "floor-closure"
+      ],
+      "class": "entry/closed-exterior/definitions/floor-closure"
+     },
+     "car.glazing": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "glazing"
+      ],
+      "class": "entry/closed-exterior/definitions/side-glazing"
+     },
+     "car.glazing.left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "glazing",
+       "left"
+      ],
+      "class": "entry/closed-exterior/definitions/side-glass-left"
+     },
+     "car.glazing.right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "glazing",
+       "right"
+      ],
+      "class": "entry/closed-exterior/definitions/side-glass-right"
+     },
+     "car.head_lamps": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "head-lamps"
+      ],
+      "class": "entry/closed-exterior/definitions/head-lamps"
+     },
+     "car.head_lamps.left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "head-lamps",
+       "left"
+      ],
+      "class": "entry/closed-exterior/definitions/head-lamp"
+     },
+     "car.head_lamps.right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "head-lamps",
+       "right"
+      ],
+      "class": "entry/closed-exterior/definitions/head-lamp"
+     },
+     "car.hood": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "hood"
+      ],
+      "class": "entry/closed-exterior/definitions/hood"
+     },
+     "car.rear_bumper": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-bumper"
+      ],
+      "class": "entry/closed-exterior/definitions/rear-bumper"
+     },
+     "car.rear_bumper.closure_strip": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-bumper",
+       "closure-strip"
+      ],
+      "class": "entry/closed-exterior/definitions/closure-strip"
+     },
+     "car.rear_bumper.floor_closure": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-bumper",
+       "floor-closure"
+      ],
+      "class": "entry/closed-exterior/definitions/floor-closure"
+     },
+     "car.rear_quarter": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-quarter"
+      ],
+      "class": "entry/closed-exterior/definitions/rear-quarter"
+     },
+     "car.rear_window": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-window"
+      ],
+      "class": "entry/closed-exterior/definitions/rear-window"
+     },
+     "car.tail_lamps": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "tail-lamps"
+      ],
+      "class": "entry/closed-exterior/definitions/tail-lamps"
+     },
+     "car.tail_lamps.left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "tail-lamps",
+       "left"
+      ],
+      "class": "entry/closed-exterior/definitions/tail-lamp"
+     },
+     "car.tail_lamps.right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "tail-lamps",
+       "right"
+      ],
+      "class": "entry/closed-exterior/definitions/tail-lamp"
+     },
+     "car.wheel_front_left_dished": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-left-dished"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set-dished"
+     },
+     "car.wheel_front_left_dished.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-left-dished",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_front_left_dished.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-left-dished",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.wheel_front_right_dished": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-right-dished"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set-dished"
+     },
+     "car.wheel_front_right_dished.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-right-dished",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_front_right_dished.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-right-dished",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.wheel_rear_left_dished": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-left-dished"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set-dished"
+     },
+     "car.wheel_rear_left_dished.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-left-dished",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_rear_left_dished.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-left-dished",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.wheel_rear_right_dished": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-right-dished"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set-dished"
+     },
+     "car.wheel_rear_right_dished.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-right-dished",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_rear_right_dished.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-right-dished",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.windshield": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "windshield"
+      ],
+      "class": "entry/closed-exterior/definitions/windshield"
+     }
+    },
+    "values": {
+     "car": {
+      "wheelbase": 2.7,
+      "front_overhang": 0.85,
+      "rear_overhang": 0.85,
+      "body_width": 1.8,
+      "overall_height": 1.5,
+      "front_track": 1.55,
+      "rear_track": 1.55,
+      "ground_clearance": 0.14,
+      "tire_section_width": 0.205,
+      "tire_aspect_ratio": 0.55,
+      "rim_diameter_inches": 16.0,
+      "rim_diameter": 0.4064,
+      "tire_nominal_diameter": 0.6319,
+      "overall_length": 4.4,
+      "arch_crown_clearance": 0.045,
+      "arch_minimum_clearance": 0.02,
+      "tire_radius": 0.31595,
+      "hub_height": 0.31595,
+      "rear_axle_station": 0.85,
+      "front_axle_station": 3.5500000000000003,
+      "front_wheel_offset": 0.775,
+      "rear_wheel_offset": 0.775,
+      "half_width": 0.9,
+      "roof_height": 1.5,
+      "underside_height": 0.14,
+      "arch_radius": 0.36095,
+      "paint": [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ]
+     },
+     "car.cabin": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.5,
+      "ground_clearance": 0.14,
+      "arch_radius": 0.36095,
+      "paint": [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ],
+      "greenhouse": 0.58,
+      "cabin_start": 1.33095,
+      "cabin_length": 1.7381000000000002
+     },
+     "car.front_bumper": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "front_overhang": 0.85,
+      "half_width": 0.9,
+      "ground_clearance": 0.14,
+      "closure_gap": 0.00025,
+      "paint": [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ]
+     },
+     "car.glazing": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.5,
+      "arch_radius": 0.36095
+     },
+     "car.head_lamps": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "front_overhang": 0.85,
+      "half_width": 0.9
+     },
+     "car.hood": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "front_overhang": 0.85,
+      "half_width": 0.9,
+      "ground_clearance": 0.14,
+      "arch_radius": 0.36095,
+      "tire_radius": 0.31595,
+      "arch_minimum_clearance": 0.02,
+      "paint": [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ],
+      "arch_leg": 0.3432838495567357
+     },
+     "car.rear_bumper": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "half_width": 0.9,
+      "ground_clearance": 0.14,
+      "closure_gap": 0.00025,
+      "paint": [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ]
+     },
+     "car.rear_quarter": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.5,
+      "ground_clearance": 0.14,
+      "arch_radius": 0.36095,
+      "tire_radius": 0.31595,
+      "arch_minimum_clearance": 0.02,
+      "paint": [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ],
+      "arch_leg": 0.3432838495567357,
+      "greenhouse": 0.58
+     },
+     "car.rear_window": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.5,
+      "arch_radius": 0.36095,
+      "tire_radius": 0.31595,
+      "arch_minimum_clearance": 0.02,
+      "arch_leg": 0.3432838495567357,
+      "greenhouse": 0.58
+     },
+     "car.tail_lamps": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "half_width": 0.9
+     },
+     "car.wheel_front_left_dished": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 3.5500000000000003,
+      "track_offset": 0.775,
+      "side": 1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.wheel_front_right_dished": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 3.5500000000000003,
+      "track_offset": 0.775,
+      "side": -1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.wheel_rear_left_dished": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 0.85,
+      "track_offset": 0.775,
+      "side": 1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.wheel_rear_right_dished": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 0.85,
+      "track_offset": 0.775,
+      "side": -1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.windshield": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.5,
+      "arch_radius": 0.36095,
+      "greenhouse": 0.58,
+      "cabin_start": 1.33095,
+      "cabin_length": 1.7381000000000002
+     }
+    }
+   },
+   "mesh_nodes": [
+    "car",
+    "car.cabin",
+    "car.front_bumper",
+    "car.front_bumper.closure_strip",
+    "car.front_bumper.floor_closure",
+    "car.glazing",
+    "car.glazing.left",
+    "car.glazing.right",
+    "car.head_lamps",
+    "car.head_lamps.left",
+    "car.head_lamps.right",
+    "car.hood",
+    "car.rear_bumper",
+    "car.rear_bumper.closure_strip",
+    "car.rear_bumper.floor_closure",
+    "car.rear_quarter",
+    "car.rear_window",
+    "car.tail_lamps",
+    "car.tail_lamps.left",
+    "car.tail_lamps.right",
+    "car.wheel_front_left_dished",
+    "car.wheel_front_left_dished.tire",
+    "car.wheel_front_left_dished.wheel",
+    "car.wheel_front_right_dished",
+    "car.wheel_front_right_dished.tire",
+    "car.wheel_front_right_dished.wheel",
+    "car.wheel_rear_left_dished",
+    "car.wheel_rear_left_dished.tire",
+    "car.wheel_rear_left_dished.wheel",
+    "car.wheel_rear_right_dished",
+    "car.wheel_rear_right_dished.tire",
+    "car.wheel_rear_right_dished.wheel",
+    "car.windshield"
+   ]
+  },
+  "sha256:51957683cbb988b620e84a474be6a0f0ed240038e23bea270f49beb413a6ca10": {
+   "store": {
+    "revision": "sha256:51957683cbb988b620e84a474be6a0f0ed240038e23bea270f49beb413a6ca10",
+    "objects": {
+     "car": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car"
+      ],
+      "class": "entry/closed-exterior/definitions/car-exterior"
+     },
+     "car.cabin": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "cabin"
+      ],
+      "class": "entry/closed-exterior/definitions/cabin"
+     },
+     "car.front_bumper": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "front-bumper"
+      ],
+      "class": "entry/closed-exterior/definitions/front-bumper"
+     },
+     "car.front_bumper.closure_strip": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "front-bumper",
+       "closure-strip"
+      ],
+      "class": "entry/closed-exterior/definitions/closure-strip"
+     },
+     "car.front_bumper.floor_closure": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "front-bumper",
+       "floor-closure"
+      ],
+      "class": "entry/closed-exterior/definitions/floor-closure"
+     },
+     "car.glazing": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "glazing"
+      ],
+      "class": "entry/closed-exterior/definitions/side-glazing"
+     },
+     "car.glazing.left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "glazing",
+       "left"
+      ],
+      "class": "entry/closed-exterior/definitions/side-glass-left"
+     },
+     "car.glazing.right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "glazing",
+       "right"
+      ],
+      "class": "entry/closed-exterior/definitions/side-glass-right"
+     },
+     "car.head_lamps": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "head-lamps"
+      ],
+      "class": "entry/closed-exterior/definitions/head-lamps"
+     },
+     "car.head_lamps.left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "head-lamps",
+       "left"
+      ],
+      "class": "entry/closed-exterior/definitions/head-lamp"
+     },
+     "car.head_lamps.right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "head-lamps",
+       "right"
+      ],
+      "class": "entry/closed-exterior/definitions/head-lamp"
+     },
+     "car.hood": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "hood"
+      ],
+      "class": "entry/closed-exterior/definitions/hood"
+     },
+     "car.rear_bumper": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-bumper"
+      ],
+      "class": "entry/closed-exterior/definitions/rear-bumper"
+     },
+     "car.rear_bumper.closure_strip": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-bumper",
+       "closure-strip"
+      ],
+      "class": "entry/closed-exterior/definitions/closure-strip"
+     },
+     "car.rear_bumper.floor_closure": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-bumper",
+       "floor-closure"
+      ],
+      "class": "entry/closed-exterior/definitions/floor-closure"
+     },
+     "car.rear_quarter": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-quarter"
+      ],
+      "class": "entry/closed-exterior/definitions/rear-quarter"
+     },
+     "car.rear_window": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "rear-window"
+      ],
+      "class": "entry/closed-exterior/definitions/rear-window"
+     },
+     "car.tail_lamps": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "tail-lamps"
+      ],
+      "class": "entry/closed-exterior/definitions/tail-lamps"
+     },
+     "car.tail_lamps.left": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "tail-lamps",
+       "left"
+      ],
+      "class": "entry/closed-exterior/definitions/tail-lamp"
+     },
+     "car.tail_lamps.right": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "tail-lamps",
+       "right"
+      ],
+      "class": "entry/closed-exterior/definitions/tail-lamp"
+     },
+     "car.wheel_front_left_dished": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-left-dished"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set-dished"
+     },
+     "car.wheel_front_left_dished.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-left-dished",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_front_left_dished.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-left-dished",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.wheel_front_right_dished": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-right-dished"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set-dished"
+     },
+     "car.wheel_front_right_dished.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-right-dished",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_front_right_dished.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-front-right-dished",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.wheel_rear_left_dished": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-left-dished"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set-dished"
+     },
+     "car.wheel_rear_left_dished.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-left-dished",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_rear_left_dished.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-left-dished",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.wheel_rear_right_dished": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-right-dished"
+      ],
+      "class": "entry/closed-exterior/definitions/wheel-set-dished"
+     },
+     "car.wheel_rear_right_dished.tire": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-right-dished",
+       "tire"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/tire"
+     },
+     "car.wheel_rear_right_dished.wheel": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "wheel-rear-right-dished",
+       "wheel"
+      ],
+      "class": "package/ontokin.wheel-tire-components/wheel-tire-components/definitions/wheel"
+     },
+     "car.windshield": {
+      "element_id": [
+       "closed-exterior",
+       "closed-exterior",
+       "car",
+       "windshield"
+      ],
+      "class": "entry/closed-exterior/definitions/windshield"
+     }
+    },
+    "values": {
+     "car": {
+      "wheelbase": 2.7,
+      "front_overhang": 0.85,
+      "rear_overhang": 0.85,
+      "body_width": 1.8,
+      "overall_height": 1.5,
+      "front_track": 1.55,
+      "rear_track": 1.55,
+      "ground_clearance": 0.15,
+      "tire_section_width": 0.205,
+      "tire_aspect_ratio": 0.55,
+      "rim_diameter_inches": 16.0,
+      "rim_diameter": 0.4064,
+      "tire_nominal_diameter": 0.6319,
+      "overall_length": 4.4,
+      "arch_crown_clearance": 0.045,
+      "arch_minimum_clearance": 0.02,
+      "tire_radius": 0.31595,
+      "hub_height": 0.31595,
+      "rear_axle_station": 0.85,
+      "front_axle_station": 3.5500000000000003,
+      "front_wheel_offset": 0.775,
+      "rear_wheel_offset": 0.775,
+      "half_width": 0.9,
+      "roof_height": 1.5,
+      "underside_height": 0.15,
+      "arch_radius": 0.36095,
+      "paint": [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ]
+     },
+     "car.cabin": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.5,
+      "ground_clearance": 0.15,
+      "arch_radius": 0.36095,
+      "paint": [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ],
+      "greenhouse": 0.58,
+      "cabin_start": 1.33095,
+      "cabin_length": 1.7381000000000002
+     },
+     "car.front_bumper": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "front_overhang": 0.85,
+      "half_width": 0.9,
+      "ground_clearance": 0.15,
+      "closure_gap": 0.00025,
+      "paint": [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ]
+     },
+     "car.glazing": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.5,
+      "arch_radius": 0.36095
+     },
+     "car.head_lamps": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "front_overhang": 0.85,
+      "half_width": 0.9
+     },
+     "car.hood": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "front_overhang": 0.85,
+      "half_width": 0.9,
+      "ground_clearance": 0.15,
+      "arch_radius": 0.36095,
+      "tire_radius": 0.31595,
+      "arch_minimum_clearance": 0.02,
+      "paint": [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ],
+      "arch_leg": 0.3432838495567357
+     },
+     "car.rear_bumper": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "half_width": 0.9,
+      "ground_clearance": 0.15,
+      "closure_gap": 0.00025,
+      "paint": [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ]
+     },
+     "car.rear_quarter": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.5,
+      "ground_clearance": 0.15,
+      "arch_radius": 0.36095,
+      "tire_radius": 0.31595,
+      "arch_minimum_clearance": 0.02,
+      "paint": [
+       0.55,
+       0.08,
+       0.06,
+       1.0
+      ],
+      "arch_leg": 0.3432838495567357,
+      "greenhouse": 0.58
+     },
+     "car.rear_window": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.5,
+      "arch_radius": 0.36095,
+      "tire_radius": 0.31595,
+      "arch_minimum_clearance": 0.02,
+      "arch_leg": 0.3432838495567357,
+      "greenhouse": 0.58
+     },
+     "car.tail_lamps": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "half_width": 0.9
+     },
+     "car.wheel_front_left_dished": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 3.5500000000000003,
+      "track_offset": 0.775,
+      "side": 1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.wheel_front_right_dished": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 3.5500000000000003,
+      "track_offset": 0.775,
+      "side": -1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.wheel_rear_left_dished": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 0.85,
+      "track_offset": 0.775,
+      "side": 1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.wheel_rear_right_dished": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axle_station": 0.85,
+      "track_offset": 0.775,
+      "side": -1.0,
+      "hub_height": 0.31595,
+      "rim_diameter": 0.4064,
+      "outer_radius": 0.31595,
+      "section_width": 0.205
+     },
+     "car.windshield": {
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "front_axle_station": 3.5500000000000003,
+      "rear_axle_station": 0.85,
+      "half_width": 0.9,
+      "roof_height": 1.5,
+      "arch_radius": 0.36095,
+      "greenhouse": 0.58,
+      "cabin_start": 1.33095,
+      "cabin_length": 1.7381000000000002
+     }
+    }
+   },
+   "mesh_nodes": [
+    "car",
+    "car.cabin",
+    "car.front_bumper",
+    "car.front_bumper.closure_strip",
+    "car.front_bumper.floor_closure",
+    "car.glazing",
+    "car.glazing.left",
+    "car.glazing.right",
+    "car.head_lamps",
+    "car.head_lamps.left",
+    "car.head_lamps.right",
+    "car.hood",
+    "car.rear_bumper",
+    "car.rear_bumper.closure_strip",
+    "car.rear_bumper.floor_closure",
+    "car.rear_quarter",
+    "car.rear_window",
+    "car.tail_lamps",
+    "car.tail_lamps.left",
+    "car.tail_lamps.right",
+    "car.wheel_front_left_dished",
+    "car.wheel_front_left_dished.tire",
+    "car.wheel_front_left_dished.wheel",
+    "car.wheel_front_right_dished",
+    "car.wheel_front_right_dished.tire",
+    "car.wheel_front_right_dished.wheel",
+    "car.wheel_rear_left_dished",
+    "car.wheel_rear_left_dished.tire",
+    "car.wheel_rear_left_dished.wheel",
+    "car.wheel_rear_right_dished",
+    "car.wheel_rear_right_dished.tire",
+    "car.wheel_rear_right_dished.wheel",
+    "car.windshield"
+   ]
+  }
+ }
+}

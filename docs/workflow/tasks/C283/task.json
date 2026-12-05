@@ -259,7 +259,7 @@
         "REQ-002"
       ],
       "depends_on": [],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C283/REQUIREMENTS.md",
         "docs/workflow/tasks/C283/PLAN.md",
@@ -283,6 +283,9 @@
         "git merge --ff-only origin/main in the main checkout, then git status: the requirements document and the plan tracker are still present",
         "tools/doctor_local.py and tools/chat_workflow.py check with the new worktree's .venv/bin/python",
         "git diff --stat between 9f3fe480 and the base for the files that the requirements document cites"
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C283/task.json"
       ]
     },
     {
@@ -296,7 +299,7 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/OWNER-DECISIONS.md"
       ],
@@ -311,6 +314,9 @@
       "verification": [
         "Read OWNER-DECISIONS.md against the messages of the session",
         "git log order: the record's commit precedes MODEL-SESSIONS.md and every session"
+      ],
+      "evidence": [
+        "docs/engineering/stage3-geometry-repair-c283/OWNER-DECISIONS.md"
       ]
     },
     {
@@ -325,13 +331,14 @@
         "TASK-001",
         "TASK-002"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "STATUS.md",
         "docs/workflow/CURRENT.json",
-        "TRDs",
-        "Implementation_Plans",
-        "docs/workflow/tasks/C283"
+        "TRDs/INDEX.md",
+        "TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md",
+        "Implementation_Plans/Plan_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-05_5026EB14/PLAN.md",
+        "docs/workflow/tasks/C283/task.json"
       ],
       "planned_targets": [
         "STATUS.md",
@@ -351,6 +358,9 @@
         ".venv/bin/python tools/chat_workflow.py check",
         "git ls-remote --heads origin after the push",
         "gh issue view of the new scope issue"
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C283/task.json"
       ]
     },
     {
@@ -363,7 +373,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C283/SESSION.md"
       ],
@@ -378,6 +388,9 @@
       "verification": [
         "gh issue view 314: state closed, with the comment",
         "git diff --stat between the base and the head for docs/engineering/stage3-static-exterior-c282 and docs/workflow/tasks/C282: empty"
+      ],
+      "evidence": [
+        "docs/workflow/tasks/C283/task.json"
       ]
     },
     {
@@ -390,7 +403,7 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/BASELINE.json",
         "docs/engineering/stage3-geometry-repair-c283/checks/preservation.py"
@@ -406,6 +419,9 @@
       "verification": [
         "git ls-tree for each preserved path at the base revision",
         "a fresh delivery of C282's evidence/judged-bundle.json compared with the digests in C282's REPORT.md and evidence/OUTPUTS.json"
+      ],
+      "evidence": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/BASELINE.json"
       ]
     },
     {
@@ -418,7 +434,7 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/EFFORT.md",
         "docs/engineering/stage3-geometry-repair-c283/evidence/EFFORT.json"
@@ -434,6 +450,10 @@
       "verification": [
         "Read EFFORT.md: every entry has a category, a start, an end and an actor",
         "git log: each entry's commit follows the work that it records"
+      ],
+      "evidence": [
+        "docs/engineering/stage3-geometry-repair-c283/EFFORT.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/EFFORT.json"
       ]
     },
     {
@@ -448,7 +468,7 @@
       "depends_on": [
         "TASK-005"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/COVERAGE.json",
         "docs/engineering/stage3-geometry-repair-c283/COVERAGE.md",
@@ -473,6 +493,12 @@
         "the scope's checks/test_coverage.py with -v: an absent file, an absent field, a skipped check and an inconclusive result each give no pass",
         "Read COVERAGE.md against C282's DECISION.md, section Unmet requirements, and against the missing records that C282's REQUIREMENTS-AUDIT.md names",
         "git log order: the matrix's commit precedes the first evidence of the scripted sequence"
+      ],
+      "evidence": [
+        "docs/engineering/stage3-geometry-repair-c283/COVERAGE.json",
+        "docs/engineering/stage3-geometry-repair-c283/COVERAGE.md",
+        "docs/engineering/stage3-geometry-repair-c283/checks/coverage.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/test_coverage.py"
       ]
     },
     {
@@ -487,7 +513,7 @@
       "depends_on": [
         "TASK-005"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/CLOSING-REPAIR.md",
         "docs/engineering/stage3-geometry-repair-c283/checks/closing_probes.py",
@@ -511,6 +537,12 @@
         "the probe's renders of both closing ends for each candidate and for C282's construction, with one camera for each compared pair",
         "C279's counting harness, as C282's measure/early_measures.py uses it, on the assembled copy with the candidate",
         "Read the limits at the base and in the worktree: 100,000 operations, 30,000 ms and the tessellation limits are equal"
+      ],
+      "evidence": [
+        "docs/engineering/stage3-geometry-repair-c283/CLOSING-REPAIR.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/CLOSING-PROBES.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/EARLY-MEASURES.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/BOUNDARY-C282-JUDGED.json"
       ]
     },
     {
@@ -524,7 +556,7 @@
       "depends_on": [
         "TASK-005"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/parametric-geometry/SPECIFICATION.md",
         "docs/engineering/stage3-geometry-repair-c283/SEAM-REPAIR.md"
@@ -540,6 +572,10 @@
       "verification": [
         "git log order: the specification's commit precedes the backend's",
         "Read the change entry: no public identifier, sidecar field or contract version changes unless the entry gives the compatibility reason"
+      ],
+      "evidence": [
+        "docs/engineering/parametric-geometry/SPECIFICATION.md",
+        "docs/engineering/stage3-geometry-repair-c283/SEAM-REPAIR.md"
       ]
     },
     {
@@ -554,7 +590,7 @@
       "depends_on": [
         "TASK-009"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/parametric/backend.py",
         "tests/test_parametric_seam_opening.py"
@@ -571,6 +607,10 @@
       "verification": [
         "the new focused test module with -v, each cyclic order named in its output",
         "tools/check_authoring.py, and a delivery of C282's judged bundle compared with its recorded digests"
+      ],
+      "evidence": [
+        "ontokin/parametric/backend.py",
+        "tests/test_parametric_seam_opening.py"
       ]
     },
     {
@@ -584,7 +624,7 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tests/test_parametric_seam_opening.py",
         "docs/engineering/stage3-geometry-repair-c283/evidence/SEAM-CASES.json"
@@ -601,6 +641,10 @@
       "verification": [
         "tools/verify_parametric_glb.py with the sidecar on each order's delivery",
         "the comparison's largest distance against 0.00001 m"
+      ],
+      "evidence": [
+        "docs/engineering/stage3-geometry-repair-c283/checks/seam_cases.py",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/SEAM-CASES.json"
       ]
     },
     {
@@ -614,7 +658,7 @@
       "depends_on": [
         "TASK-008"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "tools/parametric_boundary_check.py",
         "tests/test_parametric_boundary_check.py"
@@ -632,6 +676,12 @@
       "verification": [
         "tests/test_parametric_boundary_check.py with -v",
         "the check on C282's judged GLB and on the delivery of the probe's selected candidate"
+      ],
+      "evidence": [
+        "docs/engineering/stage3-geometry-repair-c283/checks/boundary_declaration.py",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/BOUNDARY-C282-JUDGED.json",
+        "tests/test_parametric_boundary_check.py",
+        "tools/parametric_boundary_check.py"
       ]
     },
     {
@@ -645,7 +695,7 @@
       "depends_on": [
         "TASK-008"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/checks/line_visibility.py",
         "docs/engineering/stage3-geometry-repair-c283/checks/test_line_visibility.py",
@@ -665,6 +715,12 @@
       "verification": [
         "the scope's checks/test_line_visibility.py with -v",
         "the driver on C282's judged bundle and its two controls at 2,600 mm and 2,700 mm"
+      ],
+      "evidence": [
+        "docs/engineering/stage3-geometry-repair-c283/checks/closing_views.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/line_visibility.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/test_line_visibility.py",
+        "docs/engineering/stage3-geometry-repair-c283/CLOSING-REPAIR.md"
       ]
     },
     {
@@ -680,11 +736,13 @@
         "TASK-008",
         "TASK-012"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/checks/exterior_source.py",
-        "examples/authoring/closed-exterior-engineering",
-        "examples/authoring/closed-exterior",
+        "examples/authoring/closed-exterior-engineering/main.ok",
+        "examples/authoring/closed-exterior-engineering/bundle.json",
+        "examples/authoring/closed-exterior/main.ok",
+        "examples/authoring/closed-exterior/bundle.json",
         "docs/engineering/stage3-geometry-repair-c283/PREPARED-PROJECT.md"
       ],
       "planned_targets": [
@@ -703,6 +761,14 @@
         "the generator's --check: the written projects equal its output",
         "git diff --stat for C282's two exterior projects: empty",
         "tools/parametric_boundary_check.py and tools/verify_parametric_glb.py on the assembled copy's delivery"
+      ],
+      "evidence": [
+        "docs/engineering/stage3-geometry-repair-c283/PREPARED-PROJECT.md",
+        "docs/engineering/stage3-geometry-repair-c283/checks/exterior_source.py",
+        "examples/authoring/closed-exterior-engineering/bundle.json",
+        "examples/authoring/closed-exterior-engineering/main.ok",
+        "examples/authoring/closed-exterior/bundle.json",
+        "examples/authoring/closed-exterior/main.ok"
       ]
     },
     {
@@ -718,10 +784,11 @@
       "depends_on": [
         "TASK-005"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/checks/enclosure_source.py",
-        "examples/authoring/instrument-enclosure-fine",
+        "examples/authoring/instrument-enclosure-fine/main.ok",
+        "examples/authoring/instrument-enclosure-fine/bundle.json",
         "docs/engineering/stage3-geometry-repair-c283/NONCAR-TASK.md",
         "docs/engineering/stage3-geometry-repair-c283/evidence/ENCLOSURE-ASSEMBLY.json"
       ],
@@ -741,6 +808,11 @@
       "verification": [
         "tools/parametric_deviation_bound.py with the GLB on the assembled, the widened and the replaced revision",
         "the scope's enclosure_source.py --assemble: its record names the bound, the GLB checker, the normal rows, the Khronos validator and row RS for each state"
+      ],
+      "evidence": [
+        "docs/engineering/stage3-geometry-repair-c283/NONCAR-TASK.md",
+        "docs/engineering/stage3-geometry-repair-c283/checks/enclosure_source.py",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/ENCLOSURE-ASSEMBLY.json"
       ]
     },
     {
@@ -757,12 +829,20 @@
         "TASK-014",
         "TASK-015"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/stage3-geometry-repair-c283/checks",
-        "docs/engineering/stage3-geometry-repair-c283/sessions",
-        "docs/engineering/stage3-geometry-repair-c283/measure",
-        "docs/engineering/stage3-geometry-repair-c283/unreal",
+        "docs/engineering/stage3-geometry-repair-c283/checks/result_checks.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/judged_views.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/closing_views.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/controls.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/write_destinations.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/write_checks.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/result_table.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/write_outputs.py",
+        "docs/engineering/stage3-geometry-repair-c283/sessions/launch_session.py",
+        "docs/engineering/stage3-geometry-repair-c283/sessions/write_sessions.py",
+        "docs/engineering/stage3-geometry-repair-c283/measure/early_measures.py",
+        "docs/engineering/stage3-geometry-repair-c283/unreal/run_import.py",
         "docs/engineering/stage3-geometry-repair-c283/regenerate.py"
       ],
       "planned_targets": [
@@ -782,6 +862,13 @@
       "verification": [
         "the scope's check and session-tool tests with -v, none skipped",
         "git diff --stat for docs/engineering/stage3-static-exterior-c282: empty"
+      ],
+      "evidence": [
+        "docs/engineering/stage3-geometry-repair-c283/sessions/launch_session.py",
+        "docs/engineering/stage3-geometry-repair-c283/sessions/test_launch_session.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/interface_freeze.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/readiness_sequence.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/test_checks.py"
       ]
     },
     {
@@ -803,7 +890,7 @@
         "TASK-015",
         "TASK-016"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/CRITERIA.md",
         "docs/engineering/stage3-geometry-repair-c283/evidence/BOUNDARIES.json"
@@ -822,6 +909,11 @@
       "verification": [
         "Compare the record with C282's CRITERIA.md and read the list of differences",
         "git log order: the record's commit precedes the first render and the first evidence of the scripted sequence"
+      ],
+      "evidence": [
+        "docs/engineering/stage3-geometry-repair-c283/CRITERIA.md",
+        "docs/engineering/stage3-geometry-repair-c283/COVERAGE.json",
+        "docs/engineering/stage3-geometry-repair-c283/COVERAGE.md"
       ]
     },
     {
@@ -836,7 +928,7 @@
       "depends_on": [
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/EXERCISE-DECLARATIONS.json",
         "docs/engineering/stage3-geometry-repair-c283/CONFIGURATIONS.md"
@@ -854,6 +946,11 @@
         "the scope's checks/exercise_declarations.py --check",
         "Compare CONFIGURATIONS.md with the matrix's configurations",
         "git log order: the record's commit precedes the readiness evidence"
+      ],
+      "evidence": [
+        "docs/engineering/stage3-geometry-repair-c283/CRITERIA.md",
+        "docs/engineering/stage3-geometry-repair-c283/checks/exercise_declarations.py",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/EXERCISE-DECLARATIONS.json"
       ]
     },
     {
@@ -872,12 +969,12 @@
         "TASK-018",
         "TASK-011"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-RUN.json",
-        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-INSPECTIONS.json",
-        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-MEASURES.json",
-        "docs/engineering/stage3-geometry-repair-c283/evidence/BOUNDARY-CHECKS.json"
+        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-SEQUENCE.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-MESH-MEMORY.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-SEQUENCE-RUN-2-FIRST-ASSEMBLY.json",
+        "docs/engineering/stage3-geometry-repair-c283/checks/readiness_sequence.py"
       ],
       "planned_targets": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-RUN.json",
@@ -901,7 +998,14 @@
         "the scope's checks/configurations.py at every configuration, with the partial assemblies",
         "tools/parametric_boundary_check.py on each delivery and on its control",
         "C279's counting harness for each request of the sequence"
-      ]
+      ],
+      "plan_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-RUN.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-INSPECTIONS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-MEASURES.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/BOUNDARY-CHECKS.json"
+      ],
+      "note": "The plan's target names (plan_targets) are the plan's; the artifacts are the files that hold that evidence (REPORT.md, 'Plan targets and the files that hold them')."
     },
     {
       "id": "TASK-020",
@@ -916,9 +1020,11 @@
       "depends_on": [
         "TASK-019"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/stage3-geometry-repair-c283/evidence/CLOSING-VIEWS.json"
+        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-VIEWS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/CLOSING-REQUALIFY-TWOSIDED.json",
+        "docs/engineering/stage3-geometry-repair-c283/checks/readiness_views.py"
       ],
       "planned_targets": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/CLOSING-VIEWS.json",
@@ -934,7 +1040,11 @@
       "verification": [
         "the scope's checks/closing_views.py at every configuration",
         "Read the record: one camera within each compared set, and a state for every framing and configuration"
-      ]
+      ],
+      "plan_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/CLOSING-VIEWS.json"
+      ],
+      "note": "The plan's target names (plan_targets) are the plan's; the artifacts are the files that hold that evidence (REPORT.md, 'Plan targets and the files that hold them')."
     },
     {
       "id": "TASK-021",
@@ -950,10 +1060,10 @@
         "TASK-018",
         "TASK-011"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/stage3-geometry-repair-c283/evidence/ENCLOSURE-ASSEMBLY.json",
-        "docs/engineering/stage3-geometry-repair-c283/evidence/NONCAR-READINESS.json"
+        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-SEQUENCE.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/ENCLOSURE-ASSEMBLY.json"
       ],
       "planned_targets": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/ENCLOSURE-ASSEMBLY.json",
@@ -967,7 +1077,12 @@
       "verification": [
         "the scope's enclosure_source.py --assemble with the bound",
         "Compare the matrix's entries for the enclosure with the record"
-      ]
+      ],
+      "plan_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/ENCLOSURE-ASSEMBLY.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/NONCAR-READINESS.json"
+      ],
+      "note": "The plan's target names (plan_targets) are the plan's; the artifacts are the files that hold that evidence (REPORT.md, 'Plan targets and the files that hold them')."
     },
     {
       "id": "TASK-022",
@@ -984,7 +1099,7 @@
         "TASK-020",
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/READINESS.md",
         "docs/engineering/stage3-geometry-repair-c283/evidence/COVERAGE-READINESS.json",
@@ -1021,7 +1136,7 @@
       "depends_on": [
         "TASK-022"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/readiness-review/VIEW-NOTES.md",
         "docs/engineering/stage3-geometry-repair-c283/evidence/readiness-review/REVIEW.md",
@@ -1058,7 +1173,7 @@
         "TASK-023",
         "TASK-002"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/MODEL-SESSIONS.md",
         "docs/engineering/stage3-geometry-repair-c283/sessions/INSTRUCTIONS-1-body.md",
@@ -1100,7 +1215,7 @@
       "depends_on": [
         "TASK-024"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json"
       ],
@@ -1128,7 +1243,7 @@
       "depends_on": [
         "TASK-025"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json"
       ],
@@ -1155,7 +1270,7 @@
       "depends_on": [
         "TASK-026"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json"
       ],
@@ -1183,7 +1298,7 @@
       "depends_on": [
         "TASK-027"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json"
       ],
@@ -1211,7 +1326,7 @@
       "depends_on": [
         "TASK-024"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json"
       ],
@@ -1244,7 +1359,7 @@
         "TASK-028",
         "TASK-029"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/ACCOUNT.md",
         "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json"
@@ -1283,13 +1398,11 @@
       "depends_on": [
         "TASK-030"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/stage3-geometry-repair-c283/evidence/EXTERIOR-CHECKS.json",
-        "docs/engineering/stage3-geometry-repair-c283/evidence/DEVIATION-BOUNDS.json",
-        "docs/engineering/stage3-geometry-repair-c283/evidence/CONTROLS.json",
-        "docs/engineering/stage3-geometry-repair-c283/evidence/MEASURES.json",
-        "docs/engineering/stage3-geometry-repair-c283/evidence/judged-bundle.json"
+        "docs/engineering/stage3-geometry-repair-c283/evidence/RESULT-CHECKS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/RESULT-CHECKS-RUN-1.json",
+        "docs/engineering/stage3-geometry-repair-c283/checks/result_checks.py"
       ],
       "planned_targets": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/EXTERIOR-CHECKS.json",
@@ -1310,7 +1423,15 @@
         "the scope's checks/judged_checks.py on a copy of the session store",
         "tools/verify_parametric_glb.py, tools/parametric_deviation_bound.py, tools/parametric_boundary_check.py and the Khronos validator with Three.js on each delivery",
         "the scope's checks/controls.py at the judged revision"
-      ]
+      ],
+      "plan_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/EXTERIOR-CHECKS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/DEVIATION-BOUNDS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/CONTROLS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/MEASURES.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/judged-bundle.json"
+      ],
+      "note": "The plan's target names (plan_targets) are the plan's; the artifacts are the files that hold that evidence (REPORT.md, 'Plan targets and the files that hold them')."
     },
     {
       "id": "TASK-032",
@@ -1322,10 +1443,11 @@
       "depends_on": [
         "TASK-031"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/EXERCISES.json",
-        "docs/engineering/stage3-geometry-repair-c283/EXERCISES.md"
+        "docs/engineering/stage3-geometry-repair-c283/evidence/EXERCISES-FROZEN-JUDGE.json",
+        "docs/engineering/stage3-geometry-repair-c283/checks/exercises.py"
       ],
       "planned_targets": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/EXERCISES.json",
@@ -1339,7 +1461,12 @@
       "verification": [
         "the scope's checks/exercises.py and compare_revisions.py for each exercise",
         "Read each difference from the declaration as a finding"
-      ]
+      ],
+      "plan_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/EXERCISES.json",
+        "docs/engineering/stage3-geometry-repair-c283/EXERCISES.md"
+      ],
+      "note": "The plan's target names (plan_targets) are the plan's; the artifacts are the files that hold that evidence (REPORT.md, 'Plan targets and the files that hold them')."
     },
     {
       "id": "TASK-033",
@@ -1353,11 +1480,13 @@
       "depends_on": [
         "TASK-031"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/VISUAL-ASSESSMENT.md",
         "docs/engineering/stage3-geometry-repair-c283/evidence/VIEWS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/REVISIONS.json",
         "docs/engineering/stage3-geometry-repair-c283/evidence/CLOSING-VIEWS-JUDGED.json",
-        "docs/engineering/stage3-geometry-repair-c283/evidence/VISUAL-ASSESSMENT.md"
+        "docs/engineering/stage3-geometry-repair-c283/evidence/RESULT-VIEWS.json"
       ],
       "planned_targets": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/VIEWS.json",
@@ -1374,7 +1503,13 @@
       "verification": [
         "the scope's checks/judged_views.py and closing_views.py with their binding records",
         "Read VISUAL-ASSESSMENT.md: an observation stands before each verdict"
-      ]
+      ],
+      "plan_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/VIEWS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/CLOSING-VIEWS-JUDGED.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/VISUAL-ASSESSMENT.md"
+      ],
+      "note": "The plan's target names (plan_targets) are the plan's; the artifacts are the files that hold that evidence (REPORT.md, 'Plan targets and the files that hold them')."
     },
     {
       "id": "TASK-034",
@@ -1387,10 +1522,12 @@
       "depends_on": [
         "TASK-031"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/DESTINATIONS.json",
-        "docs/engineering/stage3-geometry-repair-c283/unreal"
+        "docs/engineering/stage3-geometry-repair-c283/unreal/run_import.py",
+        "docs/engineering/stage3-geometry-repair-c283/unreal/import_exterior.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/write_destinations.py"
       ],
       "planned_targets": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/DESTINATIONS.json",
@@ -1406,7 +1543,12 @@
       "verification": [
         "the scope's checks/write_destinations.py and unreal/run_import.py",
         "Read DESTINATIONS.json: the extents, the identities and the factors of each of the three destinations, each present or marked not obtainable with its reason"
-      ]
+      ],
+      "plan_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/DESTINATIONS.json",
+        "docs/engineering/stage3-geometry-repair-c283/unreal"
+      ],
+      "note": "The plan's target names (plan_targets) are the plan's; the artifacts are the files that hold that evidence (REPORT.md, 'Plan targets and the files that hold them')."
     },
     {
       "id": "TASK-035",
@@ -1418,11 +1560,11 @@
       "depends_on": [
         "TASK-030"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/stage3-geometry-repair-c283/NONCAR.md",
         "docs/engineering/stage3-geometry-repair-c283/evidence/NONCAR.json",
-        "docs/engineering/stage3-geometry-repair-c283/evidence/NONCAR-CHECKS.json"
+        "docs/engineering/stage3-geometry-repair-c283/evidence/RESULT-CHECKS.json",
+        "docs/engineering/stage3-geometry-repair-c283/NONCAR-TASK.md"
       ],
       "planned_targets": [
         "docs/engineering/stage3-geometry-repair-c283/NONCAR.md",
@@ -1437,7 +1579,13 @@
       "verification": [
         "the scope's checks/noncar.py on a copy of the session's store",
         "tools/parametric_deviation_bound.py on each accepted revision's delivery"
-      ]
+      ],
+      "plan_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/NONCAR.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/NONCAR.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/NONCAR-CHECKS.json"
+      ],
+      "note": "The plan's target names (plan_targets) are the plan's; the artifacts are the files that hold that evidence (REPORT.md, 'Plan targets and the files that hold them')."
     },
     {
       "id": "TASK-036",
@@ -1454,7 +1602,7 @@
         "TASK-034",
         "TASK-035"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/COVERAGE-JUDGED.json"
       ],
@@ -1485,7 +1633,7 @@
       "depends_on": [
         "TASK-036"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/OUTPUTS.json",
         "docs/engineering/stage3-geometry-repair-c283/evidence/REGENERATE.json",
@@ -1524,7 +1672,7 @@
       "depends_on": [
         "TASK-037"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/CHECKS.json",
         "docs/engineering/stage3-geometry-repair-c283/checks/write_checks.py"
@@ -1556,7 +1704,7 @@
       "depends_on": [
         "TASK-037"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/RESULTS.md",
         "docs/engineering/stage3-geometry-repair-c283/evidence/RESULTS.json",
@@ -1591,7 +1739,7 @@
         "TASK-038",
         "TASK-039"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/REPORT.md",
         "docs/engineering/stage3-geometry-repair-c283/REQUIREMENTS-AUDIT.md"
@@ -1626,12 +1774,16 @@
       "depends_on": [
         "TASK-040"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/review/VIEW-NOTES.md",
         "docs/engineering/stage3-geometry-repair-c283/evidence/review/REVIEW.md",
         "docs/engineering/stage3-geometry-repair-c283/evidence/review/REVIEW-RESULTS.json",
-        "docs/engineering/stage3-geometry-repair-c283/evidence/review/RESPONSE.md"
+        "docs/engineering/stage3-geometry-repair-c283/evidence/review/RESPONSE.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/review/REVIEW-2.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/review/REVIEW-2-RESULTS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/review/REVIEW-3.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/review/REVIEW-3-RESULTS.json"
       ],
       "planned_targets": [
         "docs/engineering/stage3-geometry-repair-c283/evidence/review/VIEW-NOTES.md",
@@ -1664,7 +1816,7 @@
       "depends_on": [
         "TASK-041"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/stage3-geometry-repair-c283/DECISION.md"
       ],
@@ -1730,9 +1882,7 @@
       ],
       "status": "not_done",
       "artifacts": [
-        "STATUS.md",
-        "docs/workflow/CURRENT.json",
-        "docs/workflow/tasks/C283"
+        "docs/workflow/tasks/C283/task.json"
       ],
       "planned_targets": [
         "STATUS.md",
@@ -1750,10 +1900,27 @@
       "verification": [
         ".venv/bin/python tools/chat_workflow.py check and python3 docs/maintenance/reorganization-2026-10-17/verify_reorganization.py on main",
         "gh issue view of the scope issue: closed"
-      ]
+      ],
+      "plan_targets": [
+        "STATUS.md",
+        "docs/workflow/CURRENT.json",
+        "docs/workflow/tasks/C283"
+      ],
+      "note": "The plan's target names (plan_targets) are the plan's; the artifacts are the files that hold that evidence (REPORT.md, 'Plan targets and the files that hold them')."
     }
   ],
-  "checks": [],
+  "checks": [
+    {
+      "name": "focused authoring subset after the seam repair (TASK-010)",
+      "command": ".venv/bin/python tools/check_authoring.py",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/stage3-geometry-repair-c283/SEAM-REPAIR.md"
+      ],
+      "note": "Focused subset: passed in 1347.9 s, with the seam repair in the working tree; the log is OntoKin-local/c283/check-authoring-seam.log, outside Git. It replaces neither tools/check_local.py nor any integration check."
+    }
+  ],
   "completion": {
     "implementation_commit": null,
     "merge_commit": null,
@@ -1761,8 +1928,8 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "PHASE-001: the worktree ../OntoKin-worktrees/c283-geometry-repair on work/c283-geometry-repair from the opening commit, its environment, the scope issue, issue 314, OWNER-DECISIONS.md, the preservation baseline and the effort record; then PHASE-002, the coverage matrix, the design probe with the early measurement, and the seam repair's specification.",
-  "scope_issue": null,
+  "next_action": "PHASE-009: the decision (DECISION.md: stage 3's gate passes, comparison readiness reached, the first outcome) is final after the reviewer's third reading; one pull request for work/c283-geometry-repair, the main integration lease, the merge, INTEGRATION.json, and the closing records (STATUS, CURRENT, README, the task record, issue 316).",
+  "scope_issue": "https://github.com/Omegapy/OntoKin/issues/316",
   "sources": {
     "requirements": {
       "id": "TRD-20261204-09AA7216",
@@ -1805,15 +1972,18 @@
     "box_working_days": 3,
     "first_working_day": "2026-12-04",
     "working_days_used": [
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-05"
     ]
   },
   "session_ledger": {
     "ceiling": 6,
     "planned_here": 5,
     "contingency": 1,
-    "used_here": 0,
-    "remaining": 6
+    "used_here": 5,
+    "contingency_used": 0,
+    "remaining": 1,
+    "evidence": "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json"
   },
   "owner_decisions": [
     {
@@ -1843,5 +2013,11 @@
       "disposition": "active"
     }
   ],
-  "integrations": []
+  "integrations": [],
+  "issue_314": {
+    "state": "closed",
+    "comment": "https://github.com/Omegapy/OntoKin/issues/314#issuecomment-7431934046",
+    "requirement": "REQ-004"
+  },
+  "opening_commit": "439b464e8b2c8a74de039419620d2a9a400e1be0"
 }

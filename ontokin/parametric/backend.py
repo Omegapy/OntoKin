@@ -248,9 +248,14 @@ class NativeBackend:
                 curve.add(name, v_line(span, seg, b))
             curves.append(curve)
         if closed:
+            # The seam pairs the first segment's row at u = 0 with the last segment's row at u = 1, over the
+            # section spans where both patches exist. Where an opening that begins at the first knot removed
+            # the first segment's patch, the iso-curve is a free boundary: the opening's curve NAME:first_knot
+            # (SPECIFICATION section 4.3, C283).
             seam = Curve(f"{name}:seam", "seam")
             for span in range(span_count):
-                seam.add(name, u_line(span, 0, 0) + u_line(span, seg_count - 1, nu))
+                if (span, 0) in blocks and (span, seg_count - 1) in blocks:
+                    seam.add(name, u_line(span, 0, 0) + u_line(span, seg_count - 1, nu))
             curves.append(seam)
         else:
             for knot_index, seg, a in ((0, 0, 0), (len(knot_names) - 1, seg_count - 1, nu)):
