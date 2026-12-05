@@ -1,0 +1,177 @@
+ontokin "0.2";
+module InstrumentEnclosure @ "instrument-enclosure";
+profile "parametric-0.1";
+
+// C282 (TASK-016, REQ-027): the prepared project of the non-car task, a small instrument enclosure. The host
+// supplies four placeable components (each with a public parent_frame and offset): the body Case, open over a
+// display opening on its front face; DisplayGlass, which lies over that opening; and two kinds of control knob,
+// KnobDome and KnobPointer, with the same attachment parameters. The assembly object `enclosure` holds the named
+// dimensions, the paint and derived values, and no component: the model adds them with instantiate, binding their
+// parameters to the assembly's (for example `enclosure.width`). The display's right edge and the controls' station
+// follow the width. The enclosure's width runs along its local Z axis and its front face looks along +X. Written by
+// docs/engineering/stage3-static-exterior-c282/checks/enclosure_source.py. Not a product of any maker.
+
+public class Case @ "case" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param width @ "width": Length = 240[mm];
+    public param height @ "height": Length = 90[mm];
+    public param depth @ "depth": Length = 120[mm];
+    public param corner @ "corner": Length = 10[mm];
+    public param display_left @ "display-left": Length = 15[mm];
+    public param display_right @ "display-right": Length = 170[mm];
+    public param paint @ "paint": Color = rgba(0.2, 0.22, 0.25, 1);
+    geometry = section_loft("case", "open_surface", "both", 13, 13, material("paint", self.paint, 0.0, 0.35),
+        section("left", 0[m], cubic_profile("closed",
+            knot("back-high", vec3(-self.depth / 2, self.height / 2 - self.corner, 0[m]), "bounded"),
+            knot("back-low", vec3(-self.depth / 2, -self.height / 2 + self.corner, 0[m]), "bounded"),
+            knot("bottom-back", vec3(-self.depth / 2 + self.corner, -self.height / 2, 0[m]), "bounded"),
+            knot("bottom-front", vec3(self.depth / 2 - self.corner, -self.height / 2, 0[m]), "bounded"),
+            knot("front-low", vec3(self.depth / 2, -self.height / 2 + self.corner, 0[m]), "bounded"),
+            knot("front-high", vec3(self.depth / 2, self.height / 2 - self.corner, 0[m]), "bounded"),
+            knot("top-front", vec3(self.depth / 2 - self.corner, self.height / 2, 0[m]), "bounded"),
+            knot("top-back", vec3(-self.depth / 2 + self.corner, self.height / 2, 0[m]), "bounded"))),
+        section("display-left", self.display_left, cubic_profile("closed",
+            knot("back-high", vec3(-self.depth / 2, self.height / 2 - self.corner, 0[m]), "bounded"),
+            knot("back-low", vec3(-self.depth / 2, -self.height / 2 + self.corner, 0[m]), "bounded"),
+            knot("bottom-back", vec3(-self.depth / 2 + self.corner, -self.height / 2, 0[m]), "bounded"),
+            knot("bottom-front", vec3(self.depth / 2 - self.corner, -self.height / 2, 0[m]), "bounded"),
+            knot("front-low", vec3(self.depth / 2, -self.height / 2 + self.corner, 0[m]), "bounded"),
+            knot("front-high", vec3(self.depth / 2, self.height / 2 - self.corner, 0[m]), "bounded"),
+            knot("top-front", vec3(self.depth / 2 - self.corner, self.height / 2, 0[m]), "bounded"),
+            knot("top-back", vec3(-self.depth / 2 + self.corner, self.height / 2, 0[m]), "bounded")), "knotwise"),
+        section("display-right", self.display_right, cubic_profile("closed",
+            knot("back-high", vec3(-self.depth / 2, self.height / 2 - self.corner, 0[m]), "bounded"),
+            knot("back-low", vec3(-self.depth / 2, -self.height / 2 + self.corner, 0[m]), "bounded"),
+            knot("bottom-back", vec3(-self.depth / 2 + self.corner, -self.height / 2, 0[m]), "bounded"),
+            knot("bottom-front", vec3(self.depth / 2 - self.corner, -self.height / 2, 0[m]), "bounded"),
+            knot("front-low", vec3(self.depth / 2, -self.height / 2 + self.corner, 0[m]), "bounded"),
+            knot("front-high", vec3(self.depth / 2, self.height / 2 - self.corner, 0[m]), "bounded"),
+            knot("top-front", vec3(self.depth / 2 - self.corner, self.height / 2, 0[m]), "bounded"),
+            knot("top-back", vec3(-self.depth / 2 + self.corner, self.height / 2, 0[m]), "bounded")), "knotwise"),
+        section("right", self.width, cubic_profile("closed",
+            knot("back-high", vec3(-self.depth / 2, self.height / 2 - self.corner, 0[m]), "bounded"),
+            knot("back-low", vec3(-self.depth / 2, -self.height / 2 + self.corner, 0[m]), "bounded"),
+            knot("bottom-back", vec3(-self.depth / 2 + self.corner, -self.height / 2, 0[m]), "bounded"),
+            knot("bottom-front", vec3(self.depth / 2 - self.corner, -self.height / 2, 0[m]), "bounded"),
+            knot("front-low", vec3(self.depth / 2, -self.height / 2 + self.corner, 0[m]), "bounded"),
+            knot("front-high", vec3(self.depth / 2, self.height / 2 - self.corner, 0[m]), "bounded"),
+            knot("top-front", vec3(self.depth / 2 - self.corner, self.height / 2, 0[m]), "bounded"),
+            knot("top-back", vec3(-self.depth / 2 + self.corner, self.height / 2, 0[m]), "bounded"))),
+        opening("display", "display-left", "display-right", "front-low", "front-high"));
+    appearance = self.paint;
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset, quat(1, 0, 0, 0));
+    }
+}
+
+public class DisplayGlass @ "display-glass" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param height @ "height": Length = 90[mm];
+    public param depth @ "depth": Length = 120[mm];
+    public param corner @ "corner": Length = 10[mm];
+    public param display_left @ "display-left": Length = 15[mm];
+    public param display_right @ "display-right": Length = 170[mm];
+    public param standoff @ "standoff": Length = 1[mm];
+    public param thickness @ "thickness": Length = 2[mm];
+    public param overlap @ "overlap": Length = 3[mm];
+    geometry = section_loft("display-glass", "closed_solid", "both", 1, 1, material("glass", rgba(0.04, 0.06, 0.08, 1), 0.0, 0.05),
+        section("left", self.display_left - self.overlap, cubic_profile("closed",
+            knot("low-inner", vec3(self.depth / 2 + self.standoff, -self.height / 2 + self.corner - self.overlap, 0[m]), "sharp"),
+            knot("low-outer", vec3(self.depth / 2 + self.standoff + self.thickness, -self.height / 2 + self.corner - self.overlap, 0[m]), "sharp"),
+            knot("high-outer", vec3(self.depth / 2 + self.standoff + self.thickness, self.height / 2 - self.corner + self.overlap, 0[m]), "sharp"),
+            knot("high-inner", vec3(self.depth / 2 + self.standoff, self.height / 2 - self.corner + self.overlap, 0[m]), "sharp"))),
+        section("right", self.display_right + self.overlap, cubic_profile("closed",
+            knot("low-inner", vec3(self.depth / 2 + self.standoff, -self.height / 2 + self.corner - self.overlap, 0[m]), "sharp"),
+            knot("low-outer", vec3(self.depth / 2 + self.standoff + self.thickness, -self.height / 2 + self.corner - self.overlap, 0[m]), "sharp"),
+            knot("high-outer", vec3(self.depth / 2 + self.standoff + self.thickness, self.height / 2 - self.corner + self.overlap, 0[m]), "sharp"),
+            knot("high-inner", vec3(self.depth / 2 + self.standoff, self.height / 2 - self.corner + self.overlap, 0[m]), "sharp"))));
+    appearance = rgba(0.04, 0.06, 0.08, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset, quat(1, 0, 0, 0));
+    }
+}
+
+// KnobDome: a round knob with a domed top, chrome. Its axis leaves the case's front face at the station, a fifth of the
+// case's height above (side 1) or below (side -1) the middle.
+public class KnobDome @ "knob-dome" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param station @ "station": Length = 205[mm];
+    public param face @ "face": Length = 60[mm];
+    public param height @ "height": Length = 90[mm];
+    public param side @ "side": Real = 1;
+    geometry = revolve("knob-dome", "closed_solid", cubic_profile("closed",
+        knot("back-centre", vec3(1[mm], -3[mm], 0[m]), "sharp"),
+        knot("back-rim", vec3(12[mm], -3[mm], 0[m]), "sharp"),
+        knot("side-top", vec3(12[mm], 12[mm], 0[m]), "smooth"),
+        knot("dome", vec3(7[mm], 17[mm], 0[m]), "smooth"),
+        knot("top-centre", vec3(1[mm], 18[mm], 0[m]), "sharp")),
+        48, 4, material("chrome", rgba(0.9, 0.9, 0.92, 1), 1.0, 0.15));
+    appearance = rgba(0.5, 0.5, 0.5, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset + vec3(self.face, self.side * self.height / 5, self.station), quat(0.7071067811865476, 0, 0, -0.7071067811865476));
+    }
+}
+
+// KnobPointer: a knob with a wide skirt and a narrow cap, black rubber. Its axis leaves the case's front face at the station, a fifth of the
+// case's height above (side 1) or below (side -1) the middle.
+public class KnobPointer @ "knob-pointer" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param station @ "station": Length = 205[mm];
+    public param face @ "face": Length = 60[mm];
+    public param height @ "height": Length = 90[mm];
+    public param side @ "side": Real = 1;
+    geometry = revolve("knob-pointer", "closed_solid", cubic_profile("closed",
+        knot("back-centre", vec3(1[mm], -3[mm], 0[m]), "sharp"),
+        knot("back-rim", vec3(12[mm], -3[mm], 0[m]), "sharp"),
+        knot("skirt", vec3(12[mm], 3[mm], 0[m]), "sharp"),
+        knot("waist", vec3(6[mm], 6[mm], 0[m]), "sharp"),
+        knot("cap", vec3(6[mm], 22[mm], 0[m]), "sharp"),
+        knot("top-centre", vec3(1[mm], 22[mm], 0[m]), "sharp")),
+        48, 4, material("rubber", rgba(0.05, 0.05, 0.05, 1), 0.0, 0.9));
+    appearance = rgba(0.5, 0.5, 0.5, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset + vec3(self.face, self.side * self.height / 5, self.station), quat(0.7071067811865476, 0, 0, -0.7071067811865476));
+    }
+}
+
+// The assembly: the named dimensions, the paint and the values derived from them. The model adds the components.
+public class Enclosure @ "enclosure" {
+    public param width @ "width": Length = 240[mm];
+    public param height @ "height": Length = 90[mm];
+    public param depth @ "depth": Length = 120[mm];
+    public param corner @ "corner": Length = 10[mm];
+    public param display_margin @ "display-margin": Length = 15[mm];
+    public param control_zone @ "control-zone": Length = 70[mm];
+    public param paint @ "paint": Color = rgba(0.2, 0.22, 0.25, 1);
+    public derive display_right @ "display-right": Length = self.width - self.control_zone;
+    public derive control_station @ "control-station": Length = self.width - self.control_zone / 2;
+    public derive face @ "face": Length = self.depth / 2;
+    geometry = empty();
+}
+
+scene InstrumentEnclosure @ "instrument-enclosure" {
+    duration = 1[s];
+    gravity = vector(world, 0[m/s^2], 0[m/s^2], 0[m/s^2]);
+    object enclosure @ "enclosure": Enclosure {
+        placement = pose(world, vec3(0[m], 0.045[m], 0[m]), quat(1, 0, 0, 0));
+        width = 240[mm];
+        height = 90[mm];
+        depth = 120[mm];
+        corner = 10[mm];
+        display_margin = 15[mm];
+        control_zone = 70[mm];
+        paint = rgba(0.2, 0.22, 0.25, 1);
+    }
+}
