@@ -46,7 +46,7 @@ REQUIREMENT = [
     (r"^examples/authoring/closed-exterior/", "REQ-008, REQ-021 (the corrected starting project, DEC-002, DEC-005)"),
     (r"^examples/authoring/instrument-enclosure-fine/", "REQ-013, REQ-014, REQ-022 (the corrected non-car project, DEC-010)"),
     (r"^ontokin/parametric/backend\.py$", "REQ-012, REQ-015, REQ-031 (the seam repair of DEC-009)"),
-    (r"^tests/test_parametric_tessellation\.py$", "REQ-012 (the seam repair's regression case, DEC-009)"),
+    (r"^tests/test_parametric_seam_opening\.py$", "REQ-012 (the seam repair's regression case, TASK-010, DEC-009)"),
     (r"^docs/engineering/parametric-geometry/SPECIFICATION\.md$", "REQ-012, REQ-031 (the clarifying change entry of DEC-009)"),
     (r"^tools/parametric_boundary_check\.py$", "REQ-009 (the reusable geometric check, DEC-007)"),
     (r"^tests/test_parametric_boundary_check\.py$", "REQ-009 (the geometric check's focused test, DEC-007)"),
