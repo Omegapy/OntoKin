@@ -13,9 +13,9 @@ Rule: An entry is written when its work ends, with its start, its end (UTC, as o
 | `preparation` | Work that only prepares one object (a prepared project, its generator or its declarations) | 27 |
 | `dimension-corrections` | Corrections required when that object's dimensions change | 0 |
 | `model` | The model's execution and recovery (judged sessions, their launch and their recovery) | 0 |
-| `validation` | Validation and review (checks, readiness, reviews, records and the scope's administration) | 149 |
+| `validation` | Validation and review (checks, readiness, reviews, records and the scope's administration) | 193 |
 
-Total: 189 minutes.
+Total: 233 minutes.
 
 ## Entries
 
@@ -35,3 +35,5 @@ Total: 189 minutes.
 | 12 | The requalification read and recorded; the result checks drafted; the configuration and boundary records; the commit of the criteria, matrix and checks | TASK-017 | `validation` | 2026-12-05T05:49:45Z | 2026-12-05T05:55:19Z | 6 | Director (this session); times as the session's tool calls observed them |
 | 13 | Readiness run 1 started (05:56Z) and stopped at its start; the result checks' exercises, non-car task and seven task outcomes written and tested; three defects of the scripted sequence found by its smoke run and a diagnosis (LP's lamp count and B2's declaration at partial revisions, the closing views' directory), fixed, verified and committed; readiness run 2 started | TASK-021 | `validation` | 2026-12-05T05:55:19Z | 2026-12-05T06:54:36Z | 59 | Director (this session); times as the session's tool calls observed them |
 | 14 | While readiness run 2 ran: the account and checks writers (SESSIONS.json, CHECKS.json) written and tested on C282's records; the exercises and non-car judges run on C282's session records (C282's results reproduced); session 5's instructions corrected to state its ceiling of 50 tool calls, with a test; MODEL-SESSIONS.md drafted | TASK-024 | `validation` | 2026-12-05T06:54:36Z | 2026-12-05T07:37:52Z | 43 | Director (this session); times as the session's tool calls observed them |
+| 15 | Readiness run 2 finished (07:55:03Z, 3,626.9 s); its first evaluation: two defects of the record's assembly fixed and committed (the digests' prefix, the inspection keys that hold dots), the record assembled again from the raw results; CV's failure at ex5 diagnosed as a step edge read by the measure; the owner asked about the measure (08:00:05Z) | TASK-022 | `validation` | 2026-12-05T07:37:52Z | 2026-12-05T08:00:05Z | 22 | Director (this session); times as the session's tool calls observed them |
+| 16 | After the owner's decision on CV's measure: the two-sided contrast, its tests and the criteria text; the views re-measure path; readiness run 2's sets measured again (CV passes at all 11) and the qualification sets requalified (verdicts unchanged); the controls run (all fail as declared); the readiness views at low and high rendered and read; the first evaluation of the matrix (passed); READINESS.md written | TASK-022 | `validation` | 2026-12-05T15:39:02Z | 2026-12-05T16:00:57Z | 22 | Director (this session); times as the session's tool calls observed them |
