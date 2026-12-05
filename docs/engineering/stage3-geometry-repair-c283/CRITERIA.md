@@ -335,7 +335,11 @@ Cycles, 24 samples, seed 276, 1,024 by 768 pixels).
   unless the camera's ray meets the candidate more than 2 mm before reaching it (a point at an opening of the
   candidate still counts).
 - The measure (`checks/line_visibility.py`): for each row of the path, the signed contrast of the three columns nearest
-  the path against their neighbours at 3 to 5 columns on both sides (the largest in magnitude); the line's statistic,
+  the path against their neighbours at 3 to 5 columns on both sides (the largest in magnitude). A column's contrast is
+  two-sided: the smaller of its two differences when it is brighter than both sides, the larger when darker than both,
+  and 0 otherwise, so that a step edge along the path is no line. (The owner's decision of 2026-12-05,
+  OWNER-DECISIONS.md, "CV's measure after readiness run 2", replaced the first form, which took the mean of the two
+  sides' neighbours and read the silhouette's edge at configuration `ex5` as a bright line.) The line's statistic,
   the signed mean over the window of 12 rows with the largest magnitude; the noise, the largest magnitude of the same
   statistic at the path moved 8 to 40 columns either side; the threshold, `max(1.5 × noise, 1.0)` grey levels. An
   image shows a line, bright or dark, when its statistic's magnitude exceeds its threshold.

@@ -37,6 +37,11 @@ gives each entry of the coverage matrix (``COVERAGE.json``) its field:
    Blender's import check of the candidate in that set.
 
 Outputs go to NEW_DIR (outside Git); the record keeps each row's result and figures and no machine path.
+
+``--from-raw --measured-at REV`` writes the record again from NEW_DIR/raw.pickle, running nothing; with
+``--remeasure-views`` it first measures every closing set's kept images again with the present measure (no new render),
+keeping the earlier views record as NEW_DIR/CLOSING-VIEWS-MEASURE-<n>.json and each CV's earlier verdicts in its
+``measured_again`` (the owner's decision of 2026-12-05 on CV's measure, OWNER-DECISIONS.md).
 """
 from __future__ import annotations
 
@@ -454,6 +459,30 @@ def closing(name: str, bundle_path: str, output_dir: str, config: dict | None = 
     return out
 
 
+def remeasure_views(state: dict, out: Path) -> None:
+    """Measure every closing set's kept images again with the present measure and set CV from it (no new render). The
+    earlier views record is kept as NEW_DIR/CLOSING-VIEWS-MEASURE-<n>.json and each CV keeps its earlier verdicts."""
+    import closing_views
+    import line_visibility
+    earlier = out / "CLOSING-VIEWS.json"
+    n = 1
+    while (out / f"CLOSING-VIEWS-MEASURE-{n}.json").exists():
+        n += 1
+    if earlier.exists():
+        shutil.copyfile(earlier, out / f"CLOSING-VIEWS-MEASURE-{n}.json")
+    for name, cl in state["closings"].items():
+        s = cl.get("views_set")
+        if not s:
+            continue
+        before = cl["CV"]
+        closing_views.measure_set(s, out / "closing" / name / "views")
+        cl["CV"] = {"result": s["result"], "views": {v: {"judged": e["judged"], "result": e["verdict"]["result"],
+                                                         "reason": e["verdict"]["reason"]} for v, e in s["views"].items()},
+                    "measured_again": {"parameters": line_visibility.PARAMETERS, "earlier_result": before.get("result"),
+                                       "earlier_views": before.get("views"),
+                                       "earlier_record": f"NEW_DIR/CLOSING-VIEWS-MEASURE-{n}.json (outside Git)"}}
+
+
 def guard(fn, *args):
     try:
         return fn(*args)
@@ -472,14 +501,22 @@ def main(argv=None) -> int:
     parser.add_argument("--from-raw", action="store_true",
                         help="write the record again from NEW_DIR/raw.pickle of an earlier run, running nothing")
     parser.add_argument("--measured-at", help="with --from-raw: the code revision at which the earlier run measured")
+    parser.add_argument("--remeasure-views", action="store_true",
+                        help="with --from-raw: measure every closing set's kept images again with the present measure "
+                             "(no new render); the earlier NEW_DIR/CLOSING-VIEWS.json is kept beside it")
     args = parser.parse_args(argv)
+    if args.remeasure_views and not args.from_raw:
+        parser.error("--remeasure-views needs --from-raw")
     out = args.output_dir.resolve()
     if args.from_raw:
         if not args.measured_at:
             parser.error("--from-raw needs --measured-at")
         import pickle
         with (out / "raw.pickle").open("rb") as handle:
-            return assemble(pickle.load(handle), args, out)
+            state = pickle.load(handle)
+        if args.remeasure_views:
+            remeasure_views(state, out)
+        return assemble(state, args, out)
     out.mkdir(parents=True, exist_ok=False)
     began = time.time()
     started_utc = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -614,6 +651,7 @@ def assemble(state: dict, args, out: Path) -> int:
     record = {"schema": SCHEMA, "task": ["TASK-019", "TASK-020"], "code_revision": head, "tree_clean": dirty == "",
               "started_utc": started_utc, "finished_utc": state["finished_utc"], "record_written_again_from_raw": bool(args.from_raw),
               "measured_at_code_revision": args.measured_at if args.from_raw else head,
+              "views_measured_again_at_code_revision": head if getattr(args, "remeasure_views", False) else None,
               "command": "TMPDIR=... .venv/bin/python -B docs/engineering/stage3-geometry-repair-c283/checks/readiness_sequence.py "
                          "--output-dir NEW_DIR --tools TOOLS --record docs/engineering/stage3-geometry-repair-c283/evidence/"
                          "READINESS-SEQUENCE.json",

@@ -8,10 +8,14 @@ signed and refuses to pass without its controls:
 - *The path.* The declared region is a path of image points: the projection, by the render's own camera, of the
   closing end's centre line (``closing_views.py``), keeping the points that the camera sees on the candidate. For each
   image row that the path crosses, the path's column is the mean column of its points in that row.
-- *The line's contrast in a row.* At each of the three whole columns nearest the path's column, the pixel's grey level
-  less the mean of its neighbours at ``GAP`` to ``GAP + SPAN - 1`` columns on both sides, so that a line up to
-  ``2 * GAP - 1`` pixels wide stands against both of its sides. Of the three, the one of largest magnitude, with its
-  sign: positive for a bright line, negative for a dark one.
+- *The line's contrast in a row* (two-sided; the owner's decision of 2026-12-05, OWNER-DECISIONS.md). At each of the
+  three whole columns nearest the path's column, the pixel's grey level less the mean of its neighbours at ``GAP`` to
+  ``GAP + SPAN - 1`` columns on the left, and the same on the right, so that a line up to ``2 * GAP - 1`` pixels wide
+  stands against both of its sides. When the pixel is brighter than both sides, the smaller of the two differences;
+  when it is darker than both, the one nearer zero; otherwise 0: a step edge, brighter on one side than on the other,
+  is no line. Of the three columns, the one of largest magnitude, with its sign: positive for a bright line, negative
+  for a dark one. (Until that decision the contrast was the pixel less the mean of both sides, which read a step edge
+  along the silhouette as a line: readiness run 2, configuration ``ex5``.)
 - *The line's statistic.* The mean contrast over ``WINDOW`` consecutive rows of the path, at the window whose mean has
   the largest magnitude, with its sign, so that a line along part of the region counts as much as one along all of it.
 - *The noise.* The same statistic, computed in the same rows at the path moved sideways by each shift from ``NEAR[0]``
@@ -40,7 +44,9 @@ WINDOW = 12             # rows of the path over which the line's statistic is av
 NEAR = (8, 40)          # sideways shifts of the path, in columns on either side, at which the noise is measured
 FACTOR = 1.5            # the threshold's multiple of the noise
 FLOOR = 1.0             # the smallest threshold, in grey levels
-PARAMETERS = {"gap": GAP, "span": SPAN, "window": WINDOW, "near": list(NEAR), "factor": FACTOR, "floor": FLOOR}
+CONTRAST = "two-sided"   # the owner's decision of 2026-12-05; until then "mean of both sides"
+PARAMETERS = {"gap": GAP, "span": SPAN, "window": WINDOW, "near": list(NEAR), "factor": FACTOR, "floor": FLOOR,
+              "contrast": CONTRAST}
 
 
 class Unreadable(ValueError):
@@ -117,7 +123,8 @@ def path_columns(points, height: int) -> dict:
 
 
 def contrast(image, row: int, column: float) -> float | None:
-    """The signed contrast of the strongest of the three columns nearest ``column`` against both sides."""
+    """The signed two-sided contrast of the strongest of the three columns nearest ``column``: a pixel counts only as
+    far as it stands above, or below, both of its sides."""
     width = len(image[row])
     best = None
     base = int(round(column))
@@ -126,7 +133,8 @@ def contrast(image, row: int, column: float) -> float | None:
             continue
         left = sum(image[row][c - GAP - k] for k in range(SPAN)) / SPAN
         right = sum(image[row][c + GAP + k] for k in range(SPAN)) / SPAN
-        value = image[row][c] - (left + right) / 2
+        a, b = image[row][c] - left, image[row][c] - right
+        value = min(a, b) if a > 0 and b > 0 else max(a, b) if a < 0 and b < 0 else 0.0
         if best is None or abs(value) > abs(best):
             best = value
     return best

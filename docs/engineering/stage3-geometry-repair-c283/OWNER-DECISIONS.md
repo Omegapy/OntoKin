@@ -29,6 +29,23 @@ the appearance change, session 4 meets the invalid edit and the stale revision, 
 performs the non-car task. Session 5's ceiling of 50 tool calls is the one value raised over C282's,
 so that each ceiling is at least 1.6 times what C282's matching session measured (30 calls).
 
+## CV's measure after readiness run 2 (REQ-010, DEC-008; answered at about 15:38Z on 2026-12-05)
+
+Readiness run 2 (code `7c47125e`, record re-assembled at `08723140`) passed every entry of the matrix
+except CV at configuration `ex5` (ground clearance 150 mm), where CB passed (the boundary closed to
+5 micrometres). In the three-quarter detail view, the path's last rows ran along the silhouette where
+the nose meets the underside, and the measure read that step edge (grey levels 40, 67, 81 across the
+path's column) as a bright line: a window mean of 4.89 against a threshold of 4.72. At every other
+configuration the candidate measured about −0.4. A change of the measure after the first render is
+the owner's (CRITERIA.md, section 6; "Still open" below), so the session asked in one message:
+
+| What was asked, in short | Offered | Answer | Permits |
+| --- | --- | --- | --- |
+| Change the measure so that a pixel counts as a line only when it is brighter, or darker, than both of its sides (a step edge then counts 0), re-measured on the same images: all 11 configurations then pass with both controls detected; on the qualification images C282's judged exterior and candidate B still fail and the selected form passes, candidate B's rear view now passing narrowly (0.98 against 1.0) | "Change measure (Recommended)"; "Keep measure; gate fails"; "Exclude silhouette rows" | "Change measure (Recommended)" | The two-sided contrast in `checks/line_visibility.py` and CRITERIA.md section 8, with a synthetic step-edge test; every compared set measured again from its own images (no new render); the qualification sets measured again; the controls run; the first result kept as evidence |
+
+No camera, region, threshold, factor, floor, window or limit changed. The cameras and the path are the
+ones committed before the first render.
+
 ## Still open
 
 These are asked only if they arise:

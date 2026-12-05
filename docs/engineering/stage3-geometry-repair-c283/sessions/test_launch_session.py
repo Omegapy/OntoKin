@@ -99,6 +99,12 @@ class Launcher(unittest.TestCase):
                          {1: (40000, 3000000), 2: (40000, 3000000), 3: (25000, 1600000), 4: (25000, 1600000),
                           5: (25000, 1600000)})
         self.assertEqual((launcher.SESSION_CEILING, launcher.CONTINGENCY), (6, 6))
+
+    def test_each_instruction_states_its_sessions_tool_call_limit(self):
+        # C282's session 5 instructions said 40; C283's ceiling for session 5 is 50 (the owner's answer to TASK-002)
+        for number, spec in launcher.SESSIONS.items():
+            text = (HERE / spec["instructions"]).read_text(encoding="utf-8")
+            self.assertIn(f"You have at most {spec['tool_call_limit']} tool calls for the whole session", text, number)
         self.assertEqual((launcher.MODEL, launcher.EFFORT), ("claude-opus-5-5", "medium"))
         with tempfile.TemporaryDirectory() as temporary:
             for argv in (["--session", "1", "--time-limit", "1801"], ["--session", "3", "--tool-call-limit", "61"], ["--session", "5", "--tool-call-limit", "51"],

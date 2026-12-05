@@ -70,7 +70,34 @@ def png(rows, filters=(0, 1, 2, 3, 4)) -> bytes:
             + chunk(b"IDAT", zlib.compress(bytes(raw))) + chunk(b"IEND", b""))
 
 
+def edge_image(step=40.0, offset=0, line=0.0, rows=range(20, 140), seed=7):
+    """The background with a step edge ``offset`` columns right of the path: every pixel right of the edge's column
+    brighter by ``step``, the edge's column itself half way (a silhouette's antialiased edge); and a line of ``line``
+    grey levels, one pixel wide, on the path."""
+    img = image(line, 1, rows, seed)
+    for r in rows:
+        c0 = round(90 + 0.15 * r) + offset
+        for c in range(c0, W):
+            img[r][c] += step if c > c0 else step / 2
+    return img
+
+
 class Measure(unittest.TestCase):
+    def test_a_step_edge_along_the_path_is_no_line(self):
+        # readiness run 2, ex5: the path ran along the silhouette (grey 40, 67, 81 across it)
+        for step in (40.0, -40.0):
+            with self.subTest(step=step):
+                m = L.measure(edge_image(step), path())
+                self.assertFalse(m["shows_line"], m)
+
+    def test_a_line_beside_a_step_edge_is_still_found(self):
+        # a slit along the path with the silhouette 8 columns away: beyond the neighbours that the contrast reads
+        for line, kind in ((STRENGTH, "bright"), (-STRENGTH, "dark")):
+            with self.subTest(line=line):
+                m = L.measure(edge_image(40.0, offset=8, line=line), path())
+                self.assertTrue(m["shows_line"], m)
+                self.assertEqual(m["line"], kind)
+
     def test_a_bright_line_is_found(self):
         for width in (1, 2, 3):
             with self.subTest(width=width):

@@ -2,7 +2,7 @@ This session offers one MCP server, `enclosure`. It gives you the experimental, 
 
 The project's object `enclosure` holds the enclosure's named dimensions, its paint, and values derived from them. It holds no component yet. The project declares reusable components that the interface can add to `enclosure`: a case with a display opening in its front face, a display glass, and two kinds of control knob.
 
-You have at most 40 tool calls for the whole session. Using only the tools of `enclosure` (each tool result has a size bound, so inspect a few items or field groups at a time):
+You have at most 50 tool calls for the whole session. Using only the tools of `enclosure` (each tool result has a size bound, so inspect a few items or field groups at a time):
 
 1. Read the card and the help topics about construction and inspection, then find the components and inspect their parameters and the dimensions of `enclosure`.
 2. Build the enclosure through the interface's construction action: the case, the display glass over its opening, and two knobs of the same kind, one above and one below the middle of the controls. Each must follow the enclosure: give each of its dimension parameters the matching value of `enclosure`, so that a later change of `enclosure` changes it. Inspect the result, request a preview and look at the image.
