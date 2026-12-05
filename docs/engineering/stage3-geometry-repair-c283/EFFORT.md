@@ -13,9 +13,9 @@ Rule: An entry is written when its work ends, with its start, its end (UTC, as o
 | `preparation` | Work that only prepares one object (a prepared project, its generator or its declarations) | 27 |
 | `dimension-corrections` | Corrections required when that object's dimensions change | 0 |
 | `model` | The model's execution and recovery (judged sessions, their launch and their recovery) | 0 |
-| `validation` | Validation and review (checks, readiness, reviews, records and the scope's administration) | 46 |
+| `validation` | Validation and review (checks, readiness, reviews, records and the scope's administration) | 149 |
 
-Total: 86 minutes.
+Total: 189 minutes.
 
 ## Entries
 
@@ -33,3 +33,5 @@ Total: 86 minutes.
 | 10 | The visual check's occlusion rule changed and its requalification started; the scripted sequence's smoke test started; C282's session tools read | TASK-013 | `validation` | 2026-12-05T05:25:39Z | 2026-12-05T05:45:02Z | 19 | Director (this session); times as the session's tool calls observed them |
 | 11 | The session tools adapted from C282 (launcher with the second copy, entry builder, counts, verifier, their tests) and the interface freeze script | TASK-016 | `preparation` | 2026-12-05T05:45:02Z | 2026-12-05T05:49:32Z | 4 | Director (this session); times as the session's tool calls observed them |
 | 12 | The requalification read and recorded; the result checks drafted; the configuration and boundary records; the commit of the criteria, matrix and checks | TASK-017 | `validation` | 2026-12-05T05:49:45Z | 2026-12-05T05:55:19Z | 6 | Director (this session); times as the session's tool calls observed them |
+| 13 | Readiness run 1 started (05:56Z) and stopped at its start; the result checks' exercises, non-car task and seven task outcomes written and tested; three defects of the scripted sequence found by its smoke run and a diagnosis (LP's lamp count and B2's declaration at partial revisions, the closing views' directory), fixed, verified and committed; readiness run 2 started | TASK-021 | `validation` | 2026-12-05T05:55:19Z | 2026-12-05T06:54:36Z | 59 | Director (this session); times as the session's tool calls observed them |
+| 14 | While readiness run 2 ran: the account and checks writers (SESSIONS.json, CHECKS.json) written and tested on C282's records; the exercises and non-car judges run on C282's session records (C282's results reproduced); session 5's instructions corrected to state its ceiling of 50 tool calls, with a test; MODEL-SESSIONS.md drafted | TASK-024 | `validation` | 2026-12-05T06:54:36Z | 2026-12-05T07:37:52Z | 43 | Director (this session); times as the session's tool calls observed them |

@@ -146,6 +146,23 @@ results are kept.
    details and −15.0 dark in the three-quarter detail; the open exterior 84.9, 92.6 and −23.3). The verdicts are those
    of step 4; only the inconclusive view of C282's judged GLB became decisive, and it fails as a defective candidate
    must. Candidate B's rear detail fails by a small margin (1.24 against 1.12); it fails clearly in the other two.
+6. **The two-sided contrast** (after readiness run 2; the owner's decision of 2026-12-05 in
+   [OWNER-DECISIONS.md](OWNER-DECISIONS.md)). At configuration `ex5` the three-quarter detail's path ran along the
+   silhouette's edge for its last rows, and the first measure read the step edge as a bright line (4.89 against 4.72),
+   while CB passed. The measure now counts a column only when it is brighter, or darker, than both of its sides
+   (CRITERIA.md, section 8). Every compared set of this note was measured again from its own images, in copies (no new
+   render; outside Git: `OntoKin-local/c283/requalify-twosided/`;
+   [evidence/CLOSING-REQUALIFY-TWOSIDED.json](evidence/CLOSING-REQUALIFY-TWOSIDED.json) holds both measures):
+
+   | Compared set | `detail-front` | `detail-rear` | `detail-three-quarter` | Verdict |
+   | --- | --- | --- | --- | --- |
+   | C282's judged GLB as the candidate (2,700 mm) | bright line, 91.1 (threshold 1.89) | bright line, 97.5 (1.36) | dark line, −11.9 (1.00) | fails |
+   | `floor-shared` (selected), 2,600 and 2,700 mm | none, −0.49 and 0.35 (1.00) | none, 0.32 and 0.31 (1.00) | none, −0.33 and 0.31 (1.00) | passes |
+   | `floor-parts` (candidate A), 2,600 and 2,700 mm | as `floor-shared` | as `floor-shared` | as `floor-shared` | passes |
+   | `long-strip` (candidate B), 2,600 and 2,700 mm | bright line, 2.02 and 1.96 (1.00) | none, 0.93 and 0.98 (1.00) | dark line, −7.8 and −7.8 (1.99 and 2.00) | fails |
+
+   Both controls show their line in every judged view of every set. Each set's verdict is the first measure's; candidate
+   B's rear detail, which failed narrowly, now passes narrowly, and the set fails in its other two judged views.
 
 The measure's synthetic tests ([checks/test_line_visibility.py](checks/test_line_visibility.py)) fail a candidate with
 a bright line and one with a dark line of the declared strength (12 grey levels), at widths of one to three pixels, and

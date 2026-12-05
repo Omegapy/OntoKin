@@ -1,12 +1,12 @@
 {
  "schema": "ontokin.c283.enclosure-assembly/1",
- "task": "TASK-015",
+ "task": "TASK-021 (the readiness run; TASK-015's first run is this file's earlier version in Git)",
  "requirement": [
   "REQ-013",
   "REQ-014",
   "REQ-022"
  ],
- "code_revision": "dcac7c7d5483533aa4d259916d506c432ba5112c",
+ "code_revision": "1bda6f0360b8b1f9e709375a61d93ab5b41611fb",
  "bundle_sha256": "sha256:6ab78ebd8464661fc634d5e8db1dd1912d90e54a87f60d202984c339aafd4700",
  "case_divisions": [
   13,
@@ -402,56 +402,56 @@
     "request": "create",
     "status": "succeeded",
     "operations": 3676,
-    "elapsed_s": 0.0302,
+    "elapsed_s": 0.0329,
     "within_ceiling": true
    },
    {
     "request": "instantiate case",
     "status": "succeeded",
     "operations": 12095,
-    "elapsed_s": 0.1522,
+    "elapsed_s": 0.1662,
     "within_ceiling": true
    },
    {
     "request": "instantiate display_glass",
     "status": "succeeded",
     "operations": 14713,
-    "elapsed_s": 0.0948,
+    "elapsed_s": 0.1049,
     "within_ceiling": true
    },
    {
     "request": "instantiate knob_upper",
     "status": "succeeded",
     "operations": 16082,
-    "elapsed_s": 0.1176,
+    "elapsed_s": 0.1298,
     "within_ceiling": true
    },
    {
     "request": "instantiate knob_lower",
     "status": "succeeded",
     "operations": 16922,
-    "elapsed_s": 0.1188,
+    "elapsed_s": 0.1251,
     "within_ceiling": true
    },
    {
     "request": "width 240 -> 300 mm",
     "status": "succeeded",
     "operations": 17482,
-    "elapsed_s": 0.2256,
+    "elapsed_s": 0.2161,
     "within_ceiling": true
    },
    {
     "request": "replace knob_upper",
     "status": "succeeded",
     "operations": 17503,
-    "elapsed_s": 0.1415,
+    "elapsed_s": 0.1465,
     "within_ceiling": true
    },
    {
     "request": "export",
     "status": "succeeded",
     "operations": 11492,
-    "elapsed_s": 0.105,
+    "elapsed_s": 0.1093,
     "within_ceiling": true
    }
   ],
@@ -459,5 +459,6 @@
   "passed": true
  },
  "parts_after": 5,
- "passed": true
+ "passed": true,
+ "command": "TMPDIR=... .venv/bin/python -B docs/engineering/stage3-geometry-repair-c283/checks/enclosure_source.py --assemble OntoKin-local/c283/enclosure-readiness-1 --tools TOOLS --record FILE"
 }
