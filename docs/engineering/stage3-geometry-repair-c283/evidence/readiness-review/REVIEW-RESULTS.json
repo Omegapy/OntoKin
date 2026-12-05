@@ -1,0 +1,257 @@
+{
+ "schema": "ontokin.c283.readiness-review/1",
+ "task": "TASK-023",
+ "requirement": "REQ-018",
+ "reviewer": {
+  "kind": "fresh-context Claude Code subagent",
+  "model": "claude-opus-5-5 (Opus 5.5)",
+  "independent": true,
+  "wrote_none_of_the_work": true,
+  "consulted_the_author": false
+ },
+ "inspected_commit": "a14fc9b7540fa2a5ac7d77a0b68c82035973b462",
+ "inspected_branch": "work/c283-geometry-repair",
+ "worktree": "OntoKin-worktrees/c283-readiness-review",
+ "branch": "work/c283-readiness-review",
+ "environment": "the worktree's own .venv made by tools/bootstrap_local.py; doctor: core and python-verification ready",
+ "view_notes_commit": "62e9d0c740db4d18bccb37356220858c7292c0c0",
+ "view_notes_written_before_reading": [
+  "docs/engineering/stage3-geometry-repair-c283/READINESS.md",
+  "docs/engineering/stage3-geometry-repair-c283/OWNER-DECISIONS.md",
+  "docs/engineering/stage3-geometry-repair-c283/EFFORT.md",
+  "commit messages after 97b0b252"
+ ],
+ "evidence_files_read": [
+  "docs/engineering/stage3-geometry-repair-c283/CRITERIA.md",
+  "docs/engineering/stage3-geometry-repair-c283/CLOSING-REPAIR.md",
+  "docs/engineering/stage3-geometry-repair-c283/READINESS.md",
+  "docs/engineering/stage3-geometry-repair-c283/OWNER-DECISIONS.md",
+  "docs/engineering/stage3-geometry-repair-c283/EFFORT.md",
+  "docs/engineering/stage3-geometry-repair-c283/COVERAGE.md",
+  "docs/engineering/stage3-geometry-repair-c283/COVERAGE.json",
+  "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-SEQUENCE.json",
+  "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-SEQUENCE-RUN-2-FIRST-ASSEMBLY.json",
+  "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-SEQUENCE-RUN-2-ONE-SIDED-MEASURE.json",
+  "docs/engineering/stage3-geometry-repair-c283/evidence/CONTROLS.json",
+  "docs/engineering/stage3-geometry-repair-c283/evidence/COVERAGE-READINESS.json",
+  "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-VIEWS.json",
+  "docs/engineering/stage3-geometry-repair-c283/evidence/ENCLOSURE-ASSEMBLY.json",
+  "docs/engineering/stage3-geometry-repair-c283/evidence/CLOSING-REQUALIFY-TWOSIDED.json",
+  "docs/engineering/stage3-geometry-repair-c283/evidence/CLOSING-PROBES.json",
+  "docs/engineering/stage3-geometry-repair-c283/checks/readiness_sequence.py",
+  "docs/engineering/stage3-geometry-repair-c283/checks/coverage.py",
+  "docs/engineering/stage3-geometry-repair-c283/checks/closing_views.py",
+  "docs/engineering/stage3-geometry-repair-c283/checks/line_visibility.py",
+  "docs/engineering/stage3-geometry-repair-c283/checks/controls.py",
+  "docs/engineering/stage3-geometry-repair-c283/checks/boundary_declaration.py",
+  "docs/engineering/stage3-geometry-repair-c283/checks/configurations.py",
+  "tools/parametric_boundary_check.py (header)",
+  "Implementation_Plans/Plan_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-05_5026EB14/PLAN.md",
+  "TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (REQ-005 to REQ-019, REQ-025)",
+  "OntoKin-local/c283/readiness-2/CLOSING-VIEWS.json",
+  "OntoKin-local/c283/readiness-2/CLOSING-VIEWS-MEASURE-1.json",
+  "OntoKin-local/c283/readiness-2/raw.pickle (structure and resources)"
+ ],
+ "images_read": [
+  "OntoKin-local/c283/readiness-views/run-d705f636/low-views.png",
+  "OntoKin-local/c283/readiness-views/run-d705f636/high-views.png",
+  "OntoKin-local/c283/readiness-views/run-d705f636/low-highlight.png",
+  "OntoKin-local/c283/readiness-views/run-d705f636/high-highlight.png",
+  "OntoKin-local/c283/readiness-2/closing/start/views/start-candidate-detail-front.png",
+  "OntoKin-local/c283/readiness-2/closing/start/views/start-candidate-detail-rear.png",
+  "OntoKin-local/c283/readiness-2/closing/start/views/start-candidate-detail-three-quarter.png",
+  "OntoKin-local/c283/readiness-2/closing/start/views/start-c282-detail-front.png",
+  "OntoKin-local/c283/readiness-2/closing/start/views/start-c282-detail-rear.png",
+  "OntoKin-local/c283/readiness-2/closing/start/views/start-c282-detail-three-quarter.png",
+  "OntoKin-local/c283/readiness-2/closing/start/views/start-open-detail-front.png",
+  "OntoKin-local/c283/readiness-2/closing/start/views/start-open-detail-rear.png",
+  "OntoKin-local/c283/readiness-2/closing/start/views/start-open-detail-three-quarter.png",
+  "OntoKin-local/c283/readiness-2/closing/ex3/views/ex3-candidate-detail-front.png",
+  "OntoKin-local/c283/readiness-2/closing/ex3/views/ex3-candidate-detail-rear.png",
+  "OntoKin-local/c283/readiness-2/closing/ex3/views/ex3-candidate-detail-three-quarter.png",
+  "OntoKin-local/c283/readiness-2/closing/ex3/views/ex3-c282-detail-front.png",
+  "OntoKin-local/c283/readiness-2/closing/ex3/views/ex3-c282-detail-rear.png",
+  "OntoKin-local/c283/readiness-2/closing/ex3/views/ex3-c282-detail-three-quarter.png",
+  "OntoKin-local/c283/readiness-2/closing/ex3/views/ex3-open-detail-front.png",
+  "OntoKin-local/c283/readiness-2/closing/ex3/views/ex3-open-detail-rear.png",
+  "OntoKin-local/c283/readiness-2/closing/ex3/views/ex3-open-detail-three-quarter.png",
+  "OntoKin-local/c283/readiness-2/closing/ex5/views/ex5-candidate-detail-front.png",
+  "OntoKin-local/c283/readiness-2/closing/ex5/views/ex5-candidate-detail-rear.png",
+  "OntoKin-local/c283/readiness-2/closing/ex5/views/ex5-candidate-detail-three-quarter.png",
+  "OntoKin-local/c283/readiness-2/closing/ex5/views/ex5-c282-detail-front.png",
+  "OntoKin-local/c283/readiness-2/closing/ex5/views/ex5-c282-detail-rear.png",
+  "OntoKin-local/c283/readiness-2/closing/ex5/views/ex5-c282-detail-three-quarter.png",
+  "OntoKin-local/c283/readiness-2/closing/ex5/views/ex5-open-detail-front.png",
+  "OntoKin-local/c283/readiness-2/closing/ex5/views/ex5-open-detail-rear.png",
+  "OntoKin-local/c283/readiness-2/closing/ex5/views/ex5-open-detail-three-quarter.png",
+  "OntoKin-local/c283/readiness-2/closing/low/views/low-candidate-detail-front.png",
+  "OntoKin-local/c283/readiness-2/closing/low/views/low-candidate-detail-rear.png",
+  "OntoKin-local/c283/readiness-2/closing/low/views/low-candidate-detail-three-quarter.png",
+  "OntoKin-local/c283/readiness-2/closing/low/views/low-c282-detail-front.png",
+  "OntoKin-local/c283/readiness-2/closing/low/views/low-c282-detail-rear.png",
+  "OntoKin-local/c283/readiness-2/closing/low/views/low-c282-detail-three-quarter.png",
+  "OntoKin-local/c283/readiness-2/closing/low/views/low-open-detail-front.png",
+  "OntoKin-local/c283/readiness-2/closing/low/views/low-open-detail-rear.png",
+  "OntoKin-local/c283/readiness-2/closing/low/views/low-open-detail-three-quarter.png",
+  "OntoKin-local/c283/readiness-2/closing/high/views/high-candidate-detail-front.png",
+  "OntoKin-local/c283/readiness-2/closing/high/views/high-candidate-detail-rear.png",
+  "OntoKin-local/c283/readiness-2/closing/high/views/high-candidate-detail-three-quarter.png",
+  "OntoKin-local/c283/readiness-2/closing/high/views/high-c282-detail-front.png",
+  "OntoKin-local/c283/readiness-2/closing/high/views/high-c282-detail-rear.png",
+  "OntoKin-local/c283/readiness-2/closing/high/views/high-c282-detail-three-quarter.png",
+  "OntoKin-local/c283/readiness-2/closing/high/views/high-open-detail-front.png",
+  "OntoKin-local/c283/readiness-2/closing/high/views/high-open-detail-rear.png",
+  "OntoKin-local/c283/readiness-2/closing/high/views/high-open-detail-three-quarter.png"
+ ],
+ "re_run": [
+  {
+   "what": "unittest discover -s S/checks",
+   "result": "60 tests OK (28.8 s)"
+  },
+  {
+   "what": "unittest discover -s S/sessions",
+   "result": "14 tests OK, 2 skipped (no session raw records yet)"
+  },
+  {
+   "what": "checks/coverage.py --check",
+   "result": "COVERAGE.json is the build's"
+  },
+  {
+   "what": "checks/coverage.py --evaluate readiness --output (outside Git)",
+   "result": "byte-identical to evidence/COVERAGE-READINESS.json: 524 entries, 491 passed, 33 not applicable, result passed"
+  },
+  {
+   "what": "closing_views.measure_set on copies of all 11 closing sets' views (two-sided measure)",
+   "result": "every measure, image digest and verdict identical to CLOSING-VIEWS.json (139746fe...); CV passes at all 11"
+  },
+  {
+   "what": "the same with the first measure's one-sided contrast, patched in process",
+   "result": "identical to CLOSING-VIEWS-MEASURE-1.json (07194815...): ex5 fails, the rest pass; high passed by 0.01 (6.17 against 6.18)"
+  },
+  {
+   "what": "per-row contrasts of the three-quarter detail at ex5, high and start",
+   "result": "the first measure's ex5 line is the silhouette step; C282's control at ex5 and high detected from 6 and 4 path rows"
+  },
+  {
+   "what": "closing_views.py --measure-only on a copy of the occlusion qualification directory",
+   "result": "identical to the two-sided requalification record"
+  },
+  {
+   "what": "boundary_declaration.py --wheelbase 2700 and tools/parametric_boundary_check.py on ex5's candidate, c282 and open",
+   "result": "declaration equal to the run's; candidate passes (0.005 mm), c282 fails (0.6 mm at both ends' lower rounding), open fails (0.26 and 0.6 mm)"
+  },
+  {
+   "what": "tools/parametric_deviation_bound.py on high's sidecar",
+   "result": "passed, largest bound 0.89846 mm (car.rear_quarter)"
+  },
+  {
+   "what": "checks/controls.py --views readiness-2/CLOSING-VIEWS.json --set ex3 (outside Git)",
+   "result": "200.6 s; all controls fail as declared; each control's result identical to CONTROLS.json"
+  },
+  {
+   "what": "scan of the scope's committed files for machine paths, credentials, account names and email addresses",
+   "result": "none in a record; only scripts' guards; the plan's root_hint (outside the scope, committed on main earlier) holds the clone's absolute path"
+  }
+ ],
+ "not_re_run": [
+  "the one-hour readiness sequence",
+  "any Blender render or import check",
+  "checks/readiness_views.py",
+  "the enclosure's assembly",
+  "the Khronos validator and the Three.js loader"
+ ],
+ "results": {
+  "correct_closing_construction": {
+   "verdict": "pass",
+   "reason": "CB passes at all 11 configurations (widest 0.005 mm), its control fails at both ends at all 11 (0.6 mm), CV passes at all 11; re-run CB at ex5 and CV on all 11 sets' images; the images agree"
+  },
+  "qualified_visual_check": {
+   "verdict": "pass",
+   "reason": "both controls detected and the candidate clean in all 33 judged detail views; synthetic tests and requalification reproduce; the whole-car framings' inconclusive states are not stated in the record and the reading of 'declared framing' needs the owner's decision (M1)"
+  },
+  "certified_geometry": {
+   "verdict": "pass",
+   "reason": "car at most 0.8985 mm (high, re-run 0.89846 mm), partial revisions at most 0.8805 mm; enclosure 0.700, 0.922, 0.922 mm"
+  },
+  "safe_editing": {
+   "verdict": "pass",
+   "reason": "PR passes after exercises 1 to 3 and the recoveries of 4 and 5; both refusals leave revision, source and GLB unchanged; decisive controls re-run identically"
+  },
+  "complete_coverage": {
+   "verdict": "pass",
+   "reason": "the evaluation re-run is byte-identical: 491 passed, 33 not applicable with true reasons (no glazing, lamps or wheels standing on the partial revision), none missing, failed, skipped or inconclusive"
+  },
+  "acceptable_resource_use": {
+   "verdict": "pass",
+   "reason": "every request within 100,000 operations (largest 98,870, margin 1.1%) and 30,000 ms (largest 5,222.6 ms); every revision within RS's limits; mesh memory is checked but not recorded (M2)"
+  }
+ },
+ "not_applicable_reasons_read": {
+  "count": 33,
+  "B2": "no wheels stand on this revision (10)",
+  "T3": "no wheels stand on this revision (10)",
+  "LP": "no lamps stand on this revision (8)",
+  "GZ": "no glazing stand on this revision (5)",
+  "valid": true
+ },
+ "findings": [
+  {
+   "id": "M1",
+   "severity": "mandatory",
+   "text": "READINESS.md says 'no view inconclusive', but in every compared set the whole-car framings that CRITERIA.md section 8 declares are inconclusive (kept- and fresh-three-quarter at all 11 configurations, fresh-front at ex1, ex2 and high, kept-front at low; judged: false). REQ-010 and REQ-017 speak of every declared framing; DEC-008 names the whole-car framings. Close by correcting the record to state these states and that CV is judged on the three detail framings, and by the owner's recorded decision that REQ-010's 'declared framing' means CV's three judged framings (otherwise the visual check is inconclusive)."
+  },
+  {
+   "id": "M2",
+   "severity": "mandatory",
+   "text": "REQ-025 asks the readiness record to give each revision's mesh memory beside its limit (268,435,456 bytes). Neither READINESS.md nor READINESS-SEQUENCE.json's RS rows hold it for any of the 25 revisions, although within_limits includes it (raw: 16,071,552 bytes at each configuration; not kept for the partial revisions). Close by adding the values (from raw.pickle for the configurations, by measuring the partial revisions' kept deliveries again) or by the owner's recorded decision."
+  },
+  {
+   "id": "A1",
+   "severity": "advisory",
+   "text": "READINESS.md's CV table labels ex1 and ex2 '(2,600 mm)'; both are at 2,700 mm."
+  },
+  {
+   "id": "A2",
+   "severity": "advisory",
+   "text": "OWNER-DECISIONS.md says the first measure read about -0.4 at every configuration but ex5; at high it read +6.17 against 6.18 (the same silhouette step), low +0.57. The near-miss supports the diagnosis but the record of what the owner was told is inaccurate, and READINESS.md omits it. Add a dated correction and tell the owner with M1."
+  },
+  {
+   "id": "A3",
+   "severity": "advisory",
+   "text": "The two-sided contrast cannot read a line of the darker side's sign on a step edge; candidate B's rear detail moved from a narrow fail to a narrow pass. A defect seen only in the rear detail now rests on CB; say so in the result record."
+  },
+  {
+   "id": "A4",
+   "severity": "advisory",
+   "text": "The weakest control signal is C282's construction in the three-quarter detail at ex5 and high (-8.6 and -7.5, from 6 and 4 path rows just above the silhouette); a change of clearance or camera could make CV inconclusive there."
+  },
+  {
+   "id": "A5",
+   "severity": "advisory",
+   "text": "READINESS.md's 'largest tool result of the sequence' (2,612 bytes, 'the interface's bound') counts building actions only; the inspections reach 9,643 bytes. Both within 16,384; state which."
+  },
+  {
+   "id": "A6",
+   "severity": "advisory",
+   "text": "The host's assessment attributes the gap between tyre and arch to DEC-006's openings (arches are B2's) and states highlight continuity at every boundary more firmly than the images allow at their scale; no defect found."
+  },
+  {
+   "id": "A7",
+   "severity": "advisory",
+   "text": "COVERAGE.md, the matrix's CB-control entry text and controls.py's docstring call CB's control 'the exterior without its closing parts'; the criteria and the evidence use the exterior without its floor closures (C282's construction). Align the text before the freeze."
+  },
+  {
+   "id": "A8",
+   "severity": "advisory",
+   "text": "The re-assemblies' input raw.pickle (SHA-256 584f747d...160c) is named by no committed record; recording its digest would bind them."
+  },
+  {
+   "id": "A9",
+   "severity": "advisory",
+   "text": "Run 2's phase timings (1,583 s, 1,915 s) come from no committed file; the wall time does. Two session tests skip until session records exist."
+  }
+ ],
+ "accepts": false,
+ "accepts_meaning": "the readiness record states the six results faithfully and no mandatory finding is open",
+ "why_not": "M1 and M2 are open; each can be closed by a record change (read again by this reviewer) or by the owner's recorded decision, without running the sequence again"
+}
