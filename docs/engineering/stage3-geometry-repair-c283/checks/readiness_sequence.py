@@ -13,7 +13,8 @@ gives each entry of the coverage matrix (``COVERAGE.json``) its field:
    the 14 ``instantiate`` actions of ``exterior_source.instantiate_plan()``. After each, the revision's stored source
    is delivered fresh twice and judged (``judge_partial``): rows T2, T6, T8, T9, ID, DL and RS on every revision, and
    GZ, LP, T3 and B2 from the first revision on which glazing, lamps or wheels stand, over the parts that stand
-   (``construction.<part>.rows``).
+   (``construction.<part>.rows``). The counts of four lamps and four wheel sets are the complete exterior's rows, and
+   B2's declaration of the arches is made once every body panel stands.
 2. **The inspections** of the assembled exterior: ``inspect`` of the car, of each of its fourteen parts and of the four
    parameters that the exercises edit, with ``fields`` ``["identity", "parameters"]``; each result's bytes beside the
    bound of 16,384 (``inspections``).
@@ -279,7 +280,8 @@ def judge_partial(part: str, index: int, bundle_path: str, built_sha: str | None
         rows["GZ"] = res(bool(gz) and all(r["passed"] for r in gz), parts=[r["name"] for r in gz],
                          failed=[r for r in gz if not r["passed"]][:4])
     if "lamps" in standing:
-        lp = mesh_rows.lamp_rows(glb, values, nodes)
+        # the count of four lamps is the complete exterior's (judge_config); here only the lamps that stand
+        lp = [r for r in mesh_rows.lamp_rows(glb, values, nodes) if r["name"] != "four lamps delivered"]
         rows["LP"] = res(bool(lp) and all(r["passed"] for r in lp), lamps=[r["name"] for r in lp],
                          failed=[r for r in lp if not r["passed"]][:4])
     if "wheels" in standing:
@@ -287,9 +289,15 @@ def judge_partial(part: str, index: int, bundle_path: str, built_sha: str | None
         rows["T3"] = res(bool(t3) and all(r["passed"] for r in t3), wheels=[r["name"] for r in t3],
                          largest_departure_m=max((r["largest_departure_m"] for r in t3), default=None),
                          failed=[r for r in t3 if not r["passed"]][:4])
+    if "wheels" in standing and not set(mesh_rows.PANELS) <= classes:
+        # the declaration of the arches is made from the five panels (exterior_declaration.declaration)
+        rows["B2"] = "not applicable: not every body panel, among them the arches' hood and rear quarter, stands on this revision"
+    elif "wheels" in standing:
         probe = mesh_rows.arch_mesh_probe(glb, values, nodes)
         try:
-            decl = exterior_declaration.declaration(sidecar, values)
+            # B2 reads the declaration's arches only; a partial revision's delivery reads no bumper, so the closure gap
+            # (which only the declaration's closures use) is given as not read
+            decl = exterior_declaration.declaration(sidecar, {**values, "closure_gap": values.get("closure_gap", float("nan"))})
             shape = C.tool("parametric_shape_check").check(sidecar, {"arches": decl["arches"]})
             b2 = [C.compact_row(r) for r in shape["rows"] if r["row"] == "B2"]
             b2_error = None
@@ -430,6 +438,7 @@ def closing(name: str, bundle_path: str, output_dir: str, config: dict | None = 
     out["controls"] = {"CB": res({"car.front_bumper", "car.rear_bumper"} <= failing, repair_removed=c282_check,
                                  failing_ends=sorted(failing), open=opened_check)}
     station = 0.85 + wheelbase / 1000 + 0.85
+    (work / "views").mkdir()
     s = closing_views.compared_set(name, {r: work / r / "model.glb" for r in ("candidate", "c282", "open")},
                                    {"front": round(station, 6), "rear": 0.0}, work / "views")
     out["CV"] = {"result": s["result"], "views": {v: {"judged": e["judged"], "result": e["verdict"]["result"],
