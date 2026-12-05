@@ -40,7 +40,7 @@ Outputs go to NEW_DIR (outside Git); the record keeps each row's result and figu
 
 ``--from-raw --measured-at REV`` writes the record again from NEW_DIR/raw.pickle, running nothing; with
 ``--remeasure-views`` it first measures every closing set's kept images again with the present measure (no new render),
-keeping the earlier views record as NEW_DIR/CLOSING-VIEWS-MEASURE-<n>.json and each CV's earlier verdicts in its
+keeping the run's own views record once as NEW_DIR/CLOSING-VIEWS-MEASURE-1.json and each CV's earlier verdicts in its
 ``measured_again`` (the owner's decision of 2026-12-05 on CV's measure, OWNER-DECISIONS.md).
 """
 from __future__ import annotations
@@ -278,8 +278,8 @@ def judge_partial(part: str, index: int, bundle_path: str, built_sha: str | None
     rows["RS"] = res(budget["within_limits"] and requests_ok, building_action={k: action[k] for k in (
         "largest_request_operations", "largest_request_elapsed_ms", "result_bytes", "within_ceiling", "result_within_bound")},
         fresh_delivery_requests_within=all(a["within_ceiling"] and a["result_within_bound"] for a in first["actions"]),
-        **{k: budget[k] for k in ("tessellation_units", "triangles_scene", "largest_geometry_triangles", "glb_bytes",
-                                   "within_limits")})
+        **{k: budget[k] for k in ("tessellation_units", "triangles_scene", "largest_geometry_triangles", "mesh_memory_bytes",
+                                   "memory_limit", "glb_bytes", "within_limits")})
     standing = (set(standing_kinds) if standing_kinds is not None
                 else {k for k, first_part in FIRST.items() if CONSTRUCTION.index(first_part) <= index})
     for row, kind in PART_ROWS.items():
@@ -394,7 +394,8 @@ def config_rows(config: dict, record: dict, build_actions: list, closing: dict) 
                      building_actions=len(build_actions), building_actions_within=build_ok,
                      largest_building_request_operations=max((a["largest_request_operations"] for a in build_actions), default=None),
                      **{k: record["resources"][k] for k in ("tessellation_units", "triangles_scene", "largest_geometry",
-                                                             "largest_geometry_triangles", "glb_bytes", "within_limits")})
+                                                             "largest_geometry_triangles", "mesh_memory_bytes", "memory_limit",
+                                                             "glb_bytes", "within_limits")})
     rows["MT"] = res(p["materials"], nodes=record["materials"]["nodes"], failed=record["materials"]["failed"][:4])
     rows["CB"] = closing.get("CB") or res(None, reason="the closing check did not run")
     rows["CV"] = closing.get("CV") or res(None, reason="the closing views did not run")
@@ -461,15 +462,14 @@ def closing(name: str, bundle_path: str, output_dir: str, config: dict | None = 
 
 def remeasure_views(state: dict, out: Path) -> None:
     """Measure every closing set's kept images again with the present measure and set CV from it (no new render). The
-    earlier views record is kept as NEW_DIR/CLOSING-VIEWS-MEASURE-<n>.json and each CV keeps its earlier verdicts."""
+    raw results always hold the run's own measure, so the views record that the run wrote is kept, once, as
+    NEW_DIR/CLOSING-VIEWS-MEASURE-1.json, and each CV keeps the run's verdicts in ``measured_again``."""
     import closing_views
     import line_visibility
     earlier = out / "CLOSING-VIEWS.json"
     n = 1
-    while (out / f"CLOSING-VIEWS-MEASURE-{n}.json").exists():
-        n += 1
-    if earlier.exists():
-        shutil.copyfile(earlier, out / f"CLOSING-VIEWS-MEASURE-{n}.json")
+    if earlier.exists() and not (out / "CLOSING-VIEWS-MEASURE-1.json").exists():
+        shutil.copyfile(earlier, out / "CLOSING-VIEWS-MEASURE-1.json")
     for name, cl in state["closings"].items():
         s = cl.get("views_set")
         if not s:
@@ -652,6 +652,7 @@ def assemble(state: dict, args, out: Path) -> int:
               "started_utc": started_utc, "finished_utc": state["finished_utc"], "record_written_again_from_raw": bool(args.from_raw),
               "measured_at_code_revision": args.measured_at if args.from_raw else head,
               "views_measured_again_at_code_revision": head if getattr(args, "remeasure_views", False) else None,
+              "raw_results_sha256": (C.sha((out / "raw.pickle").read_bytes()) if (out / "raw.pickle").exists() else None),
               "command": "TMPDIR=... .venv/bin/python -B docs/engineering/stage3-geometry-repair-c283/checks/readiness_sequence.py "
                          "--output-dir NEW_DIR --tools TOOLS --record docs/engineering/stage3-geometry-repair-c283/evidence/"
                          "READINESS-SEQUENCE.json",
