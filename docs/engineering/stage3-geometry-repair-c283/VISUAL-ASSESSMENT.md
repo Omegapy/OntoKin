@@ -13,7 +13,9 @@ verdicts from the same images before reading this file.
   the six named revisions of the car's line ([evidence/REVISIONS.json](evidence/REVISIONS.json)): `complete` (session
   2's last), `wheelbase`, `replaced`, `paint` (the judged revision), `height` and `clearance`. Blender 5.2.5, the
   pinned executable; the framing fitted once on `clearance` (the largest envelope) and kept for every other image, so
-  each exercise's pair shares one camera. Every image is bound to its revision's GLB and settings, and Blender's
+  each exercise's pair shares one camera. CRITERIA.md section 3 describes each pair as one `preview` with
+  `compare_with`; the judged pairs are instead two renders of the delivered GLBs under one stored camera and scale,
+  which gives the same shared camera from the delivered files (the reviewer's finding P7). Every image is bound to its revision's GLB and settings, and Blender's
   import check passed at each.
 - **The closing ends** ([evidence/CLOSING-VIEWS-JUDGED.json](evidence/CLOSING-VIEWS-JUDGED.json); images in
   `OntoKin-local/c283/closing-judged/`): the judged revision's compared set, the candidate beside its two controls

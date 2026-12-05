@@ -160,6 +160,9 @@ def areas(d: dict, table: dict) -> list:
                [c.get("unviolated_passes"), c.get("failed")], bool(c.get("unviolated_passes")) and bool(c.get("failed")))
     cb = seq["configurations"]["ex3"].get("controls", {}).get("CB")
     r.read("READINESS-SEQUENCE.json", "configurations.ex3.controls.CB (CB's control)", state(cb), state(cb) == "passed")
+    judged_cb = [state(v["closing"]["controls"]["CB"]) for v in checks["revisions"].values() if v.get("closing")]
+    r.read("RESULT-CHECKS.json", "revisions[*].closing.controls.CB (CB's control at each whole revision of the judged sessions)",
+           f"{judged_cb.count('passed')} passed of {len(judged_cb)}", bool(judged_cb) and all(x == "passed" for x in judged_cb))
     closing = d["CLOSING-VIEWS-JUDGED.json"]
     s = closing["sets"]["paint"] if "sets" in closing else closing
     detail = {v: e["verdict"]["result"] for v, e in s["views"].items() if e["judged"]}

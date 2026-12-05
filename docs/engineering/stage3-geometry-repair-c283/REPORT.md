@@ -70,16 +70,24 @@ used ([ACCOUNT.md](ACCOUNT.md); [evidence/SESSIONS.json](evidence/SESSIONS.json)
   failure, after one documentation link of this scope was fixed; conformance passes
   ([evidence/CHECKS.json](evidence/CHECKS.json)).
 
-**Changes after the sessions.** Two frozen check scripts were changed after the sessions, each under the owner's
-recorded decision, and each first run's record is kept:
+**Changes after the sessions.** Seven script files differ from the freeze, and no criterion, row, threshold,
+configuration, interface or budget does ([evidence/FREEZE-CHECK.json](evidence/FREEZE-CHECK.json),
+`checks/freeze_record.py --check`). Four frozen files changed, each under the owner's recorded decision
+([OWNER-DECISIONS.md](OWNER-DECISIONS.md)), and each first run's record is kept:
 
-- the exercise judge matches each declared part to the model's only part of its component, because the model named
-  the `SideGlazing` part `glazing` ([evidence/EXERCISES-FROZEN-JUDGE.json](evidence/EXERCISES-FROZEN-JUDGE.json));
-- the result judge keeps the placed wheel names after a `replace`, and loads the enclosure's bundle before measuring
-  its resources ([evidence/RESULT-CHECKS-RUN-1.json](evidence/RESULT-CHECKS-RUN-1.json)).
+- `checks/exercises.py`: the exercise judge matches each declared part to the model's only part of its component,
+  because the model named the `SideGlazing` part `glazing` (the decision of about 17:22Z, "Match by class";
+  [evidence/EXERCISES-FROZEN-JUDGE.json](evidence/EXERCISES-FROZEN-JUDGE.json));
+- `checks/result_checks.py` and its tests `checks/test_result_checks.py`: the result judge keeps the placed wheel names
+  after a `replace`, and loads the enclosure's bundle before measuring its resources (the decision of about 18:23Z,
+  "Fix both, rerun"; [evidence/RESULT-CHECKS-RUN-1.json](evidence/RESULT-CHECKS-RUN-1.json));
+- `checks/freeze_record.py`: `--check` names each change with its decision, as both decisions ask; `--write` and
+  FREEZE.json are unchanged.
 
-No criterion, row, threshold, configuration, tolerance or limit changed ([OWNER-DECISIONS.md](OWNER-DECISIONS.md);
-the freeze check in DECISION.md).
+Three record writers were added after the sessions and have no decision of their own: `checks/write_revisions.py`,
+`checks/write_outputs.py` and `checks/result_table.py`. Each writes a record from committed evidence and adds no
+criterion, row, threshold, configuration or budget. The independent reviewer compared each change with
+OWNER-DECISIONS.md by hand (finding P8: the decision table sits inside the checked script itself).
 
 ## What the host supplied and what the model constructed
 
@@ -129,10 +137,10 @@ concise interface, delivered each accepted revision fresh and judged it by every
   rows of the whole exterior (T1, T7, T10, E1, E2, B1, S1, O1, O2, G1, G2, SI, SB, MT, CB and CV) pass at the nine
   revisions on which every component stands (13 to 21) and do not apply, with that reason, at the 13 partial ones.
   [RESULTS.md](RESULTS.md), "Where each row ran", gives each row's revisions.
-- **The largest independent deviation bound** is 0.8933 mm (revision 21, ground clearance 150 mm), against 1.0 mm.
+- **The largest independent deviation bound** is 0.8933 mm (revisions 20 and 21: the height of 1,500 mm, then the ground clearance of 150 mm), against 1.0 mm.
 - **The closing ends.** CB measures every closed boundary of both ends within 0.005 mm (the threshold is 0.01 mm) at
   each of the nine whole revisions; CV's three detail framings pass at each, with both controls detected.
-- **Every replayed revision equals the session's**, and every judged GLB equals run 1's.
+- **Every replayed revision equals the session's**, and every judged car GLB equals run 1's (run 1 recorded no enclosure GLB).
 
 Run 1 (`62a4ea40`, kept as [evidence/RESULT-CHECKS-RUN-1.json](evidence/RESULT-CHECKS-RUN-1.json)) failed row ID at
 revisions 15 to 21 and left the six enclosure revisions inconclusive, both on the judge's own defects; the owner's
@@ -149,8 +157,9 @@ structure.
 ### Controls
 
 Every decisive control fails as declared at the judged revision: B2, SB, GZ, LP, G1, PR and CV
-([evidence/CONTROLS.json](evidence/CONTROLS.json), `all_controls_fail_as_declared` true), and CB's control fails at both
-closing ends at every configuration of the readiness sequence. The readiness controls are kept as
+([evidence/CONTROLS.json](evidence/CONTROLS.json), `all_controls_fail_as_declared` true), and CB's control (C282's construction, without the floor closures) fails as declared at each of the nine whole revisions
+of the judged sessions (RESULT-CHECKS.json, `revisions[*].closing.controls.CB`) and at both closing ends at every
+configuration of the readiness sequence. The readiness controls are kept as
 [evidence/CONTROLS-READINESS.json](evidence/CONTROLS-READINESS.json).
 
 ### The views
@@ -168,7 +177,10 @@ and nothing else visible. The images are outside Git (`OntoKin-local/c283/views-
 - **Blender 5.2.5**: extents, identities, material factors, and how the glazing and the lamps show: passed.
 - **The offline web viewer** (Three.js): the same four observations, passed; the viewer loaded the delivered GLB.
 - **Unreal Engine 5.8.4**, one import through C278's route: the same four observations, passed. Its rear capture shows
-  streaks that Blender and the web viewer do not show on the same GLB, as in C280 to C282. The editor rewrote the
+  streaks that Blender and the web viewer do not show on the same GLB, as in C280 to C282. The independent reviewer also
+  saw, in the same captures, rims that read nearly black, a small dark mark on the body's side ahead of the front arch
+  in the three-quarter capture, and on the front bumper's face the same faint vertical banding as on the tail's
+  ([evidence/review/VIEW-NOTES.md](evidence/review/VIEW-NOTES.md); finding P6). The editor rewrote the
   project's `DefaultEngine.ini` (`project_unchanged` false), as in C282. No engine physics ran.
 
 The glazing is delivered opaque, as in C282.
@@ -177,7 +189,8 @@ The glazing is delivered opaque, as in C282.
 
 Every replayed request is within the unchanged limits: the largest counted 98,868 operations against 100,000 (the
 replacement of the rear right wheel by `WheelSetDished`; C282's largest was 95,176) and the slowest took 5,059.6 ms
-against 30,000 ms. Every revision is within RS: at most 1,339,304 tessellation units, 742,732 triangles in a scene,
+against 30,000 ms. Every revision is within RS: at most 1,375,405 tessellation units (revisions 15 to 17, with plain and dished wheel sets
+together; 1,339,304 at the judged revision), 742,732 triangles in a scene,
 193,140 in one geometry (the cabin, against 200,000), 16,504,776 bytes of mesh memory and an 18,789,528-byte GLB. The
 operation margin of the wheel replacement (about 1.1 %) and the cabin's triangles (3.4 %) are narrow, as the readiness
 record noted; neither is a limit change.

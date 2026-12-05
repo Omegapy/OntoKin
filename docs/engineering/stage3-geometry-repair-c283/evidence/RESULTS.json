@@ -21,7 +21,7 @@
   "CHECKS.json": "1c40de5bb254aa7cf4192f374a5359a1dbc1256df2b282455cd82f72fa662116",
   "FREEZE.json": "f24d67d2a06d6727d76349c7718eb78044cc4c1efa24c2922f378b4da2988ba0",
   "EFFORT.json": "3d9bce49caa63bf34c808605809cd9f6b8026a852d958169875756de8d9354bb",
-  "review/REVIEW-RESULTS.json": null,
+  "review/REVIEW-RESULTS.json": "e4a82bcf33cb727ca0e27cee7152c4dd0eb41cdd9e84daab6ae1370d9c9821e1",
   "review/REVIEW-2-RESULTS.json": null,
   "review/REVIEW-3-RESULTS.json": null,
   "review/REVIEW-4-RESULTS.json": null,
@@ -31,7 +31,7 @@
   {
    "kind": "area",
    "name": "Exterior completeness",
-   "outcome": "pending",
+   "outcome": "pass",
    "reads": [
     {
      "file": "evidence/RESULT-CHECKS.json",
@@ -61,17 +61,21 @@
      "field": "reading.result (the Director's reading, VISUAL-ASSESSMENT.md)",
      "value": "passed",
      "holds": true
+    },
+    {
+     "file": "evidence/review/REVIEW-RESULTS.json",
+     "field": "areas.exterior_completeness (the reviewer's verdict)",
+     "value": "pass",
+     "holds": true
     }
    ],
-   "pending_records": [
-    "evidence/review/REVIEW-RESULTS.json"
-   ],
+   "pending_records": [],
    "findings": []
   },
   {
    "kind": "area",
    "name": "Geometry",
-   "outcome": "pending",
+   "outcome": "pass",
    "reads": [
     {
      "file": "evidence/RESULT-CHECKS.json",
@@ -167,6 +171,12 @@
      "holds": true
     },
     {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "revisions[*].closing.controls.CB (CB's control at each whole revision of the judged sessions)",
+     "value": "9 passed of 9",
+     "holds": true
+    },
+    {
      "file": "evidence/CLOSING-VIEWS-JUDGED.json",
      "field": "views[judged].verdict.result (CV's three detail framings)",
      "value": {
@@ -175,17 +185,21 @@
       "detail-three-quarter": "passed"
      },
      "holds": true
+    },
+    {
+     "file": "evidence/review/REVIEW-RESULTS.json",
+     "field": "areas.geometry (the reviewer's verdict)",
+     "value": "pass",
+     "holds": true
     }
    ],
-   "pending_records": [
-    "evidence/review/REVIEW-RESULTS.json"
-   ],
+   "pending_records": [],
    "findings": []
   },
   {
    "kind": "area",
    "name": "Preservation",
-   "outcome": "pending",
+   "outcome": "pass",
    "reads": [
     {
      "file": "evidence/EXERCISES.json",
@@ -222,11 +236,15 @@
      "field": "controls.PR.failed (PR's control fails as declared)",
      "value": true,
      "holds": true
+    },
+    {
+     "file": "evidence/review/REVIEW-RESULTS.json",
+     "field": "areas.preservation (the reviewer's verdict)",
+     "value": "pass",
+     "holds": true
     }
    ],
-   "pending_records": [
-    "evidence/review/REVIEW-RESULTS.json"
-   ],
+   "pending_records": [],
    "findings": [
     "Judged under the owner's decision of 2026-12-05 on the exercise judge's part names (OWNER-DECISIONS.md); the frozen judge's record, all five failed on the part's name, is EXERCISES-FROZEN-JUDGE.json."
    ]
@@ -234,7 +252,7 @@
   {
    "kind": "area",
    "name": "Agent control",
-   "outcome": "pending",
+   "outcome": "pass",
    "reads": [
     {
      "file": "evidence/SESSIONS.json",
@@ -285,17 +303,21 @@
      "field": "ceiling.used / sessions_authorized",
      "value": "5 / 6",
      "holds": true
+    },
+    {
+     "file": "evidence/review/REVIEW-RESULTS.json",
+     "field": "areas.agent_control (the reviewer's verdict)",
+     "value": "pass",
+     "holds": true
     }
    ],
-   "pending_records": [
-    "evidence/review/REVIEW-RESULTS.json"
-   ],
+   "pending_records": [],
    "findings": []
   },
   {
    "kind": "area",
    "name": "Delivery",
-   "outcome": "pending",
+   "outcome": "pass",
    "reads": [
     {
      "file": "evidence/RESULT-CHECKS.json",
@@ -416,11 +438,15 @@
      "field": "passed (a fresh checkout)",
      "value": true,
      "holds": true
+    },
+    {
+     "file": "evidence/review/REVIEW-RESULTS.json",
+     "field": "areas.delivery (the reviewer's verdict)",
+     "value": "pass",
+     "holds": true
     }
    ],
-   "pending_records": [
-    "evidence/review/REVIEW-RESULTS.json"
-   ],
+   "pending_records": [],
    "findings": [
     "Unreal's rear capture shows streaks that Blender and the web viewer do not show on the same GLB (DESTINATIONS.json, unreal.observed), as in C280 to C282."
    ]
@@ -428,7 +454,7 @@
   {
    "kind": "area",
    "name": "Resources",
-   "outcome": "pending",
+   "outcome": "pass",
    "reads": [
     {
      "file": "evidence/RESULT-CHECKS.json",
@@ -453,17 +479,21 @@
      "field": "limits.equal_at_both (no limit raised)",
      "value": true,
      "holds": true
+    },
+    {
+     "file": "evidence/review/REVIEW-RESULTS.json",
+     "field": "areas.resources (the reviewer's verdict)",
+     "value": "pass",
+     "holds": true
     }
    ],
-   "pending_records": [
-    "evidence/review/REVIEW-RESULTS.json"
-   ],
+   "pending_records": [],
    "findings": []
   },
   {
    "kind": "area",
    "name": "Evidence",
-   "outcome": "pending",
+   "outcome": "pass",
    "reads": [
     {
      "file": "evidence/SESSIONS.json",
@@ -527,21 +557,45 @@
      "field": "result (the second evaluation of the matrix)",
      "value": "passed",
      "holds": true
+    },
+    {
+     "file": "evidence/review/REVIEW-RESULTS.json",
+     "field": "areas.evidence (the reviewer's verdict)",
+     "value": "pass",
+     "holds": true
     }
    ],
-   "pending_records": [
-    "evidence/review/REVIEW-RESULTS.json"
-   ],
+   "pending_records": [],
    "findings": []
   },
   {
    "kind": "area",
    "name": "Review",
-   "outcome": "pending",
-   "reads": [],
-   "pending_records": [
-    "evidence/review/REVIEW-RESULTS.json"
+   "outcome": "fail",
+   "reads": [
+    {
+     "file": "evidence/review/REVIEW-RESULTS.json",
+     "field": "rebuilt_and_reran",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/review/REVIEW-RESULTS.json",
+     "field": "accepts",
+     "value": false,
+     "holds": false
+    },
+    {
+     "file": "evidence/review/REVIEW-RESULTS.json",
+     "field": "open_mandatory_findings",
+     "value": [
+      "P1",
+      "P2"
+     ],
+     "holds": false
+    }
    ],
+   "pending_records": [],
    "findings": []
   },
   {
