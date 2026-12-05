@@ -35,3 +35,16 @@ accepts. Two defects of the scope's own writers were then corrected, neither cha
   changes, each with its decision. This is part of the change to `--check` that both owner decisions ask for.
 
 DECISION.md was written after the second reading; the reviewer is asked to read it with these two changes.
+
+## After the third reading
+
+The third reading ([REVIEW-3.md](REVIEW-3.md), `65751e0f`), of DECISION.md and the changes after the second reading,
+accepts with no mandatory finding open. Its three advisory findings were corrected in DECISION.md:
+
+| Finding | Checked | Correction |
+| --- | --- | --- |
+| P10 | OUTPUTS.json at `f4281af7` and as written again at `28778237`: the reviewer's 1,643 are the entries it matched then; the counts changed when the manifest was written again | The Evidence row says what was matched: each of the 1,643 entries at `f4281af7`, and the whole `review/` (293 files) and `checks/` (22,472 files) listings after the rewrite |
+| P11 | RESULT-CHECKS.json `revisions[*].closing.controls.CB`: `passed` at the nine whole revisions | The Geometry row cites it beside CONTROLS.json |
+| P12 | RESULT-CHECKS-RUN-1.json: the six enclosure revisions' RS inconclusive, not failed | Both places say "a failure or an inconclusive result, never a pass" |
+
+P8 and P9 stay recorded for a later scope.

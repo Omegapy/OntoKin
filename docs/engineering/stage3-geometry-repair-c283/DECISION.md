@@ -21,7 +21,10 @@ The review's path to acceptance:
 - the first reading ([evidence/review/REVIEW.md](evidence/review/REVIEW.md), on `f4281af7`) passed all eight areas and
   found P1 to P9, two of them mandatory (P1, P2: two statements of the report and the audit);
 - the Director's answer ([evidence/review/RESPONSE.md](evidence/review/RESPONSE.md), `142ec3f0`) corrected them;
-- the second reading ([evidence/review/REVIEW-2.md](evidence/review/REVIEW-2.md), `28778237`, on `142ec3f0`) closed P1 to P7, recorded P8 and P9 for a later scope, found nothing new, and accepts (REVIEW-2-RESULTS.json: `accepts` true, no mandatory finding open).
+- the second reading ([evidence/review/REVIEW-2.md](evidence/review/REVIEW-2.md), `28778237`, on `142ec3f0`) closed P1 to P7, recorded P8 and P9 for a later scope, found nothing new, and accepts (REVIEW-2-RESULTS.json: `accepts` true, no mandatory finding open);
+- the third reading ([evidence/review/REVIEW-3.md](evidence/review/REVIEW-3.md), `65751e0f`) read this record and the
+  changes after the second reading, and accepts with no mandatory finding open; its advisory findings P10 to P12 are
+  corrected here (RESPONSE.md, "After the third reading").
 
 Acceptance means that the records state the result faithfully. The gate's pass rests on the areas, and the review's
 acceptance is one of its conditions (REQ-029).
@@ -36,18 +39,18 @@ It is not a claim of general authoring support, of any untested destination, or 
 ## The eight areas
 
 The Director's verdicts rest on the evidence named. The reviewer's are from
-[evidence/review/REVIEW.md](evidence/review/REVIEW.md), section 5, and confirmed in the second reading ([evidence/review/REVIEW-2-RESULTS.json](evidence/review/REVIEW-2-RESULTS.json)).
+[evidence/review/REVIEW.md](evidence/review/REVIEW.md), section 5, and confirmed in the second and third readings ([evidence/review/REVIEW-2-RESULTS.json](evidence/review/REVIEW-2-RESULTS.json), [REVIEW-3-RESULTS.json](evidence/review/REVIEW-3-RESULTS.json)).
 
 | Area | Director | Reviewer | Evidence |
 | --- | --- | --- | --- |
 | Exterior completeness | **pass** | **pass** | Every component of section 2 stands at the judged revision (`paint`, `6597917a`): 5 panels, 3 glazing, 2 lamps, 4 wheels, each placed by an accepted `instantiate` of the model in sessions 1 and 2 ([evidence/RESULT-CHECKS.json](evidence/RESULT-CHECKS.json) `tasks.1`). The rubric's checks 1 to 3 pass in both readings ([VISUAL-ASSESSMENT.md](VISUAL-ASSESSMENT.md); [evidence/review/VIEW-NOTES.md](evidence/review/VIEW-NOTES.md)). No line or slot shows at either closing end in the detail framings, where C282's construction shows its line |
-| Geometry | **pass** | **pass** | Every row passes at every accepted car revision where it applies, and at the eleven readiness configurations. The largest deviation bound is 0.8933 mm against 1.0 mm. CB closes both ends to 0.005 mm against 0.01 mm. CV passes in the three detail framings with both controls detected. Every decisive control (B2, SB, GZ, LP, G1, PR, CV, and CB at the nine whole revisions) fails as declared ([evidence/CONTROLS.json](evidence/CONTROLS.json)). The reviewer reproduced CB, CV, T2 and the controls at the judged revision |
+| Geometry | **pass** | **pass** | Every row passes at every accepted car revision where it applies, and at the eleven readiness configurations. The largest deviation bound is 0.8933 mm against 1.0 mm. CB closes both ends to 0.005 mm against 0.01 mm. CV passes in the three detail framings with both controls detected. Every decisive control (B2, SB, GZ, LP, G1, PR, CV, and CB at the nine whole revisions) fails as declared ([evidence/CONTROLS.json](evidence/CONTROLS.json); CB's at the nine whole revisions in RESULT-CHECKS.json `revisions[*].closing.controls.CB`). The reviewer reproduced CB, CV, T2 and the controls at the judged revision |
 | Preservation | **pass** | **pass** | Row PR after each of the five exercises against its declaration ([evidence/EXERCISES.json](evidence/EXERCISES.json)); PR's control fails. The judge matches parts by component class under the owner's decision; the frozen judge failed only on the part's name ([evidence/EXERCISES-FROZEN-JUDGE.json](evidence/EXERCISES-FROZEN-JUDGE.json)). Rerun by the reviewer with the same outcomes |
 | Agent control | **pass** | **pass** | 157 tool calls in five sessions, every one an adapter call. No intervention and no manual repair. One interface in every session, and each within its ceilings ([evidence/SESSIONS.json](evidence/SESSIONS.json)). Five of the six authorized sessions used |
 | Delivery | **pass** | **pass** | Each accepted revision delivered fresh. The reviewer rebuilt 22 of 22 car revisions and 6 of 6 enclosure revisions, each equal by SHA-256 to the record and the store. The regeneration in a fresh checkout reproduces the four projects ([evidence/REGENERATE.json](evidence/REGENERATE.json)). Blender 5.2.5, the web viewer and Unreal 5.8.4 record the extents, identities, material factors and how the glazing and lamps show ([evidence/DESTINATIONS.json](evidence/DESTINATIONS.json)). Unreal's captures show streaks and banding that the other two do not show on the same GLB (REPORT.md, "Destinations") |
 | Resources | **pass** | **pass** | Every replayed request within the unchanged limits: the largest is 98,868 operations against 100,000, the slowest 5,059.6 ms against 30,000 ms. Every revision within RS: at most 1,375,405 tessellation units; the cabin has 193,140 triangles against 200,000. No limit raised ([evidence/PRESERVATION.json](evidence/PRESERVATION.json)) |
-| Evidence | **pass** | **pass** | The account lists every session, call, error (4), refusal (2) and rejected candidate (1) ([ACCOUNT.md](ACCOUNT.md); SESSIONS.json). The archive's digest holds. [evidence/OUTPUTS.json](evidence/OUTPUTS.json) matches its 1,643 files. The result table and the matrix's second evaluation reproduce byte for byte |
-| Review | **pass** | **pass** | A fresh-context reviewer, in its own worktree and environment, committed its notes on the views first (`fc21c6fa`). It then rebuilt the delivered result and reran CB, CV, T2, the exercises, the controls, the matrix, the freeze check and the result table. Every number that differed is reported. Its first record did not accept (P1 and P2 mandatory); the second reading closed both and accepts |
+| Evidence | **pass** | **pass** | The account lists every session, call, error (4), refusal (2) and rejected candidate (1) ([ACCOUNT.md](ACCOUNT.md); SESSIONS.json). The archive's digest holds. [evidence/OUTPUTS.json](evidence/OUTPUTS.json) lists every kept output: the reviewer matched each of its 1,643 entries at `f4281af7` and, after it was written again, recomputed the whole `review/` (293 files) and `checks/` (22,472 files) listings. The result table and the matrix's second evaluation reproduce byte for byte |
+| Review | **pass** | **pass** | A fresh-context reviewer, in its own worktree and environment, committed its notes on the views first (`fc21c6fa`). It then rebuilt the delivered result and reran CB, CV, T2, the exercises, the controls, the matrix, the freeze check and the result table. Every number that differed is reported. Its first record did not accept (P1 and P2 mandatory); the second reading closed both and accepts, and the third, of this record, accepts |
 
 ## The resume condition
 
@@ -95,7 +98,7 @@ has its decision (`every_change_has_its_decision` true):
 | `checks/freeze_record.py` | `--check` names each change with its decision | the two decisions above, which ask for it; `--write` and FREEZE.json are unchanged |
 | `checks/result_table.py`, `checks/write_outputs.py`, `checks/write_revisions.py` | added after the sessions | writers of records from committed evidence; none adds a criterion, row, threshold, configuration or budget |
 
-Both judge corrections failed safe: each frozen judge reported a failure where its own measure passed. No criterion,
+Both judge corrections failed safe: each frozen judge reported a failure or an inconclusive result, never a pass, where its own measure passed. No criterion,
 tolerance, threshold, limit or rule was added, removed or loosened after the first judged session. The interface's
 hashes are the same in all five sessions (served `sha256:f3172cca…1f86`, code `sha256:4ff2b7fd…b75a`;
 [evidence/SESSIONS.json](evidence/SESSIONS.json)), so no interface change arises.
@@ -180,7 +183,7 @@ checking).** Three kinds of evidence bear on it.
      - the result judge's wheel names and the enclosure's bundle, after the sessions.
 
      The two corrections after the sessions were defects of naming and loading in the scope's own judges, not in a
-     measure. Each frozen judge reported a failure where its measure passed, so each failed safe. The reviewer
+     measure. Each frozen judge reported a failure or an inconclusive result, never a pass, where its measure passed, so each failed safe. The reviewer
      reproduced the corrected outcomes and compared each change with the owner's decisions.
    - The review's advisory findings P8 and P9 concern how the freeze check certifies its own exceptions and how the
      matrix shows a row that does not apply at the partial revisions. They change no outcome, and they are left for a
@@ -221,7 +224,7 @@ Each finding is advisory and changes no verdict ([evidence/review/RESPONSE.md](e
 - **P9.** A wildcard entry of the matrix takes the worst state of its matches. Evaluating it over the revisions where
   the row applies is for a later scope; RESULTS.md, "Where each row ran", gives each row's revisions.
 
-The second reading found no new finding. After it, two defects of the scope's own writers were corrected and are
+The second reading found no new finding; the third found P10 to P12, corrected in this record. After it, two defects of the scope's own writers were corrected and are
 answered in RESPONSE.md, "After the second reading": the result table's note on Unreal cited a field
 (`unreal.observed`) that DESTINATIONS.json names `unreal.glazing_and_lamps.observed`, and `freeze_record.py --check`
 listed the added writers in an order that varied from run to run. Neither changes an outcome.
