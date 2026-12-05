@@ -65,3 +65,19 @@ are relative to this directory unless they start at the repository root.
 No requirement is found not met at this audit. The changes of four frozen script files after the sessions and the change of
 CV's measure after the first render were each made under the owner's recorded decision (OWNER-DECISIONS.md), and each
 first result is kept. The independent reviewer reads this audit against the files (TASK-041).
+
+## At the decision
+
+Written at the decision (TASK-042) on 2026-12-05 (America/Denver), after the independent result review. The table above
+is the audit as the reviewer read it, with the corrections of [evidence/review/RESPONSE.md](evidence/review/RESPONSE.md)
+(P2, in REQ-019 and the closing paragraph). The lines that fell due later:
+
+| REQ | Verdict now | Evidence |
+| --- | --- | --- |
+| 015 Repairs general where the defect is general | met | Line 1, the review's part: the reviewer searched `ontokin/` for 193 names of both projects' classes, components and parameters; its 33 hits are generic words, comments or help text, and no code path serves one object only. The product diff from `9f3fe480` to the candidate is the seam repair alone ([evidence/review/REVIEW.md](evidence/review/REVIEW.md); REVIEW-RESULTS.json `product_code_search`). Line 2: [DECISION.md](DECISION.md), "Repairs for one object or check", lists each repair of this scope (and C282's) as a repair of the product, of a check or of one prepared object, with its cause |
+| 027 A separate reviewer rebuilds and reruns | met | A fresh-context Claude Code subagent in its own worktree (`OntoKin-worktrees/c283-readiness-review`, branch `work/c283-result-review`), not the session that prepared the candidate. It committed its notes on the views first (`fc21c6fa`), then rebuilt 22 of 22 car revisions and 6 of 6 enclosure revisions equal by SHA-256, and reran CB (REQ-009), CV (REQ-010), T2, the exercises, the controls, the matrix script `coverage.py --evaluate result` (REQ-006; byte-identical) and `--check`, the freeze check and the result table. It gave its own verdicts for the eight areas, all pass ([evidence/review/REVIEW.md](evidence/review/REVIEW.md), `4943049b`). Its second reading ([evidence/review/REVIEW-2.md](evidence/review/REVIEW-2.md), `28778237`) closed P1 and P2 and accepts, with no mandatory finding open (REVIEW-2-RESULTS.json) |
+| 029 One decision among three outcomes | met | [DECISION.md](DECISION.md): the Director's and the reviewer's verdicts for each of the eight areas and each of the four parts of the resume condition; the repairs of C282 and this scope with their causes; the first outcome, with the reasons against the second and the third; the recommendation, as a proposal, that the planning of a formal comparison resume, naming RH6's section 5 and DR's conditions on the next study. The line on STATUS, CURRENT and the report falls due at the closing records |
+| 032 Required checks, baseline classification, notices | met | The documentation verifier and `tools/chat_workflow.py check` run again on the tree of the decision's commit: the verifier with no failure (29 sources), and the workflow check passed (27 tasks) |
+| 033 Integration under the lease; outputs outside Git | open | The integration record, at the closing (TASK-044). [evidence/OUTPUTS.json](evidence/OUTPUTS.json) written again after the review (at `28778237`: no tracked binary output and no unlisted directory; the review's 293 files listed) |
+
+No requirement is found not met. REQ-030 stays not triggered.

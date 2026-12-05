@@ -21,3 +21,17 @@ with its decision, and only the writer's hash differs from the earlier output
 ([../FREEZE-CHECK.json](../FREEZE-CHECK.json)).
 
 The reviewer is asked to read the changed text again and to say whether P1 and P2 are closed.
+
+## After the second reading
+
+The second reading ([REVIEW-2.md](REVIEW-2.md), `28778237`) closed P1 to P7, recorded P8 and P9 for a later scope and
+accepts. Two defects of the scope's own writers were then corrected, neither changing an outcome:
+
+- `checks/result_table.py`: the Delivery row's note cited `DESTINATIONS.json, unreal.observed`; the field is
+  `unreal.glazing_and_lamps.observed`. RESULTS.md and RESULTS.json were rebuilt twice with equal bytes; every row passes.
+- `checks/freeze_record.py --check` listed the writers added after the sessions in the order of a Python set, so the
+  order varied from run to run (the second reading saw two entries swapped). They are now listed sorted; the output is
+  byte-identical under three hash seeds, and [../FREEZE-CHECK.json](../FREEZE-CHECK.json) is written again: seven
+  changes, each with its decision. This is part of the change to `--check` that both owner decisions ask for.
+
+DECISION.md was written after the second reading; the reviewer is asked to read it with these two changes.

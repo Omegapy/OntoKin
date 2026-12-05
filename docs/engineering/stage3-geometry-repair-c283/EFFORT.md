@@ -13,9 +13,9 @@ Rule: An entry is written when its work ends, with its start, its end (UTC, as o
 | `preparation` | Work that only prepares one object (a prepared project, its generator or its declarations) | 27 |
 | `dimension-corrections` | Corrections required when that object's dimensions change | 0 |
 | `model` | The model's execution and recovery (judged sessions, their launch and their recovery) | 24 |
-| `validation` | Validation and review (checks, readiness, reviews, records and the scope's administration) | 440 |
+| `validation` | Validation and review (checks, readiness, reviews, records and the scope's administration) | 478 |
 
-Total: 504 minutes.
+Total: 542 minutes.
 
 ## Entries
 
@@ -41,3 +41,4 @@ Total: 504 minutes.
 | 18 | The freeze (MODEL-SESSIONS.md, FREEZE.json) and the launcher's dry runs; the five model sessions (sessions 1 to 5, all ended normally within their ceilings, no contingency), each verified read-only from its store with a second copy on the Mac internal disk; the archive in both places and SESSIONS.json | TASK-030 | `model` | 2026-12-05T16:49:20Z | 2026-12-05T17:13:14Z | 24 | Director (this session); the sessions' own times are in SESSIONS.json |
 | 19 | The judged phase: the result checks' first run and the judge's two defects found, the owner's question and the fixes with their tests, the second full run (18:27Z to 19:23Z); in parallel the judged views, the closing views, the controls at the judged revision, the three destinations (Unreal announced 18:30:04Z) and the Director's reading; the report and audit drafted while the run ended | TASK-031 to TASK-036 | `validation` | 2026-12-05T17:13:14Z | 2026-12-05T19:24:41Z | 131 | Director (this session); times as the session's tool calls observed them |
 | 20 | The outputs manifest; the regeneration and C282's regeneration in a fresh checkout; the preservation record; npm ci and the --full run (announced 19:29:38Z and 19:29:50Z), conformance and the authoring subset; the plan link fixed and the documents step run again; the freeze check naming each change; the scope's tests; the matrix's second evaluation; the result table; the report and the audit; the reviewer's brief | TASK-036 to TASK-040 | `validation` | 2026-12-05T19:24:41Z | 2026-12-05T20:31:44Z | 67 | Director (this session); times as the session's tool calls observed them |
+| 21 | The independent result review (a separate reviewer, a fresh-context subagent in its own worktree: its notes on the views first, then the rebuild of 28 revisions and the reruns, 20:34:03Z to 21:05:22Z; the second reading 21:08:17Z to 21:09:51Z); meanwhile and between them the Director drafted the decision's sections that did not depend on it, checked and answered P1 to P9 (RESPONSE.md), rebuilt the result table and wrote the freeze check again | TASK-041 | `validation` | 2026-12-05T20:31:44Z | 2026-12-05T21:09:51Z | 38 | Director (this session) and the reviewer (a fresh-context subagent); times as the session's tool calls and the reviewer's own date -u observed them |

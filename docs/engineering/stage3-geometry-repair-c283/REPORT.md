@@ -1,7 +1,7 @@
 # C283 report: stage 3's geometry repair and readiness evidence after C282
 
 The report of TASK-040 (REQ-028, REQ-034, REQ-002, REQ-003), written on 2026-12-05 (America/Denver) by the scope's
-Director, the local agent session (Claude Code, `claude-opus-5-5`). The decision is in `DECISION.md` (not yet written), and
+Director, the local agent session (Claude Code, `claude-opus-5-5`). The decision is [DECISION.md](DECISION.md), and
 the result table, built by script from the evidence files, is [RESULTS.md](RESULTS.md). Every number below names its
 evidence file in [evidence/](evidence/).
 
@@ -10,6 +10,12 @@ it applies, every decisive control fails as declared, all five exercises and the
 destinations record what they show, the regeneration reproduces the judged deliveries, and both evaluations of the
 coverage matrix pass. Whether stage 3's gate passes is the decision's, after the independent review of the result
 (DECISION.md).
+
+**The decision** ([DECISION.md](DECISION.md)), after the independent review rebuilt and reran the result and accepted
+the records ([evidence/review/REVIEW-2.md](evidence/review/REVIEW-2.md)): **stage 3's gate passes, and comparison
+readiness is reached.** All eight areas pass for the Director and the reviewer, and all four parts of the resume
+condition hold. The outcome is the first of REQ-029's three. The next unmet gate is the owner's selection of the next
+scope; the decision recommends, as a proposal, that the planning of a formal comparison resume.
 
 ## Summary
 

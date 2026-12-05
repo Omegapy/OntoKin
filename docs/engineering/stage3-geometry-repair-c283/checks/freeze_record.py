@@ -117,7 +117,7 @@ def main(argv=None) -> int:
             current = now["files"].get(group_name, {}).get(name)
             if current != value:
                 changes.append({"group": group_name, "file": name, "frozen": value, "now": current})
-        for name in set(now["files"].get(group_name, {})) - set(entries):
+        for name in sorted(set(now["files"].get(group_name, {})) - set(entries)):
             changes.append({"group": group_name, "file": name, "frozen": None, "now": now["files"][group_name][name]})
     for key in ("interface", "budgets"):
         if frozen[key] != now[key]:

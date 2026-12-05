@@ -214,7 +214,7 @@ def areas(d: dict, table: dict) -> list:
     else:
         r.read("REGENERATE.json", "passed (a fresh checkout)", regen["passed"], regen["passed"])
     r.note("Unreal's rear capture shows streaks that Blender and the web viewer do not show on the same GLB "
-           "(DESTINATIONS.json, unreal.observed), as in C280 to C282.")
+           "(DESTINATIONS.json, unreal.glazing_and_lamps.observed), as in C280 to C282.")
     review_rows(d, r, "delivery")
     rows.append(r)
 
