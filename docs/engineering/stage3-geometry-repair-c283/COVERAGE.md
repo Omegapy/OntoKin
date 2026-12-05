@@ -45,9 +45,10 @@ after its replacement.
 ## The checks
 
 - Every row of the criteria record at every configuration of the car (`cfg/<configuration>/<row>`): the rows of C282's
-  CRITERIA.md section 4, with C282's row SL replaced by row **CB**, the geometric check of both closing ends
-  (`tools/parametric_boundary_check.py`), and row **CV**, the visual check of both closing ends
-  (`checks/closing_views.py`). CB's control, the exterior without its closing parts, at every configuration
+  CRITERIA.md section 4 (O1 and O2 among them), with C282's row SL replaced by row **CB**, the geometric check of both
+  closing ends (`tools/parametric_boundary_check.py`), and row **CV**, the visual check of both closing ends
+  (`checks/closing_views.py`); and row **MT**, the materials of C282's subset as delivered (C282 judged them at each
+  configuration without a row of their own). CB's control, the exterior without its closing parts, at every configuration
   (`cfg/<configuration>/CB-control`). CV's controls are part of CV's own result: a configuration at which a control is
   not detected is inconclusive.
 - Each revision of the scripted construction (`build/<part>/<row>`): the delivery rows (T2, T6, T8, T9, ID, DL, RS)

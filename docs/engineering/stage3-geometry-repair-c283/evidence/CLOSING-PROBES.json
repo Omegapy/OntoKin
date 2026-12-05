@@ -1,0 +1,3232 @@
+{
+ "schema": "ontokin.c283.closing-probes/1",
+ "task": "TASK-008",
+ "requirement": [
+  "REQ-008",
+  "REQ-015",
+  "REQ-025"
+ ],
+ "code_revision": "daf26564fe537170ed79867c9febc2e3d3cd5c40",
+ "command": "TMPDIR=... .venv/bin/python -B docs/engineering/stage3-geometry-repair-c283/checks/closing_probes.py --work NEW_DIR --output docs/engineering/stage3-geometry-repair-c283/evidence/CLOSING-PROBES.json",
+ "forms": [
+  "c282",
+  "floor-parts",
+  "floor-shared",
+  "solid",
+  "long-strip"
+ ],
+ "selected": "floor-shared",
+ "wheelbases_mm": [
+  2600,
+  2700
+ ],
+ "operations": {
+  "c282": {
+   "steps": [
+    {
+     "name": "front_bumper",
+     "status": "succeeded",
+     "operations": 55247
+    },
+    {
+     "name": "hood",
+     "status": "succeeded",
+     "operations": 58531
+    },
+    {
+     "name": "cabin",
+     "status": "succeeded",
+     "operations": 62221
+    },
+    {
+     "name": "rear_quarter",
+     "status": "succeeded",
+     "operations": 66142
+    },
+    {
+     "name": "rear_bumper",
+     "status": "succeeded",
+     "operations": 69715
+    }
+   ],
+   "create": {
+    "status": "succeeded",
+    "operations": 17981
+   }
+  },
+  "floor-parts": {
+   "steps": [
+    {
+     "name": "front_bumper",
+     "status": "succeeded",
+     "operations": 58863
+    },
+    {
+     "name": "hood",
+     "status": "succeeded",
+     "operations": 62752
+    },
+    {
+     "name": "cabin",
+     "status": "succeeded",
+     "operations": 66443
+    },
+    {
+     "name": "rear_quarter",
+     "status": "succeeded",
+     "operations": 70367
+    },
+    {
+     "name": "rear_bumper",
+     "status": "succeeded",
+     "operations": 74189
+    }
+   ],
+   "create": {
+    "status": "succeeded",
+    "operations": 19082
+   }
+  },
+  "floor-shared": {
+   "steps": [
+    {
+     "name": "front_bumper",
+     "status": "succeeded",
+     "operations": 57511
+    },
+    {
+     "name": "hood",
+     "status": "succeeded",
+     "operations": 61374
+    },
+    {
+     "name": "cabin",
+     "status": "succeeded",
+     "operations": 65064
+    },
+    {
+     "name": "rear_quarter",
+     "status": "succeeded",
+     "operations": 68987
+    },
+    {
+     "name": "rear_bumper",
+     "status": "succeeded",
+     "operations": 72835
+    }
+   ],
+   "create": {
+    "status": "succeeded",
+    "operations": 18638
+   }
+  },
+  "solid": {
+   "steps": [
+    {
+     "name": "front_bumper",
+     "status": "rejected",
+     "operations": 37970,
+     "diagnostics": [
+      "Across a declared sharp edge of 'closure-strip' corner normals differ by only 0.0\u00b0."
+     ]
+    }
+   ],
+   "create": {
+    "status": "succeeded",
+    "operations": 18302
+   }
+  },
+  "long-strip": {
+   "steps": [
+    {
+     "name": "front_bumper",
+     "status": "succeeded",
+     "operations": 55279
+    },
+    {
+     "name": "hood",
+     "status": "succeeded",
+     "operations": 58567
+    },
+    {
+     "name": "cabin",
+     "status": "succeeded",
+     "operations": 62257
+    },
+    {
+     "name": "rear_quarter",
+     "status": "succeeded",
+     "operations": 66178
+    },
+    {
+     "name": "rear_bumper",
+     "status": "succeeded",
+     "operations": 69753
+    }
+   ],
+   "create": {
+    "status": "succeeded",
+    "operations": 17991
+   }
+  }
+ },
+ "deliveries": {
+  "c282-2600": {
+   "form": "c282",
+   "wheelbase_mm": 2600,
+   "delivered": true,
+   "revision": "sha256:00084ddafef9d7a2e78824cf554cdb0df672b889d75c21c798b383301350eafd",
+   "seconds": 15.9,
+   "glb_sha256": "sha256:8fee82d26bf6f91ced850020354421a254dfce99a9b53457615b4505c5a38a9e",
+   "glb_bytes": 18771908,
+   "sidecar_sha256": "sha256:fc934718f49ee5218e6ee16650de255fca0f2954e16d2c40f568d894b6d2425f",
+   "boundary_check": {
+    "exit": 1,
+    "passed": false,
+    "problems": [],
+    "boundaries": [
+     {
+      "name": "car.front_bumper nose-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0005999718268325107,
+      "passed": false
+     },
+     {
+      "name": "car.front_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.front_bumper nose-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0005999718268325107,
+      "passed": false
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0005999718268325253,
+      "passed": false
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0005999718268325253,
+      "passed": false
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     }
+    ]
+   },
+   "glb_checker": {
+    "exit": 0,
+    "passed": true
+   }
+  },
+  "floor-parts-2600": {
+   "form": "floor-parts",
+   "wheelbase_mm": 2600,
+   "delivered": true,
+   "revision": "sha256:22ce65e1c6c0661dff819e45e6068766c124b8373a0f08d54ae63b029bdc91dd",
+   "seconds": 11.9,
+   "glb_sha256": "sha256:62c80b99e8f6eb4ff51223f717d92d3d5e7e0266cfd7db2c264199dc844e7811",
+   "glb_bytes": 18790324,
+   "sidecar_sha256": "sha256:46668051ad1a5c00ef24bfd2b7974e90dd4c5d999e77831f0bc22b7528acfacb",
+   "boundary_check": {
+    "exit": 0,
+    "passed": true,
+    "problems": [],
+    "boundaries": [
+     {
+      "name": "car.front_bumper nose-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 5.421010862427522e-20,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0,
+      "passed": null
+     },
+     {
+      "name": "car.front_bumper nose-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 1.1384122811097797e-18,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 5.421010862427522e-20,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 6.986377042646527e-18,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     }
+    ]
+   },
+   "glb_checker": {
+    "exit": 0,
+    "passed": true
+   }
+  },
+  "floor-shared-2600": {
+   "form": "floor-shared",
+   "wheelbase_mm": 2600,
+   "delivered": true,
+   "revision": "sha256:204726d8c44f01fa958b591d90e4fb80652b608f0b99cde264be993b4d8b38bc",
+   "seconds": 11.6,
+   "glb_sha256": "sha256:d5e6ce7f32a9dbb210335a2bb9fb797e86be5666c31b8e27e85c96a1d9ace7ce",
+   "glb_bytes": 18790224,
+   "sidecar_sha256": "sha256:ec06f331595f378e3e1c17af01521e76055767c6181194c655b51bf30ecff00a",
+   "boundary_check": {
+    "exit": 0,
+    "passed": true,
+    "problems": [],
+    "boundaries": [
+     {
+      "name": "car.front_bumper nose-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 1.887750599894334e-07,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0,
+      "passed": null
+     },
+     {
+      "name": "car.front_bumper nose-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 1.887750599894334e-07,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 3.5035838449310354e-18,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 1.0842021724855044e-19,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     }
+    ]
+   },
+   "glb_checker": {
+    "exit": 0,
+    "passed": true
+   }
+  },
+  "solid-2600": {
+   "form": "solid",
+   "wheelbase_mm": 2600,
+   "delivered": false,
+   "error": "AuthoringError('The project could not be created from the bundle.')"
+  },
+  "long-strip-2600": {
+   "form": "long-strip",
+   "wheelbase_mm": 2600,
+   "delivered": true,
+   "revision": "sha256:45938bead9219c05b82dce1bdb09dd166f6f0682792fa07814c5ebf3db17553a",
+   "seconds": 11.2,
+   "glb_sha256": "sha256:7bce604fefe8d655863f975d61cdcfc950f93a38235de2ee52ebbe049e6fbda0",
+   "glb_bytes": 18771908,
+   "sidecar_sha256": "sha256:e8b095bc4704dd23702c1184469c9537bf8dd7c209bba84711892f0af25ed30f",
+   "boundary_check": {
+    "exit": 1,
+    "passed": false,
+    "problems": [],
+    "boundaries": [
+     {
+      "name": "car.front_bumper nose-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0001749859075061977,
+      "passed": false
+     },
+     {
+      "name": "car.front_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.front_bumper nose-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0001749859075061977,
+      "passed": false
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0001749859075061977,
+      "passed": false
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0001749859075061977,
+      "passed": false
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     }
+    ]
+   },
+   "glb_checker": {
+    "exit": 0,
+    "passed": true
+   }
+  },
+  "open-2600": {
+   "form": "open",
+   "closing_parts_removed": 4,
+   "wheelbase_mm": 2600,
+   "delivered": true,
+   "revision": "sha256:7828b2e622bc0759eb8386042a6059b5ed0a62d1ad3c766b36e8b46fb323d07f",
+   "seconds": 11.4,
+   "glb_sha256": "sha256:a8d51b04bcfeee28c3263c9cc0dd01a11c976d9f0c6025e6ff2221ea063787de",
+   "glb_bytes": 18761180,
+   "sidecar_sha256": "sha256:1c013d43a121b00e5a064dd2f5e4bc020e2b7515e0bf06c62cfe2ca5e6e1b857",
+   "boundary_check": {
+    "exit": 1,
+    "passed": false,
+    "problems": [],
+    "boundaries": [
+     {
+      "name": "car.front_bumper nose-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 0.00025999989884439796,
+      "passed": false
+     },
+     {
+      "name": "car.front_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0005999718268325107,
+      "passed": false
+     },
+     {
+      "name": "car.front_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.front_bumper nose-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 0.00025999989884439796,
+      "passed": false
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0005999718268325107,
+      "passed": false
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 0.00025999989884439796,
+      "passed": false
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0005999718268325253,
+      "passed": false
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 0.00025999989884439796,
+      "passed": false
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0005999718268325253,
+      "passed": false
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     }
+    ]
+   },
+   "glb_checker": {
+    "exit": 0,
+    "passed": true
+   }
+  },
+  "c282-2700": {
+   "form": "c282",
+   "wheelbase_mm": 2700,
+   "delivered": true,
+   "revision": "sha256:1e6c9c3c81e0d889bdcc0f4dc50f331a477f60d3c36190f5626a5071b24def26",
+   "seconds": 13.2,
+   "glb_sha256": "sha256:6ea0fb119d47980557487e77551857ae7f190f0bb85d46bb29ee2b34ded35dcf",
+   "glb_bytes": 18772056,
+   "sidecar_sha256": "sha256:92882c68d20b53fd394ac1f4f12de28c94a49491cf5bcacefe95575ea814f6d8",
+   "boundary_check": {
+    "exit": 1,
+    "passed": false,
+    "problems": [],
+    "boundaries": [
+     {
+      "name": "car.front_bumper nose-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0005999718268325107,
+      "passed": false
+     },
+     {
+      "name": "car.front_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.front_bumper nose-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0005999718268325107,
+      "passed": false
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0005999718268325253,
+      "passed": false
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0005999718268325253,
+      "passed": false
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     }
+    ]
+   },
+   "glb_checker": {
+    "exit": 0,
+    "passed": true
+   }
+  },
+  "floor-parts-2700": {
+   "form": "floor-parts",
+   "wheelbase_mm": 2700,
+   "delivered": true,
+   "revision": "sha256:aff128b8feb30891a95849439bbaa00ba6f93d67dd5fb159266636f6f9bd5a67",
+   "seconds": 11.2,
+   "glb_sha256": "sha256:75fad1a47f4a550a9033b1ac98e726e307442e1209e9c4ba13c6dc01b7844036",
+   "glb_bytes": 18790484,
+   "sidecar_sha256": "sha256:9df6847133344defd11d3b764643be7559bb8016f88b9acab232f29281a4529a",
+   "boundary_check": {
+    "exit": 0,
+    "passed": true,
+    "problems": [],
+    "boundaries": [
+     {
+      "name": "car.front_bumper nose-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 1.0842021724855044e-19,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0,
+      "passed": null
+     },
+     {
+      "name": "car.front_bumper nose-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 1.1384122811097797e-18,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 5.421010862427522e-20,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 6.986377042646527e-18,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     }
+    ]
+   },
+   "glb_checker": {
+    "exit": 0,
+    "passed": true
+   }
+  },
+  "floor-shared-2700": {
+   "form": "floor-shared",
+   "wheelbase_mm": 2700,
+   "delivered": true,
+   "revision": "sha256:41b1dd4663ae7e1a8435ea00191cd77a6e8ecc94e8e34bea1ec13dba22d40e55",
+   "seconds": 11.5,
+   "glb_sha256": "sha256:2dbeb55145903f2e47204b6c38812b104a85fdfadc60230b050618803f88df29",
+   "glb_bytes": 18790372,
+   "sidecar_sha256": "sha256:219a6c3d305501d23eb79a14a1a620361f9ae8ce5bb5e0a0dc374b1685ad57fe",
+   "boundary_check": {
+    "exit": 0,
+    "passed": true,
+    "problems": [],
+    "boundaries": [
+     {
+      "name": "car.front_bumper nose-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 1.5961799277274254e-07,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0,
+      "passed": null
+     },
+     {
+      "name": "car.front_bumper nose-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 1.5961799277274254e-07,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 3.5035838449310354e-18,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 1.0842021724855044e-19,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     }
+    ]
+   },
+   "glb_checker": {
+    "exit": 0,
+    "passed": true
+   }
+  },
+  "solid-2700": {
+   "form": "solid",
+   "wheelbase_mm": 2700,
+   "delivered": false,
+   "error": "AuthoringError('The project could not be created from the bundle.')"
+  },
+  "long-strip-2700": {
+   "form": "long-strip",
+   "wheelbase_mm": 2700,
+   "delivered": true,
+   "revision": "sha256:cac1fdce17f580babf10e400b18cf7dfdfe3d288a9208b04077e38b17203a1ba",
+   "seconds": 11.6,
+   "glb_sha256": "sha256:79490e956f366c2fabd725808e1d3f11b094f950495b2518a8c8f130cfc6a378",
+   "glb_bytes": 18772052,
+   "sidecar_sha256": "sha256:24069b46650dd1c33a7a3215e5e6e392a60322c3340ba83ddbe76c8edbaebf85",
+   "boundary_check": {
+    "exit": 1,
+    "passed": false,
+    "problems": [],
+    "boundaries": [
+     {
+      "name": "car.front_bumper nose-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0001749859075061977,
+      "passed": false
+     },
+     {
+      "name": "car.front_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.front_bumper nose-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0001749859075061977,
+      "passed": false
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0001749859075061977,
+      "passed": false
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 4.999943485017866e-06,
+      "passed": true
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0001749859075061977,
+      "passed": false
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     }
+    ]
+   },
+   "glb_checker": {
+    "exit": 0,
+    "passed": true
+   }
+  },
+  "open-2700": {
+   "form": "open",
+   "closing_parts_removed": 4,
+   "wheelbase_mm": 2700,
+   "delivered": true,
+   "revision": "sha256:be049edefd2c921bf7be378b8a0f27316fbdc0af7a0c97c5161b0cff5b02efb6",
+   "seconds": 11.7,
+   "glb_sha256": "sha256:f3663643fea06e783cab898c8a4f95b618bbffb0fdbbd93e5c26493497854b18",
+   "glb_bytes": 18761328,
+   "sidecar_sha256": "sha256:945b3c2262750c09e9103002a7019c58e601e4ab5cf94dd5a5b27e008ee25c40",
+   "boundary_check": {
+    "exit": 1,
+    "passed": false,
+    "problems": [],
+    "boundaries": [
+     {
+      "name": "car.front_bumper nose-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 0.00025999989884439796,
+      "passed": false
+     },
+     {
+      "name": "car.front_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0005999718268325107,
+      "passed": false
+     },
+     {
+      "name": "car.front_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.front_bumper nose-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 0.00025999989884439796,
+      "passed": false
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0005999718268325107,
+      "passed": false
+     },
+     {
+      "name": "car.front_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 0.00025999989884439796,
+      "passed": false
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0005999718268325253,
+      "passed": false
+     },
+     {
+      "name": "car.rear_bumper floor-centre: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_bumper tail-closure:mirror: the closing section",
+      "intent": "closed",
+      "widest_opening_m": 0.00025999989884439796,
+      "passed": false
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the lower rounding",
+      "intent": "closed",
+      "widest_opening_m": 0.0005999718268325253,
+      "passed": false
+     },
+     {
+      "name": "car.rear_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.hood floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.cabin floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     },
+     {
+      "name": "car.rear_quarter floor-centre:mirror: the open underside (DEC-006)",
+      "intent": "open",
+      "widest_opening_m": 0.0006000000284984708,
+      "passed": null
+     }
+    ]
+   },
+   "glb_checker": {
+    "exit": 0,
+    "passed": true
+   }
+  }
+ },
+ "views": {
+  "floor-shared-2600": {
+   "result": "passed",
+   "deliveries": {
+    "candidate": {
+     "sha256": "sha256:d5e6ce7f32a9dbb210335a2bb9fb797e86be5666c31b8e27e85c96a1d9ace7ce",
+     "bytes": 18790224
+    },
+    "c282": {
+     "sha256": "sha256:8fee82d26bf6f91ced850020354421a254dfce99a9b53457615b4505c5a38a9e",
+     "bytes": 18771908
+    },
+    "open": {
+     "sha256": "sha256:a8d51b04bcfeee28c3263c9cc0dd01a11c976d9f0c6025e6ff2221ea063787de",
+     "bytes": 18761180
+    }
+   },
+   "views": {
+    "detail-front": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:d07cde8544020be69b6b422fb2a504ecd08022a3b0aac248f8528a9a45994b62",
+      "c282": "sha256:680671f64be4ff9b88d585b1e67912d3551943f6b0e52b08222c1e886127c150",
+      "open": "sha256:201818c2fa74a8e5ac1bb83b5b8efac6667fc13deaa29b54d9b8fa211c690d40"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": -0.472,
+       "noise": 0.681,
+       "threshold": 1.021,
+       "line": null
+      },
+      "c282": {
+       "statistic": 85.046,
+       "noise": 5.796,
+       "threshold": 8.694,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 85.046,
+       "noise": 5.796,
+       "threshold": 8.694,
+       "line": "bright"
+      }
+     }
+    },
+    "detail-rear": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:d6ec37a382182871ff3a04cdaa91848357ad7fe6848b1d376dbf43360fc4a86a",
+      "c282": "sha256:d1f8ff76c730a490c9e7d9bcb902ac54b2d7c6716ed8447cd580876d1e579b55",
+      "open": "sha256:d3ff9d6d15d5db7d55588a957b6f9b784f255928bf4f1ab4b96a885d19fae0da"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.389,
+       "noise": 0.856,
+       "threshold": 1.285,
+       "line": null
+      },
+      "c282": {
+       "statistic": 92.606,
+       "noise": 6.069,
+       "threshold": 9.104,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 92.606,
+       "noise": 6.074,
+       "threshold": 9.111,
+       "line": "bright"
+      }
+     }
+    },
+    "detail-three-quarter": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:457ba5590108ae86a1b1312c8ac21c9b518050296a9b15b80b38de36a06d854f",
+      "c282": "sha256:cc9c8ad8e0843938f13a2fa56a0ea56927971e947cd26f6c89419c7e0af01593",
+      "open": "sha256:dd6b8e51349cfa6fcfcdadc85a8e2c005d73e684efd08ea77268e7ed7ef9c68a"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": -0.454,
+       "noise": 3.579,
+       "threshold": 5.368,
+       "line": null
+      },
+      "c282": {
+       "statistic": -15.13,
+       "noise": 3.56,
+       "threshold": 5.34,
+       "line": "dark"
+      },
+      "open": {
+       "statistic": -23.306,
+       "noise": 3.528,
+       "threshold": 5.292,
+       "line": "dark"
+      }
+     }
+    },
+    "fresh-front": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:11090b0c7bd39b1827baacefef1d7d209181a0ff9dc6d0c687d7fc012341dedc",
+      "c282": "sha256:37a1a4835f60b44a3cec1340600b6ce5f1ad5e976e8df875c7651bb17ef647f4",
+      "open": "sha256:a2289449ca0d0bb0553152db04c1c1ff34bfeb7e3a37ec99626d5ba2b1bb1c15"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.356,
+       "noise": 0.921,
+       "threshold": 1.382,
+       "line": null
+      },
+      "c282": {
+       "statistic": 1.648,
+       "noise": 0.912,
+       "threshold": 1.368,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 1.75,
+       "noise": 0.935,
+       "threshold": 1.403,
+       "line": "bright"
+      }
+     }
+    },
+    "fresh-rear": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:acb5ccfeaf681301a602dc0840aa8be3adf862a16d904da0f05203f79fc8314f",
+      "c282": "sha256:e808b5b5da3196323f3a7bf05815580d04ccf06c34bda8fe0e1b0065c4e6efa5",
+      "open": "sha256:e9f666a5f121b074f3a1acf14cc57aa763e22dc2d03c3d684020f468517091eb"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.329,
+       "noise": 0.708,
+       "threshold": 1.062,
+       "line": null
+      },
+      "c282": {
+       "statistic": 4.713,
+       "noise": 0.662,
+       "threshold": 1.0,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 5.19,
+       "noise": 0.704,
+       "threshold": 1.056,
+       "line": "bright"
+      }
+     }
+    },
+    "fresh-three-quarter": {
+     "judged": false,
+     "result": "inconclusive",
+     "reason": "the c282 and the open showed no line",
+     "images": {
+      "candidate": "sha256:06e6b784f774c912350068bed8a677a35bffab5d8a47b4a4d6479ed21e747e18",
+      "c282": "sha256:880f0c1f1528dbf9e77d85c7d36a057d7174c23994cc0461f9c3757f9e05deec",
+      "open": "sha256:4bff53c552641bc648cd846b0c461a770d53ea334e9bd00a21568cf47490acbd"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 5.995,
+       "noise": 5.435,
+       "threshold": 8.153,
+       "line": null
+      },
+      "c282": {
+       "statistic": 5.991,
+       "noise": 5.435,
+       "threshold": 8.153,
+       "line": null
+      },
+      "open": {
+       "statistic": 5.944,
+       "noise": 5.486,
+       "threshold": 8.229,
+       "line": null
+      }
+     }
+    },
+    "kept-front": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:2c2cb77aeca61badf39930e0209d5abdf99873d4df6c692421bbafc243c44df7",
+      "c282": "sha256:66cf44aecf7c242e6ea40f7867d4550b2388758f99417746ea7be0e5886b0966",
+      "open": "sha256:f22172128059358c2edc76e5abeb179a752eaf110a3b8e1b94b09f693e2fdbc0"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.435,
+       "noise": 0.616,
+       "threshold": 1.0,
+       "line": null
+      },
+      "c282": {
+       "statistic": 2.171,
+       "noise": 0.671,
+       "threshold": 1.007,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 2.278,
+       "noise": 0.657,
+       "threshold": 1.0,
+       "line": "bright"
+      }
+     }
+    },
+    "kept-rear": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:7caac8b66430ca074190a573ca65e057e2c9a0c3bbe6a874f37021c99fc6574f",
+      "c282": "sha256:72384e67dda53ce4534a5bc5024c3b21acbe7d2c2b2ba40e981a6cd1f3b73b1c",
+      "open": "sha256:c5c5bfe1dff42b61d42584436bd054433f806038630bb1deb8021055218b55cd"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.389,
+       "noise": 0.676,
+       "threshold": 1.014,
+       "line": null
+      },
+      "c282": {
+       "statistic": 3.19,
+       "noise": 0.736,
+       "threshold": 1.104,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 3.657,
+       "noise": 0.778,
+       "threshold": 1.167,
+       "line": "bright"
+      }
+     }
+    },
+    "kept-three-quarter": {
+     "judged": false,
+     "result": "inconclusive",
+     "reason": "the c282 and the open showed no line",
+     "images": {
+      "candidate": "sha256:ae4ba058bcae8b336d9ff9dcae83e108ae2e28fed0c66b4e6988afd1db80643a",
+      "c282": "sha256:41c24f13bec5630dd9224562670bc73d1af3133253d8e2957d57c653da1ab61d",
+      "open": "sha256:23d576378714a9f3d91273dc238327c81b313a1696242a759ad1a348a153d25f"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 5.593,
+       "noise": 4.958,
+       "threshold": 7.437,
+       "line": null
+      },
+      "c282": {
+       "statistic": 5.532,
+       "noise": 4.958,
+       "threshold": 7.437,
+       "line": null
+      },
+      "open": {
+       "statistic": -5.315,
+       "noise": 4.731,
+       "threshold": 7.097,
+       "line": null
+      }
+     }
+    }
+   }
+  },
+  "floor-parts-2600": {
+   "result": "passed",
+   "deliveries": {
+    "candidate": {
+     "sha256": "sha256:62c80b99e8f6eb4ff51223f717d92d3d5e7e0266cfd7db2c264199dc844e7811",
+     "bytes": 18790324
+    },
+    "c282": {
+     "sha256": "sha256:8fee82d26bf6f91ced850020354421a254dfce99a9b53457615b4505c5a38a9e",
+     "bytes": 18771908
+    },
+    "open": {
+     "sha256": "sha256:a8d51b04bcfeee28c3263c9cc0dd01a11c976d9f0c6025e6ff2221ea063787de",
+     "bytes": 18761180
+    }
+   },
+   "views": {
+    "detail-front": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:1587e31111e4f1542ea4e7411f4b7e5b801a5ed0501171e5ff6d495bf411b053",
+      "c282": "sha256:2eab29b7f1e0c698b6455739c304e97f7d8b7bc58f9b5c359d2d390fa8808282",
+      "open": "sha256:28039477fd1f2bd9e61a9b3ed11137e5f9d89fbac3df6b2fa085fc6415b07653"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": -0.472,
+       "noise": 0.681,
+       "threshold": 1.021,
+       "line": null
+      },
+      "c282": {
+       "statistic": 85.046,
+       "noise": 5.796,
+       "threshold": 8.694,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 85.046,
+       "noise": 5.796,
+       "threshold": 8.694,
+       "line": "bright"
+      }
+     }
+    },
+    "detail-rear": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:8c7852f793be1d33af405db2b1f19bccce841609bd587484d465f34f83738104",
+      "c282": "sha256:99c7e1d732ca7793a6af7fe445522f3cda86da21ad4349706ff9ca549870def9",
+      "open": "sha256:5cbc9c18a9a5e100a0e185a873bf9b0a6fddffee14dca2b26639fa9527055b0b"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.389,
+       "noise": 0.856,
+       "threshold": 1.285,
+       "line": null
+      },
+      "c282": {
+       "statistic": 92.606,
+       "noise": 6.069,
+       "threshold": 9.104,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 92.606,
+       "noise": 6.074,
+       "threshold": 9.111,
+       "line": "bright"
+      }
+     }
+    },
+    "detail-three-quarter": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:9a38102b4c38af03b1f7fd577bba7e8450e0b95d532295656cf1d19764ccc834",
+      "c282": "sha256:389eb36300011bbf1d4c69d8c4cdcc49d1bd6c6ea8e5d5e5b63fee17f4de219b",
+      "open": "sha256:b04ad14050ca5b004db6f94ae02b9b35f860b349cd81e5cbf04aa5d924e2ec3e"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": -0.454,
+       "noise": 3.579,
+       "threshold": 5.368,
+       "line": null
+      },
+      "c282": {
+       "statistic": -15.13,
+       "noise": 3.56,
+       "threshold": 5.34,
+       "line": "dark"
+      },
+      "open": {
+       "statistic": -23.306,
+       "noise": 3.528,
+       "threshold": 5.292,
+       "line": "dark"
+      }
+     }
+    },
+    "fresh-front": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:3ce44ea2d57c9742d78de38b5d7348a0d44bb516ca4d40e2ae9ea2228ca6311a",
+      "c282": "sha256:c3832557ce3315921befbd745c962a21472e8966ae4f7e8e973c67af40235688",
+      "open": "sha256:c230b84093372a860c3447a6ae687ac3ccf49010e78f40fe70eb6d3a222bf084"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.356,
+       "noise": 0.921,
+       "threshold": 1.382,
+       "line": null
+      },
+      "c282": {
+       "statistic": 1.648,
+       "noise": 0.912,
+       "threshold": 1.368,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 1.75,
+       "noise": 0.935,
+       "threshold": 1.403,
+       "line": "bright"
+      }
+     }
+    },
+    "fresh-rear": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:70c4b7d0cc9ad7b3ba6bed83cdaa9804285801fdc0633caeadb3d4caa8b82739",
+      "c282": "sha256:b6976bb86011567947d5837b97a182e570bf6740f3ba1a0269875fed7e120e6a",
+      "open": "sha256:000e0b17ccea0c5b6d28fa13ee23e01c0a91050bcef03ca13a7902bf1c23a4af"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.329,
+       "noise": 0.708,
+       "threshold": 1.062,
+       "line": null
+      },
+      "c282": {
+       "statistic": 4.713,
+       "noise": 0.662,
+       "threshold": 1.0,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 5.19,
+       "noise": 0.704,
+       "threshold": 1.056,
+       "line": "bright"
+      }
+     }
+    },
+    "fresh-three-quarter": {
+     "judged": false,
+     "result": "inconclusive",
+     "reason": "the c282 and the open showed no line",
+     "images": {
+      "candidate": "sha256:68b27d898fac1d659d1022c85507ffa4cd11e0ba0cf2dc7ac5fe210287208faa",
+      "c282": "sha256:4bcf46688bad55f4387247cc0b72ff56d1cc7f4f5a5fcb4c62048b6ec35af6d4",
+      "open": "sha256:bcd0b788b3c6679205ff4262d61870c3a8a9353f2a506fdaeb42fc4332208db1"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 5.995,
+       "noise": 5.435,
+       "threshold": 8.153,
+       "line": null
+      },
+      "c282": {
+       "statistic": 5.991,
+       "noise": 5.435,
+       "threshold": 8.153,
+       "line": null
+      },
+      "open": {
+       "statistic": 5.944,
+       "noise": 5.486,
+       "threshold": 8.229,
+       "line": null
+      }
+     }
+    },
+    "kept-front": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:c927c624ac44c2a8749eddad6404a47bdbd95d480e2803542be575ff1aecab60",
+      "c282": "sha256:80b8501e53b60837095f5bb26e358f0080cc7662d4153f76912f26e8289c1604",
+      "open": "sha256:9dd85cc4d0e2d60e336ef4c3ae034fe3368452e47dc5305ac25b55d4ec6704a5"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.435,
+       "noise": 0.616,
+       "threshold": 1.0,
+       "line": null
+      },
+      "c282": {
+       "statistic": 2.171,
+       "noise": 0.671,
+       "threshold": 1.007,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 2.278,
+       "noise": 0.657,
+       "threshold": 1.0,
+       "line": "bright"
+      }
+     }
+    },
+    "kept-rear": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:4d236c3dbddd8f73ca2208a5975ce97b1939819d65b5cc866338ebe276eb88b4",
+      "c282": "sha256:a2de8e15cd0e497dcb5a941317280f4d0157300ee03f0cbdb9ccae3c5ce4928d",
+      "open": "sha256:4031370caa7977a06e4b028a4d048bac648fe8e1f98ca79bc3455c1829262bb7"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.389,
+       "noise": 0.676,
+       "threshold": 1.014,
+       "line": null
+      },
+      "c282": {
+       "statistic": 3.19,
+       "noise": 0.736,
+       "threshold": 1.104,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 3.657,
+       "noise": 0.778,
+       "threshold": 1.167,
+       "line": "bright"
+      }
+     }
+    },
+    "kept-three-quarter": {
+     "judged": false,
+     "result": "inconclusive",
+     "reason": "the c282 and the open showed no line",
+     "images": {
+      "candidate": "sha256:00782c7edc199e78a1d748a0d4dad13fb2220136c54d19e5afc0467b4759b218",
+      "c282": "sha256:7ffa250b0e175aadd2f470a8c44fcc6f17d55f56db02f8e07723e2e1bf12824e",
+      "open": "sha256:7aa56eeadd84383ab5c93caa12fb337e8fbde1a44c5a6c48d49d99143fec7c3b"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 5.593,
+       "noise": 4.958,
+       "threshold": 7.437,
+       "line": null
+      },
+      "c282": {
+       "statistic": 5.532,
+       "noise": 4.958,
+       "threshold": 7.437,
+       "line": null
+      },
+      "open": {
+       "statistic": -5.315,
+       "noise": 4.731,
+       "threshold": 7.097,
+       "line": null
+      }
+     }
+    }
+   }
+  },
+  "long-strip-2600": {
+   "result": "failed",
+   "deliveries": {
+    "candidate": {
+     "sha256": "sha256:7bce604fefe8d655863f975d61cdcfc950f93a38235de2ee52ebbe049e6fbda0",
+     "bytes": 18771908
+    },
+    "c282": {
+     "sha256": "sha256:8fee82d26bf6f91ced850020354421a254dfce99a9b53457615b4505c5a38a9e",
+     "bytes": 18771908
+    },
+    "open": {
+     "sha256": "sha256:a8d51b04bcfeee28c3263c9cc0dd01a11c976d9f0c6025e6ff2221ea063787de",
+     "bytes": 18761180
+    }
+   },
+   "views": {
+    "detail-front": {
+     "judged": true,
+     "result": "failed",
+     "reason": "the candidate shows a bright line",
+     "images": {
+      "candidate": "sha256:67b983be680742e003235b9a114c9555b0c2dd726111d424f24ed5f6a048b478",
+      "c282": "sha256:137bc548f43934d1c56ef4c05ca001729402ef10644e37b27e92ba52a17606c5",
+      "open": "sha256:f8af5a148d7f9401e817fd2af3e9d7d72b926f7f68ab1e0db025d18ea74f986a"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 2.736,
+       "noise": 0.634,
+       "threshold": 1.0,
+       "line": "bright"
+      },
+      "c282": {
+       "statistic": 16.218,
+       "noise": 0.648,
+       "threshold": 1.0,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 32.838,
+       "noise": 0.63,
+       "threshold": 1.0,
+       "line": "bright"
+      }
+     }
+    },
+    "detail-rear": {
+     "judged": true,
+     "result": "failed",
+     "reason": "the candidate shows a bright line",
+     "images": {
+      "candidate": "sha256:d19a6c2df64abead63a6f376730633d4590fc01503705a68ea473f94c3339877",
+      "c282": "sha256:06d2930fffa85ae75516b89d6ae80c546aa4631000d9c966375b9e8cd1df7787",
+      "open": "sha256:36c7a014517a38a7076f9a52100bf8bb1436fd57cf054d6dd239bea484c2b699"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 1.176,
+       "noise": 0.741,
+       "threshold": 1.111,
+       "line": "bright"
+      },
+      "c282": {
+       "statistic": -12.019,
+       "noise": 0.486,
+       "threshold": 1.0,
+       "line": "dark"
+      },
+      "open": {
+       "statistic": 39.352,
+       "noise": 0.671,
+       "threshold": 1.007,
+       "line": "bright"
+      }
+     }
+    },
+    "detail-three-quarter": {
+     "judged": true,
+     "result": "failed",
+     "reason": "the candidate shows a dark line",
+     "images": {
+      "candidate": "sha256:2b60c126c80ae0495f50a3cc6e8ef4227c01f3ce7c84bacb400ab589cd544aed",
+      "c282": "sha256:98023678b2f0d6cb344c0a3904987162f9a5e7d4f06b1c5c1bea359948710f98",
+      "open": "sha256:b100777dc4d1cb4f793ce1a8ddfaecb53a5925c8ed9e71ca98c378bb18a0c088"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": -9.681,
+       "noise": 5.421,
+       "threshold": 8.132,
+       "line": "dark"
+      },
+      "c282": {
+       "statistic": -15.13,
+       "noise": 4.37,
+       "threshold": 6.556,
+       "line": "dark"
+      },
+      "open": {
+       "statistic": -23.306,
+       "noise": 4.301,
+       "threshold": 6.451,
+       "line": "dark"
+      }
+     }
+    },
+    "fresh-front": {
+     "judged": true,
+     "result": "inconclusive",
+     "reason": "the c282 showed no line",
+     "images": {
+      "candidate": "sha256:063aeb0f67831dd3ccf85f2b7ea94e614316512d5474b8896217e639cd6b0793",
+      "c282": "sha256:000de5bd258d846320dd36a2156ae3c1583d6cd4a8b3f581133b2a577446dc0f",
+      "open": "sha256:119ba20b74f43fcaef8b4eab3bf6e5bfa7a027b47a1f02136374b83dd3f14b87"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": -0.296,
+       "noise": 0.69,
+       "threshold": 1.035,
+       "line": null
+      },
+      "c282": {
+       "statistic": 0.356,
+       "noise": 0.681,
+       "threshold": 1.021,
+       "line": null
+      },
+      "open": {
+       "statistic": 1.181,
+       "noise": 0.671,
+       "threshold": 1.007,
+       "line": "bright"
+      }
+     }
+    },
+    "fresh-rear": {
+     "judged": true,
+     "result": "inconclusive",
+     "reason": "the c282 showed no line",
+     "images": {
+      "candidate": "sha256:ddef88987226866c728353e40946b1913460d9712984f482b98ed44dd11477e6",
+      "c282": "sha256:f8aee61777b3a22fb5f0ae92c9db3eff7089797405197f6a109bf7920c81643e",
+      "open": "sha256:143ff3cf5c2bddbb1cfe728409d3cf1e0650e1c831e916b689d6b9dc7f3bbe3f"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.329,
+       "noise": 0.606,
+       "threshold": 1.0,
+       "line": null
+      },
+      "c282": {
+       "statistic": 0.329,
+       "noise": 0.602,
+       "threshold": 1.0,
+       "line": null
+      },
+      "open": {
+       "statistic": 2.657,
+       "noise": 0.639,
+       "threshold": 1.0,
+       "line": "bright"
+      }
+     }
+    },
+    "fresh-three-quarter": {
+     "judged": false,
+     "result": "inconclusive",
+     "reason": "the c282 and the open showed no line",
+     "images": {
+      "candidate": "sha256:d720309757a0252e2201efed0dbae061da209e0c9607644ca4fb5fd1a17a62c5",
+      "c282": "sha256:69f55b629e3476a9976116783cc82effdc393b91dd2726a8f7530d95fbffc440",
+      "open": "sha256:665eaba73ef9d114cd4ae660b801156ff3400eb45cc2d5aabedb428afacb294a"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 3.815,
+       "noise": 6.083,
+       "threshold": 9.125,
+       "line": null
+      },
+      "c282": {
+       "statistic": 5.991,
+       "noise": 5.435,
+       "threshold": 8.153,
+       "line": null
+      },
+      "open": {
+       "statistic": 5.944,
+       "noise": 5.486,
+       "threshold": 8.229,
+       "line": null
+      }
+     }
+    },
+    "kept-front": {
+     "judged": true,
+     "result": "inconclusive",
+     "reason": "the c282 showed no line",
+     "images": {
+      "candidate": "sha256:169f3ef5dc1fd115121074cd55ce4396ef4201ebe5c4bd16cce52cf9b95b60ff",
+      "c282": "sha256:0e2659ad6b5ebe691c970eade45bd112856681404e364d14038142c53282479d",
+      "open": "sha256:1491732c4e62282595990bc72650e0227bf86ce593bd3196c827b46166254b2c"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.435,
+       "noise": 0.537,
+       "threshold": 1.0,
+       "line": null
+      },
+      "c282": {
+       "statistic": 0.435,
+       "noise": 0.588,
+       "threshold": 1.0,
+       "line": null
+      },
+      "open": {
+       "statistic": 1.245,
+       "noise": 0.569,
+       "threshold": 1.0,
+       "line": "bright"
+      }
+     }
+    },
+    "kept-rear": {
+     "judged": true,
+     "result": "inconclusive",
+     "reason": "the c282 showed no line",
+     "images": {
+      "candidate": "sha256:4d3c48306baeb7917ba658d79d75ed4b090c62acb0a3d01a27337348ca6bf88f",
+      "c282": "sha256:76c941dc21a7fae939a00999eea307813dc105e06421964506cd78751ee4c30f",
+      "open": "sha256:76012ad90e5b70de6a2fbfcd82d4d5aa49b4276b6cce4951fa563617e65449f4"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.366,
+       "noise": 0.644,
+       "threshold": 1.0,
+       "line": null
+      },
+      "c282": {
+       "statistic": 0.389,
+       "noise": 0.63,
+       "threshold": 1.0,
+       "line": null
+      },
+      "open": {
+       "statistic": 2.435,
+       "noise": 0.588,
+       "threshold": 1.0,
+       "line": "bright"
+      }
+     }
+    },
+    "kept-three-quarter": {
+     "judged": false,
+     "result": "inconclusive",
+     "reason": "the c282 and the open showed no line",
+     "images": {
+      "candidate": "sha256:d831ae744cfbbf4b9e41ca3ffe88c1ea25fdb2ca19e8e6c208442171acb363b9",
+      "c282": "sha256:8617a0b6024c458be023ae42b4cc4f6540564a63562d99c777b7b6e091b09e9b",
+      "open": "sha256:137a0b60702f44149869d05cb644a3cb7f365eb586ca1f8dfaf1863ecdd2bbda"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 3.0,
+       "noise": 4.741,
+       "threshold": 7.111,
+       "line": null
+      },
+      "c282": {
+       "statistic": 5.532,
+       "noise": 4.958,
+       "threshold": 7.437,
+       "line": null
+      },
+      "open": {
+       "statistic": -5.315,
+       "noise": 4.731,
+       "threshold": 7.097,
+       "line": null
+      }
+     }
+    }
+   }
+  },
+  "floor-shared-2700": {
+   "result": "inconclusive",
+   "deliveries": {
+    "candidate": {
+     "sha256": "sha256:2dbeb55145903f2e47204b6c38812b104a85fdfadc60230b050618803f88df29",
+     "bytes": 18790372
+    },
+    "c282": {
+     "sha256": "sha256:6ea0fb119d47980557487e77551857ae7f190f0bb85d46bb29ee2b34ded35dcf",
+     "bytes": 18772056
+    },
+    "open": {
+     "sha256": "sha256:f3663643fea06e783cab898c8a4f95b618bbffb0fdbbd93e5c26493497854b18",
+     "bytes": 18761328
+    }
+   },
+   "views": {
+    "detail-front": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:08ca382bb9cf6cc62d2c008e5f1188e94b0ed18bb3f380ad6d8987771920d89f",
+      "c282": "sha256:2ec740c2b7c2331b73f64946a92ba81a52ba2a63dc36f8f740aa98ea69ace5ae",
+      "open": "sha256:1f047dc940b9254a07a848da9b09e9b2dd61cbdaeafb6721282c2122fea05e67"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.449,
+       "noise": 0.755,
+       "threshold": 1.132,
+       "line": null
+      },
+      "c282": {
+       "statistic": 84.944,
+       "noise": 5.769,
+       "threshold": 8.653,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 84.944,
+       "noise": 5.769,
+       "threshold": 8.653,
+       "line": "bright"
+      }
+     }
+    },
+    "detail-rear": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:97638d56e4e734985f0fa1538b2a895d88cf29134290cc3ea94bbf5ff57b0ca2",
+      "c282": "sha256:0838de965f4d33a180fc750ab87d6bb2877ce3b227c6e347f08cb8df664e165d",
+      "open": "sha256:c4df14628ee47d8c8a3d30e0027bb9cb4f0c9bc0f19f329f308fa5297d087a25"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.403,
+       "noise": 0.796,
+       "threshold": 1.194,
+       "line": null
+      },
+      "c282": {
+       "statistic": 92.565,
+       "noise": 6.093,
+       "threshold": 9.139,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 92.565,
+       "noise": 6.093,
+       "threshold": 9.139,
+       "line": "bright"
+      }
+     }
+    },
+    "detail-three-quarter": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:b482a73da411ea7f017890710629b038ff1629defac12f11372463d266947b83",
+      "c282": "sha256:4b3fb1fb6cb2e9c5a63f3260987f193e015641880584b23ca66d86d08ba1140d",
+      "open": "sha256:899edec250463ba5b3a5b842f6179a53ad4ae840d1d41fb5b382af21b73c6337"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.468,
+       "noise": 4.306,
+       "threshold": 6.458,
+       "line": null
+      },
+      "c282": {
+       "statistic": -14.977,
+       "noise": 4.333,
+       "threshold": 6.5,
+       "line": "dark"
+      },
+      "open": {
+       "statistic": -23.269,
+       "noise": 4.347,
+       "threshold": 6.521,
+       "line": "dark"
+      }
+     }
+    },
+    "fresh-front": {
+     "judged": true,
+     "result": "inconclusive",
+     "reason": "the c282 showed no line",
+     "images": {
+      "candidate": "sha256:3c8162eabf956f7bf8f07f470bb677c42c56f8eab064859ef74f1b2cc4c58924",
+      "c282": "sha256:3304897bcd1d85d9e4eff09a9d1df2ea68cd9b39962b0f41b316482208336788",
+      "open": "sha256:ae5dfb87460aa65d98271ca339b0ce64b9d8ed114666291bb6e204d4d00365b3"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": -0.477,
+       "noise": 0.704,
+       "threshold": 1.056,
+       "line": null
+      },
+      "c282": {
+       "statistic": 1.028,
+       "noise": 0.745,
+       "threshold": 1.118,
+       "line": null
+      },
+      "open": {
+       "statistic": 1.241,
+       "noise": 0.787,
+       "threshold": 1.181,
+       "line": "bright"
+      }
+     }
+    },
+    "fresh-rear": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:c5ca60b260073c4597a0a4bcb96cec93fa2a281dafb76f42199fdb8f0b2c43f2",
+      "c282": "sha256:dc50fb292b60cfd872e170a94b31a5fc653c26a4f189f299d28731bc657b0504",
+      "open": "sha256:a441e267ba862814b662be955edba1d54be8455891c455e304fa70275fb5fdf8"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.481,
+       "noise": 0.667,
+       "threshold": 1.0,
+       "line": null
+      },
+      "c282": {
+       "statistic": 4.903,
+       "noise": 0.81,
+       "threshold": 1.215,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 5.259,
+       "noise": 0.741,
+       "threshold": 1.111,
+       "line": "bright"
+      }
+     }
+    },
+    "fresh-three-quarter": {
+     "judged": false,
+     "result": "inconclusive",
+     "reason": "the c282 and the open showed no line",
+     "images": {
+      "candidate": "sha256:aa6d1504293ad3328231e512d997837de69c4366f52735120bc4d04267543d94",
+      "c282": "sha256:3049187b4f51ca36f88f5bd7018ad2a39e015a4765fbcb1211ec998e4ef399da",
+      "open": "sha256:92de26606ffc0b64d37b9a0f64e66d4857cc647586eaf25fe6a2d430cb71ef60"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 6.306,
+       "noise": 4.759,
+       "threshold": 7.139,
+       "line": null
+      },
+      "c282": {
+       "statistic": 6.264,
+       "noise": 4.759,
+       "threshold": 7.139,
+       "line": null
+      },
+      "open": {
+       "statistic": 5.866,
+       "noise": 4.75,
+       "threshold": 7.125,
+       "line": null
+      }
+     }
+    },
+    "kept-front": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:3a48f683dc42b033c2f4bd1b7dc93d522ee9c559ddaf42e58139bc6d5df6c067",
+      "c282": "sha256:c453c99c5c4e1e616ae3faef8814040f14f801c7e34a73a14350595150a74662",
+      "open": "sha256:311e9f2ff5dc10239b7e6c58ef3423b9e6f39b1698ab5f9048e91a1cbef3e95e"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.407,
+       "noise": 0.657,
+       "threshold": 1.0,
+       "line": null
+      },
+      "c282": {
+       "statistic": 2.264,
+       "noise": 0.685,
+       "threshold": 1.028,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 2.31,
+       "noise": 0.681,
+       "threshold": 1.021,
+       "line": "bright"
+      }
+     }
+    },
+    "kept-rear": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:ec1943bf108f06977cdccdabd5306b4e54b353afbf1d509bda957154afd7c986",
+      "c282": "sha256:f2b6754e520782115afa1a8b0df576f73abd9ca0d14689a8985fdbd63bd89a54",
+      "open": "sha256:790e1a19b0336f7f4ccafe413da3fe6f70049103f009b4cdcb334c5fcd5518d9"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.389,
+       "noise": 0.671,
+       "threshold": 1.007,
+       "line": null
+      },
+      "c282": {
+       "statistic": 3.19,
+       "noise": 0.736,
+       "threshold": 1.104,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 3.657,
+       "noise": 0.782,
+       "threshold": 1.174,
+       "line": "bright"
+      }
+     }
+    },
+    "kept-three-quarter": {
+     "judged": false,
+     "result": "inconclusive",
+     "reason": "the c282 and the open showed no line",
+     "images": {
+      "candidate": "sha256:3113671ff9b0220120632c6a47249d70e6d8f4268cb8ab53004a928b1bf82837",
+      "c282": "sha256:b3d12975bb804209bf8c9240711a155edf824ed5bfcb8eb403d6627cfd4c82a0",
+      "open": "sha256:bd4afff468fac0617565128de8e82e4f0602c514600a2e86ed4af54d274dff1f"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 3.903,
+       "noise": 5.213,
+       "threshold": 7.819,
+       "line": null
+      },
+      "c282": {
+       "statistic": 3.907,
+       "noise": 5.208,
+       "threshold": 7.813,
+       "line": null
+      },
+      "open": {
+       "statistic": 4.0,
+       "noise": 5.208,
+       "threshold": 7.813,
+       "line": null
+      }
+     }
+    }
+   }
+  },
+  "floor-parts-2700": {
+   "result": "inconclusive",
+   "deliveries": {
+    "candidate": {
+     "sha256": "sha256:75fad1a47f4a550a9033b1ac98e726e307442e1209e9c4ba13c6dc01b7844036",
+     "bytes": 18790484
+    },
+    "c282": {
+     "sha256": "sha256:6ea0fb119d47980557487e77551857ae7f190f0bb85d46bb29ee2b34ded35dcf",
+     "bytes": 18772056
+    },
+    "open": {
+     "sha256": "sha256:f3663643fea06e783cab898c8a4f95b618bbffb0fdbbd93e5c26493497854b18",
+     "bytes": 18761328
+    }
+   },
+   "views": {
+    "detail-front": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:5c3c0cfbed5d21493e5c62311074698dd47070d50b80ba65f113867ad5d9635c",
+      "c282": "sha256:54670c37f97558edaca01b1576da125772feb57a30127d277829c458b5c6e08e",
+      "open": "sha256:d35fc32e4521a64c748b6df259b04fab2e82bfb91508642da3dfa3322e8a5f06"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.449,
+       "noise": 0.755,
+       "threshold": 1.132,
+       "line": null
+      },
+      "c282": {
+       "statistic": 84.944,
+       "noise": 5.769,
+       "threshold": 8.653,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 84.944,
+       "noise": 5.769,
+       "threshold": 8.653,
+       "line": "bright"
+      }
+     }
+    },
+    "detail-rear": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:1a90446cf66b360ac37ae165a86a5b64b52d3c279d4b73a978f3386dac30bb4a",
+      "c282": "sha256:a766f7046bf123228f6c1701b093055c6a9d608f931a9b6af805dfd488072cfc",
+      "open": "sha256:02b0c2c76edef787083d8eb25cd25d9d737dbf31c9abe30b5f1b74f677d375ce"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.403,
+       "noise": 0.796,
+       "threshold": 1.194,
+       "line": null
+      },
+      "c282": {
+       "statistic": 92.565,
+       "noise": 6.093,
+       "threshold": 9.139,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 92.565,
+       "noise": 6.093,
+       "threshold": 9.139,
+       "line": "bright"
+      }
+     }
+    },
+    "detail-three-quarter": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:88fedebdde4eeb8eb2b88afe30cc2d794be6405e020d004ec20b9f2a0badfbfb",
+      "c282": "sha256:9355db36b0e462e7ac5aa99c5d69d9f3b45f2d98a8dfa62b0a0e3880d689f4d9",
+      "open": "sha256:8313847679e8b5b51b0c0f928162ab6c4996f6d3ee83a62ae7d4c874d981994c"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.468,
+       "noise": 3.616,
+       "threshold": 5.424,
+       "line": null
+      },
+      "c282": {
+       "statistic": -14.977,
+       "noise": 3.523,
+       "threshold": 5.285,
+       "line": "dark"
+      },
+      "open": {
+       "statistic": -23.269,
+       "noise": 3.537,
+       "threshold": 5.306,
+       "line": "dark"
+      }
+     }
+    },
+    "fresh-front": {
+     "judged": true,
+     "result": "inconclusive",
+     "reason": "the c282 showed no line",
+     "images": {
+      "candidate": "sha256:77ee224761061f31fa8b31b4a224ce2124614dd3786be13171275570dbd67c2c",
+      "c282": "sha256:d5e763fc7449bdcd6d6398578ce93b9bba8ab867a503d410716434e24c8d3341",
+      "open": "sha256:87483311739ac1fa89e4d6330a13d8706bb1f3227b8de387b94d39a0b1ae7724"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": -0.477,
+       "noise": 0.704,
+       "threshold": 1.056,
+       "line": null
+      },
+      "c282": {
+       "statistic": 1.028,
+       "noise": 0.745,
+       "threshold": 1.118,
+       "line": null
+      },
+      "open": {
+       "statistic": 1.241,
+       "noise": 0.787,
+       "threshold": 1.181,
+       "line": "bright"
+      }
+     }
+    },
+    "fresh-rear": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:e323d0b462033753c5db0a788d9350eee7f8fbfd8c651990e8299cb19396e2e1",
+      "c282": "sha256:e110525ea9f6ce804423e2e888f11f387c2cdb18be6ae9da99f78ab6a6038b2c",
+      "open": "sha256:0624a01fb27bc362709f7c2f5d3172d8ec885e3b3de5132408e8b1440619c7af"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.481,
+       "noise": 0.667,
+       "threshold": 1.0,
+       "line": null
+      },
+      "c282": {
+       "statistic": 4.903,
+       "noise": 0.81,
+       "threshold": 1.215,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 5.259,
+       "noise": 0.741,
+       "threshold": 1.111,
+       "line": "bright"
+      }
+     }
+    },
+    "fresh-three-quarter": {
+     "judged": false,
+     "result": "inconclusive",
+     "reason": "the c282 and the open showed no line",
+     "images": {
+      "candidate": "sha256:06aa3d123e82f1cd2a3251dc8b479cfe549bf31daa1a3cc4f275a2d84c76294e",
+      "c282": "sha256:f7cb7fa65e20472f4a761321b76144e8e82367cc28f1df8154cf5a8da990ec29",
+      "open": "sha256:428c9beebe8f0cf986564531e4fb9f0e3c8049ecfff7a82027f06955af3c9de4"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 6.306,
+       "noise": 4.759,
+       "threshold": 7.139,
+       "line": null
+      },
+      "c282": {
+       "statistic": 6.264,
+       "noise": 4.759,
+       "threshold": 7.139,
+       "line": null
+      },
+      "open": {
+       "statistic": 5.866,
+       "noise": 4.75,
+       "threshold": 7.125,
+       "line": null
+      }
+     }
+    },
+    "kept-front": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:32c0059611e83e8e39ebc7a73b5fde5f58838e3f9f266a8fee1f1798e44bb366",
+      "c282": "sha256:ef9d47489912465f8d58b4c6290bcdfab9f4d6a88d8f53059fc5558dd527ec1a",
+      "open": "sha256:0109605781c115220fabbe97fdfbeb5e812baadaa7ea91ee4db34f33aa1eb6ad"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.407,
+       "noise": 0.657,
+       "threshold": 1.0,
+       "line": null
+      },
+      "c282": {
+       "statistic": 2.264,
+       "noise": 0.685,
+       "threshold": 1.028,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 2.31,
+       "noise": 0.681,
+       "threshold": 1.021,
+       "line": "bright"
+      }
+     }
+    },
+    "kept-rear": {
+     "judged": true,
+     "result": "passed",
+     "reason": "every control shows its line and the candidate shows none",
+     "images": {
+      "candidate": "sha256:9ae17ee09004939484595ac905c567e50df68eeb2ab69041f255a83032d039c2",
+      "c282": "sha256:3830f299bde7d3884340ed94b8b205b10b1c7b6830df46882a062347fb3c9d0e",
+      "open": "sha256:9e1ece936201b9ed1da7cdb091508cac1f6b91e3c3ccd399337074537bf63892"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.389,
+       "noise": 0.671,
+       "threshold": 1.007,
+       "line": null
+      },
+      "c282": {
+       "statistic": 3.19,
+       "noise": 0.736,
+       "threshold": 1.104,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 3.657,
+       "noise": 0.782,
+       "threshold": 1.174,
+       "line": "bright"
+      }
+     }
+    },
+    "kept-three-quarter": {
+     "judged": false,
+     "result": "inconclusive",
+     "reason": "the c282 and the open showed no line",
+     "images": {
+      "candidate": "sha256:214c83392fd5e584aed601de31ec99648b2e7384681f5ae05d79966ffe7cf3a0",
+      "c282": "sha256:0e92162120a976b75ff4f1fa2d84d72654693572a715292adf7cd33669e754d8",
+      "open": "sha256:91b13640cfb201765c0a58c2cf8a83fc7df088eff272ee7fef9b8357efe91bf4"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 3.903,
+       "noise": 5.213,
+       "threshold": 7.819,
+       "line": null
+      },
+      "c282": {
+       "statistic": 3.907,
+       "noise": 5.208,
+       "threshold": 7.813,
+       "line": null
+      },
+      "open": {
+       "statistic": 4.0,
+       "noise": 5.208,
+       "threshold": 7.813,
+       "line": null
+      }
+     }
+    }
+   }
+  },
+  "long-strip-2700": {
+   "result": "failed",
+   "deliveries": {
+    "candidate": {
+     "sha256": "sha256:79490e956f366c2fabd725808e1d3f11b094f950495b2518a8c8f130cfc6a378",
+     "bytes": 18772052
+    },
+    "c282": {
+     "sha256": "sha256:6ea0fb119d47980557487e77551857ae7f190f0bb85d46bb29ee2b34ded35dcf",
+     "bytes": 18772056
+    },
+    "open": {
+     "sha256": "sha256:f3663643fea06e783cab898c8a4f95b618bbffb0fdbbd93e5c26493497854b18",
+     "bytes": 18761328
+    }
+   },
+   "views": {
+    "detail-front": {
+     "judged": true,
+     "result": "failed",
+     "reason": "the candidate shows a bright line",
+     "images": {
+      "candidate": "sha256:50a9c063122305cf19e2f6df1cc71c6fc6b2e358b3f9d936d28dd6a79bed38f2",
+      "c282": "sha256:a2c834fb7324cabe0add11ab920d9f71822fbf8e41013cb4387bc5dccdd2c251",
+      "open": "sha256:c42ce74d378b1269dd4fe84d0b6b259ae576d7490430a395377ce7b306e6224b"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 2.704,
+       "noise": 0.648,
+       "threshold": 1.0,
+       "line": "bright"
+      },
+      "c282": {
+       "statistic": 16.199,
+       "noise": 0.657,
+       "threshold": 1.0,
+       "line": "bright"
+      },
+      "open": {
+       "statistic": 32.773,
+       "noise": 0.676,
+       "threshold": 1.014,
+       "line": "bright"
+      }
+     }
+    },
+    "detail-rear": {
+     "judged": true,
+     "result": "failed",
+     "reason": "the candidate shows a bright line",
+     "images": {
+      "candidate": "sha256:4a85e2bdb27b8ec76ae32e03abfceac84cbd42a33a55451397fb3b26c816f536",
+      "c282": "sha256:aeea727f1bac60a02f603962a88e4fccbce31056f6dd6706a50f00bb1f19b2bd",
+      "open": "sha256:614a02c9041e2cb2cd8dedc2ce027c625db40a0990d02fef9c08a7a87705efc4"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 1.241,
+       "noise": 0.745,
+       "threshold": 1.118,
+       "line": "bright"
+      },
+      "c282": {
+       "statistic": -11.856,
+       "noise": 0.528,
+       "threshold": 1.0,
+       "line": "dark"
+      },
+      "open": {
+       "statistic": 39.338,
+       "noise": 0.597,
+       "threshold": 1.0,
+       "line": "bright"
+      }
+     }
+    },
+    "detail-three-quarter": {
+     "judged": true,
+     "result": "failed",
+     "reason": "the candidate shows a dark line",
+     "images": {
+      "candidate": "sha256:70192a23a66f7b610462f4097798bfd33072ff623a1fbd708958abf71e44a845",
+      "c282": "sha256:73c8434a8c95fbe98675e0d255008c93d16a6a114d8e010f6926eee619d63e03",
+      "open": "sha256:c270451936a8585380e34a812701c8bc316ef10117f8951038835b5109b59ba9"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": -9.602,
+       "noise": 5.361,
+       "threshold": 8.042,
+       "line": "dark"
+      },
+      "c282": {
+       "statistic": -14.977,
+       "noise": 4.333,
+       "threshold": 6.5,
+       "line": "dark"
+      },
+      "open": {
+       "statistic": -23.269,
+       "noise": 4.347,
+       "threshold": 6.521,
+       "line": "dark"
+      }
+     }
+    },
+    "fresh-front": {
+     "judged": true,
+     "result": "inconclusive",
+     "reason": "the c282 showed no line",
+     "images": {
+      "candidate": "sha256:eb61b0a1a6f98228daecf2299f206a28ea8aaccb71e81d5d0422c1c817f09a2f",
+      "c282": "sha256:e922e5ab9063389dca5d8aa7ba0b6407871b9b9a08b89d26f22bcdf570b7cd0a",
+      "open": "sha256:0ef17f66db566ae00fc4eb0dfd81ec5e0e6baa63a4107564b6fff66b767b231d"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": -0.477,
+       "noise": 0.704,
+       "threshold": 1.056,
+       "line": null
+      },
+      "c282": {
+       "statistic": -0.477,
+       "noise": 0.704,
+       "threshold": 1.056,
+       "line": null
+      },
+      "open": {
+       "statistic": 1.241,
+       "noise": 0.667,
+       "threshold": 1.0,
+       "line": "bright"
+      }
+     }
+    },
+    "fresh-rear": {
+     "judged": true,
+     "result": "inconclusive",
+     "reason": "the c282 showed no line",
+     "images": {
+      "candidate": "sha256:09351271de80c28dca4f35a234ce557f8071f9c6c9a50a486e2acc994eff092a",
+      "c282": "sha256:cebb345028b9bcf0d8e1261dc5516cb1489cf19259df321bff9130c8200d06d1",
+      "open": "sha256:9be3e338ce7ba0875e8294eecf85871d16ebf321ded4d058c27a58b6e4349da7"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.338,
+       "noise": 0.56,
+       "threshold": 1.0,
+       "line": null
+      },
+      "c282": {
+       "statistic": 0.338,
+       "noise": 0.648,
+       "threshold": 1.0,
+       "line": null
+      },
+      "open": {
+       "statistic": 2.528,
+       "noise": 0.704,
+       "threshold": 1.056,
+       "line": "bright"
+      }
+     }
+    },
+    "fresh-three-quarter": {
+     "judged": false,
+     "result": "inconclusive",
+     "reason": "the c282 and the open showed no line",
+     "images": {
+      "candidate": "sha256:b54580c8fa74341bf64d4926115caa8fc164ba7f9b3750c2038e34cc952fb163",
+      "c282": "sha256:3fd15107ef3e8e605b893faa0a60262af128e5109a183552214fe5d6a499e043",
+      "open": "sha256:de14e4f3e3a96d9dd313c9434ede67acc58334caf796dd8edcb614b63ff1bbd4"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 3.477,
+       "noise": 4.903,
+       "threshold": 7.354,
+       "line": null
+      },
+      "c282": {
+       "statistic": 6.264,
+       "noise": 4.759,
+       "threshold": 7.139,
+       "line": null
+      },
+      "open": {
+       "statistic": 5.866,
+       "noise": 4.75,
+       "threshold": 7.125,
+       "line": null
+      }
+     }
+    },
+    "kept-front": {
+     "judged": true,
+     "result": "inconclusive",
+     "reason": "the c282 showed no line",
+     "images": {
+      "candidate": "sha256:bf076cc5122827eb20e55b05e8201cee5340a6f8742761f2af5d4ac52471eba1",
+      "c282": "sha256:1b1d9a7ef5ee7b05cb7b787c5a8086afbeeb4f83fa30a95bf2f135b938ce58c4",
+      "open": "sha256:99f72cbd0413362be532be986ff0a8dcf2b3a787580679961231a350d96f4765"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.407,
+       "noise": 0.681,
+       "threshold": 1.021,
+       "line": null
+      },
+      "c282": {
+       "statistic": 0.412,
+       "noise": 0.685,
+       "threshold": 1.028,
+       "line": null
+      },
+      "open": {
+       "statistic": 1.241,
+       "noise": 0.681,
+       "threshold": 1.021,
+       "line": "bright"
+      }
+     }
+    },
+    "kept-rear": {
+     "judged": true,
+     "result": "inconclusive",
+     "reason": "the c282 showed no line",
+     "images": {
+      "candidate": "sha256:d19c8d31a34c1fa5ee70755f885ac01bd142c21808af27a35a0a248d1ad85fff",
+      "c282": "sha256:64506526383d80136653de6f290bd8aacc698a4b9f73144350323a670e032d0c",
+      "open": "sha256:8aefab64b15a1fe1ad33aec0ea47cca8f4e859aace79bd4717ec363f7a0ce660"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": 0.366,
+       "noise": 0.644,
+       "threshold": 1.0,
+       "line": null
+      },
+      "c282": {
+       "statistic": 0.389,
+       "noise": 0.63,
+       "threshold": 1.0,
+       "line": null
+      },
+      "open": {
+       "statistic": 2.44,
+       "noise": 0.56,
+       "threshold": 1.0,
+       "line": "bright"
+      }
+     }
+    },
+    "kept-three-quarter": {
+     "judged": false,
+     "result": "inconclusive",
+     "reason": "the c282 and the open showed no line",
+     "images": {
+      "candidate": "sha256:10e246b030acbb9163880581c40e97f366f7805d64df8904008560feb3ce7306",
+      "c282": "sha256:31aee97a0c4515798091755d5295a06a9c9d7101b7a9ba1108907ca11f0e991a",
+      "open": "sha256:986c54107d974c96046a7ab50c18d02d5021d99dcf4c3ec4bb9b1894e09736da"
+     },
+     "measures": {
+      "candidate": {
+       "statistic": -3.481,
+       "noise": 5.657,
+       "threshold": 8.486,
+       "line": null
+      },
+      "c282": {
+       "statistic": 3.907,
+       "noise": 5.208,
+       "threshold": 7.813,
+       "line": null
+      },
+      "open": {
+       "statistic": 4.0,
+       "noise": 5.208,
+       "threshold": 7.813,
+       "line": null
+      }
+     }
+    }
+   }
+  }
+ },
+ "views_parameters": {
+  "gap": 3,
+  "span": 3,
+  "window": 12,
+  "near": [
+   8,
+   40
+  ],
+  "factor": 1.5,
+  "floor": 1.0
+ },
+ "views_record": "NEW_DIR/views/CLOSING-VIEWS.json (outside Git)",
+ "selected_passes": {
+  "boundary_check": true,
+  "glb_checker": true,
+  "views": false
+ }
+}

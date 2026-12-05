@@ -12,12 +12,14 @@ which keeps its bytes. It writes, from the same tables:
   and one assembly object with no component (REQ-021).
 
 The one change against C282's exterior is the closing repair of DEC-005 (CLOSING-REPAIR.md gives the reasons and the
-probe that selected it): each bumper component places, beside its closure strip, a floor closure part
-(``FloorClosureFront``, ``FloorClosureRear``). It is a section loft over the bumper's own four sections, with the
-bumper's section joints, knot joint and section divisions, whose open profile runs straight across the centre plane
-from the left half's ``floor-centre`` knot to the right half's. Its two edges are therefore the iso-curves of the two
-halves' ``floor-centre`` knots, sampled at the same places, so that the floor's slit between the halves is closed over
-the bumper's whole length, through the lower rounding to the closing section. Everything else is C282's: the panels,
+probe that selected it): each bumper component places, beside its closure strip, a floor closure part of one shared
+class (``FloorClosure``, form ``floor-shared``; the front bumper at its closing station, the rear one turned half a
+turn about the vertical axis). It is a section loft over the bumper's last four sections (from the bumper section,
+300 mm from the closing station, to the closing section), with the bumper's section joints, knot joint and section
+divisions, whose open profile runs straight across the centre plane from the left half's ``floor-centre`` knot to the
+right half's. Its two edges are therefore the iso-curves of the two halves' ``floor-centre`` knots, sampled at the same
+places, so that the floor's slit between the halves is closed from the bumper section through the lower rounding to
+the closing section. The probe's other forms stay in this file (``FORM``). Everything else is C282's: the panels,
 the glazing, the lamps, the closure strips and the wheels.
 """
 from __future__ import annotations

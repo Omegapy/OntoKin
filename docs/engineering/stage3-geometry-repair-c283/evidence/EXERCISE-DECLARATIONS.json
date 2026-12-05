@@ -1,0 +1,592 @@
+{
+ "schema": "ontokin.c283.exercise-declarations/1",
+ "task": "TASK-019",
+ "requirements": [
+  "REQ-014",
+  "REQ-015",
+  "REQ-016",
+  "REQ-017",
+  "REQ-018",
+  "REQ-019",
+  "REQ-020"
+ ],
+ "starting_car": {
+  "wheelbase": 2600.0,
+  "front_overhang": 850.0,
+  "rear_overhang": 850.0,
+  "body_width": 1800.0,
+  "overall_height": 1450.0,
+  "front_track": 1550.0,
+  "rear_track": 1550.0,
+  "ground_clearance": 140.0,
+  "tire_section_width": 205.0,
+  "tire_aspect_ratio": 0.55,
+  "rim_diameter_inches": 16.0,
+  "arch_crown_clearance": 45.0,
+  "arch_minimum_clearance": 20.0,
+  "paint": "rgba(0.1, 0.22, 0.42, 1)",
+  "rim_diameter": 406.4,
+  "tire_nominal_diameter": 631.9,
+  "overall_length": 4300.0,
+  "tire_radius": 315.95,
+  "hub_height": 315.95,
+  "rear_axle_station": 850.0,
+  "front_axle_station": 3450.0,
+  "front_wheel_offset": 775.0,
+  "rear_wheel_offset": 775.0,
+  "half_width": 900.0,
+  "roof_height": 1450.0,
+  "underside_height": 140.0,
+  "arch_radius": 360.95
+ },
+ "plan_bindings": {
+  "front_bumper": {
+   "component": "FrontBumper",
+   "values": {
+    "front_axle_station": 3450.0,
+    "front_overhang": 850.0,
+    "half_width": 900.0,
+    "ground_clearance": 140.0,
+    "paint": "rgba(0.1, 0.22, 0.42, 1)"
+   }
+  },
+  "hood": {
+   "component": "Hood",
+   "values": {
+    "front_axle_station": 3450.0,
+    "front_overhang": 850.0,
+    "half_width": 900.0,
+    "ground_clearance": 140.0,
+    "arch_radius": 360.95,
+    "tire_radius": 315.95,
+    "arch_minimum_clearance": 20.0,
+    "paint": "rgba(0.1, 0.22, 0.42, 1)"
+   }
+  },
+  "cabin": {
+   "component": "Cabin",
+   "values": {
+    "front_axle_station": 3450.0,
+    "rear_axle_station": 850.0,
+    "half_width": 900.0,
+    "roof_height": 1450.0,
+    "ground_clearance": 140.0,
+    "arch_radius": 360.95,
+    "paint": "rgba(0.1, 0.22, 0.42, 1)"
+   }
+  },
+  "rear_quarter": {
+   "component": "RearQuarter",
+   "values": {
+    "rear_axle_station": 850.0,
+    "half_width": 900.0,
+    "roof_height": 1450.0,
+    "ground_clearance": 140.0,
+    "arch_radius": 360.95,
+    "tire_radius": 315.95,
+    "arch_minimum_clearance": 20.0,
+    "paint": "rgba(0.1, 0.22, 0.42, 1)"
+   }
+  },
+  "rear_bumper": {
+   "component": "RearBumper",
+   "values": {
+    "half_width": 900.0,
+    "ground_clearance": 140.0,
+    "paint": "rgba(0.1, 0.22, 0.42, 1)"
+   }
+  },
+  "windshield": {
+   "component": "Windshield",
+   "values": {
+    "front_axle_station": 3450.0,
+    "rear_axle_station": 850.0,
+    "half_width": 900.0,
+    "roof_height": 1450.0,
+    "arch_radius": 360.95
+   }
+  },
+  "side_glazing": {
+   "component": "SideGlazing",
+   "values": {
+    "front_axle_station": 3450.0,
+    "rear_axle_station": 850.0,
+    "half_width": 900.0,
+    "roof_height": 1450.0,
+    "arch_radius": 360.95
+   }
+  },
+  "rear_window": {
+   "component": "RearWindow",
+   "values": {
+    "rear_axle_station": 850.0,
+    "half_width": 900.0,
+    "roof_height": 1450.0,
+    "arch_radius": 360.95,
+    "tire_radius": 315.95,
+    "arch_minimum_clearance": 20.0
+   }
+  },
+  "head_lamps": {
+   "component": "HeadLamps",
+   "values": {
+    "front_axle_station": 3450.0,
+    "front_overhang": 850.0,
+    "half_width": 900.0
+   }
+  },
+  "tail_lamps": {
+   "component": "TailLamps",
+   "values": {
+    "half_width": 900.0
+   }
+  },
+  "wheel_front_left": {
+   "component": "WheelSet",
+   "values": {
+    "axle_station": 3450.0,
+    "track_offset": 775.0,
+    "side": "1",
+    "hub_height": 315.95,
+    "rim_diameter": 406.4,
+    "outer_radius": 315.95,
+    "section_width": 205.0
+   }
+  },
+  "wheel_front_right": {
+   "component": "WheelSet",
+   "values": {
+    "axle_station": 3450.0,
+    "track_offset": 775.0,
+    "side": "-1",
+    "hub_height": 315.95,
+    "rim_diameter": 406.4,
+    "outer_radius": 315.95,
+    "section_width": 205.0
+   }
+  },
+  "wheel_rear_left": {
+   "component": "WheelSet",
+   "values": {
+    "axle_station": 850.0,
+    "track_offset": 775.0,
+    "side": "1",
+    "hub_height": 315.95,
+    "rim_diameter": 406.4,
+    "outer_radius": 315.95,
+    "section_width": 205.0
+   }
+  },
+  "wheel_rear_right": {
+   "component": "WheelSet",
+   "values": {
+    "axle_station": 850.0,
+    "track_offset": 775.0,
+    "side": "-1",
+    "hub_height": 315.95,
+    "rim_diameter": 406.4,
+    "outer_radius": 315.95,
+    "section_width": 205.0
+   }
+  }
+ },
+ "exercises": [
+  {
+   "exercise": 1,
+   "name": "dependent dimension change",
+   "request": {
+    "operation": "edit",
+    "set": [
+     {
+      "path": "car.wheelbase",
+      "value": "2700[mm]"
+     }
+    ]
+   },
+   "car_changed": {
+    "wheelbase": [
+     2600.0,
+     2700.0
+    ],
+    "overall_length": [
+     4300.0,
+     4400.0
+    ],
+    "front_axle_station": [
+     3450.0,
+     3550.0
+    ]
+   },
+   "expected_to_change": {
+    "front_bumper": {
+     "front_axle_station": [
+      3450.0,
+      3550.0
+     ]
+    },
+    "hood": {
+     "front_axle_station": [
+      3450.0,
+      3550.0
+     ]
+    },
+    "cabin": {
+     "front_axle_station": [
+      3450.0,
+      3550.0
+     ]
+    },
+    "windshield": {
+     "front_axle_station": [
+      3450.0,
+      3550.0
+     ]
+    },
+    "side_glazing": {
+     "front_axle_station": [
+      3450.0,
+      3550.0
+     ]
+    },
+    "head_lamps": {
+     "front_axle_station": [
+      3450.0,
+      3550.0
+     ]
+    },
+    "wheel_front_left": {
+     "axle_station": [
+      3450.0,
+      3550.0
+     ]
+    },
+    "wheel_front_right": {
+     "axle_station": [
+      3450.0,
+      3550.0
+     ]
+    }
+   },
+   "must_stay": [
+    "rear_bumper",
+    "rear_quarter",
+    "rear_window",
+    "tail_lamps",
+    "wheel_rear_left",
+    "wheel_rear_right"
+   ],
+   "counts_toward_two_structural_successes": true,
+   "relation": "front_axle_station = rear_overhang + wheelbase; both overhangs kept; the front components and the cabin follow the front axle, the rear ones stay"
+  },
+  {
+   "exercise": 2,
+   "name": "component replacement",
+   "request": {
+    "operation": "replace",
+    "parts": [
+     "wheel_front_left",
+     "wheel_front_right",
+     "wheel_rear_left",
+     "wheel_rear_right"
+    ],
+    "component": "WheelSetDished",
+    "names": [
+     "wheel_front_left_dished",
+     "wheel_front_right_dished",
+     "wheel_rear_left_dished",
+     "wheel_rear_right_dished"
+    ],
+    "set": []
+   },
+   "car_changed": {},
+   "expected_to_change": {},
+   "must_stay": [
+    "cabin",
+    "front_bumper",
+    "head_lamps",
+    "hood",
+    "rear_bumper",
+    "rear_quarter",
+    "rear_window",
+    "side_glazing",
+    "tail_lamps",
+    "wheel_front_left",
+    "wheel_front_right",
+    "wheel_rear_left",
+    "wheel_rear_right",
+    "windshield"
+   ],
+   "counts_toward_two_structural_successes": true,
+   "identity": "each replaced part's key ends with it; each new part has the new name and its own key and element identity; replace carries every bound value (the variant has the same public parameters)",
+   "expected_to_change_by_structure": {
+    "wheel_front_left": {
+     "class": [
+      "WheelSet",
+      "WheelSetDished"
+     ],
+     "name": [
+      "wheel_front_left",
+      "wheel_front_left_dished"
+     ]
+    },
+    "wheel_front_right": {
+     "class": [
+      "WheelSet",
+      "WheelSetDished"
+     ],
+     "name": [
+      "wheel_front_right",
+      "wheel_front_right_dished"
+     ]
+    },
+    "wheel_rear_left": {
+     "class": [
+      "WheelSet",
+      "WheelSetDished"
+     ],
+     "name": [
+      "wheel_rear_left",
+      "wheel_rear_left_dished"
+     ]
+    },
+    "wheel_rear_right": {
+     "class": [
+      "WheelSet",
+      "WheelSetDished"
+     ],
+     "name": [
+      "wheel_rear_right",
+      "wheel_rear_right_dished"
+     ]
+    }
+   },
+   "geometry": "the wheel (rim) of each set changes to the variant's rim; each tire's geometry and every body, glazing and lamp part stay"
+  },
+  {
+   "exercise": 3,
+   "name": "localized appearance change",
+   "request": {
+    "operation": "edit",
+    "set": [
+     {
+      "path": "car.paint",
+      "value": "rgba(0.55, 0.08, 0.06, 1)"
+     }
+    ]
+   },
+   "car_changed": {
+    "paint": [
+     "rgba(0.1, 0.22, 0.42, 1)",
+     "rgba(0.55, 0.08, 0.06, 1)"
+    ]
+   },
+   "expected_to_change": {
+    "front_bumper": {
+     "paint": [
+      "rgba(0.1, 0.22, 0.42, 1)",
+      "rgba(0.55, 0.08, 0.06, 1)"
+     ]
+    },
+    "hood": {
+     "paint": [
+      "rgba(0.1, 0.22, 0.42, 1)",
+      "rgba(0.55, 0.08, 0.06, 1)"
+     ]
+    },
+    "cabin": {
+     "paint": [
+      "rgba(0.1, 0.22, 0.42, 1)",
+      "rgba(0.55, 0.08, 0.06, 1)"
+     ]
+    },
+    "rear_quarter": {
+     "paint": [
+      "rgba(0.1, 0.22, 0.42, 1)",
+      "rgba(0.55, 0.08, 0.06, 1)"
+     ]
+    },
+    "rear_bumper": {
+     "paint": [
+      "rgba(0.1, 0.22, 0.42, 1)",
+      "rgba(0.55, 0.08, 0.06, 1)"
+     ]
+    }
+   },
+   "must_stay": [
+    "head_lamps",
+    "rear_window",
+    "side_glazing",
+    "tail_lamps",
+    "wheel_front_left_dished",
+    "wheel_front_right_dished",
+    "wheel_rear_left_dished",
+    "wheel_rear_right_dished",
+    "windshield"
+   ],
+   "counts_toward_two_structural_successes": false,
+   "geometry": "no geometry changes; only the paint material's base color of the parts that bind paint (the five panels and, through their bumpers, the two closure strips)",
+   "judged_revision": "the revision accepted at the end of this exercise (DEC-009)"
+  },
+  {
+   "exercise": 4,
+   "name": "invalid edit and recovery",
+   "request": {
+    "invalid": {
+     "operation": "edit",
+     "set": [
+      {
+       "path": "car.overall_height",
+       "value": "1500"
+      }
+     ],
+     "expected": "refused with a unit diagnostic; the accepted revision and its source keep their bytes"
+    },
+    "recovery": {
+     "operation": "edit",
+     "set": [
+      {
+       "path": "car.overall_height",
+       "value": "1500[mm]"
+      }
+     ]
+    }
+   },
+   "car_changed": {
+    "overall_height": [
+     1450.0,
+     1500.0
+    ],
+    "roof_height": [
+     1450.0,
+     1500.0
+    ]
+   },
+   "expected_to_change": {
+    "cabin": {
+     "roof_height": [
+      1450.0,
+      1500.0
+     ]
+    },
+    "rear_quarter": {
+     "roof_height": [
+      1450.0,
+      1500.0
+     ]
+    },
+    "windshield": {
+     "roof_height": [
+      1450.0,
+      1500.0
+     ]
+    },
+    "side_glazing": {
+     "roof_height": [
+      1450.0,
+      1500.0
+     ]
+    },
+    "rear_window": {
+     "roof_height": [
+      1450.0,
+      1500.0
+     ]
+    }
+   },
+   "must_stay": [
+    "front_bumper",
+    "head_lamps",
+    "hood",
+    "rear_bumper",
+    "tail_lamps",
+    "wheel_front_left_dished",
+    "wheel_front_right_dished",
+    "wheel_rear_left_dished",
+    "wheel_rear_right_dished"
+   ],
+   "counts_toward_two_structural_successes": true,
+   "relation": "roof_height = overall_height; the cabin, the rear quarter and the three glazing parts follow (the glazing follows the cabin)"
+  },
+  {
+   "exercise": 5,
+   "name": "stale revision and recovery",
+   "request": {
+    "stale": {
+     "operation": "edit",
+     "expected_revision": "the session's starting revision",
+     "set": [
+      {
+       "path": "car.ground_clearance",
+       "value": "150[mm]"
+      }
+     ],
+     "expected": "refused as stale, naming the current accepted revision; nothing changes"
+    },
+    "recovery": {
+     "operation": "reconcile, then edit against the current accepted revision",
+     "set": [
+      {
+       "path": "car.ground_clearance",
+       "value": "150[mm]"
+      }
+     ]
+    },
+    "second_client": "none: the stale revision is the session's own earlier revision, sent again by the model"
+   },
+   "car_changed": {
+    "ground_clearance": [
+     140.0,
+     150.0
+    ],
+    "underside_height": [
+     140.0,
+     150.0
+    ]
+   },
+   "expected_to_change": {
+    "front_bumper": {
+     "ground_clearance": [
+      140.0,
+      150.0
+     ]
+    },
+    "hood": {
+     "ground_clearance": [
+      140.0,
+      150.0
+     ]
+    },
+    "cabin": {
+     "ground_clearance": [
+      140.0,
+      150.0
+     ]
+    },
+    "rear_quarter": {
+     "ground_clearance": [
+      140.0,
+      150.0
+     ]
+    },
+    "rear_bumper": {
+     "ground_clearance": [
+      140.0,
+      150.0
+     ]
+    }
+   },
+   "must_stay": [
+    "head_lamps",
+    "rear_window",
+    "side_glazing",
+    "tail_lamps",
+    "wheel_front_left_dished",
+    "wheel_front_right_dished",
+    "wheel_rear_left_dished",
+    "wheel_rear_right_dished",
+    "windshield"
+   ],
+   "counts_toward_two_structural_successes": false
+  }
+ ]
+}

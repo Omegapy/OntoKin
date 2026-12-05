@@ -50,8 +50,8 @@ CONSTRUCTION = ("front_bumper", "hood", "cabin", "rear_quarter", "rear_bumper", 
 FIRST = {"glazing": "windshield", "lamps": "head_lamps", "wheels": "wheel_front_left"}
 # Rows of the criteria record (CRITERIA.md, section 4): whole-exterior rows at every configuration; the rows that a
 # partial revision carries from the first revision on which their parts stand.
-CONFIG_ROWS = ("T1", "T2", "T3", "T6", "T7", "T8", "T9", "T10", "E1", "E2", "B1", "B2", "S1", "G1", "G2", "SI", "SB", "GZ",
-               "LP", "ID", "DL", "RS", "CB", "CV")
+CONFIG_ROWS = ("T1", "T2", "T3", "T6", "T7", "T8", "T9", "T10", "E1", "E2", "B1", "B2", "S1", "O1", "O2", "G1", "G2", "SI",
+               "SB", "GZ", "LP", "ID", "DL", "MT", "RS", "CB", "CV")
 DELIVERY_ROWS = ("T2", "T6", "T8", "T9", "ID", "DL", "RS")
 PART_ROWS = {"GZ": "glazing", "LP": "lamps", "T3": "wheels", "B2": "wheels"}
 DECISIVE = ("B2", "G1", "SB", "GZ", "LP", "CB", "CV", "PR")

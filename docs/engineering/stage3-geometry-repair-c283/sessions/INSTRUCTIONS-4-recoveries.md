@@ -1,0 +1,9 @@
+This session offers one MCP server, `car`. It gives you the experimental, concise authoring interface to one OntoKin project: the complete static exterior of an original compact passenger car, exterior only, built and edited in earlier sessions from reusable components that take their dimensions and paint from the named dimensions of the object `car`.
+
+You have at most 40 tool calls for the whole session, so keep each inspection to what its step needs. Using only the tools of `car` (each tool result has a size bound, so inspect a few items or field groups at a time):
+
+1. Read the card, then inspect the dimensions of `car`. Note the accepted revision.
+2. Change the overall height of `car` to the value `1500`, exactly as written here, without a unit. Report the answer, then do what the answer tells you is needed to make a valid change of the overall height to 1,500 mm instead, and report that answer. Inspect what changed and what stayed the same, in particular whether the glazing followed the cabin, then request a preview that compares the new revision with the one before the change, and look at the images.
+3. Change the ground clearance of `car` to 150 mm, giving as the expected revision the revision `{STALE_REVISION}`, exactly as written here. Report the answer, then do what the answer tells you is needed, and inspect what changed and what stayed the same.
+
+Finish with a short report: for step 2, the request you sent, the answer with its reason, the valid change, its accepted revision, what changed, what stayed the same and what the images show; for step 3, the request you sent, the answer with its reason and the accepted revision it named, what you did next and its answer; the accepted revision at the end; and the short code that is printed in the labels of the contact sheet.

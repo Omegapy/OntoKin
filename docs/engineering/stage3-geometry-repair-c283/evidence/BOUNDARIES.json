@@ -1,0 +1,678 @@
+{
+ "schema": "ontokin.c283.boundaries/1",
+ "task": "TASK-017",
+ "requirements": [
+  "REQ-009",
+  "DEC-006",
+  "DEC-007"
+ ],
+ "written_by": "docs/engineering/stage3-geometry-repair-c283/checks/boundary_declaration.py (declaration(wheelbase_m)), at each wheelbase of the configuration record",
+ "threshold_m": 1e-05,
+ "configurations_by_wheelbase_mm": {
+  "2550": [
+   "low"
+  ],
+  "2600": [
+   "start",
+   "crown20",
+   "crown85",
+   "crown60"
+  ],
+  "2700": [
+   "ex1",
+   "ex2",
+   "ex3",
+   "ex4",
+   "ex5"
+  ],
+  "2750": [
+   "high"
+  ]
+ },
+ "declarations": {
+  "2550": {
+   "schema": "ontokin.boundary-declaration/1",
+   "threshold_m": 1e-05,
+   "configuration": {
+    "wheelbase_m": 2.55,
+    "front_overhang_m": 0.85,
+    "rear_overhang_m": 0.85,
+    "front_closing_station_m": 4.25,
+    "rear_closing_station_m": 0.0
+   },
+   "boundaries": [
+    {
+     "name": "car.front_bumper nose-closure: the closing section",
+     "intent": "closed",
+     "object": "car.front_bumper",
+     "curve": "nose-closure"
+    },
+    {
+     "name": "car.front_bumper floor-centre: the lower rounding",
+     "intent": "closed",
+     "object": "car.front_bumper",
+     "curve": "floor-centre",
+     "within": {
+      "axis": "z",
+      "min": 4.13,
+      "max": 4.25
+     }
+    },
+    {
+     "name": "car.front_bumper floor-centre: the underside to the bumper section (DEC-006)",
+     "intent": "open",
+     "object": "car.front_bumper",
+     "curve": "floor-centre",
+     "within": {
+      "axis": "z",
+      "min": 3.95,
+      "max": 4.13
+     }
+    },
+    {
+     "name": "car.front_bumper nose-closure:mirror: the closing section",
+     "intent": "closed",
+     "object": "car.front_bumper",
+     "curve": "nose-closure:mirror"
+    },
+    {
+     "name": "car.front_bumper floor-centre:mirror: the lower rounding",
+     "intent": "closed",
+     "object": "car.front_bumper",
+     "curve": "floor-centre:mirror",
+     "within": {
+      "axis": "z",
+      "min": 4.13,
+      "max": 4.25
+     }
+    },
+    {
+     "name": "car.front_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+     "intent": "open",
+     "object": "car.front_bumper",
+     "curve": "floor-centre:mirror",
+     "within": {
+      "axis": "z",
+      "min": 3.95,
+      "max": 4.13
+     }
+    },
+    {
+     "name": "car.rear_bumper tail-closure: the closing section",
+     "intent": "closed",
+     "object": "car.rear_bumper",
+     "curve": "tail-closure"
+    },
+    {
+     "name": "car.rear_bumper floor-centre: the lower rounding",
+     "intent": "closed",
+     "object": "car.rear_bumper",
+     "curve": "floor-centre",
+     "within": {
+      "axis": "z",
+      "min": 0.0,
+      "max": 0.12
+     }
+    },
+    {
+     "name": "car.rear_bumper floor-centre: the underside to the bumper section (DEC-006)",
+     "intent": "open",
+     "object": "car.rear_bumper",
+     "curve": "floor-centre",
+     "within": {
+      "axis": "z",
+      "min": 0.12,
+      "max": 0.3
+     }
+    },
+    {
+     "name": "car.rear_bumper tail-closure:mirror: the closing section",
+     "intent": "closed",
+     "object": "car.rear_bumper",
+     "curve": "tail-closure:mirror"
+    },
+    {
+     "name": "car.rear_bumper floor-centre:mirror: the lower rounding",
+     "intent": "closed",
+     "object": "car.rear_bumper",
+     "curve": "floor-centre:mirror",
+     "within": {
+      "axis": "z",
+      "min": 0.0,
+      "max": 0.12
+     }
+    },
+    {
+     "name": "car.rear_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+     "intent": "open",
+     "object": "car.rear_bumper",
+     "curve": "floor-centre:mirror",
+     "within": {
+      "axis": "z",
+      "min": 0.12,
+      "max": 0.3
+     }
+    },
+    {
+     "name": "car.hood floor-centre: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.hood",
+     "curve": "floor-centre"
+    },
+    {
+     "name": "car.hood floor-centre:mirror: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.hood",
+     "curve": "floor-centre:mirror"
+    },
+    {
+     "name": "car.cabin floor-centre: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.cabin",
+     "curve": "floor-centre"
+    },
+    {
+     "name": "car.cabin floor-centre:mirror: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.cabin",
+     "curve": "floor-centre:mirror"
+    },
+    {
+     "name": "car.rear_quarter floor-centre: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.rear_quarter",
+     "curve": "floor-centre"
+    },
+    {
+     "name": "car.rear_quarter floor-centre:mirror: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.rear_quarter",
+     "curve": "floor-centre:mirror"
+    }
+   ]
+  },
+  "2600": {
+   "schema": "ontokin.boundary-declaration/1",
+   "threshold_m": 1e-05,
+   "configuration": {
+    "wheelbase_m": 2.6,
+    "front_overhang_m": 0.85,
+    "rear_overhang_m": 0.85,
+    "front_closing_station_m": 4.3,
+    "rear_closing_station_m": 0.0
+   },
+   "boundaries": [
+    {
+     "name": "car.front_bumper nose-closure: the closing section",
+     "intent": "closed",
+     "object": "car.front_bumper",
+     "curve": "nose-closure"
+    },
+    {
+     "name": "car.front_bumper floor-centre: the lower rounding",
+     "intent": "closed",
+     "object": "car.front_bumper",
+     "curve": "floor-centre",
+     "within": {
+      "axis": "z",
+      "min": 4.18,
+      "max": 4.3
+     }
+    },
+    {
+     "name": "car.front_bumper floor-centre: the underside to the bumper section (DEC-006)",
+     "intent": "open",
+     "object": "car.front_bumper",
+     "curve": "floor-centre",
+     "within": {
+      "axis": "z",
+      "min": 4.0,
+      "max": 4.18
+     }
+    },
+    {
+     "name": "car.front_bumper nose-closure:mirror: the closing section",
+     "intent": "closed",
+     "object": "car.front_bumper",
+     "curve": "nose-closure:mirror"
+    },
+    {
+     "name": "car.front_bumper floor-centre:mirror: the lower rounding",
+     "intent": "closed",
+     "object": "car.front_bumper",
+     "curve": "floor-centre:mirror",
+     "within": {
+      "axis": "z",
+      "min": 4.18,
+      "max": 4.3
+     }
+    },
+    {
+     "name": "car.front_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+     "intent": "open",
+     "object": "car.front_bumper",
+     "curve": "floor-centre:mirror",
+     "within": {
+      "axis": "z",
+      "min": 4.0,
+      "max": 4.18
+     }
+    },
+    {
+     "name": "car.rear_bumper tail-closure: the closing section",
+     "intent": "closed",
+     "object": "car.rear_bumper",
+     "curve": "tail-closure"
+    },
+    {
+     "name": "car.rear_bumper floor-centre: the lower rounding",
+     "intent": "closed",
+     "object": "car.rear_bumper",
+     "curve": "floor-centre",
+     "within": {
+      "axis": "z",
+      "min": 0.0,
+      "max": 0.12
+     }
+    },
+    {
+     "name": "car.rear_bumper floor-centre: the underside to the bumper section (DEC-006)",
+     "intent": "open",
+     "object": "car.rear_bumper",
+     "curve": "floor-centre",
+     "within": {
+      "axis": "z",
+      "min": 0.12,
+      "max": 0.3
+     }
+    },
+    {
+     "name": "car.rear_bumper tail-closure:mirror: the closing section",
+     "intent": "closed",
+     "object": "car.rear_bumper",
+     "curve": "tail-closure:mirror"
+    },
+    {
+     "name": "car.rear_bumper floor-centre:mirror: the lower rounding",
+     "intent": "closed",
+     "object": "car.rear_bumper",
+     "curve": "floor-centre:mirror",
+     "within": {
+      "axis": "z",
+      "min": 0.0,
+      "max": 0.12
+     }
+    },
+    {
+     "name": "car.rear_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+     "intent": "open",
+     "object": "car.rear_bumper",
+     "curve": "floor-centre:mirror",
+     "within": {
+      "axis": "z",
+      "min": 0.12,
+      "max": 0.3
+     }
+    },
+    {
+     "name": "car.hood floor-centre: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.hood",
+     "curve": "floor-centre"
+    },
+    {
+     "name": "car.hood floor-centre:mirror: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.hood",
+     "curve": "floor-centre:mirror"
+    },
+    {
+     "name": "car.cabin floor-centre: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.cabin",
+     "curve": "floor-centre"
+    },
+    {
+     "name": "car.cabin floor-centre:mirror: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.cabin",
+     "curve": "floor-centre:mirror"
+    },
+    {
+     "name": "car.rear_quarter floor-centre: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.rear_quarter",
+     "curve": "floor-centre"
+    },
+    {
+     "name": "car.rear_quarter floor-centre:mirror: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.rear_quarter",
+     "curve": "floor-centre:mirror"
+    }
+   ]
+  },
+  "2700": {
+   "schema": "ontokin.boundary-declaration/1",
+   "threshold_m": 1e-05,
+   "configuration": {
+    "wheelbase_m": 2.7,
+    "front_overhang_m": 0.85,
+    "rear_overhang_m": 0.85,
+    "front_closing_station_m": 4.4,
+    "rear_closing_station_m": 0.0
+   },
+   "boundaries": [
+    {
+     "name": "car.front_bumper nose-closure: the closing section",
+     "intent": "closed",
+     "object": "car.front_bumper",
+     "curve": "nose-closure"
+    },
+    {
+     "name": "car.front_bumper floor-centre: the lower rounding",
+     "intent": "closed",
+     "object": "car.front_bumper",
+     "curve": "floor-centre",
+     "within": {
+      "axis": "z",
+      "min": 4.28,
+      "max": 4.4
+     }
+    },
+    {
+     "name": "car.front_bumper floor-centre: the underside to the bumper section (DEC-006)",
+     "intent": "open",
+     "object": "car.front_bumper",
+     "curve": "floor-centre",
+     "within": {
+      "axis": "z",
+      "min": 4.1,
+      "max": 4.28
+     }
+    },
+    {
+     "name": "car.front_bumper nose-closure:mirror: the closing section",
+     "intent": "closed",
+     "object": "car.front_bumper",
+     "curve": "nose-closure:mirror"
+    },
+    {
+     "name": "car.front_bumper floor-centre:mirror: the lower rounding",
+     "intent": "closed",
+     "object": "car.front_bumper",
+     "curve": "floor-centre:mirror",
+     "within": {
+      "axis": "z",
+      "min": 4.28,
+      "max": 4.4
+     }
+    },
+    {
+     "name": "car.front_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+     "intent": "open",
+     "object": "car.front_bumper",
+     "curve": "floor-centre:mirror",
+     "within": {
+      "axis": "z",
+      "min": 4.1,
+      "max": 4.28
+     }
+    },
+    {
+     "name": "car.rear_bumper tail-closure: the closing section",
+     "intent": "closed",
+     "object": "car.rear_bumper",
+     "curve": "tail-closure"
+    },
+    {
+     "name": "car.rear_bumper floor-centre: the lower rounding",
+     "intent": "closed",
+     "object": "car.rear_bumper",
+     "curve": "floor-centre",
+     "within": {
+      "axis": "z",
+      "min": 0.0,
+      "max": 0.12
+     }
+    },
+    {
+     "name": "car.rear_bumper floor-centre: the underside to the bumper section (DEC-006)",
+     "intent": "open",
+     "object": "car.rear_bumper",
+     "curve": "floor-centre",
+     "within": {
+      "axis": "z",
+      "min": 0.12,
+      "max": 0.3
+     }
+    },
+    {
+     "name": "car.rear_bumper tail-closure:mirror: the closing section",
+     "intent": "closed",
+     "object": "car.rear_bumper",
+     "curve": "tail-closure:mirror"
+    },
+    {
+     "name": "car.rear_bumper floor-centre:mirror: the lower rounding",
+     "intent": "closed",
+     "object": "car.rear_bumper",
+     "curve": "floor-centre:mirror",
+     "within": {
+      "axis": "z",
+      "min": 0.0,
+      "max": 0.12
+     }
+    },
+    {
+     "name": "car.rear_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+     "intent": "open",
+     "object": "car.rear_bumper",
+     "curve": "floor-centre:mirror",
+     "within": {
+      "axis": "z",
+      "min": 0.12,
+      "max": 0.3
+     }
+    },
+    {
+     "name": "car.hood floor-centre: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.hood",
+     "curve": "floor-centre"
+    },
+    {
+     "name": "car.hood floor-centre:mirror: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.hood",
+     "curve": "floor-centre:mirror"
+    },
+    {
+     "name": "car.cabin floor-centre: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.cabin",
+     "curve": "floor-centre"
+    },
+    {
+     "name": "car.cabin floor-centre:mirror: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.cabin",
+     "curve": "floor-centre:mirror"
+    },
+    {
+     "name": "car.rear_quarter floor-centre: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.rear_quarter",
+     "curve": "floor-centre"
+    },
+    {
+     "name": "car.rear_quarter floor-centre:mirror: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.rear_quarter",
+     "curve": "floor-centre:mirror"
+    }
+   ]
+  },
+  "2750": {
+   "schema": "ontokin.boundary-declaration/1",
+   "threshold_m": 1e-05,
+   "configuration": {
+    "wheelbase_m": 2.75,
+    "front_overhang_m": 0.85,
+    "rear_overhang_m": 0.85,
+    "front_closing_station_m": 4.45,
+    "rear_closing_station_m": 0.0
+   },
+   "boundaries": [
+    {
+     "name": "car.front_bumper nose-closure: the closing section",
+     "intent": "closed",
+     "object": "car.front_bumper",
+     "curve": "nose-closure"
+    },
+    {
+     "name": "car.front_bumper floor-centre: the lower rounding",
+     "intent": "closed",
+     "object": "car.front_bumper",
+     "curve": "floor-centre",
+     "within": {
+      "axis": "z",
+      "min": 4.33,
+      "max": 4.45
+     }
+    },
+    {
+     "name": "car.front_bumper floor-centre: the underside to the bumper section (DEC-006)",
+     "intent": "open",
+     "object": "car.front_bumper",
+     "curve": "floor-centre",
+     "within": {
+      "axis": "z",
+      "min": 4.15,
+      "max": 4.33
+     }
+    },
+    {
+     "name": "car.front_bumper nose-closure:mirror: the closing section",
+     "intent": "closed",
+     "object": "car.front_bumper",
+     "curve": "nose-closure:mirror"
+    },
+    {
+     "name": "car.front_bumper floor-centre:mirror: the lower rounding",
+     "intent": "closed",
+     "object": "car.front_bumper",
+     "curve": "floor-centre:mirror",
+     "within": {
+      "axis": "z",
+      "min": 4.33,
+      "max": 4.45
+     }
+    },
+    {
+     "name": "car.front_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+     "intent": "open",
+     "object": "car.front_bumper",
+     "curve": "floor-centre:mirror",
+     "within": {
+      "axis": "z",
+      "min": 4.15,
+      "max": 4.33
+     }
+    },
+    {
+     "name": "car.rear_bumper tail-closure: the closing section",
+     "intent": "closed",
+     "object": "car.rear_bumper",
+     "curve": "tail-closure"
+    },
+    {
+     "name": "car.rear_bumper floor-centre: the lower rounding",
+     "intent": "closed",
+     "object": "car.rear_bumper",
+     "curve": "floor-centre",
+     "within": {
+      "axis": "z",
+      "min": 0.0,
+      "max": 0.12
+     }
+    },
+    {
+     "name": "car.rear_bumper floor-centre: the underside to the bumper section (DEC-006)",
+     "intent": "open",
+     "object": "car.rear_bumper",
+     "curve": "floor-centre",
+     "within": {
+      "axis": "z",
+      "min": 0.12,
+      "max": 0.3
+     }
+    },
+    {
+     "name": "car.rear_bumper tail-closure:mirror: the closing section",
+     "intent": "closed",
+     "object": "car.rear_bumper",
+     "curve": "tail-closure:mirror"
+    },
+    {
+     "name": "car.rear_bumper floor-centre:mirror: the lower rounding",
+     "intent": "closed",
+     "object": "car.rear_bumper",
+     "curve": "floor-centre:mirror",
+     "within": {
+      "axis": "z",
+      "min": 0.0,
+      "max": 0.12
+     }
+    },
+    {
+     "name": "car.rear_bumper floor-centre:mirror: the underside to the bumper section (DEC-006)",
+     "intent": "open",
+     "object": "car.rear_bumper",
+     "curve": "floor-centre:mirror",
+     "within": {
+      "axis": "z",
+      "min": 0.12,
+      "max": 0.3
+     }
+    },
+    {
+     "name": "car.hood floor-centre: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.hood",
+     "curve": "floor-centre"
+    },
+    {
+     "name": "car.hood floor-centre:mirror: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.hood",
+     "curve": "floor-centre:mirror"
+    },
+    {
+     "name": "car.cabin floor-centre: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.cabin",
+     "curve": "floor-centre"
+    },
+    {
+     "name": "car.cabin floor-centre:mirror: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.cabin",
+     "curve": "floor-centre:mirror"
+    },
+    {
+     "name": "car.rear_quarter floor-centre: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.rear_quarter",
+     "curve": "floor-centre"
+    },
+    {
+     "name": "car.rear_quarter floor-centre:mirror: the open underside (DEC-006)",
+     "intent": "open",
+     "object": "car.rear_quarter",
+     "curve": "floor-centre:mirror"
+    }
+   ]
+  }
+ }
+}

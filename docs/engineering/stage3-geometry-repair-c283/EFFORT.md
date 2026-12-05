@@ -9,16 +9,26 @@ Rule: An entry is written when its work ends, with its start, its end (UTC, as o
 
 | Category | Meaning | Minutes |
 | --- | --- | ---: |
-| `capability` | Work that creates a reusable capability (product, checks or tools that serve any object) | 0 |
-| `preparation` | Work that only prepares one object (a prepared project, its generator or its declarations) | 0 |
+| `capability` | Work that creates a reusable capability (product, checks or tools that serve any object) | 13 |
+| `preparation` | Work that only prepares one object (a prepared project, its generator or its declarations) | 27 |
 | `dimension-corrections` | Corrections required when that object's dimensions change | 0 |
 | `model` | The model's execution and recovery (judged sessions, their launch and their recovery) | 0 |
-| `validation` | Validation and review (checks, readiness, reviews, records and the scope's administration) | 8 |
+| `validation` | Validation and review (checks, readiness, reviews, records and the scope's administration) | 41 |
 
-Total: 8 minutes.
+Total: 80 minutes.
 
 ## Entries
 
 | # | Work | Task | Category | Start (UTC) | End (UTC) | Minutes | Actor |
 | ---: | --- | --- | --- | --- | --- | ---: | --- |
 | 1 | Opening: startup report, fast-forward of the clone, the owner's decisions, task record, opening records on main, scope issue 316, issue 314, worktree and environment, preservation baseline | TASK-001 to TASK-006 | `validation` | 2026-12-05T04:29:00Z | 2026-12-05T04:36:34Z | 8 | Director (Claude Code, claude-opus-5-5) |
+| 2 | The seam case specified, repaired in the loft backend, its regression case and its evidence | TASK-010 | `capability` | 2026-12-05T04:36:34Z | 2026-12-05T04:42:30Z | 6 | Director (this session); times as the session's tool calls observed them |
+| 3 | The reusable boundary check and its focused tests; candidate A's first generator and deliveries for its first run | TASK-012 | `capability` | 2026-12-05T04:42:30Z | 2026-12-05T04:49:40Z | 7 | Director (this session); times as the session's tool calls observed them |
+| 4 | The closing repair's forms: candidate A measured over the ceiling, the single solid refused, the shared floor closure measured within it | TASK-008 | `preparation` | 2026-12-05T04:49:47Z | 2026-12-05T05:01:10Z | 11 | Director (this session); times as the session's tool calls observed them |
+| 5 | The visual check: the signed line measure, its tests and the render driver, with its first qualification runs | TASK-013 | `validation` | 2026-12-05T05:01:10Z | 2026-12-05T05:11:05Z | 10 | Director (this session); times as the session's tool calls observed them |
+| 6 | The boundary declaration of the exterior and the probe script; the probe started | TASK-008 | `preparation` | 2026-12-05T05:11:05Z | 2026-12-05T05:13:40Z | 3 | Director (this session); times as the session's tool calls observed them |
+| 7 | The coverage matrix, its evaluator, its tests and the map of T282's unmet lines | TASK-007 | `validation` | 2026-12-05T05:13:40Z | 2026-12-05T05:17:00Z | 3 | Director (this session); times as the session's tool calls observed them |
+| 8 | The corrected enclosure, its assembly with every row in each state, its task sheet | TASK-015 | `preparation` | 2026-12-05T05:17:00Z | 2026-12-05T05:25:10Z | 8 | Director (this session); times as the session's tool calls observed them |
+| 9 | The effort entries from the session's observed times | TASK-006 | `validation` | 2026-12-05T05:25:10Z | 2026-12-05T05:25:39Z | 0 | Director (this session); times as the session's tool calls observed them |
+| 10 | The visual check's occlusion rule changed and its requalification started; the scripted sequence's smoke test started; C282's session tools read | TASK-013 | `validation` | 2026-12-05T05:25:39Z | 2026-12-05T05:45:02Z | 19 | Director (this session); times as the session's tool calls observed them |
+| 11 | The session tools adapted from C282 (launcher with the second copy, entry builder, counts, verifier, their tests) and the interface freeze script | TASK-016 | `preparation` | 2026-12-05T05:45:02Z | 2026-12-05T05:49:32Z | 4 | Director (this session); times as the session's tool calls observed them |

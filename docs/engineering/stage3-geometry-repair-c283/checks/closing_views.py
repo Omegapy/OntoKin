@@ -21,19 +21,26 @@ concise interface's preview (``ontokin/authoring/blender_studio.py``'s ``load``,
   slit (0.6 mm) are each resolved; and one in the three-quarter view's direction at the nose, centred on the centre
   line at ``DETAIL_HEIGHT_THREE_QUARTER``. Their studio is the fresh framing's.
 
-**What is judged.** The set's verdict is taken on ``JUDGED``: the front and rear views under both framings and the three
-detail views. The three-quarter view under the kept and the fresh framing is rendered, measured and reported, and
-decides nothing: at those scales a pixel is about 5 mm, the slot is a twentieth of a pixel, and in the first
-qualification run (C283's CLOSING-REPAIR.md) neither control showed a line there while all three images showed the
-nose's centre ridge equally. Its framing is therefore changed to the three-quarter detail (TASK-013: a framing in which
-a control is not detected is changed before the criteria record is committed).
+**What is judged.** The set's verdict (row CV) is taken on ``JUDGED``, the three detail views: they are the visual
+check's declared framings (REQ-010, REQ-011). The six whole-car views, front, rear and three-quarter under the kept and
+the fresh framing, are rendered, measured and recorded for the reading of the views (REQ-023), and decide nothing in
+CV: at their scales a pixel is about 5 mm, a twentieth of a pixel for the slot and about a tenth for C282's slit. In
+the first qualification run (CLOSING-REPAIR.md) neither control showed a line in the whole-car three-quarter views;
+in the probe of TASK-008 C282's construction showed none in the fresh front view at 2,700 mm (its statistic 1.03
+against a threshold of 1.12), so that those views would make CV inconclusive by chance of a pixel's phase. TASK-013's
+rule, a framing in which a control is not detected is changed before the criteria record is committed, gave the
+three-quarter detail first and then this set of judged views (CLOSING-REPAIR.md keeps both runs' results).
 
 The kept and fresh studios are the preview's, built for their framing; every image is 1,024 by 768 pixels, without a
 stamp. **The path** of a view is the closing end's centre line in the candidate's delivery: the vertices, within
 ``END_REACH`` of the end's closing station, of the bumper halves' closing-section curve and their floor-centre curve,
 moved to the centre plane (x = 0). Blender projects each point with the render's camera and casts a ray from the camera
-to it in the candidate's scene; a point counts when the ray meets the scene within ``VISIBLE_M`` of it. The front and
-three-quarter views carry the front end's path, the rear view the rear end's, and each detail its own end's.
+to it in the candidate's scene; a point counts unless the ray meets the scene more than ``VISIBLE_M`` before reaching it.
+A point that something nearer hides is left out; a point at an opening of the candidate, where the ray passes through,
+still counts, so that a candidate cannot hide its own opening from the path (in the first form of this rule a point
+counted only where the ray met the scene within ``VISIBLE_M`` of it, which left out exactly the points of an opening:
+CLOSING-REPAIR.md). The front and three-quarter views carry the front end's path, the rear view the rear end's, and
+each detail its own end's.
 
 The record binds every image to its delivery's SHA-256, its camera, its studio framing and the renderer, and gives each
 view's three measures and the set's verdict. A set's verdict is ``passed`` only when every view's is.
@@ -62,10 +69,10 @@ DETAIL_SCALE = 0.24         # metres across the detail image (1,024 pixels): 0.2
 DETAIL_HEIGHT = 0.19        # metres above the ground at the detail image's centre
 DETAIL_DISTANCE = 3.0       # metres from the centre to the detail camera
 DETAIL_HEIGHT_THREE_QUARTER = 0.30   # metres above the ground at the three-quarter detail's centre
-JUDGED = ("kept-front", "kept-rear", "fresh-front", "fresh-rear", "detail-front", "detail-rear", "detail-three-quarter")
+JUDGED = ("detail-front", "detail-rear", "detail-three-quarter")
 ROLES = ("candidate", "c282", "open")
 END_REACH = 0.32            # metres from the closing station within which the path's vertices are taken
-VISIBLE_M = 0.002           # a path point counts when the camera's ray meets the scene within this of it
+VISIBLE_M = 0.002           # a path point counts unless the camera's ray meets the scene more than this before it
 VIEWS = {"front": [0.0, -1.0, 0.0], "rear": [0.0, 1.0, 0.0], "three-quarter": [1.0, -1.0, 0.7]}
 END_OF_VIEW = {"front": "front", "three-quarter": "front", "rear": "rear"}
 CURVES = {"front": ("car.front_bumper", ("nose-closure", "nose-closure:mirror", "floor-centre", "floor-centre:mirror")),
@@ -133,14 +140,18 @@ def blender_main():
                     ndc = world_to_camera_view(scene, camera, world)
                     origin = world + direction * cam["distance"]
                     hit, location, *_ = scene.ray_cast(depsgraph, origin, -direction, distance=cam["distance"] * 2)
-                    seen = bool(hit) and (location - world).length <= VISIBLE_M
+                    seen = not (hit and (location - origin).length < cam["distance"] - VISIBLE_M)   # not occluded
                     projected.append([ndc.x * render.resolution_x - 0.5, (1 - ndc.y) * render.resolution_y - 0.5, seen])
                 out["renders"].append({"label": task["label"], "name": name, "view": view, "end": end, "file": os.path.basename(path),
                                        "camera": {"center": list(cam["center"]), "ortho_scale": cam["ortho_scale"],
                                                   "distance": cam["distance"], "direction": list(VIEWS[view])},
                                        "studio_framing": lighting, "path": projected})
                 bpy.data.objects.remove(camera)
-        out.setdefault("import_checks", {})[task["label"]] = {"passed": check["passed"], "failures": check["failures"][:3]}
+        out.setdefault("import_checks", {})[task["label"]] = {
+            "passed": check["passed"], "failures": check["failures"][:3],
+            **{k: check.get(k) for k in ("tolerance_m", "objects_checked", "max_coordinate_difference_m")},
+            "normals": {k: (check.get("normals") or {}).get(k) for k in ("method", "correspondence", "corners_compared",
+                                                                         "max_angle_deg", "tolerance_deg", "enforced")}}
     Path(job["output_dir"], f"blender-{job['name']}.json").write_text(json.dumps(out), encoding="utf-8")
 
 
