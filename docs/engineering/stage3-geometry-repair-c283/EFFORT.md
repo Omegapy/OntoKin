@@ -13,9 +13,9 @@ Rule: An entry is written when its work ends, with its start, its end (UTC, as o
 | `preparation` | Work that only prepares one object (a prepared project, its generator or its declarations) | 27 |
 | `dimension-corrections` | Corrections required when that object's dimensions change | 0 |
 | `model` | The model's execution and recovery (judged sessions, their launch and their recovery) | 24 |
-| `validation` | Validation and review (checks, readiness, reviews, records and the scope's administration) | 486 |
+| `validation` | Validation and review (checks, readiness, reviews, records and the scope's administration) | 490 |
 
-Total: 549 minutes.
+Total: 553 minutes.
 
 ## Entries
 
@@ -43,3 +43,4 @@ Total: 549 minutes.
 | 20 | The outputs manifest; the regeneration and C282's regeneration in a fresh checkout; the preservation record; npm ci and the --full run (announced 19:29:38Z and 19:29:50Z), conformance and the authoring subset; the plan link fixed and the documents step run again; the freeze check naming each change; the scope's tests; the matrix's second evaluation; the result table; the report and the audit; the reviewer's brief | TASK-036 to TASK-040 | `validation` | 2026-12-05T19:24:41Z | 2026-12-05T20:31:44Z | 67 | Director (this session); times as the session's tool calls observed them |
 | 21 | The independent result review (a separate reviewer, a fresh-context subagent in its own worktree: its notes on the views first, then the rebuild of 28 revisions and the reruns, 20:34:03Z to 21:05:22Z; the second reading 21:08:17Z to 21:09:51Z); meanwhile and between them the Director drafted the decision's sections that did not depend on it, checked and answered P1 to P9 (RESPONSE.md), rebuilt the result table and wrote the freeze check again | TASK-041 | `validation` | 2026-12-05T20:31:44Z | 2026-12-05T21:09:51Z | 38 | Director (this session) and the reviewer (a fresh-context subagent); times as the session's tool calls and the reviewer's own date -u observed them |
 | 22 | The decision record (DECISION.md), the audit's section at the decision and the report's result; after the second reading two writers' defects corrected (the result table's Unreal field, the freeze check's order); OUTPUTS.json written again; the reviewer's third reading, of the decision (21:13:29Z to 21:16:34Z), and its advisories P10 to P12 corrected | TASK-042 | `validation` | 2026-12-05T21:09:51Z | 2026-12-05T21:17:25Z | 8 | Director (this session) and the reviewer (a fresh-context subagent); times as the session's tool calls and the reviewer's own date -u observed them |
+| 23 | Integration and closing: the push and PR317, the main integration lease (2d90451e), the merge against the exact head, its readback and the resulting-main checks; INTEGRATION.json, STATUS, CURRENT, README, the task record, SESSION.md, the audit at closing; the learning closeout (memory catalog through memory-apply) | TASK-043 | `validation` | 2026-12-05T21:17:25Z | 2026-12-05T21:21:25Z | 4 | Director (this session); times as the session's tool calls observed them |

@@ -30,3 +30,11 @@
 ## Delivery
 
 - Not integrated.
+
+## Closing checkpoint
+
+- Time: 2026-12-05 (America/Denver), working day 2 of 3; five of six sessions used.
+- Result: stage 3's gate passes, and comparison readiness is reached (DECISION.md, final after the reviewer's third reading `65751e0f`).
+- Integration: the opening records `439b464e`; the checkpoint PR317 merged at `42f890d2` under the lease of `2d90451e`, released by the closing commit (INTEGRATION.json). Resulting-main checks passed.
+- Learning closeout: updated (memory-c282-closing-ends-show-the-floor-centre-slit superseded by memory-c283-floor-closure-and-two-sided-line-check; new lesson memory-c283-judges-key-parts-by-class-not-model-names).
+- Next: the owner's selection of the next scope. Nothing here starts it.

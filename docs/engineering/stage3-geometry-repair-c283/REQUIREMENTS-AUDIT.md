@@ -81,3 +81,14 @@ is the audit as the reviewer read it, with the corrections of [evidence/review/R
 | 033 Integration under the lease; outputs outside Git | open | The integration record, at the closing (TASK-044). [evidence/OUTPUTS.json](evidence/OUTPUTS.json) written again after the review (at `28778237`: no tracked binary output and no unlisted directory; the review's 293 files listed) |
 
 No requirement is found not met. REQ-030 stays not triggered.
+
+## At closing
+
+Written at the closing (TASK-044) on 2026-12-05 (America/Denver).
+
+| REQ | Verdict now | Evidence |
+| --- | --- | --- |
+| 029 One decision among three outcomes | met | Its last line: STATUS.md, CURRENT.json and REPORT.md state the result and the next unmet gate (the owner's selection of the next scope) |
+| 033 Integration under the lease; outputs outside Git | met | [INTEGRATION.json](INTEGRATION.json): PR317 merged at `42f890d2` under the lease of `2d90451e`, the merge read back, the resulting-main checks passed, the lease released by the closing commit; the outputs outside Git in `OntoKin-local/c283` ([evidence/OUTPUTS.json](evidence/OUTPUTS.json)), no binary tracked |
+
+Every requirement of REQ-001 to REQ-034 is met, except REQ-030, which was not triggered.

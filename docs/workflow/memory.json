@@ -3236,7 +3236,7 @@
     {
       "id": "memory-c282-closing-ends-show-the-floor-centre-slit",
       "kind": "open_question",
-      "status": "current",
+      "status": "superseded",
       "summary": "C282's closure strip covers C280's 0.25 mm closing slot: row SL passes at the six revisions of the line in both framings, though SL's control (the copy without strips) does not show the open slot in the fresh framing at the judged 2,700 mm revision, so there SL cannot show that it discriminates. A different line remains: C280's floor-centre slit (the floor-centre knot 0.3 mm from the centre plane, a 0.6 mm gap narrowing to 0.25 mm below the strip) shows as a faint light one-pixel line on each closing end's lower rounding in every revision and framing. SL missed it (one window on the nose's face, dark lines only), and the author's assessment said no line shows; the independent reviewer found it and showed its cause by controlled renders that vary only that knot. It failed the rubric's Openings criterion and with it exterior completeness. Open: close the floor slit at the closing ends, and a visual row that detects light as well as dark lines.",
       "sources": [
         "docs/engineering/stage3-static-exterior-c282/DECISION.md",
@@ -3442,6 +3442,184 @@
       "origin": {
         "task": "C282",
         "work_ref": "docs/workflow/tasks/C282/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c283-floor-closure-and-two-sided-line-check",
+      "kind": "decision",
+      "status": "current",
+      "summary": "C283 closed C280's floor-centre slit at the car's closing ends in the prepared construction: a loft over each bumper's last four sections between the halves' floor-centre iso-curves (about 3,100 operations per request). The geometric check CB, from declared boundaries (tools/parametric_boundary_check.py with the declarations as input), measures every closed boundary within 0.005 mm against 0.01 mm and fails as declared on C282's construction (0.6 mm). The visual measure CV detects lines of either sign and uses a two-sided contrast so a silhouette step edge is not read as a line; it returns inconclusive, never a pass, when a control is not detected. Both passed at the nine whole revisions of the judged sessions and the independent reviewer reproduced them; stage 3's gate passed.",
+      "sources": [
+        "docs/engineering/stage3-geometry-repair-c283/DECISION.md",
+        "docs/engineering/stage3-geometry-repair-c283/CLOSING-REPAIR.md",
+        "docs/engineering/stage3-geometry-repair-c283/CRITERIA.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/RESULT-CHECKS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/review/REVIEW.md"
+      ],
+      "scope": "Closing ends of mirrored parametric-0.1 car shells built on C280's construction; boundary declarations and closing-end views of one exterior.",
+      "recorded_at": "2026-12-05",
+      "supersedes": "memory-c282-closing-ends-show-the-floor-centre-slit",
+      "claim_class": "implementation_observation",
+      "limitations": [
+        "One exterior, one host, Blender 5.2.5 renders at about 0.23 mm a pixel in the detail framings",
+        "The floor closure is a repair of one prepared object; CB and CV's measure are general, CV's cameras and path are the car's"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "decision",
+          "source_ref": "docs/engineering/stage3-geometry-repair-c283/DECISION.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-geometry-repair-c283/DECISION.md",
+          "revision": "42f890d269347210c070cdac4400657591755273",
+          "sha256": "8112c9f278cbbf3a52d3182c2159077e6be674bda1bfd0cf32680595cae18a20",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "closing-repair",
+          "source_ref": "docs/engineering/stage3-geometry-repair-c283/CLOSING-REPAIR.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-geometry-repair-c283/CLOSING-REPAIR.md",
+          "revision": "42f890d269347210c070cdac4400657591755273",
+          "sha256": "34c2b1c06602acea2f26f796eee0638cf7a108462bab937f65d631621549f810",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "criteria",
+          "source_ref": "docs/engineering/stage3-geometry-repair-c283/CRITERIA.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-geometry-repair-c283/CRITERIA.md",
+          "revision": "42f890d269347210c070cdac4400657591755273",
+          "sha256": "380e8064d48da9c76faa189ef900266c1a3ab865423298e8d741aa338b60daa0",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "result-checks",
+          "source_ref": "docs/engineering/stage3-geometry-repair-c283/evidence/RESULT-CHECKS.json",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-geometry-repair-c283/evidence/RESULT-CHECKS.json",
+          "revision": "42f890d269347210c070cdac4400657591755273",
+          "sha256": "a7b0d93b59148a5de396385129f9dbe65d3e5edc1d1f6ac9f947715c09ea33be",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "review",
+          "source_ref": "docs/engineering/stage3-geometry-repair-c283/evidence/review/REVIEW.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-geometry-repair-c283/evidence/review/REVIEW.md",
+          "revision": "42f890d269347210c070cdac4400657591755273",
+          "sha256": "9cc83a8524d2359f86040aff745a7861a4b6bdd364afcfb4e0c7dd4d1e9ffa0e",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A prepared shell closes its halves on the centre plane at the nose and tail",
+          "A visual row judges a thin line beside silhouette edges"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C283",
+        "work_ref": "docs/workflow/tasks/C283/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c283-judges-key-parts-by-class-not-model-names",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "A judge frozen before model sessions should identify the model's parts by component class (or another key the model cannot choose), not by the instance names of the starting design. In C283 the model named the SideGlazing part 'glazing'; the frozen exercise judge, keyed on the declared name 'side_glazing', failed all five exercises on the name alone while its measures passed, and the result judge lost the wheels' names after a replace. Both failed safe (a failure or an inconclusive result, never a pass) and were corrected only by the owner's recorded decisions after the sessions, with the first runs kept. Test a judge on a run whose names differ from the declaration before the freeze.",
+      "sources": [
+        "docs/engineering/stage3-geometry-repair-c283/OWNER-DECISIONS.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/EXERCISES-FROZEN-JUDGE.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/RESULT-CHECKS-RUN-1.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/FREEZE-CHECK.json"
+      ],
+      "scope": "Scope-local judges of model sessions through the concise authoring interface (instantiate, replace).",
+      "recorded_at": "2026-12-05",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "Observed with one model in five sessions on one car and one enclosure"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "owner-decisions",
+          "source_ref": "docs/engineering/stage3-geometry-repair-c283/OWNER-DECISIONS.md",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-geometry-repair-c283/OWNER-DECISIONS.md",
+          "revision": "42f890d269347210c070cdac4400657591755273",
+          "sha256": "5bc0313beec82560fd4883ce81a45c6a26c4c487280f5c50803477436cd6a2df",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "frozen-judge",
+          "source_ref": "docs/engineering/stage3-geometry-repair-c283/evidence/EXERCISES-FROZEN-JUDGE.json",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-geometry-repair-c283/evidence/EXERCISES-FROZEN-JUDGE.json",
+          "revision": "42f890d269347210c070cdac4400657591755273",
+          "sha256": "c7cca1756f9fa09873369557fc6594c648639233b57c917b05144118f581b5be",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "run-1",
+          "source_ref": "docs/engineering/stage3-geometry-repair-c283/evidence/RESULT-CHECKS-RUN-1.json",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-geometry-repair-c283/evidence/RESULT-CHECKS-RUN-1.json",
+          "revision": "42f890d269347210c070cdac4400657591755273",
+          "sha256": "dfc3965e5539f55e66e7527041509044a043b847bf5f856894b64831eaa52e4a",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "freeze-check",
+          "source_ref": "docs/engineering/stage3-geometry-repair-c283/evidence/FREEZE-CHECK.json",
+          "role": "artifact",
+          "path": "docs/engineering/stage3-geometry-repair-c283/evidence/FREEZE-CHECK.json",
+          "revision": "42f890d269347210c070cdac4400657591755273",
+          "sha256": "e91b295205054ce6702c0794ffc1e35faae0baf39824189af12fa3f3c4caba68",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A judge is frozen before model sessions and matches the model's parts"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C283",
+        "work_ref": "docs/workflow/tasks/C283/task.json"
       },
       "review": null
     }

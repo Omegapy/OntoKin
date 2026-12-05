@@ -1,0 +1,89 @@
+{
+ "schema": "ontokin.c283.integration/1",
+ "task": "C283",
+ "integrations": [
+  {
+   "name": "opening records",
+   "kind": "records only, committed directly on main (plan DEC-004)",
+   "base": "9f3fe480797246c4612661d74e81fe20513bec0b",
+   "commit": "439b464e8b2c8a74de039419620d2a9a400e1be0",
+   "lease": {
+    "owner": "c283-d1c6b106f136",
+    "acquired_by": "439b464e8b2c8a74de039419620d2a9a400e1be0",
+    "acquired_at": "2026-12-05T04:33:05Z",
+    "observed_main": "9f3fe480797246c4612661d74e81fe20513bec0b",
+    "expiry": "2026-12-05T05:03:05Z",
+    "released_by": "the same commit",
+    "released_at": "2026-12-05T04:33:05Z",
+    "update": "one non-forced push of a commit whose only parent was the observed main, read back with git ls-remote --heads origin"
+   }
+  },
+  {
+   "name": "checkpoint",
+   "kind": "the scope's checkpoint, reviewed, as integrated development of an experimental capability (PHASE-009; OK-ENG-009); stage 3's gate passes",
+   "base": "439b464e8b2c8a74de039419620d2a9a400e1be0",
+   "candidate": "dd46c711aece575b439d06034f216dbb478d10c8 (product code final at the seam repair, before the freeze 97741598; later commits change records and the scope's own scripts only)",
+   "pull_request": "https://github.com/Omegapy/OntoKin/pull/317",
+   "merge_commit": "42f890d269347210c070cdac4400657591755273",
+   "merge": "gh pr merge 317 --merge --match-head-commit dd46c711…; the merge's parents are the lease commit 2d90451e and the expected head dd46c711; its tree differs from the candidate's only in STATUS.md, the lease line (git diff --stat), read back with git ls-remote --heads origin",
+   "review": "evidence/review/: VIEW-NOTES.md (fc21c6fa) before REVIEW.md (4943049b); the rebuild of 28 of 28 revisions matched; mandatory findings P1 and P2 answered in RESPONSE.md (142ec3f0) and closed in REVIEW-2.md (28778237), which accepts; the third reading REVIEW-3.md (65751e0f) read DECISION.md and accepts; its advisories P10 to P12 corrected (dd46c711); P8 and P9 recorded for a later scope",
+   "candidate_checks": [
+    {
+     "command": "PATH=<node@22>/bin:$PATH .venv/bin/python tools/check_local.py --full (c283-check at 34faa7bb)",
+     "result": "no new or worsened failure beside main's recorded run (driver-30c1c378, code equal to 9f3fe480); the documents step failed on this scope's own plan link, fixed (5d087612) and run again (evidence/CHECKS.json)"
+    },
+    {
+     "command": ".venv/bin/python -m ontokin conformance",
+     "result": "passed, 43 of 43 (evidence/CHECKS.json)"
+    },
+    {
+     "command": ".venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+     "result": "passed at f4281af7, f76fdd63 and dd46c711"
+    },
+    {
+     "command": ".venv/bin/python tools/chat_workflow.py check",
+     "result": "passed at dd46c711 (27 tasks)"
+    },
+    {
+     "command": ".venv/bin/python -B -m unittest discover -s docs/engineering/stage3-geometry-repair-c283/checks -p 'test_*.py'",
+     "result": "passed, 78 tests, at f76fdd63's tree"
+    },
+    {
+     "command": ".venv/bin/python -B docs/engineering/stage3-geometry-repair-c283/regenerate.py (fresh detached checkout at ea45fdaf)",
+     "result": "passed: the prepared projects and the judged revision byte-identical (evidence/REGENERATE.json)"
+    }
+   ],
+   "hosted_checks": "GitGuardian Security Checks reported two 'Generic High Entropy Secret' findings in evidence/BASELINE.json (commit 4b9088eb, lines 18 and 19). Both values are git tree object IDs of the repository's own directories at the base 9f3fe480 (docs/engineering/authoring-interface d948951c…, docs/engineering/authoring-loop-c276 a5a6cde1…; git rev-parse), not secrets, as in C282. No hosted job was waited for or retried (OK-ENG-006)",
+   "lease": {
+    "owner": "c283-d1c6b106f136",
+    "acquired_by": "2d90451e8eef147d025e9c1c220386334128f2c7",
+    "acquired_at": "2026-12-05T21:18:13Z",
+    "observed_main": "439b464e8b2c8a74de039419620d2a9a400e1be0",
+    "expiry": "2026-12-05T21:48:13Z",
+    "released_by": "the closing commit, whose only parent is the merge 42f890d2",
+    "update": "non-forced pushes against the observed head, each read back with git ls-remote --heads origin"
+   },
+   "resulting_main_checks": [
+    {
+     "command": "python tools/chat_workflow.py check",
+     "result": "passed (27 tasks)"
+    },
+    {
+     "command": "python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+     "result": "passed (29 sources)"
+    },
+    {
+     "command": "python -B -m unittest discover -s tests -p test_parametric_seam_opening.py -v",
+     "result": "passed, 6 tests, none skipped"
+    },
+    {
+     "command": "python -B -m unittest discover -s tests -p test_parametric_boundary_check.py -v",
+     "result": "passed, 12 tests, none skipped"
+    }
+   ],
+   "resulting_main_executor": "the detached worktree ../OntoKin-worktrees/c283-main at 42f890d2, with the interpreter of c283-geometry-repair's .venv; logs in OntoKin-local/c283/checks/main-42f890d2. A first invocation by module name (unittest tests.test_parametric_seam_opening) failed to import the tests' helper module, an error of the invocation; its log product-tests.log is kept",
+   "not_run": "the routine driver again on the resulting main: no file under ontokin/, tools/ or tests/ differs between the checked revision 34faa7bb and the merge",
+   "branches_and_worktrees": "GitHub deleted work/c283-geometry-repair on merge (main is the only remote head, git ls-remote --heads origin). work/c283-result-review (65751e0f, never pushed) and work/c283-readiness-review are contained in main; the local branches, the worktrees c283-geometry-repair, c283-readiness-review, c283-check and c283-main are removed after the closing commit. Outputs outside Git stay in OntoKin-local/c283 (evidence/OUTPUTS.json)."
+  }
+ ]
+}
