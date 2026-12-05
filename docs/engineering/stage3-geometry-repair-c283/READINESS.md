@@ -84,7 +84,7 @@ camera), the candidate shows no line in any judged view and both controls show t
 | `low` | +0.41 (1.25) / +82.1 / +82.1 | +0.31 (1.00) / +89.7 / +89.7 | +0.46 (1.00) / −17.0 / −23.8 |
 | `high` | −0.56 (1.14) / +86.0 / +86.0 | +0.44 (1.00) / +93.0 / +93.0 | +0.32 (1.00) / −7.5 / −22.6 |
 
-CV's control (CONTROLS.json, at `ex3`): in every judged view both the open exterior and C282's construction show a
+CV's control (CONTROLS-READINESS.json, at `ex3`): in every judged view both the open exterior and C282's construction show a
 line, and the candidate passes; the control is read from the re-measured views record (SHA-256 `139746fe…0d9a1f`).
 
 **The whole-car views.** Every compared set also renders and measures the six whole-car views that CRITERIA.md
@@ -122,7 +122,7 @@ and 4 path rows just above the silhouette; another clearance or camera could mak
 - **Exercise 4's invalid edit** (a height without a unit) is refused (`invalid_candidate`, `OKL-E-UNIT`: "Expected
   Length, received Int."), and **exercise 5's stale edit** is refused (`stale_revision`, naming the current
   revision); after each, the accepted revision, its source and its GLB are unchanged.
-- **The controls of the decisive rows** (B2, G1, SB, GZ, LP, PR): [evidence/CONTROLS.json](evidence/CONTROLS.json), at `72ae9100` on the assembled copy, 196 s: each row passes on the unviolated copy and its violated copy fails as declared (`all_controls_fail_as_declared`), CV's control as above; CB's control is the sequence's, at every configuration.
+- **The controls of the decisive rows** (B2, G1, SB, GZ, LP, PR): [evidence/CONTROLS-READINESS.json](evidence/CONTROLS-READINESS.json) (named `CONTROLS.json` until the result's controls at the judged revision took that name on 2026-12-05; its bytes unchanged), at `72ae9100` on the assembled copy, 196 s: each row passes on the unviolated copy and its violated copy fails as declared (`all_controls_fail_as_declared`), CV's control as above; CB's control is the sequence's, at every configuration.
 - **The inspections**: the car, each of its 14 parts and the four edited parameters, at every revision of the
   configurations; the largest result 9,643 bytes against the bound of 16,384.
 
