@@ -161,8 +161,14 @@ def resolve(data, parts: list) -> list:
     if head == "*":
         items = data.values() if isinstance(data, dict) else data if isinstance(data, list) else []
         return [v for item in items for v in resolve(item, rest)] if items else []
-    if isinstance(data, dict) and head in data:
-        return resolve(data[head], rest)
+    if isinstance(data, dict):   # a key may itself hold dots (an inspected path such as ``car.hood``): longest first
+        for k in range(len(parts), 0, -1):
+            key = ".".join(parts[:k])
+            if key in data:
+                found = resolve(data[key], parts[k:])
+                if found:
+                    return found
+        return []
     if isinstance(data, list) and head.isdigit() and int(head) < len(data):
         return resolve(data[int(head)], rest)
     return []

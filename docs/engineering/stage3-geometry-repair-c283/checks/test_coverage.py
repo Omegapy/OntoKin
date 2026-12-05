@@ -33,7 +33,9 @@ class Evaluate(unittest.TestCase):
             "skip": "skipped", "skipobj": {"skipped": True, "reason": "no Blender"},
             "unsure": None, "unsurestr": "inconclusive", "unsureobj": {"result": "inconclusive"}, "odd": 3,
             "na": "not applicable: no glazing yet",
-            "many": {"a": {"r": True}, "b": {"r": True}}, "mixed": {"a": {"r": True}, "b": {"r": "skipped"}}, "none": {}}))
+            "many": {"a": {"r": True}, "b": {"r": True}}, "mixed": {"a": {"r": True}, "b": {"r": "skipped"}}, "none": {},
+            "inspections": {"car": {"result": "passed"}, "car.hood": {"result": "failed"},
+                            "car.wheel_front_left": {"result": "passed"}}}))
         self.addCleanup(self.tmp.cleanup)
 
     def run_(self, *entries):
@@ -55,6 +57,11 @@ class Evaluate(unittest.TestCase):
         result = self.run_(("E.json", "ok", {}), ("E.json", "nowhere.deep", {}))
         self.assertEqual(result["states"][1]["state"], "missing")
         self.assertEqual(result["result"], "not passed")
+
+    def test_a_key_that_holds_dots(self):
+        # the scripted sequence records each inspected path under its own name (READINESS-SEQUENCE.json inspections)
+        self.assertEqual(self.states("inspections.car", "inspections.car.hood", "inspections.car.wheel_front_left",
+                                     "inspections.car.boot"), ["passed", "failed", "passed", "missing"])
 
     def test_a_wildcard_with_no_match_is_missing(self):
         self.assertEqual(self.states("none.*.r"), ["missing"])

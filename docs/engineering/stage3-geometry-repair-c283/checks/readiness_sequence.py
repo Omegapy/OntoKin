@@ -79,6 +79,11 @@ FLOOR_PART = re.compile(r"    public part floor_closure @ \"[\w-]+\": \w+ \{.*?\
 STRIP_PART = re.compile(r"    public part closure_strip @ \"[\w-]+\": \w+ \{.*?\n    \}\n", re.S)
 
 
+def bare(digest: str | None) -> str | None:
+    """A SHA-256 digest without its ``sha256:`` prefix, so that both spellings compare."""
+    return None if digest is None else digest.removeprefix("sha256:")
+
+
 def res(ok, **details) -> dict:
     """A row's result as the coverage evaluation reads it."""
     if ok is None:
@@ -466,9 +471,12 @@ def main(argv=None) -> int:
     parser.add_argument("--renderers", type=int, default=2, help="closing sets rendered at once")
     parser.add_argument("--from-raw", action="store_true",
                         help="write the record again from NEW_DIR/raw.pickle of an earlier run, running nothing")
+    parser.add_argument("--measured-at", help="with --from-raw: the code revision at which the earlier run measured")
     args = parser.parse_args(argv)
     out = args.output_dir.resolve()
     if args.from_raw:
+        if not args.measured_at:
+            parser.error("--from-raw needs --measured-at")
         import pickle
         with (out / "raw.pickle").open("rb") as handle:
             return assemble(pickle.load(handle), args, out)
@@ -553,8 +561,9 @@ def assemble(state: dict, args, out: Path) -> int:
         else:
             entry["rows"] = config_rows(config, r, actions_of.get(name, []), cl if "failed_to_run" not in cl else {})
             entry["glb_sha256"] = r["delivery"]["glb_sha256"]
-            entry["closing_candidate_is_the_judged_glb"] = (cl.get("deliveries", {}).get("candidate", {}).get("glb_sha256")
-                                                            == r["delivery"]["glb_sha256"])
+            # the closing checks name a digest "sha256:<hex>", the configuration's delivery the bare hex
+            entry["closing_candidate_is_the_judged_glb"] = (
+                bare(cl.get("deliveries", {}).get("candidate", {}).get("glb_sha256")) == bare(r["delivery"]["glb_sha256"]))
             if not entry["closing_candidate_is_the_judged_glb"]:
                 for row in ("CB", "CV", "T7", "T10"):
                     entry["rows"][row] = res(None, reason="the closing checks' candidate is not the judged GLB")
@@ -604,6 +613,7 @@ def assemble(state: dict, args, out: Path) -> int:
                            text=True).stdout.strip()
     record = {"schema": SCHEMA, "task": ["TASK-019", "TASK-020"], "code_revision": head, "tree_clean": dirty == "",
               "started_utc": started_utc, "finished_utc": state["finished_utc"], "record_written_again_from_raw": bool(args.from_raw),
+              "measured_at_code_revision": args.measured_at if args.from_raw else head,
               "command": "TMPDIR=... .venv/bin/python -B docs/engineering/stage3-geometry-repair-c283/checks/readiness_sequence.py "
                          "--output-dir NEW_DIR --tools TOOLS --record docs/engineering/stage3-geometry-repair-c283/evidence/"
                          "READINESS-SEQUENCE.json",
