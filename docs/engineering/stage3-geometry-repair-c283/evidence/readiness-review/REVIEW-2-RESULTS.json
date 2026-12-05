@@ -1,0 +1,206 @@
+{
+ "schema": "ontokin.c283.readiness-review/1",
+ "task": "TASK-023",
+ "requirement": "REQ-018",
+ "reading": 2,
+ "reviewer": {
+  "kind": "fresh-context Claude Code subagent",
+  "model": "claude-opus-5-5 (Opus 5.5)",
+  "independent": true,
+  "wrote_none_of_the_work": true,
+  "consulted_the_author": false
+ },
+ "inspected_commit": "5392177a68a3874b248575f338baa6426e85ed21",
+ "inspected_branch": "work/c283-geometry-repair",
+ "previous_reading": {
+  "inspected_commit": "a14fc9b7540fa2a5ac7d77a0b68c82035973b462",
+  "review_commit": "1578295b",
+  "view_notes_commit": "62e9d0c740db4d18bccb37356220858c7292c0c0",
+  "merged_unchanged_in": "ad011572"
+ },
+ "worktree": "OntoKin-worktrees/c283-readiness-review",
+ "branch": "work/c283-readiness-review",
+ "view_notes_commit": "62e9d0c740db4d18bccb37356220858c7292c0c0",
+ "evidence_files_read": [
+  "docs/engineering/stage3-geometry-repair-c283/evidence/readiness-review/RESPONSE.md",
+  "docs/engineering/stage3-geometry-repair-c283/OWNER-DECISIONS.md",
+  "docs/engineering/stage3-geometry-repair-c283/CRITERIA.md",
+  "docs/engineering/stage3-geometry-repair-c283/READINESS.md",
+  "docs/engineering/stage3-geometry-repair-c283/COVERAGE.json",
+  "docs/engineering/stage3-geometry-repair-c283/COVERAGE.md",
+  "docs/engineering/stage3-geometry-repair-c283/checks/readiness_sequence.py",
+  "docs/engineering/stage3-geometry-repair-c283/checks/coverage.py",
+  "docs/engineering/stage3-geometry-repair-c283/checks/controls.py",
+  "docs/engineering/stage3-geometry-repair-c283/checks/mesh_memory.py",
+  "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-MESH-MEMORY.json",
+  "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-SEQUENCE.json",
+  "the diff a14fc9b7..5392177a of these files"
+ ],
+ "images_read": [],
+ "images_note": "no image changed; the first reading's images stand",
+ "re_run": [
+  {
+   "what": "unittest discover -s S/checks",
+   "result": "71 tests OK"
+  },
+  {
+   "what": "unittest discover -s S/sessions",
+   "result": "14 tests OK, 2 skipped (no session records yet)"
+  },
+  {
+   "what": "checks/coverage.py --check",
+   "result": "COVERAGE.json is the build's"
+  },
+  {
+   "what": "checks/coverage.py --evaluate readiness --output (outside Git)",
+   "result": "byte-identical to evidence/COVERAGE-READINESS.json: 524 entries, 491 passed, 33 not applicable, passed"
+  },
+  {
+   "what": "checks/mesh_memory.py --run-dir OntoKin-local/c283/readiness-2 (record outside Git)",
+   "result": "passed; identical to evidence/READINESS-MESH-MEMORY.json except code_revision; every partial is the judged GLB"
+  },
+  {
+   "what": "READINESS.md's new figures against the evidence",
+   "result": "whole-car states (26 inconclusive of 66, none failed), mesh memory and margins, tool-result margins, A2 and A3 figures all match"
+  },
+  {
+   "what": "digests of raw.pickle and the two views records",
+   "result": "584f747d..., 139746fe..., 07194815... as recorded"
+  },
+  {
+   "what": "docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+   "result": "no failures"
+  },
+  {
+   "what": "scan of the scope's committed files",
+   "result": "no machine path, credential, account name or email address in a record"
+  }
+ ],
+ "not_re_run": [
+  "CB, CV, T2 and the decisive controls (product, tools and examples unchanged since the first reading, whose re-runs stand)",
+  "the one-hour readiness sequence",
+  "any render"
+ ],
+ "results": {
+  "correct_closing_construction": {
+   "verdict": "pass",
+   "reason": "CB passes at all 11 configurations (widest 0.005 mm), its control fails at both ends at all 11 (0.6 mm), CV passes at all 11; re-run CB at ex5 and CV on all 11 sets' images; the images agree"
+  },
+  "qualified_visual_check": {
+   "verdict": "pass",
+   "reason": "both controls detected and the candidate clean in all 33 judged detail views; synthetic tests and requalification reproduce; by the owner's recorded decision (M1) the declared framings are the three detail framings, and the record now lists the whole-car states (26 of 66 inconclusive, none failed), recounted"
+  },
+  "certified_geometry": {
+   "verdict": "pass",
+   "reason": "car at most 0.8985 mm (high, re-run 0.89846 mm), partial revisions at most 0.8805 mm; enclosure 0.700, 0.922, 0.922 mm"
+  },
+  "safe_editing": {
+   "verdict": "pass",
+   "reason": "PR passes after exercises 1 to 3 and the recoveries of 4 and 5; both refusals leave revision, source and GLB unchanged; decisive controls re-run identically"
+  },
+  "complete_coverage": {
+   "verdict": "pass",
+   "reason": "the evaluation re-run is byte-identical: 491 passed, 33 not applicable with true reasons (no glazing, lamps or wheels standing on the partial revision), none missing, failed, skipped or inconclusive"
+  },
+  "acceptable_resource_use": {
+   "verdict": "pass",
+   "reason": "every request within 100,000 operations (largest 98,870, margin 1.1%) and 30,000 ms (largest 5,222.6 ms); every revision within RS's limits; mesh memory now recorded for all 25 revisions, at most 16,071,552 of 268,435,456 bytes, re-measured (M2 closed); tool results at most 9,643 of 16,384 bytes"
+  }
+ },
+ "findings": [
+  {
+   "id": "M1",
+   "severity": "mandatory",
+   "text": "READINESS.md says 'no view inconclusive', but in every compared set the whole-car framings that CRITERIA.md section 8 declares are inconclusive (kept- and fresh-three-quarter at all 11 configurations, fresh-front at ex1, ex2 and high, kept-front at low; judged: false). REQ-010 and REQ-017 speak of every declared framing; DEC-008 names the whole-car framings. Close by correcting the record to state these states and that CV is judged on the three detail framings, and by the owner's recorded decision that REQ-010's 'declared framing' means CV's three judged framings (otherwise the visual check is inconclusive).",
+   "disposition": "closed by decision",
+   "closure": "The owner's recorded decision (Detail views) that REQ-010's declared framings of CV are its three detail framings; CRITERIA.md section 8 cites it; READINESS.md corrected and lists 26 inconclusive of 66 whole-car views, none failed (recounted)."
+  },
+  {
+   "id": "M2",
+   "severity": "mandatory",
+   "text": "REQ-025 asks the readiness record to give each revision's mesh memory beside its limit (268,435,456 bytes). Neither READINESS.md nor READINESS-SEQUENCE.json's RS rows hold it for any of the 25 revisions, although within_limits includes it (raw: 16,071,552 bytes at each configuration; not kept for the partial revisions). Close by adding the values (from raw.pickle for the configurations, by measuring the partial revisions' kept deliveries again) or by the owner's recorded decision.",
+   "disposition": "closed",
+   "closure": "Every RS row keeps mesh memory; configurations 16,071,552 of 268,435,456 bytes; partial revisions 1,762,152 to 16,071,552 bytes in READINESS-MESH-MEMORY.json, reproduced by re-running checks/mesh_memory.py (identical but code_revision)."
+  },
+  {
+   "id": "A1",
+   "severity": "advisory",
+   "text": "READINESS.md's CV table labels ex1 and ex2 '(2,600 mm)'; both are at 2,700 mm.",
+   "disposition": "closed",
+   "closure": "ex1 and ex2 labelled 2,700 mm."
+  },
+  {
+   "id": "A2",
+   "severity": "advisory",
+   "text": "OWNER-DECISIONS.md says the first measure read about -0.4 at every configuration but ex5; at high it read +6.17 against 6.18 (the same silhouette step), low +0.57. The near-miss supports the diagnosis but the record of what the owner was told is inaccurate, and READINESS.md omits it. Add a dated correction and tell the owner with M1.",
+   "disposition": "closed",
+   "closure": "Dated correction in OWNER-DECISIONS.md: high +6.17 against 6.18, low +0.57 against 1.0."
+  },
+  {
+   "id": "A3",
+   "severity": "advisory",
+   "text": "The two-sided contrast cannot read a line of the darker side's sign on a step edge; candidate B's rear detail moved from a narrow fail to a narrow pass. A defect seen only in the rear detail now rests on CB; say so in the result record.",
+   "disposition": "closed",
+   "closure": "Stated in READINESS.md, Known limits of the measure."
+  },
+  {
+   "id": "A4",
+   "severity": "advisory",
+   "text": "The weakest control signal is C282's construction in the three-quarter detail at ex5 and high (-8.6 and -7.5, from 6 and 4 path rows just above the silhouette); a change of clearance or camera could make CV inconclusive there.",
+   "disposition": "closed",
+   "closure": "Stated in READINESS.md: -8.6 and -7.5 from 6 and 4 path rows."
+  },
+  {
+   "id": "A5",
+   "severity": "advisory",
+   "text": "READINESS.md's 'largest tool result of the sequence' (2,612 bytes, 'the interface's bound') counts building actions only; the inspections reach 9,643 bytes. Both within 16,384; state which.",
+   "disposition": "closed",
+   "closure": "Two rows: 2,612 and 9,643 bytes against 16,384; margins checked."
+  },
+  {
+   "id": "A6",
+   "severity": "advisory",
+   "text": "The host's assessment attributes the gap between tyre and arch to DEC-006's openings (arches are B2's) and states highlight continuity at every boundary more firmly than the images allow at their scale; no defect found.",
+   "disposition": "closed",
+   "closure": "Arch remark names B2; highlight remark states the scale's limit."
+  },
+  {
+   "id": "A7",
+   "severity": "advisory",
+   "text": "COVERAGE.md, the matrix's CB-control entry text and controls.py's docstring call CB's control 'the exterior without its closing parts'; the criteria and the evidence use the exterior without its floor closures (C282's construction). Align the text before the freeze.",
+   "disposition": "closed",
+   "closure": "Only the 11 CB-control check texts changed in COVERAGE.json; --check passes; COVERAGE.md and controls.py agree."
+  },
+  {
+   "id": "A8",
+   "severity": "advisory",
+   "text": "The re-assemblies' input raw.pickle (SHA-256 584f747d...160c) is named by no committed record; recording its digest would bind them.",
+   "disposition": "closed",
+   "closure": "raw_results_sha256 584f747d... equals the kept file's digest; views records unchanged."
+  },
+  {
+   "id": "A9",
+   "severity": "advisory",
+   "text": "Run 2's phase timings (1,583 s, 1,915 s) come from no committed file; the wall time does. Two session tests skip until session records exist.",
+   "disposition": "closed",
+   "closure": "Unverifiable phase timings removed."
+  },
+  {
+   "id": "N1",
+   "severity": "advisory",
+   "new": true,
+   "disposition": "open",
+   "text": "The partial revisions' mesh memory is in READINESS-MESH-MEMORY.json, which no matrix entry reads; READINESS-SEQUENCE.json's partial RS rows still lack the key. A fresh run would write them (the code now keeps them); this concerns run 2's record only."
+  },
+  {
+   "id": "N2",
+   "severity": "advisory",
+   "new": true,
+   "disposition": "open",
+   "text": "Commit f2209a01 (result checks, destination readers, freeze and session writers) was not reviewed in this reading; it serves the second evaluation and belongs to the integration review."
+  }
+ ],
+ "open_mandatory_findings": [],
+ "accepts": true,
+ "accepts_meaning": "the readiness record states the six results faithfully and no mandatory finding is open"
+}
