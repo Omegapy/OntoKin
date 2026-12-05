@@ -38,3 +38,16 @@ readiness review's mandatory findings"). The changes are in the commit that adds
 - `checks/mesh_memory.py`: passed; every partial revision is the judged GLB.
 
 The reviewer is asked to read the changed parts again.
+
+## The second reading
+
+The reviewer read the changes at `5392177a` and accepted the record in `76f1429f` ([REVIEW-2.md](REVIEW-2.md),
+[REVIEW-2-RESULTS.json](REVIEW-2-RESULTS.json)). M1 was closed by the owner's decision, M2 and A1 to A9 were closed. Two
+new advisory findings were left open:
+
+| Finding | Answer |
+| --- | --- |
+| N1: the partial revisions' mesh memory is in READINESS-MESH-MEMORY.json, which no matrix entry reads | Kept as it is: the matrix is frozen with the candidate, and READINESS-MESH-MEMORY.json is committed and named by READINESS.md. The sequence now writes the values into every RS row, so a later run needs no separate record. |
+| N2: the result checks of `f2209a01` were not reviewed in this reading | They serve the judged result, not readiness: the freeze holds their hashes before the first session, and the independent review of the result (TASK-041) reads them with their output. |
+
+The readiness gate is met: the six results pass, and the independent review accepts with no mandatory finding open.
