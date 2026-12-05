@@ -1,0 +1,2111 @@
+{
+ "schema": "ontokin.c283.results/1",
+ "task": "TASK-039",
+ "statement": "outcomes computed from evidence fields; findings stand apart and change no outcome",
+ "inputs": {
+  "RESULT-CHECKS.json": "a7b0d93b59148a5de396385129f9dbe65d3e5edc1d1f6ac9f947715c09ea33be",
+  "READINESS-SEQUENCE.json": "1a7bcfeb479dab6b336fad47ac4832472aed61568ff81681df0e4b9870e6f93a",
+  "CONTROLS.json": "01c59f8c81247cf0b859bd1d1618b61b4300e32250aa6cc3e27c3658a9604f55",
+  "EXERCISES.json": "3df67a03b8e38de0532af36928532288a6ba650fbaea700c006d4f615abb0bd7",
+  "NONCAR.json": "7374b7b6ec73062605c490f282567085d50d49374e226f970f0fe4f6e17f6437",
+  "SESSIONS.json": "43ab54449abdc3df198b6c5bf050a4debae126c129d70307539cf02179b9f7e3",
+  "DESTINATIONS.json": "027ae1aa471de7e06c6e3bdf426d3dc092c55411161c35694bcf766e745b7518",
+  "VIEWS.json": "2d0525a506d211a08d133e5335be20830a288b2fdaf08ff1f1301b2c5a1aac4b",
+  "RESULT-VIEWS.json": "e1f314bea0ef0ec65ab8a94a02a21dc76c40c9facf1c364ea16ad7622dc0db4e",
+  "CLOSING-VIEWS-JUDGED.json": "03ff1128b303c5a69057b708d3c9f8d3fba9f990a2dd9e0481f7ea2c927013dd",
+  "REVISIONS.json": "bbf1535f5be11f35fc126a48a09a4cc8d511556a65d7ee3cae92cbf09c09191d",
+  "REGENERATE.json": "7df2767b4341427d518474d82d1857dae67a723da4f75790daad3e10af2ef5de",
+  "PRESERVATION.json": "27f0e9f1bc35dcc5f8c1074348f321d0ae9e1735fdd56a790f2f29147f88fecf",
+  "COVERAGE-READINESS.json": "f579475fc6f1ea04376fdb613952870a5d014bf4b9f31237c9b15303cc6962ab",
+  "COVERAGE-JUDGED.json": "06085dc4718565e45c0a1d6cb75654eb43ae0dae86ce4d6568029063d8c49d45",
+  "CHECKS.json": "1c40de5bb254aa7cf4192f374a5359a1dbc1256df2b282455cd82f72fa662116",
+  "FREEZE.json": "f24d67d2a06d6727d76349c7718eb78044cc4c1efa24c2922f378b4da2988ba0",
+  "EFFORT.json": "3d9bce49caa63bf34c808605809cd9f6b8026a852d958169875756de8d9354bb",
+  "review/REVIEW-RESULTS.json": null,
+  "review/REVIEW-2-RESULTS.json": null,
+  "review/REVIEW-3-RESULTS.json": null,
+  "review/REVIEW-4-RESULTS.json": null,
+  "review/REVIEW-5-RESULTS.json": null
+ },
+ "rows": [
+  {
+   "kind": "area",
+   "name": "Exterior completeness",
+   "outcome": "pending",
+   "reads": [
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "tasks.1 (the construction: every component placed by the model, every row at its last revision)",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "revisions[paint].placed",
+     "value": {
+      "panels": 5,
+      "glazing": 3,
+      "lamps": 2,
+      "wheels": 4
+     },
+     "holds": true
+    },
+    {
+     "file": "evidence/VIEWS.json",
+     "field": "passed (bindings, one framing per pair, Blender's import check)",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/RESULT-VIEWS.json",
+     "field": "reading.result (the Director's reading, VISUAL-ASSESSMENT.md)",
+     "value": "passed",
+     "holds": true
+    }
+   ],
+   "pending_records": [
+    "evidence/review/REVIEW-RESULTS.json"
+   ],
+   "findings": []
+  },
+  {
+   "kind": "area",
+   "name": "Geometry",
+   "outcome": "pending",
+   "reads": [
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "revisions[*].rows (every row at every accepted car revision; where_each_row_ran)",
+     "value": "none failed",
+     "holds": true
+    },
+    {
+     "file": "evidence/READINESS-SEQUENCE.json",
+     "field": "configurations[*].rows (the eleven configurations of section 7)",
+     "value": {
+      "start": true,
+      "ex1": true,
+      "ex2": true,
+      "ex3": true,
+      "ex4": true,
+      "ex5": true,
+      "crown20": true,
+      "crown85": true,
+      "low": true,
+      "high": true,
+      "crown60": true
+     },
+     "holds": true
+    },
+    {
+     "file": "evidence/CONTROLS.json",
+     "field": "controls.B2: unviolated_passes and failed (at the judged revision)",
+     "value": [
+      true,
+      true
+     ],
+     "holds": true
+    },
+    {
+     "file": "evidence/CONTROLS.json",
+     "field": "controls.SB: unviolated_passes and failed (at the judged revision)",
+     "value": [
+      true,
+      true
+     ],
+     "holds": true
+    },
+    {
+     "file": "evidence/CONTROLS.json",
+     "field": "controls.GZ: unviolated_passes and failed (at the judged revision)",
+     "value": [
+      true,
+      true
+     ],
+     "holds": true
+    },
+    {
+     "file": "evidence/CONTROLS.json",
+     "field": "controls.LP: unviolated_passes and failed (at the judged revision)",
+     "value": [
+      true,
+      true
+     ],
+     "holds": true
+    },
+    {
+     "file": "evidence/CONTROLS.json",
+     "field": "controls.G1: unviolated_passes and failed (at the judged revision)",
+     "value": [
+      true,
+      true
+     ],
+     "holds": true
+    },
+    {
+     "file": "evidence/CONTROLS.json",
+     "field": "controls.PR: unviolated_passes and failed (at the judged revision)",
+     "value": [
+      true,
+      true
+     ],
+     "holds": true
+    },
+    {
+     "file": "evidence/CONTROLS.json",
+     "field": "controls.CV: unviolated_passes and failed (at the judged revision)",
+     "value": [
+      true,
+      true
+     ],
+     "holds": true
+    },
+    {
+     "file": "evidence/READINESS-SEQUENCE.json",
+     "field": "configurations.ex3.controls.CB (CB's control)",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/CLOSING-VIEWS-JUDGED.json",
+     "field": "views[judged].verdict.result (CV's three detail framings)",
+     "value": {
+      "detail-front": "passed",
+      "detail-rear": "passed",
+      "detail-three-quarter": "passed"
+     },
+     "holds": true
+    }
+   ],
+   "pending_records": [
+    "evidence/review/REVIEW-RESULTS.json"
+   ],
+   "findings": []
+  },
+  {
+   "kind": "area",
+   "name": "Preservation",
+   "outcome": "pending",
+   "reads": [
+    {
+     "file": "evidence/EXERCISES.json",
+     "field": "passed.1 (row PR against the declaration)",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/EXERCISES.json",
+     "field": "passed.2 (row PR against the declaration)",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/EXERCISES.json",
+     "field": "passed.3 (row PR against the declaration)",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/EXERCISES.json",
+     "field": "passed.4 (row PR against the declaration)",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/EXERCISES.json",
+     "field": "passed.5 (row PR against the declaration)",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/CONTROLS.json",
+     "field": "controls.PR.failed (PR's control fails as declared)",
+     "value": true,
+     "holds": true
+    }
+   ],
+   "pending_records": [
+    "evidence/review/REVIEW-RESULTS.json"
+   ],
+   "findings": [
+    "Judged under the owner's decision of 2026-12-05 on the exercise judge's part names (OWNER-DECISIONS.md); the frozen judge's record, all five failed on the part's name, is EXERCISES-FROZEN-JUDGE.json."
+   ]
+  },
+  {
+   "kind": "area",
+   "name": "Agent control",
+   "outcome": "pending",
+   "reads": [
+    {
+     "file": "evidence/SESSIONS.json",
+     "field": "counts.interventions",
+     "value": 0,
+     "holds": true
+    },
+    {
+     "file": "evidence/SESSIONS.json",
+     "field": "counts.every_call_answered",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/SESSIONS.json",
+     "field": "counts.adapter_logs_agree",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/SESSIONS.json",
+     "field": "sessions[*].verification.every_action_is_an_adapter_tool_call",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/SESSIONS.json",
+     "field": "sessions[*].interface_served_sha256 (one interface)",
+     "value": [
+      "sha256:f3172ccadadc26a749d89b0a796f8089f598fab1a907de7dfea94909a3d11f86"
+     ],
+     "holds": true
+    },
+    {
+     "file": "evidence/SESSIONS.json",
+     "field": "sessions[*].within_ceilings",
+     "value": [
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "holds": true
+    },
+    {
+     "file": "evidence/SESSIONS.json",
+     "field": "ceiling.used / sessions_authorized",
+     "value": "5 / 6",
+     "holds": true
+    }
+   ],
+   "pending_records": [
+    "evidence/review/REVIEW-RESULTS.json"
+   ],
+   "findings": []
+  },
+  {
+   "kind": "area",
+   "name": "Delivery",
+   "outcome": "pending",
+   "reads": [
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "revisions[*].rows.DL (accepted car revisions passed / not applicable)",
+     "value": "22 / 0",
+     "holds": true
+    },
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "revisions[*].rows.ID (accepted car revisions passed / not applicable)",
+     "value": "22 / 0",
+     "holds": true
+    },
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "revisions[*].rows.T2 (accepted car revisions passed / not applicable)",
+     "value": "22 / 0",
+     "holds": true
+    },
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "revisions[*].rows.T6 (accepted car revisions passed / not applicable)",
+     "value": "22 / 0",
+     "holds": true
+    },
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "revisions[*].rows.T8 (accepted car revisions passed / not applicable)",
+     "value": "22 / 0",
+     "holds": true
+    },
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "revisions[*].rows.T9 (accepted car revisions passed / not applicable)",
+     "value": "22 / 0",
+     "holds": true
+    },
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "revisions[*].rows.MT (accepted car revisions passed / not applicable)",
+     "value": "9 / 13",
+     "holds": true
+    },
+    {
+     "file": "evidence/DESTINATIONS.json",
+     "field": "blender.extents",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/DESTINATIONS.json",
+     "field": "blender.identities",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/DESTINATIONS.json",
+     "field": "blender.material_factors",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/DESTINATIONS.json",
+     "field": "blender.glazing_and_lamps",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/DESTINATIONS.json",
+     "field": "web.extents",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/DESTINATIONS.json",
+     "field": "web.identities",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/DESTINATIONS.json",
+     "field": "web.material_factors",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/DESTINATIONS.json",
+     "field": "web.glazing_and_lamps",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/DESTINATIONS.json",
+     "field": "unreal.extents",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/DESTINATIONS.json",
+     "field": "unreal.identities",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/DESTINATIONS.json",
+     "field": "unreal.material_factors",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/DESTINATIONS.json",
+     "field": "unreal.glazing_and_lamps",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/REGENERATE.json",
+     "field": "passed (a fresh checkout)",
+     "value": true,
+     "holds": true
+    }
+   ],
+   "pending_records": [
+    "evidence/review/REVIEW-RESULTS.json"
+   ],
+   "findings": [
+    "Unreal's rear capture shows streaks that Blender and the web viewer do not show on the same GLB (DESTINATIONS.json, unreal.observed), as in C280 to C282."
+   ]
+  },
+  {
+   "kind": "area",
+   "name": "Resources",
+   "outcome": "pending",
+   "reads": [
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "revisions[*].rows.RS (each request within 100,000 operations and 30,000 ms; each revision within its limits)",
+     "value": "22 passed of 22",
+     "holds": true
+    },
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "enclosure_revisions[*].rows.RS",
+     "value": "6 passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/READINESS-SEQUENCE.json",
+     "field": "resources",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/PRESERVATION.json",
+     "field": "limits.equal_at_both (no limit raised)",
+     "value": true,
+     "holds": true
+    }
+   ],
+   "pending_records": [
+    "evidence/review/REVIEW-RESULTS.json"
+   ],
+   "findings": []
+  },
+  {
+   "kind": "area",
+   "name": "Evidence",
+   "outcome": "pending",
+   "reads": [
+    {
+     "file": "evidence/SESSIONS.json",
+     "field": "counts.sessions",
+     "value": 5,
+     "holds": true
+    },
+    {
+     "file": "evidence/SESSIONS.json",
+     "field": "counts.tool_calls",
+     "value": 157,
+     "holds": true
+    },
+    {
+     "file": "evidence/SESSIONS.json",
+     "field": "counts.errors (listed by call in counts.by_session)",
+     "value": 4,
+     "holds": true
+    },
+    {
+     "file": "evidence/SESSIONS.json",
+     "field": "counts.refusals (listed by call in counts.by_session)",
+     "value": 2,
+     "holds": true
+    },
+    {
+     "file": "evidence/SESSIONS.json",
+     "field": "counts.rejected_candidates (listed by call in counts.by_session)",
+     "value": 1,
+     "holds": true
+    },
+    {
+     "file": "evidence/SESSIONS.json",
+     "field": "counts.not_found (listed by call in counts.by_session)",
+     "value": 0,
+     "holds": true
+    },
+    {
+     "file": "evidence/SESSIONS.json",
+     "field": "counts.interventions (listed by call in counts.by_session)",
+     "value": 0,
+     "holds": true
+    },
+    {
+     "file": "evidence/SESSIONS.json",
+     "field": "archive.verified_against_inventory",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/SESSIONS.json",
+     "field": "archive.places (two, one SHA-256)",
+     "value": [
+      "150653ee8c51",
+      "150653ee8c51"
+     ],
+     "holds": true
+    },
+    {
+     "file": "evidence/COVERAGE-JUDGED.json",
+     "field": "result (the second evaluation of the matrix)",
+     "value": "passed",
+     "holds": true
+    }
+   ],
+   "pending_records": [
+    "evidence/review/REVIEW-RESULTS.json"
+   ],
+   "findings": []
+  },
+  {
+   "kind": "area",
+   "name": "Review",
+   "outcome": "pending",
+   "reads": [],
+   "pending_records": [
+    "evidence/review/REVIEW-RESULTS.json"
+   ],
+   "findings": []
+  },
+  {
+   "kind": "exercise",
+   "name": "1. dependent dimension change",
+   "outcome": "pass",
+   "reads": [
+    {
+     "file": "evidence/EXERCISES.json",
+     "field": "exercises[0].passed",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "tasks.2 (the exercise's declared outcome, with its revisions' rows)",
+     "value": "passed",
+     "holds": true
+    }
+   ],
+   "pending_records": [],
+   "findings": []
+  },
+  {
+   "kind": "exercise",
+   "name": "2. component replacement",
+   "outcome": "pass",
+   "reads": [
+    {
+     "file": "evidence/EXERCISES.json",
+     "field": "exercises[1].passed",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "tasks.3 (the exercise's declared outcome, with its revisions' rows)",
+     "value": "passed",
+     "holds": true
+    }
+   ],
+   "pending_records": [],
+   "findings": []
+  },
+  {
+   "kind": "exercise",
+   "name": "3. localized appearance change",
+   "outcome": "pass",
+   "reads": [
+    {
+     "file": "evidence/EXERCISES.json",
+     "field": "exercises[2].passed",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "tasks.4 (the exercise's declared outcome, with its revisions' rows)",
+     "value": "passed",
+     "holds": true
+    }
+   ],
+   "pending_records": [],
+   "findings": []
+  },
+  {
+   "kind": "exercise",
+   "name": "4. invalid edit and recovery",
+   "outcome": "pass",
+   "reads": [
+    {
+     "file": "evidence/EXERCISES.json",
+     "field": "exercises[3].passed",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "tasks.5 (the exercise's declared outcome, with its revisions' rows)",
+     "value": "passed",
+     "holds": true
+    }
+   ],
+   "pending_records": [],
+   "findings": []
+  },
+  {
+   "kind": "exercise",
+   "name": "5. stale revision and recovery",
+   "outcome": "pass",
+   "reads": [
+    {
+     "file": "evidence/EXERCISES.json",
+     "field": "exercises[4].passed",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "tasks.6 (the exercise's declared outcome, with its revisions' rows)",
+     "value": "passed",
+     "holds": true
+    }
+   ],
+   "pending_records": [],
+   "findings": []
+  },
+  {
+   "kind": "exercise",
+   "name": "Two structural successes (REQ-021)",
+   "outcome": "pass",
+   "reads": [
+    {
+     "file": "evidence/EXERCISES.json",
+     "field": "structural_successes",
+     "value": [
+      1,
+      2,
+      4
+     ],
+     "holds": true
+    },
+    {
+     "file": "evidence/EXERCISES.json",
+     "field": "two_structural_successes",
+     "value": true,
+     "holds": true
+    }
+   ],
+   "pending_records": [],
+   "findings": []
+  },
+  {
+   "kind": "non-car",
+   "name": "The instrument enclosure (session 5)",
+   "outcome": "pass",
+   "reads": [
+    {
+     "file": "evidence/NONCAR.json",
+     "field": "passed.preview_delivered",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/NONCAR.json",
+     "field": "passed.width_edit",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/NONCAR.json",
+     "field": "passed.replacement",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/NONCAR.json",
+     "field": "passed.no_own_name_in_product_code_unread",
+     "value": true,
+     "holds": true
+    },
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "enclosure_revisions[*].rows (T2, GLB, normals, khronos, RS at every accepted revision)",
+     "value": {
+      "enclosure:T2": 6,
+      "enclosure:GLB": 6,
+      "enclosure:normals": 6,
+      "enclosure:khronos": 6,
+      "enclosure:RS": 6
+     },
+     "holds": true
+    },
+    {
+     "file": "evidence/RESULT-CHECKS.json",
+     "field": "tasks.7",
+     "value": "passed",
+     "holds": true
+    }
+   ],
+   "pending_records": [],
+   "findings": [
+    "A transfer check on one small object; no general support is claimed from it (NONCAR-TASK.md)."
+   ]
+  },
+  {
+   "kind": "matrix",
+   "name": "The coverage matrix: first evaluation, before any session (REQ-007)",
+   "outcome": "pass",
+   "reads": [
+    {
+     "file": "evidence/COVERAGE-READINESS.json",
+     "field": "counts",
+     "value": {
+      "missing": 0,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0,
+      "not applicable": 33,
+      "passed": 491
+     },
+     "holds": true
+    },
+    {
+     "file": "evidence/COVERAGE-READINESS.json",
+     "field": "result",
+     "value": "passed",
+     "holds": true
+    }
+   ],
+   "pending_records": [],
+   "findings": []
+  },
+  {
+   "kind": "matrix",
+   "name": "The coverage matrix: second evaluation, on every accepted revision of the judged sessions (REQ-007)",
+   "outcome": "pass",
+   "reads": [
+    {
+     "file": "evidence/COVERAGE-JUDGED.json",
+     "field": "counts",
+     "value": {
+      "missing": 0,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0,
+      "not applicable": 20,
+      "passed": 44
+     },
+     "holds": true
+    },
+    {
+     "file": "evidence/COVERAGE-JUDGED.json",
+     "field": "result",
+     "value": "passed",
+     "holds": true
+    }
+   ],
+   "pending_records": [],
+   "findings": []
+  },
+  {
+   "kind": "checks",
+   "name": "The required checks (TASK-038)",
+   "outcome": "pass",
+   "reads": [
+    {
+     "file": "evidence/CHECKS.json",
+     "field": "full",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/CHECKS.json",
+     "field": "notices",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/CHECKS.json",
+     "field": "other_checks_at_the_candidate[the conformance suite].result",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/CHECKS.json",
+     "field": "other_checks_at_the_candidate[the documentation verifier].result",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/CHECKS.json",
+     "field": "other_checks_at_the_candidate[tools/chat_workflow.py check].result",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/CHECKS.json",
+     "field": "other_checks_at_the_candidate[the scope's check tests].result",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/CHECKS.json",
+     "field": "other_checks_at_the_candidate[the session tooling's tests].result",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/CHECKS.json",
+     "field": "other_checks_at_the_candidate[the driver's documents step, run again after this scope's fix].result",
+     "value": "passed",
+     "holds": true
+    },
+    {
+     "file": "evidence/CHECKS.json",
+     "field": "other_checks_at_the_candidate[tools/check_authoring.py with the pinned Blender].result",
+     "value": "passed",
+     "holds": true
+    }
+   ],
+   "pending_records": [],
+   "findings": []
+  }
+ ],
+ "where_each_row_ran": {
+  "car:T2": {
+   "passed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [],
+   "reasons": {}
+  },
+  "car:T6": {
+   "passed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [],
+   "reasons": {}
+  },
+  "car:T8": {
+   "passed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [],
+   "reasons": {}
+  },
+  "car:T9": {
+   "passed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [],
+   "reasons": {}
+  },
+  "car:ID": {
+   "passed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [],
+   "reasons": {}
+  },
+  "car:DL": {
+   "passed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [],
+   "reasons": {}
+  },
+  "car:RS": {
+   "passed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [],
+   "reasons": {}
+  },
+  "car:GZ": {
+   "passed": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reasons": {
+    "no glazing stand on this revision": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "car:LP": {
+   "passed": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "reasons": {
+    "no lamps stand on this revision": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  "car:T3": {
+   "passed": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "reasons": {
+    "no wheels stand on this revision": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  "car:B2": {
+   "passed": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "reasons": {
+    "no wheels stand on this revision": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  "car:T1": {
+   "passed": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "reasons": {
+    "a partial revision (not every component is in place); the row judges the whole exterior, as at the scripted construction's partial revisions": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "car:T7": {
+   "passed": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "reasons": {
+    "a partial revision (not every component is in place); the row judges the whole exterior, as at the scripted construction's partial revisions": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "car:T10": {
+   "passed": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "reasons": {
+    "a partial revision (not every component is in place); the row judges the whole exterior, as at the scripted construction's partial revisions": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "car:E1": {
+   "passed": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "reasons": {
+    "a partial revision (not every component is in place); the row judges the whole exterior, as at the scripted construction's partial revisions": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "car:E2": {
+   "passed": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "reasons": {
+    "a partial revision (not every component is in place); the row judges the whole exterior, as at the scripted construction's partial revisions": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "car:B1": {
+   "passed": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "reasons": {
+    "a partial revision (not every component is in place); the row judges the whole exterior, as at the scripted construction's partial revisions": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "car:S1": {
+   "passed": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "reasons": {
+    "a partial revision (not every component is in place); the row judges the whole exterior, as at the scripted construction's partial revisions": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "car:O1": {
+   "passed": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "reasons": {
+    "a partial revision (not every component is in place); the row judges the whole exterior, as at the scripted construction's partial revisions": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "car:O2": {
+   "passed": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "reasons": {
+    "a partial revision (not every component is in place); the row judges the whole exterior, as at the scripted construction's partial revisions": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "car:G1": {
+   "passed": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "reasons": {
+    "a partial revision (not every component is in place); the row judges the whole exterior, as at the scripted construction's partial revisions": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "car:G2": {
+   "passed": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "reasons": {
+    "a partial revision (not every component is in place); the row judges the whole exterior, as at the scripted construction's partial revisions": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "car:SI": {
+   "passed": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "reasons": {
+    "a partial revision (not every component is in place); the row judges the whole exterior, as at the scripted construction's partial revisions": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "car:SB": {
+   "passed": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "reasons": {
+    "a partial revision (not every component is in place); the row judges the whole exterior, as at the scripted construction's partial revisions": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "car:MT": {
+   "passed": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "reasons": {
+    "a partial revision (not every component is in place); the row judges the whole exterior, as at the scripted construction's partial revisions": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "car:CB": {
+   "passed": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "reasons": {
+    "a partial revision (not every component is in place); the row judges the whole exterior, as at the scripted construction's partial revisions": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "car:CV": {
+   "passed": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "reasons": {
+    "a partial revision (not every component is in place); the row judges the whole exterior, as at the scripted construction's partial revisions": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "enclosure:T2": {
+   "passed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [],
+   "reasons": {}
+  },
+  "enclosure:GLB": {
+   "passed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [],
+   "reasons": {}
+  },
+  "enclosure:normals": {
+   "passed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [],
+   "reasons": {}
+  },
+  "enclosure:khronos": {
+   "passed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [],
+   "reasons": {}
+  },
+  "enclosure:RS": {
+   "passed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "failed": [],
+   "inconclusive": [],
+   "skipped": [],
+   "missing": [],
+   "not applicable": [],
+   "reasons": {}
+  }
+ }
+}

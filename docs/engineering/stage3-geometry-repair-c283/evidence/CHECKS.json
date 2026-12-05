@@ -1,0 +1,310 @@
+{
+ "schema": "ontokin.c283.checks/1",
+ "task": "TASK-038",
+ "requirement": "REQ-032",
+ "notices": {
+  "result": "passed",
+  "runs": {
+   "--full run": {
+    "run": "--full run",
+    "announced_utc": "2026-12-05T19:29:50Z",
+    "started_utc": "2026-12-05T19:29:52Z",
+    "message": "tools/check_local.py --full --timeout 14400 with C276_BLENDER at the pinned Blender 5.2.5, in the same checkout at 34faa7bb; about 35 minutes as in C282, headless (a message of its own; its time is the session record's timestamp of that message, 19:29:50.277Z; the run's start file reads 19:29:52Z)",
+    "announced_before_start": true
+   },
+   "Unreal start": {
+    "run": "Unreal start",
+    "announced_utc": "2026-12-05T18:30:03Z",
+    "started_utc": "2026-12-05T18:30:08Z",
+    "message": "The one Unreal Engine 5.8.4 import of the judged exterior through C278's route: an editor window for about a minute and a half, no physics (a message of its own; its time is the session record's timestamp of that message, 18:30:03.687Z; the launcher wrote 18:30:04Z beside it and the start at 18:30:08Z)",
+    "announced_before_start": true
+   },
+   "npm ci": {
+    "run": "npm ci",
+    "announced_utc": "2026-12-05T19:29:38Z",
+    "started_utc": "2026-12-05T19:29:40Z",
+    "message": "npm ci of the committed visual lock and Playwright's matching Chromium headless shell, through tools/bootstrap_local.py --profile visual-verification, in the fresh check checkout at 34faa7bb; a few minutes, nothing on screen (a message of its own; its time is the session record's timestamp of that message, 19:29:38.243Z; the run's start file reads 19:29:40Z)",
+    "announced_before_start": true
+   }
+  },
+  "rule": "each announced in a message of its own before it started (OWNER-DECISIONS.md, TASK-002)"
+ },
+ "full": {
+  "result": "passed",
+  "command": "PATH=<node@22>/bin:$PATH C276_BLENDER=<the pinned Blender 5.2.5> .venv/bin/python tools/check_local.py --full --timeout 14400 --output-dir ../OntoKin-local/c283/checks/driver-34faa7bb",
+  "candidate": {
+   "revision": "34faa7bbbadccbc40db344b14f0fbdcf4c9f00db",
+   "profile": "full",
+   "roles": [
+    "core",
+    "visual"
+   ],
+   "started_at": "2026-12-05T19:29:52.827738+00:00",
+   "finished_at": "2026-12-05T20:09:30.864718+00:00",
+   "duration_seconds": 2377.58,
+   "status": "failed",
+   "exit_code": 1,
+   "git_revision_unchanged": true,
+   "source_unchanged": true,
+   "python": "3.12.13",
+   "not_executed_steps": [],
+   "steps": {
+    "unit-tests": {
+     "status": "failed",
+     "seconds": 2172.081
+    },
+    "source": {
+     "status": "passed",
+     "seconds": 0.506
+    },
+    "agent": {
+     "status": "passed",
+     "seconds": 0.733
+    },
+    "construction": {
+     "status": "passed",
+     "seconds": 25.03
+    },
+    "surface": {
+     "status": "passed",
+     "seconds": 15.304
+    },
+    "impulse": {
+     "status": "passed",
+     "seconds": 39.36
+    },
+    "documents": {
+     "status": "failed",
+     "seconds": 2.399
+    },
+    "node-tools": {
+     "status": "passed",
+     "seconds": 0.086
+    },
+    "browser-ready": {
+     "status": "passed",
+     "seconds": 0.504
+    },
+    "prototype-build": {
+     "status": "passed",
+     "seconds": 0.049
+    },
+    "prototype-format": {
+     "status": "passed",
+     "seconds": 0.136
+    },
+    "surface-native-build": {
+     "status": "passed",
+     "seconds": 6.335
+    },
+    "surface-native-format": {
+     "status": "passed",
+     "seconds": 0.33
+    },
+    "surface-agent-build": {
+     "status": "passed",
+     "seconds": 42.042
+    },
+    "surface-agent-format": {
+     "status": "passed",
+     "seconds": 0.515
+    },
+    "impulse-agent-build": {
+     "status": "passed",
+     "seconds": 11.567
+    },
+    "impulse-agent-format": {
+     "status": "passed",
+     "seconds": 0.271
+    },
+    "viewer-build": {
+     "status": "passed",
+     "seconds": 0.493
+    },
+    "visual-build": {
+     "status": "passed",
+     "seconds": 5.182
+    },
+    "visual-format": {
+     "status": "passed",
+     "seconds": 0.151
+    },
+    "agent-demo-build": {
+     "status": "passed",
+     "seconds": 4.787
+    },
+    "agent-demo-format": {
+     "status": "passed",
+     "seconds": 0.152
+    },
+    "construction-demo-build": {
+     "status": "passed",
+     "seconds": 7.15
+    },
+    "construction-demo-format": {
+     "status": "passed",
+     "seconds": 0.152
+    },
+    "visual-browser": {
+     "status": "passed",
+     "seconds": 3.345
+    },
+    "agent-demo-browser": {
+     "status": "passed",
+     "seconds": 2.813
+    },
+    "construction-demo-browser": {
+     "status": "passed",
+     "seconds": 2.863
+    },
+    "surface-native-browser": {
+     "status": "passed",
+     "seconds": 2.585
+    },
+    "surface-agent-browser": {
+     "status": "passed",
+     "seconds": 3.894
+    },
+    "impulse-agent-browser": {
+     "status": "passed",
+     "seconds": 3.906
+    }
+   },
+   "unit_tests": {
+    "tests_run": 5421,
+    "skipped": 3,
+    "expected_failures": 0,
+    "executed_without_skips": 5418,
+    "complete_regression_passed": false
+   },
+   "unit_log_sha256": "sha256:db25f83657b1fd520c0e451535eb356704dd4ba4ec862ee1a740863d0d7e10b2",
+   "steps_not_passed": [
+    "documents",
+    "unit-tests"
+   ],
+   "tests": 5421,
+   "known_baseline": {
+    "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical": {
+     "status": "FAIL",
+     "reason": null
+    },
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_q01_actual_synthetic_meshes_load_in_both_libraries": {
+     "status": "skipped",
+     "reason": "Retained exact Node/readback dependencies are unavailable"
+    },
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_q03_actual_synthetic_rotations_load_in_both_libraries": {
+     "status": "skipped",
+     "reason": "Retained exact Node/readback dependencies are unavailable"
+    },
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_three_rejects_changed_synthetic_reference": {
+     "status": "skipped",
+     "reason": "Retained exact Node/readback dependencies are unavailable"
+    }
+   },
+   "new_failures_errors_or_skips": {},
+   "regressions": [],
+   "added_tests": {
+    "count": 18,
+    "not_passing": {}
+   },
+   "removed_tests": [],
+   "steps_failing_here_and_not_in_main": [],
+   "clean": true
+  },
+  "rerun_after_fix": null,
+  "baseline": {
+   "recorded_run_used": "the run at 30c1c378 (driver-30c1c378)",
+   "its_code_equals": "9f3fe480",
+   "code_equal": true,
+   "main_run": {
+    "revision": "30c1c3789d184d5999f0a8942c0a5958f0d555ee",
+    "started_at": "2026-12-04T07:29:57.684220+00:00",
+    "duration_seconds": 2184.323,
+    "status": "failed",
+    "unit_tests": {
+     "tests_run": 5403,
+     "skipped": 5,
+     "expected_failures": 0,
+     "executed_without_skips": 5398,
+     "complete_regression_passed": false
+    },
+    "unit_log_sha256": "sha256:89dbd62290d936770d31f80858ebc9fcdd2e8701c5e58f4924951f985e74f0b7",
+    "steps_not_passed": [
+     "documents",
+     "unit-tests"
+    ]
+   },
+   "tests": 5403
+  }
+ },
+ "other_checks_at_the_candidate": [
+  {
+   "name": "the conformance suite",
+   "revision": "34faa7bb",
+   "command": ".venv/bin/python -m ontokin conformance --output ../OntoKin-local/c283/checks/conformance-34faa7bb.json",
+   "result": "passed",
+   "detail": "43 of 43 cases, 694 assertions; bounded prototype evidence, not full core conformance",
+   "log": "OntoKin-local/c283/checks/conformance-34faa7bb.json",
+   "log_sha256": "sha256:85210d2c1bf91892673f4321f510ce277278596688dca2c986526b6a8a43f080"
+  },
+  {
+   "name": "the documentation verifier",
+   "revision": "34faa7bb, and 04501959",
+   "command": "python3 docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+   "result": "passed",
+   "detail": "34faa7bb: 29 sources verified, no failure. At 04501959 (the report and the audit) it failed on 8 links to RESULTS.md and evidence/CHECKS.json, which the next commit adds; to run again at the decision",
+   "log": "OntoKin-local/c283/checks/verify-reorganization-34faa7bb.log",
+   "log_sha256": "sha256:f91aa80a53f2fbf929b4435b5e354a0087cdfee083c4305df92eed5518c88219",
+   "superseded_by": "the documentation verifier at the decision",
+   "log_at_04501959": "OntoKin-local/c283/checks/verify-reorganization-04501959.log",
+   "log_at_04501959_sha256": "sha256:13da9be62d63ef44c3f6f69155842c2ba3d6b978e60b42c2bd9327cc1e267f34"
+  },
+  {
+   "name": "tools/chat_workflow.py check",
+   "revision": "04501959",
+   "command": ".venv/bin/python tools/chat_workflow.py check",
+   "result": "passed",
+   "detail": "Workflow structure passed (27 tasks). At 34faa7bb it failed: TASK-016's artifacts named directories, which the check reads as missing files once a task is done; fixed in f8f66acb (the task record names files)",
+   "log": "OntoKin-local/c283/checks/chat-workflow-04501959.log",
+   "log_sha256": "sha256:689fa7a2de360d6f8fec4128382e4450a11fedb46691bb345b49aeba9ff641f7",
+   "failed_first_at": "34faa7bb",
+   "failed_first_log": "OntoKin-local/c283/checks/chat-workflow-34faa7bb.log"
+  },
+  {
+   "name": "the scope's check tests",
+   "revision": "06269acc",
+   "command": ".venv/bin/python -B -m unittest discover -s docs/engineering/stage3-geometry-repair-c283/checks -p 'test_*.py' -v",
+   "result": "passed",
+   "detail": "78 tests, none skipped",
+   "log": "OntoKin-local/c283/checks/scope-tests-checks-06269acc.log",
+   "log_sha256": "sha256:a0e8e6317c5b3d8edea92eea9cd2bc6725c31cbd0a6d8fa43d3ccfbf3c6165b8"
+  },
+  {
+   "name": "the session tooling's tests",
+   "revision": "06269acc",
+   "command": ".venv/bin/python -B -m unittest discover -s docs/engineering/stage3-geometry-repair-c283/sessions -p 'test_*.py' -v",
+   "result": "passed",
+   "detail": "14 tests, none skipped",
+   "log": "OntoKin-local/c283/checks/scope-tests-sessions-06269acc.log",
+   "log_sha256": "sha256:57e0f99b5aece835cff000492b1063238d64d83a0e24bd1cd43187c3fbf6988b"
+  },
+  {
+   "name": "the driver's documents step, run again after this scope's fix",
+   "revision": "34faa7bb's workspace with docs/workflow/tasks/C283/PLAN.md as fixed in the next commit",
+   "command": ".venv/bin/python -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py, in a copy of driver-34faa7bb/workspace with the fixed PLAN.md (the copy removed afterwards)",
+   "result": "passed",
+   "log": "OntoKin-local/c283/checks/documents-rerun/documents.log",
+   "log_sha256": "sha256:da2ef0bd9ea5e5dc0b13cba15e7f59d3befbecc8e02796926d29ef837165eaab",
+   "detail": "The driver's documents step failed on one link: docs/workflow/tasks/C283/PLAN.md to the plan tracker, which the driver's isolated workspace does not copy (it copies the source directories, not Implementation_Plans/). The recorded run used as main's baseline (30c1c378) shows the same failure for C282's PLAN.md, but that was C282's own; C282 fixed it in 645a5c79 and main passes the job. The failure is therefore new and this scope's own, not a baseline: the link is now the path as code, as C282 did, and the step passes."
+  },
+  {
+   "name": "tools/check_authoring.py with the pinned Blender",
+   "revision": "34faa7bb",
+   "command": ".venv/bin/python tools/check_authoring.py --blender <the pinned Blender 5.2.5>",
+   "result": "passed",
+   "detail": "Focused subset passed in 1261.4 s (interface-and-adapter, parametric, render-framing, render-normals, render), 2026-12-05T20:10:27Z to 20:31:29Z",
+   "log": "OntoKin-local/c283/checks/check-authoring-34faa7bb.log",
+   "log_sha256": "sha256:38befd949dd48d4bc1787f3b9a1798fd7135d2636b4f77270f82910875b226d6"
+  }
+ ]
+}
