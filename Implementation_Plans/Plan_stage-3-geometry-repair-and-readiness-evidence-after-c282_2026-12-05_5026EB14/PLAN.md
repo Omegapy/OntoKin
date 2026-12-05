@@ -7,13 +7,13 @@
 | Field | Value |
 | --- | --- |
 | Plan ID | `PLAN-20261205-5026EB14` |
-| Status | `ready` |
-| Status reason | The owner approved this plan with its 19 decisions as written on 2026-12-04 ('I approve'), for revision 1 as presented; revision 2 records that approval. Readiness authorizes no execution, which needs the owner's separate instruction for this exact plan. |
-| Revision | 3 |
+| Status | `retired` |
+| Status reason | Retired on the owner's instruction of 2026-12-05 ('Retire it'), chosen over recording about 400 per-criterion evidence records in this tracker. C283 executed this plan through integration as development (opening records 439b464e; PR317 merged at 42f890d2 under the lease of 2d90451e; closing records at 6042eb7d). Stage 3's gate passes and comparison readiness is reached (docs/engineering/stage3-geometry-repair-c283/DECISION.md, final after the independent reviewer's third reading); every requirement REQ-001 to REQ-034 is met except REQ-030, which was not triggered (docs/engineering/stage3-geometry-repair-c283/REQUIREMENTS-AUDIT.md). The tracker was never moved to in_progress; the execution record is the task record docs/workflow/tasks/C283/task.json with the scope's audit and independent review. |
+| Revision | 4 |
 | Created | 2026-12-05T04:08:31.545962Z |
-| Updated | 2026-12-05T04:28:15.508842Z |
+| Updated | 2026-12-05T21:29:41.282648Z |
 | Initial record IDs | SRC-001, SRC-002, REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009, REQ-010, REQ-011, REQ-012, REQ-013, REQ-014, REQ-015, REQ-016, REQ-017, REQ-018, REQ-019, REQ-020, REQ-021, REQ-022, REQ-023, REQ-024, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-030, REQ-031, REQ-032, REQ-033, REQ-034, DEC-001, DEC-002, DEC-003, DEC-004, DEC-005, DEC-006, DEC-007, DEC-008, DEC-009, DEC-010, DEC-011, DEC-012, DEC-013, DEC-014, DEC-015, DEC-016, DEC-017, DEC-018, DEC-019, PHASE-001, PHASE-002, PHASE-003, PHASE-004, PHASE-005, PHASE-006, PHASE-007, PHASE-008, PHASE-009, TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-010, TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021, TASK-022, TASK-023, TASK-024, TASK-025, TASK-026, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031, TASK-032, TASK-033, TASK-034, TASK-035, TASK-036, TASK-037, TASK-038, TASK-039, TASK-040, TASK-041, TASK-042, TASK-043, TASK-044 |
-| Canonical SHA-256 | `345fc376022ba88a9a1046ada2799c32a9b8aa32310726671cec1df72a1426c9` |
+| Canonical SHA-256 | `43992232b0bdadcfbbdb52ca72a7c7df2c3c6d2bea67c7ea15ea7d7357ea5ea8` |
 | Managed directory | `Plan_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-05_5026EB14` |
 
 ## Objective
@@ -265,8 +265,8 @@ Inspected: 2026-12-04T21:04:12-07:00
 
 | Field | Value |
 | --- | --- |
-| Checked revision | 3 |
-| Checked at | 2026-12-05T04:28:15.508842Z |
+| Checked revision | 4 |
+| Checked at | 2026-12-05T21:29:41.282648Z |
 | Result | `pass` |
 
 | Finding | Severity | Status | Code | Targets | Message |
@@ -280,3 +280,4 @@ Inspected: 2026-12-04T21:04:12-07:00
 | 1 | 2026-12-05T04:08:31.545962Z | `TO-IP-001` | PLAN-20261205-5026EB14, SRC-001, SRC-002, REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009, REQ-010, REQ-011, REQ-012, REQ-013, REQ-014, REQ-015, REQ-016, REQ-017, REQ-018, REQ-019, REQ-020, REQ-021, REQ-022, REQ-023, REQ-024, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-030, REQ-031, REQ-032, REQ-033, REQ-034, DEC-001, DEC-002, DEC-003, DEC-004, DEC-005, DEC-006, DEC-007, DEC-008, DEC-009, DEC-010, DEC-011, DEC-012, DEC-013, DEC-014, DEC-015, DEC-016, DEC-017, DEC-018, DEC-019, PHASE-001, PHASE-002, PHASE-003, PHASE-004, PHASE-005, PHASE-006, PHASE-007, PHASE-008, PHASE-009, TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-010, TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021, TASK-022, TASK-023, TASK-024, TASK-025, TASK-026, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031, TASK-032, TASK-033, TASK-034, TASK-035, TASK-036, TASK-037, TASK-038, TASK-039, TASK-040, TASK-041, TASK-042, TASK-043, TASK-044 | None -> draft | Created the initial tracked implementation-plan draft. | Current explicit create operation for this project root. |
 | 2 | 2026-12-05T04:27:51.036560Z | `TO-IP-004` | PLAN-20261205-5026EB14, DEC-001, DEC-002, DEC-003, DEC-004, DEC-005, DEC-006, DEC-007, DEC-008, DEC-009, DEC-010, DEC-011, DEC-012, DEC-013, DEC-014, DEC-015, DEC-016, DEC-017, DEC-018, DEC-019 | draft -> draft | Record the owner's approval of DEC-001 to DEC-019 as written. | The owner's answer 'I approve' on 2026-12-04 to the question whether the plan PLAN-20261205-5026EB14 at revision 1 is approved with its 19 decisions as written. |
 | 3 | 2026-12-05T04:28:15.508842Z | `TO-IP-008` | PLAN-20261205-5026EB14 | draft -> ready | The owner approved this plan with its 19 decisions as written on 2026-12-04 ('I approve'), for revision 1 as presented; revision 2 records that approval. Readiness authorizes no execution, which needs the owner's separate instruction for this exact plan. | Current explicit confirmed lifecycle instruction for the exact plan revision. |
+| 4 | 2026-12-05T21:29:41.282648Z | `TO-IP-008` | PLAN-20261205-5026EB14 | ready -> retired | Retired on the owner's instruction of 2026-12-05 ('Retire it'), chosen over recording about 400 per-criterion evidence records in this tracker. C283 executed this plan through integration as development (opening records 439b464e; PR317 merged at 42f890d2 under the lease of 2d90451e; closing records at 6042eb7d). Stage 3's gate passes and comparison readiness is reached (docs/engineering/stage3-geometry-repair-c283/DECISION.md, final after the independent reviewer's third reading); every requirement REQ-001 to REQ-034 is met except REQ-030, which was not triggered (docs/engineering/stage3-geometry-repair-c283/REQUIREMENTS-AUDIT.md). The tracker was never moved to in_progress; the execution record is the task record docs/workflow/tasks/C283/task.json with the scope's audit and independent review. | Current explicit confirmed lifecycle instruction for the exact plan revision. |

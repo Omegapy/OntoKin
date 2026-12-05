@@ -7,7 +7,7 @@
 | Plan | `PLAN-20261205-5026EB14` |
 | Phase status | `planned` |
 | Depends on | PHASE-002 |
-| Canonical revision | 3 |
+| Canonical revision | 4 |
 
 ## Objective
 
