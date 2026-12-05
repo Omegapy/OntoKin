@@ -1,0 +1,1847 @@
+{
+  "schema_version": 1,
+  "id": "C283",
+  "title": "Stage 3: geometry repair and readiness evidence after C282",
+  "intent": "Repair the four defects that kept C282 from passing stage 3's gate (the opening at the car's closing ends, the visual check that could not fail, the enclosure's tessellation and the loft's seam defect), prove readiness by one executable coverage matrix and an independent review before any model session, then have a model build the corrected exterior and carry out the five exercises and the non-car task afresh, and reach one independently reviewed decision among three outcomes, boxed at three working days (TRD-20261204-09AA7216, PLAN-20261205-5026EB14).",
+  "status": "in_progress",
+  "execution_mode": "local",
+  "owner": "c283-d1c6b106f136",
+  "branch": "work/c283-geometry-repair",
+  "base_sha": "9f3fe480797246c4612661d74e81fe20513bec0b",
+  "base_observation": "Observed with git ls-remote --heads origin at about 2026-12-05T04:28Z (2026-12-04 21:28 America/Denver): main at this revision as the only remote head; the clone's main was fast-forwarded from 0aa39fe8 to it, keeping the untracked requirements document, the untracked plan tracker and both modified indexes; no open pull request; one open issue, 314 (C282). The base is the revision that the requirements document and the plan cite (9f3fe480), so no file that they cite differs between the two. The opening records are committed on main directly above it (DEC-004).",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "description": "Work starts in local mode under scope records of its own, after the owner's selection",
+      "acceptance": "All 3 acceptance criteria of REQ-001 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-002",
+      "description": "One bounded scope, boxed at three working days at most, with a readiness checkpoint before any model run",
+      "acceptance": "All 2 acceptance criteria of REQ-002 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-003",
+      "description": "C282's outcome and evidence are preserved, and the new result belongs to the new candidate",
+      "acceptance": "All 4 acceptance criteria of REQ-003 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-004",
+      "description": "Issue 314 is reconciled with the closed scope",
+      "acceptance": "All 2 acceptance criteria of REQ-004 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-005",
+      "description": "One executable coverage matrix states the whole acceptance contract",
+      "acceptance": "All 4 acceptance criteria of REQ-005 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-006",
+      "description": "A missing, skipped or inconclusive required result blocks readiness",
+      "acceptance": "All 3 acceptance criteria of REQ-006 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-007",
+      "description": "The matrix is applied twice",
+      "acceptance": "All 2 acceptance criteria of REQ-007 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-008",
+      "description": "The car's closing ends hold no unintended opening",
+      "acceptance": "All 4 acceptance criteria of REQ-008 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-009",
+      "description": "A geometric check answers whether an intended boundary is closed",
+      "acceptance": "All 4 acceptance criteria of REQ-009 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-010",
+      "description": "The visual check detects bright and dark lines, and an undetected control makes it inconclusive",
+      "acceptance": "All 3 acceptance criteria of REQ-010 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-011",
+      "description": "The views cover both closing ends, and the camera and the measure are declared before the fresh run",
+      "acceptance": "All 4 acceptance criteria of REQ-011 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-012",
+      "description": "An opening that begins at a closed profile's first knot tessellates",
+      "acceptance": "All 4 acceptance criteria of REQ-012 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-013",
+      "description": "The enclosure's tessellation meets the unchanged 1.0 mm bound",
+      "acceptance": "All 3 acceptance criteria of REQ-013 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-014",
+      "description": "The independent deviation bound is part of the preparation of every prepared object",
+      "acceptance": "All 3 acceptance criteria of REQ-014 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-015",
+      "description": "Repairs are general where the defect is general",
+      "acceptance": "All 3 acceptance criteria of REQ-015 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-016",
+      "description": "The complete scripted sequence runs through the real public interface before any model session",
+      "acceptance": "All 3 acceptance criteria of REQ-016 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-017",
+      "description": "The readiness record establishes six results before any model session",
+      "acceptance": "All 6 acceptance criteria of REQ-017 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-018",
+      "description": "An independent reviewer examines the readiness evidence and the images before any model session",
+      "acceptance": "All 4 acceptance criteria of REQ-018 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-019",
+      "description": "The candidate is frozen before the first judged session",
+      "acceptance": "All 4 acceptance criteria of REQ-019 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-020",
+      "description": "A session allowance of the scope's own, authorized by the owner before the first session",
+      "acceptance": "All 4 acceptance criteria of REQ-020 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-021",
+      "description": "The model constructs the exterior and carries out the five exercises afresh",
+      "acceptance": "All 3 acceptance criteria of REQ-021 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-022",
+      "description": "The non-car task is performed afresh through the same interface",
+      "acceptance": "All 3 acceptance criteria of REQ-022 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-023",
+      "description": "The unchanged criteria judge every accepted revision",
+      "acceptance": "All 4 acceptance criteria of REQ-023 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-024",
+      "description": "Fresh deliveries reproduce the accepted source, with every required destination observation",
+      "acceptance": "All 4 acceptance criteria of REQ-024 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-025",
+      "description": "The repaired geometry stays within the unchanged limits, and its margin is measured",
+      "acceptance": "All 4 acceptance criteria of REQ-025 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-026",
+      "description": "Every judged attempt is in the result record, and one result table is derived from it",
+      "acceptance": "All 2 acceptance criteria of REQ-026 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-027",
+      "description": "A separate reviewer rebuilds the result and reruns the decisive checks",
+      "acceptance": "All 2 acceptance criteria of REQ-027 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-028",
+      "description": "Effort is recorded in five separate categories as the work is done",
+      "acceptance": "All 4 acceptance criteria of REQ-028 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-029",
+      "description": "The scope ends with one technical decision among three outcomes",
+      "acceptance": "All 4 acceptance criteria of REQ-029 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-030",
+      "description": "A miss closes the scope with the achieved result and the specific blocker",
+      "acceptance": "All 3 acceptance criteria of REQ-030 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-031",
+      "description": "GOAL's invariants hold, contracts are versioned by compatibility, and the core stays dependency-free",
+      "acceptance": "All 3 acceptance criteria of REQ-031 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-032",
+      "description": "The required checks run, main's known failures are classified and not repaired, and long runs are announced",
+      "acceptance": "All 4 acceptance criteria of REQ-032 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-033",
+      "description": "Reviewed work is integrated under the lease, with outputs outside Git and regeneration verified",
+      "acceptance": "All 2 acceptance criteria of REQ-033 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    },
+    {
+      "id": "REQ-034",
+      "description": "Results are described within their limits, and deferred work does not start",
+      "acceptance": "All 2 acceptance criteria of REQ-034 in TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md (revision 2), which states the requirement in full.",
+      "status": "not_done",
+      "evidence": []
+    }
+  ],
+  "plan": [
+    {
+      "id": "TASK-001",
+      "phase": "PHASE-001",
+      "title": "Startup report, the clone at the remote main, task identity and task record",
+      "requirements": [
+        "REQ-001",
+        "REQ-002"
+      ],
+      "depends_on": [],
+      "status": "not_done",
+      "artifacts": [
+        "docs/workflow/tasks/C283/REQUIREMENTS.md",
+        "docs/workflow/tasks/C283/PLAN.md",
+        "docs/workflow/tasks/C283/task.json",
+        "docs/workflow/tasks/C283/SESSION.md"
+      ],
+      "planned_targets": [
+        "docs/workflow/tasks/C283/REQUIREMENTS.md",
+        "docs/workflow/tasks/C283/PLAN.md",
+        "docs/workflow/tasks/C283/task.json",
+        "docs/workflow/tasks/C283/SESSION.md"
+      ],
+      "acceptance": [
+        "The task record names execution mode `local`, the base revision with its `git ls-remote` observation, and this document's ID, revision and SHA-256.",
+        "The opening record lists every difference between the base revision and `9f3fe480797246c4612661d74e81fe20513bec0b` in a file that this document cites, or says that there is none.",
+        "No task record, branch or worktree for the scope exists before the owner's selection. The approval of this document is not that selection.",
+        "The plan states the box in working days as a scope-control limit. The task record says how a working day is counted, and counts the days used."
+      ],
+      "verification": [
+        "git ls-remote --heads origin; git status --short --branch; git worktree list; git branch -a",
+        "git merge --ff-only origin/main in the main checkout, then git status: the requirements document and the plan tracker are still present",
+        "tools/doctor_local.py and tools/chat_workflow.py check with the new worktree's .venv/bin/python",
+        "git diff --stat between 9f3fe480 and the base for the files that the requirements document cites"
+      ]
+    },
+    {
+      "id": "TASK-002",
+      "phase": "PHASE-001",
+      "title": "The owner's decisions in one message",
+      "requirements": [
+        "REQ-020",
+        "REQ-032"
+      ],
+      "depends_on": [
+        "TASK-001"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/OWNER-DECISIONS.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/OWNER-DECISIONS.md"
+      ],
+      "acceptance": [
+        "OWNER-DECISIONS.md records each question as it was put and each answer in the owner's words with its date, before the action that the answer permits.",
+        "The authorization names the number of sessions, the split and the ceilings. Nothing of C282's allowance is counted.",
+        "No model session starts and no launcher runs against a model before the authorization is recorded."
+      ],
+      "verification": [
+        "Read OWNER-DECISIONS.md against the messages of the session",
+        "git log order: the record's commit precedes MODEL-SESSIONS.md and every session"
+      ]
+    },
+    {
+      "id": "TASK-003",
+      "phase": "PHASE-001",
+      "title": "Opening records on main under the lease, and the scope issue",
+      "requirements": [
+        "REQ-001",
+        "REQ-033"
+      ],
+      "depends_on": [
+        "TASK-001",
+        "TASK-002"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "STATUS.md",
+        "docs/workflow/CURRENT.json",
+        "TRDs",
+        "Implementation_Plans",
+        "docs/workflow/tasks/C283"
+      ],
+      "planned_targets": [
+        "STATUS.md",
+        "docs/workflow/CURRENT.json",
+        "TRDs/",
+        "Implementation_Plans/",
+        "docs/workflow/tasks/C283/",
+        "The scope issue of C283 on GitHub"
+      ],
+      "acceptance": [
+        "Main holds one records-only commit that names C283 in STATUS and CURRENT and adds the requirements document, the plan tracker, both indexes and the task record; its parent is the observed base.",
+        "The documentation verifier and the workflow check pass on the resulting main, and the lease is released in the same record.",
+        "The scope issue names the requirements document, the plan, the task record, the branch, the box and the session allowance as the owner authorized it."
+      ],
+      "verification": [
+        "python3 docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+        ".venv/bin/python tools/chat_workflow.py check",
+        "git ls-remote --heads origin after the push",
+        "gh issue view of the new scope issue"
+      ]
+    },
+    {
+      "id": "TASK-004",
+      "phase": "PHASE-001",
+      "title": "Issue 314 reconciled with C282's closing records",
+      "requirements": [
+        "REQ-004"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/workflow/tasks/C283/SESSION.md"
+      ],
+      "planned_targets": [
+        "GitHub issue 314",
+        "docs/workflow/tasks/C283/SESSION.md"
+      ],
+      "acceptance": [
+        "Issue 314 is closed with a comment which says that C282 is complete, that stage 3's gate is not passed, and where the decision, the report and the audit are.",
+        "The opening record of this scope names that comment. No file of C282's directory or task record changes for it."
+      ],
+      "verification": [
+        "gh issue view 314: state closed, with the comment",
+        "git diff --stat between the base and the head for docs/engineering/stage3-static-exterior-c282 and docs/workflow/tasks/C282: empty"
+      ]
+    },
+    {
+      "id": "TASK-005",
+      "phase": "PHASE-001",
+      "title": "Preservation baseline",
+      "requirements": [
+        "REQ-003"
+      ],
+      "depends_on": [
+        "TASK-001"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/BASELINE.json",
+        "docs/engineering/stage3-geometry-repair-c283/checks/preservation.py"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/BASELINE.json",
+        "docs/engineering/stage3-geometry-repair-c283/checks/preservation.py"
+      ],
+      "acceptance": [
+        "evidence/BASELINE.json lists, for the base revision, the tree hashes of the directories of C279, C280, C281 and C282 under docs/engineering and of each project under examples/authoring.",
+        "C282's judged revision, delivered at the base revision, has the GLB `abb80e81…f0bf` and the sidecar `ffa460fc…c643` that C282's report records."
+      ],
+      "verification": [
+        "git ls-tree for each preserved path at the base revision",
+        "a fresh delivery of C282's evidence/judged-bundle.json compared with the digests in C282's REPORT.md and evidence/OUTPUTS.json"
+      ]
+    },
+    {
+      "id": "TASK-006",
+      "phase": "PHASE-001",
+      "title": "The effort record, opened before the work",
+      "requirements": [
+        "REQ-028"
+      ],
+      "depends_on": [
+        "TASK-001"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/EFFORT.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/EFFORT.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/EFFORT.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/EFFORT.json"
+      ],
+      "acceptance": [
+        "EFFORT.md names the five categories and the rule that an entry is written when its work ends, with its start, its end and who did it.",
+        "The opening work is entered under its category before the next task starts."
+      ],
+      "verification": [
+        "Read EFFORT.md: every entry has a category, a start, an end and an actor",
+        "git log: each entry's commit follows the work that it records"
+      ]
+    },
+    {
+      "id": "TASK-007",
+      "phase": "PHASE-002",
+      "title": "The coverage matrix, its script and its focused test",
+      "requirements": [
+        "REQ-005",
+        "REQ-006",
+        "REQ-007"
+      ],
+      "depends_on": [
+        "TASK-005"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/COVERAGE.json",
+        "docs/engineering/stage3-geometry-repair-c283/COVERAGE.md",
+        "docs/engineering/stage3-geometry-repair-c283/checks/coverage.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/test_coverage.py"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/COVERAGE.json",
+        "docs/engineering/stage3-geometry-repair-c283/COVERAGE.md",
+        "docs/engineering/stage3-geometry-repair-c283/checks/coverage.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/test_coverage.py"
+      ],
+      "acceptance": [
+        "The matrix is committed before the scripted sequence of REQ-016 runs. A record maps each requirement of T282 that has an unmet line (T282 REQ-004, REQ-005, REQ-008, REQ-009, REQ-012, REQ-021, REQ-024, REQ-026, REQ-027, REQ-029, REQ-031 and REQ-038) to its entries, or says why the line needs none in this scope.",
+        "The matrix holds at least these configurations of the car: every state that an exercise starts from or reaches, the ends of each admitted range, and the wheelbase of 2,600 mm with an overall height of 1,450 mm and a crown clearance of 60 mm. It holds the enclosure at its starting width, after its width edit and after its replacement.",
+        "The matrix covers at least these checks: every row of the criteria record at each of these configurations and states; both closing ends, by the geometric check and by the visual check, at every configuration of the car; each partial assembly on which glazing, lamps or wheels already stand, with the rows that judge them; the bytes of every inspection that the construction and the exercises need; the execution resources of REQ-025; and each destination observation of REQ-024.",
+        "Each entry names the evidence file and the field in which its result must appear.",
+        "A committed script evaluates the matrix against the evidence files and gives each entry one state: passed, failed, missing, skipped, inconclusive, or not applicable with its reason. Its overall result is a pass only when every entry is passed or not applicable.",
+        "A focused test shows that the script reports no pass when an evidence file or field is absent, when a check was skipped, and when a result is inconclusive."
+      ],
+      "verification": [
+        "the scope's checks/test_coverage.py with -v: an absent file, an absent field, a skipped check and an inconclusive result each give no pass",
+        "Read COVERAGE.md against C282's DECISION.md, section Unmet requirements, and against the missing records that C282's REQUIREMENTS-AUDIT.md names",
+        "git log order: the matrix's commit precedes the first evidence of the scripted sequence"
+      ]
+    },
+    {
+      "id": "TASK-008",
+      "phase": "PHASE-002",
+      "title": "Design note and probe: the closing repair, with an early measurement",
+      "requirements": [
+        "REQ-008",
+        "REQ-015",
+        "REQ-025"
+      ],
+      "depends_on": [
+        "TASK-005"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/CLOSING-REPAIR.md",
+        "docs/engineering/stage3-geometry-repair-c283/checks/closing_probes.py",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/CLOSING-PROBES.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/EARLY-MEASURES.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/CLOSING-REPAIR.md",
+        "docs/engineering/stage3-geometry-repair-c283/checks/closing_probes.py",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/CLOSING-PROBES.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/EARLY-MEASURES.json"
+      ],
+      "acceptance": [
+        "A design note says what changed in the construction and why no opening remains at the closing ends. The repair does not consist of a narrower gap, another camera or another threshold.",
+        "A product change that the repair needs follows REQ-015 and REQ-031.",
+        "evidence/EARLY-MEASURES.json gives, for the selected candidate on the assembled exterior, the counted operations of each construction action, of each exercise's edit, of a replacement and of an export beside 100,000, and the tessellation units, the triangles, the mesh memory and the GLB size beside their limits.",
+        "Every value is within its limit, or the candidate is made lighter and measured again. If no candidate that closes both ends fits the ordinary ceiling, the owner is told the measured counts and the choices in plain words before any further work on the components.",
+        "A need to raise a limit stops the work on that point and is reported as a blocker under REQ-030."
+      ],
+      "verification": [
+        "the probe's renders of both closing ends for each candidate and for C282's construction, with one camera for each compared pair",
+        "C279's counting harness, as C282's measure/early_measures.py uses it, on the assembled copy with the candidate",
+        "Read the limits at the base and in the worktree: 100,000 operations, 30,000 ms and the tessellation limits are equal"
+      ]
+    },
+    {
+      "id": "TASK-009",
+      "phase": "PHASE-002",
+      "title": "The seam case specified before it is implemented",
+      "requirements": [
+        "REQ-012",
+        "REQ-031"
+      ],
+      "depends_on": [
+        "TASK-005"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/parametric-geometry/SPECIFICATION.md",
+        "docs/engineering/stage3-geometry-repair-c283/SEAM-REPAIR.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/parametric-geometry/SPECIFICATION.md",
+        "docs/engineering/stage3-geometry-repair-c283/SEAM-REPAIR.md"
+      ],
+      "acceptance": [
+        "The parametric specification says that such an opening is valid, and the change is recorded with its compatibility decision under REQ-031. A refusal with a diagnostic does not meet this requirement.",
+        "Each product change is specified before it is implemented and is recorded with its compatibility decision. Its specification, examples, diagnostics and conformance evidence change together."
+      ],
+      "verification": [
+        "git log order: the specification's commit precedes the backend's",
+        "Read the change entry: no public identifier, sidecar field or contract version changes unless the entry gives the compatibility reason"
+      ]
+    },
+    {
+      "id": "TASK-010",
+      "phase": "PHASE-003",
+      "title": "The seam repair in the loft backend",
+      "requirements": [
+        "REQ-012",
+        "REQ-015",
+        "REQ-031"
+      ],
+      "depends_on": [
+        "TASK-009"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "ontokin/parametric/backend.py",
+        "tests/test_parametric_seam_opening.py"
+      ],
+      "planned_targets": [
+        "ontokin/parametric/backend.py",
+        "tests/test_parametric_seam_opening.py"
+      ],
+      "acceptance": [
+        "A regression case builds one loft from one closed profile in each cyclic order of its knots that the validation admits, the order that starts at the opening's first knot included. Every such order is accepted, and none ends in `OKA-E-INTERNAL`.",
+        "The case profile of C282's enclosure, written from `front-low`, is accepted through the public interface and delivers a GLB, where it failed with `OKA-E-INTERNAL` at planning.",
+        "A source that meets none of the repaired cases keeps its delivered bytes and its meaning, as REQ-003 requires."
+      ],
+      "verification": [
+        "the new focused test module with -v, each cyclic order named in its output",
+        "tools/check_authoring.py, and a delivery of C282's judged bundle compared with its recorded digests"
+      ]
+    },
+    {
+      "id": "TASK-011",
+      "phase": "PHASE-003",
+      "title": "The regression case compared on the delivered geometry",
+      "requirements": [
+        "REQ-012",
+        "REQ-031"
+      ],
+      "depends_on": [
+        "TASK-010"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "tests/test_parametric_seam_opening.py",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/SEAM-CASES.json"
+      ],
+      "planned_targets": [
+        "tests/test_parametric_seam_opening.py",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/SEAM-CASES.json"
+      ],
+      "acceptance": [
+        "The case compares the orders on the delivered geometry. The surfaces agree within the existing tolerance of row T6, 0.00001 m, and each delivery has the opening's boundary curves at the same places.",
+        "The independent GLB checker passes on each order's delivery, with free edges only on declared boundary curves.",
+        "evidence/SEAM-CASES.json gives, for each order, the acceptance, the largest distance between the delivered surfaces, the places of the opening's four curves and the checker's result."
+      ],
+      "verification": [
+        "tools/verify_parametric_glb.py with the sidecar on each order's delivery",
+        "the comparison's largest distance against 0.00001 m"
+      ]
+    },
+    {
+      "id": "TASK-012",
+      "phase": "PHASE-004",
+      "title": "The reusable geometric check of intended boundaries",
+      "requirements": [
+        "REQ-009",
+        "REQ-015"
+      ],
+      "depends_on": [
+        "TASK-008"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "tools/parametric_boundary_check.py",
+        "tests/test_parametric_boundary_check.py"
+      ],
+      "planned_targets": [
+        "tools/parametric_boundary_check.py",
+        "tests/test_parametric_boundary_check.py"
+      ],
+      "acceptance": [
+        "The check imports only the Python standard library and reads nothing but the GLB, the sidecar and the declaration. A search of its source finds no class, component or parameter name of the car's or the enclosure's projects.",
+        "On C282's judged exterior, with both closing ends declared as intended to close, the check reports an opening at each end. On the selected candidate of TASK-008 it reports none.",
+        "The check reports the intentional openings that the criteria record names, and counts none of them as a failure.",
+        "Its focused tests cover a closed boundary, an open one, an intentional opening and a declaration that names a boundary that the delivery does not have, and they are seen to run."
+      ],
+      "verification": [
+        "tests/test_parametric_boundary_check.py with -v",
+        "the check on C282's judged GLB and on the delivery of the probe's selected candidate"
+      ]
+    },
+    {
+      "id": "TASK-013",
+      "phase": "PHASE-004",
+      "title": "The visual check of the closing ends: measure, cameras and controls",
+      "requirements": [
+        "REQ-010",
+        "REQ-011"
+      ],
+      "depends_on": [
+        "TASK-008"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/checks/line_visibility.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/test_line_visibility.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/closing_views.py"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/checks/line_visibility.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/test_line_visibility.py",
+        "docs/engineering/stage3-geometry-repair-c283/checks/closing_views.py"
+      ],
+      "acceptance": [
+        "On synthetic images, the measure fails a candidate with a bright line and a candidate with a dark line, each of the strength that the criteria record declares as detectable. Given a control in which no defect can be detected, it reports the measurement as inconclusive.",
+        "The measure never passes a candidate on the ground that the control shows nothing.",
+        "On renders of C282's judged construction the measure detects the bright line at both closing ends, and on the same construction without its closure strips it detects the dark slot, under every declared framing. A framing in which a control is not detected is changed before the criteria record is committed, not after.",
+        "The driver renders the candidate and its controls with one camera for each compared set, and its record binds every image to its revision, GLB, camera and renderer."
+      ],
+      "verification": [
+        "the scope's checks/test_line_visibility.py with -v",
+        "the driver on C282's judged bundle and its two controls at 2,600 mm and 2,700 mm"
+      ]
+    },
+    {
+      "id": "TASK-014",
+      "phase": "PHASE-004",
+      "title": "The corrected exterior: generator, assembled copy, starting project and its record",
+      "requirements": [
+        "REQ-008",
+        "REQ-003",
+        "REQ-021"
+      ],
+      "depends_on": [
+        "TASK-008",
+        "TASK-012"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/checks/exterior_source.py",
+        "examples/authoring/closed-exterior-engineering",
+        "examples/authoring/closed-exterior",
+        "docs/engineering/stage3-geometry-repair-c283/PREPARED-PROJECT.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/checks/exterior_source.py",
+        "examples/authoring/closed-exterior-engineering/",
+        "examples/authoring/closed-exterior/",
+        "docs/engineering/stage3-geometry-repair-c283/PREPARED-PROJECT.md"
+      ],
+      "acceptance": [
+        "PREPARED-PROJECT.md lists every difference of the corrected exterior's two projects from `examples/authoring/static-exterior` and `examples/authoring/static-exterior-engineering`, each with the requirement that needed it.",
+        "The starting project's `car` holds no component, and no prepared component contains the exterior. The bundle's SHA-256 and program revision are recorded.",
+        "The geometric check of TASK-012 reports no opening at either closing end of the assembled copy, and the existing closure rows G1, G2 and SI and the independent GLB checker pass on it.",
+        "`examples/authoring/static-exterior` and `examples/authoring/static-exterior-engineering` keep their bytes."
+      ],
+      "verification": [
+        "the generator's --check: the written projects equal its output",
+        "git diff --stat for C282's two exterior projects: empty",
+        "tools/parametric_boundary_check.py and tools/verify_parametric_glb.py on the assembled copy's delivery"
+      ]
+    },
+    {
+      "id": "TASK-015",
+      "phase": "PHASE-004",
+      "title": "The corrected enclosure, with the bound in its scripted assembly",
+      "requirements": [
+        "REQ-013",
+        "REQ-014",
+        "REQ-003",
+        "REQ-022"
+      ],
+      "depends_on": [
+        "TASK-005"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/checks/enclosure_source.py",
+        "examples/authoring/instrument-enclosure-fine",
+        "docs/engineering/stage3-geometry-repair-c283/NONCAR-TASK.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/ENCLOSURE-ASSEMBLY.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/checks/enclosure_source.py",
+        "examples/authoring/instrument-enclosure-fine/",
+        "docs/engineering/stage3-geometry-repair-c283/NONCAR-TASK.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/ENCLOSURE-ASSEMBLY.json"
+      ],
+      "acceptance": [
+        "`tools/parametric_deviation_bound.py` passes for every region of every part of the enclosure in each state that the non-car task reaches: assembled, widened to 300 mm, and with the knob replaced.",
+        "With the selected setting, the complete path from source to export passes for the whole enclosure: the independent GLB checker, the normal rows, the Khronos validator and the limits of row RS.",
+        "The record gives the selected divisions, the bounds that they produce and the reason for the selection.",
+        "The task sheet says what differs from C282's task sheet, or that nothing does.",
+        "`examples/authoring/instrument-enclosure` keeps its bytes, and the record lists every difference of the new project from it."
+      ],
+      "verification": [
+        "tools/parametric_deviation_bound.py with the GLB on the assembled, the widened and the replaced revision",
+        "the scope's enclosure_source.py --assemble: its record names the bound, the GLB checker, the normal rows, the Khronos validator and row RS for each state"
+      ]
+    },
+    {
+      "id": "TASK-016",
+      "phase": "PHASE-004",
+      "title": "The scope's checks and session tools, adapted from C282",
+      "requirements": [
+        "REQ-014",
+        "REQ-023",
+        "REQ-032",
+        "REQ-003"
+      ],
+      "depends_on": [
+        "TASK-014",
+        "TASK-015"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/checks",
+        "docs/engineering/stage3-geometry-repair-c283/sessions",
+        "docs/engineering/stage3-geometry-repair-c283/measure",
+        "docs/engineering/stage3-geometry-repair-c283/unreal",
+        "docs/engineering/stage3-geometry-repair-c283/regenerate.py"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/checks/",
+        "docs/engineering/stage3-geometry-repair-c283/sessions/",
+        "docs/engineering/stage3-geometry-repair-c283/measure/",
+        "docs/engineering/stage3-geometry-repair-c283/unreal/",
+        "docs/engineering/stage3-geometry-repair-c283/regenerate.py"
+      ],
+      "acceptance": [
+        "The adapted scripts can run, in the scripted sequence, every row that judges a delivery of the judged sessions, and the matrix names each of these rows.",
+        "The scope's own tests are seen to run, not skip, in the verbose log.",
+        "The rows on deliveries run GZ, LP, T3 and B2 on each partial revision on which the part that they judge stands, and record for each row the revisions at which it ran.",
+        "C282's scripts keep their bytes.",
+        "A record lists every difference between each corrected prepared project and the project of C282 that it derives from, each with the requirement of this document that needed it."
+      ],
+      "verification": [
+        "the scope's check and session-tool tests with -v, none skipped",
+        "git diff --stat for docs/engineering/stage3-static-exterior-c282: empty"
+      ]
+    },
+    {
+      "id": "TASK-017",
+      "phase": "PHASE-005",
+      "title": "The criteria record",
+      "requirements": [
+        "REQ-019",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-023"
+      ],
+      "depends_on": [
+        "TASK-012",
+        "TASK-013",
+        "TASK-014",
+        "TASK-015",
+        "TASK-016"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/CRITERIA.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/BOUNDARIES.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/CRITERIA.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/BOUNDARIES.json"
+      ],
+      "acceptance": [
+        "Before the scripted sequence runs, the criteria record names every boundary of the exterior that is intended to close and every intentional opening. It names both closing ends as intended to close over their whole height, from the crown through the lower rounding to the floor. It names the rest of the floor's centre line as one or the other, with the reason.",
+        "Before the scripted sequence runs, the criteria record states what the check reads, how it measures an opening, and its threshold.",
+        "The criteria record gives each camera, each measured region and the measure with its threshold, and its commit precedes the first render of the scripted sequence.",
+        "The criteria record takes over the eight areas, the visual rubric, the rows with their thresholds, the declarations of the exercises and the task sheet of C282's criteria record. It lists every difference from that record with its reason. The existing tolerance rows keep their values.",
+        "The criteria record keeps the rubric's criterion on openings in C282's words, and keeps the rules of section 6 of C282's record on interventions, manual repairs, a session that reaches a ceiling, the contingency session and a change of the interface."
+      ],
+      "verification": [
+        "Compare the record with C282's CRITERIA.md and read the list of differences",
+        "git log order: the record's commit precedes the first render and the first evidence of the scripted sequence"
+      ]
+    },
+    {
+      "id": "TASK-018",
+      "phase": "PHASE-005",
+      "title": "The exercise declarations and the configuration record",
+      "requirements": [
+        "REQ-021",
+        "REQ-005",
+        "REQ-019"
+      ],
+      "depends_on": [
+        "TASK-017"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/EXERCISE-DECLARATIONS.json",
+        "docs/engineering/stage3-geometry-repair-c283/CONFIGURATIONS.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/EXERCISE-DECLARATIONS.json",
+        "docs/engineering/stage3-geometry-repair-c283/CONFIGURATIONS.md"
+      ],
+      "acceptance": [
+        "The declarations of the exercises are computed for the corrected project before the first session and are part of the frozen criteria record.",
+        "CONFIGURATIONS.md lists every state of the car that an exercise starts from or reaches, the ends of each admitted range, the wheelbase of 2,600 mm with an overall height of 1,450 mm and a crown clearance of 60 mm, and the enclosure's three states. Its commit precedes the scripted sequence.",
+        "Each configuration and state of the record has its entries in the matrix."
+      ],
+      "verification": [
+        "the scope's checks/exercise_declarations.py --check",
+        "Compare CONFIGURATIONS.md with the matrix's configurations",
+        "git log order: the record's commit precedes the readiness evidence"
+      ]
+    },
+    {
+      "id": "TASK-019",
+      "phase": "PHASE-005",
+      "title": "The scripted sequence of the car at every configuration",
+      "requirements": [
+        "REQ-016",
+        "REQ-014",
+        "REQ-008",
+        "REQ-009",
+        "REQ-017",
+        "REQ-025"
+      ],
+      "depends_on": [
+        "TASK-018",
+        "TASK-011"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-RUN.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-INSPECTIONS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-MEASURES.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/BOUNDARY-CHECKS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-RUN.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-INSPECTIONS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-MEASURES.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/BOUNDARY-CHECKS.json"
+      ],
+      "acceptance": [
+        "The sequence uses only operations of the public interface, on the production code that the adapter serves. It is no model session and counts against no session allowance.",
+        "Every revision that the sequence reaches is delivered fresh as GLB and sidecar and is judged by every row that the matrix names for it, the partial assemblies included.",
+        "The sequence reaches every configuration of the matrix, among them each state that an exercise starts from or reaches, the ends of each admitted range, and the wheelbase of 2,600 mm with a crown clearance of 60 mm.",
+        "The scripted sequence of REQ-016 runs the bound at every configuration of the car and in every state of the enclosure that the matrix names, and each bound is at most 1.0 mm.",
+        "The geometric check passes at both closing ends at every configuration of the car in the matrix.",
+        "Its control, the same exterior with the repair removed, fails the check at both closing ends at every configuration of the car in the matrix.",
+        "Safe editing: in the scripted sequence the invalid edit and the stale edit are refused with the accepted revision and its artifacts unchanged, and the preservation row PR passes after each valid edit against its declaration.",
+        "evidence/READINESS-MEASURES.json gives the counted operations and the elapsed time of every request of the sequence, and the tessellation units, the triangles, the mesh memory, the GLB size and the largest tool result of every revision, each beside its limit of row RS. Every value is within its limit.",
+        "The record holds the bytes of an inspection of each named component and of each parameter that an exercise edits, at each configuration, against 16,384 bytes.",
+        "Every other row that judges a delivery of the judged sessions also runs in the scripted sequence."
+      ],
+      "verification": [
+        "the scope's checks/configurations.py at every configuration, with the partial assemblies",
+        "tools/parametric_boundary_check.py on each delivery and on its control",
+        "C279's counting harness for each request of the sequence"
+      ]
+    },
+    {
+      "id": "TASK-020",
+      "phase": "PHASE-005",
+      "title": "The closing-end views and the visual check at every configuration",
+      "requirements": [
+        "REQ-010",
+        "REQ-011",
+        "REQ-008",
+        "REQ-017"
+      ],
+      "depends_on": [
+        "TASK-019"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/CLOSING-VIEWS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/CLOSING-VIEWS.json",
+        "Images under ../OntoKin-local/c283/closing-views/"
+      ],
+      "acceptance": [
+        "At every declared framing and at every configuration of the car in the matrix, an acceptable control passes, and each deliberately defective control, the bright one and the dark one, is detected. A framing or configuration at which a defective control is not detected has the state inconclusive in the matrix.",
+        "Matched views, with one camera and one scale for each pair, show both closing ends before the repair, in C282's construction, and after it. They are made at every configuration of the car in the matrix, among them the wheelbase of 2,600 mm with a crown clearance of 60 mm.",
+        "By the measure of REQ-010, no view of the repaired exterior shows a line or slot at either closing end at any configuration, and the host's reading of enlarged crops of both ends agrees.",
+        "A change of a camera, a region or the measure after the first render is recorded with the owner's decision, and the earlier results are kept.",
+        "The geometric check of REQ-009 and the views of REQ-011 pass at both closing ends at every configuration of the car in the matrix."
+      ],
+      "verification": [
+        "the scope's checks/closing_views.py at every configuration",
+        "Read the record: one camera within each compared set, and a state for every framing and configuration"
+      ]
+    },
+    {
+      "id": "TASK-021",
+      "phase": "PHASE-005",
+      "title": "The scripted sequence of the non-car task",
+      "requirements": [
+        "REQ-016",
+        "REQ-013",
+        "REQ-014",
+        "REQ-017"
+      ],
+      "depends_on": [
+        "TASK-018",
+        "TASK-011"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/ENCLOSURE-ASSEMBLY.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/NONCAR-READINESS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/ENCLOSURE-ASSEMBLY.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/NONCAR-READINESS.json"
+      ],
+      "acceptance": [
+        "Each state of the enclosure in the matrix is reached through operations of the public interface and is delivered fresh as GLB and sidecar.",
+        "The independent deviation bound is at most 1.0 mm for every region of every part in each state, and the delivery rows, the GLB checker, the normal rows, the Khronos validator and row RS pass.",
+        "The matrix holds an entry for the bound at each of these, so that a run that was left out shows as missing under REQ-006."
+      ],
+      "verification": [
+        "the scope's enclosure_source.py --assemble with the bound",
+        "Compare the matrix's entries for the enclosure with the record"
+      ]
+    },
+    {
+      "id": "TASK-022",
+      "phase": "PHASE-005",
+      "title": "The first evaluation of the matrix and the readiness record",
+      "requirements": [
+        "REQ-017",
+        "REQ-006",
+        "REQ-007",
+        "REQ-025"
+      ],
+      "depends_on": [
+        "TASK-019",
+        "TASK-020",
+        "TASK-021"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/READINESS.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/COVERAGE-READINESS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-VIEWS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/READINESS.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/COVERAGE-READINESS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/READINESS-VIEWS.json"
+      ],
+      "acceptance": [
+        "The readiness record holds the first evaluation of the matrix, made before any session, and its overall result is a pass.",
+        "Correct closing construction: the geometric check of REQ-009 and the views of REQ-011 pass at every configuration of the car in the matrix.",
+        "Qualified visual check: REQ-010 holds at every declared framing and at every configuration of the car in the matrix, with no measurement inconclusive.",
+        "Certified geometry: the independent deviation bounds of REQ-014 are at most 1.0 mm for every configuration of the car and every state of the enclosure.",
+        "Complete coverage and acceptable resource use: the script of REQ-006 reports a pass, and REQ-025 holds for the whole sequence.",
+        "The record also gives the host's preliminary visual assessment and says that it is the host's assessment, not the gate's judgment. No model session starts while one of the six results lacks a passing verdict.",
+        "The readiness record gives the counted operations and the elapsed time of every request of the scripted sequence. For every revision it gives the tessellation units, the triangles, the mesh memory, the GLB size and the largest tool result. Each value stands beside its limit of row RS.",
+        "Every value is within its limit. The record states the margin of the largest request under 100,000 operations, beside C282's 95,176."
+      ],
+      "verification": [
+        "the scope's checks/coverage.py on the readiness evidence: every entry is passed or not applicable with its reason",
+        "Read READINESS.md's six verdicts against the evidence files"
+      ]
+    },
+    {
+      "id": "TASK-023",
+      "phase": "PHASE-005",
+      "title": "The independent readiness review",
+      "requirements": [
+        "REQ-018",
+        "REQ-006"
+      ],
+      "depends_on": [
+        "TASK-022"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/readiness-review/VIEW-NOTES.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/readiness-review/REVIEW.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/readiness-review/REVIEW-RESULTS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/readiness-review/RESPONSE.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/readiness-review/VIEW-NOTES.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/readiness-review/REVIEW.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/readiness-review/REVIEW-RESULTS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/readiness-review/RESPONSE.md"
+      ],
+      "acceptance": [
+        "The record of the readiness review names the reviewer, the inspected commit, the evidence files and the images that were read, and gives a verdict for each of the six results of REQ-017.",
+        "The reviewer records what the images of both closing ends show before it reads the host's assessment of them.",
+        "Every mandatory finding is closed by a change, after which the affected checks run again and the reviewer reads the changed parts again, or by the owner's recorded decision. The first model session starts only after the record states acceptance.",
+        "A self-review does not meet this requirement.",
+        "Each entry that is not applicable carries its reason in the matrix, and the reviewer of REQ-018 reads these reasons."
+      ],
+      "verification": [
+        "git log order: the view notes' commit precedes the review record's",
+        "Read REVIEW-RESULTS.json: acceptance stated, with no mandatory finding open"
+      ]
+    },
+    {
+      "id": "TASK-024",
+      "phase": "PHASE-006",
+      "title": "The freeze record, the record before the sessions and the launcher",
+      "requirements": [
+        "REQ-019",
+        "REQ-020"
+      ],
+      "depends_on": [
+        "TASK-023",
+        "TASK-002"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/MODEL-SESSIONS.md",
+        "docs/engineering/stage3-geometry-repair-c283/sessions/INSTRUCTIONS-1-body.md",
+        "docs/engineering/stage3-geometry-repair-c283/sessions/INSTRUCTIONS-2-detail.md",
+        "docs/engineering/stage3-geometry-repair-c283/sessions/INSTRUCTIONS-3-edits.md",
+        "docs/engineering/stage3-geometry-repair-c283/sessions/INSTRUCTIONS-4-recoveries.md",
+        "docs/engineering/stage3-geometry-repair-c283/sessions/INSTRUCTIONS-5-enclosure.md",
+        "docs/engineering/stage3-geometry-repair-c283/sessions/launch_session.py"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/MODEL-SESSIONS.md",
+        "docs/engineering/stage3-geometry-repair-c283/sessions/INSTRUCTIONS-1-body.md",
+        "docs/engineering/stage3-geometry-repair-c283/sessions/INSTRUCTIONS-2-detail.md",
+        "docs/engineering/stage3-geometry-repair-c283/sessions/INSTRUCTIONS-3-edits.md",
+        "docs/engineering/stage3-geometry-repair-c283/sessions/INSTRUCTIONS-4-recoveries.md",
+        "docs/engineering/stage3-geometry-repair-c283/sessions/INSTRUCTIONS-5-enclosure.md",
+        "docs/engineering/stage3-geometry-repair-c283/sessions/launch_session.py"
+      ],
+      "acceptance": [
+        "A record committed before the first session holds the SHA-256 of each prepared project's bundle, of each file of the criteria record, of the matrix and of each check script. It also holds the interface's identifier with one hash of its tool list, schemas, card and help, and the budgets of REQ-020.",
+        "No model session can read or write the criteria record or the matrix: a session's only tool source is the adapter, which serves the session's project and nothing of the repository.",
+        "The plan proposes the allowance with its split and its reasons. A record made before the first session names the model, the client and its version, the settings that the client exposes, how a session starts, what a session can see besides the interface, and the owner's authorization with its date and its ceiling.",
+        "That record gives each session's ceilings on tokens, elapsed seconds and tool calls. It names the measured sessions that each ceiling is derived from, and says for each ceiling whether the launcher enforces it or the account checks it afterwards.",
+        "The launcher refuses a limit above the authorized one and refuses to start when the served interface hash differs from the frozen one. Its tests are seen to run, not skip."
+      ],
+      "verification": [
+        "claude --version and the launcher's dry run for each session",
+        "the scope's sessions tests with -v",
+        "Read the instructions: no tool call and no component path or value for the construction beyond what the criteria record declares"
+      ]
+    },
+    {
+      "id": "TASK-025",
+      "phase": "PHASE-006",
+      "title": "Session 1: the body panels",
+      "requirements": [
+        "REQ-021"
+      ],
+      "depends_on": [
+        "TASK-024"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json"
+      ],
+      "planned_targets": [
+        "Raw session records under ../OntoKin-local/c283/sessions/session-1/",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json"
+      ],
+      "acceptance": [
+        "From the session's starting revision to its last accepted revision, the source changes only through the model's public tool calls. The store reads and the adapter's log show it.",
+        "Each body panel of the session's last accepted revision was added by a tool call of the model, and the starting revision held none.",
+        "The session ends within its ceilings, or the account records it as stopped by a ceiling."
+      ],
+      "verification": [
+        "the scope's sessions/verify_session.py, which reads the store read-only",
+        "the adapter's log: every action on the project is a tool call"
+      ]
+    },
+    {
+      "id": "TASK-026",
+      "phase": "PHASE-006",
+      "title": "Session 2: glazing, lamps and wheels",
+      "requirements": [
+        "REQ-021"
+      ],
+      "depends_on": [
+        "TASK-025"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json"
+      ],
+      "planned_targets": [
+        "Raw session records under ../OntoKin-local/c283/sessions/session-2/",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json"
+      ],
+      "acceptance": [
+        "The session's last accepted revision holds every component that the criteria record names, each under a stable identity of its own, and each was added by a tool call of the model in this scope's sessions.",
+        "The session ends within its ceilings, or the account records it as stopped by a ceiling."
+      ],
+      "verification": [
+        "the scope's sessions/verify_session.py on the continued store",
+        "the adapter's log: every action on the project is a tool call"
+      ]
+    },
+    {
+      "id": "TASK-027",
+      "phase": "PHASE-006",
+      "title": "Session 3: the dimension change, the replacement and the appearance change",
+      "requirements": [
+        "REQ-021"
+      ],
+      "depends_on": [
+        "TASK-026"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json"
+      ],
+      "planned_targets": [
+        "Raw session records under ../OntoKin-local/c283/sessions/session-3/",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json"
+      ],
+      "acceptance": [
+        "The session record shows the three declared requests accepted, each against the revision that the one before it produced.",
+        "The model obtains a comparable pair of previews for the dimension edit, and the account quotes what the model says it can judge from the pair.",
+        "The revision accepted at the end of the third exercise is the judged revision that MODEL-SESSIONS.md declared before the sessions."
+      ],
+      "verification": [
+        "the scope's sessions/verify_session.py on the continued store",
+        "the event stream for the delivered pair of images and the model's statement about it"
+      ]
+    },
+    {
+      "id": "TASK-028",
+      "phase": "PHASE-006",
+      "title": "Session 4: the invalid edit and the stale revision",
+      "requirements": [
+        "REQ-021"
+      ],
+      "depends_on": [
+        "TASK-027"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json"
+      ],
+      "planned_targets": [
+        "Raw session records under ../OntoKin-local/c283/sessions/session-4/",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json"
+      ],
+      "acceptance": [
+        "The session record shows the refusal of the invalid edit with a diagnostic that says what is wrong. The accepted revision and its artifacts are the same before and after it, and the refused candidate is never accepted.",
+        "The session record shows the refusal of the stale edit naming the current accepted revision, with the accepted revision and its artifacts unchanged.",
+        "Each recovery is accepted."
+      ],
+      "verification": [
+        "the scope's sessions/verify_session.py: the accepted revision is the same before and after each refusal",
+        "the adapter's log for the two refusals and their codes"
+      ]
+    },
+    {
+      "id": "TASK-029",
+      "phase": "PHASE-006",
+      "title": "Session 5: the non-car task",
+      "requirements": [
+        "REQ-022"
+      ],
+      "depends_on": [
+        "TASK-024"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json"
+      ],
+      "planned_targets": [
+        "Raw session records under ../OntoKin-local/c283/sessions/session-5/",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json"
+      ],
+      "acceptance": [
+        "One judged session performs the task through the frozen interface that serves the car's sessions, and its record holds the same interface hash.",
+        "The session record shows a preview delivered to the model and the declared construction, width edit and replacement accepted."
+      ],
+      "verification": [
+        "the scope's sessions/verify_session.py on the enclosure's store",
+        "the session record's interface hash against the car sessions'"
+      ]
+    },
+    {
+      "id": "TASK-030",
+      "phase": "PHASE-006",
+      "title": "The account, the ledger and the archive",
+      "requirements": [
+        "REQ-026",
+        "REQ-020",
+        "REQ-021",
+        "REQ-033",
+        "REQ-034",
+        "REQ-019"
+      ],
+      "depends_on": [
+        "TASK-028",
+        "TASK-029"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/ACCOUNT.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/ACCOUNT.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/SESSIONS.json",
+        "../OntoKin-local/c283/archive/"
+      ],
+      "acceptance": [
+        "The account gives, for each session, every tool call with its name, the bytes of its result, its duration and its outcome. It marks every call that returned an error, was refused or was repeated, with what the model did next.",
+        "A script derives the counts of sessions, tool calls, errors, refusals, rejected candidates and interventions from the raw session records, and the counts in the result record equal them.",
+        "The ledger lists every session of the scope. A failed, repeated or interrupted session counts against the allowance, and the ledger never passes it. If the authorization includes a contingency session, the record says beforehand what it may be used for.",
+        "No API key is read or used. A scripted client is no model session. The committed account holds no account identifier, email address or home-directory path.",
+        "No result of C282's sessions is counted as a result of this scope.",
+        "A record lists side by side what the host supplied and what the model constructed, and says that the host designed every surface and component.",
+        "The raw records are archived in two places with one SHA-256, and the archive is verified file by file against its inventory.",
+        "Every judged session is served the one frozen interface, and each session's record holds the hash that it was served. No model session can read or write the criteria record or the matrix."
+      ],
+      "verification": [
+        "the scope's sessions/session_entry.py and session_counts.py from the raw records, and their tests with -v",
+        "Extract the archive and compare it with its inventory",
+        "Search the committed account for an account identifier, an email address or a home-directory path"
+      ]
+    },
+    {
+      "id": "TASK-031",
+      "phase": "PHASE-007",
+      "title": "Judged deliveries and every row on every accepted revision",
+      "requirements": [
+        "REQ-023",
+        "REQ-024",
+        "REQ-025",
+        "REQ-009"
+      ],
+      "depends_on": [
+        "TASK-030"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/EXTERIOR-CHECKS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/DEVIATION-BOUNDS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/CONTROLS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/MEASURES.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/judged-bundle.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/EXTERIOR-CHECKS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/DEVIATION-BOUNDS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/CONTROLS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/MEASURES.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/judged-bundle.json"
+      ],
+      "acceptance": [
+        "For each revision that a judged session accepted, two fresh deliveries are byte-identical and equal to the session store's, and each sidecar names its revision and its GLB.",
+        "Every row that applies to a partial revision runs on it: the rows of glazing, lamps and wheels from the first revision on which such a part stands. The result table says for each row at which revisions it ran.",
+        "Each decisive check's control fails as declared at the judged revision, in every framing and configuration that the criteria record requires for it. A control that does not fail there is reported as it is, and its check does not pass.",
+        "The check passes at both closing ends at every configuration of the car in the matrix, and at every accepted revision of the judged sessions on which the closing ends exist.",
+        "The measures of row RS are recorded for every request and revision of the judged sessions, each beside its limit.",
+        "The independent deviation bound is at most 1.0 mm at every accepted revision, or each failure is reported with its value. No result is called exact geometry."
+      ],
+      "verification": [
+        "the scope's checks/judged_checks.py on a copy of the session store",
+        "tools/verify_parametric_glb.py, tools/parametric_deviation_bound.py, tools/parametric_boundary_check.py and the Khronos validator with Three.js on each delivery",
+        "the scope's checks/controls.py at the judged revision"
+      ]
+    },
+    {
+      "id": "TASK-032",
+      "phase": "PHASE-007",
+      "title": "Preservation comparisons of the exercises",
+      "requirements": [
+        "REQ-021"
+      ],
+      "depends_on": [
+        "TASK-031"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/EXERCISES.json",
+        "docs/engineering/stage3-geometry-repair-c283/EXERCISES.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/EXERCISES.json",
+        "docs/engineering/stage3-geometry-repair-c283/EXERCISES.md"
+      ],
+      "acceptance": [
+        "The acceptance of T282 REQ-014 to REQ-020 and of T282 REQ-022 holds for the new candidate and its sessions.",
+        "After each exercise, a comparison that reads the stored source and the delivered artifacts directly shows each expected change and each preserved property. A difference in either direction is reported as a finding and is judged by the criteria record's rule.",
+        "The record lists every edit of the sequence with its outcome and counts the successful ones that exercised a declared dependency or component structure."
+      ],
+      "verification": [
+        "the scope's checks/exercises.py and compare_revisions.py for each exercise",
+        "Read each difference from the declaration as a finding"
+      ]
+    },
+    {
+      "id": "TASK-033",
+      "phase": "PHASE-007",
+      "title": "Views, the visual check at the accepted revisions and the Director's assessment",
+      "requirements": [
+        "REQ-023",
+        "REQ-010",
+        "REQ-011"
+      ],
+      "depends_on": [
+        "TASK-031"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/VIEWS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/CLOSING-VIEWS-JUDGED.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/VISUAL-ASSESSMENT.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/VIEWS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/CLOSING-VIEWS-JUDGED.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/VISUAL-ASSESSMENT.md"
+      ],
+      "acceptance": [
+        "The acceptance of T282 REQ-029 and REQ-030 holds for the new candidate, with the geometric check of REQ-009 and the visual check of REQ-010 among the decisive checks.",
+        "The Director records what each view shows before giving a verdict, and no measurement passes a visual judgment.",
+        "No view of the repaired exterior shows a line or slot at either closing end, by the measure of REQ-010 and by the reading of the views under REQ-023.",
+        "Each view and highlight-line image is bound to its revision, GLB, settings, camera and renderer, and each judged before-and-after pair shares one framing.",
+        "A line or band that the numerical rows pass is tested with controlled renders before it is called a defect."
+      ],
+      "verification": [
+        "the scope's checks/judged_views.py and closing_views.py with their binding records",
+        "Read VISUAL-ASSESSMENT.md: an observation stands before each verdict"
+      ]
+    },
+    {
+      "id": "TASK-034",
+      "phase": "PHASE-007",
+      "title": "Destinations, with every required observation",
+      "requirements": [
+        "REQ-024",
+        "REQ-032"
+      ],
+      "depends_on": [
+        "TASK-031"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/DESTINATIONS.json",
+        "docs/engineering/stage3-geometry-repair-c283/unreal"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/DESTINATIONS.json",
+        "docs/engineering/stage3-geometry-repair-c283/unreal/",
+        "Destination outputs under ../OntoKin-local/c283/"
+      ],
+      "acceptance": [
+        "The acceptance of T282 REQ-031 holds for the new candidate.",
+        "The destinations record holds, for each of the three destinations, the extents, the identities and the material factors as read in that destination, and how the glazing and the lamps show. An observation that a destination cannot give is recorded as not obtainable with its reason, and the matrix marks it not applicable with that reason.",
+        "The streaks that the Unreal renders of C280 to C282 show are reported again if they appear.",
+        "The owner is told before the Unreal editor starts, under REQ-032. No engine physics enters the scope."
+      ],
+      "verification": [
+        "the scope's checks/write_destinations.py and unreal/run_import.py",
+        "Read DESTINATIONS.json: the extents, the identities and the factors of each of the three destinations, each present or marked not obtainable with its reason"
+      ]
+    },
+    {
+      "id": "TASK-035",
+      "phase": "PHASE-007",
+      "title": "The non-car result",
+      "requirements": [
+        "REQ-022"
+      ],
+      "depends_on": [
+        "TASK-030"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/NONCAR.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/NONCAR.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/NONCAR-CHECKS.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/NONCAR.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/NONCAR.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/NONCAR-CHECKS.json"
+      ],
+      "acceptance": [
+        "The acceptance of T282 REQ-027 holds for the new candidate. The fresh GLB and sidecar of every revision that the session accepted pass the applicable artifact checks, the independent bound T2 of 1.0 mm among them.",
+        "The records call the result a transfer check on one small object and claim no general support from it.",
+        "The store read shows the declared changes and the preserved properties of the width edit and of the replacement, and the record never reads the model's report."
+      ],
+      "verification": [
+        "the scope's checks/noncar.py on a copy of the session's store",
+        "tools/parametric_deviation_bound.py on each accepted revision's delivery"
+      ]
+    },
+    {
+      "id": "TASK-036",
+      "phase": "PHASE-007",
+      "title": "The second evaluation of the matrix",
+      "requirements": [
+        "REQ-007",
+        "REQ-026"
+      ],
+      "depends_on": [
+        "TASK-031",
+        "TASK-032",
+        "TASK-033",
+        "TASK-034",
+        "TASK-035"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/COVERAGE-JUDGED.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/COVERAGE-JUDGED.json"
+      ],
+      "acceptance": [
+        "The readiness record holds the first evaluation, made before any session. The result record holds the second, made on every revision that a judged session accepted, the partial revisions included.",
+        "The second evaluation uses the same script and the matrix as frozen under REQ-019. An entry that applies to only one of the two evaluations says so.",
+        "Every entry has one of the six states, and an entry that is missing, skipped or inconclusive is shown with that state."
+      ],
+      "verification": [
+        "the scope's checks/coverage.py on the judged evidence",
+        "the matrix's SHA-256 against the freeze record"
+      ]
+    },
+    {
+      "id": "TASK-037",
+      "phase": "PHASE-008",
+      "title": "Outputs, regeneration and preservation",
+      "requirements": [
+        "REQ-033",
+        "REQ-003",
+        "REQ-031",
+        "REQ-015",
+        "REQ-025"
+      ],
+      "depends_on": [
+        "TASK-036"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/OUTPUTS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/REGENERATE.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/PRESERVATION.json",
+        "docs/engineering/stage3-geometry-repair-c283/regenerate.py"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/OUTPUTS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/REGENERATE.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/PRESERVATION.json",
+        "docs/engineering/stage3-geometry-repair-c283/regenerate.py"
+      ],
+      "acceptance": [
+        "A preservation record shows that `docs/engineering/stage3-static-exterior-c282/`, the directories of C279 to C281 under `docs/engineering/` and every existing project under `examples/authoring/` are byte-identical between the base revision and the candidate.",
+        "C282's judged revision, delivered again at the candidate, has the GLB and the sidecar that R282 records for it, `abb80e81…f0bf` and `ffa460fc…c643`. A difference is reported with its cause and is decided under REQ-031 before integration.",
+        "No binary output is tracked.",
+        "`dependencies = []` holds at the candidate. No expectation, tolerance or frozen evidence file is changed to make a test pass.",
+        "No Boolean kernel, Manifold or OpenCASCADE enters, and `dependencies = []` holds at the candidate.",
+        "A manifest lists every kept output under `../OntoKin-local/c283/` with its size, SHA-256, command and revision. A regeneration in a fresh checkout reproduces the prepared projects, the judged deliveries and the judged views, and its comparison is recorded.",
+        "The same measures are recorded for every request and revision of the judged sessions. The preservation record shows that no ceiling, budget or limit was raised and that the target of 1.0 mm did not change."
+      ],
+      "verification": [
+        "the scope's regenerate.py in a fresh detached checkout",
+        "the scope's checks/preservation.py against the base",
+        "git ls-files for binary outputs: none"
+      ]
+    },
+    {
+      "id": "TASK-038",
+      "phase": "PHASE-008",
+      "title": "The required checks",
+      "requirements": [
+        "REQ-032",
+        "REQ-031"
+      ],
+      "depends_on": [
+        "TASK-037"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/CHECKS.json",
+        "docs/engineering/stage3-geometry-repair-c283/checks/write_checks.py"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/CHECKS.json",
+        "docs/engineering/stage3-geometry-repair-c283/checks/write_checks.py"
+      ],
+      "acceptance": [
+        "A checks record lists the checks that AG's table requires for the actual changes, each with its command, revision and result: the routine driver, the unit suite and conformance for the runtime change, the exporter and viewer checks, the documentation verifier and the workflow check.",
+        "The candidate's run is compared with main's recorded run on the same host by test ID and reason. Only a new or worsened failure blocks.",
+        "The scope's own tests are seen to run, not skip, in the verbose log.",
+        "Before a long or visible run the owner is told in a message of its own what runs and for how long. The record holds the time of that message and the time at which the run started.",
+        "The conformance suite passes at the candidate."
+      ],
+      "verification": [
+        ".venv/bin/python tools/check_local.py --full --timeout 14400 --output-dir with a new directory outside the checkout, in a clean detached worktree with the visual-verification profile",
+        ".venv/bin/python tools/check_authoring.py with the pinned Blender",
+        "python3 docs/maintenance/reorganization-2026-10-17/verify_reorganization.py and .venv/bin/python tools/chat_workflow.py check"
+      ]
+    },
+    {
+      "id": "TASK-039",
+      "phase": "PHASE-008",
+      "title": "The result table",
+      "requirements": [
+        "REQ-026"
+      ],
+      "depends_on": [
+        "TASK-037"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/RESULTS.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/RESULTS.json",
+        "docs/engineering/stage3-geometry-repair-c283/checks/result_table.py"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/RESULTS.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/RESULTS.json",
+        "docs/engineering/stage3-geometry-repair-c283/checks/result_table.py"
+      ],
+      "acceptance": [
+        "The acceptance of T282 REQ-025 and REQ-033 holds for the new candidate.",
+        "The table has a row for the second evaluation of the matrix under REQ-007. A row whose evidence is missing, skipped or inconclusive shows that state and is not shown as passed.",
+        "Running the script again on the same inputs gives the same table, and the table states for each row at which revisions it ran."
+      ],
+      "verification": [
+        "the scope's checks/result_table.py twice: equal bytes",
+        "Read each row's evidence file and field"
+      ]
+    },
+    {
+      "id": "TASK-040",
+      "phase": "PHASE-008",
+      "title": "Report, effort totals and requirements audit",
+      "requirements": [
+        "REQ-028",
+        "REQ-034",
+        "REQ-002",
+        "REQ-003"
+      ],
+      "depends_on": [
+        "TASK-038",
+        "TASK-039"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/REPORT.md",
+        "docs/engineering/stage3-geometry-repair-c283/REQUIREMENTS-AUDIT.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/REPORT.md",
+        "docs/engineering/stage3-geometry-repair-c283/REQUIREMENTS-AUDIT.md"
+      ],
+      "acceptance": [
+        "The report gives the total of each category, and says which repairs and checks of this scope can be reused for another object and which serve one object only.",
+        "The report draws no productivity ratio that the recorded times do not support.",
+        "The report states these limits, and a search of the scope's records finds no claim beyond them.",
+        "No file of the scope starts work that the section \"Out of scope\" lists.",
+        "The report leaves C282's missing preparation times and missed notices as C282's records state them.",
+        "The audit gives each requirement a verdict and names for each acceptance line its evidence, or says that no record covers it.",
+        "An effort record lists every piece of work of the scope under one of the five categories, with its start, its end and who did it: the Director, a worker, the reviewer or the model.",
+        "Each entry is written when its work ends. An entry whose time was not recorded as it went says so and gives no reconstructed figure."
+      ],
+      "verification": [
+        "Search the scope's records for a claim beyond the stated limits",
+        "Read the audit against the evidence files"
+      ]
+    },
+    {
+      "id": "TASK-041",
+      "phase": "PHASE-008",
+      "title": "Independent review of the result",
+      "requirements": [
+        "REQ-027",
+        "REQ-015"
+      ],
+      "depends_on": [
+        "TASK-040"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/review/VIEW-NOTES.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/review/REVIEW.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/review/REVIEW-RESULTS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/review/RESPONSE.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/evidence/review/VIEW-NOTES.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/review/REVIEW.md",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/review/REVIEW-RESULTS.json",
+        "docs/engineering/stage3-geometry-repair-c283/evidence/review/RESPONSE.md"
+      ],
+      "acceptance": [
+        "The acceptance of T282 REQ-034 holds for the new candidate. The checks that the reviewer runs itself include the geometric check of REQ-009, the visual check of REQ-010 and the matrix script of REQ-006.",
+        "The reviewer of the result is the reviewer of REQ-018 or another separate worker. It is never the session that prepared the candidate.",
+        "A search of the product code under `ontokin/` finds no name of the classes, components or parameters of the car's or the enclosure's projects, and the review of REQ-027 finds no code path that serves only one of them.",
+        "The review record names the reviewer, the inspected commit and the reviewer's own worktree. The reviewer compares the rebuilt GLBs and sidecars with the recorded SHA-256 values and reports every number that differs from the records.",
+        "Every mandatory finding is closed by a change or by the owner's recorded decision, and the changed parts are read again."
+      ],
+      "verification": [
+        "git log order: the view notes' commit precedes the review record's",
+        "Read REVIEW-RESULTS.json: the eight verdicts and the acceptance"
+      ]
+    },
+    {
+      "id": "TASK-042",
+      "phase": "PHASE-008",
+      "title": "The decision record",
+      "requirements": [
+        "REQ-029",
+        "REQ-030",
+        "REQ-015",
+        "REQ-019"
+      ],
+      "depends_on": [
+        "TASK-041"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/DECISION.md"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/DECISION.md"
+      ],
+      "acceptance": [
+        "A dated decision record gives a verdict with its evidence for each of the eight areas, by the Director and by the reviewer separately, and for each of the four parts of the resume condition. Stage 3's gate passes only when every area passes and the review of REQ-027 has accepted the candidate. Comparison readiness is stated as reached only when the gate passes and all four parts hold.",
+        "The record lists every repair that C282 and this scope made for one particular object or check, each with its cause. From that list and from the reliability of the checks it says which of the three outcomes applies and why the other two do not.",
+        "For the first outcome the record recommends, as a proposal, that the planning of a formal comparison resumes, and names RH6's section 5 and DR's conditions on the next study as material for that scope's own requirements. For the second it names the defect and the evidence that a bounded repair works. For the third it names what is to be reassessed: the geometry representation or the backend capability concerned.",
+        "The decision record lists each repair of this scope as a repair of the product, of a check or of one prepared object, with its cause.",
+        "After the first judged session starts, no criterion, tolerance, threshold, rule, configuration or budget is added, removed or loosened without the owner's recorded decision. The decision record shows the hashes unchanged, or lists each change with that decision.",
+        "No criterion, tolerance, threshold or limit is loosened to reach a pass, and no further session or working day is used without the owner's recorded decision.",
+        "When readiness does not pass within the box, no model session starts, and the decision of REQ-029 is made on the readiness evidence."
+      ],
+      "verification": [
+        "Read the record against RESULTS.md, the review's results and the hashes of the freeze record",
+        "Compare the list of repairs with the design notes and the effort record"
+      ]
+    },
+    {
+      "id": "TASK-043",
+      "phase": "PHASE-009",
+      "title": "Integration under the lease",
+      "requirements": [
+        "REQ-033",
+        "REQ-032"
+      ],
+      "depends_on": [
+        "TASK-042"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "docs/engineering/stage3-geometry-repair-c283/INTEGRATION.json"
+      ],
+      "planned_targets": [
+        "docs/engineering/stage3-geometry-repair-c283/INTEGRATION.json",
+        "The pull request of the scope"
+      ],
+      "acceptance": [
+        "The acceptance of T282 REQ-039 holds for this scope: the integration record, the manifest of every kept output under `../OntoKin-local/`, the raw session records archived in two places with one SHA-256, and the recorded comparison of the regeneration.",
+        "The integration record names the base, the candidate, the merge commit, the lease, the checks of the resulting main and the dispositions of branches and worktrees.",
+        "Only a new or worsened failure blocks the merge; main's known baseline is recorded and not repaired."
+      ],
+      "verification": [
+        "git ls-remote --heads origin after the merge",
+        "python3 docs/maintenance/reorganization-2026-10-17/verify_reorganization.py and .venv/bin/python tools/chat_workflow.py check on the resulting main"
+      ]
+    },
+    {
+      "id": "TASK-044",
+      "phase": "PHASE-009",
+      "title": "Closing",
+      "requirements": [
+        "REQ-029",
+        "REQ-030",
+        "REQ-002",
+        "REQ-033",
+        "REQ-034"
+      ],
+      "depends_on": [
+        "TASK-043"
+      ],
+      "status": "not_done",
+      "artifacts": [
+        "STATUS.md",
+        "docs/workflow/CURRENT.json",
+        "docs/workflow/tasks/C283"
+      ],
+      "planned_targets": [
+        "STATUS.md",
+        "docs/workflow/CURRENT.json",
+        "docs/workflow/tasks/C283/",
+        "The scope issue of C283 on GitHub"
+      ],
+      "acceptance": [
+        "What follows is the owner's selection, with its own requirements. STATUS, CURRENT and the report state the result and the next unmet gate.",
+        "The inspectable result reached so far is committed and preserved, and the closing records name each unmet requirement by its ID.",
+        "When the box is exhausted before the decision, the scope closes under REQ-030, and no further work starts without the owner's recorded decision.",
+        "The scope issue is closed with a comment that states the result and where the decision record is.",
+        "The task record counts the working days used against the box."
+      ],
+      "verification": [
+        ".venv/bin/python tools/chat_workflow.py check and python3 docs/maintenance/reorganization-2026-10-17/verify_reorganization.py on main",
+        "gh issue view of the scope issue: closed"
+      ]
+    }
+  ],
+  "checks": [],
+  "completion": {
+    "implementation_commit": null,
+    "merge_commit": null,
+    "pull_request": null,
+    "branch_disposition": "active",
+    "evidence": []
+  },
+  "next_action": "PHASE-001: the worktree ../OntoKin-worktrees/c283-geometry-repair on work/c283-geometry-repair from the opening commit, its environment, the scope issue, issue 314, OWNER-DECISIONS.md, the preservation baseline and the effort record; then PHASE-002, the coverage matrix, the design probe with the early measurement, and the seam repair's specification.",
+  "scope_issue": null,
+  "sources": {
+    "requirements": {
+      "id": "TRD-20261204-09AA7216",
+      "revision": 2,
+      "path": "TRDs/trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md",
+      "sha256": "5d9422e55cd85260882e94ef3d2a2672bdddb69dc90e72050fb8bf1eb87b493f",
+      "history": "The owner approved the requirements document in conversation on 2026-12-04 ('I approve'); revision 2 is its trd_done record."
+    },
+    "plan": {
+      "id": "PLAN-20261205-5026EB14",
+      "revision": 3,
+      "path": "Implementation_Plans/Plan_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-05_5026EB14/plan.json",
+      "sha256": "345fc376022ba88a9a1046ada2799c32a9b8aa32310726671cec1df72a1426c9",
+      "history": "The owner approved revision 1 with DEC-001 to DEC-019 as written on 2026-12-04 ('I approve'); revision 2 records that approval and revision 3 is the ready record."
+    },
+    "decision": "docs/engineering/stage3-static-exterior-c282/DECISION.md"
+  },
+  "ownership": {
+    "owned_paths": [
+      "docs/engineering/stage3-geometry-repair-c283/",
+      "docs/workflow/tasks/C283/",
+      "examples/authoring/closed-exterior/",
+      "examples/authoring/closed-exterior-engineering/",
+      "examples/authoring/instrument-enclosure-fine/",
+      "ontokin/parametric/backend.py (the seam repair of DEC-009 only)",
+      "tests/test_parametric_tessellation.py (the seam repair's regression case)",
+      "docs/engineering/parametric-geometry/SPECIFICATION.md (the clarifying change entry of DEC-009)",
+      "tools/parametric_boundary_check.py",
+      "tests/test_parametric_boundary_check.py"
+    ],
+    "shared_paths_by_lease": [
+      "STATUS.md",
+      "docs/workflow/CURRENT.json",
+      "README.md",
+      "docs/workflow/memory.json"
+    ]
+  },
+  "time_tallies": {
+    "definition": "TRD REQ-002 and plan DEC-016: a box of three working days, a scope-control limit and not a forecast. A working day is a calendar day (America/Denver) on which the scope's session works.",
+    "box_working_days": 3,
+    "first_working_day": "2026-12-04",
+    "working_days_used": [
+      "2026-12-04"
+    ]
+  },
+  "session_ledger": {
+    "ceiling": 6,
+    "planned_here": 5,
+    "contingency": 1,
+    "used_here": 0,
+    "remaining": 6
+  },
+  "owner_decisions": [
+    {
+      "item": "Selection for execution (REQ-001, DEC-003)",
+      "asked": "On 2026-12-04 (America/Denver), after the plan became ready at revision 3",
+      "answer": "The owner's instruction 'execute Implementation_Plans/Plan_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-05_5026EB14/PLAN.md'",
+      "answered_at": "about 2026-12-05T04:29Z",
+      "source": "this conversation; docs/workflow/tasks/C283/REQUIREMENTS.md"
+    },
+    {
+      "item": "The one message of TASK-002 (REQ-020, REQ-032)",
+      "asked": "On 2026-12-04 (America/Denver) after the startup report",
+      "answer": "'Authorize (Recommended)', 'Only on failure (Recommended)', 'Mac internal disk (Recommended)', 'Approve with notices (Recommended)'",
+      "answered_at": "about 2026-12-05T04:31Z",
+      "source": "docs/engineering/stage3-geometry-repair-c283/OWNER-DECISIONS.md"
+    }
+  ],
+  "blockers": [],
+  "owner_waivers": [],
+  "tracker_reports": [],
+  "branches": [
+    {
+      "name": "work/c283-geometry-repair",
+      "owner": "c283-d1c6b106f136",
+      "role": "the scope's work branch (DEC-002)",
+      "start": "the opening commit on main",
+      "disposition": "active"
+    }
+  ],
+  "integrations": []
+}

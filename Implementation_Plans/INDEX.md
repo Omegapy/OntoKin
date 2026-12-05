@@ -18,3 +18,4 @@
 | `PLAN-20261202-A349EE38` | Stage 3: first body-shell correction after C279 | `retired` | 4 | 2026-12-03T13:42:54.035221Z | `Plan_stage-3-first-body-shell-correction-after-c279_2026-12-02_A349EE38` | 10 | 48 | `pass` |
 | `PLAN-20261203-80D8687F` | Stage 3: complete static exterior and verified edits | `ready` | 4 | 2026-12-03T23:48:56.681732Z | `Plan_stage-3-complete-static-exterior-and-verified-edits_2026-12-03_80D8687F` | 9 | 45 | `pass` |
 | `PLAN-20261203-A98B2B14` | Stage 3: arch correction of the first body shell after C280 | `in_progress` | 97 | 2026-12-03T16:36:52.797070Z | `Plan_stage-3-arch-correction-after-c280_2026-12-03_A98B2B14` | 7 | 22 | `pass` |
+| `PLAN-20261205-5026EB14` | Stage 3: geometry repair and readiness evidence after C282 | `ready` | 3 | 2026-12-05T04:28:15.508842Z | `Plan_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-05_5026EB14` | 9 | 44 | `pass` |

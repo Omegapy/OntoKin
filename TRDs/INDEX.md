@@ -2,12 +2,13 @@
 
 # Task Requirement Documents
 
-Canonical snapshot: 2026-12-03T16:33:37-07:00.
+Canonical snapshot: 2026-12-04T20:47:27-07:00.
 
-draft: 0 | trd_done: 15 | retired: 0
+draft: 0 | trd_done: 16 | retired: 0
 
 | TRD ID | Name | State | Schema compatibility | Created | Updated | Revision |
 | --- | --- | --- | --- | --- | --- | --- |
+| TRD-20261204-09AA7216 | [Stage 3: geometry repair and readiness evidence after C282](trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md) | trd_done | current | 2026-12-04T20:42:12-07:00 | 2026-12-04T20:47:27-07:00 | 2 |
 | TRD-20261203-9A2988F6 | [Stage 3: complete static exterior and verified edits](trd_stage-3-complete-static-exterior-and-verified-edits_2026-12-03.md) | trd_done | current | 2026-12-03T15:54:42-07:00 | 2026-12-03T16:33:37-07:00 | 2 |
 | TRD-20261203-3B4BDCFD | [Stage 3: arch correction of the first body shell after C280](trd_stage-3-arch-correction-of-the-first-body-shell-after-c280_2026-12-03.md) | trd_done | current | 2026-12-03T06:47:58-07:00 | 2026-12-03T06:55:36-07:00 | 2 |
 | TRD-20261202-13C76E9A | [Stage 3: first body-shell correction after C279](trd_stage-3-first-body-shell-correction-after-c279_2026-12-02.md) | trd_done | current | 2026-12-02T00:32:59-07:00 | 2026-12-02T00:38:20-07:00 | 2 |
