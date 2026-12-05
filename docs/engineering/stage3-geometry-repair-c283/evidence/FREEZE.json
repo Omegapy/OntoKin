@@ -1,0 +1,196 @@
+{
+ "schema": "ontokin.c283.freeze/1",
+ "task": "TASK-024",
+ "requirements": [
+  "REQ-019",
+  "REQ-020"
+ ],
+ "written_at_code_revision_parent": "4475aa7c7e94e7acf13bf2bf3842c1884cdd827c",
+ "interface": {
+  "identifier": "ontokin.author/0.2",
+  "served_sha256": "sha256:f3172ccadadc26a749d89b0a796f8089f598fab1a907de7dfea94909a3d11f86",
+  "parts_sha256": {
+   "tools": "sha256:cce633bf7db30e68e9c1cc465de009dbe97d96a4f07a93a6a9f5b6827eee85c3",
+   "card": "sha256:ac7fc9432a67cd73bb732885b942a4a83ea55f990300f1feb18b20b0bf1405b3",
+   "help": "sha256:e6de35bb191d75e591ed88d3b8a42090e09a580062a230016dda6ae89117f3b0"
+  },
+  "tools": [
+   "card",
+   "help",
+   "state",
+   "discover",
+   "inspect",
+   "edit",
+   "instantiate",
+   "replace",
+   "changes",
+   "reconcile",
+   "cancel",
+   "artifact",
+   "preview"
+  ],
+  "help_topics": [
+   "artifacts",
+   "construction",
+   "edit",
+   "inspect",
+   "limits",
+   "materials",
+   "overview",
+   "parametric",
+   "preview",
+   "refusals",
+   "replace"
+  ],
+  "interface_code_sha256": "sha256:4ff2b7fdfbc939b814fce258ccc7f9b6fb62e931b6bf5d3807c1073bfceeb75a",
+  "launcher_refuses_another": true
+ },
+ "budgets": {
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "sessions_authorized": 6,
+  "sessions": {
+   "1": {
+    "name": "body",
+    "projects": {
+     "car": "examples/authoring/closed-exterior/bundle.json"
+    },
+    "store": "new",
+    "time_limit_s": 1800,
+    "tool_call_limit": 80,
+    "tokens": {
+     "output": 40000,
+     "cache_read": 3000000
+    }
+   },
+   "2": {
+    "name": "detail",
+    "projects": {
+     "car": "examples/authoring/closed-exterior/bundle.json"
+    },
+    "store": "continue",
+    "time_limit_s": 1800,
+    "tool_call_limit": 80,
+    "tokens": {
+     "output": 40000,
+     "cache_read": 3000000
+    }
+   },
+   "3": {
+    "name": "edits",
+    "projects": {
+     "car": "examples/authoring/closed-exterior/bundle.json"
+    },
+    "store": "continue",
+    "time_limit_s": 1200,
+    "tool_call_limit": 60,
+    "tokens": {
+     "output": 25000,
+     "cache_read": 1600000
+    }
+   },
+   "4": {
+    "name": "recoveries",
+    "projects": {
+     "car": "examples/authoring/closed-exterior/bundle.json"
+    },
+    "store": "continue",
+    "time_limit_s": 900,
+    "tool_call_limit": 40,
+    "tokens": {
+     "output": 25000,
+     "cache_read": 1600000
+    }
+   },
+   "5": {
+    "name": "enclosure",
+    "projects": {
+     "enclosure": "examples/authoring/instrument-enclosure-fine/bundle.json"
+    },
+    "store": "new",
+    "time_limit_s": 900,
+    "tool_call_limit": 50,
+    "tokens": {
+     "output": 25000,
+     "cache_read": 1600000
+    }
+   }
+  },
+  "contingency": 6
+ },
+ "files": {
+  "projects": {
+   "examples/authoring/closed-exterior/bundle.json": "sha256:1152f1e644fc156d0f573addb3fe4d1e71be44071121342b3cee1b75b0038c35",
+   "examples/authoring/closed-exterior/main.ok": "sha256:df289486fb3967305f2b9606e7072709ec246c35920a5ce61b5adb94db7c014f",
+   "examples/authoring/closed-exterior-engineering/bundle.json": "sha256:768550f3296836f71f182e508a7f26c022111688e0d556c10a96f230928cdbc4",
+   "examples/authoring/instrument-enclosure-fine/bundle.json": "sha256:6ab78ebd8464661fc634d5e8db1dd1912d90e54a87f60d202984c339aafd4700",
+   "examples/authoring/instrument-enclosure-fine/main.ok": "sha256:a1f2a38d14d06c30481e6f13cfc6c87b7fdafc1e518abe1765a1707f43ca2707"
+  },
+  "criteria": {
+   "CRITERIA.md": "sha256:380e8064d48da9c76faa189ef900266c1a3ab865423298e8d741aa338b60daa0",
+   "CONFIGURATIONS.md": "sha256:e54ba0dd6bcd2172ef95df617b96dac96f4b9290892373ac371e12f3d1ac29d6",
+   "NONCAR-TASK.md": "sha256:2254c5791fbe411353210793099c9a6b0b6af78fb1a75774bc9969c784ee03ea",
+   "CLOSING-REPAIR.md": "sha256:34c2b1c06602acea2f26f796eee0638cf7a108462bab937f65d631621549f810",
+   "evidence/EXERCISE-DECLARATIONS.json": "sha256:7a8c1ba39b37631c95d995062da9853fcec4b1bd964886d186a2560edc6fa3bc",
+   "evidence/BOUNDARIES.json": "sha256:ff3a460f5d34990c24f3d5f4817f59845dc627138298a6bed1ba9437f9962488"
+  },
+  "matrix": {
+   "COVERAGE.json": "sha256:d2f2f88d1a866a1b713031b26327bf620635f1c7aa431700bd677f1c3ddec4a9",
+   "COVERAGE.md": "sha256:6d8e74bc2bf85904d68e7c03163290d511e5973dd505fab9ac3ee3f110e33ece"
+  },
+  "scripts": {
+   "checks/blender_reading.py": "sha256:d46e032f66918d19cad07bddaba62d0dc79c1f44bc75805cf87a72f954160a58",
+   "checks/boundary_declaration.py": "sha256:c3e47446c64103e1857530ec0e476746e5f99c50f15dcfc83b7af602ed908774",
+   "checks/closing_probes.py": "sha256:9491e0b762b9c59f05d63ca80d9a35686cd3c04b8fcb8d8ef960ee667f41d860",
+   "checks/closing_views.py": "sha256:84727afb13c55c6d5dc8ec1eb275c2ccb7215dcf12b4fe0010dd2699b2b6cda1",
+   "checks/compare_revisions.py": "sha256:f8f2d5279ab06caa5d17cb13cf25fd13a72f4e58d370c512d20d447de2a31ea1",
+   "checks/configurations.py": "sha256:c9befc75a3729609638c9044748ae388397c207f7e2abee44f6fac28f78e35a8",
+   "checks/controls.py": "sha256:6b441aede2f672eafeea220630ccfb070bbb3356953de873d1b269383c880987",
+   "checks/coverage.py": "sha256:e6746a165798342de72851a864120964424a299b7da2576688bb4041436d205c",
+   "checks/effort.py": "sha256:9d91cf9f3ffea05a2aadbb7925533def1c5ac020c9492fef50d7367d82a0e10b",
+   "checks/enclosure_source.py": "sha256:ffcc1bb964f45b8dff2da780b54a0894154b229d94d733819ce570d17f9945e9",
+   "checks/exercise_declarations.py": "sha256:e8d02da65158ef40cb270c1b7b6cb6a71cbfd7e90c6715bdb23550df4a4ed8c7",
+   "checks/exercises.py": "sha256:6179c8b8f6a59f710f994c08589e9e2aa1a4fa7156d5829a22430aee544016aa",
+   "checks/exterior_declaration.py": "sha256:5a243370b203a4f35b9c47bdc71d7b20ff0f8021e10ce2d7a95fbbdaeb83c914",
+   "checks/exterior_source.py": "sha256:88eae8a29756b2af9d69092d89c7d52605d065c3e8196787b2889c87d6c3ced2",
+   "checks/freeze_record.py": "sha256:bacaf0af3fa304abea7831ab53b2b3b31c23246d15700ca5cf520a6b069cd081",
+   "checks/interface_freeze.py": "sha256:dd6bdf2e8937b3411af39e727f34fe5a0c03744a04f960715173bfc4d68689d3",
+   "checks/judged_views.py": "sha256:09ef4e75f5944a6100cbaea668299a8e139bfebd92807a1bf5a743190bbd6d6b",
+   "checks/line_visibility.py": "sha256:2ce4561019f51199da7c6553b6eb574f83092a0c15d5dd5e054997275e6178b3",
+   "checks/mesh_memory.py": "sha256:937c5899d8c76697cc2ca2b62347a0d6049bb2345cc66ce7d0561f13a8df581d",
+   "checks/mesh_rows.py": "sha256:fc6e1584b582d7bbc76375f0a5880b3ee4b549c3b513e98744c36eb266d2cdf0",
+   "checks/noncar.py": "sha256:9617564a4c1b75ebe821cae32f2d616b7a85cfda1258bde4883ac6fd50071883",
+   "checks/preservation.py": "sha256:5b4a7ab3a9cf122e83c5f2356dbbeccb3a07c98b1ed4421d1c793018d31cfcbc",
+   "checks/readiness_sequence.py": "sha256:e88fb0966f31e17e63c4b69bd0d00443cab3c96b852ecba3233eb2f80a4c7eb8",
+   "checks/readiness_views.py": "sha256:05c4b2eea7172bfbdc894c89a99a46ff123d47a6e556241a20f0cf9c7d54f3da",
+   "checks/result_checks.py": "sha256:8399d857be9cdf48598aee6c3fe35cb9ee5730748f16fa2cf58bdd0ea4338800",
+   "checks/seam_cases.py": "sha256:1916cf4276580073849c74cefd4b0a76b5c19648ecd807ccbba9b7a81a8a4721",
+   "checks/test_checks.py": "sha256:3cf77ef24c4461532fec95b3e117bdca2bf182a156bbf1bd100bc143fc302f73",
+   "checks/test_coverage.py": "sha256:dbf760f70df200c571f4a1665d45cbf89e1e00265322c12d8d1d15611f34fe1d",
+   "checks/test_line_visibility.py": "sha256:5d44867f6dec4e0b35f9180c3bf94589c6d8fb791e405f35bc8a5b643782fc2e",
+   "checks/test_result_checks.py": "sha256:f6b4eaf42d6767a324e78645c44210509a3a80280e103de253f29a13d4ae342b",
+   "checks/write_checks.py": "sha256:758295d738bf521e3ccdeb1ed938cc25e0dcbbb62a3c3569a67daf381fce1e7e",
+   "checks/write_destinations.py": "sha256:32a6c3388a51d39f85abc057bc81b6fea01125d7052680555e373630fc4fef8b",
+   "sessions/INSTRUCTIONS-1-body.md": "sha256:5ff13bb338c645414187eac699262a6edcd1cb22bd307acee299758e20a14a98",
+   "sessions/INSTRUCTIONS-2-detail.md": "sha256:0501f8cf969a029aa66feeb2c31978acd68c53513d53db37a0b096104c4ffac4",
+   "sessions/INSTRUCTIONS-3-edits.md": "sha256:442c5f0921b8caebfa18cb762e49cbdfccbc89cbea933d1cbe60887bf5c946bb",
+   "sessions/INSTRUCTIONS-4-recoveries.md": "sha256:b088f0b3b6b98c5ede5674c57ba516b6200da33232912eb0fe461d034fb053d2",
+   "sessions/INSTRUCTIONS-5-enclosure.md": "sha256:40704d9555b85bbe04ea4ba6188e5dfb34254142d6721608fb5e7f95a6f553cc",
+   "sessions/SYSTEM.md": "sha256:0159220564a7be44bdad9e2ccff14d49fabd6de3b9b90ebd12a9288adcd8db50",
+   "sessions/launch_session.py": "sha256:6c3ec4219f7502c5f8415c4b902b8bb1d4992425bbad83e72ec6bd5caa22c646",
+   "sessions/session_counts.py": "sha256:89dfeb5a6437e5fd76e46408cbcf895fff2fd7a0fc2a5da8755a1289a88c6665",
+   "sessions/session_entry.py": "sha256:d596919668d583ff5254c399c4484f4a353349ae74361488bbfd580c381ca109",
+   "sessions/test_launch_session.py": "sha256:85e0b2546904f8774dfcdb53807eafadae66b9761ad669e65e8b7f2b082ae171",
+   "sessions/test_session_counts.py": "sha256:51fa5cc2e13456a3c2495ba6a5750301affe318a7f0275f0fdb0a75f8ad07b9a",
+   "sessions/test_session_entry.py": "sha256:85bf3db94885bcd1496d10f52d92ab9d6371a0c3c5e42aba71c41dfccf6040f4",
+   "sessions/verify_session.py": "sha256:227796ce43dcbf74f59e1cb8b55d6287cf3dd64f0800b99bc3dd2098492115d4",
+   "sessions/write_sessions.py": "sha256:369b2201ce3a3adec1fc3b1c7bb0e6f21ec80d079763438375539a6c09926172"
+  },
+  "tools": {
+   "tools/parametric_boundary_check.py": "sha256:665916ca0918ec61366adcc8fcc9a70e6dc9b2a916540be5e30caa6596ee1677",
+   "tools/parametric_deviation_bound.py": "sha256:02eb8c53e13d4eda25391226fe5a932ef407018ba86b57204661dcfa67daaafa",
+   "tools/verify_parametric_glb.py": "sha256:4f29c4ad64486f1c78d031e2b946b838d3b25f976eb66fe79ad81e3d551ff5c8",
+   "tools/parametric_shape_check.py": "sha256:0a51eaf1d36a082aa6c9c7d52421111bb994f2c4da1ce9b0a940f4bbfe769f4d"
+  }
+ }
+}
