@@ -129,6 +129,59 @@ class PlacedNames(unittest.TestCase):
         self.assertEqual(differences, [{"declared": "side_glazing", "model": "glazing"}])
 
 
+class JudgeDefects(unittest.TestCase):
+    """The owner's decision of 2026-12-05 ("The result judge's two defects")."""
+
+    def replace(self, config, old, new):
+        request = {"tool": "replace", "arguments": {"assembly": "car", "part": old, "name": new,
+                                                    "component": "WheelSetDished"}}
+        return RC.follow(config, request)[0]
+
+    def test_a_replacement_keeps_the_placed_wheel_names(self):
+        import configurations as C
+        config = {**C.by_name("start"), "name": "session", "replaced": {}, "wheel_parts": list(C.WHEELS)}
+        config = self.replace(config, C.WHEELS[0], C.WHEELS[0] + "_dished")
+        self.assertEqual(config["wheel_parts"], list(C.WHEELS))
+        self.assertEqual(config["replaced"], {C.WHEELS[0]: C.WHEELS[0] + "_dished"})
+        unreplaced = [w for w in config["wheel_parts"] if w not in config["replaced"]]
+        self.assertEqual(unreplaced, list(C.WHEELS[1:]))     # row ID's clause tests only these
+        for w in C.WHEELS[1:]:
+            config = self.replace(config, w, w + "_dished")
+        self.assertEqual(config["wheels"], "WheelSetDished")
+        self.assertEqual([w for w in config["wheel_parts"] if w not in config["replaced"]], [])
+
+    def test_a_second_replacement_of_a_successor_keeps_its_origin(self):
+        import configurations as C
+        config = {**C.by_name("start"), "name": "session", "replaced": {}, "wheel_parts": list(C.WHEELS)}
+        config = self.replace(config, C.WHEELS[0], "a")
+        config = self.replace(config, "a", "b")
+        self.assertEqual(config["replaced"], {C.WHEELS[0]: "b"})
+        self.assertEqual(config["wheel_parts"], list(C.WHEELS))
+
+    def test_the_enclosure_is_measured_from_its_loaded_program(self):
+        import tempfile
+        import enclosure_source as E
+        from ontokin.authoring.interface import AuthoringInterface
+        from ontokin.bundle import load_bundle
+        component, name, values = E.CONSTRUCTION[0]
+        with tempfile.TemporaryDirectory() as tmp:
+            ui = AuthoringInterface.create_project(Path(tmp) / "s", "enclosure", E.bundle(E.source()), outputs=Path(tmp) / "o")
+            try:
+                ui.call("instantiate", {"request_id": "t1", "expected_revision": ui.accepted(), "assembly": "enclosure",
+                                        "component": component, "name": name, "offset": [0, 0, 0], "set": values})
+                revision = ui.accepted()
+                glb = Path(ui.call("artifact", {"kind": "glb"})["handle"]["path"]).read_bytes()
+                bundle, built = RC.stored(Path(tmp) / "s" / "program-agent.sqlite3", ui.project, revision)
+            finally:
+                ui.close()
+        self.assertEqual(built, RC.C.sha(glb))
+        with self.assertRaises(TypeError):     # the frozen script's call: the stored bundle as a plain object
+            E.resources(bundle, glb)
+        out = E.resources(load_bundle(bundle), glb)
+        self.assertTrue(out["within_limits"])
+        self.assertEqual(out["glb_bytes"], len(glb))
+        self.assertIn("enclosure_source.resources(load_bundle(bundle), glb)", Path(RC.__file__).read_text(encoding="utf-8"))
+
 class Tasks(unittest.TestCase):
     def setUp(self):
         self.complete = {"panels": ["a", "b", "c", "d", "e"], "glazing": ["f", "g", "h"], "lamps": ["i", "j"],

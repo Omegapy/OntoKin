@@ -33,6 +33,11 @@ exactly as readiness judged the scripted construction and the configurations:
    task, from the rows above and the records of ``exercises.py`` and ``noncar.py``.
 
 Outputs go to NEW_DIR (outside Git); the record keeps no machine path.
+
+**Changed after the sessions** (the owner's decision of 2026-12-05, OWNER-DECISIONS.md, "The result judge's two
+defects"): ``follow()`` keeps the wheel parts' names as the model placed them, so that row ID's clause on the
+unreplaced wheels skips the replaced ones; ``enclosure_revision`` measures the enclosure from its loaded program. The
+first run at the frozen script is kept as ``evidence/RESULT-CHECKS-RUN-1.json``.
 """
 from __future__ import annotations
 
@@ -155,7 +160,9 @@ def follow(config: dict, request: dict) -> tuple[dict, list]:
         old, new = args.get("part"), args.get("name")
         origin = next((k for k, v in config["replaced"].items() if v == old), old)
         config["replaced"][origin] = new
-        config["wheel_parts"] = [new if w == old else w for w in config["wheel_parts"]]
+        # ``wheel_parts`` keeps the names as the model placed them: row ID skips the replaced ones by those names
+        # (``configurations.judge_config``). Changed after the sessions under the owner's decision of 2026-12-05
+        # ("The result judge's two defects"): the frozen script renamed them to the successors.
         if len(config["replaced"]) == 4 and args.get("component") == "WheelSetDished":
             config["wheels"] = "WheelSetDished"
     return config, other
@@ -255,7 +262,10 @@ def enclosure_revision(name: str, bundle_path: str, built_sha: str | None, measu
     regions = delivery["deviation_bound"].get("regions", [])
     worst = max(((r.get("bound_m") or 0) * 1000 for r in regions), default=None)
     v = delivery["verdicts"]
-    budget = enclosure_source.resources(bundle, glb)
+    from ontokin.bundle import load_bundle
+    # the loaded program, as ``enclosure_source`` measures its states; changed after the sessions under the owner's
+    # decision of 2026-12-05 ("The result judge's two defects"): the frozen script passed the plain bundle
+    budget = enclosure_source.resources(load_bundle(bundle), glb)
     sidecar = json.loads(side)
     requests_ok = bool(measure) and measure.get("within_ceiling") and measure.get("result_within_bound")
     rows = {"T2": R.res(bool(v.get("deviation")), largest_bound_mm=worst, target_mm=1.0, regions=len(regions)),

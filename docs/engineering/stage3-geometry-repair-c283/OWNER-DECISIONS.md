@@ -74,6 +74,23 @@ after the sessions is the owner's (MODEL-SESSIONS.md, "The criteria, fixed"; REQ
 | --- | --- | --- | --- |
 | Matched by component class (`side_glazing` to the model's only `SideGlazing` part), all five pass, structural successes 1, 2 and 4; the glazing changed exactly where the declarations say; C282's records give C282's results unchanged. How should the exercises be judged? | "Match by class (Recommended)"; "Keep frozen judge" | "Match by class (Recommended)" | `checks/exercises.py` also maps each declared part to the model's only part of the same component (`placed_names`), with focused tests; the declarations do not change; the frozen judge's record is kept as `evidence/EXERCISES-FROZEN-JUDGE.json` beside the new `evidence/EXERCISES.json`; `freeze_record.py --check` names the change with this decision; the result review reads it |
 
+## The result judge's two defects (REQ-019, REQ-023, REQ-022; answered at about 18:23Z on 2026-12-05)
+
+The first run of `checks/result_checks.py` at the freeze's scripts (`result-1`, 3,311.9 s) judged every accepted
+revision. Every row passed at every car revision except row ID at revisions 15 to 21, and all six enclosure revisions
+were inconclusive. Both came from the judge, not the product: (1) `follow()` renamed the configuration's list of wheel
+parts to the successors' names after each `replace`, so the clause of row ID that requires every unreplaced wheel to be
+a plain `WheelSet` tested the dished successors themselves, while every replaced wheel passed (old part absent,
+successor present with a new identity and the dished class); (2) `enclosure_revision` passed the exported bundle, a
+plain object, to `enclosure_source.resources`, which needs the loaded program, so row RS raised `TypeError` and every
+row of the revision was recorded inconclusive. The enclosure's deliveries themselves passed their structure, normals,
+deviation (largest bound 0.92 mm against 1.0) and Khronos checks. A change of a frozen check script after the sessions
+is the owner's (REQ-019), so the session asked:
+
+| What was asked, in short | Offered | Answer | Permits |
+| --- | --- | --- | --- |
+| Fix both (keep the placed wheel names in `follow()`; load the bundle before measuring), with focused tests, and run `result_checks.py` again in full, keeping the first run's record; or keep the frozen judge, so that Geometry and the non-car task fail on the judge's own defects | "Fix both, rerun (Recommended)"; "Keep frozen judge" | "Fix both, rerun (Recommended)" | The two changes in `checks/result_checks.py` with focused tests; the first run's record kept as `evidence/RESULT-CHECKS-RUN-1.json`; a second full run writes `evidence/RESULT-CHECKS.json`; `freeze_record.py --check` names the change with this decision; the result review reads it. No criterion, row, threshold, configuration or limit changes |
+
 ## Still open
 
 These are asked only if they arise:
