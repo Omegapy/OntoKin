@@ -33,10 +33,11 @@ consumes. The effort of preparing each route is C284's and is cited from
 | E004 | driver-and-scripts | 2026-12-06T18:31:36Z | 2026-12-06T18:40:43Z | 9.1 | Director | The driver run_sequence.py (ledger, preflight, launch, stops, resume, launch check), its 29 tests with stand-in runner and freeze check, the real freeze check and the real runner with the scripted client, two mutation checks, DRIVER-TESTS.json (TASK-007) | Start: the end of E003; end: the clock at this entry |
 | E005 | driver-and-scripts | 2026-12-06T18:40:43Z | 2026-12-06T18:43:27Z | 2.7 | Director | The cost breakdown: BREAKDOWN-SPEC.md, checks/breakdown.py, its run on the 20 practice attempts (one correction: the refusal field), BREAKDOWN-PRACTICE.json (TASK-008) | Start: the end of E004; end: the clock at this entry |
 | E006 | driver-and-scripts | 2026-12-06T18:43:27Z | 2026-12-06T18:46:21Z | 2.9 | Director | The account (checks/account.py, copied from C284's and adapted) on the 20 practice attempts against C284's ATTEMPTS.json, two negative runs, the analysis rehearsal (checks/rehearse_analysis.py) on three ledgers (TASK-009) | Start: the commit of TASK-008 (session record); end: the clock at this entry Corrected from 2026-12-06T18:42:58Z to 2026-12-06T18:46:21Z: The start was written ahead of the record; 18:43:27Z is E005's end and the commit time of c58b3970 |
+| E007 | records-and-administration | 2026-12-06T18:46:21Z | 2026-12-06T18:48:06Z | 1.8 | Director | FOLLOW-UPS.md: LR's six rows with the rule's section 11 in its own words, the two divergences in plain words (outcome 5 with Blender/Python cheaper; outcome 6), LR's sketch; the check of 18 quotations (TASK-010) | Start: the end of E006; end: the clock at this entry |
 
 Totals in minutes, by category (computed from the entries):
 
 | requalification | driver-and-scripts | run | analysis | review | records-and-administration | All |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 7.9 | 14.7 | 0.0 | 0.0 | 0.0 | 10.2 | 32.8 |
+| 7.9 | 14.7 | 0.0 | 0.0 | 0.0 | 12.0 | 34.6 |
 <!-- effort-table:end -->
