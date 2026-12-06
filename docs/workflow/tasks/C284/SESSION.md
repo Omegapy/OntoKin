@@ -43,3 +43,6 @@
 - Working days: one of four (2026-12-05).
 - Next unmet gate: the owner's selection of the measured pilot as a task of its own. The plan tracker changes only on
   the owner's invocation.
+- Learning closeout: updated, with three new lessons (memory-c284-quote-the-earlier-decision-when-judging-its-signs,
+  memory-c284-search-practice-output-before-the-freeze, memory-c284-write-effort-times-from-the-clock), in a records
+  commit of its own under a lease that the same commit acquires and releases.
