@@ -31,6 +31,7 @@ route, for the Blender/Python route and for the parts that both share.
 | E003 | shared | review-records-administration | 2026-12-06T02:16:00Z | 2026-12-06T02:28:00Z | 12.0 | Director | Requirements map with its check, effort record with its renderer, repairs record, opening and reuse records (TASK-004, TASK-005) | Overlaps E002 by four minutes: the map was written while the baseline ran |
 | E004 | shared | review-records-administration | 2026-12-06T02:28:00Z | 2026-12-06T02:40:00Z | 12.0 | Director | Recall of the plan's ten lessons; reading of the concise interface, C283's enclosure project and launcher, C274's runner confinement and C273's route | Reading for the design of both routes and the runner; serves the whole comparison |
 | E005 | shared | review-records-administration | 2026-12-06T02:40:00Z | 2026-12-06T03:12:00Z | 32.0 | Director | Selection probe on both routes in scratch (OntoKin leg and lantern through the interface, rejected values; Blender 5.2.5 explicit-list export twice), familiarity search, SELECTION.md and FAMILIARITY.md (TASK-006) | The probe's scratch code is discarded work of the selection; it prepares no part |
+| E006 | shared | review-records-administration | 2026-12-06T03:12:00Z | 2026-12-06T03:40:00Z | 28.0 | Director | PROTOCOL.md and APPLICABILITY.md (TASK-007); DECISION-RULE.md part 1 and the draft order of ANALYSIS-SPEC.md (TASK-008) | The comparison's design; it serves both routes alike |
 
 Totals in minutes, by route and category (computed from the entries):
 
@@ -38,5 +39,5 @@ Totals in minutes, by route and category (computed from the entries):
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ontokin | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | blender | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
-| shared | 0.0 | 0.0 | 0.0 | 0.0 | 76.0 | 76.0 |
+| shared | 0.0 | 0.0 | 0.0 | 0.0 | 104.0 | 104.0 |
 <!-- effort-table:end -->
