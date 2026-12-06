@@ -971,9 +971,10 @@
       "depends_on": [
         "TASK-021"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/measured-pilot-c285/evidence/CHECKS.json"
+        "docs/engineering/measured-pilot-c285/evidence/CHECKS.json",
+        "docs/engineering/measured-pilot-c285/records/checks.py"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/evidence/CHECKS.json"
@@ -987,7 +988,10 @@
         "The routine driver's report and unit log compared with main's recorded run by test ID.",
         "git diff --stat of the work branch against the base revision, read against the two lists of REQ-022."
       ],
-      "evidence": []
+      "evidence": [
+        "evidence/CHECKS.json: the routine driver at 6f2a232b in a clean detached worktree with its own environment (23:02:46Z to 23:40:43Z, Darwin 27.2.0): 5,421 tests, the same two failures and three skips as the run of main's code (C284's driver at af00d6ce), nothing new or worse; the documents step's one failure equals main's head's (b2953acb); ontokin, tools, tests, examples and pyproject.toml equal main's and the final candidate's.",
+        "At the final candidate: driver tests 29, boundary 3, scope tools 12, none skipped; workflow check passed; documentation verifier only main's known TRD link; freeze check clean but for the permitted platform; admission valid; the branch changes only the scope's paths and the permitted entry of FREEZE-CHANGES.json."
+      ]
     },
     {
       "id": "TASK-023",
@@ -1003,7 +1007,7 @@
         "TASK-021",
         "TASK-022"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/REQUIREMENTS-AUDIT.md",
         "docs/engineering/measured-pilot-c285/DECISION.md",
@@ -1023,7 +1027,10 @@
         "The audit's check.",
         "DECISION.md read against the review record, OUTCOME.md and FOLLOW-UPS.md."
       ],
-      "evidence": []
+      "evidence": [
+        "REQUIREMENTS-AUDIT.md (records/audit.py --check: no finding): 102 met, 7 met with a note, 3 not met (REQ-011 line 6, REQ-017 line 4, REQ-024 line 4), 4 pending for TASK-024 and TASK-025.",
+        "DECISION.md: the review's acceptance, the three unmet lines, outcome 5 in the rule's words, FOLLOW-UPS row 1 as a proposal for the owner with its difference from the rule, the ten scored variants spent."
+      ]
     },
     {
       "id": "TASK-024",
@@ -1035,7 +1042,7 @@
       "depends_on": [
         "TASK-023"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/INTEGRATION.json",
         "STATUS.md"
@@ -1121,7 +1128,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-022: the checks record on the final candidate when the routine driver (started 23:02:46Z at 6f2a232b, code equal to main's) ends; then TASK-023 decision record, TASK-024 integration, TASK-025 closing.",
+  "next_action": "TASK-024: open the PR of work/c285-measured-pilot, take the main integration lease, merge against the observed head without force, read back, check main; then TASK-025 closing.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/320",
   "sources": {
     "requirements": {

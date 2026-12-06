@@ -26,7 +26,11 @@ reviewer read the corrections again at `55b1cff1` and accepted
 
 [REQUIREMENTS-AUDIT.md](REQUIREMENTS-AUDIT.md) gives a verdict and a record for each of the 116 acceptance lines of
 the 26 requirements; its check ([records/audit.py](records/audit.py) `--check`) reports no line without a verdict and
-no named record that does not exist. AUDIT_COUNTS
+no named record that does not exist. When this record was written, 102 lines were
+met, 7 met with a note, 3 not met, and 4 pending. The 4 pending lines are those of the integration and the closing
+(REQ-021 line 3, REQ-025 lines 1 to 3), which the closing records settle. The checks of the final candidate are in
+[evidence/CHECKS.json](evidence/CHECKS.json). Their result is main's known baseline and nothing new: the same two
+failing tests, three skips, and one link of the requirements document.
 
 **Three lines are not met.**
 

@@ -19,6 +19,11 @@ candidate's code too (``git diff --quiet``), so that a later commit of records a
 ``--other`` is a JSON list of the other checks, each ``{"name", "revision", "command", "result", "detail", "log"}``
 with ``"scope_test": true`` for a focused test; each log's SHA-256 is computed here. ``--notices`` is a JSON list of
 the long runs after the measured run, each ``{"id", "run", "notice_at", "started_at", "note"}``.
+
+``--main-documents`` is a log of the documentation verifier run on main's head. The baseline run predates C285's
+requirements document, so its documents step passed; main's head carries that document and fails the step. A
+documents step that fails here and not in the baseline run is main's known failure when its list of failures equals
+the one main's head gives; then, and only then, the step does not count against the run.
 """
 from __future__ import annotations
 
@@ -65,6 +70,7 @@ def main(argv=None) -> int:
     ap.add_argument("--main-code-equals", required=True)
     ap.add_argument("--other", type=Path, required=True)
     ap.add_argument("--notices", type=Path, required=True)
+    ap.add_argument("--main-documents", type=Path)
     args = ap.parse_args(argv)
     w = c283()
     base = w.run_record(args.main)
@@ -73,7 +79,19 @@ def main(argv=None) -> int:
     first = w.compare(args.candidate, mo, base)
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     candidate_equal = git_equal(first["revision"], head)
-    driver_clean = first["clean"] and main_equal and candidate_equal
+    def failures(log: Path):
+        text = log.read_text(encoding="utf-8")
+        return json.loads(text[text.index("{"):])["failures"]
+
+    documents = None
+    if args.main_documents:
+        here, there = failures(args.candidate / "logs/documents.log"), failures(args.main_documents)
+        documents = {"main_head_log": label(args.main_documents), "main_head_log_sha256": sha256(args.main_documents),
+                     "failures_here": here, "failures_on_main_head": there, "equal": here == there}
+    others = [s for s in first["steps_failing_here_and_not_in_main"] if not (s == "documents" and documents and documents["equal"])]
+    first_clean = not (first["new_failures_errors_or_skips"] or first["regressions"] or first["removed_tests"]
+                       or others or first["added_tests"]["not_passing"])  # C283's rule, with main's head for documents
+    driver_clean = first_clean and main_equal and candidate_equal
     other = json.loads(args.other.read_text(encoding="utf-8"))
     for o in other:
         log = Path(o["log"])
@@ -97,6 +115,8 @@ def main(argv=None) -> int:
                    "where": "a clean detached worktree of its own with its own environment (tools/bootstrap_local.py, profile python-verification)",
                    "candidate": first,
                    "candidate_code_equals_the_final_candidate": candidate_equal,
+                   "documents_step_beside_main_head": documents,
+                   "steps_failing_here_and_not_in_main_or_its_head": others,
                    "baseline": {"run_used": f"C284's driver run at {base['revision'][:8]} ({label(args.main)}), whose code equals main's",
                                 "its_code_equals_main_at": args.main_code_equals, "code_equal": main_equal,
                                 "run": {k: base[k] for k in ("revision", "profile", "started_at", "duration_seconds", "status",

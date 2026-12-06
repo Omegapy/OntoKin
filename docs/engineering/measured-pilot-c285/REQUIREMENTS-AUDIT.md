@@ -2,7 +2,7 @@
 
 TASK-023; DEC-020. Each acceptance line of the requirements document, as the requirements map ([REQUIREMENTS-MAP.json](REQUIREMENTS-MAP.json)) lists it, with its verdict and the record that shows it. Written by `records/audit.py`; `pending` marks a line whose task (named in the note) had not run when the audit was written, and the closing records replace it.
 
-Lines: 116. Met: 94. Met, with a note: 3. Not met: 3. Pending: 16.
+Lines: 116. Met: 102. Met, with a note: 7. Not met: 3. Pending: 4.
 
 
 ## REQ-001
@@ -18,7 +18,7 @@ Lines: 116. Met: 94. Met, with a note: 3. Not met: 3. Pending: 16.
 | Line | Acceptance | Task | Verdict | Record | Note |
 | ---: | --- | --- | --- | --- | --- |
 | 1 | The plan states the box of one working day as a scope-control limit, with an estimate for each phase. The task record counts a working day as D284 does and counts the days used. | TASK-001 | met | `docs/workflow/tasks/C285/PLAN.md`, `docs/workflow/tasks/C285/task.json` |  |
-| 2 | When the box is exhausted before the closing review accepts, the scope closes under REQ-023, and no further work starts without the owner's recorded decision. | TASK-023 | pending | `DECISION.md` | TASK-023/TASK-025: whether the box was exhausted before the review accepted |
+| 2 | When the box is exhausted before the closing review accepts, the scope closes under REQ-023, and no further work starts without the owner's recorded decision. | TASK-023 | met | `DECISION.md`, `evidence/review/REREAD.md` | the box was not exhausted: the review accepted at 23:17:40Z (16:17 America/Denver) on 2026-12-06 |
 
 ## REQ-003
 
@@ -200,39 +200,39 @@ Lines: 116. Met: 94. Met, with a note: 3. Not met: 3. Pending: 16.
 | 3 | The reviewer checks that all 60 slots are accounted for, that no attempt was run again, replaced or removed, that the second copies and the archive agree with the manifest, that the reservation record and the account hold, and that the freeze check after the last attempt named no difference but the permitted platform. | TASK-021 | met | `evidence/review/REVIEW.md` | one difference in the manifest (F2), corrected |
 | 4 | The reviewer gives its reading of each attempt that RULE section 12 lists and of each scored variant that T8 names as failed on every attempt of one route. It checks that the report's claims stay within REQ-018. | TASK-021 | met | `evidence/review/REVIEW.md` | section 12 lists no attempt and T8 names no variant; the reviewer's reading of M01 is the model's own work |
 | 5 | The review starts after the last measured attempt has ended. The reviewer starts no attempt of a model. | TASK-021 | met | `evidence/review/REVIEW.md` | started 22:56:14Z, after M60 ended at 22:48:49Z; no model attempt |
-| 6 | The review is one reading. A further reading is made only where the first leaves a mandatory finding, and only of what was corrected. A mandatory finding is corrected and read again, or it is closed by the owner's recorded decision. | TASK-021 | pending | `evidence/review/REVIEW.md`, `evidence/review/RESPONSE.md` | TASK-021 |
+| 6 | The review is one reading. A further reading is made only where the first leaves a mandatory finding, and only of what was corrected. A mandatory finding is corrected and read again, or it is closed by the owner's recorded decision. | TASK-021 | met, with a note | `evidence/review/REVIEW.md`, `evidence/review/RESPONSE.md`, `evidence/review/REREAD.md` | one further reading, of the corrections of F1 to F8 and of the Director's own corrections made after the candidate (a4bc8694, 6f2a232b); accepted at 6fe382a8 |
 
 ## REQ-021
 
 | Line | Acceptance | Task | Verdict | Record | Note |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | The decision record names the outcome in the rule's words and the row of the follow-up record that applies. A proposal that departs from that row says so and gives the reason. | TASK-023 | pending | `DECISION.md` | TASK-023 |
-| 2 | The record states that the ten scored variants are spent, and that a later measurement needs fresh reserved tasks under a new freeze and a new admission. | TASK-023 | pending | `DECISION.md` | TASK-023 |
+| 1 | The decision record names the outcome in the rule's words and the row of the follow-up record that applies. A proposal that departs from that row says so and gives the reason. | TASK-023 | met | `DECISION.md` | outcome 5 in the rule's words; FOLLOW-UPS row 1 as a proposal, with its difference from the rule stated |
+| 2 | The record states that the ten scored variants are spent, and that a later measurement needs fresh reserved tasks under a new freeze and a new admission. | TASK-023 | met | `DECISION.md` |  |
 | 3 | STATUS, CURRENT and the report state the result within its limits and the next unmet gate. CURRENT names the proposed follow-up as a suggested task that awaits the owner's direction, and no work on it starts in this scope. | TASK-025 | pending | `STATUS.md`, `docs/workflow/CURRENT.json`, `REPORT.md` | TASK-025 |
 
 ## REQ-022
 
 | Line | Acceptance | Task | Verdict | Record | Note |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | The scope's branch holds no change for the plan tracker PLAN-20261206-F7AFD82A, for the removal of a worktree or a branch of an earlier scope, for the two failing tests of main, or for the size of STATUS.md and CURRENT.json beyond the scope's own entries. | TASK-022 | pending | `evidence/CHECKS.json` | TASK-022 |
-| 2 | The scope's branch holds no change of the authoring interface, no repair of a cause that LR lists, no new task or assembly, no second model, and no work on stage 4, on stage 5 or on an OpenUSD-native route. | TASK-022 | pending | `evidence/CHECKS.json` | TASK-022 |
+| 1 | The scope's branch holds no change for the plan tracker PLAN-20261206-F7AFD82A, for the removal of a worktree or a branch of an earlier scope, for the two failing tests of main, or for the size of STATUS.md and CURRENT.json beyond the scope's own entries. | TASK-022 | met | `evidence/CHECKS.json` | the branch changes only the scope's paths and the one permitted entry of FREEZE-CHANGES.json |
+| 2 | The scope's branch holds no change of the authoring interface, no repair of a cause that LR lists, no new task or assembly, no second model, and no work on stage 4, on stage 5 or on an OpenUSD-native route. | TASK-022 | met | `evidence/CHECKS.json` | nothing under ontokin/, tools/, tests/, examples/ or pyproject.toml changes; no task, assembly, model or stage work |
 | 3 | A defect that the run reveals in OntoKin, in a route or in the comparison is reported with the attempts that it affects and is left for a later scope. | TASK-020 | met | `REPORT.md` | the breakdown's errors and M01 are reported; nothing is repaired here |
 
 ## REQ-023
 
 | Line | Acceptance | Task | Verdict | Record | Note |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | The inspectable result reached so far is committed and preserved, and the closing records name each unmet requirement by its ID. | TASK-023 | pending | `DECISION.md` | TASK-023: applies only on a miss |
-| 2 | Where measured attempts started, they stay measured. The records name the scored variants that reached the model, every started attempt stays in its denominator, and the frozen analysis is run on the started attempts and reported with the slots that did not run. | TASK-023 | pending | `DECISION.md` | TASK-023: applies only on a miss |
-| 3 | A new freeze, a new admission and a renewed review are no part of this scope. Where the blocker calls for them, the closing record says so as a proposal. | TASK-023 | pending | `DECISION.md` | TASK-023: applies only on a miss |
-| 4 | No further measured attempt, practice attempt or working day is used without the owner's recorded decision. | TASK-023 | pending | `DECISION.md`, `OWNER-DECISIONS.md` | TASK-023 |
+| 1 | The inspectable result reached so far is committed and preserved, and the closing records name each unmet requirement by its ID. | TASK-023 | met, with a note | `DECISION.md` | no miss: the 60 attempts ran and the review accepted within the box; the decision record still names each unmet line and the spent variants |
+| 2 | Where measured attempts started, they stay measured. The records name the scored variants that reached the model, every started attempt stays in its denominator, and the frozen analysis is run on the started attempts and reported with the slots that did not run. | TASK-023 | met, with a note | `DECISION.md` | no miss: the 60 attempts ran and the review accepted within the box; the decision record still names each unmet line and the spent variants |
+| 3 | A new freeze, a new admission and a renewed review are no part of this scope. Where the blocker calls for them, the closing record says so as a proposal. | TASK-023 | met, with a note | `DECISION.md` | no miss: the 60 attempts ran and the review accepted within the box; the decision record still names each unmet line and the spent variants |
+| 4 | No further measured attempt, practice attempt or working day is used without the owner's recorded decision. | TASK-023 | met | `DECISION.md`, `OWNER-DECISIONS.md` | no further measured or practice attempt and no further working day was used; the follow-up awaits the owner |
 
 ## REQ-024
 
 | Line | Acceptance | Task | Verdict | Record | Note |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | A checks record lists the checks that AG's table requires for the actual changes, each with its command, revision and result: the routine driver where the scope adds code; the documentation verifier; the workflow check; and focused tests for every tool that the scope adds, seen to run and not skip in the verbose log. | TASK-022 | pending | `evidence/CHECKS.json` | TASK-022 |
-| 2 | The candidate's run is compared with main's recorded run by test ID and reason. A failure that main's recorded run does not show is first compared with a run of main on the upgraded Mac, and only a failure that main does not show there counts as new. | TASK-022 | pending | `evidence/CHECKS.json` | TASK-022 |
+| 1 | A checks record lists the checks that AG's table requires for the actual changes, each with its command, revision and result: the routine driver where the scope adds code; the documentation verifier; the workflow check; and focused tests for every tool that the scope adds, seen to run and not skip in the verbose log. | TASK-022 | met | `evidence/CHECKS.json` | the routine driver, the documentation verifier, the workflow check, the focused tests (29, 3 and 12, none skipped), the freeze and admission checks |
+| 2 | The candidate's run is compared with main's recorded run by test ID and reason. A failure that main's recorded run does not show is first compared with a run of main on the upgraded Mac, and only a failure that main does not show there counts as new. | TASK-022 | met | `evidence/CHECKS.json` | compared by test ID and reason with the run of main's code (C284's driver at af00d6ce): the same two failures and three skips, nothing new; the documents step's one failure is main's head's own. Neither failure appeared only on the upgraded Mac, so no run of main there was needed |
 | 3 | No check, build or test runs on the Mac between the first launch of the sequence and the freeze check after the last attempt. | TASK-014 | met | `evidence/NOTICES.json`, `evidence/LEDGER.json`, `MEASURED-ATTEMPTS.md` | no check, build or test ran between 22:19:43Z and 22:48:53Z |
 | 4 | Before a long or visible run the owner is told in a message of its own what runs and for how long. The record holds the time of that message and the time at which the run started. | TASK-014 | not met | `evidence/NOTICES.json`, `evidence/CHECKS.json` | the measured run's notice is recorded; the review (about 14 minutes) started at 22:56:14Z with no notice to the owner; the checks' notice is in CHECKS.json |
 
