@@ -54,6 +54,7 @@ route, for the Blender/Python route and for the parts that both share.
 | E026 | shared | reusable-tooling | 2026-12-06T03:27:30Z | 2026-12-06T03:36:45Z | 9.2 | Director | TASK-016/017: the scorer reports missing and inconclusive evidence and reads the interface's structured refusal; scorer/test_scorer.py (20 tests, the reader's wrong artifacts and the scorer's controls, both routes' carriers); 16 named practice examples and their scripted MCP client; run N006 (32 cases as declared); SCORER-TESTS.json | The scorer judges both routes from the same declarations |
 | E027 | shared | reusable-tooling | 2026-12-06T03:36:40Z | 2026-12-06T03:42:52Z | 6.2 | Director | TASK-018: references/run_references.py over the practice examples' scripted client; rehearsal on practice tasks; run N007 (all 20 tasks on both routes, 40 cases passed); the boundary test aimed at the reference code and results (173 cases, control 29) | The scored variants' one permitted execution |
 | E028 | shared | reusable-tooling | 2026-12-06T03:43:00Z | 2026-12-06T04:01:30Z | 18.5 | Director | TASK-019: checks/measures.py (the OntoKin references replayed under C283's counting client, row RS, the Blender reference times beside the server's bounds, the car again, the limits and their diff); practice rehearsals; run N008 (the car alone); run N009 (all 20 tasks and the car); MEASURES.md | N009 is the scored variants' second execution, for measurement only; no model |
+| E029 | shared | reusable-tooling | 2026-12-06T04:01:30Z | 2026-12-06T04:04:49Z | 3.3 | Director | TASK-020: the runner's per-call output cap, PROTOCOL section 9's ends and VERDICTS.json, with 5 new tests; RECEIVED captured again; the dry runs on both routes; MODEL-ATTEMPTS.md and LEDGER.json |  |
 
 Totals in minutes, by route and category (computed from the entries):
 
@@ -61,5 +62,5 @@ Totals in minutes, by route and category (computed from the entries):
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ontokin | 0.0 | 7.0 | 0.0 | 0.0 | 0.0 | 7.0 |
 | blender | 4.6 | 3.4 | 0.0 | 0.0 | 0.0 | 8.0 |
-| shared | 61.8 | 8.4 | 0.0 | 0.0 | 30.8 | 101.0 |
+| shared | 65.1 | 8.4 | 0.0 | 0.0 | 30.8 | 104.3 |
 <!-- effort-table:end -->

@@ -1052,10 +1052,16 @@
         "TASK-017",
         "TASK-018"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/MODEL-ATTEMPTS.md",
-        "docs/engineering/route-comparison-c284/evidence/LEDGER.json"
+        "docs/engineering/route-comparison-c284/evidence/LEDGER.json",
+        "docs/engineering/route-comparison-c284/runner/run_attempt.py",
+        "docs/engineering/route-comparison-c284/runner/test_run_attempt.py",
+        "docs/engineering/route-comparison-c284/runner/received.py",
+        "docs/engineering/route-comparison-c284/RECEIVED.md",
+        "docs/engineering/route-comparison-c284/evidence/RECEIVED.json",
+        "docs/engineering/route-comparison-c284/README.md"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/MODEL-ATTEMPTS.md",
@@ -1069,7 +1075,10 @@
         "A dry run of the documented command on each route.",
         "The commits of the three records compared with the record's own commit."
       ],
-      "evidence": []
+      "evidence": [
+        "The runner at 0b18aabc caps each call at the attempt's output limit (CLAUDE_CODE_MAX_OUTPUT_TOKENS), records PROTOCOL section 9's end causes and writes the scorer's verdicts beside each attempt (VERDICTS.json); runner/test_run_attempt.py: 24 tests OK (5 new: the cap seen by the client, ceiling_exceeded, client_error, runner_error, the set of ends). received.py at 0b18aabc: max_tokens 25,000 (WB-P1) and 15,000 (LP-P2) on every captured request on both routes; nothing else changed (RECEIVED.md, committed 1fe70670).",
+        "Dry runs of the documented command on WB-P1 on each route at 1fe70670, no tracked change: exit 0, only given.json, mcp.json, session-code.txt and the starting store written; no client started (no stream, standard error, calls or attempt record). MODEL-ATTEMPTS.md holds the owner's authorization (answered 2026-12-06T02:08:11Z), the observed client 2.1.332, model and settings, the allowance (20 planned, 4 reviewer, 6 contingency; 30), the ceilings and the rule for every attempt. The manifest (6f47e257), the first part of the decision rule (88cc5169), the scorer's test record (814396f6) and the references (431564c1) are ancestors of the record's commit and unchanged since. LEDGER.json: authorized 30, started 0. No API key read."
+      ]
     },
     {
       "id": "TASK-021",
@@ -1499,7 +1508,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-020: the runner sets each call's output cap to the attempt's limit, records PROTOCOL section 9's end causes and the scorer's verdicts (VERDICTS.json); RECEIVED captured again; MODEL-ATTEMPTS.md, the dry runs and LEDGER.json, committed before the first practice attempt.",
+  "next_action": "TASK-021: the 20 planned practice attempts in the manifest's order, OntoKin first on WB-P1, each with a notice, its second copy on the internal disk and its ledger row; then ATTEMPTS.md and the account.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/318",
   "sources": {
     "requirements": {

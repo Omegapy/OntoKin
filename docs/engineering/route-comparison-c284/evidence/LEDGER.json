@@ -1,0 +1,129 @@
+{
+ "schema": "ontokin.c284.ledger/1",
+ "task": "TASK-020",
+ "requirements": [
+  "REQ-019",
+  "REQ-020"
+ ],
+ "authorization": {
+  "source": "OWNER-DECISIONS.md (DEC-014)",
+  "answered_utc": "2026-12-06T02:08:11Z",
+  "choice": "Authorize (Recommended)",
+  "client": "Claude Code 2.1.332, headless",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "login": "the owner's subscription; no API key",
+  "kind": "practice cases only"
+ },
+ "allowance": {
+  "authorized": 30,
+  "planned": 20,
+  "reviewer": 4,
+  "contingency": 6
+ },
+ "ceilings": {
+  "construction": {
+   "time_limit_s": 900,
+   "tool_call_limit": 50,
+   "output_tokens": 25000,
+   "cache_read_tokens": 1600000
+  },
+  "other_kinds": {
+   "time_limit_s": 600,
+   "tool_call_limit": 30,
+   "output_tokens": 15000,
+   "cache_read_tokens": 1000000
+  }
+ },
+ "before_the_first_attempt": [
+  {
+   "record": "MANIFEST.json",
+   "commit": "6f47e257"
+  },
+  {
+   "record": "DECISION-RULE.md (part 1)",
+   "commit": "88cc5169"
+  },
+  {
+   "record": "evidence/SCORER-TESTS.json",
+   "commit": "814396f6"
+  },
+  {
+   "record": "evidence/REFERENCES.json",
+   "commit": "431564c1"
+  },
+  {
+   "record": "runner/run_attempt.py",
+   "commit": "0b18aabc"
+  },
+  {
+   "record": "RECEIVED.md, evidence/RECEIVED.json",
+   "commit": "1fe70670"
+  }
+ ],
+ "order_check": "each commit above is an ancestor of the commit of MODEL-ATTEMPTS.md and this ledger (git merge-base --is-ancestor); each record's last change is that commit",
+ "dry_runs": [
+  {
+   "task": "WB-P1",
+   "route": "ontokin",
+   "repository_revision": "1fe70670d338448c9296758e00b9f04506a3ff14",
+   "tracked_changes": false,
+   "exit_status": 0,
+   "files": [
+    "given.json",
+    "mcp.json",
+    "session-code.txt",
+    "store"
+   ],
+   "client_started": false,
+   "client_version": "2.1.332 (Claude Code)",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "limits": {
+    "time_limit_s": 900,
+    "tool_call_limit": 50,
+    "output_tokens": 25000,
+    "cache_read_tokens": 1600000
+   },
+   "output_cap_per_call": 25000,
+   "output": "../OntoKin-local/c284/dry-runs-2/WB-P1-ontokin"
+  },
+  {
+   "task": "WB-P1",
+   "route": "blender",
+   "repository_revision": "1fe70670d338448c9296758e00b9f04506a3ff14",
+   "tracked_changes": false,
+   "exit_status": 0,
+   "files": [
+    "attempt",
+    "given.json",
+    "mcp.json",
+    "session-code.txt"
+   ],
+   "client_started": false,
+   "client_version": "2.1.332 (Claude Code)",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "limits": {
+    "time_limit_s": 900,
+    "tool_call_limit": 50,
+    "output_tokens": 25000,
+    "cache_read_tokens": 1600000
+   },
+   "output_cap_per_call": 25000,
+   "output": "../OntoKin-local/c284/dry-runs-2/WB-P1-blender"
+  }
+ ],
+ "second_copy": "the Mac internal disk, a new directory of its own: OntoKin-c284-attempt-records",
+ "order_of_practice_attempts": "the manifest's order (WB-P1 to WB-P5, then LP-P1 to LP-P5), the route that goes first alternating from case to case, OntoKin first on WB-P1",
+ "started": 0,
+ "remaining": 30,
+ "by_use": {
+  "planned": 0,
+  "reviewer": 0,
+  "contingency": 0
+ },
+ "attempts": [],
+ "refused_launches": [],
+ "interruptions": []
+}

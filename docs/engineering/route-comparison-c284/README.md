@@ -20,6 +20,7 @@ of its own. No measured attempt is made here, and no scored variant is given to 
 | The equivalence of the routes | `REFERENCE-COMPARISON.md`, `checks/start_states.py`, `checks/worked_solutions.py` |
 | The runner | `runner/run_attempt.py`, with its tests in `runner/test_run_attempt.py` |
 | The access boundary and what a thread receives | `runner/test_boundary.py`, `runner/received.py`, `RECEIVED.md` |
+| The record before the first attempt, and the ledger of attempts | `MODEL-ATTEMPTS.md`, `evidence/LEDGER.json` |
 | The scorer and its GLB reader | `scorer/scorer.py`, `scorer/glb_reader.py`; their unit tests `scorer/test_scorer.py`; the named practice examples `scorer/practice-examples/EXAMPLES.json` and their scripted client `scorer/practice_examples.py` |
 | The scripted references of all tasks on both routes | `references/run_references.py`; record `evidence/REFERENCES.json`; the results lie outside every checkout |
 | The limits measured during preparation | `checks/measures.py`; record `evidence/MEASURES.json`; account `MEASURES.md` |
@@ -28,7 +29,7 @@ of its own. No measured attempt is made here, and no scored variant is given to 
 ## The runner: one command for both routes
 
 ```bash
-.venv/bin/python -B docs/engineering/route-comparison-c284/runner/run_attempt.py --task WB-P2 --route ontokin --output-dir ../OntoKin-local/c284/attempts/A001 --second-copy "$INTERNAL_DISK_DIR/A001"
+.venv/bin/python -B docs/engineering/route-comparison-c284/runner/run_attempt.py --task WB-P2 --route ontokin --output-dir ../OntoKin-local/c284/attempts/P01-WB-P2-ontokin --second-copy "$INTERNAL_DISK_DIR/OntoKin-c284-attempt-records/P01-WB-P2-ontokin"
 ```
 
 `--route blender` runs the same task on the Blender/Python route. The same command, client, model and effort serve
@@ -45,7 +46,8 @@ second copy, must be new and lie outside every checkout.
 
 **The limits.** A construction attempt has 900 s and 50 tool calls. Every other kind has 600 s and 30 tool calls.
 The token ceilings are checked afterwards: 25,000 output and 1,600,000 cache-read tokens for a construction, 15,000
-and 1,000,000 for the other kinds. A lower limit may be given with `--time-limit` and `--tool-call-limit`, never a
+and 1,000,000 for the other kinds. Each of the client's calls is capped at the attempt's output limit
+(`CLAUDE_CODE_MAX_OUTPUT_TOKENS`). A lower limit may be given with `--time-limit` and `--tool-call-limit`, never a
 higher one.
 
 **What it writes.** In the output directory:
@@ -57,7 +59,8 @@ higher one.
 | `server.log` | the route's server log |
 | `calls.json` | every tool call with its arguments and result |
 | `states/NNN/` | every accepted state, as delivered |
-| `ATTEMPT-RECORD.json` | identities, limits, times, usage, tool calls, the cause of the end and the accepted states |
+| `ATTEMPT-RECORD.json` | identities, limits, times, usage, tool calls, the cause of the end (`model_ended`, `time_limit`, `tool_call_limit`, `ceiling_exceeded`, `client_error` or `runner_error`) and the accepted states |
+| `VERDICTS.json` | the scorer's verdicts on the attempt, and whether it succeeded |
 
 **Other options.** `--dry-run` prepares everything and prints the command without starting the client.
 
