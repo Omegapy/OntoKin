@@ -6,7 +6,21 @@ TASK-023; REQ-021, REQ-023 (on a miss), DEC-020. Written after the separate revi
 
 ## The review
 
-REVIEW_SUMMARY
+**The review accepts.** A separate reviewer, a subagent with fresh context in a worktree and an environment of its
+own, read the candidate `cc16ae1c` once, starting at 22:56:14Z after the last measured attempt had ended. It started
+no model attempt. It scored all 62 attempt directories again with the frozen scorer and found no difference from
+the recorded verdicts. It ran the frozen analysis again and obtained the committed output, except for the code
+revision that the output names. It confirmed that the 60 slots are in the ledger once and in order, the second
+copies and the archive, the reservation record, the account and the freeze check after the last attempt. Section
+12 lists no attempt, and T8 names no variant that failed on every attempt of a route. Its reading of M01, the one
+unsuccessful attempt, is that it is the model's own work, cut off by the tool-call limit.
+
+It accepted on condition that two mandatory findings were corrected, and neither changes a verdict, a pair, an
+interval or the outcome. F1: M01's output tokens, and so its counted tokens and the totals, are lower bounds,
+because M01 has no result event. F2: the manifest named the contamination search's first, overwritten record. Both
+were corrected ([evidence/review/RESPONSE.md](evidence/review/RESPONSE.md)), with the six advisory findings. The
+reviewer read the corrections again at `55b1cff1` and accepted
+([evidence/review/REREAD.md](evidence/review/REREAD.md)). Its two new advisory findings were answered.
 
 ## The requirements
 
@@ -14,13 +28,29 @@ REVIEW_SUMMARY
 the 26 requirements; its check ([records/audit.py](records/audit.py) `--check`) reports no line without a verdict and
 no named record that does not exist. AUDIT_COUNTS
 
-**One line is not met: REQ-011 line 6.** While the attempts ran, the directing session read records and wrote three
+**Three lines are not met.**
+
+**REQ-011 line 6.** While the attempts ran, the directing session read records and wrote three
 new scripts and the reviewer's brief, untracked until the run had ended, and a shell script for the computations
 after the run outside the checkout. That is more than following the run and
 keeping records, though it ran no check, build, test, worker or model work and changed no tracked file. And the notice
 of the start did not tell the owner that other heavy sessions on the same subscription compete with the run. Every
 attempt record names the same revision with no tracked change; the effect on the figures, if any, is on wall time,
-which is a secondary measure. The report states it among its limits. No other requirement depends on it.
+which is a secondary measure. The report states it among its limits.
+
+**REQ-017 line 4.** A usage figure that the client did not report is to enter no sum, median or ratio as a number.
+The client wrote no result event for M01, so its final output count was never reported, and the runner's sum of
+its messages' usage, a lower bound, entered the totals and the frozen analysis's output. The review found it (F1).
+The records now mark M01's output and counted tokens as lower bounds. M01 is in no pair, so no ratio and no
+condition of the outcome includes it.
+
+**REQ-024 line 4.** The owner is to be told before a long or visible run, in a message of its own, what runs and
+for how long. The separate review, about 14 minutes, started with no such message. The measured run's notice and
+the checks' notice are recorded ([evidence/NOTICES.json](evidence/NOTICES.json),
+[evidence/CHECKS.json](evidence/CHECKS.json)).
+
+None of the three changes a verdict, a success count, a pair, an interval or the outcome, and no other requirement
+depends on them.
 
 ## The outcome
 
