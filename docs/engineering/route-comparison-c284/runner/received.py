@@ -173,12 +173,13 @@ def capture(route: str, task: str, out: Path, client: str) -> dict:
     prepared = R.prepare(route, inputs, out, R.pinned_blender(), str(R.ROOT / ".venv/bin/python"), "CAPT")
     system, statement = inputs["system"].strip(), inputs["statement"]
     command = R.argv(client, system, out, prepared["allowed_tools"])
+    cap = R.limits(R.task_entry(task)["kind"])["output_tokens"]  # the attempt's output limit, as the runner sets it
     card = {"type": "tool_use", "id": "toolu_c284_capture_1", "name": f"mcp__{R.SERVER}__card", "input": {}}
     script = [{"content": [card]}, {"content": [{"type": "text", "text": "done"}]}]
     cwd = Path(tempfile.mkdtemp(prefix="attempt-", dir="/private/tmp"))
     (out / "tmp").mkdir()
     with recorder.Recorder(out / "recorder", script) as rec:
-        env = {**R.environment(out / "tmp"), "ANTHROPIC_BASE_URL": rec.url, "ANTHROPIC_API_KEY": PLACEHOLDER}
+        env = {**R.environment(out / "tmp", cap), "ANTHROPIC_BASE_URL": rec.url, "ANTHROPIC_API_KEY": PLACEHOLDER}
         done = subprocess.run(command, input=statement.encode("utf-8"), capture_output=True, cwd=str(cwd), env=env,
                               timeout=300, start_new_session=True)
     shutil.rmtree(cwd, ignore_errors=True)
@@ -191,7 +192,9 @@ def capture(route: str, task: str, out: Path, client: str) -> dict:
                  "sent_headers": {k: v for k, v in r["headers"].items() if k.lower() in SENT_HEADERS},
                  "credential_headers_replaced": r["credentialHeadersReplaced"]} for r in rec.requests]
     row = {"route": route, "task": task, "exit_status": done.returncode, "requests": requests,
-           "message_requests": len(messages)}
+           "message_requests": len(messages), "output_cap_set": cap,
+           "max_tokens_sent": sorted({m.get("max_tokens") for m in messages}, key=str)}
+    row["every_call_capped_at_the_limit"] = bool(messages) and row["max_tokens_sent"] == [cap]
     if messages:
         row["first"] = first_request(messages[0], system, statement, [t.split("__")[-1] for t in prepared["allowed_tools"]],
                                      served_tools(route))
@@ -217,7 +220,7 @@ def main(argv=None) -> int:
         raise SystemExit(f"the client's version {version!r} is not the authorized {R.AUTHORIZED_CLIENT}")
     rows = [capture(route, task, out / f"{route}-{task}", client) for route, task in CAPTURES]
     revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=R.ROOT, capture_output=True, text=True).stdout.strip()
-    record = {"schema": "ontokin.c284.received/1", "task": "TASK-015", "client_version": version,
+    record = {"schema": "ontokin.c284.received/1", "task": "TASK-015, TASK-020", "client_version": version,
               "code_revision": revision,
               "uncommitted_at_run": subprocess.run(["git", "status", "--porcelain", "--", str(R.SCOPE)], cwd=R.ROOT,
                                                    capture_output=True, text=True).stdout.splitlines(),
@@ -231,7 +234,8 @@ def main(argv=None) -> int:
     text = label(json.dumps(record, indent=1, ensure_ascii=False)) + "\n"
     (out / "RECEIVED.json").write_text(text, encoding="utf-8")
     args.record.write_text(text, encoding="utf-8")
-    summary = [{k: r.get(k) for k in ("route", "task", "exit_status", "message_requests")}
+    summary = [{k: r.get(k) for k in ("route", "task", "exit_status", "message_requests", "output_cap_set",
+                                      "max_tokens_sent", "every_call_capped_at_the_limit")}
                | {k: (r.get("first") or {}).get(k) for k in ("system_text_sent_unchanged", "statement_sent_unchanged",
                                                              "tools_are_the_routes", "other_tools", "markers")}
                | {"first_additions": [a["where"] for a in (r.get("first") or {}).get("additions", [])],

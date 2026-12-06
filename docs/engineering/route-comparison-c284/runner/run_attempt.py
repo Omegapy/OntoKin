@@ -29,11 +29,12 @@ C284, TASK-014; REQ-011, REQ-019, REQ-024, DEC-011, DEC-014. One command serves 
 * stops the client at the kind's time limit or tool-call limit (construction 900 s and 50 calls, other kinds 600 s
   and 30; a lower limit may be given, never a higher one) in the same way on both routes, and checks the token
   ceilings afterwards (construction 25,000 output and 1,600,000 cache-read tokens, other kinds 15,000 and
-  1,000,000);
+  1,000,000), with each of the client's calls capped at the attempt's output limit (``CLAUDE_CODE_MAX_OUTPUT_TOKENS``);
 * records what was sent (``given.json``), the client's event stream (``stream.jsonl``), the server's log, every
   tool call with its arguments and result (``calls.json``, from the client's stream, the same on both routes),
   every accepted state in order (``states/NNN/delivery.glb``, with the OntoKin sidecar), the usage, the times and
-  the cause of the end (``ATTEMPT-RECORD.json``); the home directory and the account's user name are replaced by
+  the cause of the end, one of PROTOCOL section 9's (``ATTEMPT-RECORD.json``), and the scorer's verdicts on the
+  attempt (``VERDICTS.json``); the home directory and the account's user name are replaced by
   labels in every file it writes;
 * with ``--second-copy DIR``, copies the attempt's directory into a new directory on another disk and records the
   SHA-256 of every file of both copies (C283's second copy, adapted).
@@ -78,6 +79,9 @@ OTHER_LIMITS = {"time_limit_s": 600, "tool_call_limit": 30, "output_tokens": 150
 SWITCHES = {"CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "ENABLE_TOOL_SEARCH": "false",
             "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS": "1"}
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+OUTPUT_CAP = "CLAUDE_CODE_MAX_OUTPUT_TOKENS"
+# The causes of an attempt's end (PROTOCOL section 9).
+ENDS = ("model_ended", "time_limit", "tool_call_limit", "ceiling_exceeded", "client_error", "runner_error")
 OK_TOOLS = ("card", "help", "state", "discover", "inspect", "edit", "instantiate", "replace", "changes", "reconcile",
             "cancel", "artifact", "preview")
 
@@ -254,11 +258,16 @@ def argv(client: str, system: str, out: Path, allowed: list[str]) -> list[str]:
             "--disable-slash-commands", "--no-session-persistence"]
 
 
-def environment(scratch: Path) -> dict:
-    # HOME, USER and LOGNAME let the client find the owner's own login; their values are never recorded.
-    return {"HOME": os.environ.get("HOME", str(scratch)), "USER": os.environ.get("USER", ""),
-            "LOGNAME": os.environ.get("LOGNAME", os.environ.get("USER", "")), "PATH": "/usr/bin:/bin",
-            "LANG": "C.UTF-8", "TMPDIR": str(scratch) + "/", **SWITCHES}
+def environment(scratch: Path, output_limit: int | None = None) -> dict:
+    """The client's environment. HOME, USER and LOGNAME let the client find the owner's own login; their values are
+    never recorded. With ``output_limit``, the output cap of each of the client's calls is the attempt's output limit
+    (PROTOCOL section 6): the client cannot be stopped at a sum of tokens, but no single call can exceed it."""
+    env = {"HOME": os.environ.get("HOME", str(scratch)), "USER": os.environ.get("USER", ""),
+           "LOGNAME": os.environ.get("LOGNAME", os.environ.get("USER", "")), "PATH": "/usr/bin:/bin",
+           "LANG": "C.UTF-8", "TMPDIR": str(scratch) + "/", **SWITCHES}
+    if output_limit is not None:
+        env[OUTPUT_CAP] = str(int(output_limit))
+    return env
 
 
 def labels() -> list[tuple[bytes, bytes]]:
@@ -290,7 +299,7 @@ def kill_group(process: subprocess.Popen) -> None:
         pass
 
 
-def run(command: list[str], first_message: str, out: Path, time_limit: float, tool_limit: int) -> dict:
+def run(command: list[str], first_message: str, out: Path, time_limit: float, tool_limit: int, env: dict) -> dict:
     """C283's run loop (``sessions/launch_session.py``), adapted: the client runs in its own process group, which the
     runner ends at a limit and after the client's end, so that no server outlives the attempt; the stream is written
     line by line with the labels applied."""
@@ -301,7 +310,7 @@ def run(command: list[str], first_message: str, out: Path, time_limit: float, to
     events, tool_calls, stop = [], 0, None
     with (out / "stream.jsonl").open("wb") as stream, (out / "stderr.raw.log").open("wb") as stderr:
         process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=stderr,
-                                   cwd=str(cwd), env=environment(out / "tmp"), start_new_session=True)
+                                   cwd=str(cwd), env=env, start_new_session=True)
         process.stdin.write(first_message.encode("utf-8"))
         process.stdin.close()
         selector = selectors.DefaultSelector()
@@ -396,6 +405,51 @@ def usage_of(events: list[dict]) -> dict:
     usage["counted_tokens"] = sum(usage[k] for k in keys)
     usage["source"] = source
     return usage
+
+
+def stream_events(path: Path) -> list[dict]:
+    """The events already written to the attempt's stream, read back after a fault of the runner."""
+    events = []
+    for line in path.read_bytes().splitlines() if path.is_file() else []:
+        try:
+            events.append(json.loads(line))
+        except ValueError:
+            continue
+    return events
+
+
+def end_cause(stopped_by: str | None, result_subtype: str | None, within: dict, runner_fault: str | None) -> str:
+    """The cause of the end, one of ``ENDS``. A limit that the runner enforced comes first; then a fault of the runner
+    after the client started; then the client's own end, which is the model's only when the client reports success;
+    a finished attempt over a token ceiling is ``ceiling_exceeded``."""
+    if stopped_by:
+        return stopped_by
+    if runner_fault is not None:
+        return "runner_error"
+    if result_subtype != "success":
+        return "client_error"
+    if not (within["output_tokens"] and within["cache_read_tokens"]):
+        return "ceiling_exceeded"
+    return "model_ended"
+
+
+def verdicts_of(out: Path, record: dict) -> dict:
+    """The scorer's verdicts on the attempt (PROTOCOL sections 8 and 9), written beside its record. The attempt
+    succeeds only when every verdict of its task passes and it ended within every ceiling (DECISION-RULE section 2).
+    A fault of the scorer is recorded, and the attempt then counts as unsuccessful."""
+    if str(SCOPE / "scorer") not in sys.path:
+        sys.path.insert(0, str(SCOPE / "scorer"))
+    import scorer  # noqa: E402  (the scope's scorer; it imports no route)
+    base = {"schema": "ontokin.c284.attempt-verdicts/1", "scorer": scorer.SCORER_VERSION, "task": record["task"],
+            "route": record["route"], "kind": record["kind"], "end": record["end"]}
+    try:
+        result = scorer.score_attempt(out, record["task"])
+    except Exception as error:  # recorded, never hidden
+        return {**base, "scoring_error": f"{type(error).__name__}: {error}", "verdicts": None, "all_verdicts_pass": False,
+                "successful": False}
+    return {**base, "verdicts": result["verdicts"], "all_verdicts_pass": result["passed"],
+            "successful": result["passed"] and record["end"] == "model_ended",
+            "mechanism": (result.get("mechanism") or {}).get("mechanism"), "result": result}
 
 
 def summarize(events: list[dict]) -> dict:
@@ -553,6 +607,7 @@ def attempt(args) -> int:
     system = inputs["system"].strip()
     first = inputs["statement"]
     command = argv(client, system, out, prepared["allowed_tools"])
+    env = environment(out / "tmp", cap["output_tokens"])
     revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, capture_output=True,
                            text=True).stdout.strip()
@@ -563,7 +618,8 @@ def attempt(args) -> int:
              "repository_revision": revision, "tracked_changes": bool(dirty), "identities": current,
              "limits": {**cap, "time_limit_s": time_limit, "tool_call_limit": tool_limit},
              "start_revision": prepared["start_revision"], "allowed_tools": prepared["allowed_tools"],
-             "system_text": system, "first_message": first, "environment_names": sorted(environment(out / "tmp")),
+             "system_text": system, "first_message": first, "environment_names": sorted(env),
+             "output_cap_per_call": int(env[OUTPUT_CAP]),
              "argv": [a if a != system else "<tasks/SYSTEM.md>" for a in command]}
     write_json(out / "given.json", given)
     (out / "session-code.txt").write_text(code + "\n", encoding="utf-8")
@@ -571,7 +627,13 @@ def attempt(args) -> int:
         print(json.dumps({"dry_run": True, "output": str(out), "argv": given["argv"]}, indent=1))
         return 0
     started_utc = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    outcome = run(command, first, out, time_limit, tool_limit)
+    clock = time.monotonic()
+    try:
+        outcome, run_error = run(command, first, out, time_limit, tool_limit, env), None
+    except Exception as error:  # a fault of the runner after the client started: the stream on disk is kept
+        outcome = {"exit_status": None, "stopped_by": None, "seconds": round(time.monotonic() - clock, 2),
+                   "events": stream_events(out / "stream.jsonl")}
+        run_error = f"{type(error).__name__}: {error}"
     ended_utc = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     events = outcome.pop("events")
     calls = calls_of(events)
@@ -582,21 +644,19 @@ def attempt(args) -> int:
         states, states_error = collect_states(args.route, out), None
     except Exception as error:  # recorded, never hidden: the scorer then reports the evidence as missing
         states, states_error = [], f"{type(error).__name__}: {error}"
-    if outcome["stopped_by"]:
-        end = outcome["stopped_by"]
-    elif summary["result_subtype"] == "success":
-        end = "client_finished"
-    else:
-        end = f"client_ended_{summary['result_subtype'] or 'without_result'}"
     within = {"time": outcome["seconds"] <= time_limit and outcome["stopped_by"] != "time_limit",
               "tool_calls": len(calls) <= tool_limit and outcome["stopped_by"] != "tool_call_limit",
               "output_tokens": usage["output_tokens"] <= cap["output_tokens"],
               "cache_read_tokens": usage["cache_read_input_tokens"] <= cap["cache_read_tokens"]}
+    runner_fault = run_error or states_error
+    end = end_cause(outcome["stopped_by"], summary["result_subtype"], within, runner_fault)
+    model_called = any(e.get("type") == "assistant" for e in events)
     record = {"schema": "ontokin.c284.attempt-record/1", **{k: given[k] for k in (
         "task", "route", "assembly", "kind", "set", "start", "test_of_runner", "measured", "client", "client_version",
         "model", "effort", "repository_revision", "tracked_changes", "identities", "limits", "start_revision")},
         "started_utc": started_utc, "ended_utc": ended_utc, "seconds": outcome["seconds"],
         "exit_status": outcome["exit_status"], "stopped_by": outcome["stopped_by"], "end": end,
+        "runner_error": runner_fault, "model_called": model_called,
         "tool_calls": len(calls), "usage": usage, "within_ceilings": within,
         "states": states, "states_error": states_error, "accepted_states": len(states),
         "session_code": code, "interventions": [], **summary,
@@ -604,12 +664,14 @@ def attempt(args) -> int:
         "tools_other_than_the_routes": sorted(set(summary["client_tools"] or []) - set(prepared["allowed_tools"])),
         "servers_other_than_the_routes": sorted({s.get("name") for s in summary["mcp_servers"] or []} - {SERVER})}
     write_json(out / "ATTEMPT-RECORD.json", record)
+    verdicts = verdicts_of(out, record)
+    write_json(out / "VERDICTS.json", verdicts)
     copied = second_copy(out, copy) if copy is not None else None
     print(json.dumps({"task": args.task, "route": args.route, "end": end, "seconds": outcome["seconds"],
                       "tool_calls": len(calls), "accepted_states": len(states), "counted_tokens": usage["counted_tokens"],
-                      "within_ceilings": within, "second_copy_agrees": None if copied is None else copied["agree"],
+                      "within_ceilings": within, "verdicts": verdicts["verdicts"], "successful": verdicts["successful"], "second_copy_agrees": None if copied is None else copied["agree"],
                       "output": str(out)}, indent=1))
-    return 0 if end == "client_finished" and states_error is None else 1
+    return 0 if end == "model_ended" else 1
 
 
 if __name__ == "__main__":

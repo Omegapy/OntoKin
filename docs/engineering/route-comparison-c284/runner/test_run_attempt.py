@@ -21,6 +21,7 @@ import sys
 import tempfile
 import textwrap
 import unittest
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -29,7 +30,7 @@ import run_attempt as runner  # noqa: E402
 TASK = "WB-P2"  # a practice case: set the shelf height to 200 mm (fallback 180)
 SCRIPTED = textwrap.dedent('''\
     #!PYTHON
-    import json, re, subprocess, sys
+    import json, os, re, subprocess, sys
     if sys.argv[1:] == ["--version"]:
         print("0.0 (stand-in)"); sys.exit(0)
     args = sys.argv[1:]
@@ -38,7 +39,8 @@ SCRIPTED = textwrap.dedent('''\
     emit = lambda e: print(json.dumps(e), flush=True)
     (name, server), = config["mcpServers"].items()
     emit({"type": "system", "subtype": "init", "model": "stand-in-model", "tools": [],
-          "mcp_servers": [{"name": name, "status": "connected"}]})
+          "mcp_servers": [{"name": name, "status": "connected"}],
+          "output_cap_seen": os.environ.get("CLAUDE_CODE_MAX_OUTPUT_TOKENS")})
     proc = subprocess.Popen([server["command"], *server["args"]], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                             env=server["env"])
     def rpc(i, method, params=None):
@@ -170,7 +172,9 @@ class Runner(unittest.TestCase):
                 code, out = self.attempt(route, SCRIPTED)
                 record = json.loads((out / "ATTEMPT-RECORD.json").read_text(encoding="utf-8"))
                 self.assertEqual(code, 0, record.get("states_error"))
-                self.assertEqual(record["end"], "client_finished")
+                self.assertEqual(record["end"], "model_ended")
+                self.assertIsNone(record["runner_error"])
+                self.assertTrue(record["model_called"])
                 self.assertTrue(record["test_of_runner"])
                 self.assertEqual(record["usage"]["counted_tokens"], 122)
                 self.assertEqual(record["usage"]["source"], "result")
@@ -183,6 +187,10 @@ class Runner(unittest.TestCase):
                 self.assertEqual(record["servers_other_than_the_routes"], [])
                 for state in record["states"]:
                     self.assertTrue((out / "states" / f"{state['index']:03d}" / "delivery.glb").is_file())
+                verdicts = json.loads((out / "VERDICTS.json").read_text(encoding="utf-8"))
+                self.assertEqual(verdicts["end"], "model_ended")
+                self.assertEqual(verdicts["verdicts"], {"correctness": "pass", "geometry": "pass", "identity": "pass"})
+                self.assertTrue(verdicts["successful"])
                 given = json.loads((out / "given.json").read_text(encoding="utf-8"))
                 self.assertEqual(given["first_message"],
                                  (runner.SCOPE / runner.task_entry(TASK)["path"] / "statement.md").read_text(encoding="utf-8"))
@@ -207,6 +215,61 @@ class Runner(unittest.TestCase):
                 self.assertEqual(result["verdicts"]["correctness"], "pass", result)
                 self.assertEqual(result["verdicts"]["identity"], "pass", result)
 
+    # -- the output cap of each call ------------------------------------------------------------------------------
+    def test_each_call_is_capped_at_the_attempts_output_limit(self):
+        for route in runner.ROUTES:
+            with self.subTest(route=route):
+                code, out = self.attempt(route, SCRIPTED)
+                given = json.loads((out / "given.json").read_text(encoding="utf-8"))
+                limit = runner.limits(runner.task_entry(TASK)["kind"])["output_tokens"]
+                self.assertEqual(given["output_cap_per_call"], limit)
+                self.assertIn(runner.OUTPUT_CAP, given["environment_names"])
+                init = json.loads((out / "stream.jsonl").read_text(encoding="utf-8").splitlines()[0])
+                self.assertEqual(init["output_cap_seen"], str(limit))
+
+    # -- the causes of the end (PROTOCOL section 9) ----------------------------------------------------------------
+    def test_a_finished_attempt_over_a_token_ceiling_is_ceiling_exceeded(self):
+        over = SCRIPTED.replace('"output_tokens": 7}', '"output_tokens": 15001}')
+        self.assertNotEqual(over, SCRIPTED)
+        code, out = self.attempt("ontokin", over)
+        record = json.loads((out / "ATTEMPT-RECORD.json").read_text(encoding="utf-8"))
+        verdicts = json.loads((out / "VERDICTS.json").read_text(encoding="utf-8"))
+        self.assertEqual(code, 1)
+        self.assertEqual(record["end"], "ceiling_exceeded")
+        self.assertFalse(record["within_ceilings"]["output_tokens"])
+        self.assertTrue(verdicts["all_verdicts_pass"])
+        self.assertFalse(verdicts["successful"])
+
+    def test_a_client_that_ends_without_success_is_client_error(self):
+        failing = SCRIPTED.replace('"subtype": "success"', '"subtype": "error_during_execution"')
+        self.assertNotEqual(failing, SCRIPTED)
+        code, out = self.attempt("ontokin", failing)
+        record = json.loads((out / "ATTEMPT-RECORD.json").read_text(encoding="utf-8"))
+        self.assertEqual(code, 1)
+        self.assertEqual(record["end"], "client_error")
+        self.assertFalse(json.loads((out / "VERDICTS.json").read_text(encoding="utf-8"))["successful"])
+
+    def test_a_fault_of_the_runner_after_the_start_is_runner_error(self):
+        with mock.patch.object(runner, "collect_states", side_effect=RuntimeError("stand-in fault")):
+            code, out = self.attempt("ontokin", SCRIPTED)
+        record = json.loads((out / "ATTEMPT-RECORD.json").read_text(encoding="utf-8"))
+        verdicts = json.loads((out / "VERDICTS.json").read_text(encoding="utf-8"))
+        self.assertEqual(code, 1)
+        self.assertEqual(record["end"], "runner_error")
+        self.assertIn("stand-in fault", record["runner_error"])
+        self.assertTrue(record["model_called"])
+        self.assertFalse(verdicts["successful"])
+
+    def test_every_end_is_one_of_the_protocols(self):
+        self.assertEqual(set(runner.ENDS), {"model_ended", "time_limit", "tool_call_limit", "ceiling_exceeded",
+                                            "client_error", "runner_error"})
+        within = {"output_tokens": True, "cache_read_tokens": True}
+        self.assertEqual(runner.end_cause("time_limit", "success", within, "x"), "time_limit")
+        self.assertEqual(runner.end_cause(None, "success", within, "x"), "runner_error")
+        self.assertEqual(runner.end_cause(None, None, within, None), "client_error")
+        self.assertEqual(runner.end_cause(None, "success", {**within, "cache_read_tokens": False}, None), "ceiling_exceeded")
+        self.assertEqual(runner.end_cause(None, "success", within, None), "model_ended")
+
     # -- each limit enforced in the same way on both routes -----------------------------------------------------
     def test_tool_call_limit_stops_both_routes(self):
         for route in runner.ROUTES:
@@ -219,6 +282,7 @@ class Runner(unittest.TestCase):
                 self.assertFalse(record["within_ceilings"]["tool_calls"])
                 self.assertEqual(record["usage"]["source"], "messages (no result event)")
                 self.assertEqual(record["accepted_states"], 1)  # the starting state only
+                self.assertFalse(json.loads((out / "VERDICTS.json").read_text(encoding="utf-8"))["successful"])
 
     def test_time_limit_stops_both_routes(self):
         for route in runner.ROUTES:
