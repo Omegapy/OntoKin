@@ -40,10 +40,26 @@ consumes. The effort of preparing each route is C284's and is cited from
 | E011 | records-and-administration | 2026-12-06T22:15:52Z | 2026-12-06T22:19:29Z | 3.6 | Director | TASK-014: usage credits off: the readings, the owner's answers, the reservation record made again | times from the session record and the clock |
 | E012 | run | 2026-12-06T22:19:39Z | 2026-12-06T22:48:53Z | 29.2 | Director | TASK-015: the 60 measured attempts by the driver, from the freeze check before the first launch to the freeze check after the last | times from the ledger |
 | E013 | analysis | 2026-12-06T22:48:57Z | 2026-12-06T22:52:28Z | 3.5 | Director | TASK-016 to TASK-018: after-run freeze records, account, contamination search and its correction, frozen analysis, breakdown, table, archive; ATTEMPTS.md and OUTCOME.md | times from the session record and the clock |
+| E014 | records-and-administration | 2026-12-06T21:56:44Z | 2026-12-06T22:00:28Z | 3.7 | Director | TASK-014: the owner's answers to the notice recorded, the usage card read, blocker B001 (commits 12ac3402, ef35dea9, 92496bbd), two further readings | Written late (the entry was added at 22:53:33Z), from the session record and the commit times; the start is the owner's answer |
+| E015 | analysis | 2026-12-06T22:53:33Z | 2026-12-06T22:55:30Z | 1.9 | Director | TASK-019 and TASK-020: the effort record's citation of C284, REPORT.md, the claim search with its judgements, README.md | times from the clock |
 
 Totals in minutes, by category (computed from the entries):
 
 | requalification | driver-and-scripts | run | analysis | review | records-and-administration | All |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 7.9 | 14.7 | 30.9 | 3.5 | 0.0 | 32.2 | 89.2 |
+| 7.9 | 14.7 | 30.9 | 5.4 | 0.0 | 35.9 | 94.8 |
 <!-- effort-table:end -->
+
+## Beside C284's preparation of each route
+
+This scope prepared neither route. The preparation is C284's, in [C284's effort record](../route-comparison-c284/EFFORT.md)
+(its totals in minutes, from its entries): the OntoKin route 7.0 (preparation of one object), the Blender/Python route
+8.0 (4.6 reusable tooling, 3.4 preparation of one object), and 245.4 shared by both (94.8 reusable tooling, 8.4
+preparation of one object, 13.0 effort of attempts, 129.2 review, records and administration). C284's categories are
+not this record's; the figures are cited, not added together, and no ratio between them is drawn.
+
+## Time that is no entry
+
+From 19:06:42Z (the notice) to 21:56:44Z the scope waited for the owner's answer, and from 22:00:28Z to 22:15:52Z for
+usage credits to be switched off; the session did no work of the scope in those spans, and they are entered nowhere.
+The work between them is E014, and what followed is E011.

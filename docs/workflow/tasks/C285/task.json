@@ -858,7 +858,7 @@
       "depends_on": [
         "TASK-017"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/BREAKDOWN-MEASURED.json",
         "docs/engineering/measured-pilot-c285/EFFORT.md",
@@ -877,7 +877,9 @@
         "git log of the breakdown script against the first measured attempt's recorded start, and the output read against BREAKDOWN-SPEC.md.",
         "The effort record's entries compared with the session's clock times."
       ],
-      "evidence": []
+      "evidence": [
+        "Breakdown script unchanged since c58b3970 (committed before the first measured attempt); BREAKDOWN-MEASURED.json for all 60 attempts by route and kind; EFFORT.md entries by REQ-019's categories with C284's record cited."
+      ]
     },
     {
       "id": "TASK-020",
@@ -895,11 +897,13 @@
         "TASK-018",
         "TASK-019"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/REPORT.md",
         "docs/engineering/measured-pilot-c285/evidence/CLAIM-SEARCH.json",
-        "docs/engineering/measured-pilot-c285/README.md"
+        "docs/engineering/measured-pilot-c285/README.md",
+        "docs/engineering/measured-pilot-c285/records/claim_search.py",
+        "docs/engineering/measured-pilot-c285/records/claim-judgements.json"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/REPORT.md",
@@ -915,7 +919,9 @@
         "The report read against ANALYSIS-MEASURED.json, OUTCOME.md and ATTEMPTS.json, figure by figure.",
         "The claim search's output, with each hit judged."
       ],
-      "evidence": []
+      "evidence": [
+        "REPORT.md in ANALYSIS-SPEC.md's order; claim search: 62 hits in 14 records, all judged, none a claim of section 13, a cost in money or an advantage beyond the outcome."
+      ]
     },
     {
       "id": "TASK-021",
@@ -927,7 +933,7 @@
       "depends_on": [
         "TASK-020"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/review/REVIEW.md",
         "docs/engineering/measured-pilot-c285/evidence/review/REVIEW-RESULTS.json",
@@ -1110,7 +1116,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-019 effort record and breakdown; TASK-020 report; then the separate review (TASK-021), the checks, the decision record, integration and closing.",
+  "next_action": "TASK-021: the separate review by a fresh-context reviewer in its own worktree at the candidate; then TASK-022 checks, TASK-023 audit and decision, TASK-024 integration, TASK-025 closing.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/320",
   "sources": {
     "requirements": {
