@@ -568,12 +568,13 @@
         "TASK-009",
         "TASK-010"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/OWNER-DECISIONS.md",
         "docs/engineering/route-comparison-c284/FREEZE-CHANGES.json",
         "docs/engineering/measured-pilot-c285/FOLLOW-UPS.md",
-        "docs/engineering/measured-pilot-c285/evidence/FREEZE-CHECK-PERMITTED.json"
+        "docs/engineering/measured-pilot-c285/evidence/FREEZE-CHECK-PERMITTED.json",
+        "docs/engineering/measured-pilot-c285/evidence/ADMISSION-CHECK-PERMITTED.json"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/OWNER-DECISIONS.md",
@@ -1069,6 +1070,12 @@
         "docs/workflow/tasks/C285/task.json"
       ],
       "note": "One failure: local_link in TRDs/trd_measured-pilot-of-the-frozen-comparison-with-direct-blender_2026-12-06.md line 446, target PILOT-PLAN.json, a quotation of D284 whose target lies in docs/engineering/route-comparison-c284/. The TRD is committed as approved (revision 2, SHA-256 33f80db4...4fb62) on the owner's decision of 2026-12-06 ('Commit, record failure'); its repair is a separate small task and no part of C285. Every other check of the verifier passed (2,006 documents, 8,795 local links). It is the known baseline of this check from the opening commit on."
+    },
+    {
+      "name": "freeze and admission checks after the permitted entry (TASK-011)",
+      "command": "PATH=<kept client dir>:$PATH .venv/bin/python -B docs/engineering/route-comparison-c284/checks/freeze.py check --record docs/engineering/measured-pilot-c285/evidence/FREEZE-CHECK-PERMITTED.json; the same with checks/admission.py check",
+      "ran_utc": "2026-12-06T18:55:03Z",
+      "result": "passed: one difference (platform), permitted; 334 of 334 frozen files; one permitted change listed; the runner admits every scored variant; admission C284-ADMISSION-2 valid, no problems. git diff --stat b6304a40 -- docs/engineering/route-comparison-c284: FREEZE-CHANGES.json only"
     }
   ],
   "completion": {
@@ -1145,6 +1152,24 @@
       "asked": "2026-12-06, answered at 18:19:44Z (11:19 America/Denver; the session record), in one question with three options: 'Commit, record failure', 'Revise TRD to rev 3', 'Commit + fix in C285'",
       "answer": "'Commit, record failure': commit revision 2 byte for byte as the plan cites it, record the verifier's one failure as introduced by this approved quotation, and leave its repair to a separate small task (the session record)",
       "record": "docs/workflow/tasks/C285/task.json"
+    },
+    {
+      "item": "The platform's permission (REQ-005), D1",
+      "asked": "2026-12-06T18:48:57Z (11:48:57 America/Denver; the session record), in one message of three questions",
+      "answer": "'Permit the platform (Recommended)' at 18:54:09Z (11:54:09 America/Denver; the session record)",
+      "record": "docs/engineering/measured-pilot-c285/OWNER-DECISIONS.md"
+    },
+    {
+      "item": "The authorization of 60 measured attempts with 6 further launches and 4 launch-check practice attempts (REQ-007), D2",
+      "asked": "2026-12-06T18:48:57Z (11:48:57 America/Denver; the session record), in one message of three questions",
+      "answer": "'Authorize as stated (Recommended)' at 18:54:09Z (11:54:09 America/Denver; the session record)",
+      "record": "docs/engineering/measured-pilot-c285/OWNER-DECISIONS.md"
+    },
+    {
+      "item": "The adoption of FOLLOW-UPS.md (REQ-008), D3",
+      "asked": "2026-12-06T18:48:57Z (11:48:57 America/Denver; the session record), in one message of three questions",
+      "answer": "'Adopt as written' at 18:54:09Z (11:54:09 America/Denver; the session record)",
+      "record": "docs/engineering/measured-pilot-c285/OWNER-DECISIONS.md"
     }
   ],
   "blockers": [],

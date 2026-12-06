@@ -34,10 +34,11 @@ consumes. The effort of preparing each route is C284's and is cited from
 | E005 | driver-and-scripts | 2026-12-06T18:40:43Z | 2026-12-06T18:43:27Z | 2.7 | Director | The cost breakdown: BREAKDOWN-SPEC.md, checks/breakdown.py, its run on the 20 practice attempts (one correction: the refusal field), BREAKDOWN-PRACTICE.json (TASK-008) | Start: the end of E004; end: the clock at this entry |
 | E006 | driver-and-scripts | 2026-12-06T18:43:27Z | 2026-12-06T18:46:21Z | 2.9 | Director | The account (checks/account.py, copied from C284's and adapted) on the 20 practice attempts against C284's ATTEMPTS.json, two negative runs, the analysis rehearsal (checks/rehearse_analysis.py) on three ledgers (TASK-009) | Start: the commit of TASK-008 (session record); end: the clock at this entry Corrected from 2026-12-06T18:42:58Z to 2026-12-06T18:46:21Z: The start was written ahead of the record; 18:43:27Z is E005's end and the commit time of c58b3970 |
 | E007 | records-and-administration | 2026-12-06T18:46:21Z | 2026-12-06T18:48:06Z | 1.8 | Director | FOLLOW-UPS.md: LR's six rows with the rule's section 11 in its own words, the two divergences in plain words (outcome 5 with Blender/Python cheaper; outcome 6), LR's sketch; the check of 18 quotations (TASK-010) | Start: the end of E006; end: the clock at this entry |
+| E008 | records-and-administration | 2026-12-06T18:48:06Z | 2026-12-06T18:55:28Z | 7.4 | Director | The owner's three decisions in one message (asked 18:48:57Z, answered 18:54:09Z): OWNER-DECISIONS.md from the session record, the platform entered in FREEZE-CHANGES.json, the decision in FOLLOW-UPS.md, the freeze and admission checks after the entry (TASK-011) | Start: the end of E007; the wait for the owner's answer, 5 min 12 s, is inside this entry; end: the clock at this entry |
 
 Totals in minutes, by category (computed from the entries):
 
 | requalification | driver-and-scripts | run | analysis | review | records-and-administration | All |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 7.9 | 14.7 | 0.0 | 0.0 | 0.0 | 12.0 | 34.6 |
+| 7.9 | 14.7 | 0.0 | 0.0 | 0.0 | 19.4 | 42.0 |
 <!-- effort-table:end -->

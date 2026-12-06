@@ -56,6 +56,11 @@ document, "LR on what the practice records show").
 
 ## The owner's decision
 
-Not yet asked. The owner is asked to adopt this record, or to change a row, in the one message of TASK-011. The
-answer, its date and its words are entered here and in `OWNER-DECISIONS.md` before the first
-measured attempt.
+**Adopted as written**, by the owner's decision D3 of 2026-12-06 (answered at 18:54:09Z, 11:54:09 in America/Denver),
+in one message with the platform's permission and the authorization of the attempts. The owner's words: "Adopt as
+written". The question as it was asked and the options offered are in [OWNER-DECISIONS.md](OWNER-DECISIONS.md).
+
+Every row's adopted follow-up is the one that LR proposes, as the table above gives it. No row was changed, and the
+two rows that differ from the rule (row 1, outcome 5 with the Blender/Python route cheaper; row 2, outcome 6) are
+adopted with that difference stated. The rule's words stand unchanged, the outcome is decided by the frozen rule and
+the frozen analysis alone, and no follow-up starts in this scope.
