@@ -239,7 +239,8 @@ The result stands only with these limits beside it:
   sections 7 and 13).
 - **During the run.** The directing session did more than follow the run: while the attempts ran it read the
   scope's and C284's records and wrote three new scripts (`checks/contamination.py`, `records/attempts_table.py`,
-  `records/archive.py`), untracked until after the run, and the reviewer's brief. It ran no check, build, test,
+  `records/archive.py`), untracked until after the run, the reviewer's brief, and a shell script for the computations
+  after the run, outside the checkout. It ran no check, build, test,
   worker or model work, and changed no tracked file: every attempt record names the same revision with no tracked
   change. The notice of the start did not tell the owner that other heavy sessions on the same subscription compete
   with the run. Neither is known to have changed a figure, but the wall-time figures include whatever load the host

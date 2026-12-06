@@ -70,4 +70,18 @@ own corrections, not the reviewer's findings, and they too were given to the rev
 
 ## The further reading
 
-FURTHER_READING
+The reviewer read `55b1cff1` again in a worktree of its own ([REREAD.md](REREAD.md), commit `6fe382a8` on
+`work/c285-review`, merged into the work branch in `f875cf0f`). It read this record, the diff from its first
+reading's commit to `55b1cff1` (which holds `a4bc8694` and `6f2a232b`) and the audit's three verdicts of not met
+against the requirements document's own text. **It accepts.** F1 and F2 are closed, and so are F3, F4 and F6 to
+F8. F5 was answered without a change, which it finds acceptable for an advisory finding. It finds the three verdicts
+of not met right: REQ-011 line 6, REQ-017 line 4 and REQ-024 line 4. It raised two new advisory findings:
+
+- **N1.** The passages on the work during the run left out the shell script for the computations after the run,
+  written at 22:37:05Z outside the checkout. Accepted: MEASURED-ATTEMPTS.md, REPORT.md section 11, the decision
+  record and the audit's notes on REQ-011 line 6 and REQ-003 line 5 now name it.
+- **N2.** The audit cited `evidence/CHECKS.json` before it existed, so the audit's check and one focused test failed
+  at `55b1cff1`. Accepted: the checks record is written at TASK-022, and the audit's check and the focused tests are
+  run again on the final candidate (evidence/CHECKS.json).
+
+These two were advisory, and the reviewer read no further.

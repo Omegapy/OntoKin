@@ -15,7 +15,8 @@ the 26 requirements; its check ([records/audit.py](records/audit.py) `--check`) 
 no named record that does not exist. AUDIT_COUNTS
 
 **One line is not met: REQ-011 line 6.** While the attempts ran, the directing session read records and wrote three
-new scripts and the reviewer's brief, untracked until the run had ended. That is more than following the run and
+new scripts and the reviewer's brief, untracked until the run had ended, and a shell script for the computations
+after the run outside the checkout. That is more than following the run and
 keeping records, though it ran no check, build, test, worker or model work and changed no tracked file. And the notice
 of the start did not tell the owner that other heavy sessions on the same subscription compete with the run. Every
 attempt record names the same revision with no tracked change; the effect on the figures, if any, is on wall time,

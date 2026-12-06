@@ -142,6 +142,7 @@ launch to the last attempt's end, beside the estimate of 7,949,313 counted token
 bound of 74,104,740 and about 11 hours. The usage card was not read during the run.
 
 While the attempts ran, the directing session read records and wrote three new scripts and the reviewer's brief,
-untracked until the run had ended; it ran no check, build, test, worker or model work and changed no tracked file.
+untracked until the run had ended, and a shell script for the computations after the run (22:37:05Z), outside
+the checkout; it ran no check, build, test, worker or model work and changed no tracked file.
 The notice of the start had not said that other heavy sessions on the same subscription compete with the run. Both
 fall short of REQ-011 line 6, which the requirements audit records as not met.
