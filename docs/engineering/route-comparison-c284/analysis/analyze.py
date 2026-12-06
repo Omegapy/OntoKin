@@ -221,7 +221,7 @@ def outcome(rows: list[dict], eff: dict, qual: dict, label: str) -> dict:
         result = "7. inconclusive"
     if eff["variants_with_an_included_pair"] < MIN_VARIANTS_WITH_PAIR and result.startswith(("5.", "6.")):
         result = "7. inconclusive"
-    return {"label": label, "outcome": result if label == "measured" else f"not an outcome (practice); the rule would read: {result}",
+    return {"label": label, "outcome": result if label == "measured" else "not an outcome (practice)",
             "success_rates": {k: round(v, 4) for k, v in rates.items()}, "attempts_with_G1": g1, "attempts_with_G4": g4,
             "for_a_reviewer": review}
 
@@ -254,7 +254,33 @@ def analyze(rows: list[dict], label: str) -> dict:
     qual = quality(rows, cheaper)
     tables["T7 quality before effort"] = qual
     tables["T8 outcome"] = outcome(rows, eff, qual, label)
+    if label != "measured":
+        withhold(tables)
     return tables
+
+
+NOT_JUDGED = "not judged (practice)"
+
+
+def withhold(tables: dict) -> None:
+    """Practice attempts decide nothing (ANALYSIS-SPEC.md, 'Every table carries its label'): every judgement of the
+    rule is replaced by NOT_JUDGED, and the figures stay. T7's differences are stated as OntoKin minus Blender/Python,
+    since naming a cheaper route would be a judgement."""
+    for name, table in tables.items():
+        if name.startswith("T6 "):
+            table["judged"] = NOT_JUDGED
+    q = tables["T7 quality before effort"]
+    cheaper = q.get("cheaper_route")
+    sign = -1 if cheaper == "blender" else 1
+    flip = lambda d: None if d is None else {"ontokin_minus_blender": round(sign * d["cheaper_minus_other"], 4),
+                                             "interval": sorted(round(sign * x, 4) for x in d["interval"])}
+    tables["T7 quality before effort"] = {
+        "cheaper_route": NOT_JUDGED, "Q1": NOT_JUDGED, "Q2": NOT_JUDGED, "observed_gap_within_margin": NOT_JUDGED,
+        "success_difference": flip(q.get("success_difference")), "g2_g3_difference": flip(q.get("g2_g3_difference")),
+        "attempts_with_G1_or_G4": q.get("attempts_with_G1_or_G4", []),
+        "method": "Newcombe method 10, as for a measured pilot; the figures describe practice attempts only"}
+    t8 = tables["T8 outcome"]
+    t8["outcome"] = "not an outcome (practice)"
 
 
 def main(argv=None) -> int:

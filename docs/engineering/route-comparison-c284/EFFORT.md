@@ -60,6 +60,8 @@ route, for the Blender/Python route and for the parts that both share.
 | E032 | shared | reusable-tooling | 2026-12-06T04:19:00Z | 2026-12-06T04:24:17Z | 5.3 | Director | TASK-023/024: the decision rule's part 2 with analysis/stats.py (precision computed); ANALYSIS-SPEC.md, analysis/analyze.py and its 11 tests; the practice analysis |  |
 | E033 | shared | reusable-tooling | 2026-12-06T04:31:00Z | 2026-12-06T04:36:12Z | 5.2 | Director | TASK-023 to 026: the owner's adoption recorded; checks/freeze.py, FREEZE.json and its checks (clean and on a changed copy); R005; checks/admission.py, ADMISSION.json and its checks |  |
 | E034 | shared | reusable-tooling | 2026-12-06T04:37:00Z | 2026-12-06T04:52:00Z | 15.0 | Director | TASK-027: preservation compared at three revisions, C283's regeneration at the candidate (N015), records/candidate.py, PRESERVATION.json and OUTPUTS.json |  |
+| E035 | shared | review-records-administration | 2026-12-06T04:52:00Z | 2026-12-06T05:28:00Z | 36.0 | Director | TASK-028/029 while the driver ran (N016, 04:46-05:27Z): records/checks.py, records/closing.py, records/audit.py and ACCOUNT.md drafted outside the checkout; the comparison with main's recorded run and the one test run at main's head | The driver's own 41 minutes are a run, not work; the drafting overlapped it |
+| E036 | shared | reusable-tooling | 2026-12-06T05:28:00Z | 2026-12-06T05:34:00Z | 6.0 | Director | TASK-029: repair R006 (the analysis withholds every judgement under the label practice; test; ANALYSIS-SPEC.md; the practice analysis written again); the TASK-027 records moved to evidence/ as the task record names them |  |
 
 Totals in minutes, by route and category (computed from the entries):
 
@@ -67,5 +69,5 @@ Totals in minutes, by route and category (computed from the entries):
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ontokin | 0.0 | 7.0 | 0.0 | 0.0 | 0.0 | 7.0 |
 | blender | 4.6 | 3.4 | 0.0 | 0.0 | 0.0 | 8.0 |
-| shared | 92.5 | 8.4 | 0.0 | 13.0 | 30.8 | 144.7 |
+| shared | 98.5 | 8.4 | 0.0 | 13.0 | 66.8 | 186.7 |
 <!-- effort-table:end -->

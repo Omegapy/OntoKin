@@ -3,13 +3,13 @@
     .venv/bin/python -I -B docs/engineering/route-comparison-c284/records/candidate.py preservation --regeneration DIR
     .venv/bin/python -I -B docs/engineering/route-comparison-c284/records/candidate.py outputs --local DIR
 
-``preservation`` writes ``PRESERVATION.json``: every preserved path (checks/preservation.py's list) compared between
+``preservation`` writes ``evidence/PRESERVATION.json``: every preserved path (checks/preservation.py's list) compared between
 the baseline record (evidence/BASELINE.json, at 3e690bd6), the branch's base 6baa9228, the revision the freeze was
 built from and the candidate at HEAD; that nothing under ``ontokin/`` changed and ``pyproject.toml`` keeps
 ``dependencies = []``; and C283's unchanged regeneration at the candidate (``DIR``) against the baseline's and the
 expected GLB and sidecar.
 
-``outputs`` writes ``OUTPUTS.json``: every entry directly under ``DIR`` (``../OntoKin-local/c284/``) with its size,
+``outputs`` writes ``evidence/OUTPUTS.json``: every entry directly under ``DIR`` (``../OntoKin-local/c284/``) with its size,
 its file count and SHA-256 (of a file's bytes; of a directory, the SHA-256 of the sorted lines "<sha256>  <path>"
 of its files), the command that wrote it and the branch revision it ran at, and the check that no binary is tracked
 by the branch. Commands carry labels in place of machine paths. These records live outside ``checks/`` because
@@ -188,9 +188,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("preservation"); a.add_argument("--regeneration", type=Path, required=True)
-    a.add_argument("--record", type=Path, default=SCOPE / "PRESERVATION.json")
+    a.add_argument("--record", type=Path, default=SCOPE / "evidence/PRESERVATION.json")
     b = sub.add_parser("outputs"); b.add_argument("--local", type=Path, required=True)
-    b.add_argument("--record", type=Path, default=SCOPE / "OUTPUTS.json")
+    b.add_argument("--record", type=Path, default=SCOPE / "evidence/OUTPUTS.json")
     args = ap.parse_args()
     data = preservation(args.regeneration) if args.cmd == "preservation" else outputs(args.local)
     args.record.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

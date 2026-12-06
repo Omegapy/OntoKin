@@ -129,7 +129,20 @@ class Tables(unittest.TestCase):
 
     def test_practice_label_decides_no_outcome(self):
         tables = analyze.analyze(pilot(ratio=10.0), "practice")
-        self.assertTrue(tables["T8 outcome"]["outcome"].startswith("not an outcome (practice)"))
+        self.assertEqual(tables["T8 outcome"]["outcome"], "not an outcome (practice)")
+
+    def test_practice_label_states_no_judgement(self):
+        for rows in (pilot(ratio=10.0), pilot(ratio=0.1), pilot(ratio=1.05),
+                     pilot(failures={(t, r, "blender") for t in range(3) for r in (1, 2, 3)})):
+            tables = analyze.analyze(rows, "practice")
+            text = json.dumps(tables)
+            for phrase in ("more efficient", "shown inferior", "shown worse", "not shown worse", "shown non-inferior",
+                           "no difference of 30", "the rule would read", '"cheaper_route": "'):
+                self.assertNotIn(phrase, text.replace('"cheaper_route": "not judged', ""))
+            self.assertTrue(all(t["judged"] == analyze.NOT_JUDGED for n, t in tables.items() if n.startswith("T6 ")))
+            self.assertEqual(tables["T7 quality before effort"]["Q1"], analyze.NOT_JUDGED)
+        measured = analyze.analyze(pilot(ratio=10.0), "measured")
+        self.assertEqual(measured["T6 efficiency: counted tokens (primary)"]["judged"], "Blender/Python more efficient")
 
     def test_every_failed_route_of_a_variant_is_flagged_for_a_reviewer(self):
         rows = pilot(ratio=10.0, failures={(2, r, "ontokin") for r in (1, 2, 3)})
@@ -148,7 +161,8 @@ class Practice(unittest.TestCase):
         listed = re.findall(r"^\| `(T\d[^`]*)` \|", spec, flags=re.M)
         self.assertEqual(listed, list(tables))
         self.assertEqual(len(rows), 20)
-        self.assertTrue(tables["T8 outcome"]["outcome"].startswith("not an outcome (practice)"))
+        self.assertEqual(tables["T8 outcome"]["outcome"], "not an outcome (practice)")
+        self.assertEqual(tables["T6 efficiency: counted tokens (primary)"]["judged"], analyze.NOT_JUDGED)
 
 
 if __name__ == "__main__":

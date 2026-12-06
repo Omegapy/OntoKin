@@ -35,7 +35,8 @@ SCOPE = HERE.parent
 ROOT = SCOPE.parents[2]
 S = "docs/engineering/route-comparison-c284"
 sys.path.insert(0, str(SCOPE / "runner"))
-FREEZE_ID = "C284-FREEZE-1"
+FREEZE_ID = "C284-FREEZE-2"
+SUPERSEDES = {"freeze_id": "C284-FREEZE-1", "built_from": "605af04706504c46ed2cffd00762b3b61b70ce91", "why": "repair R006 (REPAIRS.md): under the label practice the analysis stated the rule's judgements; analysis/analyze.py, its test and ANALYSIS-SPEC.md changed before any measured attempt and before the reviewer's check, so a new freeze replaces the first (its rule 'change_after_freeze')"}
 BASE = "6baa9228"
 RULE_ADOPTED = {"commit": "c50fddd6", "answered_utc": "2026-12-06T04:30:18Z", "record": f"{S}/OWNER-DECISIONS.md"}
 FROZEN_DIRECTORIES = ["ontokin", "examples/authoring/workbench", "examples/authoring/lamp-post",
@@ -158,7 +159,7 @@ def build() -> dict:
     manifest = json.loads((SCOPE / "MANIFEST.json").read_text(encoding="utf-8"))
     rule_at_adoption = subprocess.run(["git", "show", f"{RULE_ADOPTED['commit']}:{S}/DECISION-RULE.md"], cwd=ROOT,
                                       capture_output=True).stdout
-    return {"schema": "ontokin.c284.freeze/1", "freeze_id": FREEZE_ID, "task": "TASK-025",
+    return {"schema": "ontokin.c284.freeze/1", "freeze_id": FREEZE_ID, "supersedes": SUPERSEDES, "task": "TASK-025",
             "requirements": ["REQ-014", "REQ-024"],
             "repository": {"revision_built_from": revision, "base": BASE,
                            "ontokin_tree": run(["git", "rev-parse", f"{revision}:ontokin"]),

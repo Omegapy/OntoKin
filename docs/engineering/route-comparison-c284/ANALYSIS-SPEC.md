@@ -19,8 +19,10 @@ attempts its output is `evidence/ANALYSIS-PRACTICE.json`, labelled `practice`.
   this selected subset is no cost-benefit claim on its own**: it describes the successful pairs only, and it is read
   with the success counts and the guardrails beside it.
 - **Every table carries its label.** A table labelled `practice` is no measurement: practice attempts run practice
-  cases once on each route, and no practice table decides an outcome. The outcome table then says what the rule
-  would read and that it is not an outcome.
+  cases once on each route, and no practice table decides an outcome or states a judgement: every judgement of the
+  rule (T6's against 0.70 and 1.43, T7's cheaper route, Q1 and Q2, T8's outcome) reads `not judged (practice)` or
+  `not an outcome (practice)`, T7's differences are stated as OntoKin minus Blender/Python, and the figures stay
+  (repair R006).
 - **Every interval states its method**, and the success difference states that Newcombe's interval treats attempts
   as independent, which they are not quite.
 
@@ -42,7 +44,7 @@ attempts its output is `evidence/ANALYSIS-PRACTICE.json`, labelled `practice`.
 | `T6 efficiency: tool_calls (secondary)` | the same for tool calls | the included pairs |
 | `T6 efficiency: seconds (secondary)` | the same for wall time | the included pairs |
 | `T7 quality before effort` | the cheaper route (from T6's primary median), the success difference with its interval, Q1, the G2/G3 difference, the attempts with G1 or G4, Q2 | every started attempt |
-| `T8 outcome` | the outcome of DECISION-RULE.md section 11 (for practice: what the rule would read, marked as not an outcome), the success rates, the attempts with G1 or G4, and what a reviewer must read (a scored variant failed on every attempt of one route) | every started attempt |
+| `T8 outcome` | the outcome of DECISION-RULE.md section 11 (for practice: `not an outcome (practice)`, with no judgement), the success rates, the attempts with G1 or G4, and what a reviewer must read (a scored variant failed on every attempt of one route) | every started attempt |
 
 ## How the guardrails are read
 

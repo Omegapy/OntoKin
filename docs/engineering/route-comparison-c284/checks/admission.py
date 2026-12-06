@@ -3,7 +3,7 @@
     .venv/bin/python -B docs/engineering/route-comparison-c284/checks/admission.py build
     .venv/bin/python -B docs/engineering/route-comparison-c284/checks/admission.py check [--record FILE]
 
-``build`` writes ``ADMISSION.json`` under an identifier of its own (``C284-ADMISSION-1``): the freeze record with its
+``build`` writes ``ADMISSION.json`` under an identifier of its own (``C284-ADMISSION-2``, which replaces ``C284-ADMISSION-1`` with the freeze it names): the freeze record with its
 SHA-256, each approved scored variant by the SHA-256 of its statement and of its declaration, the host, the model and
 client, the limits of a measured attempt, the decision with the statement of what is admitted, the rule for the pilot
 in the freeze record's words, the dates of the owner's decisions under REQ-019 and REQ-022, the known limits of the
@@ -24,7 +24,8 @@ import platform
 
 HERE = Path(__file__).resolve().parent
 SCOPE = HERE.parent
-ADMISSION_ID = "C284-ADMISSION-1"
+ADMISSION_ID = "C284-ADMISSION-2"
+SUPERSEDES = {"admission_id": "C284-ADMISSION-1", "why": "it named C284-FREEZE-1, which C284-FREEZE-2 replaces (repair R006)"}
 DECISIONS = {"REQ-019": {"answered_utc": "2026-12-06T02:08:11Z", "answer": "Authorize (Recommended)",
                          "what": "the model, client, settings, allowance and ceilings of the practice attempts"},
              "REQ-022": {"answered_utc": "2026-12-06T04:30:18Z", "answer": "Adopt as written (Recommended)",
@@ -46,7 +47,7 @@ def build() -> dict:
     plan = json.loads((SCOPE / "PILOT-PLAN.json").read_text(encoding="utf-8"))
     settings = freeze["settings"]
     return {
-        "schema": "ontokin.c284.admission/1", "admission_id": ADMISSION_ID, "task": "TASK-026", "requirements": ["REQ-025"],
+        "schema": "ontokin.c284.admission/1", "admission_id": ADMISSION_ID, "supersedes": SUPERSEDES, "task": "TASK-026", "requirements": ["REQ-025"],
         "freeze": {"record": "FREEZE.json", "freeze_id": freeze["freeze_id"], "sha256": sha256(freeze_path),
                    "built_from": freeze["repository"]["revision_built_from"],
                    "permitted_changes": "FREEZE-CHANGES.json (none at admission)"},
@@ -63,7 +64,7 @@ def build() -> dict:
         "pilot": {"attempts": plan["attempts"], "repetitions": plan["repetitions"], "order": plan["order"],
                   "upper_bound": plan["upper_bound"]},
         "decision": {"admitted": True,
-                     "statement": ("Admitted for measurement: the comparison frozen as C284-FREEZE-1, with the ten scored variants listed here, "
+                     "statement": (f"Admitted for measurement: the comparison frozen as {freeze['freeze_id']}, with the ten scored variants listed here, "
                                    "on the host, model, client and settings named here, under the limits of a measured attempt and the pilot plan "
                                    "that the freeze records, judged by the decision rule the owner adopted (DECISION-RULE.md at c50fddd6). "
                                    "Nothing else is admitted: no other version, task, model, client, host or limit."),

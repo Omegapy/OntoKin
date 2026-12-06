@@ -26,7 +26,9 @@ of its own. No measured attempt is made here, and no scored variant is given to 
 | The analysis specification and its script | `ANALYSIS-SPEC.md`, `analysis/analyze.py`, `analysis/stats.py`, `analysis/test_analyze.py`; practice output `evidence/ANALYSIS-PRACTICE.json` |
 | The freeze and its check | `FREEZE.json`, `FREEZE-CHANGES.json`, `checks/freeze.py`, `evidence/FREEZE-CHECK.json` |
 | The admission record and its check | `ADMISSION.json`, `checks/admission.py`, `evidence/ADMISSION-CHECK.json` |
-| Preservation at the candidate and the kept outputs | `PRESERVATION.json`, `OUTPUTS.json`, `records/candidate.py` |
+| Preservation at the candidate and the kept outputs | `evidence/PRESERVATION.json`, `evidence/OUTPUTS.json`, `records/candidate.py` |
+| The order, reservation, archive and claim-search records named by the requirements map, and the account by REQ-020 | `evidence/ORDER.json`, `evidence/RESERVATION.json`, `evidence/ARCHIVE.json`, `evidence/CLAIM-SEARCH.json`, `records/closing.py`, `ACCOUNT.md` |
+| The checks and the requirements audit | `evidence/CHECKS.json`, `records/checks.py`, `REQUIREMENTS-AUDIT.md`, `records/audit.py` |
 | The scorer and its GLB reader | `scorer/scorer.py`, `scorer/glb_reader.py`; their unit tests `scorer/test_scorer.py`; the named practice examples `scorer/practice-examples/EXAMPLES.json` and their scripted client `scorer/practice_examples.py` |
 | The scripted references of all tasks on both routes | `references/run_references.py`; record `evidence/REFERENCES.json`; the results lie outside every checkout |
 | The limits measured during preparation | `checks/measures.py`; record `evidence/MEASURES.json`; account `MEASURES.md` |
@@ -98,5 +100,5 @@ All the commands run from the checkout's root.
 | The analysis (`evidence/ANALYSIS-PRACTICE.json`; `--label measured` for the pilot) and its tests | `.venv/bin/python -B docs/engineering/route-comparison-c284/analysis/analyze.py --label practice --ledger FILE --attempts ATTEMPTS_DIR --out FILE`; `C284_ATTEMPTS=ATTEMPTS_DIR TMPDIR=… .venv/bin/python -I -B docs/engineering/route-comparison-c284/analysis/test_analyze.py -v` |
 | The freeze (`FREEZE.json`) and its check | `TMPDIR=… .venv/bin/python -B docs/engineering/route-comparison-c284/checks/freeze.py build`; `… checks/freeze.py check [--root COPY] [--record FILE]` |
 | The admission (`ADMISSION.json`) and its check | `.venv/bin/python -B docs/engineering/route-comparison-c284/checks/admission.py build`; `… checks/admission.py check [--record FILE]` |
-| Preservation and outputs (`PRESERVATION.json`, `OUTPUTS.json`) | `TMPDIR=… .venv/bin/python -I -B docs/engineering/route-comparison-c284/records/candidate.py preservation --regeneration ../OntoKin-local/c284/preservation/regenerate-2`; `… records/candidate.py outputs --local ../OntoKin-local/c284` |
+| Preservation and outputs (`evidence/PRESERVATION.json`, `evidence/OUTPUTS.json`) | `TMPDIR=… .venv/bin/python -I -B docs/engineering/route-comparison-c284/records/candidate.py preservation --regeneration ../OntoKin-local/c284/preservation/regenerate-2`; `… records/candidate.py outputs --local ../OntoKin-local/c284` |
 | The boundary on the reserved paths, with the reference results | `test_boundary.py --reference-results DIR --record FILE`, or `C284_REFERENCE_RESULTS=DIR` for the unittest |
