@@ -1,8 +1,10 @@
 # What a thread receives
 
-TASK-015; REQ-011, REQ-024. What a thread receives besides the system text (`tasks/SYSTEM.md`), the task statement,
+TASK-015 and TASK-020; REQ-011, REQ-024. What a thread receives besides the system text (`tasks/SYSTEM.md`), the task statement,
 the reference information and the tool results, on each route. The record is `evidence/RECEIVED.json`, written by
-`runner/received.py` at commit `00d00901`.
+`runner/received.py` at commit `0b18aabc` (TASK-020), the runner's commit that caps each of the client's calls at
+the attempt's output limit. The first capture, at `00d00901` (TASK-015), differed from this one only in that cap: it
+sent `max_tokens` 128,000 on every request; every other setting, addition and result is the same in both.
 
 ## How it was seen
 
@@ -74,8 +76,9 @@ The client adds three things to every thread, on both routes. They are the same 
   the two tasks' messages are the same.
 - **Settings of the client's own**, the same on both routes:
   - model `claude-opus-5-5`, with effort `medium` (`output_config`);
-  - `max_tokens` 128,000. The runner checks the output-token ceiling after the attempt (25,000 for a construction,
-    15,000 otherwise).
+  - `max_tokens` equal to the attempt's output limit, 25,000 for a construction and 15,000 otherwise, on every
+    request. The runner sets it (`CLAUDE_CODE_MAX_OUTPUT_TOKENS`; PROTOCOL section 6), so that no single call can
+    exceed the limit; the sum over the attempt's calls is checked afterwards.
   - adaptive thinking with display `updates`, and a thinking-clearing context edit;
   - streaming;
   - `metadata.user_id`, whose value is not recorded.
@@ -121,7 +124,7 @@ The practice attempts (TASK-020) show these fields under the subscription login.
 | Wall time and tool calls | the runner, during the attempt | 900 s and 50 calls for a construction, 600 s and 30 otherwise |
 | Output and cache-read tokens | the runner, checked afterwards | the ceilings of OWNER-DECISIONS.md |
 | Billing header, Agent SDK line, `# Environment` message | the client; **not controllable** | as above |
-| `max_tokens` | the client; **not set by the runner** | 128,000 |
+| `max_tokens` of each call | the runner (`CLAUDE_CODE_MAX_OUTPUT_TOKENS`), seen on every captured request | the attempt's output limit: 25,000 for a construction, 15,000 otherwise |
 | Thinking (adaptive, display `updates`) and the thinking-clearing context edit | the client; **not controllable** | as above |
 | Temperature and other sampling settings | **not controllable**: the client sends none, and the service's defaults apply | not sent |
 | `metadata.user_id` | the client; **not controllable** | not recorded |
