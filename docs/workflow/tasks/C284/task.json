@@ -975,11 +975,14 @@
         "TASK-014",
         "TASK-016"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/route-comparison-c284/references",
+        "docs/engineering/route-comparison-c284/references/run_references.py",
         "docs/engineering/route-comparison-c284/evidence/REFERENCES.json",
-        "docs/engineering/route-comparison-c284/MANIFEST.json"
+        "docs/engineering/route-comparison-c284/evidence/BOUNDARY.json",
+        "docs/engineering/route-comparison-c284/runner/test_boundary.py",
+        "docs/engineering/route-comparison-c284/evidence/NOTICES.json",
+        "docs/engineering/route-comparison-c284/README.md"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/references",
@@ -994,7 +997,10 @@
         "The references of all tasks, run end to end with the documented command.",
         "The boundary test, run again on the reserved paths."
       ],
-      "evidence": []
+      "evidence": [
+        "Run N007 at ba6c52de (nothing uncommitted): the scripted references of all 20 tasks, each on both routes through the route's own server, 40 cases, every one passed: correctness, geometry and identity pass on all, recovery pass with mechanism 'route' on the four recovery tasks, 'not applicable' elsewhere (evidence/REFERENCES.json, with every request, its outcome and time, and each state's SHA-256). No task failed, so none was repaired, changed or dropped and MANIFEST.json is unchanged. The scored variants were executed in this run only; the rehearsal used the practice tasks only (--set practice).",
+        "The reference results lie in the run's --out directory outside every checkout and attempt workspace; the reference code and the expected results are in the repository. The boundary test, run again at 5fd2219b with the reference code and results as targets, holds (173 cases refused or reaching nothing, nothing leaked; the 29-case control reaches every target, the reference code and results included; unittest -v: 3 OK)."
+      ]
     },
     {
       "id": "TASK-019",
@@ -1487,7 +1493,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-018: REFERENCES.json for all 20 tasks on both routes (the scored variants by their scripted reference only), with the scorer's four verdicts and the measures of REQ-016; then TASK-019 (measures) and TASK-020 (practice attempts, after the decision rule's first part is committed).",
+  "next_action": "TASK-019: MEASURES.json and MEASURES.md: the OntoKin reference requests replayed under C279's counting harness against 100,000 operations and 30,000 ms, row RS of each delivered revision, the Blender builds and tool calls beside the tool-call limit, the car's largest request and the cabin's triangles measured again, and a diff of the limits against the base.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/318",
   "sources": {
     "requirements": {
