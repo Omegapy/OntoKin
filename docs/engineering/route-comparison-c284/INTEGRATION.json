@@ -1,0 +1,88 @@
+{
+ "schema": "ontokin.c284.integration/1",
+ "task": "C284",
+ "requirements": [
+  "REQ-031"
+ ],
+ "integrations": [
+  {
+   "name": "opening records",
+   "kind": "records only, committed directly on main (plan DEC-004)",
+   "base": "3e690bd6b59c76cda1830df363fb0baa598ca420",
+   "commit": "6baa9228c3b5e2eb89b5f1f21b4225fea0589866",
+   "lease": {
+    "owner": "c284-f52588d2b7a4",
+    "acquired_by": "6baa9228c3b5e2eb89b5f1f21b4225fea0589866",
+    "acquired_at": "2026-12-06T02:10:22Z",
+    "observed_main": "3e690bd6b59c76cda1830df363fb0baa598ca420",
+    "expiry": "2026-12-06T02:40:22Z",
+    "released_by": "the same commit",
+    "released_at": "2026-12-06T02:10:22Z",
+    "update": "one non-forced push of a commit whose only parent was the observed main, read back with git ls-remote"
+   }
+  },
+  {
+   "name": "checkpoint",
+   "kind": "the scope's checkpoint, reviewed, as integrated development (PHASE-010; OK-ENG-009): the comparison prepared, tried on practice cases, frozen (C284-FREEZE-2) and admitted (C284-ADMISSION-2), ready for the measured pilot",
+   "base": "6baa9228c3b5e2eb89b5f1f21b4225fea0589866",
+   "candidate": "8d0f78ac855177bc0722bf3f31f1d976b850a202 (the frozen candidate: FREEZE-2 built from 7cdcff4d; later commits change records and the scope's record scripts only, and freeze.py check is clean at the merge)",
+   "pull_request": "https://github.com/Omegapy/OntoKin/pull/319",
+   "merge_commit": "9d0f510b9b88d80520dee761666137768ea71771",
+   "lease": {
+    "owner": "c284-f52588d2b7a4",
+    "acquired_by": "e9e2ec85e0c48050fe73780bf2002950195f873f",
+    "acquired_at": "2026-12-06T06:11:21Z",
+    "observed_main": "6baa9228c3b5e2eb89b5f1f21b4225fea0589866",
+    "expiry": "2026-12-06T06:41:21Z",
+    "released_by": "the closing commit, whose only parent is the merge 9d0f510b9b88d80520dee761666137768ea71771",
+    "update": "the lease commit pushed without force against the observed head (6baa9228..e9e2ec85), read back with git ls-remote"
+   },
+   "merge": "gh pr merge 319 --merge --match-head-commit 8d0f78ac…; the PR was MERGEABLE and CLEAN; the merge's parents are the lease commit e9e2ec85 and the expected head 8d0f78ac; its tree differs from the candidate's only in STATUS.md, the lease line (git diff --stat 8d0f78ac 9d0f510b), read back with git ls-remote origin refs/heads/main",
+   "review": "evidence/review/: REVIEW.md (1d3c342e, on cfcd0d1c) not accepted, F1 mandatory; RESPONSE.md (439dc0d5); REVIEW-2.md (3a28176c, on 439dc0d5) accepts, F1-F7 closed, F8 recorded in DECISION.md; the acceptance entered in ADMISSION.json by 986257d3, which changes nothing else",
+   "candidate_checks": [
+    {
+     "command": "tools/check_local.py (core profile) at af00d6ce, whose ontokin/tools/tests/examples equal the final candidate's",
+     "result": "nothing new or worse beside main's run; every failure and skip is main's own (evidence/CHECKS.json)"
+    },
+    {
+     "command": "the scope's tests: scorer 20, runner 24, boundary 3, analysis 12",
+     "result": "passed, none skipped (evidence/CHECKS.json; the reviewer reran them in its own environment)"
+    },
+    {
+     "command": "verify_reorganization.py and tools/chat_workflow.py check",
+     "result": "passed at 8d0f78ac"
+    }
+   ],
+   "resulting_main_checks": [
+    {
+     "revision": "9d0f510b9b88d80520dee761666137768ea71771",
+     "command": ".venv/bin/python -I -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+     "result": "passed (29 sources, no failure)"
+    },
+    {
+     "revision": "9d0f510b9b88d80520dee761666137768ea71771",
+     "command": ".venv/bin/python -I -B tools/chat_workflow.py check",
+     "result": "passed (28 tasks)"
+    },
+    {
+     "revision": "9d0f510b9b88d80520dee761666137768ea71771",
+     "command": ".venv/bin/python -B docs/engineering/route-comparison-c284/checks/freeze.py check",
+     "result": "clean, all permitted"
+    },
+    {
+     "revision": "9d0f510b9b88d80520dee761666137768ea71771",
+     "command": ".venv/bin/python -B docs/engineering/route-comparison-c284/checks/admission.py check",
+     "result": "valid"
+    },
+    {
+     "revision": "9d0f510b9b88d80520dee761666137768ea71771",
+     "command": "file --mime-encoding over the files the merge adds beside 6baa9228",
+     "result": "no binary file"
+    }
+   ],
+   "branch_disposition": "work/c284-route-comparison: merged by PR319; deleted on the remote after the closing commit, its head 8d0f78ac reachable from main. work/c284-review: the reviewer's local branch, never pushed, its two commits merged into the work branch (a4855217, eeda531d)"
+  }
+ ],
+ "no_binary_output": true,
+ "outputs_outside_git": "../OntoKin-local/c284/ (evidence/OUTPUTS.json)"
+}

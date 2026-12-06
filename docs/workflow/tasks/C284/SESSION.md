@@ -29,3 +29,17 @@
 ## Delivery
 
 - Not integrated.
+
+## Closing checkpoint (2026-12-06T06:14Z; 2026-12-05 America/Denver)
+
+- Result: the comparison is ready for the measured pilot (`docs/engineering/route-comparison-c284/DECISION.md`). Every
+  task of PLAN-20261206-F7AFD82A is done; the requirements audit has 0 lines not met.
+- Review: a separate fresh-context reviewer in its own worktree and environment; the first reading (1d3c342e) found F1
+  mandatory and F2 to F8 advisory; the answer (439dc0d5); the second reading (3a28176c) accepts. The acceptance is
+  entered in ADMISSION.json by 986257d3 alone.
+- Practice attempts: 22 of the 30 authorized (20 of the preparation, 2 of the reviewer); 8 unused, none planned.
+- Delivery: PR319 merged as 9d0f510b against the exact head 8d0f78ac under the lease e9e2ec85; the resulting main's
+  checks pass (INTEGRATION.json). The closing commit releases the lease.
+- Working days: one of four (2026-12-05).
+- Next unmet gate: the owner's selection of the measured pilot as a task of its own. The plan tracker changes only on
+  the owner's invocation.

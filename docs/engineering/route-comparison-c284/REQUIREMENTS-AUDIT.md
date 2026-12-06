@@ -2,7 +2,7 @@
 
 TASK-029; DEC-020. Each acceptance line of TRD-20261205-8DCFA7C1 revision 2, as the requirements map ([REQUIREMENTS-MAP.json](REQUIREMENTS-MAP.json)) lists it, with its verdict and the record that shows it. Written by `records/audit.py`; `pending` marks a line whose task (named in the note) had not run when the audit was written, and the closing records replace it.
 
-Lines: 121. Met: 106. Met, with a note: 11. Not met: 0. Pending: 4.
+Lines: 121. Met: 110. Met, with a note: 11. Not met: 0. Pending: 0.
 
 
 ## REQ-001
@@ -240,7 +240,7 @@ Lines: 121. Met: 106. Met, with a note: 11. Not met: 0. Pending: 4.
 | ---: | --- | --- | --- | --- | --- |
 | 1 | A dated decision record gives the reviewer's acceptance, the verdict on each requirement of this document, and the readiness statement. | TASK-031 | met | `DECISION.md` |  |
 | 2 | For a ready comparison the record names, as a proposal, what the pilot's own requirements must settle: the owner's selection, the authorization of the measured attempts with their ceiling, and the report that the decision rule requires. | TASK-031 | met | `DECISION.md` |  |
-| 3 | STATUS, CURRENT and the report state the result and the next unmet gate. What follows is the owner's selection. | TASK-033 | pending | `STATUS.md`, `docs/workflow/CURRENT.json`, `REPORT.md` | TASK-033 |
+| 3 | STATUS, CURRENT and the report state the result and the next unmet gate. What follows is the owner's selection. | TASK-033 | met | `STATUS.md`, `docs/workflow/CURRENT.json`, `REPORT.md` |  |
 
 ## REQ-028
 
@@ -272,7 +272,7 @@ Lines: 121. Met: 106. Met, with a note: 11. Not met: 0. Pending: 4.
 
 | Line | Acceptance | Task | Verdict | Record | Note |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | An integration record gives the lease, the merge against the exact observed head, its readback and the checks of the resulting main. | TASK-032 | pending | `INTEGRATION.json` | TASK-032 |
+| 1 | An integration record gives the lease, the merge against the exact observed head, its readback and the checks of the resulting main. | TASK-032 | met | `INTEGRATION.json` |  |
 | 2 | A manifest lists every kept output under `../OntoKin-local/` with its size, SHA-256, command and revision. No binary output is tracked. | TASK-027 | met | `evidence/OUTPUTS.json` |  |
 | 3 | The raw records of the practice attempts are archived in two places with one SHA-256. The committed records hold no email address and no machine path. | TASK-021 | met | `evidence/ARCHIVE.json` |  |
 
@@ -281,8 +281,8 @@ Lines: 121. Met: 106. Met, with a note: 11. Not met: 0. Pending: 4.
 | Line | Acceptance | Task | Verdict | Record | Note |
 | ---: | --- | --- | --- | --- | --- |
 | 1 | The report states these limits. A search of the scope's records finds no statement that one route performs better, costs less or is more reliable than the other. | TASK-029 | met | `REPORT.md`, `evidence/CLAIM-SEARCH.json` |  |
-| 2 | At closing no record of a model's attempt on a scored variant exists, and the admission record says that the pilot has not started. | TASK-033 | pending | `ADMISSION.json`, `evidence/RESERVATION.json` | TASK-033; at the report: no measured attempt, and the admission says the pilot has not started |
-| 3 | No file of the scope starts work that the section "Out of scope" lists. | TASK-033 | pending | `DECISION.md` | TASK-033 |
+| 2 | At closing no record of a model's attempt on a scored variant exists, and the admission record says that the pilot has not started. | TASK-033 | met | `ADMISSION.json`, `evidence/RESERVATION.json` |  |
+| 3 | No file of the scope starts work that the section "Out of scope" lists. | TASK-033 | met | `DECISION.md` |  |
 
 ## REQ-033
 
