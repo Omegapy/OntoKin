@@ -131,3 +131,8 @@ The run's counted tokens were 9,529,804 in all (OntoKin 9,059,018, Blender/Pytho
 [evidence/BREAKDOWN-MEASURED.json](evidence/BREAKDOWN-MEASURED.json)) and it took 29 minutes 6 seconds from the first
 launch to the last attempt's end, beside the estimate of 7,949,313 counted tokens and about 29 minutes and the upper
 bound of 74,104,740 and about 11 hours. The usage card was not read during the run.
+
+While the attempts ran, the directing session read records and wrote three new scripts and the reviewer's brief,
+untracked until the run had ended; it ran no check, build, test, worker or model work and changed no tracked file.
+The notice of the start had not said that other heavy sessions on the same subscription compete with the run. Both
+fall short of REQ-011 line 6, which the requirements audit records as not met.

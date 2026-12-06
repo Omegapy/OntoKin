@@ -5,7 +5,7 @@
   "REQ-018",
   "REQ-021"
  ],
- "revision_when_run": "bfd6289fd489df8f9c80623ed3fd0c68bcb7501d",
+ "revision_when_run": "cc16ae1ccd15efba62c70bae90cfdbc6da5532bc",
  "pattern": "\\b(better|worse|superior|inferior|non-inferior|outperform\\w*|cheaper|costs? less|more efficient|less efficient|more reliable|less reliable|in general|generali[sz]\\w*|invest\\w*|human|learning over time|the car|price\\w*|dollars?|USD|EUR|money|30 % less effort|faster|slower|wins?)\\b|\\$\\s?\\d",
  "files_searched": [
   "docs/engineering/measured-pilot-c285/ATTEMPTS.md",
@@ -19,6 +19,7 @@
   "docs/engineering/measured-pilot-c285/README.md",
   "docs/engineering/measured-pilot-c285/REPORT.md",
   "docs/engineering/measured-pilot-c285/REQUALIFICATION.md",
+  "docs/engineering/measured-pilot-c285/REQUIREMENTS-AUDIT.md",
   "docs/workflow/tasks/C285/PLAN.md",
   "docs/workflow/tasks/C285/REQUIREMENTS.md",
   "docs/workflow/tasks/C285/SESSION.md"
@@ -397,66 +398,136 @@
   },
   {
    "file": "docs/engineering/measured-pilot-c285/REPORT.md",
-   "line": 183,
+   "line": 201,
    "word": "money",
    "context": "oute, 8.0 for the Blender/Python route and 245.4 shared. No figure in money is given.",
    "judgement": "the limits: the pilot supports no such claim (DECISION-RULE.md section 13)"
   },
   {
    "file": "docs/engineering/measured-pilot-c285/REPORT.md",
-   "line": 194,
+   "line": 211,
+   "word": "in general",
+   "context": "other assemblies, tasks, models, clients, hosts or settings, or in general.",
+   "judgement": "the limits: the pilot says nothing about how either route does in general (DECISION-RULE.md section 13)"
+  },
+  {
+   "file": "docs/engineering/measured-pilot-c285/REPORT.md",
+   "line": 218,
    "word": "cheaper",
    "context": "- **Quality.** Q1 is not resolved: the pilot cannot show that the cheaper route's success is non-inferior at 5",
    "judgement": "the rule's term for the route with the lower counted tokens (T7), stated with outcome 5 and conditional on the unresolved quality"
   },
   {
    "file": "docs/engineering/measured-pilot-c285/REPORT.md",
-   "line": 194,
+   "line": 218,
    "word": "non-inferior",
    "context": "t resolved: the pilot cannot show that the cheaper route's success is non-inferior at 5",
    "judgement": "the rule's own words quoted or restated: what the pilot cannot show"
   },
   {
    "file": "docs/engineering/measured-pilot-c285/REPORT.md",
-   "line": 201,
+   "line": 227,
    "word": "the car",
-   "context": "*The OntoKin help.** The OntoKin route's help gives its examples from the car (C284's review, F7). The",
+   "context": "n route's `parametric` and `materials` help topics give examples from the car",
    "judgement": "the limits: the OntoKin help's examples come from the car, and the pilot says nothing about larger assemblies such as the car"
   },
   {
    "file": "docs/engineering/measured-pilot-c285/REPORT.md",
-   "line": 203,
+   "line": 228,
+   "word": "the car",
+   "context": "(`wheel_tire.tire.outer_radius`, the car's paint), which do not exist in these projects (C284's review, F7). T",
+   "judgement": "the limits: the OntoKin help's examples come from the car, and the pilot says nothing about larger assemblies such as the car"
+  },
+  {
+   "file": "docs/engineering/measured-pilot-c285/REPORT.md",
+   "line": 231,
    "word": "human",
    "context": "red model attempts through two tool interfaces. It says nothing about human",
    "judgement": "the limits: the pilot supports no such claim (DECISION-RULE.md section 13)"
   },
   {
    "file": "docs/engineering/measured-pilot-c285/REPORT.md",
-   "line": 204,
+   "line": 232,
    "word": "learning over time",
    "context": "authoring, learning over time, larger assemblies such as the car, or any destination, exporter or t",
    "judgement": "the limits: the pilot supports no such claim (DECISION-RULE.md section 13)"
   },
   {
    "file": "docs/engineering/measured-pilot-c285/REPORT.md",
-   "line": 204,
+   "line": 232,
    "word": "the car",
    "context": "authoring, learning over time, larger assemblies such as the car, or any destination, exporter or tool that the",
    "judgement": "the limits: the OntoKin help's examples come from the car, and the pilot says nothing about larger assemblies such as the car"
   },
   {
    "file": "docs/engineering/measured-pilot-c285/REPORT.md",
-   "line": 205,
+   "line": 233,
    "word": "money",
    "context": "attempts did not use. It gives no cost in money and supports no decision to invest on its own (DECISION-RULE.md",
    "judgement": "the limits: the pilot supports no such claim (DECISION-RULE.md section 13)"
   },
   {
    "file": "docs/engineering/measured-pilot-c285/REPORT.md",
-   "line": 205,
+   "line": 233,
    "word": "invest",
    "context": "ts did not use. It gives no cost in money and supports no decision to invest on its own (DECISION-RULE.md",
    "judgement": "the limits: the pilot supports no such claim (DECISION-RULE.md section 13)"
+  },
+  {
+   "file": "docs/engineering/measured-pilot-c285/REQUIREMENTS-AUDIT.md",
+   "line": 71,
+   "word": "price",
+   "context": "imates, that input is not capped, and that neither is a prediction, a price or a guarantee that the subscription's allowance covers the run. No r",
+   "judgement": "the requirements document's acceptance lines, reproduced word for word in the audit; no result"
+  },
+  {
+   "file": "docs/engineering/measured-pilot-c285/REQUIREMENTS-AUDIT.md",
+   "line": 71,
+   "word": "money",
+   "context": "subscription's allowance covers the run. No record states a figure in money. | TASK-011 | met | `OWNER-DECISIONS.md`, `MEASURED-ATTEMPTS.md` |  |",
+   "judgement": "the requirements document's acceptance lines, reproduced word for word in the audit; no result"
+  },
+  {
+   "file": "docs/engineering/measured-pilot-c285/REQUIREMENTS-AUDIT.md",
+   "line": 81,
+   "word": "cheaper",
+   "context": ". This is the case for outcome 5 with the Blender/Python route as the cheaper one: the rule says that the result justifies a larger study, and LR p",
+   "judgement": "the requirements document's acceptance lines, reproduced word for word in the audit; no result"
+  },
+  {
+   "file": "docs/engineering/measured-pilot-c285/REQUIREMENTS-AUDIT.md",
+   "line": 181,
+   "word": "30 % less effort",
+   "context": "come 5 is reported as conditional on the unresolved quality, never as 30 % less effort at non-inferior success. Every figure of efficiency stands with the n",
+   "judgement": "the requirements document's acceptance lines, reproduced word for word in the audit; no result"
+  },
+  {
+   "file": "docs/engineering/measured-pilot-c285/REQUIREMENTS-AUDIT.md",
+   "line": 181,
+   "word": "non-inferior",
+   "context": "s conditional on the unresolved quality, never as 30 % less effort at non-inferior success. Every figure of efficiency stands with the number of pairs l",
+   "judgement": "the requirements document's acceptance lines, reproduced word for word in the audit; no result"
+  },
+  {
+   "file": "docs/engineering/measured-pilot-c285/REQUIREMENTS-AUDIT.md",
+   "line": 183,
+   "word": "the car",
+   "context": "toKin route's parametric and materials help topics give examples from the car. | TASK-020 | met | `REPORT.md` |  |",
+   "judgement": "the requirements document's acceptance lines, reproduced word for word in the audit; no result"
+  },
+  {
+   "file": "docs/engineering/measured-pilot-c285/REQUIREMENTS-AUDIT.md",
+   "line": 185,
+   "word": "money",
+   "context": "scope states or implies a claim that RULE section 13 lists, a cost in money, or an advantage of either route beyond the outcome. A search of the",
+   "judgement": "the requirements document's acceptance lines, reproduced word for word in the audit; no result"
+  },
+  {
+   "file": "docs/engineering/measured-pilot-c285/REQUIREMENTS-AUDIT.md",
+   "line": 192,
+   "word": "money",
+   "context": "| 2 | No figure in money is given, no cost is divided over assumed future tasks, and no ratio",
+   "judgement": "the requirements document's acceptance lines, reproduced word for word in the audit; no result"
   }
  ],
  "unjudged": [],
@@ -466,8 +537,10 @@
   "the effort record's rule that it gives no figure in money",
   "the frozen analysis's judgement of T6 against 1.43, reported as the analysis states it, with outcome 5's condition beside it",
   "the limits: the OntoKin help's examples come from the car, and the pilot says nothing about larger assemblies such as the car",
+  "the limits: the pilot says nothing about how either route does in general (DECISION-RULE.md section 13)",
   "the limits: the pilot supports no such claim (DECISION-RULE.md section 13)",
   "the owner's decision D3 and the question as asked, naming an outcome of the rule before the run; no result",
+  "the requirements document's acceptance lines, reproduced word for word in the audit; no result",
   "the rule's judgement that the cheaper route is not shown inferior or worse; no claim that it is non-inferior",
   "the rule's own words quoted or restated: what the pilot cannot show",
   "the rule's section 11 and LR's proposals quoted, and this record's statements of where they differ, written and adopted before the run; no result",

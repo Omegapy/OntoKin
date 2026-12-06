@@ -137,9 +137,12 @@ sum 235,750. The workbench's OntoKin attempts had a median of 140,459. The lamp 
 ## 9. The cost breakdown
 
 This section is descriptive and decides nothing. Its definitions are in [BREAKDOWN-SPEC.md](BREAKDOWN-SPEC.md),
-committed (`c58b3970`) before the first measured attempt and unchanged since. Every figure is measured from the
-attempts' stream and call records, except M01's usage, which comes from the client's messages because the client
-wrote no result event at the limit.
+committed (`c58b3970`) before the first measured attempt and unchanged since. **Every figure is measured; none is an
+estimate.** The tokens and the context of each request come from the client's usage report in the attempt's stream
+(for M01, which ended at the limit without a result event, from the usage of its messages). The requests, calls,
+refusals and errors are counted from the stream and the runner's call record. The kind of a call is a
+classification by the specification's table of the routes' tools, not an estimate. The figures of each attempt are
+in the appendix below and in [evidence/BREAKDOWN-MEASURED.json](evidence/BREAKDOWN-MEASURED.json).
 
 | Over 30 attempts | OntoKin | Blender/Python |
 | --- | ---: | ---: |
@@ -151,6 +154,21 @@ wrote no result event at the limit.
 | Context at the last request, median | 20,163.5 | 4,795.5 |
 | Refusals by the route | 18 | 6 |
 | Tool errors | 54 | 0 |
+
+By route and kind of task (sums over six attempts; medians of the context):
+
+| Route / kind | Requests | Tool calls | Reading | Changing | Context, first (median) | Context, last (median) | Refusals | Errors |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| OntoKin / construction | 170 | 212 | 157 | 55 | 4,666.5 | 56,420.0 | 4 | 13 |
+| OntoKin / local-edit | 49 | 55 | 46 | 9 | 4,511.5 | 17,408.5 | 3 | 4 |
+| OntoKin / dependent-change | 55 | 62 | 55 | 7 | 4,523.5 | 19,621.0 | 1 | 12 |
+| OntoKin / replacement | 63 | 79 | 72 | 7 | 4,536.5 | 25,536.5 | 1 | 14 |
+| OntoKin / recovery | 58 | 67 | 52 | 15 | 4,522.5 | 18,639.0 | 9 | 11 |
+| Blender/Python / construction | 27 | 39 | 27 | 12 | 2,267.5 | 6,358.0 | 0 | 0 |
+| Blender/Python / local-edit | 18 | 24 | 12 | 12 | 2,112.0 | 4,187.5 | 0 | 0 |
+| Blender/Python / dependent-change | 21 | 27 | 15 | 12 | 2,123.5 | 4,604.0 | 0 | 0 |
+| Blender/Python / replacement | 26 | 32 | 20 | 12 | 2,138.0 | 6,588.0 | 0 | 0 |
+| Blender/Python / recovery | 24 | 36 | 12 | 24 | 2,124.0 | 4,552.0 | 6 | 0 |
 
 **Calls by kind.**
 - OntoKin: inspection 278, reference 88, editing 93, looking 15, artifacts 1.
@@ -187,24 +205,108 @@ the OntoKin route, 8.0 for the Blender/Python route and 245.4 shared. No figure 
 The result stands only with these limits beside it:
 
 - **Scope.** Two assemblies, the workbench and the lamp post, have ten scored variants with three repetitions on
-  each route. The run used one model (`claude-opus-5-5`) at one effort (`medium`), one client version (2.1.332) and
-  one interface version for each route (OntoKin's `ontokin.author/0.2`; the Blender/Python route as C284 prepared
-  it). Nothing here says how either route does on other assemblies, tasks, models, clients or settings, or in
-  general.
+  each route. The run used one model (`claude-opus-5-5`) at one effort (`medium`), through one client version
+  (2.1.332), on one host (the owner's Mac), with one interface version for each route (OntoKin's
+  `ontokin.author/0.2`; the Blender/Python route as C284 prepared it). Nothing here says how either route does on
+  other assemblies, tasks, models, clients, hosts or settings, or in general.
+- **Workflows, not languages.** The two routes deliver through different exporters (OntoKin's GLB exporter and
+  Blender 5.2.5's glTF exporter). The difference measured belongs to the complete workflows, not to the authoring
+  language alone.
+- **What the method cannot set or observe.** The client's additions to a conversation, its thinking settings,
+  sampling, and the service's serving and internal retries (C284's `RECEIVED.md`). The run's figures include
+  whatever these did.
 - **Quality.** Q1 is not resolved: the pilot cannot show that the cheaper route's success is non-inferior at 5
   points (section 10). The efficiency difference is stated as conditional on that.
 - **Independence.** The intervals of the differences of two rates treat the attempts as independent, which they are
   not quite. The bootstrap of the ratio resamples the scored variants, not the attempts.
 - **Platform.** The admission names Darwin 25.6.0 arm64. The measured attempts ran on the upgraded system, Darwin
-  27.2.0 arm64, which the owner permitted by decision D1 ([OWNER-DECISIONS.md](OWNER-DECISIONS.md)). The
-  requalification on practice material reproduced C284's results there ([REQUALIFICATION.md](REQUALIFICATION.md)).
-- **The OntoKin help.** The OntoKin route's help gives its examples from the car (C284's review, F7). The
-  workbench's and the lamp post's attempts had no example of their own assembly from it.
+  27.2.0 arm64, which the owner permitted by decision D1 ([OWNER-DECISIONS.md](OWNER-DECISIONS.md)). C284's 20
+  practice attempts and the scripted references of the scored variants ran before the upgrade and were not run
+  again. The requalification on the upgraded system ran the practice cases' scripted references and the tests and
+  reproduced C284's results ([REQUALIFICATION.md](REQUALIFICATION.md)).
+- **The OntoKin help.** The OntoKin route's `parametric` and `materials` help topics give examples from the car
+  (`wheel_tire.tire.outer_radius`, the car's paint), which do not exist in these projects (C284's review, F7). The
+  text is frozen with the route; the attempts on the workbench and the lamp post got no example of their own
+  assembly from it.
 - **Measurement only.** The pilot measured model attempts through two tool interfaces. It says nothing about human
   authoring, learning over time, larger assemblies such as the car, or any destination, exporter or tool that the
   attempts did not use. It gives no cost in money and supports no decision to invest on its own (DECISION-RULE.md
   sections 7 and 13).
+- **During the run.** The directing session did more than follow the run: while the attempts ran it read the
+  scope's and C284's records and wrote three new scripts (`checks/contamination.py`, `records/attempts_table.py`,
+  `records/archive.py`), untracked until after the run, and the reviewer's brief. It ran no check, build, test,
+  worker or model work, and changed no tracked file: every attempt record names the same revision with no tracked
+  change. The notice of the start did not tell the owner that other heavy sessions on the same subscription compete
+  with the run. Neither is known to have changed a figure, but the wall-time figures include whatever load the host
+  carried. REQ-011 line 6 is therefore not met (the requirements audit).
 - **Spent variants.** The ten scored variants are spent. A later measurement needs fresh reserved tasks under a new
   freeze and a new admission.
 - **Practice.** The practice results measured nothing. They informed the limits and the rule's statement of
   precision.
+
+## Appendix: the breakdown of each attempt
+
+From [evidence/BREAKDOWN-MEASURED.json](evidence/BREAKDOWN-MEASURED.json); all figures measured.
+
+| Attempt | Variant | Route | Requests | Tool calls | Reading | Changing | Context, first | Context, last | Refusals | Errors | Counted tokens |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| M01 | WB-S1 | OntoKin | 41 | 51 | 34 | 17 | 4,675 | 69,846 | 1 | 3 | 1,618,382 |
+| M02 | WB-S1 | Blender/Python | 4 | 6 | 4 | 2 | 2,277 | 6,493 | 0 | 0 | 18,856 |
+| M03 | WB-S2 | Blender/Python | 3 | 4 | 2 | 2 | 2,114 | 4,423 | 0 | 0 | 10,655 |
+| M04 | WB-S2 | OntoKin | 13 | 13 | 11 | 2 | 4,514 | 20,967 | 1 | 2 | 167,441 |
+| M05 | WB-S3 | OntoKin | 10 | 12 | 11 | 1 | 4,525 | 16,925 | 0 | 3 | 100,738 |
+| M06 | WB-S3 | Blender/Python | 4 | 5 | 3 | 2 | 2,127 | 5,668 | 0 | 0 | 17,390 |
+| M07 | WB-S4 | Blender/Python | 4 | 5 | 3 | 2 | 2,163 | 6,600 | 0 | 0 | 19,026 |
+| M08 | WB-S4 | OntoKin | 11 | 13 | 12 | 1 | 4,561 | 20,306 | 0 | 3 | 128,525 |
+| M09 | WB-S5 | OntoKin | 10 | 11 | 9 | 2 | 4,527 | 23,900 | 1 | 2 | 140,459 |
+| M10 | WB-S5 | Blender/Python | 4 | 6 | 2 | 4 | 2,128 | 4,812 | 1 | 0 | 15,461 |
+| M11 | LP-S1 | Blender/Python | 5 | 7 | 5 | 2 | 2,257 | 6,223 | 0 | 0 | 21,761 |
+| M12 | LP-S1 | OntoKin | 21 | 23 | 16 | 7 | 4,658 | 43,239 | 1 | 1 | 580,142 |
+| M13 | LP-S2 | OntoKin | 5 | 5 | 4 | 1 | 4,507 | 13,287 | 0 | 0 | 44,320 |
+| M14 | LP-S2 | Blender/Python | 3 | 4 | 2 | 2 | 2,110 | 3,933 | 0 | 0 | 9,875 |
+| M15 | LP-S3 | Blender/Python | 4 | 5 | 3 | 2 | 2,121 | 4,732 | 0 | 0 | 15,207 |
+| M16 | LP-S3 | OntoKin | 9 | 10 | 9 | 1 | 4,522 | 18,937 | 0 | 2 | 98,312 |
+| M17 | LP-S4 | OntoKin | 9 | 12 | 11 | 1 | 4,512 | 31,814 | 0 | 2 | 153,561 |
+| M18 | LP-S4 | Blender/Python | 4 | 5 | 3 | 2 | 2,113 | 5,737 | 0 | 0 | 16,962 |
+| M19 | LP-S5 | Blender/Python | 4 | 6 | 2 | 4 | 2,120 | 4,307 | 1 | 0 | 14,208 |
+| M20 | LP-S5 | OntoKin | 9 | 11 | 8 | 3 | 4,520 | 18,555 | 2 | 1 | 112,663 |
+| M21 | WB-S1 | Blender/Python | 5 | 7 | 5 | 2 | 2,279 | 6,678 | 0 | 0 | 22,747 |
+| M22 | WB-S1 | OntoKin | 33 | 43 | 32 | 11 | 4,677 | 72,911 | 1 | 2 | 1,495,181 |
+| M23 | WB-S2 | OntoKin | 11 | 12 | 10 | 2 | 4,513 | 20,783 | 1 | 1 | 145,218 |
+| M24 | WB-S2 | Blender/Python | 3 | 4 | 2 | 2 | 2,116 | 4,425 | 0 | 0 | 10,672 |
+| M25 | WB-S3 | Blender/Python | 3 | 4 | 2 | 2 | 2,125 | 4,452 | 0 | 0 | 10,884 |
+| M26 | WB-S3 | OntoKin | 9 | 9 | 8 | 1 | 4,526 | 20,021 | 0 | 2 | 96,663 |
+| M27 | WB-S4 | OntoKin | 12 | 14 | 12 | 2 | 4,564 | 20,989 | 1 | 3 | 147,847 |
+| M28 | WB-S4 | Blender/Python | 4 | 5 | 3 | 2 | 2,162 | 6,600 | 0 | 0 | 19,005 |
+| M29 | WB-S5 | Blender/Python | 4 | 6 | 2 | 4 | 2,128 | 4,795 | 1 | 0 | 15,425 |
+| M30 | WB-S5 | OntoKin | 10 | 12 | 10 | 2 | 4,527 | 16,920 | 1 | 3 | 108,356 |
+| M31 | LP-S1 | OntoKin | 28 | 37 | 32 | 5 | 4,657 | 59,100 | 0 | 4 | 1,032,331 |
+| M32 | LP-S1 | Blender/Python | 4 | 6 | 4 | 2 | 2,256 | 6,084 | 0 | 0 | 17,980 |
+| M33 | LP-S2 | Blender/Python | 3 | 4 | 2 | 2 | 2,109 | 3,952 | 0 | 0 | 9,888 |
+| M34 | LP-S2 | OntoKin | 8 | 10 | 8 | 2 | 4,508 | 17,876 | 1 | 0 | 93,414 |
+| M35 | LP-S3 | OntoKin | 9 | 10 | 9 | 1 | 4,521 | 19,627 | 0 | 2 | 107,895 |
+| M36 | LP-S3 | Blender/Python | 4 | 5 | 3 | 2 | 2,120 | 4,732 | 0 | 0 | 15,226 |
+| M37 | LP-S4 | Blender/Python | 4 | 5 | 3 | 2 | 2,112 | 5,705 | 0 | 0 | 16,914 |
+| M38 | LP-S4 | OntoKin | 9 | 11 | 10 | 1 | 4,512 | 28,481 | 0 | 1 | 131,978 |
+| M39 | LP-S5 | OntoKin | 10 | 11 | 8 | 3 | 4,519 | 19,484 | 2 | 1 | 126,007 |
+| M40 | LP-S5 | Blender/Python | 4 | 6 | 2 | 4 | 2,121 | 4,309 | 1 | 0 | 14,211 |
+| M41 | WB-S1 | OntoKin | 25 | 31 | 22 | 9 | 4,678 | 49,515 | 0 | 1 | 759,810 |
+| M42 | WB-S1 | Blender/Python | 4 | 6 | 4 | 2 | 2,279 | 6,502 | 0 | 0 | 18,934 |
+| M43 | WB-S2 | Blender/Python | 3 | 4 | 2 | 2 | 2,114 | 4,423 | 0 | 0 | 10,639 |
+| M44 | WB-S2 | OntoKin | 5 | 6 | 5 | 1 | 4,516 | 9,347 | 0 | 0 | 35,330 |
+| M45 | WB-S3 | OntoKin | 9 | 9 | 8 | 1 | 4,526 | 19,894 | 0 | 2 | 96,251 |
+| M46 | WB-S3 | Blender/Python | 3 | 4 | 2 | 2 | 2,126 | 4,476 | 0 | 0 | 10,915 |
+| M47 | WB-S4 | Blender/Python | 4 | 5 | 3 | 2 | 2,163 | 6,576 | 0 | 0 | 19,001 |
+| M48 | WB-S4 | OntoKin | 10 | 12 | 11 | 1 | 4,562 | 22,592 | 0 | 3 | 143,532 |
+| M49 | WB-S5 | OntoKin | 9 | 10 | 8 | 2 | 4,525 | 17,266 | 1 | 2 | 97,357 |
+| M50 | WB-S5 | Blender/Python | 4 | 6 | 2 | 4 | 2,127 | 4,796 | 1 | 0 | 15,426 |
+| M51 | LP-S1 | Blender/Python | 5 | 7 | 5 | 2 | 2,258 | 6,169 | 0 | 0 | 21,725 |
+| M52 | LP-S1 | OntoKin | 22 | 27 | 21 | 6 | 4,657 | 53,740 | 1 | 2 | 760,766 |
+| M53 | LP-S2 | OntoKin | 7 | 9 | 8 | 1 | 4,510 | 16,941 | 0 | 1 | 74,201 |
+| M54 | LP-S2 | Blender/Python | 3 | 4 | 2 | 2 | 2,110 | 3,933 | 0 | 0 | 9,849 |
+| M55 | LP-S3 | Blender/Python | 3 | 4 | 2 | 2 | 2,122 | 3,974 | 0 | 0 | 9,984 |
+| M56 | LP-S3 | OntoKin | 9 | 12 | 10 | 2 | 4,520 | 19,615 | 1 | 1 | 116,305 |
+| M57 | LP-S4 | OntoKin | 12 | 17 | 16 | 1 | 4,511 | 38,754 | 0 | 2 | 223,348 |
+| M58 | LP-S4 | Blender/Python | 6 | 7 | 5 | 2 | 2,114 | 6,750 | 0 | 0 | 27,734 |
+| M59 | LP-S5 | Blender/Python | 4 | 6 | 2 | 4 | 2,120 | 4,302 | 1 | 0 | 14,226 |
+| M60 | LP-S5 | OntoKin | 10 | 12 | 9 | 3 | 4,519 | 18,723 | 2 | 2 | 122,685 |
