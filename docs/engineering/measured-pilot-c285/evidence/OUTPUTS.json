@@ -3205,10 +3205,11 @@
   {
    "kind": "kept output",
    "name": "CONTAMINATION.json",
-   "bytes": 45809,
-   "sha256": "070b4bfaaada9a65df889662f3b4798f4a3fd0ace94a83fd2a44c828955180a6",
+   "bytes": 51141,
+   "sha256": "2b4ca22380e4b92d534c382fbf1ee74928bf8f7e7e3723128535dc1d76ef6275",
    "command": "checks/contamination.py",
-   "revision": "c0b918a6b1a769e3bceb9331a2d6ad33ffdd20e5"
+   "revision": "c0b918a6b1a769e3bceb9331a2d6ad33ffdd20e5",
+   "corrected": "After the review (F2). The archive script had read this record after the contamination search's first run (22:49:05Z) and listed that record: 45,809 bytes, SHA-256 070b4bfaaada9a65df889662f3b4798f4a3fd0ace94a83fd2a44c828955180a6. The second run (22:50:08Z to 22:50:11Z) overwrote it before any commit; the first run's record is kept nowhere. The entry now names the committed record, the second run's."
   }
  ]
 }

@@ -220,6 +220,15 @@ class ClaimSearchAndAudit(unittest.TestCase):
             code, out = quiet(mod.main, ["--judgements", str(empty)])
             self.assertEqual(code, 1)
             self.assertTrue(json.loads(out)["unjudged"])
+            # A judgement without a phrase clears nothing (after the review, F6).
+            loose = Path(tmp) / "loose.json"
+            judgements = json.loads((SCOPE / "records/claim-judgements.json").read_text(encoding="utf-8"))
+            for j in judgements["judgements"]:
+                j["phrase"] = ""
+            loose.write_text(json.dumps(judgements), encoding="utf-8")
+            code, out = quiet(mod.main, ["--judgements", str(loose)])
+            self.assertEqual(code, 1)
+            self.assertEqual(len(json.loads(out)["unjudged"]), json.loads(out)["hits"])
 
     def test_audit_check_finds_no_line_without_a_verdict(self):
         mod = load("c285_audit", ROOT / "docs/engineering/measured-pilot-c285/records/audit.py")

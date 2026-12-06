@@ -25,7 +25,12 @@ dropped. It then searches, for each term:
 * the committed files of C285's scope, its task record, the requirements document and the plan.
 
 It also lists every tool call of those sessions whose input names a reserved path, and counts those whose input
-names a scored variant's identifier. It writes and prints counts, sessions, files and times: no term and no byte of
+names a scored variant's identifier.
+
+Limits. It searches only the sessions that its operator names. A call that names the path pattern is listed
+whatever its tool; whether it opened a reserved file is judged for the client's file tools by their input, and for
+a shell call by the operator's note in records/reservation-notes.json. A read of a part shorter than a term (a line
+under 24 characters, a string under 16) is not found. It writes and prints counts, sessions, files and times: no term and no byte of
 a reserved file.
 """
 from __future__ import annotations

@@ -2,7 +2,7 @@
 
 TASK-023; DEC-020. Each acceptance line of the requirements document, as the requirements map ([REQUIREMENTS-MAP.json](REQUIREMENTS-MAP.json)) lists it, with its verdict and the record that shows it. Written by `records/audit.py`; `pending` marks a line whose task (named in the note) had not run when the audit was written, and the closing records replace it.
 
-Lines: 116. Met: 91. Met, with a note: 2. Not met: 1. Pending: 22.
+Lines: 116. Met: 94. Met, with a note: 3. Not met: 3. Pending: 16.
 
 
 ## REQ-001
@@ -139,7 +139,7 @@ Lines: 116. Met: 91. Met, with a note: 2. Not met: 1. Pending: 22.
 | Line | Acceptance | Task | Verdict | Record | Note |
 | ---: | --- | --- | --- | --- | --- |
 | 1 | Each attempt's directory lies beside the clone under ../OntoKin-local/, and the runner's second copy agrees with it file by file. Failed, stopped and interrupted attempts and launches that started no attempt are included. | TASK-016 | met | `evidence/OUTPUTS.json`, `evidence/ACCOUNT-MEASURED.json` | 60 of 60 second copies agree |
-| 2 | One archive of all attempt directories exists in two places with one SHA-256 before the scope closes. A manifest in the repository lists every kept output with its size, its SHA-256, its command and its revision. | TASK-016 | met | `evidence/ARCHIVE.json`, `evidence/OUTPUTS.json` |  |
+| 2 | One archive of all attempt directories exists in two places with one SHA-256 before the scope closes. A manifest in the repository lists every kept output with its size, its SHA-256, its command and its revision. | TASK-016 | met, with a note | `evidence/ARCHIVE.json`, `evidence/OUTPUTS.json`, `evidence/review/RESPONSE.md` | the manifest's entry for CONTAMINATION.json named the search's first, overwritten record; corrected after the review (F2) |
 | 3 | Nothing in an attempt's directory is edited afterwards, and no binary output is tracked. | TASK-016 | met | `evidence/OUTPUTS.json` |  |
 | 4 | The committed records hold no email address, no credential and no machine path, which a scan before the evidence commit shows. | TASK-012 | met | `evidence/ACCOUNT-MEASURED.json` | the account's scan; the checks repeat it on the candidate |
 
@@ -169,7 +169,7 @@ Lines: 116. Met: 91. Met, with a note: 2. Not met: 1. Pending: 22.
 | 1 | A table has one row for each of the 60 slots: the scored variant, its kind, the route, the repetition, whether an attempt started, its end, the four verdicts, whether it succeeded, the counted, output and cache-read tokens, the tool calls, the seconds and, for an unsuccessful attempt, the reason. | TASK-017 | met | `ATTEMPTS.md`, `evidence/ATTEMPTS.json` |  |
 | 2 | The counts of slots, launches, started, successful and unsuccessful attempts are given for each route, for each kind and for each assembly. | TASK-017 | met | `ATTEMPTS.md` |  |
 | 3 | A launch that started no attempt, a refused launch and a slot that did not run are listed apart from the started attempts, each with its reason. | TASK-017 | met | `ATTEMPTS.md`, `evidence/LEDGER.json` | none occurred |
-| 4 | A usage figure that the client did not report is shown as missing and enters no sum, median or ratio as a number. | TASK-017 | met | `ATTEMPTS.md` | no figure was missing; M01's usage is from its messages, as the JSON says |
+| 4 | A usage figure that the client did not report is shown as missing and enters no sum, median or ratio as a number. | TASK-017 | not met | `ATTEMPTS.md`, `REPORT.md`, `evidence/review/REVIEW.md` | the client did not report M01's final output count (no result event); the runner's sum of its messages' usage, a lower bound, entered the totals and the frozen analysis's output as a number. Found by the review (F1); the records now state it as a lower bound; no pair, ratio or outcome condition includes M01 |
 
 ## REQ-018
 
@@ -195,11 +195,11 @@ Lines: 116. Met: 91. Met, with a note: 2. Not met: 1. Pending: 22.
 
 | Line | Acceptance | Task | Verdict | Record | Note |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | The reviewer works in a checkout and an environment of its own and is never the session that ran the pilot. Its record names the inspected revision, its environment, what it ran, each finding with its severity, and whether it accepts. | TASK-021 | pending | `evidence/review/REVIEW.md` | TASK-021 |
-| 2 | The reviewer scores every started attempt again with the frozen scorer and obtains the recorded verdicts. It runs the frozen analysis again on the scope's ledger and obtains the same tables, intervals and outcome. Every difference is reported. | TASK-021 | pending | `evidence/review/REVIEW-RESULTS.json` | TASK-021 |
-| 3 | The reviewer checks that all 60 slots are accounted for, that no attempt was run again, replaced or removed, that the second copies and the archive agree with the manifest, that the reservation record and the account hold, and that the freeze check after the last attempt named no difference but the permitted platform. | TASK-021 | pending | `evidence/review/REVIEW.md` | TASK-021 |
-| 4 | The reviewer gives its reading of each attempt that RULE section 12 lists and of each scored variant that T8 names as failed on every attempt of one route. It checks that the report's claims stay within REQ-018. | TASK-021 | pending | `evidence/review/REVIEW.md` | TASK-021 |
-| 5 | The review starts after the last measured attempt has ended. The reviewer starts no attempt of a model. | TASK-021 | pending | `evidence/review/REVIEW.md` | TASK-021 |
+| 1 | The reviewer works in a checkout and an environment of its own and is never the session that ran the pilot. Its record names the inspected revision, its environment, what it ran, each finding with its severity, and whether it accepts. | TASK-021 | met | `evidence/review/REVIEW.md` | a separate subagent in its own worktree and environment at cc16ae1c; accepted on condition of F1 and F2 |
+| 2 | The reviewer scores every started attempt again with the frozen scorer and obtains the recorded verdicts. It runs the frozen analysis again on the scope's ledger and obtains the same tables, intervals and outcome. Every difference is reported. | TASK-021 | met | `evidence/review/REVIEW-RESULTS.json` | 62 attempts rescored, no difference; the analysis equal except code_revision |
+| 3 | The reviewer checks that all 60 slots are accounted for, that no attempt was run again, replaced or removed, that the second copies and the archive agree with the manifest, that the reservation record and the account hold, and that the freeze check after the last attempt named no difference but the permitted platform. | TASK-021 | met | `evidence/review/REVIEW.md` | one difference in the manifest (F2), corrected |
+| 4 | The reviewer gives its reading of each attempt that RULE section 12 lists and of each scored variant that T8 names as failed on every attempt of one route. It checks that the report's claims stay within REQ-018. | TASK-021 | met | `evidence/review/REVIEW.md` | section 12 lists no attempt and T8 names no variant; the reviewer's reading of M01 is the model's own work |
+| 5 | The review starts after the last measured attempt has ended. The reviewer starts no attempt of a model. | TASK-021 | met | `evidence/review/REVIEW.md` | started 22:56:14Z, after M60 ended at 22:48:49Z; no model attempt |
 | 6 | The review is one reading. A further reading is made only where the first leaves a mandatory finding, and only of what was corrected. A mandatory finding is corrected and read again, or it is closed by the owner's recorded decision. | TASK-021 | pending | `evidence/review/REVIEW.md`, `evidence/review/RESPONSE.md` | TASK-021 |
 
 ## REQ-021
@@ -234,7 +234,7 @@ Lines: 116. Met: 91. Met, with a note: 2. Not met: 1. Pending: 22.
 | 1 | A checks record lists the checks that AG's table requires for the actual changes, each with its command, revision and result: the routine driver where the scope adds code; the documentation verifier; the workflow check; and focused tests for every tool that the scope adds, seen to run and not skip in the verbose log. | TASK-022 | pending | `evidence/CHECKS.json` | TASK-022 |
 | 2 | The candidate's run is compared with main's recorded run by test ID and reason. A failure that main's recorded run does not show is first compared with a run of main on the upgraded Mac, and only a failure that main does not show there counts as new. | TASK-022 | pending | `evidence/CHECKS.json` | TASK-022 |
 | 3 | No check, build or test runs on the Mac between the first launch of the sequence and the freeze check after the last attempt. | TASK-014 | met | `evidence/NOTICES.json`, `evidence/LEDGER.json`, `MEASURED-ATTEMPTS.md` | no check, build or test ran between 22:19:43Z and 22:48:53Z |
-| 4 | Before a long or visible run the owner is told in a message of its own what runs and for how long. The record holds the time of that message and the time at which the run started. | TASK-014 | pending | `evidence/NOTICES.json` | the measured run's notice is recorded; the review's and the checks' notices are added at TASK-022 |
+| 4 | Before a long or visible run the owner is told in a message of its own what runs and for how long. The record holds the time of that message and the time at which the run started. | TASK-014 | not met | `evidence/NOTICES.json`, `evidence/CHECKS.json` | the measured run's notice is recorded; the review (about 14 minutes) started at 22:56:14Z with no notice to the owner; the checks' notice is in CHECKS.json |
 
 ## REQ-025
 

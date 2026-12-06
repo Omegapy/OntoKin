@@ -63,7 +63,11 @@ checks of G4 beyond the analysis are listed in [OUTCOME.md](OUTCOME.md). They ar
 | replacement | 145,689.5 | 12.5 | 41.2 | 19,003 | 5 | 9.0 |
 | recovery | 117,674 | 11 | 18.7 | 14,825.5 | 6 | 9.1 |
 
-The totals for all 30 attempts of each route are 9,059,018 counted tokens on OntoKin and 470,786 on Blender/Python.
+The totals for all 30 attempts of each route are at least 9,059,018 counted tokens on OntoKin and 470,786 on
+Blender/Python. The OntoKin total is a lower bound because M01's output tokens are (section 11). M01 is the
+largest of the six OntoKin constructions in counted tokens, so the median above does not change. In the frozen
+analysis's output it is also the least in output tokens (592), so the median output of the OntoKin constructions
+there (8,691) is a lower bound and lies between 8,691 and 9,508.5. M01 is in no pair, so no ratio of T6 changes.
 
 **Efficiency over the successful pairs.** These figures describe the successful pairs only, not a cost-benefit
 claim on their own, and are read with the success counts and the guardrails beside them. A pair is the same scored
@@ -139,7 +143,8 @@ sum 235,750. The workbench's OntoKin attempts had a median of 140,459. The lamp 
 This section is descriptive and decides nothing. Its definitions are in [BREAKDOWN-SPEC.md](BREAKDOWN-SPEC.md),
 committed (`c58b3970`) before the first measured attempt and unchanged since. **Every figure is measured; none is an
 estimate.** The tokens and the context of each request come from the client's usage report in the attempt's stream
-(for M01, which ended at the limit without a result event, from the usage of its messages). The requests, calls,
+(for M01, which ended at the limit without a result event, from the usage of its messages; its counted tokens
+are therefore a lower bound, section 11). The requests, calls,
 refusals and errors are counted from the stream and the runner's call record. The kind of a call is a
 classification by the specification's table of the routes' tools, not an estimate. The figures of each attempt are
 in the appendix below and in [evidence/BREAKDOWN-MEASURED.json](evidence/BREAKDOWN-MEASURED.json).
@@ -239,6 +244,13 @@ The result stands only with these limits beside it:
   change. The notice of the start did not tell the owner that other heavy sessions on the same subscription compete
   with the run. Neither is known to have changed a figure, but the wall-time figures include whatever load the host
   carried. REQ-011 line 6 is therefore not met (the requirements audit).
+- **M01's usage is a lower bound.** M01 ended at the tool-call limit without a result event, so the runner summed the
+  usage of its messages. Each message carries its output count at its start, not its final count, so M01's output
+  tokens (592) and its counted tokens (1,618,382) are lower bounds, and so is every total that includes them. On the
+  59 attempts with a result event the summed output is 1.5 to 37 times below the result's. The client did not report
+  M01's final output count, and it entered the totals and the frozen analysis's output as a number. That falls
+  short of REQ-017 line 4, which the requirements audit records as not met. M01 is in no pair, so no ratio and no
+  outcome condition changes. Found by the review (F1); the frozen outputs keep the runner's figures.
 - **Spent variants.** The ten scored variants are spent. A later measurement needs fresh reserved tasks under a new
   freeze and a new admission.
 - **Practice.** The practice results measured nothing. They informed the limits and the rule's statement of
@@ -250,7 +262,7 @@ From [evidence/BREAKDOWN-MEASURED.json](evidence/BREAKDOWN-MEASURED.json); all f
 
 | Attempt | Variant | Route | Requests | Tool calls | Reading | Changing | Context, first | Context, last | Refusals | Errors | Counted tokens |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| M01 | WB-S1 | OntoKin | 41 | 51 | 34 | 17 | 4,675 | 69,846 | 1 | 3 | 1,618,382 |
+| M01 | WB-S1 | OntoKin | 41 | 51 | 34 | 17 | 4,675 | 69,846 | 1 | 3 | ≥ 1,618,382 |
 | M02 | WB-S1 | Blender/Python | 4 | 6 | 4 | 2 | 2,277 | 6,493 | 0 | 0 | 18,856 |
 | M03 | WB-S2 | Blender/Python | 3 | 4 | 2 | 2 | 2,114 | 4,423 | 0 | 0 | 10,655 |
 | M04 | WB-S2 | OntoKin | 13 | 13 | 11 | 2 | 4,514 | 20,967 | 1 | 2 | 167,441 |

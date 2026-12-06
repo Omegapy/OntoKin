@@ -25,14 +25,15 @@ the table below is [evidence/ATTEMPTS.json](evidence/ATTEMPTS.json), written by
 - **The account agrees with the runner.** The frozen scorer (`scorer/scorer.py`, SHA-256 `bfd009b7…5f01`) judged
   every attempt again and gave the verdicts that the runner wrote, 60 of 60; every first message has the SHA-256 that
   the manifest records for its variant's statement; every second copy agrees with its directory file by file; no
-  attempt used a tool or a server besides its route's; the ledger's counts agree with its entries. The scan of the
+  attempt used a tool or a server besides its route's; the ledger's entries agree with the attempt records (its own
+  counts are not read by the account; the review compared them and they agree). The scan of the
   scope's committed files finds no email address and no machine path or name.
 - **No attempt saw another variant or an expected result.** [checks/contamination.py](checks/contamination.py)
   searched every measured attempt's files for the statements, declarations and scripted-reference rows of the other
   nine scored variants and for its own variant's declaration and reference rows
   ([evidence/CONTAMINATION.json](evidence/CONTAMINATION.json)). Nothing of another variant occurs anywhere in what a
   model received, and nothing of a declaration. In 23 attempts on the OntoKin route, what the model received holds a
-  GLB SHA-256 of the attempt's own reference row (25 occurrences, every one a `states[n].glb_sha256` field); each
+  GLB SHA-256 of the attempt's own reference row (28 occurrences of 25 distinct hashes, every one a `states[n].glb_sha256` field); each
   equals the hash of a state that the attempt itself had reached, as its own record lists it, because the route
   reports the GLB hash of the state it is in after each change. That is the attempt's own result coming back to it,
   not an expected result. The script's first run, at 22:49:05Z, counted these 23 attempts as signs; reading which
@@ -49,11 +50,11 @@ the table below is [evidence/ATTEMPTS.json](evidence/ATTEMPTS.json), written by
 
 Rep. is the repetition. A verdict is `n/a` where the kind has none (recovery outside the recovery kind). The usage of
 M01, which ended at the tool-call limit, comes from the client's messages because no result event was written
-(`usage_source` in the JSON); no figure is missing.
+(`usage_source` in the JSON). M01's output tokens are a lower bound, and so are its counted tokens and every total that includes them. M01 ended at the tool-call limit, and the client wrote no result event, so the runner summed the usage of its messages. In those messages the input, cache-creation and cache-read figures are exact (on the 59 attempts with a result event their sums equal the result's), but each message carries the output count at the message's start, not its final count: on those 59 attempts the summed output is 1.5 to 37 times below the result's (M22: 574 against 14,431). The client did not report M01's final output count. The frozen outputs keep the runner's figures unchanged; found by the review (F1). In the table, ≥ marks these two figures.
 
 | Slot | Variant | Kind | Route | Rep. | Attempt | End | Correctness | Geometry | Identity | Recovery | Successful | Counted tokens | Output tokens | Cache-read tokens | Tool calls | Seconds | Reason if unsuccessful |
 | ---: | --- | --- | --- | ---: | --- | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | WB-S1 | construction | OntoKin | 1 | M01 | tool_call_limit | fail | fail | pass | n/a | no | 1,618,382 | 592 | 1,547,864 | 51 | 201.75 | ended as tool_call_limit; correctness fail; geometry fail |
+| 1 | WB-S1 | construction | OntoKin | 1 | M01 | tool_call_limit | fail | fail | pass | n/a | no | ≥ 1,618,382 | ≥ 592 | 1,547,864 | 51 | 201.75 | ended as tool_call_limit; correctness fail; geometry fail |
 | 2 | WB-S1 | construction | Blender/Python | 1 | M02 | model_ended | pass | pass | pass | n/a | yes | 18,856 | 1,059 | 11,298 | 6 | 11.49 |  |
 | 3 | WB-S2 | local-edit | Blender/Python | 1 | M03 | model_ended | pass | pass | pass | n/a | yes | 10,655 | 368 | 7,231 | 4 | 5.97 |  |
 | 4 | WB-S2 | local-edit | OntoKin | 1 | M04 | model_ended | pass | pass | pass | n/a | yes | 167,441 | 1,654 | 148,555 | 13 | 23.43 |  |

@@ -8,7 +8,8 @@
 It searches the scope's written records (every ``.md`` file of the scope and of its task record) for the words of
 the claims that DECISION-RULE.md section 13 lists, of an advantage of either route beyond the outcome, and of a cost
 in money. Each hit is judged by the first entry of the judgements file whose file (a suffix of the path), word and
-phrase (a substring of the hit's line) match; a hit that no entry judges is unjudged, and the search holds only when
+phrase (a substring of the hit's line, never empty, so that a judgement clears one line and a new line is
+judged again) match; a hit that no entry judges is unjudged, and the search holds only when
 none is. The record gives every hit with its file, line, word, context and judgement.
 """
 from __future__ import annotations
@@ -25,7 +26,8 @@ ROOT = SCOPE.parents[2]
 PATTERN = re.compile(
     r"\b(better|worse|superior|inferior|non-inferior|outperform\w*|cheaper|costs? less|more efficient|less efficient|"
     r"more reliable|less reliable|in general|generali[sz]\w*|invest\w*|human|learning over time|the car|"
-    r"price\w*|dollars?|USD|EUR|money|30 % less effort|faster|slower|wins?)\b|\$\s?\d", re.IGNORECASE)
+    r"price\w*|dollars?|USD|EUR|money|30 % less effort|faster|slower|wins?|fewer|lower cost\w*|gains?)\b|\$\s?\d",
+    re.IGNORECASE)
 
 
 def files() -> list[str]:
@@ -49,7 +51,7 @@ def main(argv=None) -> int:
                 word = m.group(0)
                 judged = next((j["judgement"] for j in judgements
                                if name.endswith(j["file"]) and j["word"].lower() == word.lower()
-                               and j["phrase"] in line), None)
+                               and j["phrase"] and j["phrase"] in line), None)
                 hit = {"file": name, "line": n, "word": word,
                        "context": line[max(0, m.start() - 70): m.end() + 70].strip(), "judgement": judged}
                 hits.append(hit)

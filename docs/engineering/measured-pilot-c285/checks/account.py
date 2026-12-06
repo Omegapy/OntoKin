@@ -20,7 +20,8 @@ The checks:
   all. For a practice case it also compares the first message with the statement's bytes;
 * a measured attempt's record is marked measured and not a test of the runner, and its task is a scored variant; a
   practice attempt's task is a practice case;
-* the ledger counts every started attempt once, within the ceiling of launches, and its counts agree with its entries;
+* the ledger counts every started attempt once, within the ceiling of launches, and its entries agree with the attempt
+  records (the ledger's own ``counts`` are not read here; the review compared them, F7);
   an attempt that started without a record is listed as unsuccessful and has no verdicts;
 * with ``--compare-with``, the verdicts and successes equal those of C284's ``evidence/ATTEMPTS.json`` for the same
   identifiers;
