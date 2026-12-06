@@ -3823,6 +3823,229 @@
         "work_ref": "docs/workflow/tasks/C284/task.json"
       },
       "review": null
+    },
+    {
+      "id": "memory-c285-usage-without-a-result-event-is-a-lower-bound",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "In Claude Code 2.1.332's stream output, each assistant message's usage carries its output token count at the message's start, not its final count; only the result event gives the final count. On C285's 59 attempts with a result event the messages' input, cache-creation and cache-read sums equal the result's, but their output sums are 1.5 to 37 times below it (M22: 574 against 14,431). An attempt that ends without a result event (M01, stopped at the runner's tool-call limit) therefore has a lower bound for its output and counted tokens, which is to be shown as such or as missing, never entered in a sum as a figure. The separate reviewer found it (F1).",
+      "sources": [
+        "docs/engineering/measured-pilot-c285/evidence/review/REVIEW.md",
+        "docs/engineering/measured-pilot-c285/ATTEMPTS.md"
+      ],
+      "scope": "Runners and accounts that read the Claude Code client's stream for usage.",
+      "recorded_at": "2026-12-06",
+      "supersedes": null,
+      "claim_class": "implementation_observation",
+      "limitations": [
+        "Observed with one client version on one scope's 60 attempts; a later client may report usage otherwise"
+      ],
+      "tags": [
+        "verification",
+        "evidence-retention"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "review",
+          "source_ref": "docs/engineering/measured-pilot-c285/evidence/review/REVIEW.md",
+          "role": "artifact",
+          "path": "docs/engineering/measured-pilot-c285/evidence/review/REVIEW.md",
+          "revision": "918a951700aff449aad345301e26daed276b552d",
+          "sha256": "ae9f448973c4b52d172b4a2300a1a1af932d2438fcbb9c8365010b1c87bb433d",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "attempts",
+          "source_ref": "docs/engineering/measured-pilot-c285/ATTEMPTS.md",
+          "role": "artifact",
+          "path": "docs/engineering/measured-pilot-c285/ATTEMPTS.md",
+          "revision": "918a951700aff449aad345301e26daed276b552d",
+          "sha256": "e3f22c11e8347b5e77561655dfdebe54098d96cbb7cfba7d8533ed5a47466cbb",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A record takes token usage from the client's stream"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C285",
+        "work_ref": "docs/workflow/tasks/C285/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c285-write-the-manifest-after-the-last-rewrite",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "In C285 the outputs manifest listed the contamination record by the SHA-256 of its first run, because the archive script read it before the search was corrected and run again; the second run overwrote the file, and the first record was kept nowhere. A manifest of kept outputs is written after the last rewrite of every output it names, and a record that a script will write again is first kept under its own name. The separate reviewer found it (F2).",
+      "sources": [
+        "docs/engineering/measured-pilot-c285/evidence/OUTPUTS.json",
+        "docs/engineering/measured-pilot-c285/evidence/review/REVIEW.md"
+      ],
+      "scope": "Scopes that keep a manifest of their evidence files with sizes and hashes.",
+      "recorded_at": "2026-12-06",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "One scope; the record's content was described, so no result was lost"
+      ],
+      "tags": [
+        "evidence-retention"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "outputs",
+          "source_ref": "docs/engineering/measured-pilot-c285/evidence/OUTPUTS.json",
+          "role": "artifact",
+          "path": "docs/engineering/measured-pilot-c285/evidence/OUTPUTS.json",
+          "revision": "918a951700aff449aad345301e26daed276b552d",
+          "sha256": "53d2d6363d8bfd2fb56aaeabffb0348f920654718fef5df068eda1cbbfa2ceb4",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "review",
+          "source_ref": "docs/engineering/measured-pilot-c285/evidence/review/REVIEW.md",
+          "role": "artifact",
+          "path": "docs/engineering/measured-pilot-c285/evidence/review/REVIEW.md",
+          "revision": "918a951700aff449aad345301e26daed276b552d",
+          "sha256": "ae9f448973c4b52d172b4a2300a1a1af932d2438fcbb9c8365010b1c87bb433d",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A scope writes a manifest of outputs that later steps may rewrite"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C285",
+        "work_ref": "docs/workflow/tasks/C285/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c285-prepare-after-run-scripts-before-a-measured-run",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "C285's requirements let the directing session only follow the measured run and keep records; it wrote three new scripts and an after-run shell script while the 60 attempts ran, and its notice did not say that other heavy sessions compete with the run, so REQ-011 line 6 was not met. Every program needed after a measured run (account, contamination search, tables, archive, analysis calls) is written and tested before the first launch, and the start notice says what else may compete for the same subscription.",
+      "sources": [
+        "docs/engineering/measured-pilot-c285/DECISION.md",
+        "docs/engineering/measured-pilot-c285/MEASURED-ATTEMPTS.md"
+      ],
+      "scope": "Scopes that run measured model attempts while their Director's session stays open.",
+      "recorded_at": "2026-12-06",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "One scope; no tracked file changed during the run and every attempt record names one revision"
+      ],
+      "tags": [
+        "workflow",
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "decision",
+          "source_ref": "docs/engineering/measured-pilot-c285/DECISION.md",
+          "role": "artifact",
+          "path": "docs/engineering/measured-pilot-c285/DECISION.md",
+          "revision": "918a951700aff449aad345301e26daed276b552d",
+          "sha256": "430aaa5f8a4cf29012e950d32b8e81a7b98b755906397781d382048aed169b95",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "measured",
+          "source_ref": "docs/engineering/measured-pilot-c285/MEASURED-ATTEMPTS.md",
+          "role": "artifact",
+          "path": "docs/engineering/measured-pilot-c285/MEASURED-ATTEMPTS.md",
+          "revision": "918a951700aff449aad345301e26daed276b552d",
+          "sha256": "4ed64815acb957712c4cdd3390fba931d53f0a712ff8348928cf29366e73514e",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A requirement limits what the directing session does while measured attempts run"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C285",
+        "work_ref": "docs/workflow/tasks/C285/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c285-gate-a-commit-on-the-check-exit-status",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "C285's closing commit was made although tools/chat_workflow.py check had just failed: the command chain piped the check through head, which hid its exit status, and && went on to commit and push. The task record said done with its requirements not_done; a records commit under a new lease corrected it. A check that gates a commit runs on its own with its exit status tested (or with pipefail), never through a pipe that can hide a failure.",
+      "sources": [
+        "docs/workflow/tasks/C285/task.json"
+      ],
+      "scope": "Shell command chains that run a check and then commit or push.",
+      "recorded_at": "2026-12-06",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "One closing commit; the following records commit corrected it"
+      ],
+      "tags": [
+        "workflow",
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "task",
+          "source_ref": "docs/workflow/tasks/C285/task.json",
+          "role": "artifact",
+          "path": "docs/workflow/tasks/C285/task.json",
+          "revision": "918a951700aff449aad345301e26daed276b552d",
+          "sha256": "9fb62649ed00daaf6146ac6a3d49ac5470a36b136be6442ff7fbdfb8f1feb9e9",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A commit or push follows a check in one command chain"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C285",
+        "work_ref": "docs/workflow/tasks/C285/task.json"
+      },
+      "review": null
     }
   ]
 }

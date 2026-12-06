@@ -39,3 +39,8 @@
 - Integration: lease c3247d5d, PR321 merged at a2666e4a against the head a7b8524c, read back; the resulting main's checks as above ([INTEGRATION.json](../../../engineering/measured-pilot-c285/INTEGRATION.json)). The closing commit releases the lease.
 - Branches and worktrees: work/c285-measured-pilot deleted on the remote at the merge and locally; work/c285-review (local, never pushed) merged into the work branch and deleted; the four worktrees of the scope removed.
 - Next: the owner's direction. The proposal is FOLLOW-UPS row 1 (the repair of the authoring interface, then a second measurement with fresh reserved tasks). The learning closeout follows as a separate records commit.
+
+## Learning closeout and a correction of the closing commit
+
+- Disposition `updated`: four new lessons, memory-c285-usage-without-a-result-event-is-a-lower-bound (F1), memory-c285-write-the-manifest-after-the-last-rewrite (F2), memory-c285-prepare-after-run-scripts-before-a-measured-run (REQ-011 line 6) and memory-c285-gate-a-commit-on-the-check-exit-status, validated with memory-apply against the catalogs' expected digests. memory-c281-notice-before-a-long-run-is-its-own-message stays applicable; this scope did not apply it to the review (REQ-024 line 4).
+- The closing commit 918a9517 was made although the workflow check had failed (its exit status was hidden by a pipe): the task record said done while its 26 requirements still said not_done, and the opening's documentation check said failed. This records commit corrects it: each requirement is done with the audit's verdict beside it (three not met), the closing checks are recorded, and the opening's documentation check is classified as main's known baseline, with its first result kept in its note.
