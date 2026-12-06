@@ -410,7 +410,9 @@ def labelled(record: dict, base: Path) -> str:
     text = json.dumps(record, indent=1, ensure_ascii=False) + "\n"
     for full, label in sorted({str(base): "<test-dir>", str(base.resolve()): "<test-dir>", str(ROOT): "<checkout>",
                                str(Path.home()): "<home>", tempfile.gettempdir(): "<tmp>",
-                               str(Path(tempfile.gettempdir()).resolve()): "<tmp>"}.items(), key=lambda kv: -len(kv[0])):
+                               str(Path(tempfile.gettempdir()).resolve()): "<tmp>",
+                               **({os.environ["C284_REFERENCE_RESULTS"]: "<reference-results>"}
+                                  if os.environ.get("C284_REFERENCE_RESULTS") else {})}.items(), key=lambda kv: -len(kv[0])):
         text = text.replace(full, label)
     return R.scrub(text.encode("utf-8")).decode("utf-8")
 
