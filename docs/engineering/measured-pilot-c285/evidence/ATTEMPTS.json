@@ -1,0 +1,1834 @@
+{
+ "schema": "ontokin.c285.attempts/1",
+ "task": "TASK-017",
+ "requirements": [
+  "REQ-016"
+ ],
+ "how": ".venv/bin/python -I -B docs/engineering/measured-pilot-c285/records/attempts_table.py         --account docs/engineering/measured-pilot-c285/evidence/ACCOUNT-MEASURED.json         --ledger docs/engineering/measured-pilot-c285/evidence/LEDGER.json         --json docs/engineering/measured-pilot-c285/evidence/ATTEMPTS.json         --markdown docs/engineering/measured-pilot-c285/ATTEMPTS-TABLE.md  One row for each slot of C284's ``PILOT-PLAN.json`` sequence, in its order: the scored variant, its kind, the route, the repetition, the launches of the slot, whether an attempt started, its end, the four verdicts, the success, the counted, output and cache-read tokens, the tool calls, the seconds and, for an unsuccessful attempt, the reason as the records give it (an end other than the model's, a verdict that did not pass). The figures come from the account (``checks/account.py``, computed again from the attempts' raw records), the launches from the ledger. A figure that the client did not report is written as missing. Counts are given by route, by kind and by assembly.",
+ "slots": 60,
+ "started": 60,
+ "successful": 59,
+ "by_route": {
+  "blender": {
+   "slots": 30,
+   "started": 30,
+   "successful": 30,
+   "ends": {
+    "model_ended": 30
+   }
+  },
+  "ontokin": {
+   "slots": 30,
+   "started": 30,
+   "successful": 29,
+   "ends": {
+    "tool_call_limit": 1,
+    "model_ended": 29
+   }
+  }
+ },
+ "by_kind": {
+  "construction": {
+   "slots": 12,
+   "started": 12,
+   "successful": 11,
+   "ends": {
+    "tool_call_limit": 1,
+    "model_ended": 11
+   }
+  },
+  "dependent-change": {
+   "slots": 12,
+   "started": 12,
+   "successful": 12,
+   "ends": {
+    "model_ended": 12
+   }
+  },
+  "local-edit": {
+   "slots": 12,
+   "started": 12,
+   "successful": 12,
+   "ends": {
+    "model_ended": 12
+   }
+  },
+  "recovery": {
+   "slots": 12,
+   "started": 12,
+   "successful": 12,
+   "ends": {
+    "model_ended": 12
+   }
+  },
+  "replacement": {
+   "slots": 12,
+   "started": 12,
+   "successful": 12,
+   "ends": {
+    "model_ended": 12
+   }
+  }
+ },
+ "by_assembly": {
+  "lamp-post": {
+   "slots": 30,
+   "started": 30,
+   "successful": 30,
+   "ends": {
+    "model_ended": 30
+   }
+  },
+  "workbench": {
+   "slots": 30,
+   "started": 30,
+   "successful": 29,
+   "ends": {
+    "tool_call_limit": 1,
+    "model_ended": 29
+   }
+  }
+ },
+ "rows": [
+  {
+   "slot": 1,
+   "task": "WB-S1",
+   "kind": "construction",
+   "assembly": "workbench",
+   "route": "ontokin",
+   "repetition": 1,
+   "launches": [
+    "M01"
+   ],
+   "attempt": "M01",
+   "started": true,
+   "end": "tool_call_limit",
+   "verdicts": {
+    "correctness": "fail",
+    "geometry": "fail",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": false,
+   "counted_tokens": 1618382,
+   "output_tokens": 592,
+   "cache_read_tokens": 1547864,
+   "usage_source": "messages (no result event)",
+   "tool_calls": 51,
+   "seconds": 201.75,
+   "reason_unsuccessful": "ended as tool_call_limit; correctness fail; geometry fail"
+  },
+  {
+   "slot": 2,
+   "task": "WB-S1",
+   "kind": "construction",
+   "assembly": "workbench",
+   "route": "blender",
+   "repetition": 1,
+   "launches": [
+    "M02"
+   ],
+   "attempt": "M02",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 18856,
+   "output_tokens": 1059,
+   "cache_read_tokens": 11298,
+   "usage_source": "result",
+   "tool_calls": 6,
+   "seconds": 11.49,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 3,
+   "task": "WB-S2",
+   "kind": "local-edit",
+   "assembly": "workbench",
+   "route": "blender",
+   "repetition": 1,
+   "launches": [
+    "M03"
+   ],
+   "attempt": "M03",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 10655,
+   "output_tokens": 368,
+   "cache_read_tokens": 7231,
+   "usage_source": "result",
+   "tool_calls": 4,
+   "seconds": 5.97,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 4,
+   "task": "WB-S2",
+   "kind": "local-edit",
+   "assembly": "workbench",
+   "route": "ontokin",
+   "repetition": 1,
+   "launches": [
+    "M04"
+   ],
+   "attempt": "M04",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 167441,
+   "output_tokens": 1654,
+   "cache_read_tokens": 148555,
+   "usage_source": "result",
+   "tool_calls": 13,
+   "seconds": 23.43,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 5,
+   "task": "WB-S3",
+   "kind": "dependent-change",
+   "assembly": "workbench",
+   "route": "ontokin",
+   "repetition": 1,
+   "launches": [
+    "M05"
+   ],
+   "attempt": "M05",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 100738,
+   "output_tokens": 1491,
+   "cache_read_tokens": 86063,
+   "usage_source": "result",
+   "tool_calls": 12,
+   "seconds": 17.78,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 6,
+   "task": "WB-S3",
+   "kind": "dependent-change",
+   "assembly": "workbench",
+   "route": "blender",
+   "repetition": 1,
+   "launches": [
+    "M06"
+   ],
+   "attempt": "M06",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 17390,
+   "output_tokens": 636,
+   "cache_read_tokens": 12451,
+   "usage_source": "result",
+   "tool_calls": 5,
+   "seconds": 8.29,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 7,
+   "task": "WB-S4",
+   "kind": "replacement",
+   "assembly": "workbench",
+   "route": "blender",
+   "repetition": 1,
+   "launches": [
+    "M07"
+   ],
+   "attempt": "M07",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 19026,
+   "output_tokens": 689,
+   "cache_read_tokens": 13102,
+   "usage_source": "result",
+   "tool_calls": 5,
+   "seconds": 8.59,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 8,
+   "task": "WB-S4",
+   "kind": "replacement",
+   "assembly": "workbench",
+   "route": "ontokin",
+   "repetition": 1,
+   "launches": [
+    "M08"
+   ],
+   "attempt": "M08",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 128525,
+   "output_tokens": 1824,
+   "cache_read_tokens": 110134,
+   "usage_source": "result",
+   "tool_calls": 13,
+   "seconds": 21.55,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 9,
+   "task": "WB-S5",
+   "kind": "recovery",
+   "assembly": "workbench",
+   "route": "ontokin",
+   "repetition": 1,
+   "launches": [
+    "M09"
+   ],
+   "attempt": "M09",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "successful": true,
+   "counted_tokens": 140459,
+   "output_tokens": 2143,
+   "cache_read_tokens": 118157,
+   "usage_source": "result",
+   "tool_calls": 11,
+   "seconds": 22.56,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 10,
+   "task": "WB-S5",
+   "kind": "recovery",
+   "assembly": "workbench",
+   "route": "blender",
+   "repetition": 1,
+   "launches": [
+    "M10"
+   ],
+   "attempt": "M10",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "successful": true,
+   "counted_tokens": 15461,
+   "output_tokens": 637,
+   "cache_read_tokens": 11377,
+   "usage_source": "result",
+   "tool_calls": 6,
+   "seconds": 8.67,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 11,
+   "task": "LP-S1",
+   "kind": "construction",
+   "assembly": "lamp-post",
+   "route": "blender",
+   "repetition": 1,
+   "launches": [
+    "M11"
+   ],
+   "attempt": "M11",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 21761,
+   "output_tokens": 1041,
+   "cache_read_tokens": 15860,
+   "usage_source": "result",
+   "tool_calls": 7,
+   "seconds": 12.23,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 12,
+   "task": "LP-S1",
+   "kind": "construction",
+   "assembly": "lamp-post",
+   "route": "ontokin",
+   "repetition": 1,
+   "launches": [
+    "M12"
+   ],
+   "attempt": "M12",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 580142,
+   "output_tokens": 8289,
+   "cache_read_tokens": 532333,
+   "usage_source": "result",
+   "tool_calls": 23,
+   "seconds": 96.06,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 13,
+   "task": "LP-S2",
+   "kind": "local-edit",
+   "assembly": "lamp-post",
+   "route": "ontokin",
+   "repetition": 1,
+   "launches": [
+    "M13"
+   ],
+   "attempt": "M13",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 44320,
+   "output_tokens": 540,
+   "cache_read_tokens": 34244,
+   "usage_source": "result",
+   "tool_calls": 5,
+   "seconds": 8.36,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 14,
+   "task": "LP-S2",
+   "kind": "local-edit",
+   "assembly": "lamp-post",
+   "route": "blender",
+   "repetition": 1,
+   "launches": [
+    "M14"
+   ],
+   "attempt": "M14",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 9875,
+   "output_tokens": 412,
+   "cache_read_tokens": 6897,
+   "usage_source": "result",
+   "tool_calls": 4,
+   "seconds": 6.83,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 15,
+   "task": "LP-S3",
+   "kind": "dependent-change",
+   "assembly": "lamp-post",
+   "route": "blender",
+   "repetition": 1,
+   "launches": [
+    "M15"
+   ],
+   "attempt": "M15",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 15207,
+   "output_tokens": 501,
+   "cache_read_tokens": 11339,
+   "usage_source": "result",
+   "tool_calls": 5,
+   "seconds": 7.95,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 16,
+   "task": "LP-S3",
+   "kind": "dependent-change",
+   "assembly": "lamp-post",
+   "route": "ontokin",
+   "repetition": 1,
+   "launches": [
+    "M16"
+   ],
+   "attempt": "M16",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 98312,
+   "output_tokens": 1868,
+   "cache_read_tokens": 81250,
+   "usage_source": "result",
+   "tool_calls": 10,
+   "seconds": 19.06,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 17,
+   "task": "LP-S4",
+   "kind": "replacement",
+   "assembly": "lamp-post",
+   "route": "ontokin",
+   "repetition": 1,
+   "launches": [
+    "M17"
+   ],
+   "attempt": "M17",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 153561,
+   "output_tokens": 2405,
+   "cache_read_tokens": 123085,
+   "usage_source": "result",
+   "tool_calls": 12,
+   "seconds": 59.49,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 18,
+   "task": "LP-S4",
+   "kind": "replacement",
+   "assembly": "lamp-post",
+   "route": "blender",
+   "repetition": 1,
+   "launches": [
+    "M18"
+   ],
+   "attempt": "M18",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 16962,
+   "output_tokens": 545,
+   "cache_read_tokens": 12045,
+   "usage_source": "result",
+   "tool_calls": 5,
+   "seconds": 8.84,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 19,
+   "task": "LP-S5",
+   "kind": "recovery",
+   "assembly": "lamp-post",
+   "route": "blender",
+   "repetition": 1,
+   "launches": [
+    "M19"
+   ],
+   "attempt": "M19",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "successful": true,
+   "counted_tokens": 14208,
+   "output_tokens": 557,
+   "cache_read_tokens": 10709,
+   "usage_source": "result",
+   "tool_calls": 6,
+   "seconds": 8.81,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 20,
+   "task": "LP-S5",
+   "kind": "recovery",
+   "assembly": "lamp-post",
+   "route": "ontokin",
+   "repetition": 1,
+   "launches": [
+    "M20"
+   ],
+   "attempt": "M20",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "successful": true,
+   "counted_tokens": 112663,
+   "output_tokens": 1518,
+   "cache_read_tokens": 96333,
+   "usage_source": "result",
+   "tool_calls": 11,
+   "seconds": 17.95,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 21,
+   "task": "WB-S1",
+   "kind": "construction",
+   "assembly": "workbench",
+   "route": "blender",
+   "repetition": 2,
+   "launches": [
+    "M21"
+   ],
+   "attempt": "M21",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 22747,
+   "output_tokens": 1179,
+   "cache_read_tokens": 16765,
+   "usage_source": "result",
+   "tool_calls": 7,
+   "seconds": 13.31,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 22,
+   "task": "WB-S1",
+   "kind": "construction",
+   "assembly": "workbench",
+   "route": "ontokin",
+   "repetition": 2,
+   "launches": [
+    "M22"
+   ],
+   "attempt": "M22",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 1495181,
+   "output_tokens": 14431,
+   "cache_read_tokens": 1412046,
+   "usage_source": "result",
+   "tool_calls": 43,
+   "seconds": 194.09,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 23,
+   "task": "WB-S2",
+   "kind": "local-edit",
+   "assembly": "workbench",
+   "route": "ontokin",
+   "repetition": 2,
+   "launches": [
+    "M23"
+   ],
+   "attempt": "M23",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 145218,
+   "output_tokens": 1499,
+   "cache_read_tokens": 127024,
+   "usage_source": "result",
+   "tool_calls": 12,
+   "seconds": 18.21,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 24,
+   "task": "WB-S2",
+   "kind": "local-edit",
+   "assembly": "workbench",
+   "route": "blender",
+   "repetition": 2,
+   "launches": [
+    "M24"
+   ],
+   "attempt": "M24",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 10672,
+   "output_tokens": 379,
+   "cache_read_tokens": 7584,
+   "usage_source": "result",
+   "tool_calls": 4,
+   "seconds": 5.41,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 25,
+   "task": "WB-S3",
+   "kind": "dependent-change",
+   "assembly": "workbench",
+   "route": "blender",
+   "repetition": 2,
+   "launches": [
+    "M25"
+   ],
+   "attempt": "M25",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 10884,
+   "output_tokens": 546,
+   "cache_read_tokens": 7613,
+   "usage_source": "result",
+   "tool_calls": 4,
+   "seconds": 7.05,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 26,
+   "task": "WB-S3",
+   "kind": "dependent-change",
+   "assembly": "workbench",
+   "route": "ontokin",
+   "repetition": 2,
+   "launches": [
+    "M26"
+   ],
+   "attempt": "M26",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 96663,
+   "output_tokens": 1987,
+   "cache_read_tokens": 78758,
+   "usage_source": "result",
+   "tool_calls": 9,
+   "seconds": 22.19,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 27,
+   "task": "WB-S4",
+   "kind": "replacement",
+   "assembly": "workbench",
+   "route": "ontokin",
+   "repetition": 2,
+   "launches": [
+    "M27"
+   ],
+   "attempt": "M27",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 147847,
+   "output_tokens": 1951,
+   "cache_read_tokens": 129041,
+   "usage_source": "result",
+   "tool_calls": 14,
+   "seconds": 22.91,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 28,
+   "task": "WB-S4",
+   "kind": "replacement",
+   "assembly": "workbench",
+   "route": "blender",
+   "repetition": 2,
+   "launches": [
+    "M28"
+   ],
+   "attempt": "M28",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 19005,
+   "output_tokens": 671,
+   "cache_read_tokens": 13496,
+   "usage_source": "result",
+   "tool_calls": 5,
+   "seconds": 8.42,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 29,
+   "task": "WB-S5",
+   "kind": "recovery",
+   "assembly": "workbench",
+   "route": "blender",
+   "repetition": 2,
+   "launches": [
+    "M29"
+   ],
+   "attempt": "M29",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "successful": true,
+   "counted_tokens": 15425,
+   "output_tokens": 618,
+   "cache_read_tokens": 11738,
+   "usage_source": "result",
+   "tool_calls": 6,
+   "seconds": 9.67,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 30,
+   "task": "WB-S5",
+   "kind": "recovery",
+   "assembly": "workbench",
+   "route": "ontokin",
+   "repetition": 2,
+   "launches": [
+    "M30"
+   ],
+   "attempt": "M30",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "successful": true,
+   "counted_tokens": 108356,
+   "output_tokens": 1485,
+   "cache_read_tokens": 94053,
+   "usage_source": "result",
+   "tool_calls": 12,
+   "seconds": 18.18,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 31,
+   "task": "LP-S1",
+   "kind": "construction",
+   "assembly": "lamp-post",
+   "route": "ontokin",
+   "repetition": 2,
+   "launches": [
+    "M31"
+   ],
+   "attempt": "M31",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 1032331,
+   "output_tokens": 9093,
+   "cache_read_tokens": 968334,
+   "usage_source": "result",
+   "tool_calls": 37,
+   "seconds": 126.87,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 32,
+   "task": "LP-S1",
+   "kind": "construction",
+   "assembly": "lamp-post",
+   "route": "blender",
+   "repetition": 2,
+   "launches": [
+    "M32"
+   ],
+   "attempt": "M32",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 17980,
+   "output_tokens": 960,
+   "cache_read_tokens": 12792,
+   "usage_source": "result",
+   "tool_calls": 6,
+   "seconds": 10.86,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 33,
+   "task": "LP-S2",
+   "kind": "local-edit",
+   "assembly": "lamp-post",
+   "route": "blender",
+   "repetition": 2,
+   "launches": [
+    "M33"
+   ],
+   "attempt": "M33",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 9888,
+   "output_tokens": 408,
+   "cache_read_tokens": 7238,
+   "usage_source": "result",
+   "tool_calls": 4,
+   "seconds": 5.49,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 34,
+   "task": "LP-S2",
+   "kind": "local-edit",
+   "assembly": "lamp-post",
+   "route": "ontokin",
+   "repetition": 2,
+   "launches": [
+    "M34"
+   ],
+   "attempt": "M34",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 93414,
+   "output_tokens": 1242,
+   "cache_read_tokens": 78384,
+   "usage_source": "result",
+   "tool_calls": 10,
+   "seconds": 16.11,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 35,
+   "task": "LP-S3",
+   "kind": "dependent-change",
+   "assembly": "lamp-post",
+   "route": "ontokin",
+   "repetition": 2,
+   "launches": [
+    "M35"
+   ],
+   "attempt": "M35",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 107895,
+   "output_tokens": 2024,
+   "cache_read_tokens": 90342,
+   "usage_source": "result",
+   "tool_calls": 10,
+   "seconds": 21.44,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 36,
+   "task": "LP-S3",
+   "kind": "dependent-change",
+   "assembly": "lamp-post",
+   "route": "blender",
+   "repetition": 2,
+   "launches": [
+    "M36"
+   ],
+   "attempt": "M36",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 15226,
+   "output_tokens": 522,
+   "cache_read_tokens": 11692,
+   "usage_source": "result",
+   "tool_calls": 5,
+   "seconds": 7.3,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 37,
+   "task": "LP-S4",
+   "kind": "replacement",
+   "assembly": "lamp-post",
+   "route": "blender",
+   "repetition": 2,
+   "launches": [
+    "M37"
+   ],
+   "attempt": "M37",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 16914,
+   "output_tokens": 532,
+   "cache_read_tokens": 12389,
+   "usage_source": "result",
+   "tool_calls": 5,
+   "seconds": 9.33,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 38,
+   "task": "LP-S4",
+   "kind": "replacement",
+   "assembly": "lamp-post",
+   "route": "ontokin",
+   "repetition": 2,
+   "launches": [
+    "M38"
+   ],
+   "attempt": "M38",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 131978,
+   "output_tokens": 2382,
+   "cache_read_tokens": 105205,
+   "usage_source": "result",
+   "tool_calls": 11,
+   "seconds": 60.86,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 39,
+   "task": "LP-S5",
+   "kind": "recovery",
+   "assembly": "lamp-post",
+   "route": "ontokin",
+   "repetition": 2,
+   "launches": [
+    "M39"
+   ],
+   "attempt": "M39",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "successful": true,
+   "counted_tokens": 126007,
+   "output_tokens": 1539,
+   "cache_read_tokens": 109079,
+   "usage_source": "result",
+   "tool_calls": 11,
+   "seconds": 19.01,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 40,
+   "task": "LP-S5",
+   "kind": "recovery",
+   "assembly": "lamp-post",
+   "route": "blender",
+   "repetition": 2,
+   "launches": [
+    "M40"
+   ],
+   "attempt": "M40",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "successful": true,
+   "counted_tokens": 14211,
+   "output_tokens": 554,
+   "cache_read_tokens": 11067,
+   "usage_source": "result",
+   "tool_calls": 6,
+   "seconds": 8.29,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 41,
+   "task": "WB-S1",
+   "kind": "construction",
+   "assembly": "workbench",
+   "route": "ontokin",
+   "repetition": 3,
+   "launches": [
+    "M41"
+   ],
+   "attempt": "M41",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 759810,
+   "output_tokens": 7622,
+   "cache_read_tokens": 706896,
+   "usage_source": "result",
+   "tool_calls": 31,
+   "seconds": 113.33,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 42,
+   "task": "WB-S1",
+   "kind": "construction",
+   "assembly": "workbench",
+   "route": "blender",
+   "repetition": 3,
+   "launches": [
+    "M42"
+   ],
+   "attempt": "M42",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 18934,
+   "output_tokens": 1152,
+   "cache_read_tokens": 13157,
+   "usage_source": "result",
+   "tool_calls": 6,
+   "seconds": 12.57,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 43,
+   "task": "WB-S2",
+   "kind": "local-edit",
+   "assembly": "workbench",
+   "route": "blender",
+   "repetition": 3,
+   "launches": [
+    "M43"
+   ],
+   "attempt": "M43",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 10639,
+   "output_tokens": 352,
+   "cache_read_tokens": 7580,
+   "usage_source": "result",
+   "tool_calls": 4,
+   "seconds": 5.75,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 44,
+   "task": "WB-S2",
+   "kind": "local-edit",
+   "assembly": "workbench",
+   "route": "ontokin",
+   "repetition": 3,
+   "launches": [
+    "M44"
+   ],
+   "attempt": "M44",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 35330,
+   "output_tokens": 551,
+   "cache_read_tokens": 29532,
+   "usage_source": "result",
+   "tool_calls": 6,
+   "seconds": 7.57,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 45,
+   "task": "WB-S3",
+   "kind": "dependent-change",
+   "assembly": "workbench",
+   "route": "ontokin",
+   "repetition": 3,
+   "launches": [
+    "M45"
+   ],
+   "attempt": "M45",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 96251,
+   "output_tokens": 1877,
+   "cache_read_tokens": 78583,
+   "usage_source": "result",
+   "tool_calls": 9,
+   "seconds": 19.96,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 46,
+   "task": "WB-S3",
+   "kind": "dependent-change",
+   "assembly": "workbench",
+   "route": "blender",
+   "repetition": 3,
+   "launches": [
+    "M46"
+   ],
+   "attempt": "M46",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 10915,
+   "output_tokens": 551,
+   "cache_read_tokens": 7615,
+   "usage_source": "result",
+   "tool_calls": 4,
+   "seconds": 7.59,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 47,
+   "task": "WB-S4",
+   "kind": "replacement",
+   "assembly": "workbench",
+   "route": "blender",
+   "repetition": 3,
+   "launches": [
+    "M47"
+   ],
+   "attempt": "M47",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 19001,
+   "output_tokens": 688,
+   "cache_read_tokens": 13499,
+   "usage_source": "result",
+   "tool_calls": 5,
+   "seconds": 9.17,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 48,
+   "task": "WB-S4",
+   "kind": "replacement",
+   "assembly": "workbench",
+   "route": "ontokin",
+   "repetition": 3,
+   "launches": [
+    "M48"
+   ],
+   "attempt": "M48",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 143532,
+   "output_tokens": 1693,
+   "cache_read_tokens": 123385,
+   "usage_source": "result",
+   "tool_calls": 12,
+   "seconds": 20.38,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 49,
+   "task": "WB-S5",
+   "kind": "recovery",
+   "assembly": "workbench",
+   "route": "ontokin",
+   "repetition": 3,
+   "launches": [
+    "M49"
+   ],
+   "attempt": "M49",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "successful": true,
+   "counted_tokens": 97357,
+   "output_tokens": 1365,
+   "cache_read_tokens": 82830,
+   "usage_source": "result",
+   "tool_calls": 10,
+   "seconds": 18.35,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 50,
+   "task": "WB-S5",
+   "kind": "recovery",
+   "assembly": "workbench",
+   "route": "blender",
+   "repetition": 3,
+   "launches": [
+    "M50"
+   ],
+   "attempt": "M50",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "successful": true,
+   "counted_tokens": 15426,
+   "output_tokens": 619,
+   "cache_read_tokens": 11737,
+   "usage_source": "result",
+   "tool_calls": 6,
+   "seconds": 9.31,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 51,
+   "task": "LP-S1",
+   "kind": "construction",
+   "assembly": "lamp-post",
+   "route": "blender",
+   "repetition": 3,
+   "launches": [
+    "M51"
+   ],
+   "attempt": "M51",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 21725,
+   "output_tokens": 1055,
+   "cache_read_tokens": 16355,
+   "usage_source": "result",
+   "tool_calls": 7,
+   "seconds": 12.02,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 52,
+   "task": "LP-S1",
+   "kind": "construction",
+   "assembly": "lamp-post",
+   "route": "ontokin",
+   "repetition": 3,
+   "launches": [
+    "M52"
+   ],
+   "attempt": "M52",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 760766,
+   "output_tokens": 9924,
+   "cache_read_tokens": 701310,
+   "usage_source": "result",
+   "tool_calls": 27,
+   "seconds": 107.36,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 53,
+   "task": "LP-S2",
+   "kind": "local-edit",
+   "assembly": "lamp-post",
+   "route": "ontokin",
+   "repetition": 3,
+   "launches": [
+    "M53"
+   ],
+   "attempt": "M53",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 74201,
+   "output_tokens": 986,
+   "cache_read_tokens": 60364,
+   "usage_source": "result",
+   "tool_calls": 9,
+   "seconds": 11.77,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 54,
+   "task": "LP-S2",
+   "kind": "local-edit",
+   "assembly": "lamp-post",
+   "route": "blender",
+   "repetition": 3,
+   "launches": [
+    "M54"
+   ],
+   "attempt": "M54",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 9849,
+   "output_tokens": 386,
+   "cache_read_tokens": 7240,
+   "usage_source": "result",
+   "tool_calls": 4,
+   "seconds": 5.9,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 55,
+   "task": "LP-S3",
+   "kind": "dependent-change",
+   "assembly": "lamp-post",
+   "route": "blender",
+   "repetition": 3,
+   "launches": [
+    "M55"
+   ],
+   "attempt": "M55",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 9984,
+   "output_tokens": 456,
+   "cache_read_tokens": 7276,
+   "usage_source": "result",
+   "tool_calls": 4,
+   "seconds": 6.57,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 56,
+   "task": "LP-S3",
+   "kind": "dependent-change",
+   "assembly": "lamp-post",
+   "route": "ontokin",
+   "repetition": 3,
+   "launches": [
+    "M56"
+   ],
+   "attempt": "M56",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 116305,
+   "output_tokens": 1479,
+   "cache_read_tokens": 99309,
+   "usage_source": "result",
+   "tool_calls": 12,
+   "seconds": 17.68,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 57,
+   "task": "LP-S4",
+   "kind": "replacement",
+   "assembly": "lamp-post",
+   "route": "ontokin",
+   "repetition": 3,
+   "launches": [
+    "M57"
+   ],
+   "attempt": "M57",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 223348,
+   "output_tokens": 3297,
+   "cache_read_tokens": 185381,
+   "usage_source": "result",
+   "tool_calls": 17,
+   "seconds": 73.26,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 58,
+   "task": "LP-S4",
+   "kind": "replacement",
+   "assembly": "lamp-post",
+   "route": "blender",
+   "repetition": 3,
+   "launches": [
+    "M58"
+   ],
+   "attempt": "M58",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": null
+   },
+   "mechanism": null,
+   "successful": true,
+   "counted_tokens": 27734,
+   "output_tokens": 730,
+   "cache_read_tokens": 21962,
+   "usage_source": "result",
+   "tool_calls": 7,
+   "seconds": 13.26,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 59,
+   "task": "LP-S5",
+   "kind": "recovery",
+   "assembly": "lamp-post",
+   "route": "blender",
+   "repetition": 3,
+   "launches": [
+    "M59"
+   ],
+   "attempt": "M59",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "successful": true,
+   "counted_tokens": 14226,
+   "output_tokens": 585,
+   "cache_read_tokens": 11058,
+   "usage_source": "result",
+   "tool_calls": 6,
+   "seconds": 9.32,
+   "reason_unsuccessful": null
+  },
+  {
+   "slot": 60,
+   "task": "LP-S5",
+   "kind": "recovery",
+   "assembly": "lamp-post",
+   "route": "ontokin",
+   "repetition": 3,
+   "launches": [
+    "M60"
+   ],
+   "attempt": "M60",
+   "started": true,
+   "end": "model_ended",
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "successful": true,
+   "counted_tokens": 122685,
+   "output_tokens": 1648,
+   "cache_read_tokens": 106409,
+   "usage_source": "result",
+   "tool_calls": 12,
+   "seconds": 21.87,
+   "reason_unsuccessful": null
+  }
+ ]
+}

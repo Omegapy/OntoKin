@@ -119,4 +119,15 @@ The owner then asked how to turn them off, did so, and answered "Done, check aga
 
 ## The run
 
-Not yet started (TASK-015).
+The driver ran from the worktree at `c0b918a6` (pushed, no tracked change) under `caffeinate -i`. It ran the freeze
+check at 22:19:39Z (all 334 files unchanged, the platform the only difference, permitted), launched M01 at 22:19:43Z
+and M60's attempt ended at 22:48:49Z; it ran the freeze check again after the last attempt (22:48:49Z to 22:48:53Z,
+the same result) and exited with status 0: 60 launches, 60 attempts started, no stop, no slot left, 6 further
+launches unused. The reservation record had been made at 22:19:12Z; between it and the first launch the session's
+only tool call was the launch command. The account of the attempts and the table of slots are in
+[ATTEMPTS.md](ATTEMPTS.md), the outcome in [OUTCOME.md](OUTCOME.md).
+
+The run's counted tokens were 9,529,804 in all (OntoKin 9,059,018, Blender/Python 470,786;
+[evidence/BREAKDOWN-MEASURED.json](evidence/BREAKDOWN-MEASURED.json)) and it took 29 minutes 6 seconds from the first
+launch to the last attempt's end, beside the estimate of 7,949,313 counted tokens and about 29 minutes and the upper
+bound of 74,104,740 and about 11 hours. The usage card was not read during the run.

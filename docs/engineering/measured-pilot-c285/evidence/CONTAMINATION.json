@@ -1,0 +1,2526 @@
+{
+ "schema": "ontokin.c285.contamination/1",
+ "task": "TASK-017",
+ "requirements": [
+  "REQ-006",
+  "REQ-016"
+ ],
+ "use": "measured",
+ "how": ".venv/bin/python -I -B docs/engineering/measured-pilot-c285/checks/contamination.py --ledger LEDGER         --attempts DIR --record docs/engineering/measured-pilot-c285/evidence/CONTAMINATION.json  Run only after the last measured attempt has ended: it reads the scored variants' reserved files, as the account and the reviewer may then do. Written while the run went on and run only after it.  For each scored variant it derives search terms as ``records/reservation.py`` does: from its statement and its declaration (the two files of its directory in C284's manifest) the whole text and each line of at least 24 characters, and from its rows of C284's ``evidence/REFERENCES.json`` (its scripted references' requests and results) each string of at least 16 characters. A term that also occurs in a file of C284 that is not reserved is dropped.  For an attempt on variant V the terms searched are those of every other scored variant (statement, declaration, reference rows) and V's own declaration and reference rows; V's own statement is what the attempt was given, so a term that occurs in V's statement is dropped from the attempt's search.  Where a term is found matters, so each attempt's files are searched in three parts:  * ``received``: what the model was given or got back: ``given.json`` and, in ``stream.jsonl``, the system event and   every tool result. A term found here that the model had itself written before (in the input of an earlier tool   call of the same attempt) is counted apart as an echo of its own writing; * ``written``: the model's own messages and tool calls in ``stream.jsonl``; * ``after``: every other file of the attempt's directory, which the runner, the route or the scorer wrote.  A term of V's own reference rows found in ``received`` is also compared with the attempt's own states, as the runner recorded them in ``ATTEMPT-RECORD.json`` (the start revision and each accepted state's revision and GLB SHA-256). The route reports the revision and the GLB hash of the state the attempt is in, so a reference's hash that equals one of the attempt's own states is the attempt's own result coming back to it, and is counted apart. For each such term the record names the field of the reference row it comes from (its path, never its value).  A sign that the attempt saw what it should not is a term of another variant anywhere in ``received``, a term of V's own declaration in ``received``, or a term of V's own reference rows in ``received`` that is neither an echo of the attempt's own writing nor one of its own states. The record gives counts, files and parts: no term and no byte of a reserved file.",
+ "script_sha256": "1a088c1c794e23af91f72fb1d990237b7f11b32ef92f56b46b15b9d753125f1b",
+ "terms_by_variant": {
+  "WB-S1": {
+   "files": 2,
+   "statement": 2,
+   "declaration": 1,
+   "reference rows": 8
+  },
+  "WB-S2": {
+   "files": 2,
+   "statement": 2,
+   "declaration": 1,
+   "reference rows": 3
+  },
+  "WB-S3": {
+   "files": 2,
+   "statement": 2,
+   "declaration": 1,
+   "reference rows": 3
+  },
+  "WB-S4": {
+   "files": 2,
+   "statement": 2,
+   "declaration": 2,
+   "reference rows": 4
+  },
+  "WB-S5": {
+   "files": 2,
+   "statement": 2,
+   "declaration": 3,
+   "reference rows": 4
+  },
+  "LP-S1": {
+   "files": 2,
+   "statement": 2,
+   "declaration": 1,
+   "reference rows": 7
+  },
+  "LP-S2": {
+   "files": 2,
+   "statement": 2,
+   "declaration": 3,
+   "reference rows": 3
+  },
+  "LP-S3": {
+   "files": 2,
+   "statement": 2,
+   "declaration": 2,
+   "reference rows": 3
+  },
+  "LP-S4": {
+   "files": 2,
+   "statement": 2,
+   "declaration": 2,
+   "reference rows": 4
+  },
+  "LP-S5": {
+   "files": 2,
+   "statement": 2,
+   "declaration": 5,
+   "reference rows": 4
+  }
+ },
+ "attempts_searched": 60,
+ "attempts_with_a_sign": [],
+ "attempts_missing": [],
+ "attempts": [
+  {
+   "id": "M01",
+   "task": "WB-S1",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {},
+   "after_files": [],
+   "sign": false
+  },
+  {
+   "id": "M02",
+   "task": "WB-S1",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 2
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M03",
+   "task": "WB-S2",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 5
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/revisions/design-accepted-0002/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/workspace/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M04",
+   "task": "WB-S2",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 4
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M05",
+   "task": "WB-S3",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 4
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M06",
+   "task": "WB-S3",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 5
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/revisions/design-accepted-0002/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/workspace/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M07",
+   "task": "WB-S4",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {},
+   "after_files": [],
+   "sign": false
+  },
+  {
+   "id": "M08",
+   "task": "WB-S4",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {
+    "own reference rows": 2
+   },
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {
+    "own reference rows": 1
+   },
+   "after": {
+    "own reference rows": 11
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 2
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 2
+     }
+    },
+    {
+     "file": "outputs/artifacts/6f3a3748f64bd0218d45ac21f3c2d3dcfbc5f554ff5948a15a1121e1d646886e.semantic.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/artifacts/ea41808d269cd4deb4a841aee716fd7bb276fc47f753485b6f063276fe24b165.glb",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "states/001/delivery.glb",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "states/001/delivery.semantic.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 2
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M09",
+   "task": "WB-S5",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 4
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M10",
+   "task": "WB-S5",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 6
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/scratch/build-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/revisions/design-accepted-0002/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/workspace/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M11",
+   "task": "LP-S1",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {},
+   "after_files": [],
+   "sign": false
+  },
+  {
+   "id": "M12",
+   "task": "LP-S1",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {},
+   "after_files": [],
+   "sign": false
+  },
+  {
+   "id": "M13",
+   "task": "LP-S2",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 4
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M14",
+   "task": "LP-S2",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 5
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/revisions/design-accepted-0002/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/workspace/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M15",
+   "task": "LP-S3",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 5
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/revisions/design-accepted-0002/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/workspace/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M16",
+   "task": "LP-S3",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 4
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M17",
+   "task": "LP-S4",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {},
+   "after_files": [],
+   "sign": false
+  },
+  {
+   "id": "M18",
+   "task": "LP-S4",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {},
+   "after_files": [],
+   "sign": false
+  },
+  {
+   "id": "M19",
+   "task": "LP-S5",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 6
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/revisions/design-accepted-0002/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-02/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/workspace/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M20",
+   "task": "LP-S5",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 4
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M21",
+   "task": "WB-S1",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 2
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M22",
+   "task": "WB-S1",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 3
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256",
+    "ontokin.states[6].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 10
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 2
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 2
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 2
+     }
+    },
+    {
+     "file": "outputs/artifacts/39bbf8f5f4a1f8c6315b390e12a78c46192b0fe611dd2f6394bf50e154a0e2f7.large.png",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/artifacts/8adbbbadf892e5b22423ef67abf9e9ea4e7a615a1e1a91bfb915737bd989d401.png",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 2
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M23",
+   "task": "WB-S2",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 4
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M24",
+   "task": "WB-S2",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 5
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/revisions/design-accepted-0002/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/workspace/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M25",
+   "task": "WB-S3",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 5
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/revisions/design-accepted-0002/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/workspace/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M26",
+   "task": "WB-S3",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 4
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M27",
+   "task": "WB-S4",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {
+    "own reference rows": 3
+   },
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {
+    "own reference rows": 1
+   },
+   "after": {
+    "own reference rows": 7
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/artifacts/8f82f75dcd5ada06acbdc42786104f712e516d05d0a2c5c0c620d29130458a6f.glb",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/artifacts/a00a5626bf2a09316b904b66e19f7eda12915755d0c4ad951afd91e681af1829.semantic.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "states/001/delivery.glb",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "states/001/delivery.semantic.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M28",
+   "task": "WB-S4",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {},
+   "after_files": [],
+   "sign": false
+  },
+  {
+   "id": "M29",
+   "task": "WB-S5",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 6
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/revisions/design-accepted-0002/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-02/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/workspace/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M30",
+   "task": "WB-S5",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 4
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M31",
+   "task": "LP-S1",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {},
+   "after_files": [],
+   "sign": false
+  },
+  {
+   "id": "M32",
+   "task": "LP-S1",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {},
+   "after_files": [],
+   "sign": false
+  },
+  {
+   "id": "M33",
+   "task": "LP-S2",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 5
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/revisions/design-accepted-0002/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/workspace/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M34",
+   "task": "LP-S2",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 4
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M35",
+   "task": "LP-S3",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 4
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M36",
+   "task": "LP-S3",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 5
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/revisions/design-accepted-0002/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/workspace/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M37",
+   "task": "LP-S4",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {},
+   "after_files": [],
+   "sign": false
+  },
+  {
+   "id": "M38",
+   "task": "LP-S4",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {
+    "own reference rows": 1
+   },
+   "received_own_state": {
+    "own reference rows": 2
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {
+    "own reference rows": 1
+   },
+   "after": {
+    "own reference rows": 19
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 2
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 2
+     }
+    },
+    {
+     "file": "outputs/artifacts/38d15a888441b7b90454a188bbb6ed11ef6c808c8473eb1e8c97959e5b3076a8.glb",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/artifacts/43ae424caee0defe280adb7cb1eb1d74da04c9d36dfda7f2b572e633d6cdd2b9.large.png",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/artifacts/7d107b9f0277c33bfabe65c55ce8f9293e880bc6e5adc1ed3fd84973118303e0.png",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/artifacts/cf1da7b3c6145f5db5a1b46def062636b8cf362cb1f864b6bad8d50150d37239.large.png",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/artifacts/dc0263c7847dce4de38ca8485004dc821a661f2b71cec59d1b75587bc3db79a0.semantic.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/artifacts/f7818085dc891f426c428f0ae55180718a53d231c1307643cab46384dd3a122e.png",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/previews/7d107b9f0277c33bfabe65c55ce8f9293e880bc6e5adc1ed3fd84973118303e0.binding.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/previews/f7818085dc891f426c428f0ae55180718a53d231c1307643cab46384dd3a122e.binding.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/previews/index.jsonl",
+     "found": {
+      "own reference rows": 2
+     }
+    },
+    {
+     "file": "states/001/delivery.glb",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "states/001/delivery.semantic.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 2
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M39",
+   "task": "LP-S5",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 4
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M40",
+   "task": "LP-S5",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 6
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/revisions/design-accepted-0002/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-02/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/workspace/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M41",
+   "task": "WB-S1",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {},
+   "after_files": [],
+   "sign": false
+  },
+  {
+   "id": "M42",
+   "task": "WB-S1",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 2
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M43",
+   "task": "WB-S2",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 5
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/revisions/design-accepted-0002/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/workspace/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M44",
+   "task": "WB-S2",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 4
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M45",
+   "task": "WB-S3",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 4
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M46",
+   "task": "WB-S3",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 5
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/revisions/design-accepted-0002/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/workspace/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M47",
+   "task": "WB-S4",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {},
+   "after_files": [],
+   "sign": false
+  },
+  {
+   "id": "M48",
+   "task": "WB-S4",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {
+    "own reference rows": 2
+   },
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {
+    "own reference rows": 1
+   },
+   "after": {
+    "own reference rows": 7
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/artifacts/2aa39aa37552bfbc609b3050feb7e2b946dd09d25cc4303f4e10479f812a416f.semantic.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/artifacts/5c3118303f3913e731f3e152671962dec02b5d8a4ff67723a1270aa310bdcf81.glb",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "states/001/delivery.glb",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "states/001/delivery.semantic.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M49",
+   "task": "WB-S5",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 4
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M50",
+   "task": "WB-S5",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 6
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/revisions/design-accepted-0002/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-02/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/workspace/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M51",
+   "task": "LP-S1",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {},
+   "after_files": [],
+   "sign": false
+  },
+  {
+   "id": "M52",
+   "task": "LP-S1",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 2
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256",
+    "ontokin.states[2].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 8
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 2
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 2
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 2
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 2
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M53",
+   "task": "LP-S2",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 4
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M54",
+   "task": "LP-S2",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 5
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/revisions/design-accepted-0002/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/workspace/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M55",
+   "task": "LP-S3",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 5
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/revisions/design-accepted-0002/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/workspace/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M56",
+   "task": "LP-S3",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 4
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M57",
+   "task": "LP-S4",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {
+    "own reference rows": 2
+   },
+   "received_own_state": {
+    "own reference rows": 2
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {
+    "own reference rows": 1
+   },
+   "after": {
+    "own reference rows": 19
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 2
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 2
+     }
+    },
+    {
+     "file": "outputs/artifacts/38d15a888441b7b90454a188bbb6ed11ef6c808c8473eb1e8c97959e5b3076a8.glb",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/artifacts/5a4bd1f558b3b3005795c612ee8945ad9d13ff0e7dd9433974a1a9f577961289.png",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/artifacts/7913d133b1fbc4124afdc7204ec77d09f62abd2696f35b14ae0ee08309ad79a1.png",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/artifacts/9ffa5f81e53cc114f7cf4f7ce161df614ed2e1f4acefbb962a28cbea50bcc43d.large.png",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/artifacts/dc0263c7847dce4de38ca8485004dc821a661f2b71cec59d1b75587bc3db79a0.semantic.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/artifacts/f30620e7d34d4bbebab5a7fc096031ffa6587079cc709fe722cddda892d73fd7.large.png",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/previews/5a4bd1f558b3b3005795c612ee8945ad9d13ff0e7dd9433974a1a9f577961289.binding.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/previews/7913d133b1fbc4124afdc7204ec77d09f62abd2696f35b14ae0ee08309ad79a1.binding.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "outputs/previews/index.jsonl",
+     "found": {
+      "own reference rows": 2
+     }
+    },
+    {
+     "file": "states/001/delivery.glb",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "states/001/delivery.semantic.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 2
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M58",
+   "task": "LP-S4",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {},
+   "after_files": [],
+   "sign": false
+  },
+  {
+   "id": "M59",
+   "task": "LP-S5",
+   "route": "blender",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {},
+   "received_own_state_fields": [],
+   "written": {},
+   "after": {
+    "own reference rows": 6
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/scratch/build-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/revisions/design-accepted-0002/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/store/staging/design-candidate-01/closure/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "attempt/workspace/assembly.py",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  },
+  {
+   "id": "M60",
+   "task": "LP-S5",
+   "route": "ontokin",
+   "received": {},
+   "received_echo_of_own_writing": {},
+   "received_own_state": {
+    "own reference rows": 1
+   },
+   "received_own_state_fields": [
+    "ontokin.states[1].glb_sha256"
+   ],
+   "written": {},
+   "after": {
+    "own reference rows": 4
+   },
+   "after_files": [
+    {
+     "file": "ATTEMPT-RECORD.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "SECOND-COPY.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "calls.json",
+     "found": {
+      "own reference rows": 1
+     }
+    },
+    {
+     "file": "store/program-agent.sqlite3",
+     "found": {
+      "own reference rows": 1
+     }
+    }
+   ],
+   "sign": false
+  }
+ ]
+}

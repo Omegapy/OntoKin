@@ -676,12 +676,13 @@
       "depends_on": [
         "TASK-013"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/MEASURED-ATTEMPTS.md",
         "docs/engineering/measured-pilot-c285/evidence/NOTICES.json",
         "docs/engineering/measured-pilot-c285/OWNER-DECISIONS.md",
-        "docs/engineering/measured-pilot-c285/evidence/USAGE-WINDOW.json"
+        "docs/engineering/measured-pilot-c285/evidence/USAGE-WINDOW.json",
+        "docs/engineering/measured-pilot-c285/evidence/RESERVATION.json"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/MEASURED-ATTEMPTS.md",
@@ -696,7 +697,9 @@
         "NOTICES.json and OWNER-DECISIONS.md read against the session's messages and against the first measured attempt's recorded start.",
         "git ls-remote for the pushed head, and git status for a tracked change, before the driver starts."
       ],
-      "evidence": []
+      "evidence": [
+        "Notice 19:06:42Z, answered 21:56:44Z; usage credits off by the card at 22:18:31Z after the owner's word (NOTICES.json); reservation record made again at 22:19:12Z, holds."
+      ]
     },
     {
       "id": "TASK-015",
@@ -712,10 +715,11 @@
       "depends_on": [
         "TASK-014"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/LEDGER.json",
-        "docs/engineering/measured-pilot-c285/evidence/FREEZE-CHECK-BEFORE.json"
+        "docs/engineering/measured-pilot-c285/evidence/FREEZE-CHECK-BEFORE.json",
+        "docs/engineering/measured-pilot-c285/MEASURED-ATTEMPTS.md"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/evidence/LEDGER.json",
@@ -730,7 +734,9 @@
         "The ledger compared with PILOT-PLAN.json's sequence, slot by slot.",
         "Every ATTEMPT-RECORD.json read for the model, the effort, the client version, the limits and the measured flag."
       ],
-      "evidence": []
+      "evidence": [
+        "60 launches, 60 attempts started, 22:19:43Z to 22:48:49Z, no stop; every record names claude-opus-5-5, medium, 2.1.332, the frozen limits, measured, revision c0b918a6 and no tracked change (ATTEMPTS.md)."
+      ]
     },
     {
       "id": "TASK-016",
@@ -744,11 +750,12 @@
       "depends_on": [
         "TASK-015"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/FREEZE-CHECK-AFTER.json",
         "docs/engineering/measured-pilot-c285/evidence/ARCHIVE.json",
-        "docs/engineering/measured-pilot-c285/evidence/OUTPUTS.json"
+        "docs/engineering/measured-pilot-c285/evidence/OUTPUTS.json",
+        "docs/engineering/measured-pilot-c285/records/archive.py"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/evidence/FREEZE-CHECK-AFTER.json",
@@ -764,7 +771,9 @@
         "The freeze check's record, and shasum -a 256 of the archive in both places.",
         "git status and git ls-files read for a tracked binary output."
       ],
-      "evidence": []
+      "evidence": [
+        "Freeze check after the last attempt: 334/334, platform only, permitted; client SHA-256 unchanged; second copies agree 60/60; archive c285-attempts-62.tar ae6f1f85... the same in both places."
+      ]
     },
     {
       "id": "TASK-017",
@@ -778,11 +787,15 @@
       "depends_on": [
         "TASK-016"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/ATTEMPTS.md",
         "docs/engineering/measured-pilot-c285/evidence/ATTEMPTS.json",
-        "docs/engineering/measured-pilot-c285/evidence/RESERVATION.json"
+        "docs/engineering/measured-pilot-c285/evidence/RESERVATION.json",
+        "docs/engineering/measured-pilot-c285/evidence/ACCOUNT-MEASURED.json",
+        "docs/engineering/measured-pilot-c285/evidence/CONTAMINATION.json",
+        "docs/engineering/measured-pilot-c285/checks/contamination.py",
+        "docs/engineering/measured-pilot-c285/records/attempts_table.py"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/ATTEMPTS.md",
@@ -798,7 +811,9 @@
         "The account script's output, read for a difference or a finding.",
         "The table's rows counted against the ledger and PILOT-PLAN.json."
       ],
-      "evidence": []
+      "evidence": [
+        "Account all_agree: verdicts 60/60 equal, first messages 60/60, copies 60/60; contamination search: no sign (own-state GLB hashes classified, first run's 23 flags explained in ATTEMPTS.md); 59 of 60 successful."
+      ]
     },
     {
       "id": "TASK-018",
@@ -810,7 +825,7 @@
       "depends_on": [
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/ANALYSIS-MEASURED.json",
         "docs/engineering/measured-pilot-c285/OUTCOME.md"
@@ -828,7 +843,9 @@
         "shasum -a 256 of the two analysis files before the run, and the output read for its eight tables and their labels.",
         "OUTCOME.md compared with the account, the reservation record and T8."
       ],
-      "evidence": []
+      "evidence": [
+        "Frozen analysis --label measured once at 22:49:07Z: T8 outcome 5, Blender/Python cheaper, median ratio 8.20 (7.39 to 23.00), Q1 not resolved, Q2 not shown worse; outcomes 1 and 2 conditions read from the records in OUTCOME.md."
+      ]
     },
     {
       "id": "TASK-019",
@@ -841,7 +858,7 @@
       "depends_on": [
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/BREAKDOWN-MEASURED.json",
         "docs/engineering/measured-pilot-c285/EFFORT.md",
@@ -1093,7 +1110,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "Wait for the owner's word that usage credits are off; read the usage card to confirm; remake the reservation record; commit and push; then launch the driver (TASK-015).",
+  "next_action": "TASK-019 effort record and breakdown; TASK-020 report; then the separate review (TASK-021), the checks, the decision record, integration and closing.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/320",
   "sources": {
     "requirements": {
@@ -1141,12 +1158,19 @@
     "result": null
   },
   "attempt_ledger": {
-    "authorized": null,
+    "authorized": "the owner's decision D2, 2026-12-06T18:54:09Z",
     "measured_planned": 60,
     "further_launches_proposed": 6,
     "launch_check_proposed": 4,
-    "started": 0,
-    "evidence": "docs/engineering/measured-pilot-c285/evidence/LEDGER.json (once the owner has authorized the attempts)"
+    "launch_check_used": 2,
+    "measured_launched": 60,
+    "started": 60,
+    "further_launches_used": 0,
+    "successful": 59,
+    "stops": 0,
+    "first_launch_utc": "2026-12-06T22:19:43Z",
+    "last_end_utc": "2026-12-06T22:48:49Z",
+    "evidence": "docs/engineering/measured-pilot-c285/evidence/LEDGER.json"
   },
   "owner_decisions": [
     {

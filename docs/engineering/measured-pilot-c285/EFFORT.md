@@ -38,10 +38,12 @@ consumes. The effort of preparing each route is C284's and is cited from
 | E009 | records-and-administration | 2026-12-06T18:55:28Z | 2026-12-06T19:04:39Z | 9.2 | Director | The reservation record (records/reservation.py, its notes, RESERVATION.json; the one hit traced to a REPL's read in LR's session, which gave the model 0 characters), the ledger's creation, MEASURED-ATTEMPTS.md, the check of the preceding commits (TASK-012) | Start: the end of E008; end: the clock at this entry |
 | E010 | run | 2026-12-06T19:04:39Z | 2026-12-06T19:06:22Z | 1.7 | Director | The launch check: two dry runs, two practice attempts through the driver, the usage window read from the app's card, LAUNCH-CHECK.json and USAGE-WINDOW.json (TASK-013, first part of TASK-014) | Start: the end of E009; end: the clock at this entry |
 | E011 | records-and-administration | 2026-12-06T22:15:52Z | 2026-12-06T22:19:29Z | 3.6 | Director | TASK-014: usage credits off: the readings, the owner's answers, the reservation record made again | times from the session record and the clock |
+| E012 | run | 2026-12-06T22:19:39Z | 2026-12-06T22:48:53Z | 29.2 | Director | TASK-015: the 60 measured attempts by the driver, from the freeze check before the first launch to the freeze check after the last | times from the ledger |
+| E013 | analysis | 2026-12-06T22:48:57Z | 2026-12-06T22:52:28Z | 3.5 | Director | TASK-016 to TASK-018: after-run freeze records, account, contamination search and its correction, frozen analysis, breakdown, table, archive; ATTEMPTS.md and OUTCOME.md | times from the session record and the clock |
 
 Totals in minutes, by category (computed from the entries):
 
 | requalification | driver-and-scripts | run | analysis | review | records-and-administration | All |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 7.9 | 14.7 | 1.7 | 0.0 | 0.0 | 32.2 | 56.5 |
+| 7.9 | 14.7 | 30.9 | 3.5 | 0.0 | 32.2 | 89.2 |
 <!-- effort-table:end -->
