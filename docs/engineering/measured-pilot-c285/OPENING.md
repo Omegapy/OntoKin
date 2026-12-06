@@ -56,6 +56,8 @@ DEC-008 asks that a program that starts from a copy of a file of C284 is listed 
 | --- | --- | --- |
 | `records/requirements_map.py` | `docs/engineering/route-comparison-c284/checks/requirements_map.py` at `b6304a40` | The plan, the paths and the table of C285 |
 | `records/effort.py` | `docs/engineering/route-comparison-c284/checks/effort.py` at `b6304a40` | No routes; REQ-019's six categories |
+| `checks/test_boundary_planted.py` (TASK-005) | `docs/engineering/route-comparison-c284/runner/test_boundary.py` at `b6304a40` | The planted mark of C285 in place of a reserved file; the reference results' target left out (REQUALIFICATION.md) |
+| `checks/account.py` (TASK-009) | `docs/engineering/route-comparison-c284/checks/account.py` at `b6304a40` | Reads the driver's ledger; checks each first message by the manifest's `statement_sha256` and reads no scored statement; compares with C284's `ATTEMPTS.json` when given; scans C285's files |
 
 The requirements map (`REQUIREMENTS-MAP.json`) names a task and a record for each of the 116
 acceptance lines of the 26 requirements, and its check reports no line without one. The effort record
