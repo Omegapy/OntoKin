@@ -3,7 +3,7 @@
   "id": "C285",
   "title": "Measured pilot of the frozen comparison with direct Blender/Python: run, report and recorded follow-ups",
   "intent": "Run the measured pilot of the comparison that C284 froze, once and as frozen: requalify the upgraded Mac on practice material and have the owner permit the changed platform; write and test, outside the frozen paths, the driver, the ledger, the account and the cost breakdown; record before the first measured attempt the owner's authorization with its ceiling and the adopted follow-up of each outcome; run the 60 attempts in the frozen order with the frozen client; judge them with the frozen scorer, analysis and decision rule; and close on one report within the rule's claims, one separate review in one reading and a decision record that names the recorded follow-up as a proposal, boxed at one working day (TRD-20261206-83403990, PLAN-20261206-4E26EF29).",
-  "status": "in_progress",
+  "status": "done",
   "execution_mode": "local",
   "owner": "c285-241da3a049a9",
   "branch": "work/c285-measured-pilot",
@@ -1042,7 +1042,7 @@
       "depends_on": [
         "TASK-023"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/INTEGRATION.json",
         "STATUS.md"
@@ -1058,7 +1058,9 @@
       "verification": [
         "git ls-remote after the merge, and the documentation verifier and the workflow check on the resulting main."
       ],
-      "evidence": []
+      "evidence": [
+        "INTEGRATION.json: lease c3247d5d (only parent the observed main b2953acb, pushed without force, read back); PR321 merged at a2666e4a with --match-head-commit a7b8524c, its parents the lease commit and the head, its tree differing from the head only in STATUS.md's lease line; the resulting main's checks: the documentation verifier only main's known TRD link, the workflow check, the freeze and admission checks and the scope's tools test passed, no binary file."
+      ]
     },
     {
       "id": "TASK-025",
@@ -1071,7 +1073,7 @@
       "depends_on": [
         "TASK-024"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "STATUS.md",
         "docs/workflow/CURRENT.json",
@@ -1095,7 +1097,9 @@
         ".venv/bin/python tools/chat_workflow.py check and the documentation verifier on the resulting main.",
         "git ls-remote --heads origin and git worktree list after the closing."
       ],
-      "evidence": []
+      "evidence": [
+        "STATUS, CURRENT and README name the result, its limits and the next unmet gate (the owner's direction on the proposal of FOLLOW-UPS row 1); the audit has 116 lines, none pending, 3 not met; SESSION.md has the closing checkpoint; the branches and the four worktrees are resolved; scope issue 320 is closed after this commit; the learning closeout follows as a separate records commit."
+      ]
     }
   ],
   "checks": [
@@ -1122,13 +1126,20 @@
     }
   ],
   "completion": {
-    "implementation_commit": null,
-    "merge_commit": null,
-    "pull_request": null,
-    "branch_disposition": "active",
-    "evidence": []
+    "implementation_commit": "a7b8524ca269f3acc5d90b049d1cea0963a1934b",
+    "merge_commit": "a2666e4a46e9fefc53900b47d2943ab71d5d9b20",
+    "pull_request": "https://github.com/Omegapy/OntoKin/pull/321",
+    "branch_disposition": "deleted",
+    "evidence": [
+      "docs/engineering/measured-pilot-c285/DECISION.md",
+      "docs/engineering/measured-pilot-c285/REPORT.md",
+      "docs/engineering/measured-pilot-c285/INTEGRATION.json",
+      "docs/engineering/measured-pilot-c285/REQUIREMENTS-AUDIT.md",
+      "docs/engineering/measured-pilot-c285/evidence/review/REREAD.md",
+      "docs/engineering/measured-pilot-c285/evidence/CHECKS.json"
+    ]
   },
-  "next_action": "TASK-024: open the PR of work/c285-measured-pilot, take the main integration lease, merge against the observed head without force, read back, check main; then TASK-025 closing.",
+  "next_action": "None in this scope: C285 is closed. The next unmet gate is the owner's direction; DECISION.md proposes the follow-up the owner adopted before the run (FOLLOW-UPS row 1).",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/320",
   "sources": {
     "requirements": {
@@ -1242,10 +1253,25 @@
       "owner": "c285-241da3a049a9",
       "role": "the scope's work branch (DEC-002)",
       "start": "the opening commit on main",
-      "disposition": "pending"
+      "disposition": "merged (PR321), deleted on the remote at the merge and locally"
+    },
+    {
+      "name": "work/c285-review",
+      "owner": "the separate reviewer",
+      "role": "the review's records (DEC-017)",
+      "start": "cc16ae1c",
+      "disposition": "local only, never pushed; merged into the work branch (f8faf5f5, f875cf0f); deleted"
     }
   ],
-  "integrations": [],
+  "integrations": [
+    {
+      "name": "the measured pilot",
+      "pull_request": "https://github.com/Omegapy/OntoKin/pull/321",
+      "merge_commit": "a2666e4a46e9fefc53900b47d2943ab71d5d9b20",
+      "lease_commit": "c3247d5d390c137b0fcbfb366935be114bf4d499",
+      "record": "docs/engineering/measured-pilot-c285/INTEGRATION.json"
+    }
+  ],
   "opening_commit": "b2953acb",
   "learning_closeout": null
 }

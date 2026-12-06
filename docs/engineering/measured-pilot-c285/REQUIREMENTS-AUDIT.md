@@ -2,7 +2,7 @@
 
 TASK-023; DEC-020. Each acceptance line of the requirements document, as the requirements map ([REQUIREMENTS-MAP.json](REQUIREMENTS-MAP.json)) lists it, with its verdict and the record that shows it. Written by `records/audit.py`; `pending` marks a line whose task (named in the note) had not run when the audit was written, and the closing records replace it.
 
-Lines: 116. Met: 102. Met, with a note: 7. Not met: 3. Pending: 4.
+Lines: 116. Met: 106. Met, with a note: 7. Not met: 3. Pending: 0.
 
 
 ## REQ-001
@@ -208,7 +208,7 @@ Lines: 116. Met: 102. Met, with a note: 7. Not met: 3. Pending: 4.
 | ---: | --- | --- | --- | --- | --- |
 | 1 | The decision record names the outcome in the rule's words and the row of the follow-up record that applies. A proposal that departs from that row says so and gives the reason. | TASK-023 | met | `DECISION.md` | outcome 5 in the rule's words; FOLLOW-UPS row 1 as a proposal, with its difference from the rule stated |
 | 2 | The record states that the ten scored variants are spent, and that a later measurement needs fresh reserved tasks under a new freeze and a new admission. | TASK-023 | met | `DECISION.md` |  |
-| 3 | STATUS, CURRENT and the report state the result within its limits and the next unmet gate. CURRENT names the proposed follow-up as a suggested task that awaits the owner's direction, and no work on it starts in this scope. | TASK-025 | pending | `STATUS.md`, `docs/workflow/CURRENT.json`, `REPORT.md` | TASK-025 |
+| 3 | STATUS, CURRENT and the report state the result within its limits and the next unmet gate. CURRENT names the proposed follow-up as a suggested task that awaits the owner's direction, and no work on it starts in this scope. | TASK-025 | met | `STATUS.md`, `docs/workflow/CURRENT.json`, `REPORT.md` | CURRENT names the proposal as awaiting the owner's direction |
 
 ## REQ-022
 
@@ -240,9 +240,9 @@ Lines: 116. Met: 102. Met, with a note: 7. Not met: 3. Pending: 4.
 
 | Line | Acceptance | Task | Verdict | Record | Note |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | An integration record gives the lease, the merge against the exact observed head without force, its readback and the checks of the resulting main. | TASK-024 | pending | `INTEGRATION.json` | TASK-024 |
-| 2 | task.json agrees with the actual acceptance, the scope's own branch and worktrees are resolved, and the learning closeout is applied with its disposition recorded. | TASK-025 | pending | `docs/workflow/tasks/C285/task.json` | TASK-025 |
-| 3 | The closing report names what was delivered, the checks that ran, the limits and the one proposed next action. | TASK-025 | pending | `docs/workflow/tasks/C285/SESSION.md` | TASK-025 |
+| 1 | An integration record gives the lease, the merge against the exact observed head without force, its readback and the checks of the resulting main. | TASK-024 | met | `INTEGRATION.json` | lease c3247d5d; PR321 merged at a2666e4a against the head a7b8524c; read back; the resulting main's checks: main's known TRD link only |
+| 2 | task.json agrees with the actual acceptance, the scope's own branch and worktrees are resolved, and the learning closeout is applied with its disposition recorded. | TASK-025 | met | `docs/workflow/tasks/C285/task.json`, `INTEGRATION.json` | the branches and the four worktrees are resolved; the learning closeout follows as a separate records commit under its own lease |
+| 3 | The closing report names what was delivered, the checks that ran, the limits and the one proposed next action. | TASK-025 | met | `docs/workflow/tasks/C285/SESSION.md` |  |
 
 ## REQ-026
 

@@ -1,0 +1,97 @@
+{
+ "schema": "ontokin.c285.integration/1",
+ "task": "C285",
+ "requirements": [
+  "REQ-025"
+ ],
+ "integrations": [
+  {
+   "name": "opening records",
+   "kind": "records only, committed directly on main (plan DEC-004)",
+   "base": "b6304a404a5853eeb582f028a3d521b11128bae6",
+   "commit": "b2953acbfd4eac89e433eee59c837ed43fcf34b8",
+   "lease": {
+    "owner": "c285-241da3a049a9",
+    "acquired_by": "b2953acbfd4eac89e433eee59c837ed43fcf34b8",
+    "acquired_at": "2026-12-06T18:19:58Z",
+    "observed_main": "b6304a404a5853eeb582f028a3d521b11128bae6",
+    "expiry": "2026-12-06T18:49:58Z",
+    "released_by": "the same commit",
+    "released_at": "2026-12-06T18:19:58Z"
+   }
+  },
+  {
+   "name": "the measured pilot",
+   "kind": "the scope's result, reviewed, as integrated development (OK-ENG-009): the 60 measured attempts, their account, the frozen analysis (outcome 5), the report, the separate review and the decision record",
+   "base": "b2953acbfd4eac89e433eee59c837ed43fcf34b8",
+   "candidate": "a7b8524ca269f3acc5d90b049d1cea0963a1934b (the checks record's commit; the checks ran at 88cc7019, and a7b8524c adds only evidence/CHECKS.json and the audit's regenerated table)",
+   "pull_request": "https://github.com/Omegapy/OntoKin/pull/321",
+   "merge_commit": "a2666e4a46e9fefc53900b47d2943ab71d5d9b20",
+   "lease": {
+    "owner": "c285-241da3a049a9",
+    "acquired_by": "c3247d5d390c137b0fcbfb366935be114bf4d499",
+    "acquired_at": "2026-12-06T23:43:45Z",
+    "observed_main": "b2953acbfd4eac89e433eee59c837ed43fcf34b8",
+    "expiry": "2026-12-07T00:13:45Z",
+    "released_by": "the closing commit, whose only parent is the merge a2666e4a",
+    "update": "the lease commit pushed without force against the observed head (b2953acb..c3247d5d), read back with git ls-remote"
+   },
+   "merge": "gh pr merge 321 --merge --match-head-commit a7b8524c…; the PR was MERGEABLE and CLEAN; the merge's parents are the lease commit c3247d5d and the expected head a7b8524c; its tree differs from the candidate's only in STATUS.md, the lease line (git diff --stat a7b8524c a2666e4a), read back with git ls-remote origin refs/heads/main",
+   "review": "evidence/review/: REVIEW.md (262123a2, on cc16ae1c) accepted on condition of F1 and F2; RESPONSE.md (55b1cff1, completed in 0c89f18a); REREAD.md (6fe382a8, on 55b1cff1) accepts, F1 to F8 closed, N1 answered, N2 answered by evidence/CHECKS.json",
+   "candidate_checks": [
+    {
+     "command": "tools/check_local.py (core profile) at 6f2a232b in a clean detached worktree, whose ontokin/tools/tests/examples/pyproject.toml equal the final candidate's and main's",
+     "result": "nothing new or worse beside the run of main's code (C284's driver at af00d6ce): the same two failures and three skips; the documents step's one failure is main's head's own (evidence/CHECKS.json)"
+    },
+    {
+     "command": "the scope's focused tests at 88cc7019: driver 29, boundary 3, scope tools 12",
+     "result": "passed, none skipped"
+    },
+    {
+     "command": "verify_reorganization.py, tools/chat_workflow.py check, freeze.py check, admission.py check at 88cc7019",
+     "result": "the documentation verifier fails only by main's known TRD link; the others passed (the freeze check: all differences permitted)"
+    }
+   ],
+   "resulting_main_checks": [
+    {
+     "revision": "a2666e4a46e9fefc53900b47d2943ab71d5d9b20",
+     "command": "python3 docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+     "result": "one failure, main's known: local_link in the C285 TRD, line 446, target PILOT-PLAN.json",
+     "log": "../OntoKin-local/c285/checks/main-verify-reorganization-a2666e4a.log"
+    },
+    {
+     "revision": "a2666e4a46e9fefc53900b47d2943ab71d5d9b20",
+     "command": ".venv/bin/python tools/chat_workflow.py check",
+     "result": "passed (29 tasks)",
+     "log": "../OntoKin-local/c285/checks/main-chat-workflow-a2666e4a.log"
+    },
+    {
+     "revision": "a2666e4a46e9fefc53900b47d2943ab71d5d9b20",
+     "command": ".venv/bin/python -B docs/engineering/route-comparison-c284/checks/freeze.py check (the kept client first on PATH)",
+     "result": "clean but for the permitted platform",
+     "log": "../OntoKin-local/c285/checks/main-freeze-check-a2666e4a.log"
+    },
+    {
+     "revision": "a2666e4a46e9fefc53900b47d2943ab71d5d9b20",
+     "command": ".venv/bin/python -B docs/engineering/route-comparison-c284/checks/admission.py check",
+     "result": "valid",
+     "log": "../OntoKin-local/c285/checks/main-admission-check-a2666e4a.log"
+    },
+    {
+     "revision": "a2666e4a46e9fefc53900b47d2943ab71d5d9b20",
+     "command": ".venv/bin/python -I -B docs/engineering/measured-pilot-c285/checks/test_scope_tools.py",
+     "result": "passed (12 tests)",
+     "log": "../OntoKin-local/c285/checks/main-scope-tools-a2666e4a.log"
+    },
+    {
+     "revision": "a2666e4a46e9fefc53900b47d2943ab71d5d9b20",
+     "command": "file --mime-encoding over the files the merge adds beside b2953acb",
+     "result": "no binary file"
+    }
+   ],
+   "branch_disposition": "work/c285-measured-pilot: merged by PR321; deleted on the remote by GitHub at the merge (git ls-remote shows no such head) and deleted locally, its head a7b8524c reachable from main. work/c285-review: the reviewer's local branch, never pushed, its two commits merged into the work branch (f8faf5f5, f875cf0f) and so into main, deleted locally. The worktrees c285-measured-pilot, c285-review, c285-checks and c285-checks-final were clean and are removed."
+  }
+ ],
+ "no_binary_output": true,
+ "outputs_outside_git": "../OntoKin-local/c285/ and the internal disk's OntoKin-c285-attempt-records and OntoKin-c285-attempt-archive (evidence/OUTPUTS.json, evidence/ARCHIVE.json)"
+}

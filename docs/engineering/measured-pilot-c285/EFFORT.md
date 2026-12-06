@@ -51,12 +51,16 @@ consumes. The effort of preparing each route is C284's and is cited from
 | E022 | records-and-administration | 2026-12-06T23:14:45Z | 2026-12-06T23:15:38Z | 0.9 | Director | TASK-022: the checks record's script | times from the session record and the clock |
 | E023 | review | 2026-12-06T23:14:35Z | 2026-12-06T23:17:40Z | 3.1 | reviewer | TASK-021: the further reading of 55b1cff1 (commit 6fe382a8) | times from the session record and the commit |
 | E024 | review | 2026-12-06T23:17:40Z | 2026-12-06T23:18:20Z | 0.7 | Director | TASK-021: the further reading merged, N1 answered, the answers completed (0c89f18a) | times from the commits |
+| E025 | records-and-administration | 2026-12-06T23:18:22Z | 2026-12-06T23:21:21Z | 3.0 | Director | TASK-021 to TASK-023: TASK-021 closed in the task record, the decision record's review section and unmet lines, the quick checks at ca5a3e04, the PR's description drafted | mixes review (the record of its close); times from the commits and the session record |
+| E026 | records-and-administration | 2026-12-06T23:40:45Z | 2026-12-06T23:43:17Z | 2.5 | Director | TASK-022 and TASK-023: the driver's result read, the checks record with the comparison by test ID and main's head for the documents step, the audit's verdicts, the decision record completed, the quick checks at 88cc7019 (88cc7019, a7b8524c) | from 23:21:21Z to 23:40:45Z the scope waited for the driver, no entry; times from the session record and the commits |
+| E027 | records-and-administration | 2026-12-06T23:43:17Z | 2026-12-06T23:44:22Z | 1.1 | Director | TASK-024: PR321 opened and bound, the lease c3247d5d, the merge a2666e4a against the head, readback and the resulting main's checks | times from the commits and the session record (the next task began at 23:44:22Z) |
+| E028 | records-and-administration | 2026-12-06T23:44:22Z | 2026-12-06T23:46:25Z | 2.0 | Director | TASK-025: the branches and worktrees resolved, INTEGRATION.json, STATUS, CURRENT, README, the audit's last verdicts, SESSION.md, the task record closed | times from the session record and the clock; the closing commit and the issue's closing follow within minutes |
 
 Totals in minutes, by category (computed from the entries):
 
 | requalification | driver-and-scripts | run | analysis | review | records-and-administration | All |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 7.9 | 14.7 | 30.9 | 7.9 | 22.4 | 42.5 | 126.3 |
+| 7.9 | 14.7 | 30.9 | 7.9 | 22.4 | 51.1 | 134.9 |
 <!-- effort-table:end -->
 
 ## Beside C284's preparation of each route
