@@ -1,6 +1,6 @@
 """The records of the frozen candidate: preservation and the kept outputs (C284, TASK-027; REQ-028, REQ-029).
 
-    .venv/bin/python -I -B docs/engineering/route-comparison-c284/records/candidate.py preservation --regeneration DIR
+    .venv/bin/python -I -B docs/engineering/route-comparison-c284/records/candidate.py preservation --regeneration DIR --revision REV --notice ID
     .venv/bin/python -I -B docs/engineering/route-comparison-c284/records/candidate.py outputs --local DIR
 
 ``preservation`` writes ``evidence/PRESERVATION.json``: every preserved path (checks/preservation.py's list) compared between
@@ -84,7 +84,9 @@ OUTPUTS = {
     "attempts": ("TASK-021", "evidence", f"TMPDIR=… .venv/bin/python -B {P}/runner/run_attempt.py --task TASK --route ROUTE --output-dir {L}/attempts/ID --second-copy <internal disk>/OntoKin-c284-attempt-records/ID, for P01 to P20 (N010 to N014; LEDGER.json)", "2026-12-06T04:05:23Z"),
     "archive": ("TASK-021", "evidence", f"TMPDIR=… .venv/bin/python -B {P}/checks/account.py --attempts {L}/attempts --second-root <internal disk>/OntoKin-c284-attempt-records --archive {L}/archive --record {P}/evidence/ATTEMPTS.json (the deterministic tar, with its copy on the internal disk; ATTEMPTS.json 'archive')", "2026-12-06T04:16:29Z"),
     "analysis-tests.log": ("TASK-024", "evidence", f"C284_ATTEMPTS={L}/attempts .venv/bin/python -I -B {P}/analysis/test_analyze.py -v (copied to evidence/ANALYSIS-UNIT-TESTS.log)", "2026-12-06T04:23:58Z"),
-    "preservation": ("TASK-027", "evidence", f"TMPDIR=… .venv/bin/python -B docs/engineering/stage3-geometry-repair-c283/regenerate.py --output {L}/preservation/regenerate-2 (N015)", "2026-12-06T04:39:20Z"),
+    "preservation": ("TASK-027", "evidence", f"TMPDIR=… .venv/bin/python -B docs/engineering/stage3-geometry-repair-c283/regenerate.py --output {L}/preservation/regenerate-N, at the first candidate 494711e2 (regenerate-2, N015, 04:39:20Z) and at the second freeze's candidate 47eb65db (regenerate-3, N017, 05:30:10Z); the revision given is the first's", "2026-12-06T04:39:20Z"),
+    "checks": ("TASK-028", "evidence", f"TMPDIR=… C276_BLENDER=<the pinned Blender 5.2.5> .venv/bin/python tools/check_local.py --timeout 14400 --output-dir {L}/checks/driver-af00d6ce (N016), with its log and start and finish files; the scope's tests, the documentation verifier, the workflow check, the freeze and admission checks and one test at main's head, each with its log (evidence/CHECKS.json names each)", "2026-12-06T04:46:25Z"),
+    "analysis-tests-r006.log": ("TASK-029", "evidence", f"C284_ATTEMPTS={L}/attempts .venv/bin/python -I -B {P}/analysis/test_analyze.py -v after repair R006 (copied to evidence/ANALYSIS-UNIT-TESTS.log)", "2026-12-06T05:29:00Z"),
 }
 
 
@@ -143,7 +145,7 @@ def outputs(local: Path) -> dict:
             "complete": not unknown and not missing}
 
 
-def preservation(regeneration: Path) -> dict:
+def preservation(regeneration: Path, revision: str, notice: str) -> dict:
     sys.path.insert(0, str(SCOPE / "checks"))
     import preservation as Pr  # noqa: E402
     baseline = json.loads((SCOPE / "evidence/BASELINE.json").read_text(encoding="utf-8"))
@@ -172,15 +174,17 @@ def preservation(regeneration: Path) -> dict:
                               "dependencies_empty": "\ndependencies = []\n" in f"\n{pyproject}\n",
                               "note": "the only changes outside the scope are the two new examples (the assemblies' committed OntoKin sources) and the task's records"},
         "c283_regeneration": {
-            "command": f"TMPDIR=… .venv/bin/python -B docs/engineering/stage3-geometry-repair-c283/regenerate.py --output {L}/preservation/regenerate-2",
-            "notice": "N015", "revision": git("rev-parse", "HEAD"),
+            "command": f"TMPDIR=… .venv/bin/python -B docs/engineering/stage3-geometry-repair-c283/regenerate.py --output {L}/preservation/{regeneration.name}",
+            "notice": notice, "revision": revision,
             "passed": regen["passed"], "judged_glb": produced["glb"], "judged_sidecar": produced["semantic"],
             "judged_revision": produced["revision"],
             "equals_expected": produced["glb"] == EXPECTED["glb"] and produced["semantic"] == EXPECTED["semantic"],
             "results_equal_the_baseline_run": first is not None and first["results"] == regen["results"],
             "record_sha256": sha256(regeneration / "REGENERATE.json"),
             "baseline_record_sha256": sha256(first_path) if first is not None else None,
-            "record": f"{L}/preservation/regenerate-2/REGENERATE.json"},
+            "record": f"{L}/preservation/{regeneration.name}/REGENERATE.json",
+            "earlier_run": "at the first candidate 494711e2 (N015, regenerate-2), before repair R006, with the same result",
+            "code_it_reads_equals_the_candidate": git("diff", "--stat", revision, "HEAD", "--", "ontokin", "examples", "pyproject.toml", "docs/engineering/stage3-geometry-repair-c283") == ""},
     }
 
 
@@ -188,11 +192,12 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("preservation"); a.add_argument("--regeneration", type=Path, required=True)
+    a.add_argument("--revision", required=True); a.add_argument("--notice", required=True)
     a.add_argument("--record", type=Path, default=SCOPE / "evidence/PRESERVATION.json")
     b = sub.add_parser("outputs"); b.add_argument("--local", type=Path, required=True)
     b.add_argument("--record", type=Path, default=SCOPE / "evidence/OUTPUTS.json")
     args = ap.parse_args()
-    data = preservation(args.regeneration) if args.cmd == "preservation" else outputs(args.local)
+    data = preservation(args.regeneration, args.revision, args.notice) if args.cmd == "preservation" else outputs(args.local)
     args.record.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     ok = (data["all_identical"] and data["c283_regeneration"]["equals_expected"] and data["outside_the_scope"]["ontokin_unchanged"]
           and data["outside_the_scope"]["dependencies_empty"]) if args.cmd == "preservation" else (data["complete"] and data["no_binary_tracked"]["holds"])

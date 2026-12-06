@@ -5,10 +5,22 @@
   "REQ-029"
  ],
  "directory": "../OntoKin-local/c284",
- "candidate": "494711e24207c3c10c25e95e3c5bfc2e1dadb9ab",
- "method": "``outputs`` writes ``OUTPUTS.json``: every entry directly under ``DIR`` (``../OntoKin-local/c284/``) with its size, its file count and SHA-256 (of a file's bytes; of a directory, the SHA-256 of the sorted lines \"<sha256>  <path>\" of its files), the command that wrote it and the branch revision it ran at, and the check that no binary is tracked by the branch. Commands carry labels in place of machine paths. These records live outside ``checks/`` because the freeze covers ``checks/``; this script is not frozen and judges nothing of a measured attempt. ",
+ "candidate": "47eb65db84bbd1e79d8b81880a39913f0bbb8810",
+ "method": "``outputs`` writes ``evidence/OUTPUTS.json``: every entry directly under ``DIR`` (``../OntoKin-local/c284/``) with its size, its file count and SHA-256 (of a file's bytes; of a directory, the SHA-256 of the sorted lines \"<sha256>  <path>\" of its files), the command that wrote it and the branch revision it ran at, and the check that no binary is tracked by the branch. Commands carry labels in place of machine paths. These records live outside ``checks/`` because the freeze covers ``checks/``; this script is not frozen and judges nothing of a measured attempt. ",
  "revision_method": "the branch's head when the command began (the last commit of the candidate's history committed before the time the session record gives); a run before the first commit of its result's code ran with that code uncommitted in the worktree",
  "outputs": [
+  {
+   "path": "../OntoKin-local/c284/analysis-tests-r006.log",
+   "task": "TASK-029",
+   "kept_as": "evidence",
+   "type": "file",
+   "bytes": 1470,
+   "files": 1,
+   "sha256": "0c04dc89d671b1d440eb4aa018fb35d9c375608a9988a7c7b093f773d0f3c4ec",
+   "command": "C284_ATTEMPTS=../OntoKin-local/c284/attempts .venv/bin/python -I -B docs/engineering/route-comparison-c284/analysis/test_analyze.py -v after repair R006 (copied to evidence/ANALYSIS-UNIT-TESTS.log)",
+   "began_utc": "2026-12-06T05:29:00Z",
+   "revision": "7cdcff4df859a6a3a4c554d98d8b8685218ed526"
+  },
   {
    "path": "../OntoKin-local/c284/analysis-tests.log",
    "task": "TASK-024",
@@ -128,6 +140,18 @@
    "command": "the selection's OntoKin probe, as above",
    "began_utc": "2026-12-06T02:20:25Z",
    "revision": "16378e5e11c0d27721401b3914aae49a5d69281a"
+  },
+  {
+   "path": "../OntoKin-local/c284/checks",
+   "task": "TASK-028",
+   "kept_as": "evidence",
+   "type": "directory",
+   "bytes": 1634875991,
+   "files": 20484,
+   "sha256": "4a4d43fdd32d4b43a49bb51dc3a3fa07ba5d772abf1c242e728c1c93366ba9a8",
+   "command": "TMPDIR=… C276_BLENDER=<the pinned Blender 5.2.5> .venv/bin/python tools/check_local.py --timeout 14400 --output-dir ../OntoKin-local/c284/checks/driver-af00d6ce (N016), with its log and start and finish files; the scope's tests, the documentation verifier, the workflow check, the freeze and admission checks and one test at main's head, each with its log (evidence/CHECKS.json names each)",
+   "began_utc": "2026-12-06T04:46:25Z",
+   "revision": "af00d6ce4e227423993651a823253c9b969d095e"
   },
   {
    "path": "../OntoKin-local/c284/dry-runs",
@@ -362,10 +386,10 @@
    "task": "TASK-027",
    "kept_as": "evidence",
    "type": "directory",
-   "bytes": 2204,
-   "files": 1,
-   "sha256": "7ff2084f47f603dc73bb322ae157dab732916c1e3e87b1e6561639eab25b75c4",
-   "command": "TMPDIR=… .venv/bin/python -B docs/engineering/stage3-geometry-repair-c283/regenerate.py --output ../OntoKin-local/c284/preservation/regenerate-2 (N015)",
+   "bytes": 4663,
+   "files": 3,
+   "sha256": "b27356334dc4f6f261b816d6009c6daad0a9436aadb114c7084675068068aad6",
+   "command": "TMPDIR=… .venv/bin/python -B docs/engineering/stage3-geometry-repair-c283/regenerate.py --output ../OntoKin-local/c284/preservation/regenerate-N, at the first candidate 494711e2 (regenerate-2, N015, 04:39:20Z) and at the second freeze's candidate 47eb65db (regenerate-3, N017, 05:30:10Z); the revision given is the first's",
    "began_utc": "2026-12-06T04:39:20Z",
    "revision": "494711e24207c3c10c25e95e3c5bfc2e1dadb9ab"
   },
@@ -538,12 +562,12 @@
    "revision": "6f47e257ded3702ff4554173c0c3447233133e8e"
   }
  ],
- "total_bytes": 2942452311,
+ "total_bytes": 4577332231,
  "unlisted": [],
  "listed_but_absent": [],
  "no_binary_tracked": {
   "base": "6baa9228c3b5e2eb89b5f1f21b4225fea0589866",
-  "changed_files": 158,
+  "changed_files": 164,
   "binary_by_git": [],
   "binary_by_suffix": [],
   "holds": true

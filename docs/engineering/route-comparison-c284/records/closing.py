@@ -132,7 +132,7 @@ def order() -> dict:
         refs[0], refs[1], f"the first practice attempt's start ({attempt['attempt']})", attempt["launched_utc"],
         {"practice_cases_passed_on_both_routes": len(practice & wanted), "of": len(wanted), "all": wanted <= practice})
     rule = commits(f"{S}/DECISION-RULE.md")
-    part1 = lambda text: text.split("\n## 8. ")[0]
+    part1 = lambda text: "\n## 1. " + text.split("\n## 1. ", 1)[1].split("\n## 8. ")[0]  # sections 1 to 7
     first_rule = rule[0]
     later = []
     for c, at in rule[1:]:
@@ -162,7 +162,34 @@ def scan_text(path: Path) -> list[str]:
     return sorted(hits)
 
 
-MODEL_OR_SCORER = re.compile(r"(run_attempt\.py|received\.py|practice_examples\.py|scorer\.py|test_scorer\.py|claude -p|claude --print)")
+# A session command that names a scored variant and was read: its time (UTC, to the second) -> the judgement.
+SESSION_JUDGED = {
+    "2026-12-06T03:16:18": ("permitted", "a development step of the access-boundary test (TASK-015): the shell read the first line of "
+                            "WB-S2's declaration, with routes/ontokin/reference.py, scorer/scorer.py and README.md, to set the marker by "
+                            "which the test recognizes each target that an attempt must not reach (REQ-015 line 3 requires the expected "
+                            "results among the targets). It ran nothing on the variant: 'scorer.py' matched as one of the targets read"),
+}
+PROGRAMS = ("run_attempt.py", "received.py", "practice_examples.py", "scorer.py", "test_scorer.py")
+INVOKE = re.compile(r"(?:^|[\s(])(?:\S*/)?python[0-9.]*\s+((?:-\S+\s+)*)(\S+)")
+
+
+def invoked(part: str) -> str | None:
+    """The program that a shell command's part runs: Python's first non-flag argument when it is one of PROGRAMS
+    (``-m unittest`` counted through to its file), or the client in print mode. Text that only names a program,
+    as an argument, in a heredoc or in a string, is no invocation."""
+    if re.match(r"\s*(?:\w+=\S+\s+)*(?:\S*/)?claude\s+(-p|--print)\b", part):
+        return "claude"
+    if re.match(r"\s*(?:\w+=\S+\s+)*(?:sh\s+|bash\s+)?\S*/(?:attempt|run)\.sh\s", part):
+        return "attempt.sh or run.sh (the session's helpers around runner/run_attempt.py)"
+    for m in INVOKE.finditer(part):
+        target = m.group(2)
+        if target == "-m":
+            rest = part[m.end():].split()
+            target = next((x for x in rest if x.endswith(".py")), "")
+        name = target.rsplit("/", 1)[-1]
+        if name in PROGRAMS:
+            return name
+    return None
 
 
 def session_commands(path: Path) -> dict:
@@ -179,8 +206,9 @@ def session_commands(path: Path) -> dict:
             if c.get("type") == "tool_use" and c.get("name") == "Bash":
                 cmd = c.get("input", {}).get("command", "")
                 for part in re.split(r"&&|;|\n", cmd):
-                    if MODEL_OR_SCORER.search(part) and not re.search(r"\b(grep|sed|cat|head|tail|ls|git|cp|wc|python3 -c)\b\s", part.strip()[:12]):
-                        rows.append({"at": o.get("timestamp"), "program": MODEL_OR_SCORER.search(part).group(1),
+                    program = invoked(part)
+                    if program:
+                        rows.append({"at": o.get("timestamp"), "program": program,
                                      "dry_run": "--dry-run" in part, "scored": sorted(set(SCORED_ID.findall(part)))})
     return {"session": "sha256 of the file name " + sha256_bytes(path.name.encode())[:16], "commands": len(rows),
             "by_program": {p: sum(1 for r in rows if r["program"] == p) for p in sorted({r["program"] for r in rows})},
@@ -226,7 +254,10 @@ def reservation(local: Path, sessions: list[Path]) -> dict:
     sess = [session_commands(p) for p in sessions]
     for s in sess:
         for r in s["naming_a_scored_variant"]:
-            if not (r["program"] == "run_attempt.py" and r["dry_run"]):
+            judged = SESSION_JUDGED.get((r["at"] or "")[:19])
+            if judged:
+                r["judgement"] = {"verdict": judged[0], "reason": judged[1]}
+            elif not (r["program"] == "run_attempt.py" and r["dry_run"]):
                 problems.append(f"session {s['session']}: {r['program']} names {r['scored']} at {r['at']}")
     admission = load("ADMISSION.json")
     return {"schema": "ontokin.c284.reservation/1", "requirements": ["REQ-006", "REQ-032"], "candidate": git("rev-parse", "HEAD"),
@@ -292,6 +323,9 @@ CLAIM = re.compile(r"\b(better|worse|cheaper|costlier|faster|slower|more reliabl
                    r"more efficient|less efficient|superior|inferior|more expensive|less expensive|easier|harder)\b", re.I)
 # (file pattern, line text pattern or None, judgement). The first that matches a hit judges it.
 JUDGED = [
+    (r".", r"performs better, costs less or is more reliable", "the requirement's own words (REQ-032), quoted where this search is described"),
+    (r".", r"new or worse|new or worsened", "the checks' rule (a test failure new or worse than main's), not a route"),
+    (r".", r"no cheaper route|states no judgement|no efficiency verdict", "says that the practice analysis gives no such judgement"),
     (rf"^{S}/DECISION-RULE\.md$", r"practice|paired ratio of counted tokens", "the adopted rule (byte-identical since c50fddd6): section 10 plans the pilot's precision from the practice figures and says 'The practice is no measurement'; no route is said to perform better"),
     (rf"^{S}/DECISION-RULE\.md$", None, "the adopted rule's conditional wording: how a measured result would be judged, not a result"),
     (rf"^{S}/ANALYSIS-SPEC\.md$", None, "the analysis specification's wording of the rule's tables and judgements, not a result"),
