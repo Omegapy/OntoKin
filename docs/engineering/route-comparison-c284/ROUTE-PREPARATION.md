@@ -147,6 +147,16 @@ information. The server's protocol cases are run in TASK-014 and TASK-015.
 
 ## Shared
 
-`checks/glb_reader.py` is one reader for both routes' GLBs (REUSE.md says why it is new). `checks/scorer.py` is the
+`scorer/glb_reader.py` is one reader for both routes' GLBs (REUSE.md says why it is new). `scorer/scorer.py` is the
 scorer of both routes, written ahead of TASK-016 and tested in TASK-017. Both import neither route's builder. On the
 OntoKin route's workbench practice references, every verdict of the scorer passes.
+
+## The code that the runs ran
+
+`ONTOKIN-ASSEMBLY.json` and `BLENDER-ROUTE.json` name `6f47e257` as their code revision: the commit at `HEAD`
+when they ran. The scripts they ran (`routes/ontokin/projects.py`, `reference.py`, `routes/blender/check_route.py`,
+`build.py`, `designs.py` and `parts/`) were not yet committed then. According to the session record, none of them
+changed between their runs (N003 for the OntoKin assembly, N004 for the Blender check) and their commit in
+`1b04147e`: the last edits to them came before those runs. Since then, two changes have been made. The scorer and
+the GLB reader moved from `checks/` to `scorer/`, so `check_route.py` and `serve.py` now import the reader from
+there. The Blender server's preview now keeps its framing. Neither change alters what the runs judged.

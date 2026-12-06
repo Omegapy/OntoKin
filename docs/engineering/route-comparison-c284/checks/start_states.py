@@ -35,7 +35,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 SCOPE = HERE.parent
 ROOT = SCOPE.parents[2]
-for p in (str(HERE), str(SCOPE / "assemblies")):
+for p in (str(SCOPE / "scorer"), str(SCOPE / "assemblies")):
     if p not in sys.path:
         sys.path.insert(0, p)
 import geometry as G  # noqa: E402

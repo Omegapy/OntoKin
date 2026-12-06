@@ -20,7 +20,9 @@ confined. The served process then works on that workspace and store:
   revision as its parent: the candidate is staged apart, built confined, and accepted only when the build succeeds;
 - ``preview`` renders the last successful build's GLB (or the accepted one before any build) with the production
   previewer's own Blender script and settings (``ontokin/authoring/blender_studio.py`` and ``preview_settings``), the
-  pinned Blender 5.2.5, and returns the compact four-view sheet as image content.
+  pinned Blender 5.2.5, and returns the compact four-view sheet as image content. It keeps its framing from one
+  preview to the next as the production previewer does. It has no before/after pair (the OntoKin route's
+  ``compare_with``); REFERENCE-COMPARISON.md records the difference.
 
 Every tool call is logged with its arguments, its result text and its error state. Results are bounded at 16,384
 bytes. Bounds: 60 s for ``build`` and ``submit``, 180 s for ``preview``, 30 s for every other call.
@@ -44,7 +46,7 @@ SCOPE = HERE.parents[1]
 ROOT = SCOPE.parents[2]
 C273 = ROOT / "docs/engineering/localized-repair-c273"
 C274_RUNNER = ROOT / "docs/engineering/localized-repair-c274/runner"
-for p in (str(HERE), str(SCOPE / "checks"), str(C274_RUNNER), str(ROOT)):
+for p in (str(HERE), str(SCOPE / "scorer"), str(C274_RUNNER), str(ROOT)):
     if p not in sys.path:
         sys.path.insert(0, p)
 
@@ -284,7 +286,11 @@ class Route:
         work = Path(tempfile.mkdtemp(prefix="render-", dir=self.scratch))
         (work / "out").mkdir()
         (work / "scene.glb").write_bytes(glb)
-        job = {"glb": str(work / "scene.glb"), "output_dir": str(work / "out"), "settings": SETTINGS, "framing": None,
+        # The framing is kept from one preview to the next, as the production previewer keeps it (framing.json): the
+        # first preview frames the object, and a later one keeps that camera unless the object no longer fits it.
+        stored = self.dir / "framing.json"
+        framing = json.loads(stored.read_text(encoding="utf-8")) if stored.is_file() else None
+        job = {"glb": str(work / "scene.glb"), "output_dir": str(work / "out"), "settings": SETTINGS, "framing": framing,
                "revision_label": sha(glb)[:12], "session_code": self.session_code, "fault": None}
         (work / "job.json").write_text(json.dumps(job), encoding="utf-8")
         command = [str(self.blender), *RENDERER["flags"], "--python", str(Path(P.__file__).with_name("blender_studio.py")),
@@ -300,12 +306,16 @@ class Route:
             return f"error: the render failed (Blender status {code}); nothing was rendered", True, None
         image = (work / "out" / ".sheet-compact.partial.png").read_bytes()
         record = json.loads((work / "out" / ".record.partial.json").read_text(encoding="utf-8"))
+        if framing is None or record.get("framing_state") == "changed":
+            stored.write_text(json.dumps(record["framing"], sort_keys=True), encoding="utf-8")
         saved = self.dir / "previews"
         saved.mkdir(exist_ok=True)
         (saved / f"preview-{self.previews:02d}.png").write_bytes(image)
         shutil.rmtree(work, ignore_errors=True)
         text = (f"preview {self.previews}: four views ({', '.join(v['name'] for v in SETTINGS['views'])}) of {source}"
-                f" (GLB {sha(glb)[:12]}); the image follows.")
+                f" (GLB {sha(glb)[:12]}); framing {record.get('framing_state')}; the image follows.")
+        if record.get("framing_reason"):
+            text += " " + record["framing_reason"]
         return text, False, image
 
     def card(self, args):

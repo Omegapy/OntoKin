@@ -1,0 +1,77 @@
+# C284: a runnable comparison with direct Blender/Python on unfamiliar assemblies
+
+PLAN-20261206-F7AFD82A (TRD-20261205-8DCFA7C1). This scope prepares and freezes a comparison of OntoKin's concise
+authoring interface (`ontokin.author/0.2`) with direct Blender/Python on two assemblies that neither route had
+seen: a **workbench** and a **lamp post**. Each assembly has five practice cases and five reserved scored variants,
+one of each kind: construction, local edit, dependent change, replacement and recovery. The measured pilot is a task
+of its own. No measured attempt is made here, and no scored variant is given to a model.
+
+## Where things are
+
+| What | Where |
+| --- | --- |
+| The protocol, its applicability and the decision rule | `PROTOCOL.md`, `APPLICABILITY.md`, `DECISION-RULE.md`, `ANALYSIS-SPEC.md` |
+| The selection of the assemblies and the familiarity search | `SELECTION.md`, `FAMILIARITY.md` |
+| The specifications, apart from either route, and the expected geometry | `assemblies/<assembly>/SPEC.md`, `assemblies/geometry.py` |
+| The tasks: statements, declarations and the manifest | `assemblies/<assembly>/tasks/{practice,reserved}/<ID>/`, `tasks/SYSTEM.md`, `MANIFEST.json` |
+| The OntoKin route: the prepared projects, starting states and scripted references | `examples/authoring/{workbench,lamp-post}`, `routes/ontokin/` |
+| The Blender/Python route: parts, designs, build, server and reference | `routes/blender/` |
+| How each route was prepared, and its repairs | `ROUTE-PREPARATION.md`, `REPAIRS.md` |
+| The equivalence of the routes | `REFERENCE-COMPARISON.md`, `checks/start_states.py`, `checks/worked_solutions.py` |
+| The runner | `runner/run_attempt.py`, with its tests in `runner/test_run_attempt.py` |
+| The scorer and its GLB reader | `scorer/scorer.py`, `scorer/glb_reader.py` |
+| The records: owner decisions, effort, reuse, notices and evidence | `OWNER-DECISIONS.md`, `EFFORT.md`, `REUSE.md`, `evidence/` |
+
+## The runner: one command for both routes
+
+```bash
+.venv/bin/python -B docs/engineering/route-comparison-c284/runner/run_attempt.py --task WB-P2 --route ontokin --output-dir ../OntoKin-local/c284/attempts/A001 --second-copy "$INTERNAL_DISK_DIR/A001"
+```
+
+`--route blender` runs the same task on the Blender/Python route. The same command, client, model and effort serve
+both routes. Before it starts the client, the runner checks:
+
+- the system text and the task statement against `MANIFEST.json`;
+- the starting source against `evidence/START-STATES.json`;
+- the OntoKin interface's served hash against the frozen one;
+- the client's version against the authorized one;
+- with `--measured`, every identity it records against `FREEZE.json`.
+
+It refuses a scored variant unless the attempt is `--measured`. The output directory, and the directory of the
+second copy, must be new and lie outside every checkout.
+
+**The limits.** A construction attempt has 900 s and 50 tool calls. Every other kind has 600 s and 30 tool calls.
+The token ceilings are checked afterwards: 25,000 output and 1,600,000 cache-read tokens for a construction, 15,000
+and 1,000,000 for the other kinds. A lower limit may be given with `--time-limit` and `--tool-call-limit`, never a
+higher one.
+
+**What it writes.** In the output directory:
+
+| File | What it holds |
+| --- | --- |
+| `given.json` | everything sent |
+| `stream.jsonl` | the client's events |
+| `server.log` | the route's server log |
+| `calls.json` | every tool call with its arguments and result |
+| `states/NNN/` | every accepted state, as delivered |
+| `ATTEMPT-RECORD.json` | identities, limits, times, usage, tool calls, the cause of the end and the accepted states |
+
+**Other options.** `--dry-run` prepares everything and prints the command without starting the client.
+
+To score an attempt, give the scorer the runner's output directory and the task's declaration:
+
+```bash
+.venv/bin/python -I -B docs/engineering/route-comparison-c284/scorer/scorer.py --attempt ../OntoKin-local/c284/attempts/A001 --declaration docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P2/declaration.json
+```
+
+## Checks of this scope
+
+All the commands run from the checkout's root.
+
+| Check | Command |
+| --- | --- |
+| The tasks and the manifest | `.venv/bin/python -I -B docs/engineering/route-comparison-c284/checks/manifest.py` |
+| The starting states of both routes | `.venv/bin/python -I -B docs/engineering/route-comparison-c284/checks/start_states.py --ontokin DIR --blender DIR` |
+| No worked solution in either route's supplied files | `.venv/bin/python -I -B docs/engineering/route-comparison-c284/checks/worked_solutions.py` |
+| The generators | `projects.py --check`, `designs.py --check`, `reference_pack.py --check`, `write_tasks.py --check` |
+| The runner, with stand-ins for the client | `TMPDIR=… .venv/bin/python -B -m unittest -v docs/engineering/route-comparison-c284/runner/test_run_attempt.py` |

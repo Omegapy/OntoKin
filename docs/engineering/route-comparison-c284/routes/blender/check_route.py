@@ -9,7 +9,7 @@
    and the identity probe run twice), compared with C276's record of the same build.
 2. **Every starting state, built twice** under C274's unchanged confinement (``ConfinedBlenderRoute``: the macOS
    sandbox profile, no network, no read outside the closure, the bundle and the isolation directory): both builds
-   succeed, the two GLBs are byte-identical, and the reader (``checks/glb_reader.py``) finds in the assembled state
+   succeed, the two GLBs are byte-identical, and the reader (``scorer/glb_reader.py``) finds in the assembled state
    each occurrence of the specification with its key, class and values and with bounds and base bounds within
    0.001 mm of ``geometry.py``'s.
 3. **The parts' validity tests**: for each part class, a design whose one part has a value that the specification
@@ -33,7 +33,7 @@ SCOPE = HERE.parents[1]
 ROOT = SCOPE.parents[2]
 C273 = ROOT / "docs/engineering/localized-repair-c273"
 C274_RUNNER = ROOT / "docs/engineering/localized-repair-c274/runner"
-for p in (str(SCOPE / "assemblies"), str(SCOPE / "checks"), str(HERE), str(C274_RUNNER)):
+for p in (str(SCOPE / "assemblies"), str(SCOPE / "scorer"), str(HERE), str(C274_RUNNER)):
     if p not in sys.path:
         sys.path.insert(0, p)
 import designs as D  # noqa: E402

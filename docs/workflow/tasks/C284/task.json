@@ -820,9 +820,10 @@
         "TASK-007",
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/route-comparison-c284/runner",
+        "docs/engineering/route-comparison-c284/runner/run_attempt.py",
+        "docs/engineering/route-comparison-c284/runner/test_run_attempt.py",
         "docs/engineering/route-comparison-c284/README.md",
         "docs/engineering/route-comparison-c284/REUSE.md"
       ],
@@ -840,7 +841,11 @@
         "The runner's tests with the stand-in, with -v.",
         "The preserved paths compared with BASELINE.json."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/runner/test_run_attempt.py",
+        "docs/engineering/route-comparison-c284/evidence/NOTICES.json",
+        "docs/engineering/route-comparison-c284/REUSE.md"
+      ]
     },
     {
       "id": "TASK-015",
@@ -1459,7 +1464,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-014: the runner (one command for both routes from the frozen starting states, the served-interface identity check, the Blender server and the OntoKin adapter, collection of accepted states for the scorer), with stand-in tests; then TASK-015 (boundary tests, RECEIVED.md).",
+  "next_action": "TASK-015: the access boundary tests on both routes (runner/test_boundary.py, BOUNDARY.json) and RECEIVED.md; then TASK-016/017: the scorer's unit tests and its named tests on practice examples, committed before the first practice attempt.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/318",
   "sources": {
     "requirements": {

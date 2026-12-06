@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The one scorer of both routes (C284, TASK-016; REQ-012, REQ-013, REQ-014; DEC-012, DEC-013; PROTOCOL.md section 8).
 
-    .venv/bin/python -I -B docs/engineering/route-comparison-c284/checks/scorer.py --attempt DIR --declaration FILE [--output FILE]
+    .venv/bin/python -I -B docs/engineering/route-comparison-c284/scorer/scorer.py --attempt DIR --declaration FILE [--output FILE]
 
 It judges one attempt against its task's declaration from the delivered result and the records, never from the
 model's report. An attempt is given as its **accepted states** in order (the starting state first, then every state
@@ -240,6 +240,19 @@ def load_attempt(directory: Path) -> tuple[list, list | None]:
     calls_path = directory / "calls.json"
     calls = json.loads(calls_path.read_text(encoding="utf-8")) if calls_path.is_file() else None
     return states, calls
+
+
+def declaration_of(task: str) -> dict:
+    """A task's frozen declaration, found through MANIFEST.json."""
+    manifest = json.loads((SCOPE / "MANIFEST.json").read_text(encoding="utf-8"))
+    entry = next(t for t in manifest["tasks"] if t["id"] == task)
+    return json.loads((SCOPE / entry["path"] / "declaration.json").read_text(encoding="utf-8"))
+
+
+def score_attempt(directory: Path, task: str) -> dict:
+    """One attempt that the runner recorded (``runner/run_attempt.py``), judged against its task's declaration."""
+    states, calls = load_attempt(Path(directory))
+    return score(declaration_of(task), states, calls)
 
 
 def main(argv=None) -> int:
