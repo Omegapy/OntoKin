@@ -933,11 +933,12 @@
       "depends_on": [
         "TASK-020"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/review/REVIEW.md",
         "docs/engineering/measured-pilot-c285/evidence/review/REVIEW-RESULTS.json",
-        "docs/engineering/measured-pilot-c285/evidence/review/RESPONSE.md"
+        "docs/engineering/measured-pilot-c285/evidence/review/RESPONSE.md",
+        "docs/engineering/measured-pilot-c285/evidence/review/REREAD.md"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/evidence/review/REVIEW.md",
@@ -953,7 +954,11 @@
         "The review record read against the acceptance lines of REQ-020.",
         "git log of the review's branch, which shows that the reviewer wrote no file of the candidate."
       ],
-      "evidence": []
+      "evidence": [
+        "REVIEW.md (262123a2, on cc16ae1c): a separate subagent in its own worktree and environment, started 22:56:14Z after the last attempt ended at 22:48:49Z; 62 attempts rescored with no difference; the frozen analysis equal except code_revision; slots, copies, archive, reservation, account and freeze check confirmed; accepted on condition of F1 and F2 (mandatory), F3 to F8 advisory.",
+        "RESPONSE.md answers F1 to F8 (55b1cff1); REREAD.md (6fe382a8, on 55b1cff1) closes F1 to F8 and accepts, with two advisory findings: N1 answered in 0c89f18a, N2 answered by TASK-022's checks record.",
+        "git diff --name-only cc16ae1c 262123a2 and 262123a2 6fe382a8: the reviewer's commits hold only evidence/review/REVIEW.md, REVIEW-RESULTS.json and REREAD.md; work/c285-review was merged in f8faf5f5 and f875cf0f, never pushed."
+      ]
     },
     {
       "id": "TASK-022",
@@ -966,7 +971,7 @@
       "depends_on": [
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/CHECKS.json"
       ],
@@ -1116,7 +1121,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-021: the separate review by a fresh-context reviewer in its own worktree at the candidate; then TASK-022 checks, TASK-023 audit and decision, TASK-024 integration, TASK-025 closing.",
+  "next_action": "TASK-022: the checks record on the final candidate when the routine driver (started 23:02:46Z at 6f2a232b, code equal to main's) ends; then TASK-023 decision record, TASK-024 integration, TASK-025 closing.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/320",
   "sources": {
     "requirements": {
