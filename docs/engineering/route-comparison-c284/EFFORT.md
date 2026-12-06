@@ -59,6 +59,7 @@ route, for the Blender/Python route and for the parts that both share.
 | E031 | shared | reusable-tooling | 2026-12-06T04:17:00Z | 2026-12-06T04:18:56Z | 1.9 | Director | TASK-021/022: checks/account.py (the account from the raw records, the archive in two places, the scan) and checks/workload.py (the workload, the limits of a measured attempt, the pilot's plan); ATTEMPTS.md, WORKLOAD.md, PILOT-PLAN.json |  |
 | E032 | shared | reusable-tooling | 2026-12-06T04:19:00Z | 2026-12-06T04:24:17Z | 5.3 | Director | TASK-023/024: the decision rule's part 2 with analysis/stats.py (precision computed); ANALYSIS-SPEC.md, analysis/analyze.py and its 11 tests; the practice analysis |  |
 | E033 | shared | reusable-tooling | 2026-12-06T04:31:00Z | 2026-12-06T04:36:12Z | 5.2 | Director | TASK-023 to 026: the owner's adoption recorded; checks/freeze.py, FREEZE.json and its checks (clean and on a changed copy); R005; checks/admission.py, ADMISSION.json and its checks |  |
+| E034 | shared | reusable-tooling | 2026-12-06T04:37:00Z | 2026-12-06T04:52:00Z | 15.0 | Director | TASK-027: preservation compared at three revisions, C283's regeneration at the candidate (N015), records/candidate.py, PRESERVATION.json and OUTPUTS.json |  |
 
 Totals in minutes, by route and category (computed from the entries):
 
@@ -66,5 +67,5 @@ Totals in minutes, by route and category (computed from the entries):
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ontokin | 0.0 | 7.0 | 0.0 | 0.0 | 0.0 | 7.0 |
 | blender | 4.6 | 3.4 | 0.0 | 0.0 | 0.0 | 8.0 |
-| shared | 77.5 | 8.4 | 0.0 | 13.0 | 30.8 | 129.7 |
+| shared | 92.5 | 8.4 | 0.0 | 13.0 | 30.8 | 144.7 |
 <!-- effort-table:end -->
