@@ -1093,7 +1093,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-014: the notice of the start in a message of its own (estimate about 29 minutes, upper bound about 11 hours), with the owner's decisions on usage credits and on the end of the day; record the agreement in NOTICES.json, remake the reservation record, commit and push before the first launch.",
+  "next_action": "Wait for the owner's word that usage credits are off; read the usage card to confirm; remake the reservation record; commit and push; then launch the driver (TASK-015).",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/320",
   "sources": {
     "requirements": {
@@ -1180,7 +1180,15 @@
       "record": "docs/engineering/measured-pilot-c285/OWNER-DECISIONS.md"
     }
   ],
-  "blockers": [],
+  "blockers": [
+    {
+      "id": "B001",
+      "since_utc": "2026-12-06T21:56:44Z",
+      "what": "The owner decided to turn usage credits off before the first measured launch (NOTICES.json); the account's usage card still showed them enabled at three readings (21:57Z twice and 21:58Z). No measured attempt starts until the card shows them off or the owner decides otherwise.",
+      "owner_action": "switch usage credits off in the account settings, then say so",
+      "resolved": null
+    }
+  ],
   "owner_waivers": [],
   "tracker_reports": [],
   "branches": [
