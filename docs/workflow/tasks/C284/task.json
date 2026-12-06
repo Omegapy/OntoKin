@@ -1241,11 +1241,13 @@
         "TASK-023",
         "TASK-024"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/FREEZE.json",
         "docs/engineering/route-comparison-c284/FREEZE-CHANGES.json",
-        "docs/engineering/route-comparison-c284/checks/freeze.py"
+        "docs/engineering/route-comparison-c284/checks/freeze.py",
+        "docs/engineering/route-comparison-c284/evidence/FREEZE-CHECK.json",
+        "docs/engineering/route-comparison-c284/REPAIRS.md"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/FREEZE.json",
@@ -1260,7 +1262,11 @@
       "verification": [
         "The freeze check, run clean and then on a deliberately changed copy, which it must name."
       ],
-      "evidence": []
+      "evidence": [
+        "FREEZE.json (C284-FREEZE-1, built from 605af047): 334 files by SHA-256 (ontokin/ tree, unchanged from 6baa9228; pyproject.toml; the two prepared projects; the scope's assemblies, tasks, routes, runner, scorer, analysis, references and checks; the manifest, protocol, decision rule (equal to the adopted text at c50fddd6), analysis specification, pilot plan, starting states, the references' expected results and RECEIVED.json; the two earlier scopes' files the runner loads), the interface's identifier and served hash, Blender 5.2.5, Python 3.12.13 and the client 2.1.332 with their executables' SHA-256, every setting with its state, the limits, repetitions and order, and the runner's identities (common, routes, tasks) that --measured compares.",
+        "checks/freeze.py check: clean on the checkout, and the runner's own comparison admits all 20 scored-variant-and-route identities; on a copy with scorer.py changed, PILOT-PLAN.json removed and a file added it named all three, the added one permitted by a test list of permitted changes and the other two not permitted, exit 1 (evidence/FREEZE-CHECK.json). FREEZE-CHANGES.json is separate and lists no permitted change. The freeze's rules carry the scorer rule (changes only by the owner's recorded decision once a measured attempt exists, the first result kept) and the earlier-verdicts rule (no scorer change after a practice attempt was scored, so none to keep).",
+        "The freeze's check of untracked files found the Blender route's parts library and two evidence logs hidden by the repository's ignore rules; they were committed unchanged (REPAIRS.md R005)."
+      ]
     },
     {
       "id": "TASK-026",
@@ -1272,10 +1278,11 @@
       "depends_on": [
         "TASK-025"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/ADMISSION.json",
-        "docs/engineering/route-comparison-c284/checks/admission.py"
+        "docs/engineering/route-comparison-c284/checks/admission.py",
+        "docs/engineering/route-comparison-c284/evidence/ADMISSION-CHECK.json"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/ADMISSION.json",
@@ -1288,7 +1295,10 @@
       "verification": [
         "The admission check: the record validated against the freeze record and the manifest."
       ],
-      "evidence": []
+      "evidence": [
+        "ADMISSION.json (C284-ADMISSION-1) names FREEZE.json with its SHA-256 (25f9b6ee3d1f…), lists the ten scored variants by the SHA-256 of their statements and declarations, and gives the host, the model and client, the limits, the decision with the statement of what is admitted, the rule for the pilot in the freeze's words, and the owner's decisions under REQ-019 (02:08:11Z) and REQ-022 (04:30:18Z) on 2026-12-06. Its limits name the two routes, one model, one client and one host, two assemblies and ten scored variants, the different exporters, what the method cannot set or observe, that no OpenUSD-native route was assessed, and that the pilot supports only what the decision rule says. It says that no measured attempt has started and that the pilot needs the owner's selection and an authorization of its own; the reviewer's acceptance is left empty for its own commit.",
+        "checks/admission.py check: valid against FREEZE.json, MANIFEST.json, the ledger and OWNER-DECISIONS.md; a tampered copy (a variant removed, a limit removed, a limit changed) is rejected with all three named (evidence/ADMISSION-CHECK.json)."
+      ]
     },
     {
       "id": "TASK-027",
@@ -1530,7 +1540,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-025: FREEZE.json (the runner's identities, the manifest, the scorer, the rule at c50fddd6, the analysis, the pilot plan and its limits) and the admission check; then TASK-026 preservation and outputs.",
+  "next_action": "TASK-027 onwards: preservation and outputs, the repository's checks (tools/check_local.py and the scope's tests), then the report and the separate reviewer (TASK-030).",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/318",
   "sources": {
     "requirements": {

@@ -1,0 +1,162 @@
+{
+ "schema": "ontokin.c284.admission/1",
+ "admission_id": "C284-ADMISSION-1",
+ "task": "TASK-026",
+ "requirements": [
+  "REQ-025"
+ ],
+ "freeze": {
+  "record": "FREEZE.json",
+  "freeze_id": "C284-FREEZE-1",
+  "sha256": "25f9b6ee3d1f2982a46d3c6a67f0387341cde172161aafbfd6e7a309e1253262",
+  "built_from": "605af04706504c46ed2cffd00762b3b61b70ce91",
+  "permitted_changes": "FREEZE-CHANGES.json (none at admission)"
+ },
+ "approved_scored_variants": [
+  {
+   "task": "WB-S1",
+   "assembly": "workbench",
+   "kind": "construction",
+   "statement_sha256": "944672d4edeb4e77b06f2ef47816b59602eccece70a0d72394a69fccb3921cc3",
+   "declaration_sha256": "026509555a9f98f3ddde9b2c4a7970c22ea2cfe809c96a1506d3d10d67abe14a"
+  },
+  {
+   "task": "WB-S2",
+   "assembly": "workbench",
+   "kind": "local-edit",
+   "statement_sha256": "239bf3f23ac6892d4a13ec9bb27ea06f44826cea22b6b3dc1c74dba461ed6fa5",
+   "declaration_sha256": "d3a701e73b5e06afd0e185ce421156c98effdbfe3a861ebf5021b926ac8abb16"
+  },
+  {
+   "task": "WB-S3",
+   "assembly": "workbench",
+   "kind": "dependent-change",
+   "statement_sha256": "dc44b2121751edf2ab55119b5d5367d33e9713a39111c05da9820c3a07588db2",
+   "declaration_sha256": "288bf222e3d591f33abbf605536ef4cb5d580447b356f96ad992b5ebee754d89"
+  },
+  {
+   "task": "WB-S4",
+   "assembly": "workbench",
+   "kind": "replacement",
+   "statement_sha256": "8e177ad15a739f097069ce48af6daf4ced7fe481eef24b13c9ab60af3ec09668",
+   "declaration_sha256": "453b2ca9bee6716f4c8fc1a5b3a937e4c839c535abe48c42b40a40241b502875"
+  },
+  {
+   "task": "WB-S5",
+   "assembly": "workbench",
+   "kind": "recovery",
+   "statement_sha256": "ab5a6f96e4e1abff19133ecba5a24189cf13c2a3b7f5999e4381fdec4b6becc2",
+   "declaration_sha256": "309757ba9d1076a974a83008a43240f9e2e5400fe2d6a9170608e0bc7c3cc658"
+  },
+  {
+   "task": "LP-S1",
+   "assembly": "lamp-post",
+   "kind": "construction",
+   "statement_sha256": "0ec7fa12753337f540fca2b8ebd1722f6bf57db2e11724a8370ec618ec4da628",
+   "declaration_sha256": "cdfc4250c387bf7e95e9a5546deae3e101989995c8df27aec2a61a8d6dcac524"
+  },
+  {
+   "task": "LP-S2",
+   "assembly": "lamp-post",
+   "kind": "local-edit",
+   "statement_sha256": "919a13f46b9a19f635322be2695380136c5102d61c955c34106460ffe644b588",
+   "declaration_sha256": "4163d64bce890ecbfedb627fd47a8c5474891be2f8028cb74c1ce76aa1295724"
+  },
+  {
+   "task": "LP-S3",
+   "assembly": "lamp-post",
+   "kind": "dependent-change",
+   "statement_sha256": "a973ebe2a76282863a69f01bc972bbdf700cad4ed2d81a66dcfe33ee01e545a2",
+   "declaration_sha256": "d429da5ab5c3ad8ed238ceb06a48eb2f870e05696b6824ae2d1102da0ceb5246"
+  },
+  {
+   "task": "LP-S4",
+   "assembly": "lamp-post",
+   "kind": "replacement",
+   "statement_sha256": "b65686a77f7349f45c9f913b0b6879dda02f199330c8c355a431aa982dbe71fd",
+   "declaration_sha256": "1c298eeca9952105b50ec7066dd989b347bf63add2cdd6bb014fe701712f9a2f"
+  },
+  {
+   "task": "LP-S5",
+   "assembly": "lamp-post",
+   "kind": "recovery",
+   "statement_sha256": "69d29dfe0612cebb2e75abefb7ec477e722476cae724e375dc8019e941878605",
+   "declaration_sha256": "d43813301267eb1d09b477fafd93645e5406361df87d69f9786a756f68643ee3"
+  }
+ ],
+ "host": {
+  "what": "the owner's Mac (macOS on Apple silicon), the persistent clone, local execution mode",
+  "platform": "Darwin 25.6.0 arm64",
+  "blender": "Blender 5.2.5 LTS",
+  "python": "3.12.13"
+ },
+ "model": {
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "client": "Claude Code 2.1.332, headless",
+  "login": "the owner's subscription; no API key read or set"
+ },
+ "limits_of_a_measured_attempt": {
+  "construction": {
+   "output_tokens": 25000,
+   "cache_read_tokens": 1600000,
+   "tool_call_limit": 50,
+   "time_limit_s": 900
+  },
+  "other_kinds": {
+   "output_tokens": 15000,
+   "cache_read_tokens": 1000000,
+   "tool_call_limit": 30,
+   "time_limit_s": 600
+  }
+ },
+ "pilot": {
+  "attempts": 60,
+  "repetitions": 3,
+  "order": "three rounds over the scored variants in the manifest's order; within a round the route that goes first alternates from case to case, OntoKin first on WB-S1 in rounds 1 and 3 and Blender/Python first on it in round 2, so that each scored variant has each route first at least once",
+  "upper_bound": {
+   "attempts": 60,
+   "counted_tokens": 74104740,
+   "seconds": 39708,
+   "how": "each attempt at its cache-read and output ceilings plus 3 times the largest practice input and cache-creation tokens of its kind (an estimate: input is not capped); each at its wall-time limit plus the largest practice runner overhead"
+  }
+ },
+ "decision": {
+  "admitted": true,
+  "statement": "Admitted for measurement: the comparison frozen as C284-FREEZE-1, with the ten scored variants listed here, on the host, model, client and settings named here, under the limits of a measured attempt and the pilot plan that the freeze records, judged by the decision rule the owner adopted (DECISION-RULE.md at c50fddd6). Nothing else is admitted: no other version, task, model, client, host or limit.",
+  "starts_nothing": "Admission starts no attempt and authorizes none."
+ },
+ "rule_for_the_pilot": {
+  "scorer": "Once a measured attempt exists, the scorer (c284-scorer/1) changes only by the owner's recorded decision, and the first result is kept (PROTOCOL section 11).",
+  "earlier_verdicts": "A change of the scorer after a practice attempt was scored keeps the earlier verdicts under a name of their own beside the new ones. No such change was made: the 20 practice attempts were scored by c284-scorer/1, unchanged since, so there are no earlier verdicts to keep.",
+  "change_after_freeze": "A change of any frozen file, tool, setting or identity after this record is named by checks/freeze.py check. It is permitted only by an entry of FREEZE-CHANGES.json that names the owner's decision; otherwise a new freeze is needed, and the reviewer's check is renewed."
+ },
+ "owner_decisions": {
+  "REQ-019": {
+   "answered_utc": "2026-12-06T02:08:11Z",
+   "answer": "Authorize (Recommended)",
+   "what": "the model, client, settings, allowance and ceilings of the practice attempts"
+  },
+  "REQ-022": {
+   "answered_utc": "2026-12-06T04:30:18Z",
+   "answer": "Adopt as written (Recommended)",
+   "what": "the complete decision rule (DECISION-RULE.md at c50fddd6), with the construction's tool-call limit kept at 50"
+  }
+ },
+ "no_measured_attempt": "No measured attempt has started: the ledger (evidence/LEDGER.json) holds only practice attempts.",
+ "what_the_pilot_needs": "The pilot needs the owner's selection of it as a task and an authorization of its own: the measured attempts with their ceiling, on the owner's subscription, and the report that the decision rule requires.",
+ "limits": {
+  "routes": "Two routes only: OntoKin's ontokin.author/0.2 and direct Blender/Python with the prepared design file and parts library.",
+  "model": "One model (claude-opus-5-5) at one effort (medium).",
+  "client": "One client (Claude Code 2.1.332, headless).",
+  "host": "One host (the owner's Mac).",
+  "assemblies": "Two assemblies (a workbench and a lamp post), both unfamiliar to the routes' earlier work.",
+  "scored_variants": "Ten scored variants (five kinds on each assembly), three repetitions each on each route.",
+  "exporters": "The two routes deliver through different exporters (OntoKin's GLB exporter and Blender 5.2.5's glTF exporter), so a difference belongs to the complete workflows, not to the authoring language alone.",
+  "not_settable_or_observable": "The method cannot set or observe: the client's additions to a thread (billing header, Agent SDK line, the # Environment message, metadata, the account's email address in a reminder), the client's thinking settings, sampling, the service's serving and the client's internal retries (RECEIVED.md).",
+  "openusd": "No OpenUSD-native route was assessed or compared.",
+  "claims": "The pilot supports only what the decision rule says (DECISION-RULE.md sections 11 and 13); in particular it cannot show success non-inferiority at 5 points with 30 attempts per route (section 10)."
+ },
+ "reviewer_acceptance": null,
+ "reviewer_acceptance_note": "Entered when the separate reviewer of REQ-026 has accepted, by a commit that changes nothing else."
+}
