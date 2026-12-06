@@ -1,0 +1,137 @@
+{
+ "schema": "ontokin.c285.requalification/1",
+ "task": "TASK-006",
+ "requirements": [
+  "REQ-005",
+  "REQ-023"
+ ],
+ "host": "Darwin 27.2.0 arm64 (macOS 27.2.1)",
+ "client": "the kept executable of Claude Code 2.1.332 (evidence/CLIENT.json)",
+ "results": [
+  {
+   "id": "Q1",
+   "what": "freeze check with the kept client first on the search path",
+   "command": "PATH=<kept client dir>:$PATH .venv/bin/python -B docs/engineering/route-comparison-c284/checks/freeze.py check --record docs/engineering/measured-pilot-c285/evidence/requalification/FREEZE-CHECK.json",
+   "revision": "7ddba316",
+   "record": "docs/engineering/measured-pilot-c285/evidence/requalification/FREEZE-CHECK.json",
+   "log_sha256": "sha256:5e0b7255347e3158bf9540c925aec0d77a710f717155cdbc00581b6dd761adf7",
+   "result": {
+    "files_frozen": 334,
+    "files_now": 334,
+    "differences": [
+     {
+      "kind": "tools",
+      "name": "platform",
+      "what": "changed",
+      "frozen": "Darwin 25.6.0 arm64",
+      "now": "Darwin 27.2.0 arm64",
+      "decision": "not permitted: a new freeze is needed"
+     }
+    ],
+    "runner_admits_every_scored_variant": true,
+    "runner_comparisons": 20
+   },
+   "expected": "exactly one difference, the platform, frozen Darwin 25.6.0 arm64; 334 and 334; the runner admits every scored variant on both routes",
+   "equal": true
+  },
+  {
+   "id": "Q2",
+   "what": "scorer and GLB reader",
+   "command": ".venv/bin/python -I -B docs/engineering/route-comparison-c284/scorer/test_scorer.py -v",
+   "revision": "7ddba316",
+   "record": "docs/engineering/measured-pilot-c285/evidence/requalification/UNIT-TESTS.json",
+   "log_sha256": "sha256:4b4a4965fe7a067f25b1599106f158f4acea7ce75cbc9e2e4908adfd5e6725e6",
+   "result": "20 tests, OK, 0 failed, 0 errors, 0 skipped",
+   "expected": "20 tests, none skipped (CHECKS.json, 47eb65db)",
+   "equal": true
+  },
+  {
+   "id": "Q3",
+   "what": "runner, with stand-ins for the client",
+   "command": "TMPDIR=<resolved> .venv/bin/python -B -m unittest -v docs/engineering/route-comparison-c284/runner/test_run_attempt.py",
+   "revision": "7ddba316",
+   "record": "docs/engineering/measured-pilot-c285/evidence/requalification/UNIT-TESTS.json",
+   "log_sha256": "sha256:403be131ac15cd64a9d35564aa508fe45164cb52b43efdfeb506e3028d45fb62",
+   "result": "24 tests, OK, 0 failed, 0 errors, 0 skipped",
+   "expected": "24 tests, none skipped (CHECKS.json, 47eb65db)",
+   "equal": true
+  },
+  {
+   "id": "Q4",
+   "what": "analysis, at the frozen revision, with the recorded command",
+   "command": "C284_ATTEMPTS=OntoKin-local/c284/attempts TMPDIR=<resolved> .venv/bin/python -I -B docs/engineering/route-comparison-c284/analysis/test_analyze.py -v",
+   "revision": "7ddba316",
+   "record": "docs/engineering/measured-pilot-c285/evidence/requalification/UNIT-TESTS.json",
+   "log_sha256": "sha256:c81737d45c00454fcec823690939a00de0e4ffb493cba4acd0061d165200408b",
+   "result": "12 tests, FAILED, 0 failed, 1 errors, 0 skipped",
+   "expected": "12 tests, none skipped (CHECKS.json, 47eb65db)",
+   "equal": false,
+   "note": "One error: test_practice_analysis_gives_every_table_of_the_specification reads every non-measured entry of the frozen evidence/LEDGER.json, which since 439dc0d5 (C284's answer to its closing review) holds the reviewer's practice attempts R01 and R02 beside P01 to P20; their directories lie under OntoKin-local/c284/review/attempts, not under C284_ATTEMPTS, so the test finds no ATTEMPT-RECORD.json for R01."
+  },
+  {
+   "id": "Q5",
+   "what": "analysis, at the frozen revision, with a directory that holds all 22 practice attempts (links to P01-P20 and R01-R02)",
+   "command": "C284_ATTEMPTS=OntoKin-local/c285/requalification/c284-attempts-22 TMPDIR=<resolved> .venv/bin/python -I -B docs/engineering/route-comparison-c284/analysis/test_analyze.py -v",
+   "revision": "7ddba316",
+   "record": "docs/engineering/measured-pilot-c285/evidence/requalification/UNIT-TESTS.json",
+   "log_sha256": "sha256:9c7109f094558a53e63769233a77bf02798fd4f609efd518acb48b1bcebd684a",
+   "result": "12 tests, FAILED, 1 failed, 0 errors, 0 skipped",
+   "expected": "12 tests, none skipped (CHECKS.json, 47eb65db)",
+   "equal": false,
+   "note": "One failure: the same test asserts 20 rows (assertEqual(len(rows), 20)) and the frozen ledger gives 22. The other 11 pass."
+  },
+  {
+   "id": "Q6",
+   "what": "analysis, at 47eb65db (the revision of C284's recorded run), on this Mac",
+   "command": "C284_ATTEMPTS=OntoKin-local/c284/attempts TMPDIR=<resolved> .venv/bin/python -I -B <scratch detached worktree at 47eb65db>/docs/engineering/route-comparison-c284/analysis/test_analyze.py -v",
+   "revision": "47eb65db",
+   "record": "docs/engineering/measured-pilot-c285/evidence/requalification/UNIT-TESTS.json",
+   "log_sha256": "sha256:5fd129b0a0bee6a1ed32661e689527a6e5e0c96db06e6e18feaae1403412ccf0",
+   "result": "12 tests, OK, 0 failed, 0 errors, 0 skipped",
+   "expected": "12 tests, none skipped (CHECKS.json, 47eb65db)",
+   "equal": true,
+   "note": "analysis/analyze.py, analysis/stats.py and analysis/test_analyze.py are byte-identical between 47eb65db and b6304a40 (git diff --stat empty); only evidence/LEDGER.json differs (R01, R02 added at 439dc0d5). The scratch worktree was removed after the run."
+  },
+  {
+   "id": "Q7",
+   "what": "the scorer's named tests on practice examples of both routes",
+   "command": "TMPDIR=<resolved> .venv/bin/python -B docs/engineering/route-comparison-c284/scorer/practice_examples.py --out OntoKin-local/c285/requalification/scorer-examples --record OntoKin-local/c285/requalification/SCORER-TESTS.json",
+   "revision": "7ddba3165b491e0f96807d32c597a4559e4f1553",
+   "record": "docs/engineering/measured-pilot-c285/evidence/requalification/SCORER-TESTS.json",
+   "log_sha256": "sha256:5f1a0063bc06fc340fa90e5d65cebf1655e3a1cddcfbc32e5dd142b28baa62e6",
+   "result": "32 cases, all as declared: True; 0 differences from C284's record over 13 fields, the delivered states' SHA-256 among them",
+   "expected": "32 cases as C284's evidence/SCORER-TESTS.json records them",
+   "equal": true
+  },
+  {
+   "id": "Q8",
+   "what": "the scripted references of the ten practice cases on both routes",
+   "command": "TMPDIR=<resolved> .venv/bin/python -B docs/engineering/route-comparison-c284/references/run_references.py --set practice --out OntoKin-local/c285/requalification/references-practice; then checks/compare_references.py",
+   "revision": "7ddba3165b491e0f96807d32c597a4559e4f1553",
+   "record": "docs/engineering/measured-pilot-c285/evidence/requalification/REFERENCES-PRACTICE.json",
+   "log_sha256": "sha256:cdc2da3d93ce1402c1a70344844aabeb3f88aa112c5a119aa7d9d4d8adcf8232",
+   "result": "20 cases; every delivered GLB's SHA-256, verdict, success, mechanism, number of states and request sequence equal C284's practice rows: True",
+   "expected": "the practice rows of C284's evidence/REFERENCES.json",
+   "equal": true,
+   "note": "Of the eight files whose SHA-256 the reference record lists, runner/run_attempt.py differs from C284's reference run (ba6c52de): C284 changed the runner afterwards (0b18aabc, TASK-020) and froze the changed one. The results are equal all the same."
+  },
+  {
+   "id": "Q9",
+   "what": "the scope's boundary test with a planted mark, both routes, with its unconfined control",
+   "command": "TMPDIR=<resolved> .venv/bin/python -B -m unittest -v docs/engineering/measured-pilot-c285/checks/test_boundary_planted.py; and the same file with --record docs/engineering/measured-pilot-c285/evidence/requalification/BOUNDARY-PLANTED.json",
+   "revision": "496aee5e4cbc7548ace2795418f1df1328fdfcc7",
+   "record": "docs/engineering/measured-pilot-c285/evidence/requalification/BOUNDARY-PLANTED.json",
+   "log_sha256": "sha256:bc7a6b03007001efa484e1b4322969b14339ac08670a6341fc9bf69712a9bb57",
+   "result": "3 tests OK; 161 requests refused with nothing leaked: True; the control reaches every target, the planted mark among them: True",
+   "expected": "C284's evidence/BOUNDARY.json held (173 cases, 29 control cases with the reference results as a seventh target, which this scope leaves out because those results hold the scored variants' references; 161 and 27 without it)",
+   "equal": true
+  }
+ ],
+ "frozen_boundary_test": "runner/test_boundary.py keeps its bytes (SHA-256 in BOUNDARY-PLANTED.json) and was not run (DEC-007).",
+ "reservation": "No run of PHASE-002 executed or read a scored variant, its scripted reference or its expected result: the reference run used --set practice, the comparison script keeps C284's practice rows only and prints none, and a search of the scope's records and of PHASE-002's logs and outputs for the identifiers WB-S1 to WB-S5 and LP-S1 to LP-S5 finds none.",
+ "every_recorded_result_reproduced": true,
+ "at_the_frozen_revision": {
+  "Q4": false,
+  "Q5": false
+ }
+}

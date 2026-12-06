@@ -1,0 +1,85 @@
+{
+ "schema": "ontokin.c285.requalification-unit-tests/1",
+ "task": "TASK-004",
+ "requirements": [
+  "REQ-005"
+ ],
+ "host": "Darwin 27.2.0 arm64 (macOS 27.2.1)",
+ "interpreter": "the worktree's .venv, CPython 3.12.13 (Homebrew)",
+ "tmpdir": "resolved (pwd -P)",
+ "runs": [
+  {
+   "name": "scorer and GLB reader",
+   "command": ".venv/bin/python -I -B docs/engineering/route-comparison-c284/scorer/test_scorer.py -v",
+   "revision": "7ddba316",
+   "log": "OntoKin-local/c285/requalification/scorer-unit.log",
+   "log_sha256": "sha256:4b4a4965fe7a067f25b1599106f158f4acea7ce75cbc9e2e4908adfd5e6725e6",
+   "ran": 20,
+   "ok_lines": 20,
+   "fail": 0,
+   "error": 0,
+   "skipped": 0,
+   "result": "OK",
+   "recorded_by_c284": "20 tests, none skipped (CHECKS.json, 47eb65db)"
+  },
+  {
+   "name": "runner, with stand-ins for the client",
+   "command": "TMPDIR=<resolved> .venv/bin/python -B -m unittest -v docs/engineering/route-comparison-c284/runner/test_run_attempt.py",
+   "revision": "7ddba316",
+   "log": "OntoKin-local/c285/requalification/runner-unit.log",
+   "log_sha256": "sha256:403be131ac15cd64a9d35564aa508fe45164cb52b43efdfeb506e3028d45fb62",
+   "ran": 24,
+   "ok_lines": 24,
+   "fail": 0,
+   "error": 0,
+   "skipped": 0,
+   "result": "OK",
+   "recorded_by_c284": "24 tests, none skipped (CHECKS.json, 47eb65db)"
+  },
+  {
+   "name": "analysis, at the frozen revision, with the recorded command",
+   "command": "C284_ATTEMPTS=OntoKin-local/c284/attempts TMPDIR=<resolved> .venv/bin/python -I -B docs/engineering/route-comparison-c284/analysis/test_analyze.py -v",
+   "revision": "7ddba316",
+   "log": "OntoKin-local/c285/requalification/analysis-unit.log",
+   "log_sha256": "sha256:c81737d45c00454fcec823690939a00de0e4ffb493cba4acd0061d165200408b",
+   "ran": 12,
+   "ok_lines": 11,
+   "fail": 0,
+   "error": 1,
+   "skipped": 0,
+   "result": "FAILED",
+   "recorded_by_c284": "12 tests, none skipped (CHECKS.json, 47eb65db)",
+   "note": "One error: test_practice_analysis_gives_every_table_of_the_specification reads every non-measured entry of the frozen evidence/LEDGER.json, which since 439dc0d5 (C284's answer to its closing review) holds the reviewer's practice attempts R01 and R02 beside P01 to P20; their directories lie under OntoKin-local/c284/review/attempts, not under C284_ATTEMPTS, so the test finds no ATTEMPT-RECORD.json for R01."
+  },
+  {
+   "name": "analysis, at the frozen revision, with a directory that holds all 22 practice attempts (links to P01-P20 and R01-R02)",
+   "command": "C284_ATTEMPTS=OntoKin-local/c285/requalification/c284-attempts-22 TMPDIR=<resolved> .venv/bin/python -I -B docs/engineering/route-comparison-c284/analysis/test_analyze.py -v",
+   "revision": "7ddba316",
+   "log": "OntoKin-local/c285/requalification/analysis-unit-22.log",
+   "log_sha256": "sha256:9c7109f094558a53e63769233a77bf02798fd4f609efd518acb48b1bcebd684a",
+   "ran": 12,
+   "ok_lines": 11,
+   "fail": 1,
+   "error": 0,
+   "skipped": 0,
+   "result": "FAILED",
+   "recorded_by_c284": "12 tests, none skipped (CHECKS.json, 47eb65db)",
+   "note": "One failure: the same test asserts 20 rows (assertEqual(len(rows), 20)) and the frozen ledger gives 22. The other 11 pass."
+  },
+  {
+   "name": "analysis, at 47eb65db (the revision of C284's recorded run), on this Mac",
+   "command": "C284_ATTEMPTS=OntoKin-local/c284/attempts TMPDIR=<resolved> .venv/bin/python -I -B <scratch detached worktree at 47eb65db>/docs/engineering/route-comparison-c284/analysis/test_analyze.py -v",
+   "revision": "47eb65db",
+   "log": "OntoKin-local/c285/requalification/analysis-unit-at-47eb65db.log",
+   "log_sha256": "sha256:5fd129b0a0bee6a1ed32661e689527a6e5e0c96db06e6e18feaae1403412ccf0",
+   "ran": 12,
+   "ok_lines": 12,
+   "fail": 0,
+   "error": 0,
+   "skipped": 0,
+   "result": "OK",
+   "recorded_by_c284": "12 tests, none skipped (CHECKS.json, 47eb65db)",
+   "note": "analysis/analyze.py, analysis/stats.py and analysis/test_analyze.py are byte-identical between 47eb65db and b6304a40 (git diff --stat empty); only evidence/LEDGER.json differs (R01, R02 added at 439dc0d5). The scratch worktree was removed after the run."
+  }
+ ]
+}
