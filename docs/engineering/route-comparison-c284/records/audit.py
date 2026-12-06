@@ -79,7 +79,7 @@ VERDICTS = {
     ("REQ-016", 2): (M, [S + "evidence/MEASURES.json"], ""),
     ("REQ-016", 3): (M, [S + "evidence/MEASURES.json"], "98,870 operations and 193,140 triangles"),
     ("REQ-016", 4): (M, [S + "evidence/PRESERVATION.json"], "nothing under ontokin/ changed"),
-    ("REQ-017", 1): (M, [S + "EFFORT.md", S + "evidence/EFFORT.json"], ""),
+    ("REQ-017", 1): (N, [S + "EFFORT.md", S + "evidence/EFFORT.json"], "each entry was written when its work ended, but several times were written ahead of the clock or estimated: E001-E006, E035, E036 and E037 were corrected from the session record and Git, each correction kept in corrected_from; E030-E034 carry minute-precision times without a note of how they were taken (the separate reviewer's finding F3)"),
     ("REQ-017", 2): (M, [S + "EFFORT.md"], ""),
     ("REQ-017", 3): (N, [S + "EFFORT.md"], "no preparation was abandoned; the probe's discarded scratch code is E005. The 20 practice attempts share one entry (E030), and each attempt's usage is in evidence/ATTEMPTS.json"),
     ("REQ-017", 4): (M, [S + "REPORT.md"], ""),

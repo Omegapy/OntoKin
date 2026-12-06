@@ -31,7 +31,8 @@ agree (`all_agree`). The raw records are archived in two places under one SHA-25
 **Line 4: failed, interrupted and capped attempts stay in the record.** No attempt failed, was
 interrupted or reached a ceiling. The ledger lists no refused launch and no interruption. Its counts
 (`started` 20, `by_use` planned 20) include every attempt the runner launched. A repeated attempt would
-be a new row; none was needed.
+be a new row; none was needed. The separate reviewer's two attempts (R01, R02; TASK-030) are rows of the same ledger, with the use
+`reviewer`; neither failed, was interrupted or reached a ceiling.
 
 **Line 5: every practice attempt is presented as practice.** Every table in the analysis is labelled
 `practice` ([evidence/ANALYSIS-PRACTICE.json](evidence/ANALYSIS-PRACTICE.json)). Under that label the

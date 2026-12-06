@@ -47,7 +47,8 @@ for the measured pilot is the decision's call, after the separate reviewer's che
   every practice case on both routes, `claude-opus-5-5` at effort `medium` through Claude Code 2.1.332.
   All 20 ended as `model_ended`, and the scorer judged all 20 successful. They are practice: they set the
   pilot's budgets ([WORKLOAD.md](WORKLOAD.md), [PILOT-PLAN.json](PILOT-PLAN.json)) and measure nothing.
-  Ten of the 30 authorized attempts remain, four of them for the reviewer.
+  The separate reviewer then ran two of its four (R01 and R02, [evidence/review/REVIEW.md](evidence/review/REVIEW.md)).
+  Eight of the 30 authorized attempts remain, and none is planned.
 - **The decision rule and the analysis** ([DECISION-RULE.md](DECISION-RULE.md),
   [ANALYSIS-SPEC.md](ANALYSIS-SPEC.md)). The owner adopted the complete rule at 04:30:18Z, as written at
   `c50fddd6`, and kept the construction's tool-call limit at 50
@@ -73,6 +74,9 @@ E003 overlaps the baseline run by four minutes, and E035's drafting ran while th
 | Shared | 95.0 | 8.4 | 0.0 | 13.0 | 66.6 | 183.0 |
 | All | 99.6 | 18.8 | 0.0 | 13.0 | 66.6 | 198.0 |
 
+Each total here rounds the sum of the unrounded entries. EFFORT.md adds the entries as rounded, so its totals
+can differ by a few tenths of a minute (for example 94.8 against 95.0).
+
 **What each assembly's preparation took on each route.** The record mostly does not split preparation by
 assembly. The routes' entries prepared both assemblies together:
 
@@ -93,7 +97,7 @@ support one.
 
 ## Repairs (REQ-018)
 
-From [REPAIRS.md](REPAIRS.md). Six repairs, none in the product: nothing under `ontokin/` changed
+From [REPAIRS.md](REPAIRS.md). Seven repairs, none in the product: nothing under `ontokin/` changed
 ([evidence/PRESERVATION.json](evidence/PRESERVATION.json)).
 
 | Assembly | Route | Repairs of the prepared object | Others |
@@ -104,31 +108,38 @@ From [REPAIRS.md](REPAIRS.md). Six repairs, none in the product: nothing under `
 | Lamp post | Blender/Python | 0 | none |
 | Both | OntoKin | none | R002: a fault of this scope's projects script, on its first run |
 | Both | Blender/Python | none | R003: the route check's record guard, on its first run; R004: a guard of the route's server, before its first run; R005: the parts library left untracked by a repository-wide ignore rule |
-| Both | shared | none | R006: the analysis stated the rule's judgements under the label `practice` |
+| Both | shared | none | R006: the analysis stated the rule's judgements under the label `practice`; R007: the reservation record's reading of the session record |
 
 **Beside C282 and C283's seven.** Those scopes needed seven repairs of their prepared objects: five for the
 car and two for the instrument enclosure (C283 DECISION.md). This scope's two new assemblies needed one
 across both routes: R001, on the lamp post's OntoKin project. It was made before the freeze and shown by
 its check (T2 in ROUTE-PREPARATION.md).
 
-**D283's two signs.** C283's decision named two signs of its third outcome: success that continues to
-require substantial object-specific repairs, and unreliable checking.
+**D283's two signs.** C283's decision named two things that would make its third outcome the right reading of a
+later result: "the next objects needing new surface repairs of their own before they pass", and "the decisive
+checks needing further correction after their use".
 
-- **Substantial object-specific repairs: not shown.** One repair of one prepared object on one route: a
-  number of divisions in the project, made with the existing product.
-- **Unreliable checking: not shown in a judged verdict, with corrections of the scope's own scripts on
-  record.** No verdict of the scorer changed: the scorer is unchanged since its tests, and the account
+- **New surface repairs of the next objects before they pass: shown once, on a small scale.** R001 is such a
+  repair. The lamp post's OntoKin project needed more divisions of its solids of revolution before it passed T2,
+  the deviation bound (6.24 mm against the unchanged 1.0 mm). It is the same kind as two of the seven that D283
+  counts: the cabin's divisions and the enclosure's 13 by 13 divisions. It concerned one of the two new objects,
+  on one route, and it was a setting of the prepared project made with the existing product before the freeze.
+  The workbench needed none on either route, and the Blender/Python route none. This report records the sign;
+  whether one such repair carries weight is for the decision record. The separate reviewer found this reading
+  (finding F1); an earlier text of this report said the sign was not shown.
+- **The decisive checks needing further correction after their use: not shown in a judged verdict, with
+  corrections of the scope's own scripts on record.** No verdict of the scorer changed: the scorer is unchanged since its tests, and the account
   recomputed every practice verdict to the same result. But four of the scope's own scripts needed
   correction before their results were used:
   - the projects script and the route check, each on its first run (R002, R003);
   - the analysis's wording under the label `practice` (R006);
   - the pattern by which the reservation record reads the session record, which while it was being
     written counted text that only named a program as a run of it. It is corrected in `records/closing.py`
-    and changed no result.
+    and changed no result (R007).
 
   The freeze's own check found the untracked parts library (R005). Each fault was found by a check of this
-  scope and corrected before the freeze it concerns, or, for R006, before the second freeze. The reviewer
-  judges whether this amounts to unreliable checking (REQ-026).
+  scope and corrected before the freeze it concerns, or, for R006, before the second freeze. The separate
+  reviewer judged this reading supported ([evidence/review/REVIEW.md](evidence/review/REVIEW.md), section 7).
 
 ## Phases beside their estimates (REQ-033)
 
@@ -203,6 +214,17 @@ reads it as a separate item. The practice figures in WORKLOAD.md set budgets and
 - **No claim about the routes.** These records claim no advantage of either route and no result on
   efficiency. The pilot itself can support only what DECISION-RULE.md sections 11 and 13 allow. With 30
   attempts per route it cannot show success non-inferiority at 5 points (section 10).
+- **The OntoKin route's help names the car.** Its `parametric` and `materials` topics, unchanged since C283
+  and frozen with the served hash, give examples from the car (`wheel_tire.tire.outer_radius`, the car's
+  paint) that do not exist in these projects. REFERENCE-COMPARISON.md does not say so. The separate reviewer
+  found it (F7); it is text, not a code path.
+- **The provenance of three records.** `evidence/BOUNDARY.json` (recorded at `5fd2219b`, with uncommitted
+  files) and `evidence/REFERENCES.json` (at `ba6c52de`) were recorded before the frozen runner (`0b18aabc`).
+  `evidence/ANALYSIS-PRACTICE.json` names `af00d6ce` as its code revision, though the code that wrote it was
+  committed later, in `7cdcff4d`. The records are kept as they were. The separate reviewer's runs at the
+  candidate reproduce all three (F6): the boundary held in each of its 161 cases (the recorded 173 include a
+  target that its run did not have), the 20 practice references gave identical GLBs, and the analysis was equal
+  in every field but its code revision.
 - **Deferred work.** Nothing that RH7 defers was started.
 
 ## In proportion (REQ-033)
@@ -219,8 +241,9 @@ The comparison's own tools serve these two assemblies and their tasks:
 
 ## What remains
 
-- TASK-030: the separate reviewer. It runs references and practice attempts on both routes within the four
-  attempts reserved for it, scores again, recomputes the hashes, and enters its acceptance in ADMISSION.json.
+- TASK-030: the separate reviewer's second reading of the corrections
+  ([evidence/review/RESPONSE.md](evidence/review/RESPONSE.md)), and the entry of its acceptance in ADMISSION.json
+  by a commit that changes nothing else.
 - TASK-031: the decision and the readiness statement.
 - TASK-032: integration under the lease.
 - TASK-033: the closing records.

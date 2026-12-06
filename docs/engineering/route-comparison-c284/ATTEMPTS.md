@@ -71,11 +71,11 @@ froze and C284 keeps (`FROZEN_SERVED_SHA256`); they are not changed here.
 
 ## What the practice shows, and what it does not
 
-On these practice cases, one attempt on each route, both routes succeeded on every kind. The OntoKin route took more
-calls, more time and many more tokens on every kind: in all, 2,490,830 counted tokens over its ten attempts against
-158,941 on the Blender/Python route. The Blender/Python route's prepared design (`assembly.py` with its named
-dimensions, and `route/parts.py` with one function for each part class) let each case be done with one or two edits
-and a submit. `WORKLOAD.md` gives the figures by route and kind.
+On these practice cases, one attempt on each route, both routes succeeded on every kind. The OntoKin route's ten
+attempts used 2,490,830 counted tokens in all, and the Blender/Python route's ten used 158,941. `WORKLOAD.md` gives
+the calls, times and tokens by route and kind. On the Blender/Python route, the prepared design (`assembly.py` with
+its named dimensions, and `route/parts.py` with one function for each part class) was edited once or twice in each
+case before the submit.
 
 This is practice and not a measurement. Each case ran once on each route, on practice variants only. No scored
 variant was given to a model, and no result here answers the comparison's question; the pilot (`PILOT-PLAN.json`)

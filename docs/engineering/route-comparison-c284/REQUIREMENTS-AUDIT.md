@@ -2,7 +2,7 @@
 
 TASK-029; DEC-020. Each acceptance line of TRD-20261205-8DCFA7C1 revision 2, as the requirements map ([REQUIREMENTS-MAP.json](REQUIREMENTS-MAP.json)) lists it, with its verdict and the record that shows it. Written by `records/audit.py`; `pending` marks a line whose task (named in the note) had not run when the audit was written, and the closing records replace it.
 
-Lines: 121. Met: 99. Met, with a note: 3. Not met: 0. Pending: 19.
+Lines: 121. Met: 98. Met, with a note: 4. Not met: 0. Pending: 19.
 
 
 ## REQ-001
@@ -147,7 +147,7 @@ Lines: 121. Met: 99. Met, with a note: 3. Not met: 0. Pending: 19.
 
 | Line | Acceptance | Task | Verdict | Record | Note |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | An effort record lists every piece of work with its route or the word shared, its category, its start, its end and who did it: the Director, a worker, the reviewer or the model. Each entry is written when its work ends. An entry whose time was not recorded as it went says so and gives no reconstructed figure. | TASK-005 | met | `EFFORT.md`, `evidence/EFFORT.json` |  |
+| 1 | An effort record lists every piece of work with its route or the word shared, its category, its start, its end and who did it: the Director, a worker, the reviewer or the model. Each entry is written when its work ends. An entry whose time was not recorded as it went says so and gives no reconstructed figure. | TASK-005 | met, with a note | `EFFORT.md`, `evidence/EFFORT.json` | each entry was written when its work ended, but several times were written ahead of the clock or estimated: E001-E006, E035, E036 and E037 were corrected from the session record and Git, each correction kept in corrected_from; E030-E034 carry minute-precision times without a note of how they were taken (the separate reviewer's finding F3) |
 | 2 | An entry that mixes categories or routes is split, or it names what it mixes. Review, records and administration of the scope are entered under a heading of their own and are added to no route's categories. | TASK-005 | met | `EFFORT.md` |  |
 | 3 | Preparation that was abandoned has an entry of its own with its cause, for example a discarded assembly, a discarded construction form or a part that had to be built again. Every practice attempt has an entry with its usage, whatever its outcome. | TASK-005 | met, with a note | `EFFORT.md` | no preparation was abandoned; the probe's discarded scratch code is E005. The 20 practice attempts share one entry (E030), and each attempt's usage is in evidence/ATTEMPTS.json |
 | 4 | The report gives the totals by route and category and, for each selected assembly and each route, what its preparation took. It divides no cost over assumed future tasks and draws no ratio that the recorded times do not support. | TASK-029 | met | `REPORT.md` |  |

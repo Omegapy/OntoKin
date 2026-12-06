@@ -4,7 +4,7 @@
   "REQ-006",
   "REQ-032"
  ],
- "candidate": "47eb65db84bbd1e79d8b81880a39913f0bbb8810",
+ "candidate": "a4855217d6e8e1bcc5b8747fe56c1db54d0b2910",
  "scored_variants": [
   "LP-S1",
   "LP-S2",
@@ -21,8 +21,14 @@
   "the scripted references of the scored variants (TASK-018, evidence/REFERENCES.json, references-1), with no model",
   "their second execution by the measures run N009 (TASK-019, MEASURES.md), with no model, disclosed"
  ],
+ "disclosed_uses": [
+  {
+   "use": "runner/test_boundary.py names one reserved declaration, tasks/reserved/WB-S2/declaration.json, among the targets that an attempt must not reach (its 'expected result' target, REQ-015 line 3): the test process reads its first non-empty line as the mark by which a leak would be recognized, and the unconfined control reaches the file. No model receives it, nothing runs on it, nothing was tuned on it, and evidence/BOUNDARY.json holds no 40-character window of it. The separate reviewer's run of the documented command did the same. Disclosed at the reviewer's finding F5; for the pilot a planted mark in a path like a reserved one would serve",
+   "requirement": "REQ-006: no test of the runner uses a scored variant; this is the one use, as a target and not as a task"
+  }
+ ],
  "ledger": {
-  "attempts": 20,
+  "attempts": 22,
   "on_a_scored_variant": []
  },
  "raw_attempts": [
@@ -165,6 +171,20 @@
    "set": "practice",
    "first_message_equals_a_scored_statement": false,
    "first_message_equals_its_statement": true
+  },
+  {
+   "attempt": "R01-WB-P5-ontokin",
+   "task": "WB-P5",
+   "set": "practice",
+   "first_message_equals_a_scored_statement": false,
+   "first_message_equals_its_statement": true
+  },
+  {
+   "attempt": "R02-WB-P5-blender",
+   "task": "WB-P5",
+   "set": "practice",
+   "first_message_equals_a_scored_statement": false,
+   "first_message_equals_its_statement": true
   }
  ],
  "scorer_tests": {
@@ -288,13 +308,24 @@
  "sessions": [
   {
    "session": "sha256 of the file name 3ed34cda2d4e094b",
-   "commands": 26,
+   "commands": 27,
    "by_program": {
     "attempt.sh or run.sh (the session's helpers around runner/run_attempt.py)": 7,
     "practice_examples.py": 2,
     "received.py": 5,
     "run_attempt.py": 5,
-    "test_scorer.py": 7
+    "test_scorer.py": 8
+   },
+   "naming_a_scored_variant": []
+  },
+  {
+   "session": "sha256 of the file name 080a754d5f8808eb",
+   "commands": 16,
+   "by_program": {
+    "practice_examples.py": 3,
+    "run_attempt.py": 6,
+    "scorer.py": 4,
+    "test_scorer.py": 3
    },
    "naming_a_scored_variant": []
   }

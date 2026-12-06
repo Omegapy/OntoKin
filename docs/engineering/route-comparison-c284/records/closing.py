@@ -224,7 +224,8 @@ def reservation(local: Path, sessions: list[Path]) -> dict:
     problems += [f"ledger: {a['id']} on {a['task']}" for a in ledger_rows if a["task"] in scored]
     measured = [a["id"] for a in ledger["attempts"] if a.get("use") == "measured"]
     attempts = []
-    for d in sorted((local / "attempts").iterdir()):
+    dirs = [local / "attempts"] + [local / "review/attempts"] * (local / "review/attempts").is_dir()
+    for d in sorted(x for root in dirs for x in root.iterdir()):
         g = d / "given.json"
         if not g.is_file():
             continue
@@ -264,6 +265,8 @@ def reservation(local: Path, sessions: list[Path]) -> dict:
             "scored_variants": sorted(scored),
             "permitted_executions": ["the scripted references of the scored variants (TASK-018, evidence/REFERENCES.json, references-1), with no model",
                                      "their second execution by the measures run N009 (TASK-019, MEASURES.md), with no model, disclosed"],
+            "disclosed_uses": [{"use": "runner/test_boundary.py names one reserved declaration, tasks/reserved/WB-S2/declaration.json, among the targets that an attempt must not reach (its 'expected result' target, REQ-015 line 3): the test process reads its first non-empty line as the mark by which a leak would be recognized, and the unconfined control reaches the file. No model receives it, nothing runs on it, nothing was tuned on it, and evidence/BOUNDARY.json holds no 40-character window of it. The separate reviewer's run of the documented command did the same. Disclosed at the reviewer's finding F5; for the pilot a planted mark in a path like a reserved one would serve",
+                                "requirement": "REQ-006: no test of the runner uses a scored variant; this is the one use, as a target and not as a task"}],
             "ledger": {"attempts": len(ledger_rows), "on_a_scored_variant": [a["id"] for a in ledger_rows if a["task"] in scored]},
             "raw_attempts": attempts,
             "scorer_tests": {"record": "evidence/SCORER-TESTS.json", "tasks": test_tasks},
@@ -320,19 +323,24 @@ def archive(local: Path, second: Path) -> dict:
 
 # --------------------------------------------------------------------------------------------------------- claims
 CLAIM = re.compile(r"\b(better|worse|cheaper|costlier|faster|slower|more reliable|less reliable|outperform\w*|costs? (?:less|more)|"
-                   r"more efficient|less efficient|superior|inferior|more expensive|less expensive|easier|harder)\b", re.I)
+                   r"more efficient|less efficient|superior|inferior|more expensive|less expensive|easier|harder|"
+                   r"more (?:calls|time|tokens)|fewer (?:calls|tokens)|less time|many more|quicker|beyond the [0-9.]+ threshold)\b", re.I)
+# Widened after the separate reviewer's finding F4: the comparative words of counts and times, and a reading of a
+# threshold, which the first pattern missed.
 # (file pattern, line text pattern or None, judgement). The first that matches a hit judges it.
 JUDGED = [
     (r".", r"performs better, costs less or is more reliable", "the requirement's own words (REQ-032), quoted where this search is described"),
     (r".", r"new or worse|new or worsened", "the checks' rule (a test failure new or worse than main's), not a route"),
     (r".", r"no cheaper route|states no judgement|no efficiency verdict", "says that the practice analysis gives no such judgement"),
-    (rf"^{S}/DECISION-RULE\.md$", r"practice|paired ratio of counted tokens", "the adopted rule (byte-identical since c50fddd6): section 10 plans the pilot's precision from the practice figures and says 'The practice is no measurement'; no route is said to perform better"),
+    (rf"^{S}/DECISION-RULE\.md$", r"practice|paired ratio of counted tokens", "the adopted rule (byte-identical since c50fddd6): section 10 plans the pilot's precision from the practice figures and says 'The practice is no measurement'; no route is said to perform better. Its sentence that the practice ratio 'lies far beyond the 1.43 threshold' is read, in DECISION.md, as precision planning only (the separate reviewer's finding F4); the frozen text is not changed"),
+    (rf"^{S}/WORKLOAD\.md$", r"leave room for more calls", "the construction limit's headroom on its other measures, not a comparison of the routes"),
     (rf"^{S}/DECISION-RULE\.md$", None, "the adopted rule's conditional wording: how a measured result would be judged, not a result"),
     (rf"^{S}/ANALYSIS-SPEC\.md$", None, "the analysis specification's wording of the rule's tables and judgements, not a result"),
     (rf"^{S}/analysis/.*\.py$", None, "the analysis code's names of the rule's judgements, not a result"),
     (rf"^{S}/REQUIREMENTS-MAP\.json$", None, "the requirement's own words"),
     (rf"^{S}/(REPORT|REQUIREMENTS-AUDIT|DECISION|REPAIRS)\.md$", r"no statement|finds no|search|states no|judgement|R006|not judged", "the records' account of this search and of repair R006"),
     (rf"^{S}/records/closing\.py$", None, "this search's own patterns"),
+    (rf"^{S}/evidence/review/", None, "the separate review's record and the answer to it: their quotations of the passages the review found (F4) and their judgements of this search"),
     (rf"^{S}/evidence/CLAIM-SEARCH\.json$", None, "this record"),
 ]
 SEARCHED_SUFFIXES = (".md", ".json", ".py", ".txt")
@@ -353,7 +361,8 @@ def claims() -> dict:
     unjudged = [h for h in hits if h["judgement"] is None]
     return {"schema": "ontokin.c284.claim-search/1", "requirements": ["REQ-020", "REQ-032"], "candidate": git("rev-parse", "HEAD"),
             "searched": {"files": len(files), "suffixes": list(SEARCHED_SUFFIXES), "under": S, "pattern": CLAIM.pattern},
-            "found_and_repaired_before": [{"repair": "R006", "what": "evidence/ANALYSIS-PRACTICE.json stated 'Blender/Python more efficient' in its four efficiency tables, and T7 and T8 stated the rule's judgements, under the label practice; the analysis now withholds every judgement under that label and the record was written again (REPAIRS.md)"}],
+            "found_and_repaired_before": [{"repair": "R006", "what": "evidence/ANALYSIS-PRACTICE.json stated 'Blender/Python more efficient' in its four efficiency tables, and T7 and T8 stated the rule's judgements, under the label practice; the analysis now withholds every judgement under that label and the record was written again (REPAIRS.md)"},
+                                          {"repair": "the separate reviewer's finding F4", "what": "ATTEMPTS.md said that the OntoKin route 'took more calls, more time and many more tokens on every kind' on the practice cases; it now gives the figures by route without comparison, and this search's pattern was widened to the comparative words of counts and times"}],
             "hits": hits, "unjudged": unjudged,
             "by_judgement": {j: sum(1 for h in hits if h["judgement"] == j) for j in sorted({h["judgement"] or "" for h in hits})},
             "holds": not unjudged}
