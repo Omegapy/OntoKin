@@ -1074,8 +1074,13 @@
     {
       "name": "freeze and admission checks after the permitted entry (TASK-011)",
       "command": "PATH=<kept client dir>:$PATH .venv/bin/python -B docs/engineering/route-comparison-c284/checks/freeze.py check --record docs/engineering/measured-pilot-c285/evidence/FREEZE-CHECK-PERMITTED.json; the same with checks/admission.py check",
-      "ran_utc": "2026-12-06T18:55:03Z",
-      "result": "passed: one difference (platform), permitted; 334 of 334 frozen files; one permitted change listed; the runner admits every scored variant; admission C284-ADMISSION-2 valid, no problems. git diff --stat b6304a40 -- docs/engineering/route-comparison-c284: FREEZE-CHANGES.json only"
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/measured-pilot-c285/evidence/FREEZE-CHECK-PERMITTED.json",
+        "docs/engineering/measured-pilot-c285/evidence/ADMISSION-CHECK-PERMITTED.json"
+      ],
+      "note": "Ran at 2026-12-06T18:55:03Z. One difference (platform), permitted; 334 of 334 frozen files; one permitted change listed; the runner admits every scored variant; admission C284-ADMISSION-2 valid, no problems. git diff --stat b6304a40 -- docs/engineering/route-comparison-c284: FREEZE-CHANGES.json only."
     }
   ],
   "completion": {
