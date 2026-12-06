@@ -65,6 +65,7 @@ route, for the Blender/Python route and for the parts that both share.
 | E037 | shared | review-records-administration | 2026-12-06T05:30:05Z | 2026-12-06T05:41:08Z | 11.1 | Director | TASK-027 to 029: preservation and outputs at the second freeze (N017); ORDER, RESERVATION (its session-record reading corrected twice), ARCHIVE and CLAIM-SEARCH; ACCOUNT.md and REPORT.md; CHECKS.json with the run at main's head and N002/N003 read back; REQUIREMENTS-AUDIT.md; the documentation and workflow checks | End estimated at writing; corrected at the next entry if it differs Corrected from 2026-12-06T05:30:05Z to 2026-12-06T05:50:00Z: The end was estimated when the entry was written and ran ahead of the clock (the separate reviewer's finding F3); the end here is the commit time of cfcd0d1c, which closed the work |
 | E038 | shared | review-records-administration | 2026-12-06T05:43:46Z | 2026-12-06T06:00:48Z | 17.0 | Reviewer | TASK-030: the separate reviewer in its own worktree and environment: references of the practice cases, practice attempts R01 and R02, re-scoring of the 20 attempts, the scorer's, runner's, boundary and analysis tests, the freeze and admission checks, the hashes, the product search, REVIEW.md and REVIEW-RESULTS.json | Times from REVIEW-RESULTS.json; the reviewer's own work |
 | E039 | shared | review-records-administration | 2026-12-06T05:41:08Z | 2026-12-06T06:04:47Z | 23.6 | Director | TASK-030: the reviewer's notice and brief; the answer to its findings: REPORT.md for F1, R007, ATTEMPTS.md, the claim search widened, the boundary use disclosed, the ledger's reviewer rows, notices N018 and N019, the reservation record with the reviewer's session | Overlaps E038: the Director waited while the reviewer ran, then checked each finding against the evidence |
+| E040 | shared | review-records-administration | 2026-12-06T06:04:47Z | 2026-12-06T06:10:22Z | 5.6 | Director | TASK-030/031: the second reading's request and merge; the acceptance entered in ADMISSION.json; DECISION.md with the verdicts by requirement and the proposal for the pilot; the audit, the report's result, the claim search, the README and the task record |  |
 
 Totals in minutes, by route and category (computed from the entries):
 
@@ -72,5 +73,5 @@ Totals in minutes, by route and category (computed from the entries):
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ontokin | 0.0 | 7.0 | 0.0 | 0.0 | 0.0 | 7.0 |
 | blender | 4.6 | 3.4 | 0.0 | 0.0 | 0.0 | 8.0 |
-| shared | 94.8 | 8.4 | 0.0 | 13.0 | 118.3 | 234.5 |
+| shared | 94.8 | 8.4 | 0.0 | 13.0 | 123.9 | 240.1 |
 <!-- effort-table:end -->

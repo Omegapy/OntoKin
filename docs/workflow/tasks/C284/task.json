@@ -1428,7 +1428,7 @@
         "TASK-026",
         "TASK-029"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/evidence/review/REVIEW.md",
         "docs/engineering/route-comparison-c284/evidence/review/REVIEW-RESULTS.json",
@@ -1450,7 +1450,12 @@
         "The review record, read against the acceptance lines of REQ-026.",
         "git show of the commit that enters the acceptance."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/evidence/review/REVIEW.md, REVIEW-RESULTS.json (1d3c342e, on cfcd0d1c): a fresh-context reviewer in its own worktree and .venv ran the practice references of both routes (20 cases, identical GLBs), practice attempts R01 and R02 (WB-P5 on each route, both successful, as P09 and P10), re-scored the 20 attempts (no difference), reran the scorer's 20 unit tests and 32 named cases, the runner's 24, boundary 3 and analysis 12 tests with none skipped, the freeze and admission checks, and the hashes of FREEZE.json and the ten scored variants; product search: no one-object code path. Not accepted: F1 mandatory, F2-F8 advisory",
+        "docs/engineering/route-comparison-c284/evidence/review/RESPONSE.md (439dc0d5): F1 corrected in REPORT.md (D283's first sign shown once, on a small scale), R007, ATTEMPTS.md and the claim search, the boundary test's use disclosed, provenance and help-text limits; ledger rows R01, R02 (22 started, 8 of 30 remaining); notices N018, N019",
+        "docs/engineering/route-comparison-c284/evidence/review/REVIEW-2.md, REVIEW-2-RESULTS.json (3a28176c, on 439dc0d5): F1-F7 closed, F8 recorded for DECISION.md, no new finding; accepts",
+        "docs/engineering/route-comparison-c284/ADMISSION.json: the acceptance entered by 986257d3, a commit that changes nothing else; the admission check stays valid"
+      ]
     },
     {
       "id": "TASK-031",
@@ -1465,7 +1470,7 @@
       "depends_on": [
         "TASK-030"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/DECISION.md"
       ],
@@ -1479,7 +1484,10 @@
       "verification": [
         "The decision record, read against the audit and the review record."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/DECISION.md: ready for the measured pilot; the reviewer's acceptance; the verdict on each of the 33 requirements (none unmet; the lines left are TASK-032/033's); one working day used of four; the readings of D283's first sign, DECISION-RULE.md sections 10 and 11; the proposal: the owner's selection, the authorization of the 60 measured attempts with their ceiling, the report the rule requires",
+        "docs/engineering/route-comparison-c284/REQUIREMENTS-AUDIT.md: 121 lines, 106 met, 11 met with a note, 0 not met, 4 pending on TASK-032 and TASK-033"
+      ]
     },
     {
       "id": "TASK-032",
@@ -1555,7 +1563,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-030: the separate reviewer in its own checkout and environment, within the 10 remaining practice attempts (4 for the reviewer): references and practice attempts on both routes, re-scoring, the hashes of the freeze and the scored variants, REVIEW.md, REVIEW-RESULTS.json and RESPONSE.md, and the acceptance entered in ADMISSION.json by its own commit; then TASK-031 to TASK-033.",
+  "next_action": "TASK-032: integration under the main integration lease against the observed head 6baa9228 (INTEGRATION.json, readback, the checks of the resulting main); then TASK-033, the closing records, the issue's closing and the lease's release.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/318",
   "sources": {
     "requirements": {

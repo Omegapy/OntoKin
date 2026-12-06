@@ -2,7 +2,7 @@
 
 TASK-029; DEC-020. Each acceptance line of TRD-20261205-8DCFA7C1 revision 2, as the requirements map ([REQUIREMENTS-MAP.json](REQUIREMENTS-MAP.json)) lists it, with its verdict and the record that shows it. Written by `records/audit.py`; `pending` marks a line whose task (named in the note) had not run when the audit was written, and the closing records replace it.
 
-Lines: 121. Met: 98. Met, with a note: 4. Not met: 0. Pending: 19.
+Lines: 121. Met: 106. Met, with a note: 11. Not met: 0. Pending: 4.
 
 
 ## REQ-001
@@ -18,7 +18,7 @@ Lines: 121. Met: 98. Met, with a note: 4. Not met: 0. Pending: 19.
 | Line | Acceptance | Task | Verdict | Record | Note |
 | ---: | --- | --- | --- | --- | --- |
 | 1 | The plan states the box in working days as a scope-control limit, with an estimate for each phase. The task record says how a working day is counted, and counts the days used. | TASK-001 | met | `docs/workflow/tasks/C284/PLAN.md`, `docs/workflow/tasks/C284/task.json` | task.json time_tallies: the definition, the phase estimates in hours and the days used |
-| 2 | When the box is exhausted before the closing review accepts, the scope closes under REQ-028, and no further work starts without the owner's recorded decision. | TASK-031 | pending | `DECISION.md` | decided at TASK-031; the box was not exhausted at the report |
+| 2 | When the box is exhausted before the closing review accepts, the scope closes under REQ-028, and no further work starts without the owner's recorded decision. | TASK-031 | met, with a note | `DECISION.md` | the box was not exhausted: the review accepted on the first working day of four (DECISION.md) |
 
 ## REQ-003
 
@@ -78,7 +78,7 @@ Lines: 121. Met: 98. Met, with a note: 4. Not met: 0. Pending: 19.
 | 1 | For each assembly a table sets the parts of the two routes side by side: each part's function, its parameters with their units, and what each route supplies for it. A part that one route lacks is listed with the reason and with what that route's agent has to do instead. | TASK-009 | met | `assemblies` |  |
 | 2 | For each task a check that depends on neither route's builder measures both starting states and finds the same parts, placements and dimensions within the tolerance that the frozen plan declares. | TASK-013 | met | `evidence/START-STATES.json` |  |
 | 3 | A search of the files that either route supplies finds no worked solution of a practice case or of a scored variant, and no function whose only use is one task. | TASK-013 | met | `REFERENCE-COMPARISON.md` | and evidence/WORKED-SOLUTIONS.json |
-| 4 | The reviewer of REQ-026 judges the equivalence of the parts as a separate item. | TASK-030 | pending | `evidence/review/REVIEW.md` | TASK-030 |
+| 4 | The reviewer of REQ-026 judges the equivalence of the parts as a separate item. | TASK-030 | met | `evidence/review/REVIEW.md`, `evidence/review/REVIEW-2.md` |  |
 
 ## REQ-010
 
@@ -87,7 +87,7 @@ Lines: 121. Met: 98. Met, with a note: 4. Not met: 0. Pending: 19.
 | 1 | The task statements are frozen files with recorded SHA-256, and the text of a task is the same for both routes. | TASK-010 | met | `MANIFEST.json` |  |
 | 2 | No identifier, file name, tool name or message that a model can see says whether an edit is expected to be rejected, and a route offers the same tools in every task. | TASK-007 | met | `PROTOCOL.md`, `evidence/MANIFEST-CHECK.json` |  |
 | 3 | A table sets the reference information of the two routes side by side by kind: how to inspect the design, how to change a dimension, how to place and to replace a part, how units are written, how a result is checked and submitted, and what a rejection means. Each kind is present for both routes, or its absence is explained by the route. | TASK-013 | met | `REFERENCE-COMPARISON.md` |  |
-| 4 | The reviewer of REQ-026 judges this equivalence and the absence of worked solutions as a separate item. | TASK-030 | pending | `evidence/review/REVIEW.md` | TASK-030 |
+| 4 | The reviewer of REQ-026 judges this equivalence and the absence of worked solutions as a separate item. | TASK-030 | met, with a note | `evidence/review/REVIEW.md`, `evidence/review/REVIEW-2.md` | the OntoKin route's help topics give the car's examples (F7), stated in REPORT.md's limits |
 
 ## REQ-011
 
@@ -158,7 +158,7 @@ Lines: 121. Met: 98. Met, with a note: 4. Not met: 0. Pending: 19.
 | ---: | --- | --- | --- | --- | --- |
 | 1 | A repairs record has one row for each repair: the route, the kind, the object or check, the cause, and where the repair is described. | TASK-005 | met | `REPAIRS.md` |  |
 | 2 | The report sets the number of object-specific repairs of each new assembly on each route beside the seven of C282 and C283. It says whether the preparation showed either of D283's two signs. | TASK-029 | met | `REPORT.md` |  |
-| 3 | The reviewer of REQ-026 searches the product for a code path that serves one object only and reports what it finds. A product change follows REQ-029. | TASK-030 | pending | `evidence/review/REVIEW.md` | TASK-030 |
+| 3 | The reviewer of REQ-026 searches the product for a code path that serves one object only and reports what it finds. A product change follows REQ-029. | TASK-030 | met | `evidence/review/REVIEW.md`, `evidence/review/REVIEW-2.md` |  |
 
 ## REQ-019
 
@@ -219,7 +219,7 @@ Lines: 121. Met: 98. Met, with a note: 4. Not met: 0. Pending: 19.
 
 | Line | Acceptance | Task | Verdict | Record | Note |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | The record names the freeze record with its SHA-256, lists each approved scored variant by its SHA-256, and gives the decision with a statement of what is admitted. It carries the dates of the owner's decisions under REQ-019 and REQ-022. The acceptance of the reviewer of REQ-026 is entered when that review has accepted, by a commit that changes nothing else. | TASK-026 | pending | `ADMISSION.json` | the reviewer's acceptance is entered at TASK-030 |
+| 1 | The record names the freeze record with its SHA-256, lists each approved scored variant by its SHA-256, and gives the decision with a statement of what is admitted. It carries the dates of the owner's decisions under REQ-019 and REQ-022. The acceptance of the reviewer of REQ-026 is entered when that review has accepted, by a commit that changes nothing else. | TASK-026 | met | `ADMISSION.json` | the acceptance entered by 986257d3, which changes nothing else |
 | 2 | Its limits name at least: two routes, one model, one client and one host; the number of assemblies and of scored variants; that the two routes deliver through different exporters, so that a difference belongs to the complete workflows; what the method cannot set or observe, the client's additions to a thread among them; that no OpenUSD-native route was assessed or compared; and that the pilot supports only what the decision rule says. | TASK-026 | met | `ADMISSION.json` |  |
 | 3 | The record says that no measured attempt has started, and that the pilot needs the owner's selection and an authorization of its own. | TASK-026 | met | `ADMISSION.json` |  |
 
@@ -227,28 +227,28 @@ Lines: 121. Met: 98. Met, with a note: 4. Not met: 0. Pending: 19.
 
 | Line | Acceptance | Task | Verdict | Record | Note |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | The reviewer runs, with the documented commands, the scripted reference of at least one practice case of each kind on each route. It launches at least one practice attempt of the model on each route within the allowance of REQ-019. Each run completes and is scored. | TASK-030 | pending | `evidence/review/REVIEW.md` | TASK-030 |
-| 2 | The reviewer scores every recorded practice attempt of the preparation again with the frozen scorer and obtains the recorded verdicts. It runs the scorer tests of REQ-013 and obtains the recorded results. Every difference is reported. | TASK-030 | pending | `evidence/review/REVIEW.md` | TASK-030 |
-| 3 | Where the reviewer's own attempt ends differently from the preparation's attempt on the same practice case, the review reports the difference as an observation of variability, and neither result is removed. | TASK-030 | pending | `evidence/review/REVIEW.md` | TASK-030 |
-| 4 | The reviewer computes the hashes of the freeze record and of every approved scored variant again and compares them with the admission record. It confirms from the records that no scored variant reached a model or a test, as REQ-006 requires, and it executes no scored variant itself. | TASK-030 | pending | `evidence/review/REVIEW.md` | TASK-030 |
-| 5 | The reviewer judges as separate items the equivalence of the parts (REQ-009), the equivalence of the reference information (REQ-010), the tested boundary (REQ-011), the scorer tests (REQ-013), the completeness of the decision rule (REQ-022) and the records of effort and repairs (REQ-017, REQ-018). | TASK-030 | pending | `evidence/review/REVIEW.md` | TASK-030 |
-| 6 | The reviewer is never the session that prepared the candidate. Its record names the inspected revision, its environment, what it ran, each finding with its severity, and whether it accepts. A mandatory finding is corrected and read again, or it is closed by the owner's recorded decision. | TASK-030 | pending | `evidence/review/REVIEW.md` | TASK-030 |
+| 1 | The reviewer runs, with the documented commands, the scripted reference of at least one practice case of each kind on each route. It launches at least one practice attempt of the model on each route within the allowance of REQ-019. Each run completes and is scored. | TASK-030 | met | `evidence/review/REVIEW.md`, `evidence/review/REVIEW-2.md` |  |
+| 2 | The reviewer scores every recorded practice attempt of the preparation again with the frozen scorer and obtains the recorded verdicts. It runs the scorer tests of REQ-013 and obtains the recorded results. Every difference is reported. | TASK-030 | met | `evidence/review/REVIEW.md`, `evidence/review/REVIEW-2.md` |  |
+| 3 | Where the reviewer's own attempt ends differently from the preparation's attempt on the same practice case, the review reports the difference as an observation of variability, and neither result is removed. | TASK-030 | met, with a note | `evidence/review/REVIEW.md`, `evidence/review/REVIEW-2.md` | no difference to report: the reviewer's two attempts on WB-P5 ended as the preparation's P09 and P10 |
+| 4 | The reviewer computes the hashes of the freeze record and of every approved scored variant again and compares them with the admission record. It confirms from the records that no scored variant reached a model or a test, as REQ-006 requires, and it executes no scored variant itself. | TASK-030 | met, with a note | `evidence/review/REVIEW.md`, `evidence/review/REVIEW-2.md`, `evidence/RESERVATION.json` | the boundary test's use of one reserved declaration as a target is disclosed (F5) |
+| 5 | The reviewer judges as separate items the equivalence of the parts (REQ-009), the equivalence of the reference information (REQ-010), the tested boundary (REQ-011), the scorer tests (REQ-013), the completeness of the decision rule (REQ-022) and the records of effort and repairs (REQ-017, REQ-018). | TASK-030 | met | `evidence/review/REVIEW.md`, `evidence/review/REVIEW-2.md` |  |
+| 6 | The reviewer is never the session that prepared the candidate. Its record names the inspected revision, its environment, what it ran, each finding with its severity, and whether it accepts. A mandatory finding is corrected and read again, or it is closed by the owner's recorded decision. | TASK-030 | met, with a note | `evidence/review/REVIEW.md`, `evidence/review/REVIEW-2.md`, `evidence/review/RESPONSE.md` | the one mandatory finding, F1, was corrected and read again |
 
 ## REQ-027
 
 | Line | Acceptance | Task | Verdict | Record | Note |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | A dated decision record gives the reviewer's acceptance, the verdict on each requirement of this document, and the readiness statement. | TASK-031 | pending | `DECISION.md` | TASK-031 |
-| 2 | For a ready comparison the record names, as a proposal, what the pilot's own requirements must settle: the owner's selection, the authorization of the measured attempts with their ceiling, and the report that the decision rule requires. | TASK-031 | pending | `DECISION.md` | TASK-031 |
+| 1 | A dated decision record gives the reviewer's acceptance, the verdict on each requirement of this document, and the readiness statement. | TASK-031 | met | `DECISION.md` |  |
+| 2 | For a ready comparison the record names, as a proposal, what the pilot's own requirements must settle: the owner's selection, the authorization of the measured attempts with their ceiling, and the report that the decision rule requires. | TASK-031 | met | `DECISION.md` |  |
 | 3 | STATUS, CURRENT and the report state the result and the next unmet gate. What follows is the owner's selection. | TASK-033 | pending | `STATUS.md`, `docs/workflow/CURRENT.json`, `REPORT.md` | TASK-033 |
 
 ## REQ-028
 
 | Line | Acceptance | Task | Verdict | Record | Note |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | The inspectable result reached so far is committed and preserved, and the closing records name each unmet requirement by its ID. | TASK-031 | pending | `DECISION.md` | TASK-031 |
+| 1 | The inspectable result reached so far is committed and preserved, and the closing records name each unmet requirement by its ID. | TASK-031 | met, with a note | `DECISION.md` | no miss: the result is committed and preserved, and no requirement is unmet |
 | 2 | Where an assembly could not be prepared on a route, the record says what failed, what was tried and what it took, and the report states this as a finding about that route's preparation. | TASK-031 | met | `REPORT.md` | both assemblies were prepared on both routes, so there is nothing to report under this line; DECISION.md (TASK-031) restates it |
-| 3 | No further practice attempt or working day is used without the owner's recorded decision. | TASK-031 | pending | `DECISION.md`, `OWNER-DECISIONS.md` | TASK-031 |
+| 3 | No further practice attempt or working day is used without the owner's recorded decision. | TASK-031 | met, with a note | `DECISION.md`, `OWNER-DECISIONS.md` | no miss; the eight remaining practice attempts are not used, and none is planned |
 
 ## REQ-029
 

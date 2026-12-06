@@ -3,7 +3,11 @@
 The report of TASK-029 (REQ-017, REQ-018, REQ-027, REQ-032, REQ-033), written on 2026-12-05 (America/Denver)
 by the scope's Director, the local agent session (Claude Code, `claude-opus-5-5`). Every figure below names
 its record. The requirements audit is [REQUIREMENTS-AUDIT.md](REQUIREMENTS-AUDIT.md). The decision follows
-the separate review in `DECISION.md` (TASK-031).
+the separate review in [DECISION.md](DECISION.md) (TASK-031).
+
+**The result.** The separate reviewer accepted on its second reading, and the comparison is ready for the
+measured pilot ([DECISION.md](DECISION.md)). No measured attempt has started. The next unmet gate is the
+owner's selection of the pilot as a task of its own.
 
 **Where things stand before the separate review.** The comparison is prepared, tried on practice cases and
 frozen. The frozen comparison is C284-FREEZE-2, in [FREEZE.json](FREEZE.json), built from `7cdcff4d`. The
@@ -241,9 +245,7 @@ The comparison's own tools serve these two assemblies and their tasks:
 
 ## What remains
 
-- TASK-030: the separate reviewer's second reading of the corrections
-  ([evidence/review/RESPONSE.md](evidence/review/RESPONSE.md)), and the entry of its acceptance in ADMISSION.json
-  by a commit that changes nothing else.
-- TASK-031: the decision and the readiness statement.
 - TASK-032: integration under the lease.
 - TASK-033: the closing records.
+
+Then the owner's selection of the measured pilot, which DECISION.md proposes.

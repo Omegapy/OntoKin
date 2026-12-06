@@ -29,6 +29,8 @@ of its own. No measured attempt is made here, and no scored variant is given to 
 | Preservation at the candidate and the kept outputs | `evidence/PRESERVATION.json`, `evidence/OUTPUTS.json`, `records/candidate.py` |
 | The order, reservation, archive and claim-search records named by the requirements map, and the account by REQ-020 | `evidence/ORDER.json`, `evidence/RESERVATION.json`, `evidence/ARCHIVE.json`, `evidence/CLAIM-SEARCH.json`, `records/closing.py`, `ACCOUNT.md` |
 | The checks and the requirements audit | `evidence/CHECKS.json`, `records/checks.py`, `REQUIREMENTS-AUDIT.md`, `records/audit.py` |
+| The report, the separate closing review and the answer to it | `REPORT.md`, `evidence/review/REVIEW.md`, `REVIEW-RESULTS.json`, `RESPONSE.md`, `REVIEW-2.md`, `REVIEW-2-RESULTS.json` |
+| The decision: readiness for the measured pilot, and the proposal for it | `DECISION.md` |
 | The scorer and its GLB reader | `scorer/scorer.py`, `scorer/glb_reader.py`; their unit tests `scorer/test_scorer.py`; the named practice examples `scorer/practice-examples/EXAMPLES.json` and their scripted client `scorer/practice_examples.py` |
 | The scripted references of all tasks on both routes | `references/run_references.py`; record `evidence/REFERENCES.json`; the results lie outside every checkout |
 | The limits measured during preparation | `checks/measures.py`; record `evidence/MEASURES.json`; account `MEASURES.md` |
