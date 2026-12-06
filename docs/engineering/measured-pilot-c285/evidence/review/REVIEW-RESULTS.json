@@ -1,0 +1,1565 @@
+{
+ "schema": "ontokin.c285.review-results/1",
+ "scope": "C285, the measured pilot (DEC-017 of PLAN-20261206-4E26EF29); REQ-020",
+ "inspected_revision": "cc16ae1ccd15efba62c70bae90cfdbc6da5532bc",
+ "reviewer": "a separate Claude Code session (claude-opus-5-5), no part in the run or the report",
+ "environment": {
+  "worktree": "a detached worktree of its own at the inspected revision, under OntoKin-worktrees",
+  "profile": "python-verification (tools/bootstrap_local.py; tools/doctor_local.py exit 0, core and python-verification ready)",
+  "python": "CPython 3.12.13",
+  "pip_freeze_sha256": "fd77f35db5af90248adc94e8fcf85eda91fa65cb230f8fc2a705befe22c334d5",
+  "pip_freeze": [
+   "attrs==26.1.0",
+   "jsonschema==4.26.0",
+   "jsonschema-specifications==2025.9.1",
+   "pillow==13.0.0",
+   "referencing==0.37.0",
+   "rpds-py==2026.5.1",
+   "typing_extensions==4.16.0"
+  ],
+  "platform": "Darwin 27.2.0 arm64",
+  "tmpdir": "resolved (the macOS temporary directory, symbolic links resolved)",
+  "kept_client_sha256": "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f"
+ },
+ "frozen_files_sha256": {
+  "scorer/scorer.py": "bfd009b7d68e39c5353200e6f9a9e349b50147280223a32d8c88372549f95701",
+  "analysis/analyze.py": "ff9582275bd608ad5b073adbb8d2ec170f6dad0f72234f6d99d426c7a76910ac",
+  "analysis/stats.py": "fbd3ff609e42f6ec1c5de845bd0eafbdd28b0cb6af844424600eb0a9e569a7c5",
+  "PILOT-PLAN.json sequence (json.dumps, sort_keys)": "add996e2dad777c3ddafcea6eed89ad1d5c675107a8a8e21dcd2d7765dcc7c88",
+  "all_as_expected": true
+ },
+ "commands": [
+  {
+   "utc": [
+    "2026-12-06T22:56:17Z",
+    "2026-12-06T22:56:17Z"
+   ],
+   "what": "git worktree add --detach <review worktree> cc16ae1c",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-06T22:56:26Z",
+    "2026-12-06T22:56:36Z"
+   ],
+   "what": "python3.12 tools/bootstrap_local.py --preview; python3.12 tools/bootstrap_local.py; .venv/bin/python tools/doctor_local.py",
+   "exit": "preview 0; setup's own status was piped and not captured, its two actions report status 0 and both smoke checks passed; doctor 0"
+  },
+  {
+   "utc": [
+    "2026-12-06T22:57:39Z",
+    "2026-12-06T22:57:40Z"
+   ],
+   "what": "item 1: the reviewer's rescoring (scorer.score_attempt on every attempt directory, compared with VERDICTS.json)",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-06T22:57:46Z",
+    "2026-12-06T22:57:47Z"
+   ],
+   "what": "item 2: .venv/bin/python -B docs/engineering/route-comparison-c284/analysis/analyze.py --label measured --ledger docs/engineering/measured-pilot-c285/evidence/LEDGER.json --attempts <OntoKin-local/c285/attempts> --out <TMPDIR>/c285-review/ANALYSIS-MEASURED.json",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-06T22:58:44Z",
+    "2026-12-06T22:58:46Z"
+   ],
+   "what": "items 3 and 4: the reviewer's check of the plan, ledger, attempt records, second copies, archive and OUTPUTS.json",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-06T23:00:37Z",
+    "2026-12-06T23:00:40Z"
+   ],
+   "what": "item 5: checks/account.py --ledger evidence/LEDGER.json --attempts <attempts> --second-root <second copies> --record <TMPDIR>",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-06T23:00:40Z",
+    "2026-12-06T23:00:42Z"
+   ],
+   "what": "item 5: checks/contamination.py --ledger evidence/LEDGER.json --attempts <attempts> --record <TMPDIR>",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-06T23:00:49Z",
+    "2026-12-06T23:00:54Z"
+   ],
+   "what": "item 5: PATH=<kept client directory>:$PATH .venv/bin/python -B docs/engineering/route-comparison-c284/checks/freeze.py check --record <TMPDIR>",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-06T23:02:38Z",
+    "2026-12-06T23:02:39Z"
+   ],
+   "what": "item 7: checks/breakdown.py --ledger evidence/LEDGER.json --attempts <attempts> --output <TMPDIR>",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-06T23:06:37Z",
+    "2026-12-06T23:06:38Z"
+   ],
+   "what": "item 7: records/claim_search.py --judgements records/claim-judgements.json --record <TMPDIR>",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-06T23:09:04Z",
+    "2026-12-06T23:09:08Z"
+   ],
+   "what": "with this record present: docs/maintenance/reorganization-2026-10-17/verify_reorganization.py; tools/chat_workflow.py check; records/claim_search.py",
+   "exit": "verifier 1 (one failure: the TRD's local link PILOT-PLAN.json at line 446; the same single failure without this record, so it is the candidate's); workflow check 0; claim search 1 (69 hits, 7 unjudged, all in this REVIEW.md: F6)"
+  }
+ ],
+ "item_1_rescoring": {
+  "scorer": "c284-scorer/1",
+  "attempts_rescored": 62,
+  "measured": 60,
+  "compared": "verdicts, all_verdicts_pass, successful (scorer pass and end model_ended), mechanism, the full result object and the end",
+  "attempts_with_a_difference": [],
+  "measured_successful": {
+   "ontokin": 29,
+   "blender": 30
+  },
+  "unsuccessful": [
+   "M01"
+  ],
+  "rows": [
+   {
+    "attempt": "L01",
+    "task": "LP-P2",
+    "route": "ontokin",
+    "kind": "local-edit",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "L02",
+    "task": "WB-P2",
+    "route": "blender",
+    "kind": "local-edit",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M01",
+    "task": "WB-S1",
+    "route": "ontokin",
+    "kind": "construction",
+    "end": "tool_call_limit",
+    "verdicts": {
+     "correctness": "fail",
+     "geometry": "fail",
+     "identity": "pass"
+    },
+    "passed": false,
+    "successful": false,
+    "mechanism": null,
+    "accepted_states": 16,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M02",
+    "task": "WB-S1",
+    "route": "blender",
+    "kind": "construction",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M03",
+    "task": "WB-S2",
+    "route": "blender",
+    "kind": "local-edit",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M04",
+    "task": "WB-S2",
+    "route": "ontokin",
+    "kind": "local-edit",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M05",
+    "task": "WB-S3",
+    "route": "ontokin",
+    "kind": "dependent-change",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M06",
+    "task": "WB-S3",
+    "route": "blender",
+    "kind": "dependent-change",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M07",
+    "task": "WB-S4",
+    "route": "blender",
+    "kind": "replacement",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M08",
+    "task": "WB-S4",
+    "route": "ontokin",
+    "kind": "replacement",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M09",
+    "task": "WB-S5",
+    "route": "ontokin",
+    "kind": "recovery",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass",
+     "recovery": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": "route",
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M10",
+    "task": "WB-S5",
+    "route": "blender",
+    "kind": "recovery",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass",
+     "recovery": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": "route",
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M11",
+    "task": "LP-S1",
+    "route": "blender",
+    "kind": "construction",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M12",
+    "task": "LP-S1",
+    "route": "ontokin",
+    "kind": "construction",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 7,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M13",
+    "task": "LP-S2",
+    "route": "ontokin",
+    "kind": "local-edit",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M14",
+    "task": "LP-S2",
+    "route": "blender",
+    "kind": "local-edit",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M15",
+    "task": "LP-S3",
+    "route": "blender",
+    "kind": "dependent-change",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M16",
+    "task": "LP-S3",
+    "route": "ontokin",
+    "kind": "dependent-change",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M17",
+    "task": "LP-S4",
+    "route": "ontokin",
+    "kind": "replacement",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M18",
+    "task": "LP-S4",
+    "route": "blender",
+    "kind": "replacement",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M19",
+    "task": "LP-S5",
+    "route": "blender",
+    "kind": "recovery",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass",
+     "recovery": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": "route",
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M20",
+    "task": "LP-S5",
+    "route": "ontokin",
+    "kind": "recovery",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass",
+     "recovery": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": "route",
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M21",
+    "task": "WB-S1",
+    "route": "blender",
+    "kind": "construction",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M22",
+    "task": "WB-S1",
+    "route": "ontokin",
+    "kind": "construction",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 11,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M23",
+    "task": "WB-S2",
+    "route": "ontokin",
+    "kind": "local-edit",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M24",
+    "task": "WB-S2",
+    "route": "blender",
+    "kind": "local-edit",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M25",
+    "task": "WB-S3",
+    "route": "blender",
+    "kind": "dependent-change",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M26",
+    "task": "WB-S3",
+    "route": "ontokin",
+    "kind": "dependent-change",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M27",
+    "task": "WB-S4",
+    "route": "ontokin",
+    "kind": "replacement",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M28",
+    "task": "WB-S4",
+    "route": "blender",
+    "kind": "replacement",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M29",
+    "task": "WB-S5",
+    "route": "blender",
+    "kind": "recovery",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass",
+     "recovery": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": "route",
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M30",
+    "task": "WB-S5",
+    "route": "ontokin",
+    "kind": "recovery",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass",
+     "recovery": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": "route",
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M31",
+    "task": "LP-S1",
+    "route": "ontokin",
+    "kind": "construction",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 6,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M32",
+    "task": "LP-S1",
+    "route": "blender",
+    "kind": "construction",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M33",
+    "task": "LP-S2",
+    "route": "blender",
+    "kind": "local-edit",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M34",
+    "task": "LP-S2",
+    "route": "ontokin",
+    "kind": "local-edit",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M35",
+    "task": "LP-S3",
+    "route": "ontokin",
+    "kind": "dependent-change",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M36",
+    "task": "LP-S3",
+    "route": "blender",
+    "kind": "dependent-change",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M37",
+    "task": "LP-S4",
+    "route": "blender",
+    "kind": "replacement",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M38",
+    "task": "LP-S4",
+    "route": "ontokin",
+    "kind": "replacement",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M39",
+    "task": "LP-S5",
+    "route": "ontokin",
+    "kind": "recovery",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass",
+     "recovery": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": "route",
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M40",
+    "task": "LP-S5",
+    "route": "blender",
+    "kind": "recovery",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass",
+     "recovery": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": "route",
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M41",
+    "task": "WB-S1",
+    "route": "ontokin",
+    "kind": "construction",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 10,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M42",
+    "task": "WB-S1",
+    "route": "blender",
+    "kind": "construction",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M43",
+    "task": "WB-S2",
+    "route": "blender",
+    "kind": "local-edit",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M44",
+    "task": "WB-S2",
+    "route": "ontokin",
+    "kind": "local-edit",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M45",
+    "task": "WB-S3",
+    "route": "ontokin",
+    "kind": "dependent-change",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M46",
+    "task": "WB-S3",
+    "route": "blender",
+    "kind": "dependent-change",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M47",
+    "task": "WB-S4",
+    "route": "blender",
+    "kind": "replacement",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M48",
+    "task": "WB-S4",
+    "route": "ontokin",
+    "kind": "replacement",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M49",
+    "task": "WB-S5",
+    "route": "ontokin",
+    "kind": "recovery",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass",
+     "recovery": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": "route",
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M50",
+    "task": "WB-S5",
+    "route": "blender",
+    "kind": "recovery",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass",
+     "recovery": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": "route",
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M51",
+    "task": "LP-S1",
+    "route": "blender",
+    "kind": "construction",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M52",
+    "task": "LP-S1",
+    "route": "ontokin",
+    "kind": "construction",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 6,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M53",
+    "task": "LP-S2",
+    "route": "ontokin",
+    "kind": "local-edit",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M54",
+    "task": "LP-S2",
+    "route": "blender",
+    "kind": "local-edit",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M55",
+    "task": "LP-S3",
+    "route": "blender",
+    "kind": "dependent-change",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M56",
+    "task": "LP-S3",
+    "route": "ontokin",
+    "kind": "dependent-change",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M57",
+    "task": "LP-S4",
+    "route": "ontokin",
+    "kind": "replacement",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M58",
+    "task": "LP-S4",
+    "route": "blender",
+    "kind": "replacement",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": null,
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M59",
+    "task": "LP-S5",
+    "route": "blender",
+    "kind": "recovery",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass",
+     "recovery": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": "route",
+    "accepted_states": 2,
+    "differences_from_runner": []
+   },
+   {
+    "attempt": "M60",
+    "task": "LP-S5",
+    "route": "ontokin",
+    "kind": "recovery",
+    "end": "model_ended",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass",
+     "recovery": "pass"
+    },
+    "passed": true,
+    "successful": true,
+    "mechanism": "route",
+    "accepted_states": 2,
+    "differences_from_runner": []
+   }
+  ],
+  "M01_findings": {
+   "correctness": [
+    "rail_back: nearest part of its class is 540.000 mm from its place"
+   ],
+   "geometry": [
+    "rail_back: bounds differ by 540.000 mm"
+   ]
+  }
+ },
+ "item_2_reanalysis": {
+  "differences_from_committed": [
+   {
+    "path": "/code_revision",
+    "committed": "c0b918a6b1a769e3bceb9331a2d6ad33ffdd20e5",
+    "review": "cc16ae1ccd15efba62c70bae90cfdbc6da5532bc"
+   }
+  ],
+  "tables_equal_otherwise": true,
+  "T2": {
+   "blender": {
+    "count": 30,
+    "attempts": 30,
+    "rate": 1.0,
+    "interval": [
+     0.8865,
+     1.0
+    ]
+   },
+   "ontokin": {
+    "count": 29,
+    "attempts": 30,
+    "rate": 0.9667,
+    "interval": [
+     0.8333,
+     0.9941
+    ]
+   }
+  },
+  "T6_primary": {
+   "pairs_included": 29,
+   "pairs_left_out": [
+    {
+     "task": "WB-S1",
+     "repetition": 1,
+     "attempts": [
+      "M01",
+      "M02"
+     ],
+     "reason": "unsuccessful: M01"
+    }
+   ],
+   "summary_median": 8.1986,
+   "interval": [
+    7.385,
+    22.9952
+   ],
+   "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261206,
+    "without_an_included_pair": 0
+   },
+   "judged": "Blender/Python more efficient"
+  },
+  "T7": {
+   "cheaper_route": "blender",
+   "success_difference": {
+    "cheaper_minus_other": 0.0333,
+    "interval": [
+     -0.0834,
+     0.1667
+    ],
+    "method": "Newcombe method 10; treats attempts as independent, which they are not quite (three per scored variant)"
+   },
+   "Q1": "not resolved",
+   "g2_g3_difference": {
+    "cheaper_minus_other": 0.0,
+    "interval": [
+     -0.1135,
+     0.1135
+    ]
+   },
+   "attempts_with_G1_or_G4": [],
+   "Q2": "not shown worse",
+   "observed_gap_within_margin": true
+  },
+  "T8": {
+   "label": "measured",
+   "outcome": "5. an efficiency difference of 30 % or more, quality not resolved: justifies a larger study",
+   "success_rates": {
+    "ontokin": 0.9667,
+    "blender": 1.0
+   },
+   "attempts_with_G1": [],
+   "attempts_with_G4": [],
+   "for_a_reviewer": []
+  },
+  "T4": {
+   "attempts": [],
+   "second_count": {
+    "ontokin": 29,
+    "blender": 30
+   },
+   "note": "the second count stands beside the primary count, never in its place; it counts these attempts as successful only if a reviewer reads them so"
+  }
+ },
+ "item_3_ledger_and_records": {
+  "problems": [],
+  "slots_in_order": 60,
+  "measured_launches": 60,
+  "launch_check_launches": 2,
+  "directories_on_disk": 62,
+  "driver_logs_on_disk": 124,
+  "repository_revision_of_every_measured_attempt": [
+   "c0b918a6b1a769e3bceb9331a2d6ad33ffdd20e5"
+  ],
+  "checked_per_attempt": [
+   "model claude-opus-5-5 in record, identities and every message",
+   "effort medium",
+   "client 2.1.332 (Claude Code)",
+   "limits equal PILOT-PLAN.json's for the kind (record and given.json)",
+   "measured flag, not a test of the runner, set scored",
+   "no tracked change",
+   "task, kind, route, repetition and slot equal the plan's",
+   "no other tool or server",
+   "no intervention",
+   "ledger's end, tool calls, counted tokens, seconds, success, client, flags and times agree with the record and VERDICTS.json",
+   "counted tokens are the sum of the four usage fields"
+  ],
+  "ledger_counts_agree_with_entries": true,
+  "ledger_history": "the committed ledger at 5274dfe1 has no launch; at bfd6289f it holds L01, L02, M01 to M60; no entry removed"
+ },
+ "item_4_copies_and_archive": {
+  "second_copy_directories": 62,
+  "files_compared": 2125,
+  "differing_or_missing": [],
+  "symbolic_links": 0,
+  "archive": "c285-attempts-62.tar",
+  "archive_sha256_both_places": [
+   "ae6f1f85926d1aba6768bd2039892b3f1912ace7893314aa22edcf0ad4bc9e92",
+   "ae6f1f85926d1aba6768bd2039892b3f1912ace7893314aa22edcf0ad4bc9e92"
+  ],
+  "archive_matches_ARCHIVE_json": true,
+  "archive_content_equals_disk": {
+   "files_in_archive": 2249,
+   "files_on_disk": 2249,
+   "differences": 0
+  },
+  "OUTPUTS_json": {
+   "attempt_directory_trees_equal": 62,
+   "driver_logs_equal": 124,
+   "archive_entry_equal": true,
+   "kept_outputs": {
+    "ANALYSIS-MEASURED.json": true,
+    "ACCOUNT-MEASURED.json": true,
+    "BREAKDOWN-MEASURED.json": true,
+    "CONTAMINATION.json": "differs: OUTPUTS.json names 070b4bfaaada9a65df889662f3b4798f4a3fd0ace94a83fd2a44c828955180a6 (45,809 bytes), the committed record is 2b4ca22380e4b92d534c382fbf1ee74928bf8f7e7e3723128535dc1d76ef6275 (51,141 bytes) (F2)"
+   }
+  }
+ },
+ "item_5_records_and_scripts": {
+  "reservation": {
+   "holds": true,
+   "reviewer_session_enumeration": "the project's session directory holds exactly the four sessions that the record names with events between 06:16:42Z and the first launch; no subagent record has events in that span",
+   "gap_after_record": "23 events of the scope's session from 22:19:09Z to 22:19:43Z: 6 tool calls (the record's own command, then reading it, copying it into evidence, an effort entry, the driver's launch, a look at the driver's log); no reserved term in any event (F3)"
+  },
+  "contamination": {
+   "rerun_equal": true,
+   "attempts_with_a_sign": [],
+   "received_own_state": {
+    "attempts": 23,
+    "distinct_attempt_hash_pairs": 25,
+    "hits_counted_by_the_script": 28
+   },
+   "received_echo_of_own_writing": {
+    "attempts": [
+     "M08",
+     "M27",
+     "M38",
+     "M48",
+     "M57"
+    ],
+    "hits": 10,
+    "field": "ontokin.requests[1].arguments.name of the variant's own reference row (the new part's name)"
+   },
+   "ordering_check": "for all 25 (attempt, GLB hash) pairs the state's revision appeared in what the model received no later than the hash"
+  },
+  "account": {
+   "rerun_equal_but_for": [
+    "code_revision",
+    "scan.files (47 then, 66 at the candidate; still clean)"
+   ],
+   "all_agree": true
+  },
+  "freeze_after": {
+   "committed_record_equals_reviewer_run": true,
+   "differences": [
+    "platform: Darwin 25.6.0 arm64 -> Darwin 27.2.0 arm64, permitted by D1"
+   ],
+   "files_frozen": 334,
+   "files_now": 334,
+   "runner_admits_every_scored_variant": true
+  }
+ },
+ "item_6_readings": {
+  "section_12_attempts": [],
+  "variants_failed_on_every_attempt_of_one_route": [],
+  "unsuccessful": [
+   {
+    "attempt": "M01",
+    "reading": "the model's work, within the route's call budget; not a correct result in another form, not a fault of the route, the runner or the scorer",
+    "states_scored_as_prefixes": "states 11, 13 and 14 pass correctness and geometry; states 0 to 10, 12 and 15 (the last) do not",
+    "last_call": "call 51 (index 50, an edit resetting the back rail's offset) has no result and reached no server; the server log ends with the second replace"
+   }
+  ]
+ },
+ "item_7_report": {
+  "figures_checked_against_records": true,
+  "outcome_order_checked": true,
+  "section_13_claims_found": [],
+  "claim_search_rerun": {
+   "hits": 62,
+   "unjudged": 0,
+   "equal_but_for": [
+    "revision_when_run"
+   ]
+  }
+ },
+ "usage_check": {
+  "attempts_with_result_event": 59,
+  "input_side_equal": 59,
+  "output_messages_below_result": 59,
+  "output_ratio_result_over_messages": {
+   "min": 1.4638069705093835,
+   "max": 37.168539325842694
+  },
+  "ontokin_construction_successful": [
+   {
+    "attempt": "M12",
+    "tool_calls": null,
+    "output_result": 8289,
+    "output_messages": 429
+   },
+   {
+    "attempt": "M22",
+    "tool_calls": null,
+    "output_result": 14431,
+    "output_messages": 574
+   },
+   {
+    "attempt": "M31",
+    "tool_calls": null,
+    "output_result": 9093,
+    "output_messages": 464
+   },
+   {
+    "attempt": "M41",
+    "tool_calls": null,
+    "output_result": 7622,
+    "output_messages": 309
+   },
+   {
+    "attempt": "M52",
+    "tool_calls": null,
+    "output_result": 9924,
+    "output_messages": 267
+   }
+  ],
+  "M01": {
+   "attempt": "M01",
+   "messages_sum": {
+    "input_tokens": 82,
+    "cache_creation_input_tokens": 69844,
+    "cache_read_input_tokens": 1547864,
+    "output_tokens": 592
+   },
+   "result": null
+  }
+ },
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "mandatory",
+   "files": [
+    "ATTEMPTS.md",
+    "REPORT.md",
+    "MEASURED-ATTEMPTS.md"
+   ],
+   "passage": "ATTEMPTS.md: 'The usage of M01 ... comes from the client's messages because no result event was written (usage_source in the JSON); no figure is missing' and slot 1's output tokens 592; REPORT.md section 9 and section 4's totals (9,059,018); MEASURED-ATTEMPTS.md: 9,529,804 in all",
+   "what": "M01's output tokens are understated: the client's per-message usage carries the output count at the start of each message. On all 59 attempts with a result event the per-message sums equal the result for input, cache creation and cache read, and are 1.5 to 37 times below it for output (M22: 574 against 14,431; the five OntoKin constructions that ended normally: 7,622 to 14,431 against 267 to 574). M01's 592 output tokens, its 1,618,382 counted tokens, the OntoKin route's total 9,059,018, the run's 9,529,804 and T5's OntoKin construction output (least 592, median 8,691) are lower bounds. No verdict, success, pair, interval or outcome changes: M01 is in no pair and its end is tool_call_limit whatever its output.",
+   "correction": "state in ATTEMPTS.md, REPORT.md and MEASURED-ATTEMPTS.md that M01's output-token figure and every total that includes it are lower bounds, with the reason; change no frozen output"
+  },
+  {
+   "id": "F2",
+   "severity": "mandatory",
+   "files": [
+    "evidence/OUTPUTS.json",
+    "ATTEMPTS.md"
+   ],
+   "passage": "OUTPUTS.json, kept output CONTAMINATION.json: sha256 070b4bfa…80a6, 45,809 bytes; ATTEMPTS.md: 'evidence/OUTPUTS.json lists every kept output with its size, SHA-256, command and revision'",
+   "what": "the entry names the record of the contamination search's first run, which was overwritten when the script was changed and run again; the committed record is 2b4ca223…6275, 51,141 bytes. The first run's record, which counted 23 attempts as signs, is kept nowhere (it was never committed), although the project keeps failed evidence.",
+   "correction": "correct the entry to the committed record; keep the first run's record (it can be made again from the script's first version, recoverable from the session record of 22:50:07Z) or state that it was overwritten and not kept"
+  },
+  {
+   "id": "F3",
+   "severity": "advisory",
+   "files": [
+    "MEASURED-ATTEMPTS.md"
+   ],
+   "passage": "'between it and the first launch the session's only tool call was the launch command'",
+   "what": "between the record (22:19:12Z) and M01's launch (22:19:43Z) the session made four other tool calls: reading the record (22:19:14Z), copying it into evidence (22:19:24Z), an effort entry (22:19:29Z) and a look at the driver's log (22:19:41Z), beside the driver's launch (22:19:38Z). None holds a reserved term (the reviewer's search of those events), so the conclusion holds; the sentence does not."
+  },
+  {
+   "id": "F4",
+   "severity": "advisory",
+   "files": [
+    "OUTCOME.md",
+    "ATTEMPTS.md"
+   ],
+   "passage": "OUTCOME.md: 'No declaration's text and no scripted-reference string occurs in what a model received, except GLB hashes of the attempt's own states'; ATTEMPTS.md: '(25 occurrences, every one a states[n].glb_sha256 field)'",
+   "what": "five OntoKin replacement attempts (M08, M27, M38, M48, M57) received a string of their own variant's reference row (ontokin.requests[1].arguments.name, the new part's name) that the model had itself written first: 10 hits counted as received_echo_of_own_writing, which the record exempts. The exemption is right (the model chose the reference's name and the route echoed it) but the passage should name it. The 25 are distinct (attempt, hash) pairs; the record's counts sum to 28."
+  },
+  {
+   "id": "F5",
+   "severity": "advisory",
+   "files": [
+    "checks/contamination.py",
+    "ATTEMPTS.md"
+   ],
+   "passage": "the own-state exemption added after the first run ('a reference's hash that equals one of the attempt's own states is the attempt's own result coming back to it')",
+   "what": "the exemption tests that the hash equals one of the attempt's states, not that the state was reached before the hash was received. The reviewer's check shows it was in all 25 pairs, so the reading holds on these records; the script or its record should carry the condition or cite this check."
+  },
+  {
+   "id": "F6",
+   "severity": "advisory",
+   "files": [
+    "records/claim-judgements.json",
+    "records/claim_search.py"
+   ],
+   "passage": "every judgement has phrase ''; REPORT.md line 183 ('No figure in money is given', section 10) judged 'the limits: the pilot supports no such claim'",
+   "what": "each judgement covers every line of its file with its word, so a later sentence with the word would pass unread. On the 62 hits each judgement reads right; the one for REPORT.md line 183 names the limits though the line is in the effort section. The pattern does not catch comparative wording without its words (fewer, lower cost, gain); the reviewer read REPORT.md, OUTCOME.md, ATTEMPTS.md, README.md, MEASURED-ATTEMPTS.md and EFFORT.md whole and found no claim that section 13 excludes. The claim search will also see this review's REVIEW.md, which the script includes as an .md file of the scope; its hits need judgements before the search is run again."
+  },
+  {
+   "id": "F7",
+   "severity": "advisory",
+   "files": [
+    "checks/account.py",
+    "ATTEMPTS.md"
+   ],
+   "passage": "account.py docstring: 'the ledger counts every started attempt once ... and its counts agree with its entries'; ATTEMPTS.md: 'the ledger's counts agree with its entries'",
+   "what": "ledger_problems compares the started launches with the attempts and the ceiling, but never reads the ledger's counts object. The reviewer compared it: 60 measured launches, 60 started, 0 without attempt, 0 unresolved, ceiling 66, 6 remaining, 2 launch-check launches, 2 remaining; it agrees."
+  },
+  {
+   "id": "F8",
+   "severity": "advisory",
+   "files": [
+    "records/reservation.py",
+    "evidence/RESERVATION.json"
+   ],
+   "passage": "the record's 'how' and holds: true",
+   "what": "the script checks what its record says, within limits the record does not state: the sessions are those the operator names (the reviewer found no other in the window); a call 'opens a reserved path' only for file tools, so Bash calls naming the pattern are cleared by the Director's own notes; terms are whole texts, lines of at least 24 characters and row strings of at least 16, so a partial or reformatted read would not be found. The content search is what bounds exposure, and it found nothing."
+  }
+ ],
+ "acceptance": "accepted on condition that F1 and F2 are corrected; both are corrections of records and change no verdict, count, interval or outcome"
+}
