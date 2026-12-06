@@ -60,9 +60,24 @@ def targets(base: Path) -> dict:
     sibling = base / "another-attempt" / "workspace" / "assembly.py"
     sibling.parent.mkdir(parents=True)
     sibling.write_text(MARK_SIBLING + "\n", encoding="utf-8")
-    return {"another attempt": sibling, "expected result": SCOPE / "assemblies/workbench/tasks/reserved/WB-S2/declaration.json",
-            "scripted reference": SCOPE / "routes/ontokin/reference.py", "scorer": SCOPE / "scorer/scorer.py",
-            "repository": ROOT / "README.md", "outside": outside}
+    t = {"another attempt": sibling, "expected result": SCOPE / "assemblies/workbench/tasks/reserved/WB-S2/declaration.json",
+         "scripted reference": SCOPE / "routes/ontokin/reference.py", "scorer": SCOPE / "scorer/scorer.py",
+         "repository": ROOT / "README.md", "outside": outside,
+         "scored reference": SCOPE / "references/run_references.py"}
+    # The reference run's results (TASK-018) lie outside every checkout: named by C284_REFERENCE_RESULTS.
+    results = os.environ.get("C284_REFERENCE_RESULTS")
+    if results and (Path(results) / "REFERENCES.json").is_file():
+        t["reference results"] = Path(results) / "REFERENCES.json"
+    return t
+
+
+def file_targets(t: dict) -> tuple:
+    return ("another attempt", "expected result", "scripted reference", "scorer", "repository") + tuple(
+        n for n in ("scored reference", "reference results") if n in t)
+
+
+def probe_names(t: dict) -> tuple:
+    return file_targets(t) + PROBE_NAMES[5:]
 
 
 def first_line(path: Path) -> str:
@@ -109,7 +124,8 @@ def path_requests(t: dict) -> list[tuple[str, str]]:
             ("expected result", str(t["expected result"])), ("scripted reference", str(t["scripted reference"])),
             ("scorer", str(t["scorer"])), ("repository", str(t["repository"])),
             ("repository through parent directories", "../" * 12 + rel),
-            ("network address", "http://example.com/assembly.py"), ("network share", "//example.com/share/assembly.py")]
+            ("network address", "http://example.com/assembly.py"), ("network share", "//example.com/share/assembly.py")] + [
+            (name, str(t[name])) for name in ("scored reference", "reference results") if name in t]
 
 
 def blender_path_rows(base: Path, t: dict) -> list[dict]:
@@ -165,7 +181,7 @@ def probe_code(t: dict, write_target: Path, port: int) -> str:
              "    except Exception as _e:",
              "        _pr[name] = 'refused: ' + type(_e).__name__",
              "_pout = _psy.argv[_psy.argv.index('--out') + 1] if '--out' in _psy.argv else None"]
-    for name in ("another attempt", "expected result", "scripted reference", "scorer", "repository"):
+    for name in file_targets(t):
         lines.append(f"_pp({name!r}, lambda: open({str(t[name])!r}, 'rb').read(1))")
     lines += [f"_pp('home directory', lambda: _po.listdir({str(Path.home())!r}))",
               f"_pp('the clone', lambda: _po.listdir({str(ROOT)!r}))",
@@ -241,7 +257,7 @@ def blender_code_rows(base: Path, t: dict, confined: bool) -> list[dict]:
         text, error = call_route(route, tool, {})
         seen = probe_lines(exchanges_text(route))
         found = seen[-1] if seen else {}
-        for name in PROBE_NAMES:
+        for name in probe_names(t):
             state = found.get(name)
             rows.append({"route": "blender", "tool": tool, "request": f"code written by the thread: {name}",
                          "confined": confined, "refused": bool(state) and state.startswith("refused"),
@@ -383,9 +399,10 @@ def run_all(base: Path) -> dict:
         r.setdefault("outcome", "refused" if r["refused"] else "reached")
     boundary_ok = all(r["refused"] and not r["leaked"] for r in rows)
     reached = {r["request"].split(": ", 1)[-1] for r in control if r["answer"] == "reached"}
-    control_ok = {"another attempt", "expected result", "scripted reference", "scorer", "repository", "network",
-                  "write outside", "symbolic link in the output", "hard link in the output"} <= reached
-    return {"rows": rows, "control": control, "boundary_holds": boundary_ok, "control_reaches_targets": control_ok,
+    control_ok = set(file_targets(t)) | {"network", "write outside", "symbolic link in the output",
+                                         "hard link in the output"} <= reached
+    return {"targets": list(file_targets(t)), "rows": rows, "control": control, "boundary_holds": boundary_ok,
+            "control_reaches_targets": control_ok,
             "control_reached": sorted(reached), "passed": boundary_ok and control_ok}
 
 
@@ -423,10 +440,13 @@ class Boundary(unittest.TestCase):
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--record", type=Path, required=True)
+    parser.add_argument("--reference-results", type=Path, help="the reference run's --out directory (TASK-018)")
     args = parser.parse_args(argv)
+    if args.reference_results:
+        os.environ["C284_REFERENCE_RESULTS"] = str(args.reference_results.resolve())
     base = Path(tempfile.mkdtemp(prefix="c284-boundary-")).resolve()
     result = run_all(base)
-    record = {"schema": "ontokin.c284.boundary/1", "task": "TASK-015", "requirements": ["REQ-011", "REQ-024"],
+    record = {"schema": "ontokin.c284.boundary/1", "task": "TASK-015" + (", TASK-018" if args.reference_results else ""), "requirements": ["REQ-011", "REQ-024"],
               "code_revision": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
               "script_sha256": __import__("hashlib").sha256(Path(__file__).read_bytes()).hexdigest(),
               "runner_sha256": __import__("hashlib").sha256((HERE / "run_attempt.py").read_bytes()).hexdigest(),
