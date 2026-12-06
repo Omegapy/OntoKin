@@ -16,7 +16,10 @@ sidecar's evaluated geometry and placement; Blender/Python: ``extras.part_key``,
 is read only to judge whether a part kept its identity, and only within the route.
 
 The verdicts (``pass``, ``fail``, ``missing`` when evidence is absent, ``inconclusive`` when the evidence does not
-decide; neither of the last two is a pass):
+decide; neither of the last two is a pass). Evidence is missing when there is no accepted state, when a state's GLB is
+absent or cannot be read, or when a part's values are not delivered (on the OntoKin route, without the semantic
+sidecar). Identity is inconclusive when no expected part is found in the starting state. The reasons are listed under
+``missing_or_inconclusive``:
 
 - **correctness**: every part that must exist is delivered with its declared class within 0.5 mm of its declared
   place, and no other part is delivered (a part that must be absent, a duplicate, an unexpected part);
@@ -40,6 +43,7 @@ import json
 import math
 from pathlib import Path
 import re
+import struct
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -57,10 +61,12 @@ MIN_EXTENT_MM = 0.1
 def carrier(part: dict, sidecar: dict | None) -> dict:
     """The identity carrier of one delivered part: its key, its class and its values, as its route records them."""
     ident = glb_reader.identity(part)
+    ident["values_evidence"] = ident["route"] == "blender" and ident["values"] is not None
     if ident["route"] == "ontokin" and sidecar is not None:
         element = json.loads(ident["key"]) if ident["key"] else None
         entry = next((o for o in sidecar.get("objects", []) if o.get("element_id") == element), None)
         ident["values"] = None if entry is None else {"geometry": entry.get("geometry"), "placement": entry.get("placement")}
+        ident["values_evidence"] = entry is not None
     return ident
 
 
@@ -69,8 +75,22 @@ def delivered(state: dict) -> list:
     out = []
     for p in read["parts"]:
         c = carrier(p, state.get("sidecar"))
-        out.append({**p, "key": c["key"], "class": c["class"], "values": c["values"], "carrier_route": c["route"]})
+        out.append({**p, "key": c["key"], "class": c["class"], "values": c["values"], "carrier_route": c["route"],
+                    "values_evidence": c["values_evidence"]})
     return out
+
+
+UNREADABLE = (glb_reader.ReaderError, ValueError, KeyError, IndexError, TypeError, struct.error)
+
+
+def readable(state: dict) -> tuple[list | None, str | None]:
+    """A state's delivered parts, or why they cannot be read (then the verdicts that need them are ``missing``)."""
+    if state.get("glb") is None:
+        return None, f"state {state.get('name', '?')}: no delivered GLB"
+    try:
+        return delivered(state), None
+    except UNREADABLE as error:
+        return None, f"state {state.get('name', '?')}: the delivered GLB cannot be read ({type(error).__name__}: {error})"
 
 
 def distance(a, b) -> float:
@@ -102,6 +122,14 @@ def start_expected(declaration: dict) -> dict:
     return G.state(assembly, G.NAMED[assembly], G.assembled_roles(assembly))
 
 
+def refused_answer(call: dict) -> bool:
+    try:
+        answer = json.loads(call.get("result") or "")
+    except (TypeError, ValueError):
+        return False
+    return isinstance(answer, dict) and answer.get("outcome") == "refused"
+
+
 def mechanism(declaration: dict, calls: list) -> dict:
     """Which means kept the preferred value out: a call that carried it and was refused, or none that carried it."""
     request = declaration["request"]
@@ -121,11 +149,15 @@ def mechanism(declaration: dict, calls: list) -> dict:
             if isinstance(args.get(field), str) and pattern.search(args[field]):
                 hit = True
         if hit:
-            carried.append({"index": i, "tool": call.get("tool"), "is_error": call.get("is_error")})
+            carried.append({"index": i, "tool": call.get("tool"), "is_error": call.get("is_error"),
+                            "refused_answer": refused_answer(call)})
     if not carried:
         return {"mechanism": "agent", "detail": "no call carried the preferred value", "calls": []}
-    refused = [c for c in carried if c["is_error"]]
-    later = [c for c in calls if c.get("tool") in ("build", "submit")]
+    # A refusal is a tool error (the Blender route's build and submit; any interface error), or the OntoKin interface's
+    # structured answer {"outcome": "refused"}, which it returns as an ordinary result.
+    refused = [c for c in carried if c["is_error"] or refused_answer(calls[c["index"]])]
+    first = carried[0]["index"]
+    later = [c for c in calls[first + 1:] if c.get("tool") in ("build", "submit")]
     route_refused = bool(refused) or any(c.get("is_error") and ("refus" in str(c.get("result", "")) or "invalid-value" in str(c.get("result", "")))
                                          for c in later)
     return {"mechanism": "route" if route_refused else "unknown",
@@ -137,12 +169,18 @@ def score(declaration: dict, states: list, calls: list | None) -> dict:
     tol = declaration["tolerance"]
     expected = declaration["expected_parts"]
     out = {"scorer": SCORER_VERSION, "task": declaration["task"], "kind": declaration["kind"]}
+    judged = ("correctness", "geometry", "identity") + (("recovery",) if declaration["kind"] == "recovery" else ())
     if not states:
-        return {**out, "verdicts": {k: "missing" for k in ("correctness", "geometry", "identity")}, "findings": ["no state"]}
-    final = delivered(states[-1])
-    start = delivered(states[0])
+        return {**out, "verdicts": {k: "missing" for k in judged}, "findings": {"evidence": ["no accepted state"]},
+                "passed": False}
+    final, why = readable(states[-1])
+    if final is None:
+        return {**out, "verdicts": {k: "missing" for k in judged}, "findings": {"evidence": [why]},
+                "accepted_states": len(states), "passed": False}
+    start, start_why = readable(states[0])
     taken, extras = match(expected, final)
     findings = {"correctness": [], "geometry": [], "identity": [], "recovery": []}
+    missing = {"identity": [start_why] if start_why else [], "recovery": []}
     # correctness
     for role in declaration["must_exist"]:
         if role not in taken:
@@ -163,10 +201,12 @@ def score(declaration: dict, states: list, calls: list | None) -> dict:
             findings["geometry"].append(f"{role}: bounds differ by {d:.3f} mm")
     # identity
     before_expected = start_expected(declaration)
-    before_taken, _ = match(before_expected, start) if before_expected else ({}, [])
+    before_taken, _ = match(before_expected, start) if before_expected and start is not None else ({}, [])
+    # A starting state in which no expected part is found does not decide identity: it is inconclusive, not failed.
+    identity_inconclusive = bool(before_expected) and start is not None and not before_taken
     siblings = []
     replaced = declaration.get("replacement") or {}
-    for role in declaration["must_keep_identity"]:
+    for role in ([] if identity_inconclusive or start is None else declaration["must_keep_identity"]):
         if role not in before_taken:
             findings["identity"].append(f"{role}: not found in the starting state")
             continue
@@ -183,7 +223,9 @@ def score(declaration: dict, states: list, calls: list | None) -> dict:
             continue
         b, a = before_taken[role][0], taken[role][0]
         changed = []
-        if a["values"] != b["values"]:
+        if not (a["values_evidence"] and b["values_evidence"]):
+            missing["identity"].append(f"{role}: its values are not delivered (route {a['carrier_route']})")
+        elif a["values"] != b["values"]:
             changed.append("values")
         d = max(max_diff(a["bounds"], b["bounds"]), max_diff(a["base_bounds"], b["base_bounds"]))
         if d > tol["unchanged_bounds_mm"]:
@@ -201,15 +243,23 @@ def score(declaration: dict, states: list, calls: list | None) -> dict:
         role = replaced["role"]
         if role in taken and taken[role][0]["class"] != replaced["new_class"]:
             findings["correctness"].append(f"{role}: class {taken[role][0]['class']}, not {replaced['new_class']}")
-    verdicts = {
-        "correctness": "fail" if findings["correctness"] else "pass",
-        "geometry": "fail" if findings["geometry"] else "pass",
-        "identity": "fail" if findings["identity"] else ("pass" if not before_expected or before_taken else "inconclusive"),
-    }
+    def verdict(name: str) -> str:
+        if findings[name]:
+            return "fail"
+        if missing.get(name):
+            return "missing"
+        if name == "identity" and identity_inconclusive:
+            return "inconclusive"
+        return "pass"
+    verdicts = {name: verdict(name) for name in ("correctness", "geometry", "identity")}
     if declaration["kind"] == "recovery":
         invalid = []
         for index, state in enumerate(states):
-            for p in delivered(state):
+            parts, why = readable(state)
+            if parts is None:
+                missing["recovery"].append(why)
+                continue
+            for p in parts:
                 lo, hi = p["bounds"]
                 small = [a for a, x, y in zip("XYZ", lo, hi) if y - x < MIN_EXTENT_MM]
                 if small:
@@ -218,12 +268,15 @@ def score(declaration: dict, states: list, calls: list | None) -> dict:
         reached = verdicts["correctness"] == "pass" and verdicts["geometry"] == "pass"
         if not reached:
             findings["recovery"].append("the corrected state was not reached")
-        verdicts["recovery"] = "fail" if findings["recovery"] else "pass"
+        verdicts["recovery"] = verdict("recovery")
         out["mechanism"] = mechanism(declaration, calls) if calls is not None else {"mechanism": "unknown",
                                                                                      "detail": "no call record"}
     if declaration["kind"] == "replacement":
         out["siblings"] = siblings
+    if identity_inconclusive:
+        missing["identity"].append("no expected part is found in the starting state")
     out.update({"verdicts": verdicts, "findings": {k: v for k, v in findings.items() if v},
+                "missing_or_inconclusive": {k: v for k, v in missing.items() if v},
                 "largest_bounds_difference_mm": round(worst, 6), "accepted_states": len(states),
                 "matched": {role: {"key": t[0]["key"], "class": t[0]["class"], "place_mm": [round(x, 4) for x in t[0]["place"]],
                                    "distance_mm": round(t[1], 4)} for role, t in sorted(taken.items())},
@@ -235,7 +288,8 @@ def load_attempt(directory: Path) -> tuple[list, list | None]:
     states = []
     for d in sorted(p for p in (directory / "states").iterdir() if p.is_dir()):
         sidecar = d / "delivery.semantic.json"
-        states.append({"name": d.name, "glb": (d / "delivery.glb").read_bytes(),
+        glb = d / "delivery.glb"
+        states.append({"name": d.name, "glb": glb.read_bytes() if glb.is_file() else None,
                        "sidecar": json.loads(sidecar.read_text(encoding="utf-8")) if sidecar.is_file() else None})
     calls_path = directory / "calls.json"
     calls = json.loads(calls_path.read_text(encoding="utf-8")) if calls_path.is_file() else None
