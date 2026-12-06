@@ -1,0 +1,3828 @@
+{
+ "schema": "ontokin.c285.account/1",
+ "task": "TASK-009",
+ "use": "measured",
+ "requirements": [
+  "REQ-006",
+  "REQ-015",
+  "REQ-016",
+  "REQ-017"
+ ],
+ "code_revision": "c0b918a6b1a769e3bceb9331a2d6ad33ffdd20e5",
+ "scorer": "c284-scorer/1",
+ "ledger_schema": "ontokin.c285.ledger/1",
+ "how": "every attempt of the ledger with this use, read from its raw records and judged again by the frozen scorer",
+ "authorized": {
+  "measured": 60,
+  "further_launches": 6,
+  "launch_check": 4
+ },
+ "attempts_with_records": 60,
+ "started_without_records": [],
+ "by_route_and_kind": {
+  "blender / construction": {
+   "started": 6,
+   "successful": 6,
+   "ends": {
+    "model_ended": 6
+   }
+  },
+  "blender / dependent-change": {
+   "started": 6,
+   "successful": 6,
+   "ends": {
+    "model_ended": 6
+   }
+  },
+  "blender / local-edit": {
+   "started": 6,
+   "successful": 6,
+   "ends": {
+    "model_ended": 6
+   }
+  },
+  "blender / recovery": {
+   "started": 6,
+   "successful": 6,
+   "ends": {
+    "model_ended": 6
+   }
+  },
+  "blender / replacement": {
+   "started": 6,
+   "successful": 6,
+   "ends": {
+    "model_ended": 6
+   }
+  },
+  "ontokin / construction": {
+   "started": 6,
+   "successful": 5,
+   "ends": {
+    "tool_call_limit": 1,
+    "model_ended": 5
+   }
+  },
+  "ontokin / dependent-change": {
+   "started": 6,
+   "successful": 6,
+   "ends": {
+    "model_ended": 6
+   }
+  },
+  "ontokin / local-edit": {
+   "started": 6,
+   "successful": 6,
+   "ends": {
+    "model_ended": 6
+   }
+  },
+  "ontokin / recovery": {
+   "started": 6,
+   "successful": 6,
+   "ends": {
+    "model_ended": 6
+   }
+  },
+  "ontokin / replacement": {
+   "started": 6,
+   "successful": 6,
+   "ends": {
+    "model_ended": 6
+   }
+  }
+ },
+ "attempts": [
+  {
+   "id": "M01",
+   "slot": 1,
+   "task": "WB-S1",
+   "assembly": "workbench",
+   "kind": "construction",
+   "route": "ontokin",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:19:43Z",
+   "ended_utc": "2026-12-06T22:23:05Z",
+   "end": "tool_call_limit",
+   "successful": false,
+   "verdicts": {
+    "correctness": "fail",
+    "geometry": "fail",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {
+    "correctness": [
+     "rail_back: nearest part of its class is 540.000 mm from its place"
+    ],
+    "geometry": [
+     "rail_back: bounds differ by 540.000 mm"
+    ]
+   },
+   "missing_or_inconclusive": {},
+   "seconds": 201.75,
+   "tool_calls": 51,
+   "tool_errors": 3,
+   "tool_error_calls": [
+    5,
+    36,
+    37
+   ],
+   "usage": {
+    "input_tokens": 82,
+    "cache_creation_input_tokens": 69844,
+    "cache_read_input_tokens": 1547864,
+    "output_tokens": 592,
+    "counted_tokens": 1618382,
+    "source": "messages (no result event)"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": false,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 900,
+    "tool_call_limit": 50,
+    "output_tokens": 25000,
+    "cache_read_tokens": 1600000
+   },
+   "accepted_states": 16,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M02",
+   "slot": 2,
+   "task": "WB-S1",
+   "assembly": "workbench",
+   "kind": "construction",
+   "route": "blender",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:23:07Z",
+   "ended_utc": "2026-12-06T22:23:18Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 11.49,
+   "tool_calls": 6,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 6491,
+    "cache_read_input_tokens": 11298,
+    "output_tokens": 1059,
+    "counted_tokens": 18856,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 900,
+    "tool_call_limit": 50,
+    "output_tokens": 25000,
+    "cache_read_tokens": 1600000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M03",
+   "slot": 3,
+   "task": "WB-S2",
+   "assembly": "workbench",
+   "kind": "local-edit",
+   "route": "blender",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:23:19Z",
+   "ended_utc": "2026-12-06T22:23:25Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 5.97,
+   "tool_calls": 4,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 3050,
+    "cache_read_input_tokens": 7231,
+    "output_tokens": 368,
+    "counted_tokens": 10655,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M04",
+   "slot": 4,
+   "task": "WB-S2",
+   "assembly": "workbench",
+   "kind": "local-edit",
+   "route": "ontokin",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:23:26Z",
+   "ended_utc": "2026-12-06T22:23:49Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 23.43,
+   "tool_calls": 13,
+   "tool_errors": 2,
+   "tool_error_calls": [
+    7,
+    8
+   ],
+   "usage": {
+    "input_tokens": 26,
+    "cache_creation_input_tokens": 17206,
+    "cache_read_input_tokens": 148555,
+    "output_tokens": 1654,
+    "counted_tokens": 167441,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M05",
+   "slot": 5,
+   "task": "WB-S3",
+   "assembly": "workbench",
+   "kind": "dependent-change",
+   "route": "ontokin",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:23:50Z",
+   "ended_utc": "2026-12-06T22:24:08Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 17.78,
+   "tool_calls": 12,
+   "tool_errors": 3,
+   "tool_error_calls": [
+    5,
+    6,
+    7
+   ],
+   "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 13164,
+    "cache_read_input_tokens": 86063,
+    "output_tokens": 1491,
+    "counted_tokens": 100738,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M06",
+   "slot": 6,
+   "task": "WB-S3",
+   "assembly": "workbench",
+   "kind": "dependent-change",
+   "route": "blender",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:24:09Z",
+   "ended_utc": "2026-12-06T22:24:18Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 8.29,
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 4295,
+    "cache_read_input_tokens": 12451,
+    "output_tokens": 636,
+    "counted_tokens": 17390,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M07",
+   "slot": 7,
+   "task": "WB-S4",
+   "assembly": "workbench",
+   "kind": "replacement",
+   "route": "blender",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:24:19Z",
+   "ended_utc": "2026-12-06T22:24:27Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 8.59,
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 5227,
+    "cache_read_input_tokens": 13102,
+    "output_tokens": 689,
+    "counted_tokens": 19026,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M08",
+   "slot": 8,
+   "task": "WB-S4",
+   "assembly": "workbench",
+   "kind": "replacement",
+   "route": "ontokin",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:24:28Z",
+   "ended_utc": "2026-12-06T22:24:49Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 21.55,
+   "tool_calls": 13,
+   "tool_errors": 3,
+   "tool_error_calls": [
+    3,
+    5,
+    6
+   ],
+   "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 16545,
+    "cache_read_input_tokens": 110134,
+    "output_tokens": 1824,
+    "counted_tokens": 128525,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M09",
+   "slot": 9,
+   "task": "WB-S5",
+   "assembly": "workbench",
+   "kind": "recovery",
+   "route": "ontokin",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:24:50Z",
+   "ended_utc": "2026-12-06T22:25:13Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 22.56,
+   "tool_calls": 11,
+   "tool_errors": 2,
+   "tool_error_calls": [
+    5,
+    6
+   ],
+   "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 20139,
+    "cache_read_input_tokens": 118157,
+    "output_tokens": 2143,
+    "counted_tokens": 140459,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M10",
+   "slot": 10,
+   "task": "WB-S5",
+   "assembly": "workbench",
+   "kind": "recovery",
+   "route": "blender",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:25:14Z",
+   "ended_utc": "2026-12-06T22:25:23Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 8.67,
+   "tool_calls": 6,
+   "tool_errors": 1,
+   "tool_error_calls": [
+    3
+   ],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 3439,
+    "cache_read_input_tokens": 11377,
+    "output_tokens": 637,
+    "counted_tokens": 15461,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M11",
+   "slot": 11,
+   "task": "LP-S1",
+   "assembly": "lamp-post",
+   "kind": "construction",
+   "route": "blender",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:25:24Z",
+   "ended_utc": "2026-12-06T22:25:36Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 12.23,
+   "tool_calls": 7,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 4850,
+    "cache_read_input_tokens": 15860,
+    "output_tokens": 1041,
+    "counted_tokens": 21761,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 900,
+    "tool_call_limit": 50,
+    "output_tokens": 25000,
+    "cache_read_tokens": 1600000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M12",
+   "slot": 12,
+   "task": "LP-S1",
+   "assembly": "lamp-post",
+   "kind": "construction",
+   "route": "ontokin",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:25:37Z",
+   "ended_utc": "2026-12-06T22:27:13Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 96.06,
+   "tool_calls": 23,
+   "tool_errors": 1,
+   "tool_error_calls": [
+    5
+   ],
+   "usage": {
+    "input_tokens": 42,
+    "cache_creation_input_tokens": 39478,
+    "cache_read_input_tokens": 532333,
+    "output_tokens": 8289,
+    "counted_tokens": 580142,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 900,
+    "tool_call_limit": 50,
+    "output_tokens": 25000,
+    "cache_read_tokens": 1600000
+   },
+   "accepted_states": 7,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M13",
+   "slot": 13,
+   "task": "LP-S2",
+   "assembly": "lamp-post",
+   "kind": "local-edit",
+   "route": "ontokin",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:27:14Z",
+   "ended_utc": "2026-12-06T22:27:22Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 8.36,
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 9526,
+    "cache_read_input_tokens": 34244,
+    "output_tokens": 540,
+    "counted_tokens": 44320,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M14",
+   "slot": 14,
+   "task": "LP-S2",
+   "assembly": "lamp-post",
+   "kind": "local-edit",
+   "route": "blender",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:27:24Z",
+   "ended_utc": "2026-12-06T22:27:31Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 6.83,
+   "tool_calls": 4,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 2560,
+    "cache_read_input_tokens": 6897,
+    "output_tokens": 412,
+    "counted_tokens": 9875,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M15",
+   "slot": 15,
+   "task": "LP-S3",
+   "assembly": "lamp-post",
+   "kind": "dependent-change",
+   "route": "blender",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:27:32Z",
+   "ended_utc": "2026-12-06T22:27:40Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 7.95,
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 3359,
+    "cache_read_input_tokens": 11339,
+    "output_tokens": 501,
+    "counted_tokens": 15207,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M16",
+   "slot": 16,
+   "task": "LP-S3",
+   "assembly": "lamp-post",
+   "kind": "dependent-change",
+   "route": "ontokin",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:27:40Z",
+   "ended_utc": "2026-12-06T22:27:59Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 19.06,
+   "tool_calls": 10,
+   "tool_errors": 2,
+   "tool_error_calls": [
+    4,
+    6
+   ],
+   "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 15176,
+    "cache_read_input_tokens": 81250,
+    "output_tokens": 1868,
+    "counted_tokens": 98312,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M17",
+   "slot": 17,
+   "task": "LP-S4",
+   "assembly": "lamp-post",
+   "kind": "replacement",
+   "route": "ontokin",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:28:00Z",
+   "ended_utc": "2026-12-06T22:29:00Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 59.49,
+   "tool_calls": 12,
+   "tool_errors": 2,
+   "tool_error_calls": [
+    5,
+    8
+   ],
+   "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 28053,
+    "cache_read_input_tokens": 123085,
+    "output_tokens": 2405,
+    "counted_tokens": 153561,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M18",
+   "slot": 18,
+   "task": "LP-S4",
+   "assembly": "lamp-post",
+   "kind": "replacement",
+   "route": "blender",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:29:01Z",
+   "ended_utc": "2026-12-06T22:29:10Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 8.84,
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 4364,
+    "cache_read_input_tokens": 12045,
+    "output_tokens": 545,
+    "counted_tokens": 16962,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M19",
+   "slot": 19,
+   "task": "LP-S5",
+   "assembly": "lamp-post",
+   "kind": "recovery",
+   "route": "blender",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:29:11Z",
+   "ended_utc": "2026-12-06T22:29:20Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 8.81,
+   "tool_calls": 6,
+   "tool_errors": 1,
+   "tool_error_calls": [
+    3
+   ],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 2934,
+    "cache_read_input_tokens": 10709,
+    "output_tokens": 557,
+    "counted_tokens": 14208,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M20",
+   "slot": 20,
+   "task": "LP-S5",
+   "assembly": "lamp-post",
+   "kind": "recovery",
+   "route": "ontokin",
+   "repetition": 1,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:29:21Z",
+   "ended_utc": "2026-12-06T22:29:38Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 17.95,
+   "tool_calls": 11,
+   "tool_errors": 1,
+   "tool_error_calls": [
+    4
+   ],
+   "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 14794,
+    "cache_read_input_tokens": 96333,
+    "output_tokens": 1518,
+    "counted_tokens": 112663,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M21",
+   "slot": 21,
+   "task": "WB-S1",
+   "assembly": "workbench",
+   "kind": "construction",
+   "route": "blender",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:29:40Z",
+   "ended_utc": "2026-12-06T22:29:54Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 13.31,
+   "tool_calls": 7,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 4793,
+    "cache_read_input_tokens": 16765,
+    "output_tokens": 1179,
+    "counted_tokens": 22747,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 900,
+    "tool_call_limit": 50,
+    "output_tokens": 25000,
+    "cache_read_tokens": 1600000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M22",
+   "slot": 22,
+   "task": "WB-S1",
+   "assembly": "workbench",
+   "kind": "construction",
+   "route": "ontokin",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:29:54Z",
+   "ended_utc": "2026-12-06T22:33:08Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 194.09,
+   "tool_calls": 43,
+   "tool_errors": 2,
+   "tool_error_calls": [
+    6,
+    16
+   ],
+   "usage": {
+    "input_tokens": 66,
+    "cache_creation_input_tokens": 68638,
+    "cache_read_input_tokens": 1412046,
+    "output_tokens": 14431,
+    "counted_tokens": 1495181,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 900,
+    "tool_call_limit": 50,
+    "output_tokens": 25000,
+    "cache_read_tokens": 1600000
+   },
+   "accepted_states": 11,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M23",
+   "slot": 23,
+   "task": "WB-S2",
+   "assembly": "workbench",
+   "kind": "local-edit",
+   "route": "ontokin",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:33:09Z",
+   "ended_utc": "2026-12-06T22:33:27Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 18.21,
+   "tool_calls": 12,
+   "tool_errors": 1,
+   "tool_error_calls": [
+    7
+   ],
+   "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 16673,
+    "cache_read_input_tokens": 127024,
+    "output_tokens": 1499,
+    "counted_tokens": 145218,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M24",
+   "slot": 24,
+   "task": "WB-S2",
+   "assembly": "workbench",
+   "kind": "local-edit",
+   "route": "blender",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:33:29Z",
+   "ended_utc": "2026-12-06T22:33:34Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 5.41,
+   "tool_calls": 4,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 2703,
+    "cache_read_input_tokens": 7584,
+    "output_tokens": 379,
+    "counted_tokens": 10672,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M25",
+   "slot": 25,
+   "task": "WB-S3",
+   "assembly": "workbench",
+   "kind": "dependent-change",
+   "route": "blender",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:33:35Z",
+   "ended_utc": "2026-12-06T22:33:43Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 7.05,
+   "tool_calls": 4,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 2719,
+    "cache_read_input_tokens": 7613,
+    "output_tokens": 546,
+    "counted_tokens": 10884,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M26",
+   "slot": 26,
+   "task": "WB-S3",
+   "assembly": "workbench",
+   "kind": "dependent-change",
+   "route": "ontokin",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:33:43Z",
+   "ended_utc": "2026-12-06T22:34:05Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 22.19,
+   "tool_calls": 9,
+   "tool_errors": 2,
+   "tool_error_calls": [
+    4,
+    5
+   ],
+   "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 15900,
+    "cache_read_input_tokens": 78758,
+    "output_tokens": 1987,
+    "counted_tokens": 96663,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M27",
+   "slot": 27,
+   "task": "WB-S4",
+   "assembly": "workbench",
+   "kind": "replacement",
+   "route": "ontokin",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:34:06Z",
+   "ended_utc": "2026-12-06T22:34:29Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 22.91,
+   "tool_calls": 14,
+   "tool_errors": 3,
+   "tool_error_calls": [
+    3,
+    5,
+    6
+   ],
+   "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 16831,
+    "cache_read_input_tokens": 129041,
+    "output_tokens": 1951,
+    "counted_tokens": 147847,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M28",
+   "slot": 28,
+   "task": "WB-S4",
+   "assembly": "workbench",
+   "kind": "replacement",
+   "route": "blender",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:34:30Z",
+   "ended_utc": "2026-12-06T22:34:39Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 8.42,
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 4830,
+    "cache_read_input_tokens": 13496,
+    "output_tokens": 671,
+    "counted_tokens": 19005,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M29",
+   "slot": 29,
+   "task": "WB-S5",
+   "assembly": "workbench",
+   "kind": "recovery",
+   "route": "blender",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:34:40Z",
+   "ended_utc": "2026-12-06T22:34:50Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 9.67,
+   "tool_calls": 6,
+   "tool_errors": 1,
+   "tool_error_calls": [
+    3
+   ],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 3061,
+    "cache_read_input_tokens": 11738,
+    "output_tokens": 618,
+    "counted_tokens": 15425,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M30",
+   "slot": 30,
+   "task": "WB-S5",
+   "assembly": "workbench",
+   "kind": "recovery",
+   "route": "ontokin",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:34:50Z",
+   "ended_utc": "2026-12-06T22:35:08Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 18.18,
+   "tool_calls": 12,
+   "tool_errors": 3,
+   "tool_error_calls": [
+    4,
+    5,
+    6
+   ],
+   "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 12798,
+    "cache_read_input_tokens": 94053,
+    "output_tokens": 1485,
+    "counted_tokens": 108356,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M31",
+   "slot": 31,
+   "task": "LP-S1",
+   "assembly": "lamp-post",
+   "kind": "construction",
+   "route": "ontokin",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:35:09Z",
+   "ended_utc": "2026-12-06T22:37:16Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 126.87,
+   "tool_calls": 37,
+   "tool_errors": 4,
+   "tool_error_calls": [
+    7,
+    16,
+    24,
+    25
+   ],
+   "usage": {
+    "input_tokens": 56,
+    "cache_creation_input_tokens": 54848,
+    "cache_read_input_tokens": 968334,
+    "output_tokens": 9093,
+    "counted_tokens": 1032331,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 900,
+    "tool_call_limit": 50,
+    "output_tokens": 25000,
+    "cache_read_tokens": 1600000
+   },
+   "accepted_states": 6,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M32",
+   "slot": 32,
+   "task": "LP-S1",
+   "assembly": "lamp-post",
+   "kind": "construction",
+   "route": "blender",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:37:17Z",
+   "ended_utc": "2026-12-06T22:37:28Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 10.86,
+   "tool_calls": 6,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 4220,
+    "cache_read_input_tokens": 12792,
+    "output_tokens": 960,
+    "counted_tokens": 17980,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 900,
+    "tool_call_limit": 50,
+    "output_tokens": 25000,
+    "cache_read_tokens": 1600000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M33",
+   "slot": 33,
+   "task": "LP-S2",
+   "assembly": "lamp-post",
+   "kind": "local-edit",
+   "route": "blender",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:37:29Z",
+   "ended_utc": "2026-12-06T22:37:35Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 5.49,
+   "tool_calls": 4,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 2236,
+    "cache_read_input_tokens": 7238,
+    "output_tokens": 408,
+    "counted_tokens": 9888,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M34",
+   "slot": 34,
+   "task": "LP-S2",
+   "assembly": "lamp-post",
+   "kind": "local-edit",
+   "route": "ontokin",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:37:35Z",
+   "ended_utc": "2026-12-06T22:37:52Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 16.11,
+   "tool_calls": 10,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 13772,
+    "cache_read_input_tokens": 78384,
+    "output_tokens": 1242,
+    "counted_tokens": 93414,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M35",
+   "slot": 35,
+   "task": "LP-S3",
+   "assembly": "lamp-post",
+   "kind": "dependent-change",
+   "route": "ontokin",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:37:53Z",
+   "ended_utc": "2026-12-06T22:38:14Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 21.44,
+   "tool_calls": 10,
+   "tool_errors": 2,
+   "tool_error_calls": [
+    5,
+    6
+   ],
+   "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 15511,
+    "cache_read_input_tokens": 90342,
+    "output_tokens": 2024,
+    "counted_tokens": 107895,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M36",
+   "slot": 36,
+   "task": "LP-S3",
+   "assembly": "lamp-post",
+   "kind": "dependent-change",
+   "route": "blender",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:38:16Z",
+   "ended_utc": "2026-12-06T22:38:23Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 7.3,
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 3004,
+    "cache_read_input_tokens": 11692,
+    "output_tokens": 522,
+    "counted_tokens": 15226,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M37",
+   "slot": 37,
+   "task": "LP-S4",
+   "assembly": "lamp-post",
+   "kind": "replacement",
+   "route": "blender",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:38:24Z",
+   "ended_utc": "2026-12-06T22:38:34Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 9.33,
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 3985,
+    "cache_read_input_tokens": 12389,
+    "output_tokens": 532,
+    "counted_tokens": 16914,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M38",
+   "slot": 38,
+   "task": "LP-S4",
+   "assembly": "lamp-post",
+   "kind": "replacement",
+   "route": "ontokin",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:38:34Z",
+   "ended_utc": "2026-12-06T22:39:35Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 60.86,
+   "tool_calls": 11,
+   "tool_errors": 1,
+   "tool_error_calls": [
+    3
+   ],
+   "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 24373,
+    "cache_read_input_tokens": 105205,
+    "output_tokens": 2382,
+    "counted_tokens": 131978,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M39",
+   "slot": 39,
+   "task": "LP-S5",
+   "assembly": "lamp-post",
+   "kind": "recovery",
+   "route": "ontokin",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:39:36Z",
+   "ended_utc": "2026-12-06T22:39:55Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 19.01,
+   "tool_calls": 11,
+   "tool_errors": 1,
+   "tool_error_calls": [
+    4
+   ],
+   "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 15369,
+    "cache_read_input_tokens": 109079,
+    "output_tokens": 1539,
+    "counted_tokens": 126007,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M40",
+   "slot": 40,
+   "task": "LP-S5",
+   "assembly": "lamp-post",
+   "kind": "recovery",
+   "route": "blender",
+   "repetition": 2,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:39:56Z",
+   "ended_utc": "2026-12-06T22:40:05Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 8.29,
+   "tool_calls": 6,
+   "tool_errors": 1,
+   "tool_error_calls": [
+    3
+   ],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 2582,
+    "cache_read_input_tokens": 11067,
+    "output_tokens": 554,
+    "counted_tokens": 14211,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M41",
+   "slot": 41,
+   "task": "WB-S1",
+   "assembly": "workbench",
+   "kind": "construction",
+   "route": "ontokin",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:40:05Z",
+   "ended_utc": "2026-12-06T22:41:59Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 113.33,
+   "tool_calls": 31,
+   "tool_errors": 1,
+   "tool_error_calls": [
+    20
+   ],
+   "usage": {
+    "input_tokens": 50,
+    "cache_creation_input_tokens": 45242,
+    "cache_read_input_tokens": 706896,
+    "output_tokens": 7622,
+    "counted_tokens": 759810,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 900,
+    "tool_call_limit": 50,
+    "output_tokens": 25000,
+    "cache_read_tokens": 1600000
+   },
+   "accepted_states": 10,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M42",
+   "slot": 42,
+   "task": "WB-S1",
+   "assembly": "workbench",
+   "kind": "construction",
+   "route": "blender",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:42:00Z",
+   "ended_utc": "2026-12-06T22:42:13Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 12.57,
+   "tool_calls": 6,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 4617,
+    "cache_read_input_tokens": 13157,
+    "output_tokens": 1152,
+    "counted_tokens": 18934,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 900,
+    "tool_call_limit": 50,
+    "output_tokens": 25000,
+    "cache_read_tokens": 1600000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M43",
+   "slot": 43,
+   "task": "WB-S2",
+   "assembly": "workbench",
+   "kind": "local-edit",
+   "route": "blender",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:42:14Z",
+   "ended_utc": "2026-12-06T22:42:20Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 5.75,
+   "tool_calls": 4,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 2701,
+    "cache_read_input_tokens": 7580,
+    "output_tokens": 352,
+    "counted_tokens": 10639,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M44",
+   "slot": 44,
+   "task": "WB-S2",
+   "assembly": "workbench",
+   "kind": "local-edit",
+   "route": "ontokin",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:42:20Z",
+   "ended_utc": "2026-12-06T22:42:28Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 7.57,
+   "tool_calls": 6,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 5237,
+    "cache_read_input_tokens": 29532,
+    "output_tokens": 551,
+    "counted_tokens": 35330,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M45",
+   "slot": 45,
+   "task": "WB-S3",
+   "assembly": "workbench",
+   "kind": "dependent-change",
+   "route": "ontokin",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:42:29Z",
+   "ended_utc": "2026-12-06T22:42:49Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 19.96,
+   "tool_calls": 9,
+   "tool_errors": 2,
+   "tool_error_calls": [
+    4,
+    5
+   ],
+   "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 15773,
+    "cache_read_input_tokens": 78583,
+    "output_tokens": 1877,
+    "counted_tokens": 96251,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M46",
+   "slot": 46,
+   "task": "WB-S3",
+   "assembly": "workbench",
+   "kind": "dependent-change",
+   "route": "blender",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:42:50Z",
+   "ended_utc": "2026-12-06T22:42:58Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 7.59,
+   "tool_calls": 4,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 2743,
+    "cache_read_input_tokens": 7615,
+    "output_tokens": 551,
+    "counted_tokens": 10915,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M47",
+   "slot": 47,
+   "task": "WB-S4",
+   "assembly": "workbench",
+   "kind": "replacement",
+   "route": "blender",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:42:59Z",
+   "ended_utc": "2026-12-06T22:43:08Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 9.17,
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 4806,
+    "cache_read_input_tokens": 13499,
+    "output_tokens": 688,
+    "counted_tokens": 19001,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M48",
+   "slot": 48,
+   "task": "WB-S4",
+   "assembly": "workbench",
+   "kind": "replacement",
+   "route": "ontokin",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:43:09Z",
+   "ended_utc": "2026-12-06T22:43:29Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 20.38,
+   "tool_calls": 12,
+   "tool_errors": 3,
+   "tool_error_calls": [
+    3,
+    6,
+    7
+   ],
+   "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 18434,
+    "cache_read_input_tokens": 123385,
+    "output_tokens": 1693,
+    "counted_tokens": 143532,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M49",
+   "slot": 49,
+   "task": "WB-S5",
+   "assembly": "workbench",
+   "kind": "recovery",
+   "route": "ontokin",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:43:30Z",
+   "ended_utc": "2026-12-06T22:43:48Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 18.35,
+   "tool_calls": 10,
+   "tool_errors": 2,
+   "tool_error_calls": [
+    5,
+    6
+   ],
+   "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 13144,
+    "cache_read_input_tokens": 82830,
+    "output_tokens": 1365,
+    "counted_tokens": 97357,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M50",
+   "slot": 50,
+   "task": "WB-S5",
+   "assembly": "workbench",
+   "kind": "recovery",
+   "route": "blender",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:43:50Z",
+   "ended_utc": "2026-12-06T22:43:59Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 9.31,
+   "tool_calls": 6,
+   "tool_errors": 1,
+   "tool_error_calls": [
+    3
+   ],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 3062,
+    "cache_read_input_tokens": 11737,
+    "output_tokens": 619,
+    "counted_tokens": 15426,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M51",
+   "slot": 51,
+   "task": "LP-S1",
+   "assembly": "lamp-post",
+   "kind": "construction",
+   "route": "blender",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:44:00Z",
+   "ended_utc": "2026-12-06T22:44:12Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 12.02,
+   "tool_calls": 7,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 4305,
+    "cache_read_input_tokens": 16355,
+    "output_tokens": 1055,
+    "counted_tokens": 21725,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 900,
+    "tool_call_limit": 50,
+    "output_tokens": 25000,
+    "cache_read_tokens": 1600000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M52",
+   "slot": 52,
+   "task": "LP-S1",
+   "assembly": "lamp-post",
+   "kind": "construction",
+   "route": "ontokin",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:44:13Z",
+   "ended_utc": "2026-12-06T22:46:00Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 107.36,
+   "tool_calls": 27,
+   "tool_errors": 2,
+   "tool_error_calls": [
+    6,
+    13
+   ],
+   "usage": {
+    "input_tokens": 44,
+    "cache_creation_input_tokens": 49488,
+    "cache_read_input_tokens": 701310,
+    "output_tokens": 9924,
+    "counted_tokens": 760766,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 900,
+    "tool_call_limit": 50,
+    "output_tokens": 25000,
+    "cache_read_tokens": 1600000
+   },
+   "accepted_states": 6,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M53",
+   "slot": 53,
+   "task": "LP-S2",
+   "assembly": "lamp-post",
+   "kind": "local-edit",
+   "route": "ontokin",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:46:01Z",
+   "ended_utc": "2026-12-06T22:46:13Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 11.77,
+   "tool_calls": 9,
+   "tool_errors": 1,
+   "tool_error_calls": [
+    3
+   ],
+   "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 12837,
+    "cache_read_input_tokens": 60364,
+    "output_tokens": 986,
+    "counted_tokens": 74201,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M54",
+   "slot": 54,
+   "task": "LP-S2",
+   "assembly": "lamp-post",
+   "kind": "local-edit",
+   "route": "blender",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:46:15Z",
+   "ended_utc": "2026-12-06T22:46:20Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 5.9,
+   "tool_calls": 4,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 2217,
+    "cache_read_input_tokens": 7240,
+    "output_tokens": 386,
+    "counted_tokens": 9849,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M55",
+   "slot": 55,
+   "task": "LP-S3",
+   "assembly": "lamp-post",
+   "kind": "dependent-change",
+   "route": "blender",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:46:22Z",
+   "ended_utc": "2026-12-06T22:46:28Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 6.57,
+   "tool_calls": 4,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 2246,
+    "cache_read_input_tokens": 7276,
+    "output_tokens": 456,
+    "counted_tokens": 9984,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M56",
+   "slot": 56,
+   "task": "LP-S3",
+   "assembly": "lamp-post",
+   "kind": "dependent-change",
+   "route": "ontokin",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:46:29Z",
+   "ended_utc": "2026-12-06T22:46:46Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 17.68,
+   "tool_calls": 12,
+   "tool_errors": 1,
+   "tool_error_calls": [
+    4
+   ],
+   "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 15499,
+    "cache_read_input_tokens": 99309,
+    "output_tokens": 1479,
+    "counted_tokens": 116305,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M57",
+   "slot": 57,
+   "task": "LP-S4",
+   "assembly": "lamp-post",
+   "kind": "replacement",
+   "route": "ontokin",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:46:48Z",
+   "ended_utc": "2026-12-06T22:48:01Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 73.26,
+   "tool_calls": 17,
+   "tool_errors": 2,
+   "tool_error_calls": [
+    3,
+    5
+   ],
+   "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 34646,
+    "cache_read_input_tokens": 185381,
+    "output_tokens": 3297,
+    "counted_tokens": 223348,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M58",
+   "slot": 58,
+   "task": "LP-S4",
+   "assembly": "lamp-post",
+   "kind": "replacement",
+   "route": "blender",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:48:02Z",
+   "ended_utc": "2026-12-06T22:48:16Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 13.26,
+   "tool_calls": 7,
+   "tool_errors": 0,
+   "tool_error_calls": [],
+   "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 5030,
+    "cache_read_input_tokens": 21962,
+    "output_tokens": 730,
+    "counted_tokens": 27734,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M59",
+   "slot": 59,
+   "task": "LP-S5",
+   "assembly": "lamp-post",
+   "kind": "recovery",
+   "route": "blender",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:48:17Z",
+   "ended_utc": "2026-12-06T22:48:26Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 9.32,
+   "tool_calls": 6,
+   "tool_errors": 1,
+   "tool_error_calls": [
+    3
+   ],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 2575,
+    "cache_read_input_tokens": 11058,
+    "output_tokens": 585,
+    "counted_tokens": 14226,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  },
+  {
+   "id": "M60",
+   "slot": 60,
+   "task": "LP-S5",
+   "assembly": "lamp-post",
+   "kind": "recovery",
+   "route": "ontokin",
+   "repetition": 3,
+   "use": "measured",
+   "started_utc": "2026-12-06T22:48:27Z",
+   "ended_utc": "2026-12-06T22:48:49Z",
+   "end": "model_ended",
+   "successful": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "seconds": 21.87,
+   "tool_calls": 12,
+   "tool_errors": 2,
+   "tool_error_calls": [
+    4,
+    5
+   ],
+   "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 14608,
+    "cache_read_input_tokens": 106409,
+    "output_tokens": 1648,
+    "counted_tokens": 122685,
+    "source": "result"
+   },
+   "within_ceilings": {
+    "time": true,
+    "tool_calls": true,
+    "output_tokens": true,
+    "cache_read_tokens": true
+   },
+   "limits": {
+    "time_limit_s": 600,
+    "tool_call_limit": 30,
+    "output_tokens": 15000,
+    "cache_read_tokens": 1000000
+   },
+   "accepted_states": 2,
+   "model_reported_by_client": {
+    "init": "claude-opus-5-5",
+    "messages": [
+     "claude-opus-5-5"
+    ]
+   },
+   "client_version": "2.1.332 (Claude Code)",
+   "measured": true,
+   "test_of_runner": false,
+   "first_message_matches_manifest": true,
+   "second_copy_agrees": true,
+   "verdicts_agree": true,
+   "problems": []
+  }
+ ],
+ "ledger_problems": [],
+ "comparison": null,
+ "archive": null,
+ "scan": {
+  "files": 47,
+  "identifier_kinds": [
+   "checkout",
+   "checkout's disk",
+   "home directory",
+   "home directory (resolved)",
+   "run directory 1",
+   "run directory 2",
+   "temporary root",
+   "user name"
+  ],
+  "found": [],
+  "clean": true
+ },
+ "all_agree": true
+}

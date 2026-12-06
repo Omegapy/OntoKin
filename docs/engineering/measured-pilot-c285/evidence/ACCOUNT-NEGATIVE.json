@@ -1,0 +1,14 @@
+{
+ "schema": "ontokin.c285.account-negative/1",
+ "task": "TASK-009",
+ "purpose": "Two runs of checks/account.py on the practice attempts with one planted difference each, to show that the account fails when its input disagrees with the raw records.",
+ "runs": [
+  {"changed": "a copy of C284's evidence/ATTEMPTS.json with P03's success set to false", "exit_status": 1,
+   "comparison_differing": ["P03"], "all_agree": false,
+   "log": "OntoKin-local/c285/account-negative/negative-1.log", "log_sha256": "sha256:a03d1c8563e21ce9ce4f62f7723fab14acfa00aea0aa33ecd974e16486b9213b"},
+  {"changed": "a copy of the driver-form ledger with P06's counted tokens raised by one", "exit_status": 1,
+   "problems": {"P06": ["the ledger's counted_tokens differs from the raw record"]}, "all_agree": false,
+   "log": "OntoKin-local/c285/account-negative/negative-2.log", "log_sha256": "sha256:e348d3b4ea2944af663f56f022165e608e10efa3ebbba20e177ee57d5fc4cb71"}
+ ],
+ "ran_utc": "2026-12-06T18:46Z"
+}

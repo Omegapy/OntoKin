@@ -1,0 +1,162 @@
+{
+ "schema": "ontokin.c285.analysis-rehearsal/1",
+ "task": "TASK-009",
+ "requirements": [
+  "REQ-015",
+  "REQ-016"
+ ],
+ "analysis": "C284 analysis/analyze.py, unchanged",
+ "analysis_sha256": "sha256:ff9582275bd608ad5b073adbb8d2ec170f6dad0f72234f6d99d426c7a76910ac",
+ "label": "practice",
+ "command": ".venv/bin/python -B docs/engineering/route-comparison-c284/analysis/analyze.py --label practice --ledger <ledger> --attempts <C284's practice attempts> --out <work>/analysis-<ledger>.json",
+ "attempts": [
+  "P01",
+  "P02",
+  "P03",
+  "P04",
+  "P05",
+  "P06",
+  "P07",
+  "P08",
+  "P09",
+  "P10",
+  "P11",
+  "P12",
+  "P13",
+  "P14",
+  "P15",
+  "P16",
+  "P17",
+  "P18",
+  "P19",
+  "P20"
+ ],
+ "ledgers": {
+  "c284-form": {
+   "file": "c284-form.json",
+   "sha256": "sha256:fe5e3eeb5fc6040c9da85a83f25142fe6b044dbb0c4fa7d81e317f1b5c9ff39b",
+   "analysis_output_sha256": "sha256:ed70dee4e95af5be38312ab770f234e5e23134f2645c0eeab7ccca5bd7acdce3",
+   "attempts_read": 20,
+   "attempt_ids": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P15",
+    "P16",
+    "P17",
+    "P18",
+    "P19",
+    "P20"
+   ]
+  },
+  "driver-form": {
+   "file": "driver-form.json",
+   "sha256": "sha256:06aea5777be7d8229e9ecf0c2fcf1210c7712fd5661d0037c9d0c265f61a132e",
+   "analysis_output_sha256": "sha256:ed70dee4e95af5be38312ab770f234e5e23134f2645c0eeab7ccca5bd7acdce3",
+   "attempts_read": 20,
+   "attempt_ids": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P15",
+    "P16",
+    "P17",
+    "P18",
+    "P19",
+    "P20"
+   ]
+  },
+  "driver-form-repetition": {
+   "file": "driver-form-repetition.json",
+   "sha256": "sha256:18549ea3e0b8797c155e69a888489269a02ff3d285c937d246e0bdf93bf03edf",
+   "analysis_output_sha256": "sha256:c5d5ac77e2dc5e5efba048c37b928d6984c0d5a12e54724c93b6bbce4cc9c132",
+   "attempts_read": 20,
+   "attempt_ids": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P15",
+    "P16",
+    "P17",
+    "P18",
+    "P19",
+    "P20"
+   ]
+  }
+ },
+ "tables": [
+  "T1 verdicts of every attempt",
+  "T2 success by route",
+  "T2 success by route and assembly",
+  "T2 success by route and kind",
+  "T3 guardrail findings",
+  "T3 guardrails by route",
+  "T4 correct in another form",
+  "T5 effort by route and kind",
+  "T5 effort of every attempt",
+  "T6 efficiency: counted tokens (primary)",
+  "T6 efficiency: output_tokens (secondary)",
+  "T6 efficiency: seconds (secondary)",
+  "T6 efficiency: tool_calls (secondary)",
+  "T7 quality before effort",
+  "T8 outcome"
+ ],
+ "c284_form_and_driver_form": {
+  "tables_differing": [],
+  "same_tables": true
+ },
+ "repetition_from_the_ledger": {
+  "changed": "P04: repetition 1 -> 2",
+  "tables_differing": [
+   "T1 verdicts of every attempt",
+   "T5 effort of every attempt",
+   "T6 efficiency: counted tokens (primary)",
+   "T6 efficiency: output_tokens (secondary)",
+   "T6 efficiency: seconds (secondary)",
+   "T6 efficiency: tool_calls (secondary)"
+  ],
+  "pairs_included": [
+   10,
+   9
+  ],
+  "pairs_left_out": [
+   0,
+   2
+  ],
+  "taken_from_the_ledger": true
+ },
+ "note": "Practice attempts: no table here is a measurement or decides an outcome. The ledgers and outputs lie outside Git in OntoKin-local/c285/rehearsal; their hashes are above."
+}

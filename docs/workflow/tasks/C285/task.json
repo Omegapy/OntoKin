@@ -204,7 +204,7 @@
         "REQ-026"
       ],
       "depends_on": [],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C285/task.json",
         "docs/workflow/tasks/C285/REQUIREMENTS.md",
@@ -227,7 +227,11 @@
         ".venv/bin/python tools/chat_workflow.py check after the task record exists.",
         "git ls-remote --heads origin and git diff --stat b6304a40 against the base revision, compared with OPENING.md."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/workflow/tasks/C285/task.json",
+        "docs/workflow/tasks/C285/REQUIREMENTS.md",
+        "docs/engineering/measured-pilot-c285/OPENING.md"
+      ]
     },
     {
       "id": "TASK-002",
@@ -240,7 +244,7 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "STATUS.md",
         "docs/workflow/CURRENT.json",
@@ -259,7 +263,10 @@
         "git ls-remote --heads origin after the push, and git show --stat of the opening commit.",
         ".venv/bin/python tools/doctor_local.py in the new worktree."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/workflow/tasks/C285/task.json",
+        "docs/engineering/measured-pilot-c285/OPENING.md"
+      ]
     },
     {
       "id": "TASK-003",
@@ -273,7 +280,7 @@
       "depends_on": [
         "TASK-002"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/CLIENT.json",
         "docs/engineering/measured-pilot-c285/evidence/BASELINE.json",
@@ -299,7 +306,12 @@
         "shasum -a 256 of the kept executable and its --version, compared with the client that FREEZE.json names.",
         "The requirements map's check, and git rev-parse HEAD:ontokin with the recorded hashes."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/measured-pilot-c285/evidence/CLIENT.json",
+        "docs/engineering/measured-pilot-c285/evidence/BASELINE.json",
+        "docs/engineering/measured-pilot-c285/EFFORT.md",
+        "docs/engineering/measured-pilot-c285/REQUIREMENTS-MAP.json"
+      ]
     },
     {
       "id": "TASK-004",
@@ -313,7 +325,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/requalification/FREEZE-CHECK.json",
         "docs/engineering/measured-pilot-c285/evidence/requalification/UNIT-TESTS.json",
@@ -332,7 +344,11 @@
         "The freeze check's record read for its differences and for runner_admits_every_scored_variant.",
         "The verbose test logs read for the numbers of tests run and skipped, and the named tests' record compared with C284's evidence/SCORER-TESTS.json."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/measured-pilot-c285/evidence/requalification/FREEZE-CHECK.json",
+        "docs/engineering/measured-pilot-c285/evidence/requalification/UNIT-TESTS.json",
+        "docs/engineering/measured-pilot-c285/evidence/requalification/SCORER-TESTS.json"
+      ]
     },
     {
       "id": "TASK-005",
@@ -345,7 +361,7 @@
       "depends_on": [
         "TASK-004"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/checks/test_boundary_planted.py",
         "docs/engineering/measured-pilot-c285/evidence/requalification/REFERENCES-PRACTICE.json",
@@ -365,7 +381,11 @@
         "The comparison script's result over the 20 practice references.",
         "The boundary test's verbose log and record, and a search of this task's records and logs for the identifiers of the scored variants."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/measured-pilot-c285/checks/test_boundary_planted.py",
+        "docs/engineering/measured-pilot-c285/evidence/requalification/REFERENCES-PRACTICE.json",
+        "docs/engineering/measured-pilot-c285/evidence/requalification/BOUNDARY-PLANTED.json"
+      ]
     },
     {
       "id": "TASK-006",
@@ -379,7 +399,7 @@
         "TASK-004",
         "TASK-005"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/REQUALIFICATION.md",
         "docs/engineering/measured-pilot-c285/evidence/REQUALIFICATION.json"
@@ -395,7 +415,10 @@
       "verification": [
         "REQUALIFICATION.json compared with the SHA-256 of the logs and with the records of TASK-004 and TASK-005."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/measured-pilot-c285/REQUALIFICATION.md",
+        "docs/engineering/measured-pilot-c285/evidence/REQUALIFICATION.json"
+      ]
     },
     {
       "id": "TASK-007",
@@ -410,7 +433,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/driver/run_sequence.py",
         "docs/engineering/measured-pilot-c285/driver/test_run_sequence.py",
@@ -442,7 +465,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/BREAKDOWN-SPEC.md",
         "docs/engineering/measured-pilot-c285/checks/breakdown.py",
@@ -476,11 +499,13 @@
       "depends_on": [
         "TASK-007"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/checks/account.py",
         "docs/engineering/measured-pilot-c285/evidence/ACCOUNT-PRACTICE.json",
-        "docs/engineering/measured-pilot-c285/evidence/ANALYSIS-REHEARSAL.json"
+        "docs/engineering/measured-pilot-c285/evidence/ANALYSIS-REHEARSAL.json",
+        "docs/engineering/measured-pilot-c285/checks/rehearse_analysis.py",
+        "docs/engineering/measured-pilot-c285/evidence/ACCOUNT-NEGATIVE.json"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/checks/account.py",
@@ -508,9 +533,10 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/measured-pilot-c285/FOLLOW-UPS.md"
+        "docs/engineering/measured-pilot-c285/FOLLOW-UPS.md",
+        "docs/engineering/measured-pilot-c285/evidence/FOLLOW-UPS-QUOTES.json"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/FOLLOW-UPS.md"
@@ -542,12 +568,13 @@
         "TASK-009",
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/OWNER-DECISIONS.md",
         "docs/engineering/route-comparison-c284/FREEZE-CHANGES.json",
         "docs/engineering/measured-pilot-c285/FOLLOW-UPS.md",
-        "docs/engineering/measured-pilot-c285/evidence/FREEZE-CHECK-PERMITTED.json"
+        "docs/engineering/measured-pilot-c285/evidence/FREEZE-CHECK-PERMITTED.json",
+        "docs/engineering/measured-pilot-c285/evidence/ADMISSION-CHECK-PERMITTED.json"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/OWNER-DECISIONS.md",
@@ -581,12 +608,14 @@
       "depends_on": [
         "TASK-011"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/MEASURED-ATTEMPTS.md",
         "docs/engineering/measured-pilot-c285/evidence/RESERVATION.json",
         "docs/engineering/measured-pilot-c285/evidence/LEDGER.json",
-        "docs/engineering/measured-pilot-c285/records/reservation.py"
+        "docs/engineering/measured-pilot-c285/records/reservation.py",
+        "docs/engineering/measured-pilot-c285/records/reservation-notes.json",
+        "docs/engineering/measured-pilot-c285/evidence/PRECEDING-COMMITS.json"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/MEASURED-ATTEMPTS.md",
@@ -616,7 +645,7 @@
       "depends_on": [
         "TASK-012"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/LAUNCH-CHECK.json",
         "docs/engineering/measured-pilot-c285/evidence/LEDGER.json"
@@ -647,11 +676,13 @@
       "depends_on": [
         "TASK-013"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/MEASURED-ATTEMPTS.md",
         "docs/engineering/measured-pilot-c285/evidence/NOTICES.json",
-        "docs/engineering/measured-pilot-c285/OWNER-DECISIONS.md"
+        "docs/engineering/measured-pilot-c285/OWNER-DECISIONS.md",
+        "docs/engineering/measured-pilot-c285/evidence/USAGE-WINDOW.json",
+        "docs/engineering/measured-pilot-c285/evidence/RESERVATION.json"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/MEASURED-ATTEMPTS.md",
@@ -666,7 +697,9 @@
         "NOTICES.json and OWNER-DECISIONS.md read against the session's messages and against the first measured attempt's recorded start.",
         "git ls-remote for the pushed head, and git status for a tracked change, before the driver starts."
       ],
-      "evidence": []
+      "evidence": [
+        "Notice 19:06:42Z, answered 21:56:44Z; usage credits off by the card at 22:18:31Z after the owner's word (NOTICES.json); reservation record made again at 22:19:12Z, holds."
+      ]
     },
     {
       "id": "TASK-015",
@@ -682,10 +715,11 @@
       "depends_on": [
         "TASK-014"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/LEDGER.json",
-        "docs/engineering/measured-pilot-c285/evidence/FREEZE-CHECK-BEFORE.json"
+        "docs/engineering/measured-pilot-c285/evidence/FREEZE-CHECK-BEFORE.json",
+        "docs/engineering/measured-pilot-c285/MEASURED-ATTEMPTS.md"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/evidence/LEDGER.json",
@@ -700,7 +734,9 @@
         "The ledger compared with PILOT-PLAN.json's sequence, slot by slot.",
         "Every ATTEMPT-RECORD.json read for the model, the effort, the client version, the limits and the measured flag."
       ],
-      "evidence": []
+      "evidence": [
+        "60 launches, 60 attempts started, 22:19:43Z to 22:48:49Z, no stop; every record names claude-opus-5-5, medium, 2.1.332, the frozen limits, measured, revision c0b918a6 and no tracked change (ATTEMPTS.md)."
+      ]
     },
     {
       "id": "TASK-016",
@@ -714,11 +750,12 @@
       "depends_on": [
         "TASK-015"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/FREEZE-CHECK-AFTER.json",
         "docs/engineering/measured-pilot-c285/evidence/ARCHIVE.json",
-        "docs/engineering/measured-pilot-c285/evidence/OUTPUTS.json"
+        "docs/engineering/measured-pilot-c285/evidence/OUTPUTS.json",
+        "docs/engineering/measured-pilot-c285/records/archive.py"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/evidence/FREEZE-CHECK-AFTER.json",
@@ -734,7 +771,9 @@
         "The freeze check's record, and shasum -a 256 of the archive in both places.",
         "git status and git ls-files read for a tracked binary output."
       ],
-      "evidence": []
+      "evidence": [
+        "Freeze check after the last attempt: 334/334, platform only, permitted; client SHA-256 unchanged; second copies agree 60/60; archive c285-attempts-62.tar ae6f1f85... the same in both places."
+      ]
     },
     {
       "id": "TASK-017",
@@ -748,11 +787,15 @@
       "depends_on": [
         "TASK-016"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/ATTEMPTS.md",
         "docs/engineering/measured-pilot-c285/evidence/ATTEMPTS.json",
-        "docs/engineering/measured-pilot-c285/evidence/RESERVATION.json"
+        "docs/engineering/measured-pilot-c285/evidence/RESERVATION.json",
+        "docs/engineering/measured-pilot-c285/evidence/ACCOUNT-MEASURED.json",
+        "docs/engineering/measured-pilot-c285/evidence/CONTAMINATION.json",
+        "docs/engineering/measured-pilot-c285/checks/contamination.py",
+        "docs/engineering/measured-pilot-c285/records/attempts_table.py"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/ATTEMPTS.md",
@@ -768,7 +811,9 @@
         "The account script's output, read for a difference or a finding.",
         "The table's rows counted against the ledger and PILOT-PLAN.json."
       ],
-      "evidence": []
+      "evidence": [
+        "Account all_agree: verdicts 60/60 equal, first messages 60/60, copies 60/60; contamination search: no sign (own-state GLB hashes classified, first run's 23 flags explained in ATTEMPTS.md); 59 of 60 successful."
+      ]
     },
     {
       "id": "TASK-018",
@@ -780,7 +825,7 @@
       "depends_on": [
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/ANALYSIS-MEASURED.json",
         "docs/engineering/measured-pilot-c285/OUTCOME.md"
@@ -798,7 +843,9 @@
         "shasum -a 256 of the two analysis files before the run, and the output read for its eight tables and their labels.",
         "OUTCOME.md compared with the account, the reservation record and T8."
       ],
-      "evidence": []
+      "evidence": [
+        "Frozen analysis --label measured once at 22:49:07Z: T8 outcome 5, Blender/Python cheaper, median ratio 8.20 (7.39 to 23.00), Q1 not resolved, Q2 not shown worse; outcomes 1 and 2 conditions read from the records in OUTCOME.md."
+      ]
     },
     {
       "id": "TASK-019",
@@ -811,7 +858,7 @@
       "depends_on": [
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/BREAKDOWN-MEASURED.json",
         "docs/engineering/measured-pilot-c285/EFFORT.md",
@@ -830,7 +877,9 @@
         "git log of the breakdown script against the first measured attempt's recorded start, and the output read against BREAKDOWN-SPEC.md.",
         "The effort record's entries compared with the session's clock times."
       ],
-      "evidence": []
+      "evidence": [
+        "Breakdown script unchanged since c58b3970 (committed before the first measured attempt); BREAKDOWN-MEASURED.json for all 60 attempts by route and kind; EFFORT.md entries by REQ-019's categories with C284's record cited."
+      ]
     },
     {
       "id": "TASK-020",
@@ -848,11 +897,13 @@
         "TASK-018",
         "TASK-019"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/REPORT.md",
         "docs/engineering/measured-pilot-c285/evidence/CLAIM-SEARCH.json",
-        "docs/engineering/measured-pilot-c285/README.md"
+        "docs/engineering/measured-pilot-c285/README.md",
+        "docs/engineering/measured-pilot-c285/records/claim_search.py",
+        "docs/engineering/measured-pilot-c285/records/claim-judgements.json"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/REPORT.md",
@@ -868,7 +919,9 @@
         "The report read against ANALYSIS-MEASURED.json, OUTCOME.md and ATTEMPTS.json, figure by figure.",
         "The claim search's output, with each hit judged."
       ],
-      "evidence": []
+      "evidence": [
+        "REPORT.md in ANALYSIS-SPEC.md's order; claim search: 62 hits in 14 records, all judged, none a claim of section 13, a cost in money or an advantage beyond the outcome."
+      ]
     },
     {
       "id": "TASK-021",
@@ -880,11 +933,12 @@
       "depends_on": [
         "TASK-020"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/review/REVIEW.md",
         "docs/engineering/measured-pilot-c285/evidence/review/REVIEW-RESULTS.json",
-        "docs/engineering/measured-pilot-c285/evidence/review/RESPONSE.md"
+        "docs/engineering/measured-pilot-c285/evidence/review/RESPONSE.md",
+        "docs/engineering/measured-pilot-c285/evidence/review/REREAD.md"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/evidence/review/REVIEW.md",
@@ -900,7 +954,11 @@
         "The review record read against the acceptance lines of REQ-020.",
         "git log of the review's branch, which shows that the reviewer wrote no file of the candidate."
       ],
-      "evidence": []
+      "evidence": [
+        "REVIEW.md (262123a2, on cc16ae1c): a separate subagent in its own worktree and environment, started 22:56:14Z after the last attempt ended at 22:48:49Z; 62 attempts rescored with no difference; the frozen analysis equal except code_revision; slots, copies, archive, reservation, account and freeze check confirmed; accepted on condition of F1 and F2 (mandatory), F3 to F8 advisory.",
+        "RESPONSE.md answers F1 to F8 (55b1cff1); REREAD.md (6fe382a8, on 55b1cff1) closes F1 to F8 and accepts, with two advisory findings: N1 answered in 0c89f18a, N2 answered by TASK-022's checks record.",
+        "git diff --name-only cc16ae1c 262123a2 and 262123a2 6fe382a8: the reviewer's commits hold only evidence/review/REVIEW.md, REVIEW-RESULTS.json and REREAD.md; work/c285-review was merged in f8faf5f5 and f875cf0f, never pushed."
+      ]
     },
     {
       "id": "TASK-022",
@@ -913,9 +971,10 @@
       "depends_on": [
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/measured-pilot-c285/evidence/CHECKS.json"
+        "docs/engineering/measured-pilot-c285/evidence/CHECKS.json",
+        "docs/engineering/measured-pilot-c285/records/checks.py"
       ],
       "planned_targets": [
         "docs/engineering/measured-pilot-c285/evidence/CHECKS.json"
@@ -929,7 +988,10 @@
         "The routine driver's report and unit log compared with main's recorded run by test ID.",
         "git diff --stat of the work branch against the base revision, read against the two lists of REQ-022."
       ],
-      "evidence": []
+      "evidence": [
+        "evidence/CHECKS.json: the routine driver at 6f2a232b in a clean detached worktree with its own environment (23:02:46Z to 23:40:43Z, Darwin 27.2.0): 5,421 tests, the same two failures and three skips as the run of main's code (C284's driver at af00d6ce), nothing new or worse; the documents step's one failure equals main's head's (b2953acb); ontokin, tools, tests, examples and pyproject.toml equal main's and the final candidate's.",
+        "At the final candidate: driver tests 29, boundary 3, scope tools 12, none skipped; workflow check passed; documentation verifier only main's known TRD link; freeze check clean but for the permitted platform; admission valid; the branch changes only the scope's paths and the permitted entry of FREEZE-CHANGES.json."
+      ]
     },
     {
       "id": "TASK-023",
@@ -945,7 +1007,7 @@
         "TASK-021",
         "TASK-022"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/REQUIREMENTS-AUDIT.md",
         "docs/engineering/measured-pilot-c285/DECISION.md",
@@ -965,7 +1027,10 @@
         "The audit's check.",
         "DECISION.md read against the review record, OUTCOME.md and FOLLOW-UPS.md."
       ],
-      "evidence": []
+      "evidence": [
+        "REQUIREMENTS-AUDIT.md (records/audit.py --check: no finding): 102 met, 7 met with a note, 3 not met (REQ-011 line 6, REQ-017 line 4, REQ-024 line 4), 4 pending for TASK-024 and TASK-025.",
+        "DECISION.md: the review's acceptance, the three unmet lines, outcome 5 in the rule's words, FOLLOW-UPS row 1 as a proposal for the owner with its difference from the rule, the ten scored variants spent."
+      ]
     },
     {
       "id": "TASK-024",
@@ -977,7 +1042,7 @@
       "depends_on": [
         "TASK-023"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/INTEGRATION.json",
         "STATUS.md"
@@ -1043,6 +1108,17 @@
         "docs/workflow/tasks/C285/task.json"
       ],
       "note": "One failure: local_link in TRDs/trd_measured-pilot-of-the-frozen-comparison-with-direct-blender_2026-12-06.md line 446, target PILOT-PLAN.json, a quotation of D284 whose target lies in docs/engineering/route-comparison-c284/. The TRD is committed as approved (revision 2, SHA-256 33f80db4...4fb62) on the owner's decision of 2026-12-06 ('Commit, record failure'); its repair is a separate small task and no part of C285. Every other check of the verifier passed (2,006 documents, 8,795 local links). It is the known baseline of this check from the opening commit on."
+    },
+    {
+      "name": "freeze and admission checks after the permitted entry (TASK-011)",
+      "command": "PATH=<kept client dir>:$PATH .venv/bin/python -B docs/engineering/route-comparison-c284/checks/freeze.py check --record docs/engineering/measured-pilot-c285/evidence/FREEZE-CHECK-PERMITTED.json; the same with checks/admission.py check",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/measured-pilot-c285/evidence/FREEZE-CHECK-PERMITTED.json",
+        "docs/engineering/measured-pilot-c285/evidence/ADMISSION-CHECK-PERMITTED.json"
+      ],
+      "note": "Ran at 2026-12-06T18:55:03Z. One difference (platform), permitted; 334 of 334 frozen files; one permitted change listed; the runner admits every scored variant; admission C284-ADMISSION-2 valid, no problems. git diff --stat b6304a40 -- docs/engineering/route-comparison-c284: FREEZE-CHANGES.json only."
     }
   ],
   "completion": {
@@ -1052,8 +1128,8 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-002: the opening commit on main under the lease, the scope issue, and the work branch in its own worktree with its own environment.",
-  "scope_issue": null,
+  "next_action": "TASK-024: open the PR of work/c285-measured-pilot, take the main integration lease, merge against the observed head without force, read back, check main; then TASK-025 closing.",
+  "scope_issue": "https://github.com/Omegapy/OntoKin/issues/320",
   "sources": {
     "requirements": {
       "id": "TRD-20261206-83403990",
@@ -1100,12 +1176,19 @@
     "result": null
   },
   "attempt_ledger": {
-    "authorized": null,
+    "authorized": "the owner's decision D2, 2026-12-06T18:54:09Z",
     "measured_planned": 60,
     "further_launches_proposed": 6,
     "launch_check_proposed": 4,
-    "started": 0,
-    "evidence": "docs/engineering/measured-pilot-c285/evidence/LEDGER.json (once the owner has authorized the attempts)"
+    "launch_check_used": 2,
+    "measured_launched": 60,
+    "started": 60,
+    "further_launches_used": 0,
+    "successful": 59,
+    "stops": 0,
+    "first_launch_utc": "2026-12-06T22:19:43Z",
+    "last_end_utc": "2026-12-06T22:48:49Z",
+    "evidence": "docs/engineering/measured-pilot-c285/evidence/LEDGER.json"
   },
   "owner_decisions": [
     {
@@ -1119,9 +1202,38 @@
       "asked": "2026-12-06, answered at 18:19:44Z (11:19 America/Denver; the session record), in one question with three options: 'Commit, record failure', 'Revise TRD to rev 3', 'Commit + fix in C285'",
       "answer": "'Commit, record failure': commit revision 2 byte for byte as the plan cites it, record the verifier's one failure as introduced by this approved quotation, and leave its repair to a separate small task (the session record)",
       "record": "docs/workflow/tasks/C285/task.json"
+    },
+    {
+      "item": "The platform's permission (REQ-005), D1",
+      "asked": "2026-12-06T18:48:57Z (11:48:57 America/Denver; the session record), in one message of three questions",
+      "answer": "'Permit the platform (Recommended)' at 18:54:09Z (11:54:09 America/Denver; the session record)",
+      "record": "docs/engineering/measured-pilot-c285/OWNER-DECISIONS.md"
+    },
+    {
+      "item": "The authorization of 60 measured attempts with 6 further launches and 4 launch-check practice attempts (REQ-007), D2",
+      "asked": "2026-12-06T18:48:57Z (11:48:57 America/Denver; the session record), in one message of three questions",
+      "answer": "'Authorize as stated (Recommended)' at 18:54:09Z (11:54:09 America/Denver; the session record)",
+      "record": "docs/engineering/measured-pilot-c285/OWNER-DECISIONS.md"
+    },
+    {
+      "item": "The adoption of FOLLOW-UPS.md (REQ-008), D3",
+      "asked": "2026-12-06T18:48:57Z (11:48:57 America/Denver; the session record), in one message of three questions",
+      "answer": "'Adopt as written' at 18:54:09Z (11:54:09 America/Denver; the session record)",
+      "record": "docs/engineering/measured-pilot-c285/OWNER-DECISIONS.md"
     }
   ],
-  "blockers": [],
+  "blockers": [
+    {
+      "id": "B001",
+      "since_utc": "2026-12-06T21:56:44Z",
+      "what": "The owner decided to turn usage credits off before the first measured launch (NOTICES.json); the account's usage card still showed them enabled at three readings (21:57Z twice and 21:58Z). No measured attempt starts until the card shows them off or the owner decides otherwise.",
+      "owner_action": "switch usage credits off in the account settings, then say so",
+      "resolved": {
+        "at_utc": "2026-12-06T22:18:31Z",
+        "how": "the owner switched usage credits off and said so (\"Done, check again\", 22:18:30Z); the usage card read at 22:18:31Z shows them disabled (evidence/NOTICES.json)"
+      }
+    }
+  ],
   "owner_waivers": [],
   "tracker_reports": [],
   "branches": [
@@ -1134,6 +1246,6 @@
     }
   ],
   "integrations": [],
-  "opening_commit": null,
+  "opening_commit": "b2953acb",
   "learning_closeout": null
 }

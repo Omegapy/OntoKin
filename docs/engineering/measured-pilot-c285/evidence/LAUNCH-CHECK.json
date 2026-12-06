@@ -1,0 +1,103 @@
+{
+ "schema": "ontokin.c285.launch-check/1",
+ "task": "TASK-013",
+ "requirements": [
+  "REQ-011",
+  "REQ-007"
+ ],
+ "dry_runs": {
+  "command": ".venv/bin/python -B docs/engineering/route-comparison-c284/runner/run_attempt.py --task CASE --route ROUTE --client <kept client> --output-dir OntoKin-local/c285/launch-check/dry-CASE-ROUTE --dry-run",
+  "ran_utc": "2026-12-06T19:05:05Z",
+  "runs": [
+   {
+    "case": "LP-P2-ontokin",
+    "exit_status": 0,
+    "files": [
+     "given.json",
+     "mcp.json",
+     "session-code.txt",
+     "store"
+    ],
+    "no_stream_calls_or_record": true,
+    "client_version": "2.1.332 (Claude Code)",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "measured": false,
+    "test_of_runner": false
+   },
+   {
+    "case": "WB-P2-blender",
+    "exit_status": 0,
+    "files": [
+     "attempt",
+     "given.json",
+     "mcp.json",
+     "session-code.txt"
+    ],
+    "no_stream_calls_or_record": true,
+    "client_version": "2.1.332 (Claude Code)",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "measured": false,
+    "test_of_runner": false
+   }
+  ],
+  "note": "An earlier loop at 19:04:57Z passed the case and route as one word (a shell's word splitting); the runner refused both at its argument parser (exit 2) before preparing anything, and the two empty logs were removed."
+ },
+ "practice_attempts": {
+  "command": ".venv/bin/python -B docs/engineering/measured-pilot-c285/driver/run_sequence.py launch-check --ledger OntoKin-local/c285/run/LEDGER.json --task CASE --route ROUTE --client <kept client> --attempts-dir OntoKin-local/c285/attempts --second-root <internal disk>/OntoKin-c285-attempt-records --records-dir OntoKin-local/c285/run/records",
+  "attempts": [
+   {
+    "id": "L01",
+    "use": "launch-check",
+    "task": "LP-P2",
+    "route": "ontokin",
+    "kind": "local-edit",
+    "launched_utc": "2026-12-06T19:05:29Z",
+    "ended_utc": "2026-12-06T19:05:47Z",
+    "runner_exit": 0,
+    "started": true,
+    "end": "model_ended",
+    "successful": true,
+    "counted_tokens": 93660,
+    "seconds": 16.35,
+    "tool_calls": 10,
+    "second_copy_agrees": true,
+    "client_version": "2.1.332 (Claude Code)",
+    "measured_flag_in_record": false,
+    "tools_other_than_the_routes": [],
+    "servers_other_than_the_routes": []
+   },
+   {
+    "id": "L02",
+    "use": "launch-check",
+    "task": "WB-P2",
+    "route": "blender",
+    "kind": "local-edit",
+    "launched_utc": "2026-12-06T19:05:47Z",
+    "ended_utc": "2026-12-06T19:05:55Z",
+    "runner_exit": 0,
+    "started": true,
+    "end": "model_ended",
+    "successful": true,
+    "counted_tokens": 18556,
+    "seconds": 6.76,
+    "tool_calls": 5,
+    "second_copy_agrees": true,
+    "client_version": "2.1.332 (Claude Code)",
+    "measured_flag_in_record": false,
+    "tools_other_than_the_routes": [],
+    "servers_other_than_the_routes": []
+   }
+  ],
+  "log": "OntoKin-local/c285/launch-check/launch-check.log",
+  "log_sha256": "sha256:9bb1150837b7b74e4b7680e836d99220e9c19320253ce5591e18a5f1497c6b05"
+ },
+ "allowance": {
+  "authorized": 4,
+  "used": 2,
+  "remaining": 2
+ },
+ "result": "Both dry runs exit 0 and start no client; both practice attempts end as model_ended and are scored successful, with second copies that agree and no tool or server besides the route's. They are practice, counted in the ledger as launch-check, and no figure of theirs is a measurement.",
+ "passes": true
+}

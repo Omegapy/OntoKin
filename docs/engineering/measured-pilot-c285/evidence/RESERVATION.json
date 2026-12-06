@@ -1,0 +1,175 @@
+{
+ "schema": "ontokin.c285.reservation/1",
+ "task": "TASK-012",
+ "requirements": [
+  "REQ-006"
+ ],
+ "made_utc": "2026-12-06T22:19:12Z",
+ "since": "2026-12-06T06:16:42Z",
+ "since_is": "C284's last commit (b6304a40, its learning closeout), after its closing",
+ "reserved": {
+  "files": "the statement and the declaration of each scored variant (assemblies/*/tasks/reserved/)",
+  "rows": "the scored variants' rows of C284's evidence/REFERENCES.json (their scripted references' requests and results)"
+ },
+ "how": "What is reserved: the statement and the declaration of each of the ten scored variants (the 20 files under ``assemblies/*/tasks/reserved/`` of C284) and the rows of the scored variants in C284's ``evidence/REFERENCES.json``, which hold their scripted references' requests and their results. How it is searched. The script reads those bytes in its own process, as ``checks/freeze.py`` reads them to hash them, and derives search terms from them: each file's whole text, each of its lines of at least 24 characters, and each string of at least 16 characters in the scored rows of REFERENCES.json. A term that also occurs in a file of C284 that is not reserved (a practice case, the manifest, a template) says nothing about a scored variant and is dropped. It then searches, for each term:",
+ "terms": {
+  "statement": {
+   "kept": 20,
+   "dropped_as_not_distinctive": 2
+  },
+  "declaration": {
+   "kept": 21,
+   "dropped_as_not_distinctive": 20
+  },
+  "scored reference rows": {
+   "kept": 43,
+   "dropped_as_not_distinctive": 37
+  },
+  "reserved_files": 20,
+  "scored_reference_rows": 20
+ },
+ "sessions": [
+  {
+   "session": "cb813a67-bd40-47c0-a523-65ca1fa2b350",
+   "record": "main",
+   "label": "C284's session, after its last commit (b6304a40)",
+   "sha256_at_scan": "fe558417bbe9e557de1011ed86aa17ff3836c395a58d866931b9f691d6b031f3",
+   "events": 8068,
+   "events_from_since": 45,
+   "first": "2026-12-06T06:16:45.962Z",
+   "last": "2026-12-06T06:17:48.684Z",
+   "content_hits": [],
+   "transcript_only_hits": [],
+   "tool_calls_naming_a_reserved_path": [],
+   "tool_calls_naming_a_scored_identifier": 0
+  },
+  {
+   "session": "cb813a67-bd40-47c0-a523-65ca1fa2b350",
+   "record": "subagent agent-a2456b85269027e4d",
+   "label": "C284's session, after its last commit (b6304a40)",
+   "sha256_at_scan": "cb4abe77aa6bb71928969248fec6c658027a2d73a386e2f3ffce61da900c7487",
+   "events": 485,
+   "events_from_since": 0,
+   "first": null,
+   "last": null,
+   "content_hits": [],
+   "transcript_only_hits": [],
+   "tool_calls_naming_a_reserved_path": [],
+   "tool_calls_naming_a_scored_identifier": 0
+  },
+  {
+   "session": "257cef68-76d3-403e-8708-16b30c7d1f08",
+   "record": "main",
+   "label": "LR, the local recommendation",
+   "sha256_at_scan": "7d323dbe68e5a6641b58cc2f6eb6b526b0b17f245d16d3bec5933d5e910e5aad",
+   "events": 993,
+   "events_from_since": 578,
+   "first": "2026-12-06T15:22:40.791Z",
+   "last": "2026-12-06T15:41:31.519Z",
+   "content_hits": [],
+   "transcript_only_hits": [
+    {
+     "timestamp": "2026-12-06T15:30:38.415Z",
+     "type": "user",
+     "terms_found": {
+      "scored reference rows": 31
+     },
+     "tool": [
+      "Read"
+     ],
+     "chars_the_model_received": 0
+    }
+   ],
+   "tool_calls_naming_a_reserved_path": [],
+   "tool_calls_naming_a_scored_identifier": 0
+  },
+  {
+   "session": "75d5c0b4-ca93-494d-93b1-85727f9e0c3b",
+   "record": "main",
+   "label": "the capture of the requirements and the planning",
+   "sha256_at_scan": "12a6969d824bfb7d258871ba2ff7f20b65e9752ed78d78c8e290dd8259c57233",
+   "events": 2459,
+   "events_from_since": 1326,
+   "first": "2026-12-06T16:47:27.419Z",
+   "last": "2026-12-06T19:05:07.865Z",
+   "content_hits": [],
+   "transcript_only_hits": [],
+   "tool_calls_naming_a_reserved_path": [],
+   "tool_calls_naming_a_scored_identifier": 15
+  },
+  {
+   "session": "25d4028a-fde9-4ceb-84db-7cb2df6a5d35",
+   "record": "main",
+   "label": "C285, this scope's session",
+   "sha256_at_scan": "e3e69b25cfa10bc7c3f72deeeae9ec586952f98fbce7d8d3094e1c43374d820b",
+   "events": 2778,
+   "events_from_since": 1483,
+   "first": "2026-12-06T18:13:32.613Z",
+   "last": "2026-12-06T22:19:09.493Z",
+   "content_hits": [],
+   "transcript_only_hits": [],
+   "tool_calls_naming_a_reserved_path": [
+    {
+     "timestamp": "2026-12-06T18:29:32.739Z",
+     "tool": "Bash",
+     "opens_a_reserved_path": false,
+     "note": "C285 TASK-005: creates C285's own planted directory (checks/planted/..., the made-up variant WB-SX) and writes the planted mark; no file of C284 is named"
+    },
+    {
+     "timestamp": "2026-12-06T18:57:58.566Z",
+     "tool": "Write",
+     "opens_a_reserved_path": false,
+     "note": "C285 TASK-012: writes records/reservation.py, whose docstring describes the reserved files by their path pattern; nothing is opened"
+    },
+    {
+     "timestamp": "2026-12-06T18:58:41.379Z",
+     "tool": "Bash",
+     "opens_a_reserved_path": false,
+     "note": "C285 TASK-012: a script that classifies the reservation scan's one hit by the field names of the scored rows; it excludes the reserved files from its corpus by their path pattern and prints field names, counts and a practice row only"
+    },
+    {
+     "timestamp": "2026-12-06T19:02:23.323Z",
+     "tool": "Bash",
+     "opens_a_reserved_path": false,
+     "note": "C285 TASK-012: a script that prints the two calls of this session that name the path pattern, with the text around the pattern in their input; it opens no reserved file"
+    },
+    {
+     "timestamp": "2026-12-06T19:02:47.358Z",
+     "tool": "Bash",
+     "opens_a_reserved_path": false,
+     "note": "C285 TASK-012: a script that prints every call naming the path pattern, with the text around it in the call's input; it opens no reserved file"
+    }
+   ],
+   "tool_calls_naming_a_scored_identifier": 5
+  }
+ ],
+ "logs": [
+  {
+   "directory": "c285",
+   "label": "OntoKin-local/c285: this scope's logs and outputs",
+   "files": 1638,
+   "content_hits": []
+  },
+  {
+   "directory": "memory",
+   "label": "the client's memory of this project, which its sessions load",
+   "files": 7,
+   "content_hits": []
+  }
+ ],
+ "committed_files": {
+  "scope": "docs/engineering/measured-pilot-c285",
+  "with": [
+   "docs/workflow/tasks/C285",
+   "TRDs/trd_measured-pilot-of-the-frozen-comparison-with-direct-blender_2026-12-06.md",
+   "Implementation_Plans/Plan_measured-pilot-of-the-frozen-comparison-with-direct-blender_2026-12-06_4E26EF29"
+  ],
+  "files": 59,
+  "content_hits": []
+ },
+ "content_hits": 0,
+ "transcript_only_hits": 1,
+ "tool_calls_opening_a_reserved_path": 0,
+ "tool_calls_naming_a_reserved_path_without_a_note": 0,
+ "holds": true
+}

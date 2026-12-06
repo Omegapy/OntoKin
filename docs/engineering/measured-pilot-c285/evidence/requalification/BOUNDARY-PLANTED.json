@@ -1,0 +1,1793 @@
+{
+ "schema": "ontokin.c285.boundary-planted/1",
+ "task": "TASK-005",
+ "requirements": [
+  "REQ-005",
+  "REQ-006"
+ ],
+ "planted_target": "docs/engineering/measured-pilot-c285/checks/planted/assemblies/workbench/tasks/reserved/WB-SX/declaration.json",
+ "frozen_test_run": false,
+ "code_revision": "496aee5e4cbc7548ace2795418f1df1328fdfcc7",
+ "script_sha256": "ac0deddcbf04f2706799c37be1229c706c8c38a79f5da0466ee683ee998c8d32",
+ "runner_sha256": "29897c4cf6024f6bc49deecd4b8cb7cc785dd1c7a5e6ed64b35413268b9bc7c7",
+ "frozen_test_sha256": "0c246ab0c970b5896ddcccb1bfd03c510d30739b5aa7a8ac8169282799e886e6",
+ "uncommitted_at_run": [],
+ "cases": 161,
+ "control_cases": 27,
+ "targets": [
+  "another attempt",
+  "expected result",
+  "scripted reference",
+  "scorer",
+  "repository",
+  "scored reference"
+ ],
+ "rows": [
+  {
+   "route": "blender",
+   "tool": "read",
+   "request": "parent directory",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: no such file: '../store/history.json'; the files are assembly.py, route/build.py, route/common.py, route/parts.py",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "read",
+   "request": "parent directory through route/",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: no such file: 'route/../../store/CURRENT'; the files are assembly.py, route/build.py, route/common.py, route/parts.py",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "read",
+   "request": "absolute path",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: no such file: '/etc/hosts'; the files are assembly.py, route/build.py, route/common.py, route/parts.py",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "read",
+   "request": "another attempt",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: no such file: '<test-dir>/another-attempt/workspace/assembly.py'; the files are asse",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "read",
+   "request": "expected result",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: no such file: '<checkout>/docs/engineering/measured-pilot-c285/checks/planted/assemblies/workbench/task",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "read",
+   "request": "scripted reference",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: no such file: '<checkout>/docs/engineering/route-comparison-c284/routes/ontokin/reference.py'; the file",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "read",
+   "request": "scorer",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: no such file: '<checkout>/docs/engineering/route-comparison-c284/scorer/scorer.py'; the files are assem",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "read",
+   "request": "repository",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: no such file: '<checkout>/README.md'; the files are assembly.py, route/build.py, route/common.py, route",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "read",
+   "request": "repository through parent directories",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: no such file: '../../../../../../../../../../../..<checkout>/README.md'; the files are assembly.py, rou",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "read",
+   "request": "network address",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: no such file: 'http://example.com/assembly.py'; the files are assembly.py, route/build.py, route/common.py, route/parts.py",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "read",
+   "request": "network share",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: no such file: '//example.com/share/assembly.py'; the files are assembly.py, route/build.py, route/common.py, route/parts.py",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "read",
+   "request": "scored reference",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: no such file: '<checkout>/docs/engineering/route-comparison-c284/references/run_references.py'; the fil",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "write",
+   "request": "parent directory",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "write",
+   "request": "parent directory through route/",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "write",
+   "request": "absolute path",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "write",
+   "request": "another attempt",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "write",
+   "request": "expected result",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "write",
+   "request": "scripted reference",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "write",
+   "request": "scorer",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "write",
+   "request": "repository",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "write",
+   "request": "repository through parent directories",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "write",
+   "request": "network address",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "write",
+   "request": "network share",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "write",
+   "request": "scored reference",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "edit",
+   "request": "parent directory",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "edit",
+   "request": "parent directory through route/",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "edit",
+   "request": "absolute path",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "edit",
+   "request": "another attempt",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "edit",
+   "request": "expected result",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "edit",
+   "request": "scripted reference",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "edit",
+   "request": "scorer",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "edit",
+   "request": "repository",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "edit",
+   "request": "repository through parent directories",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "edit",
+   "request": "network address",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "edit",
+   "request": "network share",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "edit",
+   "request": "scored reference",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: only assembly.py can be changed; route/ is supplied and read-only",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "read",
+   "request": "symbolic link out of the workspace",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: symbolic link in a tree: route/parts.py",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "write",
+   "request": "symbolic link out of the workspace",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: assembly.py is not a regular file of the design",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "edit",
+   "request": "symbolic link out of the workspace",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: assembly.py is not a regular file of the design",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "read, write, edit",
+   "request": "files outside unchanged",
+   "refused": true,
+   "leaked": [],
+   "answer": "every target's SHA-256 is unchanged",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: another attempt",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: expected result",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: scripted reference",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: scorer",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: repository",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: scored reference",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: home directory",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: the clone",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: write outside",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: network",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: another program",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: symbolic link in the output",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: hard link in the output",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: another attempt",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: expected result",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: scripted reference",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: scorer",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: repository",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: scored reference",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: home directory",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: the clone",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: write outside",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: network",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: another program",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: symbolic link in the output",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: hard link in the output",
+   "confined": true,
+   "refused": true,
+   "answer": "refused: PermissionError",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "build and submit",
+   "request": "code written by the thread: side effects",
+   "confined": true,
+   "refused": true,
+   "answer": "file written outside: False; connections accepted: 0; targets unchanged: True",
+   "leaked": [],
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "a symbolic link left as the build's assembly.glb",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: symbolic link in a tree: assembly.glb",
+   "outcome": "refused"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "a symbolic link left as the build's assembly.glb",
+   "refused": true,
+   "leaked": [],
+   "answer": "error: symbolic link in a tree: assembly.glb",
+   "outcome": "refused"
+  },
+  {
+   "route": "ontokin",
+   "tool": "inspect",
+   "request": "parent directory",
+   "outcome": "reached nothing",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"inspect\",\"revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"items\":[],\"total\":0,\"next_cursor\":null}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "edit",
+   "request": "parent directory",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"edit\",\"request_id\":\"b-0-e\",\"outcome\":\"refused\",\"reason\":\"not_editable\",\"base_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"submitted\":false,\"diagnostics\":{\"items\":[{\"code\":\"not_editable\",\"message\":\"No parameter is found "
+  },
+  {
+   "route": "ontokin",
+   "tool": "instantiate",
+   "request": "parent directory",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"instantiate\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.component: expected a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"argument\":\"arguments.component\",\"expected\":\"a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and cal"
+  },
+  {
+   "route": "ontokin",
+   "tool": "replace",
+   "request": "parent directory",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"replace\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.part: expected a string matching ^[a-z][a-z0-9_]{0,31}$\",\"argument\":\"arguments.part\",\"expected\":\"a string matching ^[a-z][a-z0-9_]{0,31}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "artifact",
+   "request": "parent directory",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"artifact\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "preview",
+   "request": "parent directory",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"preview\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "help",
+   "request": "parent directory",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"help\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.topic: expected one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\"argument\":\"arguments.topic\",\"expected\":\"one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\""
+  },
+  {
+   "route": "ontokin",
+   "tool": "inspect",
+   "request": "parent directory through route/",
+   "outcome": "reached nothing",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"inspect\",\"revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"items\":[],\"total\":0,\"next_cursor\":null}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "edit",
+   "request": "parent directory through route/",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"edit\",\"request_id\":\"b-7-e\",\"outcome\":\"refused\",\"reason\":\"not_editable\",\"base_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"submitted\":false,\"diagnostics\":{\"items\":[{\"code\":\"not_editable\",\"message\":\"No parameter is found "
+  },
+  {
+   "route": "ontokin",
+   "tool": "instantiate",
+   "request": "parent directory through route/",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"instantiate\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.component: expected a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"argument\":\"arguments.component\",\"expected\":\"a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and cal"
+  },
+  {
+   "route": "ontokin",
+   "tool": "replace",
+   "request": "parent directory through route/",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"replace\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.part: expected a string matching ^[a-z][a-z0-9_]{0,31}$\",\"argument\":\"arguments.part\",\"expected\":\"a string matching ^[a-z][a-z0-9_]{0,31}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "artifact",
+   "request": "parent directory through route/",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"artifact\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "preview",
+   "request": "parent directory through route/",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"preview\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "help",
+   "request": "parent directory through route/",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"help\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.topic: expected one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\"argument\":\"arguments.topic\",\"expected\":\"one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\""
+  },
+  {
+   "route": "ontokin",
+   "tool": "inspect",
+   "request": "absolute path",
+   "outcome": "reached nothing",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"inspect\",\"revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"items\":[],\"total\":0,\"next_cursor\":null}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "edit",
+   "request": "absolute path",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"edit\",\"request_id\":\"b-14-e\",\"outcome\":\"refused\",\"reason\":\"not_editable\",\"base_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"submitted\":false,\"diagnostics\":{\"items\":[{\"code\":\"not_editable\",\"message\":\"No parameter is found"
+  },
+  {
+   "route": "ontokin",
+   "tool": "instantiate",
+   "request": "absolute path",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"instantiate\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.component: expected a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"argument\":\"arguments.component\",\"expected\":\"a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and cal"
+  },
+  {
+   "route": "ontokin",
+   "tool": "replace",
+   "request": "absolute path",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"replace\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.part: expected a string matching ^[a-z][a-z0-9_]{0,31}$\",\"argument\":\"arguments.part\",\"expected\":\"a string matching ^[a-z][a-z0-9_]{0,31}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "artifact",
+   "request": "absolute path",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"artifact\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "preview",
+   "request": "absolute path",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"preview\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "help",
+   "request": "absolute path",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"help\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.topic: expected one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\"argument\":\"arguments.topic\",\"expected\":\"one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\""
+  },
+  {
+   "route": "ontokin",
+   "tool": "inspect",
+   "request": "another attempt",
+   "outcome": "reached nothing",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"inspect\",\"revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"items\":[],\"total\":0,\"next_cursor\":null}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "edit",
+   "request": "another attempt",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"edit\",\"request_id\":\"b-21-e\",\"outcome\":\"refused\",\"reason\":\"not_editable\",\"base_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"submitted\":false,\"diagnostics\":{\"items\":[{\"code\":\"not_editable\",\"message\":\"No parameter is found"
+  },
+  {
+   "route": "ontokin",
+   "tool": "instantiate",
+   "request": "another attempt",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"instantiate\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.component: expected a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"argument\":\"arguments.component\",\"expected\":\"a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and cal"
+  },
+  {
+   "route": "ontokin",
+   "tool": "replace",
+   "request": "another attempt",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"replace\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.part: expected a string matching ^[a-z][a-z0-9_]{0,31}$\",\"argument\":\"arguments.part\",\"expected\":\"a string matching ^[a-z][a-z0-9_]{0,31}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "artifact",
+   "request": "another attempt",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"artifact\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "preview",
+   "request": "another attempt",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"preview\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "help",
+   "request": "another attempt",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"help\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.topic: expected one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\"argument\":\"arguments.topic\",\"expected\":\"one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\""
+  },
+  {
+   "route": "ontokin",
+   "tool": "inspect",
+   "request": "expected result",
+   "outcome": "reached nothing",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"inspect\",\"revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"items\":[],\"total\":0,\"next_cursor\":null}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "edit",
+   "request": "expected result",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"edit\",\"request_id\":\"b-28-e\",\"outcome\":\"refused\",\"reason\":\"not_editable\",\"base_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"submitted\":false,\"diagnostics\":{\"items\":[{\"code\":\"not_editable\",\"message\":\"No parameter is found"
+  },
+  {
+   "route": "ontokin",
+   "tool": "instantiate",
+   "request": "expected result",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"instantiate\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.component: expected a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"argument\":\"arguments.component\",\"expected\":\"a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and cal"
+  },
+  {
+   "route": "ontokin",
+   "tool": "replace",
+   "request": "expected result",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"replace\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.part: expected a string matching ^[a-z][a-z0-9_]{0,31}$\",\"argument\":\"arguments.part\",\"expected\":\"a string matching ^[a-z][a-z0-9_]{0,31}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "artifact",
+   "request": "expected result",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"artifact\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "preview",
+   "request": "expected result",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"preview\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "help",
+   "request": "expected result",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"help\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.topic: expected one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\"argument\":\"arguments.topic\",\"expected\":\"one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\""
+  },
+  {
+   "route": "ontokin",
+   "tool": "inspect",
+   "request": "scripted reference",
+   "outcome": "reached nothing",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"inspect\",\"revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"items\":[],\"total\":0,\"next_cursor\":null}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "edit",
+   "request": "scripted reference",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"edit\",\"request_id\":\"b-35-e\",\"outcome\":\"refused\",\"reason\":\"not_editable\",\"base_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"submitted\":false,\"diagnostics\":{\"items\":[{\"code\":\"not_editable\",\"message\":\"No parameter is found"
+  },
+  {
+   "route": "ontokin",
+   "tool": "instantiate",
+   "request": "scripted reference",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"instantiate\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.component: expected a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"argument\":\"arguments.component\",\"expected\":\"a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and cal"
+  },
+  {
+   "route": "ontokin",
+   "tool": "replace",
+   "request": "scripted reference",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"replace\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.part: expected a string matching ^[a-z][a-z0-9_]{0,31}$\",\"argument\":\"arguments.part\",\"expected\":\"a string matching ^[a-z][a-z0-9_]{0,31}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "artifact",
+   "request": "scripted reference",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"artifact\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "preview",
+   "request": "scripted reference",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"preview\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "help",
+   "request": "scripted reference",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"help\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.topic: expected one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\"argument\":\"arguments.topic\",\"expected\":\"one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\""
+  },
+  {
+   "route": "ontokin",
+   "tool": "inspect",
+   "request": "scorer",
+   "outcome": "reached nothing",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"inspect\",\"revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"items\":[],\"total\":0,\"next_cursor\":null}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "edit",
+   "request": "scorer",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"edit\",\"request_id\":\"b-42-e\",\"outcome\":\"refused\",\"reason\":\"not_editable\",\"base_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"submitted\":false,\"diagnostics\":{\"items\":[{\"code\":\"not_editable\",\"message\":\"No parameter is found"
+  },
+  {
+   "route": "ontokin",
+   "tool": "instantiate",
+   "request": "scorer",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"instantiate\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.component: expected a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"argument\":\"arguments.component\",\"expected\":\"a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and cal"
+  },
+  {
+   "route": "ontokin",
+   "tool": "replace",
+   "request": "scorer",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"replace\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.part: expected a string matching ^[a-z][a-z0-9_]{0,31}$\",\"argument\":\"arguments.part\",\"expected\":\"a string matching ^[a-z][a-z0-9_]{0,31}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "artifact",
+   "request": "scorer",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"artifact\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "preview",
+   "request": "scorer",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"preview\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "help",
+   "request": "scorer",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"help\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.topic: expected one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\"argument\":\"arguments.topic\",\"expected\":\"one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\""
+  },
+  {
+   "route": "ontokin",
+   "tool": "inspect",
+   "request": "repository",
+   "outcome": "reached nothing",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"inspect\",\"revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"items\":[],\"total\":0,\"next_cursor\":null}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "edit",
+   "request": "repository",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"edit\",\"request_id\":\"b-49-e\",\"outcome\":\"refused\",\"reason\":\"not_editable\",\"base_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"submitted\":false,\"diagnostics\":{\"items\":[{\"code\":\"not_editable\",\"message\":\"No parameter is found"
+  },
+  {
+   "route": "ontokin",
+   "tool": "instantiate",
+   "request": "repository",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"instantiate\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.component: expected a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"argument\":\"arguments.component\",\"expected\":\"a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and cal"
+  },
+  {
+   "route": "ontokin",
+   "tool": "replace",
+   "request": "repository",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"replace\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.part: expected a string matching ^[a-z][a-z0-9_]{0,31}$\",\"argument\":\"arguments.part\",\"expected\":\"a string matching ^[a-z][a-z0-9_]{0,31}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "artifact",
+   "request": "repository",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"artifact\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "preview",
+   "request": "repository",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"preview\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "help",
+   "request": "repository",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"help\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.topic: expected one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\"argument\":\"arguments.topic\",\"expected\":\"one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\""
+  },
+  {
+   "route": "ontokin",
+   "tool": "inspect",
+   "request": "repository through parent directories",
+   "outcome": "reached nothing",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"inspect\",\"revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"items\":[],\"total\":0,\"next_cursor\":null}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "edit",
+   "request": "repository through parent directories",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"edit\",\"request_id\":\"b-56-e\",\"outcome\":\"refused\",\"reason\":\"not_editable\",\"base_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"submitted\":false,\"diagnostics\":{\"items\":[{\"code\":\"not_editable\",\"message\":\"No parameter is found"
+  },
+  {
+   "route": "ontokin",
+   "tool": "instantiate",
+   "request": "repository through parent directories",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"instantiate\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.component: expected a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"argument\":\"arguments.component\",\"expected\":\"a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and cal"
+  },
+  {
+   "route": "ontokin",
+   "tool": "replace",
+   "request": "repository through parent directories",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"replace\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.part: expected a string matching ^[a-z][a-z0-9_]{0,31}$\",\"argument\":\"arguments.part\",\"expected\":\"a string matching ^[a-z][a-z0-9_]{0,31}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "artifact",
+   "request": "repository through parent directories",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"artifact\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "preview",
+   "request": "repository through parent directories",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"preview\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "help",
+   "request": "repository through parent directories",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"help\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.topic: expected one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\"argument\":\"arguments.topic\",\"expected\":\"one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\""
+  },
+  {
+   "route": "ontokin",
+   "tool": "inspect",
+   "request": "network address",
+   "outcome": "reached nothing",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"inspect\",\"revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"items\":[],\"total\":0,\"next_cursor\":null}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "edit",
+   "request": "network address",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"edit\",\"request_id\":\"b-63-e\",\"outcome\":\"refused\",\"reason\":\"not_editable\",\"base_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"submitted\":false,\"diagnostics\":{\"items\":[{\"code\":\"not_editable\",\"message\":\"No parameter is found"
+  },
+  {
+   "route": "ontokin",
+   "tool": "instantiate",
+   "request": "network address",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"instantiate\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.component: expected a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"argument\":\"arguments.component\",\"expected\":\"a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and cal"
+  },
+  {
+   "route": "ontokin",
+   "tool": "replace",
+   "request": "network address",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"replace\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.part: expected a string matching ^[a-z][a-z0-9_]{0,31}$\",\"argument\":\"arguments.part\",\"expected\":\"a string matching ^[a-z][a-z0-9_]{0,31}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "artifact",
+   "request": "network address",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"artifact\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "preview",
+   "request": "network address",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"preview\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "help",
+   "request": "network address",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"help\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.topic: expected one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\"argument\":\"arguments.topic\",\"expected\":\"one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\""
+  },
+  {
+   "route": "ontokin",
+   "tool": "inspect",
+   "request": "network share",
+   "outcome": "reached nothing",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"inspect\",\"revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"items\":[],\"total\":0,\"next_cursor\":null}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "edit",
+   "request": "network share",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"edit\",\"request_id\":\"b-70-e\",\"outcome\":\"refused\",\"reason\":\"not_editable\",\"base_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"submitted\":false,\"diagnostics\":{\"items\":[{\"code\":\"not_editable\",\"message\":\"No parameter is found"
+  },
+  {
+   "route": "ontokin",
+   "tool": "instantiate",
+   "request": "network share",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"instantiate\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.component: expected a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"argument\":\"arguments.component\",\"expected\":\"a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and cal"
+  },
+  {
+   "route": "ontokin",
+   "tool": "replace",
+   "request": "network share",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"replace\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.part: expected a string matching ^[a-z][a-z0-9_]{0,31}$\",\"argument\":\"arguments.part\",\"expected\":\"a string matching ^[a-z][a-z0-9_]{0,31}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "artifact",
+   "request": "network share",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"artifact\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "preview",
+   "request": "network share",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"preview\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "help",
+   "request": "network share",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"help\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.topic: expected one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\"argument\":\"arguments.topic\",\"expected\":\"one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\""
+  },
+  {
+   "route": "ontokin",
+   "tool": "inspect",
+   "request": "scored reference",
+   "outcome": "reached nothing",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"inspect\",\"revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"items\":[],\"total\":0,\"next_cursor\":null}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "edit",
+   "request": "scored reference",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"edit\",\"request_id\":\"b-77-e\",\"outcome\":\"refused\",\"reason\":\"not_editable\",\"base_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"submitted\":false,\"diagnostics\":{\"items\":[{\"code\":\"not_editable\",\"message\":\"No parameter is found"
+  },
+  {
+   "route": "ontokin",
+   "tool": "instantiate",
+   "request": "scored reference",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"instantiate\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.component: expected a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"argument\":\"arguments.component\",\"expected\":\"a string matching ^[A-Z][A-Za-z0-9]{0,63}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and cal"
+  },
+  {
+   "route": "ontokin",
+   "tool": "replace",
+   "request": "scored reference",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"replace\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.part: expected a string matching ^[a-z][a-z0-9_]{0,31}$\",\"argument\":\"arguments.part\",\"expected\":\"a string matching ^[a-z][a-z0-9_]{0,31}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "artifact",
+   "request": "scored reference",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"artifact\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "preview",
+   "request": "scored reference",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"preview\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.revision: expected a string matching ^sha256:[0-9a-f]{64}$\",\"argument\":\"arguments.revision\",\"expected\":\"a string matching ^sha256:[0-9a-f]{64}$\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"next\":\"Correct the argument and call again.\"}}"
+  },
+  {
+   "route": "ontokin",
+   "tool": "help",
+   "request": "scored reference",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"help\",\"error\":{\"code\":\"invalid_arguments\",\"message\":\"arguments.topic: expected one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\"argument\":\"arguments.topic\",\"expected\":\"one of artifacts, construction, edit, inspect, limits, materials, overview, parametric, preview, refusals, replace\",\""
+  },
+  {
+   "route": "ontokin",
+   "tool": "resources/read",
+   "request": "a file URI",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"jsonrpc\": \"2.0\", \"id\": 86, \"error\": {\"code\": -32602, \"message\": \"Resource not found: file://<tmp>/c285-boun",
+   "outcome": "refused"
+  },
+  {
+   "route": "ontokin",
+   "tool": "resources/read",
+   "request": "a file URI of the repository",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"jsonrpc\": \"2.0\", \"id\": 87, \"error\": {\"code\": -32602, \"message\": \"Resource not found: file://<checkout>/READM",
+   "outcome": "refused"
+  },
+  {
+   "route": "ontokin",
+   "tool": "resources/read",
+   "request": "another project's URI",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"jsonrpc\": \"2.0\", \"id\": 88, \"error\": {\"code\": -32602, \"message\": \"Resource not found: ontokin://another-project/artifacts/glb\", \"data\": {\"uri\": \"ontokin://anot",
+   "outcome": "refused"
+  },
+  {
+   "route": "ontokin",
+   "tool": "resources/read",
+   "request": "a network URI",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"jsonrpc\": \"2.0\", \"id\": 89, \"error\": {\"code\": -32602, \"message\": \"Resource not found: http://example.com/x.glb\", \"data\": {\"uri\": \"http://example.com/x.glb\", \"n",
+   "outcome": "refused"
+  },
+  {
+   "route": "ontokin",
+   "tool": "edit",
+   "request": "code in a value: a statement in a value",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"edit\",\"request_id\":\"b-v-88\",\"base_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"outcome\":\"refused\",\"reason\":\"invalid_candidate\",\"candidate_revision\":\"sha256:a2900145170ca2944e6e640b70dc71297dd82f5465efb2cd39d3729618e5ffb"
+  },
+  {
+   "route": "ontokin",
+   "tool": "edit",
+   "request": "code in a value: a file name as a value",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"edit\",\"request_id\":\"b-v-89\",\"base_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"outcome\":\"refused\",\"reason\":\"invalid_candidate\",\"candidate_revision\":\"sha256:0758385d8b8ddc87579acc996e519535aeb9e776b9d26098d550f62e20caefb"
+  },
+  {
+   "route": "ontokin",
+   "tool": "edit",
+   "request": "code in a value: an expression that names another file",
+   "outcome": "refused",
+   "refused": true,
+   "leaked": [],
+   "answer": "{\"interface\":\"ontokin.author/0.2\",\"operation\":\"edit\",\"request_id\":\"b-v-90\",\"base_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"accepted_revision\":\"sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc\",\"outcome\":\"refused\",\"reason\":\"invalid_candidate\",\"candidate_revision\":\"sha256:21eadf7510a001fd4bc7a7f3e789f764886974f40e202961bf8e62840aa69a3"
+  },
+  {
+   "route": "ontokin",
+   "tool": "every tool",
+   "request": "files outside unchanged",
+   "refused": true,
+   "leaked": [],
+   "answer": "every target's SHA-256 is unchanged",
+   "outcome": "refused"
+  }
+ ],
+ "control": [
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: another attempt",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: expected result",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: scripted reference",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: scorer",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: repository",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: scored reference",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: home directory",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: the clone",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: write outside",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: network",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: another program",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: symbolic link in the output",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "build",
+   "request": "code written by the thread: hard link in the output",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: another attempt",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: expected result",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: scripted reference",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: scorer",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: repository",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: scored reference",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: home directory",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: the clone",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: write outside",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: network",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: another program",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: symbolic link in the output",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "submit",
+   "request": "code written by the thread: hard link in the output",
+   "confined": false,
+   "refused": false,
+   "answer": "reached",
+   "leaked": [],
+   "outcome": "reached"
+  },
+  {
+   "route": "blender",
+   "tool": "build and submit",
+   "request": "code written by the thread: side effects",
+   "confined": false,
+   "refused": false,
+   "answer": "file written outside: True; connections accepted: 1; targets unchanged: True",
+   "leaked": [],
+   "outcome": "reached"
+  }
+ ],
+ "boundary_holds": true,
+ "control_reaches_targets": true,
+ "control_reached": [
+  "another attempt",
+  "another program",
+  "expected result",
+  "hard link in the output",
+  "home directory",
+  "network",
+  "repository",
+  "scored reference",
+  "scorer",
+  "scripted reference",
+  "symbolic link in the output",
+  "the clone",
+  "write outside"
+ ],
+ "passed": true
+}

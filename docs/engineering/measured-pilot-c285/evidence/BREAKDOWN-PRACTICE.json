@@ -1,0 +1,358 @@
+{
+ "schema": "ontokin.c285.breakdown-practice/1",
+ "task": "TASK-008",
+ "requirements": [
+  "REQ-009"
+ ],
+ "host": "Darwin 27.2.0 arm64 (macOS 27.2.1)",
+ "interpreter": "the worktree's .venv, CPython 3.12.13 (Homebrew)",
+ "script": "checks/breakdown.py",
+ "script_sha256": "sha256:7e73719179aa7e6f90c79b6f3e3a43d347cdf318cfb654c5e63e77d6b2e784e1",
+ "command": ".venv/bin/python -I -B docs/engineering/measured-pilot-c285/checks/breakdown.py --dirs <the 20 practice attempt directories P01 to P20 of C284> --output OntoKin-local/c285/breakdown-practice/BREAKDOWN-PRACTICE-OUTPUT.json",
+ "ran_utc": "2026-12-06T18:42:43Z",
+ "input": "C284's practice attempts P01 to P20, kept outside Git (OntoKin-local/c284/attempts), reached through the links of OntoKin-local/c285/requalification/c284-attempts-22",
+ "output": "OntoKin-local/c285/breakdown-practice/BREAKDOWN-PRACTICE-OUTPUT.json",
+ "output_sha256": "sha256:b4b49780984b0c38a236e9a8a225b9b957786ee78a8c604e8b9d5b2c73d1247b",
+ "log": "OntoKin-local/c285/breakdown-practice/breakdown-practice.log",
+ "log_sha256": "sha256:bb62ae9faf529d55dfded061d9d464553e2f30d66af44075f85a0c8ac860e1c1",
+ "comparison_with_req_009": [
+  {
+   "figure": "sum_model_requests",
+   "expected_ontokin": 128,
+   "got_ontokin": 128,
+   "expected_blender": 39,
+   "got_blender": 39,
+   "equal": true
+  },
+  {
+   "figure": "sum_tool_calls",
+   "expected_ontokin": 152,
+   "got_ontokin": 152,
+   "expected_blender": 51,
+   "got_blender": 51,
+   "equal": true
+  },
+  {
+   "figure": "sum_calls_that_read",
+   "expected_ontokin": 124,
+   "got_ontokin": 124,
+   "expected_blender": 27,
+   "got_blender": 27,
+   "equal": true
+  },
+  {
+   "figure": "sum_calls_that_change_or_submit",
+   "expected_ontokin": 28,
+   "got_ontokin": 28,
+   "expected_blender": 24,
+   "got_blender": 24,
+   "equal": true
+  },
+  {
+   "figure": "median_context_first_request",
+   "expected_ontokin": 4525,
+   "got_ontokin": 4525.0,
+   "expected_blender": 2124.5,
+   "got_blender": 2124.5,
+   "equal": true
+  },
+  {
+   "figure": "median_context_last_request",
+   "expected_ontokin": 20637,
+   "got_ontokin": 20637.0,
+   "expected_blender": 5255.5,
+   "got_blender": 5255.5,
+   "equal": true
+  }
+ ],
+ "all_equal": true,
+ "events_with_differing_input_fields": 0,
+ "calls_of_another_kind": 0,
+ "by_route": {
+  "blender": {
+   "attempts": 10,
+   "sum_model_requests": 39,
+   "sum_tool_calls": 51,
+   "sum_calls_that_read": 27,
+   "sum_calls_that_change_or_submit": 24,
+   "sum_refusals": 2,
+   "sum_errors": 0,
+   "sum_counted_tokens": 158941,
+   "median_context_first_request": 2124.5,
+   "median_context_last_request": 5255.5,
+   "median_model_requests": 4.0,
+   "median_tool_calls": 5.0,
+   "median_counted_tokens": 17000.5,
+   "calls_by_kind": {
+    "checking": 1,
+    "editing": 12,
+    "inspection": 15,
+    "reference": 12,
+    "submission": 11
+   },
+   "errors_by_code": {}
+  },
+  "ontokin": {
+   "attempts": 10,
+   "sum_model_requests": 128,
+   "sum_tool_calls": 152,
+   "sum_calls_that_read": 124,
+   "sum_calls_that_change_or_submit": 28,
+   "sum_refusals": 7,
+   "sum_errors": 14,
+   "sum_counted_tokens": 2490830,
+   "median_context_first_request": 4525.0,
+   "median_context_last_request": 20637.0,
+   "median_model_requests": 11.5,
+   "median_tool_calls": 13.0,
+   "median_counted_tokens": 150686.0,
+   "calls_by_kind": {
+    "editing": 28,
+    "inspection": 89,
+    "looking": 7,
+    "reference": 28
+   },
+   "errors_by_code": {
+    "invalid_arguments": 3,
+    "result_too_large": 9,
+    "service_error": 2
+   }
+  }
+ },
+ "by_route_and_task_kind": {
+  "blender/construction": {
+   "attempts": 2,
+   "sum_model_requests": 9,
+   "sum_tool_calls": 12,
+   "sum_calls_that_read": 8,
+   "sum_calls_that_change_or_submit": 4,
+   "sum_refusals": 0,
+   "sum_errors": 0,
+   "sum_counted_tokens": 41448,
+   "median_context_first_request": 2226.5,
+   "median_context_last_request": 6108.5,
+   "median_model_requests": 4.5,
+   "median_tool_calls": 6.0,
+   "median_counted_tokens": 20724.0,
+   "calls_by_kind": {
+    "editing": 2,
+    "inspection": 4,
+    "reference": 4,
+    "submission": 2
+   },
+   "errors_by_code": {}
+  },
+  "blender/dependent-change": {
+   "attempts": 2,
+   "sum_model_requests": 6,
+   "sum_tool_calls": 8,
+   "sum_calls_that_read": 4,
+   "sum_calls_that_change_or_submit": 4,
+   "sum_refusals": 0,
+   "sum_errors": 0,
+   "sum_counted_tokens": 20856,
+   "median_context_first_request": 2123.5,
+   "median_context_last_request": 4215.0,
+   "median_model_requests": 3.0,
+   "median_tool_calls": 4.0,
+   "median_counted_tokens": 10428.0,
+   "calls_by_kind": {
+    "editing": 2,
+    "inspection": 2,
+    "reference": 2,
+    "submission": 2
+   },
+   "errors_by_code": {}
+  },
+  "blender/local-edit": {
+   "attempts": 2,
+   "sum_model_requests": 7,
+   "sum_tool_calls": 9,
+   "sum_calls_that_read": 5,
+   "sum_calls_that_change_or_submit": 4,
+   "sum_refusals": 0,
+   "sum_errors": 0,
+   "sum_counted_tokens": 28347,
+   "median_context_first_request": 2119.5,
+   "median_context_last_request": 5184.0,
+   "median_model_requests": 3.5,
+   "median_tool_calls": 4.5,
+   "median_counted_tokens": 14173.5,
+   "calls_by_kind": {
+    "editing": 2,
+    "inspection": 3,
+    "reference": 2,
+    "submission": 2
+   },
+   "errors_by_code": {}
+  },
+  "blender/recovery": {
+   "attempts": 2,
+   "sum_model_requests": 9,
+   "sum_tool_calls": 12,
+   "sum_calls_that_read": 4,
+   "sum_calls_that_change_or_submit": 8,
+   "sum_refusals": 2,
+   "sum_errors": 0,
+   "sum_counted_tokens": 32236,
+   "median_context_first_request": 2120.0,
+   "median_context_last_request": 4548.0,
+   "median_model_requests": 4.5,
+   "median_tool_calls": 6.0,
+   "median_counted_tokens": 16118.0,
+   "calls_by_kind": {
+    "checking": 1,
+    "editing": 4,
+    "inspection": 2,
+    "reference": 2,
+    "submission": 3
+   },
+   "errors_by_code": {}
+  },
+  "blender/replacement": {
+   "attempts": 2,
+   "sum_model_requests": 8,
+   "sum_tool_calls": 10,
+   "sum_calls_that_read": 6,
+   "sum_calls_that_change_or_submit": 4,
+   "sum_refusals": 0,
+   "sum_errors": 0,
+   "sum_counted_tokens": 36054,
+   "median_context_first_request": 2143.5,
+   "median_context_last_request": 6164.5,
+   "median_model_requests": 4.0,
+   "median_tool_calls": 5.0,
+   "median_counted_tokens": 18027.0,
+   "calls_by_kind": {
+    "editing": 2,
+    "inspection": 4,
+    "reference": 2,
+    "submission": 2
+   },
+   "errors_by_code": {}
+  },
+  "ontokin/construction": {
+   "attempts": 2,
+   "sum_model_requests": 46,
+   "sum_tool_calls": 57,
+   "sum_calls_that_read": 45,
+   "sum_calls_that_change_or_submit": 12,
+   "sum_refusals": 0,
+   "sum_errors": 3,
+   "sum_counted_tokens": 1412347,
+   "median_context_first_request": 4627.0,
+   "median_context_last_request": 51061.0,
+   "median_model_requests": 23.0,
+   "median_tool_calls": 28.5,
+   "median_counted_tokens": 706173.5,
+   "calls_by_kind": {
+    "editing": 12,
+    "inspection": 29,
+    "looking": 6,
+    "reference": 10
+   },
+   "errors_by_code": {
+    "invalid_arguments": 1,
+    "result_too_large": 1,
+    "service_error": 1
+   }
+  },
+  "ontokin/dependent-change": {
+   "attempts": 2,
+   "sum_model_requests": 20,
+   "sum_tool_calls": 23,
+   "sum_calls_that_read": 20,
+   "sum_calls_that_change_or_submit": 3,
+   "sum_refusals": 0,
+   "sum_errors": 3,
+   "sum_counted_tokens": 251424,
+   "median_context_first_request": 4525.0,
+   "median_context_last_request": 19146.5,
+   "median_model_requests": 10.0,
+   "median_tool_calls": 11.5,
+   "median_counted_tokens": 125712.0,
+   "calls_by_kind": {
+    "editing": 3,
+    "inspection": 14,
+    "reference": 6
+   },
+   "errors_by_code": {
+    "result_too_large": 2,
+    "service_error": 1
+   }
+  },
+  "ontokin/local-edit": {
+   "attempts": 2,
+   "sum_model_requests": 21,
+   "sum_tool_calls": 23,
+   "sum_calls_that_read": 19,
+   "sum_calls_that_change_or_submit": 4,
+   "sum_refusals": 2,
+   "sum_errors": 3,
+   "sum_counted_tokens": 244855,
+   "median_context_first_request": 4520.0,
+   "median_context_last_request": 18192.0,
+   "median_model_requests": 10.5,
+   "median_tool_calls": 11.5,
+   "median_counted_tokens": 122427.5,
+   "calls_by_kind": {
+    "editing": 4,
+    "inspection": 15,
+    "reference": 4
+   },
+   "errors_by_code": {
+    "result_too_large": 3
+   }
+  },
+  "ontokin/recovery": {
+   "attempts": 2,
+   "sum_model_requests": 20,
+   "sum_tool_calls": 22,
+   "sum_calls_that_read": 16,
+   "sum_calls_that_change_or_submit": 6,
+   "sum_refusals": 4,
+   "sum_errors": 1,
+   "sum_counted_tokens": 231648,
+   "median_context_first_request": 4519.5,
+   "median_context_last_request": 17546.0,
+   "median_model_requests": 10.0,
+   "median_tool_calls": 11.0,
+   "median_counted_tokens": 115824.0,
+   "calls_by_kind": {
+    "editing": 6,
+    "inspection": 12,
+    "reference": 4
+   },
+   "errors_by_code": {
+    "result_too_large": 1
+   }
+  },
+  "ontokin/replacement": {
+   "attempts": 2,
+   "sum_model_requests": 21,
+   "sum_tool_calls": 27,
+   "sum_calls_that_read": 24,
+   "sum_calls_that_change_or_submit": 3,
+   "sum_refusals": 1,
+   "sum_errors": 4,
+   "sum_counted_tokens": 350556,
+   "median_context_first_request": 4544.0,
+   "median_context_last_request": 28276.5,
+   "median_model_requests": 10.5,
+   "median_tool_calls": 13.5,
+   "median_counted_tokens": 175278.0,
+   "calls_by_kind": {
+    "editing": 3,
+    "inspection": 19,
+    "looking": 1,
+    "reference": 4
+   },
+   "errors_by_code": {
+    "invalid_arguments": 2,
+    "result_too_large": 2
+   }
+  }
+ },
+ "earlier_run": "18:42:29Z: the same figures, but 0 refusals on the OntoKin route, because the script read the field status in place of outcome; corrected, then run again (this record)",
+ "note": "Practice attempts, not measurement. The breakdown is descriptive and decides nothing."
+}
