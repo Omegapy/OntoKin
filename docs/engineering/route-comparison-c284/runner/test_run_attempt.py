@@ -153,6 +153,16 @@ class Runner(unittest.TestCase):
         self.assertEqual(a["identities"]["start_sha256"], runner.start_entry(TASK)["ontokin_start"]["sha256"])
         self.assertEqual(b["identities"]["start_sha256"], runner.start_entry(TASK)["blender_start"]["sha256"])
 
+    def test_a_tool_or_server_besides_the_routes_is_listed(self):
+        extra = SCRIPTED.replace('"tools": [],', '"tools": ["mcp__claude_ai_Drive__search"],').replace(
+            '"mcp_servers": [{"name": name, "status": "connected"}]',
+            '"mcp_servers": [{"name": name, "status": "connected"}, {"name": "claude.ai Drive", "status": "connected"}]')
+        self.assertNotEqual(extra, SCRIPTED)
+        code, out = self.attempt("blender", extra)
+        record = json.loads((out / "ATTEMPT-RECORD.json").read_text(encoding="utf-8"))
+        self.assertEqual(record["tools_other_than_the_routes"], ["mcp__claude_ai_Drive__search"])
+        self.assertEqual(record["servers_other_than_the_routes"], ["claude.ai Drive"])
+
     # -- a complete attempt record on each route ------------------------------------------------------------------
     def test_scripted_attempt_is_recorded_completely_on_both_routes(self):
         for route in runner.ROUTES:
@@ -169,6 +179,8 @@ class Runner(unittest.TestCase):
                 self.assertTrue(all(c["result"] is not None and c["is_error"] is False for c in calls), calls)
                 self.assertEqual(calls[0]["tool"], "card")
                 self.assertEqual(record["accepted_states"], 2)
+                self.assertEqual(record["tools_other_than_the_routes"], [])
+                self.assertEqual(record["servers_other_than_the_routes"], [])
                 for state in record["states"]:
                     self.assertTrue((out / "states" / f"{state['index']:03d}" / "delivery.glb").is_file())
                 given = json.loads((out / "given.json").read_text(encoding="utf-8"))

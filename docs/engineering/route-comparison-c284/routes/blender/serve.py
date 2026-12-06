@@ -179,7 +179,10 @@ class Route:
     def _writable(self, value) -> Path:
         if value != WRITABLE:
             raise ValueError(f"only {WRITABLE} can be changed; route/ is supplied and read-only")
-        return self.workspace / WRITABLE
+        target = self.workspace / WRITABLE
+        if target.is_symlink() or not target.is_file():
+            raise ValueError(f"{WRITABLE} is not a regular file of the design")
+        return target
 
     def write(self, args) -> tuple[str, bool]:
         target = self._writable(args.get("path"))

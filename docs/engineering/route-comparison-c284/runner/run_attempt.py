@@ -599,7 +599,10 @@ def attempt(args) -> int:
         "exit_status": outcome["exit_status"], "stopped_by": outcome["stopped_by"], "end": end,
         "tool_calls": len(calls), "usage": usage, "within_ceilings": within,
         "states": states, "states_error": states_error, "accepted_states": len(states),
-        "session_code": code, "interventions": [], **summary}
+        "session_code": code, "interventions": [], **summary,
+        # RECEIVED.md: with the subscription login the client could load other servers or tools; any is listed here.
+        "tools_other_than_the_routes": sorted(set(summary["client_tools"] or []) - set(prepared["allowed_tools"])),
+        "servers_other_than_the_routes": sorted({s.get("name") for s in summary["mcp_servers"] or []} - {SERVER})}
     write_json(out / "ATTEMPT-RECORD.json", record)
     copied = second_copy(out, copy) if copy is not None else None
     print(json.dumps({"task": args.task, "route": args.route, "end": end, "seconds": outcome["seconds"],
