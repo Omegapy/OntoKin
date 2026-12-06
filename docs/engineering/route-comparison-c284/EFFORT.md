@@ -57,6 +57,7 @@ route, for the Blender/Python route and for the parts that both share.
 | E029 | shared | reusable-tooling | 2026-12-06T04:01:30Z | 2026-12-06T04:04:49Z | 3.3 | Director | TASK-020: the runner's per-call output cap, PROTOCOL section 9's ends and VERDICTS.json, with 5 new tests; RECEIVED captured again; the dry runs on both routes; MODEL-ATTEMPTS.md and LEDGER.json |  |
 | E030 | shared | effort-of-an-attempt | 2026-12-06T04:04:00Z | 2026-12-06T04:17:00Z | 13.0 | Director | TASK-021: the 20 planned practice attempts P01-P20 (notices N010-N014), each recorded in the ledger as it ended | The attempts' own times are in ATTEMPTS.json |
 | E031 | shared | reusable-tooling | 2026-12-06T04:17:00Z | 2026-12-06T04:18:56Z | 1.9 | Director | TASK-021/022: checks/account.py (the account from the raw records, the archive in two places, the scan) and checks/workload.py (the workload, the limits of a measured attempt, the pilot's plan); ATTEMPTS.md, WORKLOAD.md, PILOT-PLAN.json |  |
+| E032 | shared | reusable-tooling | 2026-12-06T04:19:00Z | 2026-12-06T04:24:17Z | 5.3 | Director | TASK-023/024: the decision rule's part 2 with analysis/stats.py (precision computed); ANALYSIS-SPEC.md, analysis/analyze.py and its 11 tests; the practice analysis |  |
 
 Totals in minutes, by route and category (computed from the entries):
 
@@ -64,5 +65,5 @@ Totals in minutes, by route and category (computed from the entries):
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ontokin | 0.0 | 7.0 | 0.0 | 0.0 | 0.0 | 7.0 |
 | blender | 4.6 | 3.4 | 0.0 | 0.0 | 0.0 | 8.0 |
-| shared | 67.0 | 8.4 | 0.0 | 13.0 | 30.8 | 119.2 |
+| shared | 72.3 | 8.4 | 0.0 | 13.0 | 30.8 | 124.5 |
 <!-- effort-table:end -->

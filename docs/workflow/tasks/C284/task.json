@@ -1195,11 +1195,14 @@
       "depends_on": [
         "TASK-023"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/ANALYSIS-SPEC.md",
-        "docs/engineering/route-comparison-c284/analysis",
-        "docs/engineering/route-comparison-c284/evidence/ANALYSIS-PRACTICE.json"
+        "docs/engineering/route-comparison-c284/analysis/analyze.py",
+        "docs/engineering/route-comparison-c284/analysis/stats.py",
+        "docs/engineering/route-comparison-c284/analysis/test_analyze.py",
+        "docs/engineering/route-comparison-c284/evidence/ANALYSIS-PRACTICE.json",
+        "docs/engineering/route-comparison-c284/evidence/ANALYSIS-UNIT-TESTS.log"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/ANALYSIS-SPEC.md",
@@ -1213,7 +1216,10 @@
       "verification": [
         "The analysis script, run on the practice records, with its output compared with the specification's list of tables."
       ],
-      "evidence": []
+      "evidence": [
+        "ANALYSIS-SPEC.md orders the outputs (verdicts and success counts, then guardrails, then effort, then the judgement of quality and the outcome), says which attempts enter each figure, lists every attempt left out of the efficiency pairs with its reason, and states that a figure over the selected pairs is no cost-benefit claim on its own.",
+        "analysis/analyze.py on the 20 practice attempts (evidence/ANALYSIS-PRACTICE.json, labelled practice): every table of the specification, in its order (the test compares the two lists). Practice reading, no outcome: success 10/10 on each route; no guardrail; counted-token ratio OntoKin over Blender/Python median 9.45 (bootstrap 7.82-18.33); Q1 not resolved, Q2 not shown worse; the rule would read outcome 5. analysis/test_analyze.py: 11 tests OK, none skipped (Wilson and Newcombe method 10 against Newcombe 1998's published examples, the paired summary and bootstrap, the guardrails, the pairs left out, the order of the outcomes)."
+      ]
     },
     {
       "id": "TASK-025",
@@ -1517,7 +1523,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-023: the decision rule's part 2 (the paired analysis, the method for uncertainty, the precision three repetitions can reach, every outcome) from the practice workload; then the owner's adoption, with the construction's tool-call limit decided.",
+  "next_action": "TASK-023's owner adoption of the complete decision rule (and the construction's tool-call limit), then TASK-025: the freeze and the admission.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/318",
   "sources": {
     "requirements": {
