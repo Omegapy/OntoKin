@@ -196,12 +196,25 @@ def check(root: Path, freeze: dict, changes: list[dict]) -> dict:
                     if now.get(key) != freeze[name].get(key):
                         differences.append({"kind": name, "name": key, "what": "changed",
                                             "frozen": freeze[name].get(key), "now": now.get(key)})
+    admits = None
+    if whole:
+        # The runner's own comparison, as --measured makes it, for every scored variant and route: hashes only.
+        import run_attempt as R
+        version = run([run(["/usr/bin/which", "claude"]), "--version"])
+        admits = {f"{task} / {route}": R.compare_identities(R.identities(route, task, version, R.pinned_blender()),
+                                                             R.frozen_identities(freeze, route, task))
+                  for task in freeze["scored_variants"] for route in R.ROUTES}
+        for name, problems in admits.items():
+            for problem in problems:
+                differences.append({"kind": "runner admission", "name": name, "what": problem, "frozen": None, "now": None})
     for d in differences:
         permit = next((c for c in changes if c.get("name") == d["name"] and c.get("now") == d["now"]), None)
         d["decision"] = f"permitted: {permit['decision']}" if permit else "not permitted: a new freeze is needed"
     return {"schema": "ontokin.c284.freeze-check/1", "freeze_id": freeze["freeze_id"],
             "checked": "the checkout" if whole else "a copy of the frozen files",
             "not_computed": [] if whole else ["tools", "settings", "runner identities (they need the installed tools and the real checkout)"],
+            "runner_admits_every_scored_variant": None if admits is None else not any(admits.values()),
+            "runner_comparisons": None if admits is None else len(admits),
             "files_frozen": len(freeze["files"]), "files_now": len(current), "permitted_changes_listed": len(changes),
             "differences": differences, "clean": not differences,
             "all_permitted": all(d["decision"].startswith("permitted") for d in differences)}
