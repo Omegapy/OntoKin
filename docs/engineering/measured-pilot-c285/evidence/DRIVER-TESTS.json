@@ -1,0 +1,47 @@
+{
+ "schema": "ontokin.c285.driver-tests/1",
+ "task": "TASK-007",
+ "requirements": ["REQ-006", "REQ-007", "REQ-010", "REQ-013"],
+ "host": "Darwin 27.2.0 arm64 (macOS 27.2.1)",
+ "interpreter": "the worktree's .venv, CPython 3.12.13 (Homebrew)",
+ "tmpdir": "resolved (pwd -P)",
+ "revision": "b92bc5e3 with the driver and its tests not yet committed; they are identified by their SHA-256 below and committed unchanged with this record",
+ "files": {
+  "driver/run_sequence.py": "sha256:2a62b6911c6bcde651cc27acca40830427b534acf8c1e98c0f6164f20909d195",
+  "driver/test_run_sequence.py": "sha256:32060694995de8f740866540bf15169d4d9b89a6afa7031fffdef3cb03993838"
+ },
+ "run": {
+  "command": "TMPDIR=<resolved> .venv/bin/python -B -m unittest -v docs/engineering/measured-pilot-c285/driver/test_run_sequence.py",
+  "started_utc": "2026-12-06T18:40:04Z",
+  "ended_utc": "2026-12-06T18:40:17Z",
+  "log": "OntoKin-local/c285/driver-tests/test-run-2.log",
+  "log_sha256": "sha256:367fe8d51b99e0110ef9423ff8ace6708989c5d122bd3338020b2a2c84c9ca79",
+  "ran": 29,
+  "ok_lines": 29,
+  "fail": 0,
+  "error": 0,
+  "skipped": 0,
+  "result": "OK"
+ },
+ "what_the_tests_show": [
+  "Order: the driver follows a given sequence of practice cases in its order (M01 to M04 on slots 1 to 4), gives the runner --task, --route, --test-client, --client, --output-dir and --second-copy and no limit, writes the output names the frozen analysis reads, runs the freeze check before (BEFORE-01) and after (AFTER-02) with the kept client's directory first on the search path, and prints one line per launch.",
+  "No stop at time_limit, tool_call_limit or ceiling_exceeded: all four slots run.",
+  "Stops: at a refused launch (no attempt; the refusal recorded), at client_error (an attempt), at runner_error after the model's first call (an attempt), at runner_error before it (no attempt), at a runner that ends without a record after the client started (a started attempt listed apart, unscorable) and before (no attempt), at a tool besides the route's, at a second copy that disagrees, at the stop file and at a signal (each after the attempt in progress ends), at the time after which no slot starts (nothing launched, no AFTER check), and at the ceiling of launches. Every stop is recorded with no owner's decision.",
+  "Resume: refused without --resume-decision; with it, starts at the first slot not started (the refused slot again), never restarts a started slot, records the decision on the stop and in the resumes; a launch found without an end is refused until the owner classifies it with --unfinished-started, and the answer decides whether its slot runs again.",
+  "Refusals before any launch: a sequence whose SHA-256 is not add996e2...7c88 (a rotated copy of PILOT-PLAN.json's sequence), any case but a practice case in test mode, a freeze check with a difference that is not permitted or one besides the platform (a clean check passes), another client executable, a checkout with tracked changes, the test options without --test, a ledger in the other mode, a ledger that exists or lies inside the checkout.",
+  "Launch check: practice cases only, within its allowance, identifiers L01 onwards with use launch-check (the frozen analysis reads use measured only), and refused once a measured launch exists.",
+  "The real freeze check (checks/freeze.py of C284) with the kept client first on the search path: the one difference is the platform, files frozen equal files now, the runner refuses every scored variant, and the driver's pass equals the check's all_permitted (false until the owner permits the platform).",
+  "The real frozen runner with C284's scripted stand-in client (runner/test_run_attempt.py, unchanged) on the practice case WB-P2, on both routes: both attempts end model_ended, are successful, have second copies that agree and records marked as tests of the runner, not measured."
+ ],
+ "mutation_checks": {
+  "note": "Run on the test file before its two refusal tests were changed to use an identifier that is not a practice case (no other change); the driver was restored byte for byte after each (cmp).",
+  "no_stop_at_client_error_or_runner_error": {"log": "OntoKin-local/c285/driver-tests/mutation-1.log", "failing_tests": 3},
+  "a_started_slot_runs_again": {"log": "OntoKin-local/c285/driver-tests/mutation-2.log", "failing_tests": 3}
+ },
+ "reservation": {
+  "search": "grep -E '(WB|LP)-S[0-9]' over driver/*.py and the run's log",
+  "matches": 0,
+  "note": "No test names, reads or starts a scored variant. The real freeze check reads the frozen files as checks/freeze.py does and prints nothing of them; its record went to a temporary directory."
+ },
+ "earlier_run": "test-run-1.log (18:38:44Z), 29 OK, on the test file before the change of the two refusal tests; kept outside Git"
+}

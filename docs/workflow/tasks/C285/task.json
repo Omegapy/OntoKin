@@ -325,7 +325,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/requalification/FREEZE-CHECK.json",
         "docs/engineering/measured-pilot-c285/evidence/requalification/UNIT-TESTS.json",
@@ -344,7 +344,11 @@
         "The freeze check's record read for its differences and for runner_admits_every_scored_variant.",
         "The verbose test logs read for the numbers of tests run and skipped, and the named tests' record compared with C284's evidence/SCORER-TESTS.json."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/measured-pilot-c285/evidence/requalification/FREEZE-CHECK.json",
+        "docs/engineering/measured-pilot-c285/evidence/requalification/UNIT-TESTS.json",
+        "docs/engineering/measured-pilot-c285/evidence/requalification/SCORER-TESTS.json"
+      ]
     },
     {
       "id": "TASK-005",
@@ -357,7 +361,7 @@
       "depends_on": [
         "TASK-004"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/checks/test_boundary_planted.py",
         "docs/engineering/measured-pilot-c285/evidence/requalification/REFERENCES-PRACTICE.json",
@@ -377,7 +381,11 @@
         "The comparison script's result over the 20 practice references.",
         "The boundary test's verbose log and record, and a search of this task's records and logs for the identifiers of the scored variants."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/measured-pilot-c285/checks/test_boundary_planted.py",
+        "docs/engineering/measured-pilot-c285/evidence/requalification/REFERENCES-PRACTICE.json",
+        "docs/engineering/measured-pilot-c285/evidence/requalification/BOUNDARY-PLANTED.json"
+      ]
     },
     {
       "id": "TASK-006",
@@ -391,7 +399,7 @@
         "TASK-004",
         "TASK-005"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/REQUALIFICATION.md",
         "docs/engineering/measured-pilot-c285/evidence/REQUALIFICATION.json"
@@ -407,7 +415,10 @@
       "verification": [
         "REQUALIFICATION.json compared with the SHA-256 of the logs and with the records of TASK-004 and TASK-005."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/measured-pilot-c285/REQUALIFICATION.md",
+        "docs/engineering/measured-pilot-c285/evidence/REQUALIFICATION.json"
+      ]
     },
     {
       "id": "TASK-007",
@@ -422,7 +433,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/driver/run_sequence.py",
         "docs/engineering/measured-pilot-c285/driver/test_run_sequence.py",
@@ -454,7 +465,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/BREAKDOWN-SPEC.md",
         "docs/engineering/measured-pilot-c285/checks/breakdown.py",
@@ -1064,7 +1075,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "PHASE-002 (TASK-004 to TASK-006): the freeze check with the kept client, the comparison's own tests, the practice references and the planted boundary test; PHASE-003 programs in parallel where independent.",
+  "next_action": "TASK-008: BREAKDOWN-SPEC.md and checks/breakdown.py on the 20 practice attempts; TASK-009 the account and the analysis rehearsal; TASK-010 the follow-up record; then the owner's one message of TASK-011, which includes the requalification's one frozen-test failure (REQUALIFICATION.md).",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/320",
   "sources": {
     "requirements": {

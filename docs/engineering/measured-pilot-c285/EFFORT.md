@@ -28,10 +28,13 @@ consumes. The effort of preparing each route is C284's and is cited from
 | ID | Category | Start (UTC) | End (UTC) | Minutes | Who | Work | Note |
 | --- | --- | --- | --- | ---: | --- | --- | --- |
 | E001 | records-and-administration | 2026-12-06T18:13:32Z | 2026-12-06T18:20:50Z | 7.3 | Director | Opening: startup report, reading of the TRD, plan and C284's records, task record, the owner's decision on the TRD's broken link, opening commit b2953acb on main under the lease, scope issue 320, worktree and environment (TASK-001, TASK-002) | The owner's instruction arrived at 18:13:32Z (session record); the end is the time of the branch push Corrected from 2026-12-06T18:13:32Z to 2026-12-06T18:25:01Z: The end was written ahead of the clock; 18:20:50Z is the session record's time of the issue and branch push |
+| E002 | records-and-administration | 2026-12-06T18:20:50Z | 2026-12-06T18:23:44Z | 2.9 | Director | Kept-client record, baseline of frozen identities, effort record, requirements map with its check, opening record; commit 7ddba316 (TASK-003) | The client's copy itself was made at 18:16:47Z, inside E001 |
+| E003 | requalification | 2026-12-06T18:23:44Z | 2026-12-06T18:31:36Z | 7.9 | Director | Freeze check, three unit suites (and the analysis suite at 47eb65db in a scratch worktree), the scorer's named tests, the 20 practice references with the comparison script, the planted-mark boundary test, REQUALIFICATION.md (TASK-004 to TASK-006) | Start: the freeze check's start; end: the session record's time after the push of b92bc5e3 |
+| E004 | driver-and-scripts | 2026-12-06T18:31:36Z | 2026-12-06T18:40:43Z | 9.1 | Director | The driver run_sequence.py (ledger, preflight, launch, stops, resume, launch check), its 29 tests with stand-in runner and freeze check, the real freeze check and the real runner with the scripted client, two mutation checks, DRIVER-TESTS.json (TASK-007) | Start: the end of E003; end: the clock at this entry |
 
 Totals in minutes, by category (computed from the entries):
 
 | requalification | driver-and-scripts | run | analysis | review | records-and-administration | All |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 7.3 | 7.3 |
+| 7.9 | 9.1 | 0.0 | 0.0 | 0.0 | 10.2 | 27.2 |
 <!-- effort-table:end -->
