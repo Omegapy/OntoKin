@@ -50,6 +50,7 @@ route, for the Blender/Python route and for the parts that both share.
 | E022 | shared | reusable-tooling | 2026-12-06T02:58:23Z | 2026-12-06T03:02:24Z | 4.0 | Director | checks/start_states.py with its fault tests and START-STATES.json; routes/ontokin/reference_pack.py; checks/worked_solutions.py with planted solutions and WORKED-SOLUTIONS.json (TASK-013) | The checks serve both routes alike |
 | E023 | shared | preparation-of-one-object | 2026-12-06T03:02:24Z | 2026-12-06T03:03:37Z | 1.2 | Director | REFERENCE-COMPARISON.md: the parts tables of both assemblies, the reference information by kind, the starting states and the search (TASK-013) |  |
 | E024 | shared | reusable-tooling | 2026-12-06T03:03:37Z | 2026-12-06T03:11:41Z | 8.1 | Director | TASK-014: the Blender preview's kept framing; reading of C283's launcher and freeze, C273's store and C274's builder; runner/run_attempt.py and its 18 stand-in tests (run N005); the scorer moved to scorer/ with score_attempt; README.md; REUSE rows | The runner serves both routes alike |
+| E025 | shared | reusable-tooling | 2026-12-06T03:11:41Z | 2026-12-06T03:25:23Z | 13.7 | Director | TASK-015: runner/test_boundary.py (149 cases and a 25-case control; refusal or no reach recorded per row; read-through link probes); the Blender server's guard against a symbolic link (R004); runner/received.py and four captures through C274's recorder; RECEIVED.md; the runner's listing of other tools and servers; REUSE and README rows | Boundary and received information, both routes alike |
 
 Totals in minutes, by route and category (computed from the entries):
 
@@ -57,5 +58,5 @@ Totals in minutes, by route and category (computed from the entries):
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ontokin | 0.0 | 7.0 | 0.0 | 0.0 | 0.0 | 7.0 |
 | blender | 4.6 | 3.4 | 0.0 | 0.0 | 0.0 | 8.0 |
-| shared | 14.2 | 8.4 | 0.0 | 0.0 | 30.8 | 53.4 |
+| shared | 27.9 | 8.4 | 0.0 | 0.0 | 30.8 | 67.1 |
 <!-- effort-table:end -->

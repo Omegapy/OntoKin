@@ -19,6 +19,7 @@ of its own. No measured attempt is made here, and no scored variant is given to 
 | How each route was prepared, and its repairs | `ROUTE-PREPARATION.md`, `REPAIRS.md` |
 | The equivalence of the routes | `REFERENCE-COMPARISON.md`, `checks/start_states.py`, `checks/worked_solutions.py` |
 | The runner | `runner/run_attempt.py`, with its tests in `runner/test_run_attempt.py` |
+| The access boundary and what a thread receives | `runner/test_boundary.py`, `runner/received.py`, `RECEIVED.md` |
 | The scorer and its GLB reader | `scorer/scorer.py`, `scorer/glb_reader.py` |
 | The records: owner decisions, effort, reuse, notices and evidence | `OWNER-DECISIONS.md`, `EFFORT.md`, `REUSE.md`, `evidence/` |
 
@@ -75,3 +76,5 @@ All the commands run from the checkout's root.
 | No worked solution in either route's supplied files | `.venv/bin/python -I -B docs/engineering/route-comparison-c284/checks/worked_solutions.py` |
 | The generators | `projects.py --check`, `designs.py --check`, `reference_pack.py --check`, `write_tasks.py --check` |
 | The runner, with stand-ins for the client | `TMPDIR=… .venv/bin/python -B -m unittest -v docs/engineering/route-comparison-c284/runner/test_run_attempt.py` |
+| The access boundary, on both routes (`evidence/BOUNDARY.json`) | `TMPDIR=… .venv/bin/python -B -m unittest -v docs/engineering/route-comparison-c284/runner/test_boundary.py`; `--record FILE` writes the record |
+| What a thread receives (`RECEIVED.md`, `evidence/RECEIVED.json`) | `TMPDIR=… .venv/bin/python -B docs/engineering/route-comparison-c284/runner/received.py --out NEW_DIR --record FILE` |

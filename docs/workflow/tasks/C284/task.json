@@ -858,11 +858,19 @@
         "TASK-012",
         "TASK-014"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/evidence/BOUNDARY.json",
         "docs/engineering/route-comparison-c284/RECEIVED.md",
-        "docs/engineering/route-comparison-c284/runner/test_boundary.py"
+        "docs/engineering/route-comparison-c284/runner/test_boundary.py",
+        "docs/engineering/route-comparison-c284/runner/received.py",
+        "docs/engineering/route-comparison-c284/evidence/RECEIVED.json",
+        "docs/engineering/route-comparison-c284/runner/run_attempt.py",
+        "docs/engineering/route-comparison-c284/runner/test_run_attempt.py",
+        "docs/engineering/route-comparison-c284/routes/blender/serve.py",
+        "docs/engineering/route-comparison-c284/REPAIRS.md",
+        "docs/engineering/route-comparison-c284/REUSE.md",
+        "docs/engineering/route-comparison-c284/README.md"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/evidence/BOUNDARY.json",
@@ -877,7 +885,12 @@
         "The boundary tests, with -v.",
         "A recorded first request of each route, read against RECEIVED.md."
       ],
-      "evidence": []
+      "evidence": [
+        "runner/test_boundary.py at 00d00901: 149 cases on both routes (Blender read/write/edit with every path and planted links; the design's code under C274's confinement through build and submit, probing each target, the network and links read through the output; a symbolic link left as assembly.glb; OntoKin inspect/edit/instantiate/replace/artifact/preview/help with every path, resources/read with file, other-project and network URIs, code in a value): every request refused (138) or reaching nothing (11 OntoKin inspections with no item), nothing leaked, no file outside changed; the control without the confinement reaches all 12 targets. evidence/BOUNDARY.json passed; the unittest with -v: 3 tests OK.",
+        "runner/received.py at 00d00901: four captures (WB-P1 and LP-P2 on each route) of the installed client 2.1.332 against C274's recorder with a placeholder key: system text and statement unchanged, only the route's tools, no marker (the search shown sensitive), the second request repeats the first with the tool result equal to the stream and no other addition; the client's three additions and settings recorded in RECEIVED.md, with the subscription login's email reminder cited from C274 and C283. evidence/RECEIVED.json.",
+        "The runner lists any tool or server besides the route's (tools_other_than_the_routes, servers_other_than_the_routes); its 19 stand-in tests pass.",
+        "R004: the Blender server refuses a symbolic link as assembly.py (a guard added while writing the test; no run observed the defect)."
+      ]
     },
     {
       "id": "TASK-016",
@@ -1464,7 +1477,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-015: the access boundary tests on both routes (runner/test_boundary.py, BOUNDARY.json) and RECEIVED.md; then TASK-016/017: the scorer's unit tests and its named tests on practice examples, committed before the first practice attempt.",
+  "next_action": "TASK-016/017: the scorer's unit tests with wrong-artifact controls, and SCORER-TESTS.json with practice examples on both routes, committed before the first practice attempt; then TASK-018: REFERENCES.json for all 20 tasks on both routes.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/318",
   "sources": {
     "requirements": {
