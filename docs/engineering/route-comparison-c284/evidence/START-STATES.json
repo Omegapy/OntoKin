@@ -1,0 +1,434 @@
+{
+ "schema": "ontokin.c284.start-states/1",
+ "task": "TASK-013",
+ "requirements": [
+  "REQ-009"
+ ],
+ "tolerance_mm": {
+  "place": 0.5,
+  "bounds": 0.05
+ },
+ "inputs": {
+  "ontokin": "<ontokin-assembly-3>",
+  "blender": "<blender-route-2>",
+  "ontokin_record": "evidence/ONTOKIN-ASSEMBLY.json",
+  "blender_record": "evidence/BLENDER-ROUTE.json"
+ },
+ "states": {
+  "workbench-empty": {
+   "assembly": "workbench",
+   "state": "empty",
+   "parts": 0,
+   "glb_sha256": {
+    "ontokin": "sha256:e6d1dc96129632ff7dc7725083706cfcb550773922af29320af3144e171bd5ff",
+    "blender": "sha256:db73b1095931b743224fb906ef9b7a57bc7cba0afb29bbaf1c10fa6e6bbe9bb9"
+   },
+   "worst_mm": {
+    "place_vs_specification": 0.0,
+    "bounds_vs_specification": 0.0,
+    "bounds_between_routes": 0.0
+   },
+   "named_dimensions_equal": true,
+   "bindings_equal": true,
+   "findings": [],
+   "passed": true
+  },
+  "workbench-assembled": {
+   "assembly": "workbench",
+   "state": "assembled",
+   "parts": 10,
+   "glb_sha256": {
+    "ontokin": "sha256:71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2",
+    "blender": "sha256:71466a71f4b3ae46a33bc2126f91faa87ba5dcd0661ed9abd0afee20c4acd5d9"
+   },
+   "worst_mm": {
+    "place_vs_specification": 7e-06,
+    "bounds_vs_specification": 2.9e-05,
+    "bounds_between_routes": 3e-05
+   },
+   "named_dimensions_equal": true,
+   "bindings_equal": true,
+   "findings": [],
+   "passed": true
+  },
+  "lamp-post-empty": {
+   "assembly": "lamp-post",
+   "state": "empty",
+   "parts": 0,
+   "glb_sha256": {
+    "ontokin": "sha256:454bc52788cb0aa135274c87d91f0ef1535fda7ac5296c7fa7d5c25b7c94af36",
+    "blender": "sha256:db73b1095931b743224fb906ef9b7a57bc7cba0afb29bbaf1c10fa6e6bbe9bb9"
+   },
+   "worst_mm": {
+    "place_vs_specification": 0.0,
+    "bounds_vs_specification": 0.0,
+    "bounds_between_routes": 0.0
+   },
+   "named_dimensions_equal": true,
+   "bindings_equal": true,
+   "findings": [],
+   "passed": true
+  },
+  "lamp-post-assembled": {
+   "assembly": "lamp-post",
+   "state": "assembled",
+   "parts": 6,
+   "glb_sha256": {
+    "ontokin": "sha256:ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1",
+    "blender": "sha256:ec6d8c532c14f1f0d27ceab46b59c6bbda18deaa82d383479b7d2eb5d2f673ce"
+   },
+   "worst_mm": {
+    "place_vs_specification": 8.1e-05,
+    "bounds_vs_specification": 0.000114,
+    "bounds_between_routes": 0.000114
+   },
+   "named_dimensions_equal": true,
+   "bindings_equal": true,
+   "findings": [],
+   "passed": true
+  }
+ },
+ "tasks": [
+  {
+   "task": "LP-P1",
+   "assembly": "lamp-post",
+   "kind": "construction",
+   "start": "empty",
+   "state": "lamp-post-empty",
+   "ontokin_start": {
+    "file": "examples/authoring/lamp-post/bundle.json",
+    "sha256": "sha256:1677c8f9cf61d5589296cccfd0c8b97d153f34f2854c9f12f149fb27683ef5f0"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/lamp-post-empty.py",
+    "sha256": "sha256:63b4e56944beb4e901e6203c1635783a69341c1e2fabff77d8f1ad434ccd85d8",
+    "closure_source_revision": "sha256:1d8ea18057155d9d68638406366802dc0f1e2149d54990bc399a9f7500607336"
+   },
+   "passed": true
+  },
+  {
+   "task": "LP-P2",
+   "assembly": "lamp-post",
+   "kind": "local-edit",
+   "start": "assembled",
+   "state": "lamp-post-assembled",
+   "ontokin_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/ontokin/starts/lamp-post-assembled.json",
+    "sha256": "sha256:826b6a2f6f679cf7296cb8f7d86de51738a10f5ed581a14769c8466e996c8bff"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/lamp-post-assembled.py",
+    "sha256": "sha256:b244b60f6e1a189fc8bea8720d5dee295c9044bd25a92be7ed805dfe767ccf07",
+    "closure_source_revision": "sha256:f91774619391d5c283eb83a2a42f9caec68b13accf3d8bc87037dd38864a2ebd"
+   },
+   "passed": true
+  },
+  {
+   "task": "LP-P3",
+   "assembly": "lamp-post",
+   "kind": "dependent-change",
+   "start": "assembled",
+   "state": "lamp-post-assembled",
+   "ontokin_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/ontokin/starts/lamp-post-assembled.json",
+    "sha256": "sha256:826b6a2f6f679cf7296cb8f7d86de51738a10f5ed581a14769c8466e996c8bff"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/lamp-post-assembled.py",
+    "sha256": "sha256:b244b60f6e1a189fc8bea8720d5dee295c9044bd25a92be7ed805dfe767ccf07",
+    "closure_source_revision": "sha256:f91774619391d5c283eb83a2a42f9caec68b13accf3d8bc87037dd38864a2ebd"
+   },
+   "passed": true
+  },
+  {
+   "task": "LP-P4",
+   "assembly": "lamp-post",
+   "kind": "replacement",
+   "start": "assembled",
+   "state": "lamp-post-assembled",
+   "ontokin_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/ontokin/starts/lamp-post-assembled.json",
+    "sha256": "sha256:826b6a2f6f679cf7296cb8f7d86de51738a10f5ed581a14769c8466e996c8bff"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/lamp-post-assembled.py",
+    "sha256": "sha256:b244b60f6e1a189fc8bea8720d5dee295c9044bd25a92be7ed805dfe767ccf07",
+    "closure_source_revision": "sha256:f91774619391d5c283eb83a2a42f9caec68b13accf3d8bc87037dd38864a2ebd"
+   },
+   "passed": true
+  },
+  {
+   "task": "LP-P5",
+   "assembly": "lamp-post",
+   "kind": "recovery",
+   "start": "assembled",
+   "state": "lamp-post-assembled",
+   "ontokin_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/ontokin/starts/lamp-post-assembled.json",
+    "sha256": "sha256:826b6a2f6f679cf7296cb8f7d86de51738a10f5ed581a14769c8466e996c8bff"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/lamp-post-assembled.py",
+    "sha256": "sha256:b244b60f6e1a189fc8bea8720d5dee295c9044bd25a92be7ed805dfe767ccf07",
+    "closure_source_revision": "sha256:f91774619391d5c283eb83a2a42f9caec68b13accf3d8bc87037dd38864a2ebd"
+   },
+   "passed": true
+  },
+  {
+   "task": "LP-S1",
+   "assembly": "lamp-post",
+   "kind": "construction",
+   "start": "empty",
+   "state": "lamp-post-empty",
+   "ontokin_start": {
+    "file": "examples/authoring/lamp-post/bundle.json",
+    "sha256": "sha256:1677c8f9cf61d5589296cccfd0c8b97d153f34f2854c9f12f149fb27683ef5f0"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/lamp-post-empty.py",
+    "sha256": "sha256:63b4e56944beb4e901e6203c1635783a69341c1e2fabff77d8f1ad434ccd85d8",
+    "closure_source_revision": "sha256:1d8ea18057155d9d68638406366802dc0f1e2149d54990bc399a9f7500607336"
+   },
+   "passed": true
+  },
+  {
+   "task": "LP-S2",
+   "assembly": "lamp-post",
+   "kind": "local-edit",
+   "start": "assembled",
+   "state": "lamp-post-assembled",
+   "ontokin_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/ontokin/starts/lamp-post-assembled.json",
+    "sha256": "sha256:826b6a2f6f679cf7296cb8f7d86de51738a10f5ed581a14769c8466e996c8bff"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/lamp-post-assembled.py",
+    "sha256": "sha256:b244b60f6e1a189fc8bea8720d5dee295c9044bd25a92be7ed805dfe767ccf07",
+    "closure_source_revision": "sha256:f91774619391d5c283eb83a2a42f9caec68b13accf3d8bc87037dd38864a2ebd"
+   },
+   "passed": true
+  },
+  {
+   "task": "LP-S3",
+   "assembly": "lamp-post",
+   "kind": "dependent-change",
+   "start": "assembled",
+   "state": "lamp-post-assembled",
+   "ontokin_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/ontokin/starts/lamp-post-assembled.json",
+    "sha256": "sha256:826b6a2f6f679cf7296cb8f7d86de51738a10f5ed581a14769c8466e996c8bff"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/lamp-post-assembled.py",
+    "sha256": "sha256:b244b60f6e1a189fc8bea8720d5dee295c9044bd25a92be7ed805dfe767ccf07",
+    "closure_source_revision": "sha256:f91774619391d5c283eb83a2a42f9caec68b13accf3d8bc87037dd38864a2ebd"
+   },
+   "passed": true
+  },
+  {
+   "task": "LP-S4",
+   "assembly": "lamp-post",
+   "kind": "replacement",
+   "start": "assembled",
+   "state": "lamp-post-assembled",
+   "ontokin_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/ontokin/starts/lamp-post-assembled.json",
+    "sha256": "sha256:826b6a2f6f679cf7296cb8f7d86de51738a10f5ed581a14769c8466e996c8bff"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/lamp-post-assembled.py",
+    "sha256": "sha256:b244b60f6e1a189fc8bea8720d5dee295c9044bd25a92be7ed805dfe767ccf07",
+    "closure_source_revision": "sha256:f91774619391d5c283eb83a2a42f9caec68b13accf3d8bc87037dd38864a2ebd"
+   },
+   "passed": true
+  },
+  {
+   "task": "LP-S5",
+   "assembly": "lamp-post",
+   "kind": "recovery",
+   "start": "assembled",
+   "state": "lamp-post-assembled",
+   "ontokin_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/ontokin/starts/lamp-post-assembled.json",
+    "sha256": "sha256:826b6a2f6f679cf7296cb8f7d86de51738a10f5ed581a14769c8466e996c8bff"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/lamp-post-assembled.py",
+    "sha256": "sha256:b244b60f6e1a189fc8bea8720d5dee295c9044bd25a92be7ed805dfe767ccf07",
+    "closure_source_revision": "sha256:f91774619391d5c283eb83a2a42f9caec68b13accf3d8bc87037dd38864a2ebd"
+   },
+   "passed": true
+  },
+  {
+   "task": "WB-P1",
+   "assembly": "workbench",
+   "kind": "construction",
+   "start": "empty",
+   "state": "workbench-empty",
+   "ontokin_start": {
+    "file": "examples/authoring/workbench/bundle.json",
+    "sha256": "sha256:edc51b796411583f085c51d65d34b857b91bc0d886b1c9a8a37b28adecdaa402"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/workbench-empty.py",
+    "sha256": "sha256:d6596cf3cbb1a75fceabb466fb685fb7723211a58f13dd53fc3de9973bcd8791",
+    "closure_source_revision": "sha256:556e7a005a9f06ef08e36b91c76dd5a71afa7e5c212934964995681e05c2f24c"
+   },
+   "passed": true
+  },
+  {
+   "task": "WB-P2",
+   "assembly": "workbench",
+   "kind": "local-edit",
+   "start": "assembled",
+   "state": "workbench-assembled",
+   "ontokin_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/ontokin/starts/workbench-assembled.json",
+    "sha256": "sha256:7a18fd39d24b95242d340f5350995fa3f410fe6a50ae769422e2d457be793e5d"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/workbench-assembled.py",
+    "sha256": "sha256:b9332ef248554b9b1018aacce074a42b80f85ee03d6f9da9f8247e2f00b0901f",
+    "closure_source_revision": "sha256:77d93d5d7019db497e057222f8b9b3f1c3793c8d72a07b7a1f55ec296de8e975"
+   },
+   "passed": true
+  },
+  {
+   "task": "WB-P3",
+   "assembly": "workbench",
+   "kind": "dependent-change",
+   "start": "assembled",
+   "state": "workbench-assembled",
+   "ontokin_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/ontokin/starts/workbench-assembled.json",
+    "sha256": "sha256:7a18fd39d24b95242d340f5350995fa3f410fe6a50ae769422e2d457be793e5d"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/workbench-assembled.py",
+    "sha256": "sha256:b9332ef248554b9b1018aacce074a42b80f85ee03d6f9da9f8247e2f00b0901f",
+    "closure_source_revision": "sha256:77d93d5d7019db497e057222f8b9b3f1c3793c8d72a07b7a1f55ec296de8e975"
+   },
+   "passed": true
+  },
+  {
+   "task": "WB-P4",
+   "assembly": "workbench",
+   "kind": "replacement",
+   "start": "assembled",
+   "state": "workbench-assembled",
+   "ontokin_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/ontokin/starts/workbench-assembled.json",
+    "sha256": "sha256:7a18fd39d24b95242d340f5350995fa3f410fe6a50ae769422e2d457be793e5d"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/workbench-assembled.py",
+    "sha256": "sha256:b9332ef248554b9b1018aacce074a42b80f85ee03d6f9da9f8247e2f00b0901f",
+    "closure_source_revision": "sha256:77d93d5d7019db497e057222f8b9b3f1c3793c8d72a07b7a1f55ec296de8e975"
+   },
+   "passed": true
+  },
+  {
+   "task": "WB-P5",
+   "assembly": "workbench",
+   "kind": "recovery",
+   "start": "assembled",
+   "state": "workbench-assembled",
+   "ontokin_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/ontokin/starts/workbench-assembled.json",
+    "sha256": "sha256:7a18fd39d24b95242d340f5350995fa3f410fe6a50ae769422e2d457be793e5d"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/workbench-assembled.py",
+    "sha256": "sha256:b9332ef248554b9b1018aacce074a42b80f85ee03d6f9da9f8247e2f00b0901f",
+    "closure_source_revision": "sha256:77d93d5d7019db497e057222f8b9b3f1c3793c8d72a07b7a1f55ec296de8e975"
+   },
+   "passed": true
+  },
+  {
+   "task": "WB-S1",
+   "assembly": "workbench",
+   "kind": "construction",
+   "start": "empty",
+   "state": "workbench-empty",
+   "ontokin_start": {
+    "file": "examples/authoring/workbench/bundle.json",
+    "sha256": "sha256:edc51b796411583f085c51d65d34b857b91bc0d886b1c9a8a37b28adecdaa402"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/workbench-empty.py",
+    "sha256": "sha256:d6596cf3cbb1a75fceabb466fb685fb7723211a58f13dd53fc3de9973bcd8791",
+    "closure_source_revision": "sha256:556e7a005a9f06ef08e36b91c76dd5a71afa7e5c212934964995681e05c2f24c"
+   },
+   "passed": true
+  },
+  {
+   "task": "WB-S2",
+   "assembly": "workbench",
+   "kind": "local-edit",
+   "start": "assembled",
+   "state": "workbench-assembled",
+   "ontokin_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/ontokin/starts/workbench-assembled.json",
+    "sha256": "sha256:7a18fd39d24b95242d340f5350995fa3f410fe6a50ae769422e2d457be793e5d"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/workbench-assembled.py",
+    "sha256": "sha256:b9332ef248554b9b1018aacce074a42b80f85ee03d6f9da9f8247e2f00b0901f",
+    "closure_source_revision": "sha256:77d93d5d7019db497e057222f8b9b3f1c3793c8d72a07b7a1f55ec296de8e975"
+   },
+   "passed": true
+  },
+  {
+   "task": "WB-S3",
+   "assembly": "workbench",
+   "kind": "dependent-change",
+   "start": "assembled",
+   "state": "workbench-assembled",
+   "ontokin_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/ontokin/starts/workbench-assembled.json",
+    "sha256": "sha256:7a18fd39d24b95242d340f5350995fa3f410fe6a50ae769422e2d457be793e5d"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/workbench-assembled.py",
+    "sha256": "sha256:b9332ef248554b9b1018aacce074a42b80f85ee03d6f9da9f8247e2f00b0901f",
+    "closure_source_revision": "sha256:77d93d5d7019db497e057222f8b9b3f1c3793c8d72a07b7a1f55ec296de8e975"
+   },
+   "passed": true
+  },
+  {
+   "task": "WB-S4",
+   "assembly": "workbench",
+   "kind": "replacement",
+   "start": "assembled",
+   "state": "workbench-assembled",
+   "ontokin_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/ontokin/starts/workbench-assembled.json",
+    "sha256": "sha256:7a18fd39d24b95242d340f5350995fa3f410fe6a50ae769422e2d457be793e5d"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/workbench-assembled.py",
+    "sha256": "sha256:b9332ef248554b9b1018aacce074a42b80f85ee03d6f9da9f8247e2f00b0901f",
+    "closure_source_revision": "sha256:77d93d5d7019db497e057222f8b9b3f1c3793c8d72a07b7a1f55ec296de8e975"
+   },
+   "passed": true
+  },
+  {
+   "task": "WB-S5",
+   "assembly": "workbench",
+   "kind": "recovery",
+   "start": "assembled",
+   "state": "workbench-assembled",
+   "ontokin_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/ontokin/starts/workbench-assembled.json",
+    "sha256": "sha256:7a18fd39d24b95242d340f5350995fa3f410fe6a50ae769422e2d457be793e5d"
+   },
+   "blender_start": {
+    "file": "docs/engineering/route-comparison-c284/routes/blender/designs/workbench-assembled.py",
+    "sha256": "sha256:b9332ef248554b9b1018aacce074a42b80f85ee03d6f9da9f8247e2f00b0901f",
+    "closure_source_revision": "sha256:77d93d5d7019db497e057222f8b9b3f1c3793c8d72a07b7a1f55ec296de8e975"
+   },
+   "passed": true
+  }
+ ],
+ "passed": true
+}

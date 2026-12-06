@@ -755,13 +755,34 @@
         "TASK-011",
         "TASK-012"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/route-comparison-c284/routes/ontokin/reference",
-        "docs/engineering/route-comparison-c284/routes/blender/reference",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/CARD.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/artifacts.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/construction.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/edit.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/inspect.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/limits.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/materials.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/overview.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/parametric.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/preview.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/refusals.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/replace.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference_pack.py",
+        "docs/engineering/route-comparison-c284/routes/blender/reference/CARD.md",
+        "docs/engineering/route-comparison-c284/routes/blender/reference/help/build.md",
+        "docs/engineering/route-comparison-c284/routes/blender/reference/help/design.md",
+        "docs/engineering/route-comparison-c284/routes/blender/reference/help/overview.md",
+        "docs/engineering/route-comparison-c284/routes/blender/reference/help/parts.md",
+        "docs/engineering/route-comparison-c284/routes/blender/reference/help/preview.md",
+        "docs/engineering/route-comparison-c284/routes/blender/reference/help/refusals.md",
+        "docs/engineering/route-comparison-c284/routes/blender/reference/help/submit.md",
         "docs/engineering/route-comparison-c284/REFERENCE-COMPARISON.md",
         "docs/engineering/route-comparison-c284/evidence/START-STATES.json",
-        "docs/engineering/route-comparison-c284/checks/start_states.py"
+        "docs/engineering/route-comparison-c284/checks/start_states.py",
+        "docs/engineering/route-comparison-c284/checks/worked_solutions.py",
+        "docs/engineering/route-comparison-c284/evidence/WORKED-SOLUTIONS.json"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/routes/ontokin/reference",
@@ -779,7 +800,11 @@
         "The starting-state check, run on every task.",
         "The search for worked solutions, run on both routes' supplied files."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/evidence/START-STATES.json",
+        "docs/engineering/route-comparison-c284/evidence/WORKED-SOLUTIONS.json",
+        "docs/engineering/route-comparison-c284/REFERENCE-COMPARISON.md"
+      ]
     },
     {
       "id": "TASK-014",
@@ -1434,7 +1459,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-013: the Blender route's practice references through its server, the starting-state check of both routes on every task (START-STATES.json) and REFERENCE-COMPARISON.md; then TASK-014, the runner.",
+  "next_action": "TASK-014: the runner (one command for both routes from the frozen starting states, the served-interface identity check, the Blender server and the OntoKin adapter, collection of accepted states for the scorer), with stand-in tests; then TASK-015 (boundary tests, RECEIVED.md).",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/318",
   "sources": {
     "requirements": {

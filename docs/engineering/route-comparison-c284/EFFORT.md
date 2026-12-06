@@ -46,6 +46,9 @@ route, for the Blender/Python route and for the parts that both share.
 | E018 | shared | review-records-administration | 2026-12-06T02:48:01Z | 2026-12-06T02:48:14Z | 0.2 | Director | Notices N002 and N003 recorded |  |
 | E019 | blender | reusable-tooling | 2026-12-06T02:48:14Z | 2026-12-06T02:51:09Z | 2.9 | Director | Reading of C283's launcher and OntoKin's previewer and MCP server; the Blender route's card, help topics and MCP server serve.py; path labelling of check_route.py (TASK-012, TASK-014) |  |
 | E020 | shared | reusable-tooling | 2026-12-06T02:51:09Z | 2026-12-06T02:52:34Z | 1.4 | Director | checks/scorer.py: the scorer of both routes, run on the workbench practice references (TASK-016) | Written ahead of its task; its tests are TASK-017's |
+| E021 | shared | review-records-administration | 2026-12-06T02:52:34Z | 2026-12-06T02:58:23Z | 5.8 | Director | Notices N003 and N004 with the rerun of the Blender route check; effort E010 to E020 from the session record; TASK-011/012 verifications (generator checks, product search); REUSE, REPAIRS, ROUTE-PREPARATION.md; task record; commit 1b04147e |  |
+| E022 | shared | reusable-tooling | 2026-12-06T02:58:23Z | 2026-12-06T03:02:24Z | 4.0 | Director | checks/start_states.py with its fault tests and START-STATES.json; routes/ontokin/reference_pack.py; checks/worked_solutions.py with planted solutions and WORKED-SOLUTIONS.json (TASK-013) | The checks serve both routes alike |
+| E023 | shared | preparation-of-one-object | 2026-12-06T03:02:24Z | 2026-12-06T03:03:37Z | 1.2 | Director | REFERENCE-COMPARISON.md: the parts tables of both assemblies, the reference information by kind, the starting states and the search (TASK-013) |  |
 
 Totals in minutes, by route and category (computed from the entries):
 
@@ -53,5 +56,5 @@ Totals in minutes, by route and category (computed from the entries):
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ontokin | 0.0 | 7.0 | 0.0 | 0.0 | 0.0 | 7.0 |
 | blender | 4.6 | 3.4 | 0.0 | 0.0 | 0.0 | 8.0 |
-| shared | 2.1 | 7.2 | 0.0 | 0.0 | 25.0 | 34.3 |
+| shared | 6.1 | 8.4 | 0.0 | 0.0 | 30.8 | 45.3 |
 <!-- effort-table:end -->
