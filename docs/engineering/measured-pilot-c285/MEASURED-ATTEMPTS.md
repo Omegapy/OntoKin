@@ -108,7 +108,7 @@ five-hour window is reported, and the card gives no figure in tokens, so no reco
 allowance holds. Usage credits are enabled on the account with a monthly limit and nothing spent; they are put to
 the owner with the notice. The notice ([evidence/NOTICES.json](evidence/NOTICES.json)) was given at 19:06:42Z in a message of its own, and the
 owner answered at 21:56:44Z: "Start now"; "I turn credits off first"; "No slot after 23:59". No slot starts after
-2026-12-07T06:59:59Z. The first launch waits until the usage card shows credits off; at 21:57Z and 22:00Z they were
+2026-12-07T06:59:59Z. The first launch waits until the usage card shows credits off; at two readings at 21:57Z they were
 still enabled.
 
 ## The run
