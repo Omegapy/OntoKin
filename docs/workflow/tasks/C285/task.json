@@ -204,7 +204,7 @@
         "REQ-026"
       ],
       "depends_on": [],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/workflow/tasks/C285/task.json",
         "docs/workflow/tasks/C285/REQUIREMENTS.md",
@@ -227,7 +227,11 @@
         ".venv/bin/python tools/chat_workflow.py check after the task record exists.",
         "git ls-remote --heads origin and git diff --stat b6304a40 against the base revision, compared with OPENING.md."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/workflow/tasks/C285/task.json",
+        "docs/workflow/tasks/C285/REQUIREMENTS.md",
+        "docs/engineering/measured-pilot-c285/OPENING.md"
+      ]
     },
     {
       "id": "TASK-002",
@@ -240,7 +244,7 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "STATUS.md",
         "docs/workflow/CURRENT.json",
@@ -259,7 +263,10 @@
         "git ls-remote --heads origin after the push, and git show --stat of the opening commit.",
         ".venv/bin/python tools/doctor_local.py in the new worktree."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/workflow/tasks/C285/task.json",
+        "docs/engineering/measured-pilot-c285/OPENING.md"
+      ]
     },
     {
       "id": "TASK-003",
@@ -273,7 +280,7 @@
       "depends_on": [
         "TASK-002"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/CLIENT.json",
         "docs/engineering/measured-pilot-c285/evidence/BASELINE.json",
@@ -299,7 +306,12 @@
         "shasum -a 256 of the kept executable and its --version, compared with the client that FREEZE.json names.",
         "The requirements map's check, and git rev-parse HEAD:ontokin with the recorded hashes."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/measured-pilot-c285/evidence/CLIENT.json",
+        "docs/engineering/measured-pilot-c285/evidence/BASELINE.json",
+        "docs/engineering/measured-pilot-c285/EFFORT.md",
+        "docs/engineering/measured-pilot-c285/REQUIREMENTS-MAP.json"
+      ]
     },
     {
       "id": "TASK-004",
@@ -313,7 +325,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/measured-pilot-c285/evidence/requalification/FREEZE-CHECK.json",
         "docs/engineering/measured-pilot-c285/evidence/requalification/UNIT-TESTS.json",
@@ -1052,8 +1064,8 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-002: the opening commit on main under the lease, the scope issue, and the work branch in its own worktree with its own environment.",
-  "scope_issue": null,
+  "next_action": "PHASE-002 (TASK-004 to TASK-006): the freeze check with the kept client, the comparison's own tests, the practice references and the planted boundary test; PHASE-003 programs in parallel where independent.",
+  "scope_issue": "https://github.com/Omegapy/OntoKin/issues/320",
   "sources": {
     "requirements": {
       "id": "TRD-20261206-83403990",
@@ -1134,6 +1146,6 @@
     }
   ],
   "integrations": [],
-  "opening_commit": null,
+  "opening_commit": "b2953acb",
   "learning_closeout": null
 }
