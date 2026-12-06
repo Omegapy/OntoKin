@@ -2,12 +2,13 @@
 
 # Task Requirement Documents
 
-Canonical snapshot: 2026-12-05T17:30:14-07:00.
+Canonical snapshot: 2026-12-06T10:25:05-07:00.
 
-draft: 0 | trd_done: 17 | retired: 0
+draft: 0 | trd_done: 18 | retired: 0
 
 | TRD ID | Name | State | Schema compatibility | Created | Updated | Revision |
 | --- | --- | --- | --- | --- | --- | --- |
+| TRD-20261206-83403990 | [Measured pilot of the frozen comparison with direct Blender/Python: run, report and recorded follow-ups](trd_measured-pilot-of-the-frozen-comparison-with-direct-blender_2026-12-06.md) | trd_done | current | 2026-12-06T10:21:24-07:00 | 2026-12-06T10:25:05-07:00 | 2 |
 | TRD-20261205-8DCFA7C1 | [Runnable comparison with direct Blender/Python on unfamiliar assemblies: preparation and freeze](trd_runnable-comparison-with-direct-blender-python-on-unfamiliar_2026-12-05.md) | trd_done | current | 2026-12-05T16:44:11-07:00 | 2026-12-05T17:30:14-07:00 | 2 |
 | TRD-20261204-09AA7216 | [Stage 3: geometry repair and readiness evidence after C282](trd_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-04.md) | trd_done | current | 2026-12-04T20:42:12-07:00 | 2026-12-04T20:47:27-07:00 | 2 |
 | TRD-20261203-9A2988F6 | [Stage 3: complete static exterior and verified edits](trd_stage-3-complete-static-exterior-and-verified-edits_2026-12-03.md) | trd_done | current | 2026-12-03T15:54:42-07:00 | 2026-12-03T16:33:37-07:00 | 2 |
