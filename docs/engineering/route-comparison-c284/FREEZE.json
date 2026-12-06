@@ -1,13 +1,18 @@
 {
  "schema": "ontokin.c284.freeze/1",
- "freeze_id": "C284-FREEZE-1",
+ "freeze_id": "C284-FREEZE-2",
+ "supersedes": {
+  "freeze_id": "C284-FREEZE-1",
+  "built_from": "605af04706504c46ed2cffd00762b3b61b70ce91",
+  "why": "repair R006 (REPAIRS.md): under the label practice the analysis stated the rule's judgements; analysis/analyze.py, its test and ANALYSIS-SPEC.md changed before any measured attempt and before the reviewer's check, so a new freeze replaces the first (its rule 'change_after_freeze')"
+ },
  "task": "TASK-025",
  "requirements": [
   "REQ-014",
   "REQ-024"
  ],
  "repository": {
-  "revision_built_from": "605af04706504c46ed2cffd00762b3b61b70ce91",
+  "revision_built_from": "7cdcff4df859a6a3a4c554d98d8b8685218ed526",
   "base": "6baa9228",
   "ontokin_tree": "e8dee74534c5e6ff702a104a09b7f750a0ff7ecf",
   "ontokin_unchanged_from_base": true,
@@ -205,7 +210,7 @@
   "sha256": "bfd009b7d68e39c5353200e6f9a9e349b50147280223a32d8c88372549f95701"
  },
  "analysis": {
-  "sha256": "47716b9878e1e97d6a58e06f5f406d47532c4435f530bc28094359f611cef4ce",
+  "sha256": "ff9582275bd608ad5b073adbb8d2ec170f6dad0f72234f6d99d426c7a76910ac",
   "stats_sha256": "fbd3ff609e42f6ec1c5de845bd0eafbdd28b0cb6af844424600eb0a9e569a7c5"
  },
  "runner": {
@@ -406,14 +411,14 @@
  },
  "files": {
   "docs/engineering/localized-repair-c273/harness/staging.py": "ef2a1fd45d7ade79ddc29aac8ce641a5eb293c6033482be2e79c7c8ac8c7dcea",
-  "docs/engineering/route-comparison-c284/ANALYSIS-SPEC.md": "1be04d02e9749c4dd4fe0032e93286b436d722d3be0ebf14c68dd6af4a32058d",
+  "docs/engineering/route-comparison-c284/ANALYSIS-SPEC.md": "fdadcc3cf38966ce43b5e2dc32885fb6432e24f2f4497ea8b16dca17fcb7de8e",
   "docs/engineering/route-comparison-c284/DECISION-RULE.md": "b997728be22875ec17a645bb46cf338fbf8aaa532083da79971cd12d214c0cce",
   "docs/engineering/route-comparison-c284/MANIFEST.json": "266403bcdc730f2fc76b21499db50c31d103e5a260f571129bd6faaed43fff88",
   "docs/engineering/route-comparison-c284/PILOT-PLAN.json": "7fac84a415b02c0a3b87e5d862bf16df89e0ac92efa9d27d2bb9a4682339e3f4",
   "docs/engineering/route-comparison-c284/PROTOCOL.md": "b295e8395db1082f09885f52c070b5903a91377288dd647d71c90f7770b274f9",
-  "docs/engineering/route-comparison-c284/analysis/analyze.py": "47716b9878e1e97d6a58e06f5f406d47532c4435f530bc28094359f611cef4ce",
+  "docs/engineering/route-comparison-c284/analysis/analyze.py": "ff9582275bd608ad5b073adbb8d2ec170f6dad0f72234f6d99d426c7a76910ac",
   "docs/engineering/route-comparison-c284/analysis/stats.py": "fbd3ff609e42f6ec1c5de845bd0eafbdd28b0cb6af844424600eb0a9e569a7c5",
-  "docs/engineering/route-comparison-c284/analysis/test_analyze.py": "0b16370b3900dc99d01e0c0536e19829e8b453b816643b9dfcefecbba0f087a1",
+  "docs/engineering/route-comparison-c284/analysis/test_analyze.py": "b38e268faaff9891e3e27a6d75a5b9622beb60cb996ac97135b2f5f8dd0c56a4",
   "docs/engineering/route-comparison-c284/assemblies/geometry.py": "468450455f6893d7a02b6107c1d3750f24a82e9ebe1f6b02e69b527188fa2834",
   "docs/engineering/route-comparison-c284/assemblies/lamp-post/SPEC.md": "674314c391c3d5d76c22e16e825475e616e64f1aaa9d5ffadb13d634850caf58",
   "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P1/declaration.json": "3676a7b3c924fb2be6856e429ea85661c4a448a9fcc5b3504542fdbef3d7d917",
@@ -459,9 +464,9 @@
   "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S5/statement.md": "ab5a6f96e4e1abff19133ecba5a24189cf13c2a3b7f5999e4381fdec4b6becc2",
   "docs/engineering/route-comparison-c284/assemblies/write_tasks.py": "cce6f809d8cd0629c0efdc6df095e5cbf277180aa7453ce1f524fa62e0e7740f",
   "docs/engineering/route-comparison-c284/checks/account.py": "eeb1b4f9cc732e76196aef7d8dc210c3222d97d031006e1b32d4ccf4fad6a2e0",
-  "docs/engineering/route-comparison-c284/checks/admission.py": "b463eb8abf980e1a02a5d355a9b92ed44f3cb1ff43c3e6e9a42efb1bce5a2986",
+  "docs/engineering/route-comparison-c284/checks/admission.py": "7ecb76d2d93faa5a53ac7df2d9d42d556a55fef92940b9e3f7e1ee9054e18081",
   "docs/engineering/route-comparison-c284/checks/effort.py": "1601ace636f23231e566ffcfc898b0fcc1116fc5e390df50f05de73efaf8beb2",
-  "docs/engineering/route-comparison-c284/checks/freeze.py": "33bc5edc8f9fc62fd4a7bca05fc9a0f317d21bb8c01ca546b064cfe6cc1c3e27",
+  "docs/engineering/route-comparison-c284/checks/freeze.py": "b2b5deba8785a2c12aeec5c4500c683bec53b07863281216465d3e323be44025",
   "docs/engineering/route-comparison-c284/checks/manifest.py": "45acd97c83d043a070fd5d5e53dd49fd98740f6004c1f1ff67fe414398f11d42",
   "docs/engineering/route-comparison-c284/checks/measures.py": "0fad743613eebd4ae3ba03a2e7d7455a8ee88c912ad1992d18877574661e0cbd",
   "docs/engineering/route-comparison-c284/checks/preservation.py": "01b1c0ab46b44da5dbe0358c8941913ca8cdef35ad01afce51af04a92dc62cf7",

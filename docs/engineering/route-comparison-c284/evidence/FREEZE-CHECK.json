@@ -1,16 +1,17 @@
 {
  "schema": "ontokin.c284.freeze-check-record/1",
  "task": "TASK-025",
- "freeze_id": "C284-FREEZE-1",
- "freeze_sha256": "25f9b6ee3d1f2982a46d3c6a67f0387341cde172161aafbfd6e7a309e1253262",
- "freeze_built_from": "605af04706504c46ed2cffd00762b3b61b70ce91",
+ "freeze_id": "C284-FREEZE-2",
+ "freeze_sha256": "352a2542015e41099adf806cfd63e85f407ac4c722ba2e9ccba748b462c46fe9",
+ "freeze_built_from": "7cdcff4df859a6a3a4c554d98d8b8685218ed526",
+ "supersedes": "the record of C284-FREEZE-1's checks (at 605af047), kept in Git history; C284-FREEZE-2 replaces that freeze under repair R006",
  "clean_run": {
   "command": "checks/freeze.py check",
-  "on": "the checkout at 605af047 (the freeze's own revision)",
+  "on": "the checkout at 7cdcff4d (the freeze's own revision) with FREEZE.json written",
   "exit_status": 0,
   "result": {
    "schema": "ontokin.c284.freeze-check/1",
-   "freeze_id": "C284-FREEZE-1",
+   "freeze_id": "C284-FREEZE-2",
    "checked": "the checkout",
    "not_computed": [],
    "runner_admits_every_scored_variant": true,
@@ -31,9 +32,12 @@
    "PILOT-PLAN.json": "missing, not permitted",
    "routes/blender/extra.py": "added, permitted by the test decision"
   },
+  "exit_status": 1,
+  "named_every_change": true,
+  "decisions_as_expected": true,
   "result": {
    "schema": "ontokin.c284.freeze-check/1",
-   "freeze_id": "C284-FREEZE-1",
+   "freeze_id": "C284-FREEZE-2",
    "checked": "a copy of the frozen files",
    "not_computed": [
     "tools",
@@ -59,7 +63,7 @@
      "name": "docs/engineering/route-comparison-c284/routes/blender/extra.py",
      "what": "added",
      "frozen": null,
-     "now": "b800a8244a2737d39caa7ecad08faa8575cd5bd8b77b38831edf0e57bb14b859",
+     "now": "e5315f90764eb00ecc47b33b4a9fe1ee4e9f52cfdd55cbf71346eaafd2c7682d",
      "decision": "permitted: a test decision of the check's own test (not the owner's)"
     },
     {
@@ -67,15 +71,12 @@
      "name": "docs/engineering/route-comparison-c284/scorer/scorer.py",
      "what": "changed",
      "frozen": "bfd009b7d68e39c5353200e6f9a9e349b50147280223a32d8c88372549f95701",
-     "now": "d7f7d572b21281f7180fee9503f483a71fa71cbb11819c2fa5824dd1122d78ca",
+     "now": "ab8880c79547b036bb2750bb77d3fbc5912a5d242592a8fc678e3cb8be139144",
      "decision": "not permitted: a new freeze is needed"
     }
    ],
    "clean": false,
    "all_permitted": false
-  },
-  "exit_status": 1,
-  "named_every_change": true,
-  "decisions_as_expected": true
+  }
  }
 }
