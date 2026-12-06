@@ -1012,10 +1012,13 @@
       "depends_on": [
         "TASK-018"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
+        "docs/engineering/route-comparison-c284/checks/measures.py",
         "docs/engineering/route-comparison-c284/evidence/MEASURES.json",
-        "docs/engineering/route-comparison-c284/MEASURES.md"
+        "docs/engineering/route-comparison-c284/MEASURES.md",
+        "docs/engineering/route-comparison-c284/evidence/NOTICES.json",
+        "docs/engineering/route-comparison-c284/README.md"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/evidence/MEASURES.json",
@@ -1028,7 +1031,10 @@
       "verification": [
         "The measures script, run on the reference runs, and a diff of the limits against the base revision."
       ],
-      "evidence": []
+      "evidence": [
+        "Run N009 at 9689f710 (nothing uncommitted), 03:53:19Z-03:59:58Z, passed (evidence/MEASURES.json, MEASURES.md). The OntoKin references of all 20 tasks, replayed under C283's unchanged counting client and C279's harness: the largest request 23,449 operations (WB-P4; margin 76,551) and 185.6 ms (WB-S4); every request within 100,000 operations and 30,000 ms; every accepted revision's row RS within the product's limits (largest 42,185 tessellation units, 9,216 triangles of one geometry); every replay's final GLB equal to the reference run's. The Blender/Python references: slowest build or submit 1.062 s against 60 s; every call within its bound.",
+        "The car measured again: the largest request 98,870 operations (C283: 98,868; margin 1,130), the cabin 193,140 triangles (C283: 193,140; margin 6,860), all 26 actions and revisions within the limits. git diff --stat 6baa9228 -- ontokin/ is empty: no limit differs from the base. No task's reference exceeds a limit, so none is dropped. Disclosed: the OntoKin replay is the scored variants' second execution, for measurement only, with no model and no development use."
+      ]
     },
     {
       "id": "TASK-020",
@@ -1493,7 +1499,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-019: MEASURES.json and MEASURES.md: the OntoKin reference requests replayed under C279's counting harness against 100,000 operations and 30,000 ms, row RS of each delivered revision, the Blender builds and tool calls beside the tool-call limit, the car's largest request and the cabin's triangles measured again, and a diff of the limits against the base.",
+  "next_action": "TASK-020: the runner sets each call's output cap to the attempt's limit, records PROTOCOL section 9's end causes and the scorer's verdicts (VERDICTS.json); RECEIVED captured again; MODEL-ATTEMPTS.md, the dry runs and LEDGER.json, committed before the first practice attempt.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/318",
   "sources": {
     "requirements": {

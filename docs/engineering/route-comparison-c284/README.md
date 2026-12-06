@@ -22,6 +22,7 @@ of its own. No measured attempt is made here, and no scored variant is given to 
 | The access boundary and what a thread receives | `runner/test_boundary.py`, `runner/received.py`, `RECEIVED.md` |
 | The scorer and its GLB reader | `scorer/scorer.py`, `scorer/glb_reader.py`; their unit tests `scorer/test_scorer.py`; the named practice examples `scorer/practice-examples/EXAMPLES.json` and their scripted client `scorer/practice_examples.py` |
 | The scripted references of all tasks on both routes | `references/run_references.py`; record `evidence/REFERENCES.json`; the results lie outside every checkout |
+| The limits measured during preparation | `checks/measures.py`; record `evidence/MEASURES.json`; account `MEASURES.md` |
 | The records: owner decisions, effort, reuse, notices and evidence | `OWNER-DECISIONS.md`, `EFFORT.md`, `REUSE.md`, `evidence/` |
 
 ## The runner: one command for both routes
@@ -82,4 +83,5 @@ All the commands run from the checkout's root.
 | The scorer and its reader, with wrong artifacts (`evidence/SCORER-UNIT-TESTS.log`) | `.venv/bin/python -I -B docs/engineering/route-comparison-c284/scorer/test_scorer.py -v` |
 | The scorer's named tests on practice examples of both routes (`evidence/SCORER-TESTS.json`) | `TMPDIR=… .venv/bin/python -B docs/engineering/route-comparison-c284/scorer/practice_examples.py --out NEW_DIR --record FILE` |
 | The scripted references (`evidence/REFERENCES.json`); a development run uses `--set practice`, since this is the one permitted execution of a scored variant | `TMPDIR=… .venv/bin/python -B docs/engineering/route-comparison-c284/references/run_references.py --out NEW_DIR --record FILE` |
+| The measured limits (`evidence/MEASURES.json`) | `TMPDIR=… .venv/bin/python -B docs/engineering/route-comparison-c284/checks/measures.py --references REFERENCES_DIR --work NEW_DIR --record FILE` |
 | The boundary on the reserved paths, with the reference results | `test_boundary.py --reference-results DIR --record FILE`, or `C284_REFERENCE_RESULTS=DIR` for the unittest |
