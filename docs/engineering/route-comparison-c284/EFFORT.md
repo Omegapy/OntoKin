@@ -29,6 +29,8 @@ route, for the Blender/Python route and for the parts that both share.
 | E001 | shared | review-records-administration | 2026-12-06T02:00:00Z | 2026-12-06T02:12:00Z | 12.0 | Director | Opening: startup report, the owner's message of TASK-002, task record, opening commit on main under the lease, scope issue 318, worktree and environment (TASK-001 to TASK-003) | The selection's own minute is approximate (the instruction arrived at about 02:00Z) |
 | E002 | shared | review-records-administration | 2026-12-06T02:12:00Z | 2026-12-06T02:20:00Z | 8.0 | Director | Preservation baseline: checks/preservation.py, BASELINE.json run twice, C283's regenerate.py at the base revision (TASK-004) |  |
 | E003 | shared | review-records-administration | 2026-12-06T02:16:00Z | 2026-12-06T02:28:00Z | 12.0 | Director | Requirements map with its check, effort record with its renderer, repairs record, opening and reuse records (TASK-004, TASK-005) | Overlaps E002 by four minutes: the map was written while the baseline ran |
+| E004 | shared | review-records-administration | 2026-12-06T02:28:00Z | 2026-12-06T02:40:00Z | 12.0 | Director | Recall of the plan's ten lessons; reading of the concise interface, C283's enclosure project and launcher, C274's runner confinement and C273's route | Reading for the design of both routes and the runner; serves the whole comparison |
+| E005 | shared | review-records-administration | 2026-12-06T02:40:00Z | 2026-12-06T03:12:00Z | 32.0 | Director | Selection probe on both routes in scratch (OntoKin leg and lantern through the interface, rejected values; Blender 5.2.5 explicit-list export twice), familiarity search, SELECTION.md and FAMILIARITY.md (TASK-006) | The probe's scratch code is discarded work of the selection; it prepares no part |
 
 Totals in minutes, by route and category (computed from the entries):
 
@@ -36,5 +38,5 @@ Totals in minutes, by route and category (computed from the entries):
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ontokin | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | blender | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
-| shared | 0.0 | 0.0 | 0.0 | 0.0 | 32.0 | 32.0 |
+| shared | 0.0 | 0.0 | 0.0 | 0.0 | 76.0 | 76.0 |
 <!-- effort-table:end -->
