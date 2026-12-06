@@ -5,7 +5,7 @@
   "REQ-022",
   "REQ-024"
  ],
- "final_candidate": "ca5a3e047f53ee1e4774911077856bbb0fb2ea73",
+ "final_candidate": "88cc701972b2d450ee2c2db5f8cb7766465e90bb",
  "required": "AGENTS.md's table for the actual changes: the routine driver (the scope adds programs and tests under docs/engineering/measured-pilot-c285), the documentation verifier, the workflow check, the focused tests of every tool the scope adds, and the freeze and admission checks of the frozen comparison. Nothing under ontokin/, tools/, tests/, examples/ or pyproject.toml changed, so the unit suite and conformance run inside the driver.",
  "driver": {
   "result": "passed",
@@ -159,52 +159,52 @@
   {
    "name": "the driver's tests",
    "scope_test": true,
-   "revision": "ca5a3e04",
+   "revision": "88cc7019",
    "command": ".venv/bin/python -I -B docs/engineering/measured-pilot-c285/driver/test_run_sequence.py -v",
    "result": "passed",
    "detail": "29 tests, none skipped",
-   "log": "../OntoKin-local/c285/checks/scope-driver-ca5a3e04.log",
-   "log_sha256": "sha256:3aedb5e103ddf5f70a8587a0f550e3275c694fe8da52d1e4ce64ee862f543cdd"
+   "log": "../OntoKin-local/c285/checks/scope-driver-88cc7019.log",
+   "log_sha256": "sha256:d5a6fd2f6577d367a0580568cd74457d0a805bdd859a24be1a4473bd837372ae"
   },
   {
    "name": "the boundary test with planted contents",
    "scope_test": true,
-   "revision": "ca5a3e04",
+   "revision": "88cc7019",
    "command": "TMPDIR=… .venv/bin/python -B -m unittest -v docs/engineering/measured-pilot-c285/checks/test_boundary_planted.py",
    "result": "passed",
    "detail": "3 tests, none skipped",
-   "log": "../OntoKin-local/c285/checks/scope-boundary-ca5a3e04.log",
-   "log_sha256": "sha256:7599ce45727faebfb2114f04c373e16f0a1d470b58bbb50b4d492763577cce15"
+   "log": "../OntoKin-local/c285/checks/scope-boundary-88cc7019.log",
+   "log_sha256": "sha256:9e8ab05db89987a0e880149f464297f9b239f0dec437403aa3431580ecb7c1c5"
   },
   {
    "name": "the scope's later tools (contamination, table, archive, claim search, audit, account and breakdown on practice)",
    "scope_test": true,
-   "revision": "ca5a3e04",
+   "revision": "88cc7019",
    "command": ".venv/bin/python -I -B docs/engineering/measured-pilot-c285/checks/test_scope_tools.py -v",
-   "result": "PENDING",
-   "detail": "",
-   "log": "../OntoKin-local/c285/checks/scope-tools-ca5a3e04.log",
-   "log_sha256": "sha256:63dda78a2e3241ffa880f4d86495f75861f960c492ec4b7b6c87c5c49f32ed89"
+   "result": "passed",
+   "detail": "12 tests, none skipped",
+   "log": "../OntoKin-local/c285/checks/scope-tools-88cc7019.log",
+   "log_sha256": "sha256:d2874bbdaeda99505f8ea59d539759d21afb1448ae95a1f5a93db4e887697f71"
   }
  ],
  "other_checks": [
   {
    "name": "tools/chat_workflow.py check",
-   "revision": "ca5a3e04",
+   "revision": "88cc7019",
    "command": ".venv/bin/python tools/chat_workflow.py check",
    "result": "passed",
    "detail": "Workflow structure passed (29 tasks)",
-   "log": "../OntoKin-local/c285/checks/chat-workflow-ca5a3e04.log",
+   "log": "../OntoKin-local/c285/checks/chat-workflow-88cc7019.log",
    "log_sha256": "sha256:ddb4ba09dc273b361d507203d084d7cfd05591934925b6c9b7f338a4316614df"
   },
   {
    "name": "the documentation verifier",
-   "revision": "ca5a3e04",
+   "revision": "88cc7019",
    "command": "python3 docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
-   "result": "PENDING",
-   "detail": "",
-   "log": "../OntoKin-local/c285/checks/verify-reorganization-ca5a3e04.log",
-   "log_sha256": "sha256:e588ec25d1606f08d3843eebe4e8a466d1206876f2ee8638d76d992a123f5baa"
+   "result": "known baseline",
+   "detail": "one failure: local_link in the C285 TRD, line 446, target PILOT-PLAN.json, the same as on main's head (b2953acb)",
+   "log": "../OntoKin-local/c285/checks/verify-reorganization-88cc7019.log",
+   "log_sha256": "sha256:b566a4212489e838c0a1c6788d79346ebeb35da457a6e982fc1fa67000aca557"
   },
   {
    "name": "the documentation verifier on main",
@@ -217,30 +217,30 @@
   },
   {
    "name": "the freeze check",
-   "revision": "ca5a3e04",
+   "revision": "88cc7019",
    "command": "TMPDIR=… PATH=<the kept client 2.1.332>:$PATH .venv/bin/python -B docs/engineering/route-comparison-c284/checks/freeze.py check",
    "result": "passed",
    "detail": "all differences permitted: the platform only (FREEZE-CHANGES.json)",
-   "log": "../OntoKin-local/c285/checks/freeze-check-ca5a3e04.log",
+   "log": "../OntoKin-local/c285/checks/freeze-check-88cc7019.log",
    "log_sha256": "sha256:4ce6d525df21af7744eca88e26f9ed90a0e52d5e0f787c292d2a6f4ba8479718"
   },
   {
    "name": "the admission check",
-   "revision": "ca5a3e04",
+   "revision": "88cc7019",
    "command": ".venv/bin/python -B docs/engineering/route-comparison-c284/checks/admission.py check",
    "result": "passed",
    "detail": "C284-ADMISSION-2 valid",
-   "log": "../OntoKin-local/c285/checks/admission-check-ca5a3e04.log",
+   "log": "../OntoKin-local/c285/checks/admission-check-88cc7019.log",
    "log_sha256": "sha256:67e080d39c98ea59f406deb8139f01a88d58c1f3a6b0d8c71f8f385b604d03f9"
   },
   {
    "name": "the branch's changes against its base (REQ-022's two lists)",
-   "revision": "ca5a3e04",
-   "command": "git diff --stat b2953acb ca5a3e04; git diff --name-only b2953acb ca5a3e04",
+   "revision": "88cc7019",
+   "command": "git diff --stat b2953acb 88cc7019; git diff --name-only b2953acb 88cc7019",
    "result": "passed",
    "detail": "every changed file lies under docs/engineering/measured-pilot-c285/ or docs/workflow/tasks/C285/, except the one permitted entry of docs/engineering/route-comparison-c284/FREEZE-CHANGES.json. No change of the plan tracker PLAN-20261206-F7AFD82A, of an earlier scope's worktree or branch, of main's two failing tests, of STATUS.md or CURRENT.json, of the authoring interface (ontokin/), of a task or an assembly, and nothing on stage 4, stage 5 or an OpenUSD-native route",
-   "log": "../OntoKin-local/c285/checks/diff-stat-base.log",
-   "log_sha256": "sha256:0034fa9759176679426c613d2178283f532f7ed907c80df3eafc4f74864d12e5"
+   "log": "../OntoKin-local/c285/checks/diff-stat-base-88cc7019.log",
+   "log_sha256": "sha256:30fc9536fe9ec3b4a1f5c8f38d0094cdea591992ffcbe110ae9fba93be0d2d75"
   }
  ],
  "notices": {
@@ -279,5 +279,5 @@
   "rule": "REQ-024 line 4: before a long or visible run the owner is told in a message of its own what runs and for how long",
   "scope": "the long runs after the measured run; the measured run's notice is in evidence/NOTICES.json. The runs before it are not audited here."
  },
- "result": "failed"
+ "result": "passed"
 }
