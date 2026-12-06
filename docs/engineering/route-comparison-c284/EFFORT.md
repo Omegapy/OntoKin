@@ -62,6 +62,7 @@ route, for the Blender/Python route and for the parts that both share.
 | E034 | shared | reusable-tooling | 2026-12-06T04:37:00Z | 2026-12-06T04:52:00Z | 15.0 | Director | TASK-027: preservation compared at three revisions, C283's regeneration at the candidate (N015), records/candidate.py, PRESERVATION.json and OUTPUTS.json |  |
 | E035 | shared | review-records-administration | 2026-12-06T04:52:00Z | 2026-12-06T05:27:45Z | 35.8 | Director | TASK-028/029 while the driver ran (N016, 04:46-05:27Z): records/checks.py, records/closing.py, records/audit.py and ACCOUNT.md drafted outside the checkout; the comparison with main's recorded run and the one test run at main's head | The driver's own 41 minutes are a run, not work; the drafting overlapped it Corrected from 2026-12-06T04:52:00Z to 2026-12-06T05:28:00Z: The end was estimated when written; the driver ended at 05:27:04Z and the test at main's head ran at 05:27:43Z (session record) |
 | E036 | shared | reusable-tooling | 2026-12-06T05:27:45Z | 2026-12-06T05:30:05Z | 2.3 | Director | TASK-029: repair R006 (the analysis withholds every judgement under the label practice; test; ANALYSIS-SPEC.md; the practice analysis written again); the TASK-027 records moved to evidence/ as the task record names them | Corrected from 2026-12-06T05:28:00Z to 2026-12-06T05:34:00Z: The times were estimated when written; R006 was committed at 05:28:58Z and the second freeze and admission before the run of N017 at 05:30:10Z (commits and session record) |
+| E037 | shared | review-records-administration | 2026-12-06T05:30:05Z | 2026-12-06T05:50:00Z | 19.9 | Director | TASK-027 to 029: preservation and outputs at the second freeze (N017); ORDER, RESERVATION (its session-record reading corrected twice), ARCHIVE and CLAIM-SEARCH; ACCOUNT.md and REPORT.md; CHECKS.json with the run at main's head and N002/N003 read back; REQUIREMENTS-AUDIT.md; the documentation and workflow checks | End estimated at writing; corrected at the next entry if it differs |
 
 Totals in minutes, by route and category (computed from the entries):
 
@@ -69,5 +70,5 @@ Totals in minutes, by route and category (computed from the entries):
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ontokin | 0.0 | 7.0 | 0.0 | 0.0 | 0.0 | 7.0 |
 | blender | 4.6 | 3.4 | 0.0 | 0.0 | 0.0 | 8.0 |
-| shared | 94.8 | 8.4 | 0.0 | 13.0 | 66.6 | 182.8 |
+| shared | 94.8 | 8.4 | 0.0 | 13.0 | 86.5 | 202.7 |
 <!-- effort-table:end -->

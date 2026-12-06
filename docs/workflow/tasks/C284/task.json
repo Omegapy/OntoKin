@@ -1265,7 +1265,8 @@
       "evidence": [
         "FREEZE.json (C284-FREEZE-1, built from 605af047): 334 files by SHA-256 (ontokin/ tree, unchanged from 6baa9228; pyproject.toml; the two prepared projects; the scope's assemblies, tasks, routes, runner, scorer, analysis, references and checks; the manifest, protocol, decision rule (equal to the adopted text at c50fddd6), analysis specification, pilot plan, starting states, the references' expected results and RECEIVED.json; the two earlier scopes' files the runner loads), the interface's identifier and served hash, Blender 5.2.5, Python 3.12.13 and the client 2.1.332 with their executables' SHA-256, every setting with its state, the limits, repetitions and order, and the runner's identities (common, routes, tasks) that --measured compares.",
         "checks/freeze.py check: clean on the checkout, and the runner's own comparison admits all 20 scored-variant-and-route identities; on a copy with scorer.py changed, PILOT-PLAN.json removed and a file added it named all three, the added one permitted by a test list of permitted changes and the other two not permitted, exit 1 (evidence/FREEZE-CHECK.json). FREEZE-CHANGES.json is separate and lists no permitted change. The freeze's rules carry the scorer rule (changes only by the owner's recorded decision once a measured attempt exists, the first result kept) and the earlier-verdicts rule (no scorer change after a practice attempt was scored, so none to keep).",
-        "The freeze's check of untracked files found the Blender route's parts library and two evidence logs hidden by the repository's ignore rules; they were committed unchanged (REPAIRS.md R005)."
+        "The freeze's check of untracked files found the Blender route's parts library and two evidence logs hidden by the repository's ignore rules; they were committed unchanged (REPAIRS.md R005).",
+        "docs/engineering/route-comparison-c284/FREEZE.json is now C284-FREEZE-2, built from 7cdcff4d after repair R006 (REPAIRS.md); C284-FREEZE-1 (605af047) stays in Git history; evidence/FREEZE-CHECK.json: clean, and a changed copy names each change"
       ]
     },
     {
@@ -1297,7 +1298,8 @@
       ],
       "evidence": [
         "ADMISSION.json (C284-ADMISSION-1) names FREEZE.json with its SHA-256 (25f9b6ee3d1f…), lists the ten scored variants by the SHA-256 of their statements and declarations, and gives the host, the model and client, the limits, the decision with the statement of what is admitted, the rule for the pilot in the freeze's words, and the owner's decisions under REQ-019 (02:08:11Z) and REQ-022 (04:30:18Z) on 2026-12-06. Its limits name the two routes, one model, one client and one host, two assemblies and ten scored variants, the different exporters, what the method cannot set or observe, that no OpenUSD-native route was assessed, and that the pilot supports only what the decision rule says. It says that no measured attempt has started and that the pilot needs the owner's selection and an authorization of its own; the reviewer's acceptance is left empty for its own commit.",
-        "checks/admission.py check: valid against FREEZE.json, MANIFEST.json, the ledger and OWNER-DECISIONS.md; a tampered copy (a variant removed, a limit removed, a limit changed) is rejected with all three named (evidence/ADMISSION-CHECK.json)."
+        "checks/admission.py check: valid against FREEZE.json, MANIFEST.json, the ledger and OWNER-DECISIONS.md; a tampered copy (a variant removed, a limit removed, a limit changed) is rejected with all three named (evidence/ADMISSION-CHECK.json).",
+        "docs/engineering/route-comparison-c284/ADMISSION.json is now C284-ADMISSION-2, naming C284-FREEZE-2; valid, a tampered copy rejected (evidence/ADMISSION-CHECK.json); reviewer_acceptance null"
       ]
     },
     {
@@ -1334,7 +1336,8 @@
       ],
       "evidence": [
         "docs/engineering/route-comparison-c284/evidence/PRESERVATION.json: the 51 preserved paths identical to the baseline at the base 6baa9228, at the freeze's revision 605af047 and at the candidate 494711e2; nothing under ontokin/ changed; dependencies = []; C283's unchanged regeneration at 494711e2 (N015, 04:39:20Z-04:40:35Z) passed with the GLB 3a2d575b…a6a5 and the sidecar 4a2d08fc…73ff, its REGENERATE.json byte-identical to the baseline run's",
-        "docs/engineering/route-comparison-c284/evidence/OUTPUTS.json: the 44 entries under ../OntoKin-local/c284/ (2,942,452,311 bytes) with size, file count, SHA-256, command, start time and revision; none unlisted or absent; no binary among the 158 files the branch changed"
+        "docs/engineering/route-comparison-c284/evidence/OUTPUTS.json: the 44 entries under ../OntoKin-local/c284/ (2,942,452,311 bytes) with size, file count, SHA-256, command, start time and revision; none unlisted or absent; no binary among the 158 files the branch changed",
+        "docs/engineering/route-comparison-c284/evidence/PRESERVATION.json written again at the second freeze's candidate 47eb65db: C283's regeneration (N017, 05:30:10Z-05:31:25Z) reproduces the judged GLB and sidecar, REGENERATE.json byte-identical to the baseline run's; evidence/OUTPUTS.json lists every kept output, rebuilt at the end of TASK-029"
       ]
     },
     {
@@ -1347,7 +1350,7 @@
       "depends_on": [
         "TASK-027"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/evidence/CHECKS.json"
       ],
@@ -1362,7 +1365,11 @@
         "The driver's verbose log, read for the scope's tests.",
         "The recorded times of each notice and of each run's start."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/evidence/CHECKS.json: result passed. The routine driver (core profile, N016) at af00d6ce, whose ontokin/tools/tests/examples equal the final candidate's: every step passed but the unit suite, whose two failures and three skips are main's own (test_force_contract and the three readback skips in main's recorded run at 34faa7bb; test_workflow_memory...mem_005_chain fails at main's head 6baa9228 with the same assertion, the catalogs having changed in C283's closing); nothing new or worse",
+        "docs/engineering/route-comparison-c284/evidence/CHECKS.json: the scope's own tests seen to run with none skipped at 47eb65db (scorer 20, runner 24, boundary 3, analysis 12); the documentation verifier (29 sources) and the workflow check pass at 7be35626; the freeze and admission checks pass",
+        "docs/engineering/route-comparison-c284/evidence/CHECKS.json notices: every long or visible run announced before it started, with one recorded miss (N000); N002 and N003's times read back from the session record"
+      ]
     },
     {
       "id": "TASK-029",
@@ -1378,7 +1385,7 @@
       "depends_on": [
         "TASK-028"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/REPORT.md",
         "docs/engineering/route-comparison-c284/REQUIREMENTS-AUDIT.md"
@@ -1396,7 +1403,12 @@
         "The requirements map script at the candidate.",
         "The search of the scope's records for claims about the routes."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/REPORT.md: effort totals by route and category with what each assembly's preparation took on each route; the repairs beside C282 and C283's seven, with D283's two signs; each phase beside its estimate; the checks; the limits",
+        "docs/engineering/route-comparison-c284/REQUIREMENTS-AUDIT.md (records/audit.py): 121 lines, 99 met, 3 met with a note, 0 not met, 19 pending on TASK-030 to TASK-033",
+        "docs/engineering/route-comparison-c284/evidence/CLAIM-SEARCH.json holds: 107 hits, each judged no claim about the routes, after repair R006 (the practice analysis had stated the rule's judgements); C284-FREEZE-2 and C284-ADMISSION-2 replace the first freeze and admission",
+        "docs/engineering/route-comparison-c284/evidence/ORDER.json, RESERVATION.json, ARCHIVE.json and ACCOUNT.md: the records the requirements map names, each holding"
+      ]
     },
     {
       "id": "TASK-030",
@@ -1543,7 +1555,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-028: the required checks (tools/check_local.py at the candidate, announced first; the scope's tests; the documentation verifier; tools/chat_workflow.py check), compared with main's recorded run at 34faa7bb (C283's driver run, whose ontokin/, tools/, tests/ and examples/ equal the base); then TASK-029 to TASK-033.",
+  "next_action": "TASK-030: the separate reviewer in its own checkout and environment, within the 10 remaining practice attempts (4 for the reviewer): references and practice attempts on both routes, re-scoring, the hashes of the freeze and the scored variants, REVIEW.md, REVIEW-RESULTS.json and RESPONSE.md, and the acceptance entered in ADMISSION.json by its own commit; then TASK-031 to TASK-033.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/318",
   "sources": {
     "requirements": {

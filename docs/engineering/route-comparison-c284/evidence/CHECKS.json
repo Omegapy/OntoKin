@@ -2,7 +2,7 @@
  "schema": "ontokin.c284.checks/1",
  "task": "TASK-028",
  "requirement": "REQ-030",
- "final_candidate": "38ba9e958cb245c123a7e765a2644cad7ce5a943",
+ "final_candidate": "7be3562620b6ba3f46bcd8f343592f9e3012f2cd",
  "required": "AGENTS.md's table for the actual changes: the routine driver (records, checks and tools under the scope; two new examples), the documentation verifier, the workflow check, and the focused tests of every tool the scope adds. The runtime did not change (nothing under ontokin/), so the unit suite and conformance run inside the driver.",
  "driver": {
   "result": "passed",
@@ -198,23 +198,25 @@
  "other_checks": [
   {
    "name": "tools/chat_workflow.py check",
-   "revision": "38ba9e95",
+   "revision": "7be35626",
    "command": ".venv/bin/python tools/chat_workflow.py check",
    "result": "passed",
-   "detail": "Workflow structure passed (28 tasks). At af00d6ce it failed: TASK-027's artifacts named evidence/PRESERVATION.json and evidence/OUTPUTS.json, which were written beside evidence/; moved in 7cdcff4d",
-   "log": "../OntoKin-local/c284/checks/chat-workflow-38ba9e95.log",
+   "detail": "Workflow structure passed (28 tasks); also at 38ba9e95. At af00d6ce it failed: TASK-027's artifacts named evidence/PRESERVATION.json and evidence/OUTPUTS.json, which were written beside evidence/; moved in 7cdcff4d",
+   "log": "../OntoKin-local/c284/checks/chat-workflow-7be35626.log",
    "failed_first_at": "af00d6ce",
    "failed_first_log": "../OntoKin-local/c284/checks/chat-workflow-af00d6ce.log",
    "log_sha256": "sha256:dcbcba08f04b9ebf61af084a4c14b079204ae462195c04803e6e668546f2717b"
   },
   {
    "name": "the documentation verifier",
-   "revision": "38ba9e95",
+   "revision": "7be35626",
    "command": "python3 docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
-   "result": "failed",
-   "detail": "29 sources; three local links of REPORT.md pointed to records that the next commits add (REQUIREMENTS-AUDIT.md, evidence/CHECKS.json, DECISION.md); to run again once they exist. At af00d6ce it passed",
-   "log": "../OntoKin-local/c284/checks/verify-reorganization-38ba9e95.log",
-   "log_sha256": "sha256:a8023495b6cc97151ca60b65bf33f6f615867093d8b92d39057631513474ad8a"
+   "result": "passed",
+   "detail": "29 sources verified, no failure. At 38ba9e95 it failed on three links of REPORT.md to records that 7be35626 adds (REQUIREMENTS-AUDIT.md, evidence/CHECKS.json) or that TASK-031 adds (DECISION.md, now plain text until then)",
+   "log": "../OntoKin-local/c284/checks/verify-reorganization-7be35626.log",
+   "failed_first_at": "38ba9e95",
+   "failed_first_log": "../OntoKin-local/c284/checks/verify-reorganization-38ba9e95.log",
+   "log_sha256": "sha256:2c8930234a53bc90dbc7244737ab35b9230656bf51edcd5c5c2f84a6d1f19e7f"
   },
   {
    "name": "the freeze check",
@@ -416,5 +418,5 @@
   "limit": "The session record keeps the tool calls with their times but not every text message of this session, so a notice's time is, from N010 on, the time its run's command began, immediately after the message of its own that announced it; equal times mean that order, not a missing notice.",
   "rule": "each long or visible run announced in a message of its own before it started (OWNER-DECISIONS.md, 'Long and visible runs')"
  },
- "result": "failed"
+ "result": "passed"
 }
