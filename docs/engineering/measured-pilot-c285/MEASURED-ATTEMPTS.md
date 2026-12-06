@@ -92,11 +92,21 @@ The record is made again just before the first measured attempt, to cover the la
 
 ## The launch check
 
-Not yet run (TASK-013).
+[evidence/LAUNCH-CHECK.json](evidence/LAUNCH-CHECK.json). The documented command with `--dry-run` on LP-P2 (OntoKin)
+and WB-P2 (Blender/Python) exited with status 0 at 19:05:05Z; each directory holds what the runner prepares and no
+stream, call record or attempt record, and `given.json` names `2.1.332 (Claude Code)`, `claude-opus-5-5` and effort
+`medium`. Then the driver ran one practice attempt on each route (19:05:29Z to 19:05:55Z): L01, LP-P2 on OntoKin,
+ended as `model_ended`, successful, 93,660 counted tokens in 16.35 s; L02, WB-P2 on Blender/Python, ended as
+`model_ended`, successful, 18,556 counted tokens in 6.76 s. Both second copies agree. Two of the four practice
+attempts authorized were used. These are practice, not measurement.
 
 ## The usage window and the notice of the start
 
-Not yet recorded (TASK-014).
+[evidence/USAGE-WINDOW.json](evidence/USAGE-WINDOW.json): read at 19:05Z, before the launch check, from the app's
+usage card. The plan shows only weekly windows: all models at 7 % used, resetting at 2026-12-13T03:59:59Z. No
+five-hour window is reported, and the card gives no figure in tokens, so no record says how many counted tokens the
+allowance holds. Usage credits are enabled on the account with a monthly limit and nothing spent; they are put to
+the owner with the notice. The notice and the owner's agreement: not yet recorded.
 
 ## The run
 
