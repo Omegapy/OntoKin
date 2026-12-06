@@ -1,0 +1,103 @@
+# The measured attempts of C285
+
+TASK-012 to TASK-016; REQ-006, REQ-007, REQ-010 to REQ-014. This record is written before the first measured attempt.
+It states what is authorized and how the run is made, lists the commits that must precede the run, and records the
+reservation. The sections on the launch check, the usage window and the notice, and the run itself, are completed
+as each happens.
+
+## What is authorized
+
+By the owner's decision D2 of 2026-12-06, answered at 18:54:09Z ([OWNER-DECISIONS.md](OWNER-DECISIONS.md)):
+
+| Item | Value |
+| --- | --- |
+| Measured attempts | The 60 of C284's `PILOT-PLAN.json`, in its sequence (SHA-256 `add996e2dad777c3ddafcea6eed89ad1d5c675107a8a8e21dcd2d7765dcc7c88`) |
+| Model and effort | `claude-opus-5-5`, effort `medium`, as the runner sets them |
+| Client | The kept client 2.1.332 (Claude Code), SHA-256 `5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f` ([evidence/CLIENT.json](evidence/CLIENT.json)) |
+| Limits of an attempt | The frozen limits of a measured attempt, which the runner applies by the task's kind: a construction 50 tool calls, 900 s, 25,000 output tokens and 1,600,000 cache-read tokens; every other kind 30 tool calls, 600 s, 15,000 and 1,000,000 |
+| Ceiling of launches | 66: the 60 slots and 6 further launches for slots whose launch started no attempt |
+| Launch check | At most 4 practice attempts, on LP-P2 (OntoKin) and WB-P2 (Blender/Python) |
+| Rule for a stop | REQ-013: the sequence stops at `client_error`, at `runner_error`, at a refused launch and at an interruption of the host; it resumes only by the owner's recorded decision, at the first slot that has not started; no started attempt is run again |
+| Exposure | Upper bound 74,104,740 counted tokens and about 11 hours (39,708 s), the largest authorized; estimate 7,949,313 counted tokens and about 29 minutes (1,743 s). Both are estimates; input is not capped; neither is a prediction, a price or a guarantee that the subscription's allowance covers the run. No figure in money |
+
+The order is the plan's: three rounds over the scored variants in the manifest's order; within a round the route that
+goes first alternates from case to case, OntoKin first on WB-S1 in rounds 1 and 3 and Blender/Python first on it in
+round 2. The driver reads the order from `PILOT-PLAN.json` and refuses to launch unless its sequence has the SHA-256
+above.
+
+## How the run is made
+
+The driver ([driver/run_sequence.py](driver/run_sequence.py), tested in
+[evidence/DRIVER-TESTS.json](evidence/DRIVER-TESTS.json)) starts the frozen runner once for each slot, with
+`--task`, `--route`, `--measured`, `--client`, `--output-dir` and `--second-copy` and nothing else, and waits for it.
+Before the first launch it checks the sequence's SHA-256, a checkout with no tracked change and the client's SHA-256,
+and runs the freeze check with the kept client first on the search path. It requires that every difference is
+permitted and that the platform is the only one. It writes each launch to the ledger before it starts it.
+
+| Place | Where |
+| --- | --- |
+| Ledger | `OntoKin-local/c285/run/LEDGER.json`, outside the checkout; created at 2026-12-06T19:03:51Z with the authorization above (a copy at the start: [evidence/LEDGER.json](evidence/LEDGER.json)) |
+| Attempt directories | `OntoKin-local/c285/attempts/`, beside the clone, on the external disk |
+| Second copies | A new directory of its own on the Mac's internal disk, `OntoKin-c285-attempt-records` |
+| Records of the freeze checks | `OntoKin-local/c285/run/records/` |
+
+The run's command, with the kept client given explicitly (`KEPT` is its path, `END` the last minute of the working
+day in America/Denver in UTC):
+
+```text
+caffeinate -i .venv/bin/python -B docs/engineering/measured-pilot-c285/driver/run_sequence.py run \
+  --ledger ../../OntoKin-local/c285/run/LEDGER.json --client KEPT \
+  --attempts-dir ../../OntoKin-local/c285/attempts --second-root <internal disk>/OntoKin-c285-attempt-records \
+  --records-dir ../../OntoKin-local/c285/run/records --no-slot-after END \
+  --stop-file ../../OntoKin-local/c285/run/STOP
+```
+
+## The commits that precede the run
+
+Each is an ancestor of the commit that holds this record; the check is in
+[evidence/PRECEDING-COMMITS.json](evidence/PRECEDING-COMMITS.json).
+
+| What | Commit |
+| --- | --- |
+| The requalification record ([REQUALIFICATION.md](REQUALIFICATION.md)) | `b92bc5e3` |
+| The tested driver ([evidence/DRIVER-TESTS.json](evidence/DRIVER-TESTS.json)) | `bd65a017` |
+| The breakdown's specification ([BREAKDOWN-SPEC.md](BREAKDOWN-SPEC.md)) | `c58b3970` |
+| The follow-up record ([FOLLOW-UPS.md](FOLLOW-UPS.md)) | `035b2c3e` |
+| The owner's three decisions, the platform's entry in `FREEZE-CHANGES.json` and the record's adoption | `2976d544` |
+
+## The reservation
+
+[evidence/RESERVATION.json](evidence/RESERVATION.json), made with
+[records/reservation.py](records/reservation.py) at 2026-12-06T19:03:25Z, covers every session from C284's last
+commit (`b6304a40`, 06:16:42Z) to that time: the end of C284's own session, the session that wrote LR, the session
+that captured the requirements and made the plan, and this scope's session. It also covers this scope's logs and
+outputs, the client's memory of the project, and the committed files of the scope, its task record, the requirements
+document and the plan.
+
+- **No reserved content reached a model.** No message that a model received or wrote holds a statement, a
+  declaration, or a string of the scored variants' rows of C284's `evidence/REFERENCES.json` (their scripted
+  references' requests and results). No log, memory file or committed file holds one either.
+- **No tool call opened a reserved file.** Five calls of this scope's session name the reserved path pattern. Each
+  is explained in [records/reservation-notes.json](records/reservation-notes.json): the planted directory of C285's
+  boundary test, and the reservation's own scripts, which exclude the reserved files by that pattern.
+- **One read by a program, not by the model.** At 15:30:38Z the session that wrote LR read the whole of C284's
+  `evidence/REFERENCES.json` inside a REPL tool. The REPL's code JSON-parsed the file and returned its top-level key
+  names and the shape of each entry, "without printing arguments" as its comment says. The model received nothing of
+  the file's content from that call (0 characters), and no message of that session holds a reserved term. The file
+  stood in the transcript only in the client's display field. This is listed in the record as a transcript-only hit.
+  It is the same class as `checks/freeze.py`, which reads the reserved files to hash them, and as
+  `records/reservation.py`, which reads them to search for them.
+
+The record is made again just before the first measured attempt, to cover the launch check and the notice.
+
+## The launch check
+
+Not yet run (TASK-013).
+
+## The usage window and the notice of the start
+
+Not yet recorded (TASK-014).
+
+## The run
+
+Not yet started (TASK-015).
