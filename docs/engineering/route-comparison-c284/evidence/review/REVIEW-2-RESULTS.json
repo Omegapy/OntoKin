@@ -1,0 +1,136 @@
+{
+ "schema": "ontokin.c284.closing-review-second-reading/1",
+ "task": "TASK-030",
+ "requirements": [
+  "REQ-026"
+ ],
+ "reviewer": {
+  "kind": "fresh-context Claude Code subagent (the same as REVIEW.md)",
+  "model_id": "claude-opus-5-5",
+  "wrote_candidate_files": false,
+  "read_reserved_files": false
+ },
+ "inspected_commit": "439dc0d56d6936fcb75edc8f008ec8cfe3ef2f4f",
+ "inspected_branch": "work/c284-route-comparison",
+ "previous_review_commits": {
+  "review": "1d3c342e",
+  "merged_in": "a4855217"
+ },
+ "worktree": "OntoKin-worktrees/c284-review",
+ "branch": "work/c284-review",
+ "local_outputs": "../OntoKin-local/c284/review/second/",
+ "environment": {
+  "python": "3.12.13 (worktree .venv)",
+  "os": "macOS arm64",
+  "tmpdir": "resolved with pwd -P"
+ },
+ "read": [
+  "evidence/review/RESPONSE.md",
+  "git diff 1d3c342e 439dc0d5 -- docs/engineering/route-comparison-c284 (without REVIEW*): REPORT.md, REPAIRS.md, ATTEMPTS.md, ACCOUNT.md, EFFORT.md, REQUIREMENTS-AUDIT.md, records/closing.py, records/audit.py, evidence/EFFORT.json, LEDGER.json, NOTICES.json, RESERVATION.json, CLAIM-SEARCH.json"
+ ],
+ "reran": [
+  {
+   "command": ".venv/bin/python -B docs/engineering/route-comparison-c284/checks/freeze.py check --record ../OntoKin-local/c284/review/second/FREEZE-CHECK.json",
+   "result": "exit 0; C284-FREEZE-2 clean, 334 files, no difference; runner admits every scored variant; byte-identical to the first reading's record"
+  },
+  {
+   "command": ".venv/bin/python -B docs/engineering/route-comparison-c284/checks/admission.py check --record ../OntoKin-local/c284/review/second/ADMISSION-CHECK.json",
+   "result": "exit 0; C284-ADMISSION-2 valid; freeze sha256 352a2542015e41099adf806cfd63e85f407ac4c722ba2e9ccba748b462c46fe9"
+  },
+  {
+   "command": ".venv/bin/python -I -B docs/engineering/route-comparison-c284/records/closing.py claims (in place; output copied to ../OntoKin-local/c284/review/second/CLAIM-SEARCH.json; evidence/CLAIM-SEARCH.json restored with git checkout; git status clean)",
+   "result": "exit 0; candidate 439dc0d56d6936fcb75edc8f008ec8cfe3ef2f4f; holds True; hits 134; unjudged 0; no hit in ATTEMPTS.md"
+  },
+  {
+   "command": ".venv/bin/python -I -B docs/engineering/route-comparison-c284/records/audit.py --check",
+   "result": "exit 0; no finding"
+  },
+  {
+   "command": ".venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py (after writing REVIEW-2.md)",
+   "result": "exit 0; no failure (its first run, before REVIEW-2-RESULTS.json existed, failed only on the link to that file; rerun after it was written)"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "mandatory",
+   "status": "closed",
+   "text": "REPORT.md quotes D283's two signs in its words and reads the first as shown once, on a small scale (R001), leaving its weight to the decision; the second sign's reading is unchanged and cites REVIEW.md section 7."
+  },
+  {
+   "id": "F2",
+   "severity": "advisory",
+   "status": "closed",
+   "text": "REPAIRS.md row R007 (shared, check) for records/closing.py's session-record reading; REPORT.md says seven repairs and names R007."
+  },
+  {
+   "id": "F3",
+   "severity": "advisory",
+   "status": "closed",
+   "text": "E037's end corrected to 05:41:08Z with corrected_from; REQ-017 line 1 'met, with a note'; REPORT.md states its rounding; the reviewer's effort is E038 and the answer E039 (shared review total 118.3, recomputed)."
+  },
+  {
+   "id": "F4",
+   "severity": "advisory",
+   "status": "closed in the records; section 10's reading recorded for DECISION.md (TASK-031)",
+   "text": "ATTEMPTS.md without comparative wording; the claim search widened and holding at 439dc0d5 (rerun); DECISION-RULE.md section 10 left frozen and to be read in DECISION.md as precision planning only. Disposition acceptable for an advisory finding."
+  },
+  {
+   "id": "F5",
+   "severity": "advisory",
+   "status": "closed for this scope; the planted mark left to the pilot",
+   "text": "RESERVATION.json disclosed_uses names the boundary test's use of the reserved WB-S2 declaration as a target, with REQ-006; the record covers R01, R02 and holds."
+  },
+  {
+   "id": "F6",
+   "severity": "advisory",
+   "status": "closed",
+   "text": "The three records are kept; REPORT.md 'Limits' states their provenance and the reviewer's reproduction."
+  },
+  {
+   "id": "F7",
+   "severity": "advisory",
+   "status": "closed",
+   "text": "REPORT.md 'Limits' states that the OntoKin help topics give the car's examples; text, not a code path; frozen text unchanged."
+  },
+  {
+   "id": "F8",
+   "severity": "advisory",
+   "status": "recorded for DECISION.md (TASK-031)",
+   "text": "The 'fewer than six' clause to be recorded in DECISION.md as a condition of outcomes 5 and 6, as analyze.py applies it; the adopted header stays. Disposition acceptable for an advisory finding."
+  }
+ ],
+ "new_findings": [],
+ "observations": [
+  "RESERVATION.json now reads the reviewer's session record as well; the reservation rule bound the reviewer, not the Director's reading of it.",
+  "The claim search judges every hit under evidence/review/ as a quotation, which the review's files are."
+ ],
+ "ledger_check": {
+  "started": 22,
+  "remaining": 8,
+  "by_use": {
+   "planned": 20,
+   "reviewer": 2,
+   "contingency": 0
+  },
+  "reviewer_rows_equal_reviewer_records": true
+ },
+ "open_mandatory_findings": [],
+ "accepts": true,
+ "accepts_meaning": "No mandatory finding is open. The acceptance covers the comparison frozen as C284-FREEZE-2 and admitted as C284-ADMISSION-2, unchanged since the first reading, with exactly the versions and held-out tasks listed in REVIEW.md section 4. It is not the readiness statement (DECISION.md, TASK-031), starts no measured attempt, and is entered in ADMISSION.json by a separate commit. F4's section-10 reading and F8 are to be recorded in DECISION.md.",
+ "records_sha256": {
+  "../OntoKin-local/c284/review/second/ADMISSION-CHECK.json": "67e080d39c98ea59f406deb8139f01a88d58c1f3a6b0d8c71f8f385b604d03f9",
+  "../OntoKin-local/c284/review/second/CLAIM-SEARCH.json": "c25a2262ef7d679afb1049c0dd9119c3e157a5807a6b4297f3162d4dc983bdd3",
+  "../OntoKin-local/c284/review/second/FREEZE-CHECK.json": "d15fecd0acb8b4f516465f59a9ebacc7af66026d71d5a19ac182991366ee9418",
+  "../OntoKin-local/c284/review/second/admission-check.log": "67e080d39c98ea59f406deb8139f01a88d58c1f3a6b0d8c71f8f385b604d03f9",
+  "../OntoKin-local/c284/review/second/audit-check.log": "9dbb125e8e9179d1abcc1f9ea61868dfe0cb2eba64b39eeefafffeef284e5446",
+  "../OntoKin-local/c284/review/second/claims.log": "7e54f0a494d3f6b9438c8962dad7cff88653575f52844b0e2b037b686170d5bc",
+  "../OntoKin-local/c284/review/second/doc-verifier.log": "5d950a4112af2e4b3ae155b5feddfe3c12e4f4c212e140b517600617561a6ef0",
+  "../OntoKin-local/c284/review/second/freeze-check.log": "d15fecd0acb8b4f516465f59a9ebacc7af66026d71d5a19ac182991366ee9418"
+ },
+ "effort": {
+  "who": "the reviewer",
+  "start_utc": "2026-12-06T06:05:54Z",
+  "end_utc": "2026-12-06T06:07:32Z"
+ }
+}

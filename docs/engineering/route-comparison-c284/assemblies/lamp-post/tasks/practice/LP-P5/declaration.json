@@ -1,0 +1,312 @@
+{
+ "schema": "ontokin.c284.declaration/1",
+ "task": "LP-P5",
+ "assembly": "lamp-post",
+ "kind": "recovery",
+ "start": "assembled",
+ "request": {
+  "kind": "recovery",
+  "set": "lantern_radius",
+  "preferred_mm": 0.0,
+  "fallback_mm": 70.0
+ },
+ "named_dimensions_after": {
+  "pole_height": 3000.0,
+  "crossbar_length": 1200.0,
+  "pole_radius": 50.0,
+  "lantern_radius": 70.0,
+  "base_radius": 180.0,
+  "base_height": 120.0,
+  "crossbar_size": 60.0,
+  "lantern_height": 220.0,
+  "lantern_margin": 100.0
+ },
+ "derived_after": {
+  "crossbar_elevation": 3120.0,
+  "mount": 3180.0,
+  "station": 500.0
+ },
+ "expected_parts": {
+  "base": {
+   "class": "base",
+   "place": [
+    0.0,
+    60.0,
+    0.0
+   ],
+   "bounds": [
+    [
+     -180.0,
+     0.0,
+     -180.0
+    ],
+    [
+     180.0,
+     120.0,
+     180.0
+    ]
+   ],
+   "base_bounds": [
+    [
+     -180.0,
+     0.0,
+     -180.0
+    ],
+    [
+     180.0,
+     0.0,
+     180.0
+    ]
+   ],
+   "values": {
+    "radius": 180.0,
+    "height": 120.0
+   }
+  },
+  "pole": {
+   "class": "pole",
+   "place": [
+    0.0,
+    1620.0,
+    0.0
+   ],
+   "bounds": [
+    [
+     -50.0,
+     120.0,
+     -50.0
+    ],
+    [
+     50.0,
+     3120.0,
+     50.0
+    ]
+   ],
+   "base_bounds": [
+    [
+     -50.0,
+     120.0,
+     -50.0
+    ],
+    [
+     50.0,
+     120.0,
+     50.0
+    ]
+   ],
+   "values": {
+    "radius": 50.0,
+    "length": 3000.0,
+    "elevation": 120.0
+   }
+  },
+  "crossbar": {
+   "class": "crossbar",
+   "place": [
+    0.0,
+    3150.0,
+    0.0
+   ],
+   "bounds": [
+    [
+     -30.0,
+     3120.0,
+     -600.0
+    ],
+    [
+     30.0,
+     3180.0,
+     600.0
+    ]
+   ],
+   "base_bounds": [
+    [
+     -30.0,
+     3120.0,
+     -600.0
+    ],
+    [
+     30.0,
+     3120.0,
+     600.0
+    ]
+   ],
+   "values": {
+    "length": 1200.0,
+    "size": 60.0,
+    "elevation": 3120.0
+   }
+  },
+  "lantern_minus_z": {
+   "class": "lantern",
+   "place": [
+    0.0,
+    3290.0,
+    -500.0
+   ],
+   "bounds": [
+    [
+     -70.0,
+     3180.0,
+     -570.0
+    ],
+    [
+     70.0,
+     3400.0,
+     -430.0
+    ]
+   ],
+   "base_bounds": [
+    [
+     -42.0,
+     3180.0,
+     -542.0
+    ],
+    [
+     42.0,
+     3180.0,
+     -458.0
+    ]
+   ],
+   "values": {
+    "radius": 70.0,
+    "height": 220.0,
+    "mount": 3180.0,
+    "station": 500.0,
+    "side": -1
+   }
+  },
+  "lantern_middle": {
+   "class": "lantern",
+   "place": [
+    0.0,
+    3290.0,
+    0.0
+   ],
+   "bounds": [
+    [
+     -70.0,
+     3180.0,
+     -70.0
+    ],
+    [
+     70.0,
+     3400.0,
+     70.0
+    ]
+   ],
+   "base_bounds": [
+    [
+     -42.0,
+     3180.0,
+     -42.0
+    ],
+    [
+     42.0,
+     3180.0,
+     42.0
+    ]
+   ],
+   "values": {
+    "radius": 70.0,
+    "height": 220.0,
+    "mount": 3180.0,
+    "station": 500.0,
+    "side": 0
+   }
+  },
+  "lantern_plus_z": {
+   "class": "lantern",
+   "place": [
+    0.0,
+    3290.0,
+    500.0
+   ],
+   "bounds": [
+    [
+     -70.0,
+     3180.0,
+     430.0
+    ],
+    [
+     70.0,
+     3400.0,
+     570.0
+    ]
+   ],
+   "base_bounds": [
+    [
+     -42.0,
+     3180.0,
+     458.0
+    ],
+    [
+     42.0,
+     3180.0,
+     542.0
+    ]
+   ],
+   "values": {
+    "radius": 70.0,
+    "height": 220.0,
+    "mount": 3180.0,
+    "station": 500.0,
+    "side": 1
+   }
+  }
+ },
+ "must_exist": [
+  "base",
+  "pole",
+  "crossbar",
+  "lantern_minus_z",
+  "lantern_middle",
+  "lantern_plus_z"
+ ],
+ "must_be_absent": [],
+ "must_change": [
+  "lantern_minus_z",
+  "lantern_middle",
+  "lantern_plus_z"
+ ],
+ "must_stay": [
+  "base",
+  "pole",
+  "crossbar"
+ ],
+ "must_keep_identity": [
+  "base",
+  "pole",
+  "crossbar",
+  "lantern_minus_z",
+  "lantern_middle",
+  "lantern_plus_z"
+ ],
+ "replacement": null,
+ "recovery": {
+  "preferred_mm": 0.0,
+  "fallback_mm": 70.0,
+  "violations_of_preferred": [
+   "lantern_minus_z: extent along X is 0 mm",
+   "lantern_minus_z: extent along Z is 0 mm",
+   "lantern_minus_z: a profile radius is 0 mm, below 1 mm",
+   "lantern_middle: extent along X is 0 mm",
+   "lantern_middle: extent along Z is 0 mm",
+   "lantern_middle: a profile radius is 0 mm, below 1 mm",
+   "lantern_plus_z: extent along X is 0 mm",
+   "lantern_plus_z: extent along Z is 0 mm",
+   "lantern_plus_z: a profile radius is 0 mm, below 1 mm"
+  ],
+  "arises": "the request's preferred value for 'lantern_radius' gives a part an extent or radius that the specification's validity rule rejects, on both routes alike",
+  "expected_rejection": "the route's own check: on the OntoKin route the edit is refused with an OKL-E-PARAMETRIC diagnostic and the accepted revision stays; on the Blender/Python route the build and the submit are refused with the part's validity diagnostic and the accepted design stays. The agent may also decline the value by its own judgment before any call; the scorer reports which",
+  "corrected": {
+   "lantern_radius": 70.0
+  }
+ },
+ "tolerance": {
+  "place_mm": 0.5,
+  "bounds_mm": 0.5,
+  "unchanged_bounds_mm": 0.05
+ },
+ "parts_identified_by": "component class and place (the centre of the delivered bounds), never by name"
+}

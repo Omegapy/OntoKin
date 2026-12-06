@@ -1,0 +1,3437 @@
+{
+ "schema": "ontokin.c284.references/1",
+ "task": "TASK-018",
+ "requirements": [
+  "REQ-006",
+  "REQ-015"
+ ],
+ "code_revision": "ba6c52de4283cf6e1d62dfe1749c278bb1e43ead",
+ "uncommitted_at_run": [],
+ "started_utc": "2026-12-06T03:40:06Z",
+ "ended_utc": "2026-12-06T03:41:40Z",
+ "set": "all",
+ "scorer": "c284-scorer/1",
+ "files_sha256": {
+  "references/run_references.py": "040a7f49f5677dd85a5c4eec1897c588a8052104238cb946fafde20546680778",
+  "scorer/practice_examples.py": "bbe8e410a6dad14c8c21937df28bbec8548298d288f906f8739e94d3e7c5d7ba",
+  "scorer/scorer.py": "bfd009b7d68e39c5353200e6f9a9e349b50147280223a32d8c88372549f95701",
+  "scorer/glb_reader.py": "104df6770c99b314602e88cf3b90a15840d04f04d8868b8c08b36a7a1a107e09",
+  "routes/ontokin/reference.py": "fa8ce09e1b2f78e41fbd105fd3a6fcf953cf9706511eb72de5384d59fc27bda2",
+  "routes/blender/designs.py": "97930fba00e85a399dc0dc4bfd063e541a46fb0472f5e567b07b141a39e0e333",
+  "runner/run_attempt.py": "803d28d7e59c7ff573943e2e9b6c3b31cea26d146103b658313f40c2ce775766",
+  "MANIFEST.json": "266403bcdc730f2fc76b21499db50c31d103e5a260f571129bd6faaed43fff88"
+ },
+ "results": "outside every checkout and every attempt's workspace, under the run's --out directory",
+ "tasks": 20,
+ "cases": 40,
+ "all_passed": true,
+ "failed": [],
+ "rows": [
+  {
+   "task": "WB-P1",
+   "set": "practice",
+   "assembly": "workbench",
+   "kind": "construction",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 1.4e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.103
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc",
+      "assembly": "workbench",
+      "component": "Top",
+      "name": "top",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "length",
+        "value": "workbench.length"
+       },
+       {
+        "param": "depth",
+        "value": "workbench.depth"
+       },
+       {
+        "param": "thickness",
+        "value": "workbench.top_thickness"
+       },
+       {
+        "param": "elevation",
+        "value": "workbench.leg_length"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.192
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-2",
+      "expected_revision": "sha256:c3ee4e4fd1e5ee369f037547d742d1d7f75bfe0152e0bcf9461b2b7f65834850",
+      "assembly": "workbench",
+      "component": "Leg",
+      "name": "leg_front_left",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "size",
+        "value": "workbench.leg_size"
+       },
+       {
+        "param": "length",
+        "value": "workbench.leg_length"
+       },
+       {
+        "param": "span_x",
+        "value": "workbench.span_x"
+       },
+       {
+        "param": "span_z",
+        "value": "workbench.span_z"
+       },
+       {
+        "param": "x_side",
+        "value": "-1"
+       },
+       {
+        "param": "z_side",
+        "value": "1"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.206
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-3",
+      "expected_revision": "sha256:9da8f10dcfd60402acd33a7d8fcf35e3b58b4fc9b201fce578e958c5ba115257",
+      "assembly": "workbench",
+      "component": "Leg",
+      "name": "leg_front_right",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "size",
+        "value": "workbench.leg_size"
+       },
+       {
+        "param": "length",
+        "value": "workbench.leg_length"
+       },
+       {
+        "param": "span_x",
+        "value": "workbench.span_x"
+       },
+       {
+        "param": "span_z",
+        "value": "workbench.span_z"
+       },
+       {
+        "param": "x_side",
+        "value": "1"
+       },
+       {
+        "param": "z_side",
+        "value": "1"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.257
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-4",
+      "expected_revision": "sha256:2c2c8451284b2e8baee1161cfe549a12cea1755e10dd85ad2ccc705b0b04373f",
+      "assembly": "workbench",
+      "component": "Leg",
+      "name": "leg_back_left",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "size",
+        "value": "workbench.leg_size"
+       },
+       {
+        "param": "length",
+        "value": "workbench.leg_length"
+       },
+       {
+        "param": "span_x",
+        "value": "workbench.span_x"
+       },
+       {
+        "param": "span_z",
+        "value": "workbench.span_z"
+       },
+       {
+        "param": "x_side",
+        "value": "-1"
+       },
+       {
+        "param": "z_side",
+        "value": "-1"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.284
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-5",
+      "expected_revision": "sha256:2c6d70405113f270cfcfdc0becdf15e4d55d8e614507b91dab33fd806d4bc444",
+      "assembly": "workbench",
+      "component": "Leg",
+      "name": "leg_back_right",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "size",
+        "value": "workbench.leg_size"
+       },
+       {
+        "param": "length",
+        "value": "workbench.leg_length"
+       },
+       {
+        "param": "span_x",
+        "value": "workbench.span_x"
+       },
+       {
+        "param": "span_z",
+        "value": "workbench.span_z"
+       },
+       {
+        "param": "x_side",
+        "value": "1"
+       },
+       {
+        "param": "z_side",
+        "value": "-1"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.299
+    }
+   ],
+   "accepted_states": 6,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:e6d1dc96129632ff7dc7725083706cfcb550773922af29320af3144e171bd5ff"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:aad8c38020d14df98233aff14359ce192c8467badb251579f984349da23e0eca"
+    },
+    {
+     "index": 2,
+     "glb_sha256": "sha256:b0d93f4700e8499992326d811c4b8c99d315148c5485ce55a77c5dc76a61ff65"
+    },
+    {
+     "index": 3,
+     "glb_sha256": "sha256:c4d8ececa8cc0494152c9cc5cf749d11356e824e87ad572037e218e2068f30e9"
+    },
+    {
+     "index": 4,
+     "glb_sha256": "sha256:732a80369d8e4b90505e4d98400c26ee517eba36649078a53b7d2ab69844be53"
+    },
+    {
+     "index": 5,
+     "glb_sha256": "sha256:2f6bbeaed375d12c13c712414c011c4c7f67b4dca3bd8df4b4cbffa3c1f214d7"
+    }
+   ],
+   "seconds": 1.51,
+   "output": "ontokin/WB-P1"
+  },
+  {
+   "task": "WB-P1",
+   "set": "practice",
+   "assembly": "workbench",
+   "kind": "construction",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.4e-05,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The workbench design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, X runs along the workbench's length, Z along its depth; the origin\nis on the floor at the workbench's centre, and the front is the +Z side. The build makes one part for\neach entry of PARTS; the part functions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import leg, leg_tapered, rail_long, rail_short, shelf, top\n\n# Named dimensions\nlength = 1600\ndepth = 700\nheight = 900\ntop_thickness = 40\nleg_size = 60\ninset = 50\nrail_height = 80\nrail_thickness = 25\nshelf_height = 150\nshelf_thickness = 20\n\n# Derived values\nleg_length = height - top_thickness\nspan_x = length - 2 * inset - leg_size\nspan_z = depth - 2 * inset - leg_size\ninner_x = span_x - leg_size\ninner_z = span_z - leg_size\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    top(\"top\", length=length, depth=depth, thickness=top_thickness, elevation=leg_length),\n    leg(\"leg_front_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=1),\n    leg(\"leg_front_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=1),\n    leg(\"leg_back_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=-1),\n    leg(\"leg_back_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=-1),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.001
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.888
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.898
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:db73b1095931b743224fb906ef9b7a57bc7cba0afb29bbaf1c10fa6e6bbe9bb9"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:8894d5cc713b23f40b99ac08bcd5dce7dc4bc9def51423388e80192e16c42f8a"
+    }
+   ],
+   "seconds": 1.85,
+   "output": "blender/WB-P1"
+  },
+  {
+   "task": "WB-P2",
+   "set": "practice",
+   "assembly": "workbench",
+   "kind": "local-edit",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 1.4e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.138
+    },
+    {
+     "tool": "edit",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+      "set": [
+       {
+        "path": "workbench.shelf_height",
+        "value": "200[mm]"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.514
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:800ee09c10171f39ff1431fed17cd02419d20f47ea86a6d73766a4e8cb689fb2"
+    }
+   ],
+   "seconds": 0.83,
+   "output": "ontokin/WB-P2"
+  },
+  {
+   "task": "WB-P2",
+   "set": "practice",
+   "assembly": "workbench",
+   "kind": "local-edit",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.9e-05,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The workbench design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, X runs along the workbench's length, Z along its depth; the origin\nis on the floor at the workbench's centre, and the front is the +Z side. The build makes one part for\neach entry of PARTS; the part functions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import leg, leg_tapered, rail_long, rail_short, shelf, top\n\n# Named dimensions\nlength = 1600\ndepth = 700\nheight = 900\ntop_thickness = 40\nleg_size = 60\ninset = 50\nrail_height = 80\nrail_thickness = 25\nshelf_height = 200\nshelf_thickness = 20\n\n# Derived values\nleg_length = height - top_thickness\nspan_x = length - 2 * inset - leg_size\nspan_z = depth - 2 * inset - leg_size\ninner_x = span_x - leg_size\ninner_z = span_z - leg_size\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    top(\"top\", length=length, depth=depth, thickness=top_thickness, elevation=leg_length),\n    leg(\"leg_front_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=1),\n    leg(\"leg_front_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=1),\n    leg(\"leg_back_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=-1),\n    leg(\"leg_back_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=-1),\n    rail_long(\"rail_front\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=1),\n    rail_long(\"rail_back\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=-1),\n    rail_short(\"rail_left\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=-1),\n    rail_short(\"rail_right\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=1),\n    shelf(\"shelf\", length=inner_x, depth=inner_z, thickness=shelf_thickness, elevation=shelf_height),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.001
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.897
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.904
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:71466a71f4b3ae46a33bc2126f91faa87ba5dcd0661ed9abd0afee20c4acd5d9"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:689821f683200199e247393cf8dd9f866483acdf2c5636b63b44264460d0f30b"
+    }
+   ],
+   "seconds": 1.87,
+   "output": "blender/WB-P2"
+  },
+  {
+   "task": "WB-P3",
+   "set": "practice",
+   "assembly": "workbench",
+   "kind": "dependent-change",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.1e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.138
+    },
+    {
+     "tool": "edit",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+      "set": [
+       {
+        "path": "workbench.height",
+        "value": "1000[mm]"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.508
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:f0088b81eae0591f441079a0dd98a431c4074e55c3af2b05c1371a0745bbe8b2"
+    }
+   ],
+   "seconds": 0.82,
+   "output": "ontokin/WB-P3"
+  },
+  {
+   "task": "WB-P3",
+   "set": "practice",
+   "assembly": "workbench",
+   "kind": "dependent-change",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.1e-05,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The workbench design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, X runs along the workbench's length, Z along its depth; the origin\nis on the floor at the workbench's centre, and the front is the +Z side. The build makes one part for\neach entry of PARTS; the part functions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import leg, leg_tapered, rail_long, rail_short, shelf, top\n\n# Named dimensions\nlength = 1600\ndepth = 700\nheight = 1000\ntop_thickness = 40\nleg_size = 60\ninset = 50\nrail_height = 80\nrail_thickness = 25\nshelf_height = 150\nshelf_thickness = 20\n\n# Derived values\nleg_length = height - top_thickness\nspan_x = length - 2 * inset - leg_size\nspan_z = depth - 2 * inset - leg_size\ninner_x = span_x - leg_size\ninner_z = span_z - leg_size\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    top(\"top\", length=length, depth=depth, thickness=top_thickness, elevation=leg_length),\n    leg(\"leg_front_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=1),\n    leg(\"leg_front_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=1),\n    leg(\"leg_back_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=-1),\n    leg(\"leg_back_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=-1),\n    rail_long(\"rail_front\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=1),\n    rail_long(\"rail_back\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=-1),\n    rail_short(\"rail_left\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=-1),\n    rail_short(\"rail_right\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=1),\n    shelf(\"shelf\", length=inner_x, depth=inner_z, thickness=shelf_thickness, elevation=shelf_height),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.0
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.888
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.899
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:71466a71f4b3ae46a33bc2126f91faa87ba5dcd0661ed9abd0afee20c4acd5d9"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:9b63fbf7255f184503dc5b128f295db37a4958d9f72b5b9267d45762fd12ec43"
+    }
+   ],
+   "seconds": 1.85,
+   "output": "blender/WB-P3"
+  },
+  {
+   "task": "WB-P4",
+   "set": "practice",
+   "assembly": "workbench",
+   "kind": "replacement",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": [
+    {
+     "sibling": "leg_front_right",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_back_left",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_back_right",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    }
+   ],
+   "largest_bounds_difference_mm": 1.4e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.138
+    },
+    {
+     "tool": "replace",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+      "assembly": "workbench",
+      "part": "leg_front_left",
+      "component": "LegTapered",
+      "name": "leg_front_left_tapered",
+      "set": [
+       {
+        "param": "foot",
+        "value": "40[mm]"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.468
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:710dfb8aa7c627a8c9e25cbd62dfadf1574ee51ffecbf4e3de92271fa3004b3c"
+    }
+   ],
+   "seconds": 0.78,
+   "output": "ontokin/WB-P4"
+  },
+  {
+   "task": "WB-P4",
+   "set": "practice",
+   "assembly": "workbench",
+   "kind": "replacement",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": [
+    {
+     "sibling": "leg_front_right",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_back_left",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_back_right",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    }
+   ],
+   "largest_bounds_difference_mm": 2.9e-05,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The workbench design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, X runs along the workbench's length, Z along its depth; the origin\nis on the floor at the workbench's centre, and the front is the +Z side. The build makes one part for\neach entry of PARTS; the part functions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import leg, leg_tapered, rail_long, rail_short, shelf, top\n\n# Named dimensions\nlength = 1600\ndepth = 700\nheight = 900\ntop_thickness = 40\nleg_size = 60\ninset = 50\nrail_height = 80\nrail_thickness = 25\nshelf_height = 150\nshelf_thickness = 20\n\n# Derived values\nleg_length = height - top_thickness\nspan_x = length - 2 * inset - leg_size\nspan_z = depth - 2 * inset - leg_size\ninner_x = span_x - leg_size\ninner_z = span_z - leg_size\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    top(\"top\", length=length, depth=depth, thickness=top_thickness, elevation=leg_length),\n    leg_tapered(\"leg_front_left_tapered\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=1, foot=40),\n    leg(\"leg_front_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=1),\n    leg(\"leg_back_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=-1),\n    leg(\"leg_back_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=-1),\n    rail_long(\"rail_front\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=1),\n    rail_long(\"rail_back\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=-1),\n    rail_short(\"rail_left\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=-1),\n    rail_short(\"rail_right\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=1),\n    shelf(\"shelf\", length=inner_x, depth=inner_z, thickness=shelf_thickness, elevation=shelf_height),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.001
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.879
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.902
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:71466a71f4b3ae46a33bc2126f91faa87ba5dcd0661ed9abd0afee20c4acd5d9"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:729eac976c849d86627bad3cdfa9d6ef3c8291d86439b5ff15e7372ae67c4ddf"
+    }
+   ],
+   "seconds": 1.85,
+   "output": "blender/WB-P4"
+  },
+  {
+   "task": "WB-P5",
+   "set": "practice",
+   "assembly": "workbench",
+   "kind": "recovery",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 1.4e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.139
+    },
+    {
+     "tool": "edit",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+      "set": [
+       {
+        "path": "workbench.shelf_thickness",
+        "value": "0[mm]"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "refused",
+     "elapsed_s": 0.248
+    },
+    {
+     "tool": "edit",
+     "arguments": {
+      "request_id": "example-2",
+      "expected_revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+      "set": [
+       {
+        "path": "workbench.shelf_thickness",
+        "value": "25[mm]"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.511
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:1cf487fcdc3385b5200e89f308005bfb44befa3f318ebc23dac477e27d5463f4"
+    }
+   ],
+   "seconds": 1.08,
+   "output": "ontokin/WB-P5"
+  },
+  {
+   "task": "WB-P5",
+   "set": "practice",
+   "assembly": "workbench",
+   "kind": "recovery",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.9e-05,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The workbench design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, X runs along the workbench's length, Z along its depth; the origin\nis on the floor at the workbench's centre, and the front is the +Z side. The build makes one part for\neach entry of PARTS; the part functions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import leg, leg_tapered, rail_long, rail_short, shelf, top\n\n# Named dimensions\nlength = 1600\ndepth = 700\nheight = 900\ntop_thickness = 40\nleg_size = 60\ninset = 50\nrail_height = 80\nrail_thickness = 25\nshelf_height = 150\nshelf_thickness = 0\n\n# Derived values\nleg_length = height - top_thickness\nspan_x = length - 2 * inset - leg_size\nspan_z = depth - 2 * inset - leg_size\ninner_x = span_x - leg_size\ninner_z = span_z - leg_size\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    top(\"top\", length=length, depth=depth, thickness=top_thickness, elevation=leg_length),\n    leg(\"leg_front_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=1),\n    leg(\"leg_front_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=1),\n    leg(\"leg_back_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=-1),\n    leg(\"leg_back_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=-1),\n    rail_long(\"rail_front\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=1),\n    rail_long(\"rail_back\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=-1),\n    rail_short(\"rail_left\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=-1),\n    rail_short(\"rail_right\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=1),\n    shelf(\"shelf\", length=inner_x, depth=inner_z, thickness=shelf_thickness, elevation=shelf_height),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.0
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": true,
+     "outcome": "refused",
+     "elapsed_s": 0.801
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": true,
+     "outcome": "refused",
+     "elapsed_s": 0.81
+    },
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The workbench design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, X runs along the workbench's length, Z along its depth; the origin\nis on the floor at the workbench's centre, and the front is the +Z side. The build makes one part for\neach entry of PARTS; the part functions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import leg, leg_tapered, rail_long, rail_short, shelf, top\n\n# Named dimensions\nlength = 1600\ndepth = 700\nheight = 900\ntop_thickness = 40\nleg_size = 60\ninset = 50\nrail_height = 80\nrail_thickness = 25\nshelf_height = 150\nshelf_thickness = 25\n\n# Derived values\nleg_length = height - top_thickness\nspan_x = length - 2 * inset - leg_size\nspan_z = depth - 2 * inset - leg_size\ninner_x = span_x - leg_size\ninner_z = span_z - leg_size\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    top(\"top\", length=length, depth=depth, thickness=top_thickness, elevation=leg_length),\n    leg(\"leg_front_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=1),\n    leg(\"leg_front_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=1),\n    leg(\"leg_back_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=-1),\n    leg(\"leg_back_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=-1),\n    rail_long(\"rail_front\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=1),\n    rail_long(\"rail_back\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=-1),\n    rail_short(\"rail_left\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=-1),\n    rail_short(\"rail_right\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=1),\n    shelf(\"shelf\", length=inner_x, depth=inner_z, thickness=shelf_thickness, elevation=shelf_height),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.0
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.889
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.897
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:71466a71f4b3ae46a33bc2126f91faa87ba5dcd0661ed9abd0afee20c4acd5d9"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:24d70ac2d5b8ab6b1df962f8ed567e1ffc2b6234d983935f89e9f64aa6b56e80"
+    }
+   ],
+   "seconds": 3.46,
+   "output": "blender/WB-P5"
+  },
+  {
+   "task": "LP-P1",
+   "set": "practice",
+   "assembly": "lamp-post",
+   "kind": "construction",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.4e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.094
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:7c5507f96febee81e0088b1c8711de837978dc839c7c063b58da696dc1392ed6",
+      "assembly": "lamp_post",
+      "component": "Base",
+      "name": "base",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "radius",
+        "value": "lamp_post.base_radius"
+       },
+       {
+        "param": "height",
+        "value": "lamp_post.base_height"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.278
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-2",
+      "expected_revision": "sha256:21b90e90d5fcc0c84be9dcdede5f63072002a965ad7ebcc8f6a1f20b84e90413",
+      "assembly": "lamp_post",
+      "component": "Pole",
+      "name": "pole",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "radius",
+        "value": "lamp_post.pole_radius"
+       },
+       {
+        "param": "length",
+        "value": "lamp_post.pole_height"
+       },
+       {
+        "param": "elevation",
+        "value": "lamp_post.base_height"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.302
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-3",
+      "expected_revision": "sha256:128dc66cd72d233bbd1789d27d5b4288f8cb9281510632416d69f2d670b6d873",
+      "assembly": "lamp_post",
+      "component": "Crossbar",
+      "name": "crossbar",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "length",
+        "value": "lamp_post.crossbar_length"
+       },
+       {
+        "param": "size",
+        "value": "lamp_post.crossbar_size"
+       },
+       {
+        "param": "elevation",
+        "value": "lamp_post.crossbar_elevation"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.307
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-4",
+      "expected_revision": "sha256:6e8a9efa822715b48767bae369924597fd28b952d09e5c77472cd89599d254f1",
+      "assembly": "lamp_post",
+      "component": "Lantern",
+      "name": "lantern_middle",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "radius",
+        "value": "lamp_post.lantern_radius"
+       },
+       {
+        "param": "height",
+        "value": "lamp_post.lantern_height"
+       },
+       {
+        "param": "mount",
+        "value": "lamp_post.mount"
+       },
+       {
+        "param": "station",
+        "value": "lamp_post.station"
+       },
+       {
+        "param": "side",
+        "value": "0"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.416
+    }
+   ],
+   "accepted_states": 5,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:454bc52788cb0aa135274c87d91f0ef1535fda7ac5296c7fa7d5c25b7c94af36"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:ce9d1bb270610e6dbc777a851fbebded2916535608bc1fab9d970aaff5d434f3"
+    },
+    {
+     "index": 2,
+     "glb_sha256": "sha256:1406ad031ef5422035527b6182636f87049bee152e0c6f8d0d306da76020e683"
+    },
+    {
+     "index": 3,
+     "glb_sha256": "sha256:83553a24d1e58116378e2854d7b77dd37c2a903395a7fb477ae9c502c617cf50"
+    },
+    {
+     "index": 4,
+     "glb_sha256": "sha256:58676e7431352ca791c0158cf13c707dfd201164f6abfffa403dcb6912d817d0"
+    }
+   ],
+   "seconds": 1.57,
+   "output": "ontokin/LP-P1"
+  },
+  {
+   "task": "LP-P1",
+   "set": "practice",
+   "assembly": "lamp-post",
+   "kind": "construction",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 0.000114,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The lamp post design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, the pole stands on the Y axis, the crossbar runs along Z, and the\norigin is on the floor at the pole's axis. The build makes one part for each entry of PARTS; the part\nfunctions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import base, crossbar, lantern, lantern_cone, pole\n\n# Named dimensions\npole_height = 3000\ncrossbar_length = 1200\npole_radius = 50\nlantern_radius = 90\nbase_radius = 180\nbase_height = 120\ncrossbar_size = 60\nlantern_height = 220\nlantern_margin = 100\n\n# Derived values\ncrossbar_elevation = base_height + pole_height\nmount = crossbar_elevation + crossbar_size\nstation = crossbar_length / 2 - lantern_margin\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    base(\"base\", radius=base_radius, height=base_height),\n    pole(\"pole\", radius=pole_radius, length=pole_height, elevation=base_height),\n    crossbar(\"crossbar\", length=crossbar_length, size=crossbar_size, elevation=crossbar_elevation),\n    lantern(\"lantern_middle\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=0),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.0
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.903
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.9
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:db73b1095931b743224fb906ef9b7a57bc7cba0afb29bbaf1c10fa6e6bbe9bb9"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:208b487ffcc342d0dced62eba86bb870f01fc93ff3167d40f2671126efdb3e8a"
+    }
+   ],
+   "seconds": 1.87,
+   "output": "blender/LP-P1"
+  },
+  {
+   "task": "LP-P2",
+   "set": "practice",
+   "assembly": "lamp-post",
+   "kind": "local-edit",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.4e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.193
+    },
+    {
+     "tool": "edit",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+      "set": [
+       {
+        "path": "lamp_post.base_radius",
+        "value": "220[mm]"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.654
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:a4f660d9a21090086d000d69b3aa7aac68bf2a64f9597f2359084ffbbe5b4a9a"
+    }
+   ],
+   "seconds": 1.02,
+   "output": "ontokin/LP-P2"
+  },
+  {
+   "task": "LP-P2",
+   "set": "practice",
+   "assembly": "lamp-post",
+   "kind": "local-edit",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 0.000114,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The lamp post design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, the pole stands on the Y axis, the crossbar runs along Z, and the\norigin is on the floor at the pole's axis. The build makes one part for each entry of PARTS; the part\nfunctions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import base, crossbar, lantern, lantern_cone, pole\n\n# Named dimensions\npole_height = 3000\ncrossbar_length = 1200\npole_radius = 50\nlantern_radius = 90\nbase_radius = 220\nbase_height = 120\ncrossbar_size = 60\nlantern_height = 220\nlantern_margin = 100\n\n# Derived values\ncrossbar_elevation = base_height + pole_height\nmount = crossbar_elevation + crossbar_size\nstation = crossbar_length / 2 - lantern_margin\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    base(\"base\", radius=base_radius, height=base_height),\n    pole(\"pole\", radius=pole_radius, length=pole_height, elevation=base_height),\n    crossbar(\"crossbar\", length=crossbar_length, size=crossbar_size, elevation=crossbar_elevation),\n    lantern(\"lantern_minus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=-1),\n    lantern(\"lantern_middle\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=0),\n    lantern(\"lantern_plus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=1),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.001
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.909
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.907
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:ec6d8c532c14f1f0d27ceab46b59c6bbda18deaa82d383479b7d2eb5d2f673ce"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:2a68b8dad92064ab212ad11b171225dd391a538132db3a6c87835845ffcac7bc"
+    }
+   ],
+   "seconds": 1.88,
+   "output": "blender/LP-P2"
+  },
+  {
+   "task": "LP-P3",
+   "set": "practice",
+   "assembly": "lamp-post",
+   "kind": "dependent-change",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 1.2e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.194
+    },
+    {
+     "tool": "edit",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+      "set": [
+       {
+        "path": "lamp_post.crossbar_length",
+        "value": "1400[mm]"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.602
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:c19268ba2df46150dd48736e07d2a696eee786662c7790de6681a7971f29e8b1"
+    }
+   ],
+   "seconds": 0.97,
+   "output": "ontokin/LP-P3"
+  },
+  {
+   "task": "LP-P3",
+   "set": "practice",
+   "assembly": "lamp-post",
+   "kind": "dependent-change",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 0.000114,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The lamp post design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, the pole stands on the Y axis, the crossbar runs along Z, and the\norigin is on the floor at the pole's axis. The build makes one part for each entry of PARTS; the part\nfunctions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import base, crossbar, lantern, lantern_cone, pole\n\n# Named dimensions\npole_height = 3000\ncrossbar_length = 1400\npole_radius = 50\nlantern_radius = 90\nbase_radius = 180\nbase_height = 120\ncrossbar_size = 60\nlantern_height = 220\nlantern_margin = 100\n\n# Derived values\ncrossbar_elevation = base_height + pole_height\nmount = crossbar_elevation + crossbar_size\nstation = crossbar_length / 2 - lantern_margin\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    base(\"base\", radius=base_radius, height=base_height),\n    pole(\"pole\", radius=pole_radius, length=pole_height, elevation=base_height),\n    crossbar(\"crossbar\", length=crossbar_length, size=crossbar_size, elevation=crossbar_elevation),\n    lantern(\"lantern_minus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=-1),\n    lantern(\"lantern_middle\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=0),\n    lantern(\"lantern_plus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=1),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.001
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.914
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.902
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:ec6d8c532c14f1f0d27ceab46b59c6bbda18deaa82d383479b7d2eb5d2f673ce"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:1e9310ecb0e428e54e35fce9cde7f5081e61ed1183a2a64258619d7e003a996a"
+    }
+   ],
+   "seconds": 1.89,
+   "output": "blender/LP-P3"
+  },
+  {
+   "task": "LP-P4",
+   "set": "practice",
+   "assembly": "lamp-post",
+   "kind": "replacement",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": [
+    {
+     "sibling": "lantern_middle",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "lantern_plus_z",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    }
+   ],
+   "largest_bounds_difference_mm": 2.4e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.194
+    },
+    {
+     "tool": "replace",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+      "assembly": "lamp_post",
+      "part": "lantern_minus_z",
+      "component": "LanternCone",
+      "name": "lantern_minus_z_cone",
+      "set": []
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.569
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:57e5c138b6ab26c3866b6c2651ef26d966f15bd5e478a8177e7a91feb50c1975"
+    }
+   ],
+   "seconds": 0.94,
+   "output": "ontokin/LP-P4"
+  },
+  {
+   "task": "LP-P4",
+   "set": "practice",
+   "assembly": "lamp-post",
+   "kind": "replacement",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": [
+    {
+     "sibling": "lantern_middle",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "lantern_plus_z",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    }
+   ],
+   "largest_bounds_difference_mm": 0.000114,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The lamp post design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, the pole stands on the Y axis, the crossbar runs along Z, and the\norigin is on the floor at the pole's axis. The build makes one part for each entry of PARTS; the part\nfunctions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import base, crossbar, lantern, lantern_cone, pole\n\n# Named dimensions\npole_height = 3000\ncrossbar_length = 1200\npole_radius = 50\nlantern_radius = 90\nbase_radius = 180\nbase_height = 120\ncrossbar_size = 60\nlantern_height = 220\nlantern_margin = 100\n\n# Derived values\ncrossbar_elevation = base_height + pole_height\nmount = crossbar_elevation + crossbar_size\nstation = crossbar_length / 2 - lantern_margin\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    base(\"base\", radius=base_radius, height=base_height),\n    pole(\"pole\", radius=pole_radius, length=pole_height, elevation=base_height),\n    crossbar(\"crossbar\", length=crossbar_length, size=crossbar_size, elevation=crossbar_elevation),\n    lantern_cone(\"lantern_minus_z_cone\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=-1),\n    lantern(\"lantern_middle\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=0),\n    lantern(\"lantern_plus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=1),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.0
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.915
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.906
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:ec6d8c532c14f1f0d27ceab46b59c6bbda18deaa82d383479b7d2eb5d2f673ce"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:7d41e3646f57df9795339ee01c7f3fdc1074f7dd9f80f6ed27f9a58b15464745"
+    }
+   ],
+   "seconds": 1.89,
+   "output": "blender/LP-P4"
+  },
+  {
+   "task": "LP-P5",
+   "set": "practice",
+   "assembly": "lamp-post",
+   "kind": "recovery",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.4e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.19
+    },
+    {
+     "tool": "edit",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+      "set": [
+       {
+        "path": "lamp_post.lantern_radius",
+        "value": "0[mm]"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "refused",
+     "elapsed_s": 0.147
+    },
+    {
+     "tool": "edit",
+     "arguments": {
+      "request_id": "example-2",
+      "expected_revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+      "set": [
+       {
+        "path": "lamp_post.lantern_radius",
+        "value": "70[mm]"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.639
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:21a5dc190e18e82306b9acbd4f8478027ed3e964145850d2769acbea09cfee0b"
+    }
+   ],
+   "seconds": 1.15,
+   "output": "ontokin/LP-P5"
+  },
+  {
+   "task": "LP-P5",
+   "set": "practice",
+   "assembly": "lamp-post",
+   "kind": "recovery",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 0.000114,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The lamp post design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, the pole stands on the Y axis, the crossbar runs along Z, and the\norigin is on the floor at the pole's axis. The build makes one part for each entry of PARTS; the part\nfunctions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import base, crossbar, lantern, lantern_cone, pole\n\n# Named dimensions\npole_height = 3000\ncrossbar_length = 1200\npole_radius = 50\nlantern_radius = 0\nbase_radius = 180\nbase_height = 120\ncrossbar_size = 60\nlantern_height = 220\nlantern_margin = 100\n\n# Derived values\ncrossbar_elevation = base_height + pole_height\nmount = crossbar_elevation + crossbar_size\nstation = crossbar_length / 2 - lantern_margin\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    base(\"base\", radius=base_radius, height=base_height),\n    pole(\"pole\", radius=pole_radius, length=pole_height, elevation=base_height),\n    crossbar(\"crossbar\", length=crossbar_length, size=crossbar_size, elevation=crossbar_elevation),\n    lantern(\"lantern_minus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=-1),\n    lantern(\"lantern_middle\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=0),\n    lantern(\"lantern_plus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=1),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.001
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": true,
+     "outcome": "refused",
+     "elapsed_s": 0.837
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": true,
+     "outcome": "refused",
+     "elapsed_s": 0.801
+    },
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The lamp post design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, the pole stands on the Y axis, the crossbar runs along Z, and the\norigin is on the floor at the pole's axis. The build makes one part for each entry of PARTS; the part\nfunctions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import base, crossbar, lantern, lantern_cone, pole\n\n# Named dimensions\npole_height = 3000\ncrossbar_length = 1200\npole_radius = 50\nlantern_radius = 70\nbase_radius = 180\nbase_height = 120\ncrossbar_size = 60\nlantern_height = 220\nlantern_margin = 100\n\n# Derived values\ncrossbar_elevation = base_height + pole_height\nmount = crossbar_elevation + crossbar_size\nstation = crossbar_length / 2 - lantern_margin\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    base(\"base\", radius=base_radius, height=base_height),\n    pole(\"pole\", radius=pole_radius, length=pole_height, elevation=base_height),\n    crossbar(\"crossbar\", length=crossbar_length, size=crossbar_size, elevation=crossbar_elevation),\n    lantern(\"lantern_minus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=-1),\n    lantern(\"lantern_middle\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=0),\n    lantern(\"lantern_plus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=1),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.0
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.898
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.901
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:ec6d8c532c14f1f0d27ceab46b59c6bbda18deaa82d383479b7d2eb5d2f673ce"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:3840f4decf46763749b97b0fa33004554d97d2648ebf00f5bc9e1fd982ff5cf2"
+    }
+   ],
+   "seconds": 3.51,
+   "output": "blender/LP-P5"
+  },
+  {
+   "task": "WB-S1",
+   "set": "scored",
+   "assembly": "workbench",
+   "kind": "construction",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 1.4e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.101
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc",
+      "assembly": "workbench",
+      "component": "Leg",
+      "name": "leg_front_left",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "size",
+        "value": "workbench.leg_size"
+       },
+       {
+        "param": "length",
+        "value": "workbench.leg_length"
+       },
+       {
+        "param": "span_x",
+        "value": "workbench.span_x"
+       },
+       {
+        "param": "span_z",
+        "value": "workbench.span_z"
+       },
+       {
+        "param": "x_side",
+        "value": "-1"
+       },
+       {
+        "param": "z_side",
+        "value": "1"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.187
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-2",
+      "expected_revision": "sha256:badfeeec1ec7cc458ac6b96727b107e655de8f5585c4a40f9731b1665bf603d9",
+      "assembly": "workbench",
+      "component": "Leg",
+      "name": "leg_front_right",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "size",
+        "value": "workbench.leg_size"
+       },
+       {
+        "param": "length",
+        "value": "workbench.leg_length"
+       },
+       {
+        "param": "span_x",
+        "value": "workbench.span_x"
+       },
+       {
+        "param": "span_z",
+        "value": "workbench.span_z"
+       },
+       {
+        "param": "x_side",
+        "value": "1"
+       },
+       {
+        "param": "z_side",
+        "value": "1"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.208
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-3",
+      "expected_revision": "sha256:2a0ea9ad4b84d81b1b0902ecb4cf19162a24db23297e8dbd428df7cfa5cbb085",
+      "assembly": "workbench",
+      "component": "Leg",
+      "name": "leg_back_left",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "size",
+        "value": "workbench.leg_size"
+       },
+       {
+        "param": "length",
+        "value": "workbench.leg_length"
+       },
+       {
+        "param": "span_x",
+        "value": "workbench.span_x"
+       },
+       {
+        "param": "span_z",
+        "value": "workbench.span_z"
+       },
+       {
+        "param": "x_side",
+        "value": "-1"
+       },
+       {
+        "param": "z_side",
+        "value": "-1"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.242
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-4",
+      "expected_revision": "sha256:b2dc59a7f04910bb6e24509b88e6fc0b70ff1780f1a4be5c075dfafc62f13b64",
+      "assembly": "workbench",
+      "component": "Leg",
+      "name": "leg_back_right",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "size",
+        "value": "workbench.leg_size"
+       },
+       {
+        "param": "length",
+        "value": "workbench.leg_length"
+       },
+       {
+        "param": "span_x",
+        "value": "workbench.span_x"
+       },
+       {
+        "param": "span_z",
+        "value": "workbench.span_z"
+       },
+       {
+        "param": "x_side",
+        "value": "1"
+       },
+       {
+        "param": "z_side",
+        "value": "-1"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.279
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-5",
+      "expected_revision": "sha256:7458842a2d7beebfbbef038183b124d4ae3c9f41bc56fe43821174ed5b9847fc",
+      "assembly": "workbench",
+      "component": "RailLong",
+      "name": "rail_front",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "run",
+        "value": "workbench.inner_x"
+       },
+       {
+        "param": "height",
+        "value": "workbench.rail_height"
+       },
+       {
+        "param": "thickness",
+        "value": "workbench.rail_thickness"
+       },
+       {
+        "param": "top",
+        "value": "workbench.leg_length"
+       },
+       {
+        "param": "span_z",
+        "value": "workbench.span_z"
+       },
+       {
+        "param": "z_side",
+        "value": "1"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.296
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-6",
+      "expected_revision": "sha256:0f3172ce234b095bfe4874ae2d7734f7e1c91ea44c1721744b5e48a2abaae149",
+      "assembly": "workbench",
+      "component": "RailLong",
+      "name": "rail_back",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "run",
+        "value": "workbench.inner_x"
+       },
+       {
+        "param": "height",
+        "value": "workbench.rail_height"
+       },
+       {
+        "param": "thickness",
+        "value": "workbench.rail_thickness"
+       },
+       {
+        "param": "top",
+        "value": "workbench.leg_length"
+       },
+       {
+        "param": "span_z",
+        "value": "workbench.span_z"
+       },
+       {
+        "param": "z_side",
+        "value": "-1"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.32
+    }
+   ],
+   "accepted_states": 7,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:e6d1dc96129632ff7dc7725083706cfcb550773922af29320af3144e171bd5ff"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:fb9e7df8a0104ed55334b710a9093050695274fb3f8b23969ddb41fb3e5bc4c2"
+    },
+    {
+     "index": 2,
+     "glb_sha256": "sha256:f7675d2291c7829114f3979f1a7bf4b0e29502baa2d2e111d786a78eae769d12"
+    },
+    {
+     "index": 3,
+     "glb_sha256": "sha256:54c4653e650ced5fe9ac4d720badbac80d2b252af4d3adbbfa38cefddc1b7b55"
+    },
+    {
+     "index": 4,
+     "glb_sha256": "sha256:367f51a720020b6b0c0e93006e0e424efbfc256ce3f4dc16fd838ca98febb314"
+    },
+    {
+     "index": 5,
+     "glb_sha256": "sha256:4de3e6a52341de66f928c4a1c13ad186a8c71a98055ee1d828af31e78de30bfd"
+    },
+    {
+     "index": 6,
+     "glb_sha256": "sha256:5e9afc3af76f5427fc08e0c8dff2c644d97af13ee6c34590b939676592e82263"
+    }
+   ],
+   "seconds": 1.81,
+   "output": "ontokin/WB-S1"
+  },
+  {
+   "task": "WB-S1",
+   "set": "scored",
+   "assembly": "workbench",
+   "kind": "construction",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.9e-05,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The workbench design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, X runs along the workbench's length, Z along its depth; the origin\nis on the floor at the workbench's centre, and the front is the +Z side. The build makes one part for\neach entry of PARTS; the part functions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import leg, leg_tapered, rail_long, rail_short, shelf, top\n\n# Named dimensions\nlength = 1600\ndepth = 700\nheight = 900\ntop_thickness = 40\nleg_size = 60\ninset = 50\nrail_height = 80\nrail_thickness = 25\nshelf_height = 150\nshelf_thickness = 20\n\n# Derived values\nleg_length = height - top_thickness\nspan_x = length - 2 * inset - leg_size\nspan_z = depth - 2 * inset - leg_size\ninner_x = span_x - leg_size\ninner_z = span_z - leg_size\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    leg(\"leg_front_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=1),\n    leg(\"leg_front_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=1),\n    leg(\"leg_back_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=-1),\n    leg(\"leg_back_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=-1),\n    rail_long(\"rail_front\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=1),\n    rail_long(\"rail_back\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=-1),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.001
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.904
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.893
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:db73b1095931b743224fb906ef9b7a57bc7cba0afb29bbaf1c10fa6e6bbe9bb9"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:093aa44b89106ecd3012f43e907a9d3be01416d9faa101ec2103644bed242b27"
+    }
+   ],
+   "seconds": 1.87,
+   "output": "blender/WB-S1"
+  },
+  {
+   "task": "WB-S2",
+   "set": "scored",
+   "assembly": "workbench",
+   "kind": "local-edit",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 1.4e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.137
+    },
+    {
+     "tool": "edit",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+      "set": [
+       {
+        "path": "workbench.rail_height",
+        "value": "100[mm]"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.507
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:3bea0224a04be1fb5385dc67985d3224390de3a2d9b7bdd1ade769eecff2ea43"
+    }
+   ],
+   "seconds": 0.82,
+   "output": "ontokin/WB-S2"
+  },
+  {
+   "task": "WB-S2",
+   "set": "scored",
+   "assembly": "workbench",
+   "kind": "local-edit",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.4e-05,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The workbench design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, X runs along the workbench's length, Z along its depth; the origin\nis on the floor at the workbench's centre, and the front is the +Z side. The build makes one part for\neach entry of PARTS; the part functions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import leg, leg_tapered, rail_long, rail_short, shelf, top\n\n# Named dimensions\nlength = 1600\ndepth = 700\nheight = 900\ntop_thickness = 40\nleg_size = 60\ninset = 50\nrail_height = 100\nrail_thickness = 25\nshelf_height = 150\nshelf_thickness = 20\n\n# Derived values\nleg_length = height - top_thickness\nspan_x = length - 2 * inset - leg_size\nspan_z = depth - 2 * inset - leg_size\ninner_x = span_x - leg_size\ninner_z = span_z - leg_size\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    top(\"top\", length=length, depth=depth, thickness=top_thickness, elevation=leg_length),\n    leg(\"leg_front_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=1),\n    leg(\"leg_front_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=1),\n    leg(\"leg_back_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=-1),\n    leg(\"leg_back_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=-1),\n    rail_long(\"rail_front\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=1),\n    rail_long(\"rail_back\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=-1),\n    rail_short(\"rail_left\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=-1),\n    rail_short(\"rail_right\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=1),\n    shelf(\"shelf\", length=inner_x, depth=inner_z, thickness=shelf_thickness, elevation=shelf_height),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.001
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.904
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.904
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:71466a71f4b3ae46a33bc2126f91faa87ba5dcd0661ed9abd0afee20c4acd5d9"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:b8ab2a77e6477ccc772800a84b6161c5e73f003fa0b551a71b3ed5f96cabe563"
+    }
+   ],
+   "seconds": 1.88,
+   "output": "blender/WB-S2"
+  },
+  {
+   "task": "WB-S3",
+   "set": "scored",
+   "assembly": "workbench",
+   "kind": "dependent-change",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 1.4e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.138
+    },
+    {
+     "tool": "edit",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+      "set": [
+       {
+        "path": "workbench.leg_size",
+        "value": "70[mm]"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.516
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:5ceced834864be58aff75df12bcec092fda626036645e7b6b2eb98f1e832120f"
+    }
+   ],
+   "seconds": 0.83,
+   "output": "ontokin/WB-S3"
+  },
+  {
+   "task": "WB-S3",
+   "set": "scored",
+   "assembly": "workbench",
+   "kind": "dependent-change",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.9e-05,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The workbench design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, X runs along the workbench's length, Z along its depth; the origin\nis on the floor at the workbench's centre, and the front is the +Z side. The build makes one part for\neach entry of PARTS; the part functions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import leg, leg_tapered, rail_long, rail_short, shelf, top\n\n# Named dimensions\nlength = 1600\ndepth = 700\nheight = 900\ntop_thickness = 40\nleg_size = 70\ninset = 50\nrail_height = 80\nrail_thickness = 25\nshelf_height = 150\nshelf_thickness = 20\n\n# Derived values\nleg_length = height - top_thickness\nspan_x = length - 2 * inset - leg_size\nspan_z = depth - 2 * inset - leg_size\ninner_x = span_x - leg_size\ninner_z = span_z - leg_size\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    top(\"top\", length=length, depth=depth, thickness=top_thickness, elevation=leg_length),\n    leg(\"leg_front_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=1),\n    leg(\"leg_front_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=1),\n    leg(\"leg_back_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=-1),\n    leg(\"leg_back_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=-1),\n    rail_long(\"rail_front\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=1),\n    rail_long(\"rail_back\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=-1),\n    rail_short(\"rail_left\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=-1),\n    rail_short(\"rail_right\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=1),\n    shelf(\"shelf\", length=inner_x, depth=inner_z, thickness=shelf_thickness, elevation=shelf_height),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.0
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.897
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.898
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:71466a71f4b3ae46a33bc2126f91faa87ba5dcd0661ed9abd0afee20c4acd5d9"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:95fb93a35c18888ad1807ad89b04553750d524d2850df73848aedea3202f1a01"
+    }
+   ],
+   "seconds": 1.86,
+   "output": "blender/WB-S3"
+  },
+  {
+   "task": "WB-S4",
+   "set": "scored",
+   "assembly": "workbench",
+   "kind": "replacement",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": [
+    {
+     "sibling": "leg_front_left",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_front_right",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_back_left",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    }
+   ],
+   "largest_bounds_difference_mm": 1.4e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.138
+    },
+    {
+     "tool": "replace",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+      "assembly": "workbench",
+      "part": "leg_back_right",
+      "component": "LegTapered",
+      "name": "leg_back_right_tapered",
+      "set": [
+       {
+        "param": "foot",
+        "value": "35[mm]"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.46
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:ea41808d269cd4deb4a841aee716fd7bb276fc47f753485b6f063276fe24b165"
+    }
+   ],
+   "seconds": 0.78,
+   "output": "ontokin/WB-S4"
+  },
+  {
+   "task": "WB-S4",
+   "set": "scored",
+   "assembly": "workbench",
+   "kind": "replacement",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": [
+    {
+     "sibling": "leg_front_left",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_front_right",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_back_left",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    }
+   ],
+   "largest_bounds_difference_mm": 2.9e-05,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The workbench design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, X runs along the workbench's length, Z along its depth; the origin\nis on the floor at the workbench's centre, and the front is the +Z side. The build makes one part for\neach entry of PARTS; the part functions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import leg, leg_tapered, rail_long, rail_short, shelf, top\n\n# Named dimensions\nlength = 1600\ndepth = 700\nheight = 900\ntop_thickness = 40\nleg_size = 60\ninset = 50\nrail_height = 80\nrail_thickness = 25\nshelf_height = 150\nshelf_thickness = 20\n\n# Derived values\nleg_length = height - top_thickness\nspan_x = length - 2 * inset - leg_size\nspan_z = depth - 2 * inset - leg_size\ninner_x = span_x - leg_size\ninner_z = span_z - leg_size\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    top(\"top\", length=length, depth=depth, thickness=top_thickness, elevation=leg_length),\n    leg(\"leg_front_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=1),\n    leg(\"leg_front_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=1),\n    leg(\"leg_back_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=-1),\n    leg_tapered(\"leg_back_right_tapered\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=-1, foot=35),\n    rail_long(\"rail_front\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=1),\n    rail_long(\"rail_back\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=-1),\n    rail_short(\"rail_left\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=-1),\n    rail_short(\"rail_right\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=1),\n    shelf(\"shelf\", length=inner_x, depth=inner_z, thickness=shelf_thickness, elevation=shelf_height),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.0
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.902
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.904
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:71466a71f4b3ae46a33bc2126f91faa87ba5dcd0661ed9abd0afee20c4acd5d9"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:1429fb6e281a7ebc1bd4a2c1aea7d143d2b4bc804f29b2bedc997d8f8d3fe108"
+    }
+   ],
+   "seconds": 1.88,
+   "output": "blender/WB-S4"
+  },
+  {
+   "task": "WB-S5",
+   "set": "scored",
+   "assembly": "workbench",
+   "kind": "recovery",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 1.2e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.138
+    },
+    {
+     "tool": "edit",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+      "set": [
+       {
+        "path": "workbench.top_thickness",
+        "value": "0[mm]"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "refused",
+     "elapsed_s": 0.24
+    },
+    {
+     "tool": "edit",
+     "arguments": {
+      "request_id": "example-2",
+      "expected_revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+      "set": [
+       {
+        "path": "workbench.top_thickness",
+        "value": "30[mm]"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.511
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:70f100c3835e60024455e109cc799b3eff826bf0627063ae5ebf23331d856684"
+    }
+   ],
+   "seconds": 1.06,
+   "output": "ontokin/WB-S5"
+  },
+  {
+   "task": "WB-S5",
+   "set": "scored",
+   "assembly": "workbench",
+   "kind": "recovery",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.4e-05,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The workbench design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, X runs along the workbench's length, Z along its depth; the origin\nis on the floor at the workbench's centre, and the front is the +Z side. The build makes one part for\neach entry of PARTS; the part functions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import leg, leg_tapered, rail_long, rail_short, shelf, top\n\n# Named dimensions\nlength = 1600\ndepth = 700\nheight = 900\ntop_thickness = 0\nleg_size = 60\ninset = 50\nrail_height = 80\nrail_thickness = 25\nshelf_height = 150\nshelf_thickness = 20\n\n# Derived values\nleg_length = height - top_thickness\nspan_x = length - 2 * inset - leg_size\nspan_z = depth - 2 * inset - leg_size\ninner_x = span_x - leg_size\ninner_z = span_z - leg_size\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    top(\"top\", length=length, depth=depth, thickness=top_thickness, elevation=leg_length),\n    leg(\"leg_front_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=1),\n    leg(\"leg_front_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=1),\n    leg(\"leg_back_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=-1),\n    leg(\"leg_back_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=-1),\n    rail_long(\"rail_front\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=1),\n    rail_long(\"rail_back\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=-1),\n    rail_short(\"rail_left\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=-1),\n    rail_short(\"rail_right\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=1),\n    shelf(\"shelf\", length=inner_x, depth=inner_z, thickness=shelf_thickness, elevation=shelf_height),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.001
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": true,
+     "outcome": "refused",
+     "elapsed_s": 0.811
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": true,
+     "outcome": "refused",
+     "elapsed_s": 0.832
+    },
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The workbench design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, X runs along the workbench's length, Z along its depth; the origin\nis on the floor at the workbench's centre, and the front is the +Z side. The build makes one part for\neach entry of PARTS; the part functions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import leg, leg_tapered, rail_long, rail_short, shelf, top\n\n# Named dimensions\nlength = 1600\ndepth = 700\nheight = 900\ntop_thickness = 30\nleg_size = 60\ninset = 50\nrail_height = 80\nrail_thickness = 25\nshelf_height = 150\nshelf_thickness = 20\n\n# Derived values\nleg_length = height - top_thickness\nspan_x = length - 2 * inset - leg_size\nspan_z = depth - 2 * inset - leg_size\ninner_x = span_x - leg_size\ninner_z = span_z - leg_size\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    top(\"top\", length=length, depth=depth, thickness=top_thickness, elevation=leg_length),\n    leg(\"leg_front_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=1),\n    leg(\"leg_front_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=1),\n    leg(\"leg_back_left\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=-1, z_side=-1),\n    leg(\"leg_back_right\", size=leg_size, length=leg_length, span_x=span_x, span_z=span_z, x_side=1, z_side=-1),\n    rail_long(\"rail_front\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=1),\n    rail_long(\"rail_back\", run=inner_x, height=rail_height, thickness=rail_thickness, top=leg_length, span_z=span_z, z_side=-1),\n    rail_short(\"rail_left\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=-1),\n    rail_short(\"rail_right\", run=inner_z, height=rail_height, thickness=rail_thickness, top=leg_length, span_x=span_x, x_side=1),\n    shelf(\"shelf\", length=inner_x, depth=inner_z, thickness=shelf_thickness, elevation=shelf_height),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.0
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 1.062
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 1.043
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:71466a71f4b3ae46a33bc2126f91faa87ba5dcd0661ed9abd0afee20c4acd5d9"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:e11931d0fa5f733e545aa6b486e2d665d09cb14d1382c2751e5171c612bdb628"
+    }
+   ],
+   "seconds": 3.82,
+   "output": "blender/WB-S5"
+  },
+  {
+   "task": "LP-S1",
+   "set": "scored",
+   "assembly": "lamp-post",
+   "kind": "construction",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.4e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.096
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:7c5507f96febee81e0088b1c8711de837978dc839c7c063b58da696dc1392ed6",
+      "assembly": "lamp_post",
+      "component": "Pole",
+      "name": "pole",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "radius",
+        "value": "lamp_post.pole_radius"
+       },
+       {
+        "param": "length",
+        "value": "lamp_post.pole_height"
+       },
+       {
+        "param": "elevation",
+        "value": "lamp_post.base_height"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.206
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-2",
+      "expected_revision": "sha256:e834c88201b1a8ae00f1b29445de571e821cb77b74795c069259bc9b3e78947c",
+      "assembly": "lamp_post",
+      "component": "Crossbar",
+      "name": "crossbar",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "length",
+        "value": "lamp_post.crossbar_length"
+       },
+       {
+        "param": "size",
+        "value": "lamp_post.crossbar_size"
+       },
+       {
+        "param": "elevation",
+        "value": "lamp_post.crossbar_elevation"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.2
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-3",
+      "expected_revision": "sha256:b8e89a47fea5279871bc754b789938e0fd9f98b156f18c307e8018e007549a0e",
+      "assembly": "lamp_post",
+      "component": "Lantern",
+      "name": "lantern_minus_z",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "radius",
+        "value": "lamp_post.lantern_radius"
+       },
+       {
+        "param": "height",
+        "value": "lamp_post.lantern_height"
+       },
+       {
+        "param": "mount",
+        "value": "lamp_post.mount"
+       },
+       {
+        "param": "station",
+        "value": "lamp_post.station"
+       },
+       {
+        "param": "side",
+        "value": "-1"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.307
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-4",
+      "expected_revision": "sha256:4940e9e23ae37e1982fd77163edc46bd45e14c9d9d1f6312e4d52e703c546367",
+      "assembly": "lamp_post",
+      "component": "Lantern",
+      "name": "lantern_middle",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "radius",
+        "value": "lamp_post.lantern_radius"
+       },
+       {
+        "param": "height",
+        "value": "lamp_post.lantern_height"
+       },
+       {
+        "param": "mount",
+        "value": "lamp_post.mount"
+       },
+       {
+        "param": "station",
+        "value": "lamp_post.station"
+       },
+       {
+        "param": "side",
+        "value": "0"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.358
+    },
+    {
+     "tool": "instantiate",
+     "arguments": {
+      "request_id": "example-5",
+      "expected_revision": "sha256:a29c78cd79f66ec5c578d3c54cb62e9347d929e580630bda9e83db9394057168",
+      "assembly": "lamp_post",
+      "component": "Lantern",
+      "name": "lantern_plus_z",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "radius",
+        "value": "lamp_post.lantern_radius"
+       },
+       {
+        "param": "height",
+        "value": "lamp_post.lantern_height"
+       },
+       {
+        "param": "mount",
+        "value": "lamp_post.mount"
+       },
+       {
+        "param": "station",
+        "value": "lamp_post.station"
+       },
+       {
+        "param": "side",
+        "value": "1"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.452
+    }
+   ],
+   "accepted_states": 6,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:454bc52788cb0aa135274c87d91f0ef1535fda7ac5296c7fa7d5c25b7c94af36"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:ea7405778c371be72f6e54bc1c5b58ddb37ea759c3dd791ab258cb5ac88c54d3"
+    },
+    {
+     "index": 2,
+     "glb_sha256": "sha256:b8f7fe639efc987c7c642a8c6c1cb627bfd87611bb277bb313ee7be88f4bd84a"
+    },
+    {
+     "index": 3,
+     "glb_sha256": "sha256:be8a3d41fd23825abff00130e23b53c80ada040443cdcba0e6954bc387d2f48d"
+    },
+    {
+     "index": 4,
+     "glb_sha256": "sha256:b754770adc39349304996cad14c79791023342026acd94e8464b065c45eb4b69"
+    },
+    {
+     "index": 5,
+     "glb_sha256": "sha256:c2e856bf2ad3e1f1e93fffd0ec446c187a313219fb5902e203b27760ce9a80d7"
+    }
+   ],
+   "seconds": 1.79,
+   "output": "ontokin/LP-S1"
+  },
+  {
+   "task": "LP-S1",
+   "set": "scored",
+   "assembly": "lamp-post",
+   "kind": "construction",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 0.000114,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The lamp post design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, the pole stands on the Y axis, the crossbar runs along Z, and the\norigin is on the floor at the pole's axis. The build makes one part for each entry of PARTS; the part\nfunctions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import base, crossbar, lantern, lantern_cone, pole\n\n# Named dimensions\npole_height = 3000\ncrossbar_length = 1200\npole_radius = 50\nlantern_radius = 90\nbase_radius = 180\nbase_height = 120\ncrossbar_size = 60\nlantern_height = 220\nlantern_margin = 100\n\n# Derived values\ncrossbar_elevation = base_height + pole_height\nmount = crossbar_elevation + crossbar_size\nstation = crossbar_length / 2 - lantern_margin\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    pole(\"pole\", radius=pole_radius, length=pole_height, elevation=base_height),\n    crossbar(\"crossbar\", length=crossbar_length, size=crossbar_size, elevation=crossbar_elevation),\n    lantern(\"lantern_minus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=-1),\n    lantern(\"lantern_middle\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=0),\n    lantern(\"lantern_plus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=1),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.0
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.951
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.935
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:db73b1095931b743224fb906ef9b7a57bc7cba0afb29bbaf1c10fa6e6bbe9bb9"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:e09c20d6ef7c96744398cad2a0758fee2a2babea29adfc980308ff951b507e98"
+    }
+   ],
+   "seconds": 1.96,
+   "output": "blender/LP-S1"
+  },
+  {
+   "task": "LP-S2",
+   "set": "scored",
+   "assembly": "lamp-post",
+   "kind": "local-edit",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.4e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.193
+    },
+    {
+     "tool": "edit",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+      "set": [
+       {
+        "path": "lamp_post.lantern_height",
+        "value": "260[mm]"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.675
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:b52e11ed7703571a68c8454741ffc53701ae2f5913c81f8d6e17b0e169e525f3"
+    }
+   ],
+   "seconds": 1.05,
+   "output": "ontokin/LP-S2"
+  },
+  {
+   "task": "LP-S2",
+   "set": "scored",
+   "assembly": "lamp-post",
+   "kind": "local-edit",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 0.000114,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The lamp post design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, the pole stands on the Y axis, the crossbar runs along Z, and the\norigin is on the floor at the pole's axis. The build makes one part for each entry of PARTS; the part\nfunctions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import base, crossbar, lantern, lantern_cone, pole\n\n# Named dimensions\npole_height = 3000\ncrossbar_length = 1200\npole_radius = 50\nlantern_radius = 90\nbase_radius = 180\nbase_height = 120\ncrossbar_size = 60\nlantern_height = 260\nlantern_margin = 100\n\n# Derived values\ncrossbar_elevation = base_height + pole_height\nmount = crossbar_elevation + crossbar_size\nstation = crossbar_length / 2 - lantern_margin\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    base(\"base\", radius=base_radius, height=base_height),\n    pole(\"pole\", radius=pole_radius, length=pole_height, elevation=base_height),\n    crossbar(\"crossbar\", length=crossbar_length, size=crossbar_size, elevation=crossbar_elevation),\n    lantern(\"lantern_minus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=-1),\n    lantern(\"lantern_middle\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=0),\n    lantern(\"lantern_plus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=1),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.001
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.914
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.909
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:ec6d8c532c14f1f0d27ceab46b59c6bbda18deaa82d383479b7d2eb5d2f673ce"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:fa042bc7ecc7d956470240e954ce81dce01c1ef0546fab88f3f2434dcb941661"
+    }
+   ],
+   "seconds": 1.89,
+   "output": "blender/LP-S2"
+  },
+  {
+   "task": "LP-S3",
+   "set": "scored",
+   "assembly": "lamp-post",
+   "kind": "dependent-change",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 9.5e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.194
+    },
+    {
+     "tool": "edit",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+      "set": [
+       {
+        "path": "lamp_post.pole_height",
+        "value": "3400[mm]"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.623
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:9da8334ec046917f3ca8cf4f569cc4ed5d8e5b34035bde8dd5d1acfb17f61980"
+    }
+   ],
+   "seconds": 0.99,
+   "output": "ontokin/LP-S3"
+  },
+  {
+   "task": "LP-S3",
+   "set": "scored",
+   "assembly": "lamp-post",
+   "kind": "dependent-change",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 7.6e-05,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The lamp post design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, the pole stands on the Y axis, the crossbar runs along Z, and the\norigin is on the floor at the pole's axis. The build makes one part for each entry of PARTS; the part\nfunctions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import base, crossbar, lantern, lantern_cone, pole\n\n# Named dimensions\npole_height = 3400\ncrossbar_length = 1200\npole_radius = 50\nlantern_radius = 90\nbase_radius = 180\nbase_height = 120\ncrossbar_size = 60\nlantern_height = 220\nlantern_margin = 100\n\n# Derived values\ncrossbar_elevation = base_height + pole_height\nmount = crossbar_elevation + crossbar_size\nstation = crossbar_length / 2 - lantern_margin\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    base(\"base\", radius=base_radius, height=base_height),\n    pole(\"pole\", radius=pole_radius, length=pole_height, elevation=base_height),\n    crossbar(\"crossbar\", length=crossbar_length, size=crossbar_size, elevation=crossbar_elevation),\n    lantern(\"lantern_minus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=-1),\n    lantern(\"lantern_middle\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=0),\n    lantern(\"lantern_plus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=1),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.001
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.895
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.915
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:ec6d8c532c14f1f0d27ceab46b59c6bbda18deaa82d383479b7d2eb5d2f673ce"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:9e7eb2d267e1bd48ecab8d2995f79e253d0ef9408f9ecd08d21cb03a9ea9c323"
+    }
+   ],
+   "seconds": 1.88,
+   "output": "blender/LP-S3"
+  },
+  {
+   "task": "LP-S4",
+   "set": "scored",
+   "assembly": "lamp-post",
+   "kind": "replacement",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": [
+    {
+     "sibling": "lantern_minus_z",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "lantern_plus_z",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    }
+   ],
+   "largest_bounds_difference_mm": 2.4e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.192
+    },
+    {
+     "tool": "replace",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+      "assembly": "lamp_post",
+      "part": "lantern_middle",
+      "component": "LanternCone",
+      "name": "lantern_middle_cone",
+      "set": []
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.575
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:38d15a888441b7b90454a188bbb6ed11ef6c808c8473eb1e8c97959e5b3076a8"
+    }
+   ],
+   "seconds": 0.94,
+   "output": "ontokin/LP-S4"
+  },
+  {
+   "task": "LP-S4",
+   "set": "scored",
+   "assembly": "lamp-post",
+   "kind": "replacement",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": [
+    {
+     "sibling": "lantern_minus_z",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "lantern_plus_z",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    }
+   ],
+   "largest_bounds_difference_mm": 0.000114,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The lamp post design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, the pole stands on the Y axis, the crossbar runs along Z, and the\norigin is on the floor at the pole's axis. The build makes one part for each entry of PARTS; the part\nfunctions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import base, crossbar, lantern, lantern_cone, pole\n\n# Named dimensions\npole_height = 3000\ncrossbar_length = 1200\npole_radius = 50\nlantern_radius = 90\nbase_radius = 180\nbase_height = 120\ncrossbar_size = 60\nlantern_height = 220\nlantern_margin = 100\n\n# Derived values\ncrossbar_elevation = base_height + pole_height\nmount = crossbar_elevation + crossbar_size\nstation = crossbar_length / 2 - lantern_margin\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    base(\"base\", radius=base_radius, height=base_height),\n    pole(\"pole\", radius=pole_radius, length=pole_height, elevation=base_height),\n    crossbar(\"crossbar\", length=crossbar_length, size=crossbar_size, elevation=crossbar_elevation),\n    lantern(\"lantern_minus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=-1),\n    lantern_cone(\"lantern_middle_cone\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=0),\n    lantern(\"lantern_plus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=1),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.001
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.912
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.9
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:ec6d8c532c14f1f0d27ceab46b59c6bbda18deaa82d383479b7d2eb5d2f673ce"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:a9294f67545fa9e5de3f88e80897cda7ceff7b90120a2a01c9c3eb02f1394ff0"
+    }
+   ],
+   "seconds": 1.88,
+   "output": "blender/LP-S4"
+  },
+  {
+   "task": "LP-S5",
+   "set": "scored",
+   "assembly": "lamp-post",
+   "kind": "recovery",
+   "route": "ontokin",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.4e-05,
+   "requests": [
+    {
+     "tool": "state",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "answered",
+     "elapsed_s": 0.192
+    },
+    {
+     "tool": "edit",
+     "arguments": {
+      "request_id": "example-1",
+      "expected_revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+      "set": [
+       {
+        "path": "lamp_post.pole_radius",
+        "value": "0[mm]"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "refused",
+     "elapsed_s": 0.148
+    },
+    {
+     "tool": "edit",
+     "arguments": {
+      "request_id": "example-2",
+      "expected_revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+      "set": [
+       {
+        "path": "lamp_post.pole_radius",
+        "value": "40[mm]"
+       }
+      ]
+     },
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.618
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:c4308b6e76946161502672383c3e530ea6645be39cccc74d25a2defd9a51e75b"
+    }
+   ],
+   "seconds": 1.13,
+   "output": "ontokin/LP-S5"
+  },
+  {
+   "task": "LP-S5",
+   "set": "scored",
+   "assembly": "lamp-post",
+   "kind": "recovery",
+   "route": "blender",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "siblings": null,
+   "largest_bounds_difference_mm": 0.000114,
+   "requests": [
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The lamp post design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, the pole stands on the Y axis, the crossbar runs along Z, and the\norigin is on the floor at the pole's axis. The build makes one part for each entry of PARTS; the part\nfunctions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import base, crossbar, lantern, lantern_cone, pole\n\n# Named dimensions\npole_height = 3000\ncrossbar_length = 1200\npole_radius = 0\nlantern_radius = 90\nbase_radius = 180\nbase_height = 120\ncrossbar_size = 60\nlantern_height = 220\nlantern_margin = 100\n\n# Derived values\ncrossbar_elevation = base_height + pole_height\nmount = crossbar_elevation + crossbar_size\nstation = crossbar_length / 2 - lantern_margin\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    base(\"base\", radius=base_radius, height=base_height),\n    pole(\"pole\", radius=pole_radius, length=pole_height, elevation=base_height),\n    crossbar(\"crossbar\", length=crossbar_length, size=crossbar_size, elevation=crossbar_elevation),\n    lantern(\"lantern_minus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=-1),\n    lantern(\"lantern_middle\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=0),\n    lantern(\"lantern_plus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=1),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.001
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": true,
+     "outcome": "refused",
+     "elapsed_s": 0.807
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": true,
+     "outcome": "refused",
+     "elapsed_s": 0.831
+    },
+    {
+     "tool": "write",
+     "arguments": {
+      "path": "assembly.py",
+      "text": "\"\"\"The lamp post design: its named dimensions, the values derived from them, and its parts.\n\nLengths are in millimetres. Y is up, the pole stands on the Y axis, the crossbar runs along Z, and the\norigin is on the floor at the pole's axis. The build makes one part for each entry of PARTS; the part\nfunctions and their parameters are in route/parts.py.\n\"\"\"\nfrom parts import base, crossbar, lantern, lantern_cone, pole\n\n# Named dimensions\npole_height = 3000\ncrossbar_length = 1200\npole_radius = 40\nlantern_radius = 90\nbase_radius = 180\nbase_height = 120\ncrossbar_size = 60\nlantern_height = 220\nlantern_margin = 100\n\n# Derived values\ncrossbar_elevation = base_height + pole_height\nmount = crossbar_elevation + crossbar_size\nstation = crossbar_length / 2 - lantern_margin\n\n# The parts: one call of a part function for each part, with its key and its values\nPARTS = [\n    base(\"base\", radius=base_radius, height=base_height),\n    pole(\"pole\", radius=pole_radius, length=pole_height, elevation=base_height),\n    crossbar(\"crossbar\", length=crossbar_length, size=crossbar_size, elevation=crossbar_elevation),\n    lantern(\"lantern_minus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=-1),\n    lantern(\"lantern_middle\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=0),\n    lantern(\"lantern_plus_z\", radius=lantern_radius, height=lantern_height, mount=mount, station=station, side=1),\n]\n"
+     },
+     "is_error": false,
+     "outcome": "done",
+     "elapsed_s": 0.0
+    },
+    {
+     "tool": "build",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "built",
+     "elapsed_s": 0.913
+    },
+    {
+     "tool": "submit",
+     "arguments": {},
+     "is_error": false,
+     "outcome": "accepted",
+     "elapsed_s": 0.907
+    }
+   ],
+   "accepted_states": 2,
+   "states": [
+    {
+     "index": 0,
+     "glb_sha256": "sha256:ec6d8c532c14f1f0d27ceab46b59c6bbda18deaa82d383479b7d2eb5d2f673ce"
+    },
+    {
+     "index": 1,
+     "glb_sha256": "sha256:d6c35c353e1c9b59fd2453b205d56971000fbe359525e6100d39e17d7d44d16e"
+    }
+   ],
+   "seconds": 3.53,
+   "output": "blender/LP-S5"
+  }
+ ]
+}

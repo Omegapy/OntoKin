@@ -1,0 +1,82 @@
+{
+ "schema": "ontokin.c284.freeze-check-record/1",
+ "task": "TASK-025",
+ "freeze_id": "C284-FREEZE-2",
+ "freeze_sha256": "352a2542015e41099adf806cfd63e85f407ac4c722ba2e9ccba748b462c46fe9",
+ "freeze_built_from": "7cdcff4df859a6a3a4c554d98d8b8685218ed526",
+ "supersedes": "the record of C284-FREEZE-1's checks (at 605af047), kept in Git history; C284-FREEZE-2 replaces that freeze under repair R006",
+ "clean_run": {
+  "command": "checks/freeze.py check",
+  "on": "the checkout at 7cdcff4d (the freeze's own revision) with FREEZE.json written",
+  "exit_status": 0,
+  "result": {
+   "schema": "ontokin.c284.freeze-check/1",
+   "freeze_id": "C284-FREEZE-2",
+   "checked": "the checkout",
+   "not_computed": [],
+   "runner_admits_every_scored_variant": true,
+   "runner_comparisons": 20,
+   "files_frozen": 334,
+   "files_now": 334,
+   "permitted_changes_listed": 0,
+   "differences": [],
+   "clean": true,
+   "all_permitted": true
+  }
+ },
+ "changed_copy_run": {
+  "command": "checks/freeze.py check --root <copy> --changes <test list>",
+  "how": "the 334 frozen files copied outside the checkout; then scorer/scorer.py changed (a comment appended), PILOT-PLAN.json removed and routes/blender/extra.py added; a test list of permitted changes named only the added file, with a test decision (not the owner's)",
+  "expected": {
+   "scorer/scorer.py": "changed, not permitted",
+   "PILOT-PLAN.json": "missing, not permitted",
+   "routes/blender/extra.py": "added, permitted by the test decision"
+  },
+  "exit_status": 1,
+  "named_every_change": true,
+  "decisions_as_expected": true,
+  "result": {
+   "schema": "ontokin.c284.freeze-check/1",
+   "freeze_id": "C284-FREEZE-2",
+   "checked": "a copy of the frozen files",
+   "not_computed": [
+    "tools",
+    "settings",
+    "runner identities (they need the installed tools and the real checkout)"
+   ],
+   "runner_admits_every_scored_variant": null,
+   "runner_comparisons": null,
+   "files_frozen": 334,
+   "files_now": 335,
+   "permitted_changes_listed": 1,
+   "differences": [
+    {
+     "kind": "file",
+     "name": "docs/engineering/route-comparison-c284/PILOT-PLAN.json",
+     "what": "missing",
+     "frozen": "7fac84a415b02c0a3b87e5d862bf16df89e0ac92efa9d27d2bb9a4682339e3f4",
+     "now": "missing",
+     "decision": "not permitted: a new freeze is needed"
+    },
+    {
+     "kind": "file",
+     "name": "docs/engineering/route-comparison-c284/routes/blender/extra.py",
+     "what": "added",
+     "frozen": null,
+     "now": "e5315f90764eb00ecc47b33b4a9fe1ee4e9f52cfdd55cbf71346eaafd2c7682d",
+     "decision": "permitted: a test decision of the check's own test (not the owner's)"
+    },
+    {
+     "kind": "file",
+     "name": "docs/engineering/route-comparison-c284/scorer/scorer.py",
+     "what": "changed",
+     "frozen": "bfd009b7d68e39c5353200e6f9a9e349b50147280223a32d8c88372549f95701",
+     "now": "ab8880c79547b036bb2750bb77d3fbc5912a5d242592a8fc678e3cb8be139144",
+     "decision": "not permitted: a new freeze is needed"
+    }
+   ],
+   "clean": false,
+   "all_permitted": false
+  }
+ }
+}

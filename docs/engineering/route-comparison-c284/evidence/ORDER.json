@@ -1,0 +1,83 @@
+{
+ "schema": "ontokin.c284.order/1",
+ "requirements": [
+  "REQ-005",
+  "REQ-006",
+  "REQ-013",
+  "REQ-020",
+  "REQ-022"
+ ],
+ "candidate": "47eb65db84bbd1e79d8b81880a39913f0bbb8810",
+ "first_practice_attempt": {
+  "attempt": "P01",
+  "task": "WB-P1",
+  "route": "ontokin",
+  "launched_utc": "2026-12-06T04:05:23Z",
+  "source": "evidence/LEDGER.json (the runner's launch time), the same as the raw record's start"
+ },
+ "method": "Commit times are Git's committer times in UTC; each record's commit is the first commit of the candidate's history that holds it (for the manifest, the first whose scored hashes equal today's). The attempt's time is the runner's launch time.",
+ "rows": [
+  {
+   "requirement": "REQ-005 line 4",
+   "what": "the selection record (SELECTION.md)",
+   "commit": "6b66e7d1e4ae10fc5704e86c41dae0c05adc22e0",
+   "committed_utc": "2026-12-06T02:22:40Z",
+   "event": "the first commit that prepares a part of a selected assembly (assemblies/, routes/ or the two examples)",
+   "event_utc": "2026-12-06T02:35:03Z",
+   "before": true,
+   "event_commit": "6f47e257ded3702ff4554173c0c3447233133e8e",
+   "selection_is_an_ancestor": true
+  },
+  {
+   "requirement": "REQ-006 line 2",
+   "what": "the manifest with the SHA-256 of every scored variant, equal to today's",
+   "commit": "6f47e257ded3702ff4554173c0c3447233133e8e",
+   "committed_utc": "2026-12-06T02:35:03Z",
+   "event": "the first practice attempt's start (P01)",
+   "event_utc": "2026-12-06T04:05:23Z",
+   "before": true,
+   "scored_variants": 10,
+   "changed_since": []
+  },
+  {
+   "requirement": "REQ-013 line 3",
+   "what": "the scorer's test record (evidence/SCORER-TESTS.json)",
+   "commit": "814396f6b18dafbc58ca8864ac243015c5fde6c4",
+   "committed_utc": "2026-12-06T03:37:03Z",
+   "event": "the first practice attempt's start (P01)",
+   "event_utc": "2026-12-06T04:05:23Z",
+   "before": true
+  },
+  {
+   "requirement": "REQ-020 line 1",
+   "what": "the scripted references of every practice case passed on both routes (evidence/REFERENCES.json)",
+   "commit": "431564c1a7e1b3e5956a1d816c8c6166a3749299",
+   "committed_utc": "2026-12-06T03:42:55Z",
+   "event": "the first practice attempt's start (P01)",
+   "event_utc": "2026-12-06T04:05:23Z",
+   "before": true,
+   "practice_cases_passed_on_both_routes": 20,
+   "of": 20,
+   "all": true
+  },
+  {
+   "requirement": "REQ-022 line 5",
+   "what": "the thresholds, the sufficient quality and the measure of efficiency with their justification (DECISION-RULE.md part 1)",
+   "commit": "88cc5169009f48f31c3f10e2b80818aad179e9a7",
+   "committed_utc": "2026-12-06T02:25:45Z",
+   "event": "the first practice attempt's start (P01)",
+   "event_utc": "2026-12-06T04:05:23Z",
+   "before": true,
+   "later_changes": [
+    {
+     "commit": "c50fddd61d3e83639b5ba70d396b87cd4114978c",
+     "committed_utc": "2026-12-06T04:21:13Z",
+     "after_the_first_attempt": true,
+     "sections_1_to_7_unchanged": true,
+     "reason": "part 2 (sections 9 to 13) added for the owner's adoption; section 8 lists the changes and says that practice results informed only section 10's statement about the precision of efficiency"
+    }
+   ]
+  }
+ ],
+ "all_in_order": true
+}

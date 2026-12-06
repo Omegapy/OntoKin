@@ -1,0 +1,152 @@
+ontokin "0.2";
+module LampPost @ "lamp-post";
+profile "parametric-0.1";
+
+// C284 (TASK-011): the prepared project of a lamp post: a base, a pole, a crossbar on the pole's top and three lanterns on the crossbar. Its placeable components are the part classes
+// of the assembly's specification (docs/engineering/route-comparison-c284/assemblies/lamp-post/SPEC.md),
+// each with a public parent_frame and offset. The assembly object holds the named dimensions and the values
+// derived from them, and no part: parts are added with instantiate, binding their parameters to the
+// assembly's. Y is up. Written by docs/engineering/route-comparison-c284/routes/ontokin/projects.py.
+
+public class Base @ "base" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param radius @ "radius": Length = 180[mm];
+    public param height @ "height": Length = 120[mm];
+    geometry = revolve("base", "closed_solid", cubic_profile("closed",
+            knot("axis-low", vec3(1[mm], 0[m], 0[m]), "sharp"),
+            knot("rim", vec3(self.radius, 0[m], 0[m]), "sharp"),
+            knot("shoulder", vec3(self.radius * 0.7, self.height, 0[m]), "sharp"),
+            knot("axis-high", vec3(1[mm], self.height, 0[m]), "sharp")),
+        48, 24, material("dark-grey", rgba(0.15, 0.17, 0.2, 1), 0.3, 0.5));
+    appearance = rgba(0.15, 0.17, 0.2, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset + vec3(0[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+    }
+}
+
+public class Pole @ "pole" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param radius @ "radius": Length = 50[mm];
+    public param length @ "length": Length = 3000[mm];
+    public param elevation @ "elevation": Length = 120[mm];
+    geometry = revolve("pole", "closed_solid", cubic_profile("closed",
+            knot("axis-low", vec3(1[mm], 0[m], 0[m]), "sharp"),
+            knot("foot", vec3(self.radius, 0[m], 0[m]), "sharp"),
+            knot("head", vec3(self.radius, self.length, 0[m]), "sharp"),
+            knot("axis-high", vec3(1[mm], self.length, 0[m]), "sharp")),
+        48, 8, material("dark-grey", rgba(0.15, 0.17, 0.2, 1), 0.3, 0.5));
+    appearance = rgba(0.15, 0.17, 0.2, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset + vec3(0[m], self.elevation, 0[m]), quat(1, 0, 0, 0));
+    }
+}
+
+public class Crossbar @ "crossbar" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param length @ "length": Length = 1200[mm];
+    public param size @ "size": Length = 60[mm];
+    public param elevation @ "elevation": Length = 3120[mm];
+    geometry = section_loft("crossbar", "closed_solid", "both", 1, 1, material("dark-grey", rgba(0.15, 0.17, 0.2, 1), 0.3, 0.5),
+        section("near", -self.length / 2, cubic_profile("closed",
+            knot("low-left", vec3(-self.size / 2, 0[m], 0[m]), "sharp"),
+            knot("low-right", vec3(self.size / 2, 0[m], 0[m]), "sharp"),
+            knot("high-right", vec3(self.size / 2, self.size, 0[m]), "sharp"),
+            knot("high-left", vec3(-self.size / 2, self.size, 0[m]), "sharp"))),
+        section("far", self.length / 2, cubic_profile("closed",
+            knot("low-left", vec3(-self.size / 2, 0[m], 0[m]), "sharp"),
+            knot("low-right", vec3(self.size / 2, 0[m], 0[m]), "sharp"),
+            knot("high-right", vec3(self.size / 2, self.size, 0[m]), "sharp"),
+            knot("high-left", vec3(-self.size / 2, self.size, 0[m]), "sharp"))));
+    appearance = rgba(0.15, 0.17, 0.2, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset + vec3(0[m], self.elevation, 0[m]), quat(1, 0, 0, 0));
+    }
+}
+
+public class Lantern @ "lantern" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param radius @ "radius": Length = 90[mm];
+    public param height @ "height": Length = 220[mm];
+    public param mount @ "mount": Length = 3180[mm];
+    public param station @ "station": Length = 500[mm];
+    public param side @ "side": Real = -1;
+    geometry = revolve("lantern", "closed_solid", cubic_profile("closed",
+            knot("axis-low", vec3(1[mm], 0[m], 0[m]), "sharp"),
+            knot("rim", vec3(self.radius * 0.6, 0[m], 0[m]), "sharp"),
+            knot("shoulder", vec3(self.radius, self.height * 0.2, 0[m]), "sharp"),
+            knot("waist", vec3(self.radius, self.height * 0.8, 0[m]), "sharp"),
+            knot("cap", vec3(self.radius * 0.5, self.height, 0[m]), "sharp"),
+            knot("axis-high", vec3(1[mm], self.height, 0[m]), "sharp")),
+        48, 8, material("warm-white", rgba(0.95, 0.93, 0.85, 1), 0.0, 0.3));
+    appearance = rgba(0.95, 0.93, 0.85, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset + vec3(0[m], self.mount, self.side * self.station), quat(1, 0, 0, 0));
+    }
+}
+
+public class LanternCone @ "lantern-cone" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param radius @ "radius": Length = 90[mm];
+    public param height @ "height": Length = 220[mm];
+    public param mount @ "mount": Length = 3180[mm];
+    public param station @ "station": Length = 500[mm];
+    public param side @ "side": Real = -1;
+    geometry = revolve("lantern-cone", "closed_solid", cubic_profile("closed",
+            knot("axis-low", vec3(1[mm], 0[m], 0[m]), "sharp"),
+            knot("rim", vec3(self.radius * 0.5, 0[m], 0[m]), "sharp"),
+            knot("shoulder", vec3(self.radius, self.height * 0.7, 0[m]), "sharp"),
+            knot("axis-high", vec3(1[mm], self.height, 0[m]), "sharp")),
+        48, 8, material("warm-white", rgba(0.95, 0.93, 0.85, 1), 0.0, 0.3));
+    appearance = rgba(0.95, 0.93, 0.85, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset + vec3(0[m], self.mount, self.side * self.station), quat(1, 0, 0, 0));
+    }
+}
+
+public class LampPost @ "lamp-post" {
+    public param pole_height @ "pole-height": Length = 3000[mm];
+    public param crossbar_length @ "crossbar-length": Length = 1200[mm];
+    public param pole_radius @ "pole-radius": Length = 50[mm];
+    public param lantern_radius @ "lantern-radius": Length = 90[mm];
+    public param base_radius @ "base-radius": Length = 180[mm];
+    public param base_height @ "base-height": Length = 120[mm];
+    public param crossbar_size @ "crossbar-size": Length = 60[mm];
+    public param lantern_height @ "lantern-height": Length = 220[mm];
+    public param lantern_margin @ "lantern-margin": Length = 100[mm];
+    public derive crossbar_elevation @ "crossbar-elevation": Length = self.base_height + self.pole_height;
+    public derive mount @ "mount": Length = self.base_height + self.pole_height + self.crossbar_size;
+    public derive station @ "station": Length = self.crossbar_length / 2 - self.lantern_margin;
+    geometry = empty();
+}
+
+scene LampPostScene @ "lamp-post-scene" {
+    duration = 1[s];
+    gravity = vector(world, 0[m/s^2], 0[m/s^2], 0[m/s^2]);
+    object lamp_post @ "lamp-post": LampPost {
+        placement = pose(world, vec3(0[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        pole_height = 3000[mm];
+        crossbar_length = 1200[mm];
+        pole_radius = 50[mm];
+        lantern_radius = 90[mm];
+        base_radius = 180[mm];
+        base_height = 120[mm];
+        crossbar_size = 60[mm];
+        lantern_height = 220[mm];
+        lantern_margin = 100[mm];
+    }
+}

@@ -1,0 +1,991 @@
+{
+ "schema": "ontokin.c284.claim-search/1",
+ "requirements": [
+  "REQ-020",
+  "REQ-032"
+ ],
+ "candidate": "986257d38fe71850315a190a7b2fb78da4e846d2",
+ "searched": {
+  "files": 170,
+  "suffixes": [
+   ".md",
+   ".json",
+   ".py",
+   ".txt"
+  ],
+  "under": "docs/engineering/route-comparison-c284",
+  "pattern": "\\b(better|worse|cheaper|costlier|faster|slower|more reliable|less reliable|outperform\\w*|costs? (?:less|more)|more efficient|less efficient|superior|inferior|more expensive|less expensive|easier|harder|more (?:calls|time|tokens)|fewer (?:calls|tokens)|less time|many more|quicker|beyond the [0-9.]+ threshold)\\b"
+ },
+ "found_and_repaired_before": [
+  {
+   "repair": "R006",
+   "what": "evidence/ANALYSIS-PRACTICE.json stated 'Blender/Python more efficient' in its four efficiency tables, and T7 and T8 stated the rule's judgements, under the label practice; the analysis now withholds every judgement under that label and the record was written again (REPAIRS.md)"
+  },
+  {
+   "repair": "the separate reviewer's finding F4",
+   "what": "ATTEMPTS.md said that the OntoKin route 'took more calls, more time and many more tokens on every kind' on the practice cases; it now gives the figures by route without comparison, and this search's pattern was widened to the comparative words of counts and times"
+  }
+ ],
+ "hits": [
+  {
+   "file": "docs/engineering/route-comparison-c284/ACCOUNT.md",
+   "line": 39,
+   "word": "cheaper",
+   "context": "analysis states no judgement: no efficiency verdict, no cheaper route, no Q1 or Q2, and no outcome",
+   "judgement": "says that the practice analysis gives no such judgement"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/ACCOUNT.md",
+   "line": 44,
+   "word": "better",
+   "context": "statement that one route performs better, costs less or is more reliable than the other.",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/ACCOUNT.md",
+   "line": 44,
+   "word": "costs less",
+   "context": "statement that one route performs better, costs less or is more reliable than the other.",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/ACCOUNT.md",
+   "line": 44,
+   "word": "more reliable",
+   "context": "statement that one route performs better, costs less or is more reliable than the other.",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/ANALYSIS-SPEC.md",
+   "line": 23,
+   "word": "cheaper",
+   "context": "rule (T6's against 0.70 and 1.43, T7's cheaper route, Q1 and Q2, T8's outcome) reads `not judged (practice",
+   "judgement": "the analysis specification's wording of the rule's tables and judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/ANALYSIS-SPEC.md",
+   "line": 46,
+   "word": "cheaper",
+   "context": "| `T7 quality before effort` | the cheaper route (from T6's primary median), the success difference wi",
+   "judgement": "the analysis specification's wording of the rule's tables and judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 71,
+   "word": "more efficient",
+   "context": "counts a route as the more efficient on these tasks only when its median paired ratio is at most",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 85,
+   "word": "inferior",
+   "context": "non-inferior success\".",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 91,
+   "word": "costs less",
+   "context": "- **Either direction.** The comparison asks which workflow costs less at sufficient quality; it does",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 92,
+   "word": "cheaper",
+   "context": "not presume that OntoKin is the cheaper one (C275 measured the earlier OntoKin route at about twice",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 103,
+   "word": "inferior",
+   "context": "*GOAL** offers \"20 percentage-point success gain or 30% effort reduction at non-inferior success\" as",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 142,
+   "word": "cheaper",
+   "context": "- **Q1 as judged:** the cheaper route is **shown non-inferior** when the difference's lower",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 142,
+   "word": "inferior",
+   "context": "- **Q1 as judged:** the cheaper route is **shown non-inferior** when the difference's lower bound is",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 143,
+   "word": "inferior",
+   "context": "above −5 points, and **shown inferior** when its upper bound is below −5 points. Otherwise its",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 145,
+   "word": "cheaper",
+   "context": "*Q2 as judged:** neither route has an attempt with G1 or G4. For G2 and G3, the cheaper route is",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 146,
+   "word": "worse",
+   "context": "**shown worse** when the lower bound of the difference of the rates (chea",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 146,
+   "word": "cheaper",
+   "context": "**shown worse** when the lower bound of the difference of the rates (cheaper minus other) is above",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 147,
+   "word": "worse",
+   "context": "+5 points, and **not shown worse** otherwise.",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 148,
+   "word": "more efficient",
+   "context": "- **Efficiency as judged:** the OntoKin route is the more efficient when the whole interval of the",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 149,
+   "word": "more efficient",
+   "context": "summary lies at or below 0.70. The Blender/Python route is the more efficient when the whole interval",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 158,
+   "word": "cheaper",
+   "context": "| Failures, cheaper route | Failures, other route | Difference | 95 % interval",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 170,
+   "word": "cheaper",
+   "context": "the pilot show the cheaper route inferior unless it fails more than the other by sever",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 170,
+   "word": "inferior",
+   "context": "the pilot show the cheaper route inferior unless it fails more than the other by several attempts.",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 177,
+   "word": "beyond the 1.43 threshold",
+   "context": "far beyond the 1.43 threshold. If the scored variants behave as the practice cases, three",
+   "judgement": "the adopted rule (byte-identical since c50fddd6): section 10 plans the pilot's precision from the practice figures and says 'The practice is no measurement'; no route is said to perform better. Its sentence that the practice ratio 'lies far beyond the 1.43 threshold' is read, in DECISION.md, as precision planning only (the separate reviewer's finding F4); the frozen text is not changed"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 199,
+   "word": "cheaper",
+   "context": "3. **The cheaper route shown inferior** in quality (Q1 or Q2, section 9). *W",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 199,
+   "word": "inferior",
+   "context": "3. **The cheaper route shown inferior** in quality (Q1 or Q2, section 9). *What follows:* the res",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 200,
+   "word": "cheaper",
+   "context": "is that the cheaper route is less reliable on these tasks. Its lower cost is re",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 200,
+   "word": "less reliable",
+   "context": "is that the cheaper route is less reliable on these tasks. Its lower cost is reported but is not an",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 207,
+   "word": "inferior",
+   "context": "direction (section 9); no route is shown inferior or worse; and the cheaper route's observed success",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 207,
+   "word": "worse",
+   "context": "direction (section 9); no route is shown inferior or worse; and the cheaper route's observed success",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 207,
+   "word": "cheaper",
+   "context": "direction (section 9); no route is shown inferior or worse; and the cheaper route's observed success",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 209,
+   "word": "cheaper",
+   "context": "llows:* **the result justifies a larger study**. The pilot cannot show that the cheaper",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 210,
+   "word": "inferior",
+   "context": "route is non-inferior (section 10), so it reports the efficiency difference as co",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 211,
+   "word": "inferior",
+   "context": "unresolved quality, never as \"30 % less effort at non-inferior success\". The larger study is sized to",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 214,
+   "word": "inferior",
+   "context": "inferior or worse. *What follows:* on these tasks neither route cost",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 214,
+   "word": "worse",
+   "context": "inferior or worse. *What follows:* on these tasks neither route costs 30 % le",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 217,
+   "word": "cheaper",
+   "context": "he ten scored variants with an included pair; or an observed success gap of the cheaper route",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 218,
+   "word": "inferior",
+   "context": "larger than 5 points that is not shown inferior. *What follows:* the pilot says so, reports every",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 240,
+   "word": "better",
+   "context": "- that a route is better in general, or on other assemblies, tasks, models, clients",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "line": 242,
+   "word": "inferior",
+   "context": "- that one route's success is non-inferior to the other's at 5 points (section 10);",
+   "judgement": "the adopted rule's conditional wording: how a measured result would be judged, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/REPAIRS.md",
+   "line": 26,
+   "word": "more efficient",
+   "context": "ice and deciding no outcome, still wrote the rule's judgements: `Blender/Python more efficient` in its four efficiency tables, a cheaper route with Q1 and",
+   "judgement": "the records' account of this search and of repair R006"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/REPAIRS.md",
+   "line": 26,
+   "word": "cheaper",
+   "context": "'s judgements: `Blender/Python more efficient` in its four efficiency tables, a cheaper route with Q1 and Q2 in T7, and in T8 the outcome that the",
+   "judgement": "the records' account of this search and of repair R006"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/REPORT.md",
+   "line": 182,
+   "word": "worse",
+   "context": "which C283's learning closeout changed after that run. Nothing new or worse.",
+   "judgement": "the checks' rule (a test failure new or worse than main's), not a route"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/REPORT.md",
+   "line": 196,
+   "word": "better",
+   "context": "one route performs better, costs less or is more reliable than the other",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/REPORT.md",
+   "line": 196,
+   "word": "costs less",
+   "context": "one route performs better, costs less or is more reliable than the other",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/REPORT.md",
+   "line": 196,
+   "word": "more reliable",
+   "context": "one route performs better, costs less or is more reliable than the other",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/REPORT.md",
+   "line": 198,
+   "word": "more efficient",
+   "context": "(R006). The practice analysis had written `Blender/Python more efficient`, a cheaper route, and the outcome",
+   "judgement": "the records' account of this search and of repair R006"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/REPORT.md",
+   "line": 198,
+   "word": "cheaper",
+   "context": "(R006). The practice analysis had written `Blender/Python more efficient`, a cheaper route, and the outcome",
+   "judgement": "the records' account of this search and of repair R006"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/REQUIREMENTS-AUDIT.md",
+   "line": 283,
+   "word": "better",
+   "context": "its. A search of the scope's records finds no statement that one route performs better, costs less or is more reliable than the other. | TASK-029",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/REQUIREMENTS-AUDIT.md",
+   "line": 283,
+   "word": "costs less",
+   "context": "earch of the scope's records finds no statement that one route performs better, costs less or is more reliable than the other. | TASK-029 | met | `REP",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/REQUIREMENTS-AUDIT.md",
+   "line": 283,
+   "word": "more reliable",
+   "context": "e's records finds no statement that one route performs better, costs less or is more reliable than the other. | TASK-029 | met | `REPORT.md`, `evidence/C",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/REQUIREMENTS-MAP.json",
+   "line": 1081,
+   "word": "better",
+   "context": "its. A search of the scope's records finds no statement that one route performs better, costs less or is more reliable than the other.\",",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/REQUIREMENTS-MAP.json",
+   "line": 1081,
+   "word": "costs less",
+   "context": "earch of the scope's records finds no statement that one route performs better, costs less or is more reliable than the other.\",",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/REQUIREMENTS-MAP.json",
+   "line": 1081,
+   "word": "more reliable",
+   "context": "e's records finds no statement that one route performs better, costs less or is more reliable than the other.\",",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/WORKLOAD.md",
+   "line": 50,
+   "word": "more calls",
+   "context": "leave room for more calls. **The owner kept 50** (answered at 04:30:18Z on 2026-12-06",
+   "judgement": "the construction limit's headroom on its other measures, not a comparison of the routes"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 150,
+   "word": "more efficient",
+   "context": "judged = \"OntoKin more efficient\"",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 152,
+   "word": "more efficient",
+   "context": "judged = \"Blender/Python more efficient\"",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 168,
+   "word": "cheaper",
+   "context": "def quality(rows: list[dict], cheaper: str | None) -> dict:",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 169,
+   "word": "cheaper",
+   "context": "if cheaper is None:",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 171,
+   "word": "cheaper",
+   "context": "other = ROUTES[1 - ROUTES.index(cheaper)]",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 172,
+   "word": "cheaper",
+   "context": "a = [r for r in rows if r[\"route\"] == cheaper]",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 175,
+   "word": "inferior",
+   "context": "q1 = \"shown non-inferior\" if lo > -MARGIN else (\"shown inferior\" if hi < -MARGIN els",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 175,
+   "word": "inferior",
+   "context": "q1 = \"shown non-inferior\" if lo > -MARGIN else (\"shown inferior\" if hi < -MARGIN else \"not resolved\")",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 179,
+   "word": "worse",
+   "context": "q2 = \"fails: an attempt with G1 or G4\" if g14 else (\"shown worse\" if lo2 > MARGIN else \"not shown worse\")",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 179,
+   "word": "worse",
+   "context": "tempt with G1 or G4\" if g14 else (\"shown worse\" if lo2 > MARGIN else \"not shown worse\")",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 180,
+   "word": "cheaper",
+   "context": "return {\"cheaper_route\": cheaper,",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 212,
+   "word": "inferior",
+   "context": "elif qual[\"Q1\"] == \"shown inferior\" or qual[\"Q2\"] == \"shown worse\":",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 212,
+   "word": "worse",
+   "context": "elif qual[\"Q1\"] == \"shown inferior\" or qual[\"Q2\"] == \"shown worse\":",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 213,
+   "word": "cheaper",
+   "context": "result = \"3. the cheaper route shown inferior\"",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 213,
+   "word": "inferior",
+   "context": "result = \"3. the cheaper route shown inferior\"",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 216,
+   "word": "more efficient",
+   "context": "elif eff[\"judged\"] in (\"OntoKin more efficient\", \"Blender/Python more efficient\") and qual[\"observed_gap_w",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 216,
+   "word": "more efficient",
+   "context": "elif eff[\"judged\"] in (\"OntoKin more efficient\", \"Blender/Python more efficient\") and qual[\"observed_gap_within_margin\"]:",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 251,
+   "word": "cheaper",
+   "context": "cheaper = None",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 253,
+   "word": "cheaper",
+   "context": "cheaper = \"ontokin\" if eff[\"summary_median\"] < 1 else \"blender\"",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 254,
+   "word": "cheaper",
+   "context": "qual = quality(rows, cheaper)",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 268,
+   "word": "cheaper",
+   "context": "since naming a cheaper route would be a judgement.\"\"\"",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 273,
+   "word": "cheaper",
+   "context": "cheaper = q.get(\"cheaper_route\")",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/analyze.py",
+   "line": 274,
+   "word": "cheaper",
+   "context": "sign = -1 if cheaper == \"blender\" else 1",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/test_analyze.py",
+   "line": 139,
+   "word": "more efficient",
+   "context": "for phrase in (\"more efficient\", \"shown inferior\", \"shown worse\", \"not shown worse\", \"show",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/test_analyze.py",
+   "line": 139,
+   "word": "inferior",
+   "context": "for phrase in (\"more efficient\", \"shown inferior\", \"shown worse\", \"not shown worse\", \"shown non-inferior\",",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/test_analyze.py",
+   "line": 139,
+   "word": "worse",
+   "context": "for phrase in (\"more efficient\", \"shown inferior\", \"shown worse\", \"not shown worse\", \"shown non-inferior\",",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/test_analyze.py",
+   "line": 139,
+   "word": "worse",
+   "context": "for phrase in (\"more efficient\", \"shown inferior\", \"shown worse\", \"not shown worse\", \"shown non-inferior\",",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/test_analyze.py",
+   "line": 139,
+   "word": "inferior",
+   "context": "more efficient\", \"shown inferior\", \"shown worse\", \"not shown worse\", \"shown non-inferior\",",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/analysis/test_analyze.py",
+   "line": 145,
+   "word": "more efficient",
+   "context": "(measured[\"T6 efficiency: counted tokens (primary)\"][\"judged\"], \"Blender/Python more efficient\")",
+   "judgement": "the analysis code's names of the rule's judgements, not a result"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/evidence/review/REVIEW-2.md",
+   "line": 32,
+   "word": "more calls",
+   "context": "ew hit outside the review's own files is `WORKLOAD.md` line 50, \"leave room for more calls\", about the construction limit's headroom. It is judged cor",
+   "judgement": "the separate review's record and the answer to it: their quotations of the passages the review found (F4) and their judgements of this search"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/evidence/review/REVIEW-RESULTS.json",
+   "line": 722,
+   "word": "better",
+   "context": "\"claims_about_the_routes\": \"no record claims a route performs better, costs less or is more reliable; practice figures presented",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/evidence/review/REVIEW-RESULTS.json",
+   "line": 722,
+   "word": "costs less",
+   "context": "\"claims_about_the_routes\": \"no record claims a route performs better, costs less or is more reliable; practice figures presented as practice",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/evidence/review/REVIEW-RESULTS.json",
+   "line": 722,
+   "word": "more reliable",
+   "context": "_about_the_routes\": \"no record claims a route performs better, costs less or is more reliable; practice figures presented as practice; two comparative pa",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/evidence/review/REVIEW-RESULTS.json",
+   "line": 747,
+   "word": "more calls",
+   "context": "\"text\": \"Practice comparisons: ATTEMPTS.md says the OntoKin route 'took more calls, more time and many more tokens on every kind'; section 10",
+   "judgement": "the separate review's record and the answer to it: their quotations of the passages the review found (F4) and their judgements of this search"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/evidence/review/REVIEW-RESULTS.json",
+   "line": 747,
+   "word": "more time",
+   "context": "t\": \"Practice comparisons: ATTEMPTS.md says the OntoKin route 'took more calls, more time and many more tokens on every kind'; section 10 says the pr",
+   "judgement": "the separate review's record and the answer to it: their quotations of the passages the review found (F4) and their judgements of this search"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/evidence/review/REVIEW-RESULTS.json",
+   "line": 747,
+   "word": "many more",
+   "context": "comparisons: ATTEMPTS.md says the OntoKin route 'took more calls, more time and many more tokens on every kind'; section 10 says the practice ratio '",
+   "judgement": "the separate review's record and the answer to it: their quotations of the passages the review found (F4) and their judgements of this search"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/evidence/review/REVIEW-RESULTS.json",
+   "line": 747,
+   "word": "beyond the 1.43 threshold",
+   "context": "d many more tokens on every kind'; section 10 says the practice ratio 'lies far beyond the 1.43 threshold'. Both are labelled practice and claim no general result, b",
+   "judgement": "the separate review's record and the answer to it: their quotations of the passages the review found (F4) and their judgements of this search"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/evidence/review/REVIEW.md",
+   "line": 183,
+   "word": "better",
+   "context": "ction 10; `evidence/CLAIM-SEARCH.json` | No record claims that a route performs better, costs less or is more reliable in general, and the practic",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/evidence/review/REVIEW.md",
+   "line": 183,
+   "word": "costs less",
+   "context": "; `evidence/CLAIM-SEARCH.json` | No record claims that a route performs better, costs less or is more reliable in general, and the practice figures ar",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/evidence/review/REVIEW.md",
+   "line": 183,
+   "word": "more reliable",
+   "context": "-SEARCH.json` | No record claims that a route performs better, costs less or is more reliable in general, and the practice figures are labelled practice.",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/evidence/review/REVIEW.md",
+   "line": 183,
+   "word": "more calls",
+   "context": "till compare the routes on practice. `ATTEMPTS.md` says the OntoKin route \"took more calls, more time and many more tokens on every kind\" and explains",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/evidence/review/REVIEW.md",
+   "line": 183,
+   "word": "more time",
+   "context": "the routes on practice. `ATTEMPTS.md` says the OntoKin route \"took more calls, more time and many more tokens on every kind\" and explains why the Bl",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/evidence/review/REVIEW.md",
+   "line": 183,
+   "word": "many more",
+   "context": "practice. `ATTEMPTS.md` says the OntoKin route \"took more calls, more time and many more tokens on every kind\" and explains why the Blender route wa",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/evidence/review/REVIEW.md",
+   "line": 183,
+   "word": "beyond the 1.43 threshold",
+   "context": "s why the Blender route was quick. Section 10 says the practice ratio \"lies far beyond the 1.43 threshold\". That is the reading of the threshold that R006 removed fr",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 27,
+   "word": "better",
+   "context": "performs better, costs less or is more reliable than the other. Each hit is",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 27,
+   "word": "costs less",
+   "context": "performs better, costs less or is more reliable than the other. Each hit is read agains",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 27,
+   "word": "more reliable",
+   "context": "performs better, costs less or is more reliable than the other. Each hit is read against the table JUDGED b",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 325,
+   "word": "better",
+   "context": "CLAIM = re.compile(r\"\\b(better|worse|cheaper|costlier|faster|slower|more reliable|less rel",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 325,
+   "word": "worse",
+   "context": "CLAIM = re.compile(r\"\\b(better|worse|cheaper|costlier|faster|slower|more reliable|less reliable|",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 325,
+   "word": "cheaper",
+   "context": "CLAIM = re.compile(r\"\\b(better|worse|cheaper|costlier|faster|slower|more reliable|less reliable|outperfo",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 325,
+   "word": "costlier",
+   "context": "CLAIM = re.compile(r\"\\b(better|worse|cheaper|costlier|faster|slower|more reliable|less reliable|outperform\\w*|cos",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 325,
+   "word": "faster",
+   "context": "CLAIM = re.compile(r\"\\b(better|worse|cheaper|costlier|faster|slower|more reliable|less reliable|outperform\\w*|costs? (?:",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 325,
+   "word": "slower",
+   "context": "CLAIM = re.compile(r\"\\b(better|worse|cheaper|costlier|faster|slower|more reliable|less reliable|outperform\\w*|costs? (?:less|mo",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 325,
+   "word": "more reliable",
+   "context": "CLAIM = re.compile(r\"\\b(better|worse|cheaper|costlier|faster|slower|more reliable|less reliable|outperform\\w*|costs? (?:less|more)|\"",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 325,
+   "word": "less reliable",
+   "context": "AIM = re.compile(r\"\\b(better|worse|cheaper|costlier|faster|slower|more reliable|less reliable|outperform\\w*|costs? (?:less|more)|\"",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 325,
+   "word": "outperform",
+   "context": "le(r\"\\b(better|worse|cheaper|costlier|faster|slower|more reliable|less reliable|outperform\\w*|costs? (?:less|more)|\"",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 326,
+   "word": "more efficient",
+   "context": "r\"more efficient|less efficient|superior|inferior|more expensive|less expens",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 326,
+   "word": "less efficient",
+   "context": "r\"more efficient|less efficient|superior|inferior|more expensive|less expensive|easier|hard",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 326,
+   "word": "superior",
+   "context": "r\"more efficient|less efficient|superior|inferior|more expensive|less expensive|easier|harder|\"",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 326,
+   "word": "inferior",
+   "context": "r\"more efficient|less efficient|superior|inferior|more expensive|less expensive|easier|harder|\"",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 326,
+   "word": "more expensive",
+   "context": "r\"more efficient|less efficient|superior|inferior|more expensive|less expensive|easier|harder|\"",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 326,
+   "word": "less expensive",
+   "context": "r\"more efficient|less efficient|superior|inferior|more expensive|less expensive|easier|harder|\"",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 326,
+   "word": "easier",
+   "context": "r\"more efficient|less efficient|superior|inferior|more expensive|less expensive|easier|harder|\"",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 326,
+   "word": "harder",
+   "context": "efficient|less efficient|superior|inferior|more expensive|less expensive|easier|harder|\"",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 327,
+   "word": "less time",
+   "context": "r\"more (?:calls|time|tokens)|fewer (?:calls|tokens)|less time|many more|quicker|beyond the [0-9.]+ threshold)\\b\", re.I)",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 327,
+   "word": "many more",
+   "context": "r\"more (?:calls|time|tokens)|fewer (?:calls|tokens)|less time|many more|quicker|beyond the [0-9.]+ threshold)\\b\", re.I)",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 327,
+   "word": "quicker",
+   "context": "r\"more (?:calls|time|tokens)|fewer (?:calls|tokens)|less time|many more|quicker|beyond the [0-9.]+ threshold)\\b\", re.I)",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 332,
+   "word": "better",
+   "context": "(r\".\", r\"performs better, costs less or is more reliable\", \"the requirement's own wo",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 332,
+   "word": "costs less",
+   "context": "(r\".\", r\"performs better, costs less or is more reliable\", \"the requirement's own words (REQ-032",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 332,
+   "word": "more reliable",
+   "context": "(r\".\", r\"performs better, costs less or is more reliable\", \"the requirement's own words (REQ-032), quoted where this",
+   "judgement": "the requirement's own words (REQ-032), quoted where this search is described"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 333,
+   "word": "worse",
+   "context": "(r\".\", r\"new or worse|new or worsened\", \"the checks' rule (a test failure new or",
+   "judgement": "the checks' rule (a test failure new or worse than main's), not a route"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 333,
+   "word": "worse",
+   "context": "r\".\", r\"new or worse|new or worsened\", \"the checks' rule (a test failure new or worse than main's), not a route\"),",
+   "judgement": "the checks' rule (a test failure new or worse than main's), not a route"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 334,
+   "word": "cheaper",
+   "context": "(r\".\", r\"no cheaper route|states no judgement|no efficiency verdict\", \"says tha",
+   "judgement": "says that the practice analysis gives no such judgement"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 335,
+   "word": "better",
+   "context": "figures and says 'The practice is no measurement'; no route is said to perform better. Its sentence that the practice ratio 'lies far beyond the",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 335,
+   "word": "beyond the 1.43 threshold",
+   "context": "route is said to perform better. Its sentence that the practice ratio 'lies far beyond the 1.43 threshold' is read, in DECISION.md, as precision planning only (the s",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 336,
+   "word": "more calls",
+   "context": "(rf\"^{S}/WORKLOAD\\.md$\", r\"leave room for more calls\", \"the construction limit's headroom on its other measures,",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 364,
+   "word": "more efficient",
+   "context": "epair\": \"R006\", \"what\": \"evidence/ANALYSIS-PRACTICE.json stated 'Blender/Python more efficient' in its four efficiency tables, and T7 and T8 stated the ru",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 365,
+   "word": "more calls",
+   "context": "reviewer's finding F4\", \"what\": \"ATTEMPTS.md said that the OntoKin route 'took more calls, more time and many more tokens on every kind' on the pract",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 365,
+   "word": "more time",
+   "context": "finding F4\", \"what\": \"ATTEMPTS.md said that the OntoKin route 'took more calls, more time and many more tokens on every kind' on the practice cases;",
+   "judgement": "this search's own patterns"
+  },
+  {
+   "file": "docs/engineering/route-comparison-c284/records/closing.py",
+   "line": 365,
+   "word": "many more",
+   "context": "what\": \"ATTEMPTS.md said that the OntoKin route 'took more calls, more time and many more tokens on every kind' on the practice cases; it now gives t",
+   "judgement": "this search's own patterns"
+  }
+ ],
+ "unjudged": [],
+ "by_judgement": {
+  "says that the practice analysis gives no such judgement": 2,
+  "the adopted rule (byte-identical since c50fddd6): section 10 plans the pilot's precision from the practice figures and says 'The practice is no measurement'; no route is said to perform better. Its sentence that the practice ratio 'lies far beyond the 1.43 threshold' is read, in DECISION.md, as precision planning only (the separate reviewer's finding F4); the frozen text is not changed": 1,
+  "the adopted rule's conditional wording: how a measured result would be judged, not a result": 33,
+  "the analysis code's names of the rule's judgements, not a result": 29,
+  "the analysis specification's wording of the rule's tables and judgements, not a result": 2,
+  "the checks' rule (a test failure new or worse than main's), not a route": 3,
+  "the construction limit's headroom on its other measures, not a comparison of the routes": 1,
+  "the records' account of this search and of repair R006": 4,
+  "the requirement's own words (REQ-032), quoted where this search is described": 28,
+  "the separate review's record and the answer to it: their quotations of the passages the review found (F4) and their judgements of this search": 5,
+  "this search's own patterns": 27
+ },
+ "holds": true
+}

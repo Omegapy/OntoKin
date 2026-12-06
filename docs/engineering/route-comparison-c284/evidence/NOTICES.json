@@ -1,0 +1,184 @@
+{
+ "schema": "ontokin.c284.notices/1",
+ "rule": "Each long or visible run is announced to the owner in a message of its own just before it starts, and the notice's time is recorded (OWNER-DECISIONS.md, 'Long and visible runs'; REQ-030; memory-c281-notice-before-a-long-run-is-its-own-message). Times are UTC, from the session record.",
+ "runs": [
+  {
+   "id": "N000",
+   "run": "C283's unchanged regenerate.py at the base revision (TASK-004, BASELINE.json c283_regeneration)",
+   "notice_at": null,
+   "started_at": "2026-12-06T02:13:49Z",
+   "ended_at": "2026-12-06T02:15:05Z",
+   "miss": "The run was one that the owner's answer named, and it started without its notice. Found on 2026-12-06 at 02:38Z when the notices record was opened; reported to the owner in the session at that time. The run's result is unaffected; the condition was not met."
+  },
+  {
+   "id": "N001",
+   "run": "routes/ontokin/projects.py --assemble ../OntoKin-local/c284/ontokin-assembly-1 (TASK-011): both assemblies' scripted construction and the practice references with every judged check",
+   "notice_at": "2026-12-06T02:39:15Z",
+   "started_at": "2026-12-06T02:39:18Z",
+   "ended_at": "2026-12-06T02:39:27Z",
+   "result": "stopped by a fault of the script: the call of C279's counting harness passed the interface's edit arguments where the harness takes one change (KeyError 'value'); fixed in projects.py, run again as N002. The directory and its log are kept."
+  },
+  {
+   "id": "N002",
+   "run": "routes/ontokin/projects.py --assemble ../OntoKin-local/c284/ontokin-assembly-2 (TASK-011), after the fix of N001",
+   "notice_at": "2026-12-06T02:39:50Z",
+   "started_at": "2026-12-06T02:39:50Z",
+   "ended_at": "2026-12-06T02:40:34Z",
+   "result": "completed in 44 s; not passed: every lamp-post state with a solid of revolution failed T2 (the independent deviation bound 6.24 mm against 1.0 mm, from one division of each profile segment); every workbench state and every other row passed. The prepared lamp-post project's divisions were then set (ROUTE-PREPARATION.md) and the run repeated as N003.",
+   "notice_note": "Read back from the session record at the report (TASK-029): its message at 02:39:42Z says that the notice for the rerun follows, and the run's command began at 02:39:50Z; the session record does not keep the text of the notice itself, so its time is given as the command's start, as for N004 onwards. The placeholder 'read back from the session record at closing' stood here until then."
+  },
+  {
+   "id": "N003",
+   "run": "routes/blender/check_route.py --work ../OntoKin-local/c284/blender-route-1 (TASK-012: Blender 5.2.5 identity probe twice, each starting state built twice confined, validity tests), then routes/ontokin/projects.py --assemble ../OntoKin-local/c284/ontokin-assembly-3 (TASK-011)",
+   "notice_at": "2026-12-06T02:47:56Z",
+   "started_at": "2026-12-06T02:47:56Z",
+   "ended_at": "2026-12-06T02:52:21Z",
+   "result": "The Blender check ended at 02:48:18Z with exit 1, at its own record guard only: it refused to write BLENDER-ROUTE.json because a machine path would have been recorded (paths are now labelled; repeated as N004). The OntoKin assembly ended at 02:52:21Z and passed (242.8 s): every judged check in every start state and every practice reached state of both assemblies (ONTOKIN-ASSEMBLY.json).",
+   "notice_note": "Read back from the session record at the report (TASK-029): its last message before the run (02:47:46Z) names the fixes made before running, and the run's command began at 02:47:56Z; the session record does not keep the text of the notice itself, so its time is given as the command's start, as for N004 onwards. The placeholder 'read back from the session record at closing' stood here until then."
+  },
+  {
+   "id": "N004",
+   "run": "routes/blender/check_route.py --work ../OntoKin-local/c284/blender-route-2 (TASK-012), after the record guard of N003 was met by labelling paths",
+   "notice_at": "2026-12-06T02:54:10Z",
+   "notice_note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message.",
+   "started_at": "2026-12-06T02:54:10Z",
+   "ended_at": "2026-12-06T02:54:32Z",
+   "result": "passed in 22 s: the two identity probes agree and match C276's executable; each starting state of both assemblies built twice, byte-identically; both assembled starts match their specification (largest difference 0.00011 mm); every validity test refused with the part named; no helper or task word found in the route's parts (BLENDER-ROUTE.json, BLENDER-IDENTITY.json)."
+  },
+  {
+   "id": "N005",
+   "run": "runner/test_run_attempt.py (TASK-014): the runner's 18 tests with scripted stand-ins for the client on both routes (no model call), the Blender route building headless under its confinement",
+   "notice_at": "2026-12-06T03:10:05Z",
+   "notice_note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message.",
+   "started_at": "2026-12-06T03:10:05Z",
+   "ended_at": "2026-12-06T03:10:28Z",
+   "result": "17 of 18 passed in 23 s; the dry-run comparison of the two routes' commands also compared each test's own stand-in client path (argv[0]), which differs by construction. The test now compares the command after argv[0]; the 18 tests passed in 21 s when run again at once (a short run, not announced)."
+  },
+  {
+   "id": "N006",
+   "run": "scorer/practice_examples.py (TASK-017): the scorer's 16 named practice examples on both routes, 32 cases, carried out by a scripted client through each route's own server (no model call), the Blender route building headless under its confinement",
+   "notice_at": "2026-12-06T03:34:57Z",
+   "notice_note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message.",
+   "started_at": "2026-12-06T03:34:57Z",
+   "ended_at": "2026-12-06T03:36:18Z",
+   "result": "All 32 cases as declared (evidence/SCORER-TESTS.json, code revision 9bfe8a6a, nothing uncommitted in the scope at the run)."
+  },
+  {
+   "id": "N007",
+   "run": "references/run_references.py (TASK-018): the scripted references of all 20 tasks on both routes, 40 cases, the one permitted execution of the 10 scored variants; a scripted client through each route's own server (no model call), the Blender route building headless under its confinement",
+   "notice_at": "2026-12-06T03:40:06Z",
+   "notice_note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message.",
+   "started_at": "2026-12-06T03:40:06Z",
+   "ended_at": "2026-12-06T03:41:40Z",
+   "result": "All 40 cases passed (evidence/REFERENCES.json, code revision ba6c52de, nothing uncommitted in the scope at the run). A rehearsal on the 10 practice tasks only (20 cases, all passed) ran at 03:38:24Z-03:39:11Z (a short run on practice cases, not announced)."
+  },
+  {
+   "id": "N008",
+   "run": "checks/measures.py's car() alone (TASK-019, a development run): C283's construction and line of exercises of the car through C283's counting client, in process (no model call)",
+   "notice_at": "2026-12-06T03:46:39Z",
+   "notice_note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message.",
+   "started_at": "2026-12-06T03:46:39Z",
+   "ended_at": "2026-12-06T03:52:58Z",
+   "result": "Completed in 6 min 19 s: 26 actions, the largest request 98,870 operations (C283: 98,868), the cabin 193,140 triangles (C283: 193,140), every request and revision within the unchanged limits. Rehearsals of the route replays on the practice tasks only (03:45) found two faults of the new script, fixed before this run: a request label with a space, which the interface refuses as a request_id, and a comparison of a prefixed with a bare SHA-256."
+  },
+  {
+   "id": "N009",
+   "run": "checks/measures.py, the full measured run (TASK-019): the OntoKin references of all 20 tasks executed again under C283's counting client (the scored variants' second execution, for measurement only; no model), the Blender/Python reference times beside the server's bounds, and the car's construction and line again",
+   "notice_at": "2026-12-06T03:53:19Z",
+   "notice_note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message.",
+   "started_at": "2026-12-06T03:53:19Z",
+   "ended_at": "2026-12-06T03:59:58Z",
+   "result": "Passed in 6 min 39 s. Largest OntoKin request 23,449 operations (WB-P4) and 185.6 ms (WB-S4); every revision within the product's limits; every replay's final GLB equal to the reference run's; slowest Blender/Python build or submit 1.062 s; the car's largest request 98,870 operations (C283: 98,868) and the cabin 193,140 triangles (C283: 193,140); git diff of ontokin/ against 6baa9228 empty."
+  },
+  {
+   "id": "N010",
+   "run": "practice attempt P01: WB-P1 on the ontokin route (TASK-021), runner/run_attempt.py, claude-opus-5-5 at effort medium through Claude Code 2.1.332 on the owner's subscription",
+   "notice_at": "2026-12-06T04:05:23Z",
+   "notice_note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message.",
+   "started_at": "2026-12-06T04:05:23Z",
+   "ended_at": "2026-12-06T04:08:13Z",
+   "result": "end model_ended, 169.19 s, 36 tool calls, 937,721 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass'}; successful True"
+  },
+  {
+   "id": "N011",
+   "run": "practice attempt P02: WB-P1 on the blender route (TASK-021), runner/run_attempt.py, claude-opus-5-5 at effort medium through Claude Code 2.1.332 on the owner's subscription",
+   "notice_at": "2026-12-06T04:08:24Z",
+   "notice_note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message.",
+   "started_at": "2026-12-06T04:08:24Z",
+   "ended_at": "2026-12-06T04:08:37Z",
+   "result": "end model_ended, 11.55 s, 6 tool calls, 23,724 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass'}; successful True"
+  },
+  {
+   "id": "N012",
+   "run": "practice attempts P03: WB-P2 on the blender route (TASK-021), runner/run_attempt.py, claude-opus-5-5 at effort medium through Claude Code 2.1.332 on the owner's subscription; then P04: WB-P2 on the ontokin route",
+   "notice_at": "2026-12-06T04:08:55Z",
+   "notice_note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message.",
+   "started_at": "2026-12-06T04:08:55Z",
+   "ended_at": "2026-12-06T04:09:24Z",
+   "result": "P03: end model_ended, 6.48 s, 5 tool calls, 18,525 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass'}; successful True; P04: end model_ended, 20.3 s, 13 tool calls, 147,865 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass'}; successful True"
+  },
+  {
+   "id": "N013",
+   "run": "practice attempts P05: WB-P3 on the ontokin route (TASK-021), runner/run_attempt.py, claude-opus-5-5 at effort medium through Claude Code 2.1.332 on the owner's subscription; then P06: WB-P3 on the blender route; then P07: WB-P4 on the blender route; then P08: WB-P4 on the ontokin route; then P09: WB-P5 on the ontokin route; then P10: WB-P5 on the blender route",
+   "notice_at": "2026-12-06T04:09:44Z",
+   "notice_note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message.",
+   "started_at": "2026-12-06T04:09:44Z",
+   "ended_at": "2026-12-06T04:11:26Z",
+   "result": "P05: end model_ended, 23.07 s, 15 tool calls, 174,844 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass'}; successful True; P06: end model_ended, 6.7 s, 4 tool calls, 10,796 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass'}; successful True; P07: end model_ended, 9.94 s, 5 tool calls, 19,032 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass'}; successful True; P08: end model_ended, 28.53 s, 14 tool calls, 197,049 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass'}; successful True; P09: end model_ended, 18.95 s, 11 tool calls, 119,335 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass', 'recovery': 'pass'}; successful True; P10: end model_ended, 8.4 s, 6 tool calls, 15,257 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass', 'recovery': 'pass'}; successful True"
+  },
+  {
+   "id": "N014",
+   "run": "practice attempts P11: LP-P1 on the blender route (TASK-021), runner/run_attempt.py, claude-opus-5-5 at effort medium through Claude Code 2.1.332 on the owner's subscription; then P12: LP-P1 on the ontokin route; then P13: LP-P2 on the ontokin route; then P14: LP-P2 on the blender route; then P15: LP-P3 on the blender route; then P16: LP-P3 on the ontokin route; then P17: LP-P4 on the ontokin route; then P18: LP-P4 on the blender route; then P19: LP-P5 on the blender route; then P20: LP-P5 on the ontokin route",
+   "notice_at": "2026-12-06T04:11:48Z",
+   "notice_note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message.",
+   "started_at": "2026-12-06T04:11:48Z",
+   "ended_at": "2026-12-06T04:16:16Z",
+   "result": "P11: end model_ended, 10.13 s, 6 tool calls, 17,724 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass'}; successful True; P12: end model_ended, 100.13 s, 21 tool calls, 474,626 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass'}; successful True; P13: end model_ended, 15.82 s, 10 tool calls, 96,990 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass'}; successful True; P14: end model_ended, 5.62 s, 4 tool calls, 9,822 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass'}; successful True; P15: end model_ended, 7.35 s, 4 tool calls, 10,060 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass'}; successful True; P16: end model_ended, 12.84 s, 8 tool calls, 76,580 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass'}; successful True; P17: end model_ended, 68.62 s, 13 tool calls, 153,507 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass'}; successful True; P18: end model_ended, 9.1 s, 5 tool calls, 17,022 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass'}; successful True; P19: end model_ended, 9.66 s, 6 tool calls, 16,979 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass', 'recovery': 'pass'}; successful True; P20: end model_ended, 17.2 s, 11 tool calls, 112,313 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass', 'recovery': 'pass'}; successful True"
+  },
+  {
+   "id": "N015",
+   "run": "C283's unchanged regenerate.py at the candidate 494711e2 (TASK-027, PRESERVATION.json c283_regeneration), output ../OntoKin-local/c284/preservation/regenerate-2",
+   "notice_at": "2026-12-06T04:39:20Z",
+   "notice_note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message.",
+   "started_at": "2026-12-06T04:39:20Z",
+   "ended_at": "2026-12-06T04:40:35Z",
+   "result": "passed; judged GLB 3a2d575b…a6a5 and sidecar 4a2d08fc…73ff, as expected; REGENERATE.json byte-identical to the baseline run's (N000)"
+  },
+  {
+   "id": "N016",
+   "run": "tools/check_local.py (default core profile, --timeout 14400) at the candidate af00d6ce with C276_BLENDER at the pinned Blender 5.2.5, output ../OntoKin-local/c284/checks/driver-af00d6ce (TASK-028)",
+   "notice_at": "2026-12-06T04:46:25Z",
+   "notice_note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message.",
+   "started_at": "2026-12-06T04:46:25Z",
+   "ended_at": "2026-12-06T05:27:04Z",
+   "result": "exit 1: the unit suite failed on two tests, both main's own (evidence/CHECKS.json); every other step passed; source unchanged during the run"
+  },
+  {
+   "id": "N017",
+   "run": "C283's unchanged regenerate.py at the second freeze's candidate 47eb65db (C284-FREEZE-2 built from 7cdcff4d; TASK-027 after repair R006), output ../OntoKin-local/c284/preservation/regenerate-3",
+   "notice_at": "2026-12-06T05:30:10Z",
+   "notice_note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message.",
+   "started_at": "2026-12-06T05:30:10Z",
+   "ended_at": "2026-12-06T05:31:25Z",
+   "result": "passed; judged GLB 3a2d575b…a6a5 and sidecar 4a2d08fc…73ff; REGENERATE.json byte-identical to the baseline run's (N000)"
+  },
+  {
+   "id": "N018",
+   "run": "the separate reviewer's runs without a model (TASK-030), in its own worktree at cfcd0d1c with its own .venv: references/run_references.py --set practice (the 10 practice cases on both routes, headless Blender 5.2.5), scorer/practice_examples.py and the scorer's unit tests, the runner's and the boundary's tests, the analysis tests, the freeze and admission checks; outputs ../OntoKin-local/c284/review/",
+   "notice_at": "2026-12-06T05:42:52Z",
+   "notice_note": "One message of its own announced the reviewer's runs before the reviewer was started: N018, its runs without a model, and N019, up to four practice attempts. Its time is the one taken immediately after that message; the reviewer started at 05:43:46Z.",
+   "started_at": "2026-12-06T05:44:34Z",
+   "ended_at": "2026-12-06T05:54:16Z",
+   "result": "references 05:44:34Z-05:45:17Z, all 20 practice cases as recorded with identical GLBs; scorer practice examples 05:46:35Z-05:47:49Z, 32 of 32 as declared; runner tests 05:48:08Z-05:48:40Z (24), boundary tests 05:48:40Z-05:48:50Z and with the record 05:49:36Z-05:49:47Z (161 cases, held), analysis tests 05:54:12Z-05:54:16Z (12), none skipped (evidence/review/REVIEW.md)"
+  },
+  {
+   "id": "N019",
+   "run": "the separate reviewer's practice attempts R01: WB-P5 on the ontokin route (TASK-030), runner/run_attempt.py in its own worktree, claude-opus-5-5 at effort medium through Claude Code 2.1.332 on the owner's subscription; then R02: WB-P5 on the blender route",
+   "notice_at": "2026-12-06T05:42:52Z",
+   "notice_note": "One message of its own announced the reviewer's runs before the reviewer was started: N018, its runs without a model, and N019, up to four practice attempts. Its time is the one taken immediately after that message; the reviewer started at 05:43:46Z.",
+   "started_at": "2026-12-06T05:45:34Z",
+   "ended_at": "2026-12-06T05:46:26Z",
+   "result": "R01: end model_ended, 20.0 s, 13 tool calls, 132,264 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass', 'recovery': 'pass'}; successful True; R02: end model_ended, 7.89 s, 6 tool calls, 15,249 counted tokens; verdicts {'correctness': 'pass', 'geometry': 'pass', 'identity': 'pass', 'recovery': 'pass'}; successful True"
+  }
+ ]
+}

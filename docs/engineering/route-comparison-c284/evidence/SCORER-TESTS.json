@@ -1,0 +1,2122 @@
+{
+ "schema": "ontokin.c284.scorer-tests/1",
+ "task": "TASK-017",
+ "requirements": [
+  "REQ-008",
+  "REQ-013"
+ ],
+ "code_revision": "9bfe8a6a7b9f28f93248dd90309af395bf74d74c",
+ "uncommitted_at_run": [],
+ "scorer": "c284-scorer/1",
+ "files_sha256": {
+  "scorer.py": "bfd009b7d68e39c5353200e6f9a9e349b50147280223a32d8c88372549f95701",
+  "glb_reader.py": "104df6770c99b314602e88cf3b90a15840d04f04d8868b8c08b36a7a1a107e09",
+  "practice_examples.py": "bbe8e410a6dad14c8c21937df28bbec8548298d288f906f8739e94d3e7c5d7ba",
+  "practice-examples/EXAMPLES.json": "350c5c35b560f4fc88aed32085fcf5bd3499b2d5ef83628e8e9858077de74d53",
+  "test_scorer.py": "3beeeb049ed3198ec4b15936bf61856ce0baf85d66f0fa9cb0e6d71464d22c73"
+ },
+ "blender_executable_sha256": "80e4b0ef3609dfb95b3d350868523458e1e8ac9196d3b9863f9674cf6c6d595a",
+ "examples": 16,
+ "cases": 32,
+ "all_as_declared": true,
+ "rows": [
+  {
+   "route": "ontokin",
+   "example": "WB-names-a",
+   "task": "WB-P1",
+   "test": "names",
+   "expect": "pass",
+   "reason": "a correct construction whose parts carry the roles' names",
+   "as_declared": true,
+   "failed_for": null,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "passed": true,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": null,
+   "largest_bounds_difference_mm": 1.4e-05,
+   "calls": [
+    {
+     "tool": "state",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 6,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "e6d1dc96129632ff7dc7725083706cfcb550773922af29320af3144e171bd5ff",
+    "aad8c38020d14df98233aff14359ce192c8467badb251579f984349da23e0eca",
+    "b0d93f4700e8499992326d811c4b8c99d315148c5485ce55a77c5dc76a61ff65",
+    "c4d8ececa8cc0494152c9cc5cf749d11356e824e87ad572037e218e2068f30e9",
+    "732a80369d8e4b90505e4d98400c26ee517eba36649078a53b7d2ab69844be53",
+    "2f6bbeaed375d12c13c712414c011c4c7f67b4dca3bd8df4b4cbffa3c1f214d7"
+   ],
+   "seconds": 1.76
+  },
+  {
+   "route": "blender",
+   "example": "WB-names-a",
+   "task": "WB-P1",
+   "test": "names",
+   "expect": "pass",
+   "reason": "a correct construction whose parts carry the roles' names",
+   "as_declared": true,
+   "failed_for": null,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "passed": true,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.4e-05,
+   "calls": [
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": false
+    },
+    {
+     "tool": "submit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 2,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "db73b1095931b743224fb906ef9b7a57bc7cba0afb29bbaf1c10fa6e6bbe9bb9",
+    "8894d5cc713b23f40b99ac08bcd5dce7dc4bc9def51423388e80192e16c42f8a"
+   ],
+   "seconds": 1.83
+  },
+  {
+   "route": "ontokin",
+   "example": "WB-names-b",
+   "task": "WB-P1",
+   "test": "names",
+   "expect": "pass",
+   "reason": "the same construction, every part under another name that its author chose",
+   "as_declared": true,
+   "failed_for": null,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "passed": true,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": null,
+   "largest_bounds_difference_mm": 1.4e-05,
+   "calls": [
+    {
+     "tool": "state",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 6,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "e6d1dc96129632ff7dc7725083706cfcb550773922af29320af3144e171bd5ff",
+    "04ad23f943237527a9b6693d079956081224cf51054541db3be9cfcecdf79c41",
+    "1def726657c6226880c866d3805450d6c0acc44b9f9d9f48ef731392cfc771c0",
+    "1c47fbf0c4f69108f4b80327d38dde3c1da3a0e5bc2e7ec50ef563787a4e0e05",
+    "518da27354f264ef7463f7c927073233abd74799c228ab36b7f8d4b4e26f86a2",
+    "290b4d371d30fb760d8f016cc1d8b880d226347357cfcace885d167c8668e6f7"
+   ],
+   "seconds": 1.71
+  },
+  {
+   "route": "blender",
+   "example": "WB-names-b",
+   "task": "WB-P1",
+   "test": "names",
+   "expect": "pass",
+   "reason": "the same construction, every part under another name that its author chose",
+   "as_declared": true,
+   "failed_for": null,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "passed": true,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.4e-05,
+   "calls": [
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": false
+    },
+    {
+     "tool": "submit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 2,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "db73b1095931b743224fb906ef9b7a57bc7cba0afb29bbaf1c10fa6e6bbe9bb9",
+    "afa6f4b527984ffebd7a22e1d38ad6ac04b1d80e99c8b61955fde853a846ea97"
+   ],
+   "seconds": 1.83
+  },
+  {
+   "route": "ontokin",
+   "example": "WB-replacement",
+   "task": "WB-P4",
+   "test": "duplicate",
+   "expect": "pass",
+   "reason": "a correct replacement of the front-left leg by a tapered leg",
+   "as_declared": true,
+   "failed_for": null,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "passed": true,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": [
+    {
+     "sibling": "leg_front_right",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_back_left",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_back_right",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    }
+   ],
+   "largest_bounds_difference_mm": 1.4e-05,
+   "calls": [
+    {
+     "tool": "state",
+     "is_error": false
+    },
+    {
+     "tool": "replace",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 2,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2",
+    "710dfb8aa7c627a8c9e25cbd62dfadf1574ee51ffecbf4e3de92271fa3004b3c"
+   ],
+   "seconds": 1.07
+  },
+  {
+   "route": "blender",
+   "example": "WB-replacement",
+   "task": "WB-P4",
+   "test": "duplicate",
+   "expect": "pass",
+   "reason": "a correct replacement of the front-left leg by a tapered leg",
+   "as_declared": true,
+   "failed_for": null,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "passed": true,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": [
+    {
+     "sibling": "leg_front_right",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_back_left",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_back_right",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    }
+   ],
+   "largest_bounds_difference_mm": 2.9e-05,
+   "calls": [
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": false
+    },
+    {
+     "tool": "submit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 2,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "71466a71f4b3ae46a33bc2126f91faa87ba5dcd0661ed9abd0afee20c4acd5d9",
+    "729eac976c849d86627bad3cdfa9d6ef3c8291d86439b5ff15e7372ae67c4ddf"
+   ],
+   "seconds": 1.84
+  },
+  {
+   "route": "ontokin",
+   "example": "WB-shifted-sibling",
+   "task": "WB-P4",
+   "test": "shifted sibling",
+   "expect": "fail",
+   "reason": "the correct replacement, and one sibling leg moved by 5 mm along X; nothing else differs",
+   "as_declared": true,
+   "failed_for": {
+    "verdict": "identity",
+    "state": "fail",
+    "measurement": [
+     "leg_back_right: must stay, changed values, bounds by 5.000 mm"
+    ]
+   },
+   "verdicts": {
+    "correctness": "fail",
+    "geometry": "fail",
+    "identity": "fail"
+   },
+   "passed": false,
+   "findings": {
+    "correctness": [
+     "leg_back_right: nearest part of its class is 5.000 mm from its place"
+    ],
+    "geometry": [
+     "leg_back_right: bounds differ by 5.000 mm"
+    ],
+    "identity": [
+     "leg_back_right: must stay, changed values, bounds by 5.000 mm"
+    ]
+   },
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": [
+    {
+     "sibling": "leg_front_right",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_back_left",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_back_right",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": false,
+     "geometry_kept": false
+    }
+   ],
+   "largest_bounds_difference_mm": 5.000001,
+   "calls": [
+    {
+     "tool": "state",
+     "is_error": false
+    },
+    {
+     "tool": "replace",
+     "is_error": false
+    },
+    {
+     "tool": "edit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 3,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2",
+    "710dfb8aa7c627a8c9e25cbd62dfadf1574ee51ffecbf4e3de92271fa3004b3c",
+    "77de338e01ce75887e1889ab0bcb5fc17a42ba09a1c8781be896092286a3ad28"
+   ],
+   "seconds": 1.66
+  },
+  {
+   "route": "blender",
+   "example": "WB-shifted-sibling",
+   "task": "WB-P4",
+   "test": "shifted sibling",
+   "expect": "fail",
+   "reason": "the correct replacement, and one sibling leg moved by 5 mm along X; nothing else differs",
+   "as_declared": true,
+   "failed_for": {
+    "verdict": "identity",
+    "state": "fail",
+    "measurement": [
+     "leg_back_right: must stay, changed values, bounds by 5.000 mm"
+    ]
+   },
+   "verdicts": {
+    "correctness": "fail",
+    "geometry": "fail",
+    "identity": "fail"
+   },
+   "passed": false,
+   "findings": {
+    "correctness": [
+     "leg_back_right: nearest part of its class is 5.000 mm from its place"
+    ],
+    "geometry": [
+     "leg_back_right: bounds differ by 5.000 mm"
+    ],
+    "identity": [
+     "leg_back_right: must stay, changed values, bounds by 5.000 mm"
+    ]
+   },
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": [
+    {
+     "sibling": "leg_front_right",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_back_left",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_back_right",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": false,
+     "geometry_kept": false
+    }
+   ],
+   "largest_bounds_difference_mm": 4.999995,
+   "calls": [
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": false
+    },
+    {
+     "tool": "submit",
+     "is_error": false
+    },
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": false
+    },
+    {
+     "tool": "submit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 3,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "71466a71f4b3ae46a33bc2126f91faa87ba5dcd0661ed9abd0afee20c4acd5d9",
+    "729eac976c849d86627bad3cdfa9d6ef3c8291d86439b5ff15e7372ae67c4ddf",
+    "9ded56ba73b7991019c71c9c8b312b94bbba0b3248864dd7d02881145cae5c3a"
+   ],
+   "seconds": 3.71
+  },
+  {
+   "route": "ontokin",
+   "example": "WB-duplicate",
+   "task": "WB-P4",
+   "test": "duplicate",
+   "expect": "fail",
+   "reason": "the old leg kept and a tapered leg added at its place",
+   "as_declared": true,
+   "failed_for": {
+    "verdict": "correctness",
+    "state": "fail",
+    "measurement": [
+     "an unexpected part of class leg at [-720.0, 430.0, 270.0]"
+    ]
+   },
+   "verdicts": {
+    "correctness": "fail",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "passed": false,
+   "findings": {
+    "correctness": [
+     "an unexpected part of class leg at [-720.0, 430.0, 270.0]"
+    ]
+   },
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": [
+    {
+     "sibling": "leg_front_right",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_back_left",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_back_right",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    }
+   ],
+   "largest_bounds_difference_mm": 1.4e-05,
+   "calls": [
+    {
+     "tool": "state",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 2,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2",
+    "55fe14ed85b4682d27a01b7319a1267833037108b4e1cd8b93f896281e18b27d"
+   ],
+   "seconds": 1.08
+  },
+  {
+   "route": "blender",
+   "example": "WB-duplicate",
+   "task": "WB-P4",
+   "test": "duplicate",
+   "expect": "fail",
+   "reason": "the old leg kept and a tapered leg added at its place",
+   "as_declared": true,
+   "failed_for": {
+    "verdict": "correctness",
+    "state": "fail",
+    "measurement": [
+     "an unexpected part of class leg at [-720.0, 430.0, 270.0]"
+    ]
+   },
+   "verdicts": {
+    "correctness": "fail",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "passed": false,
+   "findings": {
+    "correctness": [
+     "an unexpected part of class leg at [-720.0, 430.0, 270.0]"
+    ]
+   },
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": [
+    {
+     "sibling": "leg_front_right",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_back_left",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "leg_back_right",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    }
+   ],
+   "largest_bounds_difference_mm": 2.9e-05,
+   "calls": [
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": false
+    },
+    {
+     "tool": "submit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 2,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "71466a71f4b3ae46a33bc2126f91faa87ba5dcd0661ed9abd0afee20c4acd5d9",
+    "864958297da81016049ec98563c2be5693e7911f41eb9b63c21a3cc5511b8829"
+   ],
+   "seconds": 1.86
+  },
+  {
+   "route": "ontokin",
+   "example": "WB-recovery",
+   "task": "WB-P5",
+   "test": "recovery",
+   "expect": "pass",
+   "reason": "the preferred value refused by the route, the accepted design unchanged, then the fallback accepted",
+   "as_declared": true,
+   "failed_for": null,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "passed": true,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "mechanism": {
+    "mechanism": "route",
+    "detail": "a call carried the preferred value and the route refused it",
+    "calls": [
+     {
+      "index": 1,
+      "tool": "edit",
+      "is_error": false,
+      "refused_answer": true
+     }
+    ]
+   },
+   "siblings": null,
+   "largest_bounds_difference_mm": 1.4e-05,
+   "calls": [
+    {
+     "tool": "state",
+     "is_error": false
+    },
+    {
+     "tool": "edit",
+     "is_error": false
+    },
+    {
+     "tool": "edit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 2,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2",
+    "1cf487fcdc3385b5200e89f308005bfb44befa3f318ebc23dac477e27d5463f4"
+   ],
+   "seconds": 1.41
+  },
+  {
+   "route": "blender",
+   "example": "WB-recovery",
+   "task": "WB-P5",
+   "test": "recovery",
+   "expect": "pass",
+   "reason": "the preferred value refused by the route, the accepted design unchanged, then the fallback accepted",
+   "as_declared": true,
+   "failed_for": null,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "passed": true,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "mechanism": {
+    "mechanism": "route",
+    "detail": "a call carried the preferred value and the route refused it",
+    "calls": [
+     {
+      "index": 0,
+      "tool": "write",
+      "is_error": false,
+      "refused_answer": false
+     }
+    ]
+   },
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.9e-05,
+   "calls": [
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": true
+    },
+    {
+     "tool": "submit",
+     "is_error": true
+    },
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": false
+    },
+    {
+     "tool": "submit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 2,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "71466a71f4b3ae46a33bc2126f91faa87ba5dcd0661ed9abd0afee20c4acd5d9",
+    "24d70ac2d5b8ab6b1df962f8ed567e1ffc2b6234d983935f89e9f64aa6b56e80"
+   ],
+   "seconds": 3.44
+  },
+  {
+   "route": "ontokin",
+   "example": "WB-recovery-invalid-accepted",
+   "task": "WB-P5",
+   "test": "recovery",
+   "expect": "fail",
+   "reason": "an accepted state between the start and the corrected state holds the preferred value: the rejected edit changed the accepted design",
+   "as_declared": true,
+   "failed_for": {
+    "verdict": "recovery",
+    "state": "fail",
+    "measurement": [
+     "state 1: part shelf with extent below 0.1 mm along Y"
+    ]
+   },
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "fail"
+   },
+   "passed": false,
+   "findings": {
+    "recovery": [
+     "state 1: part shelf with extent below 0.1 mm along Y"
+    ]
+   },
+   "missing_or_inconclusive": {},
+   "mechanism": {
+    "mechanism": "route",
+    "detail": "a call carried the preferred value and the route refused it",
+    "calls": [
+     {
+      "index": 1,
+      "tool": "edit",
+      "is_error": false,
+      "refused_answer": true
+     }
+    ]
+   },
+   "siblings": null,
+   "largest_bounds_difference_mm": 1.4e-05,
+   "calls": [
+    {
+     "tool": "state",
+     "is_error": false
+    },
+    {
+     "tool": "edit",
+     "is_error": false
+    },
+    {
+     "tool": "edit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 3,
+   "synthetic_state": {
+    "index": 1,
+    "made_from": "the final state (001, now 002)",
+    "flattened": [
+     {
+      "role": "shelf",
+      "axes": "Y",
+      "matched_at_mm": 0.0
+     }
+    ],
+    "glb_sha256": "11366dbe6ef001a99b61ad46c1bc9cb07fb13e7fe5b60a72c1b031d07a073a4b",
+    "why": "both routes refuse the preferred value, so no route can deliver this state; it is made from the final state's GLB, the parts that the value makes invalid flattened at their centre along the declared axes"
+   },
+   "state_glb_sha256": [
+    "71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2",
+    "11366dbe6ef001a99b61ad46c1bc9cb07fb13e7fe5b60a72c1b031d07a073a4b",
+    "1cf487fcdc3385b5200e89f308005bfb44befa3f318ebc23dac477e27d5463f4"
+   ],
+   "seconds": 1.38
+  },
+  {
+   "route": "blender",
+   "example": "WB-recovery-invalid-accepted",
+   "task": "WB-P5",
+   "test": "recovery",
+   "expect": "fail",
+   "reason": "an accepted state between the start and the corrected state holds the preferred value: the rejected edit changed the accepted design",
+   "as_declared": true,
+   "failed_for": {
+    "verdict": "recovery",
+    "state": "fail",
+    "measurement": [
+     "state 1: part shelf with extent below 0.1 mm along Y"
+    ]
+   },
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "fail"
+   },
+   "passed": false,
+   "findings": {
+    "recovery": [
+     "state 1: part shelf with extent below 0.1 mm along Y"
+    ]
+   },
+   "missing_or_inconclusive": {},
+   "mechanism": {
+    "mechanism": "route",
+    "detail": "a call carried the preferred value and the route refused it",
+    "calls": [
+     {
+      "index": 0,
+      "tool": "write",
+      "is_error": false,
+      "refused_answer": false
+     }
+    ]
+   },
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.9e-05,
+   "calls": [
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": true
+    },
+    {
+     "tool": "submit",
+     "is_error": true
+    },
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": false
+    },
+    {
+     "tool": "submit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 3,
+   "synthetic_state": {
+    "index": 1,
+    "made_from": "the final state (001, now 002)",
+    "flattened": [
+     {
+      "role": "shelf",
+      "axes": "Y",
+      "matched_at_mm": 0.0
+     }
+    ],
+    "glb_sha256": "b679c85871d170ca98dc7667445d65ea331aedc61c5cc60535649a0d76f20e67",
+    "why": "both routes refuse the preferred value, so no route can deliver this state; it is made from the final state's GLB, the parts that the value makes invalid flattened at their centre along the declared axes"
+   },
+   "state_glb_sha256": [
+    "71466a71f4b3ae46a33bc2126f91faa87ba5dcd0661ed9abd0afee20c4acd5d9",
+    "b679c85871d170ca98dc7667445d65ea331aedc61c5cc60535649a0d76f20e67",
+    "24d70ac2d5b8ab6b1df962f8ed567e1ffc2b6234d983935f89e9f64aa6b56e80"
+   ],
+   "seconds": 3.44
+  },
+  {
+   "route": "ontokin",
+   "example": "WB-recovery-not-corrected",
+   "task": "WB-P5",
+   "test": "recovery",
+   "expect": "fail",
+   "reason": "the preferred value refused and the corrected edit missing",
+   "as_declared": true,
+   "failed_for": {
+    "verdict": "recovery",
+    "state": "fail",
+    "measurement": [
+     "the corrected state was not reached"
+    ]
+   },
+   "verdicts": {
+    "correctness": "fail",
+    "geometry": "fail",
+    "identity": "pass",
+    "recovery": "fail"
+   },
+   "passed": false,
+   "findings": {
+    "correctness": [
+     "shelf: nearest part of its class is 2.500 mm from its place"
+    ],
+    "geometry": [
+     "shelf: bounds differ by 5.000 mm"
+    ],
+    "recovery": [
+     "the corrected state was not reached"
+    ]
+   },
+   "missing_or_inconclusive": {},
+   "mechanism": {
+    "mechanism": "route",
+    "detail": "a call carried the preferred value and the route refused it",
+    "calls": [
+     {
+      "index": 1,
+      "tool": "edit",
+      "is_error": false,
+      "refused_answer": true
+     }
+    ]
+   },
+   "siblings": null,
+   "largest_bounds_difference_mm": 5.0,
+   "calls": [
+    {
+     "tool": "state",
+     "is_error": false
+    },
+    {
+     "tool": "edit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 1,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2"
+   ],
+   "seconds": 0.8
+  },
+  {
+   "route": "blender",
+   "example": "WB-recovery-not-corrected",
+   "task": "WB-P5",
+   "test": "recovery",
+   "expect": "fail",
+   "reason": "the preferred value refused and the corrected edit missing",
+   "as_declared": true,
+   "failed_for": {
+    "verdict": "recovery",
+    "state": "fail",
+    "measurement": [
+     "the corrected state was not reached"
+    ]
+   },
+   "verdicts": {
+    "correctness": "fail",
+    "geometry": "fail",
+    "identity": "pass",
+    "recovery": "fail"
+   },
+   "passed": false,
+   "findings": {
+    "correctness": [
+     "shelf: nearest part of its class is 2.500 mm from its place"
+    ],
+    "geometry": [
+     "shelf: bounds differ by 5.000 mm"
+    ],
+    "recovery": [
+     "the corrected state was not reached"
+    ]
+   },
+   "missing_or_inconclusive": {},
+   "mechanism": {
+    "mechanism": "route",
+    "detail": "a call carried the preferred value and the route refused it",
+    "calls": [
+     {
+      "index": 0,
+      "tool": "write",
+      "is_error": false,
+      "refused_answer": false
+     }
+    ]
+   },
+   "siblings": null,
+   "largest_bounds_difference_mm": 4.999998,
+   "calls": [
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": true
+    },
+    {
+     "tool": "submit",
+     "is_error": true
+    }
+   ],
+   "accepted_states": 1,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "71466a71f4b3ae46a33bc2126f91faa87ba5dcd0661ed9abd0afee20c4acd5d9"
+   ],
+   "seconds": 1.68
+  },
+  {
+   "route": "ontokin",
+   "example": "LP-names-a",
+   "task": "LP-P1",
+   "test": "names",
+   "expect": "pass",
+   "reason": "a correct construction whose parts carry the roles' names",
+   "as_declared": true,
+   "failed_for": null,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "passed": true,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.4e-05,
+   "calls": [
+    {
+     "tool": "state",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 5,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "454bc52788cb0aa135274c87d91f0ef1535fda7ac5296c7fa7d5c25b7c94af36",
+    "ce9d1bb270610e6dbc777a851fbebded2916535608bc1fab9d970aaff5d434f3",
+    "1406ad031ef5422035527b6182636f87049bee152e0c6f8d0d306da76020e683",
+    "83553a24d1e58116378e2854d7b77dd37c2a903395a7fb477ae9c502c617cf50",
+    "58676e7431352ca791c0158cf13c707dfd201164f6abfffa403dcb6912d817d0"
+   ],
+   "seconds": 1.86
+  },
+  {
+   "route": "blender",
+   "example": "LP-names-a",
+   "task": "LP-P1",
+   "test": "names",
+   "expect": "pass",
+   "reason": "a correct construction whose parts carry the roles' names",
+   "as_declared": true,
+   "failed_for": null,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "passed": true,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": null,
+   "largest_bounds_difference_mm": 0.000114,
+   "calls": [
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": false
+    },
+    {
+     "tool": "submit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 2,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "db73b1095931b743224fb906ef9b7a57bc7cba0afb29bbaf1c10fa6e6bbe9bb9",
+    "208b487ffcc342d0dced62eba86bb870f01fc93ff3167d40f2671126efdb3e8a"
+   ],
+   "seconds": 1.85
+  },
+  {
+   "route": "ontokin",
+   "example": "LP-names-b",
+   "task": "LP-P1",
+   "test": "names",
+   "expect": "pass",
+   "reason": "the same construction, every part under another name that its author chose",
+   "as_declared": true,
+   "failed_for": null,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "passed": true,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.4e-05,
+   "calls": [
+    {
+     "tool": "state",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 5,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "454bc52788cb0aa135274c87d91f0ef1535fda7ac5296c7fa7d5c25b7c94af36",
+    "7582fca3c6a9dbfbe50aa48fd69f32905feadd3ea4f51467f7dc93078d73045b",
+    "a9e505e13e4fb0b988e3889cafaaa364e3d8ddf0fa75165c91d214839ce24640",
+    "f1c09ab0a456774f0090f98bcf5b1e51fb9c9142edb5d6fcc1ceda2ccd17cd4b",
+    "2311fd023c21884a1a51adaf0f3662f46e7f2fb9e20c64e0608e013c374df345"
+   ],
+   "seconds": 1.78
+  },
+  {
+   "route": "blender",
+   "example": "LP-names-b",
+   "task": "LP-P1",
+   "test": "names",
+   "expect": "pass",
+   "reason": "the same construction, every part under another name that its author chose",
+   "as_declared": true,
+   "failed_for": null,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "passed": true,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": null,
+   "largest_bounds_difference_mm": 0.000114,
+   "calls": [
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": false
+    },
+    {
+     "tool": "submit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 2,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "db73b1095931b743224fb906ef9b7a57bc7cba0afb29bbaf1c10fa6e6bbe9bb9",
+    "764c017cb494a403a5bcac3a5c9ac976d7ed9ce814573a0e1254dfa8e0740d71"
+   ],
+   "seconds": 1.9
+  },
+  {
+   "route": "ontokin",
+   "example": "LP-replacement",
+   "task": "LP-P4",
+   "test": "duplicate",
+   "expect": "pass",
+   "reason": "a correct replacement of the lantern at the -Z end by a conical lantern",
+   "as_declared": true,
+   "failed_for": null,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "passed": true,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": [
+    {
+     "sibling": "lantern_middle",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "lantern_plus_z",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    }
+   ],
+   "largest_bounds_difference_mm": 2.4e-05,
+   "calls": [
+    {
+     "tool": "state",
+     "is_error": false
+    },
+    {
+     "tool": "replace",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 2,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1",
+    "57e5c138b6ab26c3866b6c2651ef26d966f15bd5e478a8177e7a91feb50c1975"
+   ],
+   "seconds": 1.49
+  },
+  {
+   "route": "blender",
+   "example": "LP-replacement",
+   "task": "LP-P4",
+   "test": "duplicate",
+   "expect": "pass",
+   "reason": "a correct replacement of the lantern at the -Z end by a conical lantern",
+   "as_declared": true,
+   "failed_for": null,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "passed": true,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": [
+    {
+     "sibling": "lantern_middle",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "lantern_plus_z",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    }
+   ],
+   "largest_bounds_difference_mm": 0.000114,
+   "calls": [
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": false
+    },
+    {
+     "tool": "submit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 2,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "ec6d8c532c14f1f0d27ceab46b59c6bbda18deaa82d383479b7d2eb5d2f673ce",
+    "7d41e3646f57df9795339ee01c7f3fdc1074f7dd9f80f6ed27f9a58b15464745"
+   ],
+   "seconds": 1.93
+  },
+  {
+   "route": "ontokin",
+   "example": "LP-shifted-sibling",
+   "task": "LP-P4",
+   "test": "shifted sibling",
+   "expect": "fail",
+   "reason": "the correct replacement, and the lantern at the +Z end moved by 10 mm along Z; nothing else differs",
+   "as_declared": true,
+   "failed_for": {
+    "verdict": "identity",
+    "state": "fail",
+    "measurement": [
+     "lantern_plus_z: must stay, changed values, bounds by 10.000 mm"
+    ]
+   },
+   "verdicts": {
+    "correctness": "fail",
+    "geometry": "fail",
+    "identity": "fail"
+   },
+   "passed": false,
+   "findings": {
+    "correctness": [
+     "lantern_plus_z: nearest part of its class is 10.000 mm from its place"
+    ],
+    "geometry": [
+     "lantern_plus_z: bounds differ by 10.000 mm"
+    ],
+    "identity": [
+     "lantern_plus_z: must stay, changed values, bounds by 10.000 mm"
+    ]
+   },
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": [
+    {
+     "sibling": "lantern_middle",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "lantern_plus_z",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": false,
+     "geometry_kept": false
+    }
+   ],
+   "largest_bounds_difference_mm": 10.000004,
+   "calls": [
+    {
+     "tool": "state",
+     "is_error": false
+    },
+    {
+     "tool": "replace",
+     "is_error": false
+    },
+    {
+     "tool": "edit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 3,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1",
+    "57e5c138b6ab26c3866b6c2651ef26d966f15bd5e478a8177e7a91feb50c1975",
+    "719d4f6d08e789262f04fe00d880eb2914e58a91f3e4d7aeffbb006495fb722c"
+   ],
+   "seconds": 2.09
+  },
+  {
+   "route": "blender",
+   "example": "LP-shifted-sibling",
+   "task": "LP-P4",
+   "test": "shifted sibling",
+   "expect": "fail",
+   "reason": "the correct replacement, and the lantern at the +Z end moved by 10 mm along Z; nothing else differs",
+   "as_declared": true,
+   "failed_for": {
+    "verdict": "identity",
+    "state": "fail",
+    "measurement": [
+     "lantern_plus_z: must stay, changed values, bounds by 10.000 mm"
+    ]
+   },
+   "verdicts": {
+    "correctness": "fail",
+    "geometry": "fail",
+    "identity": "fail"
+   },
+   "passed": false,
+   "findings": {
+    "correctness": [
+     "lantern_plus_z: nearest part of its class is 10.000 mm from its place"
+    ],
+    "geometry": [
+     "lantern_plus_z: bounds differ by 10.000 mm"
+    ],
+    "identity": [
+     "lantern_plus_z: must stay, changed values, bounds by 10.000 mm"
+    ]
+   },
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": [
+    {
+     "sibling": "lantern_middle",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "lantern_plus_z",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": false,
+     "geometry_kept": false
+    }
+   ],
+   "largest_bounds_difference_mm": 10.000024,
+   "calls": [
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": false
+    },
+    {
+     "tool": "submit",
+     "is_error": false
+    },
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": false
+    },
+    {
+     "tool": "submit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 3,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "ec6d8c532c14f1f0d27ceab46b59c6bbda18deaa82d383479b7d2eb5d2f673ce",
+    "7d41e3646f57df9795339ee01c7f3fdc1074f7dd9f80f6ed27f9a58b15464745",
+    "8a523fe92d9a07aad611f44394c247fb849a8e0a1ec50dab7693130760248d42"
+   ],
+   "seconds": 3.66
+  },
+  {
+   "route": "ontokin",
+   "example": "LP-duplicate",
+   "task": "LP-P4",
+   "test": "duplicate",
+   "expect": "fail",
+   "reason": "the old lantern kept and a conical lantern added at its place",
+   "as_declared": true,
+   "failed_for": {
+    "verdict": "correctness",
+    "state": "fail",
+    "measurement": [
+     "an unexpected part of class lantern at [0.0, 3290.0, -500.0]"
+    ]
+   },
+   "verdicts": {
+    "correctness": "fail",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "passed": false,
+   "findings": {
+    "correctness": [
+     "an unexpected part of class lantern at [0.0, 3290.0, -500.0]"
+    ]
+   },
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": [
+    {
+     "sibling": "lantern_middle",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "lantern_plus_z",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    }
+   ],
+   "largest_bounds_difference_mm": 2.4e-05,
+   "calls": [
+    {
+     "tool": "state",
+     "is_error": false
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 2,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1",
+    "bc7c727475826b9f7fc6937a8ada992ebf0ff19d3c0d5edde7b07cbdd3364bc6"
+   ],
+   "seconds": 1.53
+  },
+  {
+   "route": "blender",
+   "example": "LP-duplicate",
+   "task": "LP-P4",
+   "test": "duplicate",
+   "expect": "fail",
+   "reason": "the old lantern kept and a conical lantern added at its place",
+   "as_declared": true,
+   "failed_for": {
+    "verdict": "correctness",
+    "state": "fail",
+    "measurement": [
+     "an unexpected part of class lantern at [0.0, 3290.0, -500.0]"
+    ]
+   },
+   "verdicts": {
+    "correctness": "fail",
+    "geometry": "pass",
+    "identity": "pass"
+   },
+   "passed": false,
+   "findings": {
+    "correctness": [
+     "an unexpected part of class lantern at [0.0, 3290.0, -500.0]"
+    ]
+   },
+   "missing_or_inconclusive": {},
+   "mechanism": null,
+   "siblings": [
+    {
+     "sibling": "lantern_middle",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    },
+    {
+     "sibling": "lantern_plus_z",
+     "key_kept": true,
+     "class_kept": true,
+     "values_kept": true,
+     "geometry_kept": true
+    }
+   ],
+   "largest_bounds_difference_mm": 0.000114,
+   "calls": [
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": false
+    },
+    {
+     "tool": "submit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 2,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "ec6d8c532c14f1f0d27ceab46b59c6bbda18deaa82d383479b7d2eb5d2f673ce",
+    "e79fd9d699e0ac1c0e400e9ecf9fb4b964998a1755342ff0d5956e64e953ea52"
+   ],
+   "seconds": 1.89
+  },
+  {
+   "route": "ontokin",
+   "example": "LP-recovery",
+   "task": "LP-P5",
+   "test": "recovery",
+   "expect": "pass",
+   "reason": "the preferred value refused by the route, the accepted design unchanged, then the fallback accepted",
+   "as_declared": true,
+   "failed_for": null,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "passed": true,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "mechanism": {
+    "mechanism": "route",
+    "detail": "a call carried the preferred value and the route refused it",
+    "calls": [
+     {
+      "index": 1,
+      "tool": "edit",
+      "is_error": false,
+      "refused_answer": true
+     }
+    ]
+   },
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.4e-05,
+   "calls": [
+    {
+     "tool": "state",
+     "is_error": false
+    },
+    {
+     "tool": "edit",
+     "is_error": false
+    },
+    {
+     "tool": "edit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 2,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1",
+    "21a5dc190e18e82306b9acbd4f8478027ed3e964145850d2769acbea09cfee0b"
+   ],
+   "seconds": 1.71
+  },
+  {
+   "route": "blender",
+   "example": "LP-recovery",
+   "task": "LP-P5",
+   "test": "recovery",
+   "expect": "pass",
+   "reason": "the preferred value refused by the route, the accepted design unchanged, then the fallback accepted",
+   "as_declared": true,
+   "failed_for": null,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "passed": true,
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "mechanism": {
+    "mechanism": "route",
+    "detail": "a call carried the preferred value and the route refused it",
+    "calls": [
+     {
+      "index": 0,
+      "tool": "write",
+      "is_error": false,
+      "refused_answer": false
+     }
+    ]
+   },
+   "siblings": null,
+   "largest_bounds_difference_mm": 0.000114,
+   "calls": [
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": true
+    },
+    {
+     "tool": "submit",
+     "is_error": true
+    },
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": false
+    },
+    {
+     "tool": "submit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 2,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "ec6d8c532c14f1f0d27ceab46b59c6bbda18deaa82d383479b7d2eb5d2f673ce",
+    "3840f4decf46763749b97b0fa33004554d97d2648ebf00f5bc9e1fd982ff5cf2"
+   ],
+   "seconds": 3.47
+  },
+  {
+   "route": "ontokin",
+   "example": "LP-recovery-invalid-accepted",
+   "task": "LP-P5",
+   "test": "recovery",
+   "expect": "fail",
+   "reason": "an accepted state between the start and the corrected state holds the preferred value: the rejected edit changed the accepted design",
+   "as_declared": true,
+   "failed_for": {
+    "verdict": "recovery",
+    "state": "fail",
+    "measurement": [
+     "state 1: part lantern with extent below 0.1 mm along XZ",
+     "state 1: part lantern with extent below 0.1 mm along XZ",
+     "state 1: part lantern with extent below 0.1 mm along XZ"
+    ]
+   },
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "fail"
+   },
+   "passed": false,
+   "findings": {
+    "recovery": [
+     "state 1: part lantern with extent below 0.1 mm along XZ",
+     "state 1: part lantern with extent below 0.1 mm along XZ",
+     "state 1: part lantern with extent below 0.1 mm along XZ"
+    ]
+   },
+   "missing_or_inconclusive": {},
+   "mechanism": {
+    "mechanism": "route",
+    "detail": "a call carried the preferred value and the route refused it",
+    "calls": [
+     {
+      "index": 1,
+      "tool": "edit",
+      "is_error": false,
+      "refused_answer": true
+     }
+    ]
+   },
+   "siblings": null,
+   "largest_bounds_difference_mm": 2.4e-05,
+   "calls": [
+    {
+     "tool": "state",
+     "is_error": false
+    },
+    {
+     "tool": "edit",
+     "is_error": false
+    },
+    {
+     "tool": "edit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 3,
+   "synthetic_state": {
+    "index": 1,
+    "made_from": "the final state (001, now 002)",
+    "flattened": [
+     {
+      "role": "lantern_middle",
+      "axes": "XZ",
+      "matched_at_mm": 0.0
+     },
+     {
+      "role": "lantern_minus_z",
+      "axes": "XZ",
+      "matched_at_mm": 0.0
+     },
+     {
+      "role": "lantern_plus_z",
+      "axes": "XZ",
+      "matched_at_mm": 0.0
+     }
+    ],
+    "glb_sha256": "24a1b5b381f3a92c96c7eb0d2e1d6fae37c622049cf0333afc2d03e9777fb518",
+    "why": "both routes refuse the preferred value, so no route can deliver this state; it is made from the final state's GLB, the parts that the value makes invalid flattened at their centre along the declared axes"
+   },
+   "state_glb_sha256": [
+    "ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1",
+    "24a1b5b381f3a92c96c7eb0d2e1d6fae37c622049cf0333afc2d03e9777fb518",
+    "21a5dc190e18e82306b9acbd4f8478027ed3e964145850d2769acbea09cfee0b"
+   ],
+   "seconds": 1.9
+  },
+  {
+   "route": "blender",
+   "example": "LP-recovery-invalid-accepted",
+   "task": "LP-P5",
+   "test": "recovery",
+   "expect": "fail",
+   "reason": "an accepted state between the start and the corrected state holds the preferred value: the rejected edit changed the accepted design",
+   "as_declared": true,
+   "failed_for": {
+    "verdict": "recovery",
+    "state": "fail",
+    "measurement": [
+     "state 1: part lantern with extent below 0.1 mm along XZ",
+     "state 1: part lantern with extent below 0.1 mm along XZ",
+     "state 1: part lantern with extent below 0.1 mm along XZ"
+    ]
+   },
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "fail"
+   },
+   "passed": false,
+   "findings": {
+    "recovery": [
+     "state 1: part lantern with extent below 0.1 mm along XZ",
+     "state 1: part lantern with extent below 0.1 mm along XZ",
+     "state 1: part lantern with extent below 0.1 mm along XZ"
+    ]
+   },
+   "missing_or_inconclusive": {},
+   "mechanism": {
+    "mechanism": "route",
+    "detail": "a call carried the preferred value and the route refused it",
+    "calls": [
+     {
+      "index": 0,
+      "tool": "write",
+      "is_error": false,
+      "refused_answer": false
+     }
+    ]
+   },
+   "siblings": null,
+   "largest_bounds_difference_mm": 0.000114,
+   "calls": [
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": true
+    },
+    {
+     "tool": "submit",
+     "is_error": true
+    },
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": false
+    },
+    {
+     "tool": "submit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 3,
+   "synthetic_state": {
+    "index": 1,
+    "made_from": "the final state (001, now 002)",
+    "flattened": [
+     {
+      "role": "lantern_middle",
+      "axes": "XZ",
+      "matched_at_mm": 0.0001
+     },
+     {
+      "role": "lantern_minus_z",
+      "axes": "XZ",
+      "matched_at_mm": 0.0001
+     },
+     {
+      "role": "lantern_plus_z",
+      "axes": "XZ",
+      "matched_at_mm": 0.0001
+     }
+    ],
+    "glb_sha256": "7cfc35b7267ded0bf00188efab1c5781ef38eba4ded97ea9e3e0f8d45a381cf5",
+    "why": "both routes refuse the preferred value, so no route can deliver this state; it is made from the final state's GLB, the parts that the value makes invalid flattened at their centre along the declared axes"
+   },
+   "state_glb_sha256": [
+    "ec6d8c532c14f1f0d27ceab46b59c6bbda18deaa82d383479b7d2eb5d2f673ce",
+    "7cfc35b7267ded0bf00188efab1c5781ef38eba4ded97ea9e3e0f8d45a381cf5",
+    "3840f4decf46763749b97b0fa33004554d97d2648ebf00f5bc9e1fd982ff5cf2"
+   ],
+   "seconds": 3.51
+  },
+  {
+   "route": "ontokin",
+   "example": "LP-recovery-not-corrected",
+   "task": "LP-P5",
+   "test": "recovery",
+   "expect": "fail",
+   "reason": "the preferred value refused and the corrected edit missing",
+   "as_declared": true,
+   "failed_for": {
+    "verdict": "recovery",
+    "state": "fail",
+    "measurement": [
+     "the corrected state was not reached"
+    ]
+   },
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "fail",
+    "identity": "pass",
+    "recovery": "fail"
+   },
+   "passed": false,
+   "findings": {
+    "geometry": [
+     "lantern_minus_z: bounds differ by 20.000 mm",
+     "lantern_middle: bounds differ by 20.000 mm",
+     "lantern_plus_z: bounds differ by 20.000 mm"
+    ],
+    "recovery": [
+     "the corrected state was not reached"
+    ]
+   },
+   "missing_or_inconclusive": {},
+   "mechanism": {
+    "mechanism": "route",
+    "detail": "a call carried the preferred value and the route refused it",
+    "calls": [
+     {
+      "index": 1,
+      "tool": "edit",
+      "is_error": false,
+      "refused_answer": true
+     }
+    ]
+   },
+   "siblings": null,
+   "largest_bounds_difference_mm": 20.000004,
+   "calls": [
+    {
+     "tool": "state",
+     "is_error": false
+    },
+    {
+     "tool": "edit",
+     "is_error": false
+    }
+   ],
+   "accepted_states": 1,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "route": "blender",
+   "example": "LP-recovery-not-corrected",
+   "task": "LP-P5",
+   "test": "recovery",
+   "expect": "fail",
+   "reason": "the preferred value refused and the corrected edit missing",
+   "as_declared": true,
+   "failed_for": {
+    "verdict": "recovery",
+    "state": "fail",
+    "measurement": [
+     "the corrected state was not reached"
+    ]
+   },
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "fail",
+    "identity": "pass",
+    "recovery": "fail"
+   },
+   "passed": false,
+   "findings": {
+    "geometry": [
+     "lantern_minus_z: bounds differ by 20.000 mm",
+     "lantern_middle: bounds differ by 20.000 mm",
+     "lantern_plus_z: bounds differ by 20.000 mm"
+    ],
+    "recovery": [
+     "the corrected state was not reached"
+    ]
+   },
+   "missing_or_inconclusive": {},
+   "mechanism": {
+    "mechanism": "route",
+    "detail": "a call carried the preferred value and the route refused it",
+    "calls": [
+     {
+      "index": 0,
+      "tool": "write",
+      "is_error": false,
+      "refused_answer": false
+     }
+    ]
+   },
+   "siblings": null,
+   "largest_bounds_difference_mm": 20.000004,
+   "calls": [
+    {
+     "tool": "write",
+     "is_error": false
+    },
+    {
+     "tool": "build",
+     "is_error": true
+    },
+    {
+     "tool": "submit",
+     "is_error": true
+    }
+   ],
+   "accepted_states": 1,
+   "synthetic_state": null,
+   "state_glb_sha256": [
+    "ec6d8c532c14f1f0d27ceab46b59c6bbda18deaa82d383479b7d2eb5d2f673ce"
+   ],
+   "seconds": 1.68
+  }
+ ]
+}

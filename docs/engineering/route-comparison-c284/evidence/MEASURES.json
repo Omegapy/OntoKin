@@ -1,0 +1,4965 @@
+{
+ "schema": "ontokin.c284.measures/1",
+ "task": "TASK-019",
+ "requirements": [
+  "REQ-016"
+ ],
+ "code_revision": "9689f71071de1c61f3c559242c579af360536b3d",
+ "uncommitted_at_run": [],
+ "started_utc": "2026-12-06T03:53:19Z",
+ "ended_utc": "2026-12-06T03:59:58Z",
+ "references_record_sha256": "b3cd71c651167c2c1fc71fe5cebe1a3c81c649df84ce17a3c18f90fbdc4e158e",
+ "references_code_revision": "ba6c52de4283cf6e1d62dfe1749c278bb1e43ead",
+ "counting_client": "docs/engineering/stage3-geometry-repair-c283/checks/configurations.py (Client, resources), unchanged; C279's measure_edit.py harness, unchanged",
+ "limits": {
+  "product": {
+   "MAX_TESSELLATION_UNITS": 4000000,
+   "MAX_TRIANGLES_PER_SCENE": 2000000,
+   "MAX_TRIANGLES_PER_GEOMETRY": 200000,
+   "MAX_TESSELLATION_MEMORY_BYTES": 268435456,
+   "MAX_GLB_BYTES": 268435456
+  },
+  "ordinary_ceiling": {
+   "max_operations": 100000,
+   "max_elapsed_ms": 30000
+  },
+  "c283_ceiling_constant": {
+   "max_operations": 100000,
+   "max_elapsed_ms": 30000
+  },
+  "blender_server_bounds_s": {
+   "build": 60.0,
+   "submit": 60.0,
+   "preview": 180.0,
+   "other": 30.0
+  },
+  "git_diff_ontokin_against_base": {
+   "base": "6baa9228",
+   "stat": "",
+   "unchanged": true
+  }
+ },
+ "ontokin": {
+  "tasks": [
+   {
+    "task": "WB-P1",
+    "set": "practice",
+    "kind": "construction",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 3697,
+        "elapsed_s": 0.1006
+       }
+      ],
+      "largest_request_operations": 3697,
+      "largest_request_elapsed_ms": 100.6,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-1",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 3697,
+        "elapsed_s": 0.0257
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 11531,
+        "elapsed_s": 0.0732
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0004
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 8075,
+        "elapsed_s": 0.063
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0064
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       }
+      ],
+      "largest_request_operations": 11531,
+      "largest_request_elapsed_ms": 73.2,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-2",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 4066,
+        "elapsed_s": 0.031
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 12682,
+        "elapsed_s": 0.0852
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 8872,
+        "elapsed_s": 0.0623
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0081
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       }
+      ],
+      "largest_request_operations": 12682,
+      "largest_request_elapsed_ms": 85.2,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-3",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 4476,
+        "elapsed_s": 0.0409
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 13929,
+        "elapsed_s": 0.0948
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 9670,
+        "elapsed_s": 0.0715
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0096
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       }
+      ],
+      "largest_request_operations": 13929,
+      "largest_request_elapsed_ms": 94.8,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-4",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 4886,
+        "elapsed_s": 0.0417
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 15179,
+        "elapsed_s": 0.1124
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 10469,
+        "elapsed_s": 0.0806
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0111
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       }
+      ],
+      "largest_request_operations": 15179,
+      "largest_request_elapsed_ms": 112.4,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-5",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 5297,
+        "elapsed_s": 0.0471
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 16429,
+        "elapsed_s": 0.1152
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 11268,
+        "elapsed_s": 0.0981
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.013
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       }
+      ],
+      "largest_request_operations": 16429,
+      "largest_request_elapsed_ms": 115.2,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 16429,
+    "largest_request_elapsed_ms": 115.2,
+    "within_ceiling": true,
+    "accepted_revisions": 6,
+    "rs": [
+     {
+      "revision": "sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc",
+      "glb_sha256": "e6d1dc96129632ff7dc7725083706cfcb550773922af29320af3144e171bd5ff",
+      "not_applicable": "the revision holds no part, so no mesh"
+     },
+     {
+      "revision": "sha256:c3ee4e4fd1e5ee369f037547d742d1d7f75bfe0152e0bcf9461b2b7f65834850",
+      "glb_sha256": "aad8c38020d14df98233aff14359ce192c8467badb251579f984349da23e0eca",
+      "tessellation_units": 68,
+      "units_limit": 4000000,
+      "triangles_scene": 16,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 16,
+      "largest_geometry": "workbench.top",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 816,
+      "memory_limit": 268435456,
+      "glb_bytes": 5856,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:9da8f10dcfd60402acd33a7d8fcf35e3b58b4fc9b201fce578e958c5ba115257",
+      "glb_sha256": "b0d93f4700e8499992326d811c4b8c99d315148c5485ce55a77c5dc76a61ff65",
+      "tessellation_units": 136,
+      "units_limit": 4000000,
+      "triangles_scene": 32,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 32,
+      "largest_geometry": "workbench.leg_front_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 1632,
+      "memory_limit": 268435456,
+      "glb_bytes": 10928,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:2c2c8451284b2e8baee1161cfe549a12cea1755e10dd85ad2ccc705b0b04373f",
+      "glb_sha256": "c4d8ececa8cc0494152c9cc5cf749d11356e824e87ad572037e218e2068f30e9",
+      "tessellation_units": 137,
+      "units_limit": 4000000,
+      "triangles_scene": 48,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 48,
+      "largest_geometry": "workbench.leg_front_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 1632,
+      "memory_limit": 268435456,
+      "glb_bytes": 16004,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:2c6d70405113f270cfcfdc0becdf15e4d55d8e614507b91dab33fd806d4bc444",
+      "glb_sha256": "732a80369d8e4b90505e4d98400c26ee517eba36649078a53b7d2ab69844be53",
+      "tessellation_units": 138,
+      "units_limit": 4000000,
+      "triangles_scene": 64,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 64,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 1632,
+      "memory_limit": 268435456,
+      "glb_bytes": 21076,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:82378f094691596ddcfee83dae31afe613a963cb9e08df036f1fe334a5b117e9",
+      "glb_sha256": "2f6bbeaed375d12c13c712414c011c4c7f67b4dca3bd8df4b4cbffa3c1f214d7",
+      "tessellation_units": 139,
+      "units_limit": 4000000,
+      "triangles_scene": 80,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 80,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 1632,
+      "memory_limit": 268435456,
+      "glb_bytes": 26152,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "WB-P2",
+    "set": "practice",
+    "kind": "local-edit",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 7737,
+        "elapsed_s": 0.0933
+       }
+      ],
+      "largest_request_operations": 7737,
+      "largest_request_elapsed_ms": 93.3,
+      "within_ceiling": true
+     },
+     {
+      "label": "edit-1",
+      "operation": "edit",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "inspect",
+        "status": "succeeded",
+        "operations_total": 8673,
+        "elapsed_s": 0.0616
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 7737,
+        "elapsed_s": 0.0799
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 23421,
+        "elapsed_s": 0.1734
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 15209,
+        "elapsed_s": 0.144
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0217
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0008
+       }
+      ],
+      "largest_request_operations": 23421,
+      "largest_request_elapsed_ms": 173.4,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 23421,
+    "largest_request_elapsed_ms": 173.4,
+    "within_ceiling": true,
+    "accepted_revisions": 2,
+    "rs": [
+     {
+      "revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+      "glb_sha256": "71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2",
+      "tessellation_units": 345,
+      "units_limit": 4000000,
+      "triangles_scene": 160,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 160,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 4080,
+      "memory_limit": 268435456,
+      "glb_bytes": 51812,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:c2f3d4bc16bc854f755b9d6b555b4124626c04f8dc74becc6e1abe3c2635e158",
+      "glb_sha256": "800ee09c10171f39ff1431fed17cd02419d20f47ea86a6d73766a4e8cb689fb2",
+      "tessellation_units": 345,
+      "units_limit": 4000000,
+      "triangles_scene": 160,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 160,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 4080,
+      "memory_limit": 268435456,
+      "glb_bytes": 51812,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "WB-P3",
+    "set": "practice",
+    "kind": "dependent-change",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 7737,
+        "elapsed_s": 0.0948
+       }
+      ],
+      "largest_request_operations": 7737,
+      "largest_request_elapsed_ms": 94.8,
+      "within_ceiling": true
+     },
+     {
+      "label": "edit-1",
+      "operation": "edit",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "inspect",
+        "status": "succeeded",
+        "operations_total": 8673,
+        "elapsed_s": 0.0619
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 7737,
+        "elapsed_s": 0.0813
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 23421,
+        "elapsed_s": 0.1838
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 15209,
+        "elapsed_s": 0.1357
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0215
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       }
+      ],
+      "largest_request_operations": 23421,
+      "largest_request_elapsed_ms": 183.8,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 23421,
+    "largest_request_elapsed_ms": 183.8,
+    "within_ceiling": true,
+    "accepted_revisions": 2,
+    "rs": [
+     {
+      "revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+      "glb_sha256": "71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2",
+      "tessellation_units": 345,
+      "units_limit": 4000000,
+      "triangles_scene": 160,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 160,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 4080,
+      "memory_limit": 268435456,
+      "glb_bytes": 51812,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:27d21467f23bddead0a888dc22a62f67aa25ad6c42f5e530e680c8308f75b537",
+      "glb_sha256": "f0088b81eae0591f441079a0dd98a431c4074e55c3af2b05c1371a0745bbe8b2",
+      "tessellation_units": 345,
+      "units_limit": 4000000,
+      "triangles_scene": 160,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 160,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 4080,
+      "memory_limit": 268435456,
+      "glb_bytes": 51804,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "WB-P4",
+    "set": "practice",
+    "kind": "replacement",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 7737,
+        "elapsed_s": 0.0853
+       }
+      ],
+      "largest_request_operations": 7737,
+      "largest_request_elapsed_ms": 85.3,
+      "within_ceiling": true
+     },
+     {
+      "label": "replace-1",
+      "operation": "replace",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 7737,
+        "elapsed_s": 0.0805
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 23449,
+        "elapsed_s": 0.1835
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0014
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 15237,
+        "elapsed_s": 0.133
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0213
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       }
+      ],
+      "largest_request_operations": 23449,
+      "largest_request_elapsed_ms": 183.5,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 23449,
+    "largest_request_elapsed_ms": 183.5,
+    "within_ceiling": true,
+    "accepted_revisions": 2,
+    "rs": [
+     {
+      "revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+      "glb_sha256": "71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2",
+      "tessellation_units": 345,
+      "units_limit": 4000000,
+      "triangles_scene": 160,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 160,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 4080,
+      "memory_limit": 268435456,
+      "glb_bytes": 51812,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:253092c75c3e49ffc4ddc69730b7e35cf14ef2f3a6769f6b177039b50d2baf0b",
+      "glb_sha256": "710dfb8aa7c627a8c9e25cbd62dfadf1574ee51ffecbf4e3de92271fa3004b3c",
+      "tessellation_units": 412,
+      "units_limit": 4000000,
+      "triangles_scene": 160,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 160,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 4896,
+      "memory_limit": 268435456,
+      "glb_bytes": 51952,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "WB-P5",
+    "set": "practice",
+    "kind": "recovery",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 7737,
+        "elapsed_s": 0.0853
+       }
+      ],
+      "largest_request_operations": 7737,
+      "largest_request_elapsed_ms": 85.3,
+      "within_ceiling": true
+     },
+     {
+      "label": "edit-1",
+      "operation": "edit",
+      "outcome": "refused",
+      "requests": [
+       {
+        "operation": "inspect",
+        "status": "succeeded",
+        "operations_total": 8673,
+        "elapsed_s": 0.0627
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 7737,
+        "elapsed_s": 0.1072
+       },
+       {
+        "operation": "edit",
+        "status": "rejected",
+        "operations_total": 15122,
+        "elapsed_s": 0.1054
+       }
+      ],
+      "largest_request_operations": 15122,
+      "largest_request_elapsed_ms": 107.2,
+      "within_ceiling": true
+     },
+     {
+      "label": "edit-2",
+      "operation": "edit",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "inspect",
+        "status": "succeeded",
+        "operations_total": 8673,
+        "elapsed_s": 0.0733
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 7737,
+        "elapsed_s": 0.0834
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 23421,
+        "elapsed_s": 0.1748
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0008
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 15209,
+        "elapsed_s": 0.1434
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0216
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       }
+      ],
+      "largest_request_operations": 23421,
+      "largest_request_elapsed_ms": 174.8,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 23421,
+    "largest_request_elapsed_ms": 174.8,
+    "within_ceiling": true,
+    "accepted_revisions": 2,
+    "rs": [
+     {
+      "revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+      "glb_sha256": "71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2",
+      "tessellation_units": 345,
+      "units_limit": 4000000,
+      "triangles_scene": 160,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 160,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 4080,
+      "memory_limit": 268435456,
+      "glb_bytes": 51812,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:c3dfc1a7eb7f9a7105722603ca22274023248e7b51b6f5ca2803bcb4b4684c1e",
+      "glb_sha256": "1cf487fcdc3385b5200e89f308005bfb44befa3f318ebc23dac477e27d5463f4",
+      "tessellation_units": 345,
+      "units_limit": 4000000,
+      "triangles_scene": 160,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 160,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 4080,
+      "memory_limit": 268435456,
+      "glb_bytes": 51812,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "LP-P1",
+    "set": "practice",
+    "kind": "construction",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 2172,
+        "elapsed_s": 0.0209
+       }
+      ],
+      "largest_request_operations": 2172,
+      "largest_request_elapsed_ms": 20.9,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-1",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 2172,
+        "elapsed_s": 0.0182
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 6794,
+        "elapsed_s": 0.0996
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 4762,
+        "elapsed_s": 0.0512
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.026
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0264
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0259
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0172
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       }
+      ],
+      "largest_request_operations": 6794,
+      "largest_request_elapsed_ms": 99.6,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-2",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 2409,
+        "elapsed_s": 0.0229
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 7513,
+        "elapsed_s": 0.0724
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 5243,
+        "elapsed_s": 0.0562
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0261
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0257
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0257
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0256
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0237
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0009
+       }
+      ],
+      "largest_request_operations": 7513,
+      "largest_request_elapsed_ms": 72.4,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-3",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 2661,
+        "elapsed_s": 0.0289
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 8363,
+        "elapsed_s": 0.0709
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 5913,
+        "elapsed_s": 0.0686
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0258
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0266
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0268
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0263
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0247
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       }
+      ],
+      "largest_request_operations": 8363,
+      "largest_request_elapsed_ms": 70.9,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-4",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 3008,
+        "elapsed_s": 0.0319
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 9382,
+        "elapsed_s": 0.1002
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 6547,
+        "elapsed_s": 0.0767
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0257
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0261
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0262
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0259
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0256
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0258
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0222
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       }
+      ],
+      "largest_request_operations": 9382,
+      "largest_request_elapsed_ms": 100.2,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 9382,
+    "largest_request_elapsed_ms": 100.2,
+    "within_ceiling": true,
+    "accepted_revisions": 5,
+    "rs": [
+     {
+      "revision": "sha256:7c5507f96febee81e0088b1c8711de837978dc839c7c063b58da696dc1392ed6",
+      "glb_sha256": "454bc52788cb0aa135274c87d91f0ef1535fda7ac5296c7fa7d5c25b7c94af36",
+      "not_applicable": "the revision holds no part, so no mesh"
+     },
+     {
+      "revision": "sha256:21b90e90d5fcc0c84be9dcdede5f63072002a965ad7ebcc8f6a1f20b84e90413",
+      "glb_sha256": "ce9d1bb270610e6dbc777a851fbebded2916535608bc1fab9d970aaff5d434f3",
+      "tessellation_units": 19016,
+      "units_limit": 4000000,
+      "triangles_scene": 9216,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 9216,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 228192,
+      "memory_limit": 268435456,
+      "glb_bytes": 234040,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:128dc66cd72d233bbd1789d27d5b4288f8cb9281510632416d69f2d670b6d873",
+      "glb_sha256": "1406ad031ef5422035527b6182636f87049bee152e0c6f8d0d306da76020e683",
+      "tessellation_units": 25616,
+      "units_limit": 4000000,
+      "triangles_scene": 12288,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 12288,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 307392,
+      "memory_limit": 268435456,
+      "glb_bytes": 317316,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:6e8a9efa822715b48767bae369924597fd28b952d09e5c77472cd89599d254f1",
+      "glb_sha256": "83553a24d1e58116378e2854d7b77dd37c2a903395a7fb477ae9c502c617cf50",
+      "tessellation_units": 25684,
+      "units_limit": 4000000,
+      "triangles_scene": 12304,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 12304,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 308208,
+      "memory_limit": 268435456,
+      "glb_bytes": 322472,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:dbf1c8bd78c1cb0911df56ea5e897f1971e7ee43d6cfe13e2c3f5ae12c87c507",
+      "glb_sha256": "58676e7431352ca791c0158cf13c707dfd201164f6abfffa403dcb6912d817d0",
+      "tessellation_units": 35584,
+      "units_limit": 4000000,
+      "triangles_scene": 16912,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 16912,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 427008,
+      "memory_limit": 268435456,
+      "glb_bytes": 446836,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "LP-P2",
+    "set": "practice",
+    "kind": "local-edit",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 3991,
+        "elapsed_s": 0.05
+       }
+      ],
+      "largest_request_operations": 3991,
+      "largest_request_elapsed_ms": 50.0,
+      "within_ceiling": true
+     },
+     {
+      "label": "edit-1",
+      "operation": "edit",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "inspect",
+        "status": "succeeded",
+        "operations_total": 4570,
+        "elapsed_s": 0.0349
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 3991,
+        "elapsed_s": 0.0526
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 12037,
+        "elapsed_s": 0.1461
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 7812,
+        "elapsed_s": 0.1005
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0259
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0259
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0266
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0274
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0273
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0272
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0272
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0263
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0267
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0271
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0189
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       }
+      ],
+      "largest_request_operations": 12037,
+      "largest_request_elapsed_ms": 146.1,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 12037,
+    "largest_request_elapsed_ms": 146.1,
+    "within_ceiling": true,
+    "accepted_revisions": 2,
+    "rs": [
+     {
+      "revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+      "glb_sha256": "ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1",
+      "tessellation_units": 35586,
+      "units_limit": 4000000,
+      "triangles_scene": 26128,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 26128,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 427008,
+      "memory_limit": 268435456,
+      "glb_bytes": 695572,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:8148cc554d5ab63437318ac7a544bad98afa4e1f21407619644362df9a7c99c0",
+      "glb_sha256": "a4f660d9a21090086d000d69b3aa7aac68bf2a64f9597f2359084ffbbe5b4a9a",
+      "tessellation_units": 35586,
+      "units_limit": 4000000,
+      "triangles_scene": 26128,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 26128,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 427008,
+      "memory_limit": 268435456,
+      "glb_bytes": 695568,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "LP-P3",
+    "set": "practice",
+    "kind": "dependent-change",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 3991,
+        "elapsed_s": 0.0504
+       }
+      ],
+      "largest_request_operations": 3991,
+      "largest_request_elapsed_ms": 50.4,
+      "within_ceiling": true
+     },
+     {
+      "label": "edit-1",
+      "operation": "edit",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "inspect",
+        "status": "succeeded",
+        "operations_total": 4570,
+        "elapsed_s": 0.0369
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 3991,
+        "elapsed_s": 0.0565
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 12037,
+        "elapsed_s": 0.1066
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 7812,
+        "elapsed_s": 0.1056
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0265
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0268
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0269
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0266
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.026
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0264
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0264
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0266
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0266
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0269
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0184
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0007
+       }
+      ],
+      "largest_request_operations": 12037,
+      "largest_request_elapsed_ms": 106.6,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 12037,
+    "largest_request_elapsed_ms": 106.6,
+    "within_ceiling": true,
+    "accepted_revisions": 2,
+    "rs": [
+     {
+      "revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+      "glb_sha256": "ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1",
+      "tessellation_units": 35586,
+      "units_limit": 4000000,
+      "triangles_scene": 26128,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 26128,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 427008,
+      "memory_limit": 268435456,
+      "glb_bytes": 695572,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:0b3e4ee04ad6ee54b97cb8f9dd5128d6cc999138154ded69b53887b036e212cb",
+      "glb_sha256": "c19268ba2df46150dd48736e07d2a696eee786662c7790de6681a7971f29e8b1",
+      "tessellation_units": 35586,
+      "units_limit": 4000000,
+      "triangles_scene": 26128,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 26128,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 427008,
+      "memory_limit": 268435456,
+      "glb_bytes": 695552,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "LP-P4",
+    "set": "practice",
+    "kind": "replacement",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 3991,
+        "elapsed_s": 0.0493
+       }
+      ],
+      "largest_request_operations": 3991,
+      "largest_request_elapsed_ms": 49.3,
+      "within_ceiling": true
+     },
+     {
+      "label": "replace-1",
+      "operation": "replace",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 3991,
+        "elapsed_s": 0.0488
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 12021,
+        "elapsed_s": 0.1126
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 7756,
+        "elapsed_s": 0.1048
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0259
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0259
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0257
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0262
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0262
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.026
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0264
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0258
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0264
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0262
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       }
+      ],
+      "largest_request_operations": 12021,
+      "largest_request_elapsed_ms": 112.6,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 12021,
+    "largest_request_elapsed_ms": 112.6,
+    "within_ceiling": true,
+    "accepted_revisions": 2,
+    "rs": [
+     {
+      "revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+      "glb_sha256": "ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1",
+      "tessellation_units": 35586,
+      "units_limit": 4000000,
+      "triangles_scene": 26128,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 26128,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 427008,
+      "memory_limit": 268435456,
+      "glb_bytes": 695572,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:5ff5522410bf496fe08c2a34e7d79cf04ae2476d2aa259dbfe4c099d1bde5b11",
+      "glb_sha256": "57e5c138b6ab26c3866b6c2651ef26d966f15bd5e478a8177e7a91feb50c1975",
+      "tessellation_units": 42185,
+      "units_limit": 4000000,
+      "triangles_scene": 24592,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 24592,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 506208,
+      "memory_limit": 268435456,
+      "glb_bytes": 654668,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "LP-P5",
+    "set": "practice",
+    "kind": "recovery",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 3991,
+        "elapsed_s": 0.05
+       }
+      ],
+      "largest_request_operations": 3991,
+      "largest_request_elapsed_ms": 50.0,
+      "within_ceiling": true
+     },
+     {
+      "label": "edit-1",
+      "operation": "edit",
+      "outcome": "refused",
+      "requests": [
+       {
+        "operation": "inspect",
+        "status": "succeeded",
+        "operations_total": 4570,
+        "elapsed_s": 0.0351
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 3991,
+        "elapsed_s": 0.0467
+       },
+       {
+        "operation": "edit",
+        "status": "rejected",
+        "operations_total": 7464,
+        "elapsed_s": 0.0575
+       }
+      ],
+      "largest_request_operations": 7464,
+      "largest_request_elapsed_ms": 57.5,
+      "within_ceiling": true
+     },
+     {
+      "label": "edit-2",
+      "operation": "edit",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "inspect",
+        "status": "succeeded",
+        "operations_total": 4570,
+        "elapsed_s": 0.0358
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 3991,
+        "elapsed_s": 0.0472
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 12037,
+        "elapsed_s": 0.121
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 7812,
+        "elapsed_s": 0.1084
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0268
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0264
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0296
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0313
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0278
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0271
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0271
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0254
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0295
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0284
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0184
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       }
+      ],
+      "largest_request_operations": 12037,
+      "largest_request_elapsed_ms": 121.0,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 12037,
+    "largest_request_elapsed_ms": 121.0,
+    "within_ceiling": true,
+    "accepted_revisions": 2,
+    "rs": [
+     {
+      "revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+      "glb_sha256": "ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1",
+      "tessellation_units": 35586,
+      "units_limit": 4000000,
+      "triangles_scene": 26128,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 26128,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 427008,
+      "memory_limit": 268435456,
+      "glb_bytes": 695572,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:e4cbd7276548d1e66b3ae923d913b851bd952ac069d419861a7ac82d32c52fe5",
+      "glb_sha256": "21a5dc190e18e82306b9acbd4f8478027ed3e964145850d2769acbea09cfee0b",
+      "tessellation_units": 35586,
+      "units_limit": 4000000,
+      "triangles_scene": 26128,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 26128,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 427008,
+      "memory_limit": 268435456,
+      "glb_bytes": 695576,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "WB-S1",
+    "set": "scored",
+    "kind": "construction",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 3697,
+        "elapsed_s": 0.0293
+       }
+      ],
+      "largest_request_operations": 3697,
+      "largest_request_elapsed_ms": 29.3,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-1",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 3697,
+        "elapsed_s": 0.0255
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 11575,
+        "elapsed_s": 0.0805
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0004
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 8163,
+        "elapsed_s": 0.0556
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0061
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       }
+      ],
+      "largest_request_operations": 11575,
+      "largest_request_elapsed_ms": 80.5,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-2",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 4110,
+        "elapsed_s": 0.0315
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 12824,
+        "elapsed_s": 0.0845
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 8956,
+        "elapsed_s": 0.0693
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0078
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       }
+      ],
+      "largest_request_operations": 12824,
+      "largest_request_elapsed_ms": 84.5,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-3",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 4518,
+        "elapsed_s": 0.0375
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 14071,
+        "elapsed_s": 0.0925
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 9762,
+        "elapsed_s": 0.0717
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0101
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       }
+      ],
+      "largest_request_operations": 14071,
+      "largest_request_elapsed_ms": 92.5,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-4",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 4932,
+        "elapsed_s": 0.0422
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 15328,
+        "elapsed_s": 0.1148
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 10559,
+        "elapsed_s": 0.0814
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0111
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       }
+      ],
+      "largest_request_operations": 15328,
+      "largest_request_elapsed_ms": 114.8,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-5",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 5342,
+        "elapsed_s": 0.0465
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 16578,
+        "elapsed_s": 0.1225
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 11362,
+        "elapsed_s": 0.0904
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0128
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       }
+      ],
+      "largest_request_operations": 16578,
+      "largest_request_elapsed_ms": 122.5,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-6",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 5755,
+        "elapsed_s": 0.0524
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 17838,
+        "elapsed_s": 0.13
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 12174,
+        "elapsed_s": 0.1101
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0146
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       }
+      ],
+      "largest_request_operations": 17838,
+      "largest_request_elapsed_ms": 130.0,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 17838,
+    "largest_request_elapsed_ms": 130.0,
+    "within_ceiling": true,
+    "accepted_revisions": 7,
+    "rs": [
+     {
+      "revision": "sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc",
+      "glb_sha256": "e6d1dc96129632ff7dc7725083706cfcb550773922af29320af3144e171bd5ff",
+      "not_applicable": "the revision holds no part, so no mesh"
+     },
+     {
+      "revision": "sha256:badfeeec1ec7cc458ac6b96727b107e655de8f5585c4a40f9731b1665bf603d9",
+      "glb_sha256": "fb9e7df8a0104ed55334b710a9093050695274fb3f8b23969ddb41fb3e5bc4c2",
+      "tessellation_units": 68,
+      "units_limit": 4000000,
+      "triangles_scene": 16,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 16,
+      "largest_geometry": "workbench.leg_front_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 816,
+      "memory_limit": 268435456,
+      "glb_bytes": 5936,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:2a0ea9ad4b84d81b1b0902ecb4cf19162a24db23297e8dbd428df7cfa5cbb085",
+      "glb_sha256": "f7675d2291c7829114f3979f1a7bf4b0e29502baa2d2e111d786a78eae769d12",
+      "tessellation_units": 69,
+      "units_limit": 4000000,
+      "triangles_scene": 32,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 32,
+      "largest_geometry": "workbench.leg_front_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 816,
+      "memory_limit": 268435456,
+      "glb_bytes": 11008,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:b2dc59a7f04910bb6e24509b88e6fc0b70ff1780f1a4be5c075dfafc62f13b64",
+      "glb_sha256": "54c4653e650ced5fe9ac4d720badbac80d2b252af4d3adbbfa38cefddc1b7b55",
+      "tessellation_units": 70,
+      "units_limit": 4000000,
+      "triangles_scene": 48,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 48,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 816,
+      "memory_limit": 268435456,
+      "glb_bytes": 16080,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:7458842a2d7beebfbbef038183b124d4ae3c9f41bc56fe43821174ed5b9847fc",
+      "glb_sha256": "367f51a720020b6b0c0e93006e0e424efbfc256ce3f4dc16fd838ca98febb314",
+      "tessellation_units": 71,
+      "units_limit": 4000000,
+      "triangles_scene": 64,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 64,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 816,
+      "memory_limit": 268435456,
+      "glb_bytes": 21156,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:0f3172ce234b095bfe4874ae2d7734f7e1c91ea44c1721744b5e48a2abaae149",
+      "glb_sha256": "4de3e6a52341de66f928c4a1c13ad186a8c71a98055ee1d828af31e78de30bfd",
+      "tessellation_units": 139,
+      "units_limit": 4000000,
+      "triangles_scene": 80,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 80,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 1632,
+      "memory_limit": 268435456,
+      "glb_bytes": 26300,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:4c531497f13432ef3e2af870ddd4ad9cd3623b49ec67c04a67c667c7ebf8e069",
+      "glb_sha256": "5e9afc3af76f5427fc08e0c8dff2c644d97af13ee6c34590b939676592e82263",
+      "tessellation_units": 140,
+      "units_limit": 4000000,
+      "triangles_scene": 96,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 96,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 1632,
+      "memory_limit": 268435456,
+      "glb_bytes": 31440,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "WB-S2",
+    "set": "scored",
+    "kind": "local-edit",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 7737,
+        "elapsed_s": 0.0876
+       }
+      ],
+      "largest_request_operations": 7737,
+      "largest_request_elapsed_ms": 87.6,
+      "within_ceiling": true
+     },
+     {
+      "label": "edit-1",
+      "operation": "edit",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "inspect",
+        "status": "succeeded",
+        "operations_total": 8673,
+        "elapsed_s": 0.0617
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 7737,
+        "elapsed_s": 0.0789
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 23421,
+        "elapsed_s": 0.1834
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0008
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 15209,
+        "elapsed_s": 0.1342
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0216
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       }
+      ],
+      "largest_request_operations": 23421,
+      "largest_request_elapsed_ms": 183.4,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 23421,
+    "largest_request_elapsed_ms": 183.4,
+    "within_ceiling": true,
+    "accepted_revisions": 2,
+    "rs": [
+     {
+      "revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+      "glb_sha256": "71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2",
+      "tessellation_units": 345,
+      "units_limit": 4000000,
+      "triangles_scene": 160,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 160,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 4080,
+      "memory_limit": 268435456,
+      "glb_bytes": 51812,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:4f4c4d82e116f17e7c1993b9798c41cc3e4e52f2776b3d4ca3e8d7696439e48d",
+      "glb_sha256": "3bea0224a04be1fb5385dc67985d3224390de3a2d9b7bdd1ade769eecff2ea43",
+      "tessellation_units": 345,
+      "units_limit": 4000000,
+      "triangles_scene": 160,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 160,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 4080,
+      "memory_limit": 268435456,
+      "glb_bytes": 51776,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "WB-S3",
+    "set": "scored",
+    "kind": "dependent-change",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 7737,
+        "elapsed_s": 0.0861
+       }
+      ],
+      "largest_request_operations": 7737,
+      "largest_request_elapsed_ms": 86.1,
+      "within_ceiling": true
+     },
+     {
+      "label": "edit-1",
+      "operation": "edit",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "inspect",
+        "status": "succeeded",
+        "operations_total": 8673,
+        "elapsed_s": 0.0614
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 7737,
+        "elapsed_s": 0.0804
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 23421,
+        "elapsed_s": 0.1844
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 15209,
+        "elapsed_s": 0.135
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0213
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       }
+      ],
+      "largest_request_operations": 23421,
+      "largest_request_elapsed_ms": 184.4,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 23421,
+    "largest_request_elapsed_ms": 184.4,
+    "within_ceiling": true,
+    "accepted_revisions": 2,
+    "rs": [
+     {
+      "revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+      "glb_sha256": "71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2",
+      "tessellation_units": 345,
+      "units_limit": 4000000,
+      "triangles_scene": 160,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 160,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 4080,
+      "memory_limit": 268435456,
+      "glb_bytes": 51812,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:d8a5b2365414504f3feb1af3e769e19da17ecda194080f2ef150b96b996c6429",
+      "glb_sha256": "5ceced834864be58aff75df12bcec092fda626036645e7b6b2eb98f1e832120f",
+      "tessellation_units": 345,
+      "units_limit": 4000000,
+      "triangles_scene": 160,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 160,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 4080,
+      "memory_limit": 268435456,
+      "glb_bytes": 51744,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "WB-S4",
+    "set": "scored",
+    "kind": "replacement",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 7737,
+        "elapsed_s": 0.0852
+       }
+      ],
+      "largest_request_operations": 7737,
+      "largest_request_elapsed_ms": 85.2,
+      "within_ceiling": true
+     },
+     {
+      "label": "replace-1",
+      "operation": "replace",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 7737,
+        "elapsed_s": 0.0814
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 23449,
+        "elapsed_s": 0.1856
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0007
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 15237,
+        "elapsed_s": 0.135
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0215
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       }
+      ],
+      "largest_request_operations": 23449,
+      "largest_request_elapsed_ms": 185.6,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 23449,
+    "largest_request_elapsed_ms": 185.6,
+    "within_ceiling": true,
+    "accepted_revisions": 2,
+    "rs": [
+     {
+      "revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+      "glb_sha256": "71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2",
+      "tessellation_units": 345,
+      "units_limit": 4000000,
+      "triangles_scene": 160,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 160,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 4080,
+      "memory_limit": 268435456,
+      "glb_bytes": 51812,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:cd5127aece08e1d4fbc888ae52f1947f9b458a9da4b0b110afa3afd7e7023b24",
+      "glb_sha256": "ea41808d269cd4deb4a841aee716fd7bb276fc47f753485b6f063276fe24b165",
+      "tessellation_units": 412,
+      "units_limit": 4000000,
+      "triangles_scene": 160,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 160,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 4896,
+      "memory_limit": 268435456,
+      "glb_bytes": 51964,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "WB-S5",
+    "set": "scored",
+    "kind": "recovery",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 7737,
+        "elapsed_s": 0.0862
+       }
+      ],
+      "largest_request_operations": 7737,
+      "largest_request_elapsed_ms": 86.2,
+      "within_ceiling": true
+     },
+     {
+      "label": "edit-1",
+      "operation": "edit",
+      "outcome": "refused",
+      "requests": [
+       {
+        "operation": "inspect",
+        "status": "succeeded",
+        "operations_total": 8673,
+        "elapsed_s": 0.0618
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 7737,
+        "elapsed_s": 0.0803
+       },
+       {
+        "operation": "edit",
+        "status": "rejected",
+        "operations_total": 13210,
+        "elapsed_s": 0.0879
+       }
+      ],
+      "largest_request_operations": 13210,
+      "largest_request_elapsed_ms": 87.9,
+      "within_ceiling": true
+     },
+     {
+      "label": "edit-2",
+      "operation": "edit",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "inspect",
+        "status": "succeeded",
+        "operations_total": 8673,
+        "elapsed_s": 0.0614
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 7737,
+        "elapsed_s": 0.0805
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 23421,
+        "elapsed_s": 0.1745
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 15209,
+        "elapsed_s": 0.1432
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0209
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       }
+      ],
+      "largest_request_operations": 23421,
+      "largest_request_elapsed_ms": 174.5,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 23421,
+    "largest_request_elapsed_ms": 174.5,
+    "within_ceiling": true,
+    "accepted_revisions": 2,
+    "rs": [
+     {
+      "revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+      "glb_sha256": "71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2",
+      "tessellation_units": 345,
+      "units_limit": 4000000,
+      "triangles_scene": 160,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 160,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 4080,
+      "memory_limit": 268435456,
+      "glb_bytes": 51812,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:191f2ee0ceb2b4b65cd4217938b13a2f88d08eef57da378f8cdf625ba447913d",
+      "glb_sha256": "70f100c3835e60024455e109cc799b3eff826bf0627063ae5ebf23331d856684",
+      "tessellation_units": 345,
+      "units_limit": 4000000,
+      "triangles_scene": 160,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 160,
+      "largest_geometry": "workbench.leg_back_left",
+      "largest_geometry_triangles": 16,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 4080,
+      "memory_limit": 268435456,
+      "glb_bytes": 51732,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "LP-S1",
+    "set": "scored",
+    "kind": "construction",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 2172,
+        "elapsed_s": 0.0305
+       }
+      ],
+      "largest_request_operations": 2172,
+      "largest_request_elapsed_ms": 30.5,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-1",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 2172,
+        "elapsed_s": 0.0177
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 6812,
+        "elapsed_s": 0.0478
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 4798,
+        "elapsed_s": 0.0421
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0259
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0105
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       }
+      ],
+      "largest_request_operations": 6812,
+      "largest_request_elapsed_ms": 47.8,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-2",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 2427,
+        "elapsed_s": 0.0223
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 7667,
+        "elapsed_s": 0.0581
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 5466,
+        "elapsed_s": 0.0512
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.026
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0122
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       }
+      ],
+      "largest_request_operations": 7667,
+      "largest_request_elapsed_ms": 58.1,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-3",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 2773,
+        "elapsed_s": 0.0274
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 8686,
+        "elapsed_s": 0.0728
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 6104,
+        "elapsed_s": 0.0617
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0257
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0259
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0267
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0105
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       }
+      ],
+      "largest_request_operations": 8686,
+      "largest_request_elapsed_ms": 72.8,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-4",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 3103,
+        "elapsed_s": 0.0336
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 9687,
+        "elapsed_s": 0.0784
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 6737,
+        "elapsed_s": 0.076
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0259
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0256
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0258
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0261
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0259
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.008
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       }
+      ],
+      "largest_request_operations": 9687,
+      "largest_request_elapsed_ms": 78.4,
+      "within_ceiling": true
+     },
+     {
+      "label": "instantiate-5",
+      "operation": "instantiate",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 3431,
+        "elapsed_s": 0.037
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 10681,
+        "elapsed_s": 0.0919
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 7368,
+        "elapsed_s": 0.0863
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0259
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.026
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0257
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0257
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.026
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0257
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0261
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0056
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       }
+      ],
+      "largest_request_operations": 10681,
+      "largest_request_elapsed_ms": 91.9,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 10681,
+    "largest_request_elapsed_ms": 91.9,
+    "within_ceiling": true,
+    "accepted_revisions": 6,
+    "rs": [
+     {
+      "revision": "sha256:7c5507f96febee81e0088b1c8711de837978dc839c7c063b58da696dc1392ed6",
+      "glb_sha256": "454bc52788cb0aa135274c87d91f0ef1535fda7ac5296c7fa7d5c25b7c94af36",
+      "not_applicable": "the revision holds no part, so no mesh"
+     },
+     {
+      "revision": "sha256:e834c88201b1a8ae00f1b29445de571e821cb77b74795c069259bc9b3e78947c",
+      "glb_sha256": "ea7405778c371be72f6e54bc1c5b58ddb37ea759c3dd791ab258cb5ac88c54d3",
+      "tessellation_units": 6600,
+      "units_limit": 4000000,
+      "triangles_scene": 3072,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 3072,
+      "largest_geometry": "lamp_post.pole",
+      "largest_geometry_triangles": 3072,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 79200,
+      "memory_limit": 268435456,
+      "glb_bytes": 84160,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:b8e89a47fea5279871bc754b789938e0fd9f98b156f18c307e8018e007549a0e",
+      "glb_sha256": "b8f7fe639efc987c7c642a8c6c1cb627bfd87611bb277bb313ee7be88f4bd84a",
+      "tessellation_units": 6668,
+      "units_limit": 4000000,
+      "triangles_scene": 3088,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 3088,
+      "largest_geometry": "lamp_post.pole",
+      "largest_geometry_triangles": 3072,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 80016,
+      "memory_limit": 268435456,
+      "glb_bytes": 89280,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:4940e9e23ae37e1982fd77163edc46bd45e14c9d9d1f6312e4d52e703c546367",
+      "glb_sha256": "be8a3d41fd23825abff00130e23b53c80ada040443cdcba0e6954bc387d2f48d",
+      "tessellation_units": 16568,
+      "units_limit": 4000000,
+      "triangles_scene": 7696,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 7696,
+      "largest_geometry": "lamp_post.lantern_minus_z",
+      "largest_geometry_triangles": 4608,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 198816,
+      "memory_limit": 268435456,
+      "glb_bytes": 213652,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:a29c78cd79f66ec5c578d3c54cb62e9347d929e580630bda9e83db9394057168",
+      "glb_sha256": "b754770adc39349304996cad14c79791023342026acd94e8464b065c45eb4b69",
+      "tessellation_units": 16569,
+      "units_limit": 4000000,
+      "triangles_scene": 12304,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 12304,
+      "largest_geometry": "lamp_post.lantern_middle",
+      "largest_geometry_triangles": 4608,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 198816,
+      "memory_limit": 268435456,
+      "glb_bytes": 338016,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:d2bb1eeb01065cd59c2fb111beb6b26cdb98b08647db1a15ebc5b57971a028f5",
+      "glb_sha256": "c2e856bf2ad3e1f1e93fffd0ec446c187a313219fb5902e203b27760ce9a80d7",
+      "tessellation_units": 16570,
+      "units_limit": 4000000,
+      "triangles_scene": 16912,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 16912,
+      "largest_geometry": "lamp_post.lantern_middle",
+      "largest_geometry_triangles": 4608,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 198816,
+      "memory_limit": 268435456,
+      "glb_bytes": 462384,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "LP-S2",
+    "set": "scored",
+    "kind": "local-edit",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 3991,
+        "elapsed_s": 0.0502
+       }
+      ],
+      "largest_request_operations": 3991,
+      "largest_request_elapsed_ms": 50.2,
+      "within_ceiling": true
+     },
+     {
+      "label": "edit-1",
+      "operation": "edit",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "inspect",
+        "status": "succeeded",
+        "operations_total": 4570,
+        "elapsed_s": 0.0417
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 3991,
+        "elapsed_s": 0.0462
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 12037,
+        "elapsed_s": 0.1202
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 7812,
+        "elapsed_s": 0.1043
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0265
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0265
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0271
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0266
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0265
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0275
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0267
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0263
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0257
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0265
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0184
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       }
+      ],
+      "largest_request_operations": 12037,
+      "largest_request_elapsed_ms": 120.2,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 12037,
+    "largest_request_elapsed_ms": 120.2,
+    "within_ceiling": true,
+    "accepted_revisions": 2,
+    "rs": [
+     {
+      "revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+      "glb_sha256": "ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1",
+      "tessellation_units": 35586,
+      "units_limit": 4000000,
+      "triangles_scene": 26128,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 26128,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 427008,
+      "memory_limit": 268435456,
+      "glb_bytes": 695572,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:b1e2c6e256d24d3e746bb6012af5b7c92b4e3d780749f55d423ee633785a4075",
+      "glb_sha256": "b52e11ed7703571a68c8454741ffc53701ae2f5913c81f8d6e17b0e169e525f3",
+      "tessellation_units": 35586,
+      "units_limit": 4000000,
+      "triangles_scene": 26128,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 26128,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 427008,
+      "memory_limit": 268435456,
+      "glb_bytes": 695572,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "LP-S3",
+    "set": "scored",
+    "kind": "dependent-change",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 3991,
+        "elapsed_s": 0.0513
+       }
+      ],
+      "largest_request_operations": 3991,
+      "largest_request_elapsed_ms": 51.3,
+      "within_ceiling": true
+     },
+     {
+      "label": "edit-1",
+      "operation": "edit",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "inspect",
+        "status": "succeeded",
+        "operations_total": 4570,
+        "elapsed_s": 0.0362
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 3991,
+        "elapsed_s": 0.0492
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 12037,
+        "elapsed_s": 0.1245
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0007
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 7812,
+        "elapsed_s": 0.1054
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0265
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0276
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0271
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0268
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0268
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0266
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.027
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0283
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0271
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0273
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0184
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0007
+       }
+      ],
+      "largest_request_operations": 12037,
+      "largest_request_elapsed_ms": 124.5,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 12037,
+    "largest_request_elapsed_ms": 124.5,
+    "within_ceiling": true,
+    "accepted_revisions": 2,
+    "rs": [
+     {
+      "revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+      "glb_sha256": "ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1",
+      "tessellation_units": 35586,
+      "units_limit": 4000000,
+      "triangles_scene": 26128,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 26128,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 427008,
+      "memory_limit": 268435456,
+      "glb_bytes": 695572,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:e8ac4d295413b4fdadcfa85f356920c8ce5f1a7959195dba17c5ac94559e8ab7",
+      "glb_sha256": "9da8334ec046917f3ca8cf4f569cc4ed5d8e5b34035bde8dd5d1acfb17f61980",
+      "tessellation_units": 35586,
+      "units_limit": 4000000,
+      "triangles_scene": 26128,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 26128,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 427008,
+      "memory_limit": 268435456,
+      "glb_bytes": 695584,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "LP-S4",
+    "set": "scored",
+    "kind": "replacement",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 3991,
+        "elapsed_s": 0.0592
+       }
+      ],
+      "largest_request_operations": 3991,
+      "largest_request_elapsed_ms": 59.2,
+      "within_ceiling": true
+     },
+     {
+      "label": "replace-1",
+      "operation": "replace",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 3991,
+        "elapsed_s": 0.048
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 12021,
+        "elapsed_s": 0.1004
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0005
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 7756,
+        "elapsed_s": 0.1029
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0262
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0265
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0269
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0269
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0265
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0265
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0268
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0266
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0266
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0264
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       }
+      ],
+      "largest_request_operations": 12021,
+      "largest_request_elapsed_ms": 102.9,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 12021,
+    "largest_request_elapsed_ms": 102.9,
+    "within_ceiling": true,
+    "accepted_revisions": 2,
+    "rs": [
+     {
+      "revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+      "glb_sha256": "ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1",
+      "tessellation_units": 35586,
+      "units_limit": 4000000,
+      "triangles_scene": 26128,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 26128,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 427008,
+      "memory_limit": 268435456,
+      "glb_bytes": 695572,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:1f57810cd934f4ac5b04b26ba382fa593b1b7302198d37dceda36c6b61975fb8",
+      "glb_sha256": "38d15a888441b7b90454a188bbb6ed11ef6c808c8473eb1e8c97959e5b3076a8",
+      "tessellation_units": 42185,
+      "units_limit": 4000000,
+      "triangles_scene": 24592,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 24592,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 506208,
+      "memory_limit": 268435456,
+      "glb_bytes": 654668,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   },
+   {
+    "task": "LP-S5",
+    "set": "scored",
+    "kind": "recovery",
+    "profile": "parametric-0.1",
+    "actions": [
+     {
+      "label": "create",
+      "operation": "create (host)",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "create",
+        "status": "succeeded",
+        "operations_total": 3991,
+        "elapsed_s": 0.0516
+       }
+      ],
+      "largest_request_operations": 3991,
+      "largest_request_elapsed_ms": 51.6,
+      "within_ceiling": true
+     },
+     {
+      "label": "edit-1",
+      "operation": "edit",
+      "outcome": "refused",
+      "requests": [
+       {
+        "operation": "inspect",
+        "status": "succeeded",
+        "operations_total": 4570,
+        "elapsed_s": 0.0374
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 3991,
+        "elapsed_s": 0.0487
+       },
+       {
+        "operation": "edit",
+        "status": "rejected",
+        "operations_total": 7124,
+        "elapsed_s": 0.0498
+       }
+      ],
+      "largest_request_operations": 7124,
+      "largest_request_elapsed_ms": 49.8,
+      "within_ceiling": true
+     },
+     {
+      "label": "edit-2",
+      "operation": "edit",
+      "outcome": "accepted",
+      "requests": [
+       {
+        "operation": "inspect",
+        "status": "succeeded",
+        "operations_total": 4570,
+        "elapsed_s": 0.0366
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 3991,
+        "elapsed_s": 0.0481
+       },
+       {
+        "operation": "edit",
+        "status": "succeeded",
+        "operations_total": 12037,
+        "elapsed_s": 0.1249
+       },
+       {
+        "operation": "validate",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 7812,
+        "elapsed_s": 0.1037
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0266
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0272
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0261
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0265
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0276
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0274
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0271
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0275
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0264
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0262
+       },
+       {
+        "operation": "artifact",
+        "status": "succeeded",
+        "operations_total": 2,
+        "elapsed_s": 0.0184
+       },
+       {
+        "operation": "export",
+        "status": "succeeded",
+        "operations_total": 0,
+        "elapsed_s": 0.0006
+       }
+      ],
+      "largest_request_operations": 12037,
+      "largest_request_elapsed_ms": 124.9,
+      "within_ceiling": true
+     }
+    ],
+    "largest_request_operations": 12037,
+    "largest_request_elapsed_ms": 124.9,
+    "within_ceiling": true,
+    "accepted_revisions": 2,
+    "rs": [
+     {
+      "revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+      "glb_sha256": "ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1",
+      "tessellation_units": 35586,
+      "units_limit": 4000000,
+      "triangles_scene": 26128,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 26128,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 427008,
+      "memory_limit": 268435456,
+      "glb_bytes": 695572,
+      "glb_limit": 268435456,
+      "within_limits": true
+     },
+     {
+      "revision": "sha256:1aca08f7c8229f6213923b8804c572f805ff4544a5f01ed0387c09ccc73c4d35",
+      "glb_sha256": "c4308b6e76946161502672383c3e530ea6645be39cccc74d25a2defd9a51e75b",
+      "tessellation_units": 35586,
+      "units_limit": 4000000,
+      "triangles_scene": 26128,
+      "triangles_scene_limit": 2000000,
+      "triangles_scene_in_glb": 26128,
+      "largest_geometry": "lamp_post.base",
+      "largest_geometry_triangles": 9216,
+      "triangles_per_geometry_limit": 200000,
+      "mesh_memory_bytes": 427008,
+      "memory_limit": 268435456,
+      "glb_bytes": 695588,
+      "glb_limit": 268435456,
+      "within_limits": true
+     }
+    ],
+    "rs_within_limits": true,
+    "final_glb_equals_reference_run": true
+   }
+  ],
+  "largest_request_operations": {
+   "task": "WB-P4",
+   "largest_request_operations": 23449
+  },
+  "largest_request_elapsed_ms": {
+   "task": "WB-S4",
+   "largest_request_elapsed_ms": 185.6
+  },
+  "largest_tessellation_units": {
+   "task": "LP-P4",
+   "units": 42185
+  },
+  "largest_geometry_triangles": {
+   "task": "LP-P1",
+   "triangles": 9216,
+   "geometry": "lamp_post.base"
+  },
+  "largest_glb_bytes": {
+   "task": "LP-S5",
+   "bytes": 695588
+  },
+  "all_within_ceiling": true,
+  "all_rs_within_limits": true,
+  "all_final_glbs_equal_reference_run": true
+ },
+ "blender": {
+  "tasks": [
+   {
+    "task": "WB-P1",
+    "set": "practice",
+    "kind": "construction",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.001,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.888,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.898,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.898,
+    "largest_call_s": 0.898,
+    "within_bounds": true
+   },
+   {
+    "task": "WB-P2",
+    "set": "practice",
+    "kind": "local-edit",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.001,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.897,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.904,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.904,
+    "largest_call_s": 0.904,
+    "within_bounds": true
+   },
+   {
+    "task": "WB-P3",
+    "set": "practice",
+    "kind": "dependent-change",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.0,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.888,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.899,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.899,
+    "largest_call_s": 0.899,
+    "within_bounds": true
+   },
+   {
+    "task": "WB-P4",
+    "set": "practice",
+    "kind": "replacement",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.001,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.879,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.902,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.902,
+    "largest_call_s": 0.902,
+    "within_bounds": true
+   },
+   {
+    "task": "WB-P5",
+    "set": "practice",
+    "kind": "recovery",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.0,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "refused",
+      "elapsed_s": 0.801,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "refused",
+      "elapsed_s": 0.81,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.0,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.889,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.897,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.897,
+    "largest_call_s": 0.897,
+    "within_bounds": true
+   },
+   {
+    "task": "LP-P1",
+    "set": "practice",
+    "kind": "construction",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.0,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.903,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.9,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.903,
+    "largest_call_s": 0.903,
+    "within_bounds": true
+   },
+   {
+    "task": "LP-P2",
+    "set": "practice",
+    "kind": "local-edit",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.001,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.909,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.907,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.909,
+    "largest_call_s": 0.909,
+    "within_bounds": true
+   },
+   {
+    "task": "LP-P3",
+    "set": "practice",
+    "kind": "dependent-change",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.001,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.914,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.902,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.914,
+    "largest_call_s": 0.914,
+    "within_bounds": true
+   },
+   {
+    "task": "LP-P4",
+    "set": "practice",
+    "kind": "replacement",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.0,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.915,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.906,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.915,
+    "largest_call_s": 0.915,
+    "within_bounds": true
+   },
+   {
+    "task": "LP-P5",
+    "set": "practice",
+    "kind": "recovery",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.001,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "refused",
+      "elapsed_s": 0.837,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "refused",
+      "elapsed_s": 0.801,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.0,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.898,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.901,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.901,
+    "largest_call_s": 0.901,
+    "within_bounds": true
+   },
+   {
+    "task": "WB-S1",
+    "set": "scored",
+    "kind": "construction",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.001,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.904,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.893,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.904,
+    "largest_call_s": 0.904,
+    "within_bounds": true
+   },
+   {
+    "task": "WB-S2",
+    "set": "scored",
+    "kind": "local-edit",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.001,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.904,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.904,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.904,
+    "largest_call_s": 0.904,
+    "within_bounds": true
+   },
+   {
+    "task": "WB-S3",
+    "set": "scored",
+    "kind": "dependent-change",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.0,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.897,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.898,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.898,
+    "largest_call_s": 0.898,
+    "within_bounds": true
+   },
+   {
+    "task": "WB-S4",
+    "set": "scored",
+    "kind": "replacement",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.0,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.902,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.904,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.904,
+    "largest_call_s": 0.904,
+    "within_bounds": true
+   },
+   {
+    "task": "WB-S5",
+    "set": "scored",
+    "kind": "recovery",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.001,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "refused",
+      "elapsed_s": 0.811,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "refused",
+      "elapsed_s": 0.832,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.0,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 1.062,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 1.043,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 1.062,
+    "largest_call_s": 1.062,
+    "within_bounds": true
+   },
+   {
+    "task": "LP-S1",
+    "set": "scored",
+    "kind": "construction",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.0,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.951,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.935,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.951,
+    "largest_call_s": 0.951,
+    "within_bounds": true
+   },
+   {
+    "task": "LP-S2",
+    "set": "scored",
+    "kind": "local-edit",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.001,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.914,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.909,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.914,
+    "largest_call_s": 0.914,
+    "within_bounds": true
+   },
+   {
+    "task": "LP-S3",
+    "set": "scored",
+    "kind": "dependent-change",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.001,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.895,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.915,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.915,
+    "largest_call_s": 0.915,
+    "within_bounds": true
+   },
+   {
+    "task": "LP-S4",
+    "set": "scored",
+    "kind": "replacement",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.001,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.912,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.9,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.912,
+    "largest_call_s": 0.912,
+    "within_bounds": true
+   },
+   {
+    "task": "LP-S5",
+    "set": "scored",
+    "kind": "recovery",
+    "calls": [
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.001,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "refused",
+      "elapsed_s": 0.807,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "refused",
+      "elapsed_s": 0.831,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "write",
+      "outcome": "done",
+      "elapsed_s": 0.0,
+      "bound_s": 30.0,
+      "within_bound": true
+     },
+     {
+      "tool": "build",
+      "outcome": "built",
+      "elapsed_s": 0.913,
+      "bound_s": 60.0,
+      "within_bound": true
+     },
+     {
+      "tool": "submit",
+      "outcome": "accepted",
+      "elapsed_s": 0.907,
+      "bound_s": 60.0,
+      "within_bound": true
+     }
+    ],
+    "largest_build_or_submit_s": 0.913,
+    "largest_call_s": 0.913,
+    "within_bounds": true
+   }
+  ],
+  "largest_build_or_submit_s": {
+   "task": "WB-S5",
+   "largest_build_or_submit_s": 1.062
+  },
+  "largest_call_s": {
+   "task": "WB-S5",
+   "largest_call_s": 1.062
+  },
+  "all_within_bounds": true
+ },
+ "car": {
+  "how": "C283's readiness_sequence.build_start and build_line, unchanged, with C283's counting client",
+  "actions": 26,
+  "largest_request": {
+   "label": "ex2",
+   "operation": "replace",
+   "arguments": {
+    "assembly": "car",
+    "part": "wheel_rear_right",
+    "component": "WheelSetDished",
+    "name": "wheel_rear_right_dished",
+    "set": [],
+    "expected_revision": "sha256:7e74fc5d29bb415f804473066b6e9df405aa092b74996627fe13c4e7c41e193a"
+   },
+   "operations": 98870,
+   "c283": 98868,
+   "ceiling": 100000,
+   "margin": 1130
+  },
+  "slowest_request": {
+   "label": "ex3",
+   "elapsed_ms": 5385.6,
+   "ceiling_ms": 30000
+  },
+  "largest_geometry": {
+   "revision": "start",
+   "geometry": "car.cabin",
+   "triangles": 193140,
+   "c283": 193140,
+   "limit": 200000,
+   "margin": 6860
+  },
+  "rs": {
+   "start": {
+    "tessellation_units": 1339304,
+    "triangles_scene": 742732,
+    "largest_geometry": "car.cabin",
+    "largest_geometry_triangles": 193140,
+    "mesh_memory_bytes": 16071552,
+    "glb_bytes": 18789132,
+    "within_limits": true
+   },
+   "ex1": {
+    "tessellation_units": 1339304,
+    "triangles_scene": 742732,
+    "largest_geometry": "car.cabin",
+    "largest_geometry_triangles": 193140,
+    "mesh_memory_bytes": 16071552,
+    "glb_bytes": 18789280,
+    "within_limits": true
+   },
+   "ex2": {
+    "tessellation_units": 1339304,
+    "triangles_scene": 742732,
+    "largest_geometry": "car.cabin",
+    "largest_geometry_triangles": 193140,
+    "mesh_memory_bytes": 16071552,
+    "glb_bytes": 18789564,
+    "within_limits": true
+   },
+   "ex3": {
+    "tessellation_units": 1339304,
+    "triangles_scene": 742732,
+    "largest_geometry": "car.cabin",
+    "largest_geometry_triangles": 193140,
+    "mesh_memory_bytes": 16071552,
+    "glb_bytes": 18789584,
+    "within_limits": true
+   },
+   "ex4": {
+    "tessellation_units": 1339304,
+    "triangles_scene": 742732,
+    "largest_geometry": "car.cabin",
+    "largest_geometry_triangles": 193140,
+    "mesh_memory_bytes": 16071552,
+    "glb_bytes": 18789520,
+    "within_limits": true
+   },
+   "ex5": {
+    "tessellation_units": 1339304,
+    "triangles_scene": 742732,
+    "largest_geometry": "car.cabin",
+    "largest_geometry_triangles": 193140,
+    "mesh_memory_bytes": 16071552,
+    "glb_bytes": 18789520,
+    "within_limits": true
+   }
+  },
+  "within_ceiling": true,
+  "rs_within_limits": true,
+  "refusals": {
+   "ex4 invalid": {
+    "outcome": "refused",
+    "reason": "invalid_candidate",
+    "diagnostics": [
+     {
+      "code": "OKL-E-UNIT",
+      "message": "Expected Length, received Int.",
+      "at": "main.ok:65558-65562",
+      "repair": "Use a value with the required type, dimension, and frame.",
+      "details": {
+       "actual": "Int",
+       "expected": "Length"
+      }
+     }
+    ],
+    "accepted_unchanged": true,
+    "source_unchanged": true,
+    "glb_unchanged": true
+   },
+   "ex5 stale": {
+    "outcome": "refused",
+    "reason": "stale_revision",
+    "names_current": true,
+    "accepted_unchanged": true,
+    "source_unchanged": true,
+    "glb_unchanged": true,
+    "state_accepted_revision": "sha256:5ad12a41d60b1aacabc96ba47fc47e92294975055c19365db102e0cb9aefb6c9"
+   }
+  }
+ },
+ "passed": true
+}

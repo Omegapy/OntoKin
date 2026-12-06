@@ -290,7 +290,7 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/OWNER-DECISIONS.md"
       ],
@@ -304,7 +304,9 @@
       "verification": [
         "OWNER-DECISIONS.md read against the session's messages, and its commit compared with the first attempt's recorded start and the first long run's start."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/OWNER-DECISIONS.md"
+      ]
     },
     {
       "id": "TASK-003",
@@ -318,7 +320,7 @@
         "TASK-001",
         "TASK-002"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "STATUS.md",
         "docs/workflow/CURRENT.json",
@@ -341,7 +343,9 @@
         "git show --stat of the opening commit, and git ls-remote after the push.",
         ".venv/bin/python tools/doctor_local.py in the new worktree."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/OPENING.md"
+      ]
     },
     {
       "id": "TASK-004",
@@ -355,7 +359,7 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/evidence/BASELINE.json",
         "docs/engineering/route-comparison-c284/REUSE.md",
@@ -373,7 +377,12 @@
       "verification": [
         "The baseline script run twice with equal results, and C283's regenerate.py run at the base revision."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/evidence/BASELINE.json",
+        "docs/engineering/route-comparison-c284/checks/preservation.py",
+        "docs/engineering/route-comparison-c284/OPENING.md",
+        "docs/engineering/route-comparison-c284/REUSE.md"
+      ]
     },
     {
       "id": "TASK-005",
@@ -387,7 +396,7 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/EFFORT.md",
         "docs/engineering/route-comparison-c284/evidence/EFFORT.json",
@@ -409,7 +418,12 @@
       "verification": [
         "The requirements map script, run on the committed map."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/EFFORT.md",
+        "docs/engineering/route-comparison-c284/evidence/EFFORT.json",
+        "docs/engineering/route-comparison-c284/REPAIRS.md",
+        "docs/engineering/route-comparison-c284/REQUIREMENTS-MAP.json"
+      ]
     },
     {
       "id": "TASK-006",
@@ -422,7 +436,7 @@
         "TASK-004",
         "TASK-005"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/SELECTION.md",
         "docs/engineering/route-comparison-c284/FAMILIARITY.md"
@@ -440,7 +454,10 @@
         "The familiarity search, run again from its recorded commands.",
         "git log of the scope's branch, read for the order of the two records and the first prepared part."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/SELECTION.md",
+        "docs/engineering/route-comparison-c284/FAMILIARITY.md"
+      ]
     },
     {
       "id": "TASK-007",
@@ -456,7 +473,7 @@
       "depends_on": [
         "TASK-006"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/PROTOCOL.md",
         "docs/engineering/route-comparison-c284/APPLICABILITY.md"
@@ -473,7 +490,10 @@
       "verification": [
         "A search of the earlier comparison's records for the new identifiers, and a reading of the protocol's tables against REQ-010 to REQ-012."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/PROTOCOL.md",
+        "docs/engineering/route-comparison-c284/APPLICABILITY.md"
+      ]
     },
     {
       "id": "TASK-008",
@@ -486,7 +506,7 @@
       "depends_on": [
         "TASK-007"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/DECISION-RULE.md",
         "docs/engineering/route-comparison-c284/ANALYSIS-SPEC.md"
@@ -503,7 +523,10 @@
       "verification": [
         "The record read against the acceptance lines of REQ-022, and its commit compared with the ledger of TASK-020."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+        "docs/engineering/route-comparison-c284/ANALYSIS-SPEC.md"
+      ]
     },
     {
       "id": "TASK-009",
@@ -517,7 +540,7 @@
         "TASK-006",
         "TASK-007"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/assemblies/workbench/SPEC.md",
         "docs/engineering/route-comparison-c284/assemblies/lamp-post/SPEC.md"
@@ -533,7 +556,12 @@
       "verification": [
         "A script that checks that every part and dimension named by a task declaration exists in its specification."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/assemblies/workbench/SPEC.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/SPEC.md",
+        "docs/engineering/route-comparison-c284/assemblies/geometry.py",
+        "docs/engineering/route-comparison-c284/evidence/MANIFEST-CHECK.json"
+      ]
     },
     {
       "id": "TASK-010",
@@ -549,12 +577,52 @@
       "depends_on": [
         "TASK-009"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks",
-        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks",
         "docs/engineering/route-comparison-c284/MANIFEST.json",
-        "docs/engineering/route-comparison-c284/checks/manifest.py"
+        "docs/engineering/route-comparison-c284/checks/manifest.py",
+        "docs/engineering/route-comparison-c284/assemblies/write_tasks.py",
+        "docs/engineering/route-comparison-c284/tasks/SYSTEM.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P1/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P1/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P2/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P2/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P3/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P3/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P4/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P4/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P5/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P5/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S1/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S1/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S2/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S2/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S3/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S3/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S4/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S4/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S5/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S5/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P1/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P1/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P2/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P2/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P3/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P3/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P4/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P4/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P5/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P5/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S1/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S1/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S2/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S2/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S3/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S3/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S4/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S4/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S5/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S5/statement.md"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/assemblies/workbench/tasks",
@@ -571,7 +639,12 @@
         "The manifest check: hashes, disjoint lists, the table of kinds, and each scored variant against the practice case of its kind.",
         "A search of the statements for marks of the expected outcome and for solution text."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/MANIFEST.json",
+        "docs/engineering/route-comparison-c284/checks/manifest.py",
+        "docs/engineering/route-comparison-c284/assemblies/write_tasks.py",
+        "docs/engineering/route-comparison-c284/evidence/MANIFEST-CHECK.json"
+      ]
     },
     {
       "id": "TASK-011",
@@ -586,12 +659,17 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "examples/authoring/workbench",
-        "examples/authoring/lamp-post",
-        "docs/engineering/route-comparison-c284/routes/ontokin",
-        "docs/engineering/route-comparison-c284/evidence/ONTOKIN-ASSEMBLY.json"
+        "docs/engineering/route-comparison-c284/evidence/ONTOKIN-ASSEMBLY.json",
+        "docs/engineering/route-comparison-c284/routes/ontokin/projects.py",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference.py",
+        "docs/engineering/route-comparison-c284/routes/ontokin/starts/lamp-post-assembled.json",
+        "docs/engineering/route-comparison-c284/routes/ontokin/starts/workbench-assembled.json",
+        "examples/authoring/lamp-post/bundle.json",
+        "examples/authoring/lamp-post/main.ok",
+        "examples/authoring/workbench/bundle.json",
+        "examples/authoring/workbench/main.ok"
       ],
       "planned_targets": [
         "examples/authoring/workbench",
@@ -608,7 +686,12 @@
         "Each generator's check mode and the scripted assembly, run from a clean worktree.",
         "A search of ontokin/ for names of the selected assemblies' classes, components and parameters."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/evidence/ONTOKIN-ASSEMBLY.json",
+        "docs/engineering/route-comparison-c284/ROUTE-PREPARATION.md",
+        "docs/engineering/route-comparison-c284/REPAIRS.md",
+        "docs/engineering/route-comparison-c284/evidence/NOTICES.json"
+      ]
     },
     {
       "id": "TASK-012",
@@ -622,12 +705,20 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/route-comparison-c284/routes/blender/parts",
-        "docs/engineering/route-comparison-c284/routes/blender/designs",
+        "docs/engineering/route-comparison-c284/evidence/BLENDER-IDENTITY.json",
+        "docs/engineering/route-comparison-c284/evidence/BLENDER-ROUTE.json",
         "docs/engineering/route-comparison-c284/routes/blender/build.py",
-        "docs/engineering/route-comparison-c284/evidence/BLENDER-IDENTITY.json"
+        "docs/engineering/route-comparison-c284/routes/blender/check_route.py",
+        "docs/engineering/route-comparison-c284/routes/blender/designs.py",
+        "docs/engineering/route-comparison-c284/routes/blender/designs/lamp-post-assembled.py",
+        "docs/engineering/route-comparison-c284/routes/blender/designs/lamp-post-empty.py",
+        "docs/engineering/route-comparison-c284/routes/blender/designs/workbench-assembled.py",
+        "docs/engineering/route-comparison-c284/routes/blender/designs/workbench-empty.py",
+        "docs/engineering/route-comparison-c284/routes/blender/parts/common.py",
+        "docs/engineering/route-comparison-c284/routes/blender/parts/lamp_post.py",
+        "docs/engineering/route-comparison-c284/routes/blender/parts/workbench.py"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/routes/blender/parts",
@@ -644,7 +735,13 @@
         "Each starting state built twice, with the two GLBs compared by SHA-256.",
         "The parts' validity tests, and a search of the supplied files for task-specific helpers."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/evidence/BLENDER-ROUTE.json",
+        "docs/engineering/route-comparison-c284/evidence/BLENDER-IDENTITY.json",
+        "docs/engineering/route-comparison-c284/ROUTE-PREPARATION.md",
+        "docs/engineering/route-comparison-c284/REPAIRS.md",
+        "docs/engineering/route-comparison-c284/REUSE.md"
+      ]
     },
     {
       "id": "TASK-013",
@@ -658,13 +755,34 @@
         "TASK-011",
         "TASK-012"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/route-comparison-c284/routes/ontokin/reference",
-        "docs/engineering/route-comparison-c284/routes/blender/reference",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/CARD.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/artifacts.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/construction.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/edit.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/inspect.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/limits.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/materials.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/overview.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/parametric.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/preview.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/refusals.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference/help/replace.md",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference_pack.py",
+        "docs/engineering/route-comparison-c284/routes/blender/reference/CARD.md",
+        "docs/engineering/route-comparison-c284/routes/blender/reference/help/build.md",
+        "docs/engineering/route-comparison-c284/routes/blender/reference/help/design.md",
+        "docs/engineering/route-comparison-c284/routes/blender/reference/help/overview.md",
+        "docs/engineering/route-comparison-c284/routes/blender/reference/help/parts.md",
+        "docs/engineering/route-comparison-c284/routes/blender/reference/help/preview.md",
+        "docs/engineering/route-comparison-c284/routes/blender/reference/help/refusals.md",
+        "docs/engineering/route-comparison-c284/routes/blender/reference/help/submit.md",
         "docs/engineering/route-comparison-c284/REFERENCE-COMPARISON.md",
         "docs/engineering/route-comparison-c284/evidence/START-STATES.json",
-        "docs/engineering/route-comparison-c284/checks/start_states.py"
+        "docs/engineering/route-comparison-c284/checks/start_states.py",
+        "docs/engineering/route-comparison-c284/checks/worked_solutions.py",
+        "docs/engineering/route-comparison-c284/evidence/WORKED-SOLUTIONS.json"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/routes/ontokin/reference",
@@ -682,7 +800,11 @@
         "The starting-state check, run on every task.",
         "The search for worked solutions, run on both routes' supplied files."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/evidence/START-STATES.json",
+        "docs/engineering/route-comparison-c284/evidence/WORKED-SOLUTIONS.json",
+        "docs/engineering/route-comparison-c284/REFERENCE-COMPARISON.md"
+      ]
     },
     {
       "id": "TASK-014",
@@ -698,9 +820,10 @@
         "TASK-007",
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/route-comparison-c284/runner",
+        "docs/engineering/route-comparison-c284/runner/run_attempt.py",
+        "docs/engineering/route-comparison-c284/runner/test_run_attempt.py",
         "docs/engineering/route-comparison-c284/README.md",
         "docs/engineering/route-comparison-c284/REUSE.md"
       ],
@@ -718,7 +841,11 @@
         "The runner's tests with the stand-in, with -v.",
         "The preserved paths compared with BASELINE.json."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/runner/test_run_attempt.py",
+        "docs/engineering/route-comparison-c284/evidence/NOTICES.json",
+        "docs/engineering/route-comparison-c284/REUSE.md"
+      ]
     },
     {
       "id": "TASK-015",
@@ -731,11 +858,19 @@
         "TASK-012",
         "TASK-014"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/evidence/BOUNDARY.json",
         "docs/engineering/route-comparison-c284/RECEIVED.md",
-        "docs/engineering/route-comparison-c284/runner/test_boundary.py"
+        "docs/engineering/route-comparison-c284/runner/test_boundary.py",
+        "docs/engineering/route-comparison-c284/runner/received.py",
+        "docs/engineering/route-comparison-c284/evidence/RECEIVED.json",
+        "docs/engineering/route-comparison-c284/runner/run_attempt.py",
+        "docs/engineering/route-comparison-c284/runner/test_run_attempt.py",
+        "docs/engineering/route-comparison-c284/routes/blender/serve.py",
+        "docs/engineering/route-comparison-c284/REPAIRS.md",
+        "docs/engineering/route-comparison-c284/REUSE.md",
+        "docs/engineering/route-comparison-c284/README.md"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/evidence/BOUNDARY.json",
@@ -750,7 +885,12 @@
         "The boundary tests, with -v.",
         "A recorded first request of each route, read against RECEIVED.md."
       ],
-      "evidence": []
+      "evidence": [
+        "runner/test_boundary.py at 00d00901: 149 cases on both routes (Blender read/write/edit with every path and planted links; the design's code under C274's confinement through build and submit, probing each target, the network and links read through the output; a symbolic link left as assembly.glb; OntoKin inspect/edit/instantiate/replace/artifact/preview/help with every path, resources/read with file, other-project and network URIs, code in a value): every request refused (138) or reaching nothing (11 OntoKin inspections with no item), nothing leaked, no file outside changed; the control without the confinement reaches all 12 targets. evidence/BOUNDARY.json passed; the unittest with -v: 3 tests OK.",
+        "runner/received.py at 00d00901: four captures (WB-P1 and LP-P2 on each route) of the installed client 2.1.332 against C274's recorder with a placeholder key: system text and statement unchanged, only the route's tools, no marker (the search shown sensitive), the second request repeats the first with the tool result equal to the stream and no other addition; the client's three additions and settings recorded in RECEIVED.md, with the subscription login's email reminder cited from C274 and C283. evidence/RECEIVED.json.",
+        "The runner lists any tool or server besides the route's (tools_other_than_the_routes, servers_other_than_the_routes); its 19 stand-in tests pass.",
+        "R004: the Blender server refuses a symbolic link as assembly.py (a guard added while writing the test; no run observed the defect)."
+      ]
     },
     {
       "id": "TASK-016",
@@ -764,9 +904,12 @@
         "TASK-007",
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/route-comparison-c284/scorer"
+        "docs/engineering/route-comparison-c284/scorer/scorer.py",
+        "docs/engineering/route-comparison-c284/scorer/glb_reader.py",
+        "docs/engineering/route-comparison-c284/scorer/test_scorer.py",
+        "docs/engineering/route-comparison-c284/evidence/SCORER-UNIT-TESTS.log"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/scorer"
@@ -778,7 +921,9 @@
       "verification": [
         "The scorer's unit tests with the wrong-artifact controls, with -v."
       ],
-      "evidence": []
+      "evidence": [
+        "scorer/test_scorer.py at 9bfe8a6a, -v: 20 tests OK (evidence/SCORER-UNIT-TESTS.log). The reader refuses a file that is not a GLB, a wrong version or length, wrong chunks, positions that are not dense float vectors, an external buffer, two parents and a cycle, and applies translation, scale, matrix, rotation and parents. The scorer passes correct results of eight practice tasks on both routes' carriers whatever the names; fails a wrong class, a place beyond 0.5 mm, bounds beyond 0.5 mm, a missing or unexpected part, a changed or swapped or repeated key, a part that must stay with changed values or bounds beyond 0.05 mm, a duplicate beside a replacement, a shifted sibling (listed one by one), an invalid accepted state and a missing correction; reports no state, an absent or unreadable GLB and an OntoKin state without its sidecar as missing, and a start with no expected part as inconclusive; reads the interface's structured refusal as the route's; imports no image, previewer or route."
+      ]
     },
     {
       "id": "TASK-017",
@@ -793,10 +938,12 @@
         "TASK-012",
         "TASK-016"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/route-comparison-c284/scorer/practice-examples",
-        "docs/engineering/route-comparison-c284/evidence/SCORER-TESTS.json"
+        "docs/engineering/route-comparison-c284/scorer/practice-examples/EXAMPLES.json",
+        "docs/engineering/route-comparison-c284/scorer/practice_examples.py",
+        "docs/engineering/route-comparison-c284/evidence/SCORER-TESTS.json",
+        "docs/engineering/route-comparison-c284/evidence/NOTICES.json"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/scorer/practice-examples",
@@ -810,7 +957,10 @@
         "The scorer tests, run again from the committed examples.",
         "The record's commit compared with the ledger of TASK-020."
       ],
-      "evidence": []
+      "evidence": [
+        "Run N006 at 9bfe8a6a (nothing uncommitted in the scope): 16 examples of REQ-013 on WB-P1/P4/P5 and LP-P1/P4/P5, each on both routes through the route's own server by a scripted client, 32 cases, all as declared (evidence/SCORER-TESTS.json): both name variants accepted; the correct replacement accepted with each sibling listed as kept; the shifted sibling failed on identity ('must stay, changed values, bounds by 5.000 mm' / '10.000 mm'); the duplicate failed on correctness ('an unexpected part of class leg/lantern'); the correct recovery accepted with mechanism 'route'; the invalid accepted state failed on recovery ('state 1: part ... with extent below 0.1 mm'), that state made from the delivered GLB because both routes refuse the value (marked synthetic in the record); the missing correction failed on recovery ('the corrected state was not reached').",
+        "No example is a scored variant or derived from one: the generator asserts each task is in the practice set. The record is committed before any practice attempt; TASK-020's ledger will compare its commit with the first attempt's recorded start."
+      ]
     },
     {
       "id": "TASK-018",
@@ -825,11 +975,14 @@
         "TASK-014",
         "TASK-016"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/route-comparison-c284/references",
+        "docs/engineering/route-comparison-c284/references/run_references.py",
         "docs/engineering/route-comparison-c284/evidence/REFERENCES.json",
-        "docs/engineering/route-comparison-c284/MANIFEST.json"
+        "docs/engineering/route-comparison-c284/evidence/BOUNDARY.json",
+        "docs/engineering/route-comparison-c284/runner/test_boundary.py",
+        "docs/engineering/route-comparison-c284/evidence/NOTICES.json",
+        "docs/engineering/route-comparison-c284/README.md"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/references",
@@ -844,7 +997,10 @@
         "The references of all tasks, run end to end with the documented command.",
         "The boundary test, run again on the reserved paths."
       ],
-      "evidence": []
+      "evidence": [
+        "Run N007 at ba6c52de (nothing uncommitted): the scripted references of all 20 tasks, each on both routes through the route's own server, 40 cases, every one passed: correctness, geometry and identity pass on all, recovery pass with mechanism 'route' on the four recovery tasks, 'not applicable' elsewhere (evidence/REFERENCES.json, with every request, its outcome and time, and each state's SHA-256). No task failed, so none was repaired, changed or dropped and MANIFEST.json is unchanged. The scored variants were executed in this run only; the rehearsal used the practice tasks only (--set practice).",
+        "The reference results lie in the run's --out directory outside every checkout and attempt workspace; the reference code and the expected results are in the repository. The boundary test, run again at 5fd2219b with the reference code and results as targets, holds (173 cases refused or reaching nothing, nothing leaked; the 29-case control reaches every target, the reference code and results included; unittest -v: 3 OK)."
+      ]
     },
     {
       "id": "TASK-019",
@@ -856,10 +1012,13 @@
       "depends_on": [
         "TASK-018"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
+        "docs/engineering/route-comparison-c284/checks/measures.py",
         "docs/engineering/route-comparison-c284/evidence/MEASURES.json",
-        "docs/engineering/route-comparison-c284/MEASURES.md"
+        "docs/engineering/route-comparison-c284/MEASURES.md",
+        "docs/engineering/route-comparison-c284/evidence/NOTICES.json",
+        "docs/engineering/route-comparison-c284/README.md"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/evidence/MEASURES.json",
@@ -872,7 +1031,10 @@
       "verification": [
         "The measures script, run on the reference runs, and a diff of the limits against the base revision."
       ],
-      "evidence": []
+      "evidence": [
+        "Run N009 at 9689f710 (nothing uncommitted), 03:53:19Z-03:59:58Z, passed (evidence/MEASURES.json, MEASURES.md). The OntoKin references of all 20 tasks, replayed under C283's unchanged counting client and C279's harness: the largest request 23,449 operations (WB-P4; margin 76,551) and 185.6 ms (WB-S4); every request within 100,000 operations and 30,000 ms; every accepted revision's row RS within the product's limits (largest 42,185 tessellation units, 9,216 triangles of one geometry); every replay's final GLB equal to the reference run's. The Blender/Python references: slowest build or submit 1.062 s against 60 s; every call within its bound.",
+        "The car measured again: the largest request 98,870 operations (C283: 98,868; margin 1,130), the cabin 193,140 triangles (C283: 193,140; margin 6,860), all 26 actions and revisions within the limits. git diff --stat 6baa9228 -- ontokin/ is empty: no limit differs from the base. No task's reference exceeds a limit, so none is dropped. Disclosed: the OntoKin replay is the scored variants' second execution, for measurement only, with no model and no development use."
+      ]
     },
     {
       "id": "TASK-020",
@@ -890,10 +1052,16 @@
         "TASK-017",
         "TASK-018"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/MODEL-ATTEMPTS.md",
-        "docs/engineering/route-comparison-c284/evidence/LEDGER.json"
+        "docs/engineering/route-comparison-c284/evidence/LEDGER.json",
+        "docs/engineering/route-comparison-c284/runner/run_attempt.py",
+        "docs/engineering/route-comparison-c284/runner/test_run_attempt.py",
+        "docs/engineering/route-comparison-c284/runner/received.py",
+        "docs/engineering/route-comparison-c284/RECEIVED.md",
+        "docs/engineering/route-comparison-c284/evidence/RECEIVED.json",
+        "docs/engineering/route-comparison-c284/README.md"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/MODEL-ATTEMPTS.md",
@@ -907,7 +1075,10 @@
         "A dry run of the documented command on each route.",
         "The commits of the three records compared with the record's own commit."
       ],
-      "evidence": []
+      "evidence": [
+        "The runner at 0b18aabc caps each call at the attempt's output limit (CLAUDE_CODE_MAX_OUTPUT_TOKENS), records PROTOCOL section 9's end causes and writes the scorer's verdicts beside each attempt (VERDICTS.json); runner/test_run_attempt.py: 24 tests OK (5 new: the cap seen by the client, ceiling_exceeded, client_error, runner_error, the set of ends). received.py at 0b18aabc: max_tokens 25,000 (WB-P1) and 15,000 (LP-P2) on every captured request on both routes; nothing else changed (RECEIVED.md, committed 1fe70670).",
+        "Dry runs of the documented command on WB-P1 on each route at 1fe70670, no tracked change: exit 0, only given.json, mcp.json, session-code.txt and the starting store written; no client started (no stream, standard error, calls or attempt record). MODEL-ATTEMPTS.md holds the owner's authorization (answered 2026-12-06T02:08:11Z), the observed client 2.1.332, model and settings, the allowance (20 planned, 4 reviewer, 6 contingency; 30), the ceilings and the rule for every attempt. The manifest (6f47e257), the first part of the decision rule (88cc5169), the scorer's test record (814396f6) and the references (431564c1) are ancestors of the record's commit and unchanged since. LEDGER.json: authorized 30, started 0. No API key read."
+      ]
     },
     {
       "id": "TASK-021",
@@ -923,11 +1094,13 @@
       "depends_on": [
         "TASK-020"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/ATTEMPTS.md",
         "docs/engineering/route-comparison-c284/evidence/ATTEMPTS.json",
-        "docs/engineering/route-comparison-c284/evidence/LEDGER.json"
+        "docs/engineering/route-comparison-c284/evidence/LEDGER.json",
+        "docs/engineering/route-comparison-c284/checks/account.py",
+        "docs/engineering/route-comparison-c284/evidence/NOTICES.json"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/ATTEMPTS.md",
@@ -943,7 +1116,10 @@
         "The account, computed again from the raw records and compared.",
         "The archive's digests in both places, and the scan of the committed records for addresses and paths."
       ],
-      "evidence": []
+      "evidence": [
+        "The 20 planned practice attempts P01-P20, 2026-12-06 04:05:23Z-04:16:15Z under notices N010-N014, through the documented command at 88ebd745 (Claude Code 2.1.332, claude-opus-5-5, effort medium, subscription, the route's tools only), in the manifest's order with the first route alternating, OntoKin first on WB-P1. All 20 ended model_ended within every ceiling and succeeded (correctness, geometry, identity pass; recovery pass with mechanism route on the four recovery cases); each route has two attempts of each of the five kinds. Ledger: authorized 30, started 20 (planned), remaining 10; no refused launch, no interruption, no contingency used.",
+        "checks/account.py, computed again from the raw records: verdicts and successes equal VERDICTS.json, the ledger equals the records, every first message is its practice statement and no scored variant's statement appears in any attempt file; every second copy agrees; archive c284-practice-attempts-20.tar (68,782,080 bytes, SHA-256 c986b899df041ee74a3a78bea7f48618faa676de7b1488c773d06f8fc8155b68) the same in ../OntoKin-local/c284/archive and on the Mac internal disk; the scan of the committed records finds no email address and none of this machine's paths or names (evidence/ATTEMPTS.json, all_agree true)."
+      ]
     },
     {
       "id": "TASK-022",
@@ -955,11 +1131,12 @@
       "depends_on": [
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/WORKLOAD.md",
         "docs/engineering/route-comparison-c284/evidence/WORKLOAD.json",
-        "docs/engineering/route-comparison-c284/PILOT-PLAN.json"
+        "docs/engineering/route-comparison-c284/PILOT-PLAN.json",
+        "docs/engineering/route-comparison-c284/checks/workload.py"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/WORKLOAD.md",
@@ -973,7 +1150,10 @@
       "verification": [
         "The workload table, computed again from the attempt records."
       ],
-      "evidence": []
+      "evidence": [
+        "checks/workload.py from the 20 attempts' raw records: by route and kind (and by assembly) the counted, output and cache-read tokens, tool calls and seconds, least, median and largest; the limits of a measured attempt beside the largest practice value on each route with its margin. Every limit is kept (largest share at most 70 %) except the construction's tool calls: the OntoKin WB-P1 attempt used 36 of 50 (72 %), recorded for the owner's decision before the freeze, not raised.",
+        "PILOT-PLAN.json: DEC-007's three repetitions, 60 measured attempts, the same limits on both routes, three rounds in the manifest's order with the first route alternating within a round and flipping between rounds; upper bound 74,104,740 counted tokens (the input term an estimate) and 39,708 s; expected from the practice medians 7,949,313 counted tokens and 1,743 s; no figure in money."
+      ]
     },
     {
       "id": "TASK-023",
@@ -986,10 +1166,14 @@
         "TASK-008",
         "TASK-022"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/DECISION-RULE.md",
-        "docs/engineering/route-comparison-c284/OWNER-DECISIONS.md"
+        "docs/engineering/route-comparison-c284/OWNER-DECISIONS.md",
+        "docs/engineering/route-comparison-c284/analysis/stats.py",
+        "docs/engineering/route-comparison-c284/PILOT-PLAN.json",
+        "docs/engineering/route-comparison-c284/WORKLOAD.md",
+        "docs/engineering/route-comparison-c284/checks/workload.py"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/DECISION-RULE.md",
@@ -1003,7 +1187,10 @@
       "verification": [
         "The rule read against the acceptance lines of REQ-022, and the decision's commit compared with the freeze."
       ],
-      "evidence": []
+      "evidence": [
+        "DECISION-RULE.md at c50fddd6 is complete: section 9 the method for uncertainty (Wilson, Newcombe method 10, the paired ratio's cluster bootstrap over the scored variants); section 10 the precision (60 attempts cannot show non-inferiority at 5 points, -11.4 to +11.4 even at 30/30; at least 73 per route needed; the rule then returns quality as not resolved and does not loosen the margin); section 11 seven outcomes in order, among them a result that justifies a larger study (5), a design flaw exposed (2) and inconclusive (7), each with what follows; section 12 a correct result in an unexpected form; section 13 the claims the pilot cannot support. Section 8 names each change of part 1 (none of a number or definition) and whether a practice result prompted it.",
+        "The owner adopted the rule as written and kept the construction's tool-call limit at 50, answered at 04:30:18Z on 2026-12-06, recorded in OWNER-DECISIONS.md and committed before the freeze; no measured attempt exists. DECISION-RULE.md is unchanged since c50fddd6 (git diff empty)."
+      ]
     },
     {
       "id": "TASK-024",
@@ -1015,11 +1202,14 @@
       "depends_on": [
         "TASK-023"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/ANALYSIS-SPEC.md",
-        "docs/engineering/route-comparison-c284/analysis",
-        "docs/engineering/route-comparison-c284/evidence/ANALYSIS-PRACTICE.json"
+        "docs/engineering/route-comparison-c284/analysis/analyze.py",
+        "docs/engineering/route-comparison-c284/analysis/stats.py",
+        "docs/engineering/route-comparison-c284/analysis/test_analyze.py",
+        "docs/engineering/route-comparison-c284/evidence/ANALYSIS-PRACTICE.json",
+        "docs/engineering/route-comparison-c284/evidence/ANALYSIS-UNIT-TESTS.log"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/ANALYSIS-SPEC.md",
@@ -1033,7 +1223,10 @@
       "verification": [
         "The analysis script, run on the practice records, with its output compared with the specification's list of tables."
       ],
-      "evidence": []
+      "evidence": [
+        "ANALYSIS-SPEC.md orders the outputs (verdicts and success counts, then guardrails, then effort, then the judgement of quality and the outcome), says which attempts enter each figure, lists every attempt left out of the efficiency pairs with its reason, and states that a figure over the selected pairs is no cost-benefit claim on its own.",
+        "analysis/analyze.py on the 20 practice attempts (evidence/ANALYSIS-PRACTICE.json, labelled practice): every table of the specification, in its order (the test compares the two lists). Practice reading, no outcome: success 10/10 on each route; no guardrail; counted-token ratio OntoKin over Blender/Python median 9.45 (bootstrap 7.82-18.33); Q1 not resolved, Q2 not shown worse; the rule would read outcome 5. analysis/test_analyze.py: 11 tests OK, none skipped (Wilson and Newcombe method 10 against Newcombe 1998's published examples, the paired summary and bootstrap, the guardrails, the pairs left out, the order of the outcomes)."
+      ]
     },
     {
       "id": "TASK-025",
@@ -1048,11 +1241,13 @@
         "TASK-023",
         "TASK-024"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/FREEZE.json",
         "docs/engineering/route-comparison-c284/FREEZE-CHANGES.json",
-        "docs/engineering/route-comparison-c284/checks/freeze.py"
+        "docs/engineering/route-comparison-c284/checks/freeze.py",
+        "docs/engineering/route-comparison-c284/evidence/FREEZE-CHECK.json",
+        "docs/engineering/route-comparison-c284/REPAIRS.md"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/FREEZE.json",
@@ -1067,7 +1262,12 @@
       "verification": [
         "The freeze check, run clean and then on a deliberately changed copy, which it must name."
       ],
-      "evidence": []
+      "evidence": [
+        "FREEZE.json (C284-FREEZE-1, built from 605af047): 334 files by SHA-256 (ontokin/ tree, unchanged from 6baa9228; pyproject.toml; the two prepared projects; the scope's assemblies, tasks, routes, runner, scorer, analysis, references and checks; the manifest, protocol, decision rule (equal to the adopted text at c50fddd6), analysis specification, pilot plan, starting states, the references' expected results and RECEIVED.json; the two earlier scopes' files the runner loads), the interface's identifier and served hash, Blender 5.2.5, Python 3.12.13 and the client 2.1.332 with their executables' SHA-256, every setting with its state, the limits, repetitions and order, and the runner's identities (common, routes, tasks) that --measured compares.",
+        "checks/freeze.py check: clean on the checkout, and the runner's own comparison admits all 20 scored-variant-and-route identities; on a copy with scorer.py changed, PILOT-PLAN.json removed and a file added it named all three, the added one permitted by a test list of permitted changes and the other two not permitted, exit 1 (evidence/FREEZE-CHECK.json). FREEZE-CHANGES.json is separate and lists no permitted change. The freeze's rules carry the scorer rule (changes only by the owner's recorded decision once a measured attempt exists, the first result kept) and the earlier-verdicts rule (no scorer change after a practice attempt was scored, so none to keep).",
+        "The freeze's check of untracked files found the Blender route's parts library and two evidence logs hidden by the repository's ignore rules; they were committed unchanged (REPAIRS.md R005).",
+        "docs/engineering/route-comparison-c284/FREEZE.json is now C284-FREEZE-2, built from 7cdcff4d after repair R006 (REPAIRS.md); C284-FREEZE-1 (605af047) stays in Git history; evidence/FREEZE-CHECK.json: clean, and a changed copy names each change"
+      ]
     },
     {
       "id": "TASK-026",
@@ -1079,10 +1279,11 @@
       "depends_on": [
         "TASK-025"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/ADMISSION.json",
-        "docs/engineering/route-comparison-c284/checks/admission.py"
+        "docs/engineering/route-comparison-c284/checks/admission.py",
+        "docs/engineering/route-comparison-c284/evidence/ADMISSION-CHECK.json"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/ADMISSION.json",
@@ -1095,7 +1296,11 @@
       "verification": [
         "The admission check: the record validated against the freeze record and the manifest."
       ],
-      "evidence": []
+      "evidence": [
+        "ADMISSION.json (C284-ADMISSION-1) names FREEZE.json with its SHA-256 (25f9b6ee3d1f…), lists the ten scored variants by the SHA-256 of their statements and declarations, and gives the host, the model and client, the limits, the decision with the statement of what is admitted, the rule for the pilot in the freeze's words, and the owner's decisions under REQ-019 (02:08:11Z) and REQ-022 (04:30:18Z) on 2026-12-06. Its limits name the two routes, one model, one client and one host, two assemblies and ten scored variants, the different exporters, what the method cannot set or observe, that no OpenUSD-native route was assessed, and that the pilot supports only what the decision rule says. It says that no measured attempt has started and that the pilot needs the owner's selection and an authorization of its own; the reviewer's acceptance is left empty for its own commit.",
+        "checks/admission.py check: valid against FREEZE.json, MANIFEST.json, the ledger and OWNER-DECISIONS.md; a tampered copy (a variant removed, a limit removed, a limit changed) is rejected with all three named (evidence/ADMISSION-CHECK.json).",
+        "docs/engineering/route-comparison-c284/ADMISSION.json is now C284-ADMISSION-2, naming C284-FREEZE-2; valid, a tampered copy rejected (evidence/ADMISSION-CHECK.json); reviewer_acceptance null"
+      ]
     },
     {
       "id": "TASK-027",
@@ -1111,7 +1316,7 @@
       "depends_on": [
         "TASK-025"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/evidence/PRESERVATION.json",
         "docs/engineering/route-comparison-c284/evidence/OUTPUTS.json"
@@ -1129,7 +1334,11 @@
         "The preservation script and C283's regenerate.py at the frozen candidate.",
         "git ls-files, read for binary outputs."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/evidence/PRESERVATION.json: the 51 preserved paths identical to the baseline at the base 6baa9228, at the freeze's revision 605af047 and at the candidate 494711e2; nothing under ontokin/ changed; dependencies = []; C283's unchanged regeneration at 494711e2 (N015, 04:39:20Z-04:40:35Z) passed with the GLB 3a2d575b…a6a5 and the sidecar 4a2d08fc…73ff, its REGENERATE.json byte-identical to the baseline run's",
+        "docs/engineering/route-comparison-c284/evidence/OUTPUTS.json: the 44 entries under ../OntoKin-local/c284/ (2,942,452,311 bytes) with size, file count, SHA-256, command, start time and revision; none unlisted or absent; no binary among the 158 files the branch changed",
+        "docs/engineering/route-comparison-c284/evidence/PRESERVATION.json written again at the second freeze's candidate 47eb65db: C283's regeneration (N017, 05:30:10Z-05:31:25Z) reproduces the judged GLB and sidecar, REGENERATE.json byte-identical to the baseline run's; evidence/OUTPUTS.json lists every kept output, rebuilt at the end of TASK-029"
+      ]
     },
     {
       "id": "TASK-028",
@@ -1141,7 +1350,7 @@
       "depends_on": [
         "TASK-027"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/evidence/CHECKS.json"
       ],
@@ -1156,7 +1365,11 @@
         "The driver's verbose log, read for the scope's tests.",
         "The recorded times of each notice and of each run's start."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/evidence/CHECKS.json: result passed. The routine driver (core profile, N016) at af00d6ce, whose ontokin/tools/tests/examples equal the final candidate's: every step passed but the unit suite, whose two failures and three skips are main's own (test_force_contract and the three readback skips in main's recorded run at 34faa7bb; test_workflow_memory...mem_005_chain fails at main's head 6baa9228 with the same assertion, the catalogs having changed in C283's closing); nothing new or worse",
+        "docs/engineering/route-comparison-c284/evidence/CHECKS.json: the scope's own tests seen to run with none skipped at 47eb65db (scorer 20, runner 24, boundary 3, analysis 12); the documentation verifier (29 sources) and the workflow check pass at 7be35626; the freeze and admission checks pass",
+        "docs/engineering/route-comparison-c284/evidence/CHECKS.json notices: every long or visible run announced before it started, with one recorded miss (N000); N002 and N003's times read back from the session record"
+      ]
     },
     {
       "id": "TASK-029",
@@ -1172,7 +1385,7 @@
       "depends_on": [
         "TASK-028"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/REPORT.md",
         "docs/engineering/route-comparison-c284/REQUIREMENTS-AUDIT.md"
@@ -1190,7 +1403,12 @@
         "The requirements map script at the candidate.",
         "The search of the scope's records for claims about the routes."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/REPORT.md: effort totals by route and category with what each assembly's preparation took on each route; the repairs beside C282 and C283's seven, with D283's two signs; each phase beside its estimate; the checks; the limits",
+        "docs/engineering/route-comparison-c284/REQUIREMENTS-AUDIT.md (records/audit.py): 121 lines, 99 met, 3 met with a note, 0 not met, 19 pending on TASK-030 to TASK-033",
+        "docs/engineering/route-comparison-c284/evidence/CLAIM-SEARCH.json holds: 107 hits, each judged no claim about the routes, after repair R006 (the practice analysis had stated the rule's judgements); C284-FREEZE-2 and C284-ADMISSION-2 replace the first freeze and admission",
+        "docs/engineering/route-comparison-c284/evidence/ORDER.json, RESERVATION.json, ARCHIVE.json and ACCOUNT.md: the records the requirements map names, each holding"
+      ]
     },
     {
       "id": "TASK-030",
@@ -1210,7 +1428,7 @@
         "TASK-026",
         "TASK-029"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/evidence/review/REVIEW.md",
         "docs/engineering/route-comparison-c284/evidence/review/REVIEW-RESULTS.json",
@@ -1232,7 +1450,12 @@
         "The review record, read against the acceptance lines of REQ-026.",
         "git show of the commit that enters the acceptance."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/evidence/review/REVIEW.md, REVIEW-RESULTS.json (1d3c342e, on cfcd0d1c): a fresh-context reviewer in its own worktree and .venv ran the practice references of both routes (20 cases, identical GLBs), practice attempts R01 and R02 (WB-P5 on each route, both successful, as P09 and P10), re-scored the 20 attempts (no difference), reran the scorer's 20 unit tests and 32 named cases, the runner's 24, boundary 3 and analysis 12 tests with none skipped, the freeze and admission checks, and the hashes of FREEZE.json and the ten scored variants; product search: no one-object code path. Not accepted: F1 mandatory, F2-F8 advisory",
+        "docs/engineering/route-comparison-c284/evidence/review/RESPONSE.md (439dc0d5): F1 corrected in REPORT.md (D283's first sign shown once, on a small scale), R007, ATTEMPTS.md and the claim search, the boundary test's use disclosed, provenance and help-text limits; ledger rows R01, R02 (22 started, 8 of 30 remaining); notices N018, N019",
+        "docs/engineering/route-comparison-c284/evidence/review/REVIEW-2.md, REVIEW-2-RESULTS.json (3a28176c, on 439dc0d5): F1-F7 closed, F8 recorded for DECISION.md, no new finding; accepts",
+        "docs/engineering/route-comparison-c284/ADMISSION.json: the acceptance entered by 986257d3, a commit that changes nothing else; the admission check stays valid"
+      ]
     },
     {
       "id": "TASK-031",
@@ -1247,7 +1470,7 @@
       "depends_on": [
         "TASK-030"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/DECISION.md"
       ],
@@ -1261,7 +1484,10 @@
       "verification": [
         "The decision record, read against the audit and the review record."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/DECISION.md: ready for the measured pilot; the reviewer's acceptance; the verdict on each of the 33 requirements (none unmet; the lines left are TASK-032/033's); one working day used of four; the readings of D283's first sign, DECISION-RULE.md sections 10 and 11; the proposal: the owner's selection, the authorization of the 60 measured attempts with their ceiling, the report the rule requires",
+        "docs/engineering/route-comparison-c284/REQUIREMENTS-AUDIT.md: 121 lines, 106 met, 11 met with a note, 0 not met, 4 pending on TASK-032 and TASK-033"
+      ]
     },
     {
       "id": "TASK-032",
@@ -1337,8 +1563,8 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-003 to TASK-005: the worktree with its environment, the scope issue, the preservation baseline, the reuse record, the effort and repairs records and the requirements map; then PHASE-002.",
-  "scope_issue": null,
+  "next_action": "TASK-032: integration under the main integration lease against the observed head 6baa9228 (INTEGRATION.json, readback, the checks of the resulting main); then TASK-033, the closing records, the issue's closing and the lease's release.",
+  "scope_issue": "https://github.com/Omegapy/OntoKin/issues/318",
   "sources": {
     "requirements": {
       "id": "TRD-20261205-8DCFA7C1",
@@ -1399,13 +1625,19 @@
     {
       "item": "Selection for execution (REQ-001, DEC-003)",
       "asked": "On 2026-12-05 (America/Denver), after the plan became ready at revision 3",
-      "answer": "The owner's instruction 'execute Implementation_Plans/Plan_runnable-comparison-with-direct-blender-python-on-unfamiliar_2026-12-06_F7AFD82A/PLAN.md', at about 02:00Z on 2026-12-06",
+      "answer": "The owner's instruction 'execute Implementation_Plans/Plan_runnable-comparison-with-direct-blender-python-on-unfamiliar_2026-12-06_F7AFD82A/PLAN.md', at 02:03:11Z on 2026-12-06 (the session record)",
       "record": "docs/workflow/tasks/C284/REQUIREMENTS.md"
     },
     {
       "item": "The one message of TASK-002 (REQ-019, REQ-030)",
       "asked": "2026-12-05 (America/Denver), after the startup report and before any change",
-      "answer": "Authorize (Recommended); Mac internal disk (Recommended); Approve with notices (Recommended), at about 02:08Z on 2026-12-06",
+      "answer": "Authorize (Recommended); Mac internal disk (Recommended); Approve with notices (Recommended), at 02:08:11Z on 2026-12-06 (the session record)",
+      "record": "docs/engineering/route-comparison-c284/OWNER-DECISIONS.md"
+    },
+    {
+      "item": "The complete decision rule (REQ-022, DEC-015) and the tool-call limit of a measured construction attempt",
+      "asked": "2026-12-05 (America/Denver), after the practice attempts, the workload and the rule's part 2 (c50fddd6), before the freeze, with no measured attempt",
+      "answer": "Adopt as written (Recommended); Keep 50 (Recommended), at 04:30:18Z on 2026-12-06 (the session's clock)",
       "record": "docs/engineering/route-comparison-c284/OWNER-DECISIONS.md"
     }
   ],
@@ -1422,6 +1654,6 @@
     }
   ],
   "integrations": [],
-  "opening_commit": null,
+  "opening_commit": "6baa9228",
   "learning_closeout": null
 }

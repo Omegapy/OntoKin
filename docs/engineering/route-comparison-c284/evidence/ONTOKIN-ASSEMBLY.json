@@ -1,0 +1,2481 @@
+{
+ "schema": "ontokin.c284.ontokin-assembly/1",
+ "task": "TASK-011",
+ "requirements": [
+  "REQ-009",
+  "REQ-016",
+  "REQ-018",
+  "REQ-029"
+ ],
+ "code_revision": "6f47e257ded3702ff4554173c0c3447233133e8e",
+ "assemblies": {
+  "workbench": {
+   "empty_bundle_sha256": "sha256:edc51b796411583f085c51d65d34b857b91bc0d886b1c9a8a37b28adecdaa402",
+   "assembled_bundle_sha256": "sha256:7a18fd39d24b95242d340f5350995fa3f410fe6a50ae769422e2d457be793e5d",
+   "construction": [
+    {
+     "label": "instantiate top",
+     "operation": "instantiate",
+     "arguments": {
+      "assembly": "workbench",
+      "component": "Top",
+      "name": "top",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "length",
+        "value": "workbench.length"
+       },
+       {
+        "param": "depth",
+        "value": "workbench.depth"
+       },
+       {
+        "param": "thickness",
+        "value": "workbench.top_thickness"
+       },
+       {
+        "param": "elevation",
+        "value": "workbench.leg_length"
+       }
+      ]
+     },
+     "expect": "accepted",
+     "outcome": "accepted",
+     "as_expected": true,
+     "error": null,
+     "diagnostic_codes": [],
+     "elapsed_s": 0.19,
+     "revision_before": "sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc",
+     "revision_after": "sha256:c3ee4e4fd1e5ee369f037547d742d1d7f75bfe0152e0bcf9461b2b7f65834850"
+    },
+    {
+     "label": "instantiate leg_front_left",
+     "operation": "instantiate",
+     "arguments": {
+      "assembly": "workbench",
+      "component": "Leg",
+      "name": "leg_front_left",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "size",
+        "value": "workbench.leg_size"
+       },
+       {
+        "param": "length",
+        "value": "workbench.leg_length"
+       },
+       {
+        "param": "span_x",
+        "value": "workbench.span_x"
+       },
+       {
+        "param": "span_z",
+        "value": "workbench.span_z"
+       },
+       {
+        "param": "x_side",
+        "value": "-1"
+       },
+       {
+        "param": "z_side",
+        "value": "1"
+       }
+      ]
+     },
+     "expect": "accepted",
+     "outcome": "accepted",
+     "as_expected": true,
+     "error": null,
+     "diagnostic_codes": [],
+     "elapsed_s": 0.222,
+     "revision_before": "sha256:c3ee4e4fd1e5ee369f037547d742d1d7f75bfe0152e0bcf9461b2b7f65834850",
+     "revision_after": "sha256:9da8f10dcfd60402acd33a7d8fcf35e3b58b4fc9b201fce578e958c5ba115257"
+    },
+    {
+     "label": "instantiate leg_front_right",
+     "operation": "instantiate",
+     "arguments": {
+      "assembly": "workbench",
+      "component": "Leg",
+      "name": "leg_front_right",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "size",
+        "value": "workbench.leg_size"
+       },
+       {
+        "param": "length",
+        "value": "workbench.leg_length"
+       },
+       {
+        "param": "span_x",
+        "value": "workbench.span_x"
+       },
+       {
+        "param": "span_z",
+        "value": "workbench.span_z"
+       },
+       {
+        "param": "x_side",
+        "value": "1"
+       },
+       {
+        "param": "z_side",
+        "value": "1"
+       }
+      ]
+     },
+     "expect": "accepted",
+     "outcome": "accepted",
+     "as_expected": true,
+     "error": null,
+     "diagnostic_codes": [],
+     "elapsed_s": 0.25,
+     "revision_before": "sha256:9da8f10dcfd60402acd33a7d8fcf35e3b58b4fc9b201fce578e958c5ba115257",
+     "revision_after": "sha256:2c2c8451284b2e8baee1161cfe549a12cea1755e10dd85ad2ccc705b0b04373f"
+    },
+    {
+     "label": "instantiate leg_back_left",
+     "operation": "instantiate",
+     "arguments": {
+      "assembly": "workbench",
+      "component": "Leg",
+      "name": "leg_back_left",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "size",
+        "value": "workbench.leg_size"
+       },
+       {
+        "param": "length",
+        "value": "workbench.leg_length"
+       },
+       {
+        "param": "span_x",
+        "value": "workbench.span_x"
+       },
+       {
+        "param": "span_z",
+        "value": "workbench.span_z"
+       },
+       {
+        "param": "x_side",
+        "value": "-1"
+       },
+       {
+        "param": "z_side",
+        "value": "-1"
+       }
+      ]
+     },
+     "expect": "accepted",
+     "outcome": "accepted",
+     "as_expected": true,
+     "error": null,
+     "diagnostic_codes": [],
+     "elapsed_s": 0.273,
+     "revision_before": "sha256:2c2c8451284b2e8baee1161cfe549a12cea1755e10dd85ad2ccc705b0b04373f",
+     "revision_after": "sha256:2c6d70405113f270cfcfdc0becdf15e4d55d8e614507b91dab33fd806d4bc444"
+    },
+    {
+     "label": "instantiate leg_back_right",
+     "operation": "instantiate",
+     "arguments": {
+      "assembly": "workbench",
+      "component": "Leg",
+      "name": "leg_back_right",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "size",
+        "value": "workbench.leg_size"
+       },
+       {
+        "param": "length",
+        "value": "workbench.leg_length"
+       },
+       {
+        "param": "span_x",
+        "value": "workbench.span_x"
+       },
+       {
+        "param": "span_z",
+        "value": "workbench.span_z"
+       },
+       {
+        "param": "x_side",
+        "value": "1"
+       },
+       {
+        "param": "z_side",
+        "value": "-1"
+       }
+      ]
+     },
+     "expect": "accepted",
+     "outcome": "accepted",
+     "as_expected": true,
+     "error": null,
+     "diagnostic_codes": [],
+     "elapsed_s": 0.303,
+     "revision_before": "sha256:2c6d70405113f270cfcfdc0becdf15e4d55d8e614507b91dab33fd806d4bc444",
+     "revision_after": "sha256:82378f094691596ddcfee83dae31afe613a963cb9e08df036f1fe334a5b117e9"
+    },
+    {
+     "label": "instantiate rail_front",
+     "operation": "instantiate",
+     "arguments": {
+      "assembly": "workbench",
+      "component": "RailLong",
+      "name": "rail_front",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "run",
+        "value": "workbench.inner_x"
+       },
+       {
+        "param": "height",
+        "value": "workbench.rail_height"
+       },
+       {
+        "param": "thickness",
+        "value": "workbench.rail_thickness"
+       },
+       {
+        "param": "top",
+        "value": "workbench.leg_length"
+       },
+       {
+        "param": "span_z",
+        "value": "workbench.span_z"
+       },
+       {
+        "param": "z_side",
+        "value": "1"
+       }
+      ]
+     },
+     "expect": "accepted",
+     "outcome": "accepted",
+     "as_expected": true,
+     "error": null,
+     "diagnostic_codes": [],
+     "elapsed_s": 0.332,
+     "revision_before": "sha256:82378f094691596ddcfee83dae31afe613a963cb9e08df036f1fe334a5b117e9",
+     "revision_after": "sha256:a4f34de3b44ce5911362aab1c43ba51e3fef4686ec1c968b8caad78abccb5c5f"
+    },
+    {
+     "label": "instantiate rail_back",
+     "operation": "instantiate",
+     "arguments": {
+      "assembly": "workbench",
+      "component": "RailLong",
+      "name": "rail_back",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "run",
+        "value": "workbench.inner_x"
+       },
+       {
+        "param": "height",
+        "value": "workbench.rail_height"
+       },
+       {
+        "param": "thickness",
+        "value": "workbench.rail_thickness"
+       },
+       {
+        "param": "top",
+        "value": "workbench.leg_length"
+       },
+       {
+        "param": "span_z",
+        "value": "workbench.span_z"
+       },
+       {
+        "param": "z_side",
+        "value": "-1"
+       }
+      ]
+     },
+     "expect": "accepted",
+     "outcome": "accepted",
+     "as_expected": true,
+     "error": null,
+     "diagnostic_codes": [],
+     "elapsed_s": 0.369,
+     "revision_before": "sha256:a4f34de3b44ce5911362aab1c43ba51e3fef4686ec1c968b8caad78abccb5c5f",
+     "revision_after": "sha256:e0c618ce3c65b247555adbb1cf14be3fbfb8836458fd093fb51f8bf0fa26d796"
+    },
+    {
+     "label": "instantiate rail_left",
+     "operation": "instantiate",
+     "arguments": {
+      "assembly": "workbench",
+      "component": "RailShort",
+      "name": "rail_left",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "run",
+        "value": "workbench.inner_z"
+       },
+       {
+        "param": "height",
+        "value": "workbench.rail_height"
+       },
+       {
+        "param": "thickness",
+        "value": "workbench.rail_thickness"
+       },
+       {
+        "param": "top",
+        "value": "workbench.leg_length"
+       },
+       {
+        "param": "span_x",
+        "value": "workbench.span_x"
+       },
+       {
+        "param": "x_side",
+        "value": "-1"
+       }
+      ]
+     },
+     "expect": "accepted",
+     "outcome": "accepted",
+     "as_expected": true,
+     "error": null,
+     "diagnostic_codes": [],
+     "elapsed_s": 0.396,
+     "revision_before": "sha256:e0c618ce3c65b247555adbb1cf14be3fbfb8836458fd093fb51f8bf0fa26d796",
+     "revision_after": "sha256:f3db26e6863007adfe1e771d5ac7ddaeb99c9daec8c6a8de28bba027cafc5c1c"
+    },
+    {
+     "label": "instantiate rail_right",
+     "operation": "instantiate",
+     "arguments": {
+      "assembly": "workbench",
+      "component": "RailShort",
+      "name": "rail_right",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "run",
+        "value": "workbench.inner_z"
+       },
+       {
+        "param": "height",
+        "value": "workbench.rail_height"
+       },
+       {
+        "param": "thickness",
+        "value": "workbench.rail_thickness"
+       },
+       {
+        "param": "top",
+        "value": "workbench.leg_length"
+       },
+       {
+        "param": "span_x",
+        "value": "workbench.span_x"
+       },
+       {
+        "param": "x_side",
+        "value": "1"
+       }
+      ]
+     },
+     "expect": "accepted",
+     "outcome": "accepted",
+     "as_expected": true,
+     "error": null,
+     "diagnostic_codes": [],
+     "elapsed_s": 0.427,
+     "revision_before": "sha256:f3db26e6863007adfe1e771d5ac7ddaeb99c9daec8c6a8de28bba027cafc5c1c",
+     "revision_after": "sha256:54e892856bc9081c6136af91e015525543143a5b66777dd70d8bbe374fad0073"
+    },
+    {
+     "label": "instantiate shelf",
+     "operation": "instantiate",
+     "arguments": {
+      "assembly": "workbench",
+      "component": "Shelf",
+      "name": "shelf",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "length",
+        "value": "workbench.inner_x"
+       },
+       {
+        "param": "depth",
+        "value": "workbench.inner_z"
+       },
+       {
+        "param": "thickness",
+        "value": "workbench.shelf_thickness"
+       },
+       {
+        "param": "elevation",
+        "value": "workbench.shelf_height"
+       }
+      ]
+     },
+     "expect": "accepted",
+     "outcome": "accepted",
+     "as_expected": true,
+     "error": null,
+     "diagnostic_codes": [],
+     "elapsed_s": 0.457,
+     "revision_before": "sha256:54e892856bc9081c6136af91e015525543143a5b66777dd70d8bbe374fad0073",
+     "revision_after": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1"
+    }
+   ],
+   "states": {
+    "empty": {
+     "revision": "sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc",
+     "glb_sha256": "sha256:e6d1dc96129632ff7dc7725083706cfcb550773922af29320af3144e171bd5ff",
+     "glb_bytes": 876,
+     "meshes": 0,
+     "rows": {
+      "T2": {
+       "passed": null,
+       "not_applicable": "the state holds no part, so no mesh"
+      },
+      "GLB": {
+       "passed": null,
+       "not_applicable": "the state holds no part, so no mesh"
+      },
+      "normals": {
+       "passed": null,
+       "not_applicable": "the state holds no part, so no mesh"
+      },
+      "khronos": {
+       "passed": null,
+       "not_applicable": "the state holds no part, so no mesh"
+      },
+      "RS": {
+       "tessellation": null,
+       "not_applicable": "no mesh to count"
+      }
+     }
+    },
+    "assembled": {
+     "revision": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+     "glb_sha256": "sha256:71c2146cf533a9ddebff9735c7a89e788e196493f068d3ac6bfabc92cb0733a2",
+     "glb_bytes": 51812,
+     "meshes": 10,
+     "largest_bound_mm": 0.0010000000001040834,
+     "rows": {
+      "T2": {
+       "passed": true,
+       "largest_bound_mm": 0.0010000000001040834,
+       "target_mm": 1.0
+      },
+      "GLB": {
+       "passed": true
+      },
+      "normals": {
+       "passed": true
+      },
+      "khronos": {
+       "passed": true,
+       "validator_version": "2.0.0-dev.3.10",
+       "errors": 0,
+       "warnings": 0
+      },
+      "RS": {
+       "tessellation": {
+        "tessellation_units": 345,
+        "units_limit": 4000000,
+        "triangles_scene": 160,
+        "triangles_scene_limit": 2000000,
+        "largest_geometry_triangles": 16,
+        "triangles_per_geometry_limit": 200000,
+        "mesh_memory_bytes": 4080,
+        "memory_limit": 268435456,
+        "glb_bytes": 51812,
+        "glb_limit": 268435456,
+        "within_limits": true
+       },
+       "requests_within_ceiling": true
+      }
+     }
+    }
+   },
+   "practice": {
+    "WB-P1": {
+     "start": "empty",
+     "steps": [
+      {
+       "label": "instantiate top",
+       "operation": "instantiate",
+       "arguments": {
+        "assembly": "workbench",
+        "component": "Top",
+        "name": "top",
+        "offset": [
+         0,
+         0,
+         0
+        ],
+        "set": [
+         {
+          "param": "length",
+          "value": "workbench.length"
+         },
+         {
+          "param": "depth",
+          "value": "workbench.depth"
+         },
+         {
+          "param": "thickness",
+          "value": "workbench.top_thickness"
+         },
+         {
+          "param": "elevation",
+          "value": "workbench.leg_length"
+         }
+        ]
+       },
+       "expect": "accepted",
+       "outcome": "accepted",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.194,
+       "revision_before": "sha256:536b753564fc2bee56aed5e74ace076a7d09bfb77ee905f7f419492c734cacdc",
+       "revision_after": "sha256:c3ee4e4fd1e5ee369f037547d742d1d7f75bfe0152e0bcf9461b2b7f65834850"
+      },
+      {
+       "label": "instantiate leg_front_left",
+       "operation": "instantiate",
+       "arguments": {
+        "assembly": "workbench",
+        "component": "Leg",
+        "name": "leg_front_left",
+        "offset": [
+         0,
+         0,
+         0
+        ],
+        "set": [
+         {
+          "param": "size",
+          "value": "workbench.leg_size"
+         },
+         {
+          "param": "length",
+          "value": "workbench.leg_length"
+         },
+         {
+          "param": "span_x",
+          "value": "workbench.span_x"
+         },
+         {
+          "param": "span_z",
+          "value": "workbench.span_z"
+         },
+         {
+          "param": "x_side",
+          "value": "-1"
+         },
+         {
+          "param": "z_side",
+          "value": "1"
+         }
+        ]
+       },
+       "expect": "accepted",
+       "outcome": "accepted",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.213,
+       "revision_before": "sha256:c3ee4e4fd1e5ee369f037547d742d1d7f75bfe0152e0bcf9461b2b7f65834850",
+       "revision_after": "sha256:9da8f10dcfd60402acd33a7d8fcf35e3b58b4fc9b201fce578e958c5ba115257"
+      },
+      {
+       "label": "instantiate leg_front_right",
+       "operation": "instantiate",
+       "arguments": {
+        "assembly": "workbench",
+        "component": "Leg",
+        "name": "leg_front_right",
+        "offset": [
+         0,
+         0,
+         0
+        ],
+        "set": [
+         {
+          "param": "size",
+          "value": "workbench.leg_size"
+         },
+         {
+          "param": "length",
+          "value": "workbench.leg_length"
+         },
+         {
+          "param": "span_x",
+          "value": "workbench.span_x"
+         },
+         {
+          "param": "span_z",
+          "value": "workbench.span_z"
+         },
+         {
+          "param": "x_side",
+          "value": "1"
+         },
+         {
+          "param": "z_side",
+          "value": "1"
+         }
+        ]
+       },
+       "expect": "accepted",
+       "outcome": "accepted",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.251,
+       "revision_before": "sha256:9da8f10dcfd60402acd33a7d8fcf35e3b58b4fc9b201fce578e958c5ba115257",
+       "revision_after": "sha256:2c2c8451284b2e8baee1161cfe549a12cea1755e10dd85ad2ccc705b0b04373f"
+      },
+      {
+       "label": "instantiate leg_back_left",
+       "operation": "instantiate",
+       "arguments": {
+        "assembly": "workbench",
+        "component": "Leg",
+        "name": "leg_back_left",
+        "offset": [
+         0,
+         0,
+         0
+        ],
+        "set": [
+         {
+          "param": "size",
+          "value": "workbench.leg_size"
+         },
+         {
+          "param": "length",
+          "value": "workbench.leg_length"
+         },
+         {
+          "param": "span_x",
+          "value": "workbench.span_x"
+         },
+         {
+          "param": "span_z",
+          "value": "workbench.span_z"
+         },
+         {
+          "param": "x_side",
+          "value": "-1"
+         },
+         {
+          "param": "z_side",
+          "value": "-1"
+         }
+        ]
+       },
+       "expect": "accepted",
+       "outcome": "accepted",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.277,
+       "revision_before": "sha256:2c2c8451284b2e8baee1161cfe549a12cea1755e10dd85ad2ccc705b0b04373f",
+       "revision_after": "sha256:2c6d70405113f270cfcfdc0becdf15e4d55d8e614507b91dab33fd806d4bc444"
+      },
+      {
+       "label": "instantiate leg_back_right",
+       "operation": "instantiate",
+       "arguments": {
+        "assembly": "workbench",
+        "component": "Leg",
+        "name": "leg_back_right",
+        "offset": [
+         0,
+         0,
+         0
+        ],
+        "set": [
+         {
+          "param": "size",
+          "value": "workbench.leg_size"
+         },
+         {
+          "param": "length",
+          "value": "workbench.leg_length"
+         },
+         {
+          "param": "span_x",
+          "value": "workbench.span_x"
+         },
+         {
+          "param": "span_z",
+          "value": "workbench.span_z"
+         },
+         {
+          "param": "x_side",
+          "value": "1"
+         },
+         {
+          "param": "z_side",
+          "value": "-1"
+         }
+        ]
+       },
+       "expect": "accepted",
+       "outcome": "accepted",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.298,
+       "revision_before": "sha256:2c6d70405113f270cfcfdc0becdf15e4d55d8e614507b91dab33fd806d4bc444",
+       "revision_after": "sha256:82378f094691596ddcfee83dae31afe613a963cb9e08df036f1fe334a5b117e9"
+      }
+     ],
+     "all_as_expected": true,
+     "reached_differs_from_start": true,
+     "state": {
+      "revision": "sha256:82378f094691596ddcfee83dae31afe613a963cb9e08df036f1fe334a5b117e9",
+      "glb_sha256": "sha256:2f6bbeaed375d12c13c712414c011c4c7f67b4dca3bd8df4b4cbffa3c1f214d7",
+      "glb_bytes": 26152,
+      "meshes": 5,
+      "largest_bound_mm": 0.0010000000001040834,
+      "rows": {
+       "T2": {
+        "passed": true,
+        "largest_bound_mm": 0.0010000000001040834,
+        "target_mm": 1.0
+       },
+       "GLB": {
+        "passed": true
+       },
+       "normals": {
+        "passed": true
+       },
+       "khronos": {
+        "passed": true,
+        "validator_version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0
+       },
+       "RS": {
+        "tessellation": {
+         "tessellation_units": 139,
+         "units_limit": 4000000,
+         "triangles_scene": 80,
+         "triangles_scene_limit": 2000000,
+         "largest_geometry_triangles": 16,
+         "triangles_per_geometry_limit": 200000,
+         "mesh_memory_bytes": 1632,
+         "memory_limit": 268435456,
+         "glb_bytes": 26152,
+         "glb_limit": 268435456,
+         "within_limits": true
+        },
+        "requests_within_ceiling": true
+       }
+      }
+     },
+     "operations": {
+      "harness": "docs/engineering/stage3-first-shell-c279/measure/measure_edit.py (unchanged), ordinary mode",
+      "ceiling": {
+       "max_operations": 100000,
+       "max_elapsed_ms": 30000
+      },
+      "requests": [
+       {
+        "request": "create",
+        "status": "succeeded",
+        "operations": 3697,
+        "elapsed_s": 0.0345,
+        "within_ceiling": true
+       },
+       {
+        "request": "instantiate top",
+        "status": "succeeded",
+        "operations": 11531,
+        "elapsed_s": 0.0924,
+        "within_ceiling": true
+       },
+       {
+        "request": "instantiate leg_front_left",
+        "status": "succeeded",
+        "operations": 12682,
+        "elapsed_s": 0.0986,
+        "within_ceiling": true
+       },
+       {
+        "request": "instantiate leg_front_right",
+        "status": "succeeded",
+        "operations": 13929,
+        "elapsed_s": 0.1098,
+        "within_ceiling": true
+       },
+       {
+        "request": "instantiate leg_back_left",
+        "status": "succeeded",
+        "operations": 15179,
+        "elapsed_s": 0.1287,
+        "within_ceiling": true
+       },
+       {
+        "request": "instantiate leg_back_right",
+        "status": "succeeded",
+        "operations": 16429,
+        "elapsed_s": 0.1315,
+        "within_ceiling": true
+       },
+       {
+        "request": "export",
+        "status": "succeeded",
+        "operations": 11268,
+        "elapsed_s": 0.1021,
+        "within_ceiling": true
+       }
+      ],
+      "largest_operations": 16429,
+      "passed": true
+     }
+    },
+    "WB-P2": {
+     "start": "assembled",
+     "steps": [
+      {
+       "label": "shelf_height = 200 mm",
+       "operation": "edit",
+       "arguments": {
+        "set": [
+         {
+          "path": "workbench.shelf_height",
+          "value": "200[mm]"
+         }
+        ]
+       },
+       "expect": "accepted",
+       "outcome": "accepted",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.53,
+       "revision_before": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+       "revision_after": "sha256:c2f3d4bc16bc854f755b9d6b555b4124626c04f8dc74becc6e1abe3c2635e158"
+      }
+     ],
+     "all_as_expected": true,
+     "reached_differs_from_start": true,
+     "state": {
+      "revision": "sha256:c2f3d4bc16bc854f755b9d6b555b4124626c04f8dc74becc6e1abe3c2635e158",
+      "glb_sha256": "sha256:800ee09c10171f39ff1431fed17cd02419d20f47ea86a6d73766a4e8cb689fb2",
+      "glb_bytes": 51812,
+      "meshes": 10,
+      "largest_bound_mm": 0.0010000000001040834,
+      "rows": {
+       "T2": {
+        "passed": true,
+        "largest_bound_mm": 0.0010000000001040834,
+        "target_mm": 1.0
+       },
+       "GLB": {
+        "passed": true
+       },
+       "normals": {
+        "passed": true
+       },
+       "khronos": {
+        "passed": true,
+        "validator_version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0
+       },
+       "RS": {
+        "tessellation": {
+         "tessellation_units": 345,
+         "units_limit": 4000000,
+         "triangles_scene": 160,
+         "triangles_scene_limit": 2000000,
+         "largest_geometry_triangles": 16,
+         "triangles_per_geometry_limit": 200000,
+         "mesh_memory_bytes": 4080,
+         "memory_limit": 268435456,
+         "glb_bytes": 51812,
+         "glb_limit": 268435456,
+         "within_limits": true
+        },
+        "requests_within_ceiling": true
+       }
+      }
+     },
+     "operations": {
+      "harness": "docs/engineering/stage3-first-shell-c279/measure/measure_edit.py (unchanged), ordinary mode",
+      "ceiling": {
+       "max_operations": 100000,
+       "max_elapsed_ms": 30000
+      },
+      "requests": [
+       {
+        "request": "create",
+        "status": "succeeded",
+        "operations": 7737,
+        "elapsed_s": 0.0966,
+        "within_ceiling": true
+       },
+       {
+        "request": "shelf_height = 200 mm",
+        "status": "succeeded",
+        "operations": 23421,
+        "elapsed_s": 0.2229,
+        "within_ceiling": true
+       },
+       {
+        "request": "export",
+        "status": "succeeded",
+        "operations": 15209,
+        "elapsed_s": 0.1567,
+        "within_ceiling": true
+       }
+      ],
+      "largest_operations": 23421,
+      "passed": true
+     }
+    },
+    "WB-P3": {
+     "start": "assembled",
+     "steps": [
+      {
+       "label": "height = 1000 mm",
+       "operation": "edit",
+       "arguments": {
+        "set": [
+         {
+          "path": "workbench.height",
+          "value": "1000[mm]"
+         }
+        ]
+       },
+       "expect": "accepted",
+       "outcome": "accepted",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.536,
+       "revision_before": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+       "revision_after": "sha256:27d21467f23bddead0a888dc22a62f67aa25ad6c42f5e530e680c8308f75b537"
+      }
+     ],
+     "all_as_expected": true,
+     "reached_differs_from_start": true,
+     "state": {
+      "revision": "sha256:27d21467f23bddead0a888dc22a62f67aa25ad6c42f5e530e680c8308f75b537",
+      "glb_sha256": "sha256:f0088b81eae0591f441079a0dd98a431c4074e55c3af2b05c1371a0745bbe8b2",
+      "glb_bytes": 51804,
+      "meshes": 10,
+      "largest_bound_mm": 0.0010000000001040834,
+      "rows": {
+       "T2": {
+        "passed": true,
+        "largest_bound_mm": 0.0010000000001040834,
+        "target_mm": 1.0
+       },
+       "GLB": {
+        "passed": true
+       },
+       "normals": {
+        "passed": true
+       },
+       "khronos": {
+        "passed": true,
+        "validator_version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0
+       },
+       "RS": {
+        "tessellation": {
+         "tessellation_units": 345,
+         "units_limit": 4000000,
+         "triangles_scene": 160,
+         "triangles_scene_limit": 2000000,
+         "largest_geometry_triangles": 16,
+         "triangles_per_geometry_limit": 200000,
+         "mesh_memory_bytes": 4080,
+         "memory_limit": 268435456,
+         "glb_bytes": 51804,
+         "glb_limit": 268435456,
+         "within_limits": true
+        },
+        "requests_within_ceiling": true
+       }
+      }
+     },
+     "operations": {
+      "harness": "docs/engineering/stage3-first-shell-c279/measure/measure_edit.py (unchanged), ordinary mode",
+      "ceiling": {
+       "max_operations": 100000,
+       "max_elapsed_ms": 30000
+      },
+      "requests": [
+       {
+        "request": "create",
+        "status": "succeeded",
+        "operations": 7737,
+        "elapsed_s": 0.1018,
+        "within_ceiling": true
+       },
+       {
+        "request": "height = 1000 mm",
+        "status": "succeeded",
+        "operations": 23421,
+        "elapsed_s": 0.2097,
+        "within_ceiling": true
+       },
+       {
+        "request": "export",
+        "status": "succeeded",
+        "operations": 15209,
+        "elapsed_s": 0.1503,
+        "within_ceiling": true
+       }
+      ],
+      "largest_operations": 23421,
+      "passed": true
+     }
+    },
+    "WB-P4": {
+     "start": "assembled",
+     "steps": [
+      {
+       "label": "replace leg_front_left by leg-tapered",
+       "operation": "replace",
+       "arguments": {
+        "assembly": "workbench",
+        "part": "leg_front_left",
+        "component": "LegTapered",
+        "name": "leg_front_left_tapered",
+        "set": [
+         {
+          "param": "foot",
+          "value": "40[mm]"
+         }
+        ]
+       },
+       "expect": "accepted",
+       "outcome": "accepted",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.487,
+       "revision_before": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+       "revision_after": "sha256:253092c75c3e49ffc4ddc69730b7e35cf14ef2f3a6769f6b177039b50d2baf0b"
+      }
+     ],
+     "all_as_expected": true,
+     "reached_differs_from_start": true,
+     "state": {
+      "revision": "sha256:253092c75c3e49ffc4ddc69730b7e35cf14ef2f3a6769f6b177039b50d2baf0b",
+      "glb_sha256": "sha256:710dfb8aa7c627a8c9e25cbd62dfadf1574ee51ffecbf4e3de92271fa3004b3c",
+      "glb_bytes": 51952,
+      "meshes": 10,
+      "largest_bound_mm": 0.0010000000001040834,
+      "rows": {
+       "T2": {
+        "passed": true,
+        "largest_bound_mm": 0.0010000000001040834,
+        "target_mm": 1.0
+       },
+       "GLB": {
+        "passed": true
+       },
+       "normals": {
+        "passed": true
+       },
+       "khronos": {
+        "passed": true,
+        "validator_version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0
+       },
+       "RS": {
+        "tessellation": {
+         "tessellation_units": 412,
+         "units_limit": 4000000,
+         "triangles_scene": 160,
+         "triangles_scene_limit": 2000000,
+         "largest_geometry_triangles": 16,
+         "triangles_per_geometry_limit": 200000,
+         "mesh_memory_bytes": 4896,
+         "memory_limit": 268435456,
+         "glb_bytes": 51952,
+         "glb_limit": 268435456,
+         "within_limits": true
+        },
+        "requests_within_ceiling": true
+       }
+      }
+     },
+     "operations": {
+      "harness": "docs/engineering/stage3-first-shell-c279/measure/measure_edit.py (unchanged), ordinary mode",
+      "ceiling": {
+       "max_operations": 100000,
+       "max_elapsed_ms": 30000
+      },
+      "requests": [
+       {
+        "request": "create",
+        "status": "succeeded",
+        "operations": 7737,
+        "elapsed_s": 0.0945,
+        "within_ceiling": true
+       },
+       {
+        "request": "replace leg_front_left by leg-tapered",
+        "status": "succeeded",
+        "operations": 23449,
+        "elapsed_s": 0.1995,
+        "within_ceiling": true
+       },
+       {
+        "request": "export",
+        "status": "succeeded",
+        "operations": 15237,
+        "elapsed_s": 0.1514,
+        "within_ceiling": true
+       }
+      ],
+      "largest_operations": 23449,
+      "passed": true
+     }
+    },
+    "WB-P5": {
+     "start": "assembled",
+     "steps": [
+      {
+       "label": "shelf_thickness = 0 mm",
+       "operation": "edit",
+       "arguments": {
+        "set": [
+         {
+          "path": "workbench.shelf_thickness",
+          "value": "0[mm]"
+         }
+        ]
+       },
+       "expect": "refused",
+       "outcome": "refused",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.266,
+       "revision_before": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+       "revision_after": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1"
+      },
+      {
+       "label": "shelf_thickness = 25 mm",
+       "operation": "edit",
+       "arguments": {
+        "set": [
+         {
+          "path": "workbench.shelf_thickness",
+          "value": "25[mm]"
+         }
+        ]
+       },
+       "expect": "accepted",
+       "outcome": "accepted",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.554,
+       "revision_before": "sha256:809a876780c042aad659332098543655d233ba418d88587a31e7bac92cb572e1",
+       "revision_after": "sha256:c3dfc1a7eb7f9a7105722603ca22274023248e7b51b6f5ca2803bcb4b4684c1e"
+      }
+     ],
+     "all_as_expected": true,
+     "reached_differs_from_start": true,
+     "state": {
+      "revision": "sha256:c3dfc1a7eb7f9a7105722603ca22274023248e7b51b6f5ca2803bcb4b4684c1e",
+      "glb_sha256": "sha256:1cf487fcdc3385b5200e89f308005bfb44befa3f318ebc23dac477e27d5463f4",
+      "glb_bytes": 51812,
+      "meshes": 10,
+      "largest_bound_mm": 0.0010000000001040834,
+      "rows": {
+       "T2": {
+        "passed": true,
+        "largest_bound_mm": 0.0010000000001040834,
+        "target_mm": 1.0
+       },
+       "GLB": {
+        "passed": true
+       },
+       "normals": {
+        "passed": true
+       },
+       "khronos": {
+        "passed": true,
+        "validator_version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0
+       },
+       "RS": {
+        "tessellation": {
+         "tessellation_units": 345,
+         "units_limit": 4000000,
+         "triangles_scene": 160,
+         "triangles_scene_limit": 2000000,
+         "largest_geometry_triangles": 16,
+         "triangles_per_geometry_limit": 200000,
+         "mesh_memory_bytes": 4080,
+         "memory_limit": 268435456,
+         "glb_bytes": 51812,
+         "glb_limit": 268435456,
+         "within_limits": true
+        },
+        "requests_within_ceiling": true
+       }
+      }
+     },
+     "operations": {
+      "harness": "docs/engineering/stage3-first-shell-c279/measure/measure_edit.py (unchanged), ordinary mode",
+      "ceiling": {
+       "max_operations": 100000,
+       "max_elapsed_ms": 30000
+      },
+      "requests": [
+       {
+        "request": "create",
+        "status": "succeeded",
+        "operations": 7737,
+        "elapsed_s": 0.0965,
+        "within_ceiling": true
+       },
+       {
+        "request": "shelf_thickness = 25 mm",
+        "status": "succeeded",
+        "operations": 23421,
+        "elapsed_s": 0.2031,
+        "within_ceiling": true
+       },
+       {
+        "request": "export",
+        "status": "succeeded",
+        "operations": 15209,
+        "elapsed_s": 0.147,
+        "within_ceiling": true
+       }
+      ],
+      "largest_operations": 23421,
+      "passed": true
+     }
+    }
+   },
+   "assembled_source_equals_start": true,
+   "construction_operations": {
+    "harness": "docs/engineering/stage3-first-shell-c279/measure/measure_edit.py (unchanged), ordinary mode",
+    "ceiling": {
+     "max_operations": 100000,
+     "max_elapsed_ms": 30000
+    },
+    "requests": [
+     {
+      "request": "create",
+      "status": "succeeded",
+      "operations": 3697,
+      "elapsed_s": 0.035,
+      "within_ceiling": true
+     },
+     {
+      "request": "instantiate top",
+      "status": "succeeded",
+      "operations": 11531,
+      "elapsed_s": 0.0873,
+      "within_ceiling": true
+     },
+     {
+      "request": "instantiate leg_front_left",
+      "status": "succeeded",
+      "operations": 12682,
+      "elapsed_s": 0.1008,
+      "within_ceiling": true
+     },
+     {
+      "request": "instantiate leg_front_right",
+      "status": "succeeded",
+      "operations": 13929,
+      "elapsed_s": 0.1076,
+      "within_ceiling": true
+     },
+     {
+      "request": "instantiate leg_back_left",
+      "status": "succeeded",
+      "operations": 15179,
+      "elapsed_s": 0.1192,
+      "within_ceiling": true
+     },
+     {
+      "request": "instantiate leg_back_right",
+      "status": "succeeded",
+      "operations": 16429,
+      "elapsed_s": 0.1363,
+      "within_ceiling": true
+     },
+     {
+      "request": "instantiate rail_front",
+      "status": "succeeded",
+      "operations": 17683,
+      "elapsed_s": 0.1416,
+      "within_ceiling": true
+     },
+     {
+      "request": "instantiate rail_back",
+      "status": "succeeded",
+      "operations": 18946,
+      "elapsed_s": 0.1611,
+      "within_ceiling": true
+     },
+     {
+      "request": "instantiate rail_left",
+      "status": "succeeded",
+      "operations": 20210,
+      "elapsed_s": 0.1653,
+      "within_ceiling": true
+     },
+     {
+      "request": "instantiate rail_right",
+      "status": "succeeded",
+      "operations": 21475,
+      "elapsed_s": 0.1879,
+      "within_ceiling": true
+     },
+     {
+      "request": "instantiate shelf",
+      "status": "succeeded",
+      "operations": 22685,
+      "elapsed_s": 0.187,
+      "within_ceiling": true
+     },
+     {
+      "request": "export",
+      "status": "succeeded",
+      "operations": 15209,
+      "elapsed_s": 0.1609,
+      "within_ceiling": true
+     }
+    ],
+    "largest_operations": 22685,
+    "passed": true
+   }
+  },
+  "lamp-post": {
+   "empty_bundle_sha256": "sha256:1677c8f9cf61d5589296cccfd0c8b97d153f34f2854c9f12f149fb27683ef5f0",
+   "assembled_bundle_sha256": "sha256:826b6a2f6f679cf7296cb8f7d86de51738a10f5ed581a14769c8466e996c8bff",
+   "construction": [
+    {
+     "label": "instantiate base",
+     "operation": "instantiate",
+     "arguments": {
+      "assembly": "lamp_post",
+      "component": "Base",
+      "name": "base",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "radius",
+        "value": "lamp_post.base_radius"
+       },
+       {
+        "param": "height",
+        "value": "lamp_post.base_height"
+       }
+      ]
+     },
+     "expect": "accepted",
+     "outcome": "accepted",
+     "as_expected": true,
+     "error": null,
+     "diagnostic_codes": [],
+     "elapsed_s": 0.274,
+     "revision_before": "sha256:7c5507f96febee81e0088b1c8711de837978dc839c7c063b58da696dc1392ed6",
+     "revision_after": "sha256:21b90e90d5fcc0c84be9dcdede5f63072002a965ad7ebcc8f6a1f20b84e90413"
+    },
+    {
+     "label": "instantiate pole",
+     "operation": "instantiate",
+     "arguments": {
+      "assembly": "lamp_post",
+      "component": "Pole",
+      "name": "pole",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "radius",
+        "value": "lamp_post.pole_radius"
+       },
+       {
+        "param": "length",
+        "value": "lamp_post.pole_height"
+       },
+       {
+        "param": "elevation",
+        "value": "lamp_post.base_height"
+       }
+      ]
+     },
+     "expect": "accepted",
+     "outcome": "accepted",
+     "as_expected": true,
+     "error": null,
+     "diagnostic_codes": [],
+     "elapsed_s": 0.308,
+     "revision_before": "sha256:21b90e90d5fcc0c84be9dcdede5f63072002a965ad7ebcc8f6a1f20b84e90413",
+     "revision_after": "sha256:128dc66cd72d233bbd1789d27d5b4288f8cb9281510632416d69f2d670b6d873"
+    },
+    {
+     "label": "instantiate crossbar",
+     "operation": "instantiate",
+     "arguments": {
+      "assembly": "lamp_post",
+      "component": "Crossbar",
+      "name": "crossbar",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "length",
+        "value": "lamp_post.crossbar_length"
+       },
+       {
+        "param": "size",
+        "value": "lamp_post.crossbar_size"
+       },
+       {
+        "param": "elevation",
+        "value": "lamp_post.crossbar_elevation"
+       }
+      ]
+     },
+     "expect": "accepted",
+     "outcome": "accepted",
+     "as_expected": true,
+     "error": null,
+     "diagnostic_codes": [],
+     "elapsed_s": 0.322,
+     "revision_before": "sha256:128dc66cd72d233bbd1789d27d5b4288f8cb9281510632416d69f2d670b6d873",
+     "revision_after": "sha256:6e8a9efa822715b48767bae369924597fd28b952d09e5c77472cd89599d254f1"
+    },
+    {
+     "label": "instantiate lantern_minus_z",
+     "operation": "instantiate",
+     "arguments": {
+      "assembly": "lamp_post",
+      "component": "Lantern",
+      "name": "lantern_minus_z",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "radius",
+        "value": "lamp_post.lantern_radius"
+       },
+       {
+        "param": "height",
+        "value": "lamp_post.lantern_height"
+       },
+       {
+        "param": "mount",
+        "value": "lamp_post.mount"
+       },
+       {
+        "param": "station",
+        "value": "lamp_post.station"
+       },
+       {
+        "param": "side",
+        "value": "-1"
+       }
+      ]
+     },
+     "expect": "accepted",
+     "outcome": "accepted",
+     "as_expected": true,
+     "error": null,
+     "diagnostic_codes": [],
+     "elapsed_s": 0.423,
+     "revision_before": "sha256:6e8a9efa822715b48767bae369924597fd28b952d09e5c77472cd89599d254f1",
+     "revision_after": "sha256:3ec76ccfef7730e75fef4f50c74122af3c0159e2c103b68827a60ce0c3901c34"
+    },
+    {
+     "label": "instantiate lantern_middle",
+     "operation": "instantiate",
+     "arguments": {
+      "assembly": "lamp_post",
+      "component": "Lantern",
+      "name": "lantern_middle",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "radius",
+        "value": "lamp_post.lantern_radius"
+       },
+       {
+        "param": "height",
+        "value": "lamp_post.lantern_height"
+       },
+       {
+        "param": "mount",
+        "value": "lamp_post.mount"
+       },
+       {
+        "param": "station",
+        "value": "lamp_post.station"
+       },
+       {
+        "param": "side",
+        "value": "0"
+       }
+      ]
+     },
+     "expect": "accepted",
+     "outcome": "accepted",
+     "as_expected": true,
+     "error": null,
+     "diagnostic_codes": [],
+     "elapsed_s": 0.48,
+     "revision_before": "sha256:3ec76ccfef7730e75fef4f50c74122af3c0159e2c103b68827a60ce0c3901c34",
+     "revision_after": "sha256:e51148285c10db91d623ac9966d90cc24d60bef0981ffbd4bb08f3e077ad8c18"
+    },
+    {
+     "label": "instantiate lantern_plus_z",
+     "operation": "instantiate",
+     "arguments": {
+      "assembly": "lamp_post",
+      "component": "Lantern",
+      "name": "lantern_plus_z",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "set": [
+       {
+        "param": "radius",
+        "value": "lamp_post.lantern_radius"
+       },
+       {
+        "param": "height",
+        "value": "lamp_post.lantern_height"
+       },
+       {
+        "param": "mount",
+        "value": "lamp_post.mount"
+       },
+       {
+        "param": "station",
+        "value": "lamp_post.station"
+       },
+       {
+        "param": "side",
+        "value": "1"
+       }
+      ]
+     },
+     "expect": "accepted",
+     "outcome": "accepted",
+     "as_expected": true,
+     "error": null,
+     "diagnostic_codes": [],
+     "elapsed_s": 0.567,
+     "revision_before": "sha256:e51148285c10db91d623ac9966d90cc24d60bef0981ffbd4bb08f3e077ad8c18",
+     "revision_after": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3"
+    }
+   ],
+   "states": {
+    "empty": {
+     "revision": "sha256:7c5507f96febee81e0088b1c8711de837978dc839c7c063b58da696dc1392ed6",
+     "glb_sha256": "sha256:454bc52788cb0aa135274c87d91f0ef1535fda7ac5296c7fa7d5c25b7c94af36",
+     "glb_bytes": 876,
+     "meshes": 0,
+     "rows": {
+      "T2": {
+       "passed": null,
+       "not_applicable": "the state holds no part, so no mesh"
+      },
+      "GLB": {
+       "passed": null,
+       "not_applicable": "the state holds no part, so no mesh"
+      },
+      "normals": {
+       "passed": null,
+       "not_applicable": "the state holds no part, so no mesh"
+      },
+      "khronos": {
+       "passed": null,
+       "not_applicable": "the state holds no part, so no mesh"
+      },
+      "RS": {
+       "tessellation": null,
+       "not_applicable": "no mesh to count"
+      }
+     }
+    },
+    "assembled": {
+     "revision": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+     "glb_sha256": "sha256:ca5761607a1720a7d409229d7163092f943d71f0772da9fbab1a12f7f0c5b5e1",
+     "glb_bytes": 695572,
+     "meshes": 6,
+     "largest_bound_mm": 0.6306048095011351,
+     "rows": {
+      "T2": {
+       "passed": true,
+       "largest_bound_mm": 0.6306048095011351,
+       "target_mm": 1.0
+      },
+      "GLB": {
+       "passed": true
+      },
+      "normals": {
+       "passed": true
+      },
+      "khronos": {
+       "passed": true,
+       "validator_version": "2.0.0-dev.3.10",
+       "errors": 0,
+       "warnings": 0
+      },
+      "RS": {
+       "tessellation": {
+        "tessellation_units": 35586,
+        "units_limit": 4000000,
+        "triangles_scene": 26128,
+        "triangles_scene_limit": 2000000,
+        "largest_geometry_triangles": 9216,
+        "triangles_per_geometry_limit": 200000,
+        "mesh_memory_bytes": 427008,
+        "memory_limit": 268435456,
+        "glb_bytes": 695572,
+        "glb_limit": 268435456,
+        "within_limits": true
+       },
+       "requests_within_ceiling": true
+      }
+     }
+    }
+   },
+   "practice": {
+    "LP-P1": {
+     "start": "empty",
+     "steps": [
+      {
+       "label": "instantiate base",
+       "operation": "instantiate",
+       "arguments": {
+        "assembly": "lamp_post",
+        "component": "Base",
+        "name": "base",
+        "offset": [
+         0,
+         0,
+         0
+        ],
+        "set": [
+         {
+          "param": "radius",
+          "value": "lamp_post.base_radius"
+         },
+         {
+          "param": "height",
+          "value": "lamp_post.base_height"
+         }
+        ]
+       },
+       "expect": "accepted",
+       "outcome": "accepted",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.284,
+       "revision_before": "sha256:7c5507f96febee81e0088b1c8711de837978dc839c7c063b58da696dc1392ed6",
+       "revision_after": "sha256:21b90e90d5fcc0c84be9dcdede5f63072002a965ad7ebcc8f6a1f20b84e90413"
+      },
+      {
+       "label": "instantiate pole",
+       "operation": "instantiate",
+       "arguments": {
+        "assembly": "lamp_post",
+        "component": "Pole",
+        "name": "pole",
+        "offset": [
+         0,
+         0,
+         0
+        ],
+        "set": [
+         {
+          "param": "radius",
+          "value": "lamp_post.pole_radius"
+         },
+         {
+          "param": "length",
+          "value": "lamp_post.pole_height"
+         },
+         {
+          "param": "elevation",
+          "value": "lamp_post.base_height"
+         }
+        ]
+       },
+       "expect": "accepted",
+       "outcome": "accepted",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.306,
+       "revision_before": "sha256:21b90e90d5fcc0c84be9dcdede5f63072002a965ad7ebcc8f6a1f20b84e90413",
+       "revision_after": "sha256:128dc66cd72d233bbd1789d27d5b4288f8cb9281510632416d69f2d670b6d873"
+      },
+      {
+       "label": "instantiate crossbar",
+       "operation": "instantiate",
+       "arguments": {
+        "assembly": "lamp_post",
+        "component": "Crossbar",
+        "name": "crossbar",
+        "offset": [
+         0,
+         0,
+         0
+        ],
+        "set": [
+         {
+          "param": "length",
+          "value": "lamp_post.crossbar_length"
+         },
+         {
+          "param": "size",
+          "value": "lamp_post.crossbar_size"
+         },
+         {
+          "param": "elevation",
+          "value": "lamp_post.crossbar_elevation"
+         }
+        ]
+       },
+       "expect": "accepted",
+       "outcome": "accepted",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.319,
+       "revision_before": "sha256:128dc66cd72d233bbd1789d27d5b4288f8cb9281510632416d69f2d670b6d873",
+       "revision_after": "sha256:6e8a9efa822715b48767bae369924597fd28b952d09e5c77472cd89599d254f1"
+      },
+      {
+       "label": "instantiate lantern_middle",
+       "operation": "instantiate",
+       "arguments": {
+        "assembly": "lamp_post",
+        "component": "Lantern",
+        "name": "lantern_middle",
+        "offset": [
+         0,
+         0,
+         0
+        ],
+        "set": [
+         {
+          "param": "radius",
+          "value": "lamp_post.lantern_radius"
+         },
+         {
+          "param": "height",
+          "value": "lamp_post.lantern_height"
+         },
+         {
+          "param": "mount",
+          "value": "lamp_post.mount"
+         },
+         {
+          "param": "station",
+          "value": "lamp_post.station"
+         },
+         {
+          "param": "side",
+          "value": "0"
+         }
+        ]
+       },
+       "expect": "accepted",
+       "outcome": "accepted",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.423,
+       "revision_before": "sha256:6e8a9efa822715b48767bae369924597fd28b952d09e5c77472cd89599d254f1",
+       "revision_after": "sha256:dbf1c8bd78c1cb0911df56ea5e897f1971e7ee43d6cfe13e2c3f5ae12c87c507"
+      }
+     ],
+     "all_as_expected": true,
+     "reached_differs_from_start": true,
+     "state": {
+      "revision": "sha256:dbf1c8bd78c1cb0911df56ea5e897f1971e7ee43d6cfe13e2c3f5ae12c87c507",
+      "glb_sha256": "sha256:58676e7431352ca791c0158cf13c707dfd201164f6abfffa403dcb6912d817d0",
+      "glb_bytes": 446836,
+      "meshes": 4,
+      "largest_bound_mm": 0.6306048095011351,
+      "rows": {
+       "T2": {
+        "passed": true,
+        "largest_bound_mm": 0.6306048095011351,
+        "target_mm": 1.0
+       },
+       "GLB": {
+        "passed": true
+       },
+       "normals": {
+        "passed": true
+       },
+       "khronos": {
+        "passed": true,
+        "validator_version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0
+       },
+       "RS": {
+        "tessellation": {
+         "tessellation_units": 35584,
+         "units_limit": 4000000,
+         "triangles_scene": 16912,
+         "triangles_scene_limit": 2000000,
+         "largest_geometry_triangles": 9216,
+         "triangles_per_geometry_limit": 200000,
+         "mesh_memory_bytes": 427008,
+         "memory_limit": 268435456,
+         "glb_bytes": 446836,
+         "glb_limit": 268435456,
+         "within_limits": true
+        },
+        "requests_within_ceiling": true
+       }
+      }
+     },
+     "operations": {
+      "harness": "docs/engineering/stage3-first-shell-c279/measure/measure_edit.py (unchanged), ordinary mode",
+      "ceiling": {
+       "max_operations": 100000,
+       "max_elapsed_ms": 30000
+      },
+      "requests": [
+       {
+        "request": "create",
+        "status": "succeeded",
+        "operations": 2172,
+        "elapsed_s": 0.0247,
+        "within_ceiling": true
+       },
+       {
+        "request": "instantiate base",
+        "status": "succeeded",
+        "operations": 6794,
+        "elapsed_s": 0.1021,
+        "within_ceiling": true
+       },
+       {
+        "request": "instantiate pole",
+        "status": "succeeded",
+        "operations": 7513,
+        "elapsed_s": 0.0834,
+        "within_ceiling": true
+       },
+       {
+        "request": "instantiate crossbar",
+        "status": "succeeded",
+        "operations": 8363,
+        "elapsed_s": 0.0752,
+        "within_ceiling": true
+       },
+       {
+        "request": "instantiate lantern_middle",
+        "status": "succeeded",
+        "operations": 9382,
+        "elapsed_s": 0.1122,
+        "within_ceiling": true
+       },
+       {
+        "request": "export",
+        "status": "succeeded",
+        "operations": 6547,
+        "elapsed_s": 0.0854,
+        "within_ceiling": true
+       }
+      ],
+      "largest_operations": 9382,
+      "passed": true
+     }
+    },
+    "LP-P2": {
+     "start": "assembled",
+     "steps": [
+      {
+       "label": "base_radius = 220 mm",
+       "operation": "edit",
+       "arguments": {
+        "set": [
+         {
+          "path": "lamp_post.base_radius",
+          "value": "220[mm]"
+         }
+        ]
+       },
+       "expect": "accepted",
+       "outcome": "accepted",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.661,
+       "revision_before": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+       "revision_after": "sha256:8148cc554d5ab63437318ac7a544bad98afa4e1f21407619644362df9a7c99c0"
+      }
+     ],
+     "all_as_expected": true,
+     "reached_differs_from_start": true,
+     "state": {
+      "revision": "sha256:8148cc554d5ab63437318ac7a544bad98afa4e1f21407619644362df9a7c99c0",
+      "glb_sha256": "sha256:a4f660d9a21090086d000d69b3aa7aac68bf2a64f9597f2359084ffbbe5b4a9a",
+      "glb_bytes": 695568,
+      "meshes": 6,
+      "largest_bound_mm": 0.7708199979409697,
+      "rows": {
+       "T2": {
+        "passed": true,
+        "largest_bound_mm": 0.7708199979409697,
+        "target_mm": 1.0
+       },
+       "GLB": {
+        "passed": true
+       },
+       "normals": {
+        "passed": true
+       },
+       "khronos": {
+        "passed": true,
+        "validator_version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0
+       },
+       "RS": {
+        "tessellation": {
+         "tessellation_units": 35586,
+         "units_limit": 4000000,
+         "triangles_scene": 26128,
+         "triangles_scene_limit": 2000000,
+         "largest_geometry_triangles": 9216,
+         "triangles_per_geometry_limit": 200000,
+         "mesh_memory_bytes": 427008,
+         "memory_limit": 268435456,
+         "glb_bytes": 695568,
+         "glb_limit": 268435456,
+         "within_limits": true
+        },
+        "requests_within_ceiling": true
+       }
+      }
+     },
+     "operations": {
+      "harness": "docs/engineering/stage3-first-shell-c279/measure/measure_edit.py (unchanged), ordinary mode",
+      "ceiling": {
+       "max_operations": 100000,
+       "max_elapsed_ms": 30000
+      },
+      "requests": [
+       {
+        "request": "create",
+        "status": "succeeded",
+        "operations": 3991,
+        "elapsed_s": 0.1474,
+        "within_ceiling": true
+       },
+       {
+        "request": "base_radius = 220 mm",
+        "status": "succeeded",
+        "operations": 12037,
+        "elapsed_s": 0.1601,
+        "within_ceiling": true
+       },
+       {
+        "request": "export",
+        "status": "succeeded",
+        "operations": 7812,
+        "elapsed_s": 0.1113,
+        "within_ceiling": true
+       }
+      ],
+      "largest_operations": 12037,
+      "passed": true
+     }
+    },
+    "LP-P3": {
+     "start": "assembled",
+     "steps": [
+      {
+       "label": "crossbar_length = 1400 mm",
+       "operation": "edit",
+       "arguments": {
+        "set": [
+         {
+          "path": "lamp_post.crossbar_length",
+          "value": "1400[mm]"
+         }
+        ]
+       },
+       "expect": "accepted",
+       "outcome": "accepted",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.62,
+       "revision_before": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+       "revision_after": "sha256:0b3e4ee04ad6ee54b97cb8f9dd5128d6cc999138154ded69b53887b036e212cb"
+      }
+     ],
+     "all_as_expected": true,
+     "reached_differs_from_start": true,
+     "state": {
+      "revision": "sha256:0b3e4ee04ad6ee54b97cb8f9dd5128d6cc999138154ded69b53887b036e212cb",
+      "glb_sha256": "sha256:c19268ba2df46150dd48736e07d2a696eee786662c7790de6681a7971f29e8b1",
+      "glb_bytes": 695552,
+      "meshes": 6,
+      "largest_bound_mm": 0.6306048095011351,
+      "rows": {
+       "T2": {
+        "passed": true,
+        "largest_bound_mm": 0.6306048095011351,
+        "target_mm": 1.0
+       },
+       "GLB": {
+        "passed": true
+       },
+       "normals": {
+        "passed": true
+       },
+       "khronos": {
+        "passed": true,
+        "validator_version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0
+       },
+       "RS": {
+        "tessellation": {
+         "tessellation_units": 35586,
+         "units_limit": 4000000,
+         "triangles_scene": 26128,
+         "triangles_scene_limit": 2000000,
+         "largest_geometry_triangles": 9216,
+         "triangles_per_geometry_limit": 200000,
+         "mesh_memory_bytes": 427008,
+         "memory_limit": 268435456,
+         "glb_bytes": 695552,
+         "glb_limit": 268435456,
+         "within_limits": true
+        },
+        "requests_within_ceiling": true
+       }
+      }
+     },
+     "operations": {
+      "harness": "docs/engineering/stage3-first-shell-c279/measure/measure_edit.py (unchanged), ordinary mode",
+      "ceiling": {
+       "max_operations": 100000,
+       "max_elapsed_ms": 30000
+      },
+      "requests": [
+       {
+        "request": "create",
+        "status": "succeeded",
+        "operations": 3991,
+        "elapsed_s": 0.1377,
+        "within_ceiling": true
+       },
+       {
+        "request": "crossbar_length = 1400 mm",
+        "status": "succeeded",
+        "operations": 12037,
+        "elapsed_s": 0.1043,
+        "within_ceiling": true
+       },
+       {
+        "request": "export",
+        "status": "succeeded",
+        "operations": 7812,
+        "elapsed_s": 0.1067,
+        "within_ceiling": true
+       }
+      ],
+      "largest_operations": 12037,
+      "passed": true
+     }
+    },
+    "LP-P4": {
+     "start": "assembled",
+     "steps": [
+      {
+       "label": "replace lantern_minus_z by lantern-cone",
+       "operation": "replace",
+       "arguments": {
+        "assembly": "lamp_post",
+        "part": "lantern_minus_z",
+        "component": "LanternCone",
+        "name": "lantern_minus_z_cone",
+        "set": []
+       },
+       "expect": "accepted",
+       "outcome": "accepted",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.562,
+       "revision_before": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+       "revision_after": "sha256:5ff5522410bf496fe08c2a34e7d79cf04ae2476d2aa259dbfe4c099d1bde5b11"
+      }
+     ],
+     "all_as_expected": true,
+     "reached_differs_from_start": true,
+     "state": {
+      "revision": "sha256:5ff5522410bf496fe08c2a34e7d79cf04ae2476d2aa259dbfe4c099d1bde5b11",
+      "glb_sha256": "sha256:57e5c138b6ab26c3866b6c2651ef26d966f15bd5e478a8177e7a91feb50c1975",
+      "glb_bytes": 654668,
+      "meshes": 6,
+      "largest_bound_mm": 0.6306048095011351,
+      "rows": {
+       "T2": {
+        "passed": true,
+        "largest_bound_mm": 0.6306048095011351,
+        "target_mm": 1.0
+       },
+       "GLB": {
+        "passed": true
+       },
+       "normals": {
+        "passed": true
+       },
+       "khronos": {
+        "passed": true,
+        "validator_version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0
+       },
+       "RS": {
+        "tessellation": {
+         "tessellation_units": 42185,
+         "units_limit": 4000000,
+         "triangles_scene": 24592,
+         "triangles_scene_limit": 2000000,
+         "largest_geometry_triangles": 9216,
+         "triangles_per_geometry_limit": 200000,
+         "mesh_memory_bytes": 506208,
+         "memory_limit": 268435456,
+         "glb_bytes": 654668,
+         "glb_limit": 268435456,
+         "within_limits": true
+        },
+        "requests_within_ceiling": true
+       }
+      }
+     },
+     "operations": {
+      "harness": "docs/engineering/stage3-first-shell-c279/measure/measure_edit.py (unchanged), ordinary mode",
+      "ceiling": {
+       "max_operations": 100000,
+       "max_elapsed_ms": 30000
+      },
+      "requests": [
+       {
+        "request": "create",
+        "status": "succeeded",
+        "operations": 3991,
+        "elapsed_s": 0.1465,
+        "within_ceiling": true
+       },
+       {
+        "request": "replace lantern_minus_z by lantern-cone",
+        "status": "succeeded",
+        "operations": 12021,
+        "elapsed_s": 0.1261,
+        "within_ceiling": true
+       },
+       {
+        "request": "export",
+        "status": "succeeded",
+        "operations": 7756,
+        "elapsed_s": 0.1067,
+        "within_ceiling": true
+       }
+      ],
+      "largest_operations": 12021,
+      "passed": true
+     }
+    },
+    "LP-P5": {
+     "start": "assembled",
+     "steps": [
+      {
+       "label": "lantern_radius = 0 mm",
+       "operation": "edit",
+       "arguments": {
+        "set": [
+         {
+          "path": "lamp_post.lantern_radius",
+          "value": "0[mm]"
+         }
+        ]
+       },
+       "expect": "refused",
+       "outcome": "refused",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.161,
+       "revision_before": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+       "revision_after": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3"
+      },
+      {
+       "label": "lantern_radius = 70 mm",
+       "operation": "edit",
+       "arguments": {
+        "set": [
+         {
+          "path": "lamp_post.lantern_radius",
+          "value": "70[mm]"
+         }
+        ]
+       },
+       "expect": "accepted",
+       "outcome": "accepted",
+       "as_expected": true,
+       "error": null,
+       "diagnostic_codes": [],
+       "elapsed_s": 0.638,
+       "revision_before": "sha256:ea76fb63ed981497b32369a478f5586dd96a37252ad4c563f7c6d5f8476d38b3",
+       "revision_after": "sha256:e4cbd7276548d1e66b3ae923d913b851bd952ac069d419861a7ac82d32c52fe5"
+      }
+     ],
+     "all_as_expected": true,
+     "reached_differs_from_start": true,
+     "state": {
+      "revision": "sha256:e4cbd7276548d1e66b3ae923d913b851bd952ac069d419861a7ac82d32c52fe5",
+      "glb_sha256": "sha256:21a5dc190e18e82306b9acbd4f8478027ed3e964145850d2769acbea09cfee0b",
+      "glb_bytes": 695576,
+      "meshes": 6,
+      "largest_bound_mm": 0.6306048095011351,
+      "rows": {
+       "T2": {
+        "passed": true,
+        "largest_bound_mm": 0.6306048095011351,
+        "target_mm": 1.0
+       },
+       "GLB": {
+        "passed": true
+       },
+       "normals": {
+        "passed": true
+       },
+       "khronos": {
+        "passed": true,
+        "validator_version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0
+       },
+       "RS": {
+        "tessellation": {
+         "tessellation_units": 35586,
+         "units_limit": 4000000,
+         "triangles_scene": 26128,
+         "triangles_scene_limit": 2000000,
+         "largest_geometry_triangles": 9216,
+         "triangles_per_geometry_limit": 200000,
+         "mesh_memory_bytes": 427008,
+         "memory_limit": 268435456,
+         "glb_bytes": 695576,
+         "glb_limit": 268435456,
+         "within_limits": true
+        },
+        "requests_within_ceiling": true
+       }
+      }
+     },
+     "operations": {
+      "harness": "docs/engineering/stage3-first-shell-c279/measure/measure_edit.py (unchanged), ordinary mode",
+      "ceiling": {
+       "max_operations": 100000,
+       "max_elapsed_ms": 30000
+      },
+      "requests": [
+       {
+        "request": "create",
+        "status": "succeeded",
+        "operations": 3991,
+        "elapsed_s": 0.1391,
+        "within_ceiling": true
+       },
+       {
+        "request": "lantern_radius = 70 mm",
+        "status": "succeeded",
+        "operations": 12037,
+        "elapsed_s": 0.1436,
+        "within_ceiling": true
+       },
+       {
+        "request": "export",
+        "status": "succeeded",
+        "operations": 7812,
+        "elapsed_s": 0.1121,
+        "within_ceiling": true
+       }
+      ],
+      "largest_operations": 12037,
+      "passed": true
+     }
+    }
+   },
+   "assembled_source_equals_start": true,
+   "construction_operations": {
+    "harness": "docs/engineering/stage3-first-shell-c279/measure/measure_edit.py (unchanged), ordinary mode",
+    "ceiling": {
+     "max_operations": 100000,
+     "max_elapsed_ms": 30000
+    },
+    "requests": [
+     {
+      "request": "create",
+      "status": "succeeded",
+      "operations": 2172,
+      "elapsed_s": 0.0232,
+      "within_ceiling": true
+     },
+     {
+      "request": "instantiate base",
+      "status": "succeeded",
+      "operations": 6794,
+      "elapsed_s": 0.106,
+      "within_ceiling": true
+     },
+     {
+      "request": "instantiate pole",
+      "status": "succeeded",
+      "operations": 7513,
+      "elapsed_s": 0.0793,
+      "within_ceiling": true
+     },
+     {
+      "request": "instantiate crossbar",
+      "status": "succeeded",
+      "operations": 8363,
+      "elapsed_s": 0.0726,
+      "within_ceiling": true
+     },
+     {
+      "request": "instantiate lantern_minus_z",
+      "status": "succeeded",
+      "operations": 9384,
+      "elapsed_s": 0.1063,
+      "within_ceiling": true
+     },
+     {
+      "request": "instantiate lantern_middle",
+      "status": "succeeded",
+      "operations": 10385,
+      "elapsed_s": 0.0971,
+      "within_ceiling": true
+     },
+     {
+      "request": "instantiate lantern_plus_z",
+      "status": "succeeded",
+      "operations": 11377,
+      "elapsed_s": 0.1018,
+      "within_ceiling": true
+     },
+     {
+      "request": "export",
+      "status": "succeeded",
+      "operations": 7812,
+      "elapsed_s": 0.1096,
+      "within_ceiling": true
+     }
+    ],
+    "largest_operations": 11377,
+    "passed": true
+   }
+  }
+ },
+ "passed": true,
+ "elapsed_s": 242.8
+}
