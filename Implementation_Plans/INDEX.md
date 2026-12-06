@@ -19,3 +19,4 @@
 | `PLAN-20261203-80D8687F` | Stage 3: complete static exterior and verified edits | `ready` | 4 | 2026-12-03T23:48:56.681732Z | `Plan_stage-3-complete-static-exterior-and-verified-edits_2026-12-03_80D8687F` | 9 | 45 | `pass` |
 | `PLAN-20261203-A98B2B14` | Stage 3: arch correction of the first body shell after C280 | `in_progress` | 97 | 2026-12-03T16:36:52.797070Z | `Plan_stage-3-arch-correction-after-c280_2026-12-03_A98B2B14` | 7 | 22 | `pass` |
 | `PLAN-20261205-5026EB14` | Stage 3: geometry repair and readiness evidence after C282 | `retired` | 4 | 2026-12-05T21:29:41.282648Z | `Plan_stage-3-geometry-repair-and-readiness-evidence-after-c282_2026-12-05_5026EB14` | 9 | 44 | `pass` |
+| `PLAN-20261206-F7AFD82A` | Runnable comparison with direct Blender/Python on unfamiliar assemblies: preparation and freeze | `ready` | 3 | 2026-12-06T01:39:00.258509Z | `Plan_runnable-comparison-with-direct-blender-python-on-unfamiliar_2026-12-06_F7AFD82A` | 10 | 33 | `pass` |
