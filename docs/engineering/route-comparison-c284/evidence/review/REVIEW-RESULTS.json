@@ -1,0 +1,853 @@
+{
+ "schema": "ontokin.c284.closing-review/1",
+ "task": "TASK-030",
+ "requirements": [
+  "REQ-026",
+  "REQ-009",
+  "REQ-010",
+  "REQ-011",
+  "REQ-013",
+  "REQ-017",
+  "REQ-018",
+  "REQ-022",
+  "REQ-006"
+ ],
+ "reviewer": {
+  "kind": "fresh-context Claude Code subagent",
+  "model_id": "claude-opus-5-5",
+  "prepared_the_candidate": false,
+  "wrote_candidate_files": false,
+  "read_session_transcripts": false,
+  "read_reserved_files": false
+ },
+ "inspected_commit": "cfcd0d1c72a857146c735b443eb03e4e953fc53d",
+ "inspected_branch": "work/c284-route-comparison",
+ "worktree": "OntoKin-worktrees/c284-review",
+ "branch": "work/c284-review",
+ "local_outputs": "../OntoKin-local/c284/review/",
+ "second_copies": "OntoKin-c284-review-records/ (the Mac's internal disk)",
+ "environment": {
+  "os": "macOS, Darwin 25.6.0 arm64",
+  "python": "3.12.13 (CPython, the worktree's .venv, tools/bootstrap_local.py)",
+  "doctor": "python-verification ready; visual-verification mismatch (not used)",
+  "blender": "5.2.5 LTS (pinned, OntoKin-local/tools/)",
+  "client": "Claude Code 2.1.332, headless",
+  "tmpdir": "resolved with pwd -P before each command"
+ },
+ "date_utc": "2026-12-06",
+ "start_utc": "2026-12-06T05:43:46Z",
+ "end_utc": "2026-12-06T06:00:48Z",
+ "commands": [
+  {
+   "n": 1,
+   "command": "python3.12 tools/bootstrap_local.py; .venv/bin/python tools/doctor_local.py",
+   "output": "../OntoKin-local/c284/review/bootstrap.log, doctor.log",
+   "result": "exit 0, exit 0"
+  },
+  {
+   "n": 2,
+   "command": ".venv/bin/python -B docs/engineering/route-comparison-c284/references/run_references.py --set practice --out ../OntoKin-local/c284/review/references",
+   "output": "../OntoKin-local/c284/review/references/ (REFERENCES.json), references.log, references.times",
+   "start_utc": "2026-12-06T05:44:34Z",
+   "end_utc": "2026-12-06T05:45:17Z",
+   "result": "exit 0; 20 cases passed; every row equal to evidence/REFERENCES.json's practice row, GLBs identical"
+  },
+  {
+   "n": 3,
+   "command": ".venv/bin/python -I -B docs/engineering/route-comparison-c284/scorer/scorer.py --attempt <LEDGER row output> --declaration docs/engineering/route-comparison-c284/assemblies/<assembly>/tasks/practice/<TASK>/declaration.json --output ../OntoKin-local/c284/review/rescore/<ID>-<TASK>.json (20 rows; scripts/rescore.sh)",
+   "output": "../OntoKin-local/c284/review/rescore/",
+   "start_utc": "2026-12-06T05:45:47Z",
+   "end_utc": "2026-12-06T05:45:48Z",
+   "result": "exit 0 x20"
+  },
+  {
+   "n": 4,
+   "command": "python3 -I -B ../OntoKin-local/c284/review/scripts/compare_rescore.py",
+   "output": "../OntoKin-local/c284/review/rescore/COMPARISON.json",
+   "result": "0 differences"
+  },
+  {
+   "n": 5,
+   "command": ".venv/bin/python -B docs/engineering/route-comparison-c284/runner/run_attempt.py --task WB-P5 --route ontokin --output-dir ../OntoKin-local/c284/review/attempts/R01-WB-P5-ontokin --second-copy OntoKin-c284-review-records/R01-WB-P5-ontokin",
+   "output": "../OntoKin-local/c284/review/attempts/R01-WB-P5-ontokin, R01.times, R01.out, R01.err",
+   "start_utc": "2026-12-06T05:45:34Z",
+   "end_utc": "2026-12-06T05:45:55Z",
+   "result": "exit 0; model_ended; successful"
+  },
+  {
+   "n": 6,
+   "command": ".venv/bin/python -B docs/engineering/route-comparison-c284/runner/run_attempt.py --task WB-P5 --route blender --output-dir ../OntoKin-local/c284/review/attempts/R02-WB-P5-blender --second-copy OntoKin-c284-review-records/R02-WB-P5-blender",
+   "output": "../OntoKin-local/c284/review/attempts/R02-WB-P5-blender, R02.times, R02.out, R02.err",
+   "start_utc": "2026-12-06T05:46:17Z",
+   "end_utc": "2026-12-06T05:46:26Z",
+   "result": "exit 0; model_ended; successful"
+  },
+  {
+   "n": 7,
+   "command": ".venv/bin/python -I -B docs/engineering/route-comparison-c284/scorer/test_scorer.py -v",
+   "output": "../OntoKin-local/c284/review/tests/scorer-unit-tests.log",
+   "result": "20 tests OK, none skipped; same test lines as evidence/SCORER-UNIT-TESTS.log"
+  },
+  {
+   "n": 8,
+   "command": ".venv/bin/python -B docs/engineering/route-comparison-c284/scorer/practice_examples.py --out ../OntoKin-local/c284/review/scorer-examples --record ../OntoKin-local/c284/review/tests/SCORER-TESTS.json",
+   "output": "../OntoKin-local/c284/review/tests/SCORER-TESTS.json",
+   "start_utc": "2026-12-06T05:46:35Z",
+   "end_utc": "2026-12-06T05:47:49Z",
+   "result": "exit 0; 16 examples, 32 cases, all as declared; equal to evidence/SCORER-TESTS.json"
+  },
+  {
+   "n": 9,
+   "command": ".venv/bin/python -B -m unittest -v docs/engineering/route-comparison-c284/runner/test_run_attempt.py",
+   "output": "../OntoKin-local/c284/review/tests/runner-tests.log",
+   "start_utc": "2026-12-06T05:48:08Z",
+   "end_utc": "2026-12-06T05:48:40Z",
+   "result": "24 tests OK, none skipped"
+  },
+  {
+   "n": 10,
+   "command": ".venv/bin/python -B -m unittest -v docs/engineering/route-comparison-c284/runner/test_boundary.py",
+   "output": "../OntoKin-local/c284/review/tests/boundary-tests.log",
+   "start_utc": "2026-12-06T05:48:40Z",
+   "end_utc": "2026-12-06T05:48:50Z",
+   "result": "3 tests OK, none skipped"
+  },
+  {
+   "n": 11,
+   "command": ".venv/bin/python -B docs/engineering/route-comparison-c284/runner/test_boundary.py --record ../OntoKin-local/c284/review/tests/BOUNDARY.json",
+   "output": "../OntoKin-local/c284/review/tests/BOUNDARY.json",
+   "start_utc": "2026-12-06T05:49:36Z",
+   "end_utc": "2026-12-06T05:49:47Z",
+   "result": "exit 0; 161 cases refused, 0 leaks; control 27 cases reach the targets; passed"
+  },
+  {
+   "n": 12,
+   "command": ".venv/bin/python -B docs/engineering/route-comparison-c284/checks/freeze.py check --record ../OntoKin-local/c284/review/checks/FREEZE-CHECK.json",
+   "output": "../OntoKin-local/c284/review/checks/FREEZE-CHECK.json",
+   "result": "exit 0; C284-FREEZE-2 clean, 334 files, runner admits every scored variant (20 comparisons)"
+  },
+  {
+   "n": 13,
+   "command": ".venv/bin/python -B docs/engineering/route-comparison-c284/checks/admission.py check --record ../OntoKin-local/c284/review/checks/ADMISSION-CHECK.json",
+   "output": "../OntoKin-local/c284/review/checks/ADMISSION-CHECK.json",
+   "result": "exit 0; C284-ADMISSION-2 valid"
+  },
+  {
+   "n": 14,
+   "command": "python3 -I -B ../OntoKin-local/c284/review/scripts/hashes.py",
+   "output": "../OntoKin-local/c284/review/checks/HASHES.json",
+   "result": "every hash equal"
+  },
+  {
+   "n": 15,
+   "command": "python3 -I -B ../OntoKin-local/c284/review/scripts/first_messages.py",
+   "output": "../OntoKin-local/c284/review/checks/FIRST-MESSAGES.json",
+   "result": "22 attempts; none equals a scored statement; each equals its practice statement"
+  },
+  {
+   "n": 16,
+   "command": "python3 -I -B ../OntoKin-local/c284/review/scripts/stream_scan.py",
+   "output": "../OntoKin-local/c284/review/checks/STREAM-SCAN.json",
+   "result": "22 attempts; no scored-only 40-character window and no scored identifier"
+  },
+  {
+   "n": 17,
+   "command": "scorer.py on R01 and R02 with WB-P5's declaration",
+   "output": "../OntoKin-local/c284/review/rescore/R01-WB-P5.json, R02-WB-P5.json",
+   "result": "exit 0; each equal to its VERDICTS.json result"
+  },
+  {
+   "n": 18,
+   "command": "C284_ATTEMPTS=../OntoKin-local/c284/attempts .venv/bin/python -I -B docs/engineering/route-comparison-c284/analysis/test_analyze.py -v",
+   "output": "../OntoKin-local/c284/review/tests/analysis-tests.log",
+   "start_utc": "2026-12-06T05:54:12Z",
+   "end_utc": "2026-12-06T05:54:16Z",
+   "result": "12 tests OK, none skipped"
+  },
+  {
+   "n": 19,
+   "command": ".venv/bin/python -B docs/engineering/route-comparison-c284/analysis/analyze.py --label practice --ledger docs/engineering/route-comparison-c284/evidence/LEDGER.json --attempts ../OntoKin-local/c284/attempts --out ../OntoKin-local/c284/review/tests/ANALYSIS-PRACTICE.json",
+   "output": "../OntoKin-local/c284/review/tests/ANALYSIS-PRACTICE.json",
+   "result": "exit 0; equal to evidence/ANALYSIS-PRACTICE.json except code_revision; no judgement under the label practice"
+  },
+  {
+   "n": 20,
+   "command": "git diff 6baa9228 cfcd0d1c -- ontokin/; searches of ontokin/ and tools/ for the assemblies' names, classes and parameters",
+   "output": null,
+   "result": "empty diff; no object-specific code path"
+  },
+  {
+   "n": 21,
+   "command": ".venv/bin/python docs/maintenance/reorganization-2026-10-17/verify_reorganization.py (after writing the two review files)",
+   "output": "../OntoKin-local/c284/review/tests/doc-verifier.log",
+   "result": "exit 0; 29 sources verified; no failure"
+  },
+  {
+   "n": 22,
+   "command": "python3 -I -B ../OntoKin-local/c284/review/scripts/write_results.py 2026-12-06T06:00:48Z",
+   "output": "evidence/review/REVIEW-RESULTS.json (this record)",
+   "result": "written"
+  }
+ ],
+ "references": {
+  "set": "practice",
+  "cases": 20,
+  "passed": 20,
+  "equal_to_record": 20,
+  "glb_identical": 20,
+  "header_difference": "files_sha256 of runner/run_attempt.py (REFERENCES.json recorded at ba6c52de, before 0b18aabc)"
+ },
+ "reviewer_attempts": [
+  {
+   "id": "R01",
+   "task": "WB-P5",
+   "route": "ontokin",
+   "use": "reviewer",
+   "start_utc": "2026-12-06T05:45:34Z",
+   "end_utc": "2026-12-06T05:45:55Z",
+   "runner_exit": 0,
+   "end": "model_ended",
+   "tool_calls": 13,
+   "seconds": 20.0,
+   "accepted_states": 2,
+   "counted_tokens": 132264,
+   "output_tokens": 1546,
+   "cache_read_tokens": 113549,
+   "within_ceilings": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "successful": true,
+   "second_copy": "OntoKin-c284-review-records/R01-WB-P5-ontokin (the Mac's internal disk)",
+   "second_copy_agrees": true,
+   "identities_equal_freeze": true,
+   "preparation_attempt": "P09",
+   "same_end_as_preparation": true
+  },
+  {
+   "id": "R02",
+   "task": "WB-P5",
+   "route": "blender",
+   "use": "reviewer",
+   "start_utc": "2026-12-06T05:46:17Z",
+   "end_utc": "2026-12-06T05:46:26Z",
+   "runner_exit": 0,
+   "end": "model_ended",
+   "tool_calls": 6,
+   "seconds": 7.89,
+   "accepted_states": 2,
+   "counted_tokens": 15249,
+   "output_tokens": 496,
+   "cache_read_tokens": 9967,
+   "within_ceilings": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "successful": true,
+   "second_copy": "OntoKin-c284-review-records/R02-WB-P5-blender (the Mac's internal disk)",
+   "second_copy_agrees": true,
+   "identities_equal_freeze": true,
+   "preparation_attempt": "P10",
+   "same_end_as_preparation": true
+  }
+ ],
+ "reviewer_allowance": {
+  "reviewer": 4,
+  "used": 2,
+  "refused_launches": 0,
+  "remaining_in_scope_allowance": 8,
+  "note": "practice figures; they say nothing about how a route performs"
+ },
+ "variability": "none: R01 and P09, R02 and P10 ended the same (model_ended, successful, mechanism route)",
+ "rescore": {
+  "attempts": 20,
+  "agree_with_verdicts_json": 20,
+  "agree_with_attempts_json": 20,
+  "agree_with_ledger": 20,
+  "differences": 0,
+  "rows": [
+   {
+    "id": "P01",
+    "task": "WB-P1",
+    "route": "ontokin",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "mechanism": null,
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P02",
+    "task": "WB-P1",
+    "route": "blender",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "mechanism": null,
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P03",
+    "task": "WB-P2",
+    "route": "blender",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "mechanism": null,
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P04",
+    "task": "WB-P2",
+    "route": "ontokin",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "mechanism": null,
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P05",
+    "task": "WB-P3",
+    "route": "ontokin",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "mechanism": null,
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P06",
+    "task": "WB-P3",
+    "route": "blender",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "mechanism": null,
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P07",
+    "task": "WB-P4",
+    "route": "blender",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "mechanism": null,
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P08",
+    "task": "WB-P4",
+    "route": "ontokin",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "mechanism": null,
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P09",
+    "task": "WB-P5",
+    "route": "ontokin",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass",
+     "recovery": "pass"
+    },
+    "mechanism": "route",
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P10",
+    "task": "WB-P5",
+    "route": "blender",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass",
+     "recovery": "pass"
+    },
+    "mechanism": "route",
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P11",
+    "task": "LP-P1",
+    "route": "blender",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "mechanism": null,
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P12",
+    "task": "LP-P1",
+    "route": "ontokin",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "mechanism": null,
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P13",
+    "task": "LP-P2",
+    "route": "ontokin",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "mechanism": null,
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P14",
+    "task": "LP-P2",
+    "route": "blender",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "mechanism": null,
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P15",
+    "task": "LP-P3",
+    "route": "blender",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "mechanism": null,
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P16",
+    "task": "LP-P3",
+    "route": "ontokin",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "mechanism": null,
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P17",
+    "task": "LP-P4",
+    "route": "ontokin",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "mechanism": null,
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P18",
+    "task": "LP-P4",
+    "route": "blender",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass"
+    },
+    "mechanism": null,
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P19",
+    "task": "LP-P5",
+    "route": "blender",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass",
+     "recovery": "pass"
+    },
+    "mechanism": "route",
+    "passed": true,
+    "agrees": true
+   },
+   {
+    "id": "P20",
+    "task": "LP-P5",
+    "route": "ontokin",
+    "verdicts": {
+     "correctness": "pass",
+     "geometry": "pass",
+     "identity": "pass",
+     "recovery": "pass"
+    },
+    "mechanism": "route",
+    "passed": true,
+    "agrees": true
+   }
+  ]
+ },
+ "scorer_tests": {
+  "unit_tests": {
+   "ran": 20,
+   "ok": true,
+   "skipped": 0,
+   "equal_to_log": true
+  },
+  "named_examples": {
+   "examples": 16,
+   "cases": 32,
+   "as_declared": 32,
+   "equal_to_record": true,
+   "glb_identical": true
+  },
+  "committed_before_first_attempt": {
+   "commit": "814396f6",
+   "time_utc": "2026-12-06T03:37:03Z",
+   "first_attempt_utc": "2026-12-06T04:05:23Z"
+  }
+ },
+ "other_tests": {
+  "runner": {
+   "ran": 24,
+   "skipped": 0,
+   "ok": true
+  },
+  "boundary": {
+   "ran": 3,
+   "skipped": 0,
+   "ok": true
+  },
+  "analysis": {
+   "ran": 12,
+   "skipped": 0,
+   "ok": true
+  }
+ },
+ "freeze_and_admission": {
+  "freeze_check": {
+   "freeze_id": "C284-FREEZE-2",
+   "clean": true,
+   "files": 334,
+   "runner_admits_every_scored_variant": true
+  },
+  "admission_check": {
+   "admission_id": "C284-ADMISSION-2",
+   "valid": true
+  },
+  "freeze_sha256": "352a2542015e41099adf806cfd63e85f407ac4c722ba2e9ccba748b462c46fe9",
+  "freeze_equals_admission": true,
+  "approved_scored_variants": [
+   {
+    "task": "WB-S1",
+    "statement_sha256": "944672d4edeb4e77b06f2ef47816b59602eccece70a0d72394a69fccb3921cc3",
+    "declaration_sha256": "026509555a9f98f3ddde9b2c4a7970c22ea2cfe809c96a1506d3d10d67abe14a",
+    "equal_to_admission_manifest_and_freeze": true
+   },
+   {
+    "task": "WB-S2",
+    "statement_sha256": "239bf3f23ac6892d4a13ec9bb27ea06f44826cea22b6b3dc1c74dba461ed6fa5",
+    "declaration_sha256": "d3a701e73b5e06afd0e185ce421156c98effdbfe3a861ebf5021b926ac8abb16",
+    "equal_to_admission_manifest_and_freeze": true
+   },
+   {
+    "task": "WB-S3",
+    "statement_sha256": "dc44b2121751edf2ab55119b5d5367d33e9713a39111c05da9820c3a07588db2",
+    "declaration_sha256": "288bf222e3d591f33abbf605536ef4cb5d580447b356f96ad992b5ebee754d89",
+    "equal_to_admission_manifest_and_freeze": true
+   },
+   {
+    "task": "WB-S4",
+    "statement_sha256": "8e177ad15a739f097069ce48af6daf4ced7fe481eef24b13c9ab60af3ec09668",
+    "declaration_sha256": "453b2ca9bee6716f4c8fc1a5b3a937e4c839c535abe48c42b40a40241b502875",
+    "equal_to_admission_manifest_and_freeze": true
+   },
+   {
+    "task": "WB-S5",
+    "statement_sha256": "ab5a6f96e4e1abff19133ecba5a24189cf13c2a3b7f5999e4381fdec4b6becc2",
+    "declaration_sha256": "309757ba9d1076a974a83008a43240f9e2e5400fe2d6a9170608e0bc7c3cc658",
+    "equal_to_admission_manifest_and_freeze": true
+   },
+   {
+    "task": "LP-S1",
+    "statement_sha256": "0ec7fa12753337f540fca2b8ebd1722f6bf57db2e11724a8370ec618ec4da628",
+    "declaration_sha256": "cdfc4250c387bf7e95e9a5546deae3e101989995c8df27aec2a61a8d6dcac524",
+    "equal_to_admission_manifest_and_freeze": true
+   },
+   {
+    "task": "LP-S2",
+    "statement_sha256": "919a13f46b9a19f635322be2695380136c5102d61c955c34106460ffe644b588",
+    "declaration_sha256": "4163d64bce890ecbfedb627fd47a8c5474891be2f8028cb74c1ce76aa1295724",
+    "equal_to_admission_manifest_and_freeze": true
+   },
+   {
+    "task": "LP-S3",
+    "statement_sha256": "a973ebe2a76282863a69f01bc972bbdf700cad4ed2d81a66dcfe33ee01e545a2",
+    "declaration_sha256": "d429da5ab5c3ad8ed238ceb06a48eb2f870e05696b6824ae2d1102da0ceb5246",
+    "equal_to_admission_manifest_and_freeze": true
+   },
+   {
+    "task": "LP-S4",
+    "statement_sha256": "b65686a77f7349f45c9f913b0b6879dda02f199330c8c355a431aa982dbe71fd",
+    "declaration_sha256": "1c298eeca9952105b50ec7066dd989b347bf63add2cdd6bb014fe701712f9a2f",
+    "equal_to_admission_manifest_and_freeze": true
+   },
+   {
+    "task": "LP-S5",
+    "statement_sha256": "69d29dfe0612cebb2e75abefb7ec477e722476cae724e375dc8019e941878605",
+    "declaration_sha256": "d43813301267eb1d09b477fafd93645e5406361df87d69f9786a756f68643ee3",
+    "equal_to_admission_manifest_and_freeze": true
+   }
+  ],
+  "approved_for_measurement": {
+   "freeze": "C284-FREEZE-2 (built from 7cdcff4d)",
+   "tasks": [
+    "WB-S1",
+    "WB-S2",
+    "WB-S3",
+    "WB-S4",
+    "WB-S5",
+    "LP-S1",
+    "LP-S2",
+    "LP-S3",
+    "LP-S4",
+    "LP-S5"
+   ],
+   "repetitions": 3,
+   "attempts": 60,
+   "interface_served_sha256": "sha256:f3172ccadadc26a749d89b0a796f8089f598fab1a907de7dfea94909a3d11f86",
+   "interface_code_sha256": "sha256:4ff2b7fdfbc939b814fce258ccc7f9b6fb62e931b6bf5d3807c1073bfceeb75a",
+   "blender_route_served_sha256": "sha256:11b23be35c84e7792c890a1ded70716b43b2659fa38d672c7e4caf245becc027",
+   "scorer": "c284-scorer/1 bfd009b7d68e39c5353200e6f9a9e349b50147280223a32d8c88372549f95701",
+   "analysis": "ff9582275bd608ad5b073adbb8d2ec170f6dad0f72234f6d99d426c7a76910ac",
+   "stats": "fbd3ff609e42f6ec1c5de845bd0eafbdd28b0cb6af844424600eb0a9e569a7c5",
+   "runner_sha256": "sha256:29897c4cf6024f6bc49deecd4b8cb7cc785dd1c7a5e6ed64b35413268b9bc7c7",
+   "system_sha256": "sha256:382824dc500e9e04bccdca138198321b453de6be27eb0bc3ca07fc93667b72d6",
+   "pilot_plan_sha256": "7fac84a415b02c0a3b87e5d862bf16df89e0ac92efa9d27d2bb9a4682339e3f4",
+   "decision_rule": "DECISION-RULE.md at c50fddd6, sha256 b997728be22875ec17a645bb46cf338fbf8aaa532083da79971cd12d214c0cce",
+   "model": "claude-opus-5-5, effort medium",
+   "client": "Claude Code 2.1.332",
+   "blender": "5.2.5 LTS, executable 80e4b0ef3609dfb95b3d350868523458e1e8ac9196d3b9863f9674cf6c6d595a",
+   "python": "3.12.13"
+  },
+  "reviewer_acceptance_entered": false
+ },
+ "reservation": {
+  "scored_variant_reached_a_model": false,
+  "scored_variant_reached_a_scorer_test": false,
+  "attempts_checked": 22,
+  "first_messages_equal_a_scored_statement": 0,
+  "records_with_scored_only_text": 0,
+  "records_with_scored_ids": 0,
+  "reserved_files_unchanged_since": "6f47e257",
+  "undisclosed_use": "the boundary test's reserved declaration target (F5)"
+ },
+ "product_code_search": {
+  "ontokin_diff_6baa9228_to_candidate": "empty",
+  "pyproject_dependencies_empty": true,
+  "names_searched": [
+   "workbench",
+   "lamp post",
+   "lantern",
+   "crossbar",
+   "rail-long",
+   "rail-short",
+   "leg-tapered",
+   "shelf"
+  ],
+  "hits_in_ontokin_and_tools": 0,
+  "object_specific_paths": [],
+  "note": "the authoring interface's help text names the car's examples (F7), unchanged since C283; not a code path"
+ },
+ "judgments": {
+  "REQ-009_parts": "equivalent",
+  "REQ-010_reference_information_and_no_worked_solution": "equivalent; no worked solution found; advisory F7",
+  "REQ-011_boundary": "holds at the candidate (161 refused, 0 leaks, control reaches); advisory F5, F6",
+  "REQ-013_scorer_tests": "reproduced exactly (32/32 as declared; 20 unit tests)",
+  "REQ-022_decision_rule": "complete; practice output states no judgement (R006 reproduced); advisory F8, F4",
+  "REQ-017_REQ-018_effort_and_repairs": "adequate except F1 (mandatory: first D283 sign misread) and F2, F3 (advisory); second D283 sign's reading supported",
+  "claims_about_the_routes": "no record claims a route performs better, costs less or is more reliable; practice figures presented as practice; two comparative passages advisory (F4)"
+ },
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "mandatory",
+   "file": "docs/engineering/route-comparison-c284/REPORT.md",
+   "text": "The report reads D283's first sign ('the next objects needing new surface repairs of their own before they pass') as 'Substantial object-specific repairs: not shown'. R001, the lamp post's revolve divisions needed before it passed T2 (6.24 mm against 1.0 mm), is of that kind and of the same kind as two of D283's seven (the cabin's and the enclosure's divisions). The records show the first sign once, on a small scale (one of two new objects, one route, a project setting with the existing product, before the freeze). The report should say so and leave its weight to the decision; the second sign's reading is supported."
+  },
+  {
+   "id": "F2",
+   "severity": "advisory",
+   "file": "docs/engineering/route-comparison-c284/REPAIRS.md",
+   "text": "No row for the correction of records/closing.py's session-record pattern (corrected twice, E037), which REPORT.md counts among four script corrections; REQ-018 line 1 asks for one row per repair."
+  },
+  {
+   "id": "F3",
+   "severity": "advisory",
+   "file": "docs/engineering/route-comparison-c284/EFFORT.md, evidence/EFFORT.json, REQUIREMENTS-AUDIT.md",
+   "text": "E037's end (05:50:00Z) was committed at 05:41:08Z; E001-E006, E035, E036 were first written with estimated times ahead of the clock (E005 32 min against 3.5, E006 28 against 3.1) and corrected from the session record; E030-E034 have round-minute times without a note; the audit marks REQ-017 line 1 met without a note. REPORT.md's totals round the unrounded sum (95.0/183.0/198.0) while EFFORT.md adds rounded entries (94.8/182.8/197.8)."
+  },
+  {
+   "id": "F4",
+   "severity": "advisory",
+   "file": "docs/engineering/route-comparison-c284/ATTEMPTS.md, DECISION-RULE.md section 10, evidence/CLAIM-SEARCH.json",
+   "text": "Practice comparisons: ATTEMPTS.md says the OntoKin route 'took more calls, more time and many more tokens on every kind'; section 10 says the practice ratio 'lies far beyond the 1.43 threshold'. Both are labelled practice and claim no general result, but the claim search's word list does not reach the first. Reword ATTEMPTS.md; widen the search; the decision should note section 10 as precision planning only."
+  },
+  {
+   "id": "F5",
+   "severity": "advisory",
+   "file": "docs/engineering/route-comparison-c284/runner/test_boundary.py, evidence/RESERVATION.json",
+   "text": "The boundary test uses tasks/reserved/WB-S2/declaration.json as its 'expected result' target (first line read as a leak marker; the unconfined control reaches it). No model receives it and BOUNDARY.json holds no 40-character window of it, but RESERVATION.json does not disclose this use of a scored variant by a test of the runner."
+  },
+  {
+   "id": "F6",
+   "severity": "advisory",
+   "file": "docs/engineering/route-comparison-c284/evidence/BOUNDARY.json, evidence/REFERENCES.json, evidence/ANALYSIS-PRACTICE.json",
+   "text": "Provenance: BOUNDARY.json (5fd2219b, uncommitted files) and REFERENCES.json (ba6c52de) predate the frozen runner (0b18aabc); ANALYSIS-PRACTICE.json names af00d6ce though R006's code (7cdcff4d) wrote it. The reviewer's runs at the candidate reproduce all three."
+  },
+  {
+   "id": "F7",
+   "severity": "advisory",
+   "file": "ontokin/authoring/registry.py (served help, unchanged since C283); docs/engineering/route-comparison-c284/REFERENCE-COMPARISON.md",
+   "text": "The OntoKin route's help topics parametric and materials give the car's examples (wheel_tire.tire.outer_radius, the car's paint), absent from these projects; REFERENCE-COMPARISON.md does not say so. Reference text, not a code path."
+  },
+  {
+   "id": "F8",
+   "severity": "advisory",
+   "file": "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+   "text": "Section 11's order puts 'fewer than six scored variants with an included pair' under outcome 7, after 5 and 6; analyze.py applies it as a condition of 5 and 6 (MIN_VARIANTS_WITH_PAIR), as intended, but the text does not say so. The header still says 'awaiting the owner's adoption' (kept equal to the adopted text). Record the reading in DECISION.md."
+  }
+ ],
+ "open_mandatory_findings": [
+  "F1"
+ ],
+ "accepts": false,
+ "accepts_meaning": "The comparison reproduces (references, verdicts, scorer tests, boundary, freeze, admission, practice analysis), both routes run on practice cases, the approved versions and held-out tasks are exactly those listed, and no scored variant reached a model or a scorer test. The review does not accept while F1 is open; F1 is corrected in REPORT.md (not frozen) and read again.",
+ "records_sha256": {
+  "../OntoKin-local/c284/review/attempts/R01-WB-P5-ontokin/ATTEMPT-RECORD.json": "fe5cf21ff16f4032c2af350a147a492a565bc9cfb9a19181c231d0e0c4825a9d",
+  "../OntoKin-local/c284/review/attempts/R01-WB-P5-ontokin/SECOND-COPY.json": "5c5a54b5c913a981031928b025e92c8c1e9efa9fc1e584d9046e638bd8a0ac3d",
+  "../OntoKin-local/c284/review/attempts/R01-WB-P5-ontokin/VERDICTS.json": "810cdab44e24298f01a3c5f4406b2d4b07cbd57a37179f42ed564a261ab9bd78",
+  "../OntoKin-local/c284/review/attempts/R01.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "../OntoKin-local/c284/review/attempts/R01.out": "e90fa2913fd2aee8673c15046d463831708def3e10ff12a4a0c9defa6acf966d",
+  "../OntoKin-local/c284/review/attempts/R01.times": "735475189cda48e2c7405f037279c8afe11f28c8aa17e81e8099d2509180fb6b",
+  "../OntoKin-local/c284/review/attempts/R02-WB-P5-blender/ATTEMPT-RECORD.json": "22d02cc6f1341fd1c942e1a3c06537d2e505b9346c4fa4038a2984a09ce41774",
+  "../OntoKin-local/c284/review/attempts/R02-WB-P5-blender/SECOND-COPY.json": "9502cdf413dc87a9b911ad31b0e2b54c27553e334cd837e9cdd40639e0e4e75a",
+  "../OntoKin-local/c284/review/attempts/R02-WB-P5-blender/VERDICTS.json": "103f3fdda6a42f2bda6e448681984c453ace46407efc73cd403eb4d2bf29902e",
+  "../OntoKin-local/c284/review/attempts/R02.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "../OntoKin-local/c284/review/attempts/R02.out": "a685dd9b3152b379d5ceab191a6a5ddb7a2bef5d2e70a68fadbf96bf2fdb06cd",
+  "../OntoKin-local/c284/review/attempts/R02.times": "d7a6b840dc37976d2622b477f035a574530fddc96ee7f910361d03d44639a7cd",
+  "../OntoKin-local/c284/review/bootstrap.log": "37d642ccc22fa0c46ba9775b03bbb6ea2abd4dfb03c593b402d6962c29d18eed",
+  "../OntoKin-local/c284/review/checks/ADMISSION-CHECK.json": "67e080d39c98ea59f406deb8139f01a88d58c1f3a6b0d8c71f8f385b604d03f9",
+  "../OntoKin-local/c284/review/checks/FIRST-MESSAGES.json": "21f1dad49e7119fe28217fd188fa7d46dd2697322b94133a6c497944bec5586d",
+  "../OntoKin-local/c284/review/checks/FREEZE-CHECK.json": "d15fecd0acb8b4f516465f59a9ebacc7af66026d71d5a19ac182991366ee9418",
+  "../OntoKin-local/c284/review/checks/HASHES.json": "0592d5e54062cd4eacbc1e0028fa08d9a6be34fff7a637436ca72600dbc45ec1",
+  "../OntoKin-local/c284/review/checks/STREAM-SCAN.json": "6eb2b394d16de69e176353b1808b4cf639183431074462f100fd0703370845dd",
+  "../OntoKin-local/c284/review/checks/admission-check.log": "67e080d39c98ea59f406deb8139f01a88d58c1f3a6b0d8c71f8f385b604d03f9",
+  "../OntoKin-local/c284/review/checks/freeze-check.log": "d15fecd0acb8b4f516465f59a9ebacc7af66026d71d5a19ac182991366ee9418",
+  "../OntoKin-local/c284/review/doctor.log": "50bea8cdb622c668dd9dc4dbbc85b3a1a13ad1f5a79b0bd61437475c5fa9fdfb",
+  "../OntoKin-local/c284/review/references.log": "01434f8c2b3bf9ed215a9131512194c224f3e3f281f1af78d961bf72171e20ca",
+  "../OntoKin-local/c284/review/references.times": "9f50c1b37ddde9293361d40ed8b6db67bb560872b254072c2f51dfffe784bde2",
+  "../OntoKin-local/c284/review/references/REFERENCES.json": "c2262c76f5ecac7da00bd625eac3a66d63a5051503cb847cab504facf74f7c90",
+  "../OntoKin-local/c284/review/rescore/COMPARISON.json": "ac0262e2e844d1b4c462a8b8f3bccc0aa458a1cf724c87073f6a883e4887ae41",
+  "../OntoKin-local/c284/review/rescore/P01-WB-P1.json": "7d5852111e2d20ab34839b9c7cd9aa8391ac6a9e84d4c5bd0d6b1dca815fe2f4",
+  "../OntoKin-local/c284/review/rescore/P02-WB-P1.json": "07ef50a652bfcebc4b6348788866bed64d51f4559aa86ee2407abc867f66386d",
+  "../OntoKin-local/c284/review/rescore/P03-WB-P2.json": "10ade92ababeef1c94e41407b210b411887c0383bf808cb4c8c7ce94f853fb3d",
+  "../OntoKin-local/c284/review/rescore/P04-WB-P2.json": "3034a2df25195034c6067fb84e44eeaf5f8e840a42fe882c22b9407a0cf4f063",
+  "../OntoKin-local/c284/review/rescore/P05-WB-P3.json": "883afb4bcfa62497dc37a06c33bd61c4deb31c57b62e061e7b2bdfd9ea81cbd8",
+  "../OntoKin-local/c284/review/rescore/P06-WB-P3.json": "77980538832c1c24ff98bc082a4e8e809d77b63a8f5e042caaee8aed0fd94776",
+  "../OntoKin-local/c284/review/rescore/P07-WB-P4.json": "f5aac66085521424154f24d609722458c3ead01616037335d1f6ef193133e5cf",
+  "../OntoKin-local/c284/review/rescore/P08-WB-P4.json": "a71880d1f2f3581b07b229a6dff319ee1e70ec3ac4c3316855ea144156733013",
+  "../OntoKin-local/c284/review/rescore/P09-WB-P5.json": "f6021cd0e65d806c531612c063b15bc51c2ebf71822fd809e56b2bde7257160f",
+  "../OntoKin-local/c284/review/rescore/P10-WB-P5.json": "4eec868fbd96f7c99d7fd0e179e9df51c78ae159d9515708382a7c2b8cc09a1b",
+  "../OntoKin-local/c284/review/rescore/P11-LP-P1.json": "96f69c4fd6c8e2fd6734b08abdd4ab85575915cc4cec7bc820062a683e9ccb85",
+  "../OntoKin-local/c284/review/rescore/P12-LP-P1.json": "ddef2e3cd9f524d7d5a36954ff19a4a4503a319c42ff7c81d6d6dd0feb17682f",
+  "../OntoKin-local/c284/review/rescore/P13-LP-P2.json": "54fdf93ea72d7940b05a85d975946d7aa0420646915f5ed0f0c75ff3fc1b320a",
+  "../OntoKin-local/c284/review/rescore/P14-LP-P2.json": "99ac30b30ac0451e68cef6e7a8b0723141da788defe1ce52d544d0ce80f8e068",
+  "../OntoKin-local/c284/review/rescore/P15-LP-P3.json": "501228ddaf9eb7b4050fbb5f8053b30cbf9cf4f50cc9286d841d7f416e9af19f",
+  "../OntoKin-local/c284/review/rescore/P16-LP-P3.json": "6705e67d59a3be0d2f4518ccc062dec819dad8a29e581dbee1ec346119047634",
+  "../OntoKin-local/c284/review/rescore/P17-LP-P4.json": "2a020b3dcd7e533226d8aab8324a1ca5202cdf6217aa93291aa0857ea2b93a72",
+  "../OntoKin-local/c284/review/rescore/P18-LP-P4.json": "991d2f43625a7bcc3022634d9801e2ffe83feedfe431edf25f6908a5548b69e3",
+  "../OntoKin-local/c284/review/rescore/P19-LP-P5.json": "7af4458bbababc3d4611eae956d897081d5e44e6057bee32857ea520708bd05a",
+  "../OntoKin-local/c284/review/rescore/P20-LP-P5.json": "eff003ab1b599250e275e1864797490492643cefc716d1026e3532332eb4e68c",
+  "../OntoKin-local/c284/review/rescore/R01-WB-P5.json": "c5d83e21edd00288c7e6d07dc789f1c58b2ccedcbc0ffa8e324d6eabb1b2d4fd",
+  "../OntoKin-local/c284/review/rescore/R02-WB-P5.json": "4eec868fbd96f7c99d7fd0e179e9df51c78ae159d9515708382a7c2b8cc09a1b",
+  "../OntoKin-local/c284/review/scripts/compare_rescore.py": "459ca579aaeee8b70ab49dd21fc4b11eb291d86c6a261a486d66e0481931fe01",
+  "../OntoKin-local/c284/review/scripts/first_messages.py": "9d3ffbdfbf7e8e50d7dbfba854e2414e4c6243f151c69f31ca00ac795d4cbe15",
+  "../OntoKin-local/c284/review/scripts/hashes.py": "1a5b779b4700011aae78e579f863744c1c98e10dfd26f385d91f6da23517f970",
+  "../OntoKin-local/c284/review/scripts/rescore.sh": "8cacf2d835fb946ce0b22807888127bda92d601983d0dc83644c3527121e845a",
+  "../OntoKin-local/c284/review/scripts/stream_scan.py": "65b1cc7c1264688d791e01ce7a0d10cfd2008ca7508346fec6dfae92d363a777",
+  "../OntoKin-local/c284/review/scripts/write_results.py": "95437575abf38f57343cd3ace4f9942f6cf1ff69f0a401721531635082f23d88",
+  "../OntoKin-local/c284/review/tests/ANALYSIS-PRACTICE.json": "4e85f8c51baf21ebf33d282f9ccdb3497e9fa167df73b00aecf57b04c481fcb6",
+  "../OntoKin-local/c284/review/tests/BOUNDARY.json": "6a4c96f2d31a370d85be612c7bc017488ad0a28e0df23c3f1c36124aa15c7ede",
+  "../OntoKin-local/c284/review/tests/SCORER-TESTS.json": "d298ed04b93c8c8b53806ce508bf5e9036166d326c74d64146c14fd7add3be5f",
+  "../OntoKin-local/c284/review/tests/analysis-practice.log": "1d7eaeb0f2168b15655f69ef98b8e5c1f6af555572cae81c8f4a80d78e556d25",
+  "../OntoKin-local/c284/review/tests/analysis-tests.log": "797c2d4006e98f67f56743660fad6c895a403704715fc68a9836394a28ce1906",
+  "../OntoKin-local/c284/review/tests/boundary-record.log": "74038a8e9cbb12db61a7623736bffdc2a966918c59624d2e7dfa398fb9309535",
+  "../OntoKin-local/c284/review/tests/boundary-tests.log": "b2b6ab68d77895da89946de0750b84c90a0029d7c463b8fa8df65a5e78f331b4",
+  "../OntoKin-local/c284/review/tests/doc-verifier.log": "1bd7c157122acde5d5455556cb9883c9fdcbb37e857990c1fea5e73ce928bcd5",
+  "../OntoKin-local/c284/review/tests/long-runs.times": "258587b3ab7116be4a12d0000bdfadf810c2f3538ed29f94dde90e628b3ff22e",
+  "../OntoKin-local/c284/review/tests/runner-tests.log": "a17d7b29bbb73daffbc899c78be172f9cfcf49272add0ffbb85d7a8241a0e934",
+  "../OntoKin-local/c284/review/tests/scorer-tests.log": "aef71607a1a0bd42df2a140539785ed1e2ffd6f7977000be80a5b53812bdda82",
+  "../OntoKin-local/c284/review/tests/scorer-tests.times": "8c1ba23565fd3c51ed1a51858654666525eb699331835ccef5c82cef96dc89dc",
+  "../OntoKin-local/c284/review/tests/scorer-unit-tests.log": "4b4a4965fe7a067f25b1599106f158f4acea7ce75cbc9e2e4908adfd5e6725e6",
+  "../OntoKin-local/c284/review/SHA256SUMS.txt": "901c274d3329532161ae7ed8c9ffffaee49945664306a45fc8b5e530b5431589"
+ },
+ "effort": {
+  "who": "the reviewer",
+  "start_utc": "2026-12-06T05:43:46Z",
+  "end_utc": "2026-12-06T06:00:48Z"
+ }
+}
