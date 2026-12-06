@@ -3,7 +3,7 @@
 The report of TASK-029 (REQ-017, REQ-018, REQ-027, REQ-032, REQ-033), written on 2026-12-05 (America/Denver)
 by the scope's Director, the local agent session (Claude Code, `claude-opus-5-5`). Every figure below names
 its record. The requirements audit is [REQUIREMENTS-AUDIT.md](REQUIREMENTS-AUDIT.md). The decision follows
-the separate review in [DECISION.md](DECISION.md) (TASK-031).
+the separate review in `DECISION.md` (TASK-031).
 
 **Where things stand before the separate review.** The comparison is prepared, tried on practice cases and
 frozen. The frozen comparison is C284-FREEZE-2, in [FREEZE.json](FREEZE.json), built from `7cdcff4d`. The

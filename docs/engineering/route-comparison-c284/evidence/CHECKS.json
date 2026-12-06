@@ -1,0 +1,420 @@
+{
+ "schema": "ontokin.c284.checks/1",
+ "task": "TASK-028",
+ "requirement": "REQ-030",
+ "final_candidate": "38ba9e958cb245c123a7e765a2644cad7ce5a943",
+ "required": "AGENTS.md's table for the actual changes: the routine driver (records, checks and tools under the scope; two new examples), the documentation verifier, the workflow check, and the focused tests of every tool the scope adds. The runtime did not change (nothing under ontokin/), so the unit suite and conformance run inside the driver.",
+ "driver": {
+  "result": "passed",
+  "command": "TMPDIR=… C276_BLENDER=<the pinned Blender 5.2.5> .venv/bin/python tools/check_local.py --timeout 14400 --output-dir ../OntoKin-local/c284/checks/driver-af00d6ce",
+  "candidate": {
+   "revision": "af00d6ce4e227423993651a823253c9b969d095e",
+   "profile": "core",
+   "roles": [
+    "core"
+   ],
+   "started_at": "2026-12-06T04:46:25.320257+00:00",
+   "finished_at": "2026-12-06T05:27:04.828460+00:00",
+   "duration_seconds": 2439.311,
+   "status": "failed",
+   "exit_code": 1,
+   "git_revision_unchanged": true,
+   "source_unchanged": true,
+   "python": "3.12.13",
+   "not_executed_steps": [],
+   "steps": {
+    "unit-tests": {
+     "status": "failed",
+     "seconds": 2317.937
+    },
+    "source": {
+     "status": "passed",
+     "seconds": 0.568
+    },
+    "agent": {
+     "status": "passed",
+     "seconds": 0.834
+    },
+    "construction": {
+     "status": "passed",
+     "seconds": 26.809
+    },
+    "surface": {
+     "status": "passed",
+     "seconds": 16.178
+    },
+    "impulse": {
+     "status": "passed",
+     "seconds": 46.361
+    },
+    "documents": {
+     "status": "passed",
+     "seconds": 2.639
+    }
+   },
+   "unit_tests": {
+    "tests_run": 5421,
+    "skipped": 3,
+    "expected_failures": 0,
+    "executed_without_skips": 5418,
+    "complete_regression_passed": false
+   },
+   "unit_log_sha256": "sha256:8c444f17ecba02dd3bd03d006a3cf2db1068fd90cda833f0423316b0b6c21be7",
+   "steps_not_passed": [
+    "unit-tests"
+   ],
+   "tests": 5421,
+   "known_baseline": {
+    "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical": {
+     "status": "FAIL",
+     "reason": null
+    },
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_q01_actual_synthetic_meshes_load_in_both_libraries": {
+     "status": "skipped",
+     "reason": "Retained exact Node/readback dependencies are unavailable"
+    },
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_q03_actual_synthetic_rotations_load_in_both_libraries": {
+     "status": "skipped",
+     "reason": "Retained exact Node/readback dependencies are unavailable"
+    },
+    "test_static_tray_readback_v01.ReadbackCPUControls.test_three_rejects_changed_synthetic_reference": {
+     "status": "skipped",
+     "reason": "Retained exact Node/readback dependencies are unavailable"
+    },
+    "test_workflow_memory.RecallBoundsTests.test_real_catalogs_navigate_the_mem_005_chain": {
+     "status": "FAIL",
+     "reason": null
+    }
+   },
+   "new_failures_errors_or_skips": {},
+   "regressions": [],
+   "added_tests": {
+    "count": 0,
+    "not_passing": {}
+   },
+   "removed_tests": [],
+   "steps_failing_here_and_not_in_main": [],
+   "clean": true
+  },
+  "candidate_code_equals_the_final_candidate": true,
+  "baseline": {
+   "recorded_run_used": "main's recorded run at 34faa7bb (../OntoKin-local/c283/checks/driver-34faa7bb, C283's --full run)",
+   "its_code_equals": "6baa9228c3b5e2eb89b5f1f21b4225fea0589866",
+   "code_equal": true,
+   "main_run": {
+    "revision": "34faa7bbbadccbc40db344b14f0fbdcf4c9f00db",
+    "profile": "full",
+    "started_at": "2026-12-05T19:29:52.827738+00:00",
+    "duration_seconds": 2377.58,
+    "status": "failed",
+    "unit_tests": {
+     "tests_run": 5421,
+     "skipped": 3,
+     "expected_failures": 0,
+     "executed_without_skips": 5418,
+     "complete_regression_passed": false
+    },
+    "unit_log_sha256": "sha256:db25f83657b1fd520c0e451535eb356704dd4ba4ec862ee1a740863d0d7e10b2",
+    "steps_not_passed": [
+     "documents",
+     "unit-tests"
+    ]
+   },
+   "tests": 5421,
+   "supplement_at_main_head": {
+    "revision": "6baa9228c3b5e2eb89b5f1f21b4225fea0589866",
+    "log": "../OntoKin-local/c284/checks/main-6baa9228-mem005.log",
+    "log_sha256": "sha256:4db01d914567ff9983349b388d6fb3b6266fdc14ab97c7e90274d1b24a40c128",
+    "tests": {
+     "test_workflow_memory.RecallBoundsTests.test_real_catalogs_navigate_the_mem_005_chain": {
+      "recorded_run": {
+       "status": "ok",
+       "reason": null
+      },
+      "main_head": {
+       "status": "FAIL",
+       "reason": null
+      }
+     }
+    },
+    "why": "main's head carries records written after its recorded run (C283's closing), which a test that reads the real catalogs sees"
+   },
+   "note": "main's run used the --full profile; this run the default core profile. Steps that only --full runs are not compared; the unit suite and the core steps are the same commands."
+  },
+  "rule": "AGENTS.md, 'Main's known failures never block a branch': only a new or worsened failure blocks"
+ },
+ "scope_tests_seen_to_run": [
+  {
+   "name": "the scorer's tests",
+   "scope_test": true,
+   "revision": "47eb65db",
+   "command": ".venv/bin/python -I -B docs/engineering/route-comparison-c284/scorer/test_scorer.py -v",
+   "result": "passed",
+   "detail": "20 tests, none skipped",
+   "log": "../OntoKin-local/c284/checks/scope-scorer-47eb65db.log",
+   "log_sha256": "sha256:fa6839437038afead2dd139435f952292b42616033691b21c3fe36606458aaed"
+  },
+  {
+   "name": "the runner's tests",
+   "scope_test": true,
+   "revision": "47eb65db",
+   "command": ".venv/bin/python -I -B docs/engineering/route-comparison-c284/runner/test_run_attempt.py -v",
+   "result": "passed",
+   "detail": "24 tests, none skipped",
+   "log": "../OntoKin-local/c284/checks/scope-runner-47eb65db.log",
+   "log_sha256": "sha256:74a16cb73727726ae8b7ef36e079b391d47c72dd2b59f5c3074c3555798c6f36"
+  },
+  {
+   "name": "the access-boundary tests",
+   "scope_test": true,
+   "revision": "47eb65db",
+   "command": "TMPDIR=… .venv/bin/python -B -m unittest -v docs/engineering/route-comparison-c284/runner/test_boundary.py",
+   "result": "passed",
+   "detail": "3 tests, none skipped (each runs its full set of boundary cases on both routes)",
+   "log": "../OntoKin-local/c284/checks/scope-boundary-47eb65db.log",
+   "log_sha256": "sha256:a377c2f6fecfe6150459d5b7bca26da573908f15def52355973812437a069103"
+  },
+  {
+   "name": "the analysis's tests",
+   "scope_test": true,
+   "revision": "47eb65db",
+   "command": "C284_ATTEMPTS=../OntoKin-local/c284/attempts .venv/bin/python -I -B docs/engineering/route-comparison-c284/analysis/test_analyze.py -v",
+   "result": "passed",
+   "detail": "12 tests, none skipped, the practice-records test included",
+   "log": "../OntoKin-local/c284/checks/scope-analysis-47eb65db.log",
+   "log_sha256": "sha256:e3d97db6e180015beea83c9ec8521b48255ec8bfa2f0be79446a1bfb17382e84"
+  },
+  {
+   "name": "the scope's tests at the first candidate",
+   "scope_test": true,
+   "revision": "af00d6ce",
+   "command": "the same four commands",
+   "result": "passed",
+   "detail": "scorer 20, runner 24, boundary 3, analysis 11; none skipped. Superseded for the analysis by the run at 47eb65db after R006",
+   "log": "../OntoKin-local/c284/checks/scope-analysis-af00d6ce.log",
+   "log_sha256": "sha256:3a029a5c33f7441bc3a2109e7c087d4639e60c26a542e8d494dad19138360d4e"
+  }
+ ],
+ "other_checks": [
+  {
+   "name": "tools/chat_workflow.py check",
+   "revision": "38ba9e95",
+   "command": ".venv/bin/python tools/chat_workflow.py check",
+   "result": "passed",
+   "detail": "Workflow structure passed (28 tasks). At af00d6ce it failed: TASK-027's artifacts named evidence/PRESERVATION.json and evidence/OUTPUTS.json, which were written beside evidence/; moved in 7cdcff4d",
+   "log": "../OntoKin-local/c284/checks/chat-workflow-38ba9e95.log",
+   "failed_first_at": "af00d6ce",
+   "failed_first_log": "../OntoKin-local/c284/checks/chat-workflow-af00d6ce.log",
+   "log_sha256": "sha256:dcbcba08f04b9ebf61af084a4c14b079204ae462195c04803e6e668546f2717b"
+  },
+  {
+   "name": "the documentation verifier",
+   "revision": "38ba9e95",
+   "command": "python3 docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+   "result": "failed",
+   "detail": "29 sources; three local links of REPORT.md pointed to records that the next commits add (REQUIREMENTS-AUDIT.md, evidence/CHECKS.json, DECISION.md); to run again once they exist. At af00d6ce it passed",
+   "log": "../OntoKin-local/c284/checks/verify-reorganization-38ba9e95.log",
+   "log_sha256": "sha256:a8023495b6cc97151ca60b65bf33f6f615867093d8b92d39057631513474ad8a"
+  },
+  {
+   "name": "the freeze check",
+   "revision": "38ba9e95",
+   "command": "TMPDIR=… .venv/bin/python -B docs/engineering/route-comparison-c284/checks/freeze.py check",
+   "result": "passed",
+   "detail": "C284-FREEZE-2 (built from 7cdcff4d): 334 files, no difference; the runner admits all 20 comparisons; a changed copy names each change (evidence/FREEZE-CHECK.json)",
+   "log": "../OntoKin-local/c284/checks/freeze-check-38ba9e95.json",
+   "log_sha256": "sha256:d15fecd0acb8b4f516465f59a9ebacc7af66026d71d5a19ac182991366ee9418"
+  },
+  {
+   "name": "the admission check",
+   "revision": "38ba9e95",
+   "command": ".venv/bin/python -B docs/engineering/route-comparison-c284/checks/admission.py check",
+   "result": "passed",
+   "detail": "C284-ADMISSION-2 valid; a tampered copy rejected (evidence/ADMISSION-CHECK.json)",
+   "log": "../OntoKin-local/c284/checks/admission-check-38ba9e95.json",
+   "log_sha256": "sha256:67e080d39c98ea59f406deb8139f01a88d58c1f3a6b0d8c71f8f385b604d03f9"
+  },
+  {
+   "name": "the records of the candidate",
+   "revision": "47eb65db (written in its working tree; committed in 38ba9e95)",
+   "command": "records/candidate.py preservation and outputs; records/closing.py order, reservation, archive and claims",
+   "result": "passed",
+   "detail": "each record holds (evidence/PRESERVATION.json, OUTPUTS.json, ORDER.json, RESERVATION.json, ARCHIVE.json, CLAIM-SEARCH.json)",
+   "log": "../OntoKin-local/c284/checks/records-38ba9e95.log",
+   "log_sha256": "sha256:d9d6d27cd407104cc4f26852742790ab5abc399916e891eac3c1dd61891e2014"
+  }
+ ],
+ "notices": {
+  "result": "passed with one recorded miss",
+  "misses": [
+   "N000"
+  ],
+  "runs": [
+   {
+    "id": "N000",
+    "run": "C283's unchanged regenerate.py at the base revision (TASK-004, BASELINE.json c283_regeneration)",
+    "notice_at": null,
+    "started_at": "2026-12-06T02:13:49Z",
+    "announced": false,
+    "not_after_start": false,
+    "note": "The run was one that the owner's answer named, and it started without its notice. Found on 2026-12-06 at 02:38Z when the notices record was opened; reported to the owner in the session at that time. The run's result is unaffected; the condition was not met."
+   },
+   {
+    "id": "N001",
+    "run": "routes/ontokin/projects.py --assemble ../OntoKin-local/c284/ontokin-assembly-1 (TASK-011): both assemblies' scripted construction and the practice references wi",
+    "notice_at": "2026-12-06T02:39:15Z",
+    "started_at": "2026-12-06T02:39:18Z",
+    "announced": true,
+    "not_after_start": true,
+    "note": ""
+   },
+   {
+    "id": "N002",
+    "run": "routes/ontokin/projects.py --assemble ../OntoKin-local/c284/ontokin-assembly-2 (TASK-011), after the fix of N001",
+    "notice_at": "2026-12-06T02:39:50Z",
+    "started_at": "2026-12-06T02:39:50Z",
+    "announced": true,
+    "not_after_start": true,
+    "note": "Read back from the session record at the report (TASK-029): its message at 02:39:42Z says that the notice for the rerun follows, and the run's command began at 02:39:50Z; the session record does not keep the text of the notice itself, so its time is given as the command's start, as for N004 onwards. The placeholder 'read back from the session record at closing' stood here until then."
+   },
+   {
+    "id": "N003",
+    "run": "routes/blender/check_route.py --work ../OntoKin-local/c284/blender-route-1 (TASK-012: Blender 5.2.5 identity probe twice, each starting state built twice confin",
+    "notice_at": "2026-12-06T02:47:56Z",
+    "started_at": "2026-12-06T02:47:56Z",
+    "announced": true,
+    "not_after_start": true,
+    "note": "Read back from the session record at the report (TASK-029): its last message before the run (02:47:46Z) names the fixes made before running, and the run's command began at 02:47:56Z; the session record does not keep the text of the notice itself, so its time is given as the command's start, as for N004 onwards. The placeholder 'read back from the session record at closing' stood here until then."
+   },
+   {
+    "id": "N004",
+    "run": "routes/blender/check_route.py --work ../OntoKin-local/c284/blender-route-2 (TASK-012), after the record guard of N003 was met by labelling paths",
+    "notice_at": "2026-12-06T02:54:10Z",
+    "started_at": "2026-12-06T02:54:10Z",
+    "announced": true,
+    "not_after_start": true,
+    "note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message."
+   },
+   {
+    "id": "N005",
+    "run": "runner/test_run_attempt.py (TASK-014): the runner's 18 tests with scripted stand-ins for the client on both routes (no model call), the Blender route building h",
+    "notice_at": "2026-12-06T03:10:05Z",
+    "started_at": "2026-12-06T03:10:05Z",
+    "announced": true,
+    "not_after_start": true,
+    "note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message."
+   },
+   {
+    "id": "N006",
+    "run": "scorer/practice_examples.py (TASK-017): the scorer's 16 named practice examples on both routes, 32 cases, carried out by a scripted client through each route's ",
+    "notice_at": "2026-12-06T03:34:57Z",
+    "started_at": "2026-12-06T03:34:57Z",
+    "announced": true,
+    "not_after_start": true,
+    "note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message."
+   },
+   {
+    "id": "N007",
+    "run": "references/run_references.py (TASK-018): the scripted references of all 20 tasks on both routes, 40 cases, the one permitted execution of the 10 scored variants",
+    "notice_at": "2026-12-06T03:40:06Z",
+    "started_at": "2026-12-06T03:40:06Z",
+    "announced": true,
+    "not_after_start": true,
+    "note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message."
+   },
+   {
+    "id": "N008",
+    "run": "checks/measures.py's car() alone (TASK-019, a development run): C283's construction and line of exercises of the car through C283's counting client, in process ",
+    "notice_at": "2026-12-06T03:46:39Z",
+    "started_at": "2026-12-06T03:46:39Z",
+    "announced": true,
+    "not_after_start": true,
+    "note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message."
+   },
+   {
+    "id": "N009",
+    "run": "checks/measures.py, the full measured run (TASK-019): the OntoKin references of all 20 tasks executed again under C283's counting client (the scored variants' s",
+    "notice_at": "2026-12-06T03:53:19Z",
+    "started_at": "2026-12-06T03:53:19Z",
+    "announced": true,
+    "not_after_start": true,
+    "note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message."
+   },
+   {
+    "id": "N010",
+    "run": "practice attempt P01: WB-P1 on the ontokin route (TASK-021), runner/run_attempt.py, claude-opus-5-5 at effort medium through Claude Code 2.1.332 on the owner's ",
+    "notice_at": "2026-12-06T04:05:23Z",
+    "started_at": "2026-12-06T04:05:23Z",
+    "announced": true,
+    "not_after_start": true,
+    "note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message."
+   },
+   {
+    "id": "N011",
+    "run": "practice attempt P02: WB-P1 on the blender route (TASK-021), runner/run_attempt.py, claude-opus-5-5 at effort medium through Claude Code 2.1.332 on the owner's ",
+    "notice_at": "2026-12-06T04:08:24Z",
+    "started_at": "2026-12-06T04:08:24Z",
+    "announced": true,
+    "not_after_start": true,
+    "note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message."
+   },
+   {
+    "id": "N012",
+    "run": "practice attempts P03: WB-P2 on the blender route (TASK-021), runner/run_attempt.py, claude-opus-5-5 at effort medium through Claude Code 2.1.332 on the owner's",
+    "notice_at": "2026-12-06T04:08:55Z",
+    "started_at": "2026-12-06T04:08:55Z",
+    "announced": true,
+    "not_after_start": true,
+    "note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message."
+   },
+   {
+    "id": "N013",
+    "run": "practice attempts P05: WB-P3 on the ontokin route (TASK-021), runner/run_attempt.py, claude-opus-5-5 at effort medium through Claude Code 2.1.332 on the owner's",
+    "notice_at": "2026-12-06T04:09:44Z",
+    "started_at": "2026-12-06T04:09:44Z",
+    "announced": true,
+    "not_after_start": true,
+    "note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message."
+   },
+   {
+    "id": "N014",
+    "run": "practice attempts P11: LP-P1 on the blender route (TASK-021), runner/run_attempt.py, claude-opus-5-5 at effort medium through Claude Code 2.1.332 on the owner's",
+    "notice_at": "2026-12-06T04:11:48Z",
+    "started_at": "2026-12-06T04:11:48Z",
+    "announced": true,
+    "not_after_start": true,
+    "note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message."
+   },
+   {
+    "id": "N015",
+    "run": "C283's unchanged regenerate.py at the candidate 494711e2 (TASK-027, PRESERVATION.json c283_regeneration), output ../OntoKin-local/c284/preservation/regenerate-2",
+    "notice_at": "2026-12-06T04:39:20Z",
+    "started_at": "2026-12-06T04:39:20Z",
+    "announced": true,
+    "not_after_start": true,
+    "note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message."
+   },
+   {
+    "id": "N016",
+    "run": "tools/check_local.py (default core profile, --timeout 14400) at the candidate af00d6ce with C276_BLENDER at the pinned Blender 5.2.5, output ../OntoKin-local/c2",
+    "notice_at": "2026-12-06T04:46:25Z",
+    "started_at": "2026-12-06T04:46:25Z",
+    "announced": true,
+    "not_after_start": true,
+    "note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message."
+   },
+   {
+    "id": "N017",
+    "run": "C283's unchanged regenerate.py at the second freeze's candidate 47eb65db (C284-FREEZE-2 built from 7cdcff4d; TASK-027 after repair R006), output ../OntoKin-loca",
+    "notice_at": "2026-12-06T05:30:10Z",
+    "started_at": "2026-12-06T05:30:10Z",
+    "announced": true,
+    "not_after_start": true,
+    "note": "The notice was sent as a message of its own; its time here is the one taken when the run's command began, immediately after that message."
+   }
+  ],
+  "limit": "The session record keeps the tool calls with their times but not every text message of this session, so a notice's time is, from N010 on, the time its run's command began, immediately after the message of its own that announced it; equal times mean that order, not a missing notice.",
+  "rule": "each long or visible run announced in a message of its own before it started (OWNER-DECISIONS.md, 'Long and visible runs')"
+ },
+ "result": "failed"
+}

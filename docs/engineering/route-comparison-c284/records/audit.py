@@ -124,7 +124,7 @@ VERDICTS = {
     ("REQ-027", 2): (P, [S + "DECISION.md"], "TASK-031"),
     ("REQ-027", 3): (P, ["STATUS.md", "docs/workflow/CURRENT.json", S + "REPORT.md"], "TASK-033"),
     ("REQ-028", 1): (P, [S + "DECISION.md"], "TASK-031"),
-    ("REQ-028", 2): (M, [S + "DECISION.md", S + "REPORT.md"], "both assemblies were prepared on both routes; nothing to report under this line"),
+    ("REQ-028", 2): (M, [S + "REPORT.md"], "both assemblies were prepared on both routes, so there is nothing to report under this line; DECISION.md (TASK-031) restates it"),
     ("REQ-028", 3): (P, [S + "DECISION.md", S + "OWNER-DECISIONS.md"], "TASK-031"),
     ("REQ-029", 1): (M, [S + "REPAIRS.md"], "no product change: nothing under ontokin/ changed"),
     ("REQ-029", 2): (M, [S + "evidence/PRESERVATION.json"], ""),

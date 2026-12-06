@@ -88,7 +88,7 @@ def main(argv=None) -> int:
     main_equal = git_equal(base["revision"], args.main_code_equals)
     supplement = None
     if args.main_supplement:
-        extra = w.outcomes(args.main_supplement)
+        extra = {t.removeprefix("tests."): o for t, o in w.outcomes(args.main_supplement).items()}  # run from the root
         supplement = {"revision": args.main_supplement_revision, "log": label(args.main_supplement),
                       "log_sha256": sha256(args.main_supplement),
                       "tests": {t: {"recorded_run": mo.get(t), "main_head": o} for t, o in extra.items()},
