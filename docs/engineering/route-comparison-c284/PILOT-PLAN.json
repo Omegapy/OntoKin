@@ -5,7 +5,7 @@
   "REQ-017",
   "REQ-021"
  ],
- "workload_code_revision": "88ebd74554e04ac0bc0a251c549055d1e4fac744",
+ "workload_code_revision": "ea44e71ae2cc7517aac9898298828656e1f3c1fb",
  "scored_variants": [
   "WB-S1",
   "WB-S2",
@@ -39,7 +39,11 @@
    "time_limit_s": 600
   }
  },
- "limits_reason": "the owner's practice ceilings, except where a practice value exceeds 70 % of a ceiling, which is for the owner's decision: ['construction tool_call_limit']",
+ "limits_reason": "the owner's practice ceilings (DEC-014), the same on both routes; every largest practice value is at or below 70 % of its ceiling, except: construction tool_call_limit, kept at 50 by the owner's decision answered at 04:30:18Z on 2026-12-06 (OWNER-DECISIONS.md)",
+ "limits_decided_by_the_owner": {
+  "construction tool_call_limit": "kept at 50 by the owner's decision answered at 04:30:18Z on 2026-12-06 (OWNER-DECISIONS.md)"
+ },
+ "limits_awaiting_the_owner": [],
  "same_limits_on_both_routes": true,
  "order": "three rounds over the scored variants in the manifest's order; within a round the route that goes first alternates from case to case, OntoKin first on WB-S1 in rounds 1 and 3 and Blender/Python first on it in round 2, so that each scored variant has each route first at least once",
  "sequence": [

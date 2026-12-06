@@ -47,7 +47,8 @@ practice value on either route is at most 70 % of the ceiling. Nothing is raised
 45 % of its ceiling unused. The choice is between keeping 50, under which a measured construction that needs more
 than 50 calls ends at the limit and counts as unsuccessful, and a higher limit, the same on both routes, set by the
 owner before the freeze. The other measures of a construction (time 19 %, output 38 %, cache-read 55 %)
-leave room for more calls.
+leave room for more calls. **The owner kept 50** (answered at 04:30:18Z on 2026-12-06, `OWNER-DECISIONS.md`), so every
+limit of a measured attempt is the practice ceiling.
 
 ## The pilot's plan
 

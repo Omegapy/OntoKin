@@ -1166,10 +1166,14 @@
         "TASK-008",
         "TASK-022"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/DECISION-RULE.md",
-        "docs/engineering/route-comparison-c284/OWNER-DECISIONS.md"
+        "docs/engineering/route-comparison-c284/OWNER-DECISIONS.md",
+        "docs/engineering/route-comparison-c284/analysis/stats.py",
+        "docs/engineering/route-comparison-c284/PILOT-PLAN.json",
+        "docs/engineering/route-comparison-c284/WORKLOAD.md",
+        "docs/engineering/route-comparison-c284/checks/workload.py"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/DECISION-RULE.md",
@@ -1183,7 +1187,10 @@
       "verification": [
         "The rule read against the acceptance lines of REQ-022, and the decision's commit compared with the freeze."
       ],
-      "evidence": []
+      "evidence": [
+        "DECISION-RULE.md at c50fddd6 is complete: section 9 the method for uncertainty (Wilson, Newcombe method 10, the paired ratio's cluster bootstrap over the scored variants); section 10 the precision (60 attempts cannot show non-inferiority at 5 points, -11.4 to +11.4 even at 30/30; at least 73 per route needed; the rule then returns quality as not resolved and does not loosen the margin); section 11 seven outcomes in order, among them a result that justifies a larger study (5), a design flaw exposed (2) and inconclusive (7), each with what follows; section 12 a correct result in an unexpected form; section 13 the claims the pilot cannot support. Section 8 names each change of part 1 (none of a number or definition) and whether a practice result prompted it.",
+        "The owner adopted the rule as written and kept the construction's tool-call limit at 50, answered at 04:30:18Z on 2026-12-06, recorded in OWNER-DECISIONS.md and committed before the freeze; no measured attempt exists. DECISION-RULE.md is unchanged since c50fddd6 (git diff empty)."
+      ]
     },
     {
       "id": "TASK-024",
@@ -1523,7 +1530,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-023's owner adoption of the complete decision rule (and the construction's tool-call limit), then TASK-025: the freeze and the admission.",
+  "next_action": "TASK-025: FREEZE.json (the runner's identities, the manifest, the scorer, the rule at c50fddd6, the analysis, the pilot plan and its limits) and the admission check; then TASK-026 preservation and outputs.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/318",
   "sources": {
     "requirements": {
@@ -1592,6 +1599,12 @@
       "item": "The one message of TASK-002 (REQ-019, REQ-030)",
       "asked": "2026-12-05 (America/Denver), after the startup report and before any change",
       "answer": "Authorize (Recommended); Mac internal disk (Recommended); Approve with notices (Recommended), at 02:08:11Z on 2026-12-06 (the session record)",
+      "record": "docs/engineering/route-comparison-c284/OWNER-DECISIONS.md"
+    },
+    {
+      "item": "The complete decision rule (REQ-022, DEC-015) and the tool-call limit of a measured construction attempt",
+      "asked": "2026-12-05 (America/Denver), after the practice attempts, the workload and the rule's part 2 (c50fddd6), before the freeze, with no measured attempt",
+      "answer": "Adopt as written (Recommended); Keep 50 (Recommended), at 04:30:18Z on 2026-12-06 (the session's clock)",
       "record": "docs/engineering/route-comparison-c284/OWNER-DECISIONS.md"
     }
   ],

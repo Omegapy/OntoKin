@@ -43,6 +43,8 @@ MEASURES = ("counted_tokens", "output_tokens", "cache_read_tokens", "tool_calls"
 KEEP_AT = 0.7          # the largest practice value may reach 70 % of a ceiling and the ceiling is kept
 INPUT_FACTOR = 3       # the input and cache-creation tokens of an attempt, bounded by three times the largest seen
 REPETITIONS = 3        # DEC-007
+# A limit above KEEP_AT that the owner decided, with the decision (OWNER-DECISIONS.md); never raised here.
+OWNER_DECIDED = {"construction tool_call_limit": "kept at 50 by the owner's decision answered at 04:30:18Z on 2026-12-06 (OWNER-DECISIONS.md)"}
 ROUTES = ("ontokin", "blender")
 
 
@@ -93,7 +95,7 @@ def main(argv=None) -> int:
         by_route_assembly_kind.setdefault(f"{r['route']} / {r['assembly']} / {r['kind']}", []).append(r)
     limit_of = {"counted_tokens": None, "output_tokens": "output_tokens", "cache_read_tokens": "cache_read_tokens",
                 "tool_calls": "tool_call_limit", "seconds": "time_limit_s"}
-    limits, to_decide = {}, []
+    limits, to_decide = {}, []  # to_decide: a limit above KEEP_AT, which only the owner keeps or changes
     for group, cap in ceilings.items():
         members = [r for r in rows if group_of(r["kind"]) == group]
         entries = {}
@@ -149,7 +151,9 @@ def main(argv=None) -> int:
             "attempts": len(order),
             "limits_of_a_measured_attempt": measured_limits,
             "limits_reason": (f"the owner's practice ceilings (DEC-014), the same on both routes; every largest practice value is at or below {int(KEEP_AT * 100)} % of its ceiling"
-                              if not to_decide else f"the owner's practice ceilings, except where a practice value exceeds {int(KEEP_AT * 100)} % of a ceiling, which is for the owner's decision: {to_decide}"),
+                              + ("" if not to_decide else ", except: " + "; ".join(f"{k}, {OWNER_DECIDED.get(k, 'for the owner, not yet decided')}" for k in to_decide))),
+            "limits_decided_by_the_owner": {k: OWNER_DECIDED[k] for k in to_decide if k in OWNER_DECIDED},
+            "limits_awaiting_the_owner": [k for k in to_decide if k not in OWNER_DECIDED],
             "same_limits_on_both_routes": True,
             "order": "three rounds over the scored variants in the manifest's order; within a round the route that goes first alternates from case to case, OntoKin first on WB-S1 in rounds 1 and 3 and Blender/Python first on it in round 2, so that each scored variant has each route first at least once",
             "sequence": order,

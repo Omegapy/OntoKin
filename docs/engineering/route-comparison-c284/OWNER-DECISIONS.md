@@ -22,9 +22,20 @@ any change. The owner chose the offered first answer for each.
 | Second copy of the raw records (REQ-031) | "Where should the second copy of C284's raw practice-attempt records go (the first is ../OntoKin-local/c284/)?" Offered: "A new directory of its own on the Mac's internal disk, apart from earlier scopes' copies, as in C283." | "Mac internal disk (Recommended)" | The archive's second copy (TASK-021) |
 | Long and visible runs (REQ-030) | "C284 long and visible runs: the C283 regeneration at the base revision (a few minutes, headless); headless Blender 5.2.5 builds and previews; about 20 practice attempts of up to 10–15 min each (1–3 h in all, headless); one check_local.py run on the final candidate (~40 min with --full; --full and npm ci of the ~54 MB visual lock only if the exporter/viewer/rendering path changes); and the reviewer's runs. May these go ahead, each long one announced in a message of its own just before it starts?" | "Approve with notices (Recommended)" | Those runs, each long or visible one announced in a message of its own just before it starts, with the notice's time recorded |
 
+## The decision rule and the construction's tool-call limit (2026-12-05 America/Denver; answered at about 04:30Z on 2026-12-06)
+
+After the 20 practice attempts, the workload and the complete decision rule (`DECISION-RULE.md`, committed
+`c50fddd6`), and before the freeze, with no measured attempt, the session put two questions to the owner in one
+message. The owner chose the offered first answer for each. The time is the session's clock when the answers
+arrived (04:30:18Z).
+
+| Item | What was asked, as the message stated it | Answer | Permits |
+| --- | --- | --- | --- |
+| The complete decision rule (REQ-022, DEC-015) | "C284 decision rule (DEC-015): do you adopt the complete rule, DECISION-RULE.md at c50fddd6, for the measured pilot? Part 2 states that 60 measured attempts (30 per route) cannot show success non-inferiority at 5 points, whatever the results: even 30/30 on both routes gives an interval of −11.4 to +11.4 points, and showing it would need at least 73 attempts per route without a failure. The best efficiency outcome the pilot can reach is therefore 'justifies a larger study', with quality left unresolved; the 5-point margin is not loosened. For context, the 20 practice attempts all succeeded, and the OntoKin route used about 9.5 times the Blender/Python route's counted tokens (practice only, not a measurement)." Offered: "Adopt as written (Recommended)" and "Not yet: revise first". | "Adopt as written (Recommended)" | The rule at `c50fddd6` binds the pilot and is frozen with the comparison (TASK-025); it changes only by a later decision of the owner, recorded here, before a measured attempt exists |
+| The tool-call limit of a measured construction attempt | "C284 pilot limits: the construction's tool-call limit is the only one the practice brought near its ceiling. The OntoKin WB-P1 attempt used 36 of 50 calls (72 %); the lamp post's construction used 21, and Blender/Python used 6. Every other limit stayed at or below 55 %. What should a measured construction attempt's tool-call limit be, the same on both routes?" Offered: "Keep 50 (Recommended)" and "Raise to 60". | "Keep 50 (Recommended)" | `PILOT-PLAN.json`'s limits as they stand: 50 tool calls for a construction, the same on both routes, frozen in TASK-025 |
+
 ## Still open
 
-- The adoption of the complete decision rule (REQ-022, TASK-023), asked before the freeze.
 - Only if they arise: a client, model, effort or configuration that differs from the authorized one
   at a launch; a change of a kind of task after the scored variants are fixed; a change of a limit,
   a ceiling or a budget; a tool that is not yet on the owner's Mac; a review finding closed by
