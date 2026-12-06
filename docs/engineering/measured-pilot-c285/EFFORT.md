@@ -37,10 +37,11 @@ consumes. The effort of preparing each route is C284's and is cited from
 | E008 | records-and-administration | 2026-12-06T18:48:06Z | 2026-12-06T18:55:28Z | 7.4 | Director | The owner's three decisions in one message (asked 18:48:57Z, answered 18:54:09Z): OWNER-DECISIONS.md from the session record, the platform entered in FREEZE-CHANGES.json, the decision in FOLLOW-UPS.md, the freeze and admission checks after the entry (TASK-011) | Start: the end of E007; the wait for the owner's answer, 5 min 12 s, is inside this entry; end: the clock at this entry |
 | E009 | records-and-administration | 2026-12-06T18:55:28Z | 2026-12-06T19:04:39Z | 9.2 | Director | The reservation record (records/reservation.py, its notes, RESERVATION.json; the one hit traced to a REPL's read in LR's session, which gave the model 0 characters), the ledger's creation, MEASURED-ATTEMPTS.md, the check of the preceding commits (TASK-012) | Start: the end of E008; end: the clock at this entry |
 | E010 | run | 2026-12-06T19:04:39Z | 2026-12-06T19:06:22Z | 1.7 | Director | The launch check: two dry runs, two practice attempts through the driver, the usage window read from the app's card, LAUNCH-CHECK.json and USAGE-WINDOW.json (TASK-013, first part of TASK-014) | Start: the end of E009; end: the clock at this entry |
+| E011 | records-and-administration | 2026-12-06T22:15:52Z | 2026-12-06T22:19:29Z | 3.6 | Director | TASK-014: usage credits off: the readings, the owner's answers, the reservation record made again | times from the session record and the clock |
 
 Totals in minutes, by category (computed from the entries):
 
 | requalification | driver-and-scripts | run | analysis | review | records-and-administration | All |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 7.9 | 14.7 | 1.7 | 0.0 | 0.0 | 28.6 | 52.9 |
+| 7.9 | 14.7 | 1.7 | 0.0 | 0.0 | 32.2 | 56.5 |
 <!-- effort-table:end -->

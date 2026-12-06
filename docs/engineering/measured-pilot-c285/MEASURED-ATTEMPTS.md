@@ -88,7 +88,11 @@ document and the plan.
   It is the same class as `checks/freeze.py`, which reads the reserved files to hash them, and as
   `records/reservation.py`, which reads them to search for them.
 
-The record is made again just before the first measured attempt, to cover the launch check and the notice.
+The record was made again at 2026-12-06T22:19:12Z, just before the first measured attempt, to cover the launch check,
+the notice and the wait for usage credits; it replaced the first in [evidence/RESERVATION.json](evidence/RESERVATION.json)
+(the first is in the history at `0d911ad3`). It still holds: no content hit, the same one transcript-only hit, no
+call that opens a reserved file and no call naming the path pattern without a note. The planning session's record
+gained ten events up to 19:05:07Z, with no hit.
 
 ## The launch check
 
@@ -108,8 +112,10 @@ five-hour window is reported, and the card gives no figure in tokens, so no reco
 allowance holds. Usage credits are enabled on the account with a monthly limit and nothing spent; they are put to
 the owner with the notice. The notice ([evidence/NOTICES.json](evidence/NOTICES.json)) was given at 19:06:42Z in a message of its own, and the
 owner answered at 21:56:44Z: "Start now"; "I turn credits off first"; "No slot after 23:59". No slot starts after
-2026-12-07T06:59:59Z. The first launch waits until the usage card shows credits off; at two readings at 21:57Z they were
-still enabled.
+2026-12-07T06:59:59Z. The first launch waited until the usage card showed credits off: they were still enabled at
+every reading from 21:57Z to 22:17:27Z, including one just after the owner answered "Credits are off now" (22:16:38Z).
+The owner then asked how to turn them off, did so, and answered "Done, check again" at 22:18:30Z; the card read at
+22:18:31Z shows usage credits disabled. Every reading is in [evidence/NOTICES.json](evidence/NOTICES.json).
 
 ## The run
 
