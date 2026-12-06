@@ -35,12 +35,23 @@ route, for the Blender/Python route and for the parts that both share.
 | E007 | shared | preparation-of-one-object | 2026-12-06T02:25:44Z | 2026-12-06T02:31:16Z | 5.5 | Director | The two assemblies' specifications and geometry.py, the expected geometry from the specifications alone (TASK-009) | Serves the two selected assemblies on both routes alike |
 | E008 | shared | preparation-of-one-object | 2026-12-06T02:31:16Z | 2026-12-06T02:32:58Z | 1.7 | Director | The 20 tasks: write_tasks.py, SYSTEM.md, statements, declarations, MANIFEST.json; checks/manifest.py with the statement search and the specification check (TASK-010) | checks/manifest.py is reusable for any task set of this comparison; its share is not separated |
 | E009 | shared | review-records-administration | 2026-12-06T02:32:58Z | 2026-12-06T02:34:28Z | 1.5 | Director | Correction of estimated times in the effort record and five records from the session record; task record statuses and evidence |  |
+| E010 | shared | review-records-administration | 2026-12-06T02:34:28Z | 2026-12-06T02:35:12Z | 0.7 | Director | Workflow check of TASK-010's artifacts; commit and push of TASK-009/010 |  |
+| E011 | ontokin | preparation-of-one-object | 2026-12-06T02:35:12Z | 2026-12-06T02:41:19Z | 6.1 | Director | Reading of C279/C283's judged checks and the interface's program record; BINDINGS in geometry.py; projects.py (both prepared projects, starting states, scripted assembly) and reference.py; runs N001 and N002; division measurement (TASK-011) | The reading of C279/C283's judged checks also serves the Blender route; its share is not separated. geometry.py's BINDINGS serve both routes |
+| E012 | blender | preparation-of-one-object | 2026-12-06T02:41:19Z | 2026-12-06T02:44:19Z | 3.0 | Director | The Blender route's part functions of both assemblies (parts/workbench.py, parts/lamp_post.py) and their shared primitives (parts/common.py), with the volume, bounds and refusal check (TASK-012) | parts/common.py is reusable for any assembly of this route; its share is not separated. The reading of C273/C274 (02:39:22 to 02:40:06) took place within E011's time, while N001 and N002 ran, and is counted there (0.7 minutes of the Blender route counted as the OntoKin route's) |
+| E013 | blender | reusable-tooling | 2026-12-06T02:44:19Z | 2026-12-06T02:44:55Z | 0.6 | Director | routes/blender/build.py: the route's build entry with refusals and identity extras (TASK-012) |  |
+| E014 | ontokin | preparation-of-one-object | 2026-12-06T02:44:55Z | 2026-12-06T02:45:49Z | 0.9 | Director | Revolve divisions set in the prepared lamp-post project after T2 failed (repair R001); project and starts regenerated (TASK-011) |  |
+| E015 | blender | preparation-of-one-object | 2026-12-06T02:45:49Z | 2026-12-06T02:46:13Z | 0.4 | Director | designs.py: both assemblies' editable designs and starting closures, checked against the expected geometry (TASK-012) |  |
+| E016 | shared | reusable-tooling | 2026-12-06T02:46:13Z | 2026-12-06T02:46:57Z | 0.7 | Director | checks/glb_reader.py: one reader of both routes' GLBs, compared with the OntoKin deliveries (TASK-012, TASK-016) |  |
+| E017 | blender | reusable-tooling | 2026-12-06T02:46:57Z | 2026-12-06T02:48:01Z | 1.1 | Director | routes/blender/check_route.py: identity, starts built twice confined, validity tests, helper search; run N003 started (TASK-012) |  |
+| E018 | shared | review-records-administration | 2026-12-06T02:48:01Z | 2026-12-06T02:48:14Z | 0.2 | Director | Notices N002 and N003 recorded |  |
+| E019 | blender | reusable-tooling | 2026-12-06T02:48:14Z | 2026-12-06T02:51:09Z | 2.9 | Director | Reading of C283's launcher and OntoKin's previewer and MCP server; the Blender route's card, help topics and MCP server serve.py; path labelling of check_route.py (TASK-012, TASK-014) |  |
+| E020 | shared | reusable-tooling | 2026-12-06T02:51:09Z | 2026-12-06T02:52:34Z | 1.4 | Director | checks/scorer.py: the scorer of both routes, run on the workbench practice references (TASK-016) | Written ahead of its task; its tests are TASK-017's |
 
 Totals in minutes, by route and category (computed from the entries):
 
 | Route | reusable-tooling | preparation-of-one-object | maintenance-of-one-object | effort-of-an-attempt | review-records-administration | All |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| ontokin | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
-| blender | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
-| shared | 0.0 | 7.2 | 0.0 | 0.0 | 24.1 | 31.3 |
+| ontokin | 0.0 | 7.0 | 0.0 | 0.0 | 0.0 | 7.0 |
+| blender | 4.6 | 3.4 | 0.0 | 0.0 | 0.0 | 8.0 |
+| shared | 2.1 | 7.2 | 0.0 | 0.0 | 25.0 | 34.3 |
 <!-- effort-table:end -->

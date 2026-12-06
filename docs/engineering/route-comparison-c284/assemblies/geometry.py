@@ -40,6 +40,27 @@ LAMP_POST_ROLES = {
 }
 ROLES = {"workbench": WORKBENCH_ROLES, "lamp-post": LAMP_POST_ROLES}
 TAPERED_FOOT_DEFAULT = 40.0
+# The specifications' "values bound to" columns: class -> (part parameter, assembly value) pairs; the fixed values of
+# ROLES and a replacement's own values are literals.
+BINDINGS = {
+    "workbench": {
+        "top": (("length", "length"), ("depth", "depth"), ("thickness", "top_thickness"), ("elevation", "leg_length")),
+        "leg": (("size", "leg_size"), ("length", "leg_length"), ("span_x", "span_x"), ("span_z", "span_z")),
+        "rail-long": (("run", "inner_x"), ("height", "rail_height"), ("thickness", "rail_thickness"), ("top", "leg_length"),
+                      ("span_z", "span_z")),
+        "rail-short": (("run", "inner_z"), ("height", "rail_height"), ("thickness", "rail_thickness"), ("top", "leg_length"),
+                       ("span_x", "span_x")),
+        "shelf": (("length", "inner_x"), ("depth", "inner_z"), ("thickness", "shelf_thickness"), ("elevation", "shelf_height")),
+    },
+    "lamp-post": {
+        "base": (("radius", "base_radius"), ("height", "base_height")),
+        "pole": (("radius", "pole_radius"), ("length", "pole_height"), ("elevation", "base_height")),
+        "crossbar": (("length", "crossbar_length"), ("size", "crossbar_size"), ("elevation", "crossbar_elevation")),
+        "lantern": (("radius", "lantern_radius"), ("height", "lantern_height"), ("mount", "mount"), ("station", "station")),
+    },
+}
+BINDINGS["workbench"]["leg-tapered"] = BINDINGS["workbench"]["leg"]
+BINDINGS["lamp-post"]["lantern-cone"] = BINDINGS["lamp-post"]["lantern"]
 MIN_EXTENT = 0.1      # mm: both routes reject an extent below this
 MIN_RADIUS = 1.0      # mm: a revolved profile keeps at least this radius
 ANGULAR_STEPS = 48

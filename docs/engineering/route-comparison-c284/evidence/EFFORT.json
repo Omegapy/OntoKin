@@ -130,29 +130,131 @@
       "end": "2026-12-06T02:34:28Z",
       "who": "Director",
       "work": "Correction of estimated times in the effort record and five records from the session record; task record statuses and evidence"
+    },
+    {
+      "id": "E010",
+      "route": "shared",
+      "category": "review-records-administration",
+      "start": "2026-12-06T02:34:28Z",
+      "end": "2026-12-06T02:35:12Z",
+      "who": "Director",
+      "work": "Workflow check of TASK-010's artifacts; commit and push of TASK-009/010"
+    },
+    {
+      "id": "E011",
+      "route": "ontokin",
+      "category": "preparation-of-one-object",
+      "start": "2026-12-06T02:35:12Z",
+      "end": "2026-12-06T02:41:19Z",
+      "who": "Director",
+      "work": "Reading of C279/C283's judged checks and the interface's program record; BINDINGS in geometry.py; projects.py (both prepared projects, starting states, scripted assembly) and reference.py; runs N001 and N002; division measurement (TASK-011)",
+      "note": "The reading of C279/C283's judged checks also serves the Blender route; its share is not separated. geometry.py's BINDINGS serve both routes"
+    },
+    {
+      "id": "E012",
+      "route": "blender",
+      "category": "preparation-of-one-object",
+      "start": "2026-12-06T02:41:19Z",
+      "end": "2026-12-06T02:44:19Z",
+      "who": "Director",
+      "work": "The Blender route's part functions of both assemblies (parts/workbench.py, parts/lamp_post.py) and their shared primitives (parts/common.py), with the volume, bounds and refusal check (TASK-012)",
+      "note": "parts/common.py is reusable for any assembly of this route; its share is not separated. The reading of C273/C274 (02:39:22 to 02:40:06) took place within E011's time, while N001 and N002 ran, and is counted there (0.7 minutes of the Blender route counted as the OntoKin route's)"
+    },
+    {
+      "id": "E013",
+      "route": "blender",
+      "category": "reusable-tooling",
+      "start": "2026-12-06T02:44:19Z",
+      "end": "2026-12-06T02:44:55Z",
+      "who": "Director",
+      "work": "routes/blender/build.py: the route's build entry with refusals and identity extras (TASK-012)"
+    },
+    {
+      "id": "E014",
+      "route": "ontokin",
+      "category": "preparation-of-one-object",
+      "start": "2026-12-06T02:44:55Z",
+      "end": "2026-12-06T02:45:49Z",
+      "who": "Director",
+      "work": "Revolve divisions set in the prepared lamp-post project after T2 failed (repair R001); project and starts regenerated (TASK-011)"
+    },
+    {
+      "id": "E015",
+      "route": "blender",
+      "category": "preparation-of-one-object",
+      "start": "2026-12-06T02:45:49Z",
+      "end": "2026-12-06T02:46:13Z",
+      "who": "Director",
+      "work": "designs.py: both assemblies' editable designs and starting closures, checked against the expected geometry (TASK-012)"
+    },
+    {
+      "id": "E016",
+      "route": "shared",
+      "category": "reusable-tooling",
+      "start": "2026-12-06T02:46:13Z",
+      "end": "2026-12-06T02:46:57Z",
+      "who": "Director",
+      "work": "checks/glb_reader.py: one reader of both routes' GLBs, compared with the OntoKin deliveries (TASK-012, TASK-016)"
+    },
+    {
+      "id": "E017",
+      "route": "blender",
+      "category": "reusable-tooling",
+      "start": "2026-12-06T02:46:57Z",
+      "end": "2026-12-06T02:48:01Z",
+      "who": "Director",
+      "work": "routes/blender/check_route.py: identity, starts built twice confined, validity tests, helper search; run N003 started (TASK-012)"
+    },
+    {
+      "id": "E018",
+      "route": "shared",
+      "category": "review-records-administration",
+      "start": "2026-12-06T02:48:01Z",
+      "end": "2026-12-06T02:48:14Z",
+      "who": "Director",
+      "work": "Notices N002 and N003 recorded"
+    },
+    {
+      "id": "E019",
+      "route": "blender",
+      "category": "reusable-tooling",
+      "start": "2026-12-06T02:48:14Z",
+      "end": "2026-12-06T02:51:09Z",
+      "who": "Director",
+      "work": "Reading of C283's launcher and OntoKin's previewer and MCP server; the Blender route's card, help topics and MCP server serve.py; path labelling of check_route.py (TASK-012, TASK-014)"
+    },
+    {
+      "id": "E020",
+      "route": "shared",
+      "category": "reusable-tooling",
+      "start": "2026-12-06T02:51:09Z",
+      "end": "2026-12-06T02:52:34Z",
+      "who": "Director",
+      "work": "checks/scorer.py: the scorer of both routes, run on the workbench practice references (TASK-016)",
+      "note": "Written ahead of its task; its tests are TASK-017's"
     }
   ],
   "totals_minutes": {
     "ontokin": {
       "reusable-tooling": 0.0,
-      "preparation-of-one-object": 0.0,
+      "preparation-of-one-object": 7.0,
       "maintenance-of-one-object": 0.0,
       "effort-of-an-attempt": 0.0,
       "review-records-administration": 0.0
     },
     "blender": {
-      "reusable-tooling": 0.0,
-      "preparation-of-one-object": 0.0,
+      "reusable-tooling": 4.6,
+      "preparation-of-one-object": 3.4,
       "maintenance-of-one-object": 0.0,
       "effort-of-an-attempt": 0.0,
       "review-records-administration": 0.0
     },
     "shared": {
-      "reusable-tooling": 0.0,
+      "reusable-tooling": 2.1,
       "preparation-of-one-object": 7.2,
       "maintenance-of-one-object": 0.0,
       "effort-of-an-attempt": 0.0,
-      "review-records-administration": 24.1
+      "review-records-administration": 25.0
     }
   }
 }

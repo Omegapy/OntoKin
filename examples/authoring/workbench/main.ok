@@ -1,0 +1,211 @@
+ontokin "0.2";
+module Workbench @ "workbench";
+profile "parametric-0.1";
+
+// C284 (TASK-011): the prepared project of a workbench: a top on four legs, two long and two short rails under the top, and a lower shelf. Its placeable components are the part classes
+// of the assembly's specification (docs/engineering/route-comparison-c284/assemblies/workbench/SPEC.md),
+// each with a public parent_frame and offset. The assembly object holds the named dimensions and the values
+// derived from them, and no part: parts are added with instantiate, binding their parameters to the
+// assembly's. Y is up. Written by docs/engineering/route-comparison-c284/routes/ontokin/projects.py.
+
+public class Top @ "top" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param length @ "length": Length = 1600[mm];
+    public param depth @ "depth": Length = 700[mm];
+    public param thickness @ "thickness": Length = 40[mm];
+    public param elevation @ "elevation": Length = 860[mm];
+    geometry = section_loft("top", "closed_solid", "both", 1, 1, material("wood", rgba(0.55, 0.4, 0.25, 1), 0.0, 0.6),
+        section("near", -self.depth / 2, cubic_profile("closed",
+            knot("low-left", vec3(-self.length / 2, 0[m], 0[m]), "sharp"),
+            knot("low-right", vec3(self.length / 2, 0[m], 0[m]), "sharp"),
+            knot("high-right", vec3(self.length / 2, self.thickness, 0[m]), "sharp"),
+            knot("high-left", vec3(-self.length / 2, self.thickness, 0[m]), "sharp"))),
+        section("far", self.depth / 2, cubic_profile("closed",
+            knot("low-left", vec3(-self.length / 2, 0[m], 0[m]), "sharp"),
+            knot("low-right", vec3(self.length / 2, 0[m], 0[m]), "sharp"),
+            knot("high-right", vec3(self.length / 2, self.thickness, 0[m]), "sharp"),
+            knot("high-left", vec3(-self.length / 2, self.thickness, 0[m]), "sharp"))));
+    appearance = rgba(0.55, 0.4, 0.25, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset + vec3(0[m], self.elevation, 0[m]), quat(1, 0, 0, 0));
+    }
+}
+
+public class Leg @ "leg" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param size @ "size": Length = 60[mm];
+    public param length @ "length": Length = 860[mm];
+    public param span_x @ "span-x": Length = 1440[mm];
+    public param span_z @ "span-z": Length = 540[mm];
+    public param x_side @ "x-side": Real = -1;
+    public param z_side @ "z-side": Real = 1;
+    geometry = section_loft("leg", "closed_solid", "both", 1, 1, material("wood", rgba(0.55, 0.4, 0.25, 1), 0.0, 0.6),
+        section("near", -self.size / 2, cubic_profile("closed",
+            knot("low-left", vec3(-self.size / 2, 0[m], 0[m]), "sharp"),
+            knot("low-right", vec3(self.size / 2, 0[m], 0[m]), "sharp"),
+            knot("high-right", vec3(self.size / 2, self.length, 0[m]), "sharp"),
+            knot("high-left", vec3(-self.size / 2, self.length, 0[m]), "sharp"))),
+        section("far", self.size / 2, cubic_profile("closed",
+            knot("low-left", vec3(-self.size / 2, 0[m], 0[m]), "sharp"),
+            knot("low-right", vec3(self.size / 2, 0[m], 0[m]), "sharp"),
+            knot("high-right", vec3(self.size / 2, self.length, 0[m]), "sharp"),
+            knot("high-left", vec3(-self.size / 2, self.length, 0[m]), "sharp"))));
+    appearance = rgba(0.55, 0.4, 0.25, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset + vec3(self.x_side * self.span_x / 2, 0[m], self.z_side * self.span_z / 2), quat(1, 0, 0, 0));
+    }
+}
+
+public class RailLong @ "rail-long" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param run @ "run": Length = 1380[mm];
+    public param height @ "height": Length = 80[mm];
+    public param thickness @ "thickness": Length = 25[mm];
+    public param top @ "top": Length = 860[mm];
+    public param span_z @ "span-z": Length = 540[mm];
+    public param z_side @ "z-side": Real = 1;
+    geometry = section_loft("rail-long", "closed_solid", "both", 1, 1, material("wood", rgba(0.55, 0.4, 0.25, 1), 0.0, 0.6),
+        section("near", -self.thickness / 2, cubic_profile("closed",
+            knot("low-left", vec3(-self.run / 2, -self.height, 0[m]), "sharp"),
+            knot("low-right", vec3(self.run / 2, -self.height, 0[m]), "sharp"),
+            knot("high-right", vec3(self.run / 2, 0[m], 0[m]), "sharp"),
+            knot("high-left", vec3(-self.run / 2, 0[m], 0[m]), "sharp"))),
+        section("far", self.thickness / 2, cubic_profile("closed",
+            knot("low-left", vec3(-self.run / 2, -self.height, 0[m]), "sharp"),
+            knot("low-right", vec3(self.run / 2, -self.height, 0[m]), "sharp"),
+            knot("high-right", vec3(self.run / 2, 0[m], 0[m]), "sharp"),
+            knot("high-left", vec3(-self.run / 2, 0[m], 0[m]), "sharp"))));
+    appearance = rgba(0.55, 0.4, 0.25, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset + vec3(0[m], self.top, self.z_side * self.span_z / 2), quat(1, 0, 0, 0));
+    }
+}
+
+public class RailShort @ "rail-short" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param run @ "run": Length = 480[mm];
+    public param height @ "height": Length = 80[mm];
+    public param thickness @ "thickness": Length = 25[mm];
+    public param top @ "top": Length = 860[mm];
+    public param span_x @ "span-x": Length = 1440[mm];
+    public param x_side @ "x-side": Real = -1;
+    geometry = section_loft("rail-short", "closed_solid", "both", 1, 1, material("wood", rgba(0.55, 0.4, 0.25, 1), 0.0, 0.6),
+        section("near", -self.run / 2, cubic_profile("closed",
+            knot("low-left", vec3(-self.thickness / 2, -self.height, 0[m]), "sharp"),
+            knot("low-right", vec3(self.thickness / 2, -self.height, 0[m]), "sharp"),
+            knot("high-right", vec3(self.thickness / 2, 0[m], 0[m]), "sharp"),
+            knot("high-left", vec3(-self.thickness / 2, 0[m], 0[m]), "sharp"))),
+        section("far", self.run / 2, cubic_profile("closed",
+            knot("low-left", vec3(-self.thickness / 2, -self.height, 0[m]), "sharp"),
+            knot("low-right", vec3(self.thickness / 2, -self.height, 0[m]), "sharp"),
+            knot("high-right", vec3(self.thickness / 2, 0[m], 0[m]), "sharp"),
+            knot("high-left", vec3(-self.thickness / 2, 0[m], 0[m]), "sharp"))));
+    appearance = rgba(0.55, 0.4, 0.25, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset + vec3(self.x_side * self.span_x / 2, self.top, 0[m]), quat(1, 0, 0, 0));
+    }
+}
+
+public class Shelf @ "shelf" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param length @ "length": Length = 1380[mm];
+    public param depth @ "depth": Length = 480[mm];
+    public param thickness @ "thickness": Length = 20[mm];
+    public param elevation @ "elevation": Length = 150[mm];
+    geometry = section_loft("shelf", "closed_solid", "both", 1, 1, material("wood", rgba(0.55, 0.4, 0.25, 1), 0.0, 0.6),
+        section("near", -self.depth / 2, cubic_profile("closed",
+            knot("low-left", vec3(-self.length / 2, 0[m], 0[m]), "sharp"),
+            knot("low-right", vec3(self.length / 2, 0[m], 0[m]), "sharp"),
+            knot("high-right", vec3(self.length / 2, self.thickness, 0[m]), "sharp"),
+            knot("high-left", vec3(-self.length / 2, self.thickness, 0[m]), "sharp"))),
+        section("far", self.depth / 2, cubic_profile("closed",
+            knot("low-left", vec3(-self.length / 2, 0[m], 0[m]), "sharp"),
+            knot("low-right", vec3(self.length / 2, 0[m], 0[m]), "sharp"),
+            knot("high-right", vec3(self.length / 2, self.thickness, 0[m]), "sharp"),
+            knot("high-left", vec3(-self.length / 2, self.thickness, 0[m]), "sharp"))));
+    appearance = rgba(0.55, 0.4, 0.25, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset + vec3(0[m], self.elevation, 0[m]), quat(1, 0, 0, 0));
+    }
+}
+
+public class LegTapered @ "leg-tapered" {
+    public param parent_frame @ "parent-frame": FrameRef = world;
+    public param offset @ "offset": Vec3<Length> = vec3(0[m], 0[m], 0[m]);
+    public param size @ "size": Length = 60[mm];
+    public param length @ "length": Length = 860[mm];
+    public param span_x @ "span-x": Length = 1440[mm];
+    public param span_z @ "span-z": Length = 540[mm];
+    public param x_side @ "x-side": Real = -1;
+    public param z_side @ "z-side": Real = 1;
+    public param foot @ "foot": Length = 40[mm];
+    geometry = section_loft("leg-tapered", "closed_solid", "both", 1, 1, material("wood", rgba(0.55, 0.4, 0.25, 1), 0.0, 0.6),
+        section("near", -self.size / 2, cubic_profile("closed",
+            knot("low-left", vec3(-self.foot / 2, 0[m], 0[m]), "sharp"),
+            knot("low-right", vec3(self.foot / 2, 0[m], 0[m]), "sharp"),
+            knot("high-right", vec3(self.size / 2, self.length, 0[m]), "sharp"),
+            knot("high-left", vec3(-self.size / 2, self.length, 0[m]), "sharp"))),
+        section("far", self.size / 2, cubic_profile("closed",
+            knot("low-left", vec3(-self.foot / 2, 0[m], 0[m]), "sharp"),
+            knot("low-right", vec3(self.foot / 2, 0[m], 0[m]), "sharp"),
+            knot("high-right", vec3(self.size / 2, self.length, 0[m]), "sharp"),
+            knot("high-left", vec3(-self.size / 2, self.length, 0[m]), "sharp"))));
+    appearance = rgba(0.55, 0.4, 0.25, 1);
+    public follow mounting @ "mounting" {
+        parent = self.parent_frame;
+        child = self;
+        offset = pose(self.parent_frame, self.offset + vec3(self.x_side * self.span_x / 2, 0[m], self.z_side * self.span_z / 2), quat(1, 0, 0, 0));
+    }
+}
+
+public class Workbench @ "workbench" {
+    public param length @ "length": Length = 1600[mm];
+    public param depth @ "depth": Length = 700[mm];
+    public param height @ "height": Length = 900[mm];
+    public param top_thickness @ "top-thickness": Length = 40[mm];
+    public param leg_size @ "leg-size": Length = 60[mm];
+    public param inset @ "inset": Length = 50[mm];
+    public param rail_height @ "rail-height": Length = 80[mm];
+    public param rail_thickness @ "rail-thickness": Length = 25[mm];
+    public param shelf_height @ "shelf-height": Length = 150[mm];
+    public param shelf_thickness @ "shelf-thickness": Length = 20[mm];
+    public derive leg_length @ "leg-length": Length = self.height - self.top_thickness;
+    public derive span_x @ "span-x": Length = self.length - 2 * self.inset - self.leg_size;
+    public derive span_z @ "span-z": Length = self.depth - 2 * self.inset - self.leg_size;
+    public derive inner_x @ "inner-x": Length = self.length - 2 * self.inset - 2 * self.leg_size;
+    public derive inner_z @ "inner-z": Length = self.depth - 2 * self.inset - 2 * self.leg_size;
+    geometry = empty();
+}
+
+scene WorkbenchScene @ "workbench-scene" {
+    duration = 1[s];
+    gravity = vector(world, 0[m/s^2], 0[m/s^2], 0[m/s^2]);
+    object workbench @ "workbench": Workbench {
+        placement = pose(world, vec3(0[m], 0[m], 0[m]), quat(1, 0, 0, 0));
+        length = 1600[mm];
+        depth = 700[mm];
+        height = 900[mm];
+        top_thickness = 40[mm];
+        leg_size = 60[mm];
+        inset = 50[mm];
+        rail_height = 80[mm];
+        rail_thickness = 25[mm];
+        shelf_height = 150[mm];
+        shelf_thickness = 20[mm];
+    }
+}

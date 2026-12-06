@@ -659,12 +659,17 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "examples/authoring/workbench",
-        "examples/authoring/lamp-post",
-        "docs/engineering/route-comparison-c284/routes/ontokin",
-        "docs/engineering/route-comparison-c284/evidence/ONTOKIN-ASSEMBLY.json"
+        "docs/engineering/route-comparison-c284/evidence/ONTOKIN-ASSEMBLY.json",
+        "docs/engineering/route-comparison-c284/routes/ontokin/projects.py",
+        "docs/engineering/route-comparison-c284/routes/ontokin/reference.py",
+        "docs/engineering/route-comparison-c284/routes/ontokin/starts/lamp-post-assembled.json",
+        "docs/engineering/route-comparison-c284/routes/ontokin/starts/workbench-assembled.json",
+        "examples/authoring/lamp-post/bundle.json",
+        "examples/authoring/lamp-post/main.ok",
+        "examples/authoring/workbench/bundle.json",
+        "examples/authoring/workbench/main.ok"
       ],
       "planned_targets": [
         "examples/authoring/workbench",
@@ -681,7 +686,12 @@
         "Each generator's check mode and the scripted assembly, run from a clean worktree.",
         "A search of ontokin/ for names of the selected assemblies' classes, components and parameters."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/evidence/ONTOKIN-ASSEMBLY.json",
+        "docs/engineering/route-comparison-c284/ROUTE-PREPARATION.md",
+        "docs/engineering/route-comparison-c284/REPAIRS.md",
+        "docs/engineering/route-comparison-c284/evidence/NOTICES.json"
+      ]
     },
     {
       "id": "TASK-012",
@@ -695,12 +705,20 @@
       "depends_on": [
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/route-comparison-c284/routes/blender/parts",
-        "docs/engineering/route-comparison-c284/routes/blender/designs",
+        "docs/engineering/route-comparison-c284/evidence/BLENDER-IDENTITY.json",
+        "docs/engineering/route-comparison-c284/evidence/BLENDER-ROUTE.json",
         "docs/engineering/route-comparison-c284/routes/blender/build.py",
-        "docs/engineering/route-comparison-c284/evidence/BLENDER-IDENTITY.json"
+        "docs/engineering/route-comparison-c284/routes/blender/check_route.py",
+        "docs/engineering/route-comparison-c284/routes/blender/designs.py",
+        "docs/engineering/route-comparison-c284/routes/blender/designs/lamp-post-assembled.py",
+        "docs/engineering/route-comparison-c284/routes/blender/designs/lamp-post-empty.py",
+        "docs/engineering/route-comparison-c284/routes/blender/designs/workbench-assembled.py",
+        "docs/engineering/route-comparison-c284/routes/blender/designs/workbench-empty.py",
+        "docs/engineering/route-comparison-c284/routes/blender/parts/common.py",
+        "docs/engineering/route-comparison-c284/routes/blender/parts/lamp_post.py",
+        "docs/engineering/route-comparison-c284/routes/blender/parts/workbench.py"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/routes/blender/parts",
@@ -717,7 +735,13 @@
         "Each starting state built twice, with the two GLBs compared by SHA-256.",
         "The parts' validity tests, and a search of the supplied files for task-specific helpers."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/evidence/BLENDER-ROUTE.json",
+        "docs/engineering/route-comparison-c284/evidence/BLENDER-IDENTITY.json",
+        "docs/engineering/route-comparison-c284/ROUTE-PREPARATION.md",
+        "docs/engineering/route-comparison-c284/REPAIRS.md",
+        "docs/engineering/route-comparison-c284/REUSE.md"
+      ]
     },
     {
       "id": "TASK-013",
@@ -1410,7 +1434,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-003 to TASK-005: the worktree with its environment, the scope issue, the preservation baseline, the reuse record, the effort and repairs records and the requirements map; then PHASE-002.",
+  "next_action": "TASK-013: the Blender route's practice references through its server, the starting-state check of both routes on every task (START-STATES.json) and REFERENCE-COMPARISON.md; then TASK-014, the runner.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/318",
   "sources": {
     "requirements": {

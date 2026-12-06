@@ -1,0 +1,139 @@
+{
+ "schema": "ontokin.c284.blender-identity/1",
+ "task": "TASK-012",
+ "decision": "DEC-009",
+ "executable": {
+  "label": "../OntoKin-local/tools/blender-5.2.5-macos-arm64/Blender.app/Contents/MacOS/Blender",
+  "bytes": 182993744,
+  "sha256": "80e4b0ef3609dfb95b3d350868523458e1e8ac9196d3b9863f9674cf6c6d595a"
+ },
+ "bundle": {
+  "entries": 6500,
+  "files": 6500,
+  "links": 0,
+  "manifest_sha256": "8c959ff5ab34256ed347e0af7ab70327d545f68e0e5ad752a91dcc8cd1c6ff22",
+  "method": "SHA-256 of the newline-terminated sorted lines 'file REL SIZE SHA256' and 'link REL -> TARGET' over every entry below Blender.app"
+ },
+ "gltf_exporter_directory": {
+  "path": "Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2",
+  "files": 128,
+  "manifest_sha256": "ee737be1d3b878041d8c7fc25929398dfbb36eb7f286c65ed8ab03a76d8a0fe1",
+  "method": "SHA-256 of sorted 'REL SHA256' lines of its files, __pycache__ excluded"
+ },
+ "code_signature": {
+  "details": [
+   "Identifier=org.blenderfoundation.blender",
+   "Format=app bundle with Mach-O thin (arm64)",
+   "Authority=Developer ID Application: Stichting Blender Foundation (68UA947AUU)",
+   "Authority=Developer ID Certification Authority",
+   "Authority=Apple Root CA",
+   "Timestamp=Nov 23, 2026 at 7:40:01 PM",
+   "TeamIdentifier=68UA947AUU",
+   "Runtime Version=26.1.0"
+  ],
+  "verify_deep_strict_exit": 0,
+  "verify_output": ""
+ },
+ "identity": {
+  "version_string": "5.2.5 LTS",
+  "build_hash": "5f2fd03c4701",
+  "build_date": "2026-11-24",
+  "build_platform": "Darwin",
+  "python_version": "3.13.13 (main, Apr 25 2025, 12:39:20) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "gltf_exporter_version": [
+   5,
+   2,
+   42
+  ]
+ },
+ "two_probe_runs_agree": true,
+ "probe_runs": [
+  {
+   "started_utc": "2026-12-06T02:54:12Z",
+   "finished_utc": "2026-12-06T02:54:13Z",
+   "exit_status": 0,
+   "argv": [
+    "../OntoKin-local/tools/blender-4.3.2-macos-arm64/Blender.app/Contents/MacOS/Blender",
+    "--background",
+    "--factory-startup",
+    "--offline-mode",
+    "--disable-autoexec",
+    "--python-exit-code",
+    "1",
+    "--python-expr",
+    "import sys; sys.dont_write_bytecode = True",
+    "--python",
+    "docs/engineering/localized-repair-c273/harness/blender_identity_probe.py",
+    "--",
+    "<run-output>"
+   ],
+   "trivial_glb": {
+    "bytes": 1740,
+    "sha256": "7467114a8a07db6faa79bfbe3f4088d81f983f9f541bfbfc4fd67cac3ae3fd06"
+   },
+   "isolation_dirs_after_run": [
+    "home",
+    "home/.thumbnails",
+    "home/.thumbnails/fail",
+    "home/.thumbnails/fail/blender",
+    "home/.thumbnails/large",
+    "tmp",
+    "user-config",
+    "user-datafiles",
+    "user-extensions",
+    "user-extensions/.cache",
+    "user-extensions/.cache/compat.dat",
+    "user-resources",
+    "user-scripts"
+   ],
+   "stderr_tail": []
+  },
+  {
+   "started_utc": "2026-12-06T02:54:13Z",
+   "finished_utc": "2026-12-06T02:54:13Z",
+   "exit_status": 0,
+   "argv": [
+    "../OntoKin-local/tools/blender-4.3.2-macos-arm64/Blender.app/Contents/MacOS/Blender",
+    "--background",
+    "--factory-startup",
+    "--offline-mode",
+    "--disable-autoexec",
+    "--python-exit-code",
+    "1",
+    "--python-expr",
+    "import sys; sys.dont_write_bytecode = True",
+    "--python",
+    "docs/engineering/localized-repair-c273/harness/blender_identity_probe.py",
+    "--",
+    "<run-output>"
+   ],
+   "trivial_glb": {
+    "bytes": 1740,
+    "sha256": "7467114a8a07db6faa79bfbe3f4088d81f983f9f541bfbfc4fd67cac3ae3fd06"
+   },
+   "isolation_dirs_after_run": [
+    "home",
+    "home/.thumbnails",
+    "home/.thumbnails/fail",
+    "home/.thumbnails/fail/blender",
+    "home/.thumbnails/large",
+    "tmp",
+    "user-config",
+    "user-datafiles",
+    "user-extensions",
+    "user-extensions/.cache",
+    "user-extensions/.cache/compat.dat",
+    "user-resources",
+    "user-scripts"
+   ],
+   "stderr_tail": []
+  }
+ ],
+ "c276_record": {
+  "path": "docs/engineering/authoring-loop-c276/evidence/BLENDER-DEPENDENCY.json",
+  "executable_sha256": "80e4b0ef3609dfb95b3d350868523458e1e8ac9196d3b9863f9674cf6c6d595a",
+  "same_executable": true
+ },
+ "lay_beside_the_clone_at_planning": "yes: the same build that the concise interface's previews use, recorded by C276",
+ "functions": "C273's record_blender_identity.py (bundle_manifest, subtree_digest, codesign, find_gltf_dir, one_run) imported unchanged; its record's own text names 4.3.2 and is not used"
+}
