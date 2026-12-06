@@ -1,0 +1,1926 @@
+{
+ "schema": "ontokin.c284.workload/1",
+ "task": "TASK-022",
+ "requirements": [
+  "REQ-016",
+  "REQ-017",
+  "REQ-021"
+ ],
+ "code_revision": "88ebd74554e04ac0bc0a251c549055d1e4fac744",
+ "how": "every started practice attempt of the ledger, from its ATTEMPT-RECORD.json and VERDICTS.json",
+ "counted_tokens": "input + cache creation + cache read + output, each once (PROTOCOL section 7), as the client reports them at the end",
+ "attempts": 20,
+ "by_route_and_kind": {
+  "blender / construction": {
+   "attempts": 2,
+   "successful": 2,
+   "ends": {
+    "model_ended": 2
+   },
+   "counted_tokens": {
+    "least": 17724,
+    "median": 20724.0,
+    "largest": 23724,
+    "values": [
+     23724,
+     17724
+    ]
+   },
+   "output_tokens": {
+    "least": 913,
+    "median": 941.0,
+    "largest": 969,
+    "values": [
+     969,
+     913
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 12232,
+    "median": 14353.0,
+    "largest": 16474,
+    "values": [
+     16474,
+     12232
+    ]
+   },
+   "tool_calls": {
+    "least": 6,
+    "median": 6.0,
+    "largest": 6,
+    "values": [
+     6,
+     6
+    ]
+   },
+   "seconds": {
+    "least": 10.13,
+    "median": 10.84,
+    "largest": 11.55,
+    "values": [
+     11.55,
+     10.13
+    ]
+   }
+  },
+  "blender / dependent-change": {
+   "attempts": 2,
+   "successful": 2,
+   "ends": {
+    "model_ended": 2
+   },
+   "counted_tokens": {
+    "least": 10060,
+    "median": 10428.0,
+    "largest": 10796,
+    "values": [
+     10796,
+     10060
+    ]
+   },
+   "output_tokens": {
+    "least": 463,
+    "median": 493.0,
+    "largest": 523,
+    "values": [
+     463,
+     523
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 6921,
+    "median": 7087.0,
+    "largest": 7253,
+    "values": [
+     7253,
+     6921
+    ]
+   },
+   "tool_calls": {
+    "least": 4,
+    "median": 4.0,
+    "largest": 4,
+    "values": [
+     4,
+     4
+    ]
+   },
+   "seconds": {
+    "least": 6.7,
+    "median": 7.025,
+    "largest": 7.35,
+    "values": [
+     6.7,
+     7.35
+    ]
+   }
+  },
+  "blender / local-edit": {
+   "attempts": 2,
+   "successful": 2,
+   "ends": {
+    "model_ended": 2
+   },
+   "counted_tokens": {
+    "least": 9822,
+    "median": 14173.5,
+    "largest": 18525,
+    "values": [
+     18525,
+     9822
+    ]
+   },
+   "output_tokens": {
+    "least": 370,
+    "median": 395.0,
+    "largest": 420,
+    "values": [
+     420,
+     370
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 6891,
+    "median": 9960.5,
+    "largest": 13030,
+    "values": [
+     13030,
+     6891
+    ]
+   },
+   "tool_calls": {
+    "least": 4,
+    "median": 4.5,
+    "largest": 5,
+    "values": [
+     5,
+     4
+    ]
+   },
+   "seconds": {
+    "least": 5.62,
+    "median": 6.050000000000001,
+    "largest": 6.48,
+    "values": [
+     6.48,
+     5.62
+    ]
+   }
+  },
+  "blender / recovery": {
+   "attempts": 2,
+   "successful": 2,
+   "ends": {
+    "model_ended": 2
+   },
+   "counted_tokens": {
+    "least": 15257,
+    "median": 16118.0,
+    "largest": 16979,
+    "values": [
+     15257,
+     16979
+    ]
+   },
+   "output_tokens": {
+    "least": 504,
+    "median": 564.0,
+    "largest": 624,
+    "values": [
+     504,
+     624
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 11338,
+    "median": 12370.0,
+    "largest": 13402,
+    "values": [
+     11338,
+     13402
+    ]
+   },
+   "tool_calls": {
+    "least": 6,
+    "median": 6.0,
+    "largest": 6,
+    "values": [
+     6,
+     6
+    ]
+   },
+   "seconds": {
+    "least": 8.4,
+    "median": 9.030000000000001,
+    "largest": 9.66,
+    "values": [
+     8.4,
+     9.66
+    ]
+   }
+  },
+  "blender / replacement": {
+   "attempts": 2,
+   "successful": 2,
+   "ends": {
+    "model_ended": 2
+   },
+   "counted_tokens": {
+    "least": 17022,
+    "median": 18027.0,
+    "largest": 19032,
+    "values": [
+     19032,
+     17022
+    ]
+   },
+   "output_tokens": {
+    "least": 578,
+    "median": 637.5,
+    "largest": 697,
+    "values": [
+     697,
+     578
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 12078,
+    "median": 12590.0,
+    "largest": 13102,
+    "values": [
+     13102,
+     12078
+    ]
+   },
+   "tool_calls": {
+    "least": 5,
+    "median": 5.0,
+    "largest": 5,
+    "values": [
+     5,
+     5
+    ]
+   },
+   "seconds": {
+    "least": 9.1,
+    "median": 9.52,
+    "largest": 9.94,
+    "values": [
+     9.94,
+     9.1
+    ]
+   }
+  },
+  "ontokin / construction": {
+   "attempts": 2,
+   "successful": 2,
+   "ends": {
+    "model_ended": 2
+   },
+   "counted_tokens": {
+    "least": 474626,
+    "median": 706173.5,
+    "largest": 937721,
+    "values": [
+     937721,
+     474626
+    ]
+   },
+   "output_tokens": {
+    "least": 6873,
+    "median": 8143.5,
+    "largest": 9414,
+    "values": [
+     9414,
+     6873
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 424475,
+    "median": 648804.5,
+    "largest": 873134,
+    "values": [
+     873134,
+     424475
+    ]
+   },
+   "tool_calls": {
+    "least": 21,
+    "median": 28.5,
+    "largest": 36,
+    "values": [
+     36,
+     21
+    ]
+   },
+   "seconds": {
+    "least": 100.13,
+    "median": 134.66,
+    "largest": 169.19,
+    "values": [
+     169.19,
+     100.13
+    ]
+   }
+  },
+  "ontokin / dependent-change": {
+   "attempts": 2,
+   "successful": 2,
+   "ends": {
+    "model_ended": 2
+   },
+   "counted_tokens": {
+    "least": 76580,
+    "median": 125712.0,
+    "largest": 174844,
+    "values": [
+     174844,
+     76580
+    ]
+   },
+   "output_tokens": {
+    "least": 964,
+    "median": 1436.5,
+    "largest": 1909,
+    "values": [
+     1909,
+     964
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 63808,
+    "median": 108870.0,
+    "largest": 153932,
+    "values": [
+     153932,
+     63808
+    ]
+   },
+   "tool_calls": {
+    "least": 8,
+    "median": 11.5,
+    "largest": 15,
+    "values": [
+     15,
+     8
+    ]
+   },
+   "seconds": {
+    "least": 12.84,
+    "median": 17.955,
+    "largest": 23.07,
+    "values": [
+     23.07,
+     12.84
+    ]
+   }
+  },
+  "ontokin / local-edit": {
+   "attempts": 2,
+   "successful": 2,
+   "ends": {
+    "model_ended": 2
+   },
+   "counted_tokens": {
+    "least": 96990,
+    "median": 122427.5,
+    "largest": 147865,
+    "values": [
+     147865,
+     96990
+    ]
+   },
+   "output_tokens": {
+    "least": 1203,
+    "median": 1432.0,
+    "largest": 1661,
+    "values": [
+     1661,
+     1203
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 81068,
+    "median": 106543.5,
+    "largest": 132019,
+    "values": [
+     132019,
+     81068
+    ]
+   },
+   "tool_calls": {
+    "least": 10,
+    "median": 11.5,
+    "largest": 13,
+    "values": [
+     13,
+     10
+    ]
+   },
+   "seconds": {
+    "least": 15.82,
+    "median": 18.060000000000002,
+    "largest": 20.3,
+    "values": [
+     20.3,
+     15.82
+    ]
+   }
+  },
+  "ontokin / recovery": {
+   "attempts": 2,
+   "successful": 2,
+   "ends": {
+    "model_ended": 2
+   },
+   "counted_tokens": {
+    "least": 112313,
+    "median": 115824.0,
+    "largest": 119335,
+    "values": [
+     119335,
+     112313
+    ]
+   },
+   "output_tokens": {
+    "least": 1374,
+    "median": 1383.5,
+    "largest": 1393,
+    "values": [
+     1374,
+     1393
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 96129,
+    "median": 100635.5,
+    "largest": 105142,
+    "values": [
+     105142,
+     96129
+    ]
+   },
+   "tool_calls": {
+    "least": 11,
+    "median": 11.0,
+    "largest": 11,
+    "values": [
+     11,
+     11
+    ]
+   },
+   "seconds": {
+    "least": 17.2,
+    "median": 18.075,
+    "largest": 18.95,
+    "values": [
+     18.95,
+     17.2
+    ]
+   }
+  },
+  "ontokin / replacement": {
+   "attempts": 2,
+   "successful": 2,
+   "ends": {
+    "model_ended": 2
+   },
+   "counted_tokens": {
+    "least": 153507,
+    "median": 175278.0,
+    "largest": 197049,
+    "values": [
+     197049,
+     153507
+    ]
+   },
+   "output_tokens": {
+    "least": 2834,
+    "median": 3065.5,
+    "largest": 3297,
+    "values": [
+     2834,
+     3297
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 123137,
+    "median": 147676.0,
+    "largest": 172215,
+    "values": [
+     172215,
+     123137
+    ]
+   },
+   "tool_calls": {
+    "least": 13,
+    "median": 13.5,
+    "largest": 14,
+    "values": [
+     14,
+     13
+    ]
+   },
+   "seconds": {
+    "least": 28.53,
+    "median": 48.575,
+    "largest": 68.62,
+    "values": [
+     28.53,
+     68.62
+    ]
+   }
+  }
+ },
+ "by_route_assembly_and_kind": {
+  "blender / lamp-post / construction": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 17724,
+    "median": 17724,
+    "largest": 17724,
+    "values": [
+     17724
+    ]
+   },
+   "output_tokens": {
+    "least": 913,
+    "median": 913,
+    "largest": 913,
+    "values": [
+     913
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 12232,
+    "median": 12232,
+    "largest": 12232,
+    "values": [
+     12232
+    ]
+   },
+   "tool_calls": {
+    "least": 6,
+    "median": 6,
+    "largest": 6,
+    "values": [
+     6
+    ]
+   },
+   "seconds": {
+    "least": 10.13,
+    "median": 10.13,
+    "largest": 10.13,
+    "values": [
+     10.13
+    ]
+   }
+  },
+  "blender / lamp-post / dependent-change": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 10060,
+    "median": 10060,
+    "largest": 10060,
+    "values": [
+     10060
+    ]
+   },
+   "output_tokens": {
+    "least": 523,
+    "median": 523,
+    "largest": 523,
+    "values": [
+     523
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 6921,
+    "median": 6921,
+    "largest": 6921,
+    "values": [
+     6921
+    ]
+   },
+   "tool_calls": {
+    "least": 4,
+    "median": 4,
+    "largest": 4,
+    "values": [
+     4
+    ]
+   },
+   "seconds": {
+    "least": 7.35,
+    "median": 7.35,
+    "largest": 7.35,
+    "values": [
+     7.35
+    ]
+   }
+  },
+  "blender / lamp-post / local-edit": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 9822,
+    "median": 9822,
+    "largest": 9822,
+    "values": [
+     9822
+    ]
+   },
+   "output_tokens": {
+    "least": 370,
+    "median": 370,
+    "largest": 370,
+    "values": [
+     370
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 6891,
+    "median": 6891,
+    "largest": 6891,
+    "values": [
+     6891
+    ]
+   },
+   "tool_calls": {
+    "least": 4,
+    "median": 4,
+    "largest": 4,
+    "values": [
+     4
+    ]
+   },
+   "seconds": {
+    "least": 5.62,
+    "median": 5.62,
+    "largest": 5.62,
+    "values": [
+     5.62
+    ]
+   }
+  },
+  "blender / lamp-post / recovery": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 16979,
+    "median": 16979,
+    "largest": 16979,
+    "values": [
+     16979
+    ]
+   },
+   "output_tokens": {
+    "least": 624,
+    "median": 624,
+    "largest": 624,
+    "values": [
+     624
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 13402,
+    "median": 13402,
+    "largest": 13402,
+    "values": [
+     13402
+    ]
+   },
+   "tool_calls": {
+    "least": 6,
+    "median": 6,
+    "largest": 6,
+    "values": [
+     6
+    ]
+   },
+   "seconds": {
+    "least": 9.66,
+    "median": 9.66,
+    "largest": 9.66,
+    "values": [
+     9.66
+    ]
+   }
+  },
+  "blender / lamp-post / replacement": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 17022,
+    "median": 17022,
+    "largest": 17022,
+    "values": [
+     17022
+    ]
+   },
+   "output_tokens": {
+    "least": 578,
+    "median": 578,
+    "largest": 578,
+    "values": [
+     578
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 12078,
+    "median": 12078,
+    "largest": 12078,
+    "values": [
+     12078
+    ]
+   },
+   "tool_calls": {
+    "least": 5,
+    "median": 5,
+    "largest": 5,
+    "values": [
+     5
+    ]
+   },
+   "seconds": {
+    "least": 9.1,
+    "median": 9.1,
+    "largest": 9.1,
+    "values": [
+     9.1
+    ]
+   }
+  },
+  "blender / workbench / construction": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 23724,
+    "median": 23724,
+    "largest": 23724,
+    "values": [
+     23724
+    ]
+   },
+   "output_tokens": {
+    "least": 969,
+    "median": 969,
+    "largest": 969,
+    "values": [
+     969
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 16474,
+    "median": 16474,
+    "largest": 16474,
+    "values": [
+     16474
+    ]
+   },
+   "tool_calls": {
+    "least": 6,
+    "median": 6,
+    "largest": 6,
+    "values": [
+     6
+    ]
+   },
+   "seconds": {
+    "least": 11.55,
+    "median": 11.55,
+    "largest": 11.55,
+    "values": [
+     11.55
+    ]
+   }
+  },
+  "blender / workbench / dependent-change": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 10796,
+    "median": 10796,
+    "largest": 10796,
+    "values": [
+     10796
+    ]
+   },
+   "output_tokens": {
+    "least": 463,
+    "median": 463,
+    "largest": 463,
+    "values": [
+     463
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 7253,
+    "median": 7253,
+    "largest": 7253,
+    "values": [
+     7253
+    ]
+   },
+   "tool_calls": {
+    "least": 4,
+    "median": 4,
+    "largest": 4,
+    "values": [
+     4
+    ]
+   },
+   "seconds": {
+    "least": 6.7,
+    "median": 6.7,
+    "largest": 6.7,
+    "values": [
+     6.7
+    ]
+   }
+  },
+  "blender / workbench / local-edit": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 18525,
+    "median": 18525,
+    "largest": 18525,
+    "values": [
+     18525
+    ]
+   },
+   "output_tokens": {
+    "least": 420,
+    "median": 420,
+    "largest": 420,
+    "values": [
+     420
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 13030,
+    "median": 13030,
+    "largest": 13030,
+    "values": [
+     13030
+    ]
+   },
+   "tool_calls": {
+    "least": 5,
+    "median": 5,
+    "largest": 5,
+    "values": [
+     5
+    ]
+   },
+   "seconds": {
+    "least": 6.48,
+    "median": 6.48,
+    "largest": 6.48,
+    "values": [
+     6.48
+    ]
+   }
+  },
+  "blender / workbench / recovery": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 15257,
+    "median": 15257,
+    "largest": 15257,
+    "values": [
+     15257
+    ]
+   },
+   "output_tokens": {
+    "least": 504,
+    "median": 504,
+    "largest": 504,
+    "values": [
+     504
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 11338,
+    "median": 11338,
+    "largest": 11338,
+    "values": [
+     11338
+    ]
+   },
+   "tool_calls": {
+    "least": 6,
+    "median": 6,
+    "largest": 6,
+    "values": [
+     6
+    ]
+   },
+   "seconds": {
+    "least": 8.4,
+    "median": 8.4,
+    "largest": 8.4,
+    "values": [
+     8.4
+    ]
+   }
+  },
+  "blender / workbench / replacement": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 19032,
+    "median": 19032,
+    "largest": 19032,
+    "values": [
+     19032
+    ]
+   },
+   "output_tokens": {
+    "least": 697,
+    "median": 697,
+    "largest": 697,
+    "values": [
+     697
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 13102,
+    "median": 13102,
+    "largest": 13102,
+    "values": [
+     13102
+    ]
+   },
+   "tool_calls": {
+    "least": 5,
+    "median": 5,
+    "largest": 5,
+    "values": [
+     5
+    ]
+   },
+   "seconds": {
+    "least": 9.94,
+    "median": 9.94,
+    "largest": 9.94,
+    "values": [
+     9.94
+    ]
+   }
+  },
+  "ontokin / lamp-post / construction": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 474626,
+    "median": 474626,
+    "largest": 474626,
+    "values": [
+     474626
+    ]
+   },
+   "output_tokens": {
+    "least": 6873,
+    "median": 6873,
+    "largest": 6873,
+    "values": [
+     6873
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 424475,
+    "median": 424475,
+    "largest": 424475,
+    "values": [
+     424475
+    ]
+   },
+   "tool_calls": {
+    "least": 21,
+    "median": 21,
+    "largest": 21,
+    "values": [
+     21
+    ]
+   },
+   "seconds": {
+    "least": 100.13,
+    "median": 100.13,
+    "largest": 100.13,
+    "values": [
+     100.13
+    ]
+   }
+  },
+  "ontokin / lamp-post / dependent-change": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 76580,
+    "median": 76580,
+    "largest": 76580,
+    "values": [
+     76580
+    ]
+   },
+   "output_tokens": {
+    "least": 964,
+    "median": 964,
+    "largest": 964,
+    "values": [
+     964
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 63808,
+    "median": 63808,
+    "largest": 63808,
+    "values": [
+     63808
+    ]
+   },
+   "tool_calls": {
+    "least": 8,
+    "median": 8,
+    "largest": 8,
+    "values": [
+     8
+    ]
+   },
+   "seconds": {
+    "least": 12.84,
+    "median": 12.84,
+    "largest": 12.84,
+    "values": [
+     12.84
+    ]
+   }
+  },
+  "ontokin / lamp-post / local-edit": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 96990,
+    "median": 96990,
+    "largest": 96990,
+    "values": [
+     96990
+    ]
+   },
+   "output_tokens": {
+    "least": 1203,
+    "median": 1203,
+    "largest": 1203,
+    "values": [
+     1203
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 81068,
+    "median": 81068,
+    "largest": 81068,
+    "values": [
+     81068
+    ]
+   },
+   "tool_calls": {
+    "least": 10,
+    "median": 10,
+    "largest": 10,
+    "values": [
+     10
+    ]
+   },
+   "seconds": {
+    "least": 15.82,
+    "median": 15.82,
+    "largest": 15.82,
+    "values": [
+     15.82
+    ]
+   }
+  },
+  "ontokin / lamp-post / recovery": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 112313,
+    "median": 112313,
+    "largest": 112313,
+    "values": [
+     112313
+    ]
+   },
+   "output_tokens": {
+    "least": 1393,
+    "median": 1393,
+    "largest": 1393,
+    "values": [
+     1393
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 96129,
+    "median": 96129,
+    "largest": 96129,
+    "values": [
+     96129
+    ]
+   },
+   "tool_calls": {
+    "least": 11,
+    "median": 11,
+    "largest": 11,
+    "values": [
+     11
+    ]
+   },
+   "seconds": {
+    "least": 17.2,
+    "median": 17.2,
+    "largest": 17.2,
+    "values": [
+     17.2
+    ]
+   }
+  },
+  "ontokin / lamp-post / replacement": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 153507,
+    "median": 153507,
+    "largest": 153507,
+    "values": [
+     153507
+    ]
+   },
+   "output_tokens": {
+    "least": 3297,
+    "median": 3297,
+    "largest": 3297,
+    "values": [
+     3297
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 123137,
+    "median": 123137,
+    "largest": 123137,
+    "values": [
+     123137
+    ]
+   },
+   "tool_calls": {
+    "least": 13,
+    "median": 13,
+    "largest": 13,
+    "values": [
+     13
+    ]
+   },
+   "seconds": {
+    "least": 68.62,
+    "median": 68.62,
+    "largest": 68.62,
+    "values": [
+     68.62
+    ]
+   }
+  },
+  "ontokin / workbench / construction": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 937721,
+    "median": 937721,
+    "largest": 937721,
+    "values": [
+     937721
+    ]
+   },
+   "output_tokens": {
+    "least": 9414,
+    "median": 9414,
+    "largest": 9414,
+    "values": [
+     9414
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 873134,
+    "median": 873134,
+    "largest": 873134,
+    "values": [
+     873134
+    ]
+   },
+   "tool_calls": {
+    "least": 36,
+    "median": 36,
+    "largest": 36,
+    "values": [
+     36
+    ]
+   },
+   "seconds": {
+    "least": 169.19,
+    "median": 169.19,
+    "largest": 169.19,
+    "values": [
+     169.19
+    ]
+   }
+  },
+  "ontokin / workbench / dependent-change": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 174844,
+    "median": 174844,
+    "largest": 174844,
+    "values": [
+     174844
+    ]
+   },
+   "output_tokens": {
+    "least": 1909,
+    "median": 1909,
+    "largest": 1909,
+    "values": [
+     1909
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 153932,
+    "median": 153932,
+    "largest": 153932,
+    "values": [
+     153932
+    ]
+   },
+   "tool_calls": {
+    "least": 15,
+    "median": 15,
+    "largest": 15,
+    "values": [
+     15
+    ]
+   },
+   "seconds": {
+    "least": 23.07,
+    "median": 23.07,
+    "largest": 23.07,
+    "values": [
+     23.07
+    ]
+   }
+  },
+  "ontokin / workbench / local-edit": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 147865,
+    "median": 147865,
+    "largest": 147865,
+    "values": [
+     147865
+    ]
+   },
+   "output_tokens": {
+    "least": 1661,
+    "median": 1661,
+    "largest": 1661,
+    "values": [
+     1661
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 132019,
+    "median": 132019,
+    "largest": 132019,
+    "values": [
+     132019
+    ]
+   },
+   "tool_calls": {
+    "least": 13,
+    "median": 13,
+    "largest": 13,
+    "values": [
+     13
+    ]
+   },
+   "seconds": {
+    "least": 20.3,
+    "median": 20.3,
+    "largest": 20.3,
+    "values": [
+     20.3
+    ]
+   }
+  },
+  "ontokin / workbench / recovery": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 119335,
+    "median": 119335,
+    "largest": 119335,
+    "values": [
+     119335
+    ]
+   },
+   "output_tokens": {
+    "least": 1374,
+    "median": 1374,
+    "largest": 1374,
+    "values": [
+     1374
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 105142,
+    "median": 105142,
+    "largest": 105142,
+    "values": [
+     105142
+    ]
+   },
+   "tool_calls": {
+    "least": 11,
+    "median": 11,
+    "largest": 11,
+    "values": [
+     11
+    ]
+   },
+   "seconds": {
+    "least": 18.95,
+    "median": 18.95,
+    "largest": 18.95,
+    "values": [
+     18.95
+    ]
+   }
+  },
+  "ontokin / workbench / replacement": {
+   "attempts": 1,
+   "successful": 1,
+   "ends": {
+    "model_ended": 1
+   },
+   "counted_tokens": {
+    "least": 197049,
+    "median": 197049,
+    "largest": 197049,
+    "values": [
+     197049
+    ]
+   },
+   "output_tokens": {
+    "least": 2834,
+    "median": 2834,
+    "largest": 2834,
+    "values": [
+     2834
+    ]
+   },
+   "cache_read_tokens": {
+    "least": 172215,
+    "median": 172215,
+    "largest": 172215,
+    "values": [
+     172215
+    ]
+   },
+   "tool_calls": {
+    "least": 14,
+    "median": 14,
+    "largest": 14,
+    "values": [
+     14
+    ]
+   },
+   "seconds": {
+    "least": 28.53,
+    "median": 28.53,
+    "largest": 28.53,
+    "values": [
+     28.53
+    ]
+   }
+  }
+ },
+ "limits_of_a_measured_attempt": {
+  "construction": {
+   "output_tokens": {
+    "limit": 25000,
+    "largest_practice": {
+     "ontokin": 9414,
+     "blender": 969
+    },
+    "margin": {
+     "ontokin": 15586,
+     "blender": 24031
+    },
+    "largest_share_of_limit": 0.377,
+    "rests_on_measurement": true,
+    "kept": true
+   },
+   "cache_read_tokens": {
+    "limit": 1600000,
+    "largest_practice": {
+     "ontokin": 873134,
+     "blender": 16474
+    },
+    "margin": {
+     "ontokin": 726866,
+     "blender": 1583526
+    },
+    "largest_share_of_limit": 0.546,
+    "rests_on_measurement": true,
+    "kept": true
+   },
+   "tool_call_limit": {
+    "limit": 50,
+    "largest_practice": {
+     "ontokin": 36,
+     "blender": 6
+    },
+    "margin": {
+     "ontokin": 14,
+     "blender": 44
+    },
+    "largest_share_of_limit": 0.72,
+    "rests_on_measurement": true,
+    "kept": false
+   },
+   "time_limit_s": {
+    "limit": 900,
+    "largest_practice": {
+     "ontokin": 169.19,
+     "blender": 11.55
+    },
+    "margin": {
+     "ontokin": 730.81,
+     "blender": 888.45
+    },
+    "largest_share_of_limit": 0.188,
+    "rests_on_measurement": true,
+    "kept": true
+   }
+  },
+  "other_kinds": {
+   "output_tokens": {
+    "limit": 15000,
+    "largest_practice": {
+     "ontokin": 3297,
+     "blender": 697
+    },
+    "margin": {
+     "ontokin": 11703,
+     "blender": 14303
+    },
+    "largest_share_of_limit": 0.22,
+    "rests_on_measurement": true,
+    "kept": true
+   },
+   "cache_read_tokens": {
+    "limit": 1000000,
+    "largest_practice": {
+     "ontokin": 172215,
+     "blender": 13402
+    },
+    "margin": {
+     "ontokin": 827785,
+     "blender": 986598
+    },
+    "largest_share_of_limit": 0.172,
+    "rests_on_measurement": true,
+    "kept": true
+   },
+   "tool_call_limit": {
+    "limit": 30,
+    "largest_practice": {
+     "ontokin": 15,
+     "blender": 6
+    },
+    "margin": {
+     "ontokin": 15,
+     "blender": 24
+    },
+    "largest_share_of_limit": 0.5,
+    "rests_on_measurement": true,
+    "kept": true
+   },
+   "time_limit_s": {
+    "limit": 600,
+    "largest_practice": {
+     "ontokin": 68.62,
+     "blender": 9.94
+    },
+    "margin": {
+     "ontokin": 531.38,
+     "blender": 590.06
+    },
+    "largest_share_of_limit": 0.114,
+    "rests_on_measurement": true,
+    "kept": true
+   }
+  }
+ },
+ "keep_at": 0.7,
+ "to_decide": [
+  "construction tool_call_limit"
+ ],
+ "largest_input_and_cache_creation_tokens": {
+  "construction": 55173,
+  "other_kinds": 27073
+ },
+ "largest_runner_overhead_s": 1.8,
+ "rows": [
+  {
+   "id": "P01",
+   "task": "WB-P1",
+   "route": "ontokin",
+   "assembly": "workbench",
+   "kind": "construction",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 937721,
+   "output_tokens": 9414,
+   "cache_read_tokens": 873134,
+   "tool_calls": 36,
+   "seconds": 169.19,
+   "input_and_cache_creation_tokens": 55173,
+   "runner_overhead_s": 0.81
+  },
+  {
+   "id": "P02",
+   "task": "WB-P1",
+   "route": "blender",
+   "assembly": "workbench",
+   "kind": "construction",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 23724,
+   "output_tokens": 969,
+   "cache_read_tokens": 16474,
+   "tool_calls": 6,
+   "seconds": 11.55,
+   "input_and_cache_creation_tokens": 6281,
+   "runner_overhead_s": 1.45
+  },
+  {
+   "id": "P03",
+   "task": "WB-P2",
+   "route": "blender",
+   "assembly": "workbench",
+   "kind": "local-edit",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 18525,
+   "output_tokens": 420,
+   "cache_read_tokens": 13030,
+   "tool_calls": 5,
+   "seconds": 6.48,
+   "input_and_cache_creation_tokens": 5075,
+   "runner_overhead_s": 1.52
+  },
+  {
+   "id": "P04",
+   "task": "WB-P2",
+   "route": "ontokin",
+   "assembly": "workbench",
+   "kind": "local-edit",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 147865,
+   "output_tokens": 1661,
+   "cache_read_tokens": 132019,
+   "tool_calls": 13,
+   "seconds": 20.3,
+   "input_and_cache_creation_tokens": 14185,
+   "runner_overhead_s": 0.7
+  },
+  {
+   "id": "P05",
+   "task": "WB-P3",
+   "route": "ontokin",
+   "assembly": "workbench",
+   "kind": "dependent-change",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 174844,
+   "output_tokens": 1909,
+   "cache_read_tokens": 153932,
+   "tool_calls": 15,
+   "seconds": 23.07,
+   "input_and_cache_creation_tokens": 19003,
+   "runner_overhead_s": 0.93
+  },
+  {
+   "id": "P06",
+   "task": "WB-P3",
+   "route": "blender",
+   "assembly": "workbench",
+   "kind": "dependent-change",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 10796,
+   "output_tokens": 463,
+   "cache_read_tokens": 7253,
+   "tool_calls": 4,
+   "seconds": 6.7,
+   "input_and_cache_creation_tokens": 3080,
+   "runner_overhead_s": 1.3
+  },
+  {
+   "id": "P07",
+   "task": "WB-P4",
+   "route": "blender",
+   "assembly": "workbench",
+   "kind": "replacement",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 19032,
+   "output_tokens": 697,
+   "cache_read_tokens": 13102,
+   "tool_calls": 5,
+   "seconds": 9.94,
+   "input_and_cache_creation_tokens": 5233,
+   "runner_overhead_s": 1.06
+  },
+  {
+   "id": "P08",
+   "task": "WB-P4",
+   "route": "ontokin",
+   "assembly": "workbench",
+   "kind": "replacement",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 197049,
+   "output_tokens": 2834,
+   "cache_read_tokens": 172215,
+   "tool_calls": 14,
+   "seconds": 28.53,
+   "input_and_cache_creation_tokens": 22000,
+   "runner_overhead_s": 1.47
+  },
+  {
+   "id": "P09",
+   "task": "WB-P5",
+   "route": "ontokin",
+   "assembly": "workbench",
+   "kind": "recovery",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 119335,
+   "output_tokens": 1374,
+   "cache_read_tokens": 105142,
+   "tool_calls": 11,
+   "seconds": 18.95,
+   "input_and_cache_creation_tokens": 12819,
+   "runner_overhead_s": 1.05
+  },
+  {
+   "id": "P10",
+   "task": "WB-P5",
+   "route": "blender",
+   "assembly": "workbench",
+   "kind": "recovery",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 15257,
+   "output_tokens": 504,
+   "cache_read_tokens": 11338,
+   "tool_calls": 6,
+   "seconds": 8.4,
+   "input_and_cache_creation_tokens": 3415,
+   "runner_overhead_s": 0.6
+  },
+  {
+   "id": "P11",
+   "task": "LP-P1",
+   "route": "blender",
+   "assembly": "lamp-post",
+   "kind": "construction",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 17724,
+   "output_tokens": 913,
+   "cache_read_tokens": 12232,
+   "tool_calls": 6,
+   "seconds": 10.13,
+   "input_and_cache_creation_tokens": 4579,
+   "runner_overhead_s": 0.87
+  },
+  {
+   "id": "P12",
+   "task": "LP-P1",
+   "route": "ontokin",
+   "assembly": "lamp-post",
+   "kind": "construction",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 474626,
+   "output_tokens": 6873,
+   "cache_read_tokens": 424475,
+   "tool_calls": 21,
+   "seconds": 100.13,
+   "input_and_cache_creation_tokens": 43278,
+   "runner_overhead_s": 0.0
+  },
+  {
+   "id": "P13",
+   "task": "LP-P2",
+   "route": "ontokin",
+   "assembly": "lamp-post",
+   "kind": "local-edit",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 96990,
+   "output_tokens": 1203,
+   "cache_read_tokens": 81068,
+   "tool_calls": 10,
+   "seconds": 15.82,
+   "input_and_cache_creation_tokens": 14719,
+   "runner_overhead_s": 1.18
+  },
+  {
+   "id": "P14",
+   "task": "LP-P2",
+   "route": "blender",
+   "assembly": "lamp-post",
+   "kind": "local-edit",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 9822,
+   "output_tokens": 370,
+   "cache_read_tokens": 6891,
+   "tool_calls": 4,
+   "seconds": 5.62,
+   "input_and_cache_creation_tokens": 2561,
+   "runner_overhead_s": 1.38
+  },
+  {
+   "id": "P15",
+   "task": "LP-P3",
+   "route": "blender",
+   "assembly": "lamp-post",
+   "kind": "dependent-change",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 10060,
+   "output_tokens": 523,
+   "cache_read_tokens": 6921,
+   "tool_calls": 4,
+   "seconds": 7.35,
+   "input_and_cache_creation_tokens": 2616,
+   "runner_overhead_s": 1.65
+  },
+  {
+   "id": "P16",
+   "task": "LP-P3",
+   "route": "ontokin",
+   "assembly": "lamp-post",
+   "kind": "dependent-change",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 76580,
+   "output_tokens": 964,
+   "cache_read_tokens": 63808,
+   "tool_calls": 8,
+   "seconds": 12.84,
+   "input_and_cache_creation_tokens": 11808,
+   "runner_overhead_s": 1.16
+  },
+  {
+   "id": "P17",
+   "task": "LP-P4",
+   "route": "ontokin",
+   "assembly": "lamp-post",
+   "kind": "replacement",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 153507,
+   "output_tokens": 3297,
+   "cache_read_tokens": 123137,
+   "tool_calls": 13,
+   "seconds": 68.62,
+   "input_and_cache_creation_tokens": 27073,
+   "runner_overhead_s": 0.38
+  },
+  {
+   "id": "P18",
+   "task": "LP-P4",
+   "route": "blender",
+   "assembly": "lamp-post",
+   "kind": "replacement",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 17022,
+   "output_tokens": 578,
+   "cache_read_tokens": 12078,
+   "tool_calls": 5,
+   "seconds": 9.1,
+   "input_and_cache_creation_tokens": 4366,
+   "runner_overhead_s": 0.9
+  },
+  {
+   "id": "P19",
+   "task": "LP-P5",
+   "route": "blender",
+   "assembly": "lamp-post",
+   "kind": "recovery",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 16979,
+   "output_tokens": 624,
+   "cache_read_tokens": 13402,
+   "tool_calls": 6,
+   "seconds": 9.66,
+   "input_and_cache_creation_tokens": 2953,
+   "runner_overhead_s": 1.34
+  },
+  {
+   "id": "P20",
+   "task": "LP-P5",
+   "route": "ontokin",
+   "assembly": "lamp-post",
+   "kind": "recovery",
+   "end": "model_ended",
+   "successful": true,
+   "counted_tokens": 112313,
+   "output_tokens": 1393,
+   "cache_read_tokens": 96129,
+   "tool_calls": 11,
+   "seconds": 17.2,
+   "input_and_cache_creation_tokens": 14791,
+   "runner_overhead_s": 1.8
+  }
+ ]
+}

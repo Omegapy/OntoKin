@@ -21,6 +21,8 @@ of its own. No measured attempt is made here, and no scored variant is given to 
 | The runner | `runner/run_attempt.py`, with its tests in `runner/test_run_attempt.py` |
 | The access boundary and what a thread receives | `runner/test_boundary.py`, `runner/received.py`, `RECEIVED.md` |
 | The record before the first attempt, and the ledger of attempts | `MODEL-ATTEMPTS.md`, `evidence/LEDGER.json` |
+| The practice attempts and their account | `ATTEMPTS.md`, `evidence/ATTEMPTS.json`, `checks/account.py` |
+| The workload, the limits of a measured attempt and the pilot's plan | `WORKLOAD.md`, `evidence/WORKLOAD.json`, `PILOT-PLAN.json`, `checks/workload.py` |
 | The scorer and its GLB reader | `scorer/scorer.py`, `scorer/glb_reader.py`; their unit tests `scorer/test_scorer.py`; the named practice examples `scorer/practice-examples/EXAMPLES.json` and their scripted client `scorer/practice_examples.py` |
 | The scripted references of all tasks on both routes | `references/run_references.py`; record `evidence/REFERENCES.json`; the results lie outside every checkout |
 | The limits measured during preparation | `checks/measures.py`; record `evidence/MEASURES.json`; account `MEASURES.md` |
@@ -87,4 +89,6 @@ All the commands run from the checkout's root.
 | The scorer's named tests on practice examples of both routes (`evidence/SCORER-TESTS.json`) | `TMPDIR=… .venv/bin/python -B docs/engineering/route-comparison-c284/scorer/practice_examples.py --out NEW_DIR --record FILE` |
 | The scripted references (`evidence/REFERENCES.json`); a development run uses `--set practice`, since this is the one permitted execution of a scored variant | `TMPDIR=… .venv/bin/python -B docs/engineering/route-comparison-c284/references/run_references.py --out NEW_DIR --record FILE` |
 | The measured limits (`evidence/MEASURES.json`) | `TMPDIR=… .venv/bin/python -B docs/engineering/route-comparison-c284/checks/measures.py --references REFERENCES_DIR --work NEW_DIR --record FILE` |
+| The account of the attempts and the archive in both places (`evidence/ATTEMPTS.json`) | `TMPDIR=… .venv/bin/python -B docs/engineering/route-comparison-c284/checks/account.py --attempts ATTEMPTS_DIR --second-root SECOND_COPIES_DIR --archive NEW_DIR --record FILE` |
+| The workload and the pilot's plan (`evidence/WORKLOAD.json`, `PILOT-PLAN.json`) | `.venv/bin/python -B docs/engineering/route-comparison-c284/checks/workload.py --attempts ATTEMPTS_DIR --record FILE --plan FILE` |
 | The boundary on the reserved paths, with the reference results | `test_boundary.py --reference-results DIR --record FILE`, or `C284_REFERENCE_RESULTS=DIR` for the unittest |

@@ -1094,11 +1094,13 @@
       "depends_on": [
         "TASK-020"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/ATTEMPTS.md",
         "docs/engineering/route-comparison-c284/evidence/ATTEMPTS.json",
-        "docs/engineering/route-comparison-c284/evidence/LEDGER.json"
+        "docs/engineering/route-comparison-c284/evidence/LEDGER.json",
+        "docs/engineering/route-comparison-c284/checks/account.py",
+        "docs/engineering/route-comparison-c284/evidence/NOTICES.json"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/ATTEMPTS.md",
@@ -1114,7 +1116,10 @@
         "The account, computed again from the raw records and compared.",
         "The archive's digests in both places, and the scan of the committed records for addresses and paths."
       ],
-      "evidence": []
+      "evidence": [
+        "The 20 planned practice attempts P01-P20, 2026-12-06 04:05:23Z-04:16:15Z under notices N010-N014, through the documented command at 88ebd745 (Claude Code 2.1.332, claude-opus-5-5, effort medium, subscription, the route's tools only), in the manifest's order with the first route alternating, OntoKin first on WB-P1. All 20 ended model_ended within every ceiling and succeeded (correctness, geometry, identity pass; recovery pass with mechanism route on the four recovery cases); each route has two attempts of each of the five kinds. Ledger: authorized 30, started 20 (planned), remaining 10; no refused launch, no interruption, no contingency used.",
+        "checks/account.py, computed again from the raw records: verdicts and successes equal VERDICTS.json, the ledger equals the records, every first message is its practice statement and no scored variant's statement appears in any attempt file; every second copy agrees; archive c284-practice-attempts-20.tar (68,782,080 bytes, SHA-256 c986b899df041ee74a3a78bea7f48618faa676de7b1488c773d06f8fc8155b68) the same in ../OntoKin-local/c284/archive and on the Mac internal disk; the scan of the committed records finds no email address and none of this machine's paths or names (evidence/ATTEMPTS.json, all_agree true)."
+      ]
     },
     {
       "id": "TASK-022",
@@ -1126,11 +1131,12 @@
       "depends_on": [
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/WORKLOAD.md",
         "docs/engineering/route-comparison-c284/evidence/WORKLOAD.json",
-        "docs/engineering/route-comparison-c284/PILOT-PLAN.json"
+        "docs/engineering/route-comparison-c284/PILOT-PLAN.json",
+        "docs/engineering/route-comparison-c284/checks/workload.py"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/WORKLOAD.md",
@@ -1144,7 +1150,10 @@
       "verification": [
         "The workload table, computed again from the attempt records."
       ],
-      "evidence": []
+      "evidence": [
+        "checks/workload.py from the 20 attempts' raw records: by route and kind (and by assembly) the counted, output and cache-read tokens, tool calls and seconds, least, median and largest; the limits of a measured attempt beside the largest practice value on each route with its margin. Every limit is kept (largest share at most 70 %) except the construction's tool calls: the OntoKin WB-P1 attempt used 36 of 50 (72 %), recorded for the owner's decision before the freeze, not raised.",
+        "PILOT-PLAN.json: DEC-007's three repetitions, 60 measured attempts, the same limits on both routes, three rounds in the manifest's order with the first route alternating within a round and flipping between rounds; upper bound 74,104,740 counted tokens (the input term an estimate) and 39,708 s; expected from the practice medians 7,949,313 counted tokens and 1,743 s; no figure in money."
+      ]
     },
     {
       "id": "TASK-023",
@@ -1508,7 +1517,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-021: the 20 planned practice attempts in the manifest's order, OntoKin first on WB-P1, each with a notice, its second copy on the internal disk and its ledger row; then ATTEMPTS.md and the account.",
+  "next_action": "TASK-023: the decision rule's part 2 (the paired analysis, the method for uncertainty, the precision three repetitions can reach, every outcome) from the practice workload; then the owner's adoption, with the construction's tool-call limit decided.",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/318",
   "sources": {
     "requirements": {

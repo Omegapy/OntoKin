@@ -1,0 +1,479 @@
+{
+ "schema": "ontokin.c284.pilot-plan/1",
+ "task": "TASK-022",
+ "requirements": [
+  "REQ-017",
+  "REQ-021"
+ ],
+ "workload_code_revision": "88ebd74554e04ac0bc0a251c549055d1e4fac744",
+ "scored_variants": [
+  "WB-S1",
+  "WB-S2",
+  "WB-S3",
+  "WB-S4",
+  "WB-S5",
+  "LP-S1",
+  "LP-S2",
+  "LP-S3",
+  "LP-S4",
+  "LP-S5"
+ ],
+ "routes": [
+  "ontokin",
+  "blender"
+ ],
+ "repetitions": 3,
+ "repetitions_reason": "DEC-007's three repetitions of each scored variant on each route: the decision rule's thresholds are justified for three repetitions (DECISION-RULE.md section 6), and the practice workload leaves the bound below within the owner's order of effort",
+ "attempts": 60,
+ "limits_of_a_measured_attempt": {
+  "construction": {
+   "output_tokens": 25000,
+   "cache_read_tokens": 1600000,
+   "tool_call_limit": 50,
+   "time_limit_s": 900
+  },
+  "other_kinds": {
+   "output_tokens": 15000,
+   "cache_read_tokens": 1000000,
+   "tool_call_limit": 30,
+   "time_limit_s": 600
+  }
+ },
+ "limits_reason": "the owner's practice ceilings, except where a practice value exceeds 70 % of a ceiling, which is for the owner's decision: ['construction tool_call_limit']",
+ "same_limits_on_both_routes": true,
+ "order": "three rounds over the scored variants in the manifest's order; within a round the route that goes first alternates from case to case, OntoKin first on WB-S1 in rounds 1 and 3 and Blender/Python first on it in round 2, so that each scored variant has each route first at least once",
+ "sequence": [
+  {
+   "n": 1,
+   "repetition": 1,
+   "task": "WB-S1",
+   "kind": "construction",
+   "route": "ontokin"
+  },
+  {
+   "n": 2,
+   "repetition": 1,
+   "task": "WB-S1",
+   "kind": "construction",
+   "route": "blender"
+  },
+  {
+   "n": 3,
+   "repetition": 1,
+   "task": "WB-S2",
+   "kind": "local-edit",
+   "route": "blender"
+  },
+  {
+   "n": 4,
+   "repetition": 1,
+   "task": "WB-S2",
+   "kind": "local-edit",
+   "route": "ontokin"
+  },
+  {
+   "n": 5,
+   "repetition": 1,
+   "task": "WB-S3",
+   "kind": "dependent-change",
+   "route": "ontokin"
+  },
+  {
+   "n": 6,
+   "repetition": 1,
+   "task": "WB-S3",
+   "kind": "dependent-change",
+   "route": "blender"
+  },
+  {
+   "n": 7,
+   "repetition": 1,
+   "task": "WB-S4",
+   "kind": "replacement",
+   "route": "blender"
+  },
+  {
+   "n": 8,
+   "repetition": 1,
+   "task": "WB-S4",
+   "kind": "replacement",
+   "route": "ontokin"
+  },
+  {
+   "n": 9,
+   "repetition": 1,
+   "task": "WB-S5",
+   "kind": "recovery",
+   "route": "ontokin"
+  },
+  {
+   "n": 10,
+   "repetition": 1,
+   "task": "WB-S5",
+   "kind": "recovery",
+   "route": "blender"
+  },
+  {
+   "n": 11,
+   "repetition": 1,
+   "task": "LP-S1",
+   "kind": "construction",
+   "route": "blender"
+  },
+  {
+   "n": 12,
+   "repetition": 1,
+   "task": "LP-S1",
+   "kind": "construction",
+   "route": "ontokin"
+  },
+  {
+   "n": 13,
+   "repetition": 1,
+   "task": "LP-S2",
+   "kind": "local-edit",
+   "route": "ontokin"
+  },
+  {
+   "n": 14,
+   "repetition": 1,
+   "task": "LP-S2",
+   "kind": "local-edit",
+   "route": "blender"
+  },
+  {
+   "n": 15,
+   "repetition": 1,
+   "task": "LP-S3",
+   "kind": "dependent-change",
+   "route": "blender"
+  },
+  {
+   "n": 16,
+   "repetition": 1,
+   "task": "LP-S3",
+   "kind": "dependent-change",
+   "route": "ontokin"
+  },
+  {
+   "n": 17,
+   "repetition": 1,
+   "task": "LP-S4",
+   "kind": "replacement",
+   "route": "ontokin"
+  },
+  {
+   "n": 18,
+   "repetition": 1,
+   "task": "LP-S4",
+   "kind": "replacement",
+   "route": "blender"
+  },
+  {
+   "n": 19,
+   "repetition": 1,
+   "task": "LP-S5",
+   "kind": "recovery",
+   "route": "blender"
+  },
+  {
+   "n": 20,
+   "repetition": 1,
+   "task": "LP-S5",
+   "kind": "recovery",
+   "route": "ontokin"
+  },
+  {
+   "n": 21,
+   "repetition": 2,
+   "task": "WB-S1",
+   "kind": "construction",
+   "route": "blender"
+  },
+  {
+   "n": 22,
+   "repetition": 2,
+   "task": "WB-S1",
+   "kind": "construction",
+   "route": "ontokin"
+  },
+  {
+   "n": 23,
+   "repetition": 2,
+   "task": "WB-S2",
+   "kind": "local-edit",
+   "route": "ontokin"
+  },
+  {
+   "n": 24,
+   "repetition": 2,
+   "task": "WB-S2",
+   "kind": "local-edit",
+   "route": "blender"
+  },
+  {
+   "n": 25,
+   "repetition": 2,
+   "task": "WB-S3",
+   "kind": "dependent-change",
+   "route": "blender"
+  },
+  {
+   "n": 26,
+   "repetition": 2,
+   "task": "WB-S3",
+   "kind": "dependent-change",
+   "route": "ontokin"
+  },
+  {
+   "n": 27,
+   "repetition": 2,
+   "task": "WB-S4",
+   "kind": "replacement",
+   "route": "ontokin"
+  },
+  {
+   "n": 28,
+   "repetition": 2,
+   "task": "WB-S4",
+   "kind": "replacement",
+   "route": "blender"
+  },
+  {
+   "n": 29,
+   "repetition": 2,
+   "task": "WB-S5",
+   "kind": "recovery",
+   "route": "blender"
+  },
+  {
+   "n": 30,
+   "repetition": 2,
+   "task": "WB-S5",
+   "kind": "recovery",
+   "route": "ontokin"
+  },
+  {
+   "n": 31,
+   "repetition": 2,
+   "task": "LP-S1",
+   "kind": "construction",
+   "route": "ontokin"
+  },
+  {
+   "n": 32,
+   "repetition": 2,
+   "task": "LP-S1",
+   "kind": "construction",
+   "route": "blender"
+  },
+  {
+   "n": 33,
+   "repetition": 2,
+   "task": "LP-S2",
+   "kind": "local-edit",
+   "route": "blender"
+  },
+  {
+   "n": 34,
+   "repetition": 2,
+   "task": "LP-S2",
+   "kind": "local-edit",
+   "route": "ontokin"
+  },
+  {
+   "n": 35,
+   "repetition": 2,
+   "task": "LP-S3",
+   "kind": "dependent-change",
+   "route": "ontokin"
+  },
+  {
+   "n": 36,
+   "repetition": 2,
+   "task": "LP-S3",
+   "kind": "dependent-change",
+   "route": "blender"
+  },
+  {
+   "n": 37,
+   "repetition": 2,
+   "task": "LP-S4",
+   "kind": "replacement",
+   "route": "blender"
+  },
+  {
+   "n": 38,
+   "repetition": 2,
+   "task": "LP-S4",
+   "kind": "replacement",
+   "route": "ontokin"
+  },
+  {
+   "n": 39,
+   "repetition": 2,
+   "task": "LP-S5",
+   "kind": "recovery",
+   "route": "ontokin"
+  },
+  {
+   "n": 40,
+   "repetition": 2,
+   "task": "LP-S5",
+   "kind": "recovery",
+   "route": "blender"
+  },
+  {
+   "n": 41,
+   "repetition": 3,
+   "task": "WB-S1",
+   "kind": "construction",
+   "route": "ontokin"
+  },
+  {
+   "n": 42,
+   "repetition": 3,
+   "task": "WB-S1",
+   "kind": "construction",
+   "route": "blender"
+  },
+  {
+   "n": 43,
+   "repetition": 3,
+   "task": "WB-S2",
+   "kind": "local-edit",
+   "route": "blender"
+  },
+  {
+   "n": 44,
+   "repetition": 3,
+   "task": "WB-S2",
+   "kind": "local-edit",
+   "route": "ontokin"
+  },
+  {
+   "n": 45,
+   "repetition": 3,
+   "task": "WB-S3",
+   "kind": "dependent-change",
+   "route": "ontokin"
+  },
+  {
+   "n": 46,
+   "repetition": 3,
+   "task": "WB-S3",
+   "kind": "dependent-change",
+   "route": "blender"
+  },
+  {
+   "n": 47,
+   "repetition": 3,
+   "task": "WB-S4",
+   "kind": "replacement",
+   "route": "blender"
+  },
+  {
+   "n": 48,
+   "repetition": 3,
+   "task": "WB-S4",
+   "kind": "replacement",
+   "route": "ontokin"
+  },
+  {
+   "n": 49,
+   "repetition": 3,
+   "task": "WB-S5",
+   "kind": "recovery",
+   "route": "ontokin"
+  },
+  {
+   "n": 50,
+   "repetition": 3,
+   "task": "WB-S5",
+   "kind": "recovery",
+   "route": "blender"
+  },
+  {
+   "n": 51,
+   "repetition": 3,
+   "task": "LP-S1",
+   "kind": "construction",
+   "route": "blender"
+  },
+  {
+   "n": 52,
+   "repetition": 3,
+   "task": "LP-S1",
+   "kind": "construction",
+   "route": "ontokin"
+  },
+  {
+   "n": 53,
+   "repetition": 3,
+   "task": "LP-S2",
+   "kind": "local-edit",
+   "route": "ontokin"
+  },
+  {
+   "n": 54,
+   "repetition": 3,
+   "task": "LP-S2",
+   "kind": "local-edit",
+   "route": "blender"
+  },
+  {
+   "n": 55,
+   "repetition": 3,
+   "task": "LP-S3",
+   "kind": "dependent-change",
+   "route": "blender"
+  },
+  {
+   "n": 56,
+   "repetition": 3,
+   "task": "LP-S3",
+   "kind": "dependent-change",
+   "route": "ontokin"
+  },
+  {
+   "n": 57,
+   "repetition": 3,
+   "task": "LP-S4",
+   "kind": "replacement",
+   "route": "ontokin"
+  },
+  {
+   "n": 58,
+   "repetition": 3,
+   "task": "LP-S4",
+   "kind": "replacement",
+   "route": "blender"
+  },
+  {
+   "n": 59,
+   "repetition": 3,
+   "task": "LP-S5",
+   "kind": "recovery",
+   "route": "blender"
+  },
+  {
+   "n": 60,
+   "repetition": 3,
+   "task": "LP-S5",
+   "kind": "recovery",
+   "route": "ontokin"
+  }
+ ],
+ "upper_bound": {
+  "attempts": 60,
+  "counted_tokens": 74104740,
+  "seconds": 39708,
+  "how": "each attempt at its cache-read and output ceilings plus 3 times the largest practice input and cache-creation tokens of its kind (an estimate: input is not capped); each at its wall-time limit plus the largest practice runner overhead"
+ },
+ "expected_from_practice": {
+  "counted_tokens": 7949313,
+  "seconds": 1743,
+  "how": "the practice median of each route and kind, once for each attempt of the plan; an estimate"
+ },
+ "money": "no figure in money: the attempts run on the owner's subscription"
+}

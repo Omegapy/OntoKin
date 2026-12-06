@@ -55,6 +55,8 @@ route, for the Blender/Python route and for the parts that both share.
 | E027 | shared | reusable-tooling | 2026-12-06T03:36:40Z | 2026-12-06T03:42:52Z | 6.2 | Director | TASK-018: references/run_references.py over the practice examples' scripted client; rehearsal on practice tasks; run N007 (all 20 tasks on both routes, 40 cases passed); the boundary test aimed at the reference code and results (173 cases, control 29) | The scored variants' one permitted execution |
 | E028 | shared | reusable-tooling | 2026-12-06T03:43:00Z | 2026-12-06T04:01:30Z | 18.5 | Director | TASK-019: checks/measures.py (the OntoKin references replayed under C283's counting client, row RS, the Blender reference times beside the server's bounds, the car again, the limits and their diff); practice rehearsals; run N008 (the car alone); run N009 (all 20 tasks and the car); MEASURES.md | N009 is the scored variants' second execution, for measurement only; no model |
 | E029 | shared | reusable-tooling | 2026-12-06T04:01:30Z | 2026-12-06T04:04:49Z | 3.3 | Director | TASK-020: the runner's per-call output cap, PROTOCOL section 9's ends and VERDICTS.json, with 5 new tests; RECEIVED captured again; the dry runs on both routes; MODEL-ATTEMPTS.md and LEDGER.json |  |
+| E030 | shared | effort-of-an-attempt | 2026-12-06T04:04:00Z | 2026-12-06T04:17:00Z | 13.0 | Director | TASK-021: the 20 planned practice attempts P01-P20 (notices N010-N014), each recorded in the ledger as it ended | The attempts' own times are in ATTEMPTS.json |
+| E031 | shared | reusable-tooling | 2026-12-06T04:17:00Z | 2026-12-06T04:18:56Z | 1.9 | Director | TASK-021/022: checks/account.py (the account from the raw records, the archive in two places, the scan) and checks/workload.py (the workload, the limits of a measured attempt, the pilot's plan); ATTEMPTS.md, WORKLOAD.md, PILOT-PLAN.json |  |
 
 Totals in minutes, by route and category (computed from the entries):
 
@@ -62,5 +64,5 @@ Totals in minutes, by route and category (computed from the entries):
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ontokin | 0.0 | 7.0 | 0.0 | 0.0 | 0.0 | 7.0 |
 | blender | 4.6 | 3.4 | 0.0 | 0.0 | 0.0 | 8.0 |
-| shared | 65.1 | 8.4 | 0.0 | 0.0 | 30.8 | 104.3 |
+| shared | 67.0 | 8.4 | 0.0 | 13.0 | 30.8 | 119.2 |
 <!-- effort-table:end -->
