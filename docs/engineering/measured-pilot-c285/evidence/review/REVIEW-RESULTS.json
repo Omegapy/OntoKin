@@ -1561,5 +1561,70 @@
    "what": "the script checks what its record says, within limits the record does not state: the sessions are those the operator names (the reviewer found no other in the window); a call 'opens a reserved path' only for file tools, so Bash calls naming the pattern are cleared by the Director's own notes; terms are whole texts, lines of at least 24 characters and row strings of at least 16, so a partial or reformatted read would not be found. The content search is what bounds exposure, and it found nothing."
   }
  ],
- "acceptance": "accepted on condition that F1 and F2 are corrected; both are corrections of records and change no verdict, count, interval or outcome"
+ "acceptance": "accepted on condition that F1 and F2 are corrected; both are corrections of records and change no verdict, count, interval or outcome",
+ "further_reading": {
+  "record": "REREAD.md",
+  "revision_read": "55b1cff1b9beb35ef8d04067ecf39a32bddba8fc",
+  "read": [
+   "evidence/review/RESPONSE.md",
+   "git diff 262123a2 55b1cff1 -- docs/engineering/measured-pilot-c285 (including a4bc8694 and 6f2a232b)",
+   "REQUIREMENTS-AUDIT.md: REQ-011 line 6, REQ-017 line 4, REQ-024 line 4"
+  ],
+  "runs": [
+   {
+    "utc": [
+     "2026-12-06T23:16:13Z",
+     "2026-12-06T23:16:17Z"
+    ],
+    "what": "records/claim_search.py",
+    "exit": 0,
+    "result": "18 files, 96 hits, 0 unjudged"
+   },
+   {
+    "utc": [
+     "2026-12-06T23:16:13Z",
+     "2026-12-06T23:16:17Z"
+    ],
+    "what": "checks/test_scope_tools.py -v",
+    "exit": 1,
+    "result": "12 tests, 1 failure (test_audit_check_finds_no_line_without_a_verdict: REQ-024 line 4 cites evidence/CHECKS.json, missing), 0 skipped"
+   },
+   {
+    "utc": [
+     "2026-12-06T23:16:32Z",
+     "2026-12-06T23:16:35Z"
+    ],
+    "what": "verify_reorganization.py; tools/chat_workflow.py check",
+    "exit": "1 (same single TRD link failure as at the candidate); 0"
+   }
+  ],
+  "findings_state": {
+   "F1": "closed",
+   "F2": "closed",
+   "F3": "closed",
+   "F4": "closed",
+   "F5": "answered without a change (advisory)",
+   "F6": "closed",
+   "F7": "closed",
+   "F8": "closed"
+  },
+  "audit_verdicts": {
+   "REQ-011 line 6": "not met: right",
+   "REQ-017 line 4": "not met: right",
+   "REQ-024 line 4": "not met: right (the stricter reading of a 13-minute review as a long run; its cited record CHECKS.json does not exist yet, N2)"
+  },
+  "new_findings": [
+   {
+    "id": "N1",
+    "severity": "advisory",
+    "what": "REPORT.md section 11 'During the run', MEASURED-ATTEMPTS.md's last paragraph and the audit's notes on REQ-011 line 6 and REQ-003 line 5 list three scripts and the reviewer's brief; the session record also shows the after-run script written at 22:37:05Z in the session's scratch directory"
+   },
+   {
+    "id": "N2",
+    "severity": "advisory",
+    "what": "REQUIREMENTS-AUDIT.md REQ-024 line 4 cites evidence/CHECKS.json, absent at 55b1cff1; checks/test_scope_tools.py fails 1 of 12 on it"
+   }
+  ],
+  "acceptance": "accepted"
+ }
 }
