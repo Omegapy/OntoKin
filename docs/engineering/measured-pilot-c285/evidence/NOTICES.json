@@ -1,0 +1,58 @@
+{
+ "schema": "ontokin.c285.notices/1",
+ "task": "TASK-014",
+ "requirements": [
+  "REQ-011"
+ ],
+ "notice": {
+  "at_utc": "2026-12-06T19:06:42Z",
+  "form": "a message of its own in the session; the owner's question dialog followed it in the same turn",
+  "text": "Notice of the start of C285's measured run (TASK-014, REQ-011). What runs: the 60 measured attempts of the frozen pilot, the ten scored variants three times on both routes (OntoKin's ontokin.author/0.2 and direct Blender/Python), in PILOT-PLAN.json's order, each through the frozen runner with --measured, claude-opus-5-5 at effort medium and the kept client 2.1.332, under the frozen limits. One driver starts them one after another under caffeinate, from the clean committed checkout 0d911ad3 plus the notice record. How long: about 29 minutes and 7,949,313 counted tokens by the estimate from practice; the upper bound is about 11 hours and 74,104,740 counted tokens. Both are estimates, input is not capped, and neither is a promise. What is ready: the freeze check passes with the one permitted change; the launch check passed on both routes (two practice attempts, 112,216 counted tokens together); the reservation record shows no reserved content reached a model; the weekly window stands at 7 % used, resetting 2026-12-13. What stops it: client_error, runner_error, a refused launch, an interruption of the host, a stop file, or the end of the working day; the sequence then waits for your recorded decision, and no started attempt is repeated. What needs your decision first: usage credits are enabled on your account. If the plan's allowance ran out mid-run, credits could be charged, and your authorization was for the subscription with no money.",
+  "source_of_the_text": "the message as the session wrote it, reproduced here by its writer; the session record holds the question dialog that followed it (19:06:42Z) but no text block of the notice, so the record cannot confirm its words"
+ },
+ "questions_asked_utc": "2026-12-06T19:06:42Z",
+ "answered_utc": "2026-12-06T21:56:44Z",
+ "decisions": [
+  {
+   "question": "C285 start (REQ-011): do you agree to start the 60 measured attempts now? About 29 minutes by the estimate (upper bound about 11 hours, 74,104,740 counted tokens), run by the driver under caffeinate. It stops at client_error, runner_error, a refused launch or a host interruption, and then waits for your decision.",
+   "options": [
+    "Start now",
+    "Not now"
+   ],
+   "answer": "Start now"
+  },
+  {
+   "question": "C285 usage credits: credits (paid usage beyond the plan) are enabled on your account, with nothing spent. Your authorization covers the run on the subscription with no money. If the plan's allowance ran out mid-run, credits could be charged. What should happen?",
+   "options": [
+    "I turn credits off first",
+    "Leave credits on"
+   ],
+   "answer": "I turn credits off first"
+  },
+  {
+   "question": "C285 end of day: the box is today (America/Denver). Should the driver start no slot after 23:59:59 Denver (06:59:59Z), leaving any remaining slots for your later decision?",
+   "options": [
+    "No slot after 23:59",
+    "Allow past midnight"
+   ],
+   "answer": "No slot after 23:59"
+  }
+ ],
+ "usage_credits": {
+  "decision": "the owner turns usage credits off before the first launch",
+  "observed": [
+   {
+    "at_utc": "2026-12-06T21:57Z",
+    "enabled": true,
+    "note": "after the answer; the run waits until the card shows them off"
+   },
+   {
+    "at_utc": "2026-12-06T22:00Z",
+    "enabled": true,
+    "note": "read again; still enabled, so no launch"
+   }
+  ]
+ },
+ "no_slot_after_utc": "2026-12-07T06:59:59Z",
+ "first_launch_utc": null
+}

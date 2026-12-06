@@ -106,7 +106,10 @@ attempts authorized were used. These are practice, not measurement.
 usage card. The plan shows only weekly windows: all models at 7 % used, resetting at 2026-12-13T03:59:59Z. No
 five-hour window is reported, and the card gives no figure in tokens, so no record says how many counted tokens the
 allowance holds. Usage credits are enabled on the account with a monthly limit and nothing spent; they are put to
-the owner with the notice. The notice and the owner's agreement: not yet recorded.
+the owner with the notice. The notice ([evidence/NOTICES.json](evidence/NOTICES.json)) was given at 19:06:42Z in a message of its own, and the
+owner answered at 21:56:44Z: "Start now"; "I turn credits off first"; "No slot after 23:59". No slot starts after
+2026-12-07T06:59:59Z. The first launch waits until the usage card shows credits off; at 21:57Z and 22:00Z they were
+still enabled.
 
 ## The run
 
