@@ -20,7 +20,9 @@ shows that neither selected assembly is among them. Written before any part is p
   textured surfaces, the service entrance, the connected duct, the Unreal trial and others) and the
   static tray of C198 to C201.
 
-## The search (2026-12-06, about 02:55Z)
+## The search (2026-12-06, 02:21Z)
+
+The search's time is that of the session record; an earlier version of this record gave an estimate, about 02:55Z, that ran ahead of the clock.
 
 Run in the scope's worktree. The requirements document and the plan tracker of this scope are
 excluded, because they name the proposed assemblies.

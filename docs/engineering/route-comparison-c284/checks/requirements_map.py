@@ -56,7 +56,7 @@ TABLE = {
     ("REQ-009", 3): ("TASK-013", [S + "REFERENCE-COMPARISON.md"]),
     ("REQ-009", 4): ("TASK-030", [S + "evidence/review/REVIEW.md"]),
     ("REQ-010", 1): ("TASK-010", [S + "MANIFEST.json"]),
-    ("REQ-010", 2): ("TASK-007", [S + "PROTOCOL.md", S + "evidence/STATEMENT-SEARCH.json"]),
+    ("REQ-010", 2): ("TASK-007", [S + "PROTOCOL.md", S + "evidence/MANIFEST-CHECK.json"]),
     ("REQ-010", 3): ("TASK-013", [S + "REFERENCE-COMPARISON.md"]),
     ("REQ-010", 4): ("TASK-030", [S + "evidence/review/REVIEW.md"]),
     ("REQ-011", 1): ("TASK-015", [S + "evidence/BOUNDARY.json"]),

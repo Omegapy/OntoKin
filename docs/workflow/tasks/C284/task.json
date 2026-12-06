@@ -290,7 +290,7 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/OWNER-DECISIONS.md"
       ],
@@ -304,7 +304,9 @@
       "verification": [
         "OWNER-DECISIONS.md read against the session's messages, and its commit compared with the first attempt's recorded start and the first long run's start."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/OWNER-DECISIONS.md"
+      ]
     },
     {
       "id": "TASK-003",
@@ -318,7 +320,7 @@
         "TASK-001",
         "TASK-002"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "STATUS.md",
         "docs/workflow/CURRENT.json",
@@ -341,7 +343,9 @@
         "git show --stat of the opening commit, and git ls-remote after the push.",
         ".venv/bin/python tools/doctor_local.py in the new worktree."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/OPENING.md"
+      ]
     },
     {
       "id": "TASK-004",
@@ -355,7 +359,7 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/evidence/BASELINE.json",
         "docs/engineering/route-comparison-c284/REUSE.md",
@@ -373,7 +377,12 @@
       "verification": [
         "The baseline script run twice with equal results, and C283's regenerate.py run at the base revision."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/evidence/BASELINE.json",
+        "docs/engineering/route-comparison-c284/checks/preservation.py",
+        "docs/engineering/route-comparison-c284/OPENING.md",
+        "docs/engineering/route-comparison-c284/REUSE.md"
+      ]
     },
     {
       "id": "TASK-005",
@@ -387,7 +396,7 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/EFFORT.md",
         "docs/engineering/route-comparison-c284/evidence/EFFORT.json",
@@ -409,7 +418,12 @@
       "verification": [
         "The requirements map script, run on the committed map."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/EFFORT.md",
+        "docs/engineering/route-comparison-c284/evidence/EFFORT.json",
+        "docs/engineering/route-comparison-c284/REPAIRS.md",
+        "docs/engineering/route-comparison-c284/REQUIREMENTS-MAP.json"
+      ]
     },
     {
       "id": "TASK-006",
@@ -422,7 +436,7 @@
         "TASK-004",
         "TASK-005"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/SELECTION.md",
         "docs/engineering/route-comparison-c284/FAMILIARITY.md"
@@ -440,7 +454,10 @@
         "The familiarity search, run again from its recorded commands.",
         "git log of the scope's branch, read for the order of the two records and the first prepared part."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/SELECTION.md",
+        "docs/engineering/route-comparison-c284/FAMILIARITY.md"
+      ]
     },
     {
       "id": "TASK-007",
@@ -456,7 +473,7 @@
       "depends_on": [
         "TASK-006"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/PROTOCOL.md",
         "docs/engineering/route-comparison-c284/APPLICABILITY.md"
@@ -473,7 +490,10 @@
       "verification": [
         "A search of the earlier comparison's records for the new identifiers, and a reading of the protocol's tables against REQ-010 to REQ-012."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/PROTOCOL.md",
+        "docs/engineering/route-comparison-c284/APPLICABILITY.md"
+      ]
     },
     {
       "id": "TASK-008",
@@ -486,7 +506,7 @@
       "depends_on": [
         "TASK-007"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/DECISION-RULE.md",
         "docs/engineering/route-comparison-c284/ANALYSIS-SPEC.md"
@@ -503,7 +523,10 @@
       "verification": [
         "The record read against the acceptance lines of REQ-022, and its commit compared with the ledger of TASK-020."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/DECISION-RULE.md",
+        "docs/engineering/route-comparison-c284/ANALYSIS-SPEC.md"
+      ]
     },
     {
       "id": "TASK-009",
@@ -517,7 +540,7 @@
         "TASK-006",
         "TASK-007"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/route-comparison-c284/assemblies/workbench/SPEC.md",
         "docs/engineering/route-comparison-c284/assemblies/lamp-post/SPEC.md"
@@ -533,7 +556,12 @@
       "verification": [
         "A script that checks that every part and dimension named by a task declaration exists in its specification."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/assemblies/workbench/SPEC.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/SPEC.md",
+        "docs/engineering/route-comparison-c284/assemblies/geometry.py",
+        "docs/engineering/route-comparison-c284/evidence/MANIFEST-CHECK.json"
+      ]
     },
     {
       "id": "TASK-010",
@@ -549,12 +577,52 @@
       "depends_on": [
         "TASK-009"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks",
-        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks",
         "docs/engineering/route-comparison-c284/MANIFEST.json",
-        "docs/engineering/route-comparison-c284/checks/manifest.py"
+        "docs/engineering/route-comparison-c284/checks/manifest.py",
+        "docs/engineering/route-comparison-c284/assemblies/write_tasks.py",
+        "docs/engineering/route-comparison-c284/tasks/SYSTEM.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P1/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P1/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P2/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P2/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P3/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P3/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P4/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P4/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P5/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/practice/LP-P5/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S1/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S1/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S2/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S2/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S3/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S3/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S4/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S4/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S5/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/lamp-post/tasks/reserved/LP-S5/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P1/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P1/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P2/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P2/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P3/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P3/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P4/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P4/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P5/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/practice/WB-P5/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S1/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S1/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S2/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S2/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S3/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S3/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S4/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S4/statement.md",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S5/declaration.json",
+        "docs/engineering/route-comparison-c284/assemblies/workbench/tasks/reserved/WB-S5/statement.md"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/assemblies/workbench/tasks",
@@ -571,7 +639,12 @@
         "The manifest check: hashes, disjoint lists, the table of kinds, and each scored variant against the practice case of its kind.",
         "A search of the statements for marks of the expected outcome and for solution text."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/engineering/route-comparison-c284/MANIFEST.json",
+        "docs/engineering/route-comparison-c284/checks/manifest.py",
+        "docs/engineering/route-comparison-c284/assemblies/write_tasks.py",
+        "docs/engineering/route-comparison-c284/evidence/MANIFEST-CHECK.json"
+      ]
     },
     {
       "id": "TASK-011",
@@ -1338,7 +1411,7 @@
     "evidence": []
   },
   "next_action": "TASK-003 to TASK-005: the worktree with its environment, the scope issue, the preservation baseline, the reuse record, the effort and repairs records and the requirements map; then PHASE-002.",
-  "scope_issue": null,
+  "scope_issue": "https://github.com/Omegapy/OntoKin/issues/318",
   "sources": {
     "requirements": {
       "id": "TRD-20261205-8DCFA7C1",
@@ -1399,13 +1472,13 @@
     {
       "item": "Selection for execution (REQ-001, DEC-003)",
       "asked": "On 2026-12-05 (America/Denver), after the plan became ready at revision 3",
-      "answer": "The owner's instruction 'execute Implementation_Plans/Plan_runnable-comparison-with-direct-blender-python-on-unfamiliar_2026-12-06_F7AFD82A/PLAN.md', at about 02:00Z on 2026-12-06",
+      "answer": "The owner's instruction 'execute Implementation_Plans/Plan_runnable-comparison-with-direct-blender-python-on-unfamiliar_2026-12-06_F7AFD82A/PLAN.md', at 02:03:11Z on 2026-12-06 (the session record)",
       "record": "docs/workflow/tasks/C284/REQUIREMENTS.md"
     },
     {
       "item": "The one message of TASK-002 (REQ-019, REQ-030)",
       "asked": "2026-12-05 (America/Denver), after the startup report and before any change",
-      "answer": "Authorize (Recommended); Mac internal disk (Recommended); Approve with notices (Recommended), at about 02:08Z on 2026-12-06",
+      "answer": "Authorize (Recommended); Mac internal disk (Recommended); Approve with notices (Recommended), at 02:08:11Z on 2026-12-06 (the session record)",
       "record": "docs/engineering/route-comparison-c284/OWNER-DECISIONS.md"
     }
   ],
@@ -1422,6 +1495,6 @@
     }
   ],
   "integrations": [],
-  "opening_commit": null,
+  "opening_commit": "6baa9228",
   "learning_closeout": null
 }

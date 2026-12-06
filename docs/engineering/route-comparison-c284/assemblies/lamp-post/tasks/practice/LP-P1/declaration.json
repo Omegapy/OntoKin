@@ -1,0 +1,209 @@
+{
+ "schema": "ontokin.c284.declaration/1",
+ "task": "LP-P1",
+ "assembly": "lamp-post",
+ "kind": "construction",
+ "start": "empty",
+ "request": {
+  "kind": "construction",
+  "add": [
+   "base",
+   "pole",
+   "crossbar",
+   "lantern_middle"
+  ]
+ },
+ "named_dimensions_after": {
+  "pole_height": 3000.0,
+  "crossbar_length": 1200.0,
+  "pole_radius": 50.0,
+  "lantern_radius": 90.0,
+  "base_radius": 180.0,
+  "base_height": 120.0,
+  "crossbar_size": 60.0,
+  "lantern_height": 220.0,
+  "lantern_margin": 100.0
+ },
+ "derived_after": {
+  "crossbar_elevation": 3120.0,
+  "mount": 3180.0,
+  "station": 500.0
+ },
+ "expected_parts": {
+  "base": {
+   "class": "base",
+   "place": [
+    0.0,
+    60.0,
+    0.0
+   ],
+   "bounds": [
+    [
+     -180.0,
+     0.0,
+     -180.0
+    ],
+    [
+     180.0,
+     120.0,
+     180.0
+    ]
+   ],
+   "base_bounds": [
+    [
+     -180.0,
+     0.0,
+     -180.0
+    ],
+    [
+     180.0,
+     0.0,
+     180.0
+    ]
+   ],
+   "values": {
+    "radius": 180.0,
+    "height": 120.0
+   }
+  },
+  "pole": {
+   "class": "pole",
+   "place": [
+    0.0,
+    1620.0,
+    0.0
+   ],
+   "bounds": [
+    [
+     -50.0,
+     120.0,
+     -50.0
+    ],
+    [
+     50.0,
+     3120.0,
+     50.0
+    ]
+   ],
+   "base_bounds": [
+    [
+     -50.0,
+     120.0,
+     -50.0
+    ],
+    [
+     50.0,
+     120.0,
+     50.0
+    ]
+   ],
+   "values": {
+    "radius": 50.0,
+    "length": 3000.0,
+    "elevation": 120.0
+   }
+  },
+  "crossbar": {
+   "class": "crossbar",
+   "place": [
+    0.0,
+    3150.0,
+    0.0
+   ],
+   "bounds": [
+    [
+     -30.0,
+     3120.0,
+     -600.0
+    ],
+    [
+     30.0,
+     3180.0,
+     600.0
+    ]
+   ],
+   "base_bounds": [
+    [
+     -30.0,
+     3120.0,
+     -600.0
+    ],
+    [
+     30.0,
+     3120.0,
+     600.0
+    ]
+   ],
+   "values": {
+    "length": 1200.0,
+    "size": 60.0,
+    "elevation": 3120.0
+   }
+  },
+  "lantern_middle": {
+   "class": "lantern",
+   "place": [
+    0.0,
+    3290.0,
+    0.0
+   ],
+   "bounds": [
+    [
+     -90.0,
+     3180.0,
+     -90.0
+    ],
+    [
+     90.0,
+     3400.0,
+     90.0
+    ]
+   ],
+   "base_bounds": [
+    [
+     -54.0,
+     3180.0,
+     -54.0
+    ],
+    [
+     54.0,
+     3180.0,
+     54.0
+    ]
+   ],
+   "values": {
+    "radius": 90.0,
+    "height": 220.0,
+    "mount": 3180.0,
+    "station": 500.0,
+    "side": 0
+   }
+  }
+ },
+ "must_exist": [
+  "base",
+  "pole",
+  "crossbar",
+  "lantern_middle"
+ ],
+ "must_be_absent": [
+  "lantern_minus_z",
+  "lantern_plus_z"
+ ],
+ "must_change": [
+  "base",
+  "pole",
+  "crossbar",
+  "lantern_middle"
+ ],
+ "must_stay": [],
+ "must_keep_identity": [],
+ "replacement": null,
+ "recovery": null,
+ "tolerance": {
+  "place_mm": 0.5,
+  "bounds_mm": 0.5,
+  "unchanged_bounds_mm": 0.05
+ },
+ "parts_identified_by": "component class and place (the centre of the delivered bounds), never by name"
+}

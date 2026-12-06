@@ -6,12 +6,12 @@ report, and each answer is recorded here and committed before the action that it
 
 ## Selection for execution (REQ-001, DEC-003)
 
-On 2026-12-05 (America/Denver), at about 02:00Z on 2026-12-06, the owner instructed: "execute
+On 2026-12-05 (America/Denver), at 02:03:11Z on 2026-12-06 (the session record; an earlier version said about 02:00Z), the owner instructed: "execute
 Implementation_Plans/Plan_runnable-comparison-with-direct-blender-python-on-unfamiliar_2026-12-06_F7AFD82A/PLAN.md",
 the ready plan at revision 3. That instruction is the selection. The approvals of the requirements
 document and of the plan ("I approve", both on 2026-12-05) were not.
 
-## The one message of TASK-002 (2026-12-05 America/Denver; answered at about 02:08Z on 2026-12-06)
+## The one message of TASK-002 (2026-12-05 America/Denver; answered at 02:08:11Z on 2026-12-06, by the session record)
 
 The session put three questions to the owner in one message, after the startup report and before
 any change. The owner chose the offered first answer for each.

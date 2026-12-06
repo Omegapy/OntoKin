@@ -4,7 +4,7 @@ TASK-001 and TASK-004 of PLAN-20261206-F7AFD82A; REQ-001, REQ-003, REQ-004 and R
 
 ## Selection and order
 
-- The owner's instruction to execute the ready plan came at about 02:00Z on 2026-12-06 (2026-12-05
+- The owner's instruction to execute the ready plan came at 02:03:11Z on 2026-12-06 (the session record; an earlier version said about 02:00Z) (2026-12-05
   in America/Denver). Before it, no task record, branch, worktree, issue or pull request of C284
   existed: `docs/workflow/tasks/` held no C284, `docs/engineering/` named no C284, and neither the
   clone nor the remote had a branch naming it (startup report of the session; `git ls-remote --heads

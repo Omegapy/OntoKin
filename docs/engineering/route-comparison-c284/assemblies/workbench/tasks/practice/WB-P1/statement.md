@@ -1,0 +1,3 @@
+The workbench design holds the workbench's named dimensions and derived values, but none of its parts yet. Add the top and the four legs. The top covers the workbench's full length and depth, with its upper face at the workbench's height. One leg stands at each corner under the top, inset from the top's edges by the workbench's inset. Size and place every part from the workbench's named dimensions and derived values, so that the parts follow them. Name the parts as you like.
+
+The workbench's frame: Y is up, X runs along its length, Z along its depth, and the origin is on the floor at its centre. Its front is the +Z side; seen from the front, left is -X.

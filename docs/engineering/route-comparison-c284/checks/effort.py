@@ -2,11 +2,13 @@
 """Add an entry to C284's effort record, or render it (TASK-005, DEC-020, REQ-017).
 
     .venv/bin/python -I -B docs/engineering/route-comparison-c284/checks/effort.py add ID ROUTE CATEGORY START END WHO "WORK" ["NOTE"]
+    .venv/bin/python -I -B docs/engineering/route-comparison-c284/checks/effort.py correct ID START END "REASON"
     .venv/bin/python -I -B docs/engineering/route-comparison-c284/checks/effort.py render
 
 evidence/EFFORT.json is the canonical list; ``render`` rewrites the table and the totals between the markers of
 EFFORT.md. START and END are UTC times (YYYY-MM-DDTHH:MM:SSZ). ROUTE is ontokin, blender or shared. CATEGORY is one
-of the four categories or ``review-records-administration``.
+of the four categories or ``review-records-administration``. ``correct`` changes an entry's times and keeps the
+earlier times with the reason in the entry's ``corrected_from`` list, which the table shows in the entry's note.
 """
 from __future__ import annotations
 
@@ -38,8 +40,11 @@ def render() -> None:
         m = minutes(e)
         totals.setdefault(e["route"], {}).setdefault(e["category"], 0.0)
         totals[e["route"]][e["category"]] += m
+        note = e.get("note", "")
+        for c in e.get("corrected_from", []):
+            note += (" " if note else "") + f"Corrected from {c['start']} to {c['end']}: {c['reason']}"
         rows.append(f"| {e['id']} | {e['route']} | {e['category']} | {e['start']} | {e['end']} | {m} | {e['who']} | "
-                    f"{e['work']} | {e.get('note', '')} |")
+                    f"{e['work']} | {note} |")
     rows += ["", "Totals in minutes, by route and category (computed from the entries):", "",
              "| Route | " + " | ".join(CATEGORIES) + " | All |", "| --- |" + " ---: |" * (len(CATEGORIES) + 1)]
     for r in ROUTES:
@@ -64,6 +69,14 @@ def main() -> int:
             e["note"] = note[0]
         assert minutes(e) >= 0
         data["entries"].append(e)
+        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    elif sys.argv[1] == "correct":
+        _, _, eid, start, end, reason = sys.argv
+        data = json.loads(DATA.read_text())
+        (e,) = [x for x in data["entries"] if x["id"] == eid]
+        e.setdefault("corrected_from", []).append({"start": e["start"], "end": e["end"], "reason": reason})
+        e["start"], e["end"] = start, end
+        assert minutes(e) >= 0
         DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
     render()
     return 0

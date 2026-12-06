@@ -1,0 +1,3 @@
+The lamp post design holds the lamp post's named dimensions and derived values, but none of its parts yet. Add the base, the pole, the crossbar and the middle lantern. The base stands on the floor, the pole stands on the base, the crossbar lies on the pole's top, running along Z and centred on the pole, and the middle lantern stands on the crossbar above the pole. Size and place every part from the lamp post's named dimensions and derived values, so that the parts follow them. Name the parts as you like.
+
+The lamp post's frame: Y is up, the pole stands on the Y axis, the crossbar runs along Z, and the origin is on the floor at the pole's axis.

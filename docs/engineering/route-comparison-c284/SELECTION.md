@@ -26,7 +26,9 @@ An assembly is selected only if all of these hold:
 Together the selected assemblies should use both kinds of geometry of `parametric-0.1` (lofts and
 solids of revolution).
 
-## The probe (2026-12-06, about 02:40Z to 03:05Z; scratch only)
+## The probe (2026-12-06, 02:20Z to 02:22Z; scratch only)
+
+The probe's times are those of the session record; an earlier version of this record gave an estimate, 02:40Z to 03:05Z, that ran ahead of the clock.
 
 - **OntoKin route.** A scratch project with a flat-faced leg (a `section_loft` of two rectangular
   sections, placed by sign parameters along X and Z) and a lantern (a `revolve` of six knots at 48

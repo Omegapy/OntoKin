@@ -16,8 +16,8 @@ carry the TRD's acceptance lines (DEC-001), and `task.json` lists them under `pl
   its `trd_done` record.
 - **Plan.** The owner approved the plan at revision 1 with DEC-001 to DEC-020 as written: "I
   approve". Revision 2 records that approval and revision 3 is the ready record.
-- **Selection for execution (REQ-001, DEC-003).** On 2026-12-05 (America/Denver), at about
-  02:00Z on 2026-12-06, the owner instructed: "execute
+- **Selection for execution (REQ-001, DEC-003).** On 2026-12-05 (America/Denver), at
+  02:03:11Z on 2026-12-06 (the session record; the opening said about 02:00Z), the owner instructed: "execute
   Implementation_Plans/Plan_runnable-comparison-with-direct-blender-python-on-unfamiliar_2026-12-06_F7AFD82A/PLAN.md".
   No task record, branch, worktree, issue or pull request existed for this scope before that.
 - **The one message of TASK-002.** The model, its settings, the client, the practice allowance and
