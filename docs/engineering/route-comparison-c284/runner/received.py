@@ -223,6 +223,10 @@ def main(argv=None) -> int:
                                                    capture_output=True, text=True).stdout.splitlines(),
               "how": "the runner's preparation, command and environment, with ANTHROPIC_BASE_URL pointed at C274's local "
                      "recorder and a placeholder key; the recorder answers with one card call and then 'done'",
+              # The search is sensitive: each marker, planted in a request outside the given texts, is found.
+              "marker_search_sensitive": all(markers({"messages": [{"role": "user", "content": f"x {m} y"}]}, ["x"]) == [m]
+                                             or m in markers({"messages": [{"role": "user", "content": f"x {m} y"}]}, ["x"])
+                                             for m in MARKERS),
               "captures": rows}
     text = label(json.dumps(record, indent=1, ensure_ascii=False)) + "\n"
     (out / "RECEIVED.json").write_text(text, encoding="utf-8")
