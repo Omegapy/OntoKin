@@ -904,9 +904,12 @@
         "TASK-007",
         "TASK-010"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/route-comparison-c284/scorer"
+        "docs/engineering/route-comparison-c284/scorer/scorer.py",
+        "docs/engineering/route-comparison-c284/scorer/glb_reader.py",
+        "docs/engineering/route-comparison-c284/scorer/test_scorer.py",
+        "docs/engineering/route-comparison-c284/evidence/SCORER-UNIT-TESTS.log"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/scorer"
@@ -918,7 +921,9 @@
       "verification": [
         "The scorer's unit tests with the wrong-artifact controls, with -v."
       ],
-      "evidence": []
+      "evidence": [
+        "scorer/test_scorer.py at 9bfe8a6a, -v: 20 tests OK (evidence/SCORER-UNIT-TESTS.log). The reader refuses a file that is not a GLB, a wrong version or length, wrong chunks, positions that are not dense float vectors, an external buffer, two parents and a cycle, and applies translation, scale, matrix, rotation and parents. The scorer passes correct results of eight practice tasks on both routes' carriers whatever the names; fails a wrong class, a place beyond 0.5 mm, bounds beyond 0.5 mm, a missing or unexpected part, a changed or swapped or repeated key, a part that must stay with changed values or bounds beyond 0.05 mm, a duplicate beside a replacement, a shifted sibling (listed one by one), an invalid accepted state and a missing correction; reports no state, an absent or unreadable GLB and an OntoKin state without its sidecar as missing, and a start with no expected part as inconclusive; reads the interface's structured refusal as the route's; imports no image, previewer or route."
+      ]
     },
     {
       "id": "TASK-017",
@@ -933,10 +938,12 @@
         "TASK-012",
         "TASK-016"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/route-comparison-c284/scorer/practice-examples",
-        "docs/engineering/route-comparison-c284/evidence/SCORER-TESTS.json"
+        "docs/engineering/route-comparison-c284/scorer/practice-examples/EXAMPLES.json",
+        "docs/engineering/route-comparison-c284/scorer/practice_examples.py",
+        "docs/engineering/route-comparison-c284/evidence/SCORER-TESTS.json",
+        "docs/engineering/route-comparison-c284/evidence/NOTICES.json"
       ],
       "planned_targets": [
         "docs/engineering/route-comparison-c284/scorer/practice-examples",
@@ -950,7 +957,10 @@
         "The scorer tests, run again from the committed examples.",
         "The record's commit compared with the ledger of TASK-020."
       ],
-      "evidence": []
+      "evidence": [
+        "Run N006 at 9bfe8a6a (nothing uncommitted in the scope): 16 examples of REQ-013 on WB-P1/P4/P5 and LP-P1/P4/P5, each on both routes through the route's own server by a scripted client, 32 cases, all as declared (evidence/SCORER-TESTS.json): both name variants accepted; the correct replacement accepted with each sibling listed as kept; the shifted sibling failed on identity ('must stay, changed values, bounds by 5.000 mm' / '10.000 mm'); the duplicate failed on correctness ('an unexpected part of class leg/lantern'); the correct recovery accepted with mechanism 'route'; the invalid accepted state failed on recovery ('state 1: part ... with extent below 0.1 mm'), that state made from the delivered GLB because both routes refuse the value (marked synthetic in the record); the missing correction failed on recovery ('the corrected state was not reached').",
+        "No example is a scored variant or derived from one: the generator asserts each task is in the practice set. The record is committed before any practice attempt; TASK-020's ledger will compare its commit with the first attempt's recorded start."
+      ]
     },
     {
       "id": "TASK-018",
@@ -1477,7 +1487,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-016/017: the scorer's unit tests with wrong-artifact controls, and SCORER-TESTS.json with practice examples on both routes, committed before the first practice attempt; then TASK-018: REFERENCES.json for all 20 tasks on both routes.",
+  "next_action": "TASK-018: REFERENCES.json for all 20 tasks on both routes (the scored variants by their scripted reference only), with the scorer's four verdicts and the measures of REQ-016; then TASK-019 (measures) and TASK-020 (practice attempts, after the decision rule's first part is committed).",
   "scope_issue": "https://github.com/Omegapy/OntoKin/issues/318",
   "sources": {
     "requirements": {

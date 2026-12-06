@@ -20,7 +20,7 @@ of its own. No measured attempt is made here, and no scored variant is given to 
 | The equivalence of the routes | `REFERENCE-COMPARISON.md`, `checks/start_states.py`, `checks/worked_solutions.py` |
 | The runner | `runner/run_attempt.py`, with its tests in `runner/test_run_attempt.py` |
 | The access boundary and what a thread receives | `runner/test_boundary.py`, `runner/received.py`, `RECEIVED.md` |
-| The scorer and its GLB reader | `scorer/scorer.py`, `scorer/glb_reader.py` |
+| The scorer and its GLB reader | `scorer/scorer.py`, `scorer/glb_reader.py`; their unit tests `scorer/test_scorer.py`; the named practice examples `scorer/practice-examples/EXAMPLES.json` and their scripted client `scorer/practice_examples.py` |
 | The records: owner decisions, effort, reuse, notices and evidence | `OWNER-DECISIONS.md`, `EFFORT.md`, `REUSE.md`, `evidence/` |
 
 ## The runner: one command for both routes
@@ -78,3 +78,5 @@ All the commands run from the checkout's root.
 | The runner, with stand-ins for the client | `TMPDIR=… .venv/bin/python -B -m unittest -v docs/engineering/route-comparison-c284/runner/test_run_attempt.py` |
 | The access boundary, on both routes (`evidence/BOUNDARY.json`) | `TMPDIR=… .venv/bin/python -B -m unittest -v docs/engineering/route-comparison-c284/runner/test_boundary.py`; `--record FILE` writes the record |
 | What a thread receives (`RECEIVED.md`, `evidence/RECEIVED.json`) | `TMPDIR=… .venv/bin/python -B docs/engineering/route-comparison-c284/runner/received.py --out NEW_DIR --record FILE` |
+| The scorer and its reader, with wrong artifacts (`evidence/SCORER-UNIT-TESTS.log`) | `.venv/bin/python -I -B docs/engineering/route-comparison-c284/scorer/test_scorer.py -v` |
+| The scorer's named tests on practice examples of both routes (`evidence/SCORER-TESTS.json`) | `TMPDIR=… .venv/bin/python -B docs/engineering/route-comparison-c284/scorer/practice_examples.py --out NEW_DIR --record FILE` |
