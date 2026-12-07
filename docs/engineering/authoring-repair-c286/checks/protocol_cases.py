@@ -96,6 +96,7 @@ def child(observations: Path) -> int:
             seen["current"] = None
 
     suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"), pattern=PATTERN, top_level_dir=str(ROOT / "tests"))
+    every = [t.id() for t in _tests(suite)]  # before the run: a suite lets go of each test once it has run
     runner = unittest.TextTestRunner(verbosity=2, resultclass=Result)
     result = runner.run(suite)
     outcomes = {}
@@ -105,7 +106,6 @@ def child(observations: Path) -> int:
         outcomes[test.id()] = "ERROR"
     for test, reason in result.skipped:
         outcomes[test.id()] = f"skipped: {reason}"
-    every = [t.id() for t in _tests(suite)]
     observations.write_text(json.dumps({"tests": every, "outcomes": outcomes, "traffic": seen["cases"],
                                         "ran": result.testsRun}), encoding="utf-8")
     return 0 if result.wasSuccessful() else 1
@@ -186,7 +186,7 @@ def main(argv=None) -> int:
         parser.error("--log is required")
     sys.path.insert(0, str(ROOT))
     from ontokin.authoring import INTERFACE_ID, interface_code_sha256, registry
-    observations = args.log.with_suffix(".observed.json")
+    observations = args.log.resolve().with_suffix(".observed.json")
     started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     began = time.monotonic()
     run = subprocess.run([str(ROOT / ".venv/bin/python"), "-B", str(Path(__file__).resolve()), "--child",
