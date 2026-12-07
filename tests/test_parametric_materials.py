@@ -120,7 +120,7 @@ class ExteriorSubset(unittest.TestCase):
         "chrome": ((0.9, 0.9, 0.92, 1.0), 1.0, 0.15),
     }
     HELP = {
-        "paint": "paint (the car's paint parameter; 0, 0.35)",
+        "paint": "paint (the project's paint color; 0, 0.35)",
         "glass": "glass (rgba(0.04, 0.06, 0.08, 1); 0, 0.05",
         "lamp-clear": "lamp-clear (rgba(0.92, 0.92, 0.86, 1); 0, 0.1)",
         "lamp-red": "lamp-red (rgba(0.7, 0.05, 0.04, 1); 0, 0.15)",

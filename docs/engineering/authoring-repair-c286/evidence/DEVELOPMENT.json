@@ -1,0 +1,665 @@
+{
+ "record": "C286 TASK-018: the development round on the practice cases through ontokin.author/0.3, with the two further attempts of TASK-021 after D12",
+ "note": "Development figures (DEC-012): the practice cases are development fixtures, the attempts tuned the interface, and no figure here enters an exit figure. The exit limits stand beside the medians only for reference.",
+ "code_revision": "de223570e931ff37d8c006acbeb3a06dad64b3ba",
+ "ledger": "../OntoKin-local/c286/run/LEDGER.json (outside every checkout)",
+ "ledger_counts": {
+  "development_started": 16,
+  "development_remaining": 4,
+  "after_started": 30,
+  "after_remaining": 0,
+  "second_started": 0,
+  "second_remaining": 30,
+  "launches": 46,
+  "launches_without_attempt": 0,
+  "launches_unresolved": 0,
+  "further_launches_remaining": 6,
+  "counted_tokens": 1191756,
+  "counted_tokens_unreported": 0,
+  "ceiling_counted_tokens": 12000000,
+  "counted_tokens_remaining": 10808244
+ },
+ "stops": [],
+ "breakdown": "../OntoKin-local/c286/checks/breakdown-development-3.json",
+ "attempts": [
+  {
+   "id": "D01",
+   "task": "WB-P1",
+   "kind": "construction",
+   "end": "model_ended",
+   "repository_revision": "539dd8324ab6480d211c32805415117a93b6c059",
+   "tracked_changes": false,
+   "successful_by_the_frozen_scorer": true,
+   "seconds": 15.3,
+   "model_requests": 5,
+   "context_first_request": 3020,
+   "context_last_request": 9166,
+   "tool_calls": 6,
+   "calls_by_tool": {
+    "card": 1,
+    "components": 1,
+    "design": 1,
+    "help": 2,
+    "instantiate": 1
+   },
+   "calls_that_read": 5,
+   "calls_that_change_or_submit": 1,
+   "refusals": 0,
+   "errors_by_code": {},
+   "counted_tokens": 32630,
+   "counted_tokens_in_the_ledger": 32630,
+   "read": "card, design, components, help parametric, help construction, then one instantiate of the top and four legs; accepted at once. Two help reads before the change.",
+   "repair": "None: the construction came in one change, and its figure stood below the limit of its kind.",
+   "raw_sha256": {
+    "calls.json": "85b18ec49175e71a0524471376ad482279d4bf09f154b526490c57cf157bbbf5",
+    "stream.jsonl": "030a873dfb4a4afbfe2ddc13fa99900ddcd82263ee6b7646b9723f5991f02a7e",
+    "ATTEMPT-RECORD.json": "380fb5a674a184bb2d80fa6193c4056a154e12c4947bc8906d5f4200b5846fe3"
+   }
+  },
+  {
+   "id": "D02",
+   "task": "WB-P2",
+   "kind": "local-edit",
+   "end": "model_ended",
+   "repository_revision": "539dd8324ab6480d211c32805415117a93b6c059",
+   "tracked_changes": false,
+   "successful_by_the_frozen_scorer": true,
+   "seconds": 4.94,
+   "model_requests": 3,
+   "context_first_request": 2932,
+   "context_last_request": 6718,
+   "tool_calls": 3,
+   "calls_by_tool": {
+    "card": 1,
+    "design": 1,
+    "edit": 1
+   },
+   "calls_that_read": 2,
+   "calls_that_change_or_submit": 1,
+   "refusals": 0,
+   "errors_by_code": {},
+   "counted_tokens": 16282,
+   "counted_tokens_in_the_ledger": 16282,
+   "read": "card, design, one edit; accepted.",
+   "repair": "None: three calls.",
+   "raw_sha256": {
+    "calls.json": "424e71bfcf8e5a6567c8c692288a9c35a87daf3edf23df9a29a546e4da24ab64",
+    "stream.jsonl": "f0564b32776d72e346acbc292fce13d2c9f4297a838faf85a63185ff5a267b60",
+    "ATTEMPT-RECORD.json": "f6edd36b13625a3baf7b4ed9e184de4308b787806991e4d4946f1e4456c7b2df"
+   }
+  },
+  {
+   "id": "D03",
+   "task": "WB-P3",
+   "kind": "dependent-change",
+   "end": "model_ended",
+   "repository_revision": "539dd8324ab6480d211c32805415117a93b6c059",
+   "tracked_changes": false,
+   "successful_by_the_frozen_scorer": true,
+   "seconds": 6.29,
+   "model_requests": 3,
+   "context_first_request": 2924,
+   "context_last_request": 7069,
+   "tool_calls": 3,
+   "calls_by_tool": {
+    "card": 1,
+    "design": 1,
+    "edit": 1
+   },
+   "calls_that_read": 2,
+   "calls_that_change_or_submit": 1,
+   "refusals": 0,
+   "errors_by_code": {},
+   "counted_tokens": 16715,
+   "counted_tokens_in_the_ledger": 16715,
+   "read": "card, design, one edit of the driving value; accepted.",
+   "repair": "None: three calls.",
+   "raw_sha256": {
+    "calls.json": "d4cb56bdf76f1f3d239a867acc74823a7327c8272f46168d95e6c80d543a935e",
+    "stream.jsonl": "f10d53b27e8598b7bae6cb222de65ba1f4632ee9b23771f3f871994e69e4f8a0",
+    "ATTEMPT-RECORD.json": "23791ece2a6392f5b50455c3b42d2fe77f01c105832b555180cd417238fdaefe"
+   }
+  },
+  {
+   "id": "D04",
+   "task": "WB-P4",
+   "kind": "replacement",
+   "end": "model_ended",
+   "repository_revision": "539dd8324ab6480d211c32805415117a93b6c059",
+   "tracked_changes": false,
+   "successful_by_the_frozen_scorer": true,
+   "seconds": 15.17,
+   "model_requests": 5,
+   "context_first_request": 2965,
+   "context_last_request": 10208,
+   "tool_calls": 6,
+   "calls_by_tool": {
+    "card": 1,
+    "components": 1,
+    "design": 1,
+    "replace": 3
+   },
+   "calls_that_read": 3,
+   "calls_that_change_or_submit": 3,
+   "refusals": 2,
+   "errors_by_code": {},
+   "counted_tokens": 40857,
+   "counted_tokens_in_the_ledger": 40857,
+   "read": "card, design, components, then three replace requests: refused invalid_arguments (name equal to part), refused not_instantiable ('offset' in set), accepted. Two requests spent on rules that the card did not state and that the first refusal named one at a time.",
+   "repair": "D11.1 (the purpose of replace states its rules) and D11.2 (one refusal names every problem); specification D11 (commit 05f87b80), code 5f1cc404. The run again is D11, then D13 after the amendment of D11 (specification a115132e), code 7ecd03ab.",
+   "raw_sha256": {
+    "calls.json": "bf9586546e30d79f96331a7c4417bc37c0024867414a7b859e4bcf47470ae382",
+    "stream.jsonl": "8c105bc685e9d45c8a7a01829939622c3fe55514c6bc5d6f58972dca6aca66ae",
+    "ATTEMPT-RECORD.json": "91f250434d7b85b898cf4d19032acac699acd1d284359ce8dba13abf07c18559"
+   }
+  },
+  {
+   "id": "D05",
+   "task": "WB-P5",
+   "kind": "recovery",
+   "end": "model_ended",
+   "repository_revision": "539dd8324ab6480d211c32805415117a93b6c059",
+   "tracked_changes": false,
+   "successful_by_the_frozen_scorer": true,
+   "seconds": 8.29,
+   "model_requests": 4,
+   "context_first_request": 2919,
+   "context_last_request": 7380,
+   "tool_calls": 4,
+   "calls_by_tool": {
+    "card": 1,
+    "design": 1,
+    "edit": 2
+   },
+   "calls_that_read": 2,
+   "calls_that_change_or_submit": 2,
+   "refusals": 1,
+   "errors_by_code": {},
+   "counted_tokens": 24033,
+   "counted_tokens_in_the_ledger": 24033,
+   "read": "card, design, the statement's preferred value refused (invalid_candidate), which the recovery case intends, then its fallback value; accepted.",
+   "repair": "None: the one refusal is the case's own.",
+   "raw_sha256": {
+    "calls.json": "28d9385c3f91eaec23140c1ea9846baf468b5aff9bbe9c99d2b48ba29e531331",
+    "stream.jsonl": "3c84b4a89365413bba1ace2498a89e66d692edc3db1044563a4a7247c01a4121",
+    "ATTEMPT-RECORD.json": "1afdcc001257ee438c82f4103bf44a2b61a7e3c7106b57eadc536d18e748008c"
+   }
+  },
+  {
+   "id": "D06",
+   "task": "LP-P1",
+   "kind": "construction",
+   "end": "model_ended",
+   "repository_revision": "539dd8324ab6480d211c32805415117a93b6c059",
+   "tracked_changes": false,
+   "successful_by_the_frozen_scorer": true,
+   "seconds": 14.09,
+   "model_requests": 5,
+   "context_first_request": 3035,
+   "context_last_request": 8167,
+   "tool_calls": 6,
+   "calls_by_tool": {
+    "card": 1,
+    "components": 1,
+    "design": 1,
+    "help": 2,
+    "instantiate": 1
+   },
+   "calls_that_read": 5,
+   "calls_that_change_or_submit": 1,
+   "refusals": 0,
+   "errors_by_code": {},
+   "counted_tokens": 32079,
+   "counted_tokens_in_the_ledger": 32079,
+   "read": "card, design, components, help parametric, help construction, one instantiate of four parts; accepted.",
+   "repair": "None: as D01.",
+   "raw_sha256": {
+    "calls.json": "ce1007712feebb8528e68764fad73390298dba67f9af87fe6fb988c3b5fd554b",
+    "stream.jsonl": "36da551ab91b256c47d8ce54c9dd093ad13062082c43bcc3472080ba6ef93a09",
+    "ATTEMPT-RECORD.json": "7c9768c253ed841b38611ad5379ac564c5b9d15a66c2f0be0fff114a7acfb5cb"
+   }
+  },
+  {
+   "id": "D07",
+   "task": "LP-P2",
+   "kind": "local-edit",
+   "end": "model_ended",
+   "repository_revision": "539dd8324ab6480d211c32805415117a93b6c059",
+   "tracked_changes": false,
+   "successful_by_the_frozen_scorer": true,
+   "seconds": 5.76,
+   "model_requests": 3,
+   "context_first_request": 2910,
+   "context_last_request": 5983,
+   "tool_calls": 3,
+   "calls_by_tool": {
+    "card": 1,
+    "design": 1,
+    "edit": 1
+   },
+   "calls_that_read": 2,
+   "calls_that_change_or_submit": 1,
+   "refusals": 0,
+   "errors_by_code": {},
+   "counted_tokens": 14783,
+   "counted_tokens_in_the_ledger": 14783,
+   "read": "card, design, one edit; accepted.",
+   "repair": "None: three calls.",
+   "raw_sha256": {
+    "calls.json": "981970102a441b96815abe913086ef11aa20b1b73ce937bb7fd4acfe5a78263e",
+    "stream.jsonl": "9108a3c6ac9f39b4d214185ee2013c2beb04e48042bfb514d57a81e37bc89d7a",
+    "ATTEMPT-RECORD.json": "657da8e011ea25b2a2e0c13b3e9a52dc579460650ccc208f88a1895fa5cca6ae"
+   }
+  },
+  {
+   "id": "D08",
+   "task": "LP-P3",
+   "kind": "dependent-change",
+   "end": "model_ended",
+   "repository_revision": "539dd8324ab6480d211c32805415117a93b6c059",
+   "tracked_changes": false,
+   "successful_by_the_frozen_scorer": true,
+   "seconds": 6.88,
+   "model_requests": 3,
+   "context_first_request": 2924,
+   "context_last_request": 6144,
+   "tool_calls": 3,
+   "calls_by_tool": {
+    "card": 1,
+    "design": 1,
+    "edit": 1
+   },
+   "calls_that_read": 2,
+   "calls_that_change_or_submit": 1,
+   "refusals": 0,
+   "errors_by_code": {},
+   "counted_tokens": 15132,
+   "counted_tokens_in_the_ledger": 15132,
+   "read": "card, design, one edit; accepted.",
+   "repair": "None: three calls.",
+   "raw_sha256": {
+    "calls.json": "79cef0d2ec4ac9ac104a8bbaa723995d3dcdc331d90cd1f3613d1582424e9bbf",
+    "stream.jsonl": "6b04826ff4be201ff01996a511d0acfa471e83b9b44553e30648d1847309808d",
+    "ATTEMPT-RECORD.json": "abab339dc795a5edc59f4e0f47088baf2b0f9bb33014c459daaa85ba58a4f91f"
+   }
+  },
+  {
+   "id": "D09",
+   "task": "LP-P4",
+   "kind": "replacement",
+   "end": "model_ended",
+   "repository_revision": "539dd8324ab6480d211c32805415117a93b6c059",
+   "tracked_changes": false,
+   "successful_by_the_frozen_scorer": true,
+   "seconds": 13.82,
+   "model_requests": 6,
+   "context_first_request": 2924,
+   "context_last_request": 14826,
+   "tool_calls": 7,
+   "calls_by_tool": {
+    "card": 1,
+    "components": 1,
+    "design": 1,
+    "help": 1,
+    "inspect": 2,
+    "replace": 1
+   },
+   "calls_that_read": 6,
+   "calls_that_change_or_submit": 1,
+   "refusals": 0,
+   "errors_by_code": {
+    "service_error": 1
+   },
+   "counted_tokens": 49198,
+   "counted_tokens_in_the_ledger": 49198,
+   "read": "card, design, components, help replace, replace with detail: true (accepted; its next step: 'Call preview to look at the result, or inspect a changed part.'), inspect with fields ['bindings'] answered service_error with the service's message, which names no group, then inspect with fields ['values'] (12,681 bytes) to read the new part's values.",
+   "repair": "D11.1, D11.3 (inspect names the field groups and points to design) and D11.4 (the detailed next step points to changed_parts and design); specification D11 (commit 05f87b80), code 5f1cc404. The run again is D12, then D14 after the amendment of D11 (specification a115132e), code 7ecd03ab, which withdrew the pointer to design from D11.4 and added the new part's bindings (D11.5).",
+   "raw_sha256": {
+    "calls.json": "685968980d56779531d9b1bdae29576c947d44ccd649a818becf10d4f126208f",
+    "stream.jsonl": "6f045e6863828689f558838075fc397d7cface52c80f07428c87fe974f077af2",
+    "ATTEMPT-RECORD.json": "9cfea783fb20d16e81cc0684d8cfb1a2b4b75b4c1d37ca3c66b95c5905e3a9ca"
+   }
+  },
+  {
+   "id": "D10",
+   "task": "LP-P5",
+   "kind": "recovery",
+   "end": "model_ended",
+   "repository_revision": "539dd8324ab6480d211c32805415117a93b6c059",
+   "tracked_changes": false,
+   "successful_by_the_frozen_scorer": true,
+   "seconds": 8.58,
+   "model_requests": 4,
+   "context_first_request": 2921,
+   "context_last_request": 6809,
+   "tool_calls": 4,
+   "calls_by_tool": {
+    "card": 1,
+    "design": 1,
+    "edit": 2
+   },
+   "calls_that_read": 2,
+   "calls_that_change_or_submit": 2,
+   "refusals": 1,
+   "errors_by_code": {},
+   "counted_tokens": 22170,
+   "counted_tokens_in_the_ledger": 22170,
+   "read": "card, design, the preferred value refused (invalid_candidate), as the case intends, then its fallback value; accepted.",
+   "repair": "None: as D05.",
+   "raw_sha256": {
+    "calls.json": "34820cb94d58f06c49e175b97c90bdf2c3fbb6762eb1249772c142933112d291",
+    "stream.jsonl": "a13cdda00733003f6361fa6bfe8339364aca02aed3d23ecd22e748822dcf5557",
+    "ATTEMPT-RECORD.json": "51cebb453c7979dc877f62d56b13494731c83e263e041f90a1de7b79b7f5e95c"
+   }
+  },
+  {
+   "id": "D11",
+   "task": "WB-P4",
+   "kind": "replacement",
+   "end": "model_ended",
+   "repository_revision": "5f1cc4041b58ede50d4911003cba4409c9b0e833",
+   "tracked_changes": false,
+   "successful_by_the_frozen_scorer": true,
+   "seconds": 9.3,
+   "model_requests": 5,
+   "context_first_request": 2996,
+   "context_last_request": 10732,
+   "tool_calls": 5,
+   "calls_by_tool": {
+    "card": 1,
+    "components": 1,
+    "design": 1,
+    "inspect": 1,
+    "replace": 1
+   },
+   "calls_that_read": 4,
+   "calls_that_change_or_submit": 1,
+   "refusals": 0,
+   "errors_by_code": {},
+   "counted_tokens": 36327,
+   "counted_tokens_in_the_ledger": 36327,
+   "read": "WB-P4 again after D11.1 to D11.4: card, design, components, one replace with detail: true, accepted at once (no refusal; the two requests of D04 are gone). Its next step pointed to changed_parts and to design for every part's bindings; the model then read inspect with fields ['parameters'] (2,253 bytes) for the new part's values.",
+   "repair": "D11.5 (the replacement gives the new part's bindings in design's form) and D11.4 amended (no pointer to design); the amendment of D11 (specification a115132e), code 7ecd03ab.",
+   "raw_sha256": {
+    "calls.json": "ec60848ddec69e055cc31fa56240d867b147b537da2ab1fa4f05389a5ebd5039",
+    "stream.jsonl": "0f9e06c943b6479d28e1fb8adc41bef4cf14c08f93c1622cd7895d38ccfe7650",
+    "ATTEMPT-RECORD.json": "777cc683a0fb58c32a12b0c0dd6580d84ef5be3ca354b7b2d5f778a2b6be0aa5"
+   }
+  },
+  {
+   "id": "D12",
+   "task": "LP-P4",
+   "kind": "replacement",
+   "end": "model_ended",
+   "repository_revision": "5f1cc4041b58ede50d4911003cba4409c9b0e833",
+   "tracked_changes": false,
+   "successful_by_the_frozen_scorer": true,
+   "seconds": 14.19,
+   "model_requests": 6,
+   "context_first_request": 2958,
+   "context_last_request": 11137,
+   "tool_calls": 7,
+   "calls_by_tool": {
+    "card": 1,
+    "components": 1,
+    "design": 2,
+    "inspect": 2,
+    "replace": 1
+   },
+   "calls_that_read": 6,
+   "calls_that_change_or_submit": 1,
+   "refusals": 0,
+   "errors_by_code": {
+    "invalid_arguments": 1
+   },
+   "counted_tokens": 48705,
+   "counted_tokens_in_the_ledger": 48705,
+   "read": "LP-P4 again after D11.1 to D11.4: card, design, components, one replace with detail: true, accepted at once. inspect with fields ['bindings'] was refused invalid_arguments naming the groups (D11.3 seen to work), then inspect with fields ['source'], then design, which the next step had pointed to: three reads after the change to verify the new part's values.",
+   "repair": "As D11: D11.5 and D11.4 amended; the amendment of D11 (specification a115132e), code 7ecd03ab.",
+   "raw_sha256": {
+    "calls.json": "b565e695097ccfa868a465662cbfdefe2cfc9dcb4169858c0517bbe62ae9bfa2",
+    "stream.jsonl": "36a0ef65d63d19872fd62a69f76658c86302412524d3bd2e22955ba51348401a",
+    "ATTEMPT-RECORD.json": "2276d68514e0699d0d27cc0712fd377c65b188ed195762bf5dbb0c520bcde2f5"
+   }
+  },
+  {
+   "id": "D13",
+   "task": "WB-P4",
+   "kind": "replacement",
+   "end": "model_ended",
+   "repository_revision": "7ecd03abdfdfb7e87cb6b150ff06d3af820547f5",
+   "tracked_changes": false,
+   "successful_by_the_frozen_scorer": true,
+   "seconds": 8.2,
+   "model_requests": 4,
+   "context_first_request": 2996,
+   "context_last_request": 10211,
+   "tool_calls": 5,
+   "calls_by_tool": {
+    "card": 1,
+    "components": 1,
+    "design": 1,
+    "help": 1,
+    "replace": 1
+   },
+   "calls_that_read": 4,
+   "calls_that_change_or_submit": 1,
+   "refusals": 0,
+   "errors_by_code": {},
+   "counted_tokens": 28788,
+   "counted_tokens_in_the_ledger": 28788,
+   "read": "WB-P4 after the amendment: card, design, components, help replace, one replace with detail: true, accepted at once with replacement.bindings; no read after the change.",
+   "repair": "None: the last repair of the round; the case's figure stood below the limit of its kind.",
+   "raw_sha256": {
+    "calls.json": "e7e78e423023030986c009a8e252ac7708a457a3e57ec80d4881f15e6fd0415c",
+    "stream.jsonl": "8ec235f4d6a332b64d84a53165c2b6e1782e21b18d9fc40049eca95c0af3f7d3",
+    "ATTEMPT-RECORD.json": "948a3de591683a4f1f6e47ceb7fb8c17d172f4a67f6bdf8d14af4a2afc0ae3fe"
+   }
+  },
+  {
+   "id": "D14",
+   "task": "LP-P4",
+   "kind": "replacement",
+   "end": "model_ended",
+   "repository_revision": "7ecd03abdfdfb7e87cb6b150ff06d3af820547f5",
+   "tracked_changes": false,
+   "successful_by_the_frozen_scorer": true,
+   "seconds": 9.55,
+   "model_requests": 4,
+   "context_first_request": 2957,
+   "context_last_request": 8891,
+   "tool_calls": 5,
+   "calls_by_tool": {
+    "card": 1,
+    "components": 1,
+    "design": 1,
+    "help": 1,
+    "replace": 1
+   },
+   "calls_that_read": 4,
+   "calls_that_change_or_submit": 1,
+   "refusals": 0,
+   "errors_by_code": {},
+   "counted_tokens": 25378,
+   "counted_tokens_in_the_ledger": 25378,
+   "read": "LP-P4 after the amendment: card, design, components, help replace, one replace with detail: true, accepted at once with replacement.bindings; no read after the change.",
+   "repair": "None: as D13.",
+   "raw_sha256": {
+    "calls.json": "d2a800248a43e8df9c9b1186eb7b06d6c9af02ba5f11d4985ff376302a635400",
+    "stream.jsonl": "683e405d881dee4f2d1b8d9258c386ae7f6f20376d39e748c72231031aeaa7a9",
+    "ATTEMPT-RECORD.json": "28df885c7b7189eece78c298d746f6cb1f229ed67d099789bd598f9c6ab0a74f"
+   }
+  },
+  {
+   "id": "D15",
+   "task": "WB-P1",
+   "kind": "construction",
+   "end": "model_ended",
+   "repository_revision": "de223570e931ff37d8c006acbeb3a06dad64b3ba",
+   "tracked_changes": false,
+   "successful_by_the_frozen_scorer": true,
+   "seconds": 12.99,
+   "model_requests": 3,
+   "context_first_request": 3072,
+   "context_last_request": 9157,
+   "tool_calls": 4,
+   "calls_by_tool": {
+    "card": 1,
+    "components": 1,
+    "design": 1,
+    "instantiate": 1
+   },
+   "calls_that_read": 3,
+   "calls_that_change_or_submit": 1,
+   "refusals": 0,
+   "errors_by_code": {},
+   "counted_tokens": 20719,
+   "counted_tokens_in_the_ledger": 20719,
+   "read": "WB-P1 again after D12, which the first after-measurement's construction attempts called for (TASK-021): card, design and components in the first request, then one instantiate of the top and four legs, accepted at once with each added part's bindings; no help read and no read after the change. Three model requests where D01 made five.",
+   "repair": "None: specification D12 (commit e0a8da8d), code de223570 is the repair; this attempt checks it on a practice case before the new candidate is fixed.",
+   "raw_sha256": {
+    "calls.json": "98718b4ee3cd2e8dcc9368549b8d943c7c202dd3d2d131229602511f5968ed18",
+    "stream.jsonl": "aca03d33a149aa4aa2c010324d39c58c70c4f787d3dd24d7cfb72e1247cba737",
+    "ATTEMPT-RECORD.json": "de89b545e7c6fdc2e004a345ef3d5244b8f40526b5c9fa539155cefb70d66b5d"
+   }
+  },
+  {
+   "id": "D16",
+   "task": "LP-P1",
+   "kind": "construction",
+   "end": "model_ended",
+   "repository_revision": "de223570e931ff37d8c006acbeb3a06dad64b3ba",
+   "tracked_changes": false,
+   "successful_by_the_frozen_scorer": true,
+   "seconds": 12.66,
+   "model_requests": 3,
+   "context_first_request": 3086,
+   "context_last_request": 9463,
+   "tool_calls": 4,
+   "calls_by_tool": {
+    "card": 1,
+    "components": 1,
+    "design": 1,
+    "instantiate": 1
+   },
+   "calls_that_read": 3,
+   "calls_that_change_or_submit": 1,
+   "refusals": 0,
+   "errors_by_code": {},
+   "counted_tokens": 20884,
+   "counted_tokens_in_the_ledger": 20884,
+   "read": "LP-P1 again after D12: card, design with detail: true and components in the first request, then one instantiate of four parts with detail: true, accepted at once; its next step named the added parts' bindings (D12.4); no help read and no read after the change. Three model requests where D06 made five.",
+   "repair": "None: as D15.",
+   "raw_sha256": {
+    "calls.json": "0689daaf53b6194666053175b22455d5a750c1d70c68e94d4b26e65e2368faa1",
+    "stream.jsonl": "9f1983b477a0fa015ed7a8e0b5c799af4f92459d42cad35044875327e7d40b2d",
+    "ATTEMPT-RECORD.json": "05f834eaa04ee10012bac50b7cf83fb40553a4b690e330c871428a3a5c7e852b"
+   }
+  }
+ ],
+ "by_kind": {
+  "construction": {
+   "attempts": [
+    "D01",
+    "D06",
+    "D15",
+    "D16"
+   ],
+   "counted_tokens_median": 26481.5,
+   "model_requests_median": 4.0,
+   "exit_limit_for_reference": 40659
+  },
+  "local-edit": {
+   "attempts": [
+    "D02",
+    "D07"
+   ],
+   "counted_tokens_median": 15532.5,
+   "model_requests_median": 3.0,
+   "exit_limit_for_reference": 20527
+  },
+  "dependent-change": {
+   "attempts": [
+    "D03",
+    "D08"
+   ],
+   "counted_tokens_median": 15923.5,
+   "model_requests_median": 3.0,
+   "exit_limit_for_reference": 26122
+  },
+  "replacement": {
+   "attempts": [
+    "D04",
+    "D09",
+    "D11",
+    "D12",
+    "D13",
+    "D14"
+   ],
+   "counted_tokens_median": 38592.0,
+   "model_requests_median": 5.0,
+   "exit_limit_for_reference": 38006
+  },
+  "recovery": {
+   "attempts": [
+    "D05",
+    "D10"
+   ],
+   "counted_tokens_median": 23101.5,
+   "model_requests_median": 4.0,
+   "exit_limit_for_reference": 29651
+  }
+ },
+ "by_kind_last_run_of_each_case": {
+  "construction": {
+   "attempts": [
+    "D15",
+    "D16"
+   ],
+   "counted_tokens_median": 20801.5,
+   "model_requests_median": 3.0,
+   "exit_limit_for_reference": 40659
+  },
+  "local-edit": {
+   "attempts": [
+    "D02",
+    "D07"
+   ],
+   "counted_tokens_median": 15532.5,
+   "model_requests_median": 3.0,
+   "exit_limit_for_reference": 20527
+  },
+  "dependent-change": {
+   "attempts": [
+    "D03",
+    "D08"
+   ],
+   "counted_tokens_median": 15923.5,
+   "model_requests_median": 3.0,
+   "exit_limit_for_reference": 26122
+  },
+  "replacement": {
+   "attempts": [
+    "D13",
+    "D14"
+   ],
+   "counted_tokens_median": 27083.0,
+   "model_requests_median": 4.0,
+   "exit_limit_for_reference": 38006
+  },
+  "recovery": {
+   "attempts": [
+    "D05",
+    "D10"
+   ],
+   "counted_tokens_median": 23101.5,
+   "model_requests_median": 4.0,
+   "exit_limit_for_reference": 29651
+  }
+ },
+ "by_kind_note": "by_kind takes every attempt of the round, on every revision of the code that it ran; by_kind_last_run_of_each_case takes each practice case's last attempt only.",
+ "problems": [],
+ "every_attempt_a_practice_case": true,
+ "attempts_successful": 16,
+ "counted_tokens_sum": 444680
+}

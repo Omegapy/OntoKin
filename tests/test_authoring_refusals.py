@@ -114,7 +114,7 @@ class RefusalTests(unittest.TestCase):
             first = project.edit("early", V1_VALUE)
             later = project.edit("later", "0.85[m]", expected=first["edit_revision"])
             self.assertEqual(first["edit_revision"], first["accepted_revision"])
-            reconciled = project.call("reconcile", {"request_id": "early"})
+            reconciled = project.call("reconcile", {"request_id": "early", "detail": True})  # handles (D6)
             self.assertEqual(reconciled["outcome"], "accepted")
             self.assertEqual(reconciled["edit_revision"], first["edit_revision"])
             self.assertEqual(reconciled["accepted_revision"], later["edit_revision"])

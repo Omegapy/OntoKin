@@ -13,6 +13,9 @@ from ontokin.authoring.interface import EDIT_DIAGNOSTICS, MAX_RESULT_BYTES, PAGE
 
 EDIT_FIELDS = {"request_id", "outcome", "base_revision", "edit_revision", "accepted_revision", "validation", "source_changes",
                "changed_parts", "diagnostics", "handles", "next"}
+# C286, section D6: without detail an accepted change keeps these fields only.
+SHORT_FIELDS = {"interface", "operation", "request_id", "outcome", "edit_revision", "accepted_revision", "source_changes",
+                "changed_parts"}
 BULK = ("last_valid_state", "run_state", "data_base64", "frames", "joints", "source_manifest")
 
 
@@ -24,13 +27,23 @@ class ConciseEditTests(unittest.TestCase):
             size = len(compact(result))
             self.assertLessEqual(size, 2048, f"the V1 edit result is {size} bytes")
             self.assertEqual(result["outcome"], "accepted")
-            self.assertTrue(EDIT_FIELDS <= set(result), EDIT_FIELDS - set(result))
+            # C286, section D6: the short result; detail: true gives 0.2's fields (read through reconcile below).
+            self.assertEqual(set(result), SHORT_FIELDS)
             self.assertEqual(result["interface"], INTERFACE_ID)
-            self.assertEqual(result["base_revision"], base)
             self.assertNotEqual(result["accepted_revision"], base)
             self.assertEqual(result["source_changes"], [{"path": TARGET, "from": "0.65[m]", "to": V1_VALUE}])
-            self.assertEqual(result["changed_parts"]["items"],
-                             [{"part": 'first.fingers["middle"].blade', "fields": ["geometry", "position_m"]}])
+            (part,) = result["changed_parts"]["items"]
+            self.assertEqual({k: part[k] for k in ("part", "fields")},
+                             {"part": 'first.fingers["middle"].blade', "fields": ["geometry", "position_m"]})
+            self.assertEqual(len(part["bounds"]), 6)
+        # C286, section D6: the routine result above is the short one, which the 2,048-byte target applies to;
+        # detail: true adds 0.2's fields, the semantic handle and the bounds, within the result bound.
+        with Project() as project:
+            base = project.accepted()
+            result = project.edit("v1", V1_VALUE, detail=True)
+            self.assertLessEqual(len(compact(result)), MAX_RESULT_BYTES)
+            self.assertTrue(EDIT_FIELDS <= set(result), EDIT_FIELDS - set(result))
+            self.assertEqual(result["base_revision"], base)
             self.assertTrue(result["diagnostics"]["complete"])
             self.assertEqual(result["validation"]["stages"]["evaluated"], "valid")
             glb = result["handles"]["glb"]
@@ -50,7 +63,7 @@ class ConciseEditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             reference = agent02_v1(Path(temporary) / "store")
         with Project() as project:
-            result = project.edit("v1", V1_VALUE)
+            result = project.edit("v1", V1_VALUE, detail=True)
             self.assertEqual(result["accepted_revision"], reference["revision"])
             program = project.interface.service.read_program("rack", result["accepted_revision"])
             self.assertEqual(program.entry.raw, reference["entry"])
@@ -118,15 +131,22 @@ class ConciseEditTests(unittest.TestCase):
             self.assertEqual(full["diagnostics"][0]["code"], "OKL-E-UNIT")
 
     def test_no_result_is_cut_in_the_middle(self):
+        # C286, section D5: the request that 0.2 refused as result_too_large returns a fitted page of whole
+        # items with a cursor, and the following pages give every remaining item once.
         with Project() as project:
-            large = project.call("inspect", {"selector": {"kind": "object"}, "fields": ["values"], "limit": 20})
-            self.assertEqual(large["error"]["code"], "result_too_large")
-            self.assertEqual(large["error"]["bound"], MAX_RESULT_BYTES)
-            self.assertGreaterEqual(large["error"]["suggested_limit"], 1)
-            ok = project.call("inspect", {"selector": {"kind": "object"}, "fields": ["values"],
-                                          "limit": large["error"]["suggested_limit"]})
-            self.assertNotIn("error", ok)
-            self.assertLessEqual(len(compact(ok)), MAX_RESULT_BYTES)
+            args = {"selector": {"kind": "object"}, "fields": ["values"], "limit": 20}
+            page = project.call("inspect", args)
+            self.assertNotIn("error", page)
+            self.assertLessEqual(len(compact(page)), MAX_RESULT_BYTES)
+            self.assertLess(len(page["items"]), min(20, page["total"]))
+            seen = [tuple(item["element_id"]) for item in page["items"]]
+            while page["next_cursor"] is not None:
+                page = project.call("inspect", {**args, "cursor": page["next_cursor"]})
+                self.assertNotIn("error", page)
+                self.assertLessEqual(len(compact(page)), MAX_RESULT_BYTES)
+                seen += [tuple(item["element_id"]) for item in page["items"]]
+            self.assertEqual(len(seen), page["total"])
+            self.assertEqual(len(set(seen)), len(seen))
 
     def test_a_lower_budget_is_refused_with_the_services_diagnostic_and_no_effect(self):
         with Project() as project:

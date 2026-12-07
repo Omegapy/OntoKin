@@ -1,0 +1,3146 @@
+{
+ "schema": "ontokin.c286.review-results/1",
+ "scope": "C286, the authoring-interface repair, ontokin.author/0.3 (DEC-014 of PLAN-20261207-F8DC3C7B); REQ-015 of TRD-20261206-1B10A61C",
+ "inspected_revision": "1e2e711e9f13371f24258415d529f7e6ff5750fb",
+ "inspected_branch": "work/c286-authoring-repair",
+ "measured_candidate": "39f57ea66137b7466dd151e97e56796bb5938266",
+ "base": "d7f6810470370af5f8af9af238cc251eea85b999",
+ "reviewer": "a separate Claude Code session (claude-opus-5-5), no part in the implementation, the development round or the after-measurements",
+ "environment": {
+  "worktree": "a worktree of its own under OntoKin-worktrees (c286-review), branch work/c286-review at the inspected revision",
+  "profile": "python-verification (tools/bootstrap_local.py --preview, tools/bootstrap_local.py, tools/doctor_local.py: exit 0 each; core and python-verification ready; visual-verification not prepared and not needed)",
+  "python": "CPython 3.12.13",
+  "platform": "Darwin 27.2.0 arm64",
+  "pip_freeze_sha256": "fd77f35db5af90248adc94e8fcf85eda91fa65cb230f8fc2a705befe22c334d5",
+  "pip_freeze": [
+   "attrs==26.1.0",
+   "jsonschema==4.26.0",
+   "jsonschema-specifications==2025.9.1",
+   "pillow==13.0.0",
+   "referencing==0.37.0",
+   "rpds-py==2026.5.1",
+   "typing_extensions==4.16.0"
+  ],
+  "tmpdir": "resolved before every command (symbolic links resolved)",
+  "run_outputs": "OntoKin-local/c286/review, outside every checkout",
+  "model_attempts_started": 0
+ },
+ "raw_records_read": [
+  "OntoKin-local/c286/attempts (76 directories, 152 sequence logs)",
+  "OntoKin-local/c286/run/LEDGER.json",
+  "OntoKin-local/c286/archive and the internal disk's OntoKin-c286-attempt-archive",
+  "the internal disk's OntoKin-c286-attempt-records (second copies)",
+  "OntoKin-local/c285/attempts and OntoKin-local/c285/run/LEDGER.json"
+ ],
+ "frozen_scorer_sha256": "bfd009b7d68e39c5353200e6f9a9e349b50147280223a32d8c88372549f95701",
+ "commands": [
+  {
+   "utc": [
+    "2026-12-07T16:59:28Z",
+    "2026-12-07T16:59:29Z"
+   ],
+   "what": "git worktree add -b work/c286-review <review worktree> 1e2e711e",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-07T16:59:40Z",
+    "2026-12-07T16:59:53Z"
+   ],
+   "what": "python3.12 tools/bootstrap_local.py --preview; python3.12 tools/bootstrap_local.py; .venv/bin/python tools/doctor_local.py",
+   "exit": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "utc": [
+    "2026-12-07T16:59:34Z",
+    "2026-12-07T17:03:04Z"
+   ],
+   "what": "read-only git diffs and logs of ontokin/authoring, the specification and the tests between d7f68104 and 1e2e711e, and the order of their commits (not timed one by one)",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-07T17:00:15Z",
+    "2026-12-07T17:11:44Z"
+   ],
+   "what": "PYTHONPATH=tests .venv/bin/python -B -m unittest -v <module>, for each of the 30 modules tests/test_authoring_*.py",
+   "exit": "29 modules 0; test_authoring_refusals 1 (one error in cleanup, F7)"
+  },
+  {
+   "utc": [
+    "2026-12-07T17:03:27Z",
+    "2026-12-07T17:03:28Z"
+   ],
+   "what": ".venv/bin/python -I -B docs/engineering/authoring-repair-c286/checks/breakdown.py --use second ...; .venv/bin/python -B docs/engineering/authoring-repair-c286/records/before_after.py --use second --candidate docs/engineering/authoring-repair-c286/evidence/CANDIDATE.json ... (absolute paths to the raw records; outputs to OntoKin-local/c286/review/recompute)",
+   "exit": [
+    0,
+    0
+   ]
+  },
+  {
+   "utc": [
+    "2026-12-07T17:03:54Z",
+    "2026-12-07T17:04:35Z"
+   ],
+   "what": "the same with --use after and CANDIDATE-FIRST.json, in a tree of git archive edc05a91 ontokin with the inspected revision's scope directory",
+   "exit": [
+    0,
+    0
+   ]
+  },
+  {
+   "utc": [
+    "2026-12-07T17:04:35Z",
+    "2026-12-07T17:05:33Z"
+   ],
+   "what": "python -I -B independent.py <OntoKin-local/c286> <OntoKin-local/c285> independent.json (the reviewer's own recomputation)",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-07T17:05:05Z",
+    "2026-12-07T17:05:33Z"
+   ],
+   "what": "read-only checks of the ledger's times, preflights, counts and order, each attempt's identities, and shasum -a 256 of both archives in both places",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-07T17:05:55Z",
+    "2026-12-07T17:05:56Z"
+   ],
+   "what": "python -I -B integrity.py <attempts> <second copies> <archive> <evidence> <ledger> integrity.json",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-07T17:06:02Z",
+    "2026-12-07T17:06:09Z"
+   ],
+   "what": "read-only checks of C284's and C285's raw records and ledger, and the tool definitions at d7f68104, edc05a91 and 39f57ea6",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-07T17:06:29Z",
+    "2026-12-07T17:06:31Z"
+   ],
+   "what": "python -I -B rescore.py <review worktree> <attempts> <ledger> rescore.json (C284's frozen scorer)",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-07T17:06:40Z",
+    "2026-12-07T17:07:07Z"
+   ],
+   "what": "read-only git diff checks of DEC-013 and the constraints on changed paths, pyproject.toml, binary files, and a scan of the added lines and commit messages for private details, money and claims",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-07T17:11:44Z",
+    "2026-12-07T17:11:44Z"
+   ],
+   "what": ".venv/bin/python -B -m ontokin.authoring docs --check (no directory)",
+   "exit": 2,
+   "note": "a usage error of the reviewer's script; rerun below"
+  },
+  {
+   "utc": [
+    "2026-12-07T17:11:45Z",
+    "2026-12-07T17:11:47Z"
+   ],
+   "what": ".venv/bin/python -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+   "exit": 1,
+   "note": "one failure: local_link PILOT-PLAN.json at line 446 of the C285 TRD, main's known failure"
+  },
+  {
+   "utc": [
+    "2026-12-07T17:11:47Z",
+    "2026-12-07T17:11:47Z"
+   ],
+   "what": ".venv/bin/python -B tools/chat_workflow.py check",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-07T17:11:47Z",
+    "2026-12-07T17:12:06Z"
+   ],
+   "what": "cd docs/engineering/authoring-repair-c286/runner && .venv/bin/python -B -m unittest -v test_runner.py",
+   "exit": 0,
+   "tests": 35
+  },
+  {
+   "utc": [
+    "2026-12-07T17:12:06Z",
+    "2026-12-07T17:12:06Z"
+   ],
+   "what": ".venv/bin/python -B -m unittest discover -s docs/engineering/authoring-repair-c286/records -p 'test_*.py' -v",
+   "exit": 0,
+   "tests": 9
+  },
+  {
+   "utc": [
+    "2026-12-07T17:12:11Z",
+    "2026-12-07T17:12:11Z"
+   ],
+   "what": ".venv/bin/python -B -m ontokin.authoring docs docs/engineering/authoring-interface --check",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-07T17:12:34Z",
+    "2026-12-07T17:13:42Z"
+   ],
+   "what": "test_authoring_refusals again at the inspected revision",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-07T17:13:42Z",
+    "2026-12-07T17:14:15Z"
+   ],
+   "what": "10 alternating single runs of test_a_timeout_is_unknown_until_reconciled at the inspected revision and at main",
+   "exit": "candidate 10 of 10 passed; main's runs failed at once on a document missing from the extracted tree and are not counted"
+  },
+  {
+   "utc": [
+    "2026-12-07T17:14:45Z",
+    "2026-12-07T17:15:49Z"
+   ],
+   "what": "test_authoring_refusals at main (git archive d7f68104 of ontokin, tests, examples and the documents tests/authoring_support.py reads)",
+   "exit": 0
+  },
+  {
+   "utc": [
+    "2026-12-07T17:15:49Z",
+    "2026-12-07T17:17:58Z"
+   ],
+   "what": "20 alternating single runs of the test at the inspected revision and at main",
+   "exit": "inspected revision: 1 error in 20 (run 18); main: 0 in 20"
+  },
+  {
+   "utc": [
+    "2026-12-07T17:18:33Z",
+    "2026-12-07T17:24:58Z"
+   ],
+   "what": "60 alternating single runs of the test at the inspected revision and at main",
+   "exit": "inspected revision: 2 errors in 60 (runs 19, 52); main: 1 error in 60 (run 17); every error the same OSError"
+  },
+  {
+   "utc": [
+    "2026-12-07T17:26:21Z",
+    "2026-12-07T17:26:24Z"
+   ],
+   "what": "with this record present: .venv/bin/python -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py; .venv/bin/python -B tools/chat_workflow.py check",
+   "exit": [
+    1,
+    0
+   ],
+   "note": "the verifier's single failure is the TRD link, main's known failure; the record adds none"
+  }
+ ],
+ "item_1_specification": {
+  "entries_read": "D1 to D12 of SPECIFICATION.md, section 'Version 0.3 (C286): the repair'",
+  "code_does_what_entries_say": true,
+  "bounds_of_0_2_unchanged": {
+   "MAX_RESULT_BYTES": 16384,
+   "CALL_TIMEOUT_S": 30.0,
+   "MAX_MESSAGE_BYTES": 262144,
+   "TOOL_TIMEOUT_S": 30.0,
+   "RENDER_TIMEOUT_S": 180.0,
+   "equal_at_base_and_inspected": true
+  },
+  "bounds_of_D10_declared": true,
+  "bounds_of_D10_without_a_test": [
+   "offset as a source expression, 160 characters",
+   "source text in design and components, 160 characters cut with …",
+   "listed operations of the default listing, 9"
+  ],
+  "entry_before_code": [
+   [
+    "c0899160",
+    "d974cbd5"
+   ],
+   [
+    "bd0ed557",
+    "d974cbd5"
+   ],
+   [
+    "748b554f",
+    "d974cbd5"
+   ],
+   [
+    "02ad9c60",
+    "faf0298e"
+   ],
+   [
+    "9c635a0f",
+    "230fd6e2"
+   ],
+   [
+    "05f87b80",
+    "5f1cc404"
+   ],
+   [
+    "a115132e",
+    "7ecd03ab"
+   ],
+   [
+    "e0a8da8d",
+    "de223570"
+   ]
+  ],
+  "exception_to_the_order": "081e4b07 (TASK-009, next steps follow the listing) before 1341aed3 (the D1 rule that a next step names only listed operations); disclosed in the specification's Changes (F4)",
+  "changed_expectations_named": true,
+  "changed_expectation_modules": [
+   "handles",
+   "interface",
+   "mcp_cases",
+   "large_assembly",
+   "parameters",
+   "registry",
+   "scoping",
+   "construction",
+   "round_repairs",
+   "refusals",
+   "parametric_budget",
+   "parametric_materials"
+  ],
+  "identifier_only_changes": [
+   "mcp_cases_parametric",
+   "parametric"
+  ],
+  "internal_call_only_changes": [
+   "parametric_identity_comparison"
+  ],
+  "protocol_cases": {
+   "methods": 54,
+   "methods_of_the_capture": 39,
+   "cases_by_operation_components": 0,
+   "finding": "F1"
+  }
+ },
+ "item_2_checks": {
+  "focused_modules": [
+   {
+    "module": "test_authoring_bounds",
+    "utc": [
+     "2026-12-07T17:00:15Z",
+     "2026-12-07T17:00:16Z"
+    ],
+    "exit": 0,
+    "tests": 3,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_components",
+    "utc": [
+     "2026-12-07T17:00:16Z",
+     "2026-12-07T17:00:17Z"
+    ],
+    "exit": 0,
+    "tests": 4,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_construction",
+    "utc": [
+     "2026-12-07T17:00:17Z",
+     "2026-12-07T17:00:47Z"
+    ],
+    "exit": 0,
+    "tests": 19,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_design",
+    "utc": [
+     "2026-12-07T17:00:47Z",
+     "2026-12-07T17:00:57Z"
+    ],
+    "exit": 0,
+    "tests": 6,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_exit_repairs",
+    "utc": [
+     "2026-12-07T17:00:57Z",
+     "2026-12-07T17:01:01Z"
+    ],
+    "exit": 0,
+    "tests": 9,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_handles",
+    "utc": [
+     "2026-12-07T17:01:01Z",
+     "2026-12-07T17:01:48Z"
+    ],
+    "exit": 0,
+    "tests": 7,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_help_examples",
+    "utc": [
+     "2026-12-07T17:01:48Z",
+     "2026-12-07T17:01:51Z"
+    ],
+    "exit": 0,
+    "tests": 2,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_interface",
+    "utc": [
+     "2026-12-07T17:01:51Z",
+     "2026-12-07T17:03:11Z"
+    ],
+    "exit": 0,
+    "tests": 12,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_mcp",
+    "utc": [
+     "2026-12-07T17:03:11Z",
+     "2026-12-07T17:03:12Z"
+    ],
+    "exit": 0,
+    "tests": 7,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_mcp_cases",
+    "utc": [
+     "2026-12-07T17:03:12Z",
+     "2026-12-07T17:04:00Z"
+    ],
+    "exit": 0,
+    "tests": 13,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_mcp_cases_changes",
+    "utc": [
+     "2026-12-07T17:04:00Z",
+     "2026-12-07T17:04:14Z"
+    ],
+    "exit": 0,
+    "tests": 4,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_mcp_cases_construction",
+    "utc": [
+     "2026-12-07T17:04:14Z",
+     "2026-12-07T17:04:37Z"
+    ],
+    "exit": 0,
+    "tests": 12,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_mcp_cases_design",
+    "utc": [
+     "2026-12-07T17:04:37Z",
+     "2026-12-07T17:04:43Z"
+    ],
+    "exit": 0,
+    "tests": 2,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_mcp_cases_exterior",
+    "utc": [
+     "2026-12-07T17:04:43Z",
+     "2026-12-07T17:05:58Z"
+    ],
+    "exit": 0,
+    "tests": 5,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_mcp_cases_large_assembly",
+    "utc": [
+     "2026-12-07T17:05:58Z",
+     "2026-12-07T17:06:42Z"
+    ],
+    "exit": 0,
+    "tests": 5,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_mcp_cases_lean",
+    "utc": [
+     "2026-12-07T17:06:42Z",
+     "2026-12-07T17:07:35Z"
+    ],
+    "exit": 0,
+    "tests": 5,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_mcp_cases_paging",
+    "utc": [
+     "2026-12-07T17:07:35Z",
+     "2026-12-07T17:07:36Z"
+    ],
+    "exit": 0,
+    "tests": 1,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_mcp_cases_parametric",
+    "utc": [
+     "2026-12-07T17:07:36Z",
+     "2026-12-07T17:07:52Z"
+    ],
+    "exit": 0,
+    "tests": 6,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_mcp_cases_results",
+    "utc": [
+     "2026-12-07T17:07:52Z",
+     "2026-12-07T17:07:53Z"
+    ],
+    "exit": 0,
+    "tests": 1,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_paging",
+    "utc": [
+     "2026-12-07T17:07:53Z",
+     "2026-12-07T17:09:18Z"
+    ],
+    "exit": 0,
+    "tests": 9,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_pair",
+    "utc": [
+     "2026-12-07T17:09:18Z",
+     "2026-12-07T17:09:22Z"
+    ],
+    "exit": 0,
+    "tests": 9,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_parameters",
+    "utc": [
+     "2026-12-07T17:09:22Z",
+     "2026-12-07T17:09:23Z"
+    ],
+    "exit": 0,
+    "tests": 11,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_parametric",
+    "utc": [
+     "2026-12-07T17:09:23Z",
+     "2026-12-07T17:09:24Z"
+    ],
+    "exit": 0,
+    "tests": 9,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_preview",
+    "utc": [
+     "2026-12-07T17:09:24Z",
+     "2026-12-07T17:09:31Z"
+    ],
+    "exit": 0,
+    "tests": 9,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_refusals",
+    "utc": [
+     "2026-12-07T17:09:31Z",
+     "2026-12-07T17:10:38Z"
+    ],
+    "exit": 1,
+    "tests": 10,
+    "result": "FAILED (errors=1)"
+   },
+   {
+    "module": "test_authoring_registry",
+    "utc": [
+     "2026-12-07T17:10:38Z",
+     "2026-12-07T17:10:38Z"
+    ],
+    "exit": 0,
+    "tests": 13,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_results",
+    "utc": [
+     "2026-12-07T17:10:38Z",
+     "2026-12-07T17:10:42Z"
+    ],
+    "exit": 0,
+    "tests": 8,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_round_repairs",
+    "utc": [
+     "2026-12-07T17:10:42Z",
+     "2026-12-07T17:10:45Z"
+    ],
+    "exit": 0,
+    "tests": 8,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_scoping",
+    "utc": [
+     "2026-12-07T17:10:45Z",
+     "2026-12-07T17:11:44Z"
+    ],
+    "exit": 0,
+    "tests": 7,
+    "result": "OK"
+   },
+   {
+    "module": "test_authoring_server_next",
+    "utc": [
+     "2026-12-07T17:11:44Z",
+     "2026-12-07T17:11:44Z"
+    ],
+    "exit": 0,
+    "tests": 1,
+    "result": "OK"
+   }
+  ],
+  "focused_totals": {
+   "modules": 30,
+   "tests": 217,
+   "skips": 0,
+   "failures": 0,
+   "errors": 1,
+   "error": "test_authoring_refusals.RefusalTests.test_a_timeout_is_unknown_until_reconciled: OSError Errno 66 'Directory not empty' for the project's store during the temporary directory's cleanup; every assertion had passed (F7)"
+  },
+  "other_checks": [
+   {
+    "name": "docs-check",
+    "utc": [
+     "2026-12-07T17:11:44Z",
+     "2026-12-07T17:11:44Z"
+    ],
+    "exit": 2
+   },
+   {
+    "name": "verify-reorganization",
+    "utc": [
+     "2026-12-07T17:11:45Z",
+     "2026-12-07T17:11:47Z"
+    ],
+    "exit": 1
+   },
+   {
+    "name": "chat-workflow-check",
+    "utc": [
+     "2026-12-07T17:11:47Z",
+     "2026-12-07T17:11:47Z"
+    ],
+    "exit": 0
+   },
+   {
+    "name": "runner-tests",
+    "utc": [
+     "2026-12-07T17:11:47Z",
+     "2026-12-07T17:12:06Z"
+    ],
+    "exit": 0
+   },
+   {
+    "name": "requirements-map-tests",
+    "utc": [
+     "2026-12-07T17:12:06Z",
+     "2026-12-07T17:12:06Z"
+    ],
+    "exit": 0
+   }
+  ],
+  "docs_check_with_directory": {
+   "command": ".venv/bin/python -B -m ontokin.authoring docs docs/engineering/authoring-interface --check",
+   "utc": "2026-12-07T17:12:11Z",
+   "exit": 0
+  },
+  "docs_check_without_directory": "exit 2, a usage error of the reviewer's script; rerun with the directory as FOCUSED-CANDIDATE.json records",
+  "verify_reorganization": {
+   "exit": 1,
+   "failures": [
+    {
+     "check": "local_link",
+     "file": "TRDs/trd_measured-pilot-of-the-frozen-comparison-with-direct-blender_2026-12-06.md",
+     "line": 446,
+     "target": "PILOT-PLAN.json"
+    }
+   ],
+   "classification": "main's known failure, as CHECKS.json records at the candidate and on main"
+  },
+  "runner_tests": {
+   "tests": 35,
+   "exit": 0,
+   "skips": 0
+  },
+  "requirements_map_tests": {
+   "tests": 9,
+   "exit": 0,
+   "skips": 0
+  },
+  "driver": "not run again: DEC-015, nothing under ontokin/, tests/, tools/, examples/ or pyproject.toml changed after the candidate",
+  "reruns_of_the_error": {
+   "summary.tsv": [
+    {
+     "run": "module-candidate",
+     "utc": [
+      "2026-12-07T17:12:34Z",
+      "2026-12-07T17:13:42Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single-candidate-1",
+     "utc": [
+      "2026-12-07T17:13:42Z",
+      "2026-12-07T17:13:45Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single-main-1",
+     "utc": [
+      "2026-12-07T17:13:45Z",
+      "2026-12-07T17:13:45Z"
+     ],
+     "exit": 1,
+     "result": "FAILED (errors=1)"
+    },
+    {
+     "run": "single-candidate-2",
+     "utc": [
+      "2026-12-07T17:13:45Z",
+      "2026-12-07T17:13:48Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single-main-2",
+     "utc": [
+      "2026-12-07T17:13:48Z",
+      "2026-12-07T17:13:49Z"
+     ],
+     "exit": 1,
+     "result": "FAILED (errors=1)"
+    },
+    {
+     "run": "single-candidate-3",
+     "utc": [
+      "2026-12-07T17:13:49Z",
+      "2026-12-07T17:13:52Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single-main-3",
+     "utc": [
+      "2026-12-07T17:13:52Z",
+      "2026-12-07T17:13:52Z"
+     ],
+     "exit": 1,
+     "result": "FAILED (errors=1)"
+    },
+    {
+     "run": "single-candidate-4",
+     "utc": [
+      "2026-12-07T17:13:52Z",
+      "2026-12-07T17:13:55Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single-main-4",
+     "utc": [
+      "2026-12-07T17:13:55Z",
+      "2026-12-07T17:13:55Z"
+     ],
+     "exit": 1,
+     "result": "FAILED (errors=1)"
+    },
+    {
+     "run": "single-candidate-5",
+     "utc": [
+      "2026-12-07T17:13:55Z",
+      "2026-12-07T17:13:58Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single-main-5",
+     "utc": [
+      "2026-12-07T17:13:58Z",
+      "2026-12-07T17:13:58Z"
+     ],
+     "exit": 1,
+     "result": "FAILED (errors=1)"
+    },
+    {
+     "run": "single-candidate-6",
+     "utc": [
+      "2026-12-07T17:13:58Z",
+      "2026-12-07T17:14:02Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single-main-6",
+     "utc": [
+      "2026-12-07T17:14:02Z",
+      "2026-12-07T17:14:02Z"
+     ],
+     "exit": 1,
+     "result": "FAILED (errors=1)"
+    },
+    {
+     "run": "single-candidate-7",
+     "utc": [
+      "2026-12-07T17:14:02Z",
+      "2026-12-07T17:14:05Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single-main-7",
+     "utc": [
+      "2026-12-07T17:14:05Z",
+      "2026-12-07T17:14:05Z"
+     ],
+     "exit": 1,
+     "result": "FAILED (errors=1)"
+    },
+    {
+     "run": "single-candidate-8",
+     "utc": [
+      "2026-12-07T17:14:05Z",
+      "2026-12-07T17:14:08Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single-main-8",
+     "utc": [
+      "2026-12-07T17:14:08Z",
+      "2026-12-07T17:14:09Z"
+     ],
+     "exit": 1,
+     "result": "FAILED (errors=1)"
+    },
+    {
+     "run": "single-candidate-9",
+     "utc": [
+      "2026-12-07T17:14:09Z",
+      "2026-12-07T17:14:12Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single-main-9",
+     "utc": [
+      "2026-12-07T17:14:12Z",
+      "2026-12-07T17:14:12Z"
+     ],
+     "exit": 1,
+     "result": "FAILED (errors=1)"
+    },
+    {
+     "run": "single-candidate-10",
+     "utc": [
+      "2026-12-07T17:14:12Z",
+      "2026-12-07T17:14:15Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single-main-10",
+     "utc": [
+      "2026-12-07T17:14:15Z",
+      "2026-12-07T17:14:15Z"
+     ],
+     "exit": 1,
+     "result": "FAILED (errors=1)"
+    }
+   ],
+   "summary2.tsv": [
+    {
+     "run": "module-main",
+     "utc": [
+      "2026-12-07T17:14:45Z",
+      "2026-12-07T17:15:49Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-1",
+     "utc": [
+      "2026-12-07T17:15:49Z",
+      "2026-12-07T17:15:53Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-1",
+     "utc": [
+      "2026-12-07T17:15:53Z",
+      "2026-12-07T17:15:56Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-2",
+     "utc": [
+      "2026-12-07T17:15:56Z",
+      "2026-12-07T17:15:59Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-2",
+     "utc": [
+      "2026-12-07T17:15:59Z",
+      "2026-12-07T17:16:02Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-3",
+     "utc": [
+      "2026-12-07T17:16:02Z",
+      "2026-12-07T17:16:05Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-3",
+     "utc": [
+      "2026-12-07T17:16:05Z",
+      "2026-12-07T17:16:09Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-4",
+     "utc": [
+      "2026-12-07T17:16:09Z",
+      "2026-12-07T17:16:12Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-4",
+     "utc": [
+      "2026-12-07T17:16:12Z",
+      "2026-12-07T17:16:15Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-5",
+     "utc": [
+      "2026-12-07T17:16:15Z",
+      "2026-12-07T17:16:18Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-5",
+     "utc": [
+      "2026-12-07T17:16:18Z",
+      "2026-12-07T17:16:22Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-6",
+     "utc": [
+      "2026-12-07T17:16:22Z",
+      "2026-12-07T17:16:25Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-6",
+     "utc": [
+      "2026-12-07T17:16:25Z",
+      "2026-12-07T17:16:28Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-7",
+     "utc": [
+      "2026-12-07T17:16:28Z",
+      "2026-12-07T17:16:31Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-7",
+     "utc": [
+      "2026-12-07T17:16:31Z",
+      "2026-12-07T17:16:35Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-8",
+     "utc": [
+      "2026-12-07T17:16:35Z",
+      "2026-12-07T17:16:38Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-8",
+     "utc": [
+      "2026-12-07T17:16:38Z",
+      "2026-12-07T17:16:41Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-9",
+     "utc": [
+      "2026-12-07T17:16:41Z",
+      "2026-12-07T17:16:44Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-9",
+     "utc": [
+      "2026-12-07T17:16:44Z",
+      "2026-12-07T17:16:47Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-10",
+     "utc": [
+      "2026-12-07T17:16:47Z",
+      "2026-12-07T17:16:51Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-10",
+     "utc": [
+      "2026-12-07T17:16:51Z",
+      "2026-12-07T17:16:54Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-11",
+     "utc": [
+      "2026-12-07T17:16:54Z",
+      "2026-12-07T17:16:57Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-11",
+     "utc": [
+      "2026-12-07T17:16:57Z",
+      "2026-12-07T17:17:00Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-12",
+     "utc": [
+      "2026-12-07T17:17:00Z",
+      "2026-12-07T17:17:03Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-12",
+     "utc": [
+      "2026-12-07T17:17:03Z",
+      "2026-12-07T17:17:07Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-13",
+     "utc": [
+      "2026-12-07T17:17:07Z",
+      "2026-12-07T17:17:10Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-13",
+     "utc": [
+      "2026-12-07T17:17:10Z",
+      "2026-12-07T17:17:13Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-14",
+     "utc": [
+      "2026-12-07T17:17:13Z",
+      "2026-12-07T17:17:16Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-14",
+     "utc": [
+      "2026-12-07T17:17:16Z",
+      "2026-12-07T17:17:20Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-15",
+     "utc": [
+      "2026-12-07T17:17:20Z",
+      "2026-12-07T17:17:23Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-15",
+     "utc": [
+      "2026-12-07T17:17:23Z",
+      "2026-12-07T17:17:26Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-16",
+     "utc": [
+      "2026-12-07T17:17:26Z",
+      "2026-12-07T17:17:29Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-16",
+     "utc": [
+      "2026-12-07T17:17:29Z",
+      "2026-12-07T17:17:32Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-17",
+     "utc": [
+      "2026-12-07T17:17:32Z",
+      "2026-12-07T17:17:36Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-17",
+     "utc": [
+      "2026-12-07T17:17:36Z",
+      "2026-12-07T17:17:39Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-18",
+     "utc": [
+      "2026-12-07T17:17:39Z",
+      "2026-12-07T17:17:42Z"
+     ],
+     "exit": 1,
+     "result": "FAILED (errors=1)"
+    },
+    {
+     "run": "single2-main-18",
+     "utc": [
+      "2026-12-07T17:17:42Z",
+      "2026-12-07T17:17:45Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-19",
+     "utc": [
+      "2026-12-07T17:17:45Z",
+      "2026-12-07T17:17:48Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-19",
+     "utc": [
+      "2026-12-07T17:17:48Z",
+      "2026-12-07T17:17:51Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-candidate-20",
+     "utc": [
+      "2026-12-07T17:17:51Z",
+      "2026-12-07T17:17:55Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single2-main-20",
+     "utc": [
+      "2026-12-07T17:17:55Z",
+      "2026-12-07T17:17:58Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    }
+   ],
+   "summary3.tsv": [
+    {
+     "run": "single3-candidate-1",
+     "utc": [
+      "2026-12-07T17:18:33Z",
+      "2026-12-07T17:18:36Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-1",
+     "utc": [
+      "2026-12-07T17:18:36Z",
+      "2026-12-07T17:18:40Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-2",
+     "utc": [
+      "2026-12-07T17:18:40Z",
+      "2026-12-07T17:18:43Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-2",
+     "utc": [
+      "2026-12-07T17:18:43Z",
+      "2026-12-07T17:18:46Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-3",
+     "utc": [
+      "2026-12-07T17:18:46Z",
+      "2026-12-07T17:18:49Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-3",
+     "utc": [
+      "2026-12-07T17:18:49Z",
+      "2026-12-07T17:18:53Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-4",
+     "utc": [
+      "2026-12-07T17:18:53Z",
+      "2026-12-07T17:18:56Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-4",
+     "utc": [
+      "2026-12-07T17:18:56Z",
+      "2026-12-07T17:18:59Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-5",
+     "utc": [
+      "2026-12-07T17:18:59Z",
+      "2026-12-07T17:19:02Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-5",
+     "utc": [
+      "2026-12-07T17:19:02Z",
+      "2026-12-07T17:19:05Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-6",
+     "utc": [
+      "2026-12-07T17:19:05Z",
+      "2026-12-07T17:19:08Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-6",
+     "utc": [
+      "2026-12-07T17:19:08Z",
+      "2026-12-07T17:19:12Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-7",
+     "utc": [
+      "2026-12-07T17:19:12Z",
+      "2026-12-07T17:19:15Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-7",
+     "utc": [
+      "2026-12-07T17:19:15Z",
+      "2026-12-07T17:19:18Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-8",
+     "utc": [
+      "2026-12-07T17:19:18Z",
+      "2026-12-07T17:19:21Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-8",
+     "utc": [
+      "2026-12-07T17:19:21Z",
+      "2026-12-07T17:19:24Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-9",
+     "utc": [
+      "2026-12-07T17:19:24Z",
+      "2026-12-07T17:19:28Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-9",
+     "utc": [
+      "2026-12-07T17:19:28Z",
+      "2026-12-07T17:19:31Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-10",
+     "utc": [
+      "2026-12-07T17:19:31Z",
+      "2026-12-07T17:19:34Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-10",
+     "utc": [
+      "2026-12-07T17:19:34Z",
+      "2026-12-07T17:19:37Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-11",
+     "utc": [
+      "2026-12-07T17:19:37Z",
+      "2026-12-07T17:19:40Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-11",
+     "utc": [
+      "2026-12-07T17:19:40Z",
+      "2026-12-07T17:19:43Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-12",
+     "utc": [
+      "2026-12-07T17:19:43Z",
+      "2026-12-07T17:19:47Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-12",
+     "utc": [
+      "2026-12-07T17:19:47Z",
+      "2026-12-07T17:19:50Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-13",
+     "utc": [
+      "2026-12-07T17:19:50Z",
+      "2026-12-07T17:19:53Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-13",
+     "utc": [
+      "2026-12-07T17:19:53Z",
+      "2026-12-07T17:19:56Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-14",
+     "utc": [
+      "2026-12-07T17:19:56Z",
+      "2026-12-07T17:20:00Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-14",
+     "utc": [
+      "2026-12-07T17:20:00Z",
+      "2026-12-07T17:20:03Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-15",
+     "utc": [
+      "2026-12-07T17:20:03Z",
+      "2026-12-07T17:20:06Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-15",
+     "utc": [
+      "2026-12-07T17:20:06Z",
+      "2026-12-07T17:20:09Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-16",
+     "utc": [
+      "2026-12-07T17:20:09Z",
+      "2026-12-07T17:20:13Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-16",
+     "utc": [
+      "2026-12-07T17:20:13Z",
+      "2026-12-07T17:20:16Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-17",
+     "utc": [
+      "2026-12-07T17:20:16Z",
+      "2026-12-07T17:20:19Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-17",
+     "utc": [
+      "2026-12-07T17:20:19Z",
+      "2026-12-07T17:20:22Z"
+     ],
+     "exit": 1,
+     "result": "FAILED (errors=1)"
+    },
+    {
+     "run": "single3-candidate-18",
+     "utc": [
+      "2026-12-07T17:20:22Z",
+      "2026-12-07T17:20:25Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-18",
+     "utc": [
+      "2026-12-07T17:20:25Z",
+      "2026-12-07T17:20:29Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-19",
+     "utc": [
+      "2026-12-07T17:20:29Z",
+      "2026-12-07T17:20:32Z"
+     ],
+     "exit": 1,
+     "result": "FAILED (errors=1)"
+    },
+    {
+     "run": "single3-main-19",
+     "utc": [
+      "2026-12-07T17:20:32Z",
+      "2026-12-07T17:20:35Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-20",
+     "utc": [
+      "2026-12-07T17:20:35Z",
+      "2026-12-07T17:20:38Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-20",
+     "utc": [
+      "2026-12-07T17:20:38Z",
+      "2026-12-07T17:20:42Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-21",
+     "utc": [
+      "2026-12-07T17:20:42Z",
+      "2026-12-07T17:20:45Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-21",
+     "utc": [
+      "2026-12-07T17:20:45Z",
+      "2026-12-07T17:20:48Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-22",
+     "utc": [
+      "2026-12-07T17:20:48Z",
+      "2026-12-07T17:20:51Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-22",
+     "utc": [
+      "2026-12-07T17:20:51Z",
+      "2026-12-07T17:20:54Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-23",
+     "utc": [
+      "2026-12-07T17:20:54Z",
+      "2026-12-07T17:20:57Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-23",
+     "utc": [
+      "2026-12-07T17:20:57Z",
+      "2026-12-07T17:21:01Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-24",
+     "utc": [
+      "2026-12-07T17:21:01Z",
+      "2026-12-07T17:21:04Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-24",
+     "utc": [
+      "2026-12-07T17:21:04Z",
+      "2026-12-07T17:21:07Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-25",
+     "utc": [
+      "2026-12-07T17:21:07Z",
+      "2026-12-07T17:21:10Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-25",
+     "utc": [
+      "2026-12-07T17:21:10Z",
+      "2026-12-07T17:21:14Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-26",
+     "utc": [
+      "2026-12-07T17:21:14Z",
+      "2026-12-07T17:21:17Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-26",
+     "utc": [
+      "2026-12-07T17:21:17Z",
+      "2026-12-07T17:21:20Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-27",
+     "utc": [
+      "2026-12-07T17:21:20Z",
+      "2026-12-07T17:21:23Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-27",
+     "utc": [
+      "2026-12-07T17:21:23Z",
+      "2026-12-07T17:21:26Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-28",
+     "utc": [
+      "2026-12-07T17:21:26Z",
+      "2026-12-07T17:21:30Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-28",
+     "utc": [
+      "2026-12-07T17:21:30Z",
+      "2026-12-07T17:21:33Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-29",
+     "utc": [
+      "2026-12-07T17:21:33Z",
+      "2026-12-07T17:21:36Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-29",
+     "utc": [
+      "2026-12-07T17:21:36Z",
+      "2026-12-07T17:21:39Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-30",
+     "utc": [
+      "2026-12-07T17:21:39Z",
+      "2026-12-07T17:21:43Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-30",
+     "utc": [
+      "2026-12-07T17:21:43Z",
+      "2026-12-07T17:21:46Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-31",
+     "utc": [
+      "2026-12-07T17:21:46Z",
+      "2026-12-07T17:21:49Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-31",
+     "utc": [
+      "2026-12-07T17:21:49Z",
+      "2026-12-07T17:21:52Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-32",
+     "utc": [
+      "2026-12-07T17:21:52Z",
+      "2026-12-07T17:21:55Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-32",
+     "utc": [
+      "2026-12-07T17:21:55Z",
+      "2026-12-07T17:21:58Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-33",
+     "utc": [
+      "2026-12-07T17:21:58Z",
+      "2026-12-07T17:22:02Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-33",
+     "utc": [
+      "2026-12-07T17:22:02Z",
+      "2026-12-07T17:22:05Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-34",
+     "utc": [
+      "2026-12-07T17:22:05Z",
+      "2026-12-07T17:22:08Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-34",
+     "utc": [
+      "2026-12-07T17:22:08Z",
+      "2026-12-07T17:22:11Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-35",
+     "utc": [
+      "2026-12-07T17:22:11Z",
+      "2026-12-07T17:22:14Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-35",
+     "utc": [
+      "2026-12-07T17:22:14Z",
+      "2026-12-07T17:22:18Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-36",
+     "utc": [
+      "2026-12-07T17:22:18Z",
+      "2026-12-07T17:22:21Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-36",
+     "utc": [
+      "2026-12-07T17:22:21Z",
+      "2026-12-07T17:22:24Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-37",
+     "utc": [
+      "2026-12-07T17:22:24Z",
+      "2026-12-07T17:22:27Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-37",
+     "utc": [
+      "2026-12-07T17:22:27Z",
+      "2026-12-07T17:22:30Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-38",
+     "utc": [
+      "2026-12-07T17:22:30Z",
+      "2026-12-07T17:22:33Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-38",
+     "utc": [
+      "2026-12-07T17:22:33Z",
+      "2026-12-07T17:22:37Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-39",
+     "utc": [
+      "2026-12-07T17:22:37Z",
+      "2026-12-07T17:22:40Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-39",
+     "utc": [
+      "2026-12-07T17:22:40Z",
+      "2026-12-07T17:22:43Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-40",
+     "utc": [
+      "2026-12-07T17:22:43Z",
+      "2026-12-07T17:22:46Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-40",
+     "utc": [
+      "2026-12-07T17:22:46Z",
+      "2026-12-07T17:22:49Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-41",
+     "utc": [
+      "2026-12-07T17:22:49Z",
+      "2026-12-07T17:22:53Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-41",
+     "utc": [
+      "2026-12-07T17:22:53Z",
+      "2026-12-07T17:22:56Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-42",
+     "utc": [
+      "2026-12-07T17:22:56Z",
+      "2026-12-07T17:22:59Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-42",
+     "utc": [
+      "2026-12-07T17:22:59Z",
+      "2026-12-07T17:23:02Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-43",
+     "utc": [
+      "2026-12-07T17:23:02Z",
+      "2026-12-07T17:23:06Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-43",
+     "utc": [
+      "2026-12-07T17:23:06Z",
+      "2026-12-07T17:23:09Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-44",
+     "utc": [
+      "2026-12-07T17:23:09Z",
+      "2026-12-07T17:23:12Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-44",
+     "utc": [
+      "2026-12-07T17:23:12Z",
+      "2026-12-07T17:23:15Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-45",
+     "utc": [
+      "2026-12-07T17:23:15Z",
+      "2026-12-07T17:23:18Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-45",
+     "utc": [
+      "2026-12-07T17:23:18Z",
+      "2026-12-07T17:23:21Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-46",
+     "utc": [
+      "2026-12-07T17:23:21Z",
+      "2026-12-07T17:23:25Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-46",
+     "utc": [
+      "2026-12-07T17:23:25Z",
+      "2026-12-07T17:23:28Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-47",
+     "utc": [
+      "2026-12-07T17:23:28Z",
+      "2026-12-07T17:23:31Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-47",
+     "utc": [
+      "2026-12-07T17:23:31Z",
+      "2026-12-07T17:23:34Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-48",
+     "utc": [
+      "2026-12-07T17:23:34Z",
+      "2026-12-07T17:23:38Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-48",
+     "utc": [
+      "2026-12-07T17:23:38Z",
+      "2026-12-07T17:23:41Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-49",
+     "utc": [
+      "2026-12-07T17:23:41Z",
+      "2026-12-07T17:23:44Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-49",
+     "utc": [
+      "2026-12-07T17:23:44Z",
+      "2026-12-07T17:23:47Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-50",
+     "utc": [
+      "2026-12-07T17:23:47Z",
+      "2026-12-07T17:23:51Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-50",
+     "utc": [
+      "2026-12-07T17:23:51Z",
+      "2026-12-07T17:23:54Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-51",
+     "utc": [
+      "2026-12-07T17:23:54Z",
+      "2026-12-07T17:23:57Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-51",
+     "utc": [
+      "2026-12-07T17:23:57Z",
+      "2026-12-07T17:24:00Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-52",
+     "utc": [
+      "2026-12-07T17:24:00Z",
+      "2026-12-07T17:24:03Z"
+     ],
+     "exit": 1,
+     "result": "FAILED (errors=1)"
+    },
+    {
+     "run": "single3-main-52",
+     "utc": [
+      "2026-12-07T17:24:03Z",
+      "2026-12-07T17:24:07Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-53",
+     "utc": [
+      "2026-12-07T17:24:07Z",
+      "2026-12-07T17:24:10Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-53",
+     "utc": [
+      "2026-12-07T17:24:10Z",
+      "2026-12-07T17:24:13Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-54",
+     "utc": [
+      "2026-12-07T17:24:13Z",
+      "2026-12-07T17:24:16Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-54",
+     "utc": [
+      "2026-12-07T17:24:16Z",
+      "2026-12-07T17:24:20Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-55",
+     "utc": [
+      "2026-12-07T17:24:20Z",
+      "2026-12-07T17:24:23Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-55",
+     "utc": [
+      "2026-12-07T17:24:23Z",
+      "2026-12-07T17:24:26Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-56",
+     "utc": [
+      "2026-12-07T17:24:26Z",
+      "2026-12-07T17:24:30Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-56",
+     "utc": [
+      "2026-12-07T17:24:30Z",
+      "2026-12-07T17:24:33Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-57",
+     "utc": [
+      "2026-12-07T17:24:33Z",
+      "2026-12-07T17:24:36Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-57",
+     "utc": [
+      "2026-12-07T17:24:36Z",
+      "2026-12-07T17:24:39Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-58",
+     "utc": [
+      "2026-12-07T17:24:39Z",
+      "2026-12-07T17:24:42Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-58",
+     "utc": [
+      "2026-12-07T17:24:42Z",
+      "2026-12-07T17:24:46Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-59",
+     "utc": [
+      "2026-12-07T17:24:46Z",
+      "2026-12-07T17:24:49Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-59",
+     "utc": [
+      "2026-12-07T17:24:49Z",
+      "2026-12-07T17:24:52Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-candidate-60",
+     "utc": [
+      "2026-12-07T17:24:52Z",
+      "2026-12-07T17:24:55Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    },
+    {
+     "run": "single3-main-60",
+     "utc": [
+      "2026-12-07T17:24:55Z",
+      "2026-12-07T17:24:58Z"
+     ],
+     "exit": 0,
+     "result": "OK"
+    }
+   ]
+  },
+  "single_test_runs": {
+   "candidate": {
+    "runs": 90,
+    "errors": 3
+   },
+   "main": {
+    "runs": 80,
+    "errors": 1
+   },
+   "all_runs_of_the_test": {
+    "inspected_revision": {
+     "runs": 92,
+     "errors": 4
+    },
+    "main": {
+     "runs": 81,
+     "errors": 1
+    },
+    "fisher_exact_one_sided_p": 0.226
+   },
+   "note": "summary.tsv's single runs at main failed at once on a missing document of the extracted tree and are not counted; all_runs adds the module runs"
+  }
+ },
+ "item_3_recomputation": {
+  "scope_scripts": {
+   "second_round": {
+    "breakdown": "exit 0",
+    "before_after": "exit 0, problems []",
+    "differences_from_committed": [
+     {
+      "file": "AFTER.json",
+      "field": "measurement",
+      "committed": "a sentence",
+      "recomputed": null
+     },
+     {
+      "file": "EXIT-MEASURE.json",
+      "field": "measurement",
+      "committed": "a sentence",
+      "recomputed": null
+     }
+    ],
+    "breakdown_sha256_equal_to_recorded": true
+   },
+   "first_round": {
+    "tree": "git archive edc05a91 ontokin, with the inspected revision's scope directory",
+    "breakdown": "exit 0",
+    "before_after": "exit 0, problems []",
+    "differences_from_committed": [
+     {
+      "file": "AFTER-FIRST.json",
+      "field": "measurement",
+      "recomputed": null
+     },
+     {
+      "file": "AFTER-FIRST.json",
+      "field": "ledger_counts",
+      "why": "the committed file was written at 44 attempts (1,150,153 counted tokens, as LEDGER-FIRST.json); the live ledger holds 76"
+     },
+     {
+      "file": "EXIT-MEASURE-FIRST.json",
+      "field": "measurement",
+      "recomputed": null
+     }
+    ],
+    "breakdown_sha256_equal_to_recorded": true
+   }
+  },
+  "independent_code": {
+   "script": "independent.py, written without reuse of breakdown.py or before_after.py",
+   "differences_from_BEFORE_AND_AFTER_md": [],
+   "before_ontokin": {
+    "construction": {
+     "success": "5/6",
+     "median_requests": 26.5,
+     "median_context_first_request": 4666.5,
+     "median_context_last_request": 56420.0,
+     "calls_that_read": 157,
+     "calls_that_change": 55,
+     "refusals": 4,
+     "errors_by_code": {
+      "invalid_arguments": 2,
+      "service_error": 11
+     },
+     "median_counted_tokens": 896548.5,
+     "sum_counted_tokens": 6246612,
+     "lower_bound_attempts": [
+      "M01"
+     ]
+    },
+    "local-edit": {
+     "success": "6/6",
+     "median_requests": 7.5,
+     "median_context_first_request": 4511.5,
+     "median_context_last_request": 17408.5,
+     "calls_that_read": 46,
+     "calls_that_change": 9,
+     "refusals": 3,
+     "errors_by_code": {
+      "result_too_large": 4
+     },
+     "median_counted_tokens": 83807.5,
+     "sum_counted_tokens": 559924,
+     "lower_bound_attempts": []
+    },
+    "dependent-change": {
+     "success": "6/6",
+     "median_requests": 9.0,
+     "median_context_first_request": 4523.5,
+     "median_context_last_request": 19621.0,
+     "calls_that_read": 55,
+     "calls_that_change": 7,
+     "refusals": 1,
+     "errors_by_code": {
+      "result_too_large": 11,
+      "service_error": 1
+     },
+     "median_counted_tokens": 99525.0,
+     "sum_counted_tokens": 616164,
+     "lower_bound_attempts": []
+    },
+    "replacement": {
+     "success": "6/6",
+     "median_requests": 10.5,
+     "median_context_first_request": 4536.5,
+     "median_context_last_request": 25536.5,
+     "calls_that_read": 72,
+     "calls_that_change": 7,
+     "refusals": 1,
+     "errors_by_code": {
+      "invalid_arguments": 6,
+      "result_too_large": 8
+     },
+     "median_counted_tokens": 145689.5,
+     "sum_counted_tokens": 928791,
+     "lower_bound_attempts": []
+    },
+    "recovery": {
+     "success": "6/6",
+     "median_requests": 10.0,
+     "median_context_first_request": 4522.5,
+     "median_context_last_request": 18639.0,
+     "calls_that_read": 52,
+     "calls_that_change": 15,
+     "refusals": 9,
+     "errors_by_code": {
+      "result_too_large": 10,
+      "service_error": 1
+     },
+     "median_counted_tokens": 117674.0,
+     "sum_counted_tokens": 707527,
+     "lower_bound_attempts": []
+    },
+    "all": {
+     "success": "29/30",
+     "median_requests": 10.0,
+     "median_context_first_request": 4523.5,
+     "median_context_last_request": 20163.5,
+     "calls_that_read": 382,
+     "calls_that_change": 93,
+     "refusals": 18,
+     "errors_by_code": {
+      "invalid_arguments": 8,
+      "result_too_large": 33,
+      "service_error": 13
+     },
+     "median_counted_tokens": 127266.0,
+     "sum_counted_tokens": 9059018,
+     "lower_bound_attempts": [
+      "M01"
+     ]
+    }
+   },
+   "first_after": {
+    "construction": {
+     "success": "6/6",
+     "median_requests": 6.0,
+     "median_context_first_request": 3102.0,
+     "median_context_last_request": 11144.0,
+     "calls_that_read": 38,
+     "calls_that_change": 7,
+     "refusals": 1,
+     "errors_by_code": {},
+     "median_counted_tokens": 46402.0,
+     "sum_counted_tokens": 266556,
+     "lower_bound_attempts": []
+    },
+    "local-edit": {
+     "success": "6/6",
+     "median_requests": 3.0,
+     "median_context_first_request": 2946.0,
+     "median_context_last_request": 6550.5,
+     "calls_that_read": 12,
+     "calls_that_change": 6,
+     "refusals": 0,
+     "errors_by_code": {},
+     "median_counted_tokens": 15823.5,
+     "sum_counted_tokens": 94946,
+     "lower_bound_attempts": []
+    },
+    "dependent-change": {
+     "success": "6/6",
+     "median_requests": 3.0,
+     "median_context_first_request": 2956.5,
+     "median_context_last_request": 6708.0,
+     "calls_that_read": 12,
+     "calls_that_change": 6,
+     "refusals": 0,
+     "errors_by_code": {},
+     "median_counted_tokens": 16171.0,
+     "sum_counted_tokens": 100867,
+     "lower_bound_attempts": []
+    },
+    "replacement": {
+     "success": "6/6",
+     "median_requests": 4.0,
+     "median_context_first_request": 2970.5,
+     "median_context_last_request": 9063.0,
+     "calls_that_read": 21,
+     "calls_that_change": 6,
+     "refusals": 0,
+     "errors_by_code": {},
+     "median_counted_tokens": 24781.5,
+     "sum_counted_tokens": 143308,
+     "lower_bound_attempts": []
+    },
+    "recovery": {
+     "success": "6/6",
+     "median_requests": 4.0,
+     "median_context_first_request": 2956.5,
+     "median_context_last_request": 7289.5,
+     "calls_that_read": 12,
+     "calls_that_change": 12,
+     "refusals": 6,
+     "errors_by_code": {},
+     "median_counted_tokens": 23566.5,
+     "sum_counted_tokens": 141399,
+     "lower_bound_attempts": []
+    },
+    "all": {
+     "success": "30/30",
+     "median_requests": 4.0,
+     "median_context_first_request": 2956.5,
+     "median_context_last_request": 7492.5,
+     "calls_that_read": 95,
+     "calls_that_change": 37,
+     "refusals": 7,
+     "errors_by_code": {},
+     "median_counted_tokens": 22299.0,
+     "sum_counted_tokens": 747076,
+     "lower_bound_attempts": []
+    }
+   },
+   "after": {
+    "construction": {
+     "success": "6/6",
+     "median_requests": 4.0,
+     "median_context_first_request": 3118.0,
+     "median_context_last_request": 9549.5,
+     "calls_that_read": 24,
+     "calls_that_change": 6,
+     "refusals": 0,
+     "errors_by_code": {},
+     "median_counted_tokens": 25822.5,
+     "sum_counted_tokens": 155185,
+     "lower_bound_attempts": []
+    },
+    "local-edit": {
+     "success": "6/6",
+     "median_requests": 3.0,
+     "median_context_first_request": 2963.0,
+     "median_context_last_request": 6603.5,
+     "calls_that_read": 12,
+     "calls_that_change": 6,
+     "refusals": 0,
+     "errors_by_code": {},
+     "median_counted_tokens": 15999.0,
+     "sum_counted_tokens": 99919,
+     "lower_bound_attempts": []
+    },
+    "dependent-change": {
+     "success": "6/6",
+     "median_requests": 3.0,
+     "median_context_first_request": 2975.0,
+     "median_context_last_request": 6808.0,
+     "calls_that_read": 12,
+     "calls_that_change": 6,
+     "refusals": 0,
+     "errors_by_code": {},
+     "median_counted_tokens": 16317.0,
+     "sum_counted_tokens": 97908,
+     "lower_bound_attempts": []
+    },
+    "replacement": {
+     "success": "6/6",
+     "median_requests": 4.0,
+     "median_context_first_request": 2988.5,
+     "median_context_last_request": 9245.5,
+     "calls_that_read": 18,
+     "calls_that_change": 7,
+     "refusals": 0,
+     "errors_by_code": {
+      "invalid_arguments": 1
+     },
+     "median_counted_tokens": 25187.0,
+     "sum_counted_tokens": 153645,
+     "lower_bound_attempts": []
+    },
+    "recovery": {
+     "success": "6/6",
+     "median_requests": 4.0,
+     "median_context_first_request": 2974.0,
+     "median_context_last_request": 7367.0,
+     "calls_that_read": 12,
+     "calls_that_change": 12,
+     "refusals": 6,
+     "errors_by_code": {},
+     "median_counted_tokens": 23766.0,
+     "sum_counted_tokens": 142561,
+     "lower_bound_attempts": []
+    },
+    "all": {
+     "success": "30/30",
+     "median_requests": 4.0,
+     "median_context_first_request": 2975.0,
+     "median_context_last_request": 7578.0,
+     "calls_that_read": 78,
+     "calls_that_change": 37,
+     "refusals": 6,
+     "errors_by_code": {
+      "invalid_arguments": 1
+     },
+     "median_counted_tokens": 22494.5,
+     "sum_counted_tokens": 649218,
+     "lower_bound_attempts": []
+    }
+   },
+   "development": {
+    "construction": {
+     "success": "4/4",
+     "median_requests": 4.0,
+     "median_context_first_request": 3053.5,
+     "median_context_last_request": 9161.5,
+     "calls_that_read": 16,
+     "calls_that_change": 4,
+     "refusals": 0,
+     "errors_by_code": {},
+     "median_counted_tokens": 26481.5,
+     "sum_counted_tokens": 106312,
+     "lower_bound_attempts": []
+    },
+    "local-edit": {
+     "success": "2/2",
+     "median_requests": 3.0,
+     "median_context_first_request": 2921.0,
+     "median_context_last_request": 6350.5,
+     "calls_that_read": 4,
+     "calls_that_change": 2,
+     "refusals": 0,
+     "errors_by_code": {},
+     "median_counted_tokens": 15532.5,
+     "sum_counted_tokens": 31065,
+     "lower_bound_attempts": []
+    },
+    "dependent-change": {
+     "success": "2/2",
+     "median_requests": 3.0,
+     "median_context_first_request": 2924.0,
+     "median_context_last_request": 6606.5,
+     "calls_that_read": 4,
+     "calls_that_change": 2,
+     "refusals": 0,
+     "errors_by_code": {},
+     "median_counted_tokens": 15923.5,
+     "sum_counted_tokens": 31847,
+     "lower_bound_attempts": []
+    },
+    "replacement": {
+     "success": "6/6",
+     "median_requests": 5.0,
+     "median_context_first_request": 2961.5,
+     "median_context_last_request": 10471.5,
+     "calls_that_read": 27,
+     "calls_that_change": 8,
+     "refusals": 2,
+     "errors_by_code": {
+      "invalid_arguments": 1,
+      "service_error": 1
+     },
+     "median_counted_tokens": 38592.0,
+     "sum_counted_tokens": 229253,
+     "lower_bound_attempts": []
+    },
+    "recovery": {
+     "success": "2/2",
+     "median_requests": 4.0,
+     "median_context_first_request": 2920.0,
+     "median_context_last_request": 7094.5,
+     "calls_that_read": 4,
+     "calls_that_change": 4,
+     "refusals": 2,
+     "errors_by_code": {},
+     "median_counted_tokens": 23101.5,
+     "sum_counted_tokens": 46203,
+     "lower_bound_attempts": []
+    },
+    "all": {
+     "success": "16/16",
+     "median_requests": 4.0,
+     "median_context_first_request": 2957.5,
+     "median_context_last_request": 9024.0,
+     "calls_that_read": 55,
+     "calls_that_change": 20,
+     "refusals": 4,
+     "errors_by_code": {
+      "invalid_arguments": 1,
+      "service_error": 1
+     },
+     "median_counted_tokens": 24705.5,
+     "sum_counted_tokens": 444680,
+     "lower_bound_attempts": []
+    }
+   },
+   "blender_python_medians": {
+    "construction": 20329.5,
+    "local-edit": 10263.5,
+    "dependent-change": 13061.0,
+    "replacement": 19003.0,
+    "recovery": 14825.5
+   },
+   "exit_measure": {
+    "first_after": [
+     {
+      "kind": "construction",
+      "ontokin": 46402.0,
+      "blender": 20329.5,
+      "ratio": 2.2825,
+      "limit": 40659.0,
+      "met": false,
+      "success": "6/6"
+     },
+     {
+      "kind": "local-edit",
+      "ontokin": 15823.5,
+      "blender": 10263.5,
+      "ratio": 1.5417,
+      "limit": 20527.0,
+      "met": true,
+      "success": "6/6"
+     },
+     {
+      "kind": "dependent-change",
+      "ontokin": 16171.0,
+      "blender": 13061.0,
+      "ratio": 1.2381,
+      "limit": 26122.0,
+      "met": true,
+      "success": "6/6"
+     },
+     {
+      "kind": "replacement",
+      "ontokin": 24781.5,
+      "blender": 19003.0,
+      "ratio": 1.3041,
+      "limit": 38006.0,
+      "met": true,
+      "success": "6/6"
+     },
+     {
+      "kind": "recovery",
+      "ontokin": 23566.5,
+      "blender": 14825.5,
+      "ratio": 1.5896,
+      "limit": 29651.0,
+      "met": true,
+      "success": "6/6"
+     }
+    ],
+    "after": [
+     {
+      "kind": "construction",
+      "ontokin": 25822.5,
+      "blender": 20329.5,
+      "ratio": 1.2702,
+      "limit": 40659.0,
+      "met": true,
+      "success": "6/6"
+     },
+     {
+      "kind": "local-edit",
+      "ontokin": 15999.0,
+      "blender": 10263.5,
+      "ratio": 1.5588,
+      "limit": 20527.0,
+      "met": true,
+      "success": "6/6"
+     },
+     {
+      "kind": "dependent-change",
+      "ontokin": 16317.0,
+      "blender": 13061.0,
+      "ratio": 1.2493,
+      "limit": 26122.0,
+      "met": true,
+      "success": "6/6"
+     },
+     {
+      "kind": "replacement",
+      "ontokin": 25187.0,
+      "blender": 19003.0,
+      "ratio": 1.3254,
+      "limit": 38006.0,
+      "met": true,
+      "success": "6/6"
+     },
+     {
+      "kind": "recovery",
+      "ontokin": 23766.0,
+      "blender": 14825.5,
+      "ratio": 1.603,
+      "limit": 29651.0,
+      "met": true,
+      "success": "6/6"
+     }
+    ]
+   },
+   "literal_spelling": {
+    "before": {
+     "count": 8,
+     "attempts": [
+      "M04",
+      "M20",
+      "M23",
+      "M27",
+      "M34",
+      "M39",
+      "M56",
+      "M60"
+     ]
+    },
+    "first_after": 0,
+    "after": 0
+   },
+   "previews": {
+    "before": {
+     "calls": 15,
+     "attempts": 9
+    },
+    "first_after": 0,
+    "after": 0
+   },
+   "tool_definitions": {
+    "d7f68104": {
+     "tools": 13,
+     "characters": 6578
+    },
+    "edc05a91": {
+     "tools": 9,
+     "characters": 3788
+    },
+    "39f57ea6": {
+     "tools": 9,
+     "characters": 3860
+    }
+   },
+   "development_sums": {
+    "D01_to_D14": 403077,
+    "D01_to_D16": 444680
+   },
+   "ledger_total_counted_tokens": 1840974,
+   "counted_tokens_equal_in_record_ledger_and_usage_sum": true
+  },
+  "statement": "Every figure is an engineering measurement on development cases that the interface was tuned on; restated only to show agreement."
+ },
+ "item_4_rescoring": {
+  "scorer": "c284-scorer/1",
+  "attempts": 76,
+  "successful": 76,
+  "by_use": {
+   "after": "30/30",
+   "development": "16/16",
+   "second": "30/30"
+  },
+  "problems": [],
+  "full_result_equal_to_VERDICTS_json": true,
+  "success_equal_to_ledger": true
+ },
+ "item_5_integrity": {
+  "identities": "every attempt record agrees with CANDIDATE-FIRST.json (A: code identity bb285a6f… at dc866518) or CANDIDATE.json (B: 310720c0… at de3a2c94), AUTHORIZATION.json and the ledger; route ontokin, claude-opus-5-5, effort medium, client 2.1.332, limits as authorized, within ceilings; development on practice cases, after-measurements on scored variants",
+  "preflights": {
+   "count": 6,
+   "client_sha256": "5b8214f8…700f",
+   "tracked_changes": "none"
+  },
+  "second_copies": {
+   "directories": 76,
+   "equal": true,
+   "where": "the internal disk's OntoKin-c286-attempt-records"
+  },
+  "archives": {
+   "c286-attempts-44.tar": {
+    "sha256": "87b26fac9151b378231a85a768b92e0382d8f86b5f431469f6b14c6db116d1f8",
+    "both_places_equal": true,
+    "equals_ARCHIVE-FIRST_json": true,
+    "members": 924,
+    "logs": 88,
+    "directories": 44,
+    "logs_equal_record": true
+   },
+   "c286-attempts-76.tar": {
+    "sha256": "30b84d146c583736826aaf37d0e8816b01047dfb772275c56e2cf64ed590fdd6",
+    "both_places_equal": true,
+    "equals_ARCHIVE_json": true,
+    "members": 1596,
+    "logs": 152,
+    "directories": 76,
+    "logs_equal_record": true
+   },
+   "directory_digests_equal_records": true
+  },
+  "ledger_copy": {
+   "sha256": "e50bd647b07a53522f93bf3afea3d5bcce448fc8d960acf306544ab29771de04",
+   "evidence_equals_live": true
+  },
+  "ledger": {
+   "launches": 76,
+   "attempts": 76,
+   "development": "16 of 20",
+   "after": 30,
+   "second": 30,
+   "stops": 0,
+   "resumes": 0,
+   "launches_without_attempt": 0,
+   "further_launches_remaining": 6
+  },
+  "counted_tokens": {
+   "total": 1840974,
+   "ceiling": 12000000,
+   "within": true
+  },
+  "baseline_attempts_run_again": false,
+  "blender_python_attempts_started": false,
+  "c285_ledger_equals_committed_copy": true,
+  "c285_archive_sha256_prefix": "ae6f1f85",
+  "order_of_DEC_011": "held",
+  "problems": []
+ },
+ "item_6_DEC_013": {
+  "paths": [
+   "ontokin/",
+   "tests/",
+   "tools/",
+   "examples/",
+   "pyproject.toml"
+  ],
+  "changed_between_39f57ea6_and_1e2e711e": [],
+  "ontokin_authoring_tree": {
+   "39f57ea6": "8063d6fc",
+   "1e2e711e": "8063d6fc"
+  }
+ },
+ "item_7_requirements": {
+  "product_code_changed_only_in_ontokin_authoring": true,
+  "tools_changed": false,
+  "pyproject_sha256_unchanged": "fc84233c812a44419e8f10b3cefffcf5bebe78f2493b3f60c0a9f700af25d2aa",
+  "dependency_added": false,
+  "record_directories_of_C283_C284_C285_unchanged": true,
+  "FREEZE_CHANGES_json_unchanged": true,
+  "binary_output_committed": false,
+  "changed_file_kinds": {
+   ".py": 62,
+   ".json": 28,
+   ".md": 23
+  },
+  "private_details_found": [],
+  "money_found": [],
+  "advantage_or_frozen_rule_outcome_claims": [],
+  "figures_without_engineering_measurement_statement": "F2",
+  "breakdown_kinds_declared_before_first_attempt": {
+   "commit": "a47b1a68",
+   "utc": "2026-12-07T06:13:13Z",
+   "first_attempt": "D01 2026-12-07T13:53:26Z"
+  },
+  "REQ_014_line_2": "not met for components (F1); the plan's TASK-013 acceptance is narrower than the line",
+  "base_revision_note": "CANDIDATE.json names 7bba2214 (the TRD's capture) as base_revision; the scope's base is d7f68104; their ontokin trees are identical (e8dee745)",
+  "box_note": "working days 2026-12-06 and 2026-12-07 (America/Denver); the requirements audit, the decision record and the integration remain; REQ-001 asks for a smaller result or the owner's decision if they cannot end on the second working day (observation, not a finding)",
+  "not_judged_here": [
+   "the decision record (REQ-013)",
+   "the requirements audit",
+   "the integration and closing (REQ-015)"
+  ]
+ },
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "mandatory",
+   "files": [
+    "docs/engineering/authoring-repair-c286/evidence/PROTOCOL-CASES.json",
+    "tests/test_authoring_mcp_cases*.py",
+    "docs/engineering/authoring-repair-c286/REQUIREMENTS-MAP.json",
+    "TRDs/trd_authoring-interface-repair-ontokin-author-0-3_2026-12-06.md"
+   ],
+   "passage": "PROTOCOL-CASES.json cases_by_operation: \"components\": 0; REQ-014, acceptance line 2: the executed protocol cases 'cover every operation of 0.3 and its failures and retries'",
+   "what": "No method of tests/test_authoring_mcp_cases*.py calls components through the running adapter. It is tested in process (tests/test_authoring_components.py, tests/test_authoring_exit_repairs.py), including invalid_cursor, and reached through the adapter only by the scripted references and the car replay, which are not protocol cases and do not test its failure. The plan's TASK-013 acceptance is narrower than REQ-014's line.",
+   "correction": "Add an executed protocol case that calls components through the adapter's default listing, with a wrong cursor answered by invalid_cursor, and run the protocol-case record again so that components is counted; otherwise record the gap in the requirements audit for the owner to close by a recorded decision."
+  },
+  {
+   "id": "F2",
+   "severity": "mandatory",
+   "files": [
+    "docs/workflow/tasks/C286/SESSION.md",
+    "docs/workflow/tasks/C286/task.json",
+    "docs/engineering/authoring-interface/SPECIFICATION.md"
+   ],
+   "passage": "SESSION.md lines 25 to 30 (46,402 against 40,659; the ratios 1.27, 1.56, 1.25, 1.33, 1.60; 30 of 30 successful; 1,840,974 counted tokens); task.json evidence at lines 937, 988 and 989 (the first round's success; 46,402 against 40,659, ratio 2.2825; 30 successes and 649,218 tokens); SPECIFICATION.md lines 870 to 873, D12's preamble (46,402 counted tokens)",
+   "what": "REQ-012, acceptance line 5: every table and sentence that gives a figure of a measurement calls it an engineering measurement on development cases that the interface was tuned on. These passages give figures without that statement; task.json line 990 and the scope's measurement records do give it.",
+   "correction": "Add the statement to each passage, or one statement that covers the figures of each record. No figure changes."
+  },
+  {
+   "id": "F3",
+   "severity": "advisory",
+   "files": [
+    "docs/engineering/authoring-interface/SPECIFICATION.md",
+    "ontokin/authoring/registry.py",
+    "ontokin/authoring/interface.py",
+    "tests/test_authoring_registry.py",
+    "tests/test_authoring_mcp.py"
+   ],
+   "passage": "D10 (lines 808 to 822): 'Offset given as a source expression | 160 characters'; 'Source text shown by design and components for one value | 160 characters, longer cut with …'; 'Listed operations (default listing) | 9'",
+   "what": "The code holds the three bounds (OFFSET maxLength 160; SHOWN_SOURCE_CHARS 160; nine listed marks), but no test checks them: no test sends a 161-character offset; the cut tested in test_authoring_parameters is inspect's PARAMETER_SOURCE_CHARS of 0.2; the listing tests compare with the registry's marks, not with nine. REQ-003.4 speaks of 'the test that checks' a bound that 0.3 adds; the plan's named bounds (cursor length, one-part result, 16 parts) have tests.",
+   "correction": "Add a test for each of the three, or record in the requirements audit that they are checked by reading only."
+  },
+  {
+   "id": "F4",
+   "severity": "advisory",
+   "files": [
+    "docs/engineering/authoring-interface/SPECIFICATION.md",
+    "docs/workflow/tasks/C286/SESSION.md"
+   ],
+   "passage": "SPECIFICATION.md Changes, the C286 entry for TASK-009: the next steps 'already followed the listing'; SESSION.md line 22: 'D1 to D12 were each committed before their code'",
+   "what": "081e4b07 (TASK-009) made the interface's next steps name only listed operations; 1341aed3 stated the D1 rule about 36 minutes later. The specification discloses it; SESSION.md's statement does not name the exception.",
+   "correction": "Note the one exception in the decision record or the requirements audit."
+  },
+  {
+   "id": "F5",
+   "severity": "advisory",
+   "files": [
+    "ontokin/authoring/registry.py",
+    "docs/engineering/authoring-interface/help/design.md",
+    "docs/engineering/authoring-interface/help/construction.md"
+   ],
+   "passage": "help topic design (registry.py line 218): 'derived values {name, source, value}'; help topic construction (registry.py line 278): '\"<object>.<parameter>\"'",
+   "what": "D12 item 2 added path to each derived value, which the view gives, but the help topic design does not name it. The topic construction writes the form with ASCII angle brackets, which is not the placeholder ‹object›.‹parameter› that D9 replaces with the open project's example.",
+   "correction": "In a later change, add path to the topic design and use the placeholder in the topic construction."
+  },
+  {
+   "id": "F6",
+   "severity": "advisory",
+   "files": [
+    "docs/engineering/authoring-repair-c286/BEFORE-AND-AFTER.md"
+   ],
+   "passage": "'How to recompute' (lines 152 to 167)",
+   "what": "The commands give no --measurement, so the recomputed AFTER.json and EXIT-MEASURE.json leave measurement null where the committed files carry a sentence; the relative paths ../OntoKin-local hold from the main clone, not from a worktree under OntoKin-worktrees; the first round's ledger_counts differ unless the ledger at 44 attempts (evidence/LEDGER-FIRST.json) is used.",
+   "correction": "Add the --measurement text or say that the field is expected to differ; say from which checkout the paths hold and which ledger reproduces the first round's ledger_counts."
+  },
+  {
+   "id": "F7",
+   "severity": "advisory",
+   "files": [
+    "tests/test_authoring_refusals.py",
+    "tests/authoring_support.py"
+   ],
+   "passage": "test_a_timeout_is_unknown_until_reconciled (lines 91 to 109); Project.__exit__ (self._dir.cleanup())",
+   "what": "In the first run of the module (17:09:31 to 17:10:38 UTC) every assertion passed, then the cleanup of the temporary directory raised OSError [Errno 66] 'Directory not empty' for the project's store. The likely cause is a service request that a time limit left running in a daemon thread (the timed-out edit, or the GLB export that an edit's result waits 0.5 s for), still writing in the store. The test method, tests/authoring_support.py and the service are unchanged from main (the module's one change is in another method). The same error, same test ID and reason, appears at main: 1 in 81 runs at main, 4 in 92 at the inspected revision (Fisher's exact test, one-sided p = 0.23). It is main's intermittent known failure, not a new one, and does not block; CHECKS.json does not record it because neither recorded driver run happened to show it.",
+   "correction": "Record it in the requirements audit or the integration's checks as main's intermittent failure, with these counts. A fix (the test waiting for the service's threads before cleanup) is separate work.",
+   "counts": {
+    "inspected_revision": {
+     "runs": 92,
+     "errors": 4
+    },
+    "main": {
+     "runs": 81,
+     "errors": 1
+    },
+    "fisher_exact_one_sided_p": 0.226
+   }
+  }
+ ],
+ "acceptance": "accepted on condition that F1 and F2 are corrected, or closed by the owner's recorded decision; F3 to F7 are advisory"
+}

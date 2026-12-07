@@ -1,4 +1,4 @@
-"""Production MCP adapter of ``ontokin.author/0.1``: JSON-RPC 2.0 over standard input and output.
+"""Production MCP adapter of ``ontokin.author/0.3``: JSON-RPC 2.0 over standard input and output.
 
 Revision 2025-11-25 with its ``initialize`` handshake; one message per line; logs go to standard
 error (and, when given, a log file) only. The adapter runs in one process with the service and
@@ -142,7 +142,7 @@ class Server:
             self.error(ident, -32600, f"Not initialized: send initialize with protocolVersion {PROTOCOL_VERSION} first.")
             return
         if method == "tools/list":
-            self.reply(ident, {"tools": registry.tool_definitions()})
+            self.reply(ident, {"tools": registry.tool_definitions(self.interface.listing)})
         elif method == "tools/call":
             self.tool_call(ident, params)
         elif method == "resources/list":
@@ -153,11 +153,26 @@ class Server:
             self.error(ident, -32601, f"Method not found: {method}")
 
     # -- tools ------------------------------------------------------------------------------------
+    # The adapter's own next steps name only operations of its listing (C286, section D1).
+    TOOL_NEXT = {
+        "service_error": ("Call reconcile or state before retrying.",
+                          "Call design; for an edit, instantiate or replace send the same request again with its "
+                          "request_id: the recorded outcome returns and nothing is applied twice."),
+        "timeout": ("Call state; for an edit, instantiate or replace call reconcile with its request_id.",
+                    "Call design; for an edit, instantiate or replace send the same request again with its "
+                    "request_id: the recorded outcome returns and nothing is applied twice."),
+    }
+
+    def next_text(self, key: str) -> str:
+        hosts, model = self.TOOL_NEXT[key]
+        return hosts if self.interface.listing == "all" else model
+
     def tool_call(self, ident, params) -> None:
         name = params.get("name") if isinstance(params, dict) else None
         arguments = params.get("arguments", {}) if isinstance(params, dict) else None
-        if name not in registry.OPERATIONS:
-            self.error(ident, -32602, f"Unknown tool: {name}", {"tools": sorted(registry.OPERATIONS)})
+        listed = registry.operations(self.interface.listing)
+        if name not in listed:  # an operation outside the listing is unknown here (C286, section D1)
+            self.error(ident, -32602, f"Unknown tool: {name}", {"tools": listed})
             return
         if not isinstance(arguments, dict):
             self.error(ident, -32602, "Tool arguments must be a JSON object.")
@@ -171,7 +186,7 @@ class Server:
             except Exception as exc:  # never leave the client without an answer
                 box["result"] = {"interface": INTERFACE_ID, "operation": name,
                                  "error": {"code": "service_error", "message": f"{type(exc).__name__}: {exc}",
-                                           "next": "Call reconcile or state before retrying."}}
+                                           "next": self.next_text("service_error")}}
 
         def run():
             worker = threading.Thread(target=work, name=f"tool-{name}", daemon=True)
@@ -187,8 +202,7 @@ class Server:
                 result = {"interface": INTERFACE_ID, "operation": name,
                           "error": {"code": "timeout", "message": "The call passed its time limit.",
                                     "bound_s": self.preview_wait() if name == "preview" else self.tool_timeout,
-                                    "next": "Call state; for an edit, instantiate or replace call reconcile "
-                                            "with its request_id."}}
+                                    "next": self.next_text("timeout")}}
                 if name in EDITING_TOOLS:
                     result.update(outcome="unknown", request_id=arguments.get("request_id"),
                                   note="The edit may or may not have committed.")

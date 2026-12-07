@@ -64,7 +64,9 @@ class Limits(unittest.TestCase):
 
     def test_the_output_size_limit_registers_no_artifact(self):
         with mock.patch("ontokin.parametric.delivery.MAX_GLB_BYTES", 900_000):
-            result = self.edit_quality("glb-bytes")
+            result = self.project.ui.call("edit", {"request_id": "glb-bytes", "expected_revision": self.project.ui.accepted(),
+                                                   "set": [{"path": "wheel_tire.angular_steps", "value": "128"}],
+                                                   "detail": True})  # 0.3: the handles come with detail: true (D6)
             # The candidate is valid source, so the edit is accepted; its export fails at the limit.
             self.assertEqual(result["outcome"], "accepted", result)
             handle = result["handles"]["glb"]

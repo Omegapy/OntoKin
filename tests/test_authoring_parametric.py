@@ -40,7 +40,7 @@ class ParametricProject(unittest.TestCase):
 
     def test_state_names_the_profile_and_its_destination(self):
         state = self.ui.call("state")
-        self.assertEqual(state["interface"], "ontokin.author/0.2")
+        self.assertEqual(state["interface"], "ontokin.author/0.3")
         self.assertEqual(state["profile"], "parametric-0.1")
         self.assertEqual(state["destination"], "ontokin.parametric-glb/0.1")
         self.assertEqual(state["service"], "ontokin.agent/0.2")

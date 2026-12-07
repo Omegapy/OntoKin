@@ -170,7 +170,8 @@ class Project:
         from ontokin.authoring.interface import AuthoringInterface
         args = {"assembly": "exterior", "component": "Block", "name": "c279_block",
                 "offset": [0.0, 1.0, 0.0], "set": [{"param": "size", "value": "vec3(0.1[m], 0.05[m], 0.1[m])"}]}
-        patches, _ = AuthoringInterface._construction_patch(self.service.read_program(self.project, base), args)
+        patches, _, _ = AuthoringInterface._construction_patch(self.service.read_program(self.project, base),
+                                                               args["assembly"], AuthoringInterface._instantiate_parts(args))
         return patches
 
     def edit(self, patches: list, base: str | None = None, request_id: str | None = None, **fields) -> dict:

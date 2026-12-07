@@ -1,0 +1,93 @@
+{
+ "record": "C286 TASK-021: the exit measure (DEC-013), fixed in advance",
+ "note": "Engineering measurement on development cases that the interface was tuned on (C284's spent variants, run before by C285). It states no advantage of either route and no outcome of C284's frozen rule.",
+ "rule": "DEC-013: met when the OntoKin median of counted tokens of every kind is at most twice the Blender/Python median of C285; the factor is fixed, no kind and no attempt is left out, and an unsuccessful attempt stays in its median.",
+ "factor": 2,
+ "candidate": {
+  "candidate_revision": "edc05a9118bf8b500b380fad970c0dede8045227",
+  "authoring_tree": "1edf6dd1e1ba27c52c7541e87e821f6450626b03",
+  "interface": "ontokin.author/0.3",
+  "interface_code_sha256": "sha256:bb285a6fa21a1aa8b4c1ff41e76b2c627ba493d8bec974d8c387b6e849be059f"
+ },
+ "candidate_record": "evidence/CANDIDATE-FIRST.json",
+ "use": "after",
+ "measurement": "The first after-measurement, A01 to A30, on the candidate edc05a91. It missed the exit measure on construction. Under DEC-013 it is a development measurement, because ontokin/authoring changed after it (the specification's section D12). The exit measure is applied to the second after-measurement, B01 to B30, on the new candidate.",
+ "kinds": [
+  {
+   "kind": "construction",
+   "ontokin_after_median_counted_tokens": 46402.0,
+   "attempts": 6,
+   "blender_python_c285_median_counted_tokens": 20329.5,
+   "ratio": 2.2825,
+   "ratio_at_most_2": false,
+   "limit": 40659,
+   "median_at_most_the_limit": false,
+   "success_count": "6/6",
+   "unsuccessful_attempts": [],
+   "median_may_be_a_lower_bound": false,
+   "lower_bound_attempts": []
+  },
+  {
+   "kind": "local-edit",
+   "ontokin_after_median_counted_tokens": 15823.5,
+   "attempts": 6,
+   "blender_python_c285_median_counted_tokens": 10263.5,
+   "ratio": 1.5417,
+   "ratio_at_most_2": true,
+   "limit": 20527,
+   "median_at_most_the_limit": true,
+   "success_count": "6/6",
+   "unsuccessful_attempts": [],
+   "median_may_be_a_lower_bound": false,
+   "lower_bound_attempts": []
+  },
+  {
+   "kind": "dependent-change",
+   "ontokin_after_median_counted_tokens": 16171.0,
+   "attempts": 6,
+   "blender_python_c285_median_counted_tokens": 13061,
+   "ratio": 1.2381,
+   "ratio_at_most_2": true,
+   "limit": 26122,
+   "median_at_most_the_limit": true,
+   "success_count": "6/6",
+   "unsuccessful_attempts": [],
+   "median_may_be_a_lower_bound": false,
+   "lower_bound_attempts": []
+  },
+  {
+   "kind": "replacement",
+   "ontokin_after_median_counted_tokens": 24781.5,
+   "attempts": 6,
+   "blender_python_c285_median_counted_tokens": 19003,
+   "ratio": 1.3041,
+   "ratio_at_most_2": true,
+   "limit": 38006,
+   "median_at_most_the_limit": true,
+   "success_count": "6/6",
+   "unsuccessful_attempts": [],
+   "median_may_be_a_lower_bound": false,
+   "lower_bound_attempts": []
+  },
+  {
+   "kind": "recovery",
+   "ontokin_after_median_counted_tokens": 23566.5,
+   "attempts": 6,
+   "blender_python_c285_median_counted_tokens": 14825.5,
+   "ratio": 1.5896,
+   "ratio_at_most_2": true,
+   "limit": 29651,
+   "median_at_most_the_limit": true,
+   "success_count": "6/6",
+   "unsuccessful_attempts": [],
+   "median_may_be_a_lower_bound": false,
+   "lower_bound_attempts": []
+  }
+ ],
+ "met": false,
+ "kinds_that_miss": [
+  "construction"
+ ],
+ "success_count": "30/30",
+ "problems": []
+}

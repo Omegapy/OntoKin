@@ -23,11 +23,15 @@ FAULT_SWITCH = "ONTOKIN_AUTHOR_EXECUTED_CASES"
 def fault_transport(service, plan: dict):
     """For executed protocol cases only: delay or lose the responses of named service requests.
 
-    ``plan`` maps ``delay`` to {request_id_suffix: seconds} and ``lose`` to [request_id_suffix]. It
+    ``plan`` maps ``delay`` to {request_id_suffix: seconds}, ``lose`` to [request_id_suffix] (every answer lost),
+    ``lose_once`` to [request_id_suffix] (the first answer lost, so that the same request sent again is
+    answered: C286, TASK-009) and ``delay_once`` to {request_id_suffix: seconds} (the first answer, already
+    applied by the service, arrives late, so that the same request sent again is answered: C286, TASK-013). It
     never changes a request or the service; it only changes when or whether an answer arrives.
     """
     from .interface import LostResponse
-    delays, lose = plan.get("delay", {}), set(plan.get("lose", []))
+    delays, lose, once = plan.get("delay", {}), set(plan.get("lose", [])), set(plan.get("lose_once", []))
+    late = dict(plan.get("delay_once", {}))
 
     def transport(request):
         rid = request.get("request_id", "")
@@ -35,8 +39,15 @@ def fault_transport(service, plan: dict):
             if rid.endswith(suffix):
                 time.sleep(float(seconds))
         response = service.handle(request)
+        for suffix in sorted(late):
+            if rid.endswith(suffix):
+                time.sleep(float(late.pop(suffix)))
         if any(rid.endswith(suffix) for suffix in lose):
             raise LostResponse(rid)
+        for suffix in sorted(once):
+            if rid.endswith(suffix):
+                once.discard(suffix)
+                raise LostResponse(rid)
         return response
     return transport
 
@@ -66,6 +77,9 @@ def main(argv=None) -> int:
     serve.add_argument("--session-code", help="a short code printed on every contact sheet (model sessions)")
     serve.add_argument("--render-timeout", type=float, default=180.0)
     serve.add_argument("--tool-timeout", type=float, default=30.0)
+    serve.add_argument("--tools", choices=("model", "all"), default="model",
+                       help="model: list and accept the operations marked for a model (default); "
+                            "all: every operation, for hosts and scripted clients")
     serve.add_argument("--log", type=Path, help="also append the adapter's log lines to this file")
     serve.add_argument("--fault-plan", type=Path, help="for executed protocol cases only (see fault_transport)")
     serve.add_argument("--render-fault", choices=("abort",), help="for executed render cases only: the script aborts")
@@ -109,7 +123,7 @@ def main(argv=None) -> int:
     # Each service request inside a tool call waits less than the call's own limit, so that the
     # interface can still answer with a structured unknown outcome.
     interface = AuthoringInterface(args.store, args.project, args.outputs, previewer=make_previewer(args),
-                                   call_timeout=max(0.1, args.tool_timeout - 2.0))
+                                   call_timeout=max(0.1, args.tool_timeout - 2.0), listing=args.tools)
     if args.fault_plan:
         interface._transport = fault_transport(interface.service, json.loads(args.fault_plan.read_text(encoding="utf-8")))
     log = args.log.open("a", encoding="utf-8") if args.log else None
@@ -167,10 +181,12 @@ def smoke_command(args) -> int:
 
 
 def generated_docs() -> dict[str, str]:
-    files = {"CARD.md": "<!-- Generated from ontokin/authoring/registry.py by `python -m ontokin.authoring docs`. -->\n\n"
+    note = registry.PLACEHOLDER_NOTE
+    files = {"CARD.md": f"<!-- Generated from ontokin/authoring/registry.py by `python -m ontokin.authoring docs`. {note} -->\n\n"
              + registry.card_text()}
     for topic in sorted(registry.HELP):
-        files[f"help/{topic}.md"] = ("<!-- Generated from ontokin/authoring/registry.py. -->\n\n" + registry.help_text(topic))
+        files[f"help/{topic}.md"] = (f"<!-- Generated from ontokin/authoring/registry.py. {note} -->\n\n"
+                                     + registry.help_text(topic))
     return files
 
 

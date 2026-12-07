@@ -287,5 +287,53 @@ class ReplacementCases(unittest.TestCase):
         record("replace-stale", reason=late["reason"], stored_unchanged=True)
 
 
+
+# -- C286 TASK-008 (REQ-006): the form with several parts, through the adapter ---------------------------------
+TWO = [{"component": "Bezel", "name": "dial", "offset": [0.035, 0.0, 0.15],
+        "set": [{"param": "outer_radius", "value": "12[mm]"}, {"param": "inner_radius", "value": "8[mm]"}]},
+       {"component": "Bezel", "name": "dial_two", "offset": "vec3(-0.035[m], 0[m], 0.15[m])",
+        "set": [{"param": "outer_radius", "value": "10[mm]"}, {"param": "inner_radius", "value": "6[mm]"}]}]
+
+
+class SeveralPartsCases(unittest.TestCase):
+    def parts(self, adapter, request_id, base=None, parts=None):
+        return adapter.tool("instantiate", {"request_id": request_id, "expected_revision": base or adapter.accepted(),
+                                            "assembly": "housing", "parts": parts or TWO})
+
+    def test_a_stale_revision_refuses_the_whole_request(self):
+        with Adapter() as adapter:
+            start = adapter.accepted()
+            first = self.parts(adapter, "parts-first")
+            self.assertEqual(first["outcome"], "accepted", first)
+            before = adapter.stored()
+            late = self.parts(adapter, "parts-late", base=start,
+                              parts=[{**TWO[0], "name": "dial_three"}, {**TWO[1], "name": "dial_four"}])
+            self.assertEqual((late["outcome"], late["reason"]), ("refused", "stale_revision"), late)
+            self.assertEqual(late["accepted_revision"], before["accepted"])
+            self.assertEqual(adapter.stored(), before)
+            record("parts-stale-revision", reason=late["reason"], stored_unchanged=True)
+
+    def test_a_lost_response_is_settled_and_the_request_is_applied_at_most_once(self):
+        with Adapter(fault_plan={"lose": ["parts-lost"]}) as adapter:
+            start = adapter.accepted()
+            first = self.parts(adapter, "parts-lost", base=start)
+            self.assertEqual((first["outcome"], first["reason"]), ("unknown", "lost"), first)
+            self.assertIn("parts-lost", first["next"])
+            again = self.parts(adapter, "parts-lost", base=start)
+            accepted = adapter.accepted()
+            self.assertNotEqual(accepted, start)
+            reconciled = adapter.tool("reconcile", {"request_id": "parts-lost"})
+            self.assertEqual(reconciled["outcome"], "accepted", reconciled)
+            third = self.parts(adapter, "parts-lost", base=start)
+            self.assertEqual(adapter.accepted(), accepted)
+            source = adapter.stored()
+            identities = adapter.identities()
+            self.assertIn("housing.dial", identities)
+            self.assertIn("housing.dial_two", identities)
+            record("parts-lost-settled", first=first["outcome"], again=again.get("outcome"),
+                   reconciled=reconciled["outcome"], third=third.get("outcome"), applied_once=True,
+                   accepted=source["accepted"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,164 @@
+{
+ "record": "C286 TASK-019: the fixed candidate (DEC-013)",
+ "candidate_revision": "39f57ea66137b7466dd151e97e56796bb5938266",
+ "base_revision": "7bba221489cf896628b412ff6853faf3c4770388",
+ "authoring_tree": "8063d6fcfd1102f9ad22387dcd30773a4c68c5c2",
+ "authoring_tree_at_base": "2337f018b7755217b347a6da5d5afb3f983c2816",
+ "interface": "ontokin.author/0.3",
+ "interface_code_sha256": "sha256:310720c02372d7a39ff540f38165c265d868a8bea6021d7f8765d20cf48f3da7",
+ "interface_reported_by_the_checkout": {
+  "interface": "ontokin.author/0.3",
+  "interface_code_sha256": "sha256:310720c02372d7a39ff540f38165c265d868a8bea6021d7f8765d20cf48f3da7"
+ },
+ "ontokin_files_changed_from_the_base": [
+  "ontokin/authoring/__init__.py",
+  "ontokin/authoring/__main__.py",
+  "ontokin/authoring/bounds.py",
+  "ontokin/authoring/interface.py",
+  "ontokin/authoring/mcp_client.py",
+  "ontokin/authoring/mcp_server.py",
+  "ontokin/authoring/registry.py",
+  "ontokin/authoring/schema.py"
+ ],
+ "ontokin_files_changed_outside_authoring": [],
+ "pyproject_toml_sha256": {
+  "base": "fc84233c812a44419e8f10b3cefffcf5bebe78f2493b3f60c0a9f700af25d2aa",
+  "candidate": "fc84233c812a44419e8f10b3cefffcf5bebe78f2493b3f60c0a9f700af25d2aa",
+  "equal": true
+ },
+ "records_directories": {
+  "docs/engineering/route-comparison-c284": {
+   "at_base": "221ce353850bb2e4cbcd4edc519843da85774864",
+   "at_candidate": "221ce353850bb2e4cbcd4edc519843da85774864",
+   "equal": true
+  },
+  "docs/engineering/measured-pilot-c285": {
+   "at_base": "67d92a32295e07e3e6d1098fcd3cd0ff2bcc987e",
+   "at_candidate": "67d92a32295e07e3e6d1098fcd3cd0ff2bcc987e",
+   "equal": true
+  },
+  "docs/engineering/stage3-geometry-repair-c283": {
+   "at_base": "ea078f3cd635e06b2d9ff3a0a1c0173068476981",
+   "at_candidate": "ea078f3cd635e06b2d9ff3a0a1c0173068476981",
+   "equal": true
+  }
+ },
+ "declared_bounds": {
+  "statement": "The specification's table still gives 16,384 bytes for the text of one result, 262,144 bytes for one request, 30 s for a call that renders nothing, 180 s for a render and the service's ceilings of 100,000 operations and 30,000 ms; the code's constants hold the same values at the base and at the candidate.",
+  "checked": {
+   "base": {
+    "specification": {
+     "request message": true,
+     "text of one result": true,
+     "call that renders nothing": true,
+     "render": true,
+     "service ceilings": true
+    },
+    "code": {
+     "result bytes": true,
+     "call seconds (interface)": true,
+     "message bytes": true,
+     "call seconds (adapter)": true,
+     "render seconds": true,
+     "operations ceiling": true,
+     "elapsed ceiling": true
+    }
+   },
+   "candidate": {
+    "specification": {
+     "request message": true,
+     "text of one result": true,
+     "call that renders nothing": true,
+     "render": true,
+     "service ceilings": true
+    },
+    "code": {
+     "result bytes": true,
+     "call seconds (interface)": true,
+     "message bytes": true,
+     "call seconds (adapter)": true,
+     "render seconds": true,
+     "operations ceiling": true,
+     "elapsed ceiling": true
+    }
+   }
+  }
+ },
+ "freeze_check": {
+  "record": "../OntoKin-local/c286/checks/freeze-check-39f57ea6.json (beside the clone)",
+  "record_sha256": "sha256:d9fc2c105152e75649b2066ec8a3240d9a79d1173f108ff4da9ddd9a9733c2c3",
+  "command": "TMPDIR=... PATH=<the kept client 2.1.332>:$PATH .venv/bin/python -B docs/engineering/route-comparison-c284/checks/freeze.py check --record ../OntoKin-local/c286/checks/freeze-check-39f57ea6.json",
+  "observed_not_repaired": "The check is run once to observe what it names. No entry is added to FREEZE-CHANGES.json and no new freeze or admission is built (the plan's constraints); C284's frozen comparison stays as it was frozen.",
+  "freeze_id": "C284-FREEZE-2",
+  "files_frozen": 334,
+  "files_now": 335,
+  "clean": false,
+  "all_permitted": false,
+  "runner_admits_every_scored_variant": false,
+  "runner_comparisons": 20,
+  "files_named": [
+   {
+    "path": "ontokin/authoring/__init__.py",
+    "what": "changed",
+    "decision": "not permitted: a new freeze is needed"
+   },
+   {
+    "path": "ontokin/authoring/__main__.py",
+    "what": "changed",
+    "decision": "not permitted: a new freeze is needed"
+   },
+   {
+    "path": "ontokin/authoring/bounds.py",
+    "what": "added",
+    "decision": "not permitted: a new freeze is needed"
+   },
+   {
+    "path": "ontokin/authoring/interface.py",
+    "what": "changed",
+    "decision": "not permitted: a new freeze is needed"
+   },
+   {
+    "path": "ontokin/authoring/mcp_client.py",
+    "what": "changed",
+    "decision": "not permitted: a new freeze is needed"
+   },
+   {
+    "path": "ontokin/authoring/mcp_server.py",
+    "what": "changed",
+    "decision": "not permitted: a new freeze is needed"
+   },
+   {
+    "path": "ontokin/authoring/registry.py",
+    "what": "changed",
+    "decision": "not permitted: a new freeze is needed"
+   },
+   {
+    "path": "ontokin/authoring/schema.py",
+    "what": "changed",
+    "decision": "not permitted: a new freeze is needed"
+   }
+  ],
+  "tools_named": [
+   {
+    "name": "platform",
+    "what": "changed",
+    "decision": "permitted: the owner's decision D1 of C285, answered at 2026-12-06T18:54:09Z: \"Permit the platform\" (docs/engineering/measured-pilot-c285/OWNER-DECISIONS.md), after the requalification on practice material (docs/engineering/measured-pilot-c285/REQUALIFICATION.md)"
+   }
+  ],
+  "runner_named": [
+   {
+    "name": "routes",
+    "what": "changed",
+    "decision": "not permitted: a new freeze is needed"
+   }
+  ],
+  "runner_admissions_named": 20,
+  "runner_admission_identities": [
+   "interface_code_sha256",
+   "served_sha256"
+  ],
+  "every_named_file_under_ontokin_authoring": true
+ },
+ "problems": [],
+ "method": "git ls-tree, git show and git rev-parse at both revisions; the interface asked in the checkout when its HEAD is the candidate with no tracked change"
+}

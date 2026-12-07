@@ -1,6 +1,7 @@
 """Validation of tool arguments against the registry's JSON Schema subset (standard library only).
 
-Supported keywords: type (object, array, string, integer, number, boolean), properties, required,
+Supported keywords: type (object, array, string, integer, number, boolean, or a list of them, whose
+value's own type selects the keywords that apply), properties, required,
 additionalProperties false, items, minItems, maxItems, minLength, maxLength, pattern, enum,
 minimum, maximum. The first violation is reported with the argument's path and what is expected.
 """
@@ -28,6 +29,11 @@ def _type_ok(value, name: str) -> bool:
 
 def validate(value, schema: dict, path: str = "arguments") -> None:
     kind = schema.get("type")
+    if isinstance(kind, list):  # a list of types (C286): the keywords of the value's own type apply
+        matched = [name for name in kind if _type_ok(value, name)]
+        if not matched:
+            raise SchemaViolation(path, "a value of type " + " or ".join(kind))
+        kind = matched[0]
     if kind is not None and not _type_ok(value, kind):
         raise SchemaViolation(path, f"a value of type {kind}")
     if "enum" in schema and value not in schema["enum"]:

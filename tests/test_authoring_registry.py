@@ -33,13 +33,13 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(registry.INTERFACE["state"], "experimental")
         for name, item in {**registry.OPERATIONS, **registry.FEATURES}.items():
             self.assertIn(item["state"], registry.STATES, name)
-        card = registry.card_text()
+        card = registry.card_text("all")
         for name, item in registry.OPERATIONS.items():
             self.assertIn(f"| {name} | {item['state']} |", card)
         self.assertIn("(experimental)", card.splitlines()[0])
 
     def test_card_names_each_operation_with_its_purpose_and_required_arguments(self):
-        card = registry.card_text()
+        card = registry.card_text("all")
         for name, item in registry.OPERATIONS.items():
             required = ", ".join(item["schema"]["required"]) or "none"
             self.assertIn(f"| {item['purpose']} | {required} |", card)
@@ -65,11 +65,50 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(registry.INTERFACE["service_binding"], "ontokin.agent/0.2")
 
     def test_one_tool_per_operation_each_with_an_input_schema(self):
-        tools = registry.tool_definitions()
+        tools = registry.tool_definitions("all")
         self.assertEqual([t["name"] for t in tools], list(registry.OPERATIONS))
         for tool in tools:
             self.assertEqual(tool["inputSchema"]["type"], "object")
             self.assertFalse(tool["inputSchema"]["additionalProperties"])
+
+    def test_the_model_listing_holds_the_marked_operations_and_the_card_names_them_only(self):
+        # C286, section D1: two listings; the card of a listing names its operations and no other.
+        marked = [name for name, entry in registry.OPERATIONS.items() if entry["listed"]]
+        self.assertEqual([t["name"] for t in registry.tool_definitions("model")], marked)
+        self.assertEqual(registry.operations("model"), marked)
+        self.assertEqual(registry.operations("all"), list(registry.OPERATIONS))
+        for listing in registry.LISTINGS:
+            card = registry.card_text(listing)
+            named = [line.split("|")[1].strip() for line in card.splitlines()
+                     if line.startswith("| ") and not line.startswith("| operation") and not line.startswith("| ---")]
+            self.assertEqual(named, registry.operations(listing), listing)
+        with self.assertRaises(ValueError):
+            registry.operations("everything")
+
+    def test_the_model_listing_shows_lean_schemas_and_no_state_prefix(self):
+        # C286, section D1: lean schemas (types, properties, items, enumerations, required) for a model; the
+        # whole schemas, which the interface checks, for --tools all.
+        bounds = {"minLength", "maxLength", "minItems", "maxItems", "minimum", "maximum", "pattern",
+                  "additionalProperties"}
+
+        def keywords(schema):
+            found = set(schema)
+            for entry in schema.get("properties", {}).values():
+                found |= keywords(entry)
+            if isinstance(schema.get("items"), dict):
+                found |= keywords(schema["items"])
+            return found
+        lean = {t["name"]: t for t in registry.tool_definitions("model")}
+        whole = {t["name"]: t for t in registry.tool_definitions("all")}
+        for name, tool in lean.items():
+            self.assertFalse(keywords(tool["inputSchema"]) & bounds, name)
+            self.assertEqual(tool["inputSchema"], registry.lean_schema(whole[name]["inputSchema"]))
+            self.assertEqual(sorted(tool["inputSchema"].get("properties", {})),
+                             sorted(registry.OPERATIONS[name]["schema"]["properties"]), name)
+            self.assertEqual(tool["inputSchema"].get("required", []), registry.OPERATIONS[name]["schema"]["required"])
+            self.assertFalse(tool["description"].startswith("["), name)
+            self.assertEqual(whole[name]["inputSchema"], registry.OPERATIONS[name]["schema"])
+        self.assertEqual(lean["help"]["inputSchema"]["properties"]["topic"]["enum"], sorted(registry.HELP))
 
     def test_card_reports_state_supported_behavior_limits_and_known_failures(self):
         card = registry.card_text()
@@ -97,7 +136,9 @@ class RegistryTests(unittest.TestCase):
 
     def test_materials_help_lists_the_material_subset(self):
         text = registry.help_text("materials")
-        for material in ("paint (the car's paint parameter; 0, 0.35)",
+        # C286, section D9: the committed help names no project's parts; the open project's names replace the
+        # placeholders when it is served (test_authoring_help_examples.py).
+        for material in ("paint (the project's paint color; 0, 0.35)",
                          "glass (rgba(0.04, 0.06, 0.08, 1); 0, 0.05; the glazing is opaque)",
                          "lamp-clear (rgba(0.92, 0.92, 0.86, 1); 0, 0.1)",
                          "lamp-red (rgba(0.7, 0.05, 0.04, 1); 0, 0.15)",
@@ -105,7 +146,7 @@ class RegistryTests(unittest.TestCase):
                          "chrome (rgba(0.9, 0.9, 0.92, 1); 1, 0.15)"):
             self.assertIn(material, text)
         for phrase in ("opaque", "three factors", "double-sided", "transparency, transmission or emission",
-                       "wheel_tire.tire_roughness", "outside 0 to 1 is refused"):
+                       '{"path": "‹object›.‹parameter›"}', "outside 0 to 1 is refused"):
             self.assertIn(phrase, text)
 
 

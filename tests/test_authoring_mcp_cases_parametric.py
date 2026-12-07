@@ -68,7 +68,7 @@ class ParametricCases(unittest.TestCase):
         with Adapter() as adapter:
             state = adapter.tool("state")
             self.assertEqual((state["interface"], state["profile"], state["destination"]),
-                             ("ontokin.author/0.2", "parametric-0.1", "ontokin.parametric-glb/0.1"))
+                             ("ontokin.author/0.3", "parametric-0.1", "ontokin.parametric-glb/0.1"))
             found = adapter.tool("discover", {"filter": "revolve", "limit": 5})
             self.assertIn("revolve", [item["name"] for item in found["items"]])
             record("state-and-discovery", profile=state["profile"], destination=state["destination"],

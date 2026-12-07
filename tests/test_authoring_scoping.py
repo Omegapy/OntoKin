@@ -50,12 +50,13 @@ class ScopedResultTests(unittest.TestCase):
                 self.assertNotIn('second.fingers', text)
                 self.assertNotIn('first.fingers[\\"lower\\"]', text)
         # The two results differ only in values that differ between the fixtures (identities,
-        # hashes, sizes, paths) and in the GLB's readiness: the 100-part export is slower.
+        # hashes, sizes, paths) and in the GLB's readiness: the 100-part export is slower, so the
+        # changed part's bounds (C286, section D6) may be ready for one and not_ready for the other.
         a, b = (json.loads(json.dumps(r)) for r in (results["rack-18"], results["rack-100"]))
         for result in (a, b):
-            glb = result["handles"]["glb"]
-            result["handles"]["glb"] = {"state": glb["state"]}
-        b["handles"]["glb"]["state"] = a["handles"]["glb"]["state"]
+            result["changed_parts"].pop("bounds", None)
+            for item in result["changed_parts"]["items"]:
+                item.pop("bounds", None)
         self.assertEqual(normalized(a), normalized(b))
         print(f"\nC276 edit result bytes: 18 parts {len(compact(results['rack-18']))}, "
               f"100 parts {len(compact(results['rack-100']))}")
@@ -101,15 +102,25 @@ class ScopedResultTests(unittest.TestCase):
                 self.assertEqual(len(set(names)), parts)
 
     def test_cursors_and_selectors_are_the_services_own(self):
+        # C286, section D5: the interface gives a short cursor in place of the service's, which it keeps and
+        # sends back to the service; the selector is the service's own.
         with Project() as project:
-            sent = []
+            sent, answered = [], []
             real = project.interface._transport
-            project.interface._transport = lambda request: (sent.append(request), real(request))[1]
+
+            def recording(request):
+                sent.append(request)
+                answered.append(real(request))
+                return answered[-1]
+            project.interface._transport = recording
             first = project.call("inspect", {"selector": {"kind": "object"}, "fields": ["identity"], "limit": 5})
+            service_cursor = [r for r in answered if r.get("next_cursor")][-1]["next_cursor"]
+            self.assertLessEqual(len(first["next_cursor"]), 16)
+            self.assertNotEqual(first["next_cursor"], service_cursor)
             project.call("inspect", {"selector": {"kind": "object"}, "fields": ["identity"], "limit": 5,
                                      "cursor": first["next_cursor"]})
             inspects = [r for r in sent if r["operation"] == "inspect"]
-            self.assertEqual(inspects[-1]["cursor"], first["next_cursor"])
+            self.assertEqual(inspects[-1]["cursor"], service_cursor)
             self.assertEqual(inspects[-1]["selector"], {"kind": "object"})
         source = (ROOT / "ontokin/authoring/interface.py").read_text(encoding="utf-8")
         for own in ("fnmatch", "next_offset +", "hmac"):
