@@ -85,6 +85,31 @@ class RegistryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             registry.operations("everything")
 
+    def test_the_model_listing_shows_lean_schemas_and_no_state_prefix(self):
+        # C286, section D1: lean schemas (types, properties, items, enumerations, required) for a model; the
+        # whole schemas, which the interface checks, for --tools all.
+        bounds = {"minLength", "maxLength", "minItems", "maxItems", "minimum", "maximum", "pattern",
+                  "additionalProperties"}
+
+        def keywords(schema):
+            found = set(schema)
+            for entry in schema.get("properties", {}).values():
+                found |= keywords(entry)
+            if isinstance(schema.get("items"), dict):
+                found |= keywords(schema["items"])
+            return found
+        lean = {t["name"]: t for t in registry.tool_definitions("model")}
+        whole = {t["name"]: t for t in registry.tool_definitions("all")}
+        for name, tool in lean.items():
+            self.assertFalse(keywords(tool["inputSchema"]) & bounds, name)
+            self.assertEqual(tool["inputSchema"], registry.lean_schema(whole[name]["inputSchema"]))
+            self.assertEqual(sorted(tool["inputSchema"].get("properties", {})),
+                             sorted(registry.OPERATIONS[name]["schema"]["properties"]), name)
+            self.assertEqual(tool["inputSchema"].get("required", []), registry.OPERATIONS[name]["schema"]["required"])
+            self.assertFalse(tool["description"].startswith("["), name)
+            self.assertEqual(whole[name]["inputSchema"], registry.OPERATIONS[name]["schema"])
+        self.assertEqual(lean["help"]["inputSchema"]["properties"]["topic"]["enum"], sorted(registry.HELP))
+
     def test_card_reports_state_supported_behavior_limits_and_known_failures(self):
         card = registry.card_text()
         for label in ("(experimental)", "Supported: ", "Limits: ", "Known failures: "):

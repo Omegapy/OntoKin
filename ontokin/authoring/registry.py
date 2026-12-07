@@ -344,10 +344,33 @@ def help_text(topic: str, listing: str = "model") -> str:
     return f"# {topic}\n\n{HELP[topic]}{tail}\n"
 
 
+LEAN_KEYWORDS = ("type", "properties", "items", "enum", "required")
+
+
+def lean_schema(schema):
+    """A schema's lean form (section D1): its types, properties, items, enumerations and non-empty required
+    arguments. The interface still checks every call against the whole schema."""
+    if not isinstance(schema, dict):
+        return schema
+    out = {}
+    for key in LEAN_KEYWORDS:
+        if key not in schema or (key == "required" and not schema[key]):
+            continue
+        value = schema[key]
+        if key == "properties":
+            value = {name: lean_schema(entry) for name, entry in value.items()}
+        elif key == "items":
+            value = lean_schema(value)
+        out[key] = json.loads(json.dumps(value))
+    return out
+
+
 def tool_definitions(listing: str = "model") -> list[dict]:
-    """The adapter's tools, one per operation of the listing, each with its input schema."""
-    return [{"name": name, "description": OPERATIONS[name]["purpose"],
-             "inputSchema": json.loads(json.dumps(OPERATIONS[name]["schema"]))} for name in operations(listing)]
+    """The adapter's tools, one per operation of the listing: the model's listing shows lean schemas, the
+    listing of every operation the whole schemas (section D1)."""
+    shown = lean_schema if listing == "model" else (lambda schema: json.loads(json.dumps(schema)))
+    return [{"name": name, "description": OPERATIONS[name]["purpose"], "inputSchema": shown(OPERATIONS[name]["schema"])}
+            for name in operations(listing)]
 
 
 def registry_document() -> dict:

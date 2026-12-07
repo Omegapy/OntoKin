@@ -93,6 +93,25 @@ class LeanToolSetCases(unittest.TestCase):
             other = adapter.tool("edit", {**request, "set": [{"path": TARGET, "value": "0.7[m]"}]})["structured"]
             self.assertEqual((other["outcome"], other["reason"]), ("refused", "request_id_reused"))
 
+    def test_a_bound_left_out_of_the_lean_schema_is_still_checked(self):
+        with Adapter() as adapter:
+            reply, _ = adapter.client.request("tools/list")
+            edit = next(t for t in reply["result"]["tools"] if t["name"] == "edit")["inputSchema"]
+            self.assertNotIn("pattern", edit["properties"]["request_id"])
+            self.assertNotIn("maxItems", edit["properties"]["set"])
+            accepted = adapter.accepted()
+            refused = [adapter.tool("edit", {"request_id": "has space", "expected_revision": accepted,
+                                             "set": [{"path": TARGET, "value": V1_VALUE}]}),
+                       adapter.tool("edit", {"request_id": "lean-many", "expected_revision": accepted,
+                                             "set": [{"path": TARGET, "value": V1_VALUE}] * 21}),
+                       adapter.tool("edit", {"request_id": "lean-extra", "expected_revision": accepted,
+                                             "set": [{"path": TARGET, "value": V1_VALUE}], "unknown": 1}),
+                       adapter.tool("design", {"revision": "sha256:abc"})]
+            for answer in refused:
+                self.assertTrue(answer["is_error"], answer)
+                self.assertEqual(answer["structured"]["error"]["code"], "invalid_arguments", answer)
+            self.assertEqual(adapter.accepted(), accepted)
+
     def test_a_cancelled_change_is_settled_by_sending_it_again(self):
         with Adapter(fault_plan={"delay": {"lean-cancel-1": 3}}, tool_timeout=10) as adapter:
             accepted = adapter.accepted()
