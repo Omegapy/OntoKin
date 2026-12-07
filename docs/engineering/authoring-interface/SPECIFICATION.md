@@ -849,6 +849,22 @@ the round's two replacement attempts spent; a model's request costs about its wh
 
 No bound changes, and the identifier stays `ontokin.author/0.3`.
 
+**Amended on 2026-12-07 (America/Denver), after two further development attempts on the replacement cases,
+before the amendment's code.** With items 1 to 4, neither attempt was refused, and both still spent requests
+to read the new part's bindings: one asked `inspect` for the field group `parameters`, the other asked for
+`bindings`, then `source`, then followed item 4's pointer to `design`. So:
+
+4. (amended) In the default listing the next step of an accepted change with `detail: true` says that
+   `changed_parts` holds each changed part's bounds and that `preview` renders the result; it no longer
+   points to `design`.
+5. **The new part's bindings in a replacement's result.** The `replacement` field of an accepted `replace`,
+   short or detailed, adds `bindings`: the new part's initializers in the design view's form (D2), each
+   parameter that the new part's occurrence initializes, `offset` first, mapped to the source text of its
+   value: the old offset, the carried values and the values of `set`. It is what `design` would show as the
+   new part's `bindings` for `edit_revision`. The result of an accepted change of one part (D10's 1,000 bytes)
+   is that of `edit` and of `instantiate` of one part; a replacement changes two parts and stays within the
+   result bound.
+
 ## Limits and known failures
 
 - Experimental: one source profile for each project, construction-0.1 or parametric-0.1, through
@@ -992,3 +1008,8 @@ No bound changes, and the identifier stays `ontokin.author/0.3`.
   `invalid_arguments` naming the groups, where 0.2 answered `service_error`; and in the default listing the next
   step of an accepted change with `detail: true` points to `changed_parts` and `design` instead of an
   inspection. No bound changes; the identifier stays `ontokin.author/0.3`.
+- **2026-12-07 (America/Denver), C286, after two further development attempts, before the amendment's code.**
+  D11 is amended: a replacement's `replacement` adds `bindings`, the new part's initializers as source text in
+  the design view's form, because both further attempts read the new part's bindings with further requests;
+  and the next step of item 4 no longer points to `design`, which one of them followed. No bound changes; the
+  identifier stays `ontokin.author/0.3`.
