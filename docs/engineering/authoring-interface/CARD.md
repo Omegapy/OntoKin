@@ -13,7 +13,7 @@ One OntoKin project through ontokin.agent/0.2 (construction-0.1 or the experimen
 | inspect | experimental | Scoped, paged inspection of a revision. | fields, selector |
 | edit | experimental | Set authored values in one edit. | expected_revision, request_id, set |
 | instantiate | experimental | Add one or several parts to an assembly in one edit. | assembly, expected_revision, request_id |
-| replace | experimental | Exchange an instantiated part for another component in one edit. | assembly, component, expected_revision, name, part, request_id |
+| replace | experimental | Exchange an instantiated part for another component in one edit: name is new (not part); the old offset is kept (set takes no offset); values of the same name and type are carried. | assembly, component, expected_revision, name, part, request_id |
 | preview | experimental | Render a revision, or a before/after pair, to four-view images. | none |
 
 Supported: Edit authored literals; add (instantiate) and replace placeable parts; paged inspection (also fields ["parameters"]) and discovery; GLB and sidecar handles; previews and before/after pairs (compare_with) in the pinned Blender 5.2.5.

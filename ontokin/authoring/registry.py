@@ -108,7 +108,9 @@ OPERATIONS = {
                                            "properties": {"component": COMPONENT, "name": PART_NAME, "offset": OFFSET,
                                                           "set": PART_SET}}}}),
                     "uses": ["inspect", "edit", "validate", "export"], "topic": "construction"},
-    "replace": {"listed": True, "purpose": "Exchange an instantiated part for another component in one edit.",
+    "replace": {"listed": True, "purpose": "Exchange an instantiated part for another component in one edit: name is "
+                                           "new (not part); the old offset is kept (set takes no offset); values of "
+                                           "the same name and type are carried.",
                 "state": "experimental",
                 "schema": _schema({"request_id": REQUEST_ID, "expected_revision": REVISION, "assembly": ASSEMBLY,
                                    "part": PART_NAME, "component": COMPONENT, "name": PART_NAME},

@@ -51,6 +51,19 @@ class AuthoringError(Exception):
         self.code, self.message, self.next_action, self.details = code, message, next_action, details
 
 
+def _together(errors: list) -> AuthoringError:
+    """One refusal naming every problem found (C286, the specification's section D11): the first problem's code,
+    message and details, and every problem in its diagnostics (``items``)."""
+    if len(errors) == 1:
+        return errors[0]
+    first = errors[0]
+    combined = AuthoringError(first.code, first.message, " ".join(dict.fromkeys(e.next_action for e in errors)),
+                              **first.details)
+    combined.items = [item for e in errors
+                      for item in (getattr(e, "items", None) or [{"code": e.code, "message": e.message}])]
+    return combined
+
+
 class _Unknown(Exception):
     def __init__(self, request_id: str, why: str):
         super().__init__(why)
@@ -638,6 +651,9 @@ class AuthoringInterface:
                         "The export is running; call design with detail: true for the GLB handle."),
         "glb_again": ("Call artifact again.", "Call design with detail: true again."),
         "catalog": ("Use discover for the catalog.", "Call design to read the revision."),
+        "accepted": ("Call preview to look at the result, or inspect a changed part.",  # section D11
+                     "Applied: changed_parts holds each changed part's bounds and design every part's bindings; "
+                     "preview renders the result."),
     }
 
     def _next(self, key: str, **values) -> str:
@@ -709,7 +725,25 @@ class AuthoringInterface:
         result.pop("revision")
         return result
 
+    # The field groups of inspect: the service's (ontokin.agent/0.2), in its order, and the interface's parameters.
+    FIELD_GROUPS = ("identity", "source", "values", "geometry", "matter", "relations", "actions", "state", "support",
+                    "parameters")
+
+    def _check_field_groups(self, fields: list) -> None:
+        """A group that the service does not support, or one named twice, is the interface's own refusal, which names
+        the groups (C286, the specification's section D11); 0.2 passed the service's refusal on as service_error."""
+        unknown = [field for field in fields if field not in self.FIELD_GROUPS]
+        twice = [field for field in dict.fromkeys(fields) if fields.count(field) > 1]
+        if unknown or twice:
+            groups = ", ".join(self.FIELD_GROUPS)
+            raise AuthoringError("invalid_arguments", (f"{unknown[0]!r} is not a field group of inspect" if unknown else
+                                                       f"The field group {twice[0]!r} is named twice")
+                                 + f"; the groups are {groups}.",
+                                 "Name each field group once; design gives each part's bindings and bounds.",
+                                 argument="arguments.fields", expected=f"distinct field groups of: {groups}")
+
     def _op_inspect(self, args):
+        self._check_field_groups(args["fields"])
         if "parameters" in args["fields"]:
             return self._inspect_parameters(args)
         revision = self._listing_revision("inspect", args)
@@ -1023,18 +1057,22 @@ class AuthoringInterface:
             raise AuthoringError("not_instantiable", f"{args['component']!r} is no placeable component of the entry.",
                                  "Name a public class of the entry with parameters parent_frame (FrameRef) and offset "
                                  "(Vec3<Length>).")
-        values, seen = [], set()
-        for item in args.get("set", []):
+        values, seen, cannot = [], set(), []
+        for item in args.get("set", []):  # every parameter that cannot be set, not only the first (section D11)
             name = item["param"]
             if name in ("parent_frame", "offset") or name in seen or params.get(name) is None \
                     or params[name].data.get("visibility") != "public":
-                raise AuthoringError("not_instantiable", f"{name!r} is not a parameter that {action} can set on "
-                                     f"{args['component']!r}.", "Set public parameters of the component, each once, "
-                                     "other than parent_frame and offset.", param=name)
+                cannot.append(AuthoringError("not_instantiable", f"{name!r} is not a parameter that {action} can set "
+                                             f"on {args['component']!r}.", "Set public parameters of the component, "
+                                             "each once, other than parent_frame and offset.", param=name))
+            seen.add(name)
+        if cannot:
+            raise _together(cannot)
+        for item in args.get("set", []):
+            name = item["param"]
             if any(marker in item["value"] for marker in ("//", "/*", "*/")):
                 raise AuthoringError("invalid_arguments", f"The value of {name!r} contains a comment marker.",
                                      "Give a source expression without // or /* */.", param=name)
-            seen.add(name)
             values.append((name, item["value"]))
         return {"entry": entry, "tree": tree, "classes": classes, "scene": scene, "object": found[0],
                 "assembly_class": assembly_class, "params": params, "values": values}
@@ -1064,6 +1102,8 @@ class AuthoringInterface:
                 if several:
                     exc.message = label + exc.message
                     exc.details.update(part=index, part_name=spec.get("name"))
+                    if getattr(exc, "items", None):
+                        exc.items = [{**item, "message": label + item["message"]} for item in exc.items]
                 raise
             names.add(spec["name"])
             checked.append((spec, context))
@@ -1147,11 +1187,17 @@ class AuthoringInterface:
         """
         from ..syntax import lex
         from ..syntax02 import RESERVED_02
+        problems = []  # every problem of the arguments in one refusal (section D11)
         if args["name"] == args["part"]:
-            raise AuthoringError("invalid_arguments", "The new part's name must differ from the replaced part's.",
-                                 "Choose a new name; the old part's key ends with the replacement.",
-                                 argument="arguments.name", expected="a name other than part")
-        context = AuthoringInterface._placement(program, args, action="replace")
+            problems.append(AuthoringError("invalid_arguments", "The new part's name must differ from the replaced "
+                                           "part's.", "Choose a new name; the old part's key ends with the replacement.",
+                                           argument="arguments.name", expected="a name other than part"))
+        try:
+            context = AuthoringInterface._placement(program, args, action="replace")
+        except AuthoringError as exc:
+            raise _together(problems + [exc])
+        if problems:
+            raise _together(problems)
         entry, tree, scene = context["entry"], context["tree"], context["scene"]
         assembly_class, assembly = context["assembly_class"], context["object"]
         raw, part, name = entry.raw, args["part"], args["name"]
@@ -1267,10 +1313,10 @@ class AuthoringInterface:
         return patches, replacement, old_component
 
     def _refused_before_submission(self, request_id, base, error: AuthoringError) -> dict:
+        items = getattr(error, "items", None) or [{"code": error.code, "message": error.message}]
         return {"request_id": request_id, "outcome": "refused", "reason": error.code, "base_revision": base,
                 "accepted_revision": self.accepted(), "submitted": False,
-                "diagnostics": {"items": [{"code": error.code, "message": error.message}], "total": 1, "complete": True},
-                "next": error.next_action}
+                "diagnostics": {"items": items, "total": len(items), "complete": True}, "next": error.next_action}
 
     def _unknown(self, request_id, base, unknown: _Unknown, *, submitted: bool) -> dict:
         return {"request_id": request_id, "outcome": "unknown", "reason": unknown.why, "base_revision": base,
@@ -1352,7 +1398,7 @@ class AuthoringInterface:
             if changes:
                 result["handles"]["inspect"] = {"operation": "inspect", "selector": {"path": changes[0]["path"]},
                                                 "fields": ["values"]}
-            result["next"] = ("Call preview to look at the result, or inspect a changed part." if candidate == accepted else
+            result["next"] = (self._next("accepted") if candidate == accepted else
                               "This edit was accepted as edit_revision; a later edit is now accepted_revision.")
         elif result["outcome"] == "refused" and result["reason"] == "stale_revision":
             result["next"] = "Inspect the accepted revision and edit against accepted_revision."
