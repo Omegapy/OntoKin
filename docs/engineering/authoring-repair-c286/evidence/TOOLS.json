@@ -1,0 +1,99 @@
+{
+ "record": "C286 TASK-009: the adapter's tool listing before and after the lean tool set (REQ-001)",
+ "note": "Engineering measurement of the list of tool definitions that a client receives from tools/list; it states no advantage.",
+ "source_revision": "faf0298e144facadeacf9e14cec53464da514086",
+ "ontokin_tree_clean": true,
+ "interface": "ontokin.author/0.3",
+ "interface_code_sha256": "sha256:2011103c047e1941874e46582fab3db86f72c3e8d935f602171ab80f711d3fac",
+ "check_sha256": "105367daf0e2251b910a7d777c1553cef78e260282c1b9ed3248174a339843c8",
+ "python": "3.12.13",
+ "command": "TMPDIR=... .venv/bin/python -B docs/engineering/authoring-repair-c286/checks/tool_listing.py NEW_DIR docs/engineering/authoring-repair-c286/evidence/TOOLS.json",
+ "measure": "len(json.dumps(tools, ensure_ascii=False, separators=(',', ':'))) of the tools/list result's tools",
+ "before": {
+  "interface": "ontokin.author/0.2",
+  "source": "evidence/BEFORE.json",
+  "tools": 13,
+  "compact_json_characters": 6578,
+  "tools_list_result_compact_characters": 6588
+ },
+ "after": {
+  "default": {
+   "tools": 9,
+   "names": [
+    "card",
+    "help",
+    "design",
+    "components",
+    "inspect",
+    "edit",
+    "instantiate",
+    "replace",
+    "preview"
+   ],
+   "compact_json_characters": 3672,
+   "compact_json_utf8_bytes": 3672,
+   "compact_json_sha256": "f868ac85015d8843edf37fbdbe08159abaf0069c3ca42a3e27d4194d1a142eb3",
+   "tools_list_result_compact_characters": 3682,
+   "per_tool_characters": {
+    "card": 126,
+    "help": 279,
+    "design": 238,
+    "components": 171,
+    "inspect": 554,
+    "edit": 518,
+    "instantiate": 954,
+    "replace": 580,
+    "preview": 242
+   },
+   "registry_equal": true
+  },
+  "all": {
+   "tools": 15,
+   "names": [
+    "card",
+    "help",
+    "design",
+    "components",
+    "state",
+    "discover",
+    "inspect",
+    "edit",
+    "instantiate",
+    "replace",
+    "changes",
+    "reconcile",
+    "cancel",
+    "artifact",
+    "preview"
+   ],
+   "compact_json_characters": 7720,
+   "compact_json_utf8_bytes": 7720,
+   "compact_json_sha256": "05fb765f71a3db7f8a49e5ddee5d5eb320ab27983cde54f1c91043e085c50f90",
+   "tools_list_result_compact_characters": 7730,
+   "per_tool_characters": {
+    "card": 169,
+    "help": 308,
+    "design": 347,
+    "components": 246,
+    "state": 191,
+    "discover": 323,
+    "inspect": 892,
+    "edit": 833,
+    "instantiate": 1773,
+    "replace": 963,
+    "changes": 333,
+    "reconcile": 414,
+    "cancel": 253,
+    "artifact": 306,
+    "preview": 353
+   },
+   "registry_equal": true
+  }
+ },
+ "change_default_listing": {
+  "tools": -4,
+  "compact_json_characters": -2906
+ },
+ "failures": [],
+ "passed": true
+}
