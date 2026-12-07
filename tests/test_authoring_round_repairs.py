@@ -119,7 +119,9 @@ class FieldGroups(unittest.TestCase):
 
 class NextStepOfAnAcceptedChange(unittest.TestCase):
     def test_the_default_listing_points_to_changed_parts_and_design(self):
-        texts = {"model": "Applied: changed_parts holds each changed part's bounds; preview renders the result.",
+        # D11 item 4 (amended), and D12 item 4: the text names each added part's bindings too.
+        texts = {"model": "Applied: changed_parts holds each changed part's bounds and each added part's bindings; "
+                          "preview renders the result.",
                  "all": "Call preview to look at the result, or inspect a changed part."}
         for listing, text in texts.items():
             with self.subTest(listing=listing), Workbench(listing) as bench:

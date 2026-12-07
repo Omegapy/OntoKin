@@ -77,7 +77,8 @@ OPERATIONS = {
                "state": "experimental",
                "schema": _schema({}, {"revision": REVISION, "cursor": CURSOR, "detail": DETAIL}),
                "uses": ["inspect", "export"], "topic": "design"},
-    "components": {"listed": True, "purpose": "Placeable components: parameters, defaults, placement rule.",
+    "components": {"listed": True, "purpose": "Placeable components: parameters, defaults, placement rule, and the "
+                                              "request form of instantiate.",
                    "state": "experimental", "schema": _schema({}, {"cursor": CURSOR}), "uses": [], "topic": "design"},
     "state": {"listed": False, "purpose": "The accepted revision, its part count, artifact and preview states.",
               "state": "experimental", "schema": _schema({}), "uses": ["inspect"], "topic": "overview"},
@@ -97,7 +98,8 @@ OPERATIONS = {
                                                    "value": {"type": "string", "minLength": 1, "maxLength": 4096}}}}},
                                {"budgets": BUDGETS, "detail": DETAIL}),
              "uses": ["inspect", "edit", "validate", "export"], "topic": "edit"},
-    "instantiate": {"listed": True, "purpose": "Add one or several parts to an assembly in one edit.",
+    "instantiate": {"listed": True, "purpose": "Add one or several parts to an assembly in one edit; components gives "
+                                               "the request form.",
                     "state": "experimental",
                     "schema": _schema({"request_id": REQUEST_ID, "expected_revision": REVISION, "assembly": ASSEMBLY},
                                       {"component": COMPONENT, "name": PART_NAME, "offset": OFFSET, "set": PART_SET,
@@ -339,6 +341,16 @@ def card_text(listing: str = "model") -> str:
 
 
 PLACEHOLDERS = ("‹object›.‹parameter›", "‹object›", "‹value›", "‹part›", "‹Component›")
+
+# The request form of instantiate that components gives on every page (section D12, item 1), with the open
+# project's examples in place of the placeholders.
+COMPONENTS_INSTANTIATE = (
+    "instantiate {\"request_id\", \"expected_revision\", \"assembly\": \"‹object›\", \"parts\": [{\"component\": "
+    "\"‹Component›\", \"name\", \"offset\": [0, 0, 0], \"set\": [{\"param\", \"value\"}]}]} adds 1 to 16 parts in one "
+    "edit. offset is [x, y, z] in metres or a source expression; each value is source text (e.g. \"‹value›\"). A "
+    "value or offset may name a value or derived value of the assembly by its path as design gives it (e.g. "
+    "\"‹object›.‹parameter›\"; self. is not valid here), and the part then follows its edits. The result gives each added part's "
+    "bindings and bounds. Refusals: help construction.")
 PLACEHOLDER_NOTE = ("Examples are placeholders: ‹object›, ‹object›.‹parameter›, ‹value›, ‹part› and ‹Component› stand for "
                     "names of the open project, which the served card and help give (section D9).")
 

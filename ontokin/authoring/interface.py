@@ -33,6 +33,7 @@ EXPORT_OPTIONS = {"helpers": False}
 SIDECAR_FEATURES = ("stable_identities", "dimensions_units_frames")
 
 MAX_RESULT_BYTES = 16384
+ONE_PART_RESULT_BYTES = 1000  # an accepted change of one part, without detail (section D10)
 PAGE = 20
 EDIT_DIAGNOSTICS = 3
 CALL_TIMEOUT_S = 30.0
@@ -334,7 +335,9 @@ def _design_model(program) -> list[dict]:
                     entry["inherited"] = True
                 values.append(entry)
             for derive, (node, owner) in _members(index, class_id, kinds=("derive",)).items():
-                derived.append({"name": derive, **_shown(_text(index[owner]["unit"].raw, node.data["value"]))})
+                # Its path, by which a part's value or offset names it (section D12, item 2).
+                derived.append({"name": derive, "path": f"{name}.{derive}",
+                                **_shown(_text(index[owner]["unit"].raw, node.data["value"]))})
             for part, (node, owner) in _members(index, class_id, kinds=("part", "parts")).items():
                 unit_raw = index[owner]["unit"].raw
                 bindings = {}
@@ -655,8 +658,9 @@ class AuthoringInterface:
                         "The export is running; call design with detail: true for the GLB handle."),
         "glb_again": ("Call artifact again.", "Call design with detail: true again."),
         "catalog": ("Use discover for the catalog.", "Call design to read the revision."),
-        "accepted": ("Call preview to look at the result, or inspect a changed part.",  # section D11
-                     "Applied: changed_parts holds each changed part's bounds; preview renders the result."),
+        "accepted": ("Call preview to look at the result, or inspect a changed part.",  # sections D11 and D12
+                     "Applied: changed_parts holds each changed part's bounds and each added part's bindings; preview "
+                     "renders the result."),
     }
 
     def _next(self, key: str, **values) -> str:
@@ -875,7 +879,8 @@ class AuthoringInterface:
         except Exception as exc:
             raise AuthoringError("service_error", f"The entry of {revision} cannot be read for components: {exc}",
                                  self._next("catalog"))
-        head = {"revision": revision, "total": len(items)}
+        head = {"revision": revision, "total": len(items),
+                "instantiate": registry.with_examples(registry.COMPONENTS_INSTANTIATE, self._examples())}  # D12, 1
         offset = position["offset"] if position else 0
         rest = items[offset:]
         count = self._fit("components", head, "components", rest)
@@ -1026,7 +1031,43 @@ class AuthoringInterface:
                                   patches=patches)
         except _Unknown as unknown:
             return self._unknown(request_id, base, unknown, submitted=True)
-        return self._edit_result(request_id, base, response, changes, part_spans=spans)
+        result = self._edit_result(request_id, base, response, changes, part_spans=spans)
+        if result.get("outcome") == "accepted":
+            self._add_bindings(result, args["assembly"])
+        return result
+
+    def _add_bindings(self, result: dict, assembly: str) -> None:
+        """Each added part's bindings in the design view's form, read from the edit revision's entry (section D12,
+        item 3); the bounds of the result are kept by _fit_bindings."""
+        items = [i for i in (result.get("changed_parts") or {}).get("items", []) if i.get("fields") == ["added"]]
+        if not items:
+            return
+        try:
+            model = _design_model(self._program(result["edit_revision"]))
+        except Exception:
+            result["changed_parts"]["bindings"] = "left_out"
+            return
+        shown = {p["path"]: p["bindings"] for o in model if o["name"] == assembly for p in o["parts"]}
+        for item in items:
+            if item["part"] in shown:
+                bindings = shown[item["part"]]
+                ordered = {"offset": bindings["offset"]} if "offset" in bindings else {}
+                item["bindings"] = {**ordered, **bindings}
+
+    def _fit_bindings(self, operation: str, args: dict, result: dict) -> dict:
+        """Section D12, item 3: the added parts' bindings are left out of a result that they would make pass D10's
+        1,000 bytes (a change of one part, without detail) or the result bound; design then gives them."""
+        changed = result.get("changed_parts") or {}
+        items = changed.get("items") or []
+        if not any("bindings" in item for item in items):
+            return result
+        one_part = len(self._instantiate_parts(args)) == 1 and not args.get("detail")
+        limit = ONE_PART_RESULT_BYTES if one_part else MAX_RESULT_BYTES
+        if len(compact({"interface": INTERFACE_ID, "operation": operation, **result})) > limit:
+            for item in items:
+                item.pop("bindings", None)
+            changed["bindings"] = "left_out"
+        return result
 
     @staticmethod
     def _placement(program, args, action: str = "instantiate") -> dict:
@@ -1437,6 +1478,12 @@ class AuthoringInterface:
         outcome = result.get("outcome")
         if outcome in ("refused", "failed"):
             return self._with_literal_form(operation, args, result)
+        if operation == "instantiate" and outcome == "accepted":
+            return self._fit_bindings(operation, args, self._short_or_detailed(operation, args, result))
+        return self._short_or_detailed(operation, args, result)
+
+    def _short_or_detailed(self, operation: str, args: dict, result: dict) -> dict:
+        outcome = result.get("outcome")
         if outcome != "accepted" or args.get("detail"):
             if outcome == "accepted" and "handles" in result and "semantic" not in result["handles"]:
                 revision = result.get("edit_revision")
