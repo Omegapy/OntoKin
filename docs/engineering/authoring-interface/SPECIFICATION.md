@@ -81,7 +81,7 @@ items that fits (section D5), and a result that would still exceed it is replace
 | `edit` | Set authored values; returns the concise edit result | `request_id`, `expected_revision`, `set` | `budgets`, `detail` |
 | `instantiate` | Add one placeable component as a new part of an assembly; returns the concise edit result | `request_id`, `expected_revision`, `assembly`, and either `component`, `name`, `offset` or `parts` (0.3, section D4) | `set`, `detail` |
 | `replace` | Exchange a part that `instantiate` added for another placeable component at the same place, as one edit; returns the concise edit result with `replacement` (C282, section C below) | `request_id`, `expected_revision`, `assembly`, `part`, `component`, `name` | `set`, `detail` |
-| `changes` | The next page of an accepted edit's changed parts | `request_id`, `cursor` | none |
+| `changes` | A page of an accepted edit's changed parts | `request_id` | `cursor` (0.3, section D5) |
 | `reconcile` | The outcome of a request identity, or its full diagnostics | `request_id` | `view`, `cursor`, `detail` |
 | `cancel` | Ask the service to cancel a request identity | `request_id` | none |
 | `artifact` | A handle to the GLB or the semantic sidecar of a revision | `kind` | `revision` |
@@ -347,7 +347,7 @@ Example `edit`:
 Example `changes`:
 
 ```json
-{"operation": "changes", "arguments": {"request_id": "example-edit-1", "cursor": "0"}}
+{"operation": "changes", "arguments": {"request_id": "example-edit-1"}}
 ```
 
 Example `reconcile`:
@@ -736,7 +736,8 @@ one it no longer holds is answered with the error **`invalid_cursor`**, which na
 call again without `cursor` to start the listing again; it is never answered with `service_error` or with
 items of another listing. The interface holds at most 256 cursors and forgets the oldest first. The field
 that carries the cursor keeps its name: `next_cursor` for `inspect`, `discover`, `design` and `components`,
-`cursor` for `changes` and `reconcile`.
+`cursor` for `changes` and `reconcile`. Since 0.2's numeric cursors are no longer read, the argument `cursor` of
+`changes` becomes optional: without it, `changes` returns the first page.
 
 ### D6. The short change result
 
@@ -937,3 +938,9 @@ Declared before the tests that check them, beside the table above, whose rows ke
   the nine listed definitions measured 5,894 characters of compact JSON against 6,578 for 0.2's thirteen, and
   most of their length was bounds that a call meets without reading them. No bound, refusal or outcome changes;
   `--tools all` lists the whole schemas.
+- **2026-12-06 (America/Denver), C286, during its implementation (TASK-010), before the code of the following
+  pages.** Section D5: the argument `cursor` of `changes` is optional, and without it `changes` returns the first
+  page, because 0.2's numeric cursor `"0"`, which the worked example sent for the first page, is no longer read;
+  the worked example of `changes` omits it. A listing that 0.2 refused as `result_too_large` because the page
+  passed the bound is now a fitted page, as section D5 says; the protocol case that showed 0.2's refusal shows
+  the fitted page, and the case of one item alone over the bound shows the refusal.
