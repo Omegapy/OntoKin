@@ -1,7 +1,8 @@
-# Concise authoring interface `ontokin.author/0.2`
+# Concise authoring interface `ontokin.author/0.3`
 
-**State: experimental.** Delivered by C276 as `ontokin.author/0.1` and extended by C277 to
-`ontokin.author/0.2` (the changes are listed at the end), as integrated development under
+**State: experimental.** Delivered by C276 as `ontokin.author/0.1`, extended by C277 to
+`ontokin.author/0.2` and repaired by C286 as `ontokin.author/0.3` (the section "Version 0.3"
+describes the repair; the changes are listed at the end), as integrated development under
 OK-ENG-009, not as a release. Decision: [direction of 2026-11-30](../direction-20261130/DECISION.md),
 stages 1 and 2.
 Entry document: [authoring-interface.md](../../user-guide/authoring-interface.md). Card and help
@@ -9,7 +10,7 @@ topics are generated from the registry: [CARD.md](CARD.md) and the files in `hel
 
 ## Identity and what it serves
 
-- Identifier and version: **`ontokin.author/0.2`**, distinct from the 22 historical routes
+- Identifier and version: **`ontokin.author/0.3`** since C286 (0.2 is served no longer), distinct from the 22 historical routes
   `ontokin.agent/0.1` to `ontokin.agent/0.22`. It is entered only by a client that names it:
   the module `python -m ontokin.authoring` or the MCP adapter it starts. A request that names a
   historical route is answered by that route exactly as before; the command line default stays
@@ -58,24 +59,30 @@ Each bound is fixed here before the test that checks it.
 | Import check tolerance (render path) | 0.000001 m |
 | Normal check of the import (render path) | 0.1 degrees, by face and corner correspondence; enforced for `ontokin.parametric-glb/0.1` |
 
+Version 0.3 adds the bounds of its section D10; the rows above keep their values.
+
 ## Operations
 
 Every call is a JSON object of arguments; every result is one JSON object with the field
-`interface: "ontokin.author/0.1"` and the field `operation`. No result is cut in the middle: a
-result that would exceed the text bound is replaced by the error `result_too_large`.
+`interface: "ontokin.author/0.3"` and the field `operation`. No result is cut in the middle: a
+list whose whole answer would exceed the text bound is answered with the largest page of whole
+items that fits (section D5), and a result that would still exceed it is replaced by the error
+`result_too_large`. The adapter lists by default only the operations that section D1 marks listed.
 
 | Operation | Purpose | Required arguments | Optional arguments |
 | --- | --- | --- | --- |
 | `card` | The short card: operations, states, how to get help | none | none |
 | `help` | One help topic | `topic` | none |
 | `state` | The accepted revision, part count, artifact and preview states | none | none |
+| `design` | The design in one answer: objects, authored and derived values, parts with their bindings and bounds (0.3, section D2) | none | `revision`, `cursor`, `detail` |
+| `components` | The placeable components, their parameters and their placement rules (0.3, section D3) | none | `cursor` |
 | `discover` | The source profile's catalog, filtered and paged | none | `filter`, `limit`, `cursor` |
 | `inspect` | Scoped inspection of a revision, paged; the field group `parameters` (C282, section B below) gives each selected object's parameters without geometry | `selector`, `fields` | `revision`, `limit`, `cursor` |
-| `edit` | Set authored values; returns the concise edit result | `request_id`, `expected_revision`, `set` | `budgets` |
-| `instantiate` | Add one placeable component as a new part of an assembly; returns the concise edit result | `request_id`, `expected_revision`, `assembly`, `component`, `name`, `offset` | `set` |
-| `replace` | Exchange a part that `instantiate` added for another placeable component at the same place, as one edit; returns the concise edit result with `replacement` (C282, section C below) | `request_id`, `expected_revision`, `assembly`, `part`, `component`, `name` | `set` |
+| `edit` | Set authored values; returns the concise edit result | `request_id`, `expected_revision`, `set` | `budgets`, `detail` |
+| `instantiate` | Add one placeable component as a new part of an assembly; returns the concise edit result | `request_id`, `expected_revision`, `assembly`, and either `component`, `name`, `offset` or `parts` (0.3, section D4) | `set`, `detail` |
+| `replace` | Exchange a part that `instantiate` added for another placeable component at the same place, as one edit; returns the concise edit result with `replacement` (C282, section C below) | `request_id`, `expected_revision`, `assembly`, `part`, `component`, `name` | `set`, `detail` |
 | `changes` | The next page of an accepted edit's changed parts | `request_id`, `cursor` | none |
-| `reconcile` | The outcome of a request identity, or its full diagnostics | `request_id` | `view`, `cursor` |
+| `reconcile` | The outcome of a request identity, or its full diagnostics | `request_id` | `view`, `cursor`, `detail` |
 | `cancel` | Ask the service to cancel a request identity | `request_id` | none |
 | `artifact` | A handle to the GLB or the semantic sidecar of a revision | `kind` | `revision` |
 | `preview` | Render a revision to a contact sheet of four views; with `compare_with`, an earlier revision and this one under one camera (C282, section A below) | none | `revision`, `fresh_framing`, `compare_with` |
@@ -203,7 +210,8 @@ stays a host command.
 An error result has `error: {code, message, accepted_revision?, next}`. Codes:
 `invalid_arguments` (with `argument` and `expected`), `unknown_operation`, `unknown_topic`,
 `result_too_large` (with `bound`), `request_too_large` (with `bound`), `no_project`,
-`not_found`, `timeout`, `render_failed`, `renderer_unavailable`, `service_error`.
+`not_found`, `timeout`, `render_failed`, `renderer_unavailable`, `service_error`, and since 0.3
+`invalid_cursor` (section D5).
 
 ### Handles
 
@@ -277,7 +285,9 @@ It runs in one process with the service and uses the standard library alone.
   ([tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools),
   [resources](https://modelcontextprotocol.io/specification/2025-11-25/server/resources),
   [cancellation](https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/cancellation)).
-- Tools are the operations above, listed from the registry, each with an `inputSchema`.
+- Tools are the operations above that section D1 marks listed (with `serve --tools all`, every
+  operation), listed from the registry, each with an `inputSchema`; a `tools/call` of another
+  operation is answered as an unknown tool.
   A `tools/call` result has `structuredContent` (the operation's result) and one text content
   item with the same JSON; `preview` adds one `image` item (`data` in base64, `mimeType`
   `image/png`). An operation's own error is a result with `isError: true`.
@@ -556,6 +566,240 @@ The card lists `replace` and names `compare_with` and `parameters`; the help gai
 two arguments. The adapter lists `replace` with its `inputSchema`, and `preview`'s and `inspect`'s
 schemas accept the new argument and field group. All of it is generated from the registry, as before.
 
+## Version 0.3 (C286): the repair
+
+Decided on 2026-12-06 (America/Denver) by C286 (TRD-20261206-1B10A61C, PLAN-20261207-F8DC3C7B, DEC-007),
+before any of it is implemented. **`ontokin.author/0.3` replaces `ontokin.author/0.2`**: the adapter serves
+0.3 and no other version, and 0.2 remains only in the records of C276 to C285. The change is not
+compatible (REQ-033: a version follows compatibility), so the identifier changes: a client of 0.2 that reads
+a handle from a change result, lists every tool, expects `result_too_large` for a long list or passes a
+cursor of 0.2 is not promised to keep working. Everything that this section does not change stays as the
+sections above describe it, with `ontokin.author/0.3` wherever they name the identifier. The service
+`ontokin.agent/0.2`, its store, the exporters, the language and every bound declared above keep their
+values. Every change of a design still names the revision it expects, goes through one edit of the service
+under the caller's `request_id`, and a refused change changes nothing.
+
+Examples in this section use the workbench of C284 (`examples/authoring/workbench`, assembled) and are
+written in the form that the interface serves; `<accepted>` stands for a revision.
+
+### D1. Two listings and the lean tool set
+
+Each operation of the registry carries the mark `listed`: whether the adapter offers it to a model. The
+adapter lists and accepts, by default, **only the listed operations**; `tools/list` shows them and a
+`tools/call` of another operation is answered as an unknown tool (`-32602`, as 0.2 answers a name it does
+not know). Started with `serve --tools all`, the option for hosts and scripted clients, it lists and accepts
+every operation. The Python interface (`AuthoringInterface.call`) can always call every operation; the
+adapter's own forwarding of a cancellation (below) uses it.
+
+The listed set has nine operations where 0.2 listed thirteen:
+
+| Listed | Purpose |
+| --- | --- |
+| `card` | The card: the listed operations, the limits and how to get help |
+| `help` | One help topic |
+| `design` | The design in one answer (D2) |
+| `components` | The placeable components and the placement rule of each (D3) |
+| `inspect` | Scoped, paged inspection of a revision, unchanged apart from D5 |
+| `edit` | Set authored values (D6, D7) |
+| `instantiate` | Add one or several parts in one change (D4) |
+| `replace` | Exchange a part for another component, unchanged apart from D6 and D7 |
+| `preview` | Render a revision, unchanged |
+
+Not listed by default, and what serves their purpose for a model:
+
+| Operation | What serves its purpose |
+| --- | --- |
+| `state` | The head of `design`: project, revision, accepted revision, profile and number of parts |
+| `discover` | `components` for construction; the language catalog stays reachable for hosts |
+| `changes` | Every changed part, with its bounds, is in the change result up to the page of 20 and in `design` after the change |
+| `reconcile` | The same request sent again under the same `request_id` returns the service's recorded outcome, at most once (the service's own rule, unchanged) |
+| `cancel` | The adapter's handling of `notifications/cancelled`, which forwards a cancellation of a running change to the service, unchanged |
+| `artifact` | `detail: true` on `design` and on a change gives the GLB and sidecar handles (D6); `preview` stays listed |
+
+The descriptions of the listed tools are short, the state prefix `[experimental]` is dropped from them, and
+the schemas keep every check of an argument that 0.2 makes. The card names the listed operations and no
+other; started with `--tools all`, the card names every operation.
+
+### D2. The design view: `design`
+
+**Arguments** (all optional): `revision` (default: the accepted revision), `cursor` (a cursor of a previous
+`design` answer for the same arguments), `detail` (boolean; true adds the handles of the revision's GLB and
+semantic sidecar).
+
+**What it returns**, from the parsed entry of the revision, one inspection of the service and the bounds of
+the revision's GLB (D8):
+
+- the head: `project`, `revision`, `accepted_revision`, `profile`, `parts_total` (the number of parts);
+- `objects`: each top-level object of the entry's scene, with
+  - `name` and `class`;
+  - `values`: each parameter that its class declares or inherits (`param` members, `parent_frame` and
+    `offset` left out), as `{name, path, source, editable}` (plus `inherited: true` where a base class
+    declares it): `source` is the source text of the value as written, the occurrence's initializer
+    (for example `1600[mm]`) or, where the occurrence writes none, the class's default; `path` is the
+    path by which `edit` sets it (for example `workbench.length`); `editable` is true for an authored
+    initializer of the occurrence, which `edit` accepts as written;
+  - `derived`: each `derive` member as `{name, source, value}`: its expression as source text and its
+    evaluated value, a length written as a source literal in millimetres (for example `1440[mm]`), another
+    quantity as a number with its unit;
+- `parts`: each part of a top-level object, as `{path, component, bindings, bounds}`: `bindings` maps each
+  parameter that the occurrence initializes, `offset` included, to the source text of its value (for
+  example `{"offset": "vec3(0[m], 0[m], 0[m])", "length": "workbench.length"}`); `bounds` are the
+  part's six numbers (D8);
+- `bounds`: `{unit: "mm", frame: "scene", state}`, where `state` is `ready`, or `not_ready` when the
+  revision's GLB is not available within the wait of an accepted edit (10 s); then no part carries bounds,
+  and no bounds of another revision are given.
+
+It holds no entry for an element that is neither a top-level object nor a part of one. Source text longer
+than 160 characters is cut with `…` and `truncated: true`, as the field group `parameters` cuts it.
+
+**Paging.** When the whole answer passes the result bound, it returns the head and objects with the
+largest first page of whole parts that fits and a `next_cursor`; the following pages, asked
+with the same arguments and the cursor, give every remaining part once.
+
+**Example.** `{"operation": "design", "arguments": {}}` on the assembled workbench returns, abridged:
+`{"project": ..., "revision": "<accepted>", "profile": "parametric-0.1", "parts_total": ..., "objects": [{"name":
+"workbench", "class": "Workbench", "values": [{"name": "length", "path": "workbench.length", "source":
+"1600[mm]", "editable": true}, ...], "derived": [{"name": "leg_length", "source": "self.height -
+self.top_thickness", "value": "860[mm]"}, ...]}], "parts": [{"path": "workbench.top", "component": "Top",
+"bindings": {"offset": "vec3(0[m], 0[m], 0[m])", "length": "workbench.length", ...}, "bounds": [x0, y0,
+z0, x1, y1, z1]}, ...], "bounds": {"unit": "mm", "frame": "scene", "state": "ready"}}`.
+
+### D3. The component view: `components`
+
+**Arguments** (all optional): `cursor`. **Returns** for each placeable component of the entry (the
+structural rule of `instantiate`, unchanged: a public class of the entry with the public parameters
+`parent_frame: FrameRef` and `offset: Vec3<Length>`), in the entry's order:
+
+- `name`;
+- `params`: each public parameter that the class declares or inherits other than `parent_frame`, as
+  `{name, type, default}`, `default` the source text of its default;
+- `derived`: its `derive` members as `{name, source}`, where it has any;
+- `placement`: the source text of the `offset` of the class's one `follow` member, the expression by which
+  the component places itself from its `offset` and its other parameters (for the workbench's `Leg`:
+  `pose(self.parent_frame, self.offset + vec3(self.x_side * self.span_x / 2, 0[m], self.z_side *
+  self.span_z / 2), quat(1, 0, 0, 0))`). A component with no `follow` member, or more than one, has
+  `placement: null` and `placement_note` saying what was found; nothing is guessed.
+
+Source text is cut as in D2. A long answer is paged as in D5.
+
+### D4. Several parts in one change: `instantiate` with `parts`
+
+`instantiate` takes either its 0.2 form (`component`, `name`, `offset`, optional `set`), which stays valid,
+or **`parts`**: a list of 1 to 16 entries `{component, name, offset, set?}`, each with the rules of the 0.2
+form. Exactly one form is given; both or neither is `invalid_arguments`. In both forms:
+
+- `offset` is either three numbers in metres from -8 to 8, as in 0.2, or a **source expression** of at most
+  160 characters, written as the occurrence's initializer as it stands (for example `"vec3(0[m],
+  workbench.shelf_height, 0[m])"`);
+- each value of `set` is a source expression under the rules of 0.2 (at most 96 characters, no `;`, `{`,
+  `}`, line break or comment marker), and may name a parameter of the assembly's object
+  (`workbench.leg_size`), so that the part follows that parameter's later edits; the offset expression
+  follows the same rules.
+
+All parts go into **one edit** of the service, under the one `request_id` and the one `expected_revision`:
+one insertion of all declarations before the closing brace of the assembly's class, and one insertion of all
+initializers before the closing brace of the assembly's object, in the order of `parts`. The service accepts
+or refuses them together. Each added part has its own identity, its name with `-` for `_`, as in 0.2; the
+existing parts keep theirs. A request in which one part is invalid is refused whole, and nothing is added:
+before submission, `duplicate_name` (a name that the class has, or a name given twice), `not_instantiable`
+and `invalid_arguments` name the part by its index and name; from the service, `invalid_candidate` (a value
+of the wrong dimension, a geometry made invalid), whose diagnostics carry `part` where their source span
+lies in one part's inserted text. The result's `source_changes` has one entry for each part.
+
+### D5. Fitted pages and short cursors
+
+Every operation that returns a list (`inspect`, `discover`, `design`, `components`, `changes`, and
+`reconcile` with `view: diagnostics`) answers a request whose full answer would pass the result bound with
+**the largest page of whole items that fits**, at most `limit`, with the total and a cursor for the rest, in
+place of `result_too_large`. For `inspect` and `discover` the interface asks the service again with the
+smaller limit and takes that answer's cursor, so that no item between the page and the cursor is skipped.
+No item is cut in the middle. `result_too_large` remains only for **one item that alone passes the bound**,
+and its `next` then names the narrower request (for `inspect`, one property's path with `["values"]`).
+
+A **cursor** is a short token that the interface issues (`c` and hexadecimal digits, at most 16
+characters), in place of the service's cursor of several hundred characters, which the interface keeps. It
+belongs to the operation and the arguments (other than `cursor` and `limit`) of the request that received
+it, and to the adapter's process. A cursor sent with another request, one the interface did not issue, or
+one it no longer holds is answered with the error **`invalid_cursor`**, which names the cause and says to
+call again without `cursor` to start the listing again; it is never answered with `service_error` or with
+items of another listing. The interface holds at most 256 cursors and forgets the oldest first. The field
+that carries the cursor keeps its name: `next_cursor` for `inspect`, `discover`, `design` and `components`,
+`cursor` for `changes` and `reconcile`.
+
+### D6. The short change result
+
+The result of an **accepted** change (`edit`, `instantiate`, `replace`, and `reconcile` of an accepted
+change) is short:
+
+| Field | Meaning |
+| --- | --- |
+| `request_id`, `outcome` | As in 0.2; `outcome` is `accepted` |
+| `edit_revision`, `accepted_revision` | As in 0.2 |
+| `source_changes` | As in 0.2 |
+| `changed_parts` | `items`, each `{part, fields, bounds}`: `fields` as in 0.2, `bounds` the part's six numbers (D8) for a part that is present after the change; `total`; `cursor` when more than 20; and `bounds: "not_ready"` when the GLB of `edit_revision` is not available within the wait of 10 s |
+| `diagnostics` | Only when the service gave any, in 0.2's form |
+| `replacement` | For `replace`, as in 0.2 |
+| `next` | Only when `edit_revision` differs from `accepted_revision`, as in 0.2 |
+
+It holds **no artifact handle, URI or path, no `base_revision`, no `validation` and no `reason`** unless the
+request asks for them with **`detail: true`**, an optional argument of `edit`, `instantiate`, `replace`,
+`reconcile` and `design`; with it, the result adds `base_revision`, `validation`, `handles` (`glb`,
+`semantic` and, for a change, the `inspect` call of 0.2) and `next`, in 0.2's form. A revision's GLB and
+semantic sidecar stay reachable by handle in this way and through `artifact` for hosts.
+
+The result of a **refused**, failed, cancelled or unknown change keeps 0.2's form: its reason, the
+unchanged accepted revision, the first diagnostics, `next`, and for an unknown outcome the `request_id` and
+how to settle it (in 0.3: the same request sent again under the same `request_id`, or `reconcile`).
+
+**Bound.** The result of an accepted change of one part, without `detail`, is at most **1,000 bytes** as
+serialized JSON text (0.2's shortest accepted change result in C285's attempts was 1,428 characters).
+
+### D7. The literal form, shown and named
+
+The design view gives every authored value in its source form (D2), and the help of `edit` states the form
+with an example from the open project (D9). When a change is refused and one of its submitted values or
+offsets is a number followed by a space and a unit (for example `220 mm`), the result's first diagnostic is
+the interface's own **`literal_form`**: it names the value as sent, the accepted form (`220[mm]`: the number
+and its unit in square brackets) and the part or path it was given for; the service's diagnostics follow
+unchanged. The interface rewrites no value and accepts no other spelling: `220 mm` stays refused by the
+service and changes nothing.
+
+### D8. Bounds of a part
+
+A part's **bounds** are the axis-aligned bounds of its delivered geometry: the vertices of every mesh node
+of the revision's GLB whose `extras.ontokin` path is the part's path or lies under it, after each node's
+transform and its parents' (TRS or matrix), in **millimetres** in the scene's frame (glTF's frame: Y up),
+as six numbers `[min x, min y, min z, max x, max y, max z]` rounded to 0.1 mm. A top-level object's bounds
+are those of all its meshes. They are read by the interface's own reader (`ontokin/authoring/bounds.py`,
+standard library) from the GLB that the interface already exports and stores for the revision, never from
+another revision's file; where a node's transform keeps the axes, the corners of the accessor's declared
+limits give the exact bounds, otherwise the vertices are transformed. Agreement within 0.5 mm with the
+reading of C284's scorer is shown by a check of C286's own. A part without a mesh has `bounds: null`.
+
+### D9. Examples from the open project
+
+The served card and help take their examples from the open project's accepted revision: an authored value
+with its path and source text (the first editable value of the first top-level object), a part, a component
+and the assembly. No served text names an object, part, parameter or material of another project. The
+committed `CARD.md` and `help/`, which belong to no project, carry the placeholders `‹object›`,
+`‹object›.‹parameter›`, `‹value›`, `‹part›` and `‹Component›` in place of those examples and say so in
+their first line; `python -m ontokin.authoring docs --check` compares them with the registry as before.
+
+### D10. Bounds added by 0.3
+
+Declared before the tests that check them, beside the table above, whose rows keep their values:
+
+| Bound | Value |
+| --- | --- |
+| Length of a cursor issued by the interface | at most 16 characters |
+| Cursors held by one interface (the adapter's process) | 256; the oldest is forgotten first |
+| Result of an accepted change of one part, without `detail` | 1,000 bytes |
+| Parts in one `instantiate` request | 16 |
+| Offset given as a source expression | 160 characters |
+| Source text shown by `design` and `components` for one value | 160 characters, longer cut with `…` |
+| Precision of a part's bounds | 0.1 mm (agreement with C284's scorer within 0.5 mm) |
+| Listed operations (default listing) | 9 |
+
 ## Limits and known failures
 
 - Experimental: one source profile for each project, construction-0.1 or parametric-0.1, through
@@ -642,3 +886,25 @@ schemas accept the new argument and field group. All of it is generated from the
   checks both revisions before exporting either and registers both halves or neither; `replace` and
   `instantiate` answer the adapter's timeout and a cancel as `edit` does. The Operations table lists
   `replace` and the new argument and field group. No bound, outcome or settings hash changes.
+- **2026-12-06 (America/Denver), C286, before its implementation: `ontokin.author/0.2` to
+  `ontokin.author/0.3`.** The section "Version 0.3" (TRD-20261206-1B10A61C, PLAN-20261207-F8DC3C7B,
+  DEC-007) adds the operations `design` and `components`, `instantiate` with `parts` and with an offset
+  written as a source expression, the bounds of a part (read from the revision's GLB), the
+  interface's diagnostic `literal_form` in front of a refused change's diagnostics, the argument
+  `detail`, and help examples taken from the open project; it adds the bounds of section D10 and
+  changes none of the bounds above. It changes, and so the identifier changes (REQ-033): the adapter
+  lists by default the nine operations marked listed, not all thirteen, and answers a call of an
+  unlisted one as an unknown tool, while `serve --tools all` keeps every operation for hosts and
+  scripted clients (reason: 382 of the 475 OntoKin calls of C285's attempts were reading calls, and a
+  listing of thirteen tools with their schemas is carried in every request of a model); a list whose answer passes the
+  result bound returns a fitted page with a cursor instead of `result_too_large`, which remains for one
+  item that alone passes the bound (reason: 33 of C285's OntoKin errors were `result_too_large`); a
+  cursor is a short token held by the interface, and a cursor it does not hold is the new error
+  `invalid_cursor` (reason: a cursor of several hundred characters was carried back and forth); an
+  accepted change result keeps `request_id`, `outcome`, the two revisions, `source_changes` and
+  `changed_parts`, whose items gain `bounds`, and moves `base_revision`, `validation`, `handles` and
+  an unneeded `next` under `detail: true` (reason: the shortest accepted change result of C285's attempts was
+  1,428 characters, and every one carried handles, a validation record and the base revision); the committed card and help
+  show placeholders instead of the car's names. The language, the service `ontokin.agent/0.2`, its
+  store, the exporters and every bound above keep their values; the records of C276 to C285 keep the
+  words of the versions they used.
