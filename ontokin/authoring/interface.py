@@ -1,4 +1,4 @@
-"""The concise authoring interface ``ontokin.author/0.2`` around the program service at ``ontokin.agent/0.2``.
+"""The concise authoring interface ``ontokin.author/0.3`` around the program service at ``ontokin.agent/0.2``.
 
 A project of profile ``construction-0.1`` uses the service's own binding; a project of profile
 ``parametric-0.1`` uses its parametric binding (``ontokin/parametric/service.py``), with the same
@@ -19,7 +19,7 @@ from pathlib import Path
 import threading
 import uuid
 
-from . import INTERFACE_ID, interface_code_sha256, registry
+from . import INTERFACE_ID, bounds, interface_code_sha256, registry
 from .handles import ArtifactFiles, sha256
 from .schema import SchemaViolation, validate
 
@@ -244,6 +244,96 @@ def _parameters_of(item: dict, program, declared: dict) -> dict:
     return {"parameters": out}
 
 
+SHOWN_SOURCE_CHARS = 160
+CURSORS_HELD = 256
+
+
+def _text(raw: bytes, node) -> str:
+    return raw[node.start:node.end].decode("utf-8", errors="replace")
+
+
+def _shown(text: str) -> dict:
+    """Source text as the design and component views show it: cut at 160 characters with a mark."""
+    if len(text) > SHOWN_SOURCE_CHARS:
+        return {"source": text[:SHOWN_SOURCE_CHARS - 1] + "…", "truncated": True}
+    return {"source": text}
+
+
+def _number_text(value: float) -> str:
+    text = f"{value:.6f}".rstrip("0").rstrip(".")
+    return "0" if text in ("-0", "") else text
+
+
+def _shown_value(record: dict | None):
+    """An evaluated value: a length as a source literal in millimetres, another quantity as a number with its unit."""
+    record = record or {}
+    plain = _plain(record.get("value"))
+    if plain is _NOT_PLAIN or record.get("status") == "unresolved":
+        return {"value": None}
+    unit = record.get("canonical_unit")
+    if unit == "m" and isinstance(plain, (int, float)) and not isinstance(plain, bool):
+        return {"value": _number_text(plain * 1000.0) + "[mm]"}
+    return {"value": plain, **({"unit": unit} if unit else {})}
+
+
+def _design_model(program) -> list[dict]:
+    """Each top-level object of the entry's scene with its class's parameters and derived members (own and
+    inherited, as the field group parameters reads them), its own initializers and its parts, from the parsed
+    entry alone (C286, the specification's section D2)."""
+    from ..syntax02 import parse_source_unit
+    tree = parse_source_unit(program.entry)
+    raw = program.entry.raw
+    index = _class_index(program)
+    prefix = f"entry/{tree.data['module_key']}/definitions/"
+    by_name = {node.data["name"]: prefix + node.data["key"] for node in tree.data["classes"]}
+    scene = tree.data.get("scene")
+    model = []
+    for member in (scene.data["members"] if scene is not None else []):
+        if member.kind != "object":
+            continue
+        name, class_id = member.data["name"], by_name.get(member.data.get("class_name"))
+        own, bound = {}, {}
+        for assignment in member.data.get("assignments") or []:
+            steps = assignment.data["path"]
+            text = _text(raw, assignment.data["value"])
+            if len(steps) == 1:
+                own[steps[0].value] = text
+            elif len(steps) == 2:
+                bound.setdefault(steps[0].value, {})[steps[1].value] = text
+        values, derived, parts = [], [], []
+        if class_id is not None:
+            for param, (node, owner) in _members(index, class_id, kinds=("param",)).items():
+                if param in ("parent_frame", "offset"):
+                    continue
+                unit_raw = index[owner]["unit"].raw
+                default = node.data.get("value")
+                text = own.get(param, _text(unit_raw, default) if default is not None else None)
+                entry = {"name": param, "path": f"{name}.{param}", **_shown(text or ""), "editable": param in own}
+                if text is None:
+                    entry["source"] = None
+                if owner != class_id:
+                    entry["inherited"] = True
+                values.append(entry)
+            for derive, (node, owner) in _members(index, class_id, kinds=("derive",)).items():
+                derived.append({"name": derive, **_shown(_text(index[owner]["unit"].raw, node.data["value"]))})
+            for part, (node, owner) in _members(index, class_id, kinds=("part", "parts")).items():
+                unit_raw = index[owner]["unit"].raw
+                bindings = {}
+                for assignment in node.data.get("assignments") or []:
+                    steps = assignment.data["path"]
+                    if len(steps) == 1 and steps[0].value != "parent_frame":
+                        bindings[steps[0].value] = _text(unit_raw, assignment.data["value"])
+                bindings.update(bound.get(part, {}))
+                # A keyed collection (parts NAME: C for (key, ...) in ...) has its instances listed by inspection.
+                parts.append({"member": part, "collection": node.kind == "parts", "path": f"{name}.{part}",
+                              "component": node.data.get("class_name"),
+                              "bindings": {k: (v if len(v) <= SHOWN_SOURCE_CHARS else v[:SHOWN_SOURCE_CHARS - 1] + "…")
+                                           for k, v in bindings.items()}})
+        model.append({"name": name, "class": member.data.get("class_name"), "values": values, "derived": derived,
+                      "parts": parts})
+    return model
+
+
 def _trailing_comment(raw: bytes, end: int) -> bool:
     """Whether the rest of a statement's line after ``end`` is a // comment."""
     line_end = raw.find(b"\n", end)
@@ -265,7 +355,12 @@ class AuthoringInterface:
     """One project in one program store, reached only through the service."""
 
     def __init__(self, store: Path, project: str, outputs: Path, *, transport=None, call_timeout: float = CALL_TIMEOUT_S,
-                 previewer=None, profile: str | None = None):
+                 previewer=None, profile: str | None = None, listing: str = "all"):
+        if listing not in registry.LISTINGS:
+            raise ValueError(f"unknown listing {listing!r}")
+        # The listing the adapter serves (C286, section D1): "model" lists the marked operations only; the
+        # Python interface itself can always call every operation.
+        self.listing = listing
         self.profile = profile or _stored_profile(Path(store), project) or SOURCE_PROFILE
         if self.profile not in DESTINATIONS:
             raise AuthoringError("unsupported_profile", f"The interface does not serve profile {self.profile!r}.",
@@ -284,6 +379,8 @@ class AuthoringInterface:
         self._transport = transport or self.service.handle
         self.previewer = previewer
         self._states: dict[str, dict] = {}
+        self._bounds: dict[str, list] = {}  # revision -> mesh nodes of that revision's own GLB (section D8)
+        self._cursors: dict[str, dict] = {}  # short cursor -> its operation, request and position (section D5)
 
     # -- lifecycle -------------------------------------------------------------------------
     @classmethod
@@ -385,9 +482,51 @@ class AuthoringInterface:
         except Exception:
             return None
 
+    # -- short cursors (C286, the specification's section D5) -----------------------------------------
+    @staticmethod
+    def _binding(args: dict) -> str:
+        return json.dumps({k: v for k, v in args.items() if k not in ("cursor", "limit")}, sort_keys=True,
+                          separators=(",", ":"))
+
+    def _issue_cursor(self, operation: str, args: dict, position: dict) -> str:
+        key = "c" + uuid.uuid4().hex[:8]
+        while key in self._cursors:
+            key = "c" + uuid.uuid4().hex[:8]
+        self._cursors[key] = {"operation": operation, "binding": self._binding(args), "position": position}
+        while len(self._cursors) > CURSORS_HELD:
+            self._cursors.pop(next(iter(self._cursors)))
+        return key
+
+    def _take_cursor(self, operation: str, args: dict) -> dict | None:
+        """The position that a request's cursor names, or None without one; an invalid cursor is its own error."""
+        cursor = args.get("cursor")
+        if cursor is None:
+            return None
+        entry = self._cursors.get(cursor)
+        if entry is None:
+            raise AuthoringError("invalid_cursor", "This cursor was not issued by this adapter, or it is no longer held.",
+                                 "Call again without cursor to start the listing again.", cause="unknown_cursor")
+        if entry["operation"] != operation or entry["binding"] != self._binding(args):
+            raise AuthoringError("invalid_cursor", f"This cursor belongs to another request ({entry['operation']} with "
+                                 "other arguments).", "Send the cursor with the request that received it, or call "
+                                 "again without cursor to start the listing again.", cause="other_request")
+        return entry["position"]
+
+    def _fit(self, operation: str, head: dict, key: str, items: list, limit: int | None = None) -> int:
+        """The number of whole items, at most limit, that fit the result bound beside the head."""
+        reserve = len(compact({"interface": INTERFACE_ID, "operation": operation, "next_cursor": "c" + "0" * 15}))
+        size = len(compact({**head, key: []})) + reserve
+        count = 0
+        for item in items[:limit]:
+            size += len(compact(item)) + (1 if count else 0)
+            if size > MAX_RESULT_BYTES:
+                break
+            count += 1
+        return count
+
     # -- operations: reading ------------------------------------------------------------------
     def _op_card(self, _args):
-        return {"card": registry.card_text(), **self.identity()}
+        return {"card": registry.card_text(self.listing), **self.identity()}
 
     def _op_help(self, args):
         return {"topic": args["topic"], "text": registry.help_text(args["topic"])}
@@ -428,6 +567,94 @@ class AuthoringInterface:
         result = response["result"]
         return {"revision": revision, "accepted_revision": self.accepted(), "items": result.get("items", []),
                 "total": result.get("total"), "next_cursor": response.get("next_cursor")}
+
+    # -- the design view (C286, the specification's section D2) ---------------------------------------
+    def _program(self, revision: str):
+        try:
+            return self.service.read_program(self.project, revision)
+        except Exception:
+            raise AuthoringError("not_found", f"The revision {revision} is not in this project.",
+                                 "Use accepted_revision.")
+
+    def _object_values(self, revision: str, name: str) -> dict:
+        response = self._send("inspect", f"read:{uuid.uuid4().hex}", program_revision=revision,
+                              selector={"path": name}, fields=["values"], limit=1)
+        self._raise_unless_succeeded(response, "inspection")
+        items = response["result"].get("items") or []
+        return (items[0].get("values") or {}) if items else {}
+
+    _PART_PATH = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)(\[[^\]]*\])?$")
+
+    def _object_paths(self, revision: str) -> list[str]:
+        """The path of every object of a revision, in the service's order, from inspection's identities."""
+        paths, cursor = [], None
+        while True:
+            fields = {"program_revision": revision, "selector": {"kind": "object"}, "fields": ["identity"], "limit": 1000}
+            if cursor is not None:
+                fields["cursor"] = cursor
+            response = self._send("inspect", f"read:{uuid.uuid4().hex}", **fields)
+            self._raise_unless_succeeded(response, "inspection")
+            paths += [item.get("path") for item in response["result"].get("items", [])]
+            cursor = response.get("next_cursor")
+            if cursor is None:
+                return paths
+
+    def _part_instances(self, revision: str, model: list[dict]) -> list[dict]:
+        """Each part of each top-level object: a part member as the source declares it, and each instance of a
+        keyed collection as inspection lists it, with the collection's component and bindings."""
+        if not any(p["collection"] for o in model for p in o["parts"]):
+            return [{k: v for k, v in p.items() if k not in ("member", "collection")} for o in model for p in o["parts"]]
+        members = {(o["name"], p["member"]): p for o in model for p in o["parts"]}
+        out = []
+        for path in self._object_paths(revision):
+            head, _, rest = (path or "").partition(".")
+            match = self._PART_PATH.match(rest)
+            part = members.get((head, match.group(1))) if match else None
+            if part is None or bool(match.group(2)) != part["collection"]:
+                continue
+            out.append({"path": path, "component": part["component"], "bindings": part["bindings"]})
+        return out
+
+    def _op_design(self, args):
+        position = self._take_cursor("design", args)
+        revision = position["revision"] if position else args.get("revision", self.accepted())
+        program = self._program(revision)
+        try:
+            model = _design_model(program)
+        except Exception as exc:
+            raise AuthoringError("service_error", f"The entry of {revision} cannot be read as a design: {exc}",
+                                 "Use inspect for this revision.")
+        state, nodes = self._bounds_nodes(revision)
+        head = {"project": self.project, "revision": revision, "accepted_revision": self.accepted(),
+                "profile": self.profile, "parts_total": sum(len(o["parts"]) for o in model)}
+        if position is None:
+            objects = []
+            for o in model:
+                evaluated = self._object_values(revision, o["name"]) if o["derived"] else {}
+                objects.append({"name": o["name"], "class": o["class"], "values": o["values"],
+                                "derived": [{**d, **_shown_value(evaluated.get(d["name"]))} for d in o["derived"]]})
+            head["objects"] = objects
+        head["bounds"] = {"unit": bounds.UNIT, "frame": bounds.FRAME, "state": state}
+        if args.get("detail"):
+            head["handles"] = {kind: self._op_artifact({"kind": kind, "revision": revision})["handle"]
+                               for kind in ("glb", "semantic")}
+        parts = []
+        for part in self._part_instances(revision, model):
+            if state == "ready":
+                part = {**part, "bounds": bounds.part_bounds(nodes, part["path"])}
+            parts.append(part)
+        head["parts_total"] = len(parts)
+        offset = position["offset"] if position else 0
+        rest = parts[offset:]
+        count = self._fit("design", head, "parts", rest)
+        if rest and count == 0:
+            raise AuthoringError("result_too_large", f"The part {rest[0]['path']} alone passes the result bound.",
+                                 f"Inspect it alone: inspect with selector {{\"path\": \"{rest[0]['path']}\"}} and "
+                                 "fields [\"identity\"].", bound=MAX_RESULT_BYTES)
+        result = {**head, "parts": rest[:count]}
+        if count < len(rest):
+            result["next_cursor"] = self._issue_cursor("design", args, {"revision": revision, "offset": offset + count})
+        return result
 
     def _raise_unless_succeeded(self, response: dict, what: str):
         if response["status"] == "succeeded":
@@ -910,6 +1137,27 @@ class AuthoringInterface:
                                      "Call artifact again.")
             self.files.write("glb", raw)
         return self.files.handle("glb", digest, revision, self.accepted())
+
+    # -- bounds of parts (C286, the specification's section D8) ----------------------------------------
+    BOUNDS_CACHE = 32
+
+    def _bounds_nodes(self, revision: str, wait: float = EDIT_GLB_WAIT_S, handle: dict | None = None):
+        """("ready", nodes) from the revision's own GLB, or ("not_ready", None) when that GLB is not available
+        within the wait. The nodes of another revision are never returned."""
+        if revision in self._bounds:
+            return "ready", self._bounds[revision]
+        if handle is None:
+            try:
+                handle = self._glb_handle(revision, self.export(revision, timeout=wait))
+            except _Unknown:
+                return "not_ready", None
+        if handle.get("state") not in ("ready", "stale") or handle.get("revision") != revision:
+            return "not_ready", None
+        nodes = bounds.read_nodes(Path(handle["path"]).read_bytes())
+        if len(self._bounds) >= self.BOUNDS_CACHE:
+            self._bounds.pop(next(iter(self._bounds)))
+        self._bounds[revision] = nodes
+        return "ready", nodes
 
     def _retrieve(self, artifact_id: str) -> bytes:
         data, offset = bytearray(), 0

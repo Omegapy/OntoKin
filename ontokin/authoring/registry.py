@@ -1,7 +1,9 @@
-"""The one capability registry of the concise interface ``ontokin.author/0.2``.
+"""The one capability registry of the concise interface ``ontokin.author/0.3``.
 
 The card, the help topics and the adapter's tool list are generated from the entries below and
-from nothing else. Every binding of an operation or a source feature to a service operation, a
+from nothing else. Each operation is marked ``listed`` or not: the adapter lists and accepts by
+default the listed operations only (the listing ``model``), and every operation when it is started
+with ``--tools all`` (the listing ``all``, for hosts and scripted clients; C286, section D1). Every binding of an operation or a source feature to a service operation, a
 store or an artifact contract is stated here explicitly; none is derived from the membership
 sets of ``ontokin.profile_capabilities``. Every entry has exactly one state: ``experimental``,
 ``implemented`` or ``released``.
@@ -15,8 +17,10 @@ from __future__ import annotations
 
 import json
 
-INTERFACE_ID = "ontokin.author/0.2"
+from . import INTERFACE_ID  # one identifier for the subpackage
+
 STATES = ("experimental", "implemented", "released")
+LISTINGS = ("model", "all")
 
 INTERFACE = {
     "id": INTERFACE_ID,
@@ -57,22 +61,26 @@ def _schema(required: dict, optional: dict | None = None) -> dict:
     return {"type": "object", "additionalProperties": False, "properties": properties, "required": sorted(required)}
 
 
-# name: purpose, state, input schema, service operations it uses, help topic
+# name: listed for a model, purpose, state, input schema, service operations it uses, help topic
 OPERATIONS = {
-    "card": {"purpose": "This card: the operations, their states and help.", "state": "experimental",
+    "card": {"listed": True, "purpose": "This card: the operations, their states and help.", "state": "experimental",
              "schema": _schema({}), "uses": [], "topic": "overview"},
-    "help": {"purpose": "Read one help topic.", "state": "experimental",
+    "help": {"listed": True, "purpose": "Read one help topic.", "state": "experimental",
              "schema": _schema({"topic": {"type": "string", "enum": []}}), "uses": [], "topic": "overview"},
-    "state": {"purpose": "The accepted revision, its part count, artifact and preview states.",
+    "design": {"listed": True, "purpose": "The design in one answer: objects, values, derived values, parts with bounds.",
+               "state": "experimental",
+               "schema": _schema({}, {"revision": REVISION, "cursor": CURSOR, "detail": {"type": "boolean"}}),
+               "uses": ["inspect", "export"], "topic": "design"},
+    "state": {"listed": False, "purpose": "The accepted revision, its part count, artifact and preview states.",
               "state": "experimental", "schema": _schema({}), "uses": ["inspect"], "topic": "overview"},
-    "discover": {"purpose": "The profile's catalog, filtered and paged.", "state": "experimental",
+    "discover": {"listed": False, "purpose": "The profile's catalog, filtered and paged.", "state": "experimental",
                  "schema": _schema({}, {"filter": {"type": "string", "maxLength": 1024}, "limit": LIMIT, "cursor": CURSOR}),
                  "uses": ["discover"], "topic": "inspect"},
-    "inspect": {"purpose": "Scoped, paged inspection of a revision.", "state": "experimental",
+    "inspect": {"listed": True, "purpose": "Scoped, paged inspection of a revision.", "state": "experimental",
                 "schema": _schema({"selector": SELECTOR, "fields": FIELDS},
                                   {"revision": REVISION, "limit": LIMIT, "cursor": CURSOR}),
                 "uses": ["inspect"], "topic": "inspect"},
-    "edit": {"purpose": "Set authored values; returns a short edit result.",
+    "edit": {"listed": True, "purpose": "Set authored values; returns a short edit result.",
              "state": "experimental",
              "schema": _schema({"request_id": REQUEST_ID, "expected_revision": REVISION,
                                 "set": {"type": "array", "minItems": 1, "maxItems": 20, "items": {
@@ -81,7 +89,7 @@ OPERATIONS = {
                                                    "value": {"type": "string", "minLength": 1, "maxLength": 4096}}}}},
                                {"budgets": BUDGETS}),
              "uses": ["inspect", "edit", "validate", "export"], "topic": "edit"},
-    "instantiate": {"purpose": "Add one placeable part to an assembly; returns an edit result.",
+    "instantiate": {"listed": True, "purpose": "Add one placeable part to an assembly; returns an edit result.",
                     "state": "experimental",
                     "schema": _schema({"request_id": REQUEST_ID, "expected_revision": REVISION,
                                        "assembly": ASSEMBLY, "component": COMPONENT, "name": PART_NAME,
@@ -89,23 +97,23 @@ OPERATIONS = {
                                                   "items": {"type": "number", "minimum": -8, "maximum": 8}}},
                                       {"set": PART_SET}),
                     "uses": ["inspect", "edit", "validate", "export"], "topic": "construction"},
-    "replace": {"purpose": "Exchange an instantiated part for another component; returns an edit result.",
+    "replace": {"listed": True, "purpose": "Exchange an instantiated part for another component; returns an edit result.",
                 "state": "experimental",
                 "schema": _schema({"request_id": REQUEST_ID, "expected_revision": REVISION, "assembly": ASSEMBLY,
                                    "part": PART_NAME, "component": COMPONENT, "name": PART_NAME}, {"set": PART_SET}),
                 "uses": ["edit", "validate", "export"], "topic": "replace"},
-    "changes": {"purpose": "The next page of an accepted edit's changed parts.", "state": "experimental",
+    "changes": {"listed": False, "purpose": "The next page of an accepted edit's changed parts.", "state": "experimental",
                 "schema": _schema({"request_id": REQUEST_ID, "cursor": CURSOR}), "uses": ["status"], "topic": "edit"},
-    "reconcile": {"purpose": "A request_id's recorded outcome or full diagnostics.", "state": "experimental",
+    "reconcile": {"listed": False, "purpose": "A request_id's recorded outcome or full diagnostics.", "state": "experimental",
                   "schema": _schema({"request_id": REQUEST_ID},
                                     {"view": {"type": "string", "enum": ["outcome", "diagnostics"]}, "cursor": CURSOR}),
                   "uses": ["status"], "topic": "refusals"},
-    "cancel": {"purpose": "Ask the service to cancel a request_id.", "state": "experimental",
+    "cancel": {"listed": False, "purpose": "Ask the service to cancel a request_id.", "state": "experimental",
                "schema": _schema({"request_id": REQUEST_ID}), "uses": ["cancel"], "topic": "refusals"},
-    "artifact": {"purpose": "A handle to a revision's GLB or semantic sidecar (no bytes).", "state": "experimental",
+    "artifact": {"listed": False, "purpose": "A handle to a revision's GLB or semantic sidecar (no bytes).", "state": "experimental",
                  "schema": _schema({"kind": {"type": "string", "enum": ["glb", "semantic"]}}, {"revision": REVISION}),
                  "uses": ["export", "artifact"], "topic": "artifacts"},
-    "preview": {"purpose": "Render a revision (or a before/after pair) to four-view sheets; images are returned.",
+    "preview": {"listed": True, "purpose": "Render a revision (or a before/after pair) to four-view sheets; images are returned.",
                 "state": "experimental",
                 "schema": _schema({}, {"revision": REVISION, "fresh_framing": {"type": "boolean"},
                                        "compare_with": REVISION}),
@@ -178,9 +186,19 @@ NOT_COVERED = ("The 21 other historical routes (ontokin.agent/0.1 and 0.3 to 0.2
 
 HELP = {
     "overview": (
-        "ontokin.author/0.2 is an experimental, concise interface to one OntoKin project. Accepted .ok source is "
+        "ontokin.author/0.3 is an experimental, concise interface to one OntoKin project. Accepted .ok source is "
         "authoritative; every edit names the revision it expects. Results are small: ask for detail with inspect, "
         "changes or reconcile. Artifacts come as handles, never as bytes in a result."),
+    "design": (
+        "design returns the design in one answer: the project, its revision and accepted revision, the profile and "
+        "parts_total; each top-level object with its class, its values ({name, path, source, editable}: source is the "
+        "text as written, path is what edit takes, editable is true for the object's own initializer) and its derived "
+        "values ({name, source, value}: the expression and its evaluated value, a length as N[mm]); and each part "
+        "with its path, component, bindings (its initializers as source text) and bounds: [min x, min y, min z, max "
+        "x, max y, max z] in mm in the scene's frame (Y up), from the revision's own GLB. bounds.state not_ready "
+        "means the GLB was not ready; no part then carries bounds. A long answer gives a first page of parts and "
+        "next_cursor; send the same arguments with cursor for the rest. detail: true adds the GLB and sidecar "
+        "handles. revision: an earlier revision."),
     "inspect": (
         "inspect takes the service's selector (for example {\"path\": \"first.fingers[\\\"middle\\\"].length\"} or "
         "{\"kind\": \"object\"}) and field groups (for example [\"identity\", \"values\"]). It returns at most 20 items "
@@ -268,18 +286,28 @@ def _check() -> None:
     for name, entry in OPERATIONS.items():
         if entry["topic"] not in HELP:
             raise ValueError(f"operation {name} names an unknown help topic")
+        if not isinstance(entry.get("listed"), bool):
+            raise ValueError(f"operation {name} is not marked listed or not")
 
 
 _check()
 
 
-def card_text() -> str:
-    """The card, generated from the registry only."""
+def operations(listing: str = "model") -> list[str]:
+    """The operations of a listing: the listed ones for a model, every one for hosts and scripted clients."""
+    if listing not in LISTINGS:
+        raise ValueError(f"unknown listing {listing!r}")
+    return [name for name, entry in OPERATIONS.items() if listing == "all" or entry["listed"]]
+
+
+def card_text(listing: str = "model") -> str:
+    """The card, generated from the registry only; it names the operations of its listing and no other."""
     lines = [f"# {INTERFACE_ID} ({INTERFACE['state']})", "",
              f"One OntoKin project through {INTERFACE['service_binding']} ({INTERFACE['source_profile']}). "
              "Accepted source is authoritative; results are short; artifacts are handles.", "",
              "| operation | state | purpose | required arguments |", "| --- | --- | --- | --- |"]
-    for name, entry in OPERATIONS.items():
+    for name in operations(listing):
+        entry = OPERATIONS[name]
         required = ", ".join(entry["schema"]["required"]) or "none"
         lines.append(f"| {name} | {entry['state']} | {entry['purpose']} | {required} |")
     lines += ["", "Supported: " + STANDING["supported"], "", "Limits: " + STANDING["limits"], "",
@@ -296,13 +324,13 @@ def help_text(topic: str) -> str:
     return f"# {topic}\n\n{HELP[topic]}{tail}\n"
 
 
-def tool_definitions() -> list[dict]:
-    """The adapter's tools, one per operation, each with its input schema."""
-    return [{"name": name, "description": f"[{entry['state']}] {entry['purpose']}",
-             "inputSchema": json.loads(json.dumps(entry["schema"]))} for name, entry in OPERATIONS.items()]
+def tool_definitions(listing: str = "model") -> list[dict]:
+    """The adapter's tools, one per operation of the listing, each with its input schema."""
+    return [{"name": name, "description": f"[{OPERATIONS[name]['state']}] {OPERATIONS[name]['purpose']}",
+             "inputSchema": json.loads(json.dumps(OPERATIONS[name]["schema"]))} for name in operations(listing)]
 
 
 def registry_document() -> dict:
-    return {"interface": INTERFACE, "operations": {k: {x: v[x] for x in ("purpose", "state", "uses", "topic")}
+    return {"interface": INTERFACE, "operations": {k: {x: v[x] for x in ("listed", "purpose", "state", "uses", "topic")}
                                                   for k, v in OPERATIONS.items()},
             "features": FEATURES, "not_covered": NOT_COVERED}

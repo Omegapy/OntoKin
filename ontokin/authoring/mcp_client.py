@@ -22,10 +22,13 @@ class StdioClient:
 
     @classmethod
     def start(cls, *, store: Path, project: str, outputs: Path, extra: list[str] | None = None, env: dict | None = None,
-              python: str | None = None, cwd: Path | None = None):
+              python: str | None = None, cwd: Path | None = None, tools: str | None = "all"):
+        """Start the adapter. A scripted client lists every operation (``tools="all"``) unless it asks for the
+        model's listing (``tools="model"``) or for the adapter's default (``tools=None``)."""
         root = Path(__file__).resolve().parents[2]
         command = [python or sys.executable, "-B", "-m", "ontokin.authoring", "serve", "--store", str(store),
-                   "--project", project, "--outputs", str(outputs), *(extra or [])]
+                   "--project", project, "--outputs", str(outputs), *(["--tools", tools] if tools else []),
+                   *(extra or [])]
         environment = env if env is not None else {"PATH": os.environ.get("PATH", "/usr/bin:/bin"),
                                                     "PYTHONPATH": str(root)}
         process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,

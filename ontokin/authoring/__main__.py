@@ -66,6 +66,9 @@ def main(argv=None) -> int:
     serve.add_argument("--session-code", help="a short code printed on every contact sheet (model sessions)")
     serve.add_argument("--render-timeout", type=float, default=180.0)
     serve.add_argument("--tool-timeout", type=float, default=30.0)
+    serve.add_argument("--tools", choices=("model", "all"), default="model",
+                       help="model: list and accept the operations marked for a model (default); "
+                            "all: every operation, for hosts and scripted clients")
     serve.add_argument("--log", type=Path, help="also append the adapter's log lines to this file")
     serve.add_argument("--fault-plan", type=Path, help="for executed protocol cases only (see fault_transport)")
     serve.add_argument("--render-fault", choices=("abort",), help="for executed render cases only: the script aborts")
@@ -109,7 +112,7 @@ def main(argv=None) -> int:
     # Each service request inside a tool call waits less than the call's own limit, so that the
     # interface can still answer with a structured unknown outcome.
     interface = AuthoringInterface(args.store, args.project, args.outputs, previewer=make_previewer(args),
-                                   call_timeout=max(0.1, args.tool_timeout - 2.0))
+                                   call_timeout=max(0.1, args.tool_timeout - 2.0), listing=args.tools)
     if args.fault_plan:
         interface._transport = fault_transport(interface.service, json.loads(args.fault_plan.read_text(encoding="utf-8")))
     log = args.log.open("a", encoding="utf-8") if args.log else None

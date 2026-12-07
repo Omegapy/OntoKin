@@ -33,13 +33,13 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(registry.INTERFACE["state"], "experimental")
         for name, item in {**registry.OPERATIONS, **registry.FEATURES}.items():
             self.assertIn(item["state"], registry.STATES, name)
-        card = registry.card_text()
+        card = registry.card_text("all")
         for name, item in registry.OPERATIONS.items():
             self.assertIn(f"| {name} | {item['state']} |", card)
         self.assertIn("(experimental)", card.splitlines()[0])
 
     def test_card_names_each_operation_with_its_purpose_and_required_arguments(self):
-        card = registry.card_text()
+        card = registry.card_text("all")
         for name, item in registry.OPERATIONS.items():
             required = ", ".join(item["schema"]["required"]) or "none"
             self.assertIn(f"| {item['purpose']} | {required} |", card)
@@ -65,11 +65,25 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(registry.INTERFACE["service_binding"], "ontokin.agent/0.2")
 
     def test_one_tool_per_operation_each_with_an_input_schema(self):
-        tools = registry.tool_definitions()
+        tools = registry.tool_definitions("all")
         self.assertEqual([t["name"] for t in tools], list(registry.OPERATIONS))
         for tool in tools:
             self.assertEqual(tool["inputSchema"]["type"], "object")
             self.assertFalse(tool["inputSchema"]["additionalProperties"])
+
+    def test_the_model_listing_holds_the_marked_operations_and_the_card_names_them_only(self):
+        # C286, section D1: two listings; the card of a listing names its operations and no other.
+        marked = [name for name, entry in registry.OPERATIONS.items() if entry["listed"]]
+        self.assertEqual([t["name"] for t in registry.tool_definitions("model")], marked)
+        self.assertEqual(registry.operations("model"), marked)
+        self.assertEqual(registry.operations("all"), list(registry.OPERATIONS))
+        for listing in registry.LISTINGS:
+            card = registry.card_text(listing)
+            named = [line.split("|")[1].strip() for line in card.splitlines()
+                     if line.startswith("| ") and not line.startswith("| operation") and not line.startswith("| ---")]
+            self.assertEqual(named, registry.operations(listing), listing)
+        with self.assertRaises(ValueError):
+            registry.operations("everything")
 
     def test_card_reports_state_supported_behavior_limits_and_known_failures(self):
         card = registry.card_text()

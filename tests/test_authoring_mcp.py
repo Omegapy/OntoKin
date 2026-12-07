@@ -62,6 +62,32 @@ class AdapterStructureTests(unittest.TestCase):
             finally:
                 self.assertEqual(client.close(), 0)
 
+    def test_the_default_listing_lists_and_accepts_the_marked_operations_only(self):
+        # C286, section D1: by default the adapter lists and accepts the operations marked for a model;
+        # an operation outside the listing is answered as an unknown tool.
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            AuthoringInterface.create_project(base / "store", "rack", frozen_bundle(), outputs=base / "out").close()
+            client = StdioClient.start(store=base / "store", project="rack", outputs=base / "out",
+                                       env={"PATH": "/usr/bin:/bin"}, cwd=ROOT, tools=None)
+            try:
+                client.initialize()
+                reply, _ = client.request("tools/list")
+                names = [t["name"] for t in reply["result"]["tools"]]
+                self.assertEqual(names, registry.operations("model"))
+                self.assertLess(len(names), len(registry.OPERATIONS))
+                for unlisted in sorted(set(registry.OPERATIONS) - set(names)):
+                    reply, _ = client.request("tools/call", {"name": unlisted, "arguments": {}})
+                    self.assertEqual(reply["error"]["code"], -32602, unlisted)
+                    self.assertEqual(reply["error"]["data"]["tools"], names)
+                card = client.tool("card", {})["structured"]
+                self.assertEqual(card["interface"], "ontokin.author/0.3")
+                listed_in_card = [line.split("|")[1].strip() for line in card["card"].splitlines()
+                                  if line.startswith("| ") and not line.startswith(("| operation", "| ---"))]
+                self.assertEqual(listed_in_card, names)
+            finally:
+                self.assertEqual(client.close(), 0)
+
     def test_fault_flags_need_the_explicit_switch(self):
         import subprocess
         with tempfile.TemporaryDirectory() as temporary:
