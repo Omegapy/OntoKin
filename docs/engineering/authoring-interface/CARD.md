@@ -9,6 +9,7 @@ One OntoKin project through ontokin.agent/0.2 (construction-0.1 or the experimen
 | card | experimental | This card: the operations, their states and help. | none |
 | help | experimental | Read one help topic. | topic |
 | design | experimental | The design in one answer: objects, values, derived values, parts with bounds. | none |
+| components | experimental | The placeable components: parameters, defaults and placement rule. | none |
 | inspect | experimental | Scoped, paged inspection of a revision. | fields, selector |
 | edit | experimental | Set authored values; returns a short edit result. | expected_revision, request_id, set |
 | instantiate | experimental | Add one placeable part to an assembly; returns an edit result. | assembly, component, expected_revision, name, offset, request_id |

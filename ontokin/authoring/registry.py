@@ -71,6 +71,8 @@ OPERATIONS = {
                "state": "experimental",
                "schema": _schema({}, {"revision": REVISION, "cursor": CURSOR, "detail": {"type": "boolean"}}),
                "uses": ["inspect", "export"], "topic": "design"},
+    "components": {"listed": True, "purpose": "The placeable components: parameters, defaults and placement rule.",
+                   "state": "experimental", "schema": _schema({}, {"cursor": CURSOR}), "uses": [], "topic": "design"},
     "state": {"listed": False, "purpose": "The accepted revision, its part count, artifact and preview states.",
               "state": "experimental", "schema": _schema({}), "uses": ["inspect"], "topic": "overview"},
     "discover": {"listed": False, "purpose": "The profile's catalog, filtered and paged.", "state": "experimental",
@@ -198,7 +200,10 @@ HELP = {
         "x, max y, max z] in mm in the scene's frame (Y up), from the revision's own GLB. bounds.state not_ready "
         "means the GLB was not ready; no part then carries bounds. A long answer gives a first page of parts and "
         "next_cursor; send the same arguments with cursor for the rest. detail: true adds the GLB and sidecar "
-        "handles. revision: an earlier revision."),
+        "handles. revision: an earlier revision. components lists the components that instantiate can place: each "
+        "with its params ({name, type, default} as source text), its derived members and placement: the offset "
+        "expression of its follow member, by which it places itself from offset and its other parameters (null, "
+        "with placement_note, when it has none or several)."),
     "inspect": (
         "inspect takes the service's selector (for example {\"path\": \"first.fingers[\\\"middle\\\"].length\"} or "
         "{\"kind\": \"object\"}) and field groups (for example [\"identity\", \"values\"]). It returns at most 20 items "

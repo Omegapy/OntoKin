@@ -334,6 +334,65 @@ def _design_model(program) -> list[dict]:
     return model
 
 
+def _placeable(node) -> bool:
+    """instantiate's structural rule: a public class with public parent_frame (FrameRef) and offset (Vec3<Length>)."""
+    params = {m.data["name"]: m for m in node.data["members"] if m.kind == "param"}
+
+    def typed(name, type_name, arg=None):
+        member = params.get(name)
+        if member is None or member.data.get("visibility") != "public":
+            return False
+        kind = member.data["type"].data
+        return kind["name"] == type_name and (arg is None or [a.data["name"] for a in kind["args"]] == [arg])
+    return (node.data.get("visibility") == "public" and typed("parent_frame", "FrameRef")
+            and typed("offset", "Vec3", "Length"))
+
+
+def _components(program) -> list[dict]:
+    """Each placeable component of the entry with its public parameters, derived members and placement rule: the
+    offset expression of its one follow member (C286, the specification's section D3)."""
+    from ..syntax02 import parse_source_unit
+    tree = parse_source_unit(program.entry)
+    index = _class_index(program)
+    prefix = f"entry/{tree.data['module_key']}/definitions/"
+    out = []
+    for node in tree.data["classes"]:
+        if not _placeable(node):
+            continue
+        class_id = prefix + node.data["key"]
+        params = []
+        for name, (member, owner) in _members(index, class_id, kinds=("param",)).items():
+            if name == "parent_frame" or member.data.get("visibility") != "public":
+                continue
+            unit_raw = index[owner]["unit"].raw
+            default = member.data.get("value")
+            entry = {"name": name, "type": re.sub(r"\s+", "", _text(unit_raw, member.data["type"]))}
+            entry["default"] = None if default is None else _shown(_text(unit_raw, default))["source"]
+            if owner != class_id:
+                entry["inherited"] = True
+            params.append(entry)
+        item = {"name": node.data["name"], "params": params}
+        derived = [{"name": name, **_shown(_text(index[owner]["unit"].raw, member.data["value"]))}
+                   for name, (member, owner) in _members(index, class_id, kinds=("derive",)).items()]
+        if derived:
+            item["derived"] = derived
+        follows = list(_members(index, class_id, kinds=("follow",)).items())
+        offsets = [] if len(follows) != 1 else [
+            a for a in follows[0][1][0].data.get("assignments") or []
+            if [s.value for s in a.data["path"]] == ["offset"]]
+        if len(follows) == 1 and len(offsets) == 1:
+            shown = _shown(_text(index[follows[0][1][1]]["unit"].raw, offsets[0].data["value"]))
+            item["placement"] = shown["source"]
+            if shown.get("truncated"):
+                item["placement_truncated"] = True
+        else:
+            item["placement"] = None
+            item["placement_note"] = (f"{len(follows)} follow members" if len(follows) != 1
+                                      else f"the follow member {follows[0][0]!r} sets no single offset")
+        out.append(item)
+    return out
+
+
 def _trailing_comment(raw: bytes, end: int) -> bool:
     """Whether the rest of a statement's line after ``end`` is a // comment."""
     line_end = raw.find(b"\n", end)
@@ -654,6 +713,31 @@ class AuthoringInterface:
         result = {**head, "parts": rest[:count]}
         if count < len(rest):
             result["next_cursor"] = self._issue_cursor("design", args, {"revision": revision, "offset": offset + count})
+        return result
+
+    # -- the component view (C286, the specification's section D3) ------------------------------------
+    def _op_components(self, args):
+        position = self._take_cursor("components", args)
+        revision = position["revision"] if position else self.accepted()
+        try:
+            items = _components(self._program(revision))
+        except AuthoringError:
+            raise
+        except Exception as exc:
+            raise AuthoringError("service_error", f"The entry of {revision} cannot be read for components: {exc}",
+                                 "Use discover for the catalog.")
+        head = {"revision": revision, "total": len(items)}
+        offset = position["offset"] if position else 0
+        rest = items[offset:]
+        count = self._fit("components", head, "components", rest)
+        if rest and count == 0:
+            raise AuthoringError("result_too_large", f"The component {rest[0]['name']} alone passes the result bound.",
+                                 f"Inspect it alone: inspect with selector {{\"class_name\": \"{rest[0]['name']}\"}}.",
+                                 bound=MAX_RESULT_BYTES)
+        result = {**head, "components": rest[:count]}
+        if count < len(rest):
+            result["next_cursor"] = self._issue_cursor("components", args, {"revision": revision,
+                                                                            "offset": offset + count})
         return result
 
     def _raise_unless_succeeded(self, response: dict, what: str):
