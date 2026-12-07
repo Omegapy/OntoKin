@@ -841,10 +841,13 @@
       "depends_on": [
         "TASK-017"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-repair-c286/DEVELOPMENT-ROUND.md",
-        "docs/engineering/authoring-repair-c286/evidence/DEVELOPMENT.json"
+        "docs/engineering/authoring-repair-c286/evidence/DEVELOPMENT.json",
+        "docs/engineering/authoring-repair-c286/checks/development_record.py",
+        "docs/engineering/authoring-repair-c286/evidence/FOCUSED-AFTER-REPAIRS.json",
+        "docs/engineering/authoring-interface/SPECIFICATION.md"
       ],
       "planned_targets": [
         "docs/engineering/authoring-repair-c286/DEVELOPMENT-ROUND.md",
@@ -858,7 +861,10 @@
         "The ledger compared with the attempt directories beside the clone.",
         "The focused tests after the last repair, seen to run."
       ],
-      "evidence": []
+      "evidence": [
+        "DEVELOPMENT-ROUND.md and evidence/DEVELOPMENT.json (written by checks/development_record.py from the ledger and breakdown-development-2.json): 14 development attempts on the practice cases, all ended by the model and successful by the frozen scorer, 403,077 counted tokens in all; 6 of the 20 authorized development attempts unused; no stop, no resume, no further launch; every attempt's second copy agrees; the ledger's 14 attempts match the 14 attempt directories; raw files' SHA-256 recorded, raw records beside the clone. The round D01 to D10 at 539dd832; repairs D11 items 1 to 4 (specification 05f87b80, code 5f1cc404), WB-P4 and LP-P4 run again as D11 and D12; D11 amended, items 4 and 5 (specification a115132e, code 7ecd03ab), run again as D13 and D14. Each run announced in a message of its own before it started (13:53:22, 14:18:58, 14:24:13 UTC). Every figure is a development figure. Each case's last run, medians of counted tokens by kind (development figures, the exit limits for reference only): construction 32,354.5 (40,659), local-edit 15,532.5 (20,527), dependent-change 15,923.5 (26,122), replacement 27,083 (38,006), recovery 23,101.5 (29,651).",
+        "evidence/FOCUSED-AFTER-REPAIRS.json: the focused subset (tools/check_authoring.py with the pinned Blender) at 7ecd03ab, after the last repair, seen to run; every changed expectation of an existing test named by an item of the specification (D11 item 5 added for the construction test of replace). The run at 5f1cc404 also passed, but its render steps overlapped the amendment's edits in the checkout and it is not counted."
+      ]
     },
     {
       "id": "TASK-019",
@@ -1078,7 +1084,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-018: the development round, the ten practice cases once through 0.3 (run_sequence.py run --use development), after a notice to the owner in a message of its own; then repairs, at most ten further practice attempts, and TASK-019, the fixed candidate.",
+  "next_action": "TASK-019: fix the candidate (the commit that records TASK-018), then, after a notice to the owner in a message of its own, the routine driver in a clean detached worktree with its own environment, the documentation verifier, the workflow check, the scope's focused tests and the scripted checks of what 0.3 keeps, C284's freeze check observed; CANDIDATE.json and CHECKS.json compared with main's recorded run. Then TASK-020, the thirty after-attempts.",
   "scope_issue": {
     "number": 322,
     "url": "https://github.com/Omegapy/OntoKin/issues/322",
@@ -1151,8 +1157,13 @@
     "second_after_measurement_proposed": 30,
     "further_launches_proposed": 6,
     "ceiling_counted_tokens_proposed": 12000000,
-    "started": 0,
-    "evidence": "docs/engineering/authoring-repair-c286/evidence/LEDGER.json (once the owner has authorized the attempts)"
+    "started": 14,
+    "evidence": "docs/engineering/authoring-repair-c286/evidence/DEVELOPMENT.json (the development round); evidence/LEDGER.json, a copy of the ledger, with TASK-020",
+    "development_started": 14,
+    "development_unused": 6,
+    "after_started": 0,
+    "counted_tokens_so_far": 403077,
+    "ledger": "OntoKin-local/c286/run/LEDGER.json, beside the clone, outside every checkout"
   },
   "owner_decisions": [
     {

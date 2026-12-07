@@ -1,0 +1,269 @@
+{
+ "record": "C286 TASK-013: the focused subset with the pinned Blender, and every changed expectation",
+ "command": "TMPDIR=... .venv/bin/python -B tools/check_authoring.py (the pinned Blender 5.2.5 beside the clone)",
+ "revision": "7ecd03ab",
+ "log": "../OntoKin-local/c286/runs/focused-7ecd03ab.log (outside every checkout)",
+ "steps": [
+  {
+   "step": "interface-and-adapter",
+   "result": "passed",
+   "seconds": 698.8
+  },
+  {
+   "step": "parametric",
+   "result": "passed",
+   "seconds": 415.7
+  },
+  {
+   "step": "render-framing",
+   "result": "passed",
+   "seconds": 117.7
+  },
+  {
+   "step": "render-normals",
+   "result": "passed",
+   "seconds": 23.8
+  },
+  {
+   "step": "render",
+   "result": "passed",
+   "seconds": 248.6
+  }
+ ],
+ "tests_ran_per_step": [
+  {
+   "tests": 208,
+   "seconds": 698.312
+  },
+  {
+   "tests": 202,
+   "seconds": 415.432
+  },
+  {
+   "tests": 5,
+   "seconds": 117.486
+  },
+  {
+   "tests": 2,
+   "seconds": 23.609
+  },
+  {
+   "tests": 13,
+   "seconds": 248.421
+  }
+ ],
+ "render_steps_run": [
+  "render-framing",
+  "render-normals",
+  "render"
+ ],
+ "render_steps_not_run": [],
+ "verdict": "passed",
+ "skips_and_failures": [],
+ "skipped_lines": 0,
+ "changed_expectations": [
+  {
+   "file": "test_authoring_construction.py",
+   "method": "test_a_new_part_with_its_own_identity_and_the_others_unchanged",
+   "item": "D6 (the short change result; 0.2's fields under detail: true)",
+   "change": "the changed part carries its bounds; the GLB handle is read with detail: true"
+  },
+  {
+   "file": "test_authoring_construction.py",
+   "method": "test_a_repeated_request_is_applied_once",
+   "item": "D6 (the short change result; 0.2's fields under detail: true)",
+   "change": "the base revision is the request's own expected_revision: the short result carries no base_revision (instantiate and replace)"
+  },
+  {
+   "file": "test_authoring_construction.py",
+   "method": "test_the_new_part_is_then_edited_like_any_part",
+   "item": "D6 (the short change result; 0.2's fields under detail: true)",
+   "change": "the changed part carries its bounds"
+  },
+  {
+   "file": "test_authoring_construction.py",
+   "method": "test_the_old_key_ends_and_the_new_part_has_its_own_key_and_class",
+   "item": "D6 (the short change result; 0.2's fields under detail: true); D11 item 5 (the new part's bindings)",
+   "change": "the replace result is read with detail: true; the added part carries its bounds and the removed one none; replacement adds bindings, which the test reads apart"
+  },
+  {
+   "file": "test_authoring_handles.py",
+   "method": "test_the_handles_bytes_equal_the_agent02_artifact_bytes",
+   "item": "D6 (the short change result; 0.2's fields under detail: true)",
+   "change": "the edit asks for detail: true to receive its handles"
+  },
+  {
+   "file": "test_authoring_interface.py",
+   "method": "test_no_result_is_cut_in_the_middle",
+   "item": "D5 (fitted pages and short cursors)",
+   "change": "a listing over the result bound is a fitted page with a cursor, not result_too_large"
+  },
+  {
+   "file": "test_authoring_interface.py",
+   "method": "test_same_bytes_revision_and_artifact_as_agent02",
+   "item": "D6 (the short change result; 0.2's fields under detail: true)",
+   "change": "the edit asks for detail: true to receive its handles"
+  },
+  {
+   "file": "test_authoring_interface.py",
+   "method": "test_v1_result_is_at_most_2048_bytes_with_every_named_field",
+   "item": "D6 (the short change result; 0.2's fields under detail: true)",
+   "change": "the routine result is the short one, within 2,048 bytes, its part with bounds; 0.2's fields come with detail: true, within the result bound"
+  },
+  {
+   "file": "test_authoring_mcp_cases.py",
+   "method": "test_a_tool_result_over_its_bound_is_an_error_naming_the_bound",
+   "item": "D5 (fitted pages and short cursors)",
+   "change": "the protocol case of a listing over the bound shows the fitted page; one item alone over the bound shows the refusal (test_authoring_paging.py)"
+  },
+  {
+   "file": "test_authoring_mcp_cases_large_assembly.py",
+   "method": "test_an_edit_of_a_delivered_dimension_then_a_follow_up_and_a_fresh_delivery",
+   "item": "D6 (the short change result; 0.2's fields under detail: true)",
+   "change": "the handles are read with detail: true"
+  },
+  {
+   "file": "test_authoring_mcp_cases_parametric.py",
+   "method": "test_card_state_and_discovery_name_the_profile",
+   "item": "Version 0.3 (the identifier changes)",
+   "change": "the interface reports ontokin.author/0.3"
+  },
+  {
+   "file": "test_authoring_parameters.py",
+   "method": "test_identity_may_be_combined_and_paging_applies_to_objects",
+   "item": "D5 (fitted pages and short cursors)",
+   "change": "a cursor belongs to the arguments of the request that received it; another request's is invalid_cursor"
+  },
+  {
+   "file": "test_authoring_parametric.py",
+   "method": "test_state_names_the_profile_and_its_destination",
+   "item": "Version 0.3 (the identifier changes)",
+   "change": "the interface reports ontokin.author/0.3"
+  },
+  {
+   "file": "test_authoring_refusals.py",
+   "method": "test_a_reconcile_after_a_later_edit_names_the_edits_own_revision",
+   "item": "D6 (the short change result; 0.2's fields under detail: true)",
+   "change": "reconcile asks for detail: true to receive the handles"
+  },
+  {
+   "file": "test_authoring_registry.py",
+   "method": "test_card_names_each_operation_with_its_purpose_and_required_arguments",
+   "item": "D1 (two listings)",
+   "change": "the card of --tools all names every operation; the default card names the listed ones"
+  },
+  {
+   "file": "test_authoring_registry.py",
+   "method": "test_every_entry_has_exactly_one_state_and_the_interface_is_experimental",
+   "item": "D1 (two listings)",
+   "change": "the card of --tools all is read"
+  },
+  {
+   "file": "test_authoring_registry.py",
+   "method": "test_materials_help_lists_the_material_subset",
+   "item": "D9 (help examples from the open project)",
+   "change": "the committed help names the project's paint color and the placeholder path, not the car's"
+  },
+  {
+   "file": "test_authoring_registry.py",
+   "method": "test_one_tool_per_operation_each_with_an_input_schema",
+   "item": "D1 (two listings)",
+   "change": "the tool definitions of --tools all, one per operation"
+  },
+  {
+   "file": "test_authoring_scoping.py",
+   "method": "test_cursors_and_selectors_are_the_services_own",
+   "item": "D5 (fitted pages and short cursors)",
+   "change": "the interface gives a short cursor in place of the service's, which it keeps and sends back"
+  },
+  {
+   "file": "test_authoring_scoping.py",
+   "method": "test_the_same_one_part_edit_returns_no_unchanged_part_at_18_and_100",
+   "item": "D6 (the short change result; 0.2's fields under detail: true)",
+   "change": "the short result carries no handles; the changed part's bounds may be ready for one size and not for the other"
+  },
+  {
+   "file": "test_parametric_budget.py",
+   "method": "test_the_output_size_limit_registers_no_artifact",
+   "item": "D6 (the short change result; 0.2's fields under detail: true)",
+   "change": "the edit asks for detail: true to receive its handles"
+  },
+  {
+   "file": "test_parametric_identity_comparison.py",
+   "method": "instantiate_patches",
+   "item": "D4 (several parts in one change)",
+   "change": "a helper of the tests, not a test: it calls the internal construction patch with its new arguments, the assembly and the list of parts; no expectation changes"
+  },
+  {
+   "file": "test_parametric_materials.py",
+   "method": "HELP (a class attribute)",
+   "item": "D9 (help examples from the open project)",
+   "change": "the expectation of test_the_help_lists_every_material_with_its_factors: the committed help names the project's paint color, not the car's paint parameter"
+  }
+ ],
+ "changed_methods_found_in_the_diff": {
+  "test_authoring_construction.py": [
+   "test_a_new_part_with_its_own_identity_and_the_others_unchanged",
+   "test_a_repeated_request_is_applied_once",
+   "test_the_new_part_is_then_edited_like_any_part",
+   "test_the_old_key_ends_and_the_new_part_has_its_own_key_and_class"
+  ],
+  "test_authoring_handles.py": [
+   "test_the_handles_bytes_equal_the_agent02_artifact_bytes"
+  ],
+  "test_authoring_interface.py": [
+   "test_no_result_is_cut_in_the_middle",
+   "test_same_bytes_revision_and_artifact_as_agent02",
+   "test_v1_result_is_at_most_2048_bytes_with_every_named_field"
+  ],
+  "test_authoring_mcp.py": [],
+  "test_authoring_mcp_cases.py": [
+   "test_a_tool_result_over_its_bound_is_an_error_naming_the_bound"
+  ],
+  "test_authoring_mcp_cases_construction.py": [],
+  "test_authoring_mcp_cases_large_assembly.py": [
+   "test_an_edit_of_a_delivered_dimension_then_a_follow_up_and_a_fresh_delivery"
+  ],
+  "test_authoring_mcp_cases_parametric.py": [
+   "test_card_state_and_discovery_name_the_profile"
+  ],
+  "test_authoring_parameters.py": [
+   "test_identity_may_be_combined_and_paging_applies_to_objects"
+  ],
+  "test_authoring_parametric.py": [
+   "test_state_names_the_profile_and_its_destination"
+  ],
+  "test_authoring_refusals.py": [
+   "test_a_reconcile_after_a_later_edit_names_the_edits_own_revision"
+  ],
+  "test_authoring_registry.py": [
+   "test_card_names_each_operation_with_its_purpose_and_required_arguments",
+   "test_every_entry_has_exactly_one_state_and_the_interface_is_experimental",
+   "test_materials_help_lists_the_material_subset",
+   "test_one_tool_per_operation_each_with_an_input_schema"
+  ],
+  "test_authoring_scoping.py": [
+   "test_cursors_and_selectors_are_the_services_own",
+   "test_the_same_one_part_edit_returns_no_unchanged_part_at_18_and_100"
+  ],
+  "test_parametric_budget.py": [
+   "test_the_output_size_limit_registers_no_artifact"
+  ],
+  "test_parametric_identity_comparison.py": [
+   "instantiate_patches"
+  ],
+  "test_parametric_materials.py": [
+   "HELP (a class attribute)"
+  ]
+ },
+ "changed_without_an_item": [],
+ "named_but_not_changed": [],
+ "diff_read": "git diff 7bba2214 -- tests/ (existing files changed; new files add tests only)",
+ "documents_check": {
+  "command": ".venv/bin/python -B -m ontokin.authoring docs docs/engineering/authoring-interface --check",
+  "revision": "7ecd03abdfdfb7e87cb6b150ff06d3af820547f5",
+  "exit": 0,
+  "output": ""
+ },
+ "passed": true
+}
