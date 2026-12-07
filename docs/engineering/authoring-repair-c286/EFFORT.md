@@ -52,10 +52,14 @@ counts the effort of running this scope, apart from what a model attempt consume
 | E017 | records-and-administration | 2026-12-07T14:51:25Z | 2026-12-07T15:31:35Z | 40.2 | Director | TASK-019: the notice, the routine driver and the other checks on edc05a91 in the clean worktree c286-checks, CANDIDATE.json (checks/candidate_record.py) and CHECKS.json (checks/checks_record.py) compared with main's recorded run; meanwhile records/before_after.py (TASK-021) and records/archive.py (TASK-020) written and tried | Checks are no category of their own and are entered here, as C285 did; mixes in programs. The driver's own run time (14:51Z to 15:31Z) is no entry; the work beside it is. End: the clock before the commit |
 | E018 | run | 2026-12-07T15:32:03Z | 2026-12-07T15:37:27Z | 5.4 | Director | TASK-020: the notice to the owner and the first after-measurement, A01 to A30, on edc05a91, followed and nothing else done meanwhile | End: the sequence script's finish file |
 | E019 | analysis | 2026-12-07T15:37:27Z | 2026-12-07T15:46:00Z | 8.6 | Director | TASK-020 and TASK-021: the archive and the ledger's copy, the first round's after and exit records (missed on construction), the reading of the six construction attempts, and the first round's records as a development measurement | Mixes in records. End: the clock before the commit |
+| E020 | specification | 2026-12-07T15:46:02Z | 2026-12-07T15:47:04Z | 1.0 | Director | TASK-021: section D12 of the specification and its entry under Changes | Its design was read from the construction attempts within E019. End: the commit e0a8da8d |
+| E021 | implementation | 2026-12-07T15:47:04Z | 2026-12-07T16:01:45Z | 14.7 | Director | TASK-021: the code of D12 in ontokin/authoring, its tests (tests/test_authoring_exit_repairs.py), the card regenerated, and the 217 authoring tests run | The tests' machine time (about 12 minutes) is inside the entry. End: the commit de223570 |
+| E022 | run | 2026-12-07T16:02:04Z | 2026-12-07T16:02:32Z | 0.5 | Director | TASK-021: the notice to the owner and D15, D16: WB-P1 and LP-P1 again at de223570 | End: the sequence script's finish file |
+| E023 | analysis | 2026-12-07T16:02:32Z | 2026-12-07T16:06:00Z | 3.5 | Director | TASK-021: D15 and D16 read, the development record and DEVELOPMENT-ROUND.md updated | End: the clock before the commit |
 
 Totals in minutes, by category (computed from the entries):
 
 | specification | implementation | programs | run | analysis | review | records-and-administration | All |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 9.6 | 96.8 | 50.6 | 9.1 | 48.2 | 0.0 | 46.6 | 260.9 |
+| 10.6 | 111.5 | 50.6 | 9.6 | 51.7 | 0.0 | 46.6 | 280.6 |
 <!-- effort-table:end -->

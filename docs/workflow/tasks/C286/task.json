@@ -1094,7 +1094,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-021: the exit measure was missed on construction in the first after-measurement, which is now a development measurement (DEC-013). Write the specification's section D12 and commit it before its code. D12 adds the instantiate form and the binding rule to components, a path to each derived value in design, and each added part's bindings to the instantiate result. Then implement and test D12 and run the focused subset. After a notice, run development attempts on WB-P1 and LP-P1. Fix the new candidate and run its checks after a notice. Then, after a notice, run the second after-measurement, B01 to B30, with --second, and apply the exit measure to it.",
+  "next_action": "TASK-021: the commit that records D15 and D16 is the new candidate; its ontokin/authoring is de223570's (D12). After a notice to the owner, run the routine driver and the other required checks on it in the clean detached worktree c286-checks, then write CANDIDATE.json and CHECKS.json (the first round's are CANDIDATE-FIRST.json and CHECKS-FIRST.json). Then, after a notice, run the second after-measurement, B01 to B30 (run_sequence.py run --use after --second --candidate evidence/CANDIDATE.json), followed with nothing else done meanwhile. Then the archive, the ledger copy, and before_after.py --use second for AFTER.json and EXIT-MEASURE.json.",
   "scope_issue": {
     "number": 322,
     "url": "https://github.com/Omegapy/OntoKin/issues/322",
@@ -1167,12 +1167,12 @@
     "second_after_measurement_proposed": 30,
     "further_launches_proposed": 6,
     "ceiling_counted_tokens_proposed": 12000000,
-    "started": 44,
+    "started": 46,
     "evidence": "docs/engineering/authoring-repair-c286/evidence/DEVELOPMENT.json (the development round); evidence/LEDGER-FIRST.json, a copy of the ledger after the first after-measurement",
-    "development_started": 14,
-    "development_unused": 6,
+    "development_started": 16,
+    "development_unused": 4,
     "after_started": 30,
-    "counted_tokens_so_far": 1150153,
+    "counted_tokens_so_far": 1191756,
     "ledger": "OntoKin-local/c286/run/LEDGER.json, beside the clone, outside every checkout"
   },
   "owner_decisions": [

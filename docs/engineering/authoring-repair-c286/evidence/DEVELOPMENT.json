@@ -1,26 +1,26 @@
 {
- "record": "C286 TASK-018: the development round on the practice cases through ontokin.author/0.3",
+ "record": "C286 TASK-018: the development round on the practice cases through ontokin.author/0.3, with the two further attempts of TASK-021 after D12",
  "note": "Development figures (DEC-012): the practice cases are development fixtures, the attempts tuned the interface, and no figure here enters an exit figure. The exit limits stand beside the medians only for reference.",
- "code_revision": "7ecd03abdfdfb7e87cb6b150ff06d3af820547f5",
+ "code_revision": "de223570e931ff37d8c006acbeb3a06dad64b3ba",
  "ledger": "../OntoKin-local/c286/run/LEDGER.json (outside every checkout)",
  "ledger_counts": {
-  "development_started": 14,
-  "development_remaining": 6,
-  "after_started": 0,
-  "after_remaining": 30,
+  "development_started": 16,
+  "development_remaining": 4,
+  "after_started": 30,
+  "after_remaining": 0,
   "second_started": 0,
   "second_remaining": 30,
-  "launches": 14,
+  "launches": 46,
   "launches_without_attempt": 0,
   "launches_unresolved": 0,
   "further_launches_remaining": 6,
-  "counted_tokens": 403077,
+  "counted_tokens": 1191756,
   "counted_tokens_unreported": 0,
   "ceiling_counted_tokens": 12000000,
-  "counted_tokens_remaining": 11596923
+  "counted_tokens_remaining": 10808244
  },
  "stops": [],
- "breakdown": "../OntoKin-local/c286/checks/breakdown-development-2.json",
+ "breakdown": "../OntoKin-local/c286/checks/breakdown-development-3.json",
  "attempts": [
   {
    "id": "D01",
@@ -489,16 +489,84 @@
     "stream.jsonl": "683e405d881dee4f2d1b8d9258c386ae7f6f20376d39e748c72231031aeaa7a9",
     "ATTEMPT-RECORD.json": "28df885c7b7189eece78c298d746f6cb1f229ed67d099789bd598f9c6ab0a74f"
    }
+  },
+  {
+   "id": "D15",
+   "task": "WB-P1",
+   "kind": "construction",
+   "end": "model_ended",
+   "repository_revision": "de223570e931ff37d8c006acbeb3a06dad64b3ba",
+   "tracked_changes": false,
+   "successful_by_the_frozen_scorer": true,
+   "seconds": 12.99,
+   "model_requests": 3,
+   "context_first_request": 3072,
+   "context_last_request": 9157,
+   "tool_calls": 4,
+   "calls_by_tool": {
+    "card": 1,
+    "components": 1,
+    "design": 1,
+    "instantiate": 1
+   },
+   "calls_that_read": 3,
+   "calls_that_change_or_submit": 1,
+   "refusals": 0,
+   "errors_by_code": {},
+   "counted_tokens": 20719,
+   "counted_tokens_in_the_ledger": 20719,
+   "read": "WB-P1 again after D12, which the first after-measurement's construction attempts called for (TASK-021): card, design and components in the first request, then one instantiate of the top and four legs, accepted at once with each added part's bindings; no help read and no read after the change. Three model requests where D01 made five.",
+   "repair": "None: specification D12 (commit e0a8da8d), code de223570 is the repair; this attempt checks it on a practice case before the new candidate is fixed.",
+   "raw_sha256": {
+    "calls.json": "98718b4ee3cd2e8dcc9368549b8d943c7c202dd3d2d131229602511f5968ed18",
+    "stream.jsonl": "aca03d33a149aa4aa2c010324d39c58c70c4f787d3dd24d7cfb72e1247cba737",
+    "ATTEMPT-RECORD.json": "de89b545e7c6fdc2e004a345ef3d5244b8f40526b5c9fa539155cefb70d66b5d"
+   }
+  },
+  {
+   "id": "D16",
+   "task": "LP-P1",
+   "kind": "construction",
+   "end": "model_ended",
+   "repository_revision": "de223570e931ff37d8c006acbeb3a06dad64b3ba",
+   "tracked_changes": false,
+   "successful_by_the_frozen_scorer": true,
+   "seconds": 12.66,
+   "model_requests": 3,
+   "context_first_request": 3086,
+   "context_last_request": 9463,
+   "tool_calls": 4,
+   "calls_by_tool": {
+    "card": 1,
+    "components": 1,
+    "design": 1,
+    "instantiate": 1
+   },
+   "calls_that_read": 3,
+   "calls_that_change_or_submit": 1,
+   "refusals": 0,
+   "errors_by_code": {},
+   "counted_tokens": 20884,
+   "counted_tokens_in_the_ledger": 20884,
+   "read": "LP-P1 again after D12: card, design with detail: true and components in the first request, then one instantiate of four parts with detail: true, accepted at once; its next step named the added parts' bindings (D12.4); no help read and no read after the change. Three model requests where D06 made five.",
+   "repair": "None: as D15.",
+   "raw_sha256": {
+    "calls.json": "0689daaf53b6194666053175b22455d5a750c1d70c68e94d4b26e65e2368faa1",
+    "stream.jsonl": "9f1983b477a0fa015ed7a8e0b5c799af4f92459d42cad35044875327e7d40b2d",
+    "ATTEMPT-RECORD.json": "05f834eaa04ee10012bac50b7cf83fb40553a4b690e330c871428a3a5c7e852b"
+   }
   }
  ],
  "by_kind": {
   "construction": {
    "attempts": [
     "D01",
-    "D06"
+    "D06",
+    "D15",
+    "D16"
    ],
-   "counted_tokens_median": 32354.5,
-   "model_requests_median": 5.0,
+   "counted_tokens_median": 26481.5,
+   "model_requests_median": 4.0,
    "exit_limit_for_reference": 40659
   },
   "local-edit": {
@@ -545,11 +613,11 @@
  "by_kind_last_run_of_each_case": {
   "construction": {
    "attempts": [
-    "D01",
-    "D06"
+    "D15",
+    "D16"
    ],
-   "counted_tokens_median": 32354.5,
-   "model_requests_median": 5.0,
+   "counted_tokens_median": 20801.5,
+   "model_requests_median": 3.0,
    "exit_limit_for_reference": 40659
   },
   "local-edit": {
@@ -592,6 +660,6 @@
  "by_kind_note": "by_kind takes every attempt of the round, on every revision of the code that it ran; by_kind_last_run_of_each_case takes each practice case's last attempt only.",
  "problems": [],
  "every_attempt_a_practice_case": true,
- "attempts_successful": 14,
- "counted_tokens_sum": 403077
+ "attempts_successful": 16,
+ "counted_tokens_sum": 444680
 }

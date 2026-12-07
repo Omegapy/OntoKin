@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""C286 TASK-018: the record of the development round and its further attempts (REQ-012; DEC-012).
+"""C286 TASK-018: the record of the development round and its further attempts (REQ-012; DEC-012), with the two
+further attempts of TASK-021 after the repairs of D12.
 
     .venv/bin/python -B docs/engineering/authoring-repair-c286/checks/development_record.py \
         --ledger ../OntoKin-local/c286/run/LEDGER.json --attempts ../OntoKin-local/c286/attempts \
@@ -31,6 +32,7 @@ MANIFEST = ROOT / "docs/engineering/route-comparison-c284/MANIFEST.json"
 RAW = ("calls.json", "stream.jsonl", "ATTEMPT-RECORD.json")
 D11 = "specification D11 (commit 05f87b80), code 5f1cc404"
 AMENDED = "the amendment of D11 (specification a115132e), code 7ecd03ab"
+D12 = "specification D12 (commit e0a8da8d), code de223570"
 READ = {  # attempt: (what was read from it, the repair or the reason for none)
     "D01": ("card, design, components, help parametric, help construction, then one instantiate of the top and four "
             "legs; accepted at once. Two help reads before the change.",
@@ -75,6 +77,16 @@ READ = {  # attempt: (what was read from it, the repair or the reason for none)
     "D14": ("LP-P4 after the amendment: card, design, components, help replace, one replace with detail: true, "
             "accepted at once with replacement.bindings; no read after the change.",
             "None: as D13."),
+    "D15": ("WB-P1 again after D12, which the first after-measurement's construction attempts called for (TASK-021): "
+            "card, design and components in the first request, then one instantiate of the top and four legs, "
+            "accepted at once with each added part's bindings; no help read and no read after the change. Three "
+            "model requests where D01 made five.",
+            f"None: {D12} is the repair; this attempt checks it on a practice case before the new candidate is "
+            "fixed."),
+    "D16": ("LP-P1 again after D12: card, design with detail: true and components in the first request, then one "
+            "instantiate of four parts with detail: true, accepted at once; its next step named the added parts' "
+            "bindings (D12.4); no help read and no read after the change. Three model requests where D06 made five.",
+            "None: as D15."),
 }
 
 
@@ -143,7 +155,8 @@ def main(argv=None) -> int:
     medians = medians_of(by_kind)
     medians_last = medians_of(last_by_kind)
     record = {
-        "record": "C286 TASK-018: the development round on the practice cases through ontokin.author/0.3",
+        "record": ("C286 TASK-018: the development round on the practice cases through ontokin.author/0.3, with "
+                   "the two further attempts of TASK-021 after D12"),
         "note": ("Development figures (DEC-012): the practice cases are development fixtures, the attempts tuned the "
                  "interface, and no figure here enters an exit figure. The exit limits stand beside the medians only "
                  "for reference."),

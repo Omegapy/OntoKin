@@ -53,6 +53,11 @@ with the model's own end (`model_ended`), and all 14 succeeded.
 | D12 | LP-P4 | replacement | `5f1cc404` | 6 | 7 | 0 | 1 (`invalid_arguments`) | 48,705 |
 | D13 | WB-P4 | replacement | `7ecd03ab` | 4 | 5 | 0 | 0 | 28,788 |
 | D14 | LP-P4 | replacement | `7ecd03ab` | 4 | 5 | 0 | 0 | 25,378 |
+| D15 | WB-P1 | construction | `de223570` | 3 | 4 | 0 | 0 | 20,719 |
+| D16 | LP-P1 | construction | `de223570` | 3 | 4 | 0 | 0 | 20,884 |
+
+D15 and D16 ran after the round, in TASK-021, after the repairs of D12 (below). The table's first sentence
+covers them too: both ended with the model's own end and both succeeded.
 
 ## What was read, and the repair
 
@@ -113,6 +118,32 @@ The help of `replace` names `replacement.bindings`, and the card stays below its
 of an existing test (the construction test of `replace`) is named by D11 item 5 in
 [checks/focused_record.py](checks/focused_record.py).
 
+## After the first after-measurement: D15 and D16
+
+The first after-measurement (A01 to A30, [AFTER-ATTEMPTS.md](AFTER-ATTEMPTS.md)) missed the exit measure on
+construction. Its construction attempts read help after `components`, and most of them read `design` or `inspect`
+after the change. The specification's section D12 (`e0a8da8d`) and its code (`de223570`) changed three things:
+
+- `components` gives the request form of `instantiate` and the rule that a value names the assembly's value by its
+  path;
+- each derived value in `design` has its path;
+- each part that `instantiate` adds carries its bindings in the change result.
+
+Under DEC-013 that first after-measurement became a development measurement. Before the new candidate was fixed,
+the two practice construction cases ran once more. A notice to the owner in a message of its own came just before
+the run, whose call the session record shows at 16:02:04 UTC. The run took 16:02:05 to 16:02:32 UTC at `de223570`,
+and the preflight found no tracked change.
+
+- **D15 (WB-P1).** Card, design and components came in the first request, then one `instantiate` of the top and
+  four legs, accepted at once with each added part's bindings. No help was read and nothing was read after the
+  change. It made three model requests, where D01 made five.
+- **D16 (LP-P1).** Card, design with `detail: true` and components came in the first request, then one
+  `instantiate` of four parts with `detail: true`, accepted at once. Its next step named the added parts' bindings
+  (D12.4). It made three requests, where D06 made five.
+
+With them, 16 of the 20 authorized development attempts have started and 4 are unused. The 16 counted 444,680 tokens
+in all.
+
 ## Where the round stood, by kind
 
 The medians below take each practice case's last attempt, on the code the round ended with, two attempts per kind.
@@ -121,14 +152,15 @@ candidate.
 
 | Kind | Last attempts | Median requests | Median counted tokens | Exit limit (reference) |
 | --- | --- | --- | --- | --- |
-| construction | D01, D06 | 5 | 32,354.5 | 40,659 |
+| construction | D15, D16 | 3 | 20,801.5 | 40,659 |
 | local-edit | D02, D07 | 3 | 15,532.5 | 20,527 |
 | dependent-change | D03, D08 | 3 | 15,923.5 | 26,122 |
 | replacement | D13, D14 | 4 | 27,083 | 38,006 |
 | recovery | D05, D10 | 4 | 23,101.5 | 29,651 |
 
-Over every attempt of the round, across the three revisions of the code, the replacement median is 38,592 (D04, D09,
-D11 to D14). The record gives that figure too, under `by_kind`.
+Over every attempt of the round, across the revisions of the code, the replacement median is 38,592 (D04, D09,
+D11 to D14). The record gives that figure too, under `by_kind`. Before D12, the construction cases' last attempts
+were D01 and D06, with five requests and a median of 32,354.5.
 
 ## The focused tests after the last repair
 
