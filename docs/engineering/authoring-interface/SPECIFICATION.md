@@ -624,6 +624,12 @@ every check of an argument that 0.2 makes, and answers a failed check as 0.2 doe
 the argument and the bound); `--tools all` lists the whole schemas. The card names the listed operations and
 no other; started with `--tools all`, the card names every operation.
 
+A next step that the interface or the adapter gives in an answer names only operations of the listing that
+serves it. In the default listing, a change whose outcome is not known (a lost answer, a call past the time
+limit, a request still running, an error of the service) is settled by sending the same request again under
+its `request_id`, and the revision is read with `design`; with `--tools all`, the next steps of 0.2, which
+name `reconcile`, `state` and `artifact`, are kept.
+
 ### D2. The design view: `design`
 
 **Arguments** (all optional): `revision` (default: the accepted revision), `cursor` (a cursor of a previous
@@ -944,3 +950,9 @@ Declared before the tests that check them, beside the table above, whose rows ke
   the worked example of `changes` omits it. A listing that 0.2 refused as `result_too_large` because the page
   passed the bound is now a fitted page, as section D5 says; the protocol case that showed 0.2's refusal shows
   the fitted page, and the case of one item alone over the bound shows the refusal.
+- **2026-12-06 (America/Denver), C286, during its implementation (TASK-015), before the adapter's code.** Section D1
+  says that a next step names only operations of the listing that serves it. The interface's next steps already
+  followed the listing (TASK-009); the adapter's own answers to a call past its time limit and to an error of the
+  interface still named `state` and `reconcile` in the default listing, which does not offer them, and now name
+  `design` and the same request sent again. With `--tools all` the texts of 0.2 are kept. No bound, refusal or
+  outcome changes.
