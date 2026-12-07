@@ -502,7 +502,7 @@
       "depends_on": [
         "TASK-006"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/interface.py",
         "ontokin/authoring/registry.py",
@@ -528,7 +528,10 @@
       "verification": [
         "The focused tests of paging and the executed protocol cases, seen to run."
       ],
-      "evidence": []
+      "evidence": [
+        "Commits 9c635a0f (specification D5: the cursor of changes is optional, before the code) and 230fd6e2 (fitted pages and short cursors for inspect, discover, changes and reconcile's diagnostics); tests/test_authoring_paging.py (9) and tests/test_authoring_mcp_cases_paging.py (C285's listing of all objects on the workbench's assembled state receives a fitted page of 7 items with a cursor); one item alone over the bound names the narrower request.",
+        "The interface suite (tests/test_authoring_*.py, 195 tests) ran on 8a56ca63's code before its last two expectation corrections (../OntoKin-local/c286/runs/task011-suite-b.log): every paging test passed."
+      ]
     },
     {
       "id": "TASK-011",
@@ -542,7 +545,7 @@
         "TASK-005",
         "TASK-008"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/interface.py",
         "ontokin/authoring/registry.py",
@@ -573,7 +576,10 @@
         "The focused tests of results and refusals and the executed protocol cases, seen to run.",
         "The lengths of the accepted change results of the scripted references, recorded."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 8a56ca63: the short accepted change result with each changed part's bounds (bounds: not_ready without the GLB), detail: true for 0.2's fields, and the interface's diagnostic literal_form; tests/test_authoring_results.py (8) and tests/test_authoring_mcp_cases_results.py (1) passed. A one-part change of the lamp post or the workbench is at most 1,000 bytes (the declared bound of D6); C276's one-part edit result is 549 bytes at 18 parts and 522 at 100 (the suite's printout), against 0.2's shortest accepted result of 1,428 characters in C285's attempts.",
+        "220 mm is refused, named first by literal_form with 220[mm], the accepted revision and every stored artifact keep their bytes; a spaced offset or part value is named with its part."
+      ]
     },
     {
       "id": "TASK-012",
@@ -588,12 +594,23 @@
         "TASK-009",
         "TASK-011"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/registry.py",
         "ontokin/authoring/interface.py",
         "docs/engineering/authoring-interface/CARD.md",
-        "docs/engineering/authoring-interface/help",
+        "docs/engineering/authoring-interface/help/artifacts.md",
+        "docs/engineering/authoring-interface/help/construction.md",
+        "docs/engineering/authoring-interface/help/design.md",
+        "docs/engineering/authoring-interface/help/edit.md",
+        "docs/engineering/authoring-interface/help/inspect.md",
+        "docs/engineering/authoring-interface/help/limits.md",
+        "docs/engineering/authoring-interface/help/materials.md",
+        "docs/engineering/authoring-interface/help/overview.md",
+        "docs/engineering/authoring-interface/help/parametric.md",
+        "docs/engineering/authoring-interface/help/preview.md",
+        "docs/engineering/authoring-interface/help/refusals.md",
+        "docs/engineering/authoring-interface/help/replace.md",
         "docs/user-guide/authoring-interface.md",
         "tests/test_authoring_help_examples.py",
         "tests/test_authoring_registry.py"
@@ -617,7 +634,9 @@
         ".venv/bin/python -B -m ontokin.authoring docs docs/engineering/authoring-interface --check.",
         "The documentation verifier."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 8a56ca63: the served card and help take their example path, value, part and component from the open project; the committed card and help carry placeholders and say so in their first line (docs --check passes). tests/test_authoring_help_examples.py (2) passed on the workbench, the lamp post and the car's prepared project: every served example path is inspected and found, the edit help's example is accepted by edit, no foreign name is served. The user guide describes 0.3."
+      ]
     },
     {
       "id": "TASK-013",
@@ -1039,7 +1058,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-010: fitted pages and short cursors for inspect, discover, changes and reconcile's diagnostics (REQ-007); then TASK-011 to TASK-013 of PHASE-004.",
+  "next_action": "TASK-013 to TASK-016 of PHASE-005: the protocol cases counted, the focused subset with the pinned Blender and FOCUSED.json; the scripted references of the twenty cases; the car's exercises replayed; the runner, sequence script and breakdown with their record. Then TASK-017, the owner's authorization.",
   "scope_issue": {
     "number": 322,
     "url": "https://github.com/Omegapy/OntoKin/issues/322",
