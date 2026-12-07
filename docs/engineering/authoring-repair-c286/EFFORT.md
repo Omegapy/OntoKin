@@ -65,10 +65,11 @@ counts the effort of running this scope, apart from what a model attempt consume
 | E030 | review | 2026-12-07T17:27:55Z | 2026-12-07T17:31:01Z | 3.1 | Director | TASK-022: the review read; F1 and F3 corrected by two test files, F2 by the statement beside the figures, F6 in the recompute section; commit d93b9638, pushed | End: the notice of the checks on the final candidate (session record) |
 | E031 | records-and-administration | 2026-12-07T17:31:01Z | 2026-12-07T18:14:30Z | 43.5 | Director | TASK-022 and TASK-023: the notice and the checks on the final candidate d93b9638 (the routine driver in the clean worktree and the checks beside it), RESPONSE.md, the measured candidate's checks kept as CHECKS-MEASURED.json, checks_record.py's --intermittent, CHECKS.json, PROTOCOL-CASES-FINAL.json, the audit's verdicts and DECISION.md | Checks are no category of their own and are entered here, as C285 did. The driver's own run time (17:31Z to 18:12Z) is no entry; the work beside it is. End: the clock before the commit |
 | E032 | review | 2026-12-07T17:42:46Z | 2026-12-07T17:45:51Z | 3.1 | Reviewer | TASK-022: the further reading of what F1 and F2 changed, at 45ee85aa; REREAD.md (1b80cdec): both closed, accepted; F8 and F9 advisory | Overlaps E031; different worker. Start: the session record's message to the reviewer. End: its commit |
+| E033 | records-and-administration | 2026-12-07T18:14:30Z | 2026-12-07T18:20:31Z | 6.0 | Director | TASK-024: the lease and the merge of PR323 with its readback, the checks of the resulting main, the branches and worktrees, the scope issue, INTEGRATION.json and the closing records | Start: E031's end. End: the clock before the closing commit |
 
 Totals in minutes, by category (computed from the entries):
 
 | specification | implementation | programs | run | analysis | review | records-and-administration | All |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10.6 | 111.5 | 50.6 | 14.6 | 54.3 | 38.0 | 161.5 | 441.1 |
+| 10.6 | 111.5 | 50.6 | 14.6 | 54.3 | 38.0 | 167.5 | 447.1 |
 <!-- effort-table:end -->

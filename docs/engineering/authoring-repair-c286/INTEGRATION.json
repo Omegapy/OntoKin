@@ -1,0 +1,120 @@
+{
+  "schema": "ontokin.c286.integration/1",
+  "task": "C286",
+  "requirements": [
+    "REQ-015"
+  ],
+  "integrations": [
+    {
+      "name": "opening records",
+      "kind": "records only, committed directly on main (plan DEC-004)",
+      "base": "7bba221489cf896628b412ff6853faf3c4770388",
+      "commit": "d7f6810470370af5f8af9af238cc251eea85b999",
+      "lease": {
+        "owner": "c286-17dae3aef780",
+        "acquired_by": "d7f6810470370af5f8af9af238cc251eea85b999",
+        "acquired_at": "2026-12-07T04:19:52Z",
+        "observed_main": "7bba221489cf896628b412ff6853faf3c4770388",
+        "expiry": "2026-12-07T04:49:52Z",
+        "released_by": "the same commit",
+        "released_at": "2026-12-07T04:19:52Z"
+      }
+    },
+    {
+      "name": "the repair of the authoring interface as ontokin.author/0.3",
+      "kind": "the scope's result, reviewed, as integrated development (OK-ENG-009): the specification's entry for 0.3 (D1 to D12), the change inside ontokin/authoring/, its card, help and tests, the executed protocol cases, the before-and-after measurement, the separate review, the requirements audit and the decision record",
+      "base": "d7f6810470370af5f8af9af238cc251eea85b999",
+      "candidate": "57401a076f5369ae4de7950035e5d4e7bf2b201e (the records commit after the final candidate d93b9638cbafe18f15215032c884a9df1b2d0a0a; the final candidate adds two test files to the measured candidate 39f57ea6 and keeps its ontokin/authoring tree 8063d6fc; the commits after it change records only)",
+      "pull_request": "https://github.com/Omegapy/OntoKin/pull/323",
+      "merge_commit": "6314a93310b3a360f559987155e644b47849de77",
+      "lease": {
+        "owner": "c286-17dae3aef780",
+        "acquired_by": "ce675708860bf04524acb20ab532f9f675ba4cc7",
+        "acquired_at": "2026-12-07T18:14:23Z",
+        "observed_main": "d7f6810470370af5f8af9af238cc251eea85b999",
+        "expiry": "2026-12-07T18:44:23Z",
+        "released_by": "the closing commit, whose only parent is the merge 6314a933",
+        "released_at": "2026-12-07T18:20:31Z",
+        "update": "the lease commit pushed without force against the observed head (d7f68104..ce675708), read back with git ls-remote"
+      },
+      "merge": "gh pr merge 323 --merge --match-head-commit 57401a076f5369ae4de7950035e5d4e7bf2b201e, merged at 2026-12-07T18:14:41Z; the merge's parents are the lease commit ce675708 and the expected head 57401a07; its tree differs from the candidate's only in STATUS.md, the lease line (git diff --stat 57401a07 6314a933); read back with git ls-remote origin refs/heads/main = 6314a933",
+      "review": "evidence/review/: REVIEW.md and REVIEW-RESULTS.json (74476fb6, on 1e2e711e) accepted on condition of F1 and F2; RESPONSE.md (45ee85aa); REREAD.md (1b80cdec, on 45ee85aa) closes F1 and F2 and accepts; its advisory F8 and F9 are answered by the records commit 57401a07",
+      "candidate_checks": [
+        {
+          "command": "tools/check_local.py (core profile) at the final candidate d93b9638 in a clean detached worktree with its own environment",
+          "result": "main's known failures only: the two unit failures and three skips of main's recorded run, by test ID and reason, and the documents step's one failure, main's known TRD link; test_a_timeout_is_unknown_until_reconciled is named as main's intermittent known failure (the review's F7); nothing new or worse (evidence/CHECKS.json)"
+        },
+        {
+          "command": "the documentation verifier, the workflow check, the authoring documents check, the scope's tool tests, the scripted references, the car replay and the executed protocol cases at d93b9638",
+          "result": "the documentation verifier fails only by main's known TRD link; the others passed; 56 executed protocol methods, components 2 (evidence/PROTOCOL-CASES-FINAL.json)"
+        }
+      ],
+      "resulting_main_checks": [
+        {
+          "revision": "6314a93310b3a360f559987155e644b47849de77",
+          "command": ".venv/bin/python -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+          "result": "one failure, main's known: local_link in the C285 TRD, line 446, target PILOT-PLAN.json",
+          "log": "../OntoKin-local/c286/checks/main-verify-reorganization-6314a933.log"
+        },
+        {
+          "revision": "6314a93310b3a360f559987155e644b47849de77",
+          "command": ".venv/bin/python -B tools/chat_workflow.py check",
+          "result": "passed",
+          "log": "../OntoKin-local/c286/checks/main-chat-workflow-6314a933.log"
+        },
+        {
+          "revision": "6314a93310b3a360f559987155e644b47849de77",
+          "command": ".venv/bin/python -B -m ontokin.authoring docs --check docs/engineering/authoring-interface",
+          "result": "passed (the card and the help agree with the registry)",
+          "log": "../OntoKin-local/c286/checks/main-authoring-docs-6314a933.log"
+        },
+        {
+          "revision": "6314a93310b3a360f559987155e644b47849de77",
+          "command": "the scope's runner tests under docs/engineering/authoring-repair-c286/runner/",
+          "result": "passed",
+          "log": "../OntoKin-local/c286/checks/main-scope-runner-6314a933.log"
+        },
+        {
+          "revision": "6314a93310b3a360f559987155e644b47849de77",
+          "command": "the scope's records tests under docs/engineering/authoring-repair-c286/records/",
+          "result": "passed",
+          "log": "../OntoKin-local/c286/checks/main-scope-records-6314a933.log"
+        },
+        {
+          "revision": "6314a93310b3a360f559987155e644b47849de77",
+          "command": ".venv/bin/python -I -B docs/engineering/authoring-repair-c286/records/audit.py --check",
+          "result": "passed",
+          "log": "../OntoKin-local/c286/checks/main-audit-6314a933.log"
+        },
+        {
+          "revision": "6314a93310b3a360f559987155e644b47849de77",
+          "command": "the new tests of the merge: tests/test_authoring_mcp_cases_components.py, tests/test_authoring_declared_bounds.py and the exit repairs' tests",
+          "result": "passed (15 tests)",
+          "log": "../OntoKin-local/c286/checks/main-new-tests-6314a933.log"
+        },
+        {
+          "revision": "6314a93310b3a360f559987155e644b47849de77",
+          "command": "file --mime-encoding over the files the merge adds or changes beside d7f68104",
+          "result": "no binary file"
+        },
+        {
+          "revision": "6314a93310b3a360f559987155e644b47849de77",
+          "command": "git diff --name-only d7f68104 6314a933 under docs/engineering/route-comparison-c284/, measured-pilot-c285/, stage3-geometry-repair-c283/, pyproject.toml and ontokin/ outside ontokin/authoring/",
+          "result": "no file (125 files changed in all)"
+        }
+      ],
+      "external_checks": [
+        {
+          "name": "GitGuardian Security Checks on PR323",
+          "required": false,
+          "result": "failure: 3 findings of the kind Generic High Entropy Secret",
+          "assessment": "false positives: each flagged value is a Git tree ID of ontokin/authoring in this public repository, flagged because the key name contains 'auth'. EXIT-MEASURE-FIRST.json 'authoring_tree' = git rev-parse edc05a91:ontokin/authoring; BEFORE.json 'ontokin_authoring_tree_at_base' = git rev-parse 7bba2214:ontokin/authoring; CANDIDATE.json 'authoring_tree' = git rev-parse 39f57ea6:ontokin/authoring. No credential is in the merge. The check is not required on main. The owner may mark the three findings as false positives in the GitGuardian dashboard; this scope does not."
+        }
+      ],
+      "branch_disposition": "work/c286-authoring-repair: merged by PR323; deleted on the remote by GitHub at the merge (git ls-remote --heads origin shows no head of c286) and deleted locally, its head 57401a07 reachable from main. work/c286-review: the reviewer's local branch, never pushed, its two commits (74476fb6, 1b80cdec) merged into the work branch and so into main, deleted locally. The worktrees c286-authoring-repair, c286-checks and c286-review were clean and are removed."
+    }
+  ],
+  "no_binary_output": true,
+  "outputs_outside_git": "../OntoKin-local/c286/ (checks, attempts, run ledger, archive, review), with a second copy of the attempt archive on the Mac's internal disk",
+  "statement": "Every figure is an engineering measurement on development cases that the interface was tuned on; it states no advantage of either route and no outcome of C284's frozen rule."
+}

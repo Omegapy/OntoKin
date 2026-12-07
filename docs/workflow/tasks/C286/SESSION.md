@@ -50,3 +50,13 @@
 ## Delivery
 
 - Not integrated.
+
+## Closing checkpoint
+
+- Time: 2026-12-07, working day 2 of 2 (America/Denver); the Director, the same Claude Code session, after compactions of its context. The task record, the commits and the effort record carry the work since the checkpoint above.
+- Delivered: `ontokin.author/0.3`, which replaces 0.2, inside `ontokin/authoring/` only, each change specified before its code (D1 to D12, with the one exception the specification states); its card, help, user guide and tests; executed protocol cases (56 methods at the final candidate); the scripted references and the car replay; the before-and-after measurement, whose second after-measurement (B01 to B30 on `39f57ea6`) meets the exit measure on all five kinds, 30 of 30 successful; the separate review, accepted after one further reading; the requirements audit and the decision record. Every figure is an engineering measurement on development cases that the interface was tuned on; it states no advantage of either route and no outcome of C284's frozen rule.
+- Requirements: 59 acceptance lines; 52 met, 6 met with a note, 1 not met (REQ-014 line 6: four check runs announced only after they had started), none pending ([audit](../../../engineering/authoring-repair-c286/REQUIREMENTS-AUDIT.md)).
+- Checks: the routine driver at the final candidate `d93b9638` shows main's known failures only; the scope's checks passed there; on the resulting main `6314a933` the documentation verifier fails only by main's known TRD link, and the workflow check, the documents check, the scope's tests, the audit check and the merge's new tests passed ([CHECKS.json](../../../engineering/authoring-repair-c286/evidence/CHECKS.json), [INTEGRATION.json](../../../engineering/authoring-repair-c286/INTEGRATION.json)). The workflow check and the documentation verifier ran on this closing commit's tree before it was made.
+- Integration: lease `ce675708`, PR323 merged at `6314a933` against the head `57401a07`, read back. GitGuardian's check on PR323 (not required) reported three findings, each a Git tree ID of `ontokin/authoring`: false positives. The closing commit releases the lease at 2026-12-07T18:20:31Z.
+- Branches and worktrees: work/c286-authoring-repair deleted on the remote at the merge and locally; work/c286-review (local, never pushed) merged into the work branch and deleted; the three worktrees of the scope removed. Scope issue 322 closed with the result.
+- Next: the owner's direction. `DECISION.md` proposes, without selecting it, a second measurement as a later scope with a new freeze, a new admission and fresh assemblies and reserved tasks. The learning closeout follows as a separate records commit.
