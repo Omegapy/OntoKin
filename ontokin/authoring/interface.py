@@ -836,25 +836,45 @@ class AuthoringInterface:
         return self._edit_result(request_id, base, response, changes)
 
     # -- the construction action (C277, DEC-012; the specification's section on instantiate) -------
+    @staticmethod
+    def _instantiate_parts(args) -> list[dict]:
+        """The parts of a request: parts, or the one-part form of 0.2; exactly one form (section D4)."""
+        single = [key for key in ("component", "name", "offset", "set") if key in args]
+        if "parts" in args:
+            if single:
+                raise AuthoringError("invalid_arguments", f"Give parts, or component, name and offset, not both "
+                                     f"({single[0]} beside parts).", "Move each part's component, name, offset and set "
+                                     "into parts, or leave out parts.", argument=f"arguments.{single[0]}",
+                                     expected=f"no {single[0]} beside parts")
+            return [dict(part) for part in args["parts"]]
+        missing = [key for key in ("component", "name", "offset") if key not in args]
+        if missing:
+            raise AuthoringError("invalid_arguments", f"{missing[0]} is required when parts is not given.",
+                                 "Give component, name and offset, or parts.", argument=f"arguments.{missing[0]}",
+                                 expected="a required argument (or parts)")
+        return [{key: args[key] for key in ("component", "name", "offset", "set") if key in args}]
+
     def _op_instantiate(self, args):
         request_id, base = args["request_id"], args["expected_revision"]
+        specs = self._instantiate_parts(args)
         try:
             program = self.service.read_program(self.project, base)
         except Exception:
             raise AuthoringError("not_found", f"The revision {base} is not in this project.",
                                  "Instantiate against accepted_revision.")
         try:
-            patches, path = self._construction_patch(program, args)
+            patches, paths, spans = self._construction_patch(program, args["assembly"], specs, several="parts" in args)
         except AuthoringError as exc:
             return self._refused_before_submission(request_id, base, exc)
-        changes = [{"path": path, "from": None, "to": f"part {args['name']}: {args['component']}"}]
+        changes = [{"path": path, "from": None, "to": f"part {spec['name']}: {spec['component']}"}
+                   for path, spec in zip(paths, specs)]
         try:
             self._send("validate", f"{request_id}#base", program_revision=base, requested_level="evaluated")
             response = self._send("edit", request_id, expected_program_revision=base, requested_level="evaluated",
                                   patches=patches)
         except _Unknown as unknown:
             return self._unknown(request_id, base, unknown, submitted=True)
-        return self._edit_result(request_id, base, response, changes)
+        return self._edit_result(request_id, base, response, changes, part_spans=spans)
 
     @staticmethod
     def _placement(program, args, action: str = "instantiate") -> dict:
@@ -905,33 +925,76 @@ class AuthoringInterface:
                 "assembly_class": assembly_class, "params": params, "values": values}
 
     @staticmethod
-    def _construction_patch(program, args) -> tuple[list, str]:
-        context = AuthoringInterface._placement(program, args)
+    def _construction_patch(program, assembly: str, specs: list[dict], several: bool = False) -> tuple[list, list, dict]:
+        """One edit that adds every part of the request: one insertion of all declarations before the closing brace
+        of the assembly's class and one of all initializers before that of its object (C277; C286, section D4).
+
+        Returns the two patches, each part's path and, by name, the byte spans that each part's inserted text
+        takes in the candidate entry, by which a diagnostic of the service is given its part."""
+        names, checked = set(), []
+        for index, spec in enumerate(specs):
+            label = f"Part {index} ({spec.get('name')}): " if several else ""
+            try:
+                context = AuthoringInterface._placement(program, {"assembly": assembly, **spec})
+                members = {m.data.get("name") for m in context["assembly_class"].data["members"]}
+                if spec["name"] in members or spec["name"] in names:
+                    raise AuthoringError("duplicate_name", (f"The assembly's class already has a member {spec['name']!r}."
+                                         if spec["name"] in members else f"The name {spec['name']!r} is given twice."),
+                                         "Choose a new name.", name=spec["name"])
+                offset = spec["offset"]
+                if isinstance(offset, str) and any(marker in offset for marker in ("//", "/*", "*/")):
+                    raise AuthoringError("invalid_arguments", "The offset contains a comment marker.",
+                                         "Give a source expression without // or /* */.", param="offset")
+            except AuthoringError as exc:
+                if several:
+                    exc.message = label + exc.message
+                    exc.details.update(part=index, part_name=spec.get("name"))
+                raise
+            names.add(spec["name"])
+            checked.append((spec, context))
+        context = checked[0][1]
         entry, tree, scene = context["entry"], context["tree"], context["scene"]
-        assembly_class, found, values = context["assembly_class"], [context["object"]], context["values"]
-        members = {m.data.get("name") for m in assembly_class.data["members"]}
-        if args["name"] in members:
-            raise AuthoringError("duplicate_name", f"The assembly's class already has a member {args['name']!r}.",
-                                 "Choose a new name.", name=args["name"])
-        class_end, object_end = assembly_class.end, found[0].end
+        assembly_class, found = context["assembly_class"], context["object"]
+        class_end, object_end = assembly_class.end, found.end
         if entry.raw[class_end - 1:class_end] != b"}" or entry.raw[object_end - 1:object_end] != b"}":
             raise AuthoringError("not_instantiable", "The assembly's class or object does not end with its closing brace.",
                                  "Ask the host to check the source.")
-        name = args["name"]
-        # The part's declaration goes into the assembly's class; its placement and values go into the
+        # Each part's declaration goes into the assembly's class; its placement and values go into the
         # assembly's object as occurrence initializers, which an edit can change afterwards.
-        declaration = "\n".join([f'    public part {name} @ "{name.replace("_", "-")}": {args["component"]} {{',
-                                 "        parent_frame = self.frame;", "    }", ""])
-        x, y, z = (repr(float(v)) for v in args["offset"])
-        assignments = [f"{name}.offset = vec3({x}[m], {y}[m], {z}[m]);"] + [f"{name}.{p} = {v};" for p, v in values]
-        initializers = "    " + "\n        ".join(assignments) + "\n    "
+        declarations, assignments = [], []
+        for spec, part_context in checked:
+            name = spec["name"]
+            declarations.append("\n".join([f'    public part {name} @ "{name.replace("_", "-")}": {spec["component"]} {{',
+                                            "        parent_frame = self.frame;", "    }", ""]))
+            offset = spec["offset"]
+            if isinstance(offset, str):
+                placed = offset
+            else:
+                x, y, z = (repr(float(v)) for v in offset)
+                placed = f"vec3({x}[m], {y}[m], {z}[m])"
+            assignments.append([f"{name}.offset = {placed};"] + [f"{name}.{p} = {v};" for p, v in part_context["values"]])
+        declaration = "".join(declarations)
+        lines = [line for block in assignments for line in block]
+        initializers = "    " + "\n        ".join(lines) + "\n    "
+        # Where each part's text lands in the candidate: the declarations at class_end - 1, the initializers at
+        # object_end - 1, shifted by the declarations when the object follows the class.
+        spans, at = {}, class_end - 1
+        for spec, text in zip((s for s, _ in checked), declarations):
+            spans.setdefault(spec["name"], []).append((at, at + len(text.encode("utf-8"))))
+            at += len(text.encode("utf-8"))
+        shift = len(declaration.encode("utf-8")) if object_end > class_end else 0
+        at = object_end - 1 + shift + len("    ".encode("utf-8"))
+        for (spec, _), block in zip(checked, assignments):
+            size = len("\n        ".join(block).encode("utf-8"))
+            spans[spec["name"]].append((at, at + size))
+            at += size + len("\n        ".encode("utf-8"))
         base = {"source_id": entry.source_id, "source_revision": entry.revision, "expected_text": ""}
         patches = [
             {**base, "element_id": ["entry", tree.data["module_key"], "definitions", assembly_class.data["key"]],
              "start_byte": class_end - 1, "end_byte": class_end - 1, "replacement": declaration},
-            {**base, "element_id": [tree.data["module_key"], scene.data["key"], found[0].data["key"]],
+            {**base, "element_id": [tree.data["module_key"], scene.data["key"], found.data["key"]],
              "start_byte": object_end - 1, "end_byte": object_end - 1, "replacement": initializers}]
-        return patches, f"{args['assembly']}.{name}"
+        return patches, [f"{assembly}.{spec['name']}" for spec, _ in checked], {"file": entry.filename, "parts": spans}
 
     # -- the replacement (C282, the specification's section C) ------------------------------------
     def _op_replace(self, args):
@@ -1100,8 +1163,20 @@ class AuthoringInterface:
                 "note": "The answer did not arrive in time; the edit may or may not have committed.",
                 "next": f"Call reconcile with request_id {request_id} before any other edit."}
 
+    @staticmethod
+    def _part_of(d: dict, part_spans: dict | None):
+        """The part whose inserted text holds a diagnostic's primary span (C286, section D4), or None."""
+        primary = d.get("primary") or {}
+        if not part_spans or primary.get("file") != part_spans["file"] or not isinstance(primary.get("start_byte"), int):
+            return None
+        start = primary["start_byte"]
+        for name, ranges in part_spans["parts"].items():
+            if any(a <= start < b for a, b in ranges):
+                return name
+        return None
+
     def _edit_result(self, request_id: str, base: str | None, response: dict, changes: list | None,
-                     glb_wait: float = EDIT_GLB_WAIT_S) -> dict:
+                     glb_wait: float = EDIT_GLB_WAIT_S, part_spans: dict | None = None) -> dict:
         status = response["status"]
         accepted = self.accepted()
         candidate = response.get("program_revision")
@@ -1135,7 +1210,10 @@ class AuthoringInterface:
                                    if stages else {})}
         if changes is not None:
             result["source_changes"] = changes
-        items = [self._diagnostic(d) for d in all_diagnostics]
+        items = []
+        for d in all_diagnostics:
+            item, part = self._diagnostic(d), self._part_of(d, part_spans)
+            items.append({**item, "part": part} if part else item)
         protocol_error = response.get("protocol_error")
         if protocol_error:
             items.append({"code": protocol_error.get("code"), "message": _short(protocol_error.get("message"))})

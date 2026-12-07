@@ -351,3 +351,154 @@ class ReplacementForms(unittest.TestCase):
             self.assertAlmostEqual(project.value("housing.knob.outer_radius"), 0.012, places=12)
         finally:
             project.close()
+
+
+# -- C286 TASK-008 (REQ-006, REQ-003): several parts in one atomic change ------------------------------------
+import json as _json  # noqa: E402
+import sys as _sys  # noqa: E402
+import tempfile as _tempfile  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+
+from ontokin.authoring.interface import AuthoringInterface as _Interface  # noqa: E402
+
+_ROOT = _Path(__file__).resolve().parents[1]
+_C284 = _ROOT / "docs/engineering/route-comparison-c284"
+for _p in (str(_C284 / "assemblies"), str(_C284 / "routes/ontokin")):
+    if _p not in _sys.path:
+        _sys.path.insert(0, _p)
+import reference as _reference  # noqa: E402  (C284's scripted reference, read only)
+
+_EMPTY = {"workbench": _ROOT / "examples/authoring/workbench/bundle.json",
+          "lamp-post": _ROOT / "examples/authoring/lamp-post/bundle.json"}
+_ADD = {"workbench": ["top", "leg_front_left", "leg_front_right", "leg_back_left", "leg_back_right"],
+        "lamp-post": ["base", "pole", "crossbar", "lantern_middle"]}
+
+
+def _store_snapshot(ui) -> dict:
+    accepted = ui.accepted()
+    program = ui.service.read_program(ui.project, accepted)
+    with ui.service._store.connection() as db:
+        stored = sorted((row[0], row[1]) for row in db.execute(
+            "SELECT id, sha256 FROM artifacts WHERE project_id=?", (ui.project,)))
+    return {"accepted": accepted, "entry": hashlib.sha256(program.entry.raw).hexdigest(), "artifacts": stored}
+
+
+def _parts(assembly: str, roles: list) -> list:
+    out = []
+    for role in roles:
+        arguments = _reference.instantiate(assembly, role)["arguments"]
+        out.append({key: arguments[key] for key in ("component", "name", "offset", "set")})
+    return out
+
+
+class SeveralParts(unittest.TestCase):
+    def setUp(self):
+        self._dir = _tempfile.TemporaryDirectory(prefix="c286-parts-")
+        self.base = _Path(self._dir.name)
+
+    def tearDown(self):
+        self._dir.cleanup()
+
+    def empty(self, assembly: str):
+        bundle = _json.loads(_EMPTY[assembly].read_text(encoding="utf-8"))
+        return _Interface.create_project(self.base / assembly / "store", assembly, bundle, outputs=self.base / assembly / "out")
+
+    def test_wb_p1_and_lp_p1_each_in_one_request_and_one_revision(self):
+        for assembly, obj in (("workbench", "workbench"), ("lamp-post", "lamp_post")):
+            with self.subTest(assembly=assembly), self.empty(assembly) as ui:
+                start = ui.accepted()
+                result = ui.call("instantiate", {"request_id": f"c286-{assembly}-p1", "expected_revision": start,
+                                                 "assembly": obj, "parts": _parts(assembly, _ADD[assembly])})
+                self.assertEqual(result["outcome"], "accepted", result)
+                self.assertEqual(result["edit_revision"], ui.accepted())
+                self.assertEqual([c["path"] for c in result["source_changes"]],
+                                 [f"{obj}.{r}" for r in _ADD[assembly]])
+                self.assertEqual(sorted(p["part"] for p in result["changed_parts"]["items"]),
+                                 sorted(f"{obj}.{r}" for r in _ADD[assembly]))
+                program = ui.service.read_program(ui.project, ui.accepted())
+                self.assertEqual(program.entry.raw.count(b"public part "), len(_ADD[assembly]))
+                design = ui.call("design", {})
+                with self.empty_assembled(assembly) as full:
+                    expected = {p["path"]: p["bounds"] for p in full.call("design", {})["parts"]}
+                for part in design["parts"]:
+                    self.assertEqual(part["bounds"], expected[part["path"]], part["path"])
+
+    def empty_assembled(self, assembly: str):
+        bundle = _json.loads((_C284 / f"routes/ontokin/starts/{assembly}-assembled.json").read_text(encoding="utf-8"))
+        return _Interface.create_project(self.base / (assembly + "-full") / "store", assembly, bundle,
+                                         outputs=self.base / (assembly + "-full") / "out")
+
+    def test_an_offset_expression_follows_a_later_edit_of_the_named_parameter(self):
+        with self.empty("workbench") as ui:
+            parts = _parts("workbench", ["top"])
+            parts[0]["offset"] = "vec3(workbench.inset, 0[m], 0[m])"
+            result = ui.call("instantiate", {"request_id": "c286-offset-expr", "expected_revision": ui.accepted(),
+                                             "assembly": "workbench", "parts": parts})
+            self.assertEqual(result["outcome"], "accepted", result)
+            source = ui.service.read_program(ui.project, ui.accepted()).entry.raw.decode("utf-8")
+            self.assertIn("top.offset = vec3(workbench.inset, 0[m], 0[m]);", source)
+            before = ui.call("design", {})["parts"][0]["bounds"]
+            edited = ui.call("edit", {"request_id": "c286-offset-inset", "expected_revision": ui.accepted(),
+                                      "set": [{"path": "workbench.inset", "value": "70[mm]"}]})
+            self.assertEqual(edited["outcome"], "accepted", edited)
+            after = ui.call("design", {})["parts"][0]["bounds"]
+            self.assertEqual([round(a - b, 1) for a, b in zip(after, before)], [20.0, 0.0, 0.0, 20.0, 0.0, 0.0])
+
+    def test_one_invalid_part_refuses_the_whole_request_and_names_the_part(self):
+        with self.empty("workbench") as ui:
+            before = _store_snapshot(ui)
+            good = _parts("workbench", ["top", "leg_front_left"])
+            cases = {
+                "duplicate": (good + [dict(good[1])], "duplicate_name", 2),
+                "not placeable": (good + [{**good[1], "name": "rail", "component": "Workbench"}], "not_instantiable", 2),
+                "comment": (good + [{**good[1], "name": "leg_x", "offset": "vec3(0[m], 0[m], 0[m]) // x"}],
+                            "invalid_arguments", 2),
+            }
+            for label, (parts, reason, index) in cases.items():
+                with self.subTest(label):
+                    result = ui.call("instantiate", {"request_id": f"c286-bad-{label.replace(' ', '-')}",
+                                                     "expected_revision": ui.accepted(), "assembly": "workbench",
+                                                     "parts": parts})
+                    self.assertEqual((result["outcome"], result["reason"]), ("refused", reason), result)
+                    self.assertIn(f"Part {index} ", result["diagnostics"]["items"][0]["message"])
+                    self.assertEqual(_store_snapshot(ui), before)
+            wrong = [good[0], {**good[1], "set": [{"param": "size", "value": "60[kg]"}]}]
+            result = ui.call("instantiate", {"request_id": "c286-bad-dimension", "expected_revision": ui.accepted(),
+                                             "assembly": "workbench", "parts": wrong})
+            self.assertEqual((result["outcome"], result["reason"]), ("refused", "invalid_candidate"), result)
+            self.assertIn("leg_front_left", [d.get("part") for d in result["diagnostics"]["items"]], result)
+            self.assertEqual(_store_snapshot(ui), before)
+            flat = [good[0], {**good[1], "set": [{"param": "size", "value": "0[mm]"}]}]
+            result = ui.call("instantiate", {"request_id": "c286-bad-geometry", "expected_revision": ui.accepted(),
+                                             "assembly": "workbench", "parts": flat})
+            self.assertEqual(result["outcome"], "refused", result)
+            self.assertEqual(_store_snapshot(ui), before)
+
+    def test_the_bound_the_forms_and_the_identities(self):
+        with self.empty("workbench") as ui:
+            start = ui.accepted()
+            many = [{**_parts("workbench", ["top"])[0], "name": f"top_{i}"} for i in range(17)]
+            for label, arguments in {
+                    "seventeen": {"parts": many},
+                    "both forms": {"parts": many[:1], "component": "Top"},
+                    "neither form": {}}.items():
+                with self.subTest(label):
+                    result = ui.call("instantiate", {"request_id": "c286-form", "expected_revision": start,
+                                                     "assembly": "workbench", **arguments})
+                    self.assertEqual(result["error"]["code"], "invalid_arguments", result)
+            self.assertEqual(ui.accepted(), start)
+            first = ui.call("instantiate", {"request_id": "c286-ids-1", "expected_revision": start, "assembly": "workbench",
+                                            "parts": _parts("workbench", ["top"])})
+            self.assertEqual(first["outcome"], "accepted", first)
+            identities = ui.call("inspect", {"selector": {"kind": "object"}, "fields": ["identity"]})["items"]
+            kept = {i["path"]: i["element_id"] for i in identities}
+            second = ui.call("instantiate", {"request_id": "c286-ids-2", "expected_revision": ui.accepted(),
+                                             "assembly": "workbench", "parts": _parts("workbench", _ADD["workbench"][1:])})
+            self.assertEqual(second["outcome"], "accepted", second)
+            after = {i["path"]: i["element_id"]
+                     for i in ui.call("inspect", {"selector": {"kind": "object"}, "fields": ["identity"]})["items"]}
+            self.assertEqual({k: after[k] for k in kept}, kept)
+            ids = [tuple(v) for v in after.values()]
+            self.assertEqual(len(ids), len(set(ids)))
+            self.assertEqual(after["workbench.leg_back_right"],
+                             ["workbench", "workbench-scene", "workbench", "leg-back-right"])

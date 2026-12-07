@@ -12,7 +12,7 @@ One OntoKin project through ontokin.agent/0.2 (construction-0.1 or the experimen
 | components | experimental | The placeable components: parameters, defaults and placement rule. | none |
 | inspect | experimental | Scoped, paged inspection of a revision. | fields, selector |
 | edit | experimental | Set authored values; returns a short edit result. | expected_revision, request_id, set |
-| instantiate | experimental | Add one placeable part to an assembly; returns an edit result. | assembly, component, expected_revision, name, offset, request_id |
+| instantiate | experimental | Add one or several placeable parts to an assembly in one edit. | assembly, expected_revision, request_id |
 | replace | experimental | Exchange an instantiated part for another component; returns an edit result. | assembly, component, expected_revision, name, part, request_id |
 | preview | experimental | Render a revision (or a before/after pair) to four-view sheets; images are returned. | none |
 

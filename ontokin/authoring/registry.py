@@ -51,6 +51,10 @@ PART_SET = {"type": "array", "maxItems": 8, "items": {
     "type": "object", "additionalProperties": False, "required": ["param", "value"],
     "properties": {"param": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
                    "value": {"type": "string", "minLength": 1, "maxLength": 96, "pattern": "^[^;{}\\n]*$"}}}}
+# Three numbers in metres, or a source expression under the rules of a value of set (C286, section D4).
+OFFSET = {"type": ["array", "string"], "minItems": 3, "maxItems": 3,
+          "items": {"type": "number", "minimum": -8, "maximum": 8},
+          "minLength": 1, "maxLength": 160, "pattern": "^[^;{}\\n]*$"}
 BUDGETS = {"type": "object", "additionalProperties": False, "properties": {
     "max_operations": {"type": "integer", "minimum": 1, "maximum": 100000},
     "max_elapsed_ms": {"type": "integer", "minimum": 1, "maximum": 30000}}}
@@ -91,13 +95,15 @@ OPERATIONS = {
                                                    "value": {"type": "string", "minLength": 1, "maxLength": 4096}}}}},
                                {"budgets": BUDGETS}),
              "uses": ["inspect", "edit", "validate", "export"], "topic": "edit"},
-    "instantiate": {"listed": True, "purpose": "Add one placeable part to an assembly; returns an edit result.",
+    "instantiate": {"listed": True, "purpose": "Add one or several placeable parts to an assembly in one edit.",
                     "state": "experimental",
-                    "schema": _schema({"request_id": REQUEST_ID, "expected_revision": REVISION,
-                                       "assembly": ASSEMBLY, "component": COMPONENT, "name": PART_NAME,
-                                       "offset": {"type": "array", "minItems": 3, "maxItems": 3,
-                                                  "items": {"type": "number", "minimum": -8, "maximum": 8}}},
-                                      {"set": PART_SET}),
+                    "schema": _schema({"request_id": REQUEST_ID, "expected_revision": REVISION, "assembly": ASSEMBLY},
+                                      {"component": COMPONENT, "name": PART_NAME, "offset": OFFSET, "set": PART_SET,
+                                       "parts": {"type": "array", "minItems": 1, "maxItems": 16, "items": {
+                                           "type": "object", "additionalProperties": False,
+                                           "required": ["component", "name", "offset"],
+                                           "properties": {"component": COMPONENT, "name": PART_NAME, "offset": OFFSET,
+                                                          "set": PART_SET}}}}),
                     "uses": ["inspect", "edit", "validate", "export"], "topic": "construction"},
     "replace": {"listed": True, "purpose": "Exchange an instantiated part for another component; returns an edit result.",
                 "state": "experimental",
@@ -247,15 +253,15 @@ HELP = {
         "sidecar 0.3); \"knotwise\", inner section (each knot bounded by its own handles; 0.4); \"square\", end "
         "section (meets the mirror plane smoothly; 0.4)."),
     "construction": (
-        "instantiate adds one placeable component as a new part of an assembly, as one edit: {\"request_id\": ..., "
-        "\"expected_revision\": ..., \"assembly\": <a top-level object>, \"component\": <a class of the project>, "
-        "\"name\": <new part name>, \"offset\": [x, y, z] in metres from the assembly's frame, \"set\": [{\"param\": "
-        "..., \"value\": <source text>}] (at most 8)}. A placeable component is a public class of the project's entry "
-        "with parameters parent_frame (FrameRef) and offset (Vec3<Length>); the assembly's class is in the entry with "
-        "one object. The new part is \"<assembly>.<name>\" with its own identity; inspect and edit it like any part. A "
-        "value may name a parameter of the assembly's object, \"<object>.<parameter>\", so the part follows its edits. "
-        "A duplicate name, another kind, a stale revision or an invalid candidate is refused and changes nothing. The "
-        "part's other parameters keep their class defaults."),
+        "instantiate adds parts to an assembly as one edit: {\"request_id\", \"expected_revision\", \"assembly\": "
+        "<a top-level object>, \"parts\": [{\"component\", \"name\", \"offset\", \"set\"}] (1 to 16)}, or one part "
+        "with component, name, offset and set at the top. offset is [x, y, z] in metres or a source expression; a set "
+        "value is source text (at most 8 per part). Either may name a parameter of the assembly's object, "
+        "\"<object>.<parameter>\", so the part follows its edits. A component is placeable when it is a public class "
+        "of the entry with parent_frame (FrameRef) and offset (Vec3<Length>); components lists them with their "
+        "placement rule. Each new part is \"<assembly>.<name>\" with its own identity. One invalid part (a duplicate "
+        "name, a component that is not placeable, a wrong unit, invalid geometry) refuses the whole request, names "
+        "the part and changes nothing."),
     "materials": (
         "In a parametric-0.1 project each material is opaque with three factors: a base color rgba(r, g, b, 1), "
         "metallic and roughness from 0 to 1; open surfaces are double-sided. The set (color; metallic, roughness): "
