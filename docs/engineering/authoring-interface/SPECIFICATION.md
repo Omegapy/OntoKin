@@ -643,8 +643,11 @@ the revision's GLB (D8):
     quantity as a number with its unit;
 - `parts`: each part of a top-level object, as `{path, component, bindings, bounds}`: `bindings` maps each
   parameter that the occurrence initializes, `offset` included, to the source text of its value (for
-  example `{"offset": "vec3(0[m], 0[m], 0[m])", "length": "workbench.length"}`); `bounds` are the
-  part's six numbers (D8);
+  example `{"offset": "vec3(0.0[m], 0.0[m], 0.0[m])", "length": "workbench.length"}`): the part's own
+  initializers in the class (other than `parent_frame`), then those of the object, which take their place;
+  `bounds` are the part's six numbers (D8). Each instance of a keyed collection (`parts NAME: C for (key,
+  ...) in ...`) is a part of its own, with its path as inspection names it (for example
+  `exterior.wheels["front-left"]`) and the collection's component and initializers as source text;
 - `bounds`: `{unit: "mm", frame: "scene", state}`, where `state` is `ready`, or `not_ready` when the
   revision's GLB is not available within the wait of an accepted edit (10 s); then no part carries bounds,
   and no bounds of another revision are given.
@@ -654,14 +657,19 @@ than 160 characters is cut with `…` and `truncated: true`, as the field group 
 
 **Paging.** When the whole answer passes the result bound, it returns the head and objects with the
 largest first page of whole parts that fits and a `next_cursor`; the following pages, asked
-with the same arguments and the cursor, give every remaining part once.
+with the same arguments and the cursor, give the head without `objects` and every remaining part once,
+all of the same revision.
+
+**Reading.** The view reads the parsed entry; one inspection of the service that lists the revision's
+objects by identity, where the entry declares a keyed collection of parts; one inspection of the values of
+each top-level object that has derived members; and the bounds of the revision's GLB.
 
 **Example.** `{"operation": "design", "arguments": {}}` on the assembled workbench returns, abridged:
 `{"project": ..., "revision": "<accepted>", "profile": "parametric-0.1", "parts_total": ..., "objects": [{"name":
 "workbench", "class": "Workbench", "values": [{"name": "length", "path": "workbench.length", "source":
 "1600[mm]", "editable": true}, ...], "derived": [{"name": "leg_length", "source": "self.height -
 self.top_thickness", "value": "860[mm]"}, ...]}], "parts": [{"path": "workbench.top", "component": "Top",
-"bindings": {"offset": "vec3(0[m], 0[m], 0[m])", "length": "workbench.length", ...}, "bounds": [x0, y0,
+"bindings": {"offset": "vec3(0.0[m], 0.0[m], 0.0[m])", "length": "workbench.length", ...}, "bounds": [x0, y0,
 z0, x1, y1, z1]}, ...], "bounds": {"unit": "mm", "frame": "scene", "state": "ready"}}`.
 
 ### D3. The component view: `components`
@@ -913,3 +921,8 @@ Declared before the tests that check them, beside the table above, whose rows ke
   D8 named the mesh nodes of a part by an "`extras.ontokin` path", which the GLB does not carry; it names them
   by the node's name, which the exporters write as the part's path, while `extras.ontokin` carries the
   element identity. The bounds, their unit, frame and precision are unchanged.
+- **2026-12-06 (America/Denver), C286, during its implementation (TASK-006), before the design view's code.**
+  Section D2 says how a keyed collection's instances are parts (C277's static assembly has 99 parts of its
+  top-level object, 98 of them collection instances; its count of 103 is of meshes, among them the 8 parts
+  nested in its four wheel sets, which hold no mesh themselves), what the following pages hold, and what the
+  view reads; its example writes the offset as `instantiate` writes it, `vec3(0.0[m], 0.0[m], 0.0[m])`.
