@@ -811,9 +811,10 @@
         "TASK-015",
         "TASK-016"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/authoring-repair-c286/OWNER-DECISIONS.md"
+        "docs/engineering/authoring-repair-c286/OWNER-DECISIONS.md",
+        "docs/engineering/authoring-repair-c286/evidence/AUTHORIZATION.json"
       ],
       "planned_targets": [
         "docs/engineering/authoring-repair-c286/OWNER-DECISIONS.md"
@@ -826,7 +827,9 @@
         "git log for OWNER-DECISIONS.md against the time of the first launch in the ledger.",
         "The record read against the third acceptance line of REQ-012."
       ],
-      "evidence": []
+      "evidence": [
+        "OWNER-DECISIONS.md D1: the question asked at 2026-12-07T06:38:37Z through the client's question dialog, its two options and the owner's answer 'Authorize as stated (Recommended)' at 13:51:46Z, word for word from the session record. It names the model claude-opus-5-5, effort medium, the kept client 2.1.332 with its SHA-256, the limits of an attempt, 20 development, 30 after, 30 second-after attempts and 6 further launches, and the ceiling of 12,000,000 counted tokens; it states no figure in money. evidence/AUTHORIZATION.json carries the same numbers for the sequence script, which reads it from HEAD. Both are committed before any attempt of a model."
+      ]
     },
     {
       "id": "TASK-018",
@@ -1075,7 +1078,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-017: ask the owner for the authorization of the model attempts (DEC-010) and commit OWNER-DECISIONS.md and evidence/AUTHORIZATION.json before any attempt; then TASK-018, the development round, after a notice of its own.",
+  "next_action": "TASK-018: the development round, the ten practice cases once through 0.3 (run_sequence.py run --use development), after a notice to the owner in a message of its own; then repairs, at most ten further practice attempts, and TASK-019, the fixed candidate.",
   "scope_issue": {
     "number": 322,
     "url": "https://github.com/Omegapy/OntoKin/issues/322",
@@ -1115,7 +1118,8 @@
     "box_working_days": 2,
     "first_working_day": "2026-12-06",
     "working_days_used": [
-      "2026-12-06"
+      "2026-12-06",
+      "2026-12-07"
     ],
     "phase_estimates_hours": {
       "PHASE-001": 1,
@@ -1131,7 +1135,17 @@
     "result": null
   },
   "attempt_ledger": {
-    "authorized": null,
+    "authorized": {
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "client_version": "2.1.332",
+      "development_attempts": 20,
+      "after_attempts": 30,
+      "second_after_attempts": 30,
+      "further_launches": 6,
+      "ceiling_counted_tokens": 12000000,
+      "record": "docs/engineering/authoring-repair-c286/evidence/AUTHORIZATION.json"
+    },
     "after_measurement_planned": 30,
     "development_attempts_proposed": 20,
     "second_after_measurement_proposed": 30,
@@ -1146,6 +1160,12 @@
       "asked": "On 2026-12-06 (America/Denver), after the plan became ready at revision 3",
       "answer": "The owner's instruction '/goal execute Implementation_Plans/Plan_authoring-interface-repair-ontokin-author-0-3_2026-12-07_F8DC3C7B/PLAN.md', at 04:16:23Z on 2026-12-07 (21:16 America/Denver on 2026-12-06; the session record)",
       "record": "docs/workflow/tasks/C286/REQUIREMENTS.md"
+    },
+    {
+      "item": "Authorization of the model attempts (TASK-017, REQ-012, DEC-010)",
+      "asked": "2026-12-07T06:38:37Z (23:38 America/Denver on 2026-12-06), in one message through the client's question dialog, after the day-1 report",
+      "answer": "'Authorize as stated (Recommended)', at 2026-12-07T13:51:46Z (06:51 America/Denver; the session record)",
+      "record": "docs/engineering/authoring-repair-c286/OWNER-DECISIONS.md"
     }
   ],
   "blockers": [],
