@@ -616,9 +616,13 @@ Not listed by default, and what serves their purpose for a model:
 | `cancel` | The adapter's handling of `notifications/cancelled`, which forwards a cancellation of a running change to the service, unchanged |
 | `artifact` | `detail: true` on `design` and on a change gives the GLB and sidecar handles (D6); `preview` stays listed |
 
-The descriptions of the listed tools are short, the state prefix `[experimental]` is dropped from them, and
-the schemas keep every check of an argument that 0.2 makes. The card names the listed operations and no
-other; started with `--tools all`, the card names every operation.
+The descriptions of the listed tools are short and the state prefix `[experimental]` is dropped from them.
+The default listing shows each input schema in its lean form: its types, properties, items, enumerations and
+required arguments, without the bounds (lengths, counts, ranges and patterns) and without
+`additionalProperties`. The interface checks every call against the registry's whole schema, which keeps
+every check of an argument that 0.2 makes, and answers a failed check as 0.2 does (`invalid_arguments`, naming
+the argument and the bound); `--tools all` lists the whole schemas. The card names the listed operations and
+no other; started with `--tools all`, the card names every operation.
 
 ### D2. The design view: `design`
 
@@ -926,3 +930,10 @@ Declared before the tests that check them, beside the table above, whose rows ke
   top-level object, 98 of them collection instances; its count of 103 is of meshes, among them the 8 parts
   nested in its four wheel sets, which hold no mesh themselves), what the following pages hold, and what the
   view reads; its example writes the offset as `instantiate` writes it, `vec3(0.0[m], 0.0[m], 0.0[m])`.
+- **2026-12-06 (America/Denver), C286, during its implementation (TASK-009), before the lean schemas' code.**
+  Section D1 said that the listed schemas keep every check of 0.2; it now says that the default listing shows
+  each schema's lean form (types, properties, items, enumerations and required arguments) while the interface
+  checks every call against the whole schema, which keeps every check of 0.2. Reason: with the whole schemas,
+  the nine listed definitions measured 5,894 characters of compact JSON against 6,578 for 0.2's thirteen, and
+  most of their length was bounds that a call meets without reading them. No bound, refusal or outcome changes;
+  `--tools all` lists the whole schemas.
