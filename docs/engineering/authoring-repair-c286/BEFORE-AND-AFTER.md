@@ -151,8 +151,9 @@ candidate are the same: `39f57ea6`, with `ontokin/authoring` tree `8063d6fc`.
 
 ## How to recompute
 
-From the work checkout at a revision whose `ontokin/authoring` is the candidate's, with the raw records beside the
-clone:
+From a checkout at a revision whose `ontokin/authoring` is the candidate's, with the raw records beside the clone.
+The paths `../OntoKin-local/...` hold from the main clone. From a worktree under `OntoKin-worktrees`, write
+`../../OntoKin-local/...` instead, or give absolute paths:
 
 ```bash
 .venv/bin/python -I -B docs/engineering/authoring-repair-c286/checks/breakdown.py --ledger ../OntoKin-local/c286/run/LEDGER.json --attempts ../OntoKin-local/c286/attempts --use second --output ../OntoKin-local/c286/checks/breakdown-second.json
@@ -165,3 +166,14 @@ clone:
 For the first round, use `--use after` with `breakdown-after.json` and `--candidate
 docs/engineering/authoring-repair-c286/evidence/CANDIDATE-FIRST.json`, in a checkout whose `ontokin/authoring` is
 `edc05a91`'s. The tool definitions are counted in the checkout, and the script names a mismatch as a problem.
+
+Two fields differ from the committed files unless they are given:
+
+- **`measurement`** is the sentence passed with `--measurement`. Without it the field is `null`. The committed
+  AFTER.json and EXIT-MEASURE.json carry their sentence, and so do AFTER-FIRST.json and EXIT-MEASURE-FIRST.json.
+- **`ledger_counts`** is read from the ledger given. AFTER-FIRST.json was written when the ledger held 44
+  attempts, and `evidence/LEDGER-FIRST.json` is the byte copy of the ledger at that point. With the live ledger of
+  76 attempts, these counts differ.
+
+The separate review computed both rounds again in these two ways, and with code of its own. It found no other
+difference ([evidence/review/REVIEW.md](evidence/review/REVIEW.md)).

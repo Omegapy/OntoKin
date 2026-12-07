@@ -869,7 +869,9 @@ to read the new part's bindings: one asked `inspect` for the field group `parame
 
 Decided on 2026-12-07 (America/Denver) after C286's first after-measurement (A01 to A30 on the candidate
 `edc05a91`), before their code. That measurement missed the exit measure on construction alone: the median of
-its six construction attempts was 46,402 counted tokens against a limit of 40,659. Under the plan's DEC-013 it
+its six construction attempts was 46,402 counted tokens against a limit of 40,659. (Its figures are an engineering
+measurement on development cases that the interface was tuned on; they state no advantage of either route and no
+outcome of C284's frozen rule.) Under the plan's DEC-013 it
 becomes a development measurement, and the exit measure is applied to a second after-measurement on the
 repaired candidate. Each repair removes a request that every construction attempt, or most of them, spent. A
 construction attempt made five to seven requests, and the ideal is four: the card, then `design` with

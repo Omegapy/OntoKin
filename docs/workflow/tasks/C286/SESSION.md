@@ -20,8 +20,13 @@
 ## Work
 
 - Done: TASK-001 to TASK-021. The specification's entry for 0.3 and its sections D1 to D12 were each committed
-  before their code. The changes are in `ontokin/authoring/` only. The owner's authorization of the model attempts
-  was recorded before any attempt (539dd832).
+  before their code, with one exception that the specification states: the rule of D1 that a next step names only
+  listed operations (1341aed3) was written about 36 minutes after the code that already followed it (081e4b07). The
+  changes are in `ontokin/authoring/` only. The owner's authorization of the model attempts was recorded before any
+  attempt (539dd832).
+- Every figure of a measurement below is an engineering measurement on development cases that the interface was
+  tuned on (C284's spent variants, run before by C285). The figures state no advantage of either route and no
+  outcome of C284's frozen rule.
 - The first after-measurement, A01 to A30 on edc05a91, missed the exit measure on construction (46,402 against
   40,659) and is a development measurement. D12 (e0a8da8d, then de223570) and D15 and D16 followed. The new candidate
   39f57ea6's checks show no new or worsened failure.
