@@ -38,10 +38,11 @@ counts the effort of running this scope, apart from what a model attempt consume
 | E003 | specification | 2026-12-07T04:21:55Z | 2026-12-07T04:29:48Z | 7.9 | Director | The section Version 0.3 of the interface specification and its dated Changes entry; commit c0899160, pushed (TASK-003) | End: the commit time |
 | E004 | implementation | 2026-12-07T04:34:20Z | 2026-12-07T05:05:24Z | 31.1 | Director | TASK-004 to TASK-009: identifier and listings, part bounds, the design view, the component view, several parts in one change, the lean tool set; commits d974cbd5 to 32f19798, pushed | Mixes in three specification clarifications made before their code (bd0ed557, 748b554f, 02ad9c60: a few minutes each, not timed apart) and the analysis records BOUNDS.json and TOOLS.json. Start: the records commit e7e31f68; end: the clock after the push of 32f19798 |
 | E005 | implementation | 2026-12-07T05:05:24Z | 2026-12-07T05:47:30Z | 42.1 | Director | TASK-010 to TASK-012 and the adapter's next steps under D1: fitted pages and short cursors, short change results with bounds and literal_form, help examples from the open project, the user guide; commits 9c635a0f to 8a56ca63, pushed | Mixes in two specification entries made before their code (9c635a0f, 1341aed3) and the new protocol cases of the changing operations. Start: the end of E004; end: the clock after the push of 8a56ca63 |
+| E006 | programs | 2026-12-07T05:47:30Z | 2026-12-07T06:38:06Z | 50.6 | Director | TASK-013 to TASK-016: the check programs, the runner, the sequence script and the breakdown kinds; the focused subset with the pinned Blender (two runs), the protocol cases counted, the twenty references, the car's five exercises, the runner record; three parametric tests made to follow 0.3; commits a47b1a68 and add88b89 | Machine time of the focused runs (about 24 minutes each) overlaps the work. Start: the end of E005; end: the clock before the commit of the evidence |
 
 Totals in minutes, by category (computed from the entries):
 
 | specification | implementation | programs | run | analysis | review | records-and-administration | All |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 7.9 | 73.2 | 0.0 | 0.0 | 10.3 | 0.0 | 5.5 | 96.9 |
+| 7.9 | 73.2 | 50.6 | 0.0 | 10.3 | 0.0 | 5.5 | 147.5 |
 <!-- effort-table:end -->

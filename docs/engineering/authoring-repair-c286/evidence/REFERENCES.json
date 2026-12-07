@@ -1,0 +1,1243 @@
+{
+ "record": "C286 TASK-014: scripted references of the twenty development cases through ontokin.author/0.3",
+ "note": "A scripted client, no model. Engineering figures of a reference, not of a model.",
+ "code_revision": "a47b1a6827d105ef0b212d854dce54e54c858524",
+ "uncommitted_at_run": [
+  "?? docs/engineering/authoring-repair-c286/evidence/CAR-EXERCISES.json",
+  "?? docs/engineering/authoring-repair-c286/evidence/REFERENCES.json",
+  "?? docs/engineering/authoring-repair-c286/evidence/RUNNER-TESTS.json"
+ ],
+ "interface": "ontokin.author/0.3",
+ "interface_code_sha256": "sha256:89e75077fd6b87a4490f155fbae13a4fb65492d5880f22fb5416c53c352d8f26",
+ "c284_tree": "221ce353850bb2e4cbcd4edc519843da85774864",
+ "started_utc": "2026-12-07T06:13:37Z",
+ "ended_utc": "2026-12-07T06:14:03Z",
+ "scorer": "c284-scorer/1",
+ "files_sha256": {
+  "docs/engineering/authoring-repair-c286/checks/run_references.py": "20b36d7aea6e5cd6fe1500a4a7e62e50191c172e205726331bd502fcfc7ac84e",
+  "docs/engineering/authoring-repair-c286/checks/reference.py": "eebdac71136fa46eed3ccd8f3430cd7adde16ce19a14a52e9614bc372ea33dc2",
+  "docs/engineering/route-comparison-c284/scorer/practice_examples.py": "bbe8e410a6dad14c8c21937df28bbec8548298d288f906f8739e94d3e7c5d7ba",
+  "docs/engineering/route-comparison-c284/scorer/scorer.py": "bfd009b7d68e39c5353200e6f9a9e349b50147280223a32d8c88372549f95701",
+  "docs/engineering/route-comparison-c284/scorer/glb_reader.py": "104df6770c99b314602e88cf3b90a15840d04f04d8868b8c08b36a7a1a107e09",
+  "docs/engineering/route-comparison-c284/runner/run_attempt.py": "29897c4cf6024f6bc49deecd4b8cb7cc785dd1c7a5e6ed64b35413268b9bc7c7",
+  "docs/engineering/route-comparison-c284/routes/ontokin/reference.py": "fa8ce09e1b2f78e41fbd105fd3a6fcf953cf9706511eb72de5384d59fc27bda2",
+  "docs/engineering/route-comparison-c284/assemblies/geometry.py": "468450455f6893d7a02b6107c1d3750f24a82e9ebe1f6b02e69b527188fa2834",
+  "docs/engineering/route-comparison-c284/MANIFEST.json": "266403bcdc730f2fc76b21499db50c31d103e5a260f571129bd6faaed43fff88"
+ },
+ "command": "TMPDIR=... .venv/bin/python -B docs/engineering/authoring-repair-c286/checks/run_references.py --out ../OntoKin-local/c286/references-N --record docs/engineering/authoring-repair-c286/evidence/REFERENCES.json",
+ "results": "outside every checkout, under the run's --out directory",
+ "cases": 20,
+ "all_passed": true,
+ "failed": [],
+ "rows": [
+  {
+   "task": "WB-P1",
+   "set": "practice",
+   "assembly": "workbench",
+   "kind": "construction",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "outcomes": [
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 3,
+   "reads": 2,
+   "changes": 1,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 1755,
+     "elapsed_s": 0.173
+    },
+    {
+     "tool": "components",
+     "is_error": false,
+     "result_bytes": 3269,
+     "elapsed_s": 0.016
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false,
+     "result_bytes": 1236,
+     "elapsed_s": 0.249
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "instantiate",
+     "bytes": 1236,
+     "changed_parts": 5
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 1.4e-05,
+   "accepted_states": 2,
+   "seconds": 0.81,
+   "output": "ontokin/WB-P1"
+  },
+  {
+   "task": "WB-P2",
+   "set": "practice",
+   "assembly": "workbench",
+   "kind": "local-edit",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "outcomes": [
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 2,
+   "reads": 1,
+   "changes": 1,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 4800,
+     "elapsed_s": 0.29
+    },
+    {
+     "tool": "edit",
+     "is_error": false,
+     "result_bytes": 516,
+     "elapsed_s": 0.431
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "edit",
+     "bytes": 516,
+     "changed_parts": 1
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 1.4e-05,
+   "accepted_states": 2,
+   "seconds": 0.96,
+   "output": "ontokin/WB-P2"
+  },
+  {
+   "task": "WB-P3",
+   "set": "practice",
+   "assembly": "workbench",
+   "kind": "dependent-change",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "outcomes": [
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 2,
+   "reads": 1,
+   "changes": 1,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 4800,
+     "elapsed_s": 0.308
+    },
+    {
+     "tool": "edit",
+     "is_error": false,
+     "result_bytes": 1348,
+     "elapsed_s": 0.473
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "edit",
+     "bytes": 1348,
+     "changed_parts": 9
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 2.1e-05,
+   "accepted_states": 2,
+   "seconds": 1.03,
+   "output": "ontokin/WB-P3"
+  },
+  {
+   "task": "WB-P4",
+   "set": "practice",
+   "assembly": "workbench",
+   "kind": "replacement",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "outcomes": [
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 3,
+   "reads": 2,
+   "changes": 1,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 4800,
+     "elapsed_s": 0.291
+    },
+    {
+     "tool": "components",
+     "is_error": false,
+     "result_bytes": 3269,
+     "elapsed_s": 0.018
+    },
+    {
+     "tool": "replace",
+     "is_error": false,
+     "result_bytes": 891,
+     "elapsed_s": 0.394
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "replace",
+     "bytes": 891,
+     "changed_parts": 2
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 1.4e-05,
+   "accepted_states": 2,
+   "seconds": 0.95,
+   "output": "ontokin/WB-P4"
+  },
+  {
+   "task": "WB-P5",
+   "set": "practice",
+   "assembly": "workbench",
+   "kind": "recovery",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "outcomes": [
+    {
+     "expected": "refused",
+     "outcome": "refused",
+     "as_expected": true
+    },
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 3,
+   "reads": 1,
+   "changes": 2,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 4800,
+     "elapsed_s": 0.288
+    },
+    {
+     "tool": "edit",
+     "is_error": false,
+     "result_bytes": 1038,
+     "elapsed_s": 0.207
+    },
+    {
+     "tool": "edit",
+     "is_error": false,
+     "result_bytes": 515,
+     "elapsed_s": 0.426
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "edit",
+     "bytes": 515,
+     "changed_parts": 1
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 1.4e-05,
+   "accepted_states": 2,
+   "seconds": 1.17,
+   "output": "ontokin/WB-P5"
+  },
+  {
+   "task": "LP-P1",
+   "set": "practice",
+   "assembly": "lamp-post",
+   "kind": "construction",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "outcomes": [
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 3,
+   "reads": 2,
+   "changes": 1,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 1562,
+     "elapsed_s": 0.132
+    },
+    {
+     "tool": "components",
+     "is_error": false,
+     "result_bytes": 2194,
+     "elapsed_s": 0.01
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false,
+     "result_bytes": 1019,
+     "elapsed_s": 0.417
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "instantiate",
+     "bytes": 1019,
+     "changed_parts": 4
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 2.4e-05,
+   "accepted_states": 2,
+   "seconds": 0.74,
+   "output": "ontokin/LP-P1"
+  },
+  {
+   "task": "LP-P2",
+   "set": "practice",
+   "assembly": "lamp-post",
+   "kind": "local-edit",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "outcomes": [
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 2,
+   "reads": 1,
+   "changes": 1,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 3183,
+     "elapsed_s": 0.587
+    },
+    {
+     "tool": "edit",
+     "is_error": false,
+     "result_bytes": 510,
+     "elapsed_s": 0.608
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "edit",
+     "bytes": 510,
+     "changed_parts": 1
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 2.4e-05,
+   "accepted_states": 2,
+   "seconds": 1.42,
+   "output": "ontokin/LP-P2"
+  },
+  {
+   "task": "LP-P3",
+   "set": "practice",
+   "assembly": "lamp-post",
+   "kind": "dependent-change",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "outcomes": [
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 2,
+   "reads": 1,
+   "changes": 1,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 3183,
+     "elapsed_s": 0.586
+    },
+    {
+     "tool": "edit",
+     "is_error": false,
+     "result_bytes": 741,
+     "elapsed_s": 0.563
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "edit",
+     "bytes": 741,
+     "changed_parts": 3
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 1.2e-05,
+   "accepted_states": 2,
+   "seconds": 1.38,
+   "output": "ontokin/LP-P3"
+  },
+  {
+   "task": "LP-P4",
+   "set": "practice",
+   "assembly": "lamp-post",
+   "kind": "replacement",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "outcomes": [
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 3,
+   "reads": 2,
+   "changes": 1,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 3183,
+     "elapsed_s": 0.588
+    },
+    {
+     "tool": "components",
+     "is_error": false,
+     "result_bytes": 2194,
+     "elapsed_s": 0.012
+    },
+    {
+     "tool": "replace",
+     "is_error": false,
+     "result_bytes": 880,
+     "elapsed_s": 0.538
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "replace",
+     "bytes": 880,
+     "changed_parts": 2
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 2.4e-05,
+   "accepted_states": 2,
+   "seconds": 1.37,
+   "output": "ontokin/LP-P4"
+  },
+  {
+   "task": "LP-P5",
+   "set": "practice",
+   "assembly": "lamp-post",
+   "kind": "recovery",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "outcomes": [
+    {
+     "expected": "refused",
+     "outcome": "refused",
+     "as_expected": true
+    },
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 3,
+   "reads": 1,
+   "changes": 2,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 3183,
+     "elapsed_s": 0.591
+    },
+    {
+     "tool": "edit",
+     "is_error": false,
+     "result_bytes": 1040,
+     "elapsed_s": 0.13
+    },
+    {
+     "tool": "edit",
+     "is_error": false,
+     "result_bytes": 736,
+     "elapsed_s": 0.585
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "edit",
+     "bytes": 736,
+     "changed_parts": 3
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 2.4e-05,
+   "accepted_states": 2,
+   "seconds": 1.54,
+   "output": "ontokin/LP-P5"
+  },
+  {
+   "task": "WB-S1",
+   "set": "scored",
+   "assembly": "workbench",
+   "kind": "construction",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "outcomes": [
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 3,
+   "reads": 2,
+   "changes": 1,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 1755,
+     "elapsed_s": 0.174
+    },
+    {
+     "tool": "components",
+     "is_error": false,
+     "result_bytes": 3269,
+     "elapsed_s": 0.015
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false,
+     "result_bytes": 1436,
+     "elapsed_s": 0.287
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "instantiate",
+     "bytes": 1436,
+     "changed_parts": 6
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 1.4e-05,
+   "accepted_states": 2,
+   "seconds": 0.68,
+   "output": "ontokin/WB-S1"
+  },
+  {
+   "task": "WB-S2",
+   "set": "scored",
+   "assembly": "workbench",
+   "kind": "local-edit",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "outcomes": [
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 2,
+   "reads": 1,
+   "changes": 1,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 4800,
+     "elapsed_s": 0.316
+    },
+    {
+     "tool": "edit",
+     "is_error": false,
+     "result_bytes": 824,
+     "elapsed_s": 0.47
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "edit",
+     "bytes": 824,
+     "changed_parts": 4
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 1.4e-05,
+   "accepted_states": 2,
+   "seconds": 1.06,
+   "output": "ontokin/WB-S2"
+  },
+  {
+   "task": "WB-S3",
+   "set": "scored",
+   "assembly": "workbench",
+   "kind": "dependent-change",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "outcomes": [
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 2,
+   "reads": 1,
+   "changes": 1,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 4800,
+     "elapsed_s": 0.318
+    },
+    {
+     "tool": "edit",
+     "is_error": false,
+     "result_bytes": 1442,
+     "elapsed_s": 0.474
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "edit",
+     "bytes": 1442,
+     "changed_parts": 9
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 1.4e-05,
+   "accepted_states": 2,
+   "seconds": 1.06,
+   "output": "ontokin/WB-S3"
+  },
+  {
+   "task": "WB-S4",
+   "set": "scored",
+   "assembly": "workbench",
+   "kind": "replacement",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "outcomes": [
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 3,
+   "reads": 2,
+   "changes": 1,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 4800,
+     "elapsed_s": 0.316
+    },
+    {
+     "tool": "components",
+     "is_error": false,
+     "result_bytes": 3269,
+     "elapsed_s": 0.019
+    },
+    {
+     "tool": "replace",
+     "is_error": false,
+     "result_bytes": 891,
+     "elapsed_s": 0.432
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "replace",
+     "bytes": 891,
+     "changed_parts": 2
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 1.4e-05,
+   "accepted_states": 2,
+   "seconds": 1.04,
+   "output": "ontokin/WB-S4"
+  },
+  {
+   "task": "WB-S5",
+   "set": "scored",
+   "assembly": "workbench",
+   "kind": "recovery",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "outcomes": [
+    {
+     "expected": "refused",
+     "outcome": "refused",
+     "as_expected": true
+    },
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 3,
+   "reads": 1,
+   "changes": 2,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 4800,
+     "elapsed_s": 0.315
+    },
+    {
+     "tool": "edit",
+     "is_error": false,
+     "result_bytes": 1036,
+     "elapsed_s": 0.217
+    },
+    {
+     "tool": "edit",
+     "is_error": false,
+     "result_bytes": 1362,
+     "elapsed_s": 0.474
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "edit",
+     "bytes": 1362,
+     "changed_parts": 9
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 1.2e-05,
+   "accepted_states": 2,
+   "seconds": 1.28,
+   "output": "ontokin/WB-S5"
+  },
+  {
+   "task": "LP-S1",
+   "set": "scored",
+   "assembly": "lamp-post",
+   "kind": "construction",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "outcomes": [
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 3,
+   "reads": 2,
+   "changes": 1,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 1562,
+     "elapsed_s": 0.146
+    },
+    {
+     "tool": "components",
+     "is_error": false,
+     "result_bytes": 2194,
+     "elapsed_s": 0.011
+    },
+    {
+     "tool": "instantiate",
+     "is_error": false,
+     "result_bytes": 1245,
+     "elapsed_s": 0.432
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "instantiate",
+     "bytes": 1245,
+     "changed_parts": 5
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 2.4e-05,
+   "accepted_states": 2,
+   "seconds": 0.78,
+   "output": "ontokin/LP-S1"
+  },
+  {
+   "task": "LP-S2",
+   "set": "scored",
+   "assembly": "lamp-post",
+   "kind": "local-edit",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "outcomes": [
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 2,
+   "reads": 1,
+   "changes": 1,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 3183,
+     "elapsed_s": 0.594
+    },
+    {
+     "tool": "edit",
+     "is_error": false,
+     "result_bytes": 738,
+     "elapsed_s": 0.584
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "edit",
+     "bytes": 738,
+     "changed_parts": 3
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 2.4e-05,
+   "accepted_states": 2,
+   "seconds": 1.41,
+   "output": "ontokin/LP-S2"
+  },
+  {
+   "task": "LP-S3",
+   "set": "scored",
+   "assembly": "lamp-post",
+   "kind": "dependent-change",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "outcomes": [
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 2,
+   "reads": 1,
+   "changes": 1,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 3183,
+     "elapsed_s": 0.591
+    },
+    {
+     "tool": "edit",
+     "is_error": false,
+     "result_bytes": 940,
+     "elapsed_s": 0.581
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "edit",
+     "bytes": 940,
+     "changed_parts": 5
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 9.5e-05,
+   "accepted_states": 2,
+   "seconds": 1.4,
+   "output": "ontokin/LP-S3"
+  },
+  {
+   "task": "LP-S4",
+   "set": "scored",
+   "assembly": "lamp-post",
+   "kind": "replacement",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "not applicable"
+   },
+   "mechanism": null,
+   "outcomes": [
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 3,
+   "reads": 2,
+   "changes": 1,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 3183,
+     "elapsed_s": 0.589
+    },
+    {
+     "tool": "components",
+     "is_error": false,
+     "result_bytes": 2194,
+     "elapsed_s": 0.013
+    },
+    {
+     "tool": "replace",
+     "is_error": false,
+     "result_bytes": 869,
+     "elapsed_s": 0.542
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "replace",
+     "bytes": 869,
+     "changed_parts": 2
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 2.4e-05,
+   "accepted_states": 2,
+   "seconds": 1.37,
+   "output": "ontokin/LP-S4"
+  },
+  {
+   "task": "LP-S5",
+   "set": "scored",
+   "assembly": "lamp-post",
+   "kind": "recovery",
+   "passed": true,
+   "verdicts": {
+    "correctness": "pass",
+    "geometry": "pass",
+    "identity": "pass",
+    "recovery": "pass"
+   },
+   "mechanism": "route",
+   "outcomes": [
+    {
+     "expected": "refused",
+     "outcome": "refused",
+     "as_expected": true
+    },
+    {
+     "expected": "accepted",
+     "outcome": "accepted",
+     "as_expected": true
+    }
+   ],
+   "calls": 3,
+   "reads": 1,
+   "changes": 2,
+   "other": 0,
+   "discover": 0,
+   "preview": 0,
+   "requests": [
+    {
+     "tool": "design",
+     "is_error": false,
+     "result_bytes": 3183,
+     "elapsed_s": 0.589
+    },
+    {
+     "tool": "edit",
+     "is_error": false,
+     "result_bytes": 1039,
+     "elapsed_s": 0.127
+    },
+    {
+     "tool": "edit",
+     "is_error": false,
+     "result_bytes": 507,
+     "elapsed_s": 0.578
+    }
+   ],
+   "accepted_change_results": [
+    {
+     "tool": "edit",
+     "bytes": 507,
+     "changed_parts": 1
+    }
+   ],
+   "findings": {},
+   "missing_or_inconclusive": {},
+   "largest_bounds_difference_mm": 2.4e-05,
+   "accepted_states": 2,
+   "seconds": 1.52,
+   "output": "ontokin/LP-S5"
+  }
+ ],
+ "displaced": {
+  "case": "displaced",
+  "start": "WB-P1",
+  "outcome": "accepted",
+  "part": "workbench.top",
+  "bounds_in_result_mm": [
+   -800.0,
+   960.0,
+   -350.0,
+   800.0,
+   1000.0,
+   350.0
+  ],
+  "declared_bounds_mm": [
+   -800.0,
+   860.0,
+   -350.0,
+   800.0,
+   900.0,
+   350.0
+  ],
+  "difference_mm": [
+   0.0,
+   100.0,
+   0.0,
+   0.0,
+   100.0,
+   0.0
+  ],
+  "shown_without_preview": true,
+  "passed": true,
+  "calls": [
+   "design",
+   "components",
+   "instantiate"
+  ]
+ }
+}

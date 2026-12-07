@@ -1,0 +1,155 @@
+{
+ "record": "C286 TASK-016: the scope's runner, sequence script and breakdown, tested without a model",
+ "note": "Stand-ins for the client and for the runner; no model is called.",
+ "code_revision": "a47b1a6827d105ef0b212d854dce54e54c858524",
+ "uncommitted_at_run": [
+  "?? docs/engineering/authoring-repair-c286/evidence/CAR-EXERCISES.json",
+  "?? docs/engineering/authoring-repair-c286/evidence/REFERENCES.json",
+  "?? docs/engineering/authoring-repair-c286/evidence/RUNNER-TESTS.json"
+ ],
+ "started_utc": "2026-12-07T06:14:03Z",
+ "seconds": 18.8,
+ "tests": {
+  "command": "cd docs/engineering/authoring-repair-c286/runner && TMPDIR=... ../../../../.venv/bin/python -B -m unittest -v test_runner.py",
+  "exit": 0,
+  "summary_line": "Ran 35 tests in 18.523s",
+  "passed": 35,
+  "skipped": [],
+  "not_passed": [],
+  "cases": {
+   "Parsing.test_calls_pair_each_tool_use_with_its_result": "ok",
+   "Parsing.test_ontokin_revisions_follow_the_request_order": "ok",
+   "Parsing.test_scrub_replaces_the_home_directory_and_the_user": "ok",
+   "Parsing.test_usage_without_a_result_event_is_summed_once_per_message": "ok",
+   "Runner.test_a_client_that_ends_without_success_is_client_error": "ok",
+   "Runner.test_a_fault_of_the_runner_after_the_start_is_runner_error": "ok",
+   "Runner.test_a_finished_attempt_over_a_token_ceiling_is_ceiling_exceeded": "ok",
+   "Runner.test_a_practice_case_is_refused_for_the_after_measurement": "ok",
+   "Runner.test_a_spent_variant_is_refused_for_a_development_attempt": "ok",
+   "Runner.test_a_tool_or_server_besides_the_routes_is_listed": "ok",
+   "Runner.test_changed_starting_source_is_refused": "ok",
+   "Runner.test_changed_statement_is_refused": "ok",
+   "Runner.test_dry_run_records_the_command_the_inputs_and_the_interface": "ok",
+   "Runner.test_each_call_is_capped_at_the_attempts_output_limit": "ok",
+   "Runner.test_every_end_is_one_of_the_protocols": "ok",
+   "Runner.test_limit_above_the_ceiling_is_refused": "ok",
+   "Runner.test_only_the_ontokin_route_is_served": "ok",
+   "Runner.test_output_inside_the_checkout_is_refused": "ok",
+   "Runner.test_scored_state_of_the_edit_is_the_requested_one": "ok",
+   "Runner.test_scripted_attempt_is_recorded_completely": "ok",
+   "Runner.test_the_after_measurement_needs_the_candidates_identity": "ok",
+   "Runner.test_time_limit_stops_the_attempt": "ok",
+   "Runner.test_tool_call_limit_stops_the_attempt": "ok",
+   "Runner.test_unauthorized_client_version_is_refused": "ok",
+   "SequenceScript.test_a_launch_that_started_no_attempt_uses_a_further_launch": "ok",
+   "SequenceScript.test_a_resume_needs_the_owners_decision_and_never_runs_a_started_attempt_again": "ok",
+   "SequenceScript.test_a_second_after_measurement_follows_a_first": "ok",
+   "SequenceScript.test_does_not_stop_at_the_limits_of_an_attempt": "ok",
+   "SequenceScript.test_nothing_starts_without_the_owners_authorization": "ok",
+   "SequenceScript.test_refuses_another_client_and_needs_test_mode_for_test_options": "ok",
+   "SequenceScript.test_stops_at_client_error_runner_error_a_refusal_another_tool_and_a_copy_that_disagrees": "ok",
+   "SequenceScript.test_stops_at_the_authorized_number_and_at_the_ceiling_of_counted_tokens": "ok",
+   "SequenceScript.test_stops_at_the_stop_file_after_the_attempt_in_progress": "ok",
+   "SequenceScript.test_the_after_measurement_follows_the_pilot_order_on_the_candidate": "ok",
+   "SequenceScript.test_the_development_round_runs_the_ten_practice_cases_in_order_with_only_the_named_options": "ok"
+  }
+ },
+ "breakdown_on_c285": {
+  "command": ".venv/bin/python -I -B docs/engineering/authoring-repair-c286/checks/breakdown.py --ledger docs/engineering/measured-pilot-c285/evidence/LEDGER.json --attempts ../OntoKin-local/c285/attempts --use measured --output ../OntoKin-local/c286/runs/<this log's stem>-breakdown-on-c285.json",
+  "exit": 0,
+  "attempts": 60,
+  "c285_breakdown_sha256": "f90bec60fa2eb62a0474c1e8aa029eea360c191a47aae09d55cdb454e75c1a65",
+  "c285_breakdown_sha256_in_before": "f90bec60fa2eb62a0474c1e8aa029eea360c191a47aae09d55cdb454e75c1a65",
+  "rows_equal": true,
+  "by_route_equal": true,
+  "by_route_and_task_kind_equal": true
+ },
+ "sources_keep_their_bytes_against_the_base": {
+  "docs/engineering/route-comparison-c284/runner/run_attempt.py": true,
+  "docs/engineering/route-comparison-c284/runner/test_run_attempt.py": true,
+  "docs/engineering/measured-pilot-c285/driver/run_sequence.py": true,
+  "docs/engineering/measured-pilot-c285/checks/breakdown.py": true
+ },
+ "c284_tree": "221ce353850bb2e4cbcd4edc519843da85774864",
+ "c285_tree": "67d92a32295e07e3e6d1098fcd3cd0ff2bcc987e",
+ "c284_tree_at_base": "221ce353850bb2e4cbcd4edc519843da85774864",
+ "c285_tree_at_base": "67d92a32295e07e3e6d1098fcd3cd0ff2bcc987e",
+ "differences": {
+  "runner": [
+   "Paths: the manifest, the starting states, the statements, the system text, the assemblies and the scorer are read from C284's directory, read only; the runner lies in the scope's directory.",
+   "The OntoKin route only (ROUTES = ('ontokin',)): the Blender/Python route's preparation, served document, closure check and state collection are removed; this scope starts no attempt of that route.",
+   "The interface's identity (ontokin.author/0.3, interface_code_sha256 and the tools listed by default) is recorded in place of the check of the frozen served hash (FROZEN_SERVED_SHA256, C283's interface_freeze).",
+   "--use development|after in place of --measured and --freeze: a development attempt admits a practice case, an attempt of the after-measurement a spent variant and needs --candidate (CANDIDATE.json), whose interface and code identity must equal the current ones; the freeze record's identity comparison is removed.",
+   "The allowed tools are the nine of 0.3's default listing (registry.operations('model')) in place of C284's thirteen (OK_TOOLS).",
+   "The schemas of given.json, ATTEMPT-RECORD.json, VERDICTS.json and SECOND-COPY.json are ontokin.c286.*, and given.json and the record carry 'use' (and 'measured', true for an attempt of the after-measurement).",
+   "The module's description."
+  ],
+  "runner_kept": [
+   "The client's command line (argv), its environment and the output cap of each call, the system text and the statement as the only input, the limits of each kind and their checks, the run loop, the pairing of calls and results, the usage, the causes of the end, the scorer's verdicts (C284's scorer, unchanged), the collection of the accepted states, the second copy and the labels that replace the home directory and the user name are C284's, unchanged."
+  ],
+  "runner_tests": [
+   "The OntoKin route only; the stand-in client reads design in place of state, which 0.3 does not list.",
+   "The dry run checks the interface's identity, the default listing and the allowed tools in place of the served hash, and that the adapter is the worktree's in its default listing.",
+   "New refusals: a spent variant for a development attempt, a practice case for the after-measurement, an attempt of the after-measurement without the candidate's record or with another code identity, and the Blender route; an attempt with the candidate's identity is prepared. The freeze record's tests are removed.",
+   "A changed system text is refused (C284 tested a changed statement and starting source).",
+   "The sequence script's tests (SequenceScript), with a stand-in for the runner."
+  ],
+  "sequence": [
+   "The authorized numbers and the ceiling are read from the committed record evidence/AUTHORIZATION.json (TASK-017), which must be in HEAD as it stands; without it, or with authorized: false, nothing starts. init takes no numbers.",
+   "Uses: development (the ten practice cases in the manifest's order once, or those given with --only as new slots, D01 onwards), after (C284's pilot order for the OntoKin route: three rounds over the ten spent variants, A01 to A30) and a second after-measurement (--second, B01 onwards), which follows a first.",
+   "No freeze check and no SHA-256 of the pilot plan's sequence (the scope builds no freeze); before a launch it requires a checkout with no tracked change, the kept client's SHA-256 named by the authorization and, for the after-measurement, the candidate's record.",
+   "Stops added: the authorized number of the use, the further launches used up (each launch that started no attempt uses one) and the ceiling of counted tokens over every started attempt of the scope.",
+   "The runner is the scope's, started with --use and, for the after-measurement, --candidate; the launch-check subcommand is removed.",
+   "The ledger's schema (ontokin.c286.ledger/1), its counts by use and its record of the preflights.",
+   "The module's description."
+  ],
+  "sequence_kept": [
+   "Each launch is written to the ledger before it starts and completed from the runner's exit status and the attempt's record; the stops at client_error and runner_error, at a refused launch, at a runner that ends without a record, at a tool or server besides the route's, at a second copy that disagrees, at the stop file, at the time given and at a signal; no stop at time_limit, tool_call_limit or ceiling_exceeded; a launch that started no attempt; the resume by the owner's decision at the first slot that has not started; the comparison of the second copy; the line printed for each launch."
+  ],
+  "breakdown": "BREAKDOWN-KINDS.md, section 'Differences from C285's breakdown'."
+ },
+ "diffs": {
+  "runner": {
+   "source": "docs/engineering/route-comparison-c284/runner/run_attempt.py",
+   "copy": "docs/engineering/authoring-repair-c286/runner/run_attempt.py",
+   "source_sha256": "29897c4cf6024f6bc49deecd4b8cb7cc785dd1c7a5e6ed64b35413268b9bc7c7",
+   "copy_sha256": "f7a67acfc0f4b1ed444f9e2ebb94fd9b276ab34bef9044a2a28b40ee12b7314c",
+   "lines_removed": 143,
+   "lines_added": 86,
+   "source_lines": 678,
+   "copy_lines": 621
+  },
+  "runner_tests": {
+   "source": "docs/engineering/route-comparison-c284/runner/test_run_attempt.py",
+   "copy": "docs/engineering/authoring-repair-c286/runner/test_runner.py",
+   "source_sha256": "eee656489f0003818df162387af680625e0211f90153c9e1e564d198cd856bb3",
+   "copy_sha256": "22e644b8ec0ac7c45367b7fda849c7460629762828707901b1c02d190c337ecd",
+   "lines_removed": 87,
+   "lines_added": 332,
+   "source_lines": 417,
+   "copy_lines": 662
+  },
+  "sequence": {
+   "source": "docs/engineering/measured-pilot-c285/driver/run_sequence.py",
+   "copy": "docs/engineering/authoring-repair-c286/runner/run_sequence.py",
+   "source_sha256": "2a62b6911c6bcde651cc27acca40830427b534acf8c1e98c0f6164f20909d195",
+   "copy_sha256": "bc01460d244ce6e14a09f6c4bd2573491eafce27ef67c1af75ded19e030308d4",
+   "lines_removed": 203,
+   "lines_added": 188,
+   "source_lines": 493,
+   "copy_lines": 478
+  },
+  "breakdown": {
+   "source": "docs/engineering/measured-pilot-c285/checks/breakdown.py",
+   "copy": "docs/engineering/authoring-repair-c286/checks/breakdown.py",
+   "source_sha256": "7e73719179aa7e6f90c79b6f3e3a43d347cdf318cfb654c5e63e77d6b2e784e1",
+   "copy_sha256": "898075b0568b0afa146481b123711cd524ef56e3e68194da45d3107bc66dead2",
+   "lines_removed": 12,
+   "lines_added": 20,
+   "source_lines": 167,
+   "copy_lines": 175
+  }
+ },
+ "breakdown_kinds": "BREAKDOWN-KINDS.md",
+ "passed": true
+}
