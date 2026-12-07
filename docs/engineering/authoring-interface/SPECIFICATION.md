@@ -820,6 +820,35 @@ Declared before the tests that check them, beside the table above, whose rows ke
 | Precision of a part's bounds | 0.1 mm (agreement with C284's scorer within 0.5 mm) |
 | Listed operations (default listing) | 9 |
 
+### D11. Repairs of the development round
+
+Decided on 2026-12-07 (America/Denver) after C286's development round (TASK-018: the ten practice cases once
+through 0.3; development figures, which enter no exit figure), before their code. Each removes a request that
+the round's two replacement attempts spent; a model's request costs about its whole context again.
+
+1. **The rules of `replace` in its purpose.** The purpose of `replace` in the registry, which is both its row
+   of the card and its tool description, states its rules in brief: the new `name` is not `part`, the old
+   offset is kept (so `set` takes no `offset`), and values are carried where the new component has a parameter
+   of the same name and type. In the round one attempt was refused twice, first for the name and then for
+   `offset` in `set`, and the other read the help of `replace` before its change.
+2. **Every problem of a replacement's arguments in one refusal.** A `replace` refused before submission names
+   in its diagnostics every problem of its arguments that the interface finds: a `name` equal to `part`
+   together with the problem of the placement (a component that is not placeable, or the parameters of `set`
+   that cannot be set), and among the parameters of `set` every one that `replace`, or `instantiate`, cannot
+   set, not only the first. The `reason` is the first problem's code, and a refusal still changes nothing.
+3. **The field groups of `inspect`, checked by the interface.** A field group that the service does not
+   support, or a group named twice, is refused by `inspect` as `invalid_arguments` naming the supported groups
+   (the service's `identity`, `source`, `values`, `geometry`, `matter`, `relations`, `actions`, `state` and
+   `support`, and the interface's `parameters`); its next step says that `design` gives each part's bindings
+   and bounds. 0.2 passed the service's refusal on as `service_error`, whose message named no group; in the
+   round an attempt asked for the group `bindings`.
+4. **The next step of an accepted change with `detail: true`.** In the default listing it says that
+   `changed_parts` holds each changed part's bounds and `design` every part's bindings, and that `preview`
+   renders the result; with `--tools all` it keeps 0.2's text, which invites an inspection of a changed part.
+   In the round the attempt that asked for `detail` followed that text into an inspection of 12,681 bytes.
+
+No bound changes, and the identifier stays `ontokin.author/0.3`.
+
 ## Limits and known failures
 
 - Experimental: one source profile for each project, construction-0.1 or parametric-0.1, through
@@ -956,3 +985,10 @@ Declared before the tests that check them, beside the table above, whose rows ke
   interface still named `state` and `reconcile` in the default listing, which does not offer them, and now name
   `design` and the same request sent again. With `--tools all` the texts of 0.2 are kept. No bound, refusal or
   outcome changes.
+- **2026-12-07 (America/Denver), C286, after its development round (TASK-018), before the repairs' code.** Section
+  D11 adds four repairs that the round's replacement attempts showed: the purpose of `replace` states its rules;
+  a replacement refused before submission names every problem of its arguments, and a refusal of `set` names
+  every parameter that cannot be set; `inspect` refuses a field group that the service does not support as
+  `invalid_arguments` naming the groups, where 0.2 answered `service_error`; and in the default listing the next
+  step of an accepted change with `detail: true` points to `changed_parts` and `design` instead of an
+  inspection. No bound changes; the identifier stays `ontokin.author/0.3`.
