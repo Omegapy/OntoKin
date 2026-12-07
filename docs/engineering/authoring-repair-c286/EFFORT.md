@@ -57,10 +57,12 @@ counts the effort of running this scope, apart from what a model attempt consume
 | E022 | run | 2026-12-07T16:02:04Z | 2026-12-07T16:02:32Z | 0.5 | Director | TASK-021: the notice to the owner and D15, D16: WB-P1 and LP-P1 again at de223570 | End: the sequence script's finish file |
 | E023 | analysis | 2026-12-07T16:02:32Z | 2026-12-07T16:06:00Z | 3.5 | Director | TASK-021: D15 and D16 read, the development record and DEVELOPMENT-ROUND.md updated | End: the clock before the commit |
 | E024 | records-and-administration | 2026-12-07T16:05:06Z | 2026-12-07T16:48:01Z | 42.9 | Director | TASK-021: the notice, the routine driver and the other checks on the new candidate 39f57ea6 in the clean worktree, the focused subset at its code in the work checkout, and CANDIDATE.json, CHECKS.json and FOCUSED-CANDIDATE.json | Checks are no category of their own and are entered here, as C285 did. The driver's own run time (16:05Z to 16:47Z) is no entry; the work beside it is. End: the clock before the commit |
+| E025 | run | 2026-12-07T16:48:15Z | 2026-12-07T16:53:18Z | 5.0 | Director | TASK-021: the notice to the owner and the second after-measurement, B01 to B30, on 39f57ea6, followed and nothing else done meanwhile | End: the sequence script's finish file |
+| E026 | analysis | 2026-12-07T16:53:18Z | 2026-12-07T16:55:53Z | 2.6 | Director | TASK-021: the archive of 76 attempt directories and the ledger's copy, the breakdown of the second round, AFTER.json and EXIT-MEASURE.json (met on all five kinds), BEFORE-AND-AFTER.md and the attempts list | Mixes in records. End: the clock before the commit |
 
 Totals in minutes, by category (computed from the entries):
 
 | specification | implementation | programs | run | analysis | review | records-and-administration | All |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10.6 | 111.5 | 50.6 | 9.6 | 51.7 | 0.0 | 89.5 | 323.5 |
+| 10.6 | 111.5 | 50.6 | 14.6 | 54.3 | 0.0 | 89.5 | 331.1 |
 <!-- effort-table:end -->

@@ -952,12 +952,21 @@
       "depends_on": [
         "TASK-020"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-repair-c286/BEFORE-AND-AFTER.md",
         "docs/engineering/authoring-repair-c286/evidence/AFTER.json",
         "docs/engineering/authoring-repair-c286/evidence/EXIT-MEASURE.json",
-        "docs/engineering/authoring-repair-c286/records/before_after.py"
+        "docs/engineering/authoring-repair-c286/evidence/AFTER-FIRST.json",
+        "docs/engineering/authoring-repair-c286/evidence/EXIT-MEASURE-FIRST.json",
+        "docs/engineering/authoring-repair-c286/records/before_after.py",
+        "docs/engineering/authoring-repair-c286/evidence/CANDIDATE.json",
+        "docs/engineering/authoring-repair-c286/evidence/CHECKS.json",
+        "docs/engineering/authoring-repair-c286/evidence/FOCUSED-CANDIDATE.json",
+        "docs/engineering/authoring-repair-c286/evidence/ARCHIVE.json",
+        "docs/engineering/authoring-repair-c286/evidence/LEDGER.json",
+        "docs/engineering/authoring-interface/SPECIFICATION.md",
+        "tests/test_authoring_exit_repairs.py"
       ],
       "planned_targets": [
         "docs/engineering/authoring-repair-c286/BEFORE-AND-AFTER.md",
@@ -975,7 +984,11 @@
         "The before-and-after script run on the raw records of both measurements.",
         "A search of the scope's records for a statement of advantage or of an outcome of the frozen rule."
       ],
-      "evidence": []
+      "evidence": [
+        "The first after-measurement (A01 to A30 on edc05a91) missed the exit measure on construction alone: 46,402 against 40,659, ratio 2.2825. The box and the ceiling allowed a revision, so D12 was written in the specification (e0a8da8d) before its code (de223570). Two development attempts, D15 and D16, confirmed it. The new candidate 39f57ea6 was fixed (CANDIDATE.json) and its required checks showed no new or worsened failure against main's recorded run (CHECKS.json, FOCUSED-CANDIDATE.json). The first round is a development measurement (AFTER-FIRST.json, EXIT-MEASURE-FIRST.json).",
+        "The second after-measurement, B01 to B30 on 39f57ea6, ran after a notice to the owner from 16:48:15 to 16:53:18 UTC. All 30 attempts succeeded and counted 649,218 tokens, none of them a lower bound. Each attempt's identities agree with CANDIDATE.json. The archive is c286-attempts-76.tar, SHA-256 30b84d14…fdd6, in both places.",
+        "EXIT-MEASURE.json: met on all five kinds. The ratios are construction 1.2702, local-edit 1.5588, dependent-change 1.2493, replacement 1.3254 and recovery 1.6030, with 6/6 successful in each kind. The factor was not moved, and no kind or attempt was left out. BEFORE-AND-AFTER.md gives every figure by kind, before and after, as an engineering measurement on development cases that the interface was tuned on. A search of the scope's records found no statement of advantage and no outcome of the frozen rule, apart from the sentences that deny them."
+      ]
     },
     {
       "id": "TASK-022",
@@ -1094,7 +1107,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-021: after a notice to the owner in a message of its own, run the second after-measurement, B01 to B30 (run_sequence.py run --use after --second --candidate evidence/CANDIDATE.json), on the candidate 39f57ea6. Follow it and do nothing else meanwhile. Then write the archive and the ledger copy, run before_after.py --use second for AFTER.json and EXIT-MEASURE.json, and write BEFORE-AND-AFTER.md.",
+  "next_action": "TASK-022: after a notice to the owner, a separate review by a subagent in its own worktree and environment. It recomputes the before-and-after table and the exit measure from the raw records, reads the code of 0.3 against the specification, and writes its findings under evidence/review/. Then TASK-023 (the requirements audit and DECISION.md) and TASK-024 (integration and closing).",
   "scope_issue": {
     "number": 322,
     "url": "https://github.com/Omegapy/OntoKin/issues/322",
@@ -1167,13 +1180,14 @@
     "second_after_measurement_proposed": 30,
     "further_launches_proposed": 6,
     "ceiling_counted_tokens_proposed": 12000000,
-    "started": 46,
-    "evidence": "docs/engineering/authoring-repair-c286/evidence/DEVELOPMENT.json (the development round); evidence/LEDGER-FIRST.json, a copy of the ledger after the first after-measurement",
+    "started": 76,
+    "evidence": "docs/engineering/authoring-repair-c286/evidence/LEDGER.json (a copy of the ledger after the second after-measurement); evidence/LEDGER-FIRST.json after the first; evidence/DEVELOPMENT.json",
     "development_started": 16,
     "development_unused": 4,
     "after_started": 30,
-    "counted_tokens_so_far": 1191756,
-    "ledger": "OntoKin-local/c286/run/LEDGER.json, beside the clone, outside every checkout"
+    "counted_tokens_so_far": 1840974,
+    "ledger": "OntoKin-local/c286/run/LEDGER.json, beside the clone, outside every checkout",
+    "second_started": 30
   },
   "owner_decisions": [
     {

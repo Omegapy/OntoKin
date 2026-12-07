@@ -51,3 +51,43 @@ owners or groups.
 
 The raw records stay unchanged beside the clone, outside every checkout (`OntoKin-local/c286/attempts`). No binary
 output is committed.
+
+## The second after-measurement, B01 to B30: the measurement of the exit measure
+
+Between the two rounds, the design was revised (the specification's section D12, `e0a8da8d`, then its code
+`de223570`). The two practice construction cases were run again (D15 and D16, development figures,
+[DEVELOPMENT-ROUND.md](DEVELOPMENT-ROUND.md)). A new candidate was then fixed and its required checks ran, after a
+notice to the owner.
+
+| Item | Value |
+| --- | --- |
+| Candidate | `39f57ea6`, `ontokin/authoring` tree `8063d6fc`, interface `ontokin.author/0.3`, code identity `sha256:310720c0…3da7` ([evidence/CANDIDATE.json](evidence/CANDIDATE.json); its checks: [evidence/CHECKS.json](evidence/CHECKS.json) and [evidence/FOCUSED-CANDIDATE.json](evidence/FOCUSED-CANDIDATE.json)) |
+| Checkout of the run | `de3a2c94`, which adds only the candidate's records under `docs/` to `39f57ea6`; the sequence script's preflight at 16:48:16 found no tracked change and the authorized client |
+| Notice to the owner | in a message of its own, just before the run; the session record shows the run's call at 16:48:15 UTC |
+| Start and end | 2026-12-07 16:48:15 to 16:53:18 UTC |
+| Attempts | 30 started (`--second`), the ten spent variants three times each, in the order of DEC-011, on the OntoKin route only |
+| Model, effort, client | as in the first round: `claude-opus-5-5`, `medium`, the kept client 2.1.332 (SHA-256 `5b8214f8…700f`), with C285's limits |
+| End | all 30 ended by the model; 30 of 30 successful by C284's frozen scorer |
+| Counted tokens | 649,218 for the 30 attempts, each reported by the client (no lower bound) |
+| Identities | each attempt's record agrees with [evidence/CANDIDATE.json](evidence/CANDIDATE.json) (interface, code identity), the authorization and the ledger, and each second copy agrees |
+| Stops and launches | no stop; no launch without an attempt; no further launch used |
+
+No baseline attempt was run again, no attempt of the first round was run again, and no attempt of the Blender/Python
+route was started. The figures and the exit measure, which this round meets on all five kinds, are in
+[BEFORE-AND-AFTER.md](BEFORE-AND-AFTER.md), [evidence/AFTER.json](evidence/AFTER.json) and
+[evidence/EXIT-MEASURE.json](evidence/EXIT-MEASURE.json).
+
+### The archive after the second round
+
+All 76 attempt directories that the ledger names are packed again into one deterministic archive by the same method,
+with the sequence script's logs of each launch. These are D01 to D16, A01 to A30 and B01 to B30. The first archive
+stays in both places beside this one.
+
+| Item | Value |
+| --- | --- |
+| Name | `c286-attempts-76.tar` |
+| Bytes | 255,447,040 |
+| SHA-256 | `30b84d146c583736826aaf37d0e8816b01047dfb772275c56e2cf64ed590fdd6` |
+| Places | the same two places as the first archive; the same SHA-256 was read back from each |
+| Record | [evidence/ARCHIVE.json](evidence/ARCHIVE.json) |
+| Ledger | [evidence/LEDGER.json](evidence/LEDGER.json), a byte copy of the ledger: 76 attempts and 1,840,974 counted tokens of the ceiling of 12,000,000. 4 development attempts and 6 further launches stay unused. |

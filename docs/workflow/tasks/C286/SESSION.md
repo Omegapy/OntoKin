@@ -2,7 +2,7 @@
 
 ## Identity
 
-- Checkpoint time and author identity: 2026-12-07 (America/Denver), working day 2, after the first after-measurement (TASK-020); the Director, a Claude Code session (claude-opus-5-5, client 2.1.335) in the Claude desktop application. The first checkpoint was the opening, on 2026-12-06.
+- Checkpoint time and author identity: 2026-12-07 (America/Denver), working day 2, after the second after-measurement (TASK-021); the Director, a Claude Code session (claude-opus-5-5, client 2.1.335) in the Claude desktop application. The first checkpoint was the opening, on 2026-12-06.
 - Task: C286, Authoring interface repair: ontokin.author/0.3; owner token in `task.json`.
 - Execution mode: `local`, from the owner's instruction to execute the ready plan PLAN-20261207-F8DC3C7B; recorded in `task.json`.
 - Worktree and branch: `../OntoKin-worktrees/c286-authoring-repair` on `work/c286-authoring-repair`, created from the opening commit on main.
@@ -19,19 +19,17 @@
 
 ## Work
 
-- Done: TASK-001 to TASK-020. The specification's entry for 0.3 and its later sections D1 to D11 were each committed
-  before their code. The changes are in `ontokin/authoring/` only. The scripted checks of PHASE-005 are done. The
-  owner's authorization of the model attempts was recorded before any attempt (539dd832).
-- The development round (TASK-018) is in `DEVELOPMENT-ROUND.md`: 14 development attempts, all successful, and 6 left
-  unused. TASK-019 fixed the candidate edc05a91, whose checks show no new or worsened failure (`CHECKS-FIRST.json`).
-- TASK-020: the first after-measurement, A01 to A30, ran on edc05a91. All 30 attempts succeeded, and they counted
-  747,076 tokens. It missed the exit measure on construction: 46,402 against a limit of 40,659. Under DEC-013 it is a
-  development measurement (`AFTER-ATTEMPTS.md`, `AFTER-FIRST.json`, `EXIT-MEASURE-FIRST.json`). Its archive is
-  `c286-attempts-44.tar`, kept in both places.
-- Next (TASK-021): write section D12 of the specification before its code, then implement it, test it and run the
-  focused subset. After a notice, run development attempts on WB-P1 and LP-P1. Fix the new candidate and run its
-  checks. Then, after a notice, run the second after-measurement, B01 to B30, and apply the exit measure to it. Then
-  PHASE-008.
+- Done: TASK-001 to TASK-021. The specification's entry for 0.3 and its sections D1 to D12 were each committed
+  before their code. The changes are in `ontokin/authoring/` only. The owner's authorization of the model attempts
+  was recorded before any attempt (539dd832).
+- The first after-measurement, A01 to A30 on edc05a91, missed the exit measure on construction (46,402 against
+  40,659) and is a development measurement. D12 (e0a8da8d, then de223570) and D15 and D16 followed. The new candidate
+  39f57ea6's checks show no new or worsened failure.
+- The second after-measurement, B01 to B30 on 39f57ea6, meets the exit measure on all five kinds: construction 1.27,
+  local-edit 1.56, dependent-change 1.25, replacement 1.33 and recovery 1.60, with 30 of 30 attempts successful
+  (`BEFORE-AND-AFTER.md`). The scope has spent 1,840,974 counted tokens of the ceiling of 12,000,000.
+- Next: TASK-022, the separate review, after a notice. Then TASK-023, the requirements audit and `DECISION.md`, and
+  TASK-024, integration and closing.
 
 ## Coordination
 
