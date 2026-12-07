@@ -118,15 +118,22 @@ class ConciseEditTests(unittest.TestCase):
             self.assertEqual(full["diagnostics"][0]["code"], "OKL-E-UNIT")
 
     def test_no_result_is_cut_in_the_middle(self):
+        # C286, section D5: the request that 0.2 refused as result_too_large returns a fitted page of whole
+        # items with a cursor, and the following pages give every remaining item once.
         with Project() as project:
-            large = project.call("inspect", {"selector": {"kind": "object"}, "fields": ["values"], "limit": 20})
-            self.assertEqual(large["error"]["code"], "result_too_large")
-            self.assertEqual(large["error"]["bound"], MAX_RESULT_BYTES)
-            self.assertGreaterEqual(large["error"]["suggested_limit"], 1)
-            ok = project.call("inspect", {"selector": {"kind": "object"}, "fields": ["values"],
-                                          "limit": large["error"]["suggested_limit"]})
-            self.assertNotIn("error", ok)
-            self.assertLessEqual(len(compact(ok)), MAX_RESULT_BYTES)
+            args = {"selector": {"kind": "object"}, "fields": ["values"], "limit": 20}
+            page = project.call("inspect", args)
+            self.assertNotIn("error", page)
+            self.assertLessEqual(len(compact(page)), MAX_RESULT_BYTES)
+            self.assertLess(len(page["items"]), min(20, page["total"]))
+            seen = [tuple(item["element_id"]) for item in page["items"]]
+            while page["next_cursor"] is not None:
+                page = project.call("inspect", {**args, "cursor": page["next_cursor"]})
+                self.assertNotIn("error", page)
+                self.assertLessEqual(len(compact(page)), MAX_RESULT_BYTES)
+                seen += [tuple(item["element_id"]) for item in page["items"]]
+            self.assertEqual(len(seen), page["total"])
+            self.assertEqual(len(set(seen)), len(seen))
 
     def test_a_lower_budget_is_refused_with_the_services_diagnostic_and_no_effect(self):
         with Project() as project:

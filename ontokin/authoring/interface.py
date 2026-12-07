@@ -583,6 +583,43 @@ class AuthoringInterface:
             count += 1
         return count
 
+    def _service_list(self, operation: str, args: dict, head: dict, ask, narrower) -> dict:
+        """A fitted page of a list that the service pages (section D5): ask(limit, service_cursor) returns the
+        items, the total and the service's cursor. When the page passes the result bound, the service is asked
+        again with the number of whole items that fit, from the same cursor, so that no item is skipped; the
+        service's cursor is kept and a short cursor is given in its place."""
+        position = self._take_cursor(operation, args)
+        cursor = position["service"] if position else None
+        limit = args.get("limit", 10)
+        items, total, following = ask(limit, cursor)
+        count = self._fit(operation, {**head, "total": total}, "items", items, limit)
+        if items and count == 0:
+            raise AuthoringError("result_too_large", f"One item alone passes the result bound of {MAX_RESULT_BYTES} "
+                                 "bytes.", narrower(items[0]), bound=MAX_RESULT_BYTES,
+                                 **({"path": items[0]["path"]} if items[0].get("path") else {}))
+        if count < len(items):
+            items, total, following = ask(count, cursor)
+            items = items[:count]
+        result = {**head, "items": items, "total": total, "next_cursor": None}
+        if following is not None:
+            result["next_cursor"] = self._issue_cursor(operation, args, {"service": following,
+                                                                         "revision": head.get("revision")})
+        return result
+
+    def _local_page(self, operation: str, args: dict, head: dict, key: str, items: list, cursor_key: str) -> dict:
+        """A fitted page, of at most PAGE items, of a list the interface holds whole (section D5)."""
+        position = self._take_cursor(operation, args)
+        offset = position["offset"] if position else 0
+        rest = items[offset:]
+        count = self._fit(operation, {**head, "total": len(items)}, key, rest, PAGE)
+        if rest and count == 0:
+            raise AuthoringError("result_too_large", f"One item alone passes the result bound of {MAX_RESULT_BYTES} "
+                                 "bytes.", "Read the revision with design or inspect one path.", bound=MAX_RESULT_BYTES)
+        result = {**head, key: rest[:count], "total": len(items), cursor_key: None}
+        if offset + count < len(items):
+            result[cursor_key] = self._issue_cursor(operation, args, {"offset": offset + count})
+        return result
+
     # -- operations: reading ------------------------------------------------------------------
     # What a result tells its reader to do next names only operations of the listing (C286, section D1).
     NEXT = {
@@ -620,31 +657,56 @@ class AuthoringInterface:
         return {**result, **self.identity()}
 
     def _op_discover(self, args):
-        fields = {"profile": self.profile, "limit": args.get("limit", 10), "program_revision": self.accepted()}
-        for key in ("filter", "cursor"):
-            if key in args:
-                fields[key] = args[key]
-        response = self._send("discover", f"read:{uuid.uuid4().hex}", **fields)
-        self._raise_unless_succeeded(response, "discovery")
-        result = response["result"]
         keep = ("id", "kind", "name", "signature", "description")
-        return {"interface_state": {"id": INTERFACE_ID, "state": registry.INTERFACE["state"], **registry.STANDING},
-                "items": [{k: item.get(k) for k in keep if k in item} for item in result["items"]],
-                "total": result.get("total"), "next_cursor": response.get("next_cursor")}
+        revision = self._listing_revision("discover", args)
+
+        def ask(limit, cursor):
+            fields = {"profile": self.profile, "limit": limit, "program_revision": revision}
+            if "filter" in args:
+                fields["filter"] = args["filter"]
+            if cursor is not None:
+                fields["cursor"] = cursor
+            response = self._send("discover", f"read:{uuid.uuid4().hex}", **fields)
+            self._raise_unless_succeeded(response, "discovery")
+            result = response["result"]
+            return ([{k: item.get(k) for k in keep if k in item} for item in result["items"]], result.get("total"),
+                    response.get("next_cursor"))
+        head = {"interface_state": {"id": INTERFACE_ID, "state": registry.INTERFACE["state"], **registry.STANDING},
+                "revision": revision}
+        result = self._service_list("discover", args, head, ask,
+                                    lambda item: "Use a narrower filter.")
+        result.pop("revision")
+        return result
 
     def _op_inspect(self, args):
         if "parameters" in args["fields"]:
             return self._inspect_parameters(args)
-        revision = args.get("revision", self.accepted())
-        fields = {"program_revision": revision, "selector": args["selector"], "fields": args["fields"],
-                  "limit": args.get("limit", 10)}
-        if "cursor" in args:
-            fields["cursor"] = args["cursor"]
-        response = self._send("inspect", f"read:{uuid.uuid4().hex}", **fields)
-        self._raise_unless_succeeded(response, "inspection")
-        result = response["result"]
-        return {"revision": revision, "accepted_revision": self.accepted(), "items": result.get("items", []),
-                "total": result.get("total"), "next_cursor": response.get("next_cursor")}
+        revision = self._listing_revision("inspect", args)
+
+        def ask(limit, cursor):
+            fields = {"program_revision": revision, "selector": args["selector"], "fields": args["fields"],
+                      "limit": limit}
+            if cursor is not None:
+                fields["cursor"] = cursor
+            response = self._send("inspect", f"read:{uuid.uuid4().hex}", **fields)
+            self._raise_unless_succeeded(response, "inspection")
+            result = response["result"]
+            return result.get("items", []), result.get("total"), response.get("next_cursor")
+        return self._service_list("inspect", args, {"revision": revision, "accepted_revision": self.accepted()},
+                                  ask, self._narrower)
+
+    def _listing_revision(self, operation: str, args: dict) -> str:
+        """The revision of a paged listing: a following page keeps the first page's revision (section D5)."""
+        entry = self._cursors.get(args.get("cursor"))
+        if entry is not None and entry["operation"] == operation and entry["binding"] == self._binding(args):
+            return entry["position"]["revision"]
+        return args.get("revision", self.accepted())
+
+    @staticmethod
+    def _narrower(item: dict) -> str:
+        path = item.get("path") or "the item's path"
+        return (f"Inspect one property of {path} with fields [\"values\"], for example the selector "
+                f"{{\"path\": \"{path}.<parameter>\"}}; design gives every authored and derived value.")
 
     # -- the design view (C286, the specification's section D2) ---------------------------------------
     def _program(self, revision: str):
@@ -777,26 +839,29 @@ class AuthoringInterface:
                                  "Ask for [\"parameters\"] or [\"identity\", \"parameters\"]; ask for other groups in "
                                  "a separate call.", argument="arguments.fields",
                                  expected="[\"parameters\"] or [\"identity\", \"parameters\"]")
-        revision = args.get("revision", self.accepted())
-        request = {"program_revision": revision, "selector": args["selector"], "fields": ["identity", "values"],
-                   "limit": args.get("limit", 10)}
-        if "cursor" in args:
-            request["cursor"] = args["cursor"]
-        # One inspection of the service; its values are condensed here and never passed on whole.
-        response = self._send("inspect", f"read:{uuid.uuid4().hex}", **request)
-        self._raise_unless_succeeded(response, "inspection")
-        result = response["result"]
+        revision = self._listing_revision("inspect", args)
         program = self.service.read_program(self.project, revision)
         declared = _declared_parameters(program)
-        items = []
-        for item in result.get("items", []):
-            out = {key: item.get(key) for key in ("element_id", "kind", "path")}
-            if "identity" in fields:
-                out["identity"] = item.get("identity")
-            out.update(_parameters_of(item, program, declared))
-            items.append(out)
-        return {"revision": revision, "accepted_revision": self.accepted(), "items": items,
-                "total": result.get("total"), "next_cursor": response.get("next_cursor")}
+
+        def ask(limit, cursor):
+            request = {"program_revision": revision, "selector": args["selector"], "fields": ["identity", "values"],
+                       "limit": limit}
+            if cursor is not None:
+                request["cursor"] = cursor
+            # One inspection of the service; its values are condensed here and never passed on whole.
+            response = self._send("inspect", f"read:{uuid.uuid4().hex}", **request)
+            self._raise_unless_succeeded(response, "inspection")
+            result = response["result"]
+            items = []
+            for item in result.get("items", []):
+                out = {key: item.get(key) for key in ("element_id", "kind", "path")}
+                if "identity" in fields:
+                    out["identity"] = item.get("identity")
+                out.update(_parameters_of(item, program, declared))
+                items.append(out)
+            return items, result.get("total"), response.get("next_cursor")
+        return self._service_list("inspect", args, {"revision": revision, "accepted_revision": self.accepted()},
+                                  ask, self._narrower)
 
     # -- the edit --------------------------------------------------------------------------
     def _target(self, request_id: str, index: int, base: str, path: str, value: str) -> tuple[dict, dict]:
@@ -1246,8 +1311,10 @@ class AuthoringInterface:
                                            "note": "The base revision of this request is not recorded."}
             else:
                 parts = self._changed_parts(request_id, base, response)
-                result["changed_parts"] = {"items": parts[:PAGE], "total": len(parts),
-                                           "cursor": str(PAGE) if len(parts) > PAGE else None}
+                result["changed_parts"] = {"items": parts[:PAGE], "total": len(parts), "cursor": None}
+                if len(parts) > PAGE:  # the next page through changes, by a short cursor (section D5)
+                    result["changed_parts"]["cursor"] = self._issue_cursor("changes", {"request_id": request_id},
+                                                                           {"offset": PAGE})
             result["handles"] = {"glb": self._edit_glb(candidate, glb_wait)}
             if changes:
                 result["handles"]["inspect"] = {"operation": "inspect", "selector": {"path": changes[0]["path"]},
@@ -1370,26 +1437,13 @@ class AuthoringInterface:
             if target.get("protocol_error"):
                 items.append({"code": target["protocol_error"].get("code"),
                               "message": _short(target["protocol_error"].get("message"))})
-            offset = self._offset(args.get("cursor"))
-            page = items[offset:offset + PAGE]
-            return {"request_id": request_id, "diagnostics": page, "total": len(items),
-                    "cursor": str(offset + PAGE) if offset + PAGE < len(items) else None,
-                    "accepted_revision": self.accepted()}
+            page = self._local_page("reconcile", args, {"request_id": request_id}, "diagnostics", items, "cursor")
+            return {**page, "accepted_revision": self.accepted()}
         if target.get("operation") != "edit":
             return {"request_id": request_id, "operation_reconciled": target.get("operation"),
                     "status": target.get("status"), "accepted_revision": self.accepted()}
         return {**self._edit_result(request_id, self._base_of(request_id), target, None, glb_wait=0.5),
                 "reconciled": True}
-
-    @staticmethod
-    def _offset(cursor) -> int:
-        if cursor is None:
-            return 0
-        if not cursor.isdigit():
-            raise AuthoringError("invalid_arguments", "The cursor is not one this interface issued.",
-                                 "Use the cursor from the previous result.", argument="arguments.cursor",
-                                 expected="a cursor from a previous result")
-        return int(cursor)
 
     def _op_changes(self, args):
         request_id = args["request_id"]
@@ -1400,10 +1454,8 @@ class AuthoringInterface:
                                  "Call reconcile with the request_id.")
         base = self._base_of(request_id)
         parts = self._changed_parts(request_id, base, target)
-        offset = self._offset(args["cursor"])
-        return {"request_id": request_id, "base_revision": base, "revision": target.get("program_revision"),
-                "items": parts[offset:offset + PAGE], "total": len(parts),
-                "cursor": str(offset + PAGE) if offset + PAGE < len(parts) else None}
+        return self._local_page("changes", args, {"request_id": request_id, "base_revision": base,
+                                                  "revision": target.get("program_revision")}, "items", parts, "cursor")
 
     def _op_cancel(self, args):
         request_id = args["request_id"]

@@ -114,8 +114,8 @@ OPERATIONS = {
                                    "part": PART_NAME, "component": COMPONENT, "name": PART_NAME},
                                   {"set": PART_SET, "detail": DETAIL}),
                 "uses": ["edit", "validate", "export"], "topic": "replace"},
-    "changes": {"listed": False, "purpose": "The next page of an accepted edit's changed parts.", "state": "experimental",
-                "schema": _schema({"request_id": REQUEST_ID, "cursor": CURSOR}), "uses": ["status"], "topic": "edit"},
+    "changes": {"listed": False, "purpose": "A page of an accepted edit's changed parts.", "state": "experimental",
+                "schema": _schema({"request_id": REQUEST_ID}, {"cursor": CURSOR}), "uses": ["status"], "topic": "edit"},
     "reconcile": {"listed": False, "purpose": "A request_id's recorded outcome or full diagnostics.", "state": "experimental",
                   "schema": _schema({"request_id": REQUEST_ID},
                                     {"view": {"type": "string", "enum": ["outcome", "diagnostics"]}, "cursor": CURSOR,
@@ -138,10 +138,10 @@ FEATURES = {
     "authored-literal-set": {"state": "experimental", "summary": "Replace an authored literal initializer of a parameter, named by its inspection path.",
                              "source_profile": "construction-0.1", "service_operation": "ontokin.agent/0.2 edit (byte patch)",
                              "store": "program store", "artifact": None},
-    "scoped-inspection": {"state": "implemented", "summary": "The service's selector, field groups, limit and cursor, unchanged.",
+    "scoped-inspection": {"state": "implemented", "summary": "The service's selector, field groups and limit; pages fitted to the result bound, short cursors.",
                           "source_profile": "construction-0.1", "service_operation": "ontokin.agent/0.2 inspect",
                           "store": "program store", "artifact": None},
-    "filtered-discovery": {"state": "implemented", "summary": "The service's catalog filter, limit and cursor.",
+    "filtered-discovery": {"state": "implemented", "summary": "The service's catalog filter and limit; fitted pages, short cursors.",
                            "source_profile": "construction-0.1", "service_operation": "ontokin.agent/0.2 discover",
                            "store": None, "artifact": None},
     "glb-delivery": {"state": "released", "summary": "The GLB of an accepted revision, exported by the service.",
@@ -185,8 +185,9 @@ STANDING = {
     "supported": ("Edit authored literals; add (instantiate) and replace placeable parts; paged inspection (also "
                   "fields [\"parameters\"]) and discovery; GLB and sidecar handles; previews and before/after pairs "
                   "(compare_with) in the pinned Blender 5.2.5."),
-    "limits": ("One project and one source profile; edits replace authored literals; 20 items per page; 16,384 bytes "
-               "per result; 30 s per call, 180 s per render; the service's ordinary ceilings."),
+    "limits": ("One project and one source profile; edits replace authored literals; pages of whole items fitted to "
+               "16,384 bytes per result (at most 20 items); 30 s per call, 180 s per render; the service's ordinary "
+               "ceilings."),
     "known_failures": ["The animated 100-part rack's GLB export passes the 30,000 ms ceiling (stage 4).",
                        "A parametric part's whole values can pass the result bound; inspect one property's path.",
                        "Smooth knots can overshoot (the curved panel: about 14 mm).",
@@ -218,8 +219,9 @@ HELP = {
         "from offset and its other params (null with placement_note when it has no single follow member)."),
     "inspect": (
         "inspect takes the service's selector (for example {\"path\": \"first.fingers[\\\"middle\\\"].length\"} or "
-        "{\"kind\": \"object\"}) and field groups (for example [\"identity\", \"values\"]). It returns at most 20 items "
-        "and a cursor for the next page. Use a narrow selector; the full state is available page by page. components "
+        "{\"kind\": \"object\"}) and field groups (for example [\"identity\", \"values\"]). It returns the largest page of "
+        "whole items that fits the result bound, at most limit (10 unless given, at most 20), with total and a short "
+        "next_cursor: send it with the same arguments for the next page. Use a narrow selector; the full state is available page by page. components "
         "lists what instantiate can place (hosts: discover lists the language catalog). fields [\"parameters\"] (alone "
         "or with \"identity\") lists each selected object's parameters, inherited ones too (inherited: true): name, "
         "type, value, unit, origin, source text, editable and depends_on, without geometry. If one object's answer passes the result bound, "
@@ -250,7 +252,8 @@ HELP = {
         "fitted to both (not the stored framing): two images, before first; pair.frame_report says per view whether "
         "each lies inside. An older revision's preview is stale. A preview is for looking, not proof of geometry."),
     "limits": (
-        "Bounds: 20 items per page, 20 set entries per edit, 16,384 bytes per result, 30 s per call, 180 s per render, "
+        "Bounds: pages of whole items fitted to 16,384 bytes per result (at most 20 items, cursors of at most 16 "
+        "characters), 20 set entries per edit, 30 s per call, 180 s per render, "
         "100,000 operations and 30,000 ms per service request. One source profile for each project (construction-0.1 "
         "or parametric-0.1); edits change authored literals only."),
     "parametric": (

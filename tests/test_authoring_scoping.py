@@ -101,15 +101,25 @@ class ScopedResultTests(unittest.TestCase):
                 self.assertEqual(len(set(names)), parts)
 
     def test_cursors_and_selectors_are_the_services_own(self):
+        # C286, section D5: the interface gives a short cursor in place of the service's, which it keeps and
+        # sends back to the service; the selector is the service's own.
         with Project() as project:
-            sent = []
+            sent, answered = [], []
             real = project.interface._transport
-            project.interface._transport = lambda request: (sent.append(request), real(request))[1]
+
+            def recording(request):
+                sent.append(request)
+                answered.append(real(request))
+                return answered[-1]
+            project.interface._transport = recording
             first = project.call("inspect", {"selector": {"kind": "object"}, "fields": ["identity"], "limit": 5})
+            service_cursor = [r for r in answered if r.get("next_cursor")][-1]["next_cursor"]
+            self.assertLessEqual(len(first["next_cursor"]), 16)
+            self.assertNotEqual(first["next_cursor"], service_cursor)
             project.call("inspect", {"selector": {"kind": "object"}, "fields": ["identity"], "limit": 5,
                                      "cursor": first["next_cursor"]})
             inspects = [r for r in sent if r["operation"] == "inspect"]
-            self.assertEqual(inspects[-1]["cursor"], first["next_cursor"])
+            self.assertEqual(inspects[-1]["cursor"], service_cursor)
             self.assertEqual(inspects[-1]["selector"], {"kind": "object"})
         source = (ROOT / "ontokin/authoring/interface.py").read_text(encoding="utf-8")
         for own in ("fnmatch", "next_offset +", "hmac"):

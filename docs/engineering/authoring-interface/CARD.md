@@ -18,7 +18,7 @@ One OntoKin project through ontokin.agent/0.2 (construction-0.1 or the experimen
 
 Supported: Edit authored literals; add (instantiate) and replace placeable parts; paged inspection (also fields ["parameters"]) and discovery; GLB and sidecar handles; previews and before/after pairs (compare_with) in the pinned Blender 5.2.5.
 
-Limits: One project and one source profile; edits replace authored literals; 20 items per page; 16,384 bytes per result; 30 s per call, 180 s per render; the service's ordinary ceilings.
+Limits: One project and one source profile; edits replace authored literals; pages of whole items fitted to 16,384 bytes per result (at most 20 items); 30 s per call, 180 s per render; the service's ordinary ceilings.
 
 Known failures: The animated 100-part rack's GLB export passes the 30,000 ms ceiling (stage 4). A parametric part's whole values can pass the result bound; inspect one property's path. Smooth knots can overshoot (the curved panel: about 14 mm). Large curved scenes can exceed the tessellation budget.
 

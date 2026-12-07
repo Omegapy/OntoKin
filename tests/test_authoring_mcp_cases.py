@@ -111,13 +111,17 @@ class BoundCases(unittest.TestCase):
             record("request-over-bound", error=reply["error"])
 
     def test_a_tool_result_over_its_bound_is_an_error_naming_the_bound(self):
+        # C286, section D5: the listing that 0.2 refused is a fitted page within the bound; one item alone over
+        # the bound stays result_too_large (tests/test_authoring_mcp_cases_paging.py shows it).
         with Adapter() as adapter:
             result = adapter.tool("inspect", {"selector": {"kind": "object"}, "fields": ["values"], "limit": 20})
-            self.assertTrue(result["is_error"])
-            error = result["structured"]["error"]
-            self.assertEqual((error["code"], error["bound"]), ("result_too_large", 16384))
-            self.assertIn("next", error)
-            record("result-over-bound", error=error, envelope_bytes=len(result["envelope"]))
+            self.assertFalse(result["is_error"], result["structured"])
+            page = result["structured"]
+            self.assertLessEqual(len(compact(page)), 16384)
+            self.assertLess(len(page["items"]), page["total"])
+            self.assertIsNotNone(page["next_cursor"])
+            record("result-over-bound-fitted", items=len(page["items"]), total=page["total"],
+                   envelope_bytes=len(result["envelope"]))
 
 
 class SchemaCases(unittest.TestCase):

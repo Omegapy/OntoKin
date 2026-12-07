@@ -100,10 +100,14 @@ class Parameters(unittest.TestCase):
         for item in result["items"]:
             self.assertIn("class_name", item["identity"])
             self.assertIsInstance(item["parameters"], list)
-        rest = self.ui.call("inspect", {"selector": {"kind": "object"}, "fields": ["parameters"], "limit": 2,
-                                        "cursor": result["next_cursor"]})
+        # C286, section D5: a cursor belongs to the arguments of the request that received it.
+        other = self.ui.call("inspect", {"selector": {"kind": "object"}, "fields": ["parameters"], "limit": 2,
+                                         "cursor": result["next_cursor"]})
+        self.assertEqual((other["error"]["code"], other["error"]["cause"]), ("invalid_cursor", "other_request"))
+        rest = self.ui.call("inspect", {"selector": {"kind": "object"}, "fields": ["identity", "parameters"],
+                                        "limit": 2, "cursor": result["next_cursor"]})
         self.assertEqual(len(rest["items"]), 2)
-        self.assertNotIn("identity", rest["items"][0])
+        self.assertNotEqual({i["path"] for i in rest["items"]}, {i["path"] for i in result["items"]})
 
     def test_any_other_group_with_parameters_is_invalid(self):
         for fields in (["parameters", "values"], ["source", "parameters"], ["parameters", "parameters"],
