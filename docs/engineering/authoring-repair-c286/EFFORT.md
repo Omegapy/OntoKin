@@ -36,10 +36,11 @@ counts the effort of running this scope, apart from what a model attempt consume
 | E001 | records-and-administration | 2026-12-07T04:16:23Z | 2026-12-07T04:21:55Z | 5.5 | Director | Opening: starting state, task record, opening commit d7f68104 on main under the lease, scope issue 322, worktree and environment with the doctor (TASK-001) | Start: the owner's instruction (session record); end: the start of the baseline worker (session record) |
 | E002 | analysis | 2026-12-07T04:21:55Z | 2026-12-07T04:32:12Z | 10.3 | baseline worker (a general-purpose subagent of the Director's session, same model) | BASELINE.json, BEFORE.json, REQUIREMENTS-MAP.json with records/requirements_map.py and its tests, and the four producing scripts (TASK-002) | Mixes records (the requirements map) with analysis. Start: the worker's launch; end: launch plus its recorded duration of 616.7 s (session record). Ran beside E003 |
 | E003 | specification | 2026-12-07T04:21:55Z | 2026-12-07T04:29:48Z | 7.9 | Director | The section Version 0.3 of the interface specification and its dated Changes entry; commit c0899160, pushed (TASK-003) | End: the commit time |
+| E004 | implementation | 2026-12-07T04:34:20Z | 2026-12-07T05:05:24Z | 31.1 | Director | TASK-004 to TASK-009: identifier and listings, part bounds, the design view, the component view, several parts in one change, the lean tool set; commits d974cbd5 to 32f19798, pushed | Mixes in three specification clarifications made before their code (bd0ed557, 748b554f, 02ad9c60: a few minutes each, not timed apart) and the analysis records BOUNDS.json and TOOLS.json. Start: the records commit e7e31f68; end: the clock after the push of 32f19798 |
 
 Totals in minutes, by category (computed from the entries):
 
 | specification | implementation | programs | run | analysis | review | records-and-administration | All |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 7.9 | 0.0 | 0.0 | 0.0 | 10.3 | 0.0 | 5.5 | 23.7 |
+| 7.9 | 31.1 | 0.0 | 0.0 | 10.3 | 0.0 | 5.5 | 54.8 |
 <!-- effort-table:end -->

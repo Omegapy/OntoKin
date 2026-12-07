@@ -259,7 +259,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/__init__.py",
         "ontokin/authoring/registry.py",
@@ -289,7 +289,11 @@
         "TMPDIR resolved; .venv/bin/python -B -m unittest discover -s tests -p 'test_authoring_*.py' -v.",
         "git diff of tests/ against the base revision, read line by line."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit d974cbd5 (identifier 0.3, the two listings, adapter option --tools); tests/test_authoring_mcp.py's default-listing test and tests/test_authoring_registry.py's listing test.",
+        "Full interface set on the committed 89aa9923 in a detached checkout under ../OntoKin-local/c286/: 162 tests, OK, 2 skipped (the two pair cases of test_authoring_mcp_cases_exterior, whose pinned-Blender path is resolved from the checkout's parent and so not found from that location; they ran and passed in the worktree on 081e4b07 and faf0298e). Log ../OntoKin-local/c286/runs/phase003-authoring-89aa9923.log.",
+        "git diff 7bba2214 -- tests/ read line by line: the five removed lines are the identifier (0.2 to 0.3, two tests) and the listing (card_text and tool_definitions given the listing all, three lines); every other change adds tests."
+      ]
     },
     {
       "id": "TASK-005",
@@ -302,7 +306,7 @@
       "depends_on": [
         "TASK-004"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/bounds.py",
         "tests/test_authoring_bounds.py",
@@ -323,7 +327,10 @@
         "The focused test of the reader, seen to run and not to skip.",
         "The scope's comparison with the scorer's reading on the delivered GLBs of both assembled starting states."
       ],
-      "evidence": []
+      "evidence": [
+        "Commits bd0ed557 (D8 clarification before the code) and d974cbd5 (ontokin/authoring/bounds.py); tests/test_authoring_bounds.py, 3 tests, ran and passed, none skipped.",
+        "evidence/BOUNDS.json (01b9a796, from source d974cbd5): 16 parts of both assembled states compared with C284's scorer reader, largest difference 0.0 mm against a tolerance of 0.5 mm."
+      ]
     },
     {
       "id": "TASK-006",
@@ -336,7 +343,7 @@
       "depends_on": [
         "TASK-005"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/interface.py",
         "ontokin/authoring/registry.py",
@@ -359,7 +366,10 @@
         "The focused tests and the executed protocol cases of the design view, seen to run.",
         "The length of the answer on both assembled starting states, recorded in the task record."
       ],
-      "evidence": []
+      "evidence": [
+        "Commits 748b554f (D2 clarification before the code) and d974cbd5; tests/test_authoring_design.py (6) and tests/test_authoring_mcp_cases_design.py (2) ran and passed.",
+        "Answer lengths as compact JSON on f50dacce: assembled workbench 4,803 bytes (10 parts), assembled lamp post 3,186 bytes (6 parts); the static assembly's first page 16,207 bytes with 73 of 99 parts and a cursor, the second page 26 parts."
+      ]
     },
     {
       "id": "TASK-007",
@@ -371,11 +381,12 @@
       "depends_on": [
         "TASK-004"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/interface.py",
         "ontokin/authoring/registry.py",
-        "tests/test_authoring_components.py"
+        "tests/test_authoring_components.py",
+        "docs/engineering/authoring-interface/help/design.md"
       ],
       "planned_targets": [
         "ontokin/authoring/interface.py",
@@ -389,7 +400,10 @@
       "verification": [
         "The focused tests of the component view on the workbench, on the lamp post and on the car's prepared project, seen to run."
       ],
-      "evidence": []
+      "evidence": [
+        "Commits 01b9a796 and 89aa9923 (the help topic design at 772 bytes, after 01b9a796 was committed with test_card_and_help_stay_short failing at 1,249 bytes: the chain read tail's exit status; corrected and named in 89aa9923's message); tests/test_authoring_components.py (4) ran and passed on the workbench, the lamp post and the car's prepared project.",
+        "Answer lengths on f50dacce: workbench 3,269 bytes (6 components), lamp post 2,194 bytes (5 components)."
+      ]
     },
     {
       "id": "TASK-008",
@@ -402,7 +416,7 @@
       "depends_on": [
         "TASK-004"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/interface.py",
         "ontokin/authoring/registry.py",
@@ -424,7 +438,9 @@
       "verification": [
         "The focused tests of construction and the executed protocol cases of the new form, seen to run."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit f50dacce; the SeveralParts tests of tests/test_authoring_construction.py and SeveralPartsCases of tests/test_authoring_mcp_cases_construction.py (stale revision, same request applied at most once, a lost answer settled) ran and passed."
+      ]
     },
     {
       "id": "TASK-009",
@@ -439,14 +455,20 @@
         "TASK-007",
         "TASK-008"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "ontokin/authoring/registry.py",
         "ontokin/authoring/mcp_server.py",
         "ontokin/authoring/interface.py",
         "tests/test_authoring_registry.py",
         "tests/test_authoring_mcp.py",
-        "docs/engineering/authoring-repair-c286/evidence/TOOLS.json"
+        "docs/engineering/authoring-repair-c286/evidence/TOOLS.json",
+        "tests/test_authoring_mcp_cases_lean.py",
+        "docs/engineering/authoring-repair-c286/checks/tool_listing.py",
+        "ontokin/authoring/__main__.py",
+        "docs/engineering/authoring-interface/SPECIFICATION.md",
+        "docs/engineering/authoring-interface/CARD.md",
+        "docs/engineering/authoring-interface/help/overview.md"
       ],
       "planned_targets": [
         "ontokin/authoring/registry.py",
@@ -465,7 +487,10 @@
         "The focused tests of the registry and of the adapter, seen to run.",
         "The count of the definitions through the registry, recorded in TOOLS.json."
       ],
-      "evidence": []
+      "evidence": [
+        "Commits 081e4b07 (descriptions, detail, help and next actions that follow the listing, lose_once), 02ad9c60 (D1 clarification: lean listed schemas, before the code) and faf0298e (lean schemas); tests/test_authoring_mcp_cases_lean.py (5 protocol cases in the default listing: settlement by the same request, cancellation, a bound still checked, design's GLB handle read as a resource, a preview with the pinned Blender, none skipped), the registry (13) and adapter (7) tests ran and passed.",
+        "evidence/TOOLS.json (32f19798, measured on faf0298e through the adapter's tools/list): default listing 9 tools and 3,672 characters of compact JSON against 13 and 6,578 before; listing all 15 tools and 7,720 characters."
+      ]
     },
     {
       "id": "TASK-010",
@@ -477,7 +502,7 @@
       "depends_on": [
         "TASK-006"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "ontokin/authoring/interface.py",
         "ontokin/authoring/registry.py",
@@ -1014,7 +1039,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-001: the opening commit on main under the lease, the scope issue, and the work branch in its own worktree with its own environment; then OPENING.md and TASK-002.",
+  "next_action": "TASK-010: fitted pages and short cursors for inspect, discover, changes and reconcile's diagnostics (REQ-007); then TASK-011 to TASK-013 of PHASE-004.",
   "scope_issue": {
     "number": 322,
     "url": "https://github.com/Omegapy/OntoKin/issues/322",
