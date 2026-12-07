@@ -4059,6 +4059,232 @@
         "work_ref": "docs/workflow/tasks/C285/task.json"
       },
       "review": null
+    },
+    {
+      "id": "memory-c286-announce-every-named-check-run-before-it-starts",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "In C286 a notice in a message of its own preceded each routine-driver run, each round of model attempts and the review, but the focused subset of tests at the implementation checkpoints a47b1a68, 5f1cc404 and 7ecd03ab (about 20 to 25 minutes each) and a fresh unit-suite run at 05:32Z were announced only after they had started, in messages that went on with other work, so REQ-014 line 6 was not met; C285 missed the same rule for its review (REQ-024 line 4). memory-c281-notice-before-a-long-run-is-its-own-message covers every run that the plan or requirements name for a notice, the focused subsets and repeated unit suites at checkpoints included, not only the routine driver: the notice names the run and its expected length and is sent before the call that starts it, also when the run goes to the background.",
+      "sources": [
+        "docs/engineering/authoring-repair-c286/REQUIREMENTS-AUDIT.md",
+        "docs/engineering/authoring-repair-c286/DECISION.md"
+      ],
+      "scope": "Local sessions whose plan or requirements require telling the owner before a long or visible run.",
+      "recorded_at": "2026-12-07",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "Four runs in one scope; the session record that shows the order of notice and start is not committed",
+        "No figure, check or verdict of C286 depends on the missing notices"
+      ],
+      "tags": [
+        "workflow",
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "audit",
+          "source_ref": "docs/engineering/authoring-repair-c286/REQUIREMENTS-AUDIT.md",
+          "role": "artifact",
+          "path": "docs/engineering/authoring-repair-c286/REQUIREMENTS-AUDIT.md",
+          "revision": "c7ab166d0ff53941e6c41ca5d74c4fe1cf4ce710",
+          "sha256": "ff944eac768312a68c46277b157b72fcd48f4979cf2d3cb22623d1f9de5b2447",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "decision",
+          "source_ref": "docs/engineering/authoring-repair-c286/DECISION.md",
+          "role": "artifact",
+          "path": "docs/engineering/authoring-repair-c286/DECISION.md",
+          "revision": "c7ab166d0ff53941e6c41ca5d74c4fe1cf4ce710",
+          "sha256": "cca71fa08eaa952989fb0273d50e58038b370a9b080da6e3670b41022d23dbf0",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A plan or requirement asks for a notice before a long or visible run"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C286",
+        "work_ref": "docs/workflow/tasks/C286/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c286-secret-scanner-flags-git-tree-ids",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "On PR323 GitGuardian's Security Checks failed with three findings of the kind Generic High Entropy Secret. Each flagged value was a 40-hex Git tree ID of ontokin/authoring in a committed JSON record, under the keys authoring_tree (EXIT-MEASURE-FIRST.json, CANDIDATE.json) and ontokin_authoring_tree_at_base (BEFORE.json), and git rev-parse REV:ontokin/authoring at the recorded revisions (edc05a91, 39f57ea6, 7bba2214) reproduces each one. The check is not required on main; the merge went ahead and INTEGRATION.json records the findings as false positives. Before a finding is called false, each flagged value is reproduced from Git; a record that stores Git object IDs may use key names that do not suggest credentials.",
+      "sources": [
+        "docs/engineering/authoring-repair-c286/INTEGRATION.json"
+      ],
+      "scope": "Pull requests of this public repository that commit records with Git object IDs; GitGuardian's check.",
+      "recorded_at": "2026-12-07",
+      "supersedes": null,
+      "claim_class": "implementation_observation",
+      "limitations": [
+        "One scanner on one pull request; its rules may change",
+        "That the key names caused the findings is an interpretation; the scanner reports only the kind of finding",
+        "The findings stay open in the scanner until the owner marks them; this scope did not"
+      ],
+      "tags": [
+        "integration",
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "integration",
+          "source_ref": "docs/engineering/authoring-repair-c286/INTEGRATION.json",
+          "role": "artifact",
+          "path": "docs/engineering/authoring-repair-c286/INTEGRATION.json",
+          "revision": "c7ab166d0ff53941e6c41ca5d74c4fe1cf4ce710",
+          "sha256": "25e76ec66dc16f1c57d193c0700b58a938961c734893fe7dd2ed1d3a17109cb0",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A secret scanner flags a committed hexadecimal value"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C286",
+        "work_ref": "docs/workflow/tasks/C286/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c286-an-executed-protocol-case-for-every-listed-operation",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "C286's separate review found that components, one of the nine listed operations of ontokin.author/0.3, had no executed protocol case at the reviewed revision 1e2e711e although its unit tests passed (F1, mandatory). Two cases through the adapter's default listing were added in d93b9638, and the record at the final candidate counts the executed methods of each operation (PROTOCOL-CASES-FINAL.json: 56 methods, components 2). When an interface version adds or changes an operation, its protocol-case record is compared with the listed operations before the review, and an operation with no executed case is a gap, whatever its unit tests show.",
+      "sources": [
+        "docs/engineering/authoring-repair-c286/evidence/review/REVIEW.md",
+        "docs/engineering/authoring-repair-c286/evidence/PROTOCOL-CASES-FINAL.json"
+      ],
+      "scope": "Changes of OntoKin's agent-facing interfaces (ontokin.author, ontokin.agent) and their MCP adapters.",
+      "recorded_at": "2026-12-07",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "One operation in one interface version; found by the review, not by a check"
+      ],
+      "tags": [
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "review",
+          "source_ref": "docs/engineering/authoring-repair-c286/evidence/review/REVIEW.md",
+          "role": "artifact",
+          "path": "docs/engineering/authoring-repair-c286/evidence/review/REVIEW.md",
+          "revision": "c7ab166d0ff53941e6c41ca5d74c4fe1cf4ce710",
+          "sha256": "1eda0c671f40a6f028cec6bad38e48c62c6b2b9c10f903a9f6863db0a967d446",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "cases",
+          "source_ref": "docs/engineering/authoring-repair-c286/evidence/PROTOCOL-CASES-FINAL.json",
+          "role": "artifact",
+          "path": "docs/engineering/authoring-repair-c286/evidence/PROTOCOL-CASES-FINAL.json",
+          "revision": "c7ab166d0ff53941e6c41ca5d74c4fe1cf4ce710",
+          "sha256": "25d50e45df3d777f5a0e1a52114601d05582243dd61a6a2ae22d65ad6bae29db",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "An interface version adds, removes or changes a listed operation"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C286",
+        "work_ref": "docs/workflow/tasks/C286/task.json"
+      },
+      "review": null
+    },
+    {
+      "id": "memory-c286-limiting-statement-beside-every-repeated-figure",
+      "kind": "lesson",
+      "status": "current",
+      "summary": "C286's report and decision record stated that its figures are an engineering measurement on development cases that the interface was tuned on, with no advantage of either route and no outcome of C284's frozen rule, but the session checkpoint, three evidence entries of the task record and the specification's D12 preamble repeated figures without it (the review's F2, mandatory; corrected in d93b9638). A statement that limits a comparative figure goes with every record that repeats the figure, as memory-c275-estimate-labels requires of estimates; the records written last (checkpoints, task evidence, PR and commit text) are checked for it before the review.",
+      "sources": [
+        "docs/engineering/authoring-repair-c286/evidence/review/REVIEW.md",
+        "docs/engineering/authoring-repair-c286/evidence/review/RESPONSE.md"
+      ],
+      "scope": "Records of measured or comparative figures in OntoKin scopes.",
+      "recorded_at": "2026-12-07",
+      "supersedes": null,
+      "claim_class": "failure_observation",
+      "limitations": [
+        "One scope's records; found by the review"
+      ],
+      "tags": [
+        "comparative-claims",
+        "verification"
+      ],
+      "related_capabilities": [],
+      "source_bindings": [
+        {
+          "id": "review",
+          "source_ref": "docs/engineering/authoring-repair-c286/evidence/review/REVIEW.md",
+          "role": "artifact",
+          "path": "docs/engineering/authoring-repair-c286/evidence/review/REVIEW.md",
+          "revision": "c7ab166d0ff53941e6c41ca5d74c4fe1cf4ce710",
+          "sha256": "1eda0c671f40a6f028cec6bad38e48c62c6b2b9c10f903a9f6863db0a967d446",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "response",
+          "source_ref": "docs/engineering/authoring-repair-c286/evidence/review/RESPONSE.md",
+          "role": "artifact",
+          "path": "docs/engineering/authoring-repair-c286/evidence/review/RESPONSE.md",
+          "revision": "c7ab166d0ff53941e6c41ca5d74c4fe1cf4ce710",
+          "sha256": "468deb6a84d1031802f65020f0ce314470483888569a002f55157a72784b9951",
+          "byte_basis": "git_blob",
+          "locator": null,
+          "use": "evidence"
+        }
+      ],
+      "applicability": {
+        "conditions": [
+          "A record repeats a measured or comparative figure"
+        ],
+        "execution_modes": [],
+        "environments": [],
+        "check_bindings": []
+      },
+      "origin": {
+        "task": "C286",
+        "work_ref": "docs/workflow/tasks/C286/task.json"
+      },
+      "review": null
     }
   ]
 }
