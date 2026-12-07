@@ -865,6 +865,55 @@ to read the new part's bindings: one asked `inspect` for the field group `parame
    is that of `edit` and of `instantiate` of one part; a replacement changes two parts and stays within the
    result bound.
 
+### D12. Repairs after the missed exit measure on construction
+
+Decided on 2026-12-07 (America/Denver) after C286's first after-measurement (A01 to A30 on the candidate
+`edc05a91`), before their code. That measurement missed the exit measure on construction alone: the median of
+its six construction attempts was 46,402 counted tokens against a limit of 40,659. Under the plan's DEC-013 it
+becomes a development measurement, and the exit measure is applied to a second after-measurement on the
+repaired candidate. Each repair removes a request that every construction attempt, or most of them, spent. A
+construction attempt made five to seven requests, and the ideal is four: the card, then `design` with
+`components`, then `instantiate`, then the answer.
+
+- Every attempt read `help` on `construction` (or on `parametric`, `design` or `edit`) after `components`,
+  in a request of its own. `components` lists the components, but neither the request form of `instantiate`
+  nor the rule that a value may name the assembly's parameter. One attempt wrote `self.pole_radius`, as the
+  derived values in `design` are written, and was refused.
+- Five of the six attempts read `design` or `inspect` after an accepted `instantiate`, to see the new parts'
+  bindings, which the change result does not give.
+
+So:
+
+1. **The request form of `instantiate` in `components`.** The answer of `components` adds `instantiate`, a
+   text on every page that states the request form with the open project's examples (D9): the arguments
+   `request_id`, `expected_revision`, `assembly` and `parts` (1 to 16 entries `{component, name, offset,
+   set}`, with `set` a list of `{param, value}`); that `offset` is `[x, y, z]` in metres or a source
+   expression and each value source text; and that a value or offset may name a value or a derived value of
+   the assembly's object by its path, as `design` gives it (for example `workbench.leg_size`), never by
+   `self.`, so that the part follows the value's edits. It says that the result gives each added part's
+   bindings and bounds, and that the help of `construction` has the rules of a refusal. The purpose of
+   `components` in the registry, its row of the card and its tool description, adds "and the request form
+   of instantiate"; the purpose of `instantiate` adds that `components` gives its request form.
+2. **The path of a derived value in `design`.** Each entry of `derived` in the design view (D2) becomes
+   `{name, path, source, value}`. `path` is the object's name and the member's name (for example
+   `workbench.leg_length`), the path by which a part's value or offset names it. `source` stays the
+   expression as written in the class, with `self.`.
+3. **Each added part's bindings in the result of `instantiate`.** In the result of an accepted `instantiate`,
+   short or detailed, each item of `changed_parts` for an added part (`fields: ["added"]`) adds `bindings`.
+   These are the part's initializers in the design view's form (D2): `offset` first, then each parameter that
+   `set` gave, each mapped to the source text of its value. They are read from the parsed entry of
+   `edit_revision` and are what `design` shows as the part's `bindings` for that revision. A result keeps
+   its bounds. When the bindings would make the result of a change of one part pass D10's 1,000 bytes, or
+   any result pass the result bound of 16,384 bytes, no item carries them and `changed_parts` says
+   `bindings: "left_out"`; `design` then gives them. An accepted change is never answered as
+   `result_too_large` because of them.
+4. **The next step of an accepted change** with `detail: true` (D11, item 4 amended) in the default listing
+   says that `changed_parts` holds each changed part's bounds and each added part's bindings, and that
+   `preview` renders the result.
+
+No bound changes, no refusal or outcome changes, and the identifier stays `ontokin.author/0.3`. The card stays
+under the 2,560 bytes that the registry's tests check.
+
 ## Limits and known failures
 
 - Experimental: one source profile for each project, construction-0.1 or parametric-0.1, through
@@ -1013,3 +1062,10 @@ to read the new part's bindings: one asked `inspect` for the field group `parame
   the design view's form, because both further attempts read the new part's bindings with further requests;
   and the next step of item 4 no longer points to `design`, which one of them followed. No bound changes; the
   identifier stays `ontokin.author/0.3`.
+- **2026-12-07 (America/Denver), C286, after its first after-measurement (TASK-020), before the repairs' code.**
+  Section D12 is added because the measurement missed the exit measure on construction. `components` gives the
+  request form of `instantiate` and the rule that a value names the assembly's value by its path. Each derived
+  value in `design` has its path. Each part that `instantiate` adds carries its bindings in the change result,
+  or `bindings: "left_out"` where they would pass a bound. The next step with `detail: true` names those
+  bindings. Under DEC-013 the first after-measurement becomes a development measurement. No bound, refusal or
+  outcome changes; the identifier stays `ontokin.author/0.3`.
