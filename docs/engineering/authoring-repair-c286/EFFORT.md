@@ -59,10 +59,14 @@ counts the effort of running this scope, apart from what a model attempt consume
 | E024 | records-and-administration | 2026-12-07T16:05:06Z | 2026-12-07T16:48:01Z | 42.9 | Director | TASK-021: the notice, the routine driver and the other checks on the new candidate 39f57ea6 in the clean worktree, the focused subset at its code in the work checkout, and CANDIDATE.json, CHECKS.json and FOCUSED-CANDIDATE.json | Checks are no category of their own and are entered here, as C285 did. The driver's own run time (16:05Z to 16:47Z) is no entry; the work beside it is. End: the clock before the commit |
 | E025 | run | 2026-12-07T16:48:15Z | 2026-12-07T16:53:18Z | 5.0 | Director | TASK-021: the notice to the owner and the second after-measurement, B01 to B30, on 39f57ea6, followed and nothing else done meanwhile | End: the sequence script's finish file |
 | E026 | analysis | 2026-12-07T16:53:18Z | 2026-12-07T16:55:53Z | 2.6 | Director | TASK-021: the archive of 76 attempt directories and the ledger's copy, the breakdown of the second round, AFTER.json and EXIT-MEASURE.json (met on all five kinds), BEFORE-AND-AFTER.md and the attempts list | Mixes in records. End: the clock before the commit |
+| E027 | review | 2026-12-07T16:55:53Z | 2026-12-07T16:59:25Z | 3.5 | Director | TASK-022: the reviewer's brief from the plan's DEC-014 and REQ-015 and the places of the raw records, the notice to the owner in a message of its own, and the launch of the reviewer | End: the session record's call that launched the reviewer, after the notice |
+| E028 | review | 2026-12-07T16:59:25Z | 2026-12-07T17:27:42Z | 28.3 | Reviewer | TASK-022: the separate review in one reading at 1e2e711e, in its own worktree and environment: the specification against the code and tests, the focused tests, the recomputation of both rounds two ways, the rescoring of 76 attempts, the integrity of the records and the claims; REVIEW.md and REVIEW-RESULTS.json (74476fb6) | A subagent with fresh context; it started no model attempt. End: its commit |
+| E029 | records-and-administration | 2026-12-07T16:59:25Z | 2026-12-07T17:27:55Z | 28.5 | Director | TASK-023 prepared while the review ran: records/audit.py with the verdicts of the 59 acceptance lines, DECISION.md drafted without the review's parts, and TASK-024's records read | Overlaps E028; different worker. End: the wait for the reviewer's commit |
+| E030 | review | 2026-12-07T17:27:55Z | 2026-12-07T17:31:01Z | 3.1 | Director | TASK-022: the review read; F1 and F3 corrected by two test files, F2 by the statement beside the figures, F6 in the recompute section; commit d93b9638, pushed | End: the notice of the checks on the final candidate (session record) |
 
 Totals in minutes, by category (computed from the entries):
 
 | specification | implementation | programs | run | analysis | review | records-and-administration | All |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10.6 | 111.5 | 50.6 | 14.6 | 54.3 | 0.0 | 89.5 | 331.1 |
+| 10.6 | 111.5 | 50.6 | 14.6 | 54.3 | 34.9 | 118.0 | 394.5 |
 <!-- effort-table:end -->

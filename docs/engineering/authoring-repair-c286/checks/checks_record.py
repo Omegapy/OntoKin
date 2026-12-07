@@ -10,6 +10,10 @@ It reads the routine driver's ``summary.json`` and unit log of the candidate's r
 compares every failure, error and skip of the two by test ID and reason (the last line of a failure's traceback,
 the reason of a skip): one that main's run shows with the same ID and reason is main's known baseline, any other is
 new and blocks. The documents step is compared the same way, by the failures that the documentation verifier names.
+``--intermittent TEST_ID|REASON|EVIDENCE`` names a failure that main shows intermittently, with the evidence
+of its counts (the separate review's F7): it is recorded, and when the candidate's run shows that test with that
+reason (a reason that begins with REASON, since the error names a temporary path) it is classified as main's
+intermittent known failure, not as new; with another reason it stays new.
 ``--runs`` lists the other checks, each run apart with its command, its revision, its log beside the clone and its
 exit status: the documentation verifier, the workflow check, the focused tests of the scope's tools (``scope_test``:
 seen to run and not to skip) and the scripted checks of what 0.3 keeps. The record gives each log's SHA-256 and never
@@ -118,6 +122,9 @@ def main(argv=None) -> int:
     parser.add_argument("--main-revision", required=True)
     parser.add_argument("--runs", type=Path, required=True)
     parser.add_argument("--record", type=Path)
+    parser.add_argument("--title", default="C286 TASK-019: the required checks on the fixed candidate (REQ-014)")
+    parser.add_argument("--intermittent", action="append", default=[],
+                        help="TEST_ID|REASON|EVIDENCE of a failure that main shows intermittently")
     parser.add_argument("--notice", action="append", default=[],
                         help="NOTICE_UTC|STARTED_UTC|the run announced, from the session record")
     args = parser.parse_args(argv)
@@ -131,6 +138,15 @@ def main(argv=None) -> int:
     if cand["not_executed_steps"]:
         problems.append(f"steps not executed: {cand['not_executed_steps']}")
     unit = compare(cand["unit_tests"]["outcomes"], main_run["unit_tests"]["outcomes"])
+    intermittent = [dict(zip(("test", "reason", "evidence"), i.split("|", 2))) for i in args.intermittent]
+    unit["intermittent_known_of_main"] = []
+    for entry in list(unit["new_or_worsened"]):
+        named = next((i for i in intermittent if i["test"] == entry["test"]
+                      and (entry.get("reason") or "").startswith(i["reason"])), None)
+        if named and entry.get("kind") in ("fail", "error"):
+            unit["new_or_worsened"].remove(entry)
+            unit["intermittent_known_of_main"].append({**entry, "reason": named["reason"] + " … (the temporary path "
+                                                       "that the error names is left out)", "evidence": named["evidence"]})
     if unit["new_or_worsened"]:
         problems.append(f"{len(unit['new_or_worsened'])} new or worsened failures, errors or skips of the unit suite")
     docs_equal = cand["documents_failures"] == main_run["documents_failures"]
@@ -173,7 +189,7 @@ def main(argv=None) -> int:
             problems.append(f"{run['name']}: failed")
         others.append(entry)
     record = {
-        "record": "C286 TASK-019: the required checks on the fixed candidate (REQ-014)",
+        "record": args.title,
         "candidate": args.candidate,
         "required": ("AGENTS.md's table for the actual changes: the routine driver tools/check_local.py in its default "
                      "profile (the scope changes ontokin/authoring/ and tests/; the unit suite and the conformance run "
@@ -200,6 +216,7 @@ def main(argv=None) -> int:
             "steps_not_passed_here": failing_steps, "steps_not_passed_in_mains_run": main_failing,
             "steps_failing_here_and_not_as_in_mains_run": steps_new},
         "other_checks": others,
+        "intermittent_failures_of_main": intermittent,
         "notices": [{"notice_at": n.split("|")[0], "started_at": n.split("|")[1], "run": n.split("|", 2)[2],
                      "not_after_start": n.split("|")[0] <= n.split("|")[1]} for n in args.notice],
         "rule": "AGENTS.md, 'Main's known failures never block a branch': only a new or worsened failure blocks",

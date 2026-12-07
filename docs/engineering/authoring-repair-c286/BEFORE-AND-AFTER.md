@@ -134,8 +134,10 @@ scope's box and its ceiling:
 
 No bound, refusal or outcome changed. Two practice construction attempts confirmed the repair before the new
 candidate was fixed: D15 and D16, three requests each, development figures. The new candidate's required checks
-showed no new or worsened failure ([evidence/CHECKS.json](evidence/CHECKS.json)). The measured and the reviewed
-candidate are the same: `39f57ea6`, with `ontokin/authoring` tree `8063d6fc`.
+showed no new or worsened failure ([evidence/CHECKS-MEASURED.json](evidence/CHECKS-MEASURED.json)). The measured candidate is
+`39f57ea6`. The reviewed revision `1e2e711e` and the final candidate `d93b9638` have the same `ontokin/authoring` tree,
+`8063d6fc`, and so the same code identity. `d93b9638` adds two test files after the review
+([evidence/review/RESPONSE.md](evidence/review/RESPONSE.md)).
 
 ## Limits of this measurement
 

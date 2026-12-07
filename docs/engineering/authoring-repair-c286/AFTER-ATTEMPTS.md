@@ -61,7 +61,7 @@ notice to the owner.
 
 | Item | Value |
 | --- | --- |
-| Candidate | `39f57ea6`, `ontokin/authoring` tree `8063d6fc`, interface `ontokin.author/0.3`, code identity `sha256:310720c0…3da7` ([evidence/CANDIDATE.json](evidence/CANDIDATE.json); its checks: [evidence/CHECKS.json](evidence/CHECKS.json) and [evidence/FOCUSED-CANDIDATE.json](evidence/FOCUSED-CANDIDATE.json)) |
+| Candidate | `39f57ea6`, `ontokin/authoring` tree `8063d6fc`, interface `ontokin.author/0.3`, code identity `sha256:310720c0…3da7` ([evidence/CANDIDATE.json](evidence/CANDIDATE.json); its checks: [evidence/CHECKS-MEASURED.json](evidence/CHECKS-MEASURED.json) and [evidence/FOCUSED-CANDIDATE.json](evidence/FOCUSED-CANDIDATE.json)) |
 | Checkout of the run | `de3a2c94`, which adds only the candidate's records under `docs/` to `39f57ea6`; the sequence script's preflight at 16:48:16 found no tracked change and the authorized client |
 | Notice to the owner | in a message of its own, just before the run; the session record shows the run's call at 16:48:15 UTC |
 | Start and end | 2026-12-07 16:48:15 to 16:53:18 UTC |
