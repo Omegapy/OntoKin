@@ -136,7 +136,7 @@ VERDICTS = {
     ("REQ-024", 3): (M, [S + "evidence/NOTICES.json", S + "evidence/LEDGER.json", S + "MEASURED-ATTEMPTS.md"], "no check, build or test ran between 22:19:43Z and 22:48:53Z"),
     ("REQ-024", 4): (X, [S + "evidence/NOTICES.json", S + "evidence/CHECKS.json"], "the measured run's notice is recorded; the review (about 14 minutes) started at 22:56:14Z with no notice to the owner; the checks' notice is in CHECKS.json"),
     ("REQ-025", 1): (M, [S + "INTEGRATION.json"], "lease c3247d5d; PR321 merged at a2666e4a against the head a7b8524c; read back; the resulting main's checks: main's known TRD link only"),
-    ("REQ-025", 2): (M, [T + "task.json", S + "INTEGRATION.json"], "the branches and the four worktrees are resolved; the learning closeout follows as a separate records commit under its own lease"),
+    ("REQ-025", 2): (N, [T + "task.json", S + "INTEGRATION.json", T + "SESSION.md"], "the branches and the four worktrees are resolved; at the closing commit 918a9517 task.json did not agree with the acceptance (done beside 26 requirements not_done, which the workflow check refused) and the learning closeout was not yet applied: both hold from the records commit eeff0725 on (disposition updated), and the correction commit after it restores the opening check's failed result"),
     ("REQ-025", 3): (M, [T + "SESSION.md"], ""),
     ("REQ-026", 1): (M, [T + "PLAN.md", S + "EFFORT.md"], "no phase exceeded its estimate materially except the wait for the owner, which the owner chose"),
     ("REQ-026", 2): (M, [S + "REQUIREMENTS-AUDIT.md"], ""),

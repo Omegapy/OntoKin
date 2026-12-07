@@ -3897,7 +3897,7 @@
       "supersedes": null,
       "claim_class": "failure_observation",
       "limitations": [
-        "One scope; the record's content was described, so no result was lost"
+        "One scope; the first run's record is lost (REVIEW.md, F2): only ATTEMPTS.md's description of what it counted is kept"
       ],
       "tags": [
         "evidence-retention"
@@ -4004,16 +4004,18 @@
       "id": "memory-c285-gate-a-commit-on-the-check-exit-status",
       "kind": "lesson",
       "status": "current",
-      "summary": "C285's closing commit was made although tools/chat_workflow.py check had just failed: the command chain piped the check through head, which hid its exit status, and && went on to commit and push. The task record said done with its requirements not_done; a records commit under a new lease corrected it. A check that gates a commit runs on its own with its exit status tested (or with pipefail), never through a pipe that can hide a failure.",
+      "summary": "C285's closing commit 918a9517 was made although tools/chat_workflow.py check had just failed (at 918a9517 it exits 1: 'task C285: done with unfinished requirement REQ-001'). The session's command was: chat_workflow.py check | head -1 && verify_reorganization.py 2>&1 | grep '\"target\"' ; git add -A && git commit ... && git push. The commit followed a ';', so it ran whatever the checks returned; the pipe through head also replaced the check's exit status, so the && after it led only to the verifier. The task record said done with its requirements not_done; the next records commit corrected it. A commit or push that depends on a check is joined to that check's own exit status with && or an explicit test, with no ';', newline or pipe between the check and the commit. pipefail alone would not have stopped this chain.",
       "sources": [
-        "docs/workflow/tasks/C285/task.json"
+        "docs/workflow/tasks/C285/task.json",
+        "docs/workflow/tasks/C285/SESSION.md"
       ],
       "scope": "Shell command chains that run a check and then commit or push.",
       "recorded_at": "2026-12-06",
       "supersedes": null,
       "claim_class": "failure_observation",
       "limitations": [
-        "One closing commit; the following records commit corrected it"
+        "One closing commit; the following records commit corrected it",
+        "This record first named the pipe through head as the cause and pipefail as a remedy (commit eeff0725); the command quoted in SESSION.md shows the ';' before the commit. Corrected on 2026-12-06 after a code review of eeff0725"
       ],
       "tags": [
         "workflow",
@@ -4030,6 +4032,17 @@
           "sha256": "9fb62649ed00daaf6146ac6a3d49ac5470a36b136be6442ff7fbdfb8f1feb9e9",
           "byte_basis": "git_blob",
           "locator": null,
+          "use": "evidence"
+        },
+        {
+          "id": "session",
+          "source_ref": "docs/workflow/tasks/C285/SESSION.md",
+          "role": "artifact",
+          "path": "docs/workflow/tasks/C285/SESSION.md",
+          "revision": null,
+          "sha256": "737628f55935d4270c2fe7ce5235fcb9492e7e193d7bbe1f52c681515e002e3f",
+          "byte_basis": "working_tree",
+          "locator": "Correction of the closeout records after a code review",
           "use": "evidence"
         }
       ],

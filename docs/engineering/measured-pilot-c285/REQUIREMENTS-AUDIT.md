@@ -2,7 +2,7 @@
 
 TASK-023; DEC-020. Each acceptance line of the requirements document, as the requirements map ([REQUIREMENTS-MAP.json](REQUIREMENTS-MAP.json)) lists it, with its verdict and the record that shows it. Written by `records/audit.py`; `pending` marks a line whose task (named in the note) had not run when the audit was written, and the closing records replace it.
 
-Lines: 116. Met: 106. Met, with a note: 7. Not met: 3. Pending: 0.
+Lines: 116. Met: 105. Met, with a note: 8. Not met: 3. Pending: 0.
 
 
 ## REQ-001
@@ -241,7 +241,7 @@ Lines: 116. Met: 106. Met, with a note: 7. Not met: 3. Pending: 0.
 | Line | Acceptance | Task | Verdict | Record | Note |
 | ---: | --- | --- | --- | --- | --- |
 | 1 | An integration record gives the lease, the merge against the exact observed head without force, its readback and the checks of the resulting main. | TASK-024 | met | `INTEGRATION.json` | lease c3247d5d; PR321 merged at a2666e4a against the head a7b8524c; read back; the resulting main's checks: main's known TRD link only |
-| 2 | task.json agrees with the actual acceptance, the scope's own branch and worktrees are resolved, and the learning closeout is applied with its disposition recorded. | TASK-025 | met | `docs/workflow/tasks/C285/task.json`, `INTEGRATION.json` | the branches and the four worktrees are resolved; the learning closeout follows as a separate records commit under its own lease |
+| 2 | task.json agrees with the actual acceptance, the scope's own branch and worktrees are resolved, and the learning closeout is applied with its disposition recorded. | TASK-025 | met, with a note | `docs/workflow/tasks/C285/task.json`, `INTEGRATION.json`, `docs/workflow/tasks/C285/SESSION.md` | the branches and the four worktrees are resolved; at the closing commit 918a9517 task.json did not agree with the acceptance (done beside 26 requirements not_done, which the workflow check refused) and the learning closeout was not yet applied: both hold from the records commit eeff0725 on (disposition updated), and the correction commit after it restores the opening check's failed result |
 | 3 | The closing report names what was delivered, the checks that ran, the limits and the one proposed next action. | TASK-025 | met | `docs/workflow/tasks/C285/SESSION.md` |  |
 
 ## REQ-026

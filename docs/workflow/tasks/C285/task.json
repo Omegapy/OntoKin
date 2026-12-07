@@ -258,7 +258,7 @@
       "evidence": [
         "docs/engineering/measured-pilot-c285/REQUIREMENTS-AUDIT.md"
       ],
-      "audit_verdict": "met"
+      "audit_verdict": "met, with a note on line 2"
     },
     {
       "id": "REQ-026",
@@ -1184,12 +1184,13 @@
     {
       "name": "documentation verifier at the opening records",
       "command": ".venv/bin/python -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py on the opening records above b6304a40",
-      "result": "passed",
-      "required": true,
+      "result": "failed",
+      "required": false,
       "evidence": [
-        "docs/workflow/tasks/C285/task.json"
+        "docs/workflow/tasks/C285/task.json",
+        "docs/engineering/measured-pilot-c285/OPENING.md"
       ],
-      "note": "One failure: local_link in TRDs/trd_measured-pilot-of-the-frozen-comparison-with-direct-blender_2026-12-06.md line 446, target PILOT-PLAN.json, a quotation of D284 whose target lies in docs/engineering/route-comparison-c284/. The TRD is committed as approved (revision 2, SHA-256 33f80db4...4fb62) on the owner's decision of 2026-12-06 ('Commit, record failure'); its repair is a separate small task and no part of C285. Every other check of the verifier passed (2,006 documents, 8,795 local links). It is the known baseline of this check from the opening commit on. Recorded first as failed. At closing it is classified under AGENTS.md, 'Main's known failures never block a branch': main shows the same failure, with the same file, line and target, from the opening commit b2953acb on (the verifier on main at b2953acb and a2666e4a), and nothing else fails; recorded as passed in the sense C281's task record uses for a driver that fails by main's known baseline only."
+      "note": "One failure: local_link in TRDs/trd_measured-pilot-of-the-frozen-comparison-with-direct-blender_2026-12-06.md line 446, target PILOT-PLAN.json, a quotation of D284 whose target lies in docs/engineering/route-comparison-c284/. The TRD is committed as approved (revision 2, SHA-256 33f80db4...4fb62) on the owner's decision of 2026-12-06 ('Commit, record failure'); its repair is a separate small task and no part of C285. Every other check of the verifier passed (2,006 documents, 8,795 local links). It is the known baseline of this check from the opening commit on. Recorded as failed at the opening. The records commit eeff0725 changed this result to passed as main's known baseline; that rule does not cover this run, because the opening commit b2953acb itself introduced the link (the TRD does not exist at the base b6304a40), so main did not show the failure when the check ran. The correction after the code review of eeff0725 restores failed. By the owner's decision above (owner_waivers) the failure does not block the closing, so the check is not counted among the required passes; for the later runs the same failure is main's known baseline (the entries of 88cc7019, a2666e4a and the corrected closing records below)."
     },
     {
       "name": "freeze and admission checks after the permitted entry (TASK-011)",
@@ -1223,15 +1224,77 @@
       "note": "29, 3 and 12 tests, none skipped"
     },
     {
-      "name": "documentation verifier, workflow check, freeze and admission checks at 88cc7019 and on the resulting main a2666e4a",
-      "command": "verify_reorganization.py; tools/chat_workflow.py check; route-comparison-c284/checks/freeze.py check; checks/admission.py check",
+      "name": "documentation verifier at the final candidate 88cc7019 and on the resulting main a2666e4a",
+      "command": "python3 docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
       "result": "passed",
       "required": true,
       "evidence": [
         "docs/engineering/measured-pilot-c285/evidence/CHECKS.json",
         "docs/engineering/measured-pilot-c285/INTEGRATION.json"
       ],
-      "note": "The documentation verifier fails only by main's known TRD link (above); the workflow check passed; the freeze check is clean but for the permitted platform; the admission is valid."
+      "note": "The verifier reports one failure at both revisions, main's known baseline: local_link in the C285 TRD, line 446, target PILOT-PLAN.json, the same file, line and target as on main's head b2953acb (CHECKS.json, documents_step_beside_main_head: equal), and nothing else. Recorded as passed in the sense of AGENTS.md, 'Main's known failures never block a branch', as the driver's entry above is; CHECKS.json gives this result as 'known baseline'."
+    },
+    {
+      "name": "workflow check at the final candidate 88cc7019 and on the resulting main a2666e4a",
+      "command": ".venv/bin/python tools/chat_workflow.py check",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/measured-pilot-c285/evidence/CHECKS.json",
+        "docs/engineering/measured-pilot-c285/INTEGRATION.json"
+      ],
+      "note": "Workflow structure passed (29 tasks) at both revisions."
+    },
+    {
+      "name": "freeze and admission checks at the final candidate 88cc7019 and on the resulting main a2666e4a",
+      "command": "PATH=<the kept client 2.1.332>:$PATH .venv/bin/python -B docs/engineering/route-comparison-c284/checks/freeze.py check; .venv/bin/python -B docs/engineering/route-comparison-c284/checks/admission.py check",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/engineering/measured-pilot-c285/evidence/CHECKS.json",
+        "docs/engineering/measured-pilot-c285/INTEGRATION.json"
+      ],
+      "note": "The freeze check is clean but for the permitted platform (FREEZE-CHANGES.json); the admission C284-ADMISSION-2 is valid."
+    },
+    {
+      "name": "workflow check at the closing commit 918a9517",
+      "command": ".venv/bin/python tools/chat_workflow.py check",
+      "result": "failed",
+      "required": false,
+      "evidence": [
+        "docs/workflow/tasks/C285/SESSION.md"
+      ],
+      "note": "Exit 1: 'task C285: done with unfinished requirement REQ-001'. The closing commit was made over this failure: in the session's command chain the commit followed a ';' (SESSION.md). Run again for the record on 2026-12-07 (UTC) in a detached worktree of 918a9517: log ../OntoKin-local/c285/checks/correction-chat-workflow-918a9517.log, SHA-256 c0ae09caaabffec01594b3ff4ce5d140b1d9a168f105e92d85493e702e09593d. Not counted among the required passes: the records commit eeff0725 corrected the task record, and the run on the corrected records is the next entry."
+    },
+    {
+      "name": "workflow check on the corrected closing records (eeff0725 and the correction commit)",
+      "command": ".venv/bin/python tools/chat_workflow.py check",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/workflow/tasks/C285/SESSION.md"
+      ],
+      "note": "Exit 0, 'Workflow structure passed (29 tasks)', on main at eeff0725 (log ../OntoKin-local/c285/checks/correction-chat-workflow-eeff0725.log, SHA-256 8146e5ac4cf19eeff60044f251e76da675dbbebf3625c92df5e8c239ebfeb3cf) and on the tree of the correction commit before it was committed; that commit was made only on this result (SESSION.md)."
+    },
+    {
+      "name": "documentation verifier on the corrected closing records (eeff0725 and the correction commit)",
+      "command": ".venv/bin/python -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/workflow/tasks/C285/SESSION.md"
+      ],
+      "note": "The verifier exits 1 at both, by main's known baseline only: the one failure of the TRD link (line 446, target PILOT-PLAN.json), on main at eeff0725 (log ../OntoKin-local/c285/checks/correction-verify-reorganization-eeff0725.log, SHA-256 498650c6bb7f2106675b3ce068f4f523143cc19790356df3900158998fed7076) and, compared with that run before the commit, on the tree of the correction commit; nothing new or worsened. Recorded as passed in the sense of AGENTS.md, 'Main's known failures never block a branch'."
+    },
+    {
+      "name": "focused tests on the correction commit's tree (the audit generator and the memory catalogs)",
+      "command": ".venv/bin/python -I -B docs/engineering/measured-pilot-c285/records/audit.py --check; .venv/bin/python -I -B docs/engineering/measured-pilot-c285/checks/test_scope_tools.py -v; .venv/bin/python tools/chat_workflow.py memory-apply --candidate-dir <outside the checkout> with the expected digests; .venv/bin/python -m unittest discover -s tests -p test_workflow_memory.py",
+      "result": "passed",
+      "required": true,
+      "evidence": [
+        "docs/workflow/tasks/C285/SESSION.md"
+      ],
+      "note": "The audit check has no finding (116 lines: 105 met, 8 met with a note, 3 not met); the scope's tools test passes its 12 tests, none skipped; the candidate catalogs validate against the expected digests; test_workflow_memory runs 88 tests with main's one known failure (RecallBoundsTests.test_real_catalogs_navigate_the_mem_005_chain, 3 != 2), the same on main at eeff0725 (log ../OntoKin-local/c285/checks/correction-test-workflow-memory-eeff0725.log) and on this tree. The routine driver did not run: the commit changes records and one verdict of records/audit.py, and nothing under ontokin/, tools/, tests/, examples/ or pyproject.toml."
     }
   ],
   "completion": {
@@ -1293,7 +1356,7 @@
       "PHASE-008": 0.5
     },
     "phase_plan": "All phases on 2026-12-06: about 8.25 hours at the pilot plan's estimate of the attempts; the run alone may take up to about 11.5 hours at its upper bound. A wait for the next usage window lies between the commit of PHASE-004 and the launch check (DEC-011). No phase after the run starts on a second day without the owner's recorded decision (DEC-005).",
-    "result": null
+    "result": "one working day of the box of one (2026-12-06, America/Denver); the correction of the closing records after the code review of eeff0725 was made on the same day"
   },
   "attempt_ledger": {
     "authorized": "the owner's decision D2, 2026-12-06T18:54:09Z",
@@ -1354,7 +1417,14 @@
       }
     }
   ],
-  "owner_waivers": [],
+  "owner_waivers": [
+    {
+      "check": "documentation verifier at the opening records",
+      "part": "the verifier's one failure at the opening commit b2953acb (the approved TRD's broken relative link, line 446, target PILOT-PLAN.json) blocks neither the opening nor the closing: the owner chose 'Commit, record failure' (2026-12-06T18:19:44Z, owner_decisions), and after the code review of eeff0725 directed its corrections ('go ahead, fix them all in one records commit'), of which the first keeps this check failed and enters the decision here",
+      "date": "2026-12-06",
+      "record": "docs/engineering/measured-pilot-c285/OPENING.md"
+    }
+  ],
   "tracker_reports": [],
   "branches": [
     {
@@ -1384,6 +1454,6 @@
   "opening_commit": "b2953acb",
   "learning_closeout": {
     "disposition": "updated",
-    "reason": "four new lessons: memory-c285-usage-without-a-result-event-is-a-lower-bound (the review's F1), memory-c285-write-the-manifest-after-the-last-rewrite (F2), memory-c285-prepare-after-run-scripts-before-a-measured-run (REQ-011 line 6) and memory-c285-gate-a-commit-on-the-check-exit-status (the closing commit made over a failed workflow check); memory-c281-notice-before-a-long-run-is-its-own-message stays applicable and was not applied to the review (REQ-024 line 4); memory-c284-write-effort-times-from-the-clock stays applicable and was applied"
+    "reason": "four new lessons: memory-c285-usage-without-a-result-event-is-a-lower-bound (the review's F1), memory-c285-write-the-manifest-after-the-last-rewrite (F2), memory-c285-prepare-after-run-scripts-before-a-measured-run (REQ-011 line 6) and memory-c285-gate-a-commit-on-the-check-exit-status (the closing commit made over a failed workflow check); memory-c281-notice-before-a-long-run-is-its-own-message stays applicable and was not applied to the review (REQ-024 line 4); memory-c284-write-effort-times-from-the-clock stays applicable and was applied. Corrected by the records commit after the code review of eeff0725: memory-c285-gate-a-commit-on-the-check-exit-status states the actual command chain (the commit followed a semicolon) and its rule, and cites SESSION.md; memory-c285-write-the-manifest-after-the-last-rewrite says that the first record of the contamination search is lost"
   }
 }
