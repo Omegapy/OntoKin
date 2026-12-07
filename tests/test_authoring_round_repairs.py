@@ -4,7 +4,8 @@ On the assembled workbench of C284: the purpose of ``replace`` states its rules;
 submission names every problem of its arguments in one refusal, and a refusal of ``set`` names every parameter that
 cannot be set; ``inspect`` refuses a field group that the service does not support, or one named twice, as
 ``invalid_arguments`` naming the groups and pointing to ``design``; and in the default listing the next step of an
-accepted change with ``detail: true`` points to ``changed_parts`` and ``design``, while ``--tools all`` keeps 0.2's.
+accepted change with ``detail: true`` points to ``changed_parts`` and no longer to ``design``, while ``--tools all``
+keeps 0.2's; and a replacement's result gives the new part's bindings as ``design`` shows them (the amendment).
 """
 from __future__ import annotations
 
@@ -118,8 +119,7 @@ class FieldGroups(unittest.TestCase):
 
 class NextStepOfAnAcceptedChange(unittest.TestCase):
     def test_the_default_listing_points_to_changed_parts_and_design(self):
-        texts = {"model": "Applied: changed_parts holds each changed part's bounds and design every part's bindings; "
-                          "preview renders the result.",
+        texts = {"model": "Applied: changed_parts holds each changed part's bounds; preview renders the result.",
                  "all": "Call preview to look at the result, or inspect a changed part."}
         for listing, text in texts.items():
             with self.subTest(listing=listing), Workbench(listing) as bench:
@@ -129,6 +129,24 @@ class NextStepOfAnAcceptedChange(unittest.TestCase):
                 self.assertEqual((result["outcome"], result["next"]), ("accepted", text), result)
                 if listing == "model":
                     self.assertNotIn("inspect", result["next"])
+                    self.assertNotIn("design", result["next"])  # amended: design is not pointed to
+
+
+class BindingsOfTheNewPart(unittest.TestCase):
+    def test_the_replacement_gives_the_new_parts_bindings_as_design_shows_them(self):
+        for detail in (False, True):
+            with self.subTest(detail=detail), Workbench() as bench:
+                result = bench.replace("bindings", name="leg_front_left_tapered", set=[FOOT],
+                                       **({"detail": True} if detail else {}))
+                self.assertEqual(result["outcome"], "accepted", result)
+                bindings = result["replacement"]["bindings"]
+                self.assertEqual(list(bindings)[0], "offset")
+                self.assertEqual(bindings["foot"], "40[mm]")
+                for carried in result["replacement"]["carried"]:
+                    self.assertIn(carried, bindings)
+                design = bench.call("design", {"revision": result["edit_revision"]})
+                part = next(p for p in design["parts"] if p["path"] == "workbench.leg_front_left_tapered")
+                self.assertEqual(bindings, part["bindings"])
 
 
 if __name__ == "__main__":

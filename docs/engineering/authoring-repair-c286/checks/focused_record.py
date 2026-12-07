@@ -35,7 +35,8 @@ CHANGED = {  # (file, method): (item of the specification's entry, what changed)
         (D6, "the base revision is the request's own expected_revision: the short result carries no base_revision "
              "(instantiate and replace)"),
     ("test_authoring_construction.py", "test_the_old_key_ends_and_the_new_part_has_its_own_key_and_class"):
-        (D6, "the replace result is read with detail: true; the added part carries its bounds and the removed one none"),
+        (D6 + "; D11 item 5 (the new part's bindings)", "the replace result is read with detail: true; the added part "
+         "carries its bounds and the removed one none; replacement adds bindings, which the test reads apart"),
     ("test_authoring_handles.py", "test_the_handles_bytes_equal_the_agent02_artifact_bytes"):
         (D6, "the edit asks for detail: true to receive its handles"),
     ("test_authoring_interface.py", "test_no_result_is_cut_in_the_middle"):

@@ -273,6 +273,11 @@ def _shown(text: str) -> dict:
     return {"source": text}
 
 
+def _binding_text(text: str) -> str:
+    """A binding's source text as design shows it (section D2): cut at 160 characters with a mark."""
+    return text if len(text) <= SHOWN_SOURCE_CHARS else text[:SHOWN_SOURCE_CHARS - 1] + "…"
+
+
 def _number_text(value: float) -> str:
     text = f"{value:.6f}".rstrip("0").rstrip(".")
     return "0" if text in ("-0", "") else text
@@ -341,8 +346,7 @@ def _design_model(program) -> list[dict]:
                 # A keyed collection (parts NAME: C for (key, ...) in ...) has its instances listed by inspection.
                 parts.append({"member": part, "collection": node.kind == "parts", "path": f"{name}.{part}",
                               "component": node.data.get("class_name"),
-                              "bindings": {k: (v if len(v) <= SHOWN_SOURCE_CHARS else v[:SHOWN_SOURCE_CHARS - 1] + "…")
-                                           for k, v in bindings.items()}})
+                              "bindings": {k: _binding_text(v) for k, v in bindings.items()}})
         model.append({"name": name, "class": member.data.get("class_name"), "values": values, "derived": derived,
                       "parts": parts})
     return model
@@ -652,8 +656,7 @@ class AuthoringInterface:
         "glb_again": ("Call artifact again.", "Call design with detail: true again."),
         "catalog": ("Use discover for the catalog.", "Call design to read the revision."),
         "accepted": ("Call preview to look at the result, or inspect a changed part.",  # section D11
-                     "Applied: changed_parts holds each changed part's bounds and design every part's bindings; "
-                     "preview renders the result."),
+                     "Applied: changed_parts holds each changed part's bounds; preview renders the result."),
     }
 
     def _next(self, key: str, **values) -> str:
@@ -1253,22 +1256,25 @@ class AuthoringInterface:
             return out
         old_params, new_params = param_types(old_class), param_types(context["classes"][args["component"]])
         set_values = dict(context["values"])
-        lines, carried, dropped = [], [], []
+        lines, carried, dropped, bound = [], [], [], []
         for statement in statements:
             param = statement.data["path"][1].value
             text = raw[statement.data["value"].start:statement.data["value"].end].decode("utf-8")
             new = new_params.get(param)
             if param == "offset":
                 lines.insert(0, f"{name}.offset = {text};")  # the same place, its source text unchanged
+                bound.insert(0, (param, text))
             elif param in set_values:
                 continue  # set replaces a carried value of the same parameter
             elif (new is not None and new[0] == "public" and param in old_params
                     and new[1] == old_params[param][1]):
                 lines.append(f"{name}.{param} = {text};")
                 carried.append(param)
+                bound.append((param, text))
             else:
                 dropped.append(param)
         lines += [f"{name}.{param} = {value};" for param, value in context["values"]]
+        bound += list(context["values"])
         key = name.replace("_", "-")
         base = {"source_id": entry.source_id, "source_revision": entry.revision}
         class_id = ["entry", tree.data["module_key"], "definitions", assembly_class.data["key"]]
@@ -1308,8 +1314,10 @@ class AuthoringInterface:
             object_end = assembly.end
             patches.append({**base, "element_id": object_id, "start_byte": object_end - 1, "end_byte": object_end - 1,
                             "expected_text": "", "replacement": "    " + "\n        ".join(lines) + "\n    "})
+        # The new part's bindings in the design view's form (section D11, item 5), as design shows them for it.
         replacement = {"removed": f"{args['assembly']}.{part}", "added": f"{args['assembly']}.{name}",
-                       "carried": carried, "set": [param for param, _ in context["values"]], "dropped": dropped}
+                       "carried": carried, "set": [param for param, _ in context["values"]], "dropped": dropped,
+                       "bindings": {param: _binding_text(text) for param, text in bound}}
         return patches, replacement, old_component
 
     def _refused_before_submission(self, request_id, base, error: AuthoringError) -> dict:

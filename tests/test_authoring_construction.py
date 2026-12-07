@@ -176,9 +176,12 @@ class Replacement(unittest.TestCase):
                                                  "entry/instrument-housing/definitions/knob"))
         self.assertEqual({k: v for k, v in after.items() if k != "housing.knob"},
                          {k: v for k, v in before.items() if k != "housing.dial"})
-        self.assertEqual(result["replacement"], {"removed": "housing.dial", "added": "housing.knob",
-                                                 "carried": ["outer_radius"], "set": ["height"],
-                                                 "dropped": ["inner_radius"]})
+        replacement = dict(result["replacement"])
+        bindings = replacement.pop("bindings")  # C286, section D11 item 5: the new part's bindings as source text
+        self.assertEqual(replacement, {"removed": "housing.dial", "added": "housing.knob",
+                                       "carried": ["outer_radius"], "set": ["height"], "dropped": ["inner_radius"]})
+        self.assertEqual(list(bindings)[0], "offset")
+        self.assertEqual(sorted(bindings), ["height", "offset", "outer_radius"])
         self.assertEqual(parts_only(result), [{"part": "housing.dial", "fields": ["removed"]},
                                               {"part": "housing.knob", "fields": ["added"]}])
         self.assertEqual([c["path"] for c in result["source_changes"]], ["housing.dial", "housing.knob"])

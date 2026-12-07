@@ -293,7 +293,8 @@ HELP = {
         "to replace>, \"component\": <placeable class>, \"name\": <new name, not part>, \"set\": [{\"param\": ..., "
         "\"value\": ...}] (at most 8)}. The new part keeps the old offset; other values are carried where the new "
         "component has a public parameter of the same type, set overrides them, the rest are dropped "
-        "(replacement.carried, set, dropped). The old part's identity ends; the new name has its own. Only a part in "
+        "(replacement.carried, set, dropped; replacement.bindings gives the new part's values as source text). The old "
+        "part's identity ends; the new name has its own. Only a part in "
         "instantiate's form (key = name with - for _) that nothing else in the entry names, its own values included, is "
         "replaceable (else not_replaceable). A refusal changes nothing."),
 }
