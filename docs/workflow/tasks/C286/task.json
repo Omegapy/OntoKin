@@ -1001,12 +1001,15 @@
       "depends_on": [
         "TASK-021"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-repair-c286/evidence/review/REVIEW.md",
         "docs/engineering/authoring-repair-c286/evidence/review/REVIEW-RESULTS.json",
         "docs/engineering/authoring-repair-c286/evidence/review/RESPONSE.md",
-        "docs/engineering/authoring-repair-c286/evidence/CHECKS.json"
+        "docs/engineering/authoring-repair-c286/evidence/review/REREAD.md",
+        "docs/engineering/authoring-repair-c286/evidence/CHECKS.json",
+        "docs/engineering/authoring-repair-c286/evidence/CHECKS-MEASURED.json",
+        "docs/engineering/authoring-repair-c286/evidence/PROTOCOL-CASES-FINAL.json"
       ],
       "planned_targets": [
         "docs/engineering/authoring-repair-c286/evidence/review/REVIEW.md",
@@ -1023,7 +1026,13 @@
         "The review record read against the acceptance lines of REQ-015.",
         "git log of the review's worktree, which shows that the reviewer wrote no file of the candidate."
       ],
-      "evidence": []
+      "evidence": [
+        "evidence/review/REVIEW.md and REVIEW-RESULTS.json (74476fb6): the separate review in one reading at 1e2e711e. The reviewer was a subagent with fresh context in its own detached worktree (c286-review) and its own environment; it took no part in the implementation or the measurement and started no model attempt. The notice to the owner preceded its launch (16:59:25Z, session record). It read D1 to D12 against the code and tests and ran the focused modules (217 tests, one error: F7), the documents check, the documentation verifier, the workflow check and the scope's tool tests. It recomputed both rounds with the scope's scripts and with its own code: every figure and verdict agrees, and the only differences are the field measurement (not given by the commands) and the first round's ledger_counts (written at 44 attempts). It rescored all 76 attempts with C284's frozen scorer, with no difference. Second copies, archives and the ledger copy agree; nothing under ontokin/, tests/, tools/, examples/ or pyproject.toml changed after 39f57ea6. Findings: F1 and F2 mandatory, F3 to F7 advisory; accepted on condition of F1 and F2.",
+        "evidence/review/RESPONSE.md (45ee85aa): F1 (an executed protocol case of components), F2 (the measurement statement beside the figures), F3 (tests of three bounds of D10) and F6 (the recompute section) corrected in d93b9638, the final candidate, which adds two test files under tests/ and changes records only; the ontokin/authoring tree stays 8063d6fc, so DEC-013 keeps the second after-measurement as the measurement of the exit measure. F4 noted; F5 carried as a follow-up (registry.py, DEC-013); F7 recorded as main's intermittent known failure (1 in 81 runs at main, 4 in 92 at the candidate).",
+        "evidence/review/REREAD.md (1b80cdec, reading 45ee85aa): one further reading of what F1 and F2 changed; both closed; accepted. Its advisory F8 (links and the workflow check need the records written after it) and F9 (the final protocol-case record) are answered by the records commit that adds CHECKS.json, DECISION.md, REQUIREMENTS-AUDIT.md and evidence/PROTOCOL-CASES-FINAL.json (56 methods; components 2).",
+        "evidence/CHECKS.json: the final candidate d93b9638. The routine driver ran in the clean detached worktree c286-checks from 17:31:05Z to 18:12:13Z, after a notice to the owner in a message of its own (17:31:01Z): unit-tests 5,499 tests FAILED (failures=2, skipped=3), documents failed, every other step passed; compared by test ID and reason with main's recorded run (C285's driver at 6f2a232b), the same two failures, three skips and documents failure, nothing new or worse; main's intermittent error of test_a_timeout_is_unknown_until_reconciled (F7) is named and did not occur in this run. Beside it: the documentation verifier (main's known link only), the workflow check, the scope's tool tests (runner 35, records 9, none skipped), the scripted references (20 cases), C283's five car exercises and the executed protocol cases (56) passed; C284's freeze check observed, with the same differences as at 39f57ea6. The focused subset ran at 39f57ea6, whose ontokin/, tools/ and examples/ equal the final candidate's; the two new test modules run in the driver's unit suite and the protocol cases.",
+        "git log of work/c286-review: the reviewer's two commits (74476fb6, 1b80cdec) add only evidence/review/REVIEW.md, REVIEW-RESULTS.json and REREAD.md; it wrote no file of the candidate."
+      ]
     },
     {
       "id": "TASK-023",
@@ -1037,7 +1046,7 @@
       "depends_on": [
         "TASK-022"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-repair-c286/REQUIREMENTS-AUDIT.md",
         "docs/engineering/authoring-repair-c286/DECISION.md",
@@ -1057,7 +1066,10 @@
         "The audit's check.",
         "DECISION.md read against the review record, EXIT-MEASURE.json and the requirements document's REQ-013."
       ],
-      "evidence": []
+      "evidence": [
+        "REQUIREMENTS-AUDIT.md, written by records/audit.py; its --check reports no line without a verdict and no named record that does not exist. Of the 59 acceptance lines: 50 met, 6 met with a note, 1 not met (REQ-014 line 6: the focused-subset runs at the implementation checkpoints a47b1a68, 5f1cc404 and 7ecd03ab and one unit-suite run were announced only after they had started), 2 pending (REQ-015 lines 3 and 4, the integration and the closing).",
+        "DECISION.md: the review's acceptance after one further reading; the verdicts; the exit measure met on every kind, with the OntoKin median, C285's Blender/Python median, the ratio and the limit beside the success counts (6/6 in each kind; no unsuccessful attempt); the first round's miss and the revision D12; the items that stay open (F5, B19's refusal, F7, REQ-014 line 6); and the proposal of the second measurement as a later scope of its own, with a new freeze, a new admission and fresh assemblies with fresh reserved tasks, RR's three points and its caution that on small tasks the best this repair can do is parity. The proposal selects nothing. Every figure is an engineering measurement on development cases that the interface was tuned on; it states no advantage of either route and no outcome of C284's frozen rule."
+      ]
     },
     {
       "id": "TASK-024",
@@ -1107,7 +1119,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-022: after a notice to the owner, a separate review by a subagent in its own worktree and environment. It recomputes the before-and-after table and the exit measure from the raw records, reads the code of 0.3 against the specification, and writes its findings under evidence/review/. Then TASK-023 (the requirements audit and DECISION.md) and TASK-024 (integration and closing).",
+  "next_action": "TASK-024: open the PR of work/c286-authoring-repair, acquire the main integration lease against the observed main, merge without force, read back, run the checks of the resulting main, write the closing records (INTEGRATION.json, STATUS, CURRENT, README pointers, this record, SESSION.md), close the scope issue #322, resolve the branches and worktrees, apply the learning closeout and release the lease.",
   "scope_issue": {
     "number": 322,
     "url": "https://github.com/Omegapy/OntoKin/issues/322",

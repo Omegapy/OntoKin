@@ -1,0 +1,1147 @@
+{
+ "record": "C286 TASK-013: the executed protocol cases of ontokin.author/0.3, counted by their traffic",
+ "note": "Each case starts the adapter as a child process and talks to it with a scripted client; no model.",
+ "interface": "ontokin.author/0.3",
+ "interface_code_sha256": "sha256:310720c02372d7a39ff540f38165c265d868a8bea6021d7f8765d20cf48f3da7",
+ "code_revision": "d93b9638cbafe18f15215032c884a9df1b2d0a0a",
+ "uncommitted_at_run": [],
+ "command": "TMPDIR=... .venv/bin/python -B docs/engineering/authoring-repair-c286/checks/protocol_cases.py --log ../OntoKin-local/c286/runs/protocol-cases-N.log --record docs/engineering/authoring-repair-c286/evidence/PROTOCOL-CASES.json",
+ "cases_run": "tests/test_authoring_mcp_cases*.py, verbose, with the scripted client observed (this script's child)",
+ "started_utc": "2026-12-07T17:36:51Z",
+ "seconds": 300.7,
+ "exit": 0,
+ "summary_line": "Ran 56 tests in 300.364s",
+ "methods_now": 56,
+ "methods_of_the_capture": 39,
+ "capture_revision": "7bba2214",
+ "passed": 56,
+ "skipped": [],
+ "not_passed": [],
+ "listed_operations": [
+  "card",
+  "help",
+  "design",
+  "components",
+  "inspect",
+  "edit",
+  "instantiate",
+  "replace",
+  "preview"
+ ],
+ "cases_by_operation": {
+  "card": 2,
+  "help": 2,
+  "design": 13,
+  "components": 2,
+  "state": 33,
+  "discover": 2,
+  "inspect": 9,
+  "edit": 29,
+  "instantiate": 18,
+  "replace": 10,
+  "changes": 1,
+  "reconcile": 14,
+  "cancel": 1,
+  "artifact": 6,
+  "preview": 4
+ },
+ "cases_by_kind": {
+  "stale revision": 6,
+  "invalid candidate refused whole": 4,
+  "outcome not known, settled": 13,
+  "same request at most once": 12,
+  "cancellation": 3,
+  "time limit": 5,
+  "result bound or paging": 5,
+  "protocol error": 1
+ },
+ "changing_operations": {
+  "edit": {
+   "stale revision": 3,
+   "invalid candidate refused whole": 3,
+   "outcome not known, settled": 3,
+   "same request at most once": 8,
+   "cancellation": 0,
+   "time limit": 4,
+   "result bound or paging": 0,
+   "protocol error": 0
+  },
+  "instantiate": {
+   "stale revision": 3,
+   "invalid candidate refused whole": 1,
+   "outcome not known, settled": 2,
+   "same request at most once": 4,
+   "cancellation": 0,
+   "time limit": 1,
+   "result bound or paging": 0,
+   "protocol error": 0
+  },
+  "replace": {
+   "stale revision": 2,
+   "invalid candidate refused whole": 2,
+   "outcome not known, settled": 2,
+   "same request at most once": 3,
+   "cancellation": 0,
+   "time limit": 2,
+   "result bound or paging": 0,
+   "protocol error": 0
+  }
+ },
+ "cases": [
+  {
+   "case": "test_authoring_mcp_cases.BoundCases.test_a_request_over_the_message_bound_is_refused_and_changes_nothing",
+   "result": "ok",
+   "operations": [
+    "edit",
+    "state"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "state": [],
+    "edit": []
+   },
+   "tool_calls": 3
+  },
+  {
+   "case": "test_authoring_mcp_cases.BoundCases.test_a_tool_result_over_its_bound_is_an_error_naming_the_bound",
+   "result": "ok",
+   "operations": [
+    "inspect"
+   ],
+   "kinds": [
+    "result bound or paging"
+   ],
+   "by_operation": {
+    "inspect": [
+     "result bound or paging"
+    ]
+   },
+   "tool_calls": 1
+  },
+  {
+   "case": "test_authoring_mcp_cases.OutcomeCases.test_a_call_past_its_time_limit_is_an_unknown_outcome_reconciled_by_identity",
+   "result": "ok",
+   "operations": [
+    "edit",
+    "reconcile",
+    "state"
+   ],
+   "kinds": [
+    "outcome not known, settled",
+    "same request at most once",
+    "time limit"
+   ],
+   "by_operation": {
+    "state": [],
+    "edit": [
+     "same request at most once",
+     "time limit"
+    ],
+    "reconcile": [
+     "outcome not known, settled",
+     "same request at most once"
+    ]
+   },
+   "tool_calls": 6
+  },
+  {
+   "case": "test_authoring_mcp_cases.OutcomeCases.test_a_cancelled_call_gets_no_response_and_its_edit_is_reconciled",
+   "result": "ok",
+   "operations": [
+    "edit",
+    "reconcile",
+    "state"
+   ],
+   "kinds": [
+    "cancellation"
+   ],
+   "by_operation": {
+    "state": [],
+    "edit": [],
+    "(cancellation)": [
+     "cancellation"
+    ],
+    "reconcile": []
+   },
+   "tool_calls": 4
+  },
+  {
+   "case": "test_authoring_mcp_cases.OutcomeCases.test_a_lost_response_is_an_unknown_outcome_reconciled_by_identity",
+   "result": "ok",
+   "operations": [
+    "edit",
+    "reconcile",
+    "state"
+   ],
+   "kinds": [
+    "outcome not known, settled",
+    "stale revision"
+   ],
+   "by_operation": {
+    "state": [],
+    "edit": [
+     "stale revision"
+    ],
+    "reconcile": [
+     "outcome not known, settled"
+    ]
+   },
+   "tool_calls": 4
+  },
+  {
+   "case": "test_authoring_mcp_cases.OutcomeCases.test_v1_sizes_of_result_and_envelope",
+   "result": "ok",
+   "operations": [
+    "edit",
+    "state"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "state": [],
+    "edit": []
+   },
+   "tool_calls": 2
+  },
+  {
+   "case": "test_authoring_mcp_cases.ResourceCases.test_an_artifact_is_read_as_a_resource_without_a_path",
+   "result": "ok",
+   "operations": [
+    "artifact"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "artifact": []
+   },
+   "tool_calls": 1
+  },
+  {
+   "case": "test_authoring_mcp_cases.SchemaCases.test_json_rpc_errors",
+   "result": "ok",
+   "operations": [
+    "delete"
+   ],
+   "kinds": [
+    "protocol error"
+   ],
+   "by_operation": {
+    "delete": [
+     "protocol error"
+    ]
+   },
+   "tool_calls": 1
+  },
+  {
+   "case": "test_authoring_mcp_cases.SchemaCases.test_missing_extra_and_wrongly_typed_arguments_are_refused_before_the_service",
+   "result": "ok",
+   "operations": [
+    "edit",
+    "reconcile",
+    "state"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "state": [],
+    "edit": [],
+    "reconcile": []
+   },
+   "tool_calls": 8
+  },
+  {
+   "case": "test_authoring_mcp_cases.VersionCases.test_a_per_request_version_that_is_not_supported_is_an_error_listing_the_supported",
+   "result": "ok",
+   "operations": [],
+   "kinds": [],
+   "by_operation": {},
+   "tool_calls": 0
+  },
+  {
+   "case": "test_authoring_mcp_cases.VersionCases.test_a_supported_version_is_confirmed",
+   "result": "ok",
+   "operations": [],
+   "kinds": [],
+   "by_operation": {},
+   "tool_calls": 0
+  },
+  {
+   "case": "test_authoring_mcp_cases.VersionCases.test_an_unsupported_version_is_answered_with_the_implemented_one",
+   "result": "ok",
+   "operations": [],
+   "kinds": [],
+   "by_operation": {},
+   "tool_calls": 0
+  },
+  {
+   "case": "test_authoring_mcp_cases.WorkedExampleCases.test_the_specifications_worked_examples_run_through_the_adapter",
+   "result": "ok",
+   "operations": [
+    "artifact",
+    "cancel",
+    "card",
+    "changes",
+    "discover",
+    "edit",
+    "help",
+    "inspect",
+    "reconcile",
+    "state"
+   ],
+   "kinds": [
+    "result bound or paging",
+    "same request at most once"
+   ],
+   "by_operation": {
+    "state": [],
+    "card": [],
+    "help": [],
+    "discover": [
+     "result bound or paging"
+    ],
+    "inspect": [],
+    "edit": [],
+    "changes": [
+     "same request at most once"
+    ],
+    "reconcile": [
+     "same request at most once"
+    ],
+    "cancel": [
+     "same request at most once"
+    ],
+    "artifact": []
+   },
+   "tool_calls": 11
+  },
+  {
+   "case": "test_authoring_mcp_cases_changes.ChangeCases.test_a_lost_answer_is_settled_by_the_same_request_and_applied_once",
+   "result": "ok",
+   "operations": [
+    "design",
+    "edit",
+    "instantiate",
+    "replace"
+   ],
+   "kinds": [
+    "outcome not known, settled",
+    "same request at most once"
+   ],
+   "by_operation": {
+    "design": [],
+    "edit": [
+     "outcome not known, settled",
+     "same request at most once"
+    ],
+    "instantiate": [
+     "outcome not known, settled",
+     "same request at most once"
+    ],
+    "replace": [
+     "outcome not known, settled",
+     "same request at most once"
+    ]
+   },
+   "tool_calls": 18
+  },
+  {
+   "case": "test_authoring_mcp_cases_changes.ChangeCases.test_a_request_against_a_stale_revision_is_refused_and_names_the_accepted_revision",
+   "result": "ok",
+   "operations": [
+    "design",
+    "edit",
+    "instantiate",
+    "replace"
+   ],
+   "kinds": [
+    "stale revision"
+   ],
+   "by_operation": {
+    "design": [],
+    "edit": [
+     "stale revision"
+    ],
+    "instantiate": [
+     "stale revision"
+    ],
+    "replace": [
+     "stale revision"
+    ]
+   },
+   "tool_calls": 15
+  },
+  {
+   "case": "test_authoring_mcp_cases_changes.ChangeCases.test_an_answer_past_the_time_limit_is_settled_by_the_same_request_and_applied_once",
+   "result": "ok",
+   "operations": [
+    "design",
+    "edit",
+    "instantiate",
+    "replace"
+   ],
+   "kinds": [
+    "outcome not known, settled",
+    "same request at most once",
+    "time limit"
+   ],
+   "by_operation": {
+    "design": [],
+    "edit": [
+     "outcome not known, settled",
+     "same request at most once",
+     "time limit"
+    ],
+    "instantiate": [
+     "outcome not known, settled",
+     "same request at most once",
+     "time limit"
+    ],
+    "replace": [
+     "outcome not known, settled",
+     "same request at most once",
+     "time limit"
+    ]
+   },
+   "tool_calls": 18
+  },
+  {
+   "case": "test_authoring_mcp_cases_changes.ChangeCases.test_an_invalid_candidate_is_refused_whole_and_changes_nothing",
+   "result": "ok",
+   "operations": [
+    "design",
+    "edit",
+    "instantiate",
+    "replace"
+   ],
+   "kinds": [
+    "invalid candidate refused whole"
+   ],
+   "by_operation": {
+    "design": [],
+    "edit": [
+     "invalid candidate refused whole"
+    ],
+    "instantiate": [
+     "invalid candidate refused whole"
+    ],
+    "replace": [
+     "invalid candidate refused whole"
+    ]
+   },
+   "tool_calls": 9
+  },
+  {
+   "case": "test_authoring_mcp_cases_components.ComponentsCases.test_the_workbench_components_in_one_answer_through_the_default_listing",
+   "result": "ok",
+   "operations": [
+    "components"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "components": []
+   },
+   "tool_calls": 1
+  },
+  {
+   "case": "test_authoring_mcp_cases_components.ComponentsCases.test_wrong_cursors_and_arguments_each_refused_then_the_same_answer",
+   "result": "ok",
+   "operations": [
+    "components",
+    "design"
+   ],
+   "kinds": [
+    "result bound or paging"
+   ],
+   "by_operation": {
+    "components": [
+     "result bound or paging"
+    ],
+    "design": [
+     "result bound or paging"
+    ]
+   },
+   "tool_calls": 6
+  },
+  {
+   "case": "test_authoring_mcp_cases_construction.ConstructionCases.test_a_lost_response_is_reconciled_and_a_repeat_is_applied_once",
+   "result": "ok",
+   "operations": [
+    "inspect",
+    "instantiate",
+    "reconcile",
+    "state"
+   ],
+   "kinds": [
+    "outcome not known, settled",
+    "same request at most once"
+   ],
+   "by_operation": {
+    "state": [],
+    "instantiate": [
+     "same request at most once"
+    ],
+    "reconcile": [
+     "outcome not known, settled"
+    ],
+    "inspect": []
+   },
+   "tool_calls": 5
+  },
+  {
+   "case": "test_authoring_mcp_cases_construction.ConstructionCases.test_a_request_outside_the_declared_kinds_is_refused",
+   "result": "ok",
+   "operations": [
+    "instantiate",
+    "state"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "state": [],
+    "instantiate": []
+   },
+   "tool_calls": 3
+  },
+  {
+   "case": "test_authoring_mcp_cases_construction.ConstructionCases.test_a_stale_revision_is_refused_and_names_the_accepted_one",
+   "result": "ok",
+   "operations": [
+    "instantiate",
+    "state"
+   ],
+   "kinds": [
+    "stale revision"
+   ],
+   "by_operation": {
+    "state": [],
+    "instantiate": [
+     "stale revision"
+    ]
+   },
+   "tool_calls": 4
+  },
+  {
+   "case": "test_authoring_mcp_cases_construction.ConstructionCases.test_an_accepted_construction_with_its_identity",
+   "result": "ok",
+   "operations": [
+    "edit",
+    "inspect",
+    "instantiate",
+    "state"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "inspect": [],
+    "state": [],
+    "instantiate": [],
+    "edit": []
+   },
+   "tool_calls": 6
+  },
+  {
+   "case": "test_authoring_mcp_cases_construction.ReplacementCases.test_a_cancelled_replacement_is_forwarded_and_reconciled",
+   "result": "ok",
+   "operations": [
+    "instantiate",
+    "reconcile",
+    "replace",
+    "state"
+   ],
+   "kinds": [
+    "cancellation"
+   ],
+   "by_operation": {
+    "state": [],
+    "instantiate": [],
+    "replace": [],
+    "(cancellation)": [
+     "cancellation"
+    ],
+    "reconcile": []
+   },
+   "tool_calls": 6
+  },
+  {
+   "case": "test_authoring_mcp_cases_construction.ReplacementCases.test_a_refusal_leaves_the_accepted_revision_unchanged",
+   "result": "ok",
+   "operations": [
+    "instantiate",
+    "replace",
+    "state"
+   ],
+   "kinds": [
+    "invalid candidate refused whole"
+   ],
+   "by_operation": {
+    "state": [],
+    "instantiate": [],
+    "replace": [
+     "invalid candidate refused whole"
+    ]
+   },
+   "tool_calls": 6
+  },
+  {
+   "case": "test_authoring_mcp_cases_construction.ReplacementCases.test_a_replacement_past_the_call_limit_is_unknown_with_its_request_id",
+   "result": "ok",
+   "operations": [
+    "instantiate",
+    "reconcile",
+    "replace",
+    "state"
+   ],
+   "kinds": [
+    "outcome not known, settled",
+    "time limit"
+   ],
+   "by_operation": {
+    "state": [],
+    "instantiate": [],
+    "replace": [
+     "time limit"
+    ],
+    "reconcile": [
+     "outcome not known, settled"
+    ]
+   },
+   "tool_calls": 5
+  },
+  {
+   "case": "test_authoring_mcp_cases_construction.ReplacementCases.test_a_retry_with_the_same_request_id_is_applied_at_most_once",
+   "result": "ok",
+   "operations": [
+    "instantiate",
+    "reconcile",
+    "replace",
+    "state"
+   ],
+   "kinds": [
+    "outcome not known, settled",
+    "same request at most once"
+   ],
+   "by_operation": {
+    "state": [],
+    "instantiate": [],
+    "replace": [
+     "same request at most once"
+    ],
+    "reconcile": [
+     "outcome not known, settled",
+     "same request at most once"
+    ]
+   },
+   "tool_calls": 7
+  },
+  {
+   "case": "test_authoring_mcp_cases_construction.ReplacementCases.test_a_stale_expected_revision_is_refused",
+   "result": "ok",
+   "operations": [
+    "edit",
+    "instantiate",
+    "replace",
+    "state"
+   ],
+   "kinds": [
+    "stale revision"
+   ],
+   "by_operation": {
+    "state": [],
+    "instantiate": [],
+    "edit": [],
+    "replace": [
+     "stale revision"
+    ]
+   },
+   "tool_calls": 5
+  },
+  {
+   "case": "test_authoring_mcp_cases_construction.ReplacementCases.test_an_accepted_replacement_ends_the_old_key",
+   "result": "ok",
+   "operations": [
+    "inspect",
+    "instantiate",
+    "replace",
+    "state"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "state": [],
+    "instantiate": [],
+    "inspect": [],
+    "replace": []
+   },
+   "tool_calls": 7
+  },
+  {
+   "case": "test_authoring_mcp_cases_construction.SeveralPartsCases.test_a_lost_response_is_settled_and_the_request_is_applied_at_most_once",
+   "result": "ok",
+   "operations": [
+    "inspect",
+    "instantiate",
+    "reconcile",
+    "state"
+   ],
+   "kinds": [
+    "outcome not known, settled",
+    "same request at most once"
+   ],
+   "by_operation": {
+    "state": [],
+    "instantiate": [
+     "same request at most once"
+    ],
+    "reconcile": [
+     "outcome not known, settled"
+    ],
+    "inspect": []
+   },
+   "tool_calls": 8
+  },
+  {
+   "case": "test_authoring_mcp_cases_construction.SeveralPartsCases.test_a_stale_revision_refuses_the_whole_request",
+   "result": "ok",
+   "operations": [
+    "instantiate",
+    "state"
+   ],
+   "kinds": [
+    "stale revision"
+   ],
+   "by_operation": {
+    "state": [],
+    "instantiate": [
+     "stale revision"
+    ]
+   },
+   "tool_calls": 4
+  },
+  {
+   "case": "test_authoring_mcp_cases_design.DesignCases.test_the_static_assembly_page_by_page_and_wrong_cursors",
+   "result": "ok",
+   "operations": [
+    "design"
+   ],
+   "kinds": [
+    "result bound or paging"
+   ],
+   "by_operation": {
+    "design": [
+     "result bound or paging"
+    ]
+   },
+   "tool_calls": 6
+  },
+  {
+   "case": "test_authoring_mcp_cases_design.DesignCases.test_the_workbench_in_one_answer_through_the_default_listing",
+   "result": "ok",
+   "operations": [
+    "design"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "design": []
+   },
+   "tool_calls": 1
+  },
+  {
+   "case": "test_authoring_mcp_cases_exterior.PairCases.test_a_revision_the_project_does_not_hold_is_refused_and_a_retry_succeeds",
+   "result": "ok",
+   "operations": [
+    "edit",
+    "preview",
+    "state"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "state": [],
+    "edit": [],
+    "preview": []
+   },
+   "tool_calls": 5
+  },
+  {
+   "case": "test_authoring_mcp_cases_exterior.PairCases.test_an_accepted_pair_returns_two_images_under_one_camera",
+   "result": "ok",
+   "operations": [
+    "edit",
+    "preview",
+    "state"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "state": [],
+    "edit": [],
+    "preview": []
+   },
+   "tool_calls": 3
+  },
+  {
+   "case": "test_authoring_mcp_cases_exterior.Protocol.test_compare_with_and_fresh_framing_are_refused_together",
+   "result": "ok",
+   "operations": [
+    "preview",
+    "state"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "state": [],
+    "preview": []
+   },
+   "tool_calls": 4
+  },
+  {
+   "case": "test_authoring_mcp_cases_exterior.Protocol.test_focused_inspection_through_the_adapter",
+   "result": "ok",
+   "operations": [
+    "inspect"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "inspect": []
+   },
+   "tool_calls": 2
+  },
+  {
+   "case": "test_authoring_mcp_cases_exterior.Protocol.test_the_tool_list_names_replace_compare_with_and_parameters",
+   "result": "ok",
+   "operations": [
+    "card",
+    "help"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "card": [],
+    "help": []
+   },
+   "tool_calls": 2
+  },
+  {
+   "case": "test_authoring_mcp_cases_large_assembly.LargeAssemblyCases.test_a_call_past_its_time_limit_is_reconciled_by_identity",
+   "result": "ok",
+   "operations": [
+    "edit",
+    "reconcile",
+    "state"
+   ],
+   "kinds": [
+    "outcome not known, settled",
+    "time limit"
+   ],
+   "by_operation": {
+    "state": [],
+    "edit": [
+     "time limit"
+    ],
+    "reconcile": [
+     "outcome not known, settled"
+    ]
+   },
+   "tool_calls": 3
+  },
+  {
+   "case": "test_authoring_mcp_cases_large_assembly.LargeAssemblyCases.test_a_lost_response_is_reconciled_by_identity",
+   "result": "ok",
+   "operations": [
+    "edit",
+    "reconcile",
+    "state"
+   ],
+   "kinds": [
+    "outcome not known, settled",
+    "same request at most once"
+   ],
+   "by_operation": {
+    "state": [],
+    "edit": [
+     "same request at most once"
+    ],
+    "reconcile": [
+     "outcome not known, settled"
+    ]
+   },
+   "tool_calls": 5
+  },
+  {
+   "case": "test_authoring_mcp_cases_large_assembly.LargeAssemblyCases.test_a_repeated_request_is_applied_once_and_a_reused_identity_is_refused",
+   "result": "ok",
+   "operations": [
+    "edit",
+    "state"
+   ],
+   "kinds": [
+    "same request at most once"
+   ],
+   "by_operation": {
+    "state": [],
+    "edit": [
+     "same request at most once"
+    ]
+   },
+   "tool_calls": 7
+  },
+  {
+   "case": "test_authoring_mcp_cases_large_assembly.LargeAssemblyCases.test_an_edit_of_a_delivered_dimension_then_a_follow_up_and_a_fresh_delivery",
+   "result": "ok",
+   "operations": [
+    "artifact",
+    "edit",
+    "state"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "state": [],
+    "edit": [],
+    "artifact": []
+   },
+   "tool_calls": 5
+  },
+  {
+   "case": "test_authoring_mcp_cases_large_assembly.LargeAssemblyCases.test_an_instantiate_then_a_follow_up_and_a_fresh_delivery",
+   "result": "ok",
+   "operations": [
+    "artifact",
+    "edit",
+    "instantiate",
+    "state"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "state": [],
+    "instantiate": [],
+    "edit": [],
+    "artifact": []
+   },
+   "tool_calls": 5
+  },
+  {
+   "case": "test_authoring_mcp_cases_lean.LeanToolSetCases.test_a_bound_left_out_of_the_lean_schema_is_still_checked",
+   "result": "ok",
+   "operations": [
+    "design",
+    "edit"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "design": [],
+    "edit": []
+   },
+   "tool_calls": 6
+  },
+  {
+   "case": "test_authoring_mcp_cases_lean.LeanToolSetCases.test_a_cancelled_change_is_settled_by_sending_it_again",
+   "result": "ok",
+   "operations": [
+    "design",
+    "edit"
+   ],
+   "kinds": [
+    "cancellation",
+    "same request at most once"
+   ],
+   "by_operation": {
+    "design": [],
+    "edit": [
+     "same request at most once"
+    ],
+    "(cancellation)": [
+     "cancellation"
+    ]
+   },
+   "tool_calls": 6
+  },
+  {
+   "case": "test_authoring_mcp_cases_lean.LeanToolSetCases.test_a_lost_answer_is_settled_by_the_same_request_under_the_same_identity",
+   "result": "ok",
+   "operations": [
+    "design",
+    "edit"
+   ],
+   "kinds": [
+    "outcome not known, settled",
+    "same request at most once"
+   ],
+   "by_operation": {
+    "design": [],
+    "edit": [
+     "outcome not known, settled",
+     "same request at most once"
+    ]
+   },
+   "tool_calls": 7
+  },
+  {
+   "case": "test_authoring_mcp_cases_lean.LeanToolSetCases.test_design_with_detail_gives_the_glb_handle_read_as_a_resource",
+   "result": "ok",
+   "operations": [
+    "design"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "design": []
+   },
+   "tool_calls": 2
+  },
+  {
+   "case": "test_authoring_mcp_cases_lean.LeanToolSetCases.test_preview_renders_through_the_default_listing",
+   "result": "ok",
+   "operations": [
+    "design",
+    "preview"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "preview": [],
+    "design": []
+   },
+   "tool_calls": 2
+  },
+  {
+   "case": "test_authoring_mcp_cases_paging.PagingCases.test_the_listing_that_0_2_refused_is_a_fitted_page_through_the_default_listing",
+   "result": "ok",
+   "operations": [
+    "inspect"
+   ],
+   "kinds": [
+    "result bound or paging"
+   ],
+   "by_operation": {
+    "inspect": [
+     "result bound or paging"
+    ]
+   },
+   "tool_calls": 6
+  },
+  {
+   "case": "test_authoring_mcp_cases_parametric.ParametricCases.test_a_call_past_its_time_limit_is_reconciled_by_identity",
+   "result": "ok",
+   "operations": [
+    "edit",
+    "reconcile",
+    "state"
+   ],
+   "kinds": [
+    "outcome not known, settled",
+    "time limit"
+   ],
+   "by_operation": {
+    "state": [],
+    "edit": [
+     "time limit"
+    ],
+    "reconcile": [
+     "outcome not known, settled"
+    ]
+   },
+   "tool_calls": 3
+  },
+  {
+   "case": "test_authoring_mcp_cases_parametric.ParametricCases.test_a_lost_response_is_reconciled_by_identity",
+   "result": "ok",
+   "operations": [
+    "edit",
+    "reconcile",
+    "state"
+   ],
+   "kinds": [
+    "outcome not known, settled",
+    "same request at most once"
+   ],
+   "by_operation": {
+    "state": [],
+    "edit": [
+     "same request at most once"
+    ],
+    "reconcile": [
+     "outcome not known, settled"
+    ]
+   },
+   "tool_calls": 5
+  },
+  {
+   "case": "test_authoring_mcp_cases_parametric.ParametricCases.test_a_stale_revision_is_refused_and_names_the_accepted_one",
+   "result": "ok",
+   "operations": [
+    "edit",
+    "state"
+   ],
+   "kinds": [
+    "stale revision"
+   ],
+   "by_operation": {
+    "state": [],
+    "edit": [
+     "stale revision"
+    ]
+   },
+   "tool_calls": 5
+  },
+  {
+   "case": "test_authoring_mcp_cases_parametric.ParametricCases.test_an_invalid_dimension_is_refused_and_changes_nothing",
+   "result": "ok",
+   "operations": [
+    "artifact",
+    "edit",
+    "state"
+   ],
+   "kinds": [
+    "invalid candidate refused whole"
+   ],
+   "by_operation": {
+    "state": [],
+    "artifact": [],
+    "edit": [
+     "invalid candidate refused whole"
+    ]
+   },
+   "tool_calls": 6
+  },
+  {
+   "case": "test_authoring_mcp_cases_parametric.ParametricCases.test_card_state_and_discovery_name_the_profile",
+   "result": "ok",
+   "operations": [
+    "discover",
+    "state"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "state": [],
+    "discover": []
+   },
+   "tool_calls": 2
+  },
+  {
+   "case": "test_authoring_mcp_cases_parametric.ParametricCases.test_property_inspection_and_an_accepted_edit_with_its_artifacts",
+   "result": "ok",
+   "operations": [
+    "artifact",
+    "edit",
+    "inspect",
+    "state"
+   ],
+   "kinds": [],
+   "by_operation": {
+    "inspect": [],
+    "state": [],
+    "edit": [],
+    "artifact": []
+   },
+   "tool_calls": 6
+  },
+  {
+   "case": "test_authoring_mcp_cases_results.ResultCases.test_a_short_result_with_bounds_detail_on_request_and_the_literal_form",
+   "result": "ok",
+   "operations": [
+    "design",
+    "edit",
+    "instantiate"
+   ],
+   "kinds": [
+    "invalid candidate refused whole"
+   ],
+   "by_operation": {
+    "design": [],
+    "instantiate": [],
+    "edit": [
+     "invalid candidate refused whole"
+    ]
+   },
+   "tool_calls": 6
+  }
+ ]
+}

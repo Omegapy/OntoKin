@@ -1,0 +1,347 @@
+{
+ "record": "C286 TASK-022: the required checks on the final candidate d93b9638 (REQ-014; DEC-015)",
+ "candidate": "d93b9638cbafe18f15215032c884a9df1b2d0a0a",
+ "required": "AGENTS.md's table for the actual changes: the routine driver tools/check_local.py in its default profile (the scope changes ontokin/authoring/ and tests/; the unit suite and the conformance run run inside the driver), the documentation verifier, the workflow check, and the focused tests of every tool that the scope adds, seen to run and not to skip; with them the interface's scripted checks of what 0.3 keeps and C284's freeze check, observed.",
+ "driver": {
+  "command": "TMPDIR=... C276_BLENDER=<the pinned Blender 5.2.5> .venv/bin/python tools/check_local.py --timeout 14400 --output-dir ../OntoKin-local/c286/checks/driver-d93b9638",
+  "where": "a clean detached worktree of its own at the candidate, with its own environment (tools/bootstrap_local.py, profile python-verification)",
+  "candidate": {
+   "revision": "d93b9638cbafe18f15215032c884a9df1b2d0a0a",
+   "tree": "0610919cb320a86f704799412b18d2640720d52e",
+   "profile": "core",
+   "started_at": "2026-12-07T17:31:05.818864+00:00",
+   "finished_at": "2026-12-07T18:12:13.585140+00:00",
+   "duration_seconds": 2467.543,
+   "status": "failed",
+   "exit_code": 1,
+   "git_revision_unchanged": true,
+   "source_unchanged": true,
+   "tracked_worktree_status_empty": true,
+   "not_executed_steps": [],
+   "steps": {
+    "unit-tests": {
+     "status": "failed",
+     "seconds": 2361.942,
+     "returncode": 1
+    },
+    "source": {
+     "status": "passed",
+     "seconds": 0.566,
+     "returncode": 0
+    },
+    "agent": {
+     "status": "passed",
+     "seconds": 0.786,
+     "returncode": 0
+    },
+    "construction": {
+     "status": "passed",
+     "seconds": 24.627,
+     "returncode": 0
+    },
+    "surface": {
+     "status": "passed",
+     "seconds": 14.5,
+     "returncode": 0
+    },
+    "impulse": {
+     "status": "passed",
+     "seconds": 40.22,
+     "returncode": 0
+    },
+    "documents": {
+     "status": "failed",
+     "seconds": 2.532,
+     "returncode": 1
+    }
+   },
+   "python": "3.12.13",
+   "platform": "macOS-27.2.1-arm64-arm-64bit",
+   "unit_log_sha256": "sha256:755b8efa24a9ba00a06e52d998bf24aab81112b61ac4ed959f7438dc3811b280",
+   "documents_failures": [
+    {
+     "check": "local_link",
+     "file": "TRDs/trd_measured-pilot-of-the-frozen-comparison-with-direct-blender_2026-12-06.md",
+     "line": 446,
+     "target": "PILOT-PLAN.json",
+     "detail": "Local target does not exist inside the repository."
+    }
+   ],
+   "summary_sha256": "sha256:0adc44107117b96794c0730ad0a40c1628f6cb118c10f34fa9d31493507081f5",
+   "unit_tests": {
+    "tests_run": 5499,
+    "status_line": "FAILED (failures=2, skipped=3)"
+   }
+  },
+  "main": {
+   "run": "C285's driver run at 6f2a232b (../OntoKin-local/c285/checks/driver-6f2a232b), on this Mac",
+   "why_it_is_mains": "C285 changed nothing under ontokin/, tests/, tools/, examples/ or pyproject.toml, so the code it ran is main's; C285's CHECKS.json classifies its failures and skips as main's known baseline",
+   "revision": "6f2a232ba80399648f121c7d5a468b5b3a8c6234",
+   "tree": "9a0f0705cb6477d48d279b79b6c92c1347d57bc7",
+   "profile": "core",
+   "started_at": "2026-12-06T23:02:46.947660+00:00",
+   "finished_at": "2026-12-06T23:40:43.471665+00:00",
+   "duration_seconds": 2276.301,
+   "status": "failed",
+   "exit_code": 1,
+   "git_revision_unchanged": true,
+   "source_unchanged": true,
+   "tracked_worktree_status_empty": true,
+   "not_executed_steps": [],
+   "steps": {
+    "unit-tests": {
+     "status": "failed",
+     "seconds": 2173.86,
+     "returncode": 1
+    },
+    "source": {
+     "status": "passed",
+     "seconds": 0.52,
+     "returncode": 0
+    },
+    "agent": {
+     "status": "passed",
+     "seconds": 0.729,
+     "returncode": 0
+    },
+    "construction": {
+     "status": "passed",
+     "seconds": 24.499,
+     "returncode": 0
+    },
+    "surface": {
+     "status": "passed",
+     "seconds": 14.517,
+     "returncode": 0
+    },
+    "impulse": {
+     "status": "passed",
+     "seconds": 38.139,
+     "returncode": 0
+    },
+    "documents": {
+     "status": "failed",
+     "seconds": 2.493,
+     "returncode": 1
+    }
+   },
+   "python": "3.12.13",
+   "platform": "macOS-27.2.1-arm64-arm-64bit",
+   "unit_log_sha256": "sha256:935534e6b76788e1606f57b186f52f8280a4fec0bb26f238df6e68ee2512c1bb",
+   "summary_sha256": "sha256:e3b1538315f1f4301023b01fa6e9a6b4c002c9951dca270271166ed5788020b9",
+   "unit_tests": {
+    "tests_run": 5421,
+    "status_line": "FAILED (failures=2, skipped=3)"
+   }
+  },
+  "unit_tests_compared_by_test_id_and_reason": {
+   "known_baseline": [
+    {
+     "test": "test_force_contract.ForceContractReviewTests.test_original_corpus_and_author_remain_byte_identical",
+     "kind": "fail",
+     "reason": "AssertionError: b'{\\n[144269 chars]039565\\n          ],\\n          \"position_m\": [414692 chars]n}\\n' != b'{\\n[144269 chars]039564\\n          ],\\n          \"position_m\": [414692 chars]n}\\n' : acceptance.json"
+    },
+    {
+     "test": "test_static_tray_readback_v01.ReadbackCPUControls.test_q01_actual_synthetic_meshes_load_in_both_libraries",
+     "kind": "skip",
+     "reason": "Retained exact Node/readback dependencies are unavailable"
+    },
+    {
+     "test": "test_static_tray_readback_v01.ReadbackCPUControls.test_q03_actual_synthetic_rotations_load_in_both_libraries",
+     "kind": "skip",
+     "reason": "Retained exact Node/readback dependencies are unavailable"
+    },
+    {
+     "test": "test_static_tray_readback_v01.ReadbackCPUControls.test_three_rejects_changed_synthetic_reference",
+     "kind": "skip",
+     "reason": "Retained exact Node/readback dependencies are unavailable"
+    },
+    {
+     "test": "test_workflow_memory.RecallBoundsTests.test_real_catalogs_navigate_the_mem_005_chain",
+     "kind": "fail",
+     "reason": "AssertionError: 3 != 2"
+    }
+   ],
+   "new_or_worsened": [],
+   "on_main_only": [],
+   "intermittent_known_of_main": []
+  },
+  "documents_step": {
+   "failures_here": [
+    {
+     "check": "local_link",
+     "file": "TRDs/trd_measured-pilot-of-the-frozen-comparison-with-direct-blender_2026-12-06.md",
+     "line": 446,
+     "target": "PILOT-PLAN.json",
+     "detail": "Local target does not exist inside the repository."
+    }
+   ],
+   "failures_in_mains_run": [
+    {
+     "check": "local_link",
+     "file": "TRDs/trd_measured-pilot-of-the-frozen-comparison-with-direct-blender_2026-12-06.md",
+     "line": 446,
+     "target": "PILOT-PLAN.json",
+     "detail": "Local target does not exist inside the repository."
+    }
+   ],
+   "equal": true
+  },
+  "steps_not_passed_here": [
+   "documents",
+   "unit-tests"
+  ],
+  "steps_not_passed_in_mains_run": [
+   "documents",
+   "unit-tests"
+  ],
+  "steps_failing_here_and_not_as_in_mains_run": []
+ },
+ "other_checks": [
+  {
+   "name": "the documentation verifier",
+   "command": ".venv/bin/python -B docs/maintenance/reorganization-2026-10-17/verify_reorganization.py",
+   "revision": "d93b9638",
+   "exit": 1,
+   "log": "../OntoKin-local/c286/checks/verify-reorganization-d93b9638.log (beside the clone)",
+   "log_sha256": "sha256:eca94dc5589d9b96823ae083b892697bdca297a07b97fbca20f2284d23684f1e",
+   "scope_test": false,
+   "failures": [
+    {
+     "check": "local_link",
+     "file": "TRDs/trd_measured-pilot-of-the-frozen-comparison-with-direct-blender_2026-12-06.md",
+     "line": 446,
+     "target": "PILOT-PLAN.json",
+     "detail": "Local target does not exist inside the repository."
+    }
+   ],
+   "failures_on_main": [
+    {
+     "check": "local_link",
+     "file": "TRDs/trd_measured-pilot-of-the-frozen-comparison-with-direct-blender_2026-12-06.md",
+     "line": 446,
+     "target": "PILOT-PLAN.json",
+     "detail": "Local target does not exist inside the repository."
+    }
+   ],
+   "main_log": "../OntoKin-local/c286/checks/verify-reorganization-main-d7f68104.log (beside the clone)",
+   "result": "known baseline",
+   "note": "Compared with the same verifier on main's head d7f68104 (the main checkout), run in the same minute."
+  },
+  {
+   "name": "tools/chat_workflow.py check",
+   "command": ".venv/bin/python -B tools/chat_workflow.py check",
+   "revision": "d93b9638",
+   "exit": 0,
+   "log": "../OntoKin-local/c286/checks/chat-workflow-d93b9638.log (beside the clone)",
+   "log_sha256": "sha256:760d3c45d151f26a5f59fd185b2a658f08e226584f4a6f1074f278e84744cd4a",
+   "scope_test": false,
+   "result": "passed"
+  },
+  {
+   "name": "the runner's and sequence script's tests",
+   "command": "cd docs/engineering/authoring-repair-c286/runner && TMPDIR=... ../../../../.venv/bin/python -B -m unittest -v test_runner.py",
+   "revision": "d93b9638",
+   "exit": 0,
+   "log": "../OntoKin-local/c286/checks/scope-runner-d93b9638.log (beside the clone)",
+   "log_sha256": "sha256:96cb3d8c88b2849837d4d5dc7c9cf2ad979fdd8bd5077a2550a13eda5ee998b8",
+   "scope_test": true,
+   "tests_run": 35,
+   "status_line": "OK",
+   "skipped": [],
+   "not_passed": [],
+   "result": "passed"
+  },
+  {
+   "name": "the requirements map's tests",
+   "command": ".venv/bin/python -B -m unittest discover -s docs/engineering/authoring-repair-c286/records -p 'test_*.py' -v",
+   "revision": "d93b9638",
+   "exit": 0,
+   "log": "../OntoKin-local/c286/checks/scope-records-d93b9638.log (beside the clone)",
+   "log_sha256": "sha256:76b1191e1f7ace46fe2f26bceaf409fb665829dc6d4347aaf504635ad0a7f88c",
+   "scope_test": true,
+   "tests_run": 9,
+   "status_line": "OK",
+   "skipped": [],
+   "not_passed": [],
+   "result": "passed"
+  },
+  {
+   "name": "the focused subset of the interface (tools/check_authoring.py, the pinned Blender)",
+   "command": "TMPDIR=... .venv/bin/python -B tools/check_authoring.py",
+   "revision": "39f57ea6",
+   "exit": 0,
+   "log": "../OntoKin-local/c286/runs/focused-39f57ea6.log (beside the clone)",
+   "log_sha256": "sha256:37ddd60dfa30e962d9f22cf24c3fb7644753e7319909b2d90e15d4121a11dec1",
+   "scope_test": false,
+   "result": "passed",
+   "detail": "interface-and-adapter 217 tests, parametric 202, render-framing 5, render-normals 2, render 13: all passed in 1,576.9 s (evidence/FOCUSED-CANDIDATE.json)",
+   "note": "Run at 39f57ea6, not again at d93b9638: d93b9638 changes nothing under ontokin/, tools/, examples/ or pyproject.toml against 39f57ea6 and adds two test modules under tests/ (test_authoring_mcp_cases_components.py, test_authoring_declared_bounds.py), which the routine driver's unit suite at d93b9638 runs, with the protocol cases below. DEC-015 runs the focused subset at the implementation checkpoints and the driver on the final candidate."
+  },
+  {
+   "name": "the scripted references of the twenty development cases",
+   "command": "TMPDIR=... .venv/bin/python -B docs/engineering/authoring-repair-c286/checks/run_references.py --out ../OntoKin-local/c286/references-candidate-d93b9638 --record ../OntoKin-local/c286/checks/references-d93b9638.json",
+   "revision": "d93b9638",
+   "exit": 0,
+   "log": "../OntoKin-local/c286/checks/references-d93b9638.log (beside the clone)",
+   "log_sha256": "sha256:48af517bb7dc47933eb294ee1b77b76b831c43f18d1790fe5ad873b454a89759",
+   "scope_test": true,
+   "result": "passed",
+   "detail": "20 cases, all passed by the frozen scorer, through the candidate's interface (sha256:310720c0...)"
+  },
+  {
+   "name": "C283's five exercises on the car, replayed through 0.3",
+   "command": "TMPDIR=... .venv/bin/python -B docs/engineering/authoring-repair-c286/checks/car_exercises.py --out ../OntoKin-local/c286/car-exercises-candidate-d93b9638 --record ../OntoKin-local/c286/checks/car-exercises-d93b9638.json",
+   "revision": "d93b9638",
+   "exit": 0,
+   "log": "../OntoKin-local/c286/checks/car-exercises-d93b9638.log (beside the clone)",
+   "log_sha256": "sha256:64536fa5cc017e44674a8da2d199d58c734ffeb2b3dd8fc3c06d1c26ded73c50",
+   "scope_test": true,
+   "result": "passed",
+   "detail": "all passed: 11 changes, 0 resends, through the candidate's interface"
+  },
+  {
+   "name": "the executed protocol cases, counted by their traffic",
+   "command": "TMPDIR=... .venv/bin/python -B docs/engineering/authoring-repair-c286/checks/protocol_cases.py --log ../OntoKin-local/c286/checks/protocol-cases-d93b9638.log --record ../OntoKin-local/c286/checks/protocol-cases-d93b9638.json",
+   "revision": "d93b9638",
+   "exit": 0,
+   "log": "../OntoKin-local/c286/checks/protocol-cases-d93b9638.log (beside the clone)",
+   "log_sha256": "sha256:89ca897467b645716fc542b5f57c422d9a39bfd15e0e284c0504a6da39116202",
+   "scope_test": true,
+   "tests_run": 56,
+   "status_line": "OK",
+   "skipped": [],
+   "not_passed": [],
+   "result": "passed"
+  },
+  {
+   "name": "C284's freeze check, observed",
+   "command": "TMPDIR=... PATH=<the kept client 2.1.332>:$PATH .venv/bin/python -B docs/engineering/route-comparison-c284/checks/freeze.py check --record ../OntoKin-local/c286/checks/freeze-check-d93b9638.json",
+   "revision": "d93b9638",
+   "exit": 1,
+   "log": "../OntoKin-local/c286/checks/freeze-check-d93b9638.log (beside the clone)",
+   "log_sha256": "sha256:f8b18118b4f605e4ff48e7fe64d5a794f79248f552e36f10be935d255458bdd5",
+   "scope_test": false,
+   "result": "observed",
+   "detail": "The same differences as at 39f57ea6 (334 files frozen, 335 now): the eight files of ontokin/authoring/ (seven changed, bounds.py added), the runner's route identity and the 20 admissions of the OntoKin route as not permitted, and the platform as permitted (C285's D1). Observed as the plan requires; no entry is added to FREEZE-CHANGES.json and no new freeze or admission is built."
+  }
+ ],
+ "intermittent_failures_of_main": [
+  {
+   "test": "test_authoring_refusals.RefusalTests.test_a_timeout_is_unknown_until_reconciled",
+   "reason": "OSError: [Errno 66] Directory not empty",
+   "evidence": "the separate review's F7: the test errs in the cleanup of its temporary directory after every assertion has passed; 1 in 81 runs at main and 4 in 92 at the inspected revision (Fisher's exact test, one-sided p = 0.23); evidence/review/REVIEW-RESULTS.json"
+  }
+ ],
+ "notices": [
+  {
+   "notice_at": "2026-12-07T17:31:01Z",
+   "started_at": "2026-12-07T17:31:04Z",
+   "run": "the routine driver at d93b9638 in the clean detached worktree c286-checks (about 42 minutes), with the documentation, workflow, scope, freeze, reference, car and protocol checks beside it (about 12 minutes)",
+   "not_after_start": true
+  }
+ ],
+ "rule": "AGENTS.md, 'Main's known failures never block a branch': only a new or worsened failure blocks",
+ "problems": [],
+ "result": "passed"
+}

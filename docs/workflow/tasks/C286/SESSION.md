@@ -19,7 +19,7 @@
 
 ## Work
 
-- Done: TASK-001 to TASK-021. The specification's entry for 0.3 and its sections D1 to D12 were each committed
+- Done: TASK-001 to TASK-023. The specification's entry for 0.3 and its sections D1 to D12 were each committed
   before their code, with one exception that the specification states: the rule of D1 that a next step names only
   listed operations (1341aed3) was written about 36 minutes after the code that already followed it (081e4b07). The
   changes are in `ontokin/authoring/` only. The owner's authorization of the model attempts was recorded before any
@@ -33,8 +33,15 @@
 - The second after-measurement, B01 to B30 on 39f57ea6, meets the exit measure on all five kinds: construction 1.27,
   local-edit 1.56, dependent-change 1.25, replacement 1.33 and recovery 1.60, with 30 of 30 attempts successful
   (`BEFORE-AND-AFTER.md`). The scope has spent 1,840,974 counted tokens of the ceiling of 12,000,000.
-- Next: TASK-022, the separate review, after a notice. Then TASK-023, the requirements audit and `DECISION.md`, and
-  TASK-024, integration and closing.
+- The separate review (74476fb6, at 1e2e711e) recomputed every figure two ways and rescored all 76 attempts with no
+  difference, and accepted on condition of F1 and F2. Both were corrected in the final candidate d93b9638 (two test
+  files under tests/; `ontokin/authoring` tree unchanged, 8063d6fc), and one further reading closed them and accepted
+  (REREAD.md, 1b80cdec). The routine driver and the other checks on d93b9638 show main's known failures only
+  (`evidence/CHECKS.json`).
+- `REQUIREMENTS-AUDIT.md`: 59 lines, 50 met, 6 met with a note, 1 not met (REQ-014 line 6: four check runs announced
+  only after they had started), 2 pending (the integration and the closing). `DECISION.md` proposes the second
+  measurement as a later scope and selects nothing.
+- Next: TASK-024, the PR, the main integration lease, the merge, the checks of the resulting main and the closing.
 
 ## Coordination
 

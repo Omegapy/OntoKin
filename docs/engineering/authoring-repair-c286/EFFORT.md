@@ -63,10 +63,12 @@ counts the effort of running this scope, apart from what a model attempt consume
 | E028 | review | 2026-12-07T16:59:25Z | 2026-12-07T17:27:42Z | 28.3 | Reviewer | TASK-022: the separate review in one reading at 1e2e711e, in its own worktree and environment: the specification against the code and tests, the focused tests, the recomputation of both rounds two ways, the rescoring of 76 attempts, the integrity of the records and the claims; REVIEW.md and REVIEW-RESULTS.json (74476fb6) | A subagent with fresh context; it started no model attempt. End: its commit |
 | E029 | records-and-administration | 2026-12-07T16:59:25Z | 2026-12-07T17:27:55Z | 28.5 | Director | TASK-023 prepared while the review ran: records/audit.py with the verdicts of the 59 acceptance lines, DECISION.md drafted without the review's parts, and TASK-024's records read | Overlaps E028; different worker. End: the wait for the reviewer's commit |
 | E030 | review | 2026-12-07T17:27:55Z | 2026-12-07T17:31:01Z | 3.1 | Director | TASK-022: the review read; F1 and F3 corrected by two test files, F2 by the statement beside the figures, F6 in the recompute section; commit d93b9638, pushed | End: the notice of the checks on the final candidate (session record) |
+| E031 | records-and-administration | 2026-12-07T17:31:01Z | 2026-12-07T18:14:30Z | 43.5 | Director | TASK-022 and TASK-023: the notice and the checks on the final candidate d93b9638 (the routine driver in the clean worktree and the checks beside it), RESPONSE.md, the measured candidate's checks kept as CHECKS-MEASURED.json, checks_record.py's --intermittent, CHECKS.json, PROTOCOL-CASES-FINAL.json, the audit's verdicts and DECISION.md | Checks are no category of their own and are entered here, as C285 did. The driver's own run time (17:31Z to 18:12Z) is no entry; the work beside it is. End: the clock before the commit |
+| E032 | review | 2026-12-07T17:42:46Z | 2026-12-07T17:45:51Z | 3.1 | Reviewer | TASK-022: the further reading of what F1 and F2 changed, at 45ee85aa; REREAD.md (1b80cdec): both closed, accepted; F8 and F9 advisory | Overlaps E031; different worker. Start: the session record's message to the reviewer. End: its commit |
 
 Totals in minutes, by category (computed from the entries):
 
 | specification | implementation | programs | run | analysis | review | records-and-administration | All |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10.6 | 111.5 | 50.6 | 14.6 | 54.3 | 34.9 | 118.0 | 394.5 |
+| 10.6 | 111.5 | 50.6 | 14.6 | 54.3 | 38.0 | 161.5 | 441.1 |
 <!-- effort-table:end -->
