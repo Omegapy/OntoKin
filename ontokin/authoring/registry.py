@@ -34,7 +34,9 @@ INTERFACE = {
     "renderer": "Blender 5.2.5 LTS, external executable, pinned by hash",
 }
 
-REQUEST_ID = {"type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[A-Za-z0-9._:-]+$"}
+# The pattern requires at least one character, so no minLength is needed (C286, TASK-009: shorter schemas).
+REQUEST_ID = {"type": "string", "maxLength": 120, "pattern": "^[A-Za-z0-9._:-]+$"}
+DETAIL = {"type": "boolean"}
 REVISION = {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
 LIMIT = {"type": "integer", "minimum": 1, "maximum": 20}
 CURSOR = {"type": "string", "minLength": 1, "maxLength": 65536}
@@ -67,15 +69,15 @@ def _schema(required: dict, optional: dict | None = None) -> dict:
 
 # name: listed for a model, purpose, state, input schema, service operations it uses, help topic
 OPERATIONS = {
-    "card": {"listed": True, "purpose": "This card: the operations, their states and help.", "state": "experimental",
+    "card": {"listed": True, "purpose": "The listed operations, limits and help topics.", "state": "experimental",
              "schema": _schema({}), "uses": [], "topic": "overview"},
-    "help": {"listed": True, "purpose": "Read one help topic.", "state": "experimental",
+    "help": {"listed": True, "purpose": "One help topic.", "state": "experimental",
              "schema": _schema({"topic": {"type": "string", "enum": []}}), "uses": [], "topic": "overview"},
-    "design": {"listed": True, "purpose": "The design in one answer: objects, values, derived values, parts with bounds.",
+    "design": {"listed": True, "purpose": "The whole design: values, derived values, parts with bindings and bounds.",
                "state": "experimental",
-               "schema": _schema({}, {"revision": REVISION, "cursor": CURSOR, "detail": {"type": "boolean"}}),
+               "schema": _schema({}, {"revision": REVISION, "cursor": CURSOR, "detail": DETAIL}),
                "uses": ["inspect", "export"], "topic": "design"},
-    "components": {"listed": True, "purpose": "The placeable components: parameters, defaults and placement rule.",
+    "components": {"listed": True, "purpose": "Placeable components: parameters, defaults, placement rule.",
                    "state": "experimental", "schema": _schema({}, {"cursor": CURSOR}), "uses": [], "topic": "design"},
     "state": {"listed": False, "purpose": "The accepted revision, its part count, artifact and preview states.",
               "state": "experimental", "schema": _schema({}), "uses": ["inspect"], "topic": "overview"},
@@ -86,42 +88,45 @@ OPERATIONS = {
                 "schema": _schema({"selector": SELECTOR, "fields": FIELDS},
                                   {"revision": REVISION, "limit": LIMIT, "cursor": CURSOR}),
                 "uses": ["inspect"], "topic": "inspect"},
-    "edit": {"listed": True, "purpose": "Set authored values; returns a short edit result.",
+    "edit": {"listed": True, "purpose": "Set authored values in one edit.",
              "state": "experimental",
              "schema": _schema({"request_id": REQUEST_ID, "expected_revision": REVISION,
                                 "set": {"type": "array", "minItems": 1, "maxItems": 20, "items": {
                                     "type": "object", "additionalProperties": False, "required": ["path", "value"],
                                     "properties": {"path": {"type": "string", "minLength": 1, "maxLength": 32768},
                                                    "value": {"type": "string", "minLength": 1, "maxLength": 4096}}}}},
-                               {"budgets": BUDGETS}),
+                               {"budgets": BUDGETS, "detail": DETAIL}),
              "uses": ["inspect", "edit", "validate", "export"], "topic": "edit"},
-    "instantiate": {"listed": True, "purpose": "Add one or several placeable parts to an assembly in one edit.",
+    "instantiate": {"listed": True, "purpose": "Add one or several parts to an assembly in one edit.",
                     "state": "experimental",
                     "schema": _schema({"request_id": REQUEST_ID, "expected_revision": REVISION, "assembly": ASSEMBLY},
                                       {"component": COMPONENT, "name": PART_NAME, "offset": OFFSET, "set": PART_SET,
+                                       "detail": DETAIL,
                                        "parts": {"type": "array", "minItems": 1, "maxItems": 16, "items": {
                                            "type": "object", "additionalProperties": False,
                                            "required": ["component", "name", "offset"],
                                            "properties": {"component": COMPONENT, "name": PART_NAME, "offset": OFFSET,
                                                           "set": PART_SET}}}}),
                     "uses": ["inspect", "edit", "validate", "export"], "topic": "construction"},
-    "replace": {"listed": True, "purpose": "Exchange an instantiated part for another component; returns an edit result.",
+    "replace": {"listed": True, "purpose": "Exchange an instantiated part for another component in one edit.",
                 "state": "experimental",
                 "schema": _schema({"request_id": REQUEST_ID, "expected_revision": REVISION, "assembly": ASSEMBLY,
-                                   "part": PART_NAME, "component": COMPONENT, "name": PART_NAME}, {"set": PART_SET}),
+                                   "part": PART_NAME, "component": COMPONENT, "name": PART_NAME},
+                                  {"set": PART_SET, "detail": DETAIL}),
                 "uses": ["edit", "validate", "export"], "topic": "replace"},
     "changes": {"listed": False, "purpose": "The next page of an accepted edit's changed parts.", "state": "experimental",
                 "schema": _schema({"request_id": REQUEST_ID, "cursor": CURSOR}), "uses": ["status"], "topic": "edit"},
     "reconcile": {"listed": False, "purpose": "A request_id's recorded outcome or full diagnostics.", "state": "experimental",
                   "schema": _schema({"request_id": REQUEST_ID},
-                                    {"view": {"type": "string", "enum": ["outcome", "diagnostics"]}, "cursor": CURSOR}),
+                                    {"view": {"type": "string", "enum": ["outcome", "diagnostics"]}, "cursor": CURSOR,
+                                     "detail": DETAIL}),
                   "uses": ["status"], "topic": "refusals"},
     "cancel": {"listed": False, "purpose": "Ask the service to cancel a request_id.", "state": "experimental",
                "schema": _schema({"request_id": REQUEST_ID}), "uses": ["cancel"], "topic": "refusals"},
     "artifact": {"listed": False, "purpose": "A handle to a revision's GLB or semantic sidecar (no bytes).", "state": "experimental",
                  "schema": _schema({"kind": {"type": "string", "enum": ["glb", "semantic"]}}, {"revision": REVISION}),
                  "uses": ["export", "artifact"], "topic": "artifacts"},
-    "preview": {"listed": True, "purpose": "Render a revision (or a before/after pair) to four-view sheets; images are returned.",
+    "preview": {"listed": True, "purpose": "Render a revision, or a before/after pair, to four-view images.",
                 "state": "experimental",
                 "schema": _schema({}, {"revision": REVISION, "fresh_framing": {"type": "boolean"},
                                        "compare_with": REVISION}),
@@ -195,8 +200,14 @@ NOT_COVERED = ("The 21 other historical routes (ontokin.agent/0.1 and 0.3 to 0.2
 HELP = {
     "overview": (
         "ontokin.author/0.3 is an experimental, concise interface to one OntoKin project. Accepted .ok source is "
-        "authoritative; every edit names the revision it expects. Results are small: ask for detail with inspect, "
-        "changes or reconcile. Artifacts come as handles, never as bytes in a result."),
+        "authoritative; every change names the revision it expects. Start with design (the whole design: the "
+        "accepted revision, values, parts and their bounds) and components (what instantiate can place). An "
+        "accepted change returns its revisions, source changes and changed parts with bounds; detail: true adds "
+        "the base revision, validation and GLB and sidecar handles. An outcome that did not arrive is settled by "
+        "sending the same request again with the same request_id: the recorded outcome returns and nothing is "
+        "applied twice. Cancelling a running call cancels its change. preview renders images. Hosts and scripted "
+        "clients can list every operation (serve --tools all): state, discover, changes, reconcile, cancel and "
+        "artifact."),
     "design": (
         "design gives the whole design: each top-level object's values {name, path, source, editable} (edit takes path "
         "and a source in the same form) and derived values {name, source, value}, and each part's path, component, "
@@ -208,8 +219,8 @@ HELP = {
     "inspect": (
         "inspect takes the service's selector (for example {\"path\": \"first.fingers[\\\"middle\\\"].length\"} or "
         "{\"kind\": \"object\"}) and field groups (for example [\"identity\", \"values\"]). It returns at most 20 items "
-        "and a cursor for the next page. Use a narrow selector; the full state is available page by page. discover "
-        "lists the language catalog of the project's source profile with a text filter. fields [\"parameters\"] (alone "
+        "and a cursor for the next page. Use a narrow selector; the full state is available page by page. components "
+        "lists what instantiate can place (hosts: discover lists the language catalog). fields [\"parameters\"] (alone "
         "or with \"identity\") lists each selected object's parameters, inherited ones too (inherited: true): name, "
         "type, value, unit, origin, source text, editable and depends_on, without geometry. If one object's answer passes the result bound, "
         "inspect one property's path with [\"values\"]."),
@@ -220,15 +231,16 @@ HELP = {
         "the source changes, the changed parts (more with changes) and a GLB handle. Use a new request_id for every new "
         "edit; reuse one only to repeat the same edit safely."),
     "refusals": (
-        "A refused edit leaves the accepted revision and its artifacts unchanged and names that revision: "
-        "stale_revision means another edit was accepted first (inspect again and edit against accepted_revision); "
+        "A refused change leaves the accepted revision and its artifacts unchanged and names that revision: "
+        "stale_revision means another change was accepted first (call design and change against accepted_revision); "
         "invalid_candidate means the new source is not valid (read the diagnostics). outcome unknown means the "
-        "answer did not arrive in time: the edit may or may not have committed; call reconcile with the same "
-        "request_id before doing anything else. cancel asks the service to stop a request."),
+        "answer did not arrive in time: the change may or may not have committed; send the same request again with "
+        "the same request_id before anything else (hosts: reconcile). Cancelling the call asks the service to stop "
+        "its change."),
     "artifacts": (
-        "artifact returns a handle {kind, uri, path, revision, sha256, media_type, bytes, state}. state is ready, "
-        "not_ready, failed or stale. Read the bytes from path if you share the filesystem, otherwise read uri as a "
-        "resource."),
+        "detail: true on design or on a change returns handles {kind, uri, path, revision, sha256, media_type, "
+        "bytes, state} of the revision's GLB and semantic sidecar (hosts: artifact). state is ready, not_ready, "
+        "failed or stale. Read the bytes from path if you share the filesystem, otherwise read uri as a resource."),
     "preview": (
         "preview renders the accepted revision (or a named one) with Blender: one contact sheet with the front, side, "
         "rear and three-quarter views, each labelled with its revision. The image is returned; a larger copy stays on "
@@ -322,17 +334,19 @@ def card_text(listing: str = "model") -> str:
     return "\n".join(lines)
 
 
-def help_text(topic: str) -> str:
+def help_text(topic: str, listing: str = "model") -> str:
+    """One help topic; its closing line names the topic's operations of the listing and no other (section D1)."""
     if topic not in HELP:
         raise KeyError(topic)
-    related = sorted(name for name, entry in OPERATIONS.items() if entry["topic"] == topic)
+    shown = operations(listing)
+    related = sorted(name for name, entry in OPERATIONS.items() if entry["topic"] == topic and name in shown)
     tail = f"\n\nOperations: {', '.join(related)}." if related else ""
     return f"# {topic}\n\n{HELP[topic]}{tail}\n"
 
 
 def tool_definitions(listing: str = "model") -> list[dict]:
     """The adapter's tools, one per operation of the listing, each with its input schema."""
-    return [{"name": name, "description": f"[{OPERATIONS[name]['state']}] {OPERATIONS[name]['purpose']}",
+    return [{"name": name, "description": OPERATIONS[name]["purpose"],
              "inputSchema": json.loads(json.dumps(OPERATIONS[name]["schema"]))} for name in operations(listing)]
 
 

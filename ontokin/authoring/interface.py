@@ -584,11 +584,30 @@ class AuthoringInterface:
         return count
 
     # -- operations: reading ------------------------------------------------------------------
+    # What a result tells its reader to do next names only operations of the listing (C286, section D1).
+    NEXT = {
+        "settle": ("Call reconcile with request_id {request_id} before any other edit.",
+                   "Send the same request again with request_id {request_id} before any other change: the recorded "
+                   "outcome returns and nothing is applied twice."),
+        "settle_again": ("Call reconcile with request_id {request_id} again.",
+                         "Send the same request again with request_id {request_id}."),
+        "settle_later": ("Call reconcile with request_id {request_id}.",
+                         "Send the same request again with request_id {request_id}."),
+        "glb_running": ("The export is running; call artifact with kind glb.",
+                        "The export is running; call design with detail: true for the GLB handle."),
+        "glb_again": ("Call artifact again.", "Call design with detail: true again."),
+        "catalog": ("Use discover for the catalog.", "Call design to read the revision."),
+    }
+
+    def _next(self, key: str, **values) -> str:
+        hosts, model = self.NEXT[key]
+        return (hosts if self.listing == "all" else model).format(**values)
+
     def _op_card(self, _args):
         return {"card": registry.card_text(self.listing), **self.identity()}
 
     def _op_help(self, args):
-        return {"topic": args["topic"], "text": registry.help_text(args["topic"])}
+        return {"topic": args["topic"], "text": registry.help_text(args["topic"], self.listing)}
 
     def _op_state(self, _args):
         accepted = self.accepted()
@@ -725,7 +744,7 @@ class AuthoringInterface:
             raise
         except Exception as exc:
             raise AuthoringError("service_error", f"The entry of {revision} cannot be read for components: {exc}",
-                                 "Use discover for the catalog.")
+                                 self._next("catalog"))
         head = {"revision": revision, "total": len(items)}
         offset = position["offset"] if position else 0
         rest = items[offset:]
@@ -1161,7 +1180,7 @@ class AuthoringInterface:
         return {"request_id": request_id, "outcome": "unknown", "reason": unknown.why, "base_revision": base,
                 "accepted_revision_before": base, "submitted": submitted,
                 "note": "The answer did not arrive in time; the edit may or may not have committed.",
-                "next": f"Call reconcile with request_id {request_id} before any other edit."}
+                "next": self._next("settle", request_id=request_id)}
 
     @staticmethod
     def _part_of(d: dict, part_spans: dict | None):
@@ -1189,7 +1208,7 @@ class AuthoringInterface:
         elif status in ("queued", "running"):
             result.update(outcome="unknown", reason="in_progress",
                           note="The service is still working on this request.",
-                          next=f"Call reconcile with request_id {request_id} again.")
+                          next=self._next("settle_again", request_id=request_id))
             return result
         elif status == "cancelled":
             result.update(outcome="cancelled", reason=None)
@@ -1240,7 +1259,7 @@ class AuthoringInterface:
         elif result["outcome"] == "refused":
             result["next"] = "Read the diagnostics; the accepted revision is unchanged."
         else:
-            result.setdefault("next", f"Call reconcile with request_id {request_id}.")
+            result.setdefault("next", self._next("settle_later", request_id=request_id))
         return result
 
     @staticmethod
@@ -1283,7 +1302,7 @@ class AuthoringInterface:
             exported = self.export(revision, timeout=wait)
         except _Unknown:
             return {"kind": "glb", "revision": revision, "state": "not_ready",
-                    "next": "The export is running; call artifact with kind glb."}
+                    "next": self._next("glb_running")}
         return self._glb_handle(revision, exported)
 
     def _glb_handle(self, revision: str, exported: dict) -> dict:
@@ -1296,7 +1315,7 @@ class AuthoringInterface:
             raw = self._retrieve(result["artifact_id"])
             if sha256(raw) != digest or len(raw) != result["total_bytes"]:
                 raise AuthoringError("service_error", "The retrieved GLB does not match its recorded hash.",
-                                     "Call artifact again.")
+                                     self._next("glb_again"))
             self.files.write("glb", raw)
         return self.files.handle("glb", digest, revision, self.accepted())
 
@@ -1420,7 +1439,7 @@ class AuthoringInterface:
         except _Unknown:
             handle = {"kind": "glb", "revision": revision, "state": "not_ready"}
         if handle["state"] not in ("ready", "stale"):
-            raise AuthoringError("not_found", "The GLB of this revision is not available.", "Call artifact again.",
+            raise AuthoringError("not_found", "The GLB of this revision is not available.", self._next("glb_again"),
                                  handle=handle)
         return Path(handle["path"]).read_bytes(), handle
 

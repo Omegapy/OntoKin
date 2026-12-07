@@ -6,15 +6,15 @@ One OntoKin project through ontokin.agent/0.2 (construction-0.1 or the experimen
 
 | operation | state | purpose | required arguments |
 | --- | --- | --- | --- |
-| card | experimental | This card: the operations, their states and help. | none |
-| help | experimental | Read one help topic. | topic |
-| design | experimental | The design in one answer: objects, values, derived values, parts with bounds. | none |
-| components | experimental | The placeable components: parameters, defaults and placement rule. | none |
+| card | experimental | The listed operations, limits and help topics. | none |
+| help | experimental | One help topic. | topic |
+| design | experimental | The whole design: values, derived values, parts with bindings and bounds. | none |
+| components | experimental | Placeable components: parameters, defaults, placement rule. | none |
 | inspect | experimental | Scoped, paged inspection of a revision. | fields, selector |
-| edit | experimental | Set authored values; returns a short edit result. | expected_revision, request_id, set |
-| instantiate | experimental | Add one or several placeable parts to an assembly in one edit. | assembly, expected_revision, request_id |
-| replace | experimental | Exchange an instantiated part for another component; returns an edit result. | assembly, component, expected_revision, name, part, request_id |
-| preview | experimental | Render a revision (or a before/after pair) to four-view sheets; images are returned. | none |
+| edit | experimental | Set authored values in one edit. | expected_revision, request_id, set |
+| instantiate | experimental | Add one or several parts to an assembly in one edit. | assembly, expected_revision, request_id |
+| replace | experimental | Exchange an instantiated part for another component in one edit. | assembly, component, expected_revision, name, part, request_id |
+| preview | experimental | Render a revision, or a before/after pair, to four-view images. | none |
 
 Supported: Edit authored literals; add (instantiate) and replace placeable parts; paged inspection (also fields ["parameters"]) and discovery; GLB and sidecar handles; previews and before/after pairs (compare_with) in the pinned Blender 5.2.5.
 
