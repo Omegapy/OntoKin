@@ -1,0 +1,893 @@
+{
+ "record": "C286 requirements map (TASK-002, REQ-015): one entry for each acceptance line of the requirements document, with the plan tasks whose acceptance criteria carry it and the planned records that will show it",
+ "source": {
+  "trd": "TRDs/trd_authoring-interface-repair-ontokin-author-0-3_2026-12-06.md",
+  "trd_id": "TRD-20261206-1B10A61C",
+  "trd_revision": 2,
+  "trd_sha256_when_mapped": "d2d30e60541bb41057b78529f1b47bf90db4c30c320992ddd0ba420d522391dd",
+  "plan": "Implementation_Plans/Plan_authoring-interface-repair-ontokin-author-0-3_2026-12-07_F8DC3C7B/plan.json",
+  "plan_id": "PLAN-20261207-F8DC3C7B",
+  "plan_revision": 3,
+  "plan_sha256_when_mapped": "879459f7dc8f3f3586e73a5afa59741518034f761bed68bcd0c60c12a81adf35"
+ },
+ "rule": "id is REQ-NNN.k for the k-th line starting '- Acceptance: ' under the heading of REQ-NNN; text is that line after the prefix, verbatim. tasks are plan tasks whose requirement_ids include the requirement and whose acceptance criteria carry the line, judged by reading. records are repository paths: target artifacts of the plan's tasks, or records under docs/engineering/authoring-repair-c286/. status is 'planned' until the requirements audit (TASK-023) gives each line its verdict.",
+ "check": ".venv/bin/python -B docs/engineering/authoring-repair-c286/records/requirements_map.py check",
+ "lines": [
+  {
+   "id": "REQ-001.1",
+   "requirement": "REQ-001",
+   "line": 1,
+   "text": "The task record names execution mode `local`, the base revision with its `git ls-remote` observation, and this document's ID, revision and SHA-256. No task record, branch or worktree of the scope exists before the owner's selection, and the approval of this document is not that selection.",
+   "tasks": [
+    "TASK-001"
+   ],
+   "records": [
+    "docs/workflow/tasks/C286/task.json",
+    "docs/engineering/authoring-repair-c286/OPENING.md"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-001.2",
+   "requirement": "REQ-001",
+   "line": 2,
+   "text": "The opening record lists every difference between the base revision and `7bba221489cf896628b412ff6853faf3c4770388` in a file that this document cites, or says that there is none.",
+   "tasks": [
+    "TASK-001"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/OPENING.md"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-001.3",
+   "requirement": "REQ-001",
+   "line": 3,
+   "text": "The plan states the box of two working days with an estimate for each phase, and the task record counts the working days used as D284 counts them.",
+   "tasks": [
+    "TASK-001",
+    "TASK-024"
+   ],
+   "records": [
+    "docs/workflow/tasks/C286/PLAN.md",
+    "docs/engineering/authoring-repair-c286/OPENING.md",
+    "docs/workflow/tasks/C286/task.json"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-001.4",
+   "requirement": "REQ-001",
+   "line": 4,
+   "text": "When the box is exhausted, when the owner does not authorize the model attempts, or when the review does not accept, the scope closes with the result reached so far committed and the blocker named by requirement ID. No further working day or model attempt is used without the owner's recorded decision, and no check, bound or measure is weakened to reach a result.",
+   "tasks": [
+    "TASK-017",
+    "TASK-023",
+    "TASK-024"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/OWNER-DECISIONS.md",
+    "docs/engineering/authoring-repair-c286/DECISION.md",
+    "docs/workflow/tasks/C286/task.json"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-002.1",
+   "requirement": "REQ-002",
+   "line": 1,
+   "text": "The registry, `card`, `state`, the `interface` field of every result, the generated card and help, the specification and the user guide name `ontokin.author/0.3`, and nothing that the adapter serves names another version as current.",
+   "tasks": [
+    "TASK-003",
+    "TASK-004",
+    "TASK-012"
+   ],
+   "records": [
+    "docs/engineering/authoring-interface/SPECIFICATION.md",
+    "ontokin/authoring/__init__.py",
+    "ontokin/authoring/registry.py",
+    "docs/engineering/authoring-interface/CARD.md",
+    "docs/engineering/authoring-interface/help",
+    "docs/user-guide/authoring-interface.md",
+    "tests/test_authoring_registry.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-002.2",
+   "requirement": "REQ-002",
+   "line": 2,
+   "text": "The specification's entry for 0.3 is committed before the code that implements it. It lists each difference from 0.2 with its reason, and says for each removed operation what now serves its purpose.",
+   "tasks": [
+    "TASK-003",
+    "TASK-009"
+   ],
+   "records": [
+    "docs/engineering/authoring-interface/SPECIFICATION.md"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-002.3",
+   "requirement": "REQ-002",
+   "line": 3,
+   "text": "The expectation of an existing test changes only where that entry names the changed behaviour. Every other test of the interface passes with no change but the identifier.",
+   "tasks": [
+    "TASK-004",
+    "TASK-013"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/FOCUSED.json"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-003.1",
+   "requirement": "REQ-003",
+   "line": 1,
+   "text": "The difference between the base revision and the candidate under `ontokin/` names files of `ontokin/authoring/` only, and `pyproject.toml` keeps its bytes.",
+   "tasks": [
+    "TASK-002",
+    "TASK-019"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/BASELINE.json",
+    "docs/engineering/authoring-repair-c286/evidence/CANDIDATE.json"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-003.2",
+   "requirement": "REQ-003",
+   "line": 2,
+   "text": "The bounds that the specification declares for 0.2 keep their values, among them 16,384 bytes for the text of one result, 262,144 bytes for one request, 30 s for a call that renders nothing and 180 s for a render, under the service's ceilings of 100,000 operations and 30,000 ms. A bound that 0.3 adds is declared in the specification before the test that checks it.",
+   "tasks": [
+    "TASK-003",
+    "TASK-019"
+   ],
+   "records": [
+    "docs/engineering/authoring-interface/SPECIFICATION.md",
+    "docs/engineering/authoring-repair-c286/evidence/CANDIDATE.json"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-003.3",
+   "requirement": "REQ-003",
+   "line": 3,
+   "text": "Executed protocol cases show, for every operation of 0.3 that changes a design: a change against a stale revision is refused; a candidate that is invalid in whole or in one member is refused whole, and the accepted revision and every stored artifact keep their bytes; the same request under the same `request_id` is applied at most once; and an outcome that did not arrive in time can still be settled by its `request_id`.",
+   "tasks": [
+    "TASK-008",
+    "TASK-013"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/PROTOCOL-CASES.json",
+    "tests/test_authoring_mcp_cases.py",
+    "tests/test_authoring_mcp_cases_construction.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-003.4",
+   "requirement": "REQ-003",
+   "line": 4,
+   "text": "A request that names one of the 22 historical routes `ontokin.agent/0.1` to `ontokin.agent/0.22` is answered as before, and the command line's default stays `ontokin.agent/0.1`.",
+   "tasks": [
+    "TASK-019"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/CHECKS.json"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-003.5",
+   "requirement": "REQ-003",
+   "line": 5,
+   "text": "No file under `docs/engineering/route-comparison-c284/` or `docs/engineering/measured-pilot-c285/` changes, no entry is added to `FREEZE-CHANGES.json`, and no new freeze or admission is built. The scope's records say that C284's freeze check names the product as changed from this scope on, which follows from the repair and is no fault of it.",
+   "tasks": [
+    "TASK-002",
+    "TASK-019"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/BASELINE.json",
+    "docs/engineering/authoring-repair-c286/evidence/CANDIDATE.json"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-004.1",
+   "requirement": "REQ-004",
+   "line": 1,
+   "text": "On the assembled starting state of the workbench and on that of the lamp post, one call returns all of the above within the result bound of 16,384 bytes, and it holds no entry for an element that is neither an object nor a part of one.",
+   "tasks": [
+    "TASK-006"
+   ],
+   "records": [
+    "tests/test_authoring_design.py",
+    "tests/test_authoring_mcp_cases_design.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-004.2",
+   "requirement": "REQ-004",
+   "line": 2,
+   "text": "Every authored value appears as source text that the editing operation accepts unchanged (for example `80[mm]`), together with the path by which it is edited. Every derived value appears with its expression as source text.",
+   "tasks": [
+    "TASK-006"
+   ],
+   "records": [
+    "tests/test_authoring_design.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-004.3",
+   "requirement": "REQ-004",
+   "line": 3,
+   "text": "Each part's bounds are the axis-aligned bounds of its delivered geometry, with their unit and frame named, and they agree within 0.5 mm with the bounds that C284's scorer reads from the delivered GLB of the same revision. Where the bounds of a revision are not available, the answer says so and gives no bounds of another revision as current.",
+   "tasks": [
+    "TASK-005",
+    "TASK-006"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/BOUNDS.json",
+    "docs/engineering/authoring-repair-c286/checks/bounds_against_scorer.py",
+    "tests/test_authoring_bounds.py",
+    "tests/test_authoring_design.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-004.4",
+   "requirement": "REQ-004",
+   "line": 4,
+   "text": "On a design whose whole view passes the result bound, such as C277's 103-part static assembly, the call returns a first page that fits, with the total and a cursor, and no error (REQ-007).",
+   "tasks": [
+    "TASK-006"
+   ],
+   "records": [
+    "tests/test_authoring_design.py",
+    "tests/test_authoring_mcp_cases_design.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-005.1",
+   "requirement": "REQ-005",
+   "line": 1,
+   "text": "On the workbench and on the lamp post, one call lists every placeable component with its public parameters, their types and their defaults as source text, within the result bound.",
+   "tasks": [
+    "TASK-007"
+   ],
+   "records": [
+    "tests/test_authoring_components.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-005.2",
+   "requirement": "REQ-005",
+   "line": 2,
+   "text": "For each component the answer gives, as source text, the expression by which the component places itself from its `offset` and its other parameters. For the workbench's `Leg` this is the offset expression of its member `mounting`, so that a reader can tell what an offset is added to.",
+   "tasks": [
+    "TASK-007"
+   ],
+   "records": [
+    "tests/test_authoring_components.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-005.3",
+   "requirement": "REQ-005",
+   "line": 3,
+   "text": "The scripted references of the two construction practice cases, WB-P1 and LP-P1 (REQ-014), choose and place their parts from this answer and make no `discover` call.",
+   "tasks": [
+    "TASK-014"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/REFERENCES.json",
+    "docs/engineering/authoring-repair-c286/checks/reference.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-006.1",
+   "requirement": "REQ-006",
+   "line": 1,
+   "text": "One request adds the five parts of WB-P1, and one request adds the four parts of LP-P1. Each gives one accepted revision whose delivered result the frozen scorer passes (the scripted references of REQ-014).",
+   "tasks": [
+    "TASK-008",
+    "TASK-014"
+   ],
+   "records": [
+    "tests/test_authoring_construction.py",
+    "docs/engineering/authoring-repair-c286/evidence/REFERENCES.json"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-006.2",
+   "requirement": "REQ-006",
+   "line": 2,
+   "text": "An offset or a value may be a source expression under the rules that 0.2 already applies to a value of `set` (a bounded length; no statement separator, brace, line break or comment marker), including one that names a parameter of the assembly's object. The accepted source holds the expression, and a later edit of the named parameter moves the part.",
+   "tasks": [
+    "TASK-008"
+   ],
+   "records": [
+    "tests/test_authoring_construction.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-006.3",
+   "requirement": "REQ-006",
+   "line": 3,
+   "text": "A request in which one part is invalid (a duplicate name, a component that cannot be placed, a value of the wrong dimension, or geometry made invalid) is refused whole. No part is added, the accepted revision and its artifacts keep their bytes, and the diagnostics name the part and the cause.",
+   "tasks": [
+    "TASK-008"
+   ],
+   "records": [
+    "tests/test_authoring_construction.py",
+    "tests/test_authoring_mcp_cases_construction.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-006.4",
+   "requirement": "REQ-006",
+   "line": 4,
+   "text": "The number of parts in one request has a declared bound. Each added part has an identity of its own, as `instantiate` gives it in 0.2, and the existing parts keep theirs.",
+   "tasks": [
+    "TASK-003",
+    "TASK-008"
+   ],
+   "records": [
+    "docs/engineering/authoring-interface/SPECIFICATION.md",
+    "tests/test_authoring_construction.py",
+    "tests/test_authoring_mcp_cases_construction.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-007.1",
+   "requirement": "REQ-007",
+   "line": 1,
+   "text": "For every operation of 0.3 that returns a list, a request whose full answer passes 16,384 bytes returns whole items up to the bound, the total, and a cursor for the rest. No item is cut in the middle.",
+   "tasks": [
+    "TASK-010"
+   ],
+   "records": [
+    "tests/test_authoring_paging.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-007.2",
+   "requirement": "REQ-007",
+   "line": 2,
+   "text": "`result_too_large` remains only for one item that alone passes the bound, and it then names the narrower request.",
+   "tasks": [
+    "TASK-010"
+   ],
+   "records": [
+    "tests/test_authoring_paging.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-007.3",
+   "requirement": "REQ-007",
+   "line": 3,
+   "text": "A protocol case repeats, in its 0.3 form and on the workbench's assembled state, a listing of all objects that 0.2 answered with `result_too_large` in C285's attempts, and it receives a fitted page.",
+   "tasks": [
+    "TASK-010"
+   ],
+   "records": [
+    "tests/test_authoring_mcp_cases.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-007.4",
+   "requirement": "REQ-007",
+   "line": 4,
+   "text": "The specification declares the greatest length of a cursor before the test that checks it, and that length is below the 700 characters of 0.2's cursors in C285's attempts. A cursor that does not belong to the request it is sent with is answered with an error of its own, which names the cause and how to start the listing again, and never with `service_error` or with items of another listing.",
+   "tasks": [
+    "TASK-003",
+    "TASK-010"
+   ],
+   "records": [
+    "docs/engineering/authoring-interface/SPECIFICATION.md",
+    "tests/test_authoring_paging.py",
+    "tests/test_authoring_scoping.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-008.1",
+   "requirement": "REQ-008",
+   "line": 1,
+   "text": "The result of an accepted change holds no artifact handle, URI or path unless the request asks for one. A revision's GLB and semantic sidecar stay reachable by handle on request.",
+   "tasks": [
+    "TASK-011"
+   ],
+   "records": [
+    "tests/test_authoring_results.py",
+    "tests/test_authoring_handles.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-008.2",
+   "requirement": "REQ-008",
+   "line": 2,
+   "text": "The specification declares a bound for the result of a change of one part before the test that checks it, and that bound is below 1,428 characters, the length of the shortest accepted change result of 0.2 in C285's attempts.",
+   "tasks": [
+    "TASK-003",
+    "TASK-011"
+   ],
+   "records": [
+    "docs/engineering/authoring-interface/SPECIFICATION.md",
+    "tests/test_authoring_results.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-008.3",
+   "requirement": "REQ-008",
+   "line": 3,
+   "text": "Each changed part's bounds follow the rule of REQ-004. In a scripted case that places a part away from its declared place, the result's bounds show the displacement without a `preview` call.",
+   "tasks": [
+    "TASK-005",
+    "TASK-011",
+    "TASK-014"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/BOUNDS.json",
+    "tests/test_authoring_results.py",
+    "docs/engineering/authoring-repair-c286/evidence/REFERENCES.json"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-008.4",
+   "requirement": "REQ-008",
+   "line": 4,
+   "text": "A refused change still returns its reason, the unchanged accepted revision and its first diagnostics. A change whose outcome is not known still names its request identity and how to settle it.",
+   "tasks": [
+    "TASK-011"
+   ],
+   "records": [
+    "tests/test_authoring_refusals.py",
+    "tests/test_authoring_results.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-009.1",
+   "requirement": "REQ-009",
+   "line": 1,
+   "text": "The design view gives every authored value in its source form (REQ-004), and the card or the help of the editing operation states the form with an example from the open project.",
+   "tasks": [
+    "TASK-006",
+    "TASK-012"
+   ],
+   "records": [
+    "tests/test_authoring_design.py",
+    "tests/test_authoring_help_examples.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-009.2",
+   "requirement": "REQ-009",
+   "line": 2,
+   "text": "An edit with the value `220 mm` is refused and changes nothing, and its first diagnostic names the accepted form, for example `220[mm]`.",
+   "tasks": [
+    "TASK-011"
+   ],
+   "records": [
+    "tests/test_authoring_refusals.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-009.3",
+   "requirement": "REQ-009",
+   "line": 3,
+   "text": "The before-and-after record counts the refusals for the spelling of a literal before (8, in 8 of 30 attempts) and after.",
+   "tasks": [
+    "TASK-021"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/BEFORE-AND-AFTER.md",
+    "docs/engineering/authoring-repair-c286/evidence/BEFORE.json",
+    "docs/engineering/authoring-repair-c286/evidence/AFTER.json"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-010.1",
+   "requirement": "REQ-010",
+   "line": 1,
+   "text": "The record gives, before and after, the number of tools, the length of their definitions as the adapter lists them (13 tools and 6,578 characters of compact JSON at capture) and the context at the first request of an attempt (a median of 4,523.5 tokens in C285's OntoKin attempts, against 2,123.5 on the Blender/Python route).",
+   "tasks": [
+    "TASK-002",
+    "TASK-009",
+    "TASK-021"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/BEFORE.json",
+    "docs/engineering/authoring-repair-c286/evidence/TOOLS.json",
+    "docs/engineering/authoring-repair-c286/BEFORE-AND-AFTER.md"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-010.2",
+   "requirement": "REQ-010",
+   "line": 2,
+   "text": "The specification's entry for 0.3 names every tool that is removed or merged and what now serves its purpose. Nothing that a guarantee of REQ-003 needs is lost: the outcome of a request can still be settled by its identity, a running request can still be cancelled, and artifacts and previews stay reachable.",
+   "tasks": [
+    "TASK-003",
+    "TASK-009"
+   ],
+   "records": [
+    "docs/engineering/authoring-interface/SPECIFICATION.md",
+    "tests/test_authoring_mcp.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-010.3",
+   "requirement": "REQ-010",
+   "line": 3,
+   "text": "A tool named `card` stays as the entry, because the development cases' system text tells a model to start with it. It names every offered tool and no tool that is not offered.",
+   "tasks": [
+    "TASK-009"
+   ],
+   "records": [
+    "tests/test_authoring_registry.py",
+    "tests/test_authoring_mcp.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-011.1",
+   "requirement": "REQ-011",
+   "line": 1,
+   "text": "On the workbench and on the lamp post, no served card or help topic names `wheel_tire`, the car's paint or any other path that the open project does not have. A test checks every served example path against the open project.",
+   "tasks": [
+    "TASK-012"
+   ],
+   "records": [
+    "tests/test_authoring_help_examples.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-011.2",
+   "requirement": "REQ-011",
+   "line": 2,
+   "text": "The committed card and help, which belong to no project, mark their examples as placeholders or name the example project that they come from, and `python -m ontokin.authoring docs` with `--check` passes on them.",
+   "tasks": [
+    "TASK-012"
+   ],
+   "records": [
+    "docs/engineering/authoring-interface/CARD.md",
+    "docs/engineering/authoring-interface/help",
+    "tests/test_authoring_registry.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-012.1",
+   "requirement": "REQ-012",
+   "line": 1,
+   "text": "The statements, the system text, the starting states and the declarations of the twenty cases are used with the SHA-256 values that C284's manifest and start-state record name, and C284's scorer judges every attempt unchanged. C284's runner and C285's driver stay as they are: the scope runs its attempts with a runner of its own, outside their directories.",
+   "tasks": [
+    "TASK-002",
+    "TASK-016"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/BASELINE.json",
+    "docs/engineering/authoring-repair-c286/runner/run_attempt.py",
+    "docs/engineering/authoring-repair-c286/runner/test_runner.py",
+    "docs/engineering/authoring-repair-c286/evidence/RUNNER-TESTS.json"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-012.2",
+   "requirement": "REQ-012",
+   "line": 2,
+   "text": "The after-measurement runs the repaired interface on the ten spent variants, three attempts each, with the model, the effort, the client executable and the limits of an attempt that C285 used, and each attempt's record names them. An identity that cannot be kept is named, and the attempts then wait for the owner's decision. No baseline attempt is run again, and the Blender/Python route is not run: its C285 figures are the reference.",
+   "tasks": [
+    "TASK-020"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/LEDGER.json",
+    "docs/engineering/authoring-repair-c286/AFTER-ATTEMPTS.md"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-012.3",
+   "requirement": "REQ-012",
+   "line": 3,
+   "text": "No model attempt starts before the owner's recorded authorization, which names the model, the effort, the client, the number of attempts, the limits of an attempt and a ceiling in counted tokens. Development attempts on practice cases count against the same ceiling. No figure in money is stated.",
+   "tasks": [
+    "TASK-016",
+    "TASK-017",
+    "TASK-018"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/OWNER-DECISIONS.md",
+    "docs/engineering/authoring-repair-c286/evidence/RUNNER-TESTS.json",
+    "docs/engineering/authoring-repair-c286/evidence/DEVELOPMENT.json",
+    "docs/engineering/authoring-repair-c286/evidence/LEDGER.json"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-012.4",
+   "requirement": "REQ-012",
+   "line": 4,
+   "text": "The kind of every tool of 0.3 is declared for the breakdown before the first attempt of the after-measurement. The record gives, by kind of task, before and after: requests, the context at the first and at the last request, calls that read, calls that change, refusals, errors by code and counted tokens, with the frozen scorer's success count beside them. Every started attempt stays in its count, and a usage figure that the client did not report is marked as a lower bound.",
+   "tasks": [
+    "TASK-002",
+    "TASK-016",
+    "TASK-021"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/BREAKDOWN-KINDS.md",
+    "docs/engineering/authoring-repair-c286/evidence/BEFORE.json",
+    "docs/engineering/authoring-repair-c286/evidence/AFTER.json",
+    "docs/engineering/authoring-repair-c286/BEFORE-AND-AFTER.md"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-012.5",
+   "requirement": "REQ-012",
+   "line": 5,
+   "text": "Each measurement names the interface code identity that it ran on. Every table and sentence that gives one of its figures calls it an engineering measurement on development cases that the interface was tuned on. No record states an advantage of either route or a new outcome of the frozen rule.",
+   "tasks": [
+    "TASK-020",
+    "TASK-021"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/LEDGER.json",
+    "docs/engineering/authoring-repair-c286/evidence/BEFORE.json",
+    "docs/engineering/authoring-repair-c286/evidence/AFTER.json",
+    "docs/engineering/authoring-repair-c286/BEFORE-AND-AFTER.md"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-012.6",
+   "requirement": "REQ-012",
+   "line": 6,
+   "text": "The raw records of every attempt are kept unchanged outside every checkout.",
+   "tasks": [
+    "TASK-018",
+    "TASK-020"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/DEVELOPMENT.json",
+    "docs/engineering/authoring-repair-c286/evidence/LEDGER.json",
+    "docs/engineering/authoring-repair-c286/evidence/ARCHIVE.json"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-013.1",
+   "requirement": "REQ-013",
+   "line": 1,
+   "text": "The decision record gives, for each of the five kinds, the OntoKin median of the after-measurement over the six started attempts of that kind, the Blender/Python C285 median, their ratio, and whether the ratio is at most 2. In counted tokens the limits are 40,659 for a construction, 20,527 for a local edit, 26,122 for a dependent change, 38,006 for a replacement and 29,651 for a recovery.",
+   "tasks": [
+    "TASK-021",
+    "TASK-023"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/EXIT-MEASURE.json",
+    "docs/engineering/authoring-repair-c286/DECISION.md"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-013.2",
+   "requirement": "REQ-013",
+   "line": 2,
+   "text": "The measure is read from the after-measurement of the candidate that goes to review. The success counts stand beside the ratios, and each unsuccessful attempt is named with the cause of its end.",
+   "tasks": [
+    "TASK-021",
+    "TASK-023"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/EXIT-MEASURE.json",
+    "docs/engineering/authoring-repair-c286/DECISION.md"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-013.3",
+   "requirement": "REQ-013",
+   "line": 3,
+   "text": "When the measure is met on every kind, the record proposes the second measurement as a later scope of its own, with a new freeze, a new admission and fresh assemblies with fresh reserved tasks. It carries RR's three points for that scope (a larger assembly, a smaller model as a second arm, and a second look at the larger study) and RR's caution that on small tasks the best this repair can do is parity. The proposal selects nothing.",
+   "tasks": [
+    "TASK-023"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/DECISION.md"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-013.4",
+   "requirement": "REQ-013",
+   "line": 4,
+   "text": "When the measure is missed on a kind, the scope either revises the design and measures again within its box and its authorized ceiling, or the record states the ratios reached, the kinds that miss, what the breakdown shows about the cause, and the options for the owner. The factor of 2 is not moved, and no kind or attempt is left out to meet it.",
+   "tasks": [
+    "TASK-021",
+    "TASK-023"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/BEFORE-AND-AFTER.md",
+    "docs/engineering/authoring-repair-c286/evidence/EXIT-MEASURE.json",
+    "docs/engineering/authoring-repair-c286/DECISION.md"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-014.1",
+   "requirement": "REQ-014",
+   "line": 1,
+   "text": "A checks record lists, each with its command, its revision and its result: the routine driver `tools/check_local.py`; the unit suite and the conformance run where the driver does not run them; the documentation verifier; the workflow check; and the focused tests of every tool that the scope adds, seen to run and not to skip.",
+   "tasks": [
+    "TASK-019",
+    "TASK-022"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/CHECKS.json"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-014.2",
+   "requirement": "REQ-014",
+   "line": 2,
+   "text": "The interface's executed protocol cases run against the running adapter of 0.3 with a scripted client and no model. They cover every operation of 0.3 and its failures and retries: a stale revision, an invalid candidate, an outcome that is not known and its settlement, a repeated request identity and a cancellation. The record gives their number beside the 39 test methods that `tests/test_authoring_mcp_cases*.py` held at capture.",
+   "tasks": [
+    "TASK-013"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/PROTOCOL-CASES.json",
+    "tests/test_authoring_mcp_cases.py",
+    "tests/test_authoring_mcp_cases_design.py",
+    "tests/test_authoring_mcp_cases_construction.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-014.3",
+   "requirement": "REQ-014",
+   "line": 3,
+   "text": "`python -m ontokin.authoring docs` with `--check` passes on the committed card and help.",
+   "tasks": [
+    "TASK-013",
+    "TASK-019"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/FOCUSED.json",
+    "docs/engineering/authoring-repair-c286/evidence/CHECKS.json"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-014.4",
+   "requirement": "REQ-014",
+   "line": 4,
+   "text": "A scripted client performs C283's five exercises on the car's prepared project through 0.3, and each exercise's declaration is met, judged from the store and the delivered GLBs as C283 judged them.",
+   "tasks": [
+    "TASK-015"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/CAR-EXERCISES.json",
+    "docs/engineering/authoring-repair-c286/checks/car_exercises.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-014.5",
+   "requirement": "REQ-014",
+   "line": 5,
+   "text": "A scripted client completes each of the twenty development cases through 0.3, the frozen scorer passes each, and the record gives for each case the number of calls that read and of calls that change.",
+   "tasks": [
+    "TASK-014"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/REFERENCES.json",
+    "docs/engineering/authoring-repair-c286/checks/run_references.py"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-014.6",
+   "requirement": "REQ-014",
+   "line": 6,
+   "text": "The candidate's run is compared with main's recorded run by test ID and reason, and only a failure that main does not show counts as new. Before a long or visible run the owner is told in a message of its own what runs and for how long.",
+   "tasks": [
+    "TASK-019",
+    "TASK-022"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/CHECKS.json"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-015.1",
+   "requirement": "REQ-015",
+   "line": 1,
+   "text": "The reviewer works in a checkout and an environment of its own and starts no model attempt. Its record names the inspected revision, what it ran, each finding with its severity, and whether it accepts. It computes the before-and-after table and the exit measure again from the raw records and reports every difference.",
+   "tasks": [
+    "TASK-022"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/review/REVIEW.md",
+    "docs/engineering/authoring-repair-c286/evidence/review/REVIEW-RESULTS.json"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-015.2",
+   "requirement": "REQ-015",
+   "line": 2,
+   "text": "The review is one reading. A further reading is made only of what a mandatory finding changed. A mandatory finding is corrected and read again, or it is closed by the owner's recorded decision.",
+   "tasks": [
+    "TASK-022"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/evidence/review/REVIEW.md",
+    "docs/engineering/authoring-repair-c286/evidence/review/RESPONSE.md"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-015.3",
+   "requirement": "REQ-015",
+   "line": 3,
+   "text": "An integration record gives the lease, the merge against the exact observed head without force, its readback and the checks of the resulting main. The task record agrees with the actual acceptance, the scope's own branch and worktrees are resolved, and the learning closeout is applied.",
+   "tasks": [
+    "TASK-024"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/INTEGRATION.json",
+    "docs/workflow/tasks/C286/task.json"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "REQ-015.4",
+   "requirement": "REQ-015",
+   "line": 4,
+   "text": "The closing report names what was delivered, the checks that ran, the limits and the one proposed next action. A step that would cost far more than what it protects is put to the owner with an estimate before it is taken.",
+   "tasks": [
+    "TASK-002",
+    "TASK-024"
+   ],
+   "records": [
+    "docs/engineering/authoring-repair-c286/EFFORT.md",
+    "STATUS.md",
+    "docs/workflow/CURRENT.json",
+    "docs/workflow/tasks/C286/SESSION.md"
+   ],
+   "status": "planned"
+  }
+ ]
+}

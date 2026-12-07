@@ -126,14 +126,15 @@
         "REQ-015"
       ],
       "depends_on": [],
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
-        "docs/workflow/tasks/C286/task.json",
-        "docs/workflow/tasks/C286/REQUIREMENTS.md",
-        "docs/workflow/tasks/C286/PLAN.md",
-        "docs/workflow/tasks/C286/SESSION.md",
         "STATUS.md",
-        "docs/workflow/CURRENT.json"
+        "docs/engineering/authoring-repair-c286/OPENING.md",
+        "docs/workflow/CURRENT.json",
+        "docs/workflow/tasks/C286/PLAN.md",
+        "docs/workflow/tasks/C286/REQUIREMENTS.md",
+        "docs/workflow/tasks/C286/SESSION.md",
+        "docs/workflow/tasks/C286/task.json"
       ],
       "planned_targets": [
         "docs/workflow/tasks/C286/task.json",
@@ -153,7 +154,9 @@
         "git ls-remote --heads origin and git log -1 on main after the opening commit; .venv/bin/python tools/chat_workflow.py check.",
         "The worktree's own .venv/bin/python tools/doctor_local.py."
       ],
-      "evidence": []
+      "evidence": [
+        "Opening commit d7f68104 on main under the lease, pushed without force against 7bba2214 and read back; issue 322 open; worktree with doctor core and python-verification ready; OPENING.md"
+      ]
     },
     {
       "id": "TASK-002",
@@ -168,13 +171,20 @@
       "depends_on": [
         "TASK-001"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
+        "docs/engineering/authoring-repair-c286/EFFORT.md",
+        "docs/engineering/authoring-repair-c286/REQUIREMENTS-MAP.json",
+        "docs/engineering/authoring-repair-c286/checks/baseline/baseline.py",
+        "docs/engineering/authoring-repair-c286/checks/baseline/build_before.py",
+        "docs/engineering/authoring-repair-c286/checks/baseline/build_map.py",
+        "docs/engineering/authoring-repair-c286/checks/baseline/count_calls.py",
         "docs/engineering/authoring-repair-c286/evidence/BASELINE.json",
         "docs/engineering/authoring-repair-c286/evidence/BEFORE.json",
-        "docs/engineering/authoring-repair-c286/REQUIREMENTS-MAP.json",
+        "docs/engineering/authoring-repair-c286/evidence/EFFORT.json",
+        "docs/engineering/authoring-repair-c286/records/effort.py",
         "docs/engineering/authoring-repair-c286/records/requirements_map.py",
-        "docs/engineering/authoring-repair-c286/EFFORT.md"
+        "docs/engineering/authoring-repair-c286/records/test_requirements_map.py"
       ],
       "planned_targets": [
         "docs/engineering/authoring-repair-c286/evidence/BASELINE.json",
@@ -192,7 +202,11 @@
         "The breakdown's figures compared with C285's REPORT.md, sections 4 and 9.",
         "The requirements map's check, and git rev-parse of the recorded trees."
       ],
-      "evidence": []
+      "evidence": [
+        "BASELINE.json: 82 files compared at 7bba2214, all equal to C284's manifest and start-state record (20 cases)",
+        "BEFORE.json: C285's breakdown.py unchanged reproduces BREAKDOWN-MEASURED.json byte for byte and BREAKDOWN-PRACTICE.json's SHA-256; 148 figures of C285's report sections 2, 4 and 9 equal; 0.2's listing 13 tools, 6,578 characters",
+        "records/requirements_map.py check: 59 lines, all 24 tasks named, no problems; its 9 tests OK; EFFORT.md states its rule and categories before its entries"
+      ]
     },
     {
       "id": "TASK-003",
@@ -213,7 +227,7 @@
       "depends_on": [
         "TASK-002"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-interface/SPECIFICATION.md"
       ],
@@ -230,7 +244,9 @@
         "A reading of the entry against REQ-002 to REQ-011 of the requirements document.",
         "The documentation verifier."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit c0899160 on work/c286-authoring-repair, pushed before any change under ontokin/authoring/; documentation verifier: the one baseline failure only (TRDs/trd_measured-pilot-... line 446)"
+      ]
     },
     {
       "id": "TASK-004",
@@ -243,7 +259,7 @@
       "depends_on": [
         "TASK-003"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "ontokin/authoring/__init__.py",
         "ontokin/authoring/registry.py",
@@ -999,7 +1015,12 @@
     "evidence": []
   },
   "next_action": "TASK-001: the opening commit on main under the lease, the scope issue, and the work branch in its own worktree with its own environment; then OPENING.md and TASK-002.",
-  "scope_issue": null,
+  "scope_issue": {
+    "number": 322,
+    "url": "https://github.com/Omegapy/OntoKin/issues/322",
+    "state": "open",
+    "created_at": "2026-12-07T04:20:15Z"
+  },
   "sources": {
     "requirements": {
       "id": "TRD-20261206-1B10A61C",
@@ -1079,6 +1100,11 @@
     }
   ],
   "integrations": [],
-  "opening_commit": null,
+  "opening_commit": {
+    "sha": "d7f68104",
+    "parent": "7bba221489cf896628b412ff6853faf3c4770388",
+    "branch": "main",
+    "pushed_and_read_back": true
+  },
   "learning_closeout": null
 }

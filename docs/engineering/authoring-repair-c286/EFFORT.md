@@ -1,0 +1,45 @@
+# C286 effort record
+
+REQ-015 ("the effort stays in proportion to a scope of two working days") and TASK-002. This record
+counts the effort of running this scope, apart from what a model attempt consumes.
+
+## Rule
+
+- An entry is written when its work ends, and not later from memory. Its start and its end in UTC are
+  taken from the clock, the session record or a commit. It names one piece of work, its category and
+  who did it: the Director, a named worker or the reviewer.
+- The categories are:
+  - `specification`: the specification's entry of 0.3 and its corrections;
+  - `implementation`: the interface's code and its tests (TASK-004 to TASK-013);
+  - `programs`: the scripted references, the replay of the car's exercises, the runner, the sequence
+    script and the breakdown for 0.3 (TASK-014 to TASK-016);
+  - `run`: the development round, the routine driver and the after-measurement, as wall-clock time
+    of the session;
+  - `analysis`: the baseline, the before figures, the before-and-after record and the exit measure;
+  - `review`: the separate review and the corrections it asks for;
+  - `records-and-administration`: opening, owner decisions, task records, integration and closing.
+- What an attempt consumes (tokens, tool calls, seconds) is no entry here. It is reported per attempt
+  in the scope's ledger and breakdown.
+- An entry that mixes categories is split, or it names what it mixes in its note. Work of a worker
+  that runs beside the Director's is entered as its own entry; the two may overlap in time.
+- Work that failed or was discarded is entered like work that was kept, with its cause in the note.
+- An entry whose time was not recorded as it went says so in its note and gives no figure.
+- No figure in money is given, and no cost is divided over assumed future tasks.
+- `evidence/EFFORT.json` is the canonical list; `records/effort.py render` writes the table below and
+  the totals from it.
+
+## Entries
+
+<!-- effort-table:begin -->
+| ID | Category | Start (UTC) | End (UTC) | Minutes | Who | Work | Note |
+| --- | --- | --- | --- | ---: | --- | --- | --- |
+| E001 | records-and-administration | 2026-12-07T04:16:23Z | 2026-12-07T04:21:55Z | 5.5 | Director | Opening: starting state, task record, opening commit d7f68104 on main under the lease, scope issue 322, worktree and environment with the doctor (TASK-001) | Start: the owner's instruction (session record); end: the start of the baseline worker (session record) |
+| E002 | analysis | 2026-12-07T04:21:55Z | 2026-12-07T04:32:12Z | 10.3 | baseline worker (a general-purpose subagent of the Director's session, same model) | BASELINE.json, BEFORE.json, REQUIREMENTS-MAP.json with records/requirements_map.py and its tests, and the four producing scripts (TASK-002) | Mixes records (the requirements map) with analysis. Start: the worker's launch; end: launch plus its recorded duration of 616.7 s (session record). Ran beside E003 |
+| E003 | specification | 2026-12-07T04:21:55Z | 2026-12-07T04:29:48Z | 7.9 | Director | The section Version 0.3 of the interface specification and its dated Changes entry; commit c0899160, pushed (TASK-003) | End: the commit time |
+
+Totals in minutes, by category (computed from the entries):
+
+| specification | implementation | programs | run | analysis | review | records-and-administration | All |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 7.9 | 0.0 | 0.0 | 0.0 | 10.3 | 0.0 | 5.5 | 23.7 |
+<!-- effort-table:end -->
