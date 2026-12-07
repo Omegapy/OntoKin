@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 
@@ -117,6 +118,8 @@ def main(argv=None) -> int:
     parser.add_argument("--main-revision", required=True)
     parser.add_argument("--runs", type=Path, required=True)
     parser.add_argument("--record", type=Path)
+    parser.add_argument("--notice", action="append", default=[],
+                        help="NOTICE_UTC|STARTED_UTC|the run announced, from the session record")
     args = parser.parse_args(argv)
     problems = []
     cand, main_run = driver_run(args.driver), driver_run(args.main_driver)
@@ -140,7 +143,8 @@ def main(argv=None) -> int:
     for run in json.loads(args.runs.read_text(encoding="utf-8")):
         log = args.runs.parent / run["log"]
         entry = {k: run[k] for k in ("name", "command", "revision", "exit") if k in run}
-        entry.update({"log": f"../OntoKin-local/c286/checks/{run['log']} (beside the clone)", "log_sha256": sha(log),
+        entry.update({"log": f"../OntoKin-local/{os.path.normpath('c286/checks/' + run['log'])} (beside the clone)",
+                      "log_sha256": sha(log),
                       "scope_test": bool(run.get("scope_test"))})
         text = log.read_text(encoding="utf-8", errors="replace")
         if run.get("unittest"):
@@ -155,7 +159,7 @@ def main(argv=None) -> int:
             failures = documents_failures(log)
             baseline = documents_failures(args.runs.parent / run["main_log"]) if run.get("main_log") else None
             entry.update({"failures": failures, "failures_on_main": baseline,
-                          "main_log": f"../OntoKin-local/c286/checks/{run['main_log']} (beside the clone)"
+                          "main_log": f"../OntoKin-local/{os.path.normpath('c286/checks/' + run['main_log'])} (beside the clone)"
                           if run.get("main_log") else None})
             entry["result"] = ("passed" if run["exit"] == 0 else
                                "known baseline" if failures and failures == baseline else "failed")
@@ -196,6 +200,8 @@ def main(argv=None) -> int:
             "steps_not_passed_here": failing_steps, "steps_not_passed_in_mains_run": main_failing,
             "steps_failing_here_and_not_as_in_mains_run": steps_new},
         "other_checks": others,
+        "notices": [{"notice_at": n.split("|")[0], "started_at": n.split("|")[1], "run": n.split("|", 2)[2],
+                     "not_after_start": n.split("|")[0] <= n.split("|")[1]} for n in args.notice],
         "rule": "AGENTS.md, 'Main's known failures never block a branch': only a new or worsened failure blocks",
         "problems": problems,
         "result": "passed" if not problems else "failed",

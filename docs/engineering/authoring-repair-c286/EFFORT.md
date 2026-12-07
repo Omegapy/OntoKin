@@ -49,10 +49,11 @@ counts the effort of running this scope, apart from what a model attempt consume
 | E014 | implementation | 2026-12-07T14:20:38Z | 2026-12-07T14:24:13Z | 3.6 | Director | TASK-018: the amendment's code, tests, help and regenerated documents; commit 7ecd03ab, pushed with a115132e | End: the notice of D13 and D14 (session record) |
 | E015 | run | 2026-12-07T14:24:13Z | 2026-12-07T14:24:57Z | 0.7 | Director | TASK-018: the notice to the owner and D13, D14: WB-P4 and LP-P4 again at 7ecd03ab | End: the session record's message on their result |
 | E016 | analysis | 2026-12-07T14:24:57Z | 2026-12-07T14:50:56Z | 26.0 | Director | TASK-018: the development record (checks/development_record.py, DEVELOPMENT.json, DEVELOPMENT-ROUND.md), the focused subset at 7ecd03ab and its record, the task and session records; and the preparation of TASK-019 (checks/candidate_record.py, checks/checks_record.py, the clean worktree c286-checks and its environment) | Mixes in records and programs. Machine time of the focused run (14:26Z to 14:51Z) overlaps the work. End: the clock before the commit |
+| E017 | records-and-administration | 2026-12-07T14:51:25Z | 2026-12-07T15:31:35Z | 40.2 | Director | TASK-019: the notice, the routine driver and the other checks on edc05a91 in the clean worktree c286-checks, CANDIDATE.json (checks/candidate_record.py) and CHECKS.json (checks/checks_record.py) compared with main's recorded run; meanwhile records/before_after.py (TASK-021) and records/archive.py (TASK-020) written and tried | Checks are no category of their own and are entered here, as C285 did; mixes in programs. The driver's own run time (14:51Z to 15:31Z) is no entry; the work beside it is. End: the clock before the commit |
 
 Totals in minutes, by category (computed from the entries):
 
 | specification | implementation | programs | run | analysis | review | records-and-administration | All |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 9.6 | 96.8 | 50.6 | 3.7 | 39.6 | 0.0 | 6.4 | 206.7 |
+| 9.6 | 96.8 | 50.6 | 3.7 | 39.6 | 0.0 | 46.6 | 246.9 |
 <!-- effort-table:end -->

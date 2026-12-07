@@ -877,10 +877,12 @@
       "depends_on": [
         "TASK-018"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
         "docs/engineering/authoring-repair-c286/evidence/CANDIDATE.json",
-        "docs/engineering/authoring-repair-c286/evidence/CHECKS.json"
+        "docs/engineering/authoring-repair-c286/evidence/CHECKS.json",
+        "docs/engineering/authoring-repair-c286/checks/candidate_record.py",
+        "docs/engineering/authoring-repair-c286/checks/checks_record.py"
       ],
       "planned_targets": [
         "docs/engineering/authoring-repair-c286/evidence/CANDIDATE.json",
@@ -895,7 +897,10 @@
         "The routine driver's report and unit log compared with main's recorded run by test ID.",
         "git diff --stat of the candidate against the base revision under ontokin/, pyproject.toml and the three records directories."
       ],
-      "evidence": []
+      "evidence": [
+        "evidence/CANDIDATE.json: the candidate edc05a91 (pushed), its ontokin/authoring tree 1edf6dd1, ontokin.author/0.3 with code identity sha256:bb285a6f... read from Git's objects and, in the clean worktree at the candidate, as the runner reads it; the files of ontokin/ that differ from 7bba2214 all lie under ontokin/authoring/; pyproject.toml keeps its bytes; the trees of C284's, C285's and C283's records equal the base's; the specification's declared bounds and the code's constants (16,384 bytes, 262,144 bytes, 30 s, 180 s, 100,000 operations, 30,000 ms) as at the base. C284's freeze check, run once and observed: it names the eight files of ontokin/authoring/, the runner's route identity and the 20 admissions of the OntoKin route as not permitted, and the platform as permitted; no entry was added to FREEZE-CHANGES.json and no new freeze or admission was built.",
+        "evidence/CHECKS.json: the routine driver at edc05a91 in the clean detached worktree c286-checks with its own environment (python-verification ready), the pinned Blender: unit-tests 5,484 tests FAILED (failures=2, skipped=3), documents failed, every other step passed; git revision and source unchanged. Compared by test ID and reason with main's recorded run (C285's driver at 6f2a232b, code equal to main's, same Mac): the two failures (test_force_contract ... byte_identical, test_workflow_memory ... mem_005_chain) and three skips (test_static_tray_readback_v01) and the documents step's one link (the C285 TRD, line 446) are main's known baseline; nothing new or worsened. The documentation verifier (known baseline, the same failure on main's head d7f68104), the workflow check, the runner's tests (35) and the requirements map's tests (9), the focused subset (at 7ecd03ab, the same code), the twenty references, the car's five exercises and the 54 protocol cases all passed, none skipped. Notice at 14:51:25Z, start at 14:51:28Z."
+      ]
     },
     {
       "id": "TASK-020",
@@ -1084,7 +1089,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-019: fix the candidate (the commit that records TASK-018), then, after a notice to the owner in a message of its own, the routine driver in a clean detached worktree with its own environment, the documentation verifier, the workflow check, the scope's focused tests and the scripted checks of what 0.3 keeps, C284's freeze check observed; CANDIDATE.json and CHECKS.json compared with main's recorded run. Then TASK-020, the thirty after-attempts.",
+  "next_action": "TASK-020: after a notice to the owner in a message of its own, the after-measurement: run_sequence.py run --use after --candidate evidence/CANDIDATE.json, the ten spent variants three times each in C284's pilot order on the OntoKin route, followed and nothing else done meanwhile; then the archive (records/archive.py), the ledger's copy and AFTER-ATTEMPTS.md; then TASK-021.",
   "scope_issue": {
     "number": 322,
     "url": "https://github.com/Omegapy/OntoKin/issues/322",
