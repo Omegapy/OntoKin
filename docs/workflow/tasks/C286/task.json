@@ -912,11 +912,12 @@
       "depends_on": [
         "TASK-019"
       ],
-      "status": "not_done",
+      "status": "done",
       "artifacts": [
-        "docs/engineering/authoring-repair-c286/evidence/LEDGER.json",
-        "docs/engineering/authoring-repair-c286/evidence/ARCHIVE.json",
-        "docs/engineering/authoring-repair-c286/AFTER-ATTEMPTS.md"
+        "docs/engineering/authoring-repair-c286/AFTER-ATTEMPTS.md",
+        "docs/engineering/authoring-repair-c286/evidence/ARCHIVE-FIRST.json",
+        "docs/engineering/authoring-repair-c286/evidence/LEDGER-FIRST.json",
+        "docs/engineering/authoring-repair-c286/records/archive.py"
       ],
       "planned_targets": [
         "docs/engineering/authoring-repair-c286/evidence/LEDGER.json",
@@ -932,7 +933,11 @@
         "The ledger compared with the attempt directories and with the archive's manifest.",
         "Each attempt record's identities compared with CANDIDATE.json and with C285's."
       ],
-      "evidence": []
+      "evidence": [
+        "AFTER-ATTEMPTS.md: the first after-measurement, A01 to A30, on edc05a91. The notice to the owner was given at 15:32:03 UTC in a message of its own, and the run lasted from 15:32:09 to 15:37:27 UTC. All 30 attempts were ended by the model and all 30 succeeded by the frozen scorer. They counted 747,076 tokens, and none is a lower bound. Each attempt's identities agree with CANDIDATE-FIRST.json and the authorization, and each second copy agrees. There was no stop and no launch without an attempt. No baseline attempt was run again, and no attempt of the Blender/Python route was started.",
+        "evidence/ARCHIVE-FIRST.json: c286-attempts-44.tar, 150,865,920 bytes, SHA-256 87b26fac…16d1f8, written to both places and read back with the same SHA-256. evidence/LEDGER-FIRST.json is a byte copy of the ledger: 44 attempts and 1,150,153 counted tokens.",
+        "The first round is a development measurement under DEC-013. The exit measure was missed on construction (46,402 against 40,659), so ontokin/authoring changes after it (D12). evidence/AFTER-FIRST.json and evidence/EXIT-MEASURE-FIRST.json were written by records/before_after.py --use after --candidate evidence/CANDIDATE-FIRST.json."
+      ]
     },
     {
       "id": "TASK-021",
@@ -947,7 +952,7 @@
       "depends_on": [
         "TASK-020"
       ],
-      "status": "not_done",
+      "status": "in_progress",
       "artifacts": [
         "docs/engineering/authoring-repair-c286/BEFORE-AND-AFTER.md",
         "docs/engineering/authoring-repair-c286/evidence/AFTER.json",
@@ -1089,7 +1094,7 @@
     "branch_disposition": "active",
     "evidence": []
   },
-  "next_action": "TASK-020: after a notice to the owner in a message of its own, the after-measurement: run_sequence.py run --use after --candidate evidence/CANDIDATE.json, the ten spent variants three times each in C284's pilot order on the OntoKin route, followed and nothing else done meanwhile; then the archive (records/archive.py), the ledger's copy and AFTER-ATTEMPTS.md; then TASK-021.",
+  "next_action": "TASK-021: the exit measure was missed on construction in the first after-measurement, which is now a development measurement (DEC-013). Write the specification's section D12 and commit it before its code. D12 adds the instantiate form and the binding rule to components, a path to each derived value in design, and each added part's bindings to the instantiate result. Then implement and test D12 and run the focused subset. After a notice, run development attempts on WB-P1 and LP-P1. Fix the new candidate and run its checks after a notice. Then, after a notice, run the second after-measurement, B01 to B30, with --second, and apply the exit measure to it.",
   "scope_issue": {
     "number": 322,
     "url": "https://github.com/Omegapy/OntoKin/issues/322",
@@ -1162,12 +1167,12 @@
     "second_after_measurement_proposed": 30,
     "further_launches_proposed": 6,
     "ceiling_counted_tokens_proposed": 12000000,
-    "started": 14,
-    "evidence": "docs/engineering/authoring-repair-c286/evidence/DEVELOPMENT.json (the development round); evidence/LEDGER.json, a copy of the ledger, with TASK-020",
+    "started": 44,
+    "evidence": "docs/engineering/authoring-repair-c286/evidence/DEVELOPMENT.json (the development round); evidence/LEDGER-FIRST.json, a copy of the ledger after the first after-measurement",
     "development_started": 14,
     "development_unused": 6,
-    "after_started": 0,
-    "counted_tokens_so_far": 403077,
+    "after_started": 30,
+    "counted_tokens_so_far": 1150153,
     "ledger": "OntoKin-local/c286/run/LEDGER.json, beside the clone, outside every checkout"
   },
   "owner_decisions": [

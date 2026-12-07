@@ -103,7 +103,7 @@ def main(argv=None) -> int:
         "attempt_directories": {d.name: directory_digest(d) for d in sorted(directories)},
         "sequence_logs": [log.name for log in sorted(logs)],
         "launches_without_directory": missing,
-        "ledger": {"copy": "evidence/LEDGER.json" if args.ledger_copy else None,
+        "ledger": {"copy": f"evidence/{args.ledger_copy.name}" if args.ledger_copy else None,
                    "sha256": hashlib.sha256(ledger_bytes).hexdigest(),
                    "attempts": len(ledger["attempts"]), "launches": len(ledger["launches"]),
                    "counts": ledger.get("counts")},

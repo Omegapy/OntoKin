@@ -5,7 +5,9 @@
         --ledger ../OntoKin-local/c286/run/LEDGER.json --attempts ../OntoKin-local/c286/attempts \
         --breakdown ../OntoKin-local/c286/checks/breakdown-after.json \
         --after docs/engineering/authoring-repair-c286/evidence/AFTER.json \
-        --exit docs/engineering/authoring-repair-c286/evidence/EXIT-MEASURE.json
+        --exit docs/engineering/authoring-repair-c286/evidence/EXIT-MEASURE.json \
+        [--use after|second] [--candidate docs/engineering/authoring-repair-c286/evidence/CANDIDATE.json] \
+        [--measurement "the text that names the measurement"]
 
 The after side: every attempt of the after-measurement that the ledger lists (use ``after``), with its figures from the
 scope's breakdown (run on the same attempts, ``--use after``), its success by the frozen scorer (the ledger's, checked
@@ -21,6 +23,11 @@ tokens over the started attempts of that kind in the after-measurement, against 
 C285 (BEFORE.json ``exit_limits``); met when the ratio is at most 2 for every kind. No kind and no attempt is left out,
 and an unsuccessful attempt stays in its median. Every figure is an engineering measurement on development cases that
 the interface was tuned on; it states no advantage of either route and no outcome of C284's frozen rule.
+
+``--use`` selects the measurement (``after``: A01 to A30; ``second``: B01 to B30), ``--candidate`` the record of the
+candidate it ran on (the first round's is kept as ``evidence/CANDIDATE-FIRST.json``), and ``--measurement`` the text
+that both records carry to say what the measurement is: under DEC-013 a measurement after which ontokin/authoring
+changed is a development measurement, and the exit measure is applied to the round on the new candidate.
 """
 from __future__ import annotations
 
@@ -120,14 +127,23 @@ def main(argv=None) -> int:
     parser.add_argument("--use", default="after", choices=("after", "second"))
     parser.add_argument("--after", type=Path)
     parser.add_argument("--exit", type=Path)
+    parser.add_argument("--candidate", type=Path, default=SCOPE / "evidence/CANDIDATE.json")
+    parser.add_argument("--measurement", default=None)
     args = parser.parse_args(argv)
     ledger = json.loads(args.ledger.read_text(encoding="utf-8"))
     breakdown = json.loads(args.breakdown.read_text(encoding="utf-8"))
     rows_by_id = {r["attempt"]: r for r in breakdown["rows"]}
     before = json.loads((SCOPE / "evidence/BEFORE.json").read_text(encoding="utf-8"))
-    candidate = json.loads((SCOPE / "evidence/CANDIDATE.json").read_text(encoding="utf-8"))
+    candidate = json.loads(args.candidate.read_text(encoding="utf-8"))
     authorized = json.loads((SCOPE / "evidence/AUTHORIZATION.json").read_text(encoding="utf-8"))
     problems, rows = [], []
+    preflights = [p for p in ledger.get("preflights", [])
+                  if p.get("candidate") and str(p.get("label", "")).startswith(args.use + "-")]
+    for p in preflights:
+        if p.get("client_sha256") != authorized.get("client_sha256") or p.get("tracked_changes") is not False:
+            problems.append(f"preflight {p.get('label')}: the client or the checkout is not as authorized")
+    if not preflights:
+        problems.append("no preflight of the after-measurement names the candidate")
     for entry in [a for a in ledger["attempts"] if a["use"] == args.use]:
         row = rows_by_id.get(entry["id"])
         directory = args.attempts / entry["output"]
@@ -142,7 +158,7 @@ def main(argv=None) -> int:
             "interface": ids.get("interface") == candidate["interface"],
             "model": record.get("model") == authorized.get("model"),
             "effort": record.get("effort") == authorized.get("effort"),
-            "client_version": record.get("client_version") == authorized.get("client_version"),
+            "client_version": (record.get("client_version") or "").split(" ")[0] == authorized.get("client_version"),
             "tracked_changes": record.get("tracked_changes") is False,
             "verdicts_agree_with_the_ledger": verdicts.get("successful") == entry["successful"],
             "breakdown_agrees_with_the_ledger": row["counted_tokens"] == entry["counted_tokens"],
@@ -191,7 +207,8 @@ def main(argv=None) -> int:
                  "unsuccessful attempt stays in its median.")
     after = {
         "record": f"C286 TASK-021: the after-measurement ({args.use}) through ontokin.author/0.3, beside the before side",
-        "note": NOTE,
+        "note": NOTE, "use": args.use, "measurement": args.measurement,
+        "candidate_record": f"evidence/{args.candidate.name}",
         "candidate": {k: candidate[k] for k in ("candidate_revision", "authoring_tree", "interface",
                                                 "interface_code_sha256")},
         "before_interface": before["interface_code_identity"],
@@ -199,6 +216,7 @@ def main(argv=None) -> int:
         "breakdown": f"OntoKin-local/c286/checks/{args.breakdown.name} (beside the clone)",
         "breakdown_sha256": sha(args.breakdown),
         "ledger_counts": ledger.get("counts"), "stops": ledger.get("stops"),
+        "preflights_of_the_measurement": preflights,
         "launches_without_attempt": ledger.get("launches_without_attempt"),
         "attempts": rows,
         "after_by_kind": by_kind,
@@ -229,7 +247,8 @@ def main(argv=None) -> int:
     exit_record = {
         "record": "C286 TASK-021: the exit measure (DEC-013), fixed in advance",
         "note": NOTE, "rule": note_rule, "factor": FACTOR,
-        "candidate": after["candidate"], "use": args.use,
+        "candidate": after["candidate"], "candidate_record": after["candidate_record"], "use": args.use,
+        "measurement": args.measurement,
         "kinds": exit_kinds,
         "met": met,
         "kinds_that_miss": [k["kind"] for k in exit_kinds if not k["ratio_at_most_2"]],
