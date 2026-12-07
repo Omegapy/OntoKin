@@ -22,6 +22,7 @@ import uuid
 from . import INTERFACE_ID, bounds, interface_code_sha256, registry
 from .handles import ArtifactFiles, sha256
 from .schema import SchemaViolation, validate
+from ..values import UNITS
 
 SERVICE_PROTOCOL = "ontokin.agent/0.2"
 SOURCE_PROFILE = "construction-0.1"
@@ -420,6 +421,7 @@ class AuthoringInterface:
         # The listing the adapter serves (C286, section D1): "model" lists the marked operations only; the
         # Python interface itself can always call every operation.
         self.listing = listing
+        self._example_cache: dict = {}
         self.profile = profile or _stored_profile(Path(store), project) or SOURCE_PROFILE
         if self.profile not in DESTINATIONS:
             raise AuthoringError("unsupported_profile", f"The interface does not serve profile {self.profile!r}.",
@@ -519,6 +521,8 @@ class AuthoringInterface:
                 raise AuthoringError("no_project", "The project has no accepted revision.",
                                      "Ask the host to create the project.")
             result = getattr(self, "_op_" + operation)(arguments)
+            if operation in self.CHANGES:
+                result = self._finish_change(operation, arguments, result)
         except AuthoringError as exc:
             result = {"error": {"code": exc.code, "message": exc.message, **exc.details,
                                 "accepted_revision": self._safe_accepted(), "next": exc.next_action}}
@@ -641,10 +645,37 @@ class AuthoringInterface:
         return (hosts if self.listing == "all" else model).format(**values)
 
     def _op_card(self, _args):
-        return {"card": registry.card_text(self.listing), **self.identity()}
+        return {"card": registry.with_examples(registry.card_text(self.listing), self._examples()), **self.identity()}
 
     def _op_help(self, args):
-        return {"topic": args["topic"], "text": registry.help_text(args["topic"], self.listing)}
+        text = registry.with_examples(registry.help_text(args["topic"], self.listing), self._examples())
+        return {"topic": args["topic"], "text": text}
+
+    def _examples(self) -> dict:
+        """The open project's examples for the card's and help's placeholders (section D9): the first editable
+        value of the first top-level object with its path and source, the object, a part and a component. A
+        placeholder without an example in the project stays as it is."""
+        try:
+            revision = self.accepted()
+            if self._example_cache.get("revision") == revision:
+                return self._example_cache["examples"]
+            program = self.service.read_program(self.project, revision)
+            model, components = _design_model(program), _components(program)
+        except Exception:
+            return {}
+        examples = {}
+        if model:
+            examples["‹object›"] = model[0]["name"]
+            value = next((v for v in model[0]["values"] if v.get("editable")), None)
+            if value is not None:
+                examples["‹object›.‹parameter›"], examples["‹value›"] = value["path"], value["source"]
+            part = next((p["path"] for o in model for p in o["parts"] if not p["collection"]), None)
+            if part is not None:
+                examples["‹part›"] = part
+        if components:
+            examples["‹Component›"] = components[0]["name"]
+        self._example_cache = {"revision": revision, "examples": examples}
+        return examples
 
     def _op_state(self, _args):
         accepted = self.accepted()
@@ -1316,6 +1347,8 @@ class AuthoringInterface:
                     result["changed_parts"]["cursor"] = self._issue_cursor("changes", {"request_id": request_id},
                                                                            {"offset": PAGE})
             result["handles"] = {"glb": self._edit_glb(candidate, glb_wait)}
+            if base is not None:
+                self._add_bounds(result["changed_parts"], candidate, result["handles"]["glb"])
             if changes:
                 result["handles"]["inspect"] = {"operation": "inspect", "selector": {"path": changes[0]["path"]},
                                                 "fields": ["values"]}
@@ -1327,6 +1360,76 @@ class AuthoringInterface:
             result["next"] = "Read the diagnostics; the accepted revision is unchanged."
         else:
             result.setdefault("next", self._next("settle_later", request_id=request_id))
+        return result
+
+    def _add_bounds(self, changed: dict, revision: str, handle: dict) -> None:
+        """Each changed part's bounds from the revision's own GLB (sections D6 and D8), or bounds: not_ready."""
+        state, nodes = self._bounds_nodes(revision, wait=0, handle=handle)
+        if state != "ready":
+            changed["bounds"] = "not_ready"
+            return
+        for item in changed["items"]:
+            if item["fields"] != ["removed"]:
+                item["bounds"] = bounds.part_bounds(nodes, item["part"])
+
+    # -- the short change result and the literal form (C286, sections D6 and D7) ---------------------------
+    CHANGES = ("edit", "instantiate", "replace", "reconcile")
+    SHORT_FIELDS = ("request_id", "outcome", "edit_revision", "accepted_revision", "source_changes", "changed_parts",
+                    "diagnostics", "replacement", "reconciled", "next")
+    _SPACED = re.compile(r"(?<![\w.\[\]])(-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)[ \t]+(" +
+                         "|".join(sorted(UNITS, key=len, reverse=True)) + r")\b")
+
+    def _finish_change(self, operation: str, args: dict, result: dict) -> dict:
+        outcome = result.get("outcome")
+        if outcome in ("refused", "failed"):
+            return self._with_literal_form(operation, args, result)
+        if outcome != "accepted" or args.get("detail"):
+            if outcome == "accepted" and "handles" in result and "semantic" not in result["handles"]:
+                revision = result.get("edit_revision")
+                try:
+                    result["handles"]["semantic"] = self._op_artifact({"kind": "semantic", "revision": revision})["handle"]
+                except AuthoringError as exc:
+                    result["handles"]["semantic"] = {"kind": "semantic", "revision": revision, "state": "failed",
+                                                     "message": exc.message}
+            return result
+        short = {key: result[key] for key in self.SHORT_FIELDS if key in result}
+        if not (short.get("diagnostics") or {}).get("total"):
+            short.pop("diagnostics", None)
+        if short.get("edit_revision") == short.get("accepted_revision"):
+            short.pop("next", None)
+        return short
+
+    def _submitted_values(self, operation: str, args: dict) -> list[tuple[str, dict]]:
+        """The values and offsets a change submitted as source text, each with the path or part it was given for."""
+        if operation == "edit":
+            return [(entry["value"], {"path": entry["path"]}) for entry in args.get("set", [])]
+        if operation == "instantiate":
+            out = []
+            for spec in self._instantiate_parts(args):
+                if isinstance(spec.get("offset"), str):
+                    out.append((spec["offset"], {"part": spec["name"], "argument": "offset"}))
+                out += [(entry["value"], {"part": spec["name"], "param": entry["param"]}) for entry in spec.get("set", [])]
+            return out
+        if operation == "replace":
+            return [(entry["value"], {"part": args["name"], "param": entry["param"]}) for entry in args.get("set", [])]
+        return []
+
+    def _with_literal_form(self, operation: str, args: dict, result: dict) -> dict:
+        """Section D7: a refused change whose value writes a number, a space and a unit is told the accepted form
+        first; the value is not rewritten and the service's diagnostics follow unchanged."""
+        found = []
+        for value, where in self._submitted_values(operation, args):
+            if self._SPACED.search(value):
+                accepted = self._SPACED.sub(lambda m: f"{m.group(1)}[{m.group(2)}]", value)
+                found.append({"code": "literal_form", "message": f"{value!r} writes a unit after a space; the "
+                              f"literal form is {accepted!r}: the number and its unit in square brackets.",
+                              "value": value, "accepted_form": accepted, **where})
+        if not found:
+            return result
+        diagnostics = result.get("diagnostics") or {"items": [], "total": 0, "complete": True}
+        items = found + list(diagnostics.get("items", []))
+        result["diagnostics"] = {**diagnostics, "items": items[:EDIT_DIAGNOSTICS], "total": diagnostics.get("total", 0)
+                                 + len(found), "complete": diagnostics.get("total", 0) + len(found) <= EDIT_DIAGNOSTICS}
         return result
 
     @staticmethod

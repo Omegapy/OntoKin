@@ -1,4 +1,4 @@
-<!-- Generated from ontokin/authoring/registry.py. -->
+<!-- Generated from ontokin/authoring/registry.py. Examples are placeholders: ‹object›, ‹object›.‹parameter›, ‹value›, ‹part› and ‹Component› stand for names of the open project, which the served card and help give (section D9). -->
 
 # limits
 

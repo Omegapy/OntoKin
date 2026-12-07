@@ -50,12 +50,13 @@ class ScopedResultTests(unittest.TestCase):
                 self.assertNotIn('second.fingers', text)
                 self.assertNotIn('first.fingers[\\"lower\\"]', text)
         # The two results differ only in values that differ between the fixtures (identities,
-        # hashes, sizes, paths) and in the GLB's readiness: the 100-part export is slower.
+        # hashes, sizes, paths) and in the GLB's readiness: the 100-part export is slower, so the
+        # changed part's bounds (C286, section D6) may be ready for one and not_ready for the other.
         a, b = (json.loads(json.dumps(r)) for r in (results["rack-18"], results["rack-100"]))
         for result in (a, b):
-            glb = result["handles"]["glb"]
-            result["handles"]["glb"] = {"state": glb["state"]}
-        b["handles"]["glb"]["state"] = a["handles"]["glb"]["state"]
+            result["changed_parts"].pop("bounds", None)
+            for item in result["changed_parts"]["items"]:
+                item.pop("bounds", None)
         self.assertEqual(normalized(a), normalized(b))
         print(f"\nC276 edit result bytes: 18 parts {len(compact(results['rack-18']))}, "
               f"100 parts {len(compact(results['rack-100']))}")

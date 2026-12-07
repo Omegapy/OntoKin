@@ -124,7 +124,8 @@ class LargeAssemblyCases(unittest.TestCase):
             first = adapter.edit("width-215", "215[mm]", base=start)
             first_s = time.monotonic() - started
             self.assertEqual(first["outcome"], "accepted", first)
-            self.assertEqual(first["handles"]["glb"]["state"], "ready")
+            self.assertNotIn("bounds", first["changed_parts"])  # the GLB was ready: no bounds not_ready (C286, D6)
+            self.assertTrue(all(len(p["bounds"]) == 6 for p in first["changed_parts"]["items"]))
             changed = {part["part"] for part in first["changed_parts"]["items"]}
             follow = adapter.edit("width-225", "225[mm]", base=first["edit_revision"])
             self.assertEqual(follow["outcome"], "accepted", follow)

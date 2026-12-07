@@ -153,6 +153,20 @@ class Server:
             self.error(ident, -32601, f"Method not found: {method}")
 
     # -- tools ------------------------------------------------------------------------------------
+    # The adapter's own next steps name only operations of its listing (C286, section D1).
+    TOOL_NEXT = {
+        "service_error": ("Call reconcile or state before retrying.",
+                          "Call design; for an edit, instantiate or replace send the same request again with its "
+                          "request_id: the recorded outcome returns and nothing is applied twice."),
+        "timeout": ("Call state; for an edit, instantiate or replace call reconcile with its request_id.",
+                    "Call design; for an edit, instantiate or replace send the same request again with its "
+                    "request_id: the recorded outcome returns and nothing is applied twice."),
+    }
+
+    def next_text(self, key: str) -> str:
+        hosts, model = self.TOOL_NEXT[key]
+        return hosts if self.interface.listing == "all" else model
+
     def tool_call(self, ident, params) -> None:
         name = params.get("name") if isinstance(params, dict) else None
         arguments = params.get("arguments", {}) if isinstance(params, dict) else None
@@ -172,7 +186,7 @@ class Server:
             except Exception as exc:  # never leave the client without an answer
                 box["result"] = {"interface": INTERFACE_ID, "operation": name,
                                  "error": {"code": "service_error", "message": f"{type(exc).__name__}: {exc}",
-                                           "next": "Call reconcile or state before retrying."}}
+                                           "next": self.next_text("service_error")}}
 
         def run():
             worker = threading.Thread(target=work, name=f"tool-{name}", daemon=True)
@@ -188,8 +202,7 @@ class Server:
                 result = {"interface": INTERFACE_ID, "operation": name,
                           "error": {"code": "timeout", "message": "The call passed its time limit.",
                                     "bound_s": self.preview_wait() if name == "preview" else self.tool_timeout,
-                                    "next": "Call state; for an edit, instantiate or replace call reconcile "
-                                            "with its request_id."}}
+                                    "next": self.next_text("timeout")}}
                 if name in EDITING_TOOLS:
                     result.update(outcome="unknown", request_id=arguments.get("request_id"),
                                   note="The edit may or may not have committed.")

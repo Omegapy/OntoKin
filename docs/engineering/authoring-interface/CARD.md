@@ -1,4 +1,4 @@
-<!-- Generated from ontokin/authoring/registry.py by `python -m ontokin.authoring docs`. -->
+<!-- Generated from ontokin/authoring/registry.py by `python -m ontokin.authoring docs`. Examples are placeholders: ‹object›, ‹object›.‹parameter›, ‹value›, ‹part› and ‹Component› stand for names of the open project, which the served card and help give (section D9). -->
 
 # ontokin.author/0.3 (experimental)
 

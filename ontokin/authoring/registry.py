@@ -218,7 +218,7 @@ HELP = {
         "place: params {name, type, default} and placement, the expression by which the component places itself "
         "from offset and its other params (null with placement_note when it has no single follow member)."),
     "inspect": (
-        "inspect takes the service's selector (for example {\"path\": \"first.fingers[\\\"middle\\\"].length\"} or "
+        "inspect takes the service's selector (for example {\"path\": \"‹object›.‹parameter›\"} or "
         "{\"kind\": \"object\"}) and field groups (for example [\"identity\", \"values\"]). It returns the largest page of "
         "whole items that fits the result bound, at most limit (10 unless given, at most 20), with total and a short "
         "next_cursor: send it with the same arguments for the next page. Use a narrow selector; the full state is available page by page. components "
@@ -228,10 +228,10 @@ HELP = {
         "inspect one property's path with [\"values\"]."),
     "edit": (
         "edit sets authored values: {\"request_id\": \"your-unique-id\", \"expected_revision\": <accepted_revision>, "
-        "\"set\": [{\"path\": <inspection path of a parameter>, \"value\": <source text, e.g. 0.75[m]>}]}. The path must "
-        "name a parameter whose value is an authored literal. The result gives the outcome, the accepted revision, "
-        "the source changes, the changed parts (more with changes) and a GLB handle. Use a new request_id for every new "
-        "edit; reuse one only to repeat the same edit safely."),
+        "\"set\": [{\"path\": \"‹object›.‹parameter›\", \"value\": \"‹value›\"}]}. The path must name a parameter " "whose value is an authored literal; design lists each with its path and source. A value is source text: a " "length is a number and its unit in square brackets, 220[mm], never 220 mm (refused as literal_form). The result gives the outcome, the two revisions, the "
+        "source changes and each changed part with its bounds in mm; detail: true adds the base revision, validation "
+        "and GLB and sidecar handles. Use a new request_id for every new edit; send the same request again only to "
+        "settle it."),
     "refusals": (
         "A refused change leaves the accepted revision and its artifacts unchanged and names that revision: "
         "stale_revision means another change was accepted first (call design and change against accepted_revision); "
@@ -261,15 +261,14 @@ HELP = {
         "(cubic sections along +Z, with caps and window openings) and mirror, each with a material (base color, "
         "metallic, roughness). Dimensions, materials and quality are ordinary parameters. A part's values hold its "
         "whole geometry and can pass the result bound: inspect a part with fields [\"identity\"], then one property's "
-        "path (e.g. {\"path\": \"wheel_tire.tire.outer_radius\"}) with fields [\"values\"], and edit the literal it "
+        "path (e.g. {\"path\": \"‹object›.‹parameter›\"}) with fields [\"values\"], and edit the literal it "
         "names. The GLB is ontokin.parametric-glb/0.1, the sidecar ontokin.semantic-export/0.2. An edit making the "
         "geometry invalid (a self-crossing profile, an open closed solid, zero thickness) is refused. Tessellation has "
         "its own budget (4,000,000 units, 2,000,000 triangles). Joints: \"bounded\", knot or section (no overshoot; "
         "sidecar 0.3); \"knotwise\", inner section (each knot bounded by its own handles; 0.4); \"square\", end "
         "section (meets the mirror plane smoothly; 0.4)."),
     "construction": (
-        "instantiate adds parts to an assembly as one edit: {\"request_id\", \"expected_revision\", \"assembly\": "
-        "<a top-level object>, \"parts\": [{\"component\", \"name\", \"offset\", \"set\"}] (1 to 16)}, or one part "
+        "instantiate adds parts to an assembly as one edit: {\"request_id\", \"expected_revision\", \"assembly\": \"‹object›\", \"parts\": [{\"component\": \"‹Component›\", \"name\", \"offset\", \"set\"}] (1 to 16)}, or one part "
         "with component, name, offset and set at the top. offset is [x, y, z] in metres or a source expression; a set "
         "value is source text (at most 8 per part). Either may name a parameter of the assembly's object, "
         "\"<object>.<parameter>\", so the part follows its edits. A component is placeable when it is a public class "
@@ -280,11 +279,10 @@ HELP = {
     "materials": (
         "In a parametric-0.1 project each material is opaque with three factors: a base color rgba(r, g, b, 1), "
         "metallic and roughness from 0 to 1; open surfaces are double-sided. The set (color; metallic, roughness): "
-        "paint (the car's paint parameter; 0, 0.35), glass (rgba(0.04, 0.06, 0.08, 1); 0, 0.05; the glazing is "
+        "paint (the project's paint color; 0, 0.35), glass (rgba(0.04, 0.06, 0.08, 1); 0, 0.05; the glazing is "
         "opaque), lamp-clear (rgba(0.92, 0.92, 0.86, 1); 0, 0.1), lamp-red (rgba(0.7, 0.05, 0.04, 1); 0, 0.15), rubber "
         "(rgba(0.05, 0.05, 0.05, 1); 0, 0.9), chrome (rgba(0.9, 0.9, 0.92, 1); 1, 0.15). Inspect and edit them like "
-        "any parameter where the source authors them (e.g. {\"path\": \"wheel_tire.tire_roughness\"} or "
-        "{\"path\": \"panel.color\"}). The GLB's material carries the same numbers; a value outside 0 to 1 is refused "
+        "any parameter where the source authors them (e.g. {\"path\": \"‹object›.‹parameter›\"}). The GLB's material carries the same numbers; a value outside 0 to 1 is refused "
         "and changes nothing. No texture, clearcoat, transparency, transmission or emission exists; a preview shows the "
         "factors under the studio's fixed lighting, not as a destination would."),
     "replace": (
@@ -335,6 +333,19 @@ def card_text(listing: str = "model") -> str:
               "Known failures: " + " ".join(STANDING["known_failures"]), "",
               "Help topics: " + ", ".join(sorted(HELP)) + ". Call help with one topic.", ""]
     return "\n".join(lines)
+
+
+PLACEHOLDERS = ("‹object›.‹parameter›", "‹object›", "‹value›", "‹part›", "‹Component›")
+PLACEHOLDER_NOTE = ("Examples are placeholders: ‹object›, ‹object›.‹parameter›, ‹value›, ‹part› and ‹Component› stand for "
+                    "names of the open project, which the served card and help give (section D9).")
+
+
+def with_examples(text: str, examples: dict | None) -> str:
+    """The text with each placeholder replaced by the open project's example where it has one (section D9)."""
+    for placeholder in PLACEHOLDERS:
+        if examples and examples.get(placeholder):
+            text = text.replace(placeholder, examples[placeholder])
+    return text
 
 
 def help_text(topic: str, listing: str = "model") -> str:

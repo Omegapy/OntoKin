@@ -32,7 +32,7 @@ class HandleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             reference = agent02_v1(Path(temporary) / "store")
         with Project() as project:
-            edited = project.edit("v1", V1_VALUE)
+            edited = project.edit("v1", V1_VALUE, detail=True)  # C286, section D6: handles on request
             self.assertEqual(sha256(Path(edited["handles"]["glb"]["path"]).read_bytes()), sha256(reference["glb"]))
 
     def test_the_historical_chunked_retrieval_returns_the_base_revisions_bytes(self):

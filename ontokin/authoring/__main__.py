@@ -23,13 +23,15 @@ FAULT_SWITCH = "ONTOKIN_AUTHOR_EXECUTED_CASES"
 def fault_transport(service, plan: dict):
     """For executed protocol cases only: delay or lose the responses of named service requests.
 
-    ``plan`` maps ``delay`` to {request_id_suffix: seconds}, ``lose`` to [request_id_suffix] (every answer lost)
-    and ``lose_once`` to [request_id_suffix] (the first answer lost, so that the same request sent again is
-    answered: C286, TASK-009). It never changes a request or the service; it only changes when or whether an
-    answer arrives.
+    ``plan`` maps ``delay`` to {request_id_suffix: seconds}, ``lose`` to [request_id_suffix] (every answer lost),
+    ``lose_once`` to [request_id_suffix] (the first answer lost, so that the same request sent again is
+    answered: C286, TASK-009) and ``delay_once`` to {request_id_suffix: seconds} (the first answer, already
+    applied by the service, arrives late, so that the same request sent again is answered: C286, TASK-013). It
+    never changes a request or the service; it only changes when or whether an answer arrives.
     """
     from .interface import LostResponse
     delays, lose, once = plan.get("delay", {}), set(plan.get("lose", [])), set(plan.get("lose_once", []))
+    late = dict(plan.get("delay_once", {}))
 
     def transport(request):
         rid = request.get("request_id", "")
@@ -37,6 +39,9 @@ def fault_transport(service, plan: dict):
             if rid.endswith(suffix):
                 time.sleep(float(seconds))
         response = service.handle(request)
+        for suffix in sorted(late):
+            if rid.endswith(suffix):
+                time.sleep(float(late.pop(suffix)))
         if any(rid.endswith(suffix) for suffix in lose):
             raise LostResponse(rid)
         for suffix in sorted(once):
@@ -176,10 +181,12 @@ def smoke_command(args) -> int:
 
 
 def generated_docs() -> dict[str, str]:
-    files = {"CARD.md": "<!-- Generated from ontokin/authoring/registry.py by `python -m ontokin.authoring docs`. -->\n\n"
+    note = registry.PLACEHOLDER_NOTE
+    files = {"CARD.md": f"<!-- Generated from ontokin/authoring/registry.py by `python -m ontokin.authoring docs`. {note} -->\n\n"
              + registry.card_text()}
     for topic in sorted(registry.HELP):
-        files[f"help/{topic}.md"] = ("<!-- Generated from ontokin/authoring/registry.py. -->\n\n" + registry.help_text(topic))
+        files[f"help/{topic}.md"] = (f"<!-- Generated from ontokin/authoring/registry.py. {note} -->\n\n"
+                                     + registry.help_text(topic))
     return files
 
 

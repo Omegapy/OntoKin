@@ -35,6 +35,11 @@ def snapshot(project: SpecimenProject) -> dict:
     return {"accepted": accepted, "files": files, "artifacts": stored}
 
 
+
+def parts_only(result: dict) -> list:
+    """The changed parts without their bounds (C286, section D6 adds bounds to each)."""
+    return [{"part": item["part"], "fields": item["fields"]} for item in result["changed_parts"]["items"]]
+
 class Construction(unittest.TestCase):
     def setUp(self):
         self.project = SpecimenProject("instrument-housing")
@@ -50,8 +55,9 @@ class Construction(unittest.TestCase):
         before = {path: element for path, (element, _) in self.project.objects().items()}
         result = self.instantiate()
         self.assertEqual(result["outcome"], "accepted", result)
-        self.assertEqual(result["changed_parts"]["items"], [{"part": "housing.dial", "fields": ["added"]}])
-        self.assertEqual(result["handles"]["glb"]["state"], "ready")
+        # C286, section D6: each changed part carries its bounds; the GLB's handle comes with detail: true.
+        self.assertEqual(parts_only(result), [{"part": "housing.dial", "fields": ["added"]}])
+        self.assertEqual(len(result["changed_parts"]["items"][0]["bounds"]), 6)
         after = {path: element for path, (element, _) in self.project.objects().items()}
         self.assertEqual({k: after[k] for k in before}, before)
         self.assertEqual(after["housing.dial"], ["instrument-housing", "instrument-housing-specimen", "housing", "dial"])
@@ -66,7 +72,7 @@ class Construction(unittest.TestCase):
         self.assertEqual(self.instantiate()["outcome"], "accepted")
         radius = self.project.edit("dial-radius", "housing.dial.outer_radius", "14[mm]")
         self.assertEqual(radius["outcome"], "accepted", radius)
-        self.assertEqual(radius["changed_parts"]["items"], [{"part": "housing.dial", "fields": ["geometry"]}])
+        self.assertEqual(parts_only(radius), [{"part": "housing.dial", "fields": ["geometry"]}])
         moved = self.project.edit("dial-offset", "housing.dial.offset", "vec3(0.03[m], 0.01[m], 0.15[m])")
         self.assertEqual(moved["outcome"], "accepted", moved)
         self.assertAlmostEqual(self.project.value("housing.dial.outer_radius"), 0.014, places=12)
@@ -106,10 +112,11 @@ class Construction(unittest.TestCase):
         self.assertEqual(late["accepted_revision"], self.project.ui.accepted())
 
     def test_a_repeated_request_is_applied_once(self):
+        start = self.project.ui.accepted()
         first = self.instantiate("once")
         self.assertEqual(first["outcome"], "accepted")
         accepted = self.project.ui.accepted()
-        again = self.project.ui.call("instantiate", {"request_id": "once", "expected_revision": first["base_revision"],
+        again = self.project.ui.call("instantiate", {"request_id": "once", "expected_revision": start,
                                                      **DIAL})
         self.assertEqual(self.project.ui.accepted(), accepted)
         source = self.project.ui.service.read_program(self.project.ui.project, self.project.ui.accepted()).entry.raw
@@ -161,7 +168,7 @@ class Replacement(unittest.TestCase):
 
     def test_the_old_key_ends_and_the_new_part_has_its_own_key_and_class(self):
         before = self.occurrences()
-        result = self.replace()
+        result = self.replace(detail=True)  # C286, section D6: the inspect handle comes with detail
         self.assertEqual(result["outcome"], "accepted", result)
         after = self.occurrences()
         self.assertNotIn("housing.dial", after)
@@ -172,8 +179,8 @@ class Replacement(unittest.TestCase):
         self.assertEqual(result["replacement"], {"removed": "housing.dial", "added": "housing.knob",
                                                  "carried": ["outer_radius"], "set": ["height"],
                                                  "dropped": ["inner_radius"]})
-        self.assertEqual(result["changed_parts"]["items"], [{"part": "housing.dial", "fields": ["removed"]},
-                                                            {"part": "housing.knob", "fields": ["added"]}])
+        self.assertEqual(parts_only(result), [{"part": "housing.dial", "fields": ["removed"]},
+                                              {"part": "housing.knob", "fields": ["added"]}])
         self.assertEqual([c["path"] for c in result["source_changes"]], ["housing.dial", "housing.knob"])
         self.assertEqual(result["handles"]["inspect"]["selector"], {"path": "housing.knob"})
         source = self.source()
@@ -244,15 +251,16 @@ class Replacement(unittest.TestCase):
         self.assertIn("housing.dial", self.occurrences())
 
     def test_a_repeated_request_is_applied_once(self):
+        start = self.project.ui.accepted()
         first = self.replace("once")
         self.assertEqual(first["outcome"], "accepted", first)
         stored = snapshot(self.project)
-        again = self.project.ui.call("replace", {"request_id": "once", "expected_revision": first["base_revision"], **KNOB})
+        again = self.project.ui.call("replace", {"request_id": "once", "expected_revision": start, **KNOB})
         self.assertEqual(again["outcome"], "accepted", again)
         self.assertEqual(again["edit_revision"], first["edit_revision"])
         self.assertEqual(snapshot(self.project), stored)
         self.assertEqual(self.source().count('public part knob @ "knob"'), 1)
-        other = self.project.ui.call("replace", {"request_id": "once", "expected_revision": first["base_revision"],
+        other = self.project.ui.call("replace", {"request_id": "once", "expected_revision": start,
                                                  **{**KNOB, "name": "knob_two"}})
         self.assertEqual((other["outcome"], other["reason"]), ("refused", "request_id_reused"), other)
         self.assertEqual(snapshot(self.project), stored)

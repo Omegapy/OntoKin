@@ -136,7 +136,9 @@ class RegistryTests(unittest.TestCase):
 
     def test_materials_help_lists_the_material_subset(self):
         text = registry.help_text("materials")
-        for material in ("paint (the car's paint parameter; 0, 0.35)",
+        # C286, section D9: the committed help names no project's parts; the open project's names replace the
+        # placeholders when it is served (test_authoring_help_examples.py).
+        for material in ("paint (the project's paint color; 0, 0.35)",
                          "glass (rgba(0.04, 0.06, 0.08, 1); 0, 0.05; the glazing is opaque)",
                          "lamp-clear (rgba(0.92, 0.92, 0.86, 1); 0, 0.1)",
                          "lamp-red (rgba(0.7, 0.05, 0.04, 1); 0, 0.15)",
@@ -144,7 +146,7 @@ class RegistryTests(unittest.TestCase):
                          "chrome (rgba(0.9, 0.9, 0.92, 1); 1, 0.15)"):
             self.assertIn(material, text)
         for phrase in ("opaque", "three factors", "double-sided", "transparency, transmission or emission",
-                       "wheel_tire.tire_roughness", "outside 0 to 1 is refused"):
+                       '{"path": "‹object›.‹parameter›"}', "outside 0 to 1 is refused"):
             self.assertIn(phrase, text)
 
 
