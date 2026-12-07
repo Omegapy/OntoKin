@@ -767,8 +767,9 @@ service and changes nothing.
 ### D8. Bounds of a part
 
 A part's **bounds** are the axis-aligned bounds of its delivered geometry: the vertices of every mesh node
-of the revision's GLB whose `extras.ontokin` path is the part's path or lies under it, after each node's
-transform and its parents' (TRS or matrix), in **millimetres** in the scene's frame (glTF's frame: Y up),
+of the revision's GLB whose name, which the exporter writes as the part's path (for example
+`workbench.leg_back_left`, with the element identity in the node's `extras.ontokin`), is the part's path or
+a path under it (the path followed by `.` or `[`), after each node's transform and its parents' (TRS or matrix), in **millimetres** in the scene's frame (glTF's frame: Y up),
 as six numbers `[min x, min y, min z, max x, max y, max z]` rounded to 0.1 mm. A top-level object's bounds
 are those of all its meshes. They are read by the interface's own reader (`ontokin/authoring/bounds.py`,
 standard library) from the GLB that the interface already exports and stores for the revision, never from
@@ -908,3 +909,7 @@ Declared before the tests that check them, beside the table above, whose rows ke
   show placeholders instead of the car's names. The language, the service `ontokin.agent/0.2`, its
   store, the exporters and every bound above keep their values; the records of C276 to C285 keep the
   words of the versions they used.
+- **2026-12-06 (America/Denver), C286, during its implementation (TASK-005), before the reader's code.** Section
+  D8 named the mesh nodes of a part by an "`extras.ontokin` path", which the GLB does not carry; it names them
+  by the node's name, which the exporters write as the part's path, while `extras.ontokin` carries the
+  element identity. The bounds, their unit, frame and precision are unchanged.
